@@ -3810,6 +3810,12 @@
     "text": "28 november 2026 — tighter constants in the qa2r orbit theorem (n-216) implementation plan"
   },
   {
+    "title": "30 November 2026 — Which verification mechanisms caught mistakes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-november-2026-which-verification-mechanisms-caught-mistakes",
+    "text": "30 november 2026 — which verification mechanisms caught mistakes implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",

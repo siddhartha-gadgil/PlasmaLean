@@ -3536,3 +3536,7 @@ Compiled, standard axioms: on the QA2R envelope `Region`, planar field-line spee
 
 Without new certificates: tube-local speed 7/50 and B_φ ≤ 21/20, and the drift bounded through 2H − μ·1.039 instead of 2H (`DommaschkCylindricalDrift.norm_drift_le_strength`). The drift constant falls from 7.71·H/|q| to about 3.29·H/|q| for top-band particles, and the horizon at the illustrative electron scale rises from about 8.9 to about 20.8 R₀/v (about 3.5·10⁻⁶ s, a sixth of a half bounce; arithmetic on certified constants). The band instance uses the pitch floor 47/50 and its example horizon is 30 instead of 10. Replay and axiom audit passed at `49f0629`. The band instance still fails the acceptance rule; C2 remains open.
 
+
+### 30 November 2026 — Which verification mechanisms caught mistakes
+
+A study of the git history, the audit records, the notes and the session transcripts found about 40 corrected mistakes and no false compiled theorem. Adversarial audits with a compiled witness found most of them; swiss-watch failures caught over-strict definitions and false generated data at contact with real objects; formalization refuted several informal claims; no routine author-written sanity theorem raised an alarm, and some gave false confidence. Vacuous contract clauses are the blind spot: contract predicates should be treated as kernel. [Assessment](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/audit/2026-11-30-verification-mechanisms-assessment.md)
