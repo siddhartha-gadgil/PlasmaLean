@@ -31,9 +31,10 @@ still satisfy.
 4. Independently seek counterexamples (`plasmalean-examples-counterexamples`): zero modes, resonances, vanishing field, near-axis singularities, boundary displacement, large gradients, omitted Fourier modes, degraded materials, and adversarial uncertainty corners.
 5. Check an experimental counterexample against the exact definitions. A floating-point failure is evidence to investigate; an exact witness refutes the statement.
 6. If refuted, repair the claim by a physically interpretable hypothesis or narrower conclusion. Record why the change is necessary.
-7. Prove the repaired theorem and test its useful special cases. Formalize it with `plasmalean-formalize-theory` when the argument and prerequisites are ready; otherwise create the next research note or record a clearly stated obstruction. Repeat until a meaningful theorem or obstruction remains.
+7. If a needed statement cannot be stated with the existing definitions, or fails because of them, or a definition is met only degenerately or by construction, treat it as a possible upstream error (a Swiss-watch failure): record it as a finding against the upstream object in `notes/implementation-plan.md` (RG.4) and route it to `plasmalean-audit-domain`, besides any downstream repair.
+8. Prove the repaired theorem and test its useful special cases. Formalize it with `plasmalean-formalize-theory` when the argument and prerequisites are ready; otherwise create the next research note or record a clearly stated obstruction. Repeat until a meaningful theorem or obstruction remains.
 
-Keep conjectures, exact counterexamples, proof sketches, compiled Lean theorems, and numerical observations separate. Never add a conjecture as an axiom, claim novelty from Lean acceptance, or hide an unresolved estimate inside a typeclass instance.
+Keep conjectures, exact counterexamples, proof sketches, compiled Lean theorems, and numerical observations separate. Never add a conjecture as an axiom, claim novelty from Lean acceptance, or hide an unresolved estimate inside a typeclass instance. Do not count a conditional theorem as progress until its hypotheses are proved for the intended objects or shown satisfiable on concrete cases.
 
 ## Make the mathematics constructive
 

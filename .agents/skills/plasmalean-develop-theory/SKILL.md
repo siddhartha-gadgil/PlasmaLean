@@ -231,7 +231,9 @@ external input is missing, or the user pauses it.
 ## Report and hand off
 
 After each work unit, distinguish compiled results (default build or on-demand), complete but
-unformalized arguments, conjectures, numerical observations and barriers. In interactive mode, ask
+unformalized arguments, conjectures, numerical observations and barriers. Report a compiled
+conditional theorem as conditional, naming the hypotheses not yet proved for the intended objects,
+and report Swiss-watch failures as findings against the upstream object. In interactive mode, ask
 what to work on next and offer a short set of ready notes, goals or questions plus free discussion.
 In autonomous mode, give a concise progress update, name the next selected item and continue.
 Never describe the real device as confined or stable because a conditional theorem compiles.

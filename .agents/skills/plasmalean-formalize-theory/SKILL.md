@@ -26,7 +26,8 @@ Distinguish published theorem, formal asymptotic calculation, numerical result, 
 3. Choose the weakest adequate analytic interface: algebraic identities before PDE existence; an abstract quadratic form before the full MHD operator; a fixed boundary before a moving interface.
 4. State model laws as explicit hypotheses or typeclass arguments, following the project architecture.
 5. Choose spaces, measures, boundary traces, coordinate domains, and regularity. Explain any restricted theorem in its name and docstring.
-6. List missing mathematical lemmas as a dependency graph. Keep mathematical infrastructure in reusable modules rather than embedding it inside one design proof. When a missing lemma has no proof in the sources, work out its argument first with `plasmalean-try-to-prove` (choosing techniques with `plasmalean-proof-techniques`) rather than searching for one inside Lean.
+6. When the statement introduces a new hypothesis, structure field or contract clause, challenge it adversarially as soon as it is introduced, preferably with a fresh sub-agent using `plasmalean-examples-counterexamples`: can a degenerate or unrelated object satisfy it, and does the intended object satisfy it? Check satisfiability on concrete cases computed from the Lean definitions themselves (for example with `plasmalean-evaluate-on-server`) before building proofs on it.
+7. List missing mathematical lemmas as a dependency graph. Keep mathematical infrastructure in reusable modules rather than embedding it inside one design proof. When a missing lemma has no proof in the sources, work out its argument first with `plasmalean-try-to-prove` (choosing techniques with `plasmalean-proof-techniques`) rather than searching for one inside Lean.
 
 Use Euclidean domains first when differential geometry would delay a useful result. Introduce a manifold bridge through a theorem when needed. Do not assume that anticipated Sobolev, trace, differential-form, spectral, or PDE APIs already exist in Mathlib or TauCeti.
 
@@ -38,9 +39,25 @@ Use docstrings for every definition and theorem and module documentation describ
 
 Inspect `#print axioms` for certificate entry points and important public results, and add them to `scripts/check_axioms.lean` (on-demand modules: `scripts/check_axioms_heavy.lean`); only `propext`, `Classical.choice` and `Quot.sound` are allowed. Distinguish standard Lean/Mathlib logical axioms from new project axioms and additional execution trust. Record any extra trust explicitly; prefer kernel-checkable proof terms for certificate arithmetic.
 
+## Watch for Swiss-watch failures
+
+If the intended theorem cannot be stated with the existing definitions, an expected lemma turns out
+unprovable or false, an instance of the intended object cannot be built, or a hypothesis holds only
+for a degenerate object or holds by construction, suspect an upstream error. Record it at once in
+`notes/implementation-plan.md` as a finding against the upstream definition, law or contract
+clause and route it to `plasmalean-audit-domain`; do not work around it or file it only as open
+work on the downstream step. (Examples here: the kernel transport law could not host the first
+real geometry; `no_flowFieldG` showed the KAM interface could not represent the target field;
+N-216 found the band-form instance has fraction one by construction.)
+
 ## Preserve the theorem's meaning
 
-Recheck the original informal statement against the final Lean declaration. Verify that a nonempty admissible class remains (a concrete instance in `PlasmaLean/Sanity/`, found with `plasmalean-examples-counterexamples` when it is not obvious), that the chosen norm is the one advertised, and that boundary terms and symmetry modes have not disappeared through an unjustified restriction. A stability theorem on a finite subspace must retain that scope in its name.
+Recheck the original informal statement against the final Lean declaration. Verify that a nonempty admissible class remains (a concrete instance in `PlasmaLean/Sanity/`, found with `plasmalean-examples-counterexamples` when it is not obvious; the instance must exercise the hypotheses, not meet them degenerately with a point mass, a zero field, an object at rest or a quantity the prover chooses freely), that the chosen norm is the one advertised, and that boundary terms and symmetry modes have not disappeared through an unjustified restriction. A stability theorem on a finite subspace must retain that scope in its name.
+
+Compilation and a clean axiom audit are not evidence of content. A conditional theorem is not
+progress on the claim it serves until each hypothesis is proved for the objects the claim is about,
+for every case it covers, or at least shown satisfiable on concrete cases computed from the Lean
+definitions; until then, report it as conditional and name the open hypotheses.
 
 Deliver the source locator, declaration names, assumptions, compiled checks, useful sanity theorems, remaining dependencies, and the next target. Label sketches and unformalized source results separately from verified library code.
 

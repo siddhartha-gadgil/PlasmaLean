@@ -19,6 +19,12 @@ Record the intended machine class, plasma species, major/minor scale, pressure/d
 
 Record fixed/free plasma boundary, conducting/resistive wall, coil-current model, finite conductor geometry, maintenance access, and shielding/blanket budget. Treat transport and stability targets separately. Permit quasi-isodynamic/omnigenous designs as well as quasisymmetric designs.
 
+The target predicates (contract clauses C1–C5 and their forms, such as `BandContract`) fix what the
+headline claims mean, so treat them as kernel: keep them small, document them, and have them
+challenged adversarially with `plasmalean-audit-domain` before counting results against them. A
+clause that a point mass, a zero field, an object at rest, an existential horizon or a free choice
+of the measured quantity can satisfy has no content yet (audit AW-H3).
+
 ## Name the verification level
 
 Name the level a candidate has reached precisely; never round up. This generic ladder from the
@@ -40,7 +46,7 @@ and C5.
 
 ## Explore, then certify
 
-1. Choose the next achievable gate in `08-roadmap.md`.
+1. Choose the next achievable gate in `08-roadmap.md`. Compose each new clause with the actual candidate early: as soon as a clause is defined, try to instantiate it on the current candidate. A clause that cannot be instantiated, that only an unrelated or degenerate object satisfies, or that the candidate meets by construction is a finding against the clause; record it in `notes/implementation-plan.md` and route it to `plasmalean-audit-domain` (C2 tied to an unrelated `BoozerField`, AC-1, surfaced this way).
 2. Parameterize axis, surfaces, coils, currents, tape orientation, and operating profiles with explicit units and symmetry conventions.
 3. Use theory to reduce the search space and derive sufficient conditions. Prove a candidate sufficient condition with `plasmalean-try-to-prove`, and explore an open design question or a conjectured tradeoff with `plasmalean-explore-mathematics`. When the design is exact data that must satisfy provable constraints while optimizing a figure of merit (a certified margin, a separation), search for it with `plasmalean-evolve-optimize`; its result is a candidate with exact data and proved constraints (at least L1), not a verified design until promoted into `PlasmaLean/Design/`. Use SIMSOPT, DESC, VMEC, SPEC, or another documented solver as a candidate generator appropriate to the model.
 4. Check implementation/version-specific conventions. Keep nested-surface and island/stepped-pressure models distinct; supply the finite-pressure plasma-current field when mapping coils to equilibrium.
@@ -71,7 +77,7 @@ Distinguish `∀ parameter, ∃ nearby equilibrium` from one state valid for eve
 
 Provide the candidate coefficients and provenance, compiled declaration names, quantitative margins, remaining physical-law assumptions, missing certificates, model-validity evidence, and the next experiment or theoretical target. For a reactor-scale design also account for blanket/tritium, neutron damage, cryogenics, quench, power balance, and maintenance. Name the achieved gate accurately; a vacuum-field demonstration is a useful first gate.
 
-A milestone is done when its certificates compile with zero warnings, no `sorry`/axiom/`decide` and only standard axioms (`scripts/check_axioms.lean`, or `scripts/check_axioms_heavy.lean` for on-demand modules); accepted and rejected fixtures exist; an assumption ledger and scope statement exist (`plasmalean-audit-domain`); and the affected `G-*`/`Q-*`/`N-*` entries and a dated §13 entry in `notes/implementation-plan.md` record the gate reached, declaration names, margins, build cost, missing certificates and the next target. Update the plan also when the attempt fails.
+A milestone is done when its certificates compile with zero warnings, no `sorry`/axiom/`decide` and only standard axioms (`scripts/check_axioms.lean`, or `scripts/check_axioms_heavy.lean` for on-demand modules); accepted and rejected fixtures exist, and every clause has been instantiated on the candidate itself rather than on a degenerate or unrelated object; every generated module the claim rests on is committed in the repository and replays from a cold build, not left in a cache or a temporary directory; an assumption ledger and scope statement exist (`plasmalean-audit-domain`); and the affected `G-*`/`Q-*`/`N-*` entries and a dated §13 entry in `notes/implementation-plan.md` record the gate reached, declaration names, margins, build cost, missing certificates and the next target. Update the plan also when the attempt fails.
 
 ## Finish the stage
 

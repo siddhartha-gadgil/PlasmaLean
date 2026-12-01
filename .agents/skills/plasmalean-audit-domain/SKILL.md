@@ -33,7 +33,9 @@ Prioritize the kernel (`PlasmaLean/Kernel/`: `Equilibrium`, `Slab`, `ThermalSlab
 `Design`:
 
 1. **Full kernel inventory.** List every kernel definition, law (typeclass or structure),
-   instance and exported theorem. Map each to its source, model status, validity envelope, users
+   instance and exported theorem, and every contract predicate that fixes the meaning of a
+   headline claim (C1–C5 in `Theory/Contract/`, `GuidingCentreBand`, `BandContract`): these are
+   kernel in all but location. Map each to its source, model status, validity envelope, users
    and sanity theorems. Do not sample the kernel.
 2. **Repository search.** Search the whole tree for `axiom`, `sorry`, `admit`, `native_decide`,
    any `decide` variant in new code, `unsafe`, unchecked generated facts and suspicious universal
@@ -70,7 +72,13 @@ Prioritize the kernel (`PlasmaLean/Kernel/`: `Equilibrium`, `Slab`, `ThermalSlab
    the top (so building them never rebuilds the library) and list `PlasmaLean` in their
    `importModules` calls (`PlasmaLeanMeta` reaches them through `PlasmaLean`); a further library
    must be added to both `importModules` lists. Record a missing library as a finding and fix it.
-7. **Audit record.** Record findings by severity, corrections, affected downstream results and
+7. **Swiss-watch symptoms in progress work.** Read recent progress notes and logs for symptoms
+   of upstream errors found while advancing the theory: statements recorded as unprovable,
+   unstatable or unsatisfiable, instances that could not be built, or definitions met only
+   degenerately or by construction. Each is a finding against the upstream object even if it was
+   filed as open work (C2's chart form was recorded as "unsatisfiable" and its only instance as
+   "vacuous" on 1 November; the defect was named on 23 November).
+8. **Audit record.** Record findings by severity, corrections, affected downstream results and
    the audited commit in the strict-audit table of `notes/implementation-plan.md`. An unresolved
    kernel finding blocks claims that depend on it.
 
@@ -185,6 +193,14 @@ regression theorem for every defect found during an audit.** Use
 `plasmalean-examples-counterexamples` to find the degenerate case, instance, counterexample and
 adversarial witnesses; when a needed sanity theorem is mathematically non-trivial, work it out
 with `plasmalean-try-to-prove` before writing the Lean proof.
+
+Rate vacuity by its consequences, not by whether anything has failed yet: a clause that anything
+satisfies produces no downstream failure until it is used for real, so do not rate it low on that
+ground. Audit fixes can introduce errors too (one 23 November fix claimed every coil field fails a
+half-space condition, refuted the same day by `placedCircle_outside_meridian_zero`): support every
+new or corrected claim with a compiled witness, as for any other claim. Check that every Lean name
+cited in notes, the README, the slides and the website exists with the stated hypotheses (the
+website once listed 14 declarations that did not exist, for 18 days).
 
 When reviewing a claim, prove every hypothesis of a conditional theorem for the objects the claim
 is about, for every case it claims to cover, or record which remain open. Hypotheses that hold

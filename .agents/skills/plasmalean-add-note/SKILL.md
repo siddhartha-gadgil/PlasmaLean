@@ -26,6 +26,9 @@ Read first: `notes/note-template.md` (the structure), the RG.1–RG.3 tables of
   target, statement or plan as a new method or patch note (skill `plasmalean-modify-notes`, §3).
   Editing an implemented note is limited to bookkeeping: recording real implementation progress in
   Status, Lean evidence and Last updated, and pointers to its patches.
+- **Cite only existing declarations.** Cite a Lean name (in Lean evidence or anywhere in the note)
+  only after checking with `rg` in `PlasmaLean/` (or the committed generated library) that it
+  exists with the stated hypotheses.
 - **New** when the content is a substantial unit of its own: a new question or route, a source
   assessment, a design study, a proof or obstruction, a computation campaign. Small facts belong in
   an existing note or in the plan's §13 log instead.

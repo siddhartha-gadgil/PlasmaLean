@@ -36,10 +36,15 @@ task folder `notes/reasoning/<YYYY-MM-DD>-<slug>/` with a `README.md` task card 
 4. **Compute explicitly.** Verify each hypothesis and the conclusion directly. For a candidate
    counterexample, state exactly which hypotheses hold and which conclusion fails. A
    floating-point failure is a lead to investigate; only an exact witness refutes a statement.
-5. **Compare variants.** If no counterexample appears, weaken one hypothesis at a time.
-6. **Label each object:** `supporting_example`, `counterexample`, `boundary_case`,
+5. **Check satisfiability of new hypotheses.** For a hypothesis of a conditional theorem, or a
+   new definition or contract clause, compute concrete cases from the Lean definitions themselves
+   (for example with `plasmalean-evaluate-on-server`) and check that the intended objects satisfy
+   it, before proof work builds on it. A hypothesis met only by degenerate objects, or by none, is
+   a finding against the definition.
+6. **Compare variants.** If no counterexample appears, weaken one hypothesis at a time.
+7. **Label each object:** `supporting_example`, `counterexample`, `boundary_case`,
    `sharpness_example` or `inconclusive_test`, with the lesson it teaches.
-7. **Feed back into the work:**
+8. **Feed back into the work:**
    - in proof mode, a valid counterexample stops the proof attempt and triggers a correction or a
      failure report;
    - in research mode, examples and counterexamples update conjectures, hypotheses and probes.

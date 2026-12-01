@@ -89,7 +89,8 @@ The original implemented note gets **bookkeeping edits only**:
   by N-k").
 
 Implementation progress that really happened is also recorded in the note it implements: the
-Status, Lean evidence and Last updated rows, as in the develop-theory skill. That is bookkeeping,
+Status, Lean evidence and Last updated rows, as in the develop-theory skill (cite a Lean name only
+after checking with `rg` that it exists with the stated hypotheses). That is bookkeeping,
 not a content change. Do not edit its theory development, claims (except their evidence status),
 targets or plan.
 

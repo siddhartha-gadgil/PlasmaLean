@@ -116,6 +116,9 @@ The loop's outputs keep the project's evidence states distinct (`notes/domain-li
   the library;
 - only after promotion into `PlasmaLean/` with `plasmalean-formalize-theory`, compilation in the default
   build and the required audit is a result **verified** and usable as an established premise;
+- a compiled conditional theorem whose hypotheses are not yet proved for the intended objects is
+  **conditional**: report the open hypotheses, and never count it as progress on the
+  unconditional claim;
 - a counterexample checked against the exact definitions **refutes** the claim;
 - conjectures from exploration are **stated** at most, never established.
 

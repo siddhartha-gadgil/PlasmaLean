@@ -111,7 +111,7 @@ For PlasmaLean certificates, the predicate's constructors are the mathematical s
 
 - Files start with `module`. Mark the API with `public section` and `@[expose]` where downstream proofs must unfold a definition. Imports used only by `meta` code are `public meta import Lean` / `public meta import Qq`.
 - `meta def` code is not part of the trusted proof. Never let a theorem's truth depend on it except through the term it produces, which the kernel checks.
-- Every definition and theorem needs a docstring, and every module needs a module docstring (see `notes/domain-libraries.md`). Every new definition or certificate format needs sanity theorems: a degenerate case, a concrete instance, an accepted fixture and a rejected fixture.
+- Every definition and theorem needs a docstring, and every module needs a module docstring (see `notes/domain-libraries.md`). Every new definition or certificate format needs adversarial sanity theorems: a degenerate case, a concrete instance that exercises the definition (not a point mass, zero field or other degenerate witness), an accepted fixture and a rejected fixture.
 - Forbidden in the library: `sorry`, `admit`, `axiom`, `native_decide`, `unsafe` proofs, and `bv_decide` results that depend on a `_native` axiom. Forbidden in new code: any `decide` variant (legacy uses: §2).
 
 ## 5. Debugging checklist

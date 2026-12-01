@@ -65,8 +65,8 @@ For each relevant claim:
 
 1. **Against compiled Lean.** Search `PlasmaLean/` for the corresponding declarations (`rg`). The
    possible outcomes are:
-   - it is already proved here: cite the declaration name and its build status, default or on
-     demand;
+   - it is already proved here: cite the declaration name (after checking with `rg` that it exists
+     with the stated hypotheses) and its build status, default or on demand;
    - it is consistent with our code;
    - it **contradicts** a compiled theorem. Then the source, our model or the translation between
      them differs: find which hypothesis or convention differs before recording anything. A
