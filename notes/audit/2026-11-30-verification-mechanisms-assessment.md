@@ -3,28 +3,36 @@
 | Item | Value |
 | --- | --- |
 | Question | To what extent did the LeanTheory mechanisms (proof challenges, a small kernel, swiss-watch verification) catch mistakes in practice, and where did formalization in Lean reveal mathematical mistakes? |
-| Sources | `git log` (492 commits, 10 October – 26 November 2026); the nine audit records in `notes/audit/`; `notes/implementation-plan.md` (§1 corrections, RG.4, dated logs); `notes/formalization/00-model-contracts.md`; the research notes in `notes/theory/`; `PlasmaLean/Sanity/`; the ten Claude Code session transcripts of the laptop and five Codex sessions |
-| Method | three independent read-only reviews (git history and audits; notes; transcripts), merged by the lead; the cited commits and Lean declarations were checked to exist |
+| Sources | `git log` (10 October – 28 November 2026); the nine audit records in `notes/audit/`; `notes/implementation-plan.md` (§1 corrections, RG.4, dated logs); `notes/formalization/00-model-contracts.md`; the research notes in `notes/theory/`; `PlasmaLean/Sanity/`; the ten Claude Code session transcripts of the laptop and five Codex sessions |
+| Method | three independent read-only reviews (git history and audits; notes; transcripts), merged by the lead; then two further reviews of swiss-watch evidence under the intent criterion (below). The cited commits, quotes and Lean declarations were checked to exist |
+| Classification by intent | **Audit:** the error was found by work whose goal was to catch errors (review, red-teaming, witnesses written to test a definition). **Swiss-watch:** the error surfaced while trying to advance the theory or design: proving the next theorem, stating the next definition, instantiating on the real candidate, building a certificate, planning the next step. It counts whether the failure was a compile error, an unprovable or false expected statement, a downstream result or definition that could not be stated, an impossible instance or composition, a check refusing data, or a later result contradicting an earlier claim |
 | Caveat | the session transcripts are laptop coordination sessions (status, builds, audits, source assessments). Most Lean development ran on the workstation, so development-time episodes are known only through commits, notes and audit records |
-| Repository state | `b49b380` (26 November 2026) |
+| Repository state | `b49b380` (26 November 2026) for the first review; `3b378a02` (28 November 2026) for the swiss-watch review |
+| Revised | 1 December 2026: swiss-watch reassessed with the broad, intent-based notion (Appendices D and E); the summary, the kernel and swiss-watch sections and the conclusion updated |
 
 ## Summary
 
-About 40 distinct cases were found where something was wrong and later corrected. **No compiled
+About 50 distinct cases were found where something was wrong and later corrected. **No compiled
 theorem was ever false:** all nine audits report no false or vacuous exported theorem. The errors
-were in definitions, contract clauses and prose: definitions that were vacuous or too strict,
-clauses that could be met trivially, and prose that overstated what Lean proved. Most survived
-between a few hours and 10 days; the website's invented declarations survived 18 days and the
-vacuity of C2 more than three weeks.
+were in definitions, contract clauses, plans and prose: definitions that were too strict or
+vacuous, clauses that could be met trivially, routes that could not work, and prose that
+overstated what Lean proved. Most survived between a few hours and 10 days; the website's invented
+declarations survived 18 days and the vacuity of C2 more than three weeks.
 
-| Detection mechanism | Cases | Verdict |
+| Who found it, and while doing what | Cases | Verdict |
 | --- | --- | --- |
-| Adversarial audit by independent agents, confirmed with a compiled counterexample | ~20 | the main mechanism |
-| Swiss-watch: a downstream instance or proof turned out impossible | ~6 | real, at contact with real objects |
-| Formalizing an informal claim refuted it | ~6 | reliable on notes |
-| Certified numerics overturned untrusted numerics | ~3 | stopped false data at no cost |
-| Checks outside Lean (sympy, float refinement, literature) | ~6 | mostly on sources and screens |
+| **Swiss-watch** (advancing the theory or design) | ~25 (about 17 fully, 8 mixed with audit or untrusted numerics) | the largest source; catches over-strict or unstatable definitions, impossible routes and false generated data |
+| **Audit** (independent agents looking for errors, confirmed with a compiled witness) | ~17 | the only mechanism that reliably caught vacuity and overclaims |
+| Checks outside Lean on sources (sympy, literature), and the user | ~7 | source assessments; one external review |
 | A sanity theorem already written by the author raised the alarm | 0 clear cases | see "Proof challenges" |
+
+Within swiss-watch, the failure took these forms: an expected statement was unprovable or false
+(e.g. the M1 window with constant τ_E, γ₂); a downstream definition or result could not be stated
+or a hypothesis could not be discharged (AC-1, the ψ > 0 chart, N-215, N-216); a planned instance
+or design step was impossible (the kernel axis law, `PoloidalAngle`, `no_flowFieldG`, chart-form
+C2, Q-31, the narrow action bracket, N-214); a Lean check refused generated data (Mu3, the
+`eval_cert` builder); a later result contradicted an earlier claim (80 × 64, κ, the helical
+equilibrium, Landreman family 1).
 
 ## Proof challenges: decisive when adversarial, weak when routine
 
@@ -36,55 +44,90 @@ Routine, author-written sanity theorems never raised an alarm, and several gave 
 - The differential-form sanity checks of 16 November were circular (AD-M2).
 - `landau_not_symplectic` could not detect the sign error in the magnetic form (AV-H1).
 
-Adversarial proof challenges were the decisive tool: an independent auditor constructs a witness
-that a definition should reject, and Lean accepts it. Examples: `netToroidalCurrent_pinch` (the
-C1 current clause was vacuous, AR-H1), `inconsistentPlasma_physical` (the plasma law accepted a
-contradictory composition, F-1), `constField_omnigeneityContract` (C2 was not tied to the physical
-field, AC-1), and the Dirac-mass witness of AW-H3. Afterwards they become the regression locks
-(`uniform_plus_sign_fails`, `dirac_not_admissible`, …). The value lies in who writes the challenge
-and with what intent, not in the presence of a sanity triad.
+Adversarial proof challenges were the decisive tool of the audits: an independent auditor
+constructs a witness that a definition should reject, and Lean accepts it. Examples:
+`netToroidalCurrent_pinch` (the C1 current clause was vacuous, AR-H1), `inconsistentPlasma_physical`
+(the plasma law accepted a contradictory composition, F-1) and the Dirac-mass witness of AW-H3.
+Afterwards they become the regression locks (`uniform_plus_sign_fails`, `dirac_not_admissible`, …).
+The value lies in who writes the challenge and with what intent, not in the presence of a sanity
+triad.
 
 ## Small kernel: held up; the errors lived one layer above it
 
-Only two kernel corrections, both found quickly:
+Three kernel changes, all found quickly, two of them by swiss-watch:
 
 - **Transport law too strong** (`9d1460c` → `e647fdb`, 20 October, same day): `D ≥ D_min > 0` and a
   Neumann axis condition fail for ψ ∝ r², where D(0) = 0 and the axis is an outflow boundary. The
-  first real-geometry instance could not be built (a swiss-watch catch).
+  first real-geometry instance (M2) could not be built. Swiss-watch.
+- **Diffusivity independent of temperature (K2)** (finding `29ccd0f`, change `86772fa`, 20 October):
+  with a fixed χ "every ignited configuration runs away" and a two-sided band forces Q ≲ 6, so the
+  planned "one consistent plasma" could not be stated; the kernel gained `D(ψ,T)`. Swiss-watch;
+  the kernel was too narrow rather than wrong.
 - **Plasma composition** (F-1, fixed in `2a59520`, 30 October): fuel fraction 1 with Z_eff = 2
   counted as physical. Found by the strict kernel audit after 10 days; no numbers changed.
 
-The defects lived in the contract predicates (C1, C2, the band form), which define the meaning of
-the project's claims just as much as the kernel does, but were not treated as kernel until audits
-caught them. **Lesson: contract predicates are de facto kernel and need the same small-and-inspected
-treatment.**
+The defects lived mostly in the contract predicates (C1, C2, the band form), which define the
+meaning of the project's claims just as much as the kernel does, but were not treated as kernel
+until audits caught them. **Lesson: contract predicates are de facto kernel and need the same
+small-and-inspected treatment.**
 
-## Swiss-watch verification: real at contact with real objects; blind to vacuity
+## Swiss-watch verification: the largest source of catches, weakest on vacuity, failing at escalation
 
-Cases where a downstream step failed and exposed an upstream error:
+Under the intent criterion swiss-watch caught about 25 errors (Appendices D and E), against about
+6 under the narrow reading of the first review. Representative cases:
 
-- The kernel's axis condition, exposed by the first real geometry (above).
-- `PoloidalAngle` with a fixed reference point: no Dommaschk surface could satisfy `IotaOnTorus`.
-  The audit had rated it low (AR-L4); the design study escalated it the same day (`f17dd18`).
-- C2 detached from the physical field (AC-1, fixed in `5fb47ac`), found while planning C2 for the
-  actual candidate.
-- `no_flowFieldG`: the KAM interface could not represent the target field, contradicting design
-  note N-33; the interface was widened and existing modules built unchanged.
-- The kernel refusing false generated data: a generator bug turned 1629/10⁴ into 1623/10⁴; the
-  Lean check failed (`b0ecc27`), and the fix validates every emitted bound exactly (`9f20af1`).
-- Exact budgets exposing a wrong norm: "80 × 64 suffices" compared the sup error, not the weighted
-  norm the KAM step needs; the resolution moved to 96 × 80.
+- **Impossible instance.** The kernel axis law (first real geometry). `PoloidalAngle` about a fixed
+  circle: the audit rated it low (AR-L4, 14:01 on 31 October); the N-33 design study found the
+  torus hypothesis "cannot be met as defined" the same afternoon (`f17dd18`), fixed in `151d0f8`.
+  `no_flowFieldG`: the KAM interface could not represent the target field (`b1faabc`). Chart-form
+  C2: N-34 found `BoozerModelOf` "**unsatisfiable** for this field on any open region" containing a
+  resonant surface (1 November), which moved C2 to approximate charts and then to the band form.
+- **Unstatable result, undischargeable hypothesis.** AC-1: planning C2 for the actual candidate
+  showed C2 was "a statement about an arbitrary `F : BoozerField`" (`c159a5e`, fixed `5fb47ac`).
+  MA-M1 (mixed): the audit raised supplied orbits; the existence work (`dd543df`) found the ψ > 0
+  chart hypothesis cannot be discharged near the axis (`Dpsi_gt_psiStart`, `band_empty_Tav`).
+  N-215 (`59f0555`, 26 November): label gradients "need the opposite inequality, which no Step
+  record contains", correcting N-214's "routine".
+- **Unprovable or false expected statement.** The M1 burn window with constant τ_E fails at the
+  top (`m1_constant_tau_runaway`). The oracle constant γ₂ = 0.3646 could not be used and was refuted
+  (`dkOmegaA_not_split_high`; true value 0.364559).
+- **Check refused data.** The Mu3 emitter turned 1629/10⁴ into 1623/10⁴; the Lean check failed
+  (`b0ecc27`), fixed with exact validation of every emitted bound (`9f20af1`). The `eval_cert`
+  builder produced an ill-typed term the kernel rejected (fixed `2d620d2`).
+- **Contradicted claim or plan.** "80 × 64 suffices" compared the sup error, not the weighted norm
+  the KAM step needs (96 × 80). The helical equilibrium is Mercier-unstable (`29ccd0f`), undercutting
+  the core barrier. The narrow action bracket cannot reach the quarter turn (N-190, N-195). N-214
+  (`f7ba74b`): "the local sector certificate cannot be the basis of a thermal C2 band", with a
+  horizon of about 10⁻⁹ s, contradicting N-210's reading of the sector as C2 evidence.
 
-But **vacuity does not jam the watch**: a clause anything satisfies turns freely. C1 and C2 were
-each satisfiable by objects that could never be a common witness, and nothing failed until someone
-composed them with a real candidate or read them adversarially. This is the main blind spot.
+**Vacuity.** A vacuous clause does not jam while nothing uses it; it jams only when one tries to use
+it for the real candidate. That eventually happened: N-216 stage 5 (`3153d3b`, 28 November),
+instantiating `BandContract` on QA2R, found the fraction is 1 "by construction" and the real label
+result "is not expressible in the band form", showing that the N-213 fix of AW-H3 was itself
+insufficient and leading to the acceptance rule of `3b378a0`.
+
+**Escalation, not detection, was the weak point.** Swiss-watch signals of vacuity appeared before
+the audits but were filed as open work, not as defects of the upstream clause:
+
+- AV-M7: on 1 November N-34 recorded the chart form "unsatisfiable" and the AC-1 fix log recorded
+  "Field-level C2 instance so far: ∇φ (vacuous, ι = 0)". The clause defect was named only by the
+  audit of 23 November.
+- AW-H3: N-125 (`1514c0e`, 02:41 on 25 November) noted that the band instance "works at every
+  regular vacuum seed", a few hours before the audit named the band form vacuous; nobody escalated.
+
+**Caveat on mechanism.** Several swiss-watch catches first appeared in untrusted float screens or
+estimators (merging wells, κ, K2, 80 × 64, N-214) and were then hardened by exact arithmetic or
+Lean. They count as swiss-watch by intent; by method they are numerical. About half of the cases
+are plan- or scope-level: a route, candidate or definition could not serve, rather than a stated
+claim being false.
 
 ## Where formalization revealed mathematical mistakes
 
-Caught at first contact with Lean, before reaching a theorem statement:
+Caught at first contact with Lean, before reaching a theorem statement (most of these are also
+swiss-watch by intent, since the formalization was progress work):
 
 - Relative-entropy dissipation identity of a colleague's note: false for non-constant T*
-  (`old_identity_false`, exact counterexample); gate E6 restated.
+  (`old_identity_false`, exact counterexample); gate E6 restated. (Inspection plus sympy first.)
 - "The available-energy kernel vanishes for opposite signs": refuted by
   `availableEnergyKernel_pos_of_opposite_signs`.
 - Landreman family-1 extraction: the axis is not planar (`axis_nonplanar`); equation locators wrong.
@@ -98,14 +141,11 @@ Caught by inspection and then confirmed in Lean: "|B|² subharmonic rules out an
 (it rules out a maximum; `exists_vacuum_strict_interior_min`) and "flux degree > 0" (the bundle on
 a flux torus is flat; `magneticTwoForm_flux_surface`).
 
-Certified numerics: the oracle's Diophantine constant γ₂ = 0.3646 was refuted
-(`dkOmegaA_not_split_high`; the true value is 0.364559); the oracle's κ values were about 2×
-optimistic.
-
 ## Failures and limits
 
 - **Errors survived audits.** C2's only field instance was vacuous for more than three weeks across
-  two audits (AV-M7); AC-1 and AR-L4 were underrated; the band form passed the 23 November audit.
+  two audits (AV-M7); AC-1 and AR-L4 were underrated; the band form passed the 23 November audit,
+  and its 25 November fix (N-213) was still insufficient (N-216).
 - **Audits introduced errors.** One fix claimed every coil field fails a half-space condition; a
   compiled counterexample (`placedCircle_outside_meridian_zero`) refuted it the same day. Another
   restatement overclaimed a time bound (AR-M5, AR-M6).
@@ -119,17 +159,30 @@ optimistic.
 
 ## Conclusion
 
-In practice the reliable pattern was **independent adversarial reading plus a compiled witness,
-then a regression theorem**. Swiss-watch failures caught definitions that were too strict, and
-false data, at first contact with real objects. Lean refuted informal mathematics cleanly. Neither
-catches vacuous definitions; only an adversarial audit does. Recommendations: treat contract
-predicates as kernel; require each sanity "instance" to be checked adversarially for vacuity (a
-positive fixture with a point mass, a zero field, an existential horizon or a free choice of the
-quantity being measured is a warning sign); and compose each new clause with the actual candidate
-early.
+Both mechanisms mattered, for different errors. **Swiss-watch verification, in the broad sense,
+found the most errors:** pushing the theory forward repeatedly exposed definitions that were too
+strict or could not host the next object, routes that could not work, and false generated data,
+usually within a day. **Adversarial audits with compiled witnesses were the only reliable defence
+against vacuity and overclaims**, which do not obstruct progress until someone tries to use the
+clause for real. Lean refuted informal mathematics cleanly at first contact. The weak link was
+escalation: progress work saw the symptoms of vacuity (an unsatisfiable chart form, an instance
+that works at every seed, a result not expressible in the band form) weeks or hours before an
+audit named the defect.
+
+Recommendations:
+- treat contract predicates as kernel;
+- when a progress step finds that something cannot be stated, cannot be discharged, has only a
+  degenerate instance, or holds "by construction", record it immediately as a finding against the
+  upstream object, not as open work;
+- require each sanity "instance" to be checked adversarially for vacuity (a positive fixture with
+  a point mass, a zero field, an existential horizon or a free choice of the quantity being
+  measured is a warning sign);
+- compose each new clause with the actual candidate early, since that is where swiss-watch bites.
 
 ---
 
+
+*Appendices A–C are the first review (30 November). Their class (c) uses the narrow notion of swiss-watch (a downstream compile or instance failure); Appendices D and E reclassify the cases by intent.*
 
 # Appendix A. Git history and audit records
 
@@ -890,3 +943,771 @@ Substantive catches number about 14 episodes, but nearly all come from audits (e
 - **Swiss-watch:** these transcripts cannot support claims about it. No development session is
   present, and no case was seen where a downstream compile failure exposed an upstream error. The
   git history and the note "failed attempt" sections are the place to look for that.
+
+# Appendix D. Swiss-watch evidence under the intent criterion: git history, plan, audits
+
+Read-only survey of `git log` (10 Oct – 30 Nov 2026), commit bodies, `notes/implementation-plan.md`
+(§9 progress log, §10, §13 implementation log, RG.4), `progress/*.md`, `notes/audit/*.md`,
+`workstation/REVIEWED.md` and the theory notes cited below.
+
+**Criterion used (per the user's clarification).** The dividing line is *intent*. A case is
+**swiss-watch** if the error surfaced while an agent was trying to *advance* the theory or design
+(prove the next theorem, state the next definition, instantiate on a real candidate, build a
+certificate, plan the next step), and the failure pointed at an *upstream* object (definition, law,
+interface, contract clause, claim, plan, generated data, tool). It is **audit** if the work's goal
+was to catch errors (review, red-team, witnesses written to test a definition), even if a Lean proof
+was used. Mixed cases are marked.
+
+Kinds: **[build]** compile/kernel failure; **[unprovable]** expected statement not provable/false;
+**[unstatable]** downstream object cannot be properly stated / hypothesis cannot be discharged;
+**[impossible]** planned instance/composition/design step impossible or degenerate;
+**[refused]** certificate/kernel check refused generated data; **[contradicted]** a later result
+contradicts an earlier claim or design assumption.
+
+Assessment classes referred to (from `2026-11-30-verification-mechanisms-assessment.md`):
+App. A (a)–(g), App. B (a)–(h); (b) audit, (c) swiss-watch, (d) formalization refuted an informal
+claim, (e) certified numerics vs untrusted numerics, (f) outside check.
+
+---
+
+### Part 1. Known cases re-examined
+
+### 1. Kernel transport law: `D ≥ Dmin > 0` and the Neumann axis condition — **swiss-watch [impossible], confirmed**
+
+1. **Commits:** law introduced `9d1460c7` (20 Oct 10:32, Phase 1); failure recorded `a390962b`
+   (20 Oct 11:26, Phase 2); fixed `e647fdb0` (20 Oct 12:19, Phase 3).
+2. **Upstream object** (`git show 9d1460c7:PlasmaLean/Kernel/Transport.lean`):
+   ```lean
+   class TransportLaws (c : RadialCoefficients) : Prop where
+     ...
+     Dmin_pos : 0 < c.Dmin
+     /-- `D ≥ Dmin` on `[0,1]`. -/
+     D_lower : ∀ ψ ∈ Icc (0 : ℝ) 1, c.Dmin ≤ c.D ψ
+   ...
+     /-- No-flux (regularity) condition at the magnetic axis. -/
+     axis : ∀ t ∈ Icc 0 τ, u.Tψ 0 t = 0
+   ```
+3. **Intent / downstream failure:** building the M2 core-temperature barrier on a real flux
+   coordinate (progress). `progress/2026-10-20-progress-3.md` l.57:
+   > **Kernel limitation found.** `TransportLaws` demands D ≥ D_min > 0, which no coordinate with
+   > ψ ∝ r² can satisfy at the axis. M2 therefore uses a separate degenerate-axis class.
+
+   Plan §9 Phase 2: "The kernel's D ≥ D_min > 0 is incompatible with ψ ∝ r² coordinates. Phase 3
+   relaxes the kernel." The M2 theorem was proved through a side class (`DegenerateAxis`,
+   `AxisFreeSolution`), i.e. the kernel instance was impossible.
+4. **Fix:** `e647fdb0` kernel docstring "## Kernel change (2026-10-20)": "`D ≥ 0` replaces
+   `D ≥ Dmin > 0` … In the normalized toroidal flux `ψ ∝ r²` near the axis, `⟨|∇ψ|²⟩ ∝ ψ`, so
+   `D = χ⟨|∇ψ|²⟩` vanishes at the axis"; `AxisKind` regular/degenerate, no axis condition at a
+   degenerate (Fichera outflow) axis.
+5. **Earlier classification:** (c) swiss-watch (A1). Keep: fully swiss-watch.
+6. **Lifetime/impact:** under 2 hours; M2 used a workaround class meanwhile; no theorem invalid.
+
+### 2. PoloidalAngle about a fixed reference point (AR-L4) — **mixed: audit-rated low, escalated by a design step; swiss-watch [impossible] decisive**
+
+1. **Commits:** definition `03e49c09` (30 Oct); audit row AR-L4 `fc82e6b4` (31 Oct 14:01);
+   escalation `f17dd186` (31 Oct 17:22, N-33 design study); fix `151d0f83` (31 Oct).
+2. **Upstream** (`git show 03e49c09:PlasmaLean/Theory/Contract/StellaratorContract.lean`, l.264–279):
+   ```lean
+   structure PoloidalAngle (R z : ℝ → ℝ → ℝ) (R₀ z₀ : ℝ) (Θ : ℝ → ℝ → ℝ) : Prop where
+     continuous : Continuous (fun p : ℝ × ℝ => Θ p.1 p.2)
+     polar : ∀ θ φ, ∃ r, 0 < r ∧ R θ φ - R₀ = r * cos (Θ θ φ) ∧ z θ φ - z₀ = r * sin (Θ θ φ)
+     wind_θ : ∀ θ φ, Θ (θ + 2 * π) φ = Θ θ φ + 2 * π
+     wind_φ : ∀ θ φ, Θ θ (φ + 2 * π) = Θ θ φ
+
+   @[expose] def IotaOnTorus (B : Space → Space) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
+     FieldTorus B R z ι ∧ ∃ R₀ z₀ : ℝ, ∃ Θ : ℝ → ℝ → ℝ, PoloidalAngle R z R₀ z₀ Θ
+   ```
+3. **Audit view (low):** AR-L4 "It is not proved that ι is independent of the parametrization or of
+   the reference circle. A fixed reference circle excludes strongly shaped tori".
+   **Progress view:** the N-33 design study of the Dommaschk KAM certificate (intent: plan C1 for
+   the real candidate), `notes/theory/dommaschk-kam-certificate.md` (O3):
+   > **(O3) The contract cannot hold for any torus of this field: the poloidal angle needs a fixed circle.**
+   > - **Torus A fails it.** A grid search over fixed points `(R₀, z₀)` finds at most **73 of 256**
+   >   cross-sections enclosing a common point …
+   > - **Consequence.** `candidate_currentFreeTransform` is correct but its torus hypothesis is
+   >   unreachable for this candidate.
+
+   Plan: "**Blocker found (contract):** … `candidate_currentFreeTransform`'s torus hypothesis cannot be
+   met as defined. Audit item AR-L4 is raised to a blocker".
+4. **Fix:** `151d0f83` "poloidal angle about a continuous periodic reference curve (unblocks C1 for
+   non-planar axes)"; fixtures `wander_poloidalAngle`, `wander_not_poloidalAngle_const`.
+5. **Earlier:** (b) raised, (c) escalated. Agree; under the intent rule the decisive detection
+   (what made it a blocker and got it fixed) is swiss-watch.
+6. **Lifetime:** 1 day. Would have blocked every C1 claim for the actual candidate.
+
+### 3. AC-1: C2 not tied to the physical field — **mixed: audit-low (AR-L5), decisive swiss-watch [unstatable] while planning C2 for the candidate**
+
+1. **Commits:** C2 `03e49c09` (30 Oct); AR-L5 `fc82e6b4` (31 Oct); found `c159a5ef` (1 Nov 14:08,
+   N-34 design); fixed `5fb47ac1` (1 Nov 17:07).
+2. **Upstream** (`03e49c09`, StellaratorContract l.591–597, 642–644):
+   ```lean
+   structure OmnigeneityContract (F : BoozerField) (c κmax : ℝ) : Prop where
+     region_pos : 0 < c
+     kappa_nonneg : 0 ≤ κmax
+     drift : ApproxOmnigenousOn F c κmax
+
+   theorem constField_omnigeneityContract {B₀ ι₀ G c : ℝ} (hG : G ≠ 0) (hc : 0 < c) :
+       OmnigeneityContract (constField B₀ ι₀ G) c 0 :=
+   ```
+3. **Intent / failure:** N-34 §5 "Beyond one torus: the path to C2" (designing C2 for the Dommaschk
+   candidate). `notes/theory/dommaschk-qs-defect.md` §5.1:
+   > `Contract.OmnigeneityContract F c κ` is a statement about an arbitrary `F : BoozerField`. Nothing
+   > ties `F` to the physical field. … The open audit item "C1/C2 common witness" (AR-L) is the same gap.
+
+   The statement "the candidate satisfies C2" could not be stated meaningfully with the upstream
+   clause. Audit AR-L5 (low): "C1 (Cartesian `B`) and C2 (`BoozerField`) concern different objects, so
+   there is no common witness".
+4. **Fix:** `5fb47ac1`: `OmnigeneityContract B Ω c κ := ∃ F, BoozerModelOf B Ω c F ∧ BoozerModelOmnigeneity F c κ`.
+5. **Earlier:** A: (c) "by composition planning, partly (b)"; App. B item 25: (b). Reclassify App. B to
+   mixed, primarily swiss-watch.
+6. **Lifetime:** 2 days; no C2 claim depended on it.
+
+### 4. `no_flowFieldG`: the KAM interface could not represent the target — **swiss-watch [impossible], Lean-proved**
+
+1. **Commit:** `b1faabc7` (31 Oct), "FlowFieldG gains a dphi-component of the flux primitive (needed: no_flowFieldG)".
+2. **Upstream:** the `FlowFieldG` flux-primitive identities without a dφ-component (pre-diff):
+   ```lean
+   flux_b : ∀ u z : FA, IsUnit (RofG R₀ u) →
+     phiD (xB u z) Pap * Ring.inverse (RofG R₀ u) ^ ka =
+       PolyExpr.eval (xB u z) nZp * Ring.inverse (RofG R₀ u) ^ p
+   ```
+   and the N-33 claim (§2.4, quoted in the note): "The flux primitive of the target exists as a
+   Laurent polynomial without `dφ`-component".
+3. **Downstream:** instantiating the target as a `FlowFieldG` (N-33 item 5). Theorem:
+   ```lean
+   theorem no_flowFieldG (F : FlowFieldG) (hR : F.R₀ = dkR0) (hn : F.nZp = nZp)
+       (hc : F.Pcp = PolyExpr.const 0) : False
+   ```
+   Plan: "The target needs a dφ-component in the KAM flux primitive (⟨B_z⟩ = c₀ ≠ 0; proved:
+   `DommaschkKam.no_flowFieldG`)".
+4. **Fix:** field `Pcp`, identities `∂_φ a − ∂_R P_c = w X_z`; rational field `Pcp := const 0`, "all G modules unchanged otherwise".
+5. **Earlier:** A10 (c); App. B 10 (d [c]). Swiss-watch, fully.
+6. **Lifetime:** hours (interface `b76724ae`, same day).
+
+### 5. Mu3 generator bug — **swiss-watch [refused], confirmed**
+
+1. **Commits:** `687915c1`, `b0ecc279` (records), fix `9f20af15` (25 Oct).
+2. **Upstream:** generated `Mu3Adm` data from `lam_emit_kam.py` (sequential literal substitution).
+3. **Downstream:** workstation build of the λ ∈ [1/8, 3/16] cell. `workstation/REVIEWED.md`:
+   > failed: Lean, `Mu3Adm` line 144 `BHM 5 + EHM 5 ≤ 1623/10000` (decide +kernel did not reduce to true)
+   > … Lean `BHM 5 + EHM 5 = 1629/10⁴` (emitted ball data, index 5 = Z) but the majorant script used
+   > az0 = 1623/10⁴, so the emitted bound is false
+4. **Fix:** `9f20af15` "fix double substitution in the Adm/Exact emitter, exact validation of emitted bounds".
+5. **Earlier:** (c)/(e). Fully swiss-watch.
+6. **Lifetime:** hours; no damage.
+
+### 6. Uniform majorant "node invalid" — **swiss-watch [impossible] (upstream estimate design)**
+
+1. **Commit:** `adef04e9` (25 Oct, record); fix per-node majorants (Phase 11, 25 Oct).
+2. **Upstream:** `lam_maj.py` bounding the three inverse-square-root nodes by one uniform g.
+3. **Downstream:** the next pitch cell. Plan: "needs g²(1 − λ₁·mQQ·g²) ≥ 1, impossible for
+   λ₁ > 1/(4·mQQ) ≈ 0.157. An artifact of the bound, not of the field."
+4. **Fix:** `Theory/KAM/PolyExprSMajQG.lean` per-node majorants.
+5. **Earlier:** App. B 14 (c). Keep. (The later Mu4 smallness failure 2.64, `c9b0edc2`, is an honest
+   quantitative negative, not an upstream error.)
+
+### 7. γ₂ = 0.3646 from the oracle — **reclassify (e) → swiss-watch [unprovable], with caveat**
+
+1. **Commit:** `0408276f` (31 Oct, N-33 items 2 and 4).
+2. **Upstream:** oracle constant in N-33 (§3.3 and plan table row 4): "`Diophantine (ι_A/2) 0.1193 1`
+   and the `|k| ≥ 2` constant 0.3646".
+3. **Downstream:** proving the Diophantine split for torus A as a certificate input (progress). The
+   statement with 0.3646 is false; refuted by
+   ```lean
+   theorem dkOmegaA_not_split_high (d : ℝ) : ¬ DiophantineSplit dkOmegaA d (3646 / 10000) 1 1
+   ```
+   N-33: "**Correction.** The oracle's high-mode constant 0.3646 is invalid; the true value is 0.364559 at k = 8."
+4. **Fix:** γ₂ = 0.3645 (`dkOmegaA_split`).
+5. **Earlier:** (e). The planned statement was unprovable during certificate construction, so it
+   is swiss-watch by intent. Caveat: no log records a failed proof attempt; the rejected fixture was
+   written deliberately ("both constants are within 10⁻⁴ of optimal").
+6. **Lifetime:** same day; caught before use.
+
+### 8. "80 × 64 suffices" — **swiss-watch [contradicted], mechanism partly numerics**
+
+1. **Commits:** claim in plan entry "KAM oracle at 80 × 64" (1 Nov); correction `e0278ce1` (1 Nov).
+2. **Upstream:** plan: "Torus C meets the N-33 requirement (e₀ ≲ 2 × 10⁻²³) by about 13× at 80 × 64".
+3. **Downstream:** assembling the exact constants chain (items 6–7). `notes/theory/kamflow-g-status.md`:
+   > The "13× at 80 × 64" compared the *sup* flow error with the required `e₀`. The KAM step needs the
+   > *weighted* norm `‖E‖_r` … **So 80 × 64 does not suffice with the current Lean constants**
+4. **Fix:** certification resolution 96 × 80.
+5. **Earlier:** C2 (e); App. B 16 (c [e]). Swiss-watch by intent; the estimator is an untrusted
+   mirror of the Lean constants, so the mechanism is partly numerics.
+6. **Impact:** small: the 96 × 80 run had already been queued "for margin".
+
+### 9. MA-M1: supplied near-QA orbits; band-method limits — **mixed: audit raised; progress work found the hypothesis cannot be discharged [unstatable]**
+
+1. **Commits:** audit `f6b500b8` (30 Oct 10:13); existence work `dd543df0`, plan `7358b495` (30 Oct 13:07).
+2. **Upstream:** `BoozerGCOrbitOn … T` with `pos : ∀ t ∈ [0, T], 0 < ψ t` in the hypotheses of
+   `alpha_trapped_reactorQA_averaged` (model audit MA-M1 "Supplied Boozer orbits: no existence, and
+   axis-crossing orbits are excluded by hypothesis").
+3. **Downstream:** proving existence to discharge the hypothesis. Lean:
+   ```lean
+   theorem Dpsi_gt_psiStart {T : ℝ} (hT : 0 ≤ T) : psiStart < Dpsi T
+   theorem band_empty_Tav : psiEdge < 2 * Dpsi Tav
+   ```
+   Plan: "Passing alphas born that close to the axis can reach it, so the ψ > 0 chart is the
+   obstruction; route (iii), coordinates through the axis, would change the model statement (user decision)."
+4. **Fix:** claims restated (band of births, explicit ≈ r₀/285000 horizon); AR-M5/M6 relabelled the
+   theorems as limits of the method. Open.
+5. **Earlier:** (b) then (d). Reclassify: audit detected the gap; the swiss-watch part is that the
+   discharge attempt showed the hypothesis cannot be met with the ψ > 0 Boozer chart model.
+6. **Lifetime:** 10 days (20 → 30 Oct) for the claim; partly open.
+
+### 10. MA-M2 (alpha at rest) — **audit; not swiss-watch**
+Found by the model audit `f6b500b8`; the discharge (`reactor_alpha_confined_nonvacuous_35MeV`) succeeded,
+so no downstream failure. Keep (b).
+
+### 11. AR-H1: vacuous C1 current clause; "family 2 fails C1" — **audit; not swiss-watch**
+Found by the refresh audit `fc82e6b4` by reading `SurfaceData.Spans` (audit text: "Because the section is
+part of the existentially chosen `S`, the clause is vacuous"), confirmed by `netToroidalCurrent_pinch`.
+No progress step failed: the "family 2 fails C1" theorem was a should-fail fixture that passed for the
+wrong reason. **AR-M1** (`ι ≥ ι_min > 0` excludes the left-handed Dommaschk target, ι ≈ −0.22) is an
+audit catch that *pre-empted* a swiss-watch failure: the Dommaschk C1 current clause landed in the same
+fix commit `1aaab9e1`. No earlier progress record of the handedness problem (`git log -S 'left-handed'`
+first hit is `fc82e6b4`).
+
+### 12. AV-M7 (C2 has only a vacuous instance) — **reclassify: the swiss-watch signal [impossible] appeared on 1 Nov; the audit labelled it on 23 Nov**
+
+1. **Commits:** `4a745084` (1 Nov 16:44, N-34 complete), `5fb47ac1` (1 Nov 17:07, AC-1 fix),
+   audit `0a58eeaa` (23 Nov 12:14), contract assessment `0cf758f5` (23 Nov 17:59).
+2. **Upstream:** the chart form of C2 after AC-1 (`BoozerModelOf` = exact Boozer chart on a region).
+3. **Downstream signals during progress work:**
+   - N-34 §5.2 (`c159a5ef`): "Between tori there are island chains, so `BoozerModelOf` is
+     **unsatisfiable** for this field on any open region that contains a resonant surface. …
+     So an exact chart exists only for integrable fields."
+   - Plan, N-34 complete: "Open: … C2 (AC-1, a Boozer model tied to the field; a volume Boozer chart
+     does not exist exactly for this non-integrable field)."
+   - Plan, AC-1 fix (`5fb47ac1`): "Field-level C2 instance so far: ∇φ (vacuous, ι = 0)."
+   - `BoozerModel.lean` docstring: "**Not covered.** Existence of a Boozer chart for a non-integrable
+     field (none exists on a region containing islands, N-34 §5.2, so no Dommaschk C2 claim is made)".
+   - 23 Nov contract assessment (`0cf758f5`): "C2 has no field instance and its Boozer-chart form
+     cannot at present be instantiated by a certified field".
+4. **Fix:** user decision 23 Nov "both forms of C2 are allowed (chart form and band form)" → band
+   form (`fe4c12f0`, then `81b8227f`, `3b378a02`).
+5. **Earlier:** A6 (b), App. B 25 (b). Reclassify as **mixed**: the impossibility of a non-vacuous
+   instance on the real candidate was found by progress work on 1 Nov (swiss-watch) but recorded as
+   "open work", not as a clause defect; the audit of 23 Nov named the vacuity. The watch jammed; nobody
+   read the jam as an upstream error for three weeks.
+6. **Lifetime:** 1 Nov → 23 Nov (band form allowed); still open.
+
+### 13. AW-H3: band form of C2 satisfiable by a point mass — **audit, with a missed swiss-watch signal; later a genuine swiss-watch catch on the real candidate (see 23)**
+
+1. **Commits:** definition `fe4c12f0` (23 Nov); fixture `ad416f9a` (23 Nov); N-125 note `1514c0e6`
+   (25 Nov 02:41); audit `a8be27e5` (25 Nov 08:17); fix `81b8227f`.
+2. **Upstream:** `GuidingCentreBand` with free birth measure, support, fraction, `0 < horizon`, excursion.
+3. **Signal during progress:** N-125 (`common-local-littlejohn-time.md` l.11), written while proving a
+   band instance for the candidate:
+   > This local ODE argument works at every regular vacuum seed. It gives no computable lower bound on
+   > $T$ or $f$.
+
+   The genericity of the instance (i.e. vacuity) was visible, but it was reported as C2 progress.
+4. **Detection:** audit AW-H3 ("instances of the band clause carry no design content unless the
+   horizon, the population and a fraction floor are fixed inputs").
+5. **Earlier:** A7 (b). Keep audit as primary; note the progress-time signal that was not escalated.
+6. **Lifetime:** 2 days.
+
+### 14. AF-1: embeddedness missing from C1 — **not swiss-watch (source assessment / audit)**
+
+1. **Commits:** raised `5c89c5ac` (20 Nov, N-42 source assessment); clause `a5f9ffa7` (23 Nov, user
+   decision); proofs N-52 (23 Nov).
+2. **Detection:** plan RG.4: "**AF-1 (low, open):** the contract predicates `FieldTorus` and
+   `NestedTori` (with `PoloidalAngle`) do not assert that the invariant torus is embedded … The source of
+   N-42 (S-9) sketches why the certified Dommaschk tori are embedded". This is an outside-source reading.
+3. **Weak corroboration in progress work:** N-48 (`form-kernel-tauceti-complex-geometry.md` l.696):
+   "Not done: the statement on TauCeti's torus and its de Rham cohomology; embeddedness (the map need not
+   be injective or an immersion)" (an unstatable-on-the-manifold signal, after AF-1 was raised).
+4. **Reverse effect worth noting:** plan: "`CurrentFreeTransform` is not changed: no existing C1 instance
+   proves embeddedness, and changing the structure would have broken all of them."
+5. **Earlier:** App. C E6 (b)/(f). Keep; not swiss-watch.
+
+### 15. Launch-connected first wells (N-54 → N-59) — **reclassify (f → a) to swiss-watch [impossible], detected by float refinement**
+
+1. **Commits:** screen `79754d35` (23 Nov 19:30); definitions and counterexample `66d7da7d` (23 Nov 21:07).
+2. **Upstream:** the screen's notion of the fixed-action bounce class (action of the well containing
+   the launch, assumed continuous in launch phase); informal, not a Lean definition.
+3. **Downstream:** following a prescribed action around the full circle (progress). N-54 table:
+   > At 128 launch phases the action residual was below 1.4 × 10⁻⁹. Near α = 2.8108 and 0.36725 a local
+   > maximum crosses the mirror height. On refining the launch, the turning point jumps by about 0.09 rad
+   > and the prescribed action lies in the gap between two bounce classes. Retire this full-circle branch.
+4. **Fix:** `LaunchWell` first hits, strict caps; Lean shows the old notion can jump:
+   ```lean
+   theorem launch_action_can_be_discontinuous :
+       ∃ f J : ℝ → ℝ, Continuous f ∧
+         (∀ h ∈ Icc (1 : ℝ) 2, ∃ l r, LaunchWell f (-1) h l r ∧ J h = action f 1 l r h) ∧
+         ¬ ContinuousWithinAt J (Icc 1 2) 1
+   ```
+5. **Earlier:** App. B 19 (f → a). By intent: swiss-watch (impossible design step), mechanism untrusted numerics.
+6. **Lifetime:** hours; a branch retired, definitions changed for all later work.
+
+### 16. Q-31 / N-55: the source's pressure-interface test cannot hold on torus A — **reclassify (d/e) to swiss-watch [impossible instance]**
+
+1. **Commit:** `cf1d275a` (23 Nov).
+2. **Upstream:** the sufficient condition of the N-42 source (method N-44), rated correct by assessment N-42.
+3. **Downstream:** applying it to the actual torus A (C3 route). Lean:
+   ```lean
+   theorem exactTorusA_field_normalDerivative_obstruction {u z : FA} (h : ExactTorusA u z) :
+       ∃ φ ∈ Set.Icc 0 (1 / 5), ∀ w : ℝ × ℝ,
+         let B := DommaschkQA2R.field DommaschkQA2R.candidate (surface u z 0 φ)
+         0 < ⟪B, tangent φ (cylindricalJet u z φ) w⟫ →
+         0 < ⟪B, deriv (fun t => unitNormal u z (t*w.1) (φ+t*w.2)) 0⟫
+   ```
+4. **Outcome:** route closed for A (RG.3: "source sign test fails on A").
+5. **Earlier:** App. B 11 (d/e). Swiss-watch by intent: a correct upstream method that is inapplicable
+   to the real candidate (an upstream *plan* error, not a false theorem).
+
+### 17. Narrow radial action bracket (N-190/N-195) — **reclassify (e [c]) to swiss-watch [impossible design step]**
+`bd83e430`, `47c645b4` (25 Nov), closeout 26 Nov. Plan: "seven directed-arithmetic cells on the opposite
+section put the true first-well action above the target by more than 3/2000 throughout radii 0.470–0.478".
+The upstream object is the plan's fixed full-period chart on the narrow strip; it moved to the wide strip
+or phase-dependent faces (N-212). As the assessment notes, N-60's local data foreshadowed it and no note
+had claimed it.
+
+### 18. Helical equilibrium under the Phase 3 core barrier — **reclassify (d) to swiss-watch [contradicted]**
+`29ccd0fe` (20 Oct, Phase 4). `progress/2026-10-20-progress-5.md`: "**The helical equilibrium is
+Mercier-unstable.** … so the Phase 3 helical core barrier sits on an unstable equilibrium." Found while
+building the general Mercier index (progress), contradicting the Phase 3 design assumption (`e647fdb0`).
+Fix: Solov'ev family becomes the primary G1+G2 rung. Same pattern, Phase 9 part 4: "Landreman family 1 is
+Mercier-unstable on every surface (proved)" → "a stable finite-β stellarator rung must come from …".
+
+### 19. Landreman family 1 extraction — **reclassify (d) to swiss-watch [contradicted] by intent**
+`be623752` (21 Oct, Phase 8). N-5: "**Correction (2026-10-20, from the F1 formalization …):** the paper's
+family 1 is §2, eqs. (2.1)–(2.29), not "Eqs. 10–30". The family-1 magnetic axis (2.19) is **not planar**"
+(`axis_nonplanar`). The formalization was progress work (the first finite-β equilibrium), and it
+contradicted the upstream note's extraction (axis, plasma region Ω_δ).
+
+### 20. Available-energy integrand; relative-entropy identity — **partly**
+- **B4** (available-energy kernel "vanishes for opposite signs"): refuted by
+  `availableEnergyKernel_pos_of_opposite_signs`, which "came out of the exact zero-set characterization"
+  (App. B 7) during Phase 1 T8 work → swiss-watch by intent [contradicted].
+- **B3** (relative entropy): flagged "unchecked" in plan §1 by inspection and refuted by sympy before the
+  Lean counterexample `old_identity_false` (`7d90add9`). Not swiss-watch (inspection/outside check).
+
+### 21. κ values 2× optimistic — **partly swiss-watch [contradicted]**
+`c159a5ef` (1 Nov). Plan: "Correction: the N-31 κ figures are about 2× optimistic (mode truncation)", found
+while designing the certified QA defect (progress) with the true sup of ∂_{φ_B}|B| (0.0090 vs 0.0051).
+Mechanism: computation vs oracle (e/f). By intent: swiss-watch; notes only.
+
+---
+
+### Part 2. New cases not in the assessment
+
+### 22. Kernel K2: temperature-independent diffusivity cannot carry "one consistent plasma" — **swiss-watch [unprovable/impossible design]**
+
+1. **Commits:** finding `29ccd0fe` (20 Oct, Phase 4); kernel change `86772fa9` (20 Oct, Phase 5).
+2. **Upstream** (kernel after the first change): `D dD : ℝ → ℝ` (temperature-independent; docstring of
+   `86772fa9`: "Previous version …: `D dD : ℝ → ℝ` (temperature-independent, semilinear operator …)").
+3. **Downstream:** designing the coupled transport–MHD result. `progress/2026-10-20-progress-5.md` l.23:
+   "the finding that pressure consistency requires an *upper* temperature barrier, which needs a
+   temperature-dependent diffusivity (kernel extension K2)". Kernel docstring of `86772fa9`:
+   > With a temperature-independent `χ` every ignited configuration runs away, and a two-sided band (lower
+   > *and* upper barrier) with fixed `χ` forces `Q ≤ ≈ 6` (0-D obstruction, note §3.2 Finding 2)
+4. **Fix:** `D : ℝ → ℝ → ℝ`, `dDT`, `DT_deriv` (K2). The same docstring records a downstream constraint on
+   the fix: "no joint regularity law is imposed (it would exclude the existing flux-geometry instances…)".
+5. **Earlier:** not listed (the assessment says "only two kernel corrections"). This is a third kernel
+   change forced by a downstream design step; the kernel was too narrow rather than wrong.
+6. **Lifetime:** same day.
+
+### 23. M1 target with constant τ_E is unprovable at the top of the window — **swiss-watch [unprovable], plan-spec error**
+
+1. **Commit:** `9d1460c7` (20 Oct, Phase 1).
+2. **Upstream:** plan §5 M1: "**Invariant temperature window** [T_lo, T_hi] ⊂ [10, 30] keV for all t ≥ 0,
+   given τ_E ≥ τ* and an auxiliary-power range."
+3. **Downstream:** proving `m1_burn_window`. Lean shows the upper side fails:
+   ```lean
+   theorem m1_constant_tau_runaway [BoschHaleDT sv] [PowerBalance m1Plasma sv Paux τE T]
+       {t : ℝ} (hP : 0 ≤ Paux t) (hτ : 2.5 ≤ τE t) (hT : T t = 30) :
+       0 < m1Plasma.netHeating sv (Paux t) (τE t) (T t)
+   ```
+   Plan Phase 1 "Findings that change the plan": "With constant τ_E the 0-D model runs away above 30 keV,
+   so the upper barriers need a confinement-degradation law."
+4. **Fix:** upper side under a supplied degradation hypothesis; later IPB98-derived (Phase 2).
+5. **Earlier:** not listed. Minor; the target, not a definition, was wrong.
+
+### 24. Chart-form C2 unsatisfiable for any non-integrable candidate (N-34 §5.2) — **swiss-watch [impossible]**
+Recorded under case 12; it deserves its own line because it is the upstream cause of AV-M7 and of the
+band form. `c159a5ef`/`5fb47ac1` (1 Nov): "`BoozerModelOf` is **unsatisfiable** for this field on any open
+region that contains a resonant surface". Resolution path: 23 Nov user decision (band form allowed).
+
+### 25. `eval_cert` builder emits an ill-typed term — **swiss-watch [build/refused], tooling**
+`2d620d2e` (26 Oct, Phase 16 stages 8–9). Plan: "the builder emits an ill-typed `Fin.ofNat._proof_1`
+application (kernel type mismatch on `NeZero (5+1)`). This is a bug in `PlasmaLeanMeta/EvalCert`".
+Found while converting certificates (progress). Fix: "*Dependent arguments* (`depPositions`,
+`filterDep`) … This was the ill-typed `Fin.ofNat._proof_1` term of stage 8", with regression
+`evalCert_finOfNat_fixture`. The same fix unblocked `RationalStellaratorCoilsGrad` ("stuck at `Pz`",
+"`zipL add1`"). Upstream object: an untrusted metaprogram; the kernel refused its output.
+
+### 26. Sector certificate cannot carry a thermal C2 band (N-214) — **swiss-watch [impossible composition], contradicting N-210's framing; mixed with AW-H1/H3**
+1. **Commit:** `f7ba74b8` (26 Nov), "Work on RG.5 item 2 (C2 on the actual field)".
+2. **Upstream:** N-210 (`2b25061c`, 25 Nov 07:42): "The new C2 evidence gives a connected family of genuine
+   magnetic wells on these same tori's interpolated birth chart."
+3. **Downstream:** `label-drift-and-sector-scales.md` l.72:
+   > So a `BandContract` proved through the present sector would have a horizon near 10⁻⁹ s for thermal
+   > particles, which is no better than the ballistic bound. **The local sector certificate cannot be the
+   > basis of a thermal C2 band.**
+4. **Fix:** campaign redesigned (N-216 wide tube).
+5. **Note:** the AW audit (25 Nov) had already relabelled the sector results "field-line statements
+   only"; N-214 is the quantitative progress-side confirmation. The sector campaign notes were affected in
+   framing ("C2 evidence"), not in theorems.
+
+### 27. Label gradients do not follow from the existing slab certificates (N-215) — **swiss-watch [unstatable: hypothesis cannot be discharged]**
+1. **Commits:** claim `f7ba74b8` (N-214, 26 Nov 18:01); correction `59f0555a` (N-215, 26 Nov 18:12).
+2. **Upstream:** the certificate interface `FieldBounds.quadratic` (one-sided) and the N-214 claim
+   "A certified enclosure of the label gradients on the signed traces (routine with the existing Jacobian
+   certificates)."
+3. **Downstream:** `lipschitz-labels-and-backward-bounds.md` l.25:
+   > Each slab certificate (`FieldBounds.quadratic`) is an **upper** bound `⟪w, J̃ w⟫ ≤ μ ‖w‖²` … A label is
+   > the map back to the section, so its Lipschitz constant needs the opposite inequality,
+   > `⟪w, J̃ w⟫ ≥ −μ′ ‖w‖²`, which no Step record contains and no generated module proves.
+4. **Fix:** `Fields.BackwardDistance` (`norm_sub_le_exp_mul_of_lower`) and lower Jacobian bounds
+   (`Design.DommaschkJacobianLower`, N-216 stages 2a–3).
+5. **Lifetime:** 11 minutes for the claim; the interface gap existed for the whole campaign.
+
+### 28. `BandContract` on the real candidate: fraction 1 by construction; the real result not expressible — **swiss-watch [degenerate instance / unstatable], after the period**
+1. **Commits:** `3153d3b8`, `34b7d503` (28 Nov, N-216 stage 5); decision `3b378a02` (28 Nov).
+2. **Upstream:** `BandContract` / `BandSpec.Admissible` of N-213 (`81b8227f`), the fix for AW-H3.
+3. **Downstream:** instantiating it for QA2R (`DommaschkWideTubeRows000Band.band_contract`).
+   `wide-tube-label-campaign.md` caveats:
+   > 1. **The support is defined through the reference population.** It is the interior of the set of
+   > trapped births that are good, so every support point is in the reference and the fraction 1 holds by
+   > construction. … this is the weakness named in audit finding AW-H3, addressed only in part.
+   > 2. … The sharper content is the label statement of stage 4, which is not expressible in the band form.
+4. **Fix:** acceptance rule applied at review (`3b378a02`): "An instance counts as C2 progress only if its
+   horizon is stated against the bounce time, its excursion against the orbit width, and its support is
+   given independently of the trapped reference population". Lean definition unchanged.
+5. **Significance:** the N-213 fix of an audit finding was itself shown insufficient by the first real
+   instance, the clearest case of a contract weakness jamming on contact with the candidate.
+
+---
+
+### Part 3. Not counted (honest negatives, limits, tool limits)
+- Coil-KAM residual ≈ 10⁹ vs 10⁻³⁰ (`40170ba0`, `3d6f65d3`), Mu4 smallness 2.64 (`c9b0edc2`), "re-anchored
+  trapped-alpha bound cannot close with absolute amplitudes" (Phase 11): quantitative negatives about
+  the target, not upstream errors.
+- "the kernel refuses `Nat.pow` above 2²⁵ bits (emitters use shifts)" (N-33): tool limit.
+- `not_C1_iotaMin_A` (`205facf0`): ι_A < 6/25 was known; threshold chosen per pair.
+- Generic `FlowField` interface (`4c662aeb`): planned generalisation, no failure recorded.
+- Q-25/N-30, rational field fails C2 (`fde7a645`, `6377afa8`): a candidate failing, not an upstream error.
+- N-216 stage 3: "The stage 1 screen had omitted the affine-frame term" (numerics vs numerics); "The existing
+  slab enclosure … is too loose on wide balls" (method limit).
+- F-1, AD-*, AV-H1, D-series docs: audits.
+
+# Appendix E. Swiss-watch evidence under the intent criterion: research notes
+
+Read-only survey of `notes/theory/`, `notes/formalization/`, `notes/goals/`, `notes/reasoning/`, plus the
+"Findings that change the plan" entries of `notes/implementation-plan.md` where a note points to them. Repository
+at `3841fca0` (30 Nov 2026). Classification rule (user clarification): **intent**. Swiss-watch = the error surfaced
+while an agent was trying to *advance* (prove the next theorem, state the next definition, instantiate on a real
+candidate, build a certificate, plan the next step). Audit = work whose goal was to catch errors. "Earlier" refers to
+`notes/audit/2026-11-30-verification-mechanisms-assessment.md` (main text, Appendix A "A*" items, Appendix B
+numbered cases "B-n"). The assessment's repository state is `b49b380` (26 Nov 17:15); cases dated after it are new.
+
+Lean names were checked with `grep -rlw` in `PlasmaLean/` unless marked otherwise.
+
+---
+
+### Group 1. An upstream definition, law or interface could not state or host the downstream object
+
+### 1. Kernel transport law: `D ≥ D_min > 0` and a Neumann axis condition
+- **Where/when:** `notes/implementation-plan.md` Phase 2 log, 20 Oct 2026; kernel docstring
+  `PlasmaLean/Kernel/Transport.lean` "Kernel change (2026-10-20)". Fix `e647fdb0` (20 Oct).
+- **Upstream:** `Kernel/Transport` `TransportLaws` (positive diffusivity floor, ∂ψT = 0 at the axis).
+- **Intent when found:** building the M2 barrier instance on an exact flux geometry (progress).
+- **How revealed:** instance impossible. Quote (plan, Phase 2):
+  > The kernel's D ≥ D_min > 0 is incompatible with ψ ∝ r² coordinates. Phase 3 relaxes the kernel.
+- **Fix:** `AxisKind` (regular / degenerate), `D ≥ 0`, `D(0) = 0` for a degenerate axis (in `Kernel/Transport.lean`).
+- **Earlier class:** A1 (c). **Reclassify:** no change; fully swiss-watch.
+- **Impact:** kernel law; same day; nothing downstream used the bad law.
+
+### 2. Kernel K2: a temperature-independent diffusivity cannot host an ignited two-sided band (NEW)
+- **Where/when:** N-6 `transport-mhd-coupling.md` §3.2 Findings 1–2 and §4 "K2 justification"; kernel docstring
+  "Kernel change (2026-10-20, K2)"; commit `86772fa9` (20 Oct, Phase 5). Also plan Phase 1 finding ("With constant
+  τ_E the 0-D model runs away above 30 keV, so the upper barriers need a confinement-degradation law").
+- **Upstream:** the semilinear kernel law `D : ℝ → ℝ` (D(ψ) only), i.e. fixed χ.
+- **Intent:** designing the "one consistent plasma" rung (G-1 + G-2 on one Solov'ev field): an ignited two-sided
+  barrier band (progress).
+- **How revealed:** the planned instance is impossible under the kernel; first by untrusted 1-D runs (Finding 1),
+  then by an informal proof (Finding 2). Quotes (N-6):
+  > **Finding 1 (runaway with fixed χ).** With a temperature-independent `χ(s)` (the present semilinear kernel), every
+  > ignited configuration tried runs away to 90–220 keV.
+
+  > An *ignited* two-sided band therefore needs a loss exponent `δ ≥ γ`, i.e. temperature-dependent transport.
+- **Fix:** kernel `D : ℝ → ℝ → ℝ`, `dDT`, law `DT_deriv` (`Kernel/Transport.lean` K2 section). The note's Lean block
+  names `ordered_pair_gain_bound` in `Theory/Transport/PowerBalance.lean`; **that name is not found** in `PlasmaLean/`
+  (the file exists with other barrier lemmas).
+- **Earlier class:** not listed. **Classify:** swiss-watch (partly: the kernel was not wrong, it was too narrow to
+  state the physically relevant case; detection by numerics plus an informal proof, not a compile failure).
+- **Impact:** a kernel change, recorded with a change record; enabled `solovev_one_plasma`.
+
+### 3. `PoloidalAngle` about a fixed circle: no Dommaschk surface can satisfy `IotaOnTorus`
+- **Where/when:** N-33 `dommaschk-kam-certificate.md` §2.2 (O3), "Update (31 October 2026): O3 resolved"; design
+  commit `f17dd186`, fix `151d0f83` (both 31 Oct).
+- **Upstream:** contract `Contract.PoloidalAngle` / `IotaOnTorus` (C1).
+- **Intent:** design study for the KAM certificate of the actual candidate (progress). Quote:
+  > **(O3) The contract cannot hold for any torus of this field: the poloidal angle needs a fixed
+  > circle.**
+
+  > - **Consequence.** `candidate_currentFreeTransform` is correct but its torus hypothesis is
+  >   unreachable for this candidate.
+- **How revealed:** planned instance impossible (grid search: at most 73 of 256 cross-sections share an interior point).
+- **Fix:** `PoloidalAngle R z R₀ z₀ Θ` with `R₀ z₀ : ℝ → ℝ`; `poloidalAngle_const_iff`,
+  `Sanity.AuditRefresh.wander_poloidalAngle`, `wander_not_poloidalAngle_const`, `twistTorus_not_iotaOnTorus` (all found;
+  the fixtures live in `Sanity/AuditRefreshContract.lean`).
+- **Earlier class:** A4 "(b) raised it, (c) escalated it". **Reclassify:** mixed. The audit (AR-L4, same day) saw the
+  defect but rated it low; the design study is what showed it was a blocker. Count as swiss-watch for the severity.
+- **Impact:** C1 for every non-planar-axis candidate unblocked; one day.
+
+### 4. `FlowFieldG` had no dφ-component; N-33 §2.4 "no dφ-component" was false for the target
+- **Where/when:** N-35 `kamflow-g-status.md` "Item 5"; N-33 "Update (31 October 2026): plan item 5 done; correction to
+  §2.4"; commit `b1faabc7` (31 Oct).
+- **Upstream:** the generalized KAM interface `FlowFieldG` and the design claim of N-33 §2.4.
+- **Intent:** instantiating the interface for the Dommaschk field (progress). Quotes:
+  > The instance `dkField : FlowFieldG` **cannot be built with the current interface**, because of
+  > an obstruction proved in Lean (below).
+
+  > The N-33 §2.4 remark "no dφ-component" is
+  >   wrong for this candidate: it overlooked `⟨B_z⟩ = c₀`.
+- **Fix:** field `Pcp` added; `no_primitive_without_dphi`, `no_flowFieldG` (`Design/DommaschkKamField.lean`); all
+  `KamFlow*G` modules rebuilt unchanged.
+- **Earlier class:** A10 (c); B-10 "(d) [c]". **Reclassify:** fully swiss-watch (B-10 should be c, not d).
+- **Impact:** interface change; no downstream breakage.
+
+### 5. C2 (`OmnigeneityContract F c κ`) was not tied to the physical field (AC-1)
+- **Where/when:** N-34 `dommaschk-qs-defect.md` §5.1 "Contract gap"; commit `c159a5ef` (1 Nov); fix `5fb47ac1` (1 Nov).
+- **Upstream:** clause C2 in `Theory/Contract/StellaratorContract`.
+- **Intent:** "Beyond one torus: the path to C2" — planning C2 for the actual candidate (progress). Quote:
+  > `Contract.OmnigeneityContract F c κ` is a statement about an arbitrary `F : BoozerField`. Nothing
+  > ties `F` to the physical field.
+- **Fix:** `BoozerModelOf` / `BoozerChart` required (found in `StellaratorContract.lean`, `Sanity/AuditContractC2.lean`);
+  old predicate renamed `BoozerModelOmnigeneity` (commit message). The witness `constField_omnigeneityContract` quoted
+  in N-34 is **no longer present** under that name (only `constField` in `Kinetic/BoozerGuidingCentre.lean`).
+- **Earlier class:** main text swiss-watch; A5 "(c) by composition planning, partly (b)". **Reclassify:** fully
+  swiss-watch by intent (the 31 Oct audit had only the weaker low item AR-L5).
+- **Impact:** C2 claims withheld; contract strengthened in one day.
+
+### 6. The AC-1 fix itself (`BoozerModelOf`) is unsatisfiable for the actual non-integrable field on any open region
+- **Where/when:** N-34 §5.2, same note and day (1 Nov).
+- **Upstream:** the proposed (and then adopted) exact-chart form of C2.
+- **Intent:** assessing the route to C2 for the candidate (progress). Quote:
+  > Between tori
+  >   there are island chains, so `BoozerModelOf` is **unsatisfiable** for this field on any open
+  >   region that contains a resonant surface.
+- **Fix:** none to the definition; the plan changed to an approximate chart / surrogate (routes R1–R3); C2 marked
+  "open (needs a Boozer chart, AC-1 now enforces this)". Later the band form (N-53, then N-213 `BandContract`) became
+  the C2 route.
+- **Earlier class:** not listed. **Classify:** partly swiss-watch (a downstream instance is impossible by design; the
+  definition was adopted knowingly, so it is a scope finding rather than an error).
+- **Impact:** redirected C2 from an exact Boozer chart to band/approximate statements.
+
+### 7. Boozer guiding-centre orbits require the chart ψ > 0; existence for the original near-axis class cannot be proved
+- **Where/when:** N-26 `orbit-existence.md` "B: what is open, and why"; commit `dd543df0` (30 Oct).
+- **Upstream:** the orbit notion `BoozerGCOrbitOn` in Boozer coordinates (ψ > 0) used by `alpha_trapped_reactorQA*`.
+- **Intent:** mixed. Triggered by audit MA-M1 (vacuity risk), but the obstruction surfaced while proving existence (a
+  proof attempt aimed at discharging the hypothesis). Quote:
+  > so no lower bound `ψ ≥ ψ_min > 0` holds for
+  >     the class. The obstruction is the chart `ψ > 0` itself;
+- **Fix:** none yet. Proposed route (iii), Cartesian near-axis coordinates, "a model-statement change; user decision".
+  Compiled limits: `Dpsi_gt_psiStart`, `band_empty_of_ge`, `band_empty_Tav` (`Design/NearAxisQAExistenceFull.lean`).
+- **Earlier class:** A9 / B-12 "(b) → (d)". **Reclassify:** partly swiss-watch (the definition-level cause was found by
+  the proof attempt; the trigger was an audit).
+- **Impact:** near-QA claims restated as "every supplied passing orbit that stays off the axis"; G-6 wording.
+
+### 8. Exact matching-frame hypothesis of the shared-matrix proof cannot be discharged on real data (NEW)
+- **Where/when:** N-107 `independent-signed-endpoint-frames.md`; commit `fa00ebd5` (25 Nov).
+- **Upstream:** the shared-matrix method of N-105 (`shared-harmonic-endpoint-jacobians.md`), which assumed the archived
+  backward frame is the exact reflection of the forward frame.
+- **Intent:** extending the signed QA2R trace certificates (progress). Quote:
+  > On q1r456 slab 129, the off-diagonal entry of the stored forward right frame has numerator $739106746475$, while the
+  > reflected backward right frame has $739106746474$. [...] The mismatch defeats the exact matching-frame hypothesis in
+  > the earlier shared-matrix proof.
+- **Fix:** separate frames per direction, shared field evaluation (`Design/DommaschkSymmetricSections.lean`,
+  `Design/DommaschkBackwardRectangle.lean`, both found).
+- **Earlier class:** not listed. **Classify:** swiss-watch (hypothesis not dischargeable), minor; no false claim.
+- **Impact:** method generalized; small.
+
+### 9. The label statement of the wide-tube orbit theorem is not expressible in the band form (NEW, after b49b380)
+- **Where/when:** N-216 `wide-tube-label-campaign.md` stage 5 caveats; commits `3153d3b8`, `34b7d503` (28 Nov).
+- **Upstream:** `BandContract` / `BandSpec` (N-213), the adopted band form of C2.
+- **Intent:** building the first formal `BandContract` instance for QA2R (progress). Quotes:
+  > 2. **The excursion 1/8 is the size of the envelope cross-section** [...] The sharper content is the label
+  > statement of stage 4, which is not expressible in the band form.
+
+  > 1. **The support is defined through the reference population.** [...] so every support point is in the reference
+  > and the fraction 1 holds by construction.
+- **Fix:** none to the definition; "acceptance rule applied at review" adopted (commit `3b378a02`); instance
+  `DommaschkWideTubeRows000Band.band_contract` (generated library; `BandContract` in `Theory/Contract/BandSpec.lean`
+  and `Design/DommaschkTubeBand.lean` found) recorded as failing the acceptance rule.
+- **Earlier class:** not covered (postdates the assessment). **Classify:** partly swiss-watch: it confirms (does not
+  discover) the AW-H3 weakness and shows the clause is too coarse to state the actual result.
+- **Impact:** BandContract adopted only with a review-time acceptance rule; C2 still open.
+
+---
+
+### Group 2. A later certificate or proof step contradicted an earlier claim
+
+### 10. "80 × 64 suffices" (N-31 §26) compared the wrong norm
+- **Where/when:** N-35 `kamflow-g-status.md` "Constants (item 7)"; N-31 §27; commit `e0278ce1` (1 Nov).
+- **Intent:** transcribing the Lean constant chain for the KAM step (progress). Quote:
+  > - **Correction to dommaschk-qa §26/§27.** The "13× at 80 × 64" compared the *sup* flow error with
+  >   the required `e₀`. The KAM step needs the *weighted* norm `‖E‖_r`
+- **Fix:** certification resolution 96 × 80 (margin 2e4–2e5); data regenerated.
+- **Earlier class:** B-16 "(c) [e]". **Reclassify:** none; fully swiss-watch.
+
+### 11. N-214: "label gradients are routine with the existing Jacobian certificates" (NEW, after b49b380)
+- **Where/when:** N-215 `lipschitz-labels-and-backward-bounds.md` "Correction to N-214"; commit `59f0555a` (26 Nov 18:12).
+- **Upstream:** N-214 item 1 of "What a usable certificate needs" and its first open question.
+- **Intent:** proving the label-drift bound and planning the QA2R instance (progress). Quote:
+  > N-214 said that certified label gradients are routine because "the variational matrices of the signed traces are
+  > already enclosed by the campaign". That is wrong. Each slab certificate (`FieldBounds.quadratic`) is an **upper**
+  > bound [...] A label is the map back to the section, so its Lipschitz constant needs the opposite inequality
+- **Fix:** patch note N-215; theorems `Fields.LipschitzLabel.displacement_le`, `Kinetic.LabelDrift.lipschitz_displacement_le`
+  (found); new campaign for backward (lower) log-norm bounds (N-216).
+- **Classify:** swiss-watch (an earlier claim contradicted when the downstream instance was designed).
+- **Impact:** a new certificate campaign (N-216 stage 2b).
+
+### 12. N-215's "no Step record contains [the lower bound]" partly contradicted by N-216 stage 3 (NEW)
+- **Where/when:** N-216 "Stage 3 scoping, 27 November 2026"; commit `1df4b42c` (27 Nov).
+- **Intent:** scoping the wide-tube certificate (progress). Quote:
+  > - **The lower bound is free.** The existing proof (`symmetric_bounds` in the generated Bounds modules) already has a
+  > two-sided trace bound and discards the lower half
+- **Fix:** reuse via `DommaschkJacobian.quadratic_le_of_trace` on negated entries (`quadratic_le_of_trace` found in
+  `Design/DommaschkJacobianFirstBound.lean`; `symmetric_bounds` found in generated `DommaschkJacobian*Bounds.lean`).
+- **Classify:** partly swiss-watch; ambiguous as an error (N-215 was literally right that no *record* stated it; the
+  data had it). Low impact; it made the campaign cheaper.
+
+### 13. N-216 stage-1 screen measured the wrong quantity (exact vs interpolated frame) (NEW)
+- **Where/when:** N-216 stage 3 scoping (27 Nov, `1df4b42c`).
+- **Upstream:** the stage-1 table of the same note (untrusted screen used to choose the tube radius).
+- **Intent:** scoping the certificate format (progress). Quote:
+  > - **Correction to the stage 1 table.** The screen used the exact variational frame. The certificate format
+  > interpolates the frame affinely on each slab, which adds a term of about 0.02–0.04 to μ at any radius.
+- **Fix:** radius 3·10⁻⁴ adopted, mean-value enclosure. **Classify:** swiss-watch (the shape of the downstream
+  certificate exposed an upstream screen error; same pattern as case 10). Moderate impact (radius choice).
+
+### 14. After-KAM plan: analyticity strip (0.8, 0.5) not attainable in the coil neighbourhood (NEW)
+- **Where/when:** N-16 `coil-kam-status.md` "Findings that affect stages 2–4"; commit `3f7b0ed5` (21 Oct). Upstream N-13
+  `after-kam.md` §0 item 2 and §2.2 (commit `4c662aeb`, 21 Oct).
+- **Upstream:** N-13: "The coil-field composition along torus A is analytic on the (θ, ψ)-strip (0.8, 0.5)."
+- **Intent:** building the coil-field KAM stage 1b (complexified coil field) (progress). Quote:
+  > - The strip pair `(0.8, 0.5)` assumed in `after-kam.md` §2.4.5 is **not** attainable with this
+  >     neighbourhood.
+- **Fix:** plan with ρ′ ≈ 0.13 or anisotropic strips; Q-2 later blocked (`CoilKamCert` vacuous).
+- **Classify:** swiss-watch (planning assumption contradicted by the formal neighbourhood; the mathematical claim may
+  be true, but not with the formal objects). Impact: part of why coil KAM is blocked.
+
+### 15. Oracle κ about 2× optimistic (mode truncation)
+- **Where/when:** N-34 §3 "Findings" 1; commit `c159a5ef` (1 Nov). Quote:
+  > So the oracle's κ column
+  >    (N-31 §§21–24) is optimistic by about 2×.
+- **Intent:** designing the certified QA defect (progress); method: float recomputation with more modes.
+- **Earlier class:** B-17 "(f/e)". **Reclassify:** partly (intent says swiss-watch; method is an untrusted numerical
+  check, which the narrow definition excludes). Small impact.
+
+### 16. Oracle Diophantine constant γ₂ = 0.3646 refuted while building the Diophantine instance
+- **Where/when:** N-33 "Update (31 October 2026): exact low small divisors"; commit `0408276f`.
+  > - **Correction.** The oracle's high-mode constant 0.3646 is invalid; the true value is 0.364559 at
+  >   k = 8. Use γ₂ = 0.3645.
+- **Fix:** `dkOmegaA_split`, rejected fixture `dkOmegaA_not_split_high` (found, `Design/DommaschkKamDio.lean`).
+- **Earlier class:** B-15 (e). **Reclassify:** partly swiss-watch (found while constructing the instance; detection by
+  exact arithmetic against a float oracle). Small impact.
+
+### 17. Generator bug: false bound emitted into `Mu3Adm`
+- **Where/when:** plan l.1198 (25 Oct): "Mu3: az0 = 1629/10⁴ became 1623/10⁴, a false bound in `Mu3Adm`".
+- **Earlier class:** B-13 / C3 (c). **Reclassify:** none; fully swiss-watch (kernel refused false data in a build).
+
+### 18. Landreman family-1 extraction wrong (axis not planar)
+- **Where/when:** N-12 `finite-beta-stellarator.md` §5 (20 Oct).
+  > **Correction (2026-10-20, from the F1 formalization, `PlasmaLean/Design/LandremanEquilibrium.lean`):** [...] The
+  > family-1 magnetic axis (2.19) is **not planar**: it has constant radius √(1−ε²) (`axis_nonplanar`)
+- **Earlier class:** B-9 (d). **Reclassify:** partly. Intent was progress (defining the plasma region Ω_δ for F1), but
+  the formalization was of the upstream object itself, which is closer to direct inspection.
+
+---
+
+### Group 3. A planned instance, composition or design step turned out impossible or degenerate
+
+### 19. Pressure-step sign test (source §7 via N-44) impossible on torus A
+- **Where/when:** N-55 `dommaschk-interface-obstruction.md`; commit `cf1d275a` (23 Nov).
+- **Intent:** applying the test to the certified torus (progress, Q-31). Quote:
+  > Retire this strict first-order test for A. C shows the same obstruction in the independent enclosure.
+- **Lean:** `exists_obstruction_of_sign_change`, `exactTorusA_field_normalDerivative_obstruction` (found).
+- **Earlier class:** B-11 "(d/e)". **Reclassify:** swiss-watch (planned step impossible), partly: no upstream claim was
+  false; N-44 had said only that "the computable part is the sign test".
+- **Impact:** C3 pressure-step route closed for A.
+
+### 20. Narrow radial bracket 0.470–0.478 cannot be extended to the quarter turn
+- **Where/when:** N-190 `opposite-section-excludes-pilot-action-strip.md` (`bd83e430`, 25 Nov); N-195, N-204 closeout
+  (26 Nov); N-212 phase-dependent faces. N-185 had planned the full-period extension: "Applying the annulus theorem to
+  that field requires continuity and the two oriented inequalities over a whole period."
+- **Intent:** extending the local sector to a full period (progress). Quote (N-190):
+  > At the established upper height [...] the original birth well on **every** radius \(0.470\le u\le0.478\) has action
+  > above \(j_*+3/2000\) throughout \(|\phi-\pi/2|\le2^{-19}\) [...] Thus the prescribed level cannot pass through this
+  > strip on the opposite sector.
+- **Lean:** `DommaschkOppositeActionStrip.covers`, `strict_margins`, `excludes`, `moving_label_excluded`;
+  `Certificates/PositiveSubwell.lean`; `Theory/Geometry/MovingRadialFaces.lean` (found).
+- **Earlier class:** B-21 "(e) [c]", already noted as "a refuted plan". **Reclassify:** swiss-watch at plan level
+  (partly; N-60 had already located the π/2 root at 0.456–0.464, so the obstruction was foreshadowed).
+
+### 21. Change of mirror well / merging wells make the action jump
+- **Where/when:** N-54 `dommaschk-mirror-screen.md` (23 Nov); N-59 `dommaschk-phase-faces.md` (`66d7da7d`, 23 Nov).
+- **Upstream:** the action on "the connected mirror well containing the launch" assumed continuous across launches
+  (N-54 item 2: "The derivation needs one continuously identified well at each height").
+- **Intent:** screening and certifying a candidate strip (progress). Quotes:
+  > On refining the launch, the turning point jumps by about 0.09 rad and the prescribed action lies in the gap between
+  > two bounce classes. Retire this full-circle branch.
+
+  > A second example merges two wells and gives a jump of at least 1/2 in the launch-connected action even though the
+  > field strength is continuous.
+- **Fix:** launch-connected first wells with strict caps (`MirrorActionEnvelope.exists_launchWell`,
+  `LaunchWell.action_bounds`, `action_strictly_increases`, `launch_action_can_be_discontinuous`,
+  `forbidden_caps_allow_infinite_bounce_time`; `ContinuousFirstWellAction.lean`).
+- **Earlier class:** B-19 "(f → a)". **Reclassify:** partly swiss-watch: found during progress work, but by untrusted
+  float refinement; the Lean counterexamples were then written to fix the definitions.
+
+### 22. The certified QA2R sector is too small for a thermal band claim; the first-exit observation hypothesis cannot be met (NEW)
+- **Where/when:** N-214 `label-drift-and-sector-scales.md`; commit `f7ba74b8` (26 Nov).
+- **Upstream:** the plan in N-206/N-210 that the local sector plus a drift estimate leads to C2 (N-210: "Deriving the
+  drift term for a physical guiding centre is the main conceptual step"); the first-exit hypothesis that exits are
+  observed with phase within 2⁻¹⁹.
+- **Intent:** supplying the drift estimate N-210 named (progress). Quote:
+  > So a `BandContract` proved through the present sector would have a horizon near 10⁻⁹ s for thermal particles, which
+  > is no better than the ballistic bound. **The local sector certificate cannot be the basis of a thermal C2 band.**
+- **Lean:** `LabelDrift.label_hasDerivAt`, `rate_vacuum`, `abs_rate_vacuum_le`, `label_displacement_le` (found).
+- **Classify:** partly swiss-watch: a plan was shown degenerate; untrusted numerics; the note says "a limit of the
+  certificate's size, not evidence against confinement". **Impact:** large: redirected C2 to wide tubes (N-216) and
+  averaged estimates.
+
+### 23. Helical equilibrium as the G1+G2 rung is Mercier-unstable
+- **Where/when:** plan Phase 4 (20 Oct, `29ccd0fe`):
+  > - The helical equilibrium is MHD-unstable, so the Solov'ev family becomes the primary consistent G1+G2 rung
+- **Lean:** `Design/HelicalMercier.lean` (file found).
+- **Earlier class:** B5 (d). **Reclassify:** partly swiss-watch (a design assumption, not a stated claim, contradicted by
+  the next certificate).
+
+---
+
+### Ambiguous or not qualifying (plan changed because a step was hard or a candidate failed a criterion; no upstream error)
+
+- **A. Insufficient-bound negatives** (B-18): `crude_amplitude_exceeds_window`, `conserved_quantity_insufficient`
+  (N-17; commit `621e5d4a` "re-anchored bound shown not to close"), `CoilKamCert` about 10⁹ against 10⁻³⁰ (N-16). The
+  estimates were weak, not wrong. Keep as swiss-watch only if "weak upstream estimate" counts.
+- **B. Pitch cell [1/8, 3/16] "node invalid"** (B-14; plan l.1186): "An artifact of the bound". Same remark.
+- **C. Rational stellarator fails C2** (N-30, `fde7a645`, `6377afa8`, 30 Oct; `rationalStellarator_firstOrder_QA_defect`,
+  `nonQA_fraction_quarter` found). N-9 never claimed QA; this is a candidate evaluated against a criterion, which led
+  to the Dommaschk non-planar-axis route.
+- **D. ln R potentials excluded** (N-31 §20): a pipeline limit forced a candidate restriction ("The ln R terms do not"
+  fit), not an error.
+- **E. Route barriers** (N-27 §5.4 route (iii) "proved barrier"; N-10 §2.4 radii polynomial cannot replace KAM): route
+  assessments.
+- **F. `not_C1_iotaMin_A` / `not_nested_C1_quarter`:** 6/25 was used for torus C; the plan already used 0.2386 for A.
+- **G. AF-1 embeddedness** (N-42, N-48): found in a source assessment, so audit/external, not swiss-watch.
+- **H. Band-form vacuity AW-H3:** audit. No progress note noticed it before 25 Nov. N-216 (case 9) later confirmed it.
+- **I. "14 Oct obstruction"** (N-8 `guiding-centre-averaging.md`, "What failed before was the parameter choice"):
+  pre-repository; insufficient record.
+
+### Count
+
+- Fully swiss-watch: cases 1, 2*, 3 (mixed), 4, 5, 10, 11, 13, 14, 17 → 10 (*2 partly in method).
+- Partly swiss-watch: 6, 7, 8, 9, 12, 15, 16, 18, 19, 20, 21, 22, 23 → 13.
+- Ambiguous / not qualifying: A–I → 9.
+- New relative to the assessment: 2, 6, 8, 9, 11, 12, 13, 14, 22 (9 cases; 9, 11, 12, 13 postdate `b49b380`).
