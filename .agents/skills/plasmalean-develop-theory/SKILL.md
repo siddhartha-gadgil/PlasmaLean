@@ -48,6 +48,13 @@ downstream result stays explicitly conditional and unverified. Model laws (Littl
 centres, ballooning reductions, Bosch-Hale enclosures, a supplied transport solution) are
 hypotheses: name them in the scope of every claim that uses them.
 
+**Compilation is not content.** A compiled theorem with a clean axiom audit is not evidence that it
+says anything: a conditional theorem is not progress until its hypotheses are proved for the
+objects the claim is about, for every case it claims to cover, or shown satisfiable on concrete
+cases computed from Lean's own definitions. Report the hypotheses that remain open. (The band
+instance `DommaschkCommonLittlejohnTime.BandAt`, with a horizon chosen by the prover, compiled and
+was reported as C2 progress while it held at every regular vacuum seed; audit AW-H3.)
+
 **On-demand modules.** Modules not imported by `PlasmaLean.lean` (the on-demand top modules such as
 `PlasmaLean.Design.RationalStellaratorGCMuQuarter`, `…GCEwFamily`, `…GCMuWide`, `CoilKamCert`) count
 as verified under the workstation policy of 25 October 2026: built and axiom-checked
@@ -167,7 +174,13 @@ arithmetic before writing Lean.
      implementation; method or patch notes otherwise);
    - `plasmalean-update-notes-from`: the same, driven by given theory source files.
 3. Develop, test or formalize the result. Failed approaches and counterexamples are outputs:
-   record the barrier they establish.
+   record the barrier they establish. If the expected statement cannot be stated or proved,
+   turns out false, has only a degenerate instance, or holds by construction, suspect an upstream
+   error (a Swiss-watch failure): record it at once as a finding against the upstream
+   definition, law or contract clause in `notes/implementation-plan.md` (RG.4), and route it to
+   `plasmalean-audit-domain`, rather than filing it only as open work. (On 1 November progress
+   work recorded C2's chart form as "unsatisfiable" and its only instance as "vacuous" but filed
+   both as open work; the audit named the defect on 23 November.)
 4. Compile and audit Lean output in proportion to the claim, within the resource rules. Record
    exact declaration names, assumptions and whether the module is default-build or on-demand;
    otherwise leave the status below verified.
