@@ -1,5 +1,7 @@
 # Wide-tube label campaign for QA2R: screen and design
 
+*Pointer (4 December 2026):* the band instance here has zero electric field; see Q-38 and [N-217](helander-positive-er-assessment.md) for the ambipolar field of a thermal plasma.
+
 **27 November 2026.** The campaign that N-214 and N-215 call for was costed before any proof run. Repeating the existing thin tubes on a grid is out of reach (of the order of 10⁵ to 10⁶ CPU-hours). A screen shows that this is unnecessary: the field-line flow of the QA2R well is almost linear over tubes about 500 times wider than the certified ones, so one coarse trace per direction can carry the label for a whole thermal-electron bounce. This note fixes the target and the stages. No certificate has been produced yet; C2 remains open.
 
 ## Metadata

@@ -1,5 +1,7 @@
 # Bounce action from sublevel arclength
 
+*Pointer (4 December 2026):* the converse (equal actions at all heights force equal sublevel lengths; Cary–Shasharina in this form) is Q-37 (a), from the source assessment [N-217](helander-positive-er-assessment.md).
+
 Fix a mirror height $h$ and a well with finite arclength measure $\mu$. Let $B$ denote field strength, and write $L(b)=\mu\{x:B(x)\le b\}$ for the arclength below each threshold. Use the project's single-passage normalization
 $$
 J(h)=\int \sqrt{2(h-B(x))_+}\,d\mu(x).

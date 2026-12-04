@@ -1,5 +1,7 @@
 # The band form of C2 with fixed inputs
 
+*Pointer (4 December 2026):* the band form uses zero electric field; for thermal particles the ambipolar E × B drift is of the same order as the magnetic drift. See Q-38 and [N-217](helander-positive-er-assessment.md).
+
 ## Metadata
 
 | Field | Value |
