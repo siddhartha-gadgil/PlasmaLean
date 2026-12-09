@@ -37,3 +37,5 @@ The path starts inside the strip. At a possible first exit the phase and height 
 | Patches | N-69, C2 progress and next research steps. |
 | Last updated | 25 November 2026 |
 | Patched by / Alternatives | [N-214](label-drift-and-sector-scales.md): first quantitative drift statement and the scales that the local sector cannot meet for thermal particles |
+
+The alternative candidate in N-218 supplies an informal localized Maxwellian estimate and two common-field magnetic tori. The finite-pressure and operating-point conditions above still require their own witnesses. [N-218 research brief](../reasoning/2026-12-09-conceptual-stellarator-design/05_research_brief.md)
