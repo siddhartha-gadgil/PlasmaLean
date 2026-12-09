@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-09",
  "report": "2026-11-23-annular-confinement.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
@@ -36,6 +36,42 @@
     {
      "label": "Original motivation & graphics",
      "href": "index.html#background"
+    }
+   ]
+  },
+  {
+   "id": "helical-mirror-and-twist",
+   "eyebrow": "Candidate construction · 9 December 2026",
+   "title": "A helical vacuum mirror can also have nested magnetic surfaces.",
+   "lead": "Two helical harmonics create twist while a weak axial mirror creates a strength minimum. After bending, both mechanisms persist in one bounded Euclidean vacuum field.",
+   "metrics": [
+    {
+     "value": "c₂ ε³",
+     "label": "lower bound on the mass of permanently localized births in a specified whole-device Maxwellian for the three-harmonic refinement"
+    },
+    {
+     "value": "Ck/(η ε)",
+     "label": "normalized time for a fraction 1−η of that cohort to complete k bounce cycles"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A test on an alternative field",
+     "text": "The action gradients for two distinct energies are independent in one López well. A single regular magnetic foliation cannot keep both actions constant there.",
+     "status": "Exact rational rank test",
+     "kind": "partial"
+    }
+   ],
+   "progress": "An independent derivation checks the twist, a fixed-annulus argument gives two nested invariant tori, and a well-floor estimate bounds actual meridional excursion. The local jet and auxiliary evolutionary winners have standalone Lean checks.",
+   "boundary": "The geometric and kinetic arguments are informal. A finite collection of closed coils preserves the interior mechanism. A numerical bend radius, an operating-point thermal percentage, finite-pressure stability and coil engineering remain open.",
+   "evidence": [
+    {
+     "label": "Derivations and limits",
+     "href": "progress.html#helical-mirror-and-twist-9-december-2026"
+    },
+    {
+     "label": "Research graph",
+     "href": "implementation-plan.html"
     }
    ]
   },

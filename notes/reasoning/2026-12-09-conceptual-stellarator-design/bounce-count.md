@@ -1,0 +1,18 @@
+# A finite-time population bound from the local vacuum potential
+
+An energy barrier controls the whole trajectory, but a clock is needed to count physical reversals. The following estimate uses only the potential excursion, acceleration and two phase volumes. In particular it requires no mixing hypothesis. It applies to the same bent vacuum fields as the [two-mode construction](helical-mirror-transfer.md).
+
+Let \(U\) be the contractible trapping ball. Write \(B=\nabla\Phi\) there and \(v=v_\parallel\). Fix a nonzero charge, a positive mass and a compact positive magnetic-moment interval. Choose an energy sublevel \(H/\mu\le h\) strictly below the minimum strength on the boundary. Within \(U\) this gives a compact invariant phase region \(X\). Use the invariant measure \(d\lambda=|B|\,d^3x\,dv\,d\mu\), with the last factor omitted at fixed moment. Let \(A\subset X\) be a positive-volume birth set with \(v\ge v_0>0\). Write \(V=\lambda(X)\), \(a=\lambda(A)\), \(W=\sup_U\Phi-\inf_U\Phi\), and \(b=\inf_U|B|>0\). Bound \(|\dot v|\le L\) on \(X\). Choose a sampling interval \(\delta>0\) satisfying \(L\delta\le v_0/2\). The [volume and potential identities](mirror-recurrence.md) give \(\dot\Phi=|B|v\).
+
+**Claim.** For each integer \(k\ge1\) and \(0<\eta<1\), at least \(1-\eta\) of births in \(A\), under normalized \(\lambda\), exhibit \(k\) excursions to strictly negative parallel velocity and back to positive velocity by time
+\[
+  T=\delta\left\lceil\frac{k\,M\,V}{\eta\,a}\right\rceil,\qquad
+  M=\max\!\left(1,\left\lfloor\frac{2W}{b\,v_0\delta}\right\rfloor\right).
+\]
+They remain spatially in \(U\) for all time. A birth distribution with density bounded by \(D\) relative to normalized \(\lambda|_A\) has failure probability at most \(D\eta\).
+
+**Proof.** Use the time-\(\delta\) map. Each sampled visit to \(A\) is followed by a disjoint length-\(\delta\) interval on which \(v\ge v_0/2\) and \(\Phi\) gains at least \(b v_0\delta/2\). Group visits in chronological order, starting a new group exactly when there was a negative velocity between consecutive visits. In each group \(\Phi\) is nondecreasing from the first visit through the last following interval. Thus each group contains at most \(M\) visits. Including the birth, the \(kM\)-th **return** supplies \(kM+1\) visits, forcing at least \(k\) negative excursions between positive samples. Both sign changes in each excursion occur by the last return. Almost every birth also avoids tangencies in the smaller Morse ball. [Transversality](mirror-recurrence.md)
+
+Let \(R\) denote first return time in numbers of sampling steps. The disjoint first-return tower over \(A\) has total mass \(\int_A R\,d\lambda\le V\). The induced map preserves \(\lambda|_A\), so the mean time in steps to the \(j\)-th return is at most \(jV/a\). Markov's inequality with \(j=kM\) gives the stated horizon. This proof also applies when the trap contains several invariant components. [Kac's recurrence theorem](https://doi.org/10.1090/S0002-9904-1947-08927-8)
+
+In the bending family, take \(U,A,h\) with strict margins before taking the major radius large. Neumann convergence and compactness give uniform upper bounds for \(W,L,V\), a positive lower bound for \(b\), and a positive lower bound for \(a\). One common horizon then works for all sufficiently large radii. Repeating cells multiplies both phase volumes by the same factor if the experiment includes all copies. The fraction above is conditional on the stated birth population. Assigning these births a fraction of a specified thermal reference measure and comparing the excursion with a prescribed physical width require further bounds.

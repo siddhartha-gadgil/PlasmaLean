@@ -1,0 +1,17 @@
+{
+  "name": "Multidirectional steady Fourier modes",
+  "description": "Recover exact vanishing of the twice-bracket Fourier residual while growing directional diversity. Include deliberately obstructed controls.",
+  "objective": "maximize",
+  "type": "List FlowMode",
+  "measure": "modeScore candidate",
+  "constraints": [
+    {
+      "name": "feasible",
+      "statement": "modeListOK candidate = true",
+      "description": "Two to six pairwise nonparallel modes, each component at most five and nonzero integer amplitude of magnitude at most two."
+    }
+  ],
+  "context_file": "context.lean",
+  "population_size": 6,
+  "near_miss_size": 3
+}

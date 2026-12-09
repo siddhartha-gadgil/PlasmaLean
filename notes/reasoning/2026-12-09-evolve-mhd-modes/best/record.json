@@ -1,0 +1,22 @@
+{
+  "id": "gen-002/six_directions",
+  "gen": 2,
+  "file": "generations/gen-002/candidates/six_directions.lean",
+  "chars": 275,
+  "sha": "da15a7438a6f8c7e",
+  "meta": {
+    "parents": "gen-001/paired_twentyfive, gen-001/shell25_axis",
+    "strategy": "union and insert rotated axis"
+  },
+  "forbidden": [],
+  "messages": [],
+  "candidate_ok": true,
+  "constraints": {
+    "feasible": "proved"
+  },
+  "compiles": true,
+  "score": "600",
+  "score_float": 600.0,
+  "valid": true,
+  "evaluated": "2026-12-09T09:59:48"
+}

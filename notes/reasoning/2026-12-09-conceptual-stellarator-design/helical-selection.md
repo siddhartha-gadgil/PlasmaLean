@@ -1,0 +1,19 @@
+# Selecting helical parents by polynomial interpolation
+
+The [higher-order mirror construction](multipole-mirrors.md) cancels the first \(K\) longitudinal derivatives of the transverse helical Hessian at the mirror phase. The amplitudes of the surviving Hessian determine the restoring force. There is an exact design problem here that can be solved without field-line or particle sampling.
+
+Write \(w_n=(-1)^n h_n\) for the signed Hessian coefficient of frequency \(n\) evaluated at phase \(\pi\). For unit restoring amplitude the constraints are \(\sum_n w_n=1\) and \(\sum_n n^j w_n=0\) for \(1\le j\le K\). Equivalently \(\sum_n w_n p(n)=p(0)\) for every polynomial of degree at most \(K\). On any chosen \(K+1\) distinct positive frequencies \(n_0,\ldots,n_K\), the unique crossover is Lagrange interpolation:
+\[
+ w_{n_j}=\prod_{i\ne j}\frac{n_i}{n_i-n_j}.
+\]
+At least \(K+1\) distinct positive frequencies are required, since the product of \(x-n_j\) over at most \(K\) supported nodes would vanish on every parent while remaining nonzero at zero. For consecutive frequencies \(1,\ldots,K+1\) the weights are the alternating binomial coefficients and their absolute sum is \(2^{K+1}-1\). Under the imposed axis-Hessian amplitude budget \(\sum|h_n|\le1\), the available restoring amplitude on this bandwidth is exactly \(1/(2^{K+1}-1)\).
+
+**A global optimum for three-parent cancellation.** Allow all integer frequencies \(1,\ldots,D\), where \(D\ge3\) is odd, and impose the two vanishing moments. The maximum restoring amplitude per unit budget is
+\[
+  G_2(D)=\frac{(D-1)^2}{D^2+6D+1}.
+\]
+Indeed \(p(x)=T_2((2x-D-1)/(D-1))\), with \(T_2(z)=2z^2-1\), has absolute value at most one on the entirety of \([1,D]\). For unit restoring amplitude, \(\sum|w_n|\ge p(0)=1/G_2(D)\), regardless of how many modes are used. The interpolation weights at \(1,(D+1)/2,D\) have signs \(+,-,+\), exactly the signs of \(p\) there. Thus these three parents attain equality. At \(D=3\) the unit-budget gain is \(1/7\); at \(D=5\) it is \(2/7\). The latter uses frequencies \(1,3,5\) with signed weights \(15/8,-5/4,3/8\) before division by their absolute sum \(7/2\). The better axial jet allows more transverse rigidity at the same chosen coefficient budget. A higher frequency also changes off-axis Bessel growth, the field period structure and the size of the domain of small perturbation. This optimization by itself ranks only the prescribed jet and budget. The bandwidth-five upper bound and its saturating three-parent combination are compiled Lean theorems for arbitrary real weights satisfying the two moments and unit budget. [Exact checks and additional cutoffs](computations/helical_weights.py) · [Lean optimality certificate](lean/HelicalSelection.lean)
+
+**Why arbitrarily many cancellations have a cost.** For any bandwidth \(D\), the same dual test with \(T_K\) gives the lower bound \(T_K((D+1)/(D-1))\) on the amplitude budget needed for unit restoring amplitude. Moving the nodes far apart controls this cost. For example, with \(n_j=2^j\) the absolute interpolation weights are \(2^{-j(j+1)/2}/(P_jP_{K-j})\), where \(P_a=\prod_{i=1}^a(1-2^{-i})\) is uniformly bounded below by a positive number. Their total absolute sum is bounded independently of \(K\), but the largest longitudinal frequency is \(2^K\). High modes grow rapidly off the axis in the harmonic extension.
+
+There is also an analytic obstruction. If a positive-frequency analytic helical Hessian has all its positive-order longitudinal derivatives zero at \(\pi\), it is constant by analytic continuation. Its longitudinal mean vanishes, so the constant is zero. Thus infinite exact cancellation and a nonzero restoring Hessian cannot coexist in this grammar. Each finite \(K\) gives a different viable candidate family with its own smallness and aspect-ratio constants.
