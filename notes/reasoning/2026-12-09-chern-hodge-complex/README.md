@@ -24,3 +24,5 @@ The [research brief](05_research_brief.md) explains what survives in physical Eu
 | Complex inverse problems for mirror actions | [Action-preserving well shears](inverse-wells.md), [Picard–Fuchs bound](action-periods.md) | Physical arclength, marked real well and Euclidean subharmonicity of field strength |
 
 Task mode was autonomous exploratory research, with a targeted Lean check once an explicit particle identity emerged.
+
+The [follow-up wall construction (N-220)](../2026-12-09-shaped-wall/05_final_manuscript.md) puts a controlled thermal well between two winding tori of the same filled field and gives a finite degree-five wall prescription.

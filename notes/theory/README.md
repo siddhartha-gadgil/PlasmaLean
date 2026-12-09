@@ -242,3 +242,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Helical vacuum field with twisted flux surfaces and a magnetic well](helical-mirror-and-twist.md) (N-218). Informal same-field existence and Maxwellian population estimate, fixed-energy action and pressure obstructions, with standalone Lean checks of the jets and two evolutionary benchmarks.
 
 - [Hodge wall control, projective flux and complex vacuum fields](../reasoning/2026-12-09-chern-hodge-complex/README.md) (N-219). Euclidean spatial wells, a twisted Hopf shell with an obstruction to filling, and a Lean-checked angular residence theorem.
+
+- [Magnetic wells between two winding surfaces on a prescribed filled wall](../reasoning/2026-12-09-shaped-wall/README.md) (N-220). The same vacuum field confines an annular thermal cohort. An aspect-ratio obstruction and a fixed-size escape theorem quantify the limits.

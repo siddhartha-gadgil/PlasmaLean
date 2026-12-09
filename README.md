@@ -38,6 +38,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Thermal wells between winding surfaces (9 December, N-220).** A finite Fourier wall produces one filled Euclidean vacuum field with two winding magnetic tori and an all-time trapped Maxwellian cohort between them. The guaranteed fraction is at least c ε² for the degree-five example. A separate fixed-size loss obstruction has a Lean-checked residence estimate. [Research note](notes/reasoning/2026-12-09-shaped-wall/README.md)
+
 **Hodge and complex vacuum fields (9 December, N-219).** Moving the wall of a filled torus can prescribe interior magnetic wells. An explicit Hopf shell has irrational winding and controlled finite bounces. A quadratic boundary test excludes its continuation through the core. Lean checks a particle escape bound for a separate class of holomorphic fields. [Research brief](notes/reasoning/2026-12-09-chern-hodge-complex/05_research_brief.md)
 
 **Helical mirrors and nested magnetic surfaces (9 December, N-218).** An informal construction gives a coil-generated Euclidean vacuum field with nested magnetic tori and a localized population of repeatedly bouncing guiding centres. Two helices give a whole-device Maxwellian lower bound c ε⁵, and a third improves the exponent to three. Effective thermal percentages, finite-pressure stability and engineering limits remain open. Standalone Lean proofs cover scalar field jets, clock estimates and auxiliary evolutionary examples. [Research brief](notes/reasoning/2026-12-09-conceptual-stellarator-design/05_research_brief.md)

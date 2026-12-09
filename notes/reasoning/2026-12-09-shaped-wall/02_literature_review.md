@@ -1,0 +1,9 @@
+# Which previous results enter the wall proof?
+
+The [supplied-source assessment](../2026-12-09-chern-hodge-complex/02_literature_review.md) covers all eight project PDFs and the companion TeX notes. The Euclidean metric and marked magnetic period from the geometry handoff, actual guiding-centre motion from the kinetic brief, and distinction between omnigeneity and a local magnetic mirror from the optimization papers are assumptions of the present formulation.
+
+The regularity step uses a period-normalized moving Neumann problem. On the round cell, averaging its first derivative yields a constant potential, which makes the interior return start at second order. The positive second-order twist comes from a direct calculation for the chosen helicities. The Bessel series supplies the exact interpolation matrix and rigorous tails. [Roussel on shape differentiation](https://arxiv.org/abs/2406.08178) · [NIST modified Bessel functions](https://dlmf.nist.gov/10.25)
+
+Theorem 47 of González-Enríquez and de la Llave turns each chosen Diophantine rotation, nonzero shear and sufficiently small full-return defect into an actual magnetic invariant curve. The exact symplectic area used here comes from vacuum magnetic flux. The secular benchmark is the filled field's physical full turn. [Finite-differentiability invariant torus theorem](https://empslocal.ex.ac.uk/people/staff/mag208/publications/GdlL07.pdf)
+
+The guiding-centre Hamiltonian gives an all-time spatial barrier. Kac recurrence on a compact phase-space cap and the maximal ergodic inequality yield a common cohort with arbitrarily many mirror reversals. The test for exact omnigeneity compares the bounce actions of two *regular wells on the same surface* at the same energy. [Littlejohn](https://doi.org/10.1017/S002237780000060X) · [Kac](https://doi.org/10.1090/S0002-9904-1947-08927-8) · [Cary and Shasharina](https://doi.org/10.1063/1.872473)

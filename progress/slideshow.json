@@ -40,6 +40,42 @@
    ]
   },
   {
+   "id": "shaped-annular-well",
+   "eyebrow": "Research · 9 December 2026",
+   "title": "One shaped wall puts a thermal well between two winding magnetic surfaces.",
+   "lead": "The degree-five wall gives physical rotations √2/8 and √2/2. The same filled Euclidean field produces a local magnetic-strength minimum between those surfaces in every cell.",
+   "metrics": [
+    {
+     "value": "c ε²",
+     "label": "Whole-device lower bound on the all-time trapped Maxwellian fraction for the degree-five construction"
+    },
+    {
+     "value": "Order ε⁻²",
+     "label": "Cell count for fixed nonzero transform, necessary in the stated near-round repeated-cell class"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A complementary loss result",
+     "text": "At fixed size and field, a smooth approach to an axisymmetric wall has all-time Maxwellian survival at most O(δ⁶) in the static guiding-centre model.",
+     "status": "Analytic proof and conditional Lean inequality",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
+   "boundary": "The construction is an analytic small-amplitude existence result. Useful numerical amplitude, full-device thermal transport and finite-pressure stability remain open.",
+   "evidence": [
+    {
+     "label": "Proofs and model scope",
+     "href": "progress.html#thermal-wells-between-winding-surfaces-9-december-2026"
+    },
+    {
+     "label": "Research graph",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
