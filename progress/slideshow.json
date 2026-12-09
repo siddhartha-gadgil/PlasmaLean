@@ -40,6 +40,42 @@
    ]
   },
   {
+   "id": "hodge-and-complex-vacuum",
+   "eyebrow": "Research · 9 December 2026",
+   "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
+   "lead": "A moving Euclidean wall prescribes interior field derivatives. A different construction uses the conformal geometry of a Hopf torus to prescribe winding on a shell.",
+   "metrics": [
+    {
+     "value": "c G²",
+     "label": "Whole-device Maxwellian lower bound for a family of Hodge wells with degree-five jet matching"
+    },
+    {
+     "value": "3δ²/4",
+     "label": "Leading winding on the explicit shell"
+    }
+   ],
+   "cards": [
+    {
+     "title": "The core changes the field",
+     "text": "A quadratic boundary moment rules out filling the prescribed shell trace. The filled harmonic field exists with a different trace.",
+     "status": "Informal proof",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Three standalone Lean theorems check the angular escape bound from physical guiding-centre equations and the stated chart identities.",
+   "boundary": "The filled Hopf winding is open. The shell bounce fraction decreases with the requested count.",
+   "evidence": [
+    {
+     "label": "Results and scope",
+     "href": "progress.html#hodge-and-complex-vacuum-fields-9-december-2026"
+    },
+    {
+     "label": "Research graph",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "helical-mirror-and-twist",
    "eyebrow": "Candidate construction · 9 December 2026",
    "title": "A helical vacuum mirror can also have nested magnetic surfaces.",

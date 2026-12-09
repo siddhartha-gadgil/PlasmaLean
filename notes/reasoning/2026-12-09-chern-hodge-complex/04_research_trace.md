@@ -1,0 +1,8 @@
+# What changed under independent checks
+
+* **Curvature.** Keeping a non-Abelian connection in the horizontal distribution preserves the vertical symplectic area. Fibre integration removes the traceless curvature term. Varying area changes the physical equation, which an explicit ring-torus solution tests against force balance.
+* **Shape control.** The adjoint with point sources can have distributional terms at probes. After rotational continuation each contributes a Laplacian that annihilates the target harmonic polynomials. The bent construction prescribes derivatives in physical Cartesian frames.
+* **Conformal wall.** Computing the winding required the zero-linking longitude. Computing normal shear required a transverse area coordinate. A harmonic polynomial then rejected the global continuation. A separate potential-theory check confirmed completeness and convergence of the corresponding correction energies.
+* **Particles.** A frozen well on the Hopf wall gives no three-dimensional energy minimum. A phase coordinate through both turning points gives an actual bounce count for a shrinking velocity cohort. A separate angular example has a signed drift for either charge even though its magnetic lines close.
+* **Periods.** Physical kinetic momentum adds a second branched double cover. Keeping both covers and the marked real well yields an order bound of 22 for an action. This supplies neither the differential coefficients nor an ordinary evaluation point.
+* **Numerical lead.** Two truncations of the filled-wall problem agree on the sign and several digits. A continuum error estimate must bound boundary derivatives and the variation between the sampled points.
