@@ -186,6 +186,12 @@
      "text": "A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.",
      "status": "Finite reacting evolution in a cutoff kinetic model; common equilibrium and engineered cycle open",
      "kind": "partial"
+    },
+    {
+     "title": "Charged heat exhaust for a confined reacting pulse",
+     "text": "With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.",
+     "status": "Physical exhaust or pressure change needed; actual realization open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

@@ -108,3 +108,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-241](../../theory/shaped-wall-drive-and-edge.md). Adjustable guide drive permits a stable sharp sheet at any prescribed dimensional pressure and positive current allowance. Six quadratic frequencies give a full-clock divisor. Smooth warm carriers face a static vacuum-edge obstruction.
 
 [N-242](../../theory/shaped-wall-reacting-core.md). A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.
+
+[N-243](../../theory/shaped-wall-ash-exhaust.md). With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.

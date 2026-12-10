@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Charged heat exhaust for a confined reacting pulse (10 December, N-243).** With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure. [Proof and scope](notes/theory/shaped-wall-ash-exhaust.md)
+
 **A reacting shaped-wall pulse and its ash-pressure exclusion (10 December, N-242).** A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain. [Proof and scope](notes/theory/shaped-wall-reacting-core.md)
 
 **Prescribed pressure and current on a stable ideal sheet (10 December, N-241).** Adjustable guide drive permits a stable sharp sheet at any prescribed dimensional pressure and positive current allowance. Six quadratic frequencies give a full-clock divisor. Smooth warm carriers face a static vacuum-edge obstruction. [Proof and scope](notes/theory/shaped-wall-drive-and-edge.md)

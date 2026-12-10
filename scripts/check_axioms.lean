@@ -717,6 +717,16 @@ run_cmd do
 #print axioms PlasmaLean.Design.RetainedAshPressure.three_percent_load
 #print axioms PlasmaLean.Design.RetainedAshPressure.required_headroom
 #print axioms PlasmaLean.Design.RetainedAshPressure.core_fraction_headroom
+#print axioms PlasmaLean.Design.CollisionalAshBudget.pressure_of_soft_energy
+#print axioms PlasmaLean.Design.CollisionalAshBudget.retained_energy_or_exhaust
+#print axioms PlasmaLean.Design.CollisionalAshBudget.no_exhaust_headroom
+#print axioms PlasmaLean.Design.CollisionalAshBudget.exhaust_at_fixed_pressure_volume
+#print axioms PlasmaLean.Design.CollisionalAshBudget.required_hard_tail
+#print axioms PlasmaLean.Design.CollisionalAshBudget.selective_exhaust
+#print axioms PlasmaLean.Design.CollisionalAshBudget.charge_balanced_share
+#print axioms PlasmaLean.Design.CollisionalAshBudget.narrow_share
+#print axioms PlasmaLean.Design.CollisionalAshBudget.close_liner_volume
+#print axioms PlasmaLean.Design.CollisionalAshBudget.thin_liner_exhaust
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon
