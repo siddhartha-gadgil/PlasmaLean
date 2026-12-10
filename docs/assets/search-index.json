@@ -90,6 +90,24 @@
     "text": "the prescribed pressure transition excludes every smooth equilibrium field the initial hot core and dilute edge are joined by concentric circular pressure surfaces. on this curved toroidal band, hodge theory fixes the angular dependence of the field, and three measurements of the normal force contradict a nonzero pressure slope. the two initial pressure measurements settle the fixed candidate at every size. a separate magnetic measurement detects the start of the kinetic response."
   },
   {
+    "title": "Which pressure surfaces can the bore support?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-interior-equilibria",
+    "text": "which pressure surfaces can the bore support? an explicit warped profile gives a rigidity theorem. allowing the surfaces to adjust produces a smooth hot core with the measured pressure contrast. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
+    "title": "Can a current sheet or a weak equilibrium close the outer gap?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-pressure-matching",
+    "text": "can a current sheet or a weak equilibrium close the outer gap? a free sheet on a surface of revolution propagates rotational symmetry into vacuum. rougher three-dimensional equilibria can preserve the marks at a quantifiable energy cost. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
+    "title": "Can equilibrium be maintained during the measured burn?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-equilibrium-pulse",
+    "text": "can equilibrium be maintained during the measured burn? the pressure and its production can be measured on the same pulse as the field. an interior cold collar also makes its surrounding stress measurable. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4420,6 +4438,60 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-the-prescribed-circular-pressure-transition-excludes-every-smooth-static-magnetic-field-n-300",
     "text": "11 december 2026 — the prescribed circular pressure transition excludes every smooth static magnetic field (n-300) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which pressure profiles fit the warped Solov’ev tori? (N-301)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-pressure-profiles-fit-the-warped-solovev-tori-n-301",
+    "text": "11 december 2026 — which pressure profiles fit the warped solov’ev tori? (n-301) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A continuous weak pressure equilibrium with the two original magnetic traces (N-302)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-continuous-weak-pressure-equilibrium-with-the-two-original-magnetic-traces-n-302",
+    "text": "11 december 2026 — a continuous weak pressure equilibrium with the two original magnetic traces (n-302) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can an independent magnetic field support the pressure just after isobaric ignition? (N-303)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-an-independent-magnetic-field-support-the-pressure-just-after-isobaric-ignition-n-303",
+    "text": "11 december 2026 — can an independent magnetic field support the pressure just after isobaric ignition? (n-303) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of the shaped vessel can have constant total boundary pressure? (N-304)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-the-shaped-vessel-can-have-constant-total-boundary-pressure-n-304",
+    "text": "11 december 2026 — how much of the shaped vessel can have constant total boundary pressure? (n-304) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A smooth pressure pedestal with a five-tesla axis and a current-free cold collar (N-305)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-smooth-pressure-pedestal-with-a-five-tesla-axis-and-a-current-free-cold-collar-n-305",
+    "text": "11 december 2026 — a smooth pressure pedestal with a five-tesla axis and a current-free cold collar (n-305) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An axisymmetric pressure sheet cannot match a vacuum guide to the original wall (N-306)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-axisymmetric-pressure-sheet-cannot-match-a-vacuum-guide-to-the-original-wall-n-306",
+    "text": "11 december 2026 — an axisymmetric pressure sheet cannot match a vacuum guide to the original wall (n-306) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much winding does the smooth pressure pedestal require? (N-307)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-winding-does-the-smooth-pressure-pedestal-require-n-307",
+    "text": "11 december 2026 — how much winding does the smooth pressure pedestal require? (n-307) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can any time slice of the protected thermal pulse be a static equilibrium? (N-308)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-any-time-slice-of-the-protected-thermal-pulse-be-a-static-equilibrium-n-308",
+    "text": "11 december 2026 — can any time slice of the protected thermal pulse be a static equilibrium? (n-308) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can the cold gas sustain a force-free current around the pressure core? (N-309)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-the-cold-gas-sustain-a-force-free-current-around-the-pressure-core-n-309",
+    "text": "11 december 2026 — can the cold gas sustain a force-free current around the pressure core? (n-309) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

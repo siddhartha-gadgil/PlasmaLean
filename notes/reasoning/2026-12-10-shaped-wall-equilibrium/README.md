@@ -224,3 +224,21 @@ The starting design and the search for pressure obstructions came from the user'
 [N-299](../../theory/shaped-wall-dilute-launch-pressure.md). The fixed hot core and dilute edge exclude static scalar-pressure balance on the prescribed harmonic field at ignition. Every constant pressure has peak error of at least 240.326 kPa, independently of device size or wall physics.
 
 [N-300](../../theory/shaped-wall-concentric-pressure-band.md). At ignition the prescribed pressure varies across concentric circular tori. Surface Hodge theory and three normal-force readings exclude every smooth scalar-MHD equilibrium on this preparation, including fields with arbitrary currents. A warped axisymmetric flux solves the local equilibrium equation.
+
+[N-301](../../theory/shaped-wall-warped-pressure-profile.md). On the polynomial warped tori, every regular scalar-pressure equilibrium has affine pressure in the flux label. At the dilute operating contrast a transition between the two prescribed levels would need more than 3.06 T poloidal field.
+
+[N-302](../../theory/shaped-wall-marked-pressure-collar.md). A bounded-domain construction yields a continuous weak pressure equilibrium on the entire vessel with both original magnetic traces, conditional on the described chamber extension. Constancy of total pressure on its boundaries forces equipartition of integrated magnetic energy.
+
+[N-303](../../theory/shaped-wall-isobaric-pressure-response.md). Variable initial pressure on a complete circular band rules out smooth equilibrium at ignition. If initial pressure is constant and its production varies radially, independently chosen smooth static fields at times approaching ignition require unbounded magnetic energy under the stated regularity.
+
+[N-304](../../theory/shaped-wall-chamber-flux-energy.md). At 4.999 T retained flux, filling the vessel with constant-total-pressure chambers costs more than 14.91 MJ per cubic metre. A 1.5-second closed pulse with 12 MJ/m³ available initially and the stated reaction ceiling supplies at most 14.529 MJ/m³.
+
+[N-305](../../theory/shaped-wall-dirichlet-pressure-pedestal.md). A smooth equilibrium inside the circular bore realizes the actual hot and dilute pressure plateaus, 5 T on its axis and less than 5.12 T throughout, at sufficiently small curvature. Its cold collar is current free. The two prescribed transforms and the vessel boundary still need matching.
+
+[N-306](../../theory/shaped-wall-axisymmetric-sheet-trace.md). On a smooth torus of revolution a smooth closed magnetic trace with axisymmetric strength inherits rotational symmetry. The original wall excludes its nonzero axisymmetric vacuum continuation under the stated packet tests. A positive free pressure jump cannot match a zero-pressure vacuum by this route.
+
+[N-307](../../theory/shaped-wall-finite-transform-ordering.md). For the specified smooth pedestal on the radius-0.90 bore, elliptic comparison and horizontal force balance bound the poloidal field from below. In the checked regular mark bands at the original repeat floor the lifted winding exceeds 130,000, outside both prescribed values.
+
+[N-308](../../theory/shaped-wall-shielded-pulse-equilibrium.md). In the protected pulse an interior cut still has its cold vacuum-reference traction. Throughout the 1.5-second gate a static fit to the measured hot pressure would require over 546 kPa of additional horizontal traction moment per unit enclosed volume. This permits arbitrary finite-energy fields and balanced internal sheets.
+
+[N-309](../../theory/shaped-wall-cold-mantle-current.md). For an initially neutral cold mantle with zero initial electric field and isotropic charge-weighted second velocity moment, the prescribed relaxation makes a nonzero force-free current incompatible with a magnetic field fixed on any positive interval, under the stated conducting boundary conditions.

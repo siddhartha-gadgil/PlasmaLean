@@ -143,6 +143,15 @@ public import PlasmaLean.Design.HarmonicLaunchResponse
 public import PlasmaLean.Design.DiluteLaunchPressure
 public import PlasmaLean.Design.ConcentricPressureBand
 public import PlasmaLean.Design.WarpedPressureStability
+public import PlasmaLean.Design.WarpedPressureProfile
+public import PlasmaLean.Design.MarkedPressureCollar
+public import PlasmaLean.Design.IsobaricPressureResponse
+public import PlasmaLean.Design.ChamberFluxEnergy
+public import PlasmaLean.Design.DirichletPressurePedestal
+public import PlasmaLean.Design.AxisymmetricSheetTrace
+public import PlasmaLean.Design.FiniteTransformOrdering
+public import PlasmaLean.Design.ShieldedPulseEquilibrium
+public import PlasmaLean.Design.ColdMantleCurrent
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

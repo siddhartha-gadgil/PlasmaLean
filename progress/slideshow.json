@@ -814,6 +814,126 @@
    ]
   },
   {
+   "id": "shaped-wall-interior-equilibria",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which pressure surfaces can the bore support?",
+   "lead": "An explicit warped profile gives a rigidity theorem. Allowing the surfaces to adjust produces a smooth hot core with the measured pressure contrast.",
+   "metrics": [
+    {
+     "value": "5.12 T",
+     "label": "Upper field bound inside the constructed bore"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which pressures fit the explicit warped magnetic surfaces?",
+     "text": "On the polynomial warped tori, every regular scalar-pressure equilibrium has affine pressure in the flux label. At the dilute operating contrast a transition between the two prescribed levels would need more than 3.06 T poloidal field.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A smooth hot core with a current-free cold collar",
+     "text": "A smooth equilibrium inside the circular bore realizes the actual hot and dilute pressure plateaus, 5 T on its axis and less than 5.12 T throughout, at sufficiently small curvature. Its cold collar is current free. The two prescribed transforms and the vessel boundary still need matching.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many turns does the smooth finite-pressure core produce?",
+     "text": "For the specified smooth pedestal on the radius-0.90 bore, elliptic comparison and horizontal force balance bound the poloidal field from below. In the checked regular mark bands at the original repeat floor the lifted winding exceeds 130,000, outside both prescribed values.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "Reproducing the two original marked rotations and matching the outer wall require additional conditions.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-pressure-matching",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a current sheet or a weak equilibrium close the outer gap?",
+   "lead": "A free sheet on a surface of revolution propagates rotational symmetry into vacuum. Rougher three-dimensional equilibria can preserve the marks at a quantifiable energy cost.",
+   "metrics": [
+    {
+     "value": "14.91 MJ/m³",
+     "label": "Minimum full-chamber magnetic energy at the retained cut flux"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A free sheet cannot join the axisymmetric core to the shaped vacuum wall",
+     "text": "On a smooth torus of revolution a smooth closed magnetic trace with axisymmetric strength inherits rotational symmetry. The original wall excludes its nonzero axisymmetric vacuum continuation under the stated packet tests. A positive free pressure jump cannot match a zero-pressure vacuum by this route.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A weak pressure equilibrium preserving both original marks",
+     "text": "A bounded-domain construction yields a continuous weak pressure equilibrium on the entire vessel with both original magnetic traces, conditional on the described chamber extension. Constancy of total pressure on its boundaries forces equipartition of integrated magnetic energy.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "The finite pulse cannot pay for a full constant-traction chamber",
+     "text": "At 4.999 T retained flux, filling the vessel with constant-total-pressure chambers costs more than 14.91 MJ per cubic metre. A 1.5-second closed pulse with 12 MJ/m³ available initially and the stated reaction ceiling supplies at most 14.529 MJ/m³.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "An exterior with distributed currents and varying total boundary pressure requires a different calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-equilibrium-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can equilibrium be maintained during the measured burn?",
+   "lead": "The pressure and its production can be measured on the same pulse as the field. An interior cold collar also makes its surrounding stress measurable.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Entire predeclared operating gate tested"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A radial launch cannot stay in scalar equilibrium through ignition",
+     "text": "Variable initial pressure on a complete circular band rules out smooth equilibrium at ignition. If initial pressure is constant and its production varies radially, independently chosen smooth static fields at times approaching ignition require unbounded magnetic energy under the stated regularity.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "No static slice inside a causally protected cold collar",
+     "text": "In the protected pulse an interior cut still has its cold vacuum-reference traction. Throughout the 1.5-second gate a static fit to the measured hot pressure would require over 546 kPa of additional horizontal traction moment per unit enclosed volume. This permits arbitrary finite-energy fields and balanced internal sheets.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the cold gas maintain a force-free current in the outer layer?",
+     "text": "For an initially neutral cold mantle with zero initial electric field and isotropic charge-weighted second velocity moment, the prescribed relaxation makes a nonzero force-free current incompatible with a magnetic field fixed on any positive interval, under the stated conducting boundary conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "The radial-family result uses smooth pressure response. The cold-collar result allows weak equilibrium and balanced sheets but requires its measured traction.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

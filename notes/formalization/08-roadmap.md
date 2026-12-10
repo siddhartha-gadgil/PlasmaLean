@@ -246,7 +246,7 @@ Find a geometry-sensitive sufficient condition for nonnegative or quantitatively
 
 Target a physically useful finite-beta/current range and coil tolerance budget. A robust observable bound or restricted perturbation theorem may be more appropriate than coercivity in the full `H¹` norm.
 
-*Status and contract (C3).* Open. Local criteria (Mercier, ballooning with reductions supplied) are compiled on test beds. By C1, current-driven modes are absent, so the target is pressure-driven modes on a current-free equilibrium (G-4 after Q-20).
+*Status and contract (C3).* Open. Local criteria (Mercier, ballooning with reductions supplied) are compiled on test beds. C1 constrains the net toroidal current on the measured loops. G-4 requires stability for the actual finite-pressure equilibrium, including contributions from any allowed local current. N-295 derives the parallel current required on an individual pressure surface.
 
 ### R3. Nonlinear stability with a useful basin
 
