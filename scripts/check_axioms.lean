@@ -853,6 +853,14 @@ run_cmd do
 #print axioms PlasmaLean.Equilibrium.NeutralizedSheets.reference_thin_layer_excluded
 #print axioms PlasmaLean.Equilibrium.NeutralizedSheets.normalized_beta_mono
 #print axioms PlasmaLean.Equilibrium.NeutralizedSheets.reference_thickness_interval
+#print axioms PlasmaLean.Equilibrium.WallVirial.AffineBalance.horizontal
+#print axioms PlasmaLean.Equilibrium.WallVirial.pressure_ceiling
+#print axioms PlasmaLean.Equilibrium.WallVirial.excludes_positive_excess
+#print axioms PlasmaLean.Equilibrium.WallVirial.full_orthogonal_comparison
+#print axioms PlasmaLean.Equilibrium.WallVirial.full_rigidity
+#print axioms PlasmaLean.Equilibrium.WallVirial.full_rigidity_of_cut_flux
+#print axioms PlasmaLean.Equilibrium.WallVirial.pressure_ceiling_of_vertical_bound
+#print axioms PlasmaLean.Stability.suydam_adverse_exponents
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_floor
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_gap
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.signed_helicity_lower

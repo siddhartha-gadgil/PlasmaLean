@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Static pressure and wall force (10 December, N-228).** The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields. [Results and assumptions](notes/theory/shaped-wall-stress-obstruction.md)
+
 **Smooth finite-duration plasma (10 December, N-227).** A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain. [Results and assumptions](notes/theory/smooth-kinetic-shaped-pulse.md)
 
 **Winding and wall heat at 5 T (10 December, N-226).** The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power. [Results and assumptions](notes/theory/nominal-winding-and-wall-incidence.md)
