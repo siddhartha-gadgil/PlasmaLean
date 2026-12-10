@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
@@ -61,6 +62,54 @@ theorem pair_moment_bound {X : Type*} [MeasurableSpace X] (ν : Measure X)
   dsimp only [k] at h
   field_simp [hp.ne'] at h
   nlinarith only [h]
+
+/-- A unit poloidal cohomology test measures the signed current through a
+longitudinal ribbon. With that geometric representation as input, this
+weighted bound applies to the actual resistivity, current and metric-dual
+test field. The left side is insensitive to the orientation of the cut. -/
+theorem ohmic_ribbon_bound {X F : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] (vol : Measure X)
+    (J h : X → F) (ρ : X → ℝ) {I : ℝ}
+    (hρ : ∀ᵐ x ∂vol, 0 < ρ x)
+    (hI : I = ∫ x, inner ℝ (J x) (h x) ∂vol)
+    (hpair : Integrable (fun x => inner ℝ (J x) (h x)) vol)
+    (hP : Integrable (fun x => ρ x * ‖J x‖ ^ 2) vol)
+    (hG : Integrable (fun x => ‖h x‖ ^ 2 / ρ x) vol)
+    (hpos : 0 < ∫ x, ‖h x‖ ^ 2 / ρ x ∂vol) :
+    I ^ 2 ≤ (∫ x, ρ x * ‖J x‖ ^ 2 ∂vol) * (∫ x, ‖h x‖ ^ 2 / ρ x ∂vol) := by
+  have hnon : 0 ≤ ∫ x, |inner ℝ (J x) (h x)| ∂vol := integral_nonneg fun _ => abs_nonneg _
+  have hdual := pair_moment_bound vol (fun x => |inner ℝ (J x) (h x)|)
+    (fun x => ρ x * ‖J x‖ ^ 2) (fun x => ‖h x‖ ^ 2 / ρ x)
+    hpair.abs hP hG hpos hnon (by
+      filter_upwards [hρ] with x hx
+      have hp : 0 ≤ ρ x * ‖J x‖ ^ 2 := by positivity
+      have hg : 0 ≤ ‖h x‖ ^ 2 / ρ x := by positivity
+      refine ⟨hp, hg, (abs_real_inner_le_norm _ _).trans ?_⟩
+      apply (sq_le_sq₀ (by positivity) (by positivity)).mp
+      rw [mul_pow, mul_pow, Real.sq_sqrt hp, Real.sq_sqrt hg]
+      apply le_of_eq
+      field_simp)
+  rw [hI, ← sq_abs]
+  exact ((sq_le_sq₀ (abs_nonneg _) hnon).mpr abs_integral_le_integral_abs).trans hdual
+
+/-- A sustained lower bound on the magnitude of a measured ribbon current,
+and an upper bound on its cut conductance, require a finite amount of Joule
+heat. For Lebesgue measure restricted to a pulse, `clock.real univ` is its
+duration. No power-supply or wall-motion hypothesis is implicit here. -/
+theorem ohmic_ribbon_pulse {T : Type*} [MeasurableSpace T] (clock : Measure T)
+    [IsFiniteMeasure clock] (I power : T → ℝ) {floor conductance : ℝ}
+    (hfloor : 0 ≤ floor) (hG : 0 < conductance) (hp : Integrable power clock)
+    (hI : ∀ᵐ t ∂clock, floor ≤ |I t|)
+    (hJ : ∀ᵐ t ∂clock, I t ^ 2 ≤ power t * conductance) :
+    clock.real Set.univ * (floor ^ 2 / conductance) ≤ ∫ t, power t ∂clock := by
+  have hpoint : ∀ᵐ t ∂clock, floor ^ 2 / conductance ≤ power t := by
+    filter_upwards [hI, hJ] with t hi hj
+    apply (div_le_iff₀ hG).mpr
+    have habs := (sq_le_sq₀ hfloor (abs_nonneg (I t))).mpr hi
+    rw [sq_abs] at habs
+    exact habs.trans hj
+  simpa only [integral_const, smul_eq_mul] using
+    integral_mono_ae (integrable_const (floor ^ 2 / conductance)) hp hpoint
 
 /-- The test (g·z)h - z(g·h) with h=e₁ is tangent to the actual
 relative-velocity plane, including relativistic particle velocities.

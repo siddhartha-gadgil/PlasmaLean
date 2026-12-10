@@ -237,7 +237,7 @@
     },
     {
      "title": "A warped pressure layer through either marked torus",
-     "text": "Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.",
+     "text": "Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform. For the two original marks, 5.05 T of available field excludes a 320 kPa drop from the 5 T inner guide at zero meridional current.",
      "status": "Model-specific theorem",
      "kind": "partial"
     },

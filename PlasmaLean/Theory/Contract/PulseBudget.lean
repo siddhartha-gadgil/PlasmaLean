@@ -146,6 +146,41 @@ theorem pulse_floor_of_integrated_ripple {T : ℝ} (X floor : ℝ → ℝ)
   unfold residualAllowance at spent
   linarith only [cmp, spent, balance t ht]
 
+/-- Bound the net outward flux from exceptional orbits using their own inventory.
+Admissions include particles newly scattered into the class and any fueling there.
+For an energy balance they also include energy supplied to particles in the class.
+Returns to the regular class and the final exceptional inventory are nonnegative.
+This permits arbitrarily large individual excursions and repeated class transitions. -/
+theorem exceptional_loss_le_admissions {T : ℝ} (stock retained : ℝ → ℝ)
+    (admitted returned loss : PulseRate T)
+    (balance : PulseBalance stock admitted returned loss)
+    (accounted : ∀ t ∈ Icc 0 T, retained t ≤ stock t ∧ 0 ≤ returned.total t) :
+    ∀ t ∈ Icc 0 T, loss.total t ≤ stock 0 + admitted.total t - retained t := by
+  intro t ht
+  obtain ⟨inventory, returns⟩ := accounted t ht
+  linarith only [inventory, returns, balance t ht]
+
+/-- A partial-omnigeneity certificate can use a regular-orbit transport bound and
+a conservation law for the other class. All quantities refer to the same radius,
+species or energy balance, and pulse. No pointwise ceiling on the exceptional
+outward flux is required. -/
+theorem pulse_floor_of_orbit_classes {T : ℝ} (X floor stock retained : ℝ → ℝ)
+    (supply otherLoss neoLoss regularUpper exceptionalLoss admitted returned : PulseRate T)
+    (balance : PulseBalance X supply otherLoss neoLoss)
+    (split : ∀ t ∈ Icc 0 T,
+      neoLoss.total t ≤ regularUpper.total t + exceptionalLoss.total t)
+    (exceptional : PulseBalance stock admitted returned exceptionalLoss)
+    (accounted : ∀ t ∈ Icc 0 T, retained t ≤ stock t ∧ 0 ≤ returned.total t)
+    (fits : ∀ t ∈ Icc 0 T, regularUpper.total t + stock 0 + admitted.total t - retained t ≤
+      residualAllowance (X 0) (floor t) supply otherLoss t) :
+    ∀ t ∈ Icc 0 T, floor t ≤ X t := by
+  intro t ht
+  have ex := exceptional_loss_le_admissions stock retained admitted returned exceptionalLoss
+    exceptional accounted t ht
+  have spent := fits t ht
+  unfold residualAllowance at spent
+  linarith only [split t ht, ex, spent, balance t ht]
+
 /-- A pulse with constant unit supply starts at its floor. A linearly rising loss
 exceeds the supply throughout the last half of the pulse, while every prefix meets
 the same floor. The earlier supply is stored and pays for the late loss. -/

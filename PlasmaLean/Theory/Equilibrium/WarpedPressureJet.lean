@@ -109,4 +109,58 @@ theorem nominal_trace_change {μ R B drop δ length : ℝ}
   have high : δ * 1.1 * B ≤ δ * 1.1 * 5 := by gcongr
   linarith only [low, need, high]
 
+/-- A positive pressure drop increases the outer circulation. An upper bound
+on the *total* field along an outer longitude therefore tests the available
+field headroom, even when the outer period can change freely. -/
+theorem outer_field_headroom {μ radial B drop ribbon guide allowance : ℝ}
+    (hμ : 0 ≤ μ) (hB : 0 < B)
+    (tangent speed : ℝ → ℝ) (ht : IntervalIntegrable tangent volume 0 1)
+    (hs : IntervalIntegrable speed volume 0 1)
+    (ceiling : ∀ t ∈ Icc (0 : ℝ) 1, tangent t ≤ B * speed t)
+    (circulation : ∫ t in (0 : ℝ)..1, tangent t = guide + μ * ribbon)
+    (demand : radial / B * drop ≤ ribbon + allowance) :
+    μ * drop * radial ≤ B * (B * (∫ t in (0 : ℝ)..1, speed t) - guide) +
+      μ * B * allowance := by
+  have bound := intervalIntegral.integral_mono_on zero_le_one ht (hs.const_mul B) ceiling
+  rw [circulation, intervalIntegral.integral_const_mul] at bound
+  have hd : μ * drop * radial / B ≤ μ * (ribbon + allowance) := by
+    convert mul_le_mul_of_nonneg_left demand hμ using 1
+    ring
+  have slack : μ * ribbon ≤ B * (∫ t in (0 : ℝ)..1, speed t) - guide := by
+    linarith only [bound]
+  rw [mul_add] at hd
+  have sum : μ * drop * radial / B ≤
+      B * (∫ t in (0 : ℝ)..1, speed t) - guide + μ * allowance := by
+    linarith only [hd, slack]
+  have room := (div_le_iff₀ hB).mp sum
+  linarith only [room]
+
+/-- Anchor at the 5 T guide, with reference-axis circumference C. Even a
+5.05 T ceiling fails at 320 kPa once the physical radius and outer longitude
+length agree with the reference circumference to the specified half percent.
+The argument uses the signed pressure rise and makes no annular flux assumption. -/
+theorem excludes_five_point_zero_five {μ drop C radial length : ℝ} (hC : 0 < C)
+    (hμ : 0.000001256 ≤ μ) (hp : 320000 ≤ drop)
+    (radius : 0.995 * C ≤ radial) (short : length ≤ 1.005 * C)
+    (room : μ * drop * radial ≤ 5.05 * (5.05 * length - 5 * C)) : False := by
+  have low : (0.000001256 : ℝ) * 320000 * (0.995 * C) ≤ μ * drop * radial := by
+    gcongr
+  linarith only [low, room, short, hC]
+
+/-- If enclosed toroidal current may vary, the signed integrated force balance
+allows an additional current term. The field ceiling and length bound still
+require more than 70 trillion amperes in the current-times-transform allowance
+at an axis circumference of at least 25.1 billion metres. -/
+theorem nominal_current_allowance {μ drop C radial length allowance : ℝ}
+    (hC : 25100000000 ≤ C) (hμ : 0.000001256 ≤ μ) (hμmax : μ ≤ 0.000001257)
+    (hp : 320000 ≤ drop) (radius : 0.995 * C ≤ radial) (short : length ≤ 1.005 * C)
+    (ha : 0 ≤ allowance)
+    (room : μ * drop * radial ≤ 5.05 * (5.05 * length - 5 * C) + μ * 5.05 * allowance) :
+    70000000000000 < allowance := by
+  have hpos : 0 ≤ C := by linarith
+  have low : (0.000001256 : ℝ) * 320000 * (0.995 * C) ≤ μ * drop * radial := by
+    gcongr
+  have high : μ * 5.05 * allowance ≤ 0.000001257 * 5.05 * allowance := by gcongr
+  linarith only [low, room, high, short, hC]
+
 end PlasmaLean.Equilibrium.WarpedPressureJet

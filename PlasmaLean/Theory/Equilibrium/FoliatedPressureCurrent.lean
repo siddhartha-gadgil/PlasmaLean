@@ -7,6 +7,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic
 
 /-! # Signed pressure balance and the poloidal current crossing a ribbon
@@ -95,11 +96,11 @@ theorem integrated_demand {a b C : ℝ} (hab : a ≤ b)
 
 /-- A bound on the complete meridional current profile costs its two
 endpoint transforms and the integral of |ι'|, the variation for C¹ ι. -/
-theorem finite_current_cap {a b C drop ribbon cap : ℝ} (hab : a ≤ b)
+theorem signed_current_cap {a b C drop ribbon cap : ℝ} (hab : a ≤ b)
     (I ι dι : ℝ → ℝ) (hi : Continuous I) (hd : Continuous dι)
     (bound : ∀ t ∈ Icc a b, |I t| ≤ cap)
     (signed : C * drop ≤ ribbon + (ι b * I b - ι a * I a) - ∫ t in a..b, dι t * I t) :
-    C * drop ≤ |ribbon| + cap * (|ι b| + |ι a| + ∫ t in a..b, |dι t|) := by
+    C * drop ≤ ribbon + cap * (|ι b| + |ι a| + ∫ t in a..b, |dι t|) := by
   have ha := bound a ⟨le_rfl, hab⟩
   have hb := bound b ⟨hab, le_rfl⟩
   have hac := mul_le_mul_of_nonneg_left ha (abs_nonneg (ι a))
@@ -115,8 +116,17 @@ theorem finite_current_cap {a b C drop ribbon cap : ℝ} (hab : a ≤ b)
         rw [abs_mul, mul_comm cap]
         exact mul_le_mul_of_nonneg_left (bound t ht) (abs_nonneg _))
   rw [intervalIntegral.integral_const_mul] at hint
-  linarith only [signed, le_abs_self ribbon, hbc, le_abs_self (ι b * I b), hac,
+  linarith only [signed, hbc, le_abs_self (ι b * I b), hac,
     neg_le_abs (ι a * I a), neg_le_abs (∫ t in a..b, dι t * I t), hnorm, hint]
+
+/-- Absolute-allowance version when the sign of the ribbon current is unknown. -/
+theorem finite_current_cap {a b C drop ribbon cap : ℝ} (hab : a ≤ b)
+    (I ι dι : ℝ → ℝ) (hi : Continuous I) (hd : Continuous dι)
+    (bound : ∀ t ∈ Icc a b, |I t| ≤ cap)
+    (signed : C * drop ≤ ribbon + (ι b * I b - ι a * I a) - ∫ t in a..b, dι t * I t) :
+    C * drop ≤ |ribbon| + cap * (|ι b| + |ι a| + ∫ t in a..b, |dι t|) :=
+  (signed_current_cap hab I ι dι hi hd bound signed).trans
+    (add_le_add_left (le_abs_self ribbon) _)
 
 /-- Equal longitudinal periods and zero meridional current exclude a
 strict pressure drop when the positive field speed coefficient is bounded. -/
@@ -183,5 +193,93 @@ theorem nominal_demand {R B drop allowance : ℝ} (hR : 4000000000 ≤ R)
     convert h using 1
     ring
   exact ltBound.trans_le required
+
+/-- With matched cut flux, the guide cross term equals its magnetic norm.
+Here G is the longitudinal magnetic period divided by 2π, density is z
+times the leaf volume density, and rate = −p'/z. The two marked period
+integrals come from leaf cancellation and the closed guide class.
+Integrating the actual period derivative on every prefix gives the
+quadratic field-change cost, allowing a free outer period. -/
+theorem fixed_flux_quadratic_cost {X V : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ν : Measure X) (B H : X → V)
+    {a b μ : ℝ} (hab : a ≤ b) (G density rate : ℝ → ℝ)
+    (cG : Continuous G) (cd : Continuous density) (cr : Continuous rate)
+    (b2 : Integrable (fun x => ‖B x‖ ^ 2) ν) (h2 : Integrable (fun x => ‖H x‖ ^ 2) ν)
+    (bh : Integrable (fun x => inner ℝ (B x) (H x)) ν)
+    (magnetic : (∫ x, ‖B x‖ ^ 2 ∂ν) = ∫ t in a..b, G t * density t)
+    (guide : (∫ x, inner ℝ (B x) (H x) ∂ν) = ∫ t in a..b, G a * density t)
+    (flux : (∫ x, inner ℝ (B x) (H x) ∂ν) = ∫ x, ‖H x‖ ^ 2 ∂ν)
+    (force : ∀ t ∈ Icc a b, HasDerivAt G (μ * rate t) t) :
+    (∫ x, ‖B x - H x‖ ^ 2 ∂ν) =
+      μ * ∫ t in a..b, density t * ∫ s in a..t, rate s := by
+  have subInt : Integrable (fun x => ‖B x‖ ^ 2 - 2 * inner ℝ (B x) (H x)) ν :=
+    b2.sub (bh.const_mul 2)
+  simp_rw [norm_sub_sq_real]
+  rw [integral_add subInt h2, integral_sub b2 (bh.const_mul 2), integral_const_mul, ← flux]
+  rw [show (∫ x, ‖B x‖ ^ 2 ∂ν) - 2 * (∫ x, inner ℝ (B x) (H x) ∂ν) +
+      (∫ x, inner ℝ (B x) (H x) ∂ν) =
+      (∫ x, ‖B x‖ ^ 2 ∂ν) - (∫ x, inner ℝ (B x) (H x) ∂ν) by ring]
+  rw [magnetic, guide,
+    ← intervalIntegral.integral_sub (f := fun t => G t * density t)
+      (g := fun t => G a * density t) ((cG.mul cd).intervalIntegrable a b)
+      ((continuous_const.mul cd).intervalIntegrable a b), ← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_congr
+  intro t ht
+  rw [uIcc_of_le hab] at ht
+  have segment : (∫ s in a..t, μ * rate s) = G t - G a :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s hs => by
+      rw [uIcc_of_le ht.1] at hs
+      exact force s ⟨hs.1, hs.2.trans ht.2⟩)
+      ((continuous_const.mul cr).intervalIntegrable a t)
+  rw [intervalIntegral.integral_const_mul] at segment
+  change G t * density t - G a * density t = μ * (density t * _)
+  linear_combination -(density t) * segment
+
+/-- An upper clock bound gives a lower bound on the primitive of −p'/z
+over every prefix of the pressure annulus. -/
+theorem pressure_clock_prefix {a b upper : ℝ} (hab : a ≤ b)
+    (p dp z : ℝ → ℝ) (cp : Continuous dp)
+    (rate : Continuous (fun s => -dp s / z s))
+    (hp : ∀ t ∈ Icc a b, HasDerivAt p (dp t) t)
+    (sign : ∀ t ∈ Icc a b, dp t ≤ 0)
+    (clock : ∀ t ∈ Icc a b, 0 < z t ∧ z t ≤ upper) :
+    (p a - p b) / upper ≤ ∫ s in a..b, -dp s / z s := by
+  have h := intervalIntegral.integral_mono_on (μ := volume)
+    (f := fun s => -dp s / upper) (g := fun s => -dp s / z s) hab
+    ((cp.neg.div_const upper).intervalIntegrable a b) (rate.intervalIntegrable a b)
+    (fun s hs => div_le_div_of_nonneg_left (neg_nonneg.mpr (sign s hs))
+      (clock s hs).1 (clock s hs).2)
+  have eval : (∫ s in a..b, dp s) = p b - p a :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (by simpa [uIcc_of_le hab] using hp)
+      (cp.intervalIntegrable _ _)
+  rw [intervalIntegral.integral_div, intervalIntegral.integral_neg, eval] at h
+  simpa only [neg_sub] using h
+
+/-- Integrate the prefix estimate against actual positive forward-field
+and volume weights. A pressure deficit over positive volume forces a
+square-norm field change even when the outer circulation can vary. -/
+theorem fixed_flux_pressure_floor {a b μ lower upper cost : ℝ} (hab : a ≤ b)
+    (hμ : 0 ≤ μ) (hl : 0 ≤ lower) (hu : 0 < upper) (z W deficit rate : ℝ → ℝ)
+    (clock : ∀ t ∈ Icc a b, lower ≤ z t)
+    (volumeWeight : ∀ t ∈ Icc a b, 0 ≤ W t) (drop : ∀ t ∈ Icc a b, 0 ≤ deficit t)
+    (segments : ∀ t ∈ Icc a b, deficit t / upper ≤ ∫ s in a..t, rate s)
+    (hDrop : IntervalIntegrable (fun t => W t * deficit t) volume a b)
+    (hWork : IntervalIntegrable (fun t => z t * W t * ∫ s in a..t, rate s) volume a b)
+    (work : cost = μ * ∫ t in a..b, z t * W t * ∫ s in a..t, rate s) :
+    μ * (lower / upper) * (∫ t in a..b, W t * deficit t) ≤ cost := by
+  rw [work, mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ hμ
+  rw [← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_mono_on hab (hDrop.const_mul (lower / upper)) hWork
+  intro t ht
+  have hseg := segments t ht
+  have hdef := div_nonneg (drop t ht) hu.le
+  calc
+    (lower / upper) * (W t * deficit t) = (lower * W t) * (deficit t / upper) := by ring
+    _ ≤ (lower * W t) * ∫ s in a..t, rate s :=
+      mul_le_mul_of_nonneg_left hseg (mul_nonneg hl (volumeWeight t ht))
+    _ ≤ (z t * W t) * ∫ s in a..t, rate s :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (clock t ht)
+        (volumeWeight t ht)) (hdef.trans hseg)
 
 end PlasmaLean.Equilibrium.FoliatedPressureCurrent

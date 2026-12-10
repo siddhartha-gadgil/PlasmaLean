@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Field ceiling for the pressure layer.** With a 5 T inner guide and the two original marked tori at sufficiently weak shaping, a 5.05 T ceiling excludes a smooth 320 kPa monotone pressure drop with zero enclosed toroidal current. This holds even if the outer circulation and magnetic flux can change. [Assumptions and proof](notes/theory/shaped-wall-warped-pressure-jet.md)
+
 **The poloidal current required for a pressure drop (10 December, N-252).** A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon. [Proof and scope](notes/theory/shaped-wall-poloidal-current.md)
 
 **A warped pressure layer through either marked torus (10 December, N-251).** Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform. [Proof and scope](notes/theory/shaped-wall-warped-pressure-jet.md)

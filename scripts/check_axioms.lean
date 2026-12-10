@@ -431,6 +431,8 @@ run_cmd do
 #print axioms PlasmaLean.Bridge.DesignContracts.robust_withFinitePulse_iff
 #print axioms PlasmaLean.Contract.pulse_floor_of_oneOverNu
 #print axioms PlasmaLean.Contract.pulse_floor_of_integrated_ripple
+#print axioms PlasmaLean.Contract.exceptional_loss_le_admissions
+#print axioms PlasmaLean.Contract.pulse_floor_of_orbit_classes
 #print axioms PlasmaLean.Contract.late_excess_meets_floor
 #print axioms PlasmaLean.Contract.FlatTopPulse.exists_gain_iff
 #print axioms PlasmaLean.Contract.endpoint_recovery_after_breach
@@ -783,6 +785,8 @@ run_cmd do
 #print axioms PlasmaLean.Kinetic.CollisionalCurrentEntropy.required_area
 #print axioms PlasmaLean.Kinetic.CollisionalCurrentEntropy.no_sealed_entropy_return
 #print axioms PlasmaLean.Kinetic.CollisionalCurrentEntropy.neutral_equipotential
+#print axioms PlasmaLean.Kinetic.CollisionalCurrentEntropy.ohmic_ribbon_bound
+#print axioms PlasmaLean.Kinetic.CollisionalCurrentEntropy.ohmic_ribbon_pulse
 #print axioms PlasmaLean.Equilibrium.PressureLeafHodge.regular_leaf_tangency
 #print axioms PlasmaLean.Equilibrium.PressureLeafHodge.leaf_flux_of_tangent_band
 #print axioms PlasmaLean.Equilibrium.PressureLeafHodge.uniform_test_bound
@@ -796,6 +800,9 @@ run_cmd do
 #print axioms PlasmaLean.Equilibrium.WarpedPressureJet.bounded_poloidal_shift
 #print axioms PlasmaLean.Equilibrium.WarpedPressureJet.guide_trace_change
 #print axioms PlasmaLean.Equilibrium.WarpedPressureJet.nominal_trace_change
+#print axioms PlasmaLean.Equilibrium.WarpedPressureJet.outer_field_headroom
+#print axioms PlasmaLean.Equilibrium.WarpedPressureJet.excludes_five_point_zero_five
+#print axioms PlasmaLean.Equilibrium.WarpedPressureJet.nominal_current_allowance
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.leaf_average
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.pointwise_demand
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.integrated_demand
@@ -804,6 +811,10 @@ run_cmd do
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.longitudinal_strict_rise
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.rational_period_residual
 #print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.nominal_demand
+#print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.signed_current_cap
+#print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.fixed_flux_quadratic_cost
+#print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.pressure_clock_prefix
+#print axioms PlasmaLean.Equilibrium.FoliatedPressureCurrent.fixed_flux_pressure_floor
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

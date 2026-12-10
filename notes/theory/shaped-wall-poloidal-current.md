@@ -90,3 +90,32 @@ An active pressure gradient therefore requires equal field times for all such cl
 N-236 and N-238 use a free sheet carrying a pressure jump and independently supported windings in the annulus to restore the original vessel drive. N-238 additionally permits nonzero toroidal edge current and adds a close perfect conductor for its ideal stability result. Their torus marks are retained on the plasma side. Neither construction supplies smooth force balance through the entire ribbon required above. An everywhere vacuum guide has constant periods and constant pressure, as the signed identity predicts. A warped, distributed-current repair may change its outer circulation or its current and shear budget. The tests give necessary conditions for specified field and pressure profiles; they do not decide transport, stability or the full five-criterion device contract. [N-236 pressure step](shaped-wall-invariant-sheet.md) · [N-238 supported branch](shaped-wall-tilted-sheet.md)
 
 The accompanying Lean module verifies the averaging under a supplied probability and integrated exact-derivative cancellation, the lab-speed implication under a supplied angular upper bound, the strict endpoint rise on an arbitrary compact interval, the finite-cap inequality and the closed-line residual estimate from the two orbit integrals. The surface-coordinate reduction, orbit integral identities and cylinder construction are manuscript proofs. [Lean declarations](../../PlasmaLean/Theory/Equilibrium/FoliatedPressureCurrent.lean)
+
+## A fixed cut flux costs magnetic energy even with free outer circulation
+
+Let \(A\) be the annulus between the two fixed marked tori. Both \(B\) and the original guide \(H\) are tangent on its ends. Assume the field \(B\) foliates \(A\) as above with \(I_m(t)=0\) on every leaf. The guide is globally closed with zero meridional period and constant longitudinal period \(\mu_0 I_H\). Assume only the **inner** circulation is matched, \(I_\ell(a)=I_H\). With \(W(t)=\int w\,d^2q\) the volume per unit label, the annular magnetic cut flux \(\Phi_B\) in webers satisfies \(2\pi\Phi_B=\int_a^b zW\,dt\). The cut is an oriented section of constant marked longitude. Divergence freedom and tangency make its flux independent of longitude.
+
+Taking the scalar product of \(B\) with its leafwise period decomposition and averaging removes its periodic exact term. The same argument for \(H^\flat=(\mu_0 I_H/2\pi)dq^2+dv\) uses the global periodic primitive \(v\). It applies even where \(H\) crosses the intermediate leaves of \(B\). Consequently
+
+\[
+ \int_A |B|^2dV={\mu_0\over2\pi}\int_a^b I_\ell zW\,dt,\qquad
+ \int_A H\cdot B\,dV=\mu_0 I_H\Phi_B,\qquad
+ \int_A |H|^2dV=\mu_0 I_H\Phi_H .
+\]
+
+Integrating \(I_\ell'=-2\pi p'/z\) from the inner end, then polarizing, gives the signed identity
+
+\[
+ \|B-H\|_{L^2(A)}^2+\mu_0 I_H(\Phi_B-\Phi_H)
+  =\mu_0\int_a^b z(t)W(t)\int_a^t\frac{-p'(s)}{z(s)}\,ds\,dt .
+\]
+
+At matched annular flux, for \(0<z_{\min}\le z\le z_{\max}\) and \(p'\le0\), the right side is at least
+\[
+ \mu_0(z_{\min}/z_{\max})\int_A[p(a)-p(t)]\,dV .
+\]
+Dividing the squared norm by \(2\mu_0\) gives the excess magnetic energy in joules at matched flux. For example, if a fraction \(f>0\) of the annular volume experiences a drop at least \(\eta\Delta p\), the RMS change of field is at least \(\sqrt{\mu_0(z_{\min}/z_{\max})f\eta\Delta p}\) teslas. A perturbation differentiable in the pressure amplitude at zero with \(B-H=O(\Delta p)\) in RMS cannot realize such a family with \(f,\eta,z_{\min}/z_{\max}\) uniformly positive. The foliation may warp at each amplitude. Concentrating the pressure drop into a shrinking outer layer, varying the cut flux, or allowing the inner period to change alters the estimate. For the finite meridional-current test above, the same integration-by-parts proof gives the sharper signed allowance \(C\Delta p\le\Delta I_\ell+I_{\max}(|\iota(a)|+|\iota(b)|+\operatorname{TV}\iota)\).
+
+The marked *sets* impose tangency only. Their shapes and even their rotational transforms leave the amplitude and the cut flux free. A stationary perfect conductor preserves the full initial cut flux if \(n\times E=0\); matching the flux of a subannulus requires a separate argument. One frequent case suffices with only the full vessel flux matched. Assume \(B=H\) in the protected inner solid torus. From the outer marked torus to the vessel assume smooth vacuum fields, zero meridional period, tangency at both ends and continuous matching to the pressure annulus. Hodge uniqueness on this exterior torus annulus gives \(B=cH\), with \(c=I_\ell(b)/I_H>1\) for \(I_H>0\) and a strict outward drop. Its contribution to \(\int (|B|^2-B\cdot H)dV\) is \(c(c-1)\int_{\rm ext}|H|^2dV\ge0\). The full-vessel flux equality identifies the full integral with \(\|B-H\|_{L^2(\mathrm{vessel})}^2\). Thus the same annular pressure integral lower-bounds this **whole-vessel** squared norm, even if the annular flux itself changes. Supported windings, sheet jumps and a different initial flux each require their own additional terms. [Full-vessel flux normalization](shaped-wall-finite-pulse-virial.md)
+
+Lean proves the polarization and double-integral composition under the displayed magnetic and pairing reductions in **fixed_flux_quadratic_cost**. The every-prefix estimate **pressure_clock_prefix** and the weighted volume integration **fixed_flux_pressure_floor** give the lower bound. The signed current allowance is **signed_current_cap**. The geometric flux reductions and the extension through the exterior vacuum are proved above. [Lean source](../../PlasmaLean/Theory/Equilibrium/FoliatedPressureCurrent.lean)
