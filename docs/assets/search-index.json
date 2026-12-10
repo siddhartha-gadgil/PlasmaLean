@@ -150,6 +150,24 @@
     "text": "which particle distributions protect the operating wall? the edge temperature, incident kinetic power and material temperature are three independent measurements. a thermal distribution with small density can still be hot. a cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium."
   },
   {
+    "title": "Does the smooth reacting layer pass the same equilibrium test as the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-reacting-front",
+    "text": "does the smooth reacting layer pass the same equilibrium test as the pulse? a reacting core and a thermal current layer share one curved magnetic field. their energy, pressure and wall readings can be tested through the full pulse. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
+    "title": "Which particle distributions support the measured scalar pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-isotropic-carriers",
+    "text": "which particle distributions support the measured scalar pressure? a distribution odd in momentum can carry current while its contribution to pressure vanishes. geometry and the enclosed current then decide which constructions survive. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
+    "title": "How much radial transport fits inside a finite pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-finite-exits",
+    "text": "how much radial transport fits inside a finite pulse? every control volume has a finite reserve of energy and fuel. first exits can bound transport if their energies, returns and time of crossing are accounted for. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4672,6 +4690,66 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-a-thermal-kinetic-pedestal-for-the-stable-exterior-tilt-n-332",
     "text": "11 december 2026 — a thermal kinetic pedestal for the stable exterior tilt (n-332) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A curved ordinary current layer around a reacting shaped-wall pulse (N-333)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-curved-ordinary-current-layer-around-a-reacting-shaped-wall-pulse-n-333",
+    "text": "11 december 2026 — a curved ordinary current layer around a reacting shaped-wall pulse (n-333) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A filled kinetic cylinder with the thermal and magnetic data of the stable tilt (N-334)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-filled-kinetic-cylinder-with-the-thermal-and-magnetic-data-of-the-stable-tilt-n-334",
+    "text": "11 december 2026 — a filled kinetic cylinder with the thermal and magnetic data of the stable tilt (n-334) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Why the two planar momentum populations cannot stay in their prescribed form on the curved torus (N-335)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-why-the-two-planar-momentum-populations-cannot-stay-in-their-prescribed-form-on-the-curved-torus-n-335",
+    "text": "11 december 2026 — why the two planar momentum populations cannot stay in their prescribed form on the curved torus (n-335) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The smooth thermal pedestal fails scalar force balance at its measured pressure (N-336)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-smooth-thermal-pedestal-fails-scalar-force-balance-at-its-measured-pressure-n-336",
+    "text": "11 december 2026 — the smooth thermal pedestal fails scalar force balance at its measured pressure (n-336) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An isotropic thermal current layer with a sharp wall-flux cost (N-337)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-isotropic-thermal-current-layer-with-a-sharp-wall-flux-cost-n-337",
+    "text": "11 december 2026 — an isotropic thermal current layer with a sharp wall-flux cost (n-337) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A curved toroidal equilibrium with a hot core, a cold wall and an enclosed-current obstruction (N-338)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-curved-toroidal-equilibrium-with-a-hot-core-a-cold-wall-and-an-enclosed-current-obstruction-n-338",
+    "text": "11 december 2026 — a curved toroidal equilibrium with a hot core, a cold wall and an enclosed-current obstruction (n-338) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which angular currents can the original shaped wall support? (N-339)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-angular-currents-can-the-original-shaped-wall-support-n-339",
+    "text": "11 december 2026 — which angular currents can the original shaped wall support? (n-339) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — First passage as a sufficient test for a finite thermal pulse (N-340)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-first-passage-as-a-sufficient-test-for-a-finite-thermal-pulse-n-340",
+    "text": "11 december 2026 — first passage as a sufficient test for a finite thermal pulse (n-340) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A sheared magnetic guide forces a stationary angular dipole (N-341)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-sheared-magnetic-guide-forces-a-stationary-angular-dipole-n-341",
+    "text": "11 december 2026 — a sheared magnetic guide forces a stationary angular dipole (n-341) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The pressure and wall spectrum required by a thin thermal layer (N-342)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-pressure-and-wall-spectrum-required-by-a-thin-thermal-layer-n-342",
+    "text": "11 december 2026 — the pressure and wall spectrum required by a thin thermal layer (n-342) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

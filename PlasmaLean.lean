@@ -175,6 +175,16 @@ public import PlasmaLean.Design.TiltWindow
 public import PlasmaLean.Design.UniformTiltedCollar
 public import PlasmaLean.Design.FiniteGapTritonDose
 public import PlasmaLean.Design.ReflectedThermalPedestal
+public import PlasmaLean.Design.EvolvingThermalPedestal
+public import PlasmaLean.Design.CylindricalThermalPedestal
+public import PlasmaLean.Design.KineticMomentumSymmetry
+public import PlasmaLean.Design.PedestalScalarStress
+public import PlasmaLean.Design.AffineThermalCurrent
+public import PlasmaLean.Design.AffineThermalTorus
+public import PlasmaLean.Design.ConformalWallCurrent
+public import PlasmaLean.Design.FinitePulseFirstPassage
+public import PlasmaLean.Design.OddAngularRigidity
+public import PlasmaLean.Design.ThermalMomentWidth
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

@@ -39,6 +39,26 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**How thin can a current layer be under scalar pressure balance? (11 December, N-342).** With the measured nominal hot and cold moments, a stationary planar scalar equilibrium needs more than 1.1 mm even if its particle stress is anisotropic. An exactly gyrotropic layer would have to supply over 32 Pa (T m)² of the wall fourth moment from particles above 2 TeV under the 600 W/m² gross bound. [Proof and scope](notes/theory/shaped-wall-thermal-moment-width.md)
+
+**Which higher angular harmonics can carry a stationary current? (11 December, N-341).** In the original fixed vacuum guide, a source-free population with isotropic even angular distribution cannot sustain a hot core and cold edge on any open time interval with zero electric field and a specular wall. The proof allows arbitrary odd angular harmonics. [Proof and scope](notes/theory/shaped-wall-odd-angular-rigidity.md)
+
+**How first exits certify finite thermal transport (11 December, N-340).** Certified first-exit probabilities can imply thermal-energy and inventory limits at every radius and time. For the stated fuel reserve, a conservative loss-only estimate leaves 0.5% uncompensated first-exit allowance. Returning particles and arrivals allow more first exits at the same net loss. [Proof and scope](notes/theory/shaped-wall-finite-first-passage.md)
+
+**Can an angular dipole carry plasma current on the original wall? (11 December, N-339).** The original wall and each original magnetic mark have no nonzero tangent ambient conformal field. A neutral gas on the specular equipotential wall with electrostatic force and at most angular dipoles cannot sustain a dipolar plasma current on any positive interval under the specified source law. [Proof and scope](notes/theory/shaped-wall-conformal-current.md)
+
+**A hot toroidal equilibrium and the current enclosed by its core (11 December, N-338).** A smooth axisymmetric solid torus has an isotropic hot core, below 0.035 keV at the material wall, less than 491 W/m² incident power and an all-time orbit bound. Every regular meridian encloses plasma current, exceeding 2.24 × 10¹⁴ A at the hot-core boundary. [Proof and scope](notes/theory/shaped-wall-affine-thermal-torus.md)
+
+**An isotropic kinetic slab and an unstable round cylinder (11 December, N-337).** An exact finite slab meets the magnetic and thermal end conditions, has isotropic pressure and minimizes the ideal potential energy. A 600 W/m² cap forces its width above 46 million m. The filled cylindrical version has an ideal interchange instability. [Proof and scope](notes/theory/shaped-wall-affine-thermal-current.md)
+
+**The trace pressure of the two-momentum front fails scalar equilibrium (11 December, N-336).** Two interior cuts of the exact planar D/T/e front differ by more than 100 Pa in scalar normal traction. A divergence-free scalar fit to a specified square prism must change its measured face tractions by more than 100/3 Pa somewhere. [Proof and scope](notes/theory/shaped-wall-thermal-scalar-stress.md)
+
+**Why two planar momentum populations cannot follow the shaped interface (11 December, N-335).** The two cutoff populations cannot keep their prescribed form on any open patch of the actual curved interface through a collisionless pulse, even with variable weights, directions and offsets. Principal curvature gives a quantitative lower bound on the kinetic residual coefficient. [Proof and scope](notes/theory/shaped-wall-kinetic-momentum-symmetry.md)
+
+**Which endpoints survive on a filled kinetic cylinder? (11 December, N-334).** A sufficiently broad cylinder realizes the 5 T axis and both prescribed wall-field components, with edge temperatures below 0.020 keV and gross incidence below 27 W/m². Exact zero enclosed current forces zero rotation on its circular marks. [Proof and scope](notes/theory/shaped-wall-cylindrical-thermal-pedestal.md)
+
+**A reacting current layer on the actual curved vessel (11 December, N-333).** A sufficiently dilated curved pulse reaches absorbed gain 1.69 over 1.5 s. Its thermal current layer fails scalar force balance throughout that same interval, even after time averaging. Retained products independently give more than 34 kPa excess mean pressure at the gate. [Proof and scope](notes/theory/shaped-wall-evolving-thermal-pedestal.md)
+
 **A thermal transition at the stable field orientation (11 December, N-332).** Two canonical momenta and a neutral cold population give an exact planar current layer at the stable branch's end fields. The same slab meets the nominal hot floors, keeps all three edge temperatures below 0.020 keV and limits gross wall incidence to less than 27 W/m². [Proof and scope](notes/theory/shaped-wall-reflected-thermal-pedestal.md)
 
 **How much power reaches the stable liner? (11 December, N-331).** On the curved 15 keV sharp launch, 195–255 keV tritons exceed 800 W/m² of gross incidence within 9.1 ns across gaps up to 19.05 mm. Shorter pulses cannot repay startup under the stated reaction and inventory bounds. Every pulse duration fails the operating specification. [Proof and scope](notes/theory/shaped-wall-finite-gap-triton-dose.md)

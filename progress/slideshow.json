@@ -1226,6 +1226,132 @@
    ]
   },
   {
+   "id": "shaped-wall-reacting-front",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does the smooth reacting layer pass the same equilibrium test as the pulse?",
+   "lead": "A reacting core and a thermal current layer share one curved magnetic field. Their energy, pressure and wall readings can be tested through the full pulse.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Duration of the modeled pulse with absorbed gain at least 1.69"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A reacting current layer on the actual curved vessel",
+     "text": "A sufficiently dilated curved pulse reaches absorbed gain 1.69 over 1.5 s. Its thermal current layer fails scalar force balance throughout that same interval, even after time averaging. Retained products independently give more than 34 kPa excess mean pressure at the gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which endpoints survive on a filled kinetic cylinder?",
+     "text": "A sufficiently broad cylinder realizes the 5 T axis and both prescribed wall-field components, with edge temperatures below 0.020 keV and gross incidence below 27 W/m². Exact zero enclosed current forces zero rotation on its circular marks.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Why two planar momentum populations cannot follow the shaped interface",
+     "text": "The two cutoff populations cannot keep their prescribed form on any open patch of the actual curved interface through a collisionless pulse, even with variable weights, directions and offsets. Principal curvature gives a quantitative lower bound on the kinetic residual coefficient.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "The trace pressure of the two-momentum front fails scalar equilibrium",
+     "text": "Two interior cuts of the exact planar D/T/e front differ by more than 100 Pa in scalar normal traction. A divergence-free scalar fit to a specified square prism must change its measured face tractions by more than 100/3 Pa somewhere.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The existence proof uses a sufficiently large dilation with no evaluated upper size. The pulse fails the static scalar pressure condition throughout the gate.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-isotropic-carriers",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which particle distributions support the measured scalar pressure?",
+   "lead": "A distribution odd in momentum can carry current while its contribution to pressure vanishes. Geometry and the enclosed current then decide which constructions survive.",
+   "metrics": [
+    {
+     "value": "491 W/m²",
+     "label": "Upper gross wall incidence in the two explicit affine thermal examples"
+    }
+   ],
+   "cards": [
+    {
+     "title": "An isotropic kinetic slab and an unstable round cylinder",
+     "text": "An exact finite slab meets the magnetic and thermal end conditions, has isotropic pressure and minimizes the ideal potential energy. A 600 W/m² cap forces its width above 46 million m. The filled cylindrical version has an ideal interchange instability.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A hot toroidal equilibrium and the current enclosed by its core",
+     "text": "A smooth axisymmetric solid torus has an isotropic hot core, below 0.035 keV at the material wall, less than 491 W/m² incident power and an all-time orbit bound. Every regular meridian encloses plasma current, exceeding 2.24 × 10¹⁴ A at the hot-core boundary.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an angular dipole carry plasma current on the original wall?",
+     "text": "The original wall and each original magnetic mark have no nonzero tangent ambient conformal field. A neutral gas on the specular equipotential wall with electrostatic force and at most angular dipoles cannot sustain a dipolar plasma current on any positive interval under the specified source law.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which higher angular harmonics can carry a stationary current?",
+     "text": "In the original fixed vacuum guide, a source-free population with isotropic even angular distribution cannot sustain a hot core and cold edge on any open time interval with zero electric field and a specular wall. The proof allows arbitrary odd angular harmonics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How thin can a current layer be under scalar pressure balance?",
+     "text": "With the measured nominal hot and cold moments, a stationary planar scalar equilibrium needs more than 1.1 mm even if its particle stress is anisotropic. An exactly gyrotropic layer would have to supply over 32 Pa (T m)² of the wall fourth moment from particles above 2 TeV under the 600 W/m² gross bound.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The positive equilibria occupy auxiliary geometries. Each negative result specifies its kinetic and geometric hypotheses.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-finite-exits",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much radial transport fits inside a finite pulse?",
+   "lead": "Every control volume has a finite reserve of energy and fuel. First exits can bound transport if their energies, returns and time of crossing are accounted for.",
+   "metrics": [
+    {
+     "value": "0.5%",
+     "label": "Additional fuel-exit allowance in the stated conservative inventory calculation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How first exits certify finite thermal transport",
+     "text": "Certified first-exit probabilities can imply thermal-energy and inventory limits at every radius and time. For the stated fuel reserve, a conservative loss-only estimate leaves 0.5% uncompensated first-exit allowance. Returning particles and arrivals allow more first exits at the same net loss.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The shaped-wall transition probabilities for a smaller device remain unmeasured. The zero-spare electron bound is specific to the original inventory floor.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
