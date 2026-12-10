@@ -1327,7 +1327,7 @@
    "id": "shaped-wall-trace-thermal-equilibria",
    "eyebrow": "Research · 11 December 2026",
    "title": "Can a cold wall coexist with scalar force balance?",
-   "lead": "Two positive kinetic constructions exploit the two transverse pressure components. A separate momentum test on the original torus constrains the wall even when its kinetic pressure is anisotropic.",
+   "lead": "Two positive kinetic constructions balance the measured planar pressure. Closing the rotating layer around a reacting core tests how long this pressure balance can persist in a toroidal pulse.",
    "metrics": [
     {
      "value": "0.02 W/m²",
@@ -1352,10 +1352,16 @@
      "text": "On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "Closing the rotating thermal layer around a reacting core",
+     "text": "The closed shaped-wall pulse matches initial core and collar pressures, carries ordinary layer current and reaches an absorbed gain of at least 1.69 in 1.5 s. Loss of thermal fuel forces a negative normalized equilibrium virial after ignition, below −1470 Pa at the gate. Including fast charged products gives the opposite sign there. The launch derivative excludes uninterrupted static equilibrium at any finite size admitting this preparation and its smooth evolution.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
-   "progress": "The rotating planar field reaches both end vectors on finite cuts.",
-   "boundary": "The slab has a hot inner cut and an unevaluated width. The original torus requires a closed layer and its own stability and reacting history.",
+   "progress": "A closed finite pulse reaches the 1.69 absorbed-gain target. Its surviving thermal fuel gives a signed stress moment below −1470 Pa at 1.5 s.",
+   "boundary": "The size needed for the curved kinetic construction has no evaluated upper bound. Different core loading, energy deposition or dynamic equilibrium would require a new calculation.",
    "evidence": [
     {
      "label": "Research graph and proof status",

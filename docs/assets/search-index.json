@@ -165,7 +165,7 @@
     "title": "Can a cold wall coexist with scalar force balance?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-trace-thermal-equilibria",
-    "text": "can a cold wall coexist with scalar force balance? two positive kinetic constructions exploit the two transverse pressure components. a separate momentum test on the original torus constrains the wall even when its kinetic pressure is anisotropic. the rotating planar field reaches both end vectors on finite cuts."
+    "text": "can a cold wall coexist with scalar force balance? two positive kinetic constructions balance the measured planar pressure. closing the rotating layer around a reacting core tests how long this pressure balance can persist in a toroidal pulse. a closed finite pulse reaches the 1.69 absorbed-gain target. its surviving thermal fuel gives a signed stress moment below −1470 pa at 1.5 s."
   },
   {
     "title": "How much radial transport fits inside a finite pulse?",
@@ -4774,6 +4774,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-the-vertical-momentum-a-cold-wall-cannot-return-n-345",
     "text": "11 december 2026 — the vertical momentum a cold wall cannot return (n-345) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A rotating thermal layer around the reacting shaped-wall core (N-346)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-rotating-thermal-layer-around-the-reacting-shaped-wall-core-n-346",
+    "text": "11 december 2026 — a rotating thermal layer around the reacting shaped-wall core (n-346) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

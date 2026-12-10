@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Closing the rotating thermal layer around a reacting core (11 December, N-346).** The closed shaped-wall pulse matches initial core and collar pressures, carries ordinary layer current and reaches an absorbed gain of at least 1.69 in 1.5 s. Loss of thermal fuel forces a negative normalized equilibrium virial after ignition, below −1470 Pa at the gate. Including fast charged products gives the opposite sign there. The launch derivative excludes uninterrupted static equilibrium at any finite size admitting this preparation and its smooth evolution. [Proof and scope](notes/theory/shaped-wall-reacting-trace-arc.md)
+
 **A kinetic wall test with unrestricted wall pressure anisotropy (11 December, N-345).** On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km. [Proof and scope](notes/theory/shaped-wall-kinetic-wall-impulse.md)
 
 **A thermal layer matching both tilted field vectors (11 December, N-344).** One finite planar D/T/e equilibrium realizes both prescribed field vectors at its cuts, exact scalar force balance and the hot core floors. Its outer cut stays below 0.002 keV and 0.02 W/m². Its ideal potential energy is minimal for the stated slab displacements. [Proof and scope](notes/theory/shaped-wall-thermal-trace-arc.md)
