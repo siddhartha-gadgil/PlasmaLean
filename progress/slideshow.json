@@ -78,6 +78,12 @@
      "text": "On two relocated internal collars the target rotations persist in a weak ideal model. A nonzero thickness is necessary to sustain the 5 T reference pressure.",
      "status": "Conditional analytic branch, checked scalar pressure bounds",
      "kind": "partial"
+    },
+    {
+     "title": "Finite-pulse test of the exact sheets",
+     "text": "At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.",
+     "status": "Analytic ideal branch, interval pinning and compiled finite-pulse exclusion",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

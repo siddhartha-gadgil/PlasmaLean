@@ -6,7 +6,9 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Kernel.Fusion
+public import PlasmaLean.Theory.Contract.FinitePulse
 public import PlasmaLean.Theory.Contract.PulseGain
+public import PlasmaLean.Theory.Kinetic.SheetCurrent
 public import PlasmaLean.Theory.Stability.ConductingWallKink
 public import PlasmaLean.Theory.Stability.ResistiveWall
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -185,5 +187,20 @@ theorem no_reference_gain_with_growing_seed (p : DTPlasma) [PhysicalPlasma p]
     linarith only [Real.add_one_le_exp (rate * duration), ht, hg]
   have hfinal := hwall duration ⟨hd, le_rfl⟩
   linarith only [hfinal, hcap, mul_lt_mul_of_pos_left hexp hseed]
+
+/-- A realization that obeys localized weak Maxwell–Ampère with diffuse bulk carriers
+and regular electric endpoints cannot use a fixed, nonzero magnetic jump as its exact
+mean field on a positive pulse. This excludes this particular equilibrium witness. -/
+theorem no_sharp_sheet_transport {D Θ E : Type*} (c : Bridge.DesignContracts D Θ E)
+    (spec : D → Θ → PulseSpec) (kinetics : ∀ d θ, E → PulseKinetics (spec d θ).duration)
+    (realizes : ∀ d θ, E → PulseHistory (spec d θ).duration → Prop)
+    (d : D) (θ : Θ) (e : E) {sheet : ℝ} (hsheet : 0 < sheet)
+    (hAmpere : ∀ h, realizes d θ e h → ∃ J disp : ℕ → ℝ,
+      Filter.Tendsto J Filter.atTop (nhds 0) ∧ Filter.Tendsto disp Filter.atTop (nhds 0) ∧
+      ∀ n, (spec d θ).duration * sheet ≤ J n + disp n) :
+    ¬ (c.withFinitePulse spec kinetics realizes).transport d θ e := by
+  rintro ⟨h, hr, _, _⟩
+  obtain ⟨J, disp, hJ, he, hA⟩ := hAmpere h hr
+  exact SheetCurrent.no_diffuse_exact_pulse (spec d θ).duration_pos hsheet hJ he hA
 
 end PlasmaLean.Design.ShapedWallPulse

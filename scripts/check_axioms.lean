@@ -443,6 +443,11 @@ run_cmd do
 #print axioms PlasmaLean.WallMomentum.passive_incident
 #print axioms PlasmaLean.WallMomentum.normal_pressure_transmission
 #print axioms PlasmaLean.WallMomentum.no_positive_pressure_to_vacuum
+#print axioms PlasmaLean.SheetCurrent.carrier_moment
+#print axioms PlasmaLean.SheetCurrent.pulse_current_cost
+#print axioms PlasmaLean.SheetCurrent.no_diffuse_exact_pulse
+#print axioms PlasmaLean.SheetCurrent.no_bulk_exact_pulse
+#print axioms PlasmaLean.Design.ShapedWallPulse.no_sharp_sheet_transport
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

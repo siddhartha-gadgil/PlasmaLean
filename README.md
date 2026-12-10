@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Finite-pulse test of the exact sheets (10 December, N-225).** At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law. [Results and assumptions](notes/theory/sharp-sheets-finite-pulse.md)
+
 **Opposing currents on the shaped wall (10 December, N-224).** The analytic ideal-wall model admits positive core pressure and two prescribed rotations with exactly zero net plasma current. A rational replay checks the limiting winding and pinning inequalities. At 5 T the reference pressure requires a layer thickness between 3.88% and 3.89% of the wall radius on this branch. Lean checks the thickness condition. [Model, hypotheses and pressure limits](notes/theory/current-neutral-shaped-wall.md)
 
 **Finite-pulse exclusion (10 December, N-223).** A 10 keV, 1 m reference on the shaped wall retains both winding surfaces. With the specified passive conductor, a 1 μm growing-mode seed exhausts a 0.10 mm displacement budget in under 0.058 s. Absorbed gain ten needs more than 5.94 s at that pressure. The mode is an analytic result and Lean checks the pulse incompatibility. [Operating conditions and evidence](notes/theory/shaped-wall-operating-exclusion.md)

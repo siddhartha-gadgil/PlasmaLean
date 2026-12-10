@@ -72,3 +72,5 @@ The starting design and the search for pressure obstructions came from the user'
 [Follow-up N-223](../../theory/shaped-wall-operating-exclusion.md) checks the winding at the SI reference pressure, derives a weak growing mode on the shaped torus with a finite conducting wall and continues the kinetic layer to a filled straight cylinder.
 
 [Follow-up N-224](../../theory/current-neutral-shaped-wall.md) constructs the eccentric pair, checks both prescribed twists on relocated collars, studies all ideal Bloch sectors and bounds the pressure that a thin intervening layer can support.
+
+[N-225](../../theory/sharp-sheets-finite-pulse.md). At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.
