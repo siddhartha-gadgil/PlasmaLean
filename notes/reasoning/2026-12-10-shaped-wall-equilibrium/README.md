@@ -96,3 +96,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-235](../../theory/shaped-wall-pressure-levels.md). The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface.
 
 [N-236](../../theory/shaped-wall-invariant-sheet.md). A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus.
+
+[N-237](../../theory/shaped-wall-sheet-instability.md). Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping.

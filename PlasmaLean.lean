@@ -61,6 +61,9 @@ public import PlasmaLean.Theory.Equilibrium.SheetAction
 public import PlasmaLean.Theory.Equilibrium.WindingError
 public import PlasmaLean.Theory.Stability.SheetAlignment
 public import PlasmaLean.Design.ShapedWallSheet
+public import PlasmaLean.Theory.Equilibrium.SheetActionMoments
+public import PlasmaLean.Theory.Stability.SheetBracket
+public import PlasmaLean.Theory.Stability.SheetPacketEnergy
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

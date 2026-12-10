@@ -588,6 +588,17 @@ run_cmd do
 #print axioms PlasmaLean.Design.ShapedWallSheet.attain_dimensional_pressure
 #print axioms PlasmaLean.Design.ShapedWallSheet.reference_beta_preserved
 #print axioms PlasmaLean.Design.ShapedWallSheet.fixed_reference_forces_same_pressure
+#print axioms PlasmaLean.Equilibrium.SheetActionMoments.action_derivative_bound
+#print axioms PlasmaLean.Equilibrium.SheetActionMoments.test_moment_error
+#print axioms PlasmaLean.Equilibrium.SheetActionMoments.exists_zero_of_opposite_tests
+#print axioms PlasmaLean.Stability.SheetBracket.equal_tangent_acceleration
+#print axioms PlasmaLean.Stability.SheetBracket.aligned_bracket
+#print axioms PlasmaLean.Stability.SheetBracket.bracket_curvature
+#print axioms PlasmaLean.Stability.SheetPacketEnergy.gaussian_integral_energy
+#print axioms PlasmaLean.Stability.SheetPacketEnergy.gauge_gram_identity
+#print axioms PlasmaLean.Stability.SheetPacketEnergy.gaussian_negative_from_bracket
+#print axioms PlasmaLean.Stability.SheetPacketEnergy.adverse_packet_instability
+#print axioms PlasmaLean.Stability.SheetPacketEnergy.quotient_tendsto_atBot
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

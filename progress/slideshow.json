@@ -150,6 +150,12 @@
      "text": "A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus.",
      "status": "Static sheet with supported windings; operating stability and transport open",
      "kind": "partial"
+    },
+    {
+     "title": "An unstable pressure sheet on both marked tori",
+     "text": "Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping.",
+     "status": "Zero-current free sheet excluded by ideal energy",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

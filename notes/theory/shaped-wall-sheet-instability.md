@@ -1,0 +1,40 @@
+# The free zero-current pressure sheet fails the ideal stability criterion
+
+| Field | Value |
+| --- | --- |
+| ID | N-237 |
+| Kind | Candidate rejection and variable-coefficient free-interface energy test |
+| Addresses | G-1, G-2, G-8, Q-39 |
+| Depends on | N-220 for the return map and harmonic packet, N-236 for the pressure sheets, current conventions and surface curvature |
+| Dependency requirement | The original harmonic core, either original marked torus as a free pressure interface, smooth curl-free fields on both sides, positive constant core pressure excess and zero enclosed toroidal current. The unflowing ideal plasma admits localized displacements, and the passive vacuum has positive clearance. |
+| Produces | Negative ideal energy at both candidate edges for sufficiently weak shaping and sufficiently small positive pressure jump on each fixed geometry |
+| Status | The candidate-specific geometric limits and three-dimensional trial construction are manuscript proofs. The packet coefficient signs have rational interval certificates. Lean checks the tangential stress derivative, action-moment estimates, Gaussian energy and passage from trial limits to a negative displacement. |
+| Last updated | 10 December 2026 |
+
+**The current-neutral N-236 pressure sheet is an exact static equilibrium with a free-interface ideal instability.** For every sufficiently weakly shaped N-220 vessel, either marked torus has the following property. At that fixed geometry there is a positive pressure threshold below which *every* smooth exterior vacuum trace supporting a nonzero pressure jump with zero meridional circulation gives a negative ideal-MHD energy trial. The existence result in N-236 produces such traces at a positive-measure set of pressures. The instability test also applies to any such trace at other pressures below the same threshold. A supported winding at positive standoff can close the equilibrium while permitting these localized displacements. [Equilibrium construction](shaped-wall-invariant-sheet.md) · [Variable-coefficient energy proof](../reasoning/2026-12-10-shaped-wall-equilibrium/adverse-sheet-stability.md)
+
+### Locating a dangerous field direction
+
+Tangency alone forces alignment somewhere on every meridian of the core magnetic potential. Each of those meridians contains both signs of normal curvature. Locating the alignment within a particular part of the surface requires the constant pressure jump. [Meridian signs and counterexample with a varying jump](../reasoning/2026-12-10-shaped-wall-equilibrium/neutral-sheet-curvature-levels.md)
+
+Let \(A\) be the limiting minor radius of the marked torus and \(\iota\) its full-turn rotation. In the bending geometry the field's physical transit time gains a term proportional to the horizontal coordinate in each repeated cell. That term is of order \(1/N\) per cell and survives the sum over \(N\) cells. The derivative of the periodic time correction tends to \((2A/\iota)\cos u\) in the meridional angle \(u\). The first-order change in the oriented area spanned by the two fields consequently changes sign across \(u=\pi/2\). [Full-turn clock, rotation conjugacy and order of limits](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
+
+The sign change constrains all exact small-pressure solutions. In physical linearizing angles their trace change is \(ta+dF\), after choosing the orientation of the exterior field. Here \(a\) is the constant representative of the interior field's periods. At a critical point of \(F\) the jump equation gives a quadratic upper bound on its energy beyond the linear term. Integrating the same equation gives \(\|\omega\cdot\partial F\|_{L^1}=O(t^2)\). For a fixed smooth vector test \(Y\), solve \(\omega\cdot\partial v=\operatorname{div}Y\) using the Diophantine frequency and integrate by parts twice. This gives \(\int Y\cdot dF=O_Y(t^2)\). Two nonnegative tests in a connected patch, on opposite sides of the sign change, force an actual point of alignment inside it. The estimates require no uniform derivative bound on the unknown exterior fields. [Weak comparison and quantifiers](../reasoning/2026-12-10-shaped-wall-equilibrium/neutral-sheet-curvature-levels.md) · [Lean integral and connected-patch tests](../../PlasmaLean/Theory/Equilibrium/SheetActionMoments.lean)
+
+Choose a patch about \((u,s)=(\pi/2,3\pi/2)\). In the original dimensionless minor-radius units the leading signed normal curvature divided by shaping amplitude \(\epsilon\) lies strictly between \(-13{,}294{,}906\) and \(-13{,}294{,}905\) for the inner torus, and between \(-30{,}171{,}120\) and \(-30{,}171{,}119\) for the outer torus, at the limiting center. Every mode's leading geodesic curvature vanishes there because its poloidal and longitudinal indices have the same parity. Continuity gives a connected patch on which \(\kappa_n+|\kappa_g|<0\) for the true inner field when shaping is sufficiently weak. These constants multiply \(\epsilon\) and refer to the limiting coefficient, not to a dimensional growth rate. [Exact rational replay](../reasoning/2026-12-10-shaped-wall-equilibrium/computations/sheet_curvature.py)
+
+### An admissible displacement lowers energy
+
+At an aligned point write \(V=kH\) for the exterior and interior magnetic traces. The positive pressure jump gives \(|k|>1\). Normal stress supplies the signed drive \(2\mu_0\Delta p\,\kappa_n\). The closed tangential traces and the constant squared-strength jump imply equality of their tangential accelerations. Projecting their Lie bracket perpendicular to the common field then gives the restoring contribution \(2\mu_0\Delta p\,|\kappa_g|/|k|\). Spatial variation of the field directions matters in this calculation. [Lean differentiation and bracket](../../PlasmaLean/Theory/Stability/SheetBracket.lean) · [Trakhinin’s frozen-interface criterion](https://www.aimsciences.org/article/doi/10.3934/cpaa.2016.15.1371)
+
+The Bernstein–Frieman–Kruskal–Kulsrud energy principle allows trials with a common normal displacement on the two sides, supported away from the conductor. Use a rapid surface corrugation and an envelope of width proportional to inverse square-root frequency along the field. Taking the exterior derivative of a compactly supported potential makes the plasma displacement exactly divergence-free. An exterior test potential satisfies the interface and conductor conditions. Its magnetic energy bounds the energy of the minimizing vacuum response. The envelope energy reduces to a one-dimensional Gaussian calculation. The strict inequality
+
+\[
+                  \kappa_n+|\kappa_g|/|k|<0
+\]
+
+gives a compactly supported trial with negative energy on the actual equilibrium. Each geometry and each smooth pair of fields is fixed before the frequency is increased. The masses of normalized trials tend to zero for bounded positive plasma density while their energies stay negative, so the ideal energy-to-inertia ratios are unbounded below. [Displacement, matching conditions and error terms](../reasoning/2026-12-10-shaped-wall-equilibrium/adverse-sheet-stability.md) · [Lean Gaussian integral and negative-energy limit](../../PlasmaLean/Theory/Stability/SheetPacketEnergy.lean) · [Bernstein, Frieman, Kruskal and Kulsrud, §3](https://www.hao.ucar.edu/people/phil-judge/Book/preparations/bernstein58.pdf#page=8)
+
+### Consequences for the search
+
+This rejects the freely moving sharp pressure sheet in ideal MHD. Its positive dimensional rescalings have the same instability sign. A finite burn with a specified minimum physically meaningful wavelength, kinetic layer width, disturbance level and loss budget requires a quantitative growth or evolution estimate at those scales. The proof supplies neither a burn time nor a reactor-wide exclusion. Smooth pressure pedestals, other edge locations, different core fields and exterior traces carrying some meridional circulation are distinct candidates. The signed-action test indicates how an allowed current can move the two fields away from alignment. [Finite-pulse requirements](../reasoning/2026-12-10-finite-thermal-transport/README.md)
