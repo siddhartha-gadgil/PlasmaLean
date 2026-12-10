@@ -84,6 +84,12 @@
     "text": "can plasma currents repair the shaped-wall candidate? a current can balance a pressure gradient at launch. the construction must also deliver the observed pressure rise on the same field history, with a measured edge and a finite electric drive. an exact compact current shell, the pressure-driven currents on the marked tori and a finite-thickness kinetic layer each give a different test of a proposed repair."
   },
   {
+    "title": "The prescribed pressure transition excludes every smooth equilibrium field",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-dilute-launch",
+    "text": "the prescribed pressure transition excludes every smooth equilibrium field the initial hot core and dilute edge are joined by concentric circular pressure surfaces. on this curved toroidal band, hodge theory fixes the angular dependence of the field, and three measurements of the normal force contradict a nonzero pressure slope. the two initial pressure measurements settle the fixed candidate at every size. a separate magnetic measurement detects the start of the kinetic response."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4396,6 +4402,24 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-how-fast-must-a-pressure-supporting-magnetic-field-change-during-the-burn-n-297",
     "text": "10 december 2026 — how fast must a pressure-supporting magnetic field change during the burn? (n-297) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The first magnetic response of the shaped hot-core kinetic pulse (N-298)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-first-magnetic-response-of-the-shaped-hot-core-kinetic-pulse-n-298",
+    "text": "11 december 2026 — the first magnetic response of the shaped hot-core kinetic pulse (n-298) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The original dilute kinetic launch fails static force balance at every scale (N-299)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-original-dilute-kinetic-launch-fails-static-force-balance-at-every-scale-n-299",
+    "text": "11 december 2026 — the original dilute kinetic launch fails static force balance at every scale (n-299) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The prescribed circular pressure transition excludes every smooth static magnetic field (N-300)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-prescribed-circular-pressure-transition-excludes-every-smooth-static-magnetic-field-n-300",
+    "text": "11 december 2026 — the prescribed circular pressure transition excludes every smooth static magnetic field (n-300) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

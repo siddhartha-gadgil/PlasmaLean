@@ -139,6 +139,10 @@ public import PlasmaLean.Design.AxisymmetricCoreMatching
 public import PlasmaLean.Design.ResonantPressureCurrent
 public import PlasmaLean.Design.GyrotropicPressureSupport
 public import PlasmaLean.Design.ReactiveFieldSlew
+public import PlasmaLean.Design.HarmonicLaunchResponse
+public import PlasmaLean.Design.DiluteLaunchPressure
+public import PlasmaLean.Design.ConcentricPressureBand
+public import PlasmaLean.Design.WarpedPressureStability
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

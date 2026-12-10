@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can any magnetic field support the prescribed pressure transition? (11 December, N-300).** At ignition the prescribed pressure varies across concentric circular tori. Surface Hodge theory and three normal-force readings exclude every smooth scalar-MHD equilibrium on this preparation, including fields with arbitrary currents. A warped axisymmetric flux solves the local equilibrium equation. [Proof and scope](notes/theory/shaped-wall-concentric-pressure-band.md)
+
+**Can the fixed launch be a scalar-pressure equilibrium? (11 December, N-299).** The fixed hot core and dilute edge exclude static scalar-pressure balance on the prescribed harmonic field at ignition. Every constant pressure has peak error of at least 240.326 kPa, independently of device size or wall physics. [Proof and scope](notes/theory/shaped-wall-dilute-launch-pressure.md)
+
+**Does the burning plasma keep its harmonic field after launch? (11 December, N-298).** For the prescribed dilute launch, a smooth self-consistent evolution has a nonzero fourth time derivative in one whole-field measurement. The harmonic field departs on arbitrarily short intervals at every finite dilation. [Proof and scope](notes/theory/shaped-wall-harmonic-launch-response.md)
+
 **Can a preloaded magnetic field change fast enough during the finite burn? (10 December, N-297).** The homogeneous hot model exceeds 637 kPa at 1.5 s. Fitting the pressure change requires over 7.4 mT of magnetic motion even when the field already carries current at ignition. Two endpoint fields with the specified spatial derivative limits require more than 172 kV/m of time-mean RMS electric field at the geometric scale. [Proof and scope](notes/theory/shaped-wall-reactive-field-slew.md)
 
 **Can a finite-thickness kinetic current layer sustain the burn? (10 December, N-296).** The planar Vlasov moment equations bound the departure from gyrotropy needed to reach a vacuum edge. A sheared positive scalar-pressure solution uses a populated exterior. In a curved layer of buffered radius ratio at most 1.0081 with fixed endpoint tractions, the modeled burn needs over 372 kPa while the 5.2 T magnetic fields can supply less than 350.5 kPa. [Proof and scope](notes/theory/shaped-wall-gyrotropic-pressure-support.md)

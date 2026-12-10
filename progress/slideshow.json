@@ -774,6 +774,46 @@
    ]
   },
   {
+   "id": "shaped-wall-dilute-launch",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "The prescribed pressure transition excludes every smooth equilibrium field",
+   "lead": "The initial hot core and dilute edge are joined by concentric circular pressure surfaces. On this curved toroidal band, Hodge theory fixes the angular dependence of the field, and three measurements of the normal force contradict a nonzero pressure slope.",
+   "metrics": [
+    {
+     "value": "240.326 kPa",
+     "label": "Minimum peak error of a constant pressure at launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can any magnetic field support the prescribed pressure transition?",
+     "text": "At ignition the prescribed pressure varies across concentric circular tori. Surface Hodge theory and three normal-force readings exclude every smooth scalar-MHD equilibrium on this preparation, including fields with arbitrary currents. A warped axisymmetric flux solves the local equilibrium equation.",
+     "status": "Fixed launch excluded",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the burning plasma keep its harmonic field after launch?",
+     "text": "For the prescribed dilute launch, a smooth self-consistent evolution has a nonzero fourth time derivative in one whole-field measurement. The harmonic field departs on arbitrarily short intervals at every finite dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the fixed launch be a scalar-pressure equilibrium?",
+     "text": "The fixed hot core and dilute edge exclude static scalar-pressure balance on the prescribed harmonic field at ignition. Every constant pressure has peak error of at least 240.326 kPa, independently of device size or wall physics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The two initial pressure measurements settle the fixed candidate at every size. A separate magnetic measurement detects the start of the kinetic response.",
+   "boundary": "Changing the pressure surfaces changes this conclusion. An explicit warped axisymmetric flux solves the local equation. Matching the marked stellarator and evolving its fuel and fields remain open.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
