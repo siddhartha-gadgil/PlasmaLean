@@ -132,6 +132,12 @@
      "text": "A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.",
      "status": "Conditional distribution-independent exclusion at 10 MW/m²",
      "kind": "partial"
+    },
+    {
+     "title": "A current-neutral magnetic layer",
+     "text": "Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test.",
+     "status": "All affine force tests; local equilibrium remains open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

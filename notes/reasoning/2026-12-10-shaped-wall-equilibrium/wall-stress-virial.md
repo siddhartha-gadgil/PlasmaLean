@@ -21,7 +21,7 @@ The difference in outward normal tractions is \(q n\). For a constant symmetric 
 In particular, for any laboratory unit vector \(u\) and \(A=I-u\otimes u\),
 \[
  2\mu\int_\Omega P+\int_\Omega (B\cdot u)^2
- =\int_\Omega (H\cdot u)^2+2\mu\int_{\partial\Omega}q(A\mathbf{x})\cdot n .
+ =\int_\Omega (H\cdot u)^2+\mu\int_{\partial\Omega}q(A\mathbf{x})\cdot n .
  \tag{2}
 \]
 With matched wall traction \(q=0\), polarization gives
@@ -43,7 +43,7 @@ For N-220 at fixed cell and guide scale \(B_*\), \(h_Z=O(\epsilon B_*)\) by smoo
 For a measured or permitted wall mismatch put \(d_Z=|\Omega|^{-1/2}\|B_Z-H_Z\|_2\). The triangle inequality in (2) gives the quantitative necessary condition
 \[
  2\mu\overline P\le h_Z^2-(h_Z-d_Z)_+^2
-       +\frac{2\mu}{|\Omega|}\int_{\partial\Omega}qR n_R .              \tag{4}
+       +\frac{\mu}{|\Omega|}\int_{\partial\Omega}qR n_R .              \tag{4}
 \]
 If only \(\|q\|_\infty\) is known, bound the last integral above by \(\|q\|_\infty\int_{\partial\Omega}R|n_R|\). At a fixed cross-sectional scale this geometric factor divided by volume grows with the major radius, so a small signed stress variation can give finite work. A perfectly conducting wall enforces magnetic tangency; it need not enforce \(q=0\).
 

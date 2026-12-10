@@ -90,3 +90,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-232](../../theory/shaped-wall-hot-cold-pulse.md). A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.
 
 [N-233](../../theory/shaped-wall-material-edge.md). A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.
+
+[N-234](../../theory/shaped-wall-magnetic-layer.md). Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test.

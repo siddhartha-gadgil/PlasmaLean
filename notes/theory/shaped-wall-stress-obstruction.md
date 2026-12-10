@@ -20,7 +20,7 @@ Let \(H\) be the harmonic vacuum comparison field in the filled vessel, \(B\) th
 
 \[
  2\mu_0\int_\Omega P+\int_\Omega B_Z^2
- =\int_\Omega H_Z^2+2\mu_0\int_{\partial\Omega}q R n_R .
+ =\int_\Omega H_Z^2+\mu_0\int_{\partial\Omega}q R n_R .
 \]
 
 The N-227 compact magnetic addition points purely in the toroidal direction. It preserves \(B_Z=H_Z\) exactly. The candidate also equals the vacuum field in a wall collar with \(p=p_e=0\). Hence \(\int_\Omega p=0\). This argument tests every point of the proposed hot core through its positive volume and requires no small-density or short-time expansion. [Weak-stress derivation and launch-field application](../reasoning/2026-12-10-shaped-wall-equilibrium/wall-stress-virial.md)
