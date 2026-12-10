@@ -118,6 +118,52 @@ theorem pulse_floor_of_upper_bound {T : ℝ} (X : ℝ → ℝ) (floor : ℝ)
 according to the balance, and the effective ripple is dimensionless. -/
 noncomputable def oneOverNuLoss (K epsilon nu : ℝ) : ℝ := K * epsilon ^ (3 / 2 : ℝ) / nu
 
+/-- Certify a finite pulse from cumulative losses. The regular population has a supplied
+1/ν envelope. An independently bounded rate accounts for particles or regimes outside that
+estimate. Both channels are included once in the model comparison. The floor can vary in
+time, and the ripple can exceed a nominal instantaneous threshold over part of the pulse. -/
+theorem pulse_floor_of_integrated_ripple {T : ℝ} (X floor : ℝ → ℝ)
+    (supply otherLoss neoLoss exceptional : PulseRate T) (K epsilon nu : ℝ → ℝ)
+    (balance : PulseBalance X supply otherLoss neoLoss)
+    (regular : IntervalIntegrable (fun s => oneOverNuLoss (K s) (epsilon s) (nu s)) volume 0 T)
+    (model : ∀ s ∈ Icc 0 T,
+      neoLoss.rate s ≤ oneOverNuLoss (K s) (epsilon s) (nu s) + exceptional.rate s)
+    (fits : ∀ t ∈ Icc 0 T,
+      (∫ s in (0 : ℝ)..t, oneOverNuLoss (K s) (epsilon s) (nu s)) + exceptional.total t ≤
+        residualAllowance (X 0) (floor t) supply otherLoss t) :
+    ∀ t ∈ Icc 0 T, floor t ≤ X t := by
+  let reg : PulseRate T := ⟨_, regular⟩
+  let upper : PulseRate T := ⟨fun s => reg.rate s + exceptional.rate s,
+    reg.integrable.add exceptional.integrable⟩
+  intro t ht
+  have cmp := neoLoss.total_mono upper model ht
+  have add : upper.total t = reg.total t + exceptional.total t :=
+    intervalIntegral.integral_add (reg.intervalIntegrable_prefix ht)
+      (exceptional.intervalIntegrable_prefix ht)
+  have spent : reg.total t + exceptional.total t ≤
+      residualAllowance (X 0) (floor t) supply otherLoss t := fits t ht
+  rw [add] at cmp
+  unfold residualAllowance at spent
+  linarith only [cmp, spent, balance t ht]
+
+/-- A pulse with constant unit supply starts at its floor. A linearly rising loss
+exceeds the supply throughout the last half of the pulse, while every prefix meets
+the same floor. The earlier supply is stored and pays for the late loss. -/
+theorem late_excess_meets_floor :
+    ∃ (loss : PulseRate 2) (X : ℝ → ℝ), PulseBalance X (PulseRate.const 2 1)
+      (PulseRate.const 2 0) loss ∧ X 0 = 1 ∧ X 2 = 1 ∧
+      (∀ t ∈ Icc 0 2, 1 ≤ X t) ∧ (∀ t ∈ Ioc 1 2, 1 < loss.rate t) := by
+  let loss : PulseRate 2 := ⟨id, continuous_id.intervalIntegrable 0 2⟩
+  let X : ℝ → ℝ := fun t => 1 + t - t ^ 2 / 2
+  refine ⟨loss, X, ?_, by norm_num [X], by norm_num [X], ?_, fun _ ht => ht.1⟩
+  · intro t _
+    have spent : loss.total t = t ^ 2 / 2 := by
+      simp [loss, PulseRate.total, integral_id]
+    simp [X, spent]
+  · intro t ht
+    dsimp [X]
+    nlinarith only [mul_nonneg ht.1 (sub_nonneg.mpr ht.2)]
+
 /-- Inverting the loss-rate allowance yields an explicit threshold on effective ripple. -/
 theorem oneOverNu_le_iff {K epsilon nu allowance : ℝ} (hK : 0 < K) (hε : 0 ≤ epsilon)
     (hν : 0 < nu) (ha : 0 ≤ allowance) :

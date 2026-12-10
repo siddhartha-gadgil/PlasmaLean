@@ -4020,6 +4020,42 @@
     "text": "10 december 2026 — a kinetic-energy floor requires a measured wall-force moment over a finite pulse (n-246) implementation plan"
   },
   {
+    "title": "10 December 2026 — Neutron escape from a protected fuel volume (N-247)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-neutron-escape-from-a-protected-fuel-volume-n-247",
+    "text": "10 december 2026 — neutron escape from a protected fuel volume (n-247) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A finite stack of pressure steps on the original magnetic surfaces (N-248)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-finite-stack-of-pressure-steps-on-the-original-magnetic-surfaces-n-248",
+    "text": "10 december 2026 — a finite stack of pressure steps on the original magnetic surfaces (n-248) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much entropy must the current in the shaped plasma produce? (N-249)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-entropy-must-the-current-in-the-shaped-plasma-produce-n-249",
+    "text": "10 december 2026 — how much entropy must the current in the shaped plasma produce? (n-249) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The marked tori require a change of field or pressure-surface spacing (N-250)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-marked-tori-require-a-change-of-field-or-pressure-surface-spacing-n-250",
+    "text": "10 december 2026 — the marked tori require a change of field or pressure-surface spacing (n-250) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Warped pressure surfaces through an actual N-220 torus (N-251)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-warped-pressure-surfaces-through-an-actual-n-220-torus-n-251",
+    "text": "10 december 2026 — warped pressure surfaces through an actual n-220 torus (n-251) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure drop requires poloidal current across the full toroidal ribbon (N-252)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-drop-requires-poloidal-current-across-the-full-toroidal-ribbon-n-252",
+    "text": "10 december 2026 — a pressure drop requires poloidal current across the full toroidal ribbon (n-252) implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",

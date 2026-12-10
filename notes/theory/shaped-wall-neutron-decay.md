@@ -55,3 +55,5 @@ At fixed template and fixed production horizon, all birth points are separated f
 ### What is collected
 
 The collector here is the passive liner enclosing the stated clearance. It credits kinetic energy carried there by intact free neutrons. Free beta decay produces a proton, an electron and an electron antineutrino. A proton can carry much of the lab kinetic energy of a fast decaying neutron. Recovering that energy requires a distinct charged-particle transport and capture budget. Additional blanket reaction energy, interceptors inside the stated clearance, and incident energy from charged fusion products also change the ledger. The calculation conditions on the stated birth bounds. Adding the beta daughters as self-consistent charge and current sources to the full shaped-device charged evolution would require a fresh evolution argument. [PDG neutron particle listing](https://pdglive.lbl.gov/Particle.action?node=S017)
+
+[N-247](shaped-wall-neutron-escape-area.md) proves a stronger exclusion from the protected fuel volume itself, even with an ideal collector at its boundary.

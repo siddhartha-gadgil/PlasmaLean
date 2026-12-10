@@ -86,6 +86,12 @@ public import PlasmaLean.Design.CollisionalAshBudget
 public import PlasmaLean.Design.FiniteBurnAshPressure
 public import PlasmaLean.Design.ShapedWallNeutronDecay
 public import PlasmaLean.Design.FinitePulseVirial
+public import PlasmaLean.Design.NeutronEscapeArea
+public import PlasmaLean.Theory.Equilibrium.MarkedShellRigidity
+public import PlasmaLean.Theory.Kinetic.CollisionalCurrentEntropy
+public import PlasmaLean.Theory.Equilibrium.PressureLeafHodge
+public import PlasmaLean.Theory.Equilibrium.WarpedPressureJet
+public import PlasmaLean.Theory.Equilibrium.FoliatedPressureCurrent
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

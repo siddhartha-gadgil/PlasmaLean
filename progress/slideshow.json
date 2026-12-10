@@ -210,6 +210,42 @@
      "text": "A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.",
      "status": "Time-integrated wall inequality checked; device load open",
      "kind": "partial"
+    },
+    {
+     "title": "Geometry of neutron escape",
+     "text": "At 95% participation the protected 16-second burn delivers less than 3.9 MeV of intact-neutron energy per deep birth, even to an ideal absorber at the hot boundary. At 98.5%, intact neutrons alone cannot repay full startup under the stated efficiencies.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Pressure steps on the original guide tori",
+     "text": "Any fixed finite stack of eligible original guide tori with limiting radii from 15/32 to 17/32 has zero free pressure jumps for sufficiently weak shaping in current-free bulk regions.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Entropy cost of carrying the plasma current",
+     "text": "The electron-ion relative velocity imposes an entropy-production floor proportional to squared conduction current under an explicit pair-moment bound. A finite pulse with prescribed current and entropy allowance requires a minimum carrier area.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Normal spacing of smooth pressure surfaces",
+     "text": "Smooth pressure depending only on signed distance near either marked torus requires a magnetic change exceeding four times the guide scale times the shaping amplitude. Warped pressure surfaces have a necessary angular spacing.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "A warped pressure layer through either marked torus",
+     "text": "Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "The poloidal current required for a pressure drop",
+     "text": "A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

@@ -116,3 +116,15 @@ The starting design and the search for pressure obstructions came from the user'
 [N-245](../../theory/shaped-wall-neutron-decay.md). For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.
 
 [N-246](../../theory/shaped-wall-finite-pulse-virial.md). A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.
+
+[N-247](../../theory/shaped-wall-neutron-escape-area.md). At 95% participation the protected 16-second burn delivers less than 3.9 MeV of intact-neutron energy per deep birth, even to an ideal absorber at the hot boundary. At 98.5%, intact neutrons alone cannot repay full startup under the stated efficiencies.
+
+[N-248](../../theory/shaped-wall-marked-shell-rigidity.md). Any fixed finite stack of eligible original guide tori with limiting radii from 15/32 to 17/32 has zero free pressure jumps for sufficiently weak shaping in current-free bulk regions.
+
+[N-249](../../theory/shaped-wall-collisional-current.md). The electron-ion relative velocity imposes an entropy-production floor proportional to squared conduction current under an explicit pair-moment bound. A finite pulse with prescribed current and entropy allowance requires a minimum carrier area.
+
+[N-250](../../theory/shaped-wall-pressure-leaf-hodge.md). Smooth pressure depending only on signed distance near either marked torus requires a magnetic change exceeding four times the guide scale times the shaping amplitude. Warped pressure surfaces have a necessary angular spacing.
+
+[N-251](../../theory/shaped-wall-warped-pressure-jet.md). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
+
+[N-252](../../theory/shaped-wall-poloidal-current.md). A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.

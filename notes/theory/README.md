@@ -296,3 +296,15 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Free-neutron lifetime and a remote shaped-wall collector](shaped-wall-neutron-decay.md) (N-245). For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.
 
 - [A kinetic-energy floor requires a measured wall-force moment over a finite pulse](shaped-wall-finite-pulse-virial.md) (N-246). A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.
+
+- [Neutron escape from a protected fuel volume](shaped-wall-neutron-escape-area.md) (N-247). At 95% participation the protected 16-second burn delivers less than 3.9 MeV of intact-neutron energy per deep birth, even to an ideal absorber at the hot boundary. At 98.5%, intact neutrons alone cannot repay full startup under the stated efficiencies.
+
+- [A finite stack of pressure steps on the original magnetic surfaces](shaped-wall-marked-shell-rigidity.md) (N-248). Any fixed finite stack of eligible original guide tori with limiting radii from 15/32 to 17/32 has zero free pressure jumps for sufficiently weak shaping in current-free bulk regions.
+
+- [How much entropy must the current in the shaped plasma produce?](shaped-wall-collisional-current.md) (N-249). The electron-ion relative velocity imposes an entropy-production floor proportional to squared conduction current under an explicit pair-moment bound. A finite pulse with prescribed current and entropy allowance requires a minimum carrier area.
+
+- [The marked tori require a change of field or pressure-surface spacing](shaped-wall-pressure-leaf-hodge.md) (N-250). Smooth pressure depending only on signed distance near either marked torus requires a magnetic change exceeding four times the guide scale times the shaping amplitude. Warped pressure surfaces have a necessary angular spacing.
+
+- [Warped pressure surfaces through an actual N-220 torus](shaped-wall-warped-pressure-jet.md) (N-251). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
+
+- [A pressure drop requires poloidal current across the full toroidal ribbon](shaped-wall-poloidal-current.md) (N-252). A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.
