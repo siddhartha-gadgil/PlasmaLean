@@ -1324,6 +1324,46 @@
    ]
   },
   {
+   "id": "shaped-wall-trace-thermal-equilibria",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a cold wall coexist with scalar force balance?",
+   "lead": "Two positive kinetic constructions exploit the two transverse pressure components. A separate momentum test on the original torus constrains the wall even when its kinetic pressure is anisotropic.",
+   "metrics": [
+    {
+     "value": "0.02 W/m²",
+     "label": "Upper gross incidence at the cold outer cut of the slab with both prescribed field vectors"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A stationary current between two genuine thermal reservoirs",
+     "text": "A neutral D/T/e layer connects the full hot and cold relativistic spectra with measured scalar pressure in exact force balance. A finite outer cut has incidence below 1 W/m². The two magnetic end strengths are attained asymptotically with a fixed direction.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A thermal layer matching both tilted field vectors",
+     "text": "One finite planar D/T/e equilibrium realizes both prescribed field vectors at its cuts, exact scalar force balance and the hot core floors. Its outer cut stays below 0.002 keV and 0.02 W/m². Its ideal potential energy is minimal for the stated slab displacements.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A kinetic wall test with unrestricted wall pressure anisotropy",
+     "text": "On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The rotating planar field reaches both end vectors on finite cuts.",
+   "boundary": "The slab has a hot inner cut and an unevaluated width. The original torus requires a closed layer and its own stability and reacting history.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-finite-exits",
    "eyebrow": "Research · 11 December 2026",
    "title": "How much radial transport fits inside a finite pulse?",

@@ -16,6 +16,12 @@
 
 **One pressure-bearing configuration on the N-220 outer wall has both prescribed rotational transforms and a nonnegative ideal-MHD potential energy for every admissible full-device perturbation.** The construction uses a plasma–vacuum interface inside a rigid perfectly conducting wall. It requires a toroidal sheet current. The energy controls displacement of the interface in a half-derivative Sobolev norm. Fluid relabelings can have zero energy. The proof does not give bulk displacement coercivity, stability to resistive perturbations or a burning plasma.
 
+## Verdict for the finite operating pulse
+
+The specified sharp 15 keV launch on the stable branch fails the wall or startup-energy test at every duration covered by its gap and reaction bounds. The diffuse, fuel-separated repair reaches a modeled absorbed gain of at least 1.69 in 1.5 s on a sufficiently dilated chamber. Its deuteron/electron current layer exerts a nonzero net scalar stress on an interior box through the whole pulse, including after time averaging. Either preparation therefore fails the common-equilibrium operating specification. The gain calculation uses a selected D–T reaction channel in a nonradiating kinetic model with an insulated specular liner. [Sharp-launch proof](../../theory/shaped-wall-finite-gap-triton-dose.md) · [Diffuse-pulse proof and physical assumptions](../../theory/shaped-wall-evolving-thermal-pedestal.md)
+
+A planar positive D/T/e current layer now reproduces both tilted fields, the thermal floors and exact measured scalar pressure with a cold outer cut. Its inner cut sees hot gas. Constructing a closed toroidal continuation while retaining the two magnetic marks and the measured kinetic pressure remains open. The first-exit estimates give a separate test of particle and energy loss throughout any such proposed pulse. [Rotating-field slab](../../theory/shaped-wall-thermal-trace-arc.md) · [Finite-time transport and literature](../../theory/shaped-wall-finite-first-passage.md) · [Source notes used in the candidate search](../2026-12-09-conceptual-stellarator-design/supplied-sources.md)
+
 ## How the stable configuration is selected
 
 Normalize the outer radius to one for the geometric construction. For physical formulas let \(a\) and \(b\) be the dimensional reference interface and outer radii, \(B_i\) the core guide field and \(\mu_0\) the permeability. Choose
@@ -308,3 +314,9 @@ The starting design and the search for pressure obstructions came from the user'
 [N-341](../../theory/shaped-wall-odd-angular-rigidity.md). In the original fixed vacuum guide, a source-free population with isotropic even angular distribution cannot sustain a hot core and cold edge on any open time interval with zero electric field and a specular wall. The proof allows arbitrary odd angular harmonics.
 
 [N-342](../../theory/shaped-wall-thermal-moment-width.md). With the measured nominal hot and cold moments, a stationary planar scalar equilibrium needs more than 1.1 mm even if its particle stress is anisotropic. An exactly gyrotropic layer would have to supply over 32 Pa (T m)² of the wall fourth moment from particles above 2 TeV under the 600 W/m² gross bound.
+
+[N-343](../../theory/shaped-wall-trace-thermal-equilibrium.md). A neutral D/T/e layer connects the full hot and cold relativistic spectra with measured scalar pressure in exact force balance. A finite outer cut has incidence below 1 W/m². The two magnetic end strengths are attained asymptotically with a fixed direction.
+
+[N-344](../../theory/shaped-wall-thermal-trace-arc.md). One finite planar D/T/e equilibrium realizes both prescribed field vectors at its cuts, exact scalar force balance and the hot core floors. Its outer cut stays below 0.002 keV and 0.02 W/m². Its ideal potential energy is minimal for the stated slab displacements.
+
+[N-345](../../theory/shaped-wall-kinetic-wall-impulse.md). On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km.

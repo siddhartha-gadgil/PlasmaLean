@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A kinetic wall test with unrestricted wall pressure anisotropy (11 December, N-345).** On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km. [Proof and scope](notes/theory/shaped-wall-kinetic-wall-impulse.md)
+
+**A thermal layer matching both tilted field vectors (11 December, N-344).** One finite planar D/T/e equilibrium realizes both prescribed field vectors at its cuts, exact scalar force balance and the hot core floors. Its outer cut stays below 0.002 keV and 0.02 W/m². Its ideal potential energy is minimal for the stated slab displacements. [Proof and scope](notes/theory/shaped-wall-thermal-trace-arc.md)
+
+**A stationary current between two genuine thermal reservoirs (11 December, N-343).** A neutral D/T/e layer connects the full hot and cold relativistic spectra with measured scalar pressure in exact force balance. A finite outer cut has incidence below 1 W/m². The two magnetic end strengths are attained asymptotically with a fixed direction. [Proof and scope](notes/theory/shaped-wall-trace-thermal-equilibrium.md)
+
 **How thin can a current layer be under scalar pressure balance? (11 December, N-342).** With the measured nominal hot and cold moments, a stationary planar scalar equilibrium needs more than 1.1 mm even if its particle stress is anisotropic. An exactly gyrotropic layer would have to supply over 32 Pa (T m)² of the wall fourth moment from particles above 2 TeV under the 600 W/m² gross bound. [Proof and scope](notes/theory/shaped-wall-thermal-moment-width.md)
 
 **Which higher angular harmonics can carry a stationary current? (11 December, N-341).** In the original fixed vacuum guide, a source-free population with isotropic even angular distribution cannot sustain a hot core and cold edge on any open time interval with zero electric field and a specular wall. The proof allows arbitrary odd angular harmonics. [Proof and scope](notes/theory/shaped-wall-odd-angular-rigidity.md)

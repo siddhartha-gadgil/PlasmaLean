@@ -9,6 +9,7 @@ public import PlasmaLean.Design.ProtectedPulsePerformance
 public import PlasmaLean.Design.ReflectedThermalPedestal
 public import PlasmaLean.Design.ShieldedPulseEquilibrium
 public import PlasmaLean.Design.TiltedKineticPulse
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Tactic
 
 /-!
@@ -192,5 +193,56 @@ theorem performance_and_obstruction {V : NNReal} {m : ProtectedPulsePerformance.
       3 * (mean - exterior) + excess / (2 * μ) ≠ 0 :=
   ⟨ProtectedPulsePerformance.performance pulse,
     no_gate_balance hot permeability orthogonal nonneg field⟩
+
+/-- Integrated normal component of the momentum flux on a rectangular
+physical probe. The three signed terms are its three pairs of opposite faces. -/
+@[expose] def prismFlux (a b : Fin 3 → ℝ) (F : (Fin 3 → ℝ) → Fin 3 → ℝ) : ℝ :=
+  ∑ i : Fin 3,
+    ((∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), F (i.insertNth (b i) y) i) -
+     (∫ y in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), F (i.insertNth (a i) y) i))
+
+/-- A smooth physical stress row with zero divergence has exactly zero
+resultant on these six faces. -/
+theorem prism_flux_zero (a b : Fin 3 → ℝ) (order : a ≤ b)
+    (F : (Fin 3 → ℝ) → Fin 3 → ℝ) (dF : (Fin 3 → ℝ) → (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ))
+    (cont : ContinuousOn F (Icc a b))
+    (der : ∀ x ∈ (Set.pi univ fun i => Ioo (a i) (b i)), HasFDerivAt F (dF x) x)
+    (balance : ∀ x ∈ Icc a b, ∑ i : Fin 3, dF x (Pi.single i 1) i = 0) :
+    prismFlux a b F = 0 := by
+  let div := fun x => ∑ i : Fin 3, dF x (Pi.single i 1) i
+  have ae : div =ᵐ[volume.restrict (Icc a b)] (fun _ => (0 : ℝ)) :=
+    (ae_restrict_iff' measurableSet_Icc).mpr (Filter.Eventually.of_forall balance)
+  have integ : IntegrableOn div (Icc a b) := (integrable_zero _ _ _).congr ae.symm
+  have h := integral_divergence_of_hasFDerivAt_off_countable a b order F dF ∅
+    Set.countable_empty cont (fun x hx => der x hx.1) integ
+  change (∫ x in Icc a b, div x) = prismFlux a b F at h
+  rw [← h, integral_congr_ae ae, integral_zero]
+
+/-- The common-equilibrium interface fails if a physically realized history
+has a positive measured resultant on a probe where that very equilibrium
+requires a divergence-free scalar stress. -/
+theorem no_robust_pedestal {D Θ E : Type*} {V : NNReal} (c : Bridge.DesignContracts D Θ E)
+    (kinetics : D → Θ → E → PulseKinetics 1.5)
+    (realizes : D → Θ → E → PulseHistory 1.5 → Prop)
+    (design : D) (U : Set Θ) {θ : Θ} (admissible : θ ∈ U)
+    (a b : Fin 3 → ℝ) (order : a ≤ b)
+    (row : E → (Fin 3 → ℝ) → Fin 3 → ℝ)
+    (dRow : E → (Fin 3 → ℝ) → (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ))
+    (cont : ∀ e, ContinuousOn (row e) (Icc a b))
+    (smooth : ∀ e x, x ∈ (Set.pi univ fun i => Ioo (a i) (b i)) →
+      HasFDerivAt (row e) (dRow e x) x)
+    (equilibrium : ∀ e, c.equilibrium design θ e → ∀ x ∈ Icc a b,
+      ∑ i : Fin 3, dRow e x (Pi.single i 1) i = 0)
+    (measured : ∀ e h, realizes design θ e h → 0 < prismFlux a b (row e)) :
+    ¬ Bridge.RobustDesign (c.withFinitePulse (fun _ _ =>
+      ProtectedPulsePerformance.operatingPoint V) kinetics realizes) design U := by
+  intro robust
+  obtain ⟨e, h, he, _, same, _, _, _⟩ :=
+    (Bridge.DesignContracts.robust_withFinitePulse_iff c
+      (fun _ _ => ProtectedPulsePerformance.operatingPoint V) kinetics realizes design U).mp
+        robust θ admissible
+  exact (measured e h same).ne' (prism_flux_zero a b order (row e) (dRow e) (cont e)
+    (smooth e) (equilibrium e he))
+
 
 end PlasmaLean.Design.EvolvingThermalPedestal

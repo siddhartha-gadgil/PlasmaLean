@@ -185,6 +185,9 @@ public import PlasmaLean.Design.ConformalWallCurrent
 public import PlasmaLean.Design.FinitePulseFirstPassage
 public import PlasmaLean.Design.OddAngularRigidity
 public import PlasmaLean.Design.ThermalMomentWidth
+public import PlasmaLean.Design.TraceThermalEquilibrium
+public import PlasmaLean.Design.ShapedThermalTraceArc
+public import PlasmaLean.Design.KineticWallImpulse
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
