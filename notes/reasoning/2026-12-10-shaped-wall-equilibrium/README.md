@@ -242,3 +242,7 @@ The starting design and the search for pressure obstructions came from the user'
 [N-308](../../theory/shaped-wall-shielded-pulse-equilibrium.md). In the protected pulse an interior cut still has its cold vacuum-reference traction. Throughout the 1.5-second gate a static fit to the measured hot pressure would require over 546 kPa of additional horizontal traction moment per unit enclosed volume. This permits arbitrary finite-energy fields and balanced internal sheets.
 
 [N-309](../../theory/shaped-wall-cold-mantle-current.md). For an initially neutral cold mantle with zero initial electric field and isotropic charge-weighted second velocity moment, the prescribed relaxation makes a nonzero force-free current incompatible with a magnetic field fixed on any positive interval, under the stated conducting boundary conditions.
+
+[N-310](../../theory/shaped-wall-cold-quadrupole-carriers.md). In a flat periodic 5 T helix, a smooth deuteron and electron preparation cancels the initial current derivative while preserving its total pressure tensor. A signed component of the magnetic field departs at fourth order.
+
+[N-311](../../theory/shaped-wall-cold-current-residence.md). In the periodic cold 5 T benchmark, static field maintenance with zero electric field ends before 50.4 ps for arbitrary angular spectra at the measured energy. The pressure-isotropic launch gives 25.2 ps. A separate tensor test retains the current, geometry and boundary fluxes of a curved mantle.

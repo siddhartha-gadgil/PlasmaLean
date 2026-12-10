@@ -152,6 +152,8 @@ public import PlasmaLean.Design.AxisymmetricSheetTrace
 public import PlasmaLean.Design.FiniteTransformOrdering
 public import PlasmaLean.Design.ShieldedPulseEquilibrium
 public import PlasmaLean.Design.ColdMantleCurrent
+public import PlasmaLean.Design.ColdQuadrupoleCarriers
+public import PlasmaLean.Design.ColdCurrentResidence
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

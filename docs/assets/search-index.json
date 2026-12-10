@@ -108,6 +108,12 @@
     "text": "can equilibrium be maintained during the measured burn? the pressure and its production can be measured on the same pulse as the field. an interior cold collar also makes its surrounding stress measurable. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
   },
   {
+    "title": "Can a dilute cold gas hold a steady current?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-cold-current-duration",
+    "text": "can a dilute cold gas hold a steady current? two angular components of the deuteron and electron distributions cancel the initial current loss in a magnetized periodic slab. their subsequent motion produces a pressure difference with bounded storage. the time estimate allows arbitrary higher velocity harmonics and uses a finite kinetic-energy bound."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4492,6 +4498,18 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-can-the-cold-gas-sustain-a-force-free-current-around-the-pressure-core-n-309",
     "text": "11 december 2026 — can the cold gas sustain a force-free current around the pressure core? (n-309) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cold quadrupole carriers that cancel collisional current loss at ignition (N-310)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cold-quadrupole-carriers-that-cancel-collisional-current-loss-at-ignition-n-310",
+    "text": "11 december 2026 — cold quadrupole carriers that cancel collisional current loss at ignition (n-310) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How long can the compensated cold current carry a static magnetic helix? (N-311)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-long-can-the-compensated-cold-current-carry-a-static-magnetic-helix-n-311",
+    "text": "11 december 2026 — how long can the compensated cold current carry a static magnetic helix? (n-311) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

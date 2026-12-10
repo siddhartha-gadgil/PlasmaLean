@@ -934,6 +934,40 @@
    ]
   },
   {
+   "id": "shaped-wall-cold-current-duration",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a dilute cold gas hold a steady current?",
+   "lead": "Two angular components of the deuteron and electron distributions cancel the initial current loss in a magnetized periodic slab. Their subsequent motion produces a pressure difference with bounded storage.",
+   "metrics": [
+    {
+     "value": "25.2 ps",
+     "label": "Upper limit on a static interval for the compensated 5 T slab preparation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Cold particles can cancel the initial collisional current loss",
+     "text": "In a flat periodic 5 T helix, a smooth deuteron and electron preparation cancels the initial current derivative while preserving its total pressure tensor. A signed component of the magnetic field departs at fourth order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How long can the cold gas maintain the static helix?",
+     "text": "In the periodic cold 5 T benchmark, static field maintenance with zero electric field ends before 50.4 ps for arbitrary angular spectra at the measured energy. The pressure-isotropic launch gives 25.2 ps. A separate tensor test retains the current, geometry and boundary fluxes of a curved mantle.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The time estimate allows arbitrary higher velocity harmonics and uses a finite kinetic-energy bound.",
+   "boundary": "The numerical time limit is for a periodic helix in the stated collision model. Applying the curved-vessel test requires its actual kinetic boundary fluxes and current geometry.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
