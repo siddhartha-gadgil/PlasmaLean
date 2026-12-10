@@ -198,6 +198,9 @@ public import PlasmaLean.Design.GyrotropicWallResidual
 public import PlasmaLean.Design.MinorRadiusForce
 public import PlasmaLean.Design.GrazingWallGyrotropy
 public import PlasmaLean.Design.PairedGrazingWall
+public import PlasmaLean.Design.AngularWallBudget
+public import PlasmaLean.Design.TransverseWallPopulation
+public import PlasmaLean.Design.DriftingThermalWall
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

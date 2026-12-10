@@ -180,6 +180,12 @@
     "text": "when does the curved wall force an isotropic pressure? the magnetic field and the specular reflection law sample four particle velocities at each wall point. a mixed curvature of the actual harmonic field constrains its angular distributions. a gyroangle-independent distribution at the material over an interval forces isotropy on a patch where local collision sources agree after rotation. the rest of the wall can contribute zero and the operating limit is still exceeded."
   },
   {
+    "title": "How tangential must the wall population be?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-power",
+    "text": "how tangential must the wall population be? the material power cap constrains angular populations even at one instant. transporting a low-power nongyrotropic population into the actual curved wall collar exposes a separate incompatibility with the frozen magnetic field. the wall tests now distinguish angular pressure, proper thermal pressure carried by drifting species, and the current produced inside the material collar."
+  },
+  {
     "title": "How much radial transport fits inside a finite pulse?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-finite-exits",
@@ -4846,6 +4852,24 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-collisions-at-paired-points-of-the-shaped-wall-n-355",
     "text": "11 december 2026 — collisions at paired points of the shaped wall (n-355) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Wall power bounds the thermal pressure and angular entropy (N-356)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-wall-power-bounds-the-thermal-pressure-and-angular-entropy-n-356",
+    "text": "11 december 2026 — wall power bounds the thermal pressure and angular entropy (n-356) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cold specular particles in an actual curved wall collar (N-357)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cold-specular-particles-in-an-actual-curved-wall-collar-n-357",
+    "text": "11 december 2026 — cold specular particles in an actual curved wall collar (n-357) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Gross wall power of tangentially drifting thermal populations (N-358)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-gross-wall-power-of-tangentially-drifting-thermal-populations-n-358",
+    "text": "11 december 2026 — gross wall power of tangentially drifting thermal populations (n-358) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

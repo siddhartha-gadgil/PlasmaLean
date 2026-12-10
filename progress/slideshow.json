@@ -1472,6 +1472,46 @@
    ]
   },
   {
+   "id": "shaped-wall-angular-power",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How tangential must the wall population be?",
+   "lead": "The material power cap constrains angular populations even at one instant. Transporting a low-power nongyrotropic population into the actual curved wall collar exposes a separate incompatibility with the frozen magnetic field.",
+   "metrics": [
+    {
+     "value": "99.93%",
+     "label": "Minimum fraction of kinetic trace carried within 3.59 degrees of the tangent plane at the operating readout"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the wall plasma can have isotropic thermal pressure?",
+     "text": "At the qualifying 600 W/m² readout, more than 99.93% of kinetic trace must lie within 3.59 degrees of the tangent plane. Even an isotropic angular subpopulation can supply less than 0.01789% of the total trace pressure. The bounds allow arbitrary angular distributions elsewhere.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a distribution avoid grazing and carry the wall pressure?",
+     "text": "A neutral, smooth stationary test-particle collar on the actual curved wall can have low incident power and vanish near grazing. Its interior current has a nonzero normal derivative at the material, which rules out a self-consistent realization with the prescribed harmonic field.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can separately drifting thermal species support the cold wall?",
+     "text": "Wall-tangent species drifts allow less than 18.47 Pa of mean proper thermal pressure at 600 W/m² when each population is isotropic in its own rest frame and the electron gas has one such frame. With material-frame edge thermometry under the stated 100 eV cap, a single isotropic electron rest population also excludes D/T ions with arbitrary angular distributions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The wall tests now distinguish angular pressure, proper thermal pressure carried by drifting species, and the current produced inside the material collar.",
+   "boundary": "Gyroangle-dependent, evolving populations with a different current or pressure supply still require a common kinetic and equilibrium construction.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-finite-exits",
    "eyebrow": "Research · 11 December 2026",
    "title": "How much radial transport fits inside a finite pulse?",

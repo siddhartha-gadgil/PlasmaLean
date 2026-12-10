@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can separately drifting thermal species support the cold wall? (11 December, N-358).** Wall-tangent species drifts allow less than 18.47 Pa of mean proper thermal pressure at 600 W/m² when each population is isotropic in its own rest frame and the electron gas has one such frame. With material-frame edge thermometry under the stated 100 eV cap, a single isotropic electron rest population also excludes D/T ions with arbitrary angular distributions. [Proof and scope](notes/theory/shaped-wall-drifting-thermal-wall.md)
+
+**Can a distribution avoid grazing and carry the wall pressure? (11 December, N-357).** A neutral, smooth stationary test-particle collar on the actual curved wall can have low incident power and vanish near grazing. Its interior current has a nonzero normal derivative at the material, which rules out a self-consistent realization with the prescribed harmonic field. [Proof and scope](notes/theory/shaped-wall-transverse-wall-population.md)
+
+**How much of the wall plasma can have isotropic thermal pressure? (11 December, N-356).** At the qualifying 600 W/m² readout, more than 99.93% of kinetic trace must lie within 3.59 degrees of the tangent plane. Even an isotropic angular subpopulation can supply less than 0.01789% of the total trace pressure. The bounds allow arbitrary angular distributions elsewhere. [Proof and scope](notes/theory/shaped-wall-angular-budget.md)
+
 **Do local collisions change the curved-wall verdict? (11 December, N-355).** Independent of the local collision rate, gyrotropic material traces of all participating populations through an operating interval force isotropy on a certified patch. With the specified neutral semiclassical wall, its contribution alone places the whole-wall mean gross incidence above 1144 W/m². [Proof and scope](notes/theory/shaped-wall-paired-grazing.md)
 
 **What can the distribution at a specular wall sustain? (11 December, N-354).** On the original harmonic guide, a smooth collisionless trace gyrotropic only at the wall throughout an interval must be isotropic there. The qualifying operating point exceeds 104 MW/m². An endpoint test also excludes certain pulses with gyrotropy only in the time-averaged even distribution. [Proof and scope](notes/theory/shaped-wall-grazing-gyrotropy.md)
