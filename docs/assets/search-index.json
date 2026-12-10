@@ -4086,6 +4086,24 @@
     "text": "10 december 2026 — a five-second reacting core with velocity-changing collisions (n-256) implementation plan"
   },
   {
+    "title": "10 December 2026 — Four-percent fuel burn with energy-conserving velocity relaxation (N-257)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-four-percent-fuel-burn-with-energy-conserving-velocity-relaxation-n-257",
+    "text": "10 december 2026 — four-percent fuel burn with energy-conserving velocity relaxation (n-257) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A closed collision model for the reacting fuel, electrons and alpha ash (N-258)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-closed-collision-model-for-the-reacting-fuel-electrons-and-alpha-ash-n-258",
+    "text": "10 december 2026 — a closed collision model for the reacting fuel, electrons and alpha ash (n-258) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A whole-cycle neutron bound independent of burn duration and burn fraction (N-259)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-whole-cycle-neutron-bound-independent-of-burn-duration-and-burn-fraction-n-259",
+    "text": "10 december 2026 — a whole-cycle neutron bound independent of burn duration and burn fraction (n-259) implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",

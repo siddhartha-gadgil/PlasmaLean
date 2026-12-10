@@ -316,3 +316,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Where the neutron energy goes by the first three-percent burn](shaped-wall-neutron-daughter-pulse.md) (N-255). In the collisionless narrow-fuel model, at least 0.495% of deep neutrons decay before the first 3% burn and each decay deposits over 11.84 MeV into charged daughters at birth. With at most 0.0064 other events per initial pair the specified prompt cycle misses startup.
 
 - [A five-second reacting core with velocity-changing collisions](shaped-wall-collisional-thermal-burn.md) (N-256). A homogeneous 15 keV thermal-bath model at the specified density burns 4% of each fuel before five seconds while both fuels stay above 10 keV. At 99% protected volume, an intact-neutron-only cycle through that crossing returns less than 83 keV against at least 90 keV of startup.
+
+- [Four-percent fuel burn with energy-conserving velocity relaxation](shaped-wall-closed-collisional-burn.md) (N-257). With no external fuel heat, independent self-collisions in D and T give a four-percent passage between 2.49 and 10.87 seconds. Both ion pressure temperatures stay above 10.06 keV through the crossing.
+
+- [A closed collision model for the reacting fuel, electrons and alpha ash](shaped-wall-coupled-collisional-burn.md) (N-258). A homogeneous closed four-species collision model at 15 keV initial temperature reaches four-percent burn before 6.2 seconds. With zero mean CM emission direction per incident pair, the gate exceeds 1.04 MPa even while the ash exchanges energy with the fuels and electrons.
+
+- [A whole-cycle neutron bound independent of burn duration and burn fraction](shaped-wall-any-horizon-neutron-budget.md) (N-259). At nominal density and at least 99.73% protected fuel, intact neutrons cannot repay full 15 keV startup for any burn duration or fraction. At 99.9% protection a density increase sufficient for break-even violates a 5.05 T ceiling in the stated unforced, flux-preserving static vessel.

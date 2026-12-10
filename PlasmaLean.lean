@@ -96,6 +96,9 @@ public import PlasmaLean.Theory.Equilibrium.ToroidalTransverseVirial
 public import PlasmaLean.Theory.Equilibrium.MeridianSeedObstruction
 public import PlasmaLean.Design.NeutronDaughterPulse
 public import PlasmaLean.Design.CollisionalThermalBurn
+public import PlasmaLean.Design.ClosedCollisionalBurn
+public import PlasmaLean.Design.CoupledCollisionalBurn
+public import PlasmaLean.Design.ProtectedNeutronYield
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
