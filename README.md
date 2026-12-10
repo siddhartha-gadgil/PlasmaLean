@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**How much field change does a low-incidence material wall require? (10 December, N-293).** A 600 W/m² gross incidence cap limits the weighted mean wall pressure to less than 18.5 Pa in the stated wall model. A static field supporting the operating core must change by more than 19.17 mT in the bore or increase the wall RMS strength by more than 19.17 mT, with no transition pressure measurement. [Proof and scope](notes/theory/shaped-wall-wall-pressure-field-budget.md)
+
+**Can any pressure-matched history on the harmonic field meet the pulse target? (10 December, N-292).** The fixed harmonic field cannot supply both scalar-MHD equilibrium and the declared operating point in a filled vessel with the specified locally neutral, passive kinetic wall trace. The operating pressure forces at least 100.45 MW/m² of gross wall incidence against a 600 W/m² cap, even with anisotropic spectra. [Proof and scope](notes/theory/shaped-wall-harmonic-pulse-wall-exclusion.md)
+
+**Can unresolved magnetic fluctuations support the mean pressure? (10 December, N-291).** The measured finite-pulse pressure contrast requires over 522 mT RMS magnetic fluctuations if the mean field stays within 1 mT of the guide and only magnetic stress supplies the balance. When both field variations stay below 1 mT, over 109 kPa of averaged work is missing from that balance. [Proof and scope](notes/theory/shaped-wall-mean-burn-stress.md)
+
+**How little charged power can an anisotropic wall population carry? (10 December, N-290).** For a locally neutral, specular D/T/e/helium wall trace obeying semiclassical electron occupation, at least 430 kPa normal and at most 481 kPa scalar kinetic pressure require over 100 MW/m² gross charged incidence. The bound allows different ion and electron temperatures and arbitrary angular distributions. [Proof and scope](notes/theory/shaped-wall-fermion-wall-pressure.md)
+
 **Can net plasma charge keep both thermal species off the wall? (10 December, N-289).** With persistent lab-frame isotropy for the mobile charges, momentum-even sources and a connected conducting wall, at least one hot charge sign reaches the wall with gross incidence above 28.6 GW/m² under the stated density and temperature floors. The test permits arbitrary net charge and finite momentum support. [Proof and scope](notes/theory/shaped-wall-charged-edge-incidence.md)
 
 **Can a static field reproduce the burning pressure profile? (10 December, N-288).** Throughout the fixed 1.5-second pulse a static equilibrium fitting both pressure measurements within 10 kPa needs a field more than 27 mT RMS from the actual field, under the guide and response bounds. At the four-percent core crossing the gaps exceed 36 mT for the dense edge and 69 mT for the dilute edge. [Proof and scope](notes/theory/shaped-wall-burn-equilibrium-distance.md)

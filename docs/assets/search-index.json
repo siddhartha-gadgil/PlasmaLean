@@ -72,6 +72,12 @@
     "text": "what do charge and physical size allow? a spectral comparison constrains the wall power of an isotropic plasma. the proper width of a prescribed density band gives a separate relativistic limit on dilation. net plasma charge, a cutoff in particle energy and a finite pulse are included in the isotropic test."
   },
   {
+    "title": "Can the original harmonic field support an operating plasma?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-operating-equilibrium",
+    "text": "can the original harmonic field support an operating plasma? in a filled vessel a harmonic guide in scalar equilibrium requires constant pressure up to the gas side of the wall. electron occupation limits how much normal pressure charged particles can supply at a given incident power. the exclusion uses the density, temperature and incident power of one history. a separate force test prices a departure from the harmonic guide using only hot-core and wall observations."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4336,6 +4342,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-a-conducting-wall-must-see-one-sign-of-an-isotropic-hot-plasma-n-289",
     "text": "10 december 2026 — a conducting wall must see one sign of an isotropic hot plasma (n-289) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Electron occupation limits the reduction of wall incidence by cooling (N-290)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-electron-occupation-limits-the-reduction-of-wall-incidence-by-cooling-n-290",
+    "text": "10 december 2026 — electron occupation limits the reduction of wall incidence by cooling (n-290) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can unresolved field fluctuations support the burning plasma? (N-291)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-unresolved-field-fluctuations-support-the-burning-plasma-n-291",
+    "text": "10 december 2026 — can unresolved field fluctuations support the burning plasma? (n-291) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure-matched material wall excludes the frozen harmonic operating point (N-292)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-matched-material-wall-excludes-the-frozen-harmonic-operating-point-n-292",
+    "text": "10 december 2026 — a pressure-matched material wall excludes the frozen harmonic operating point (n-292) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Wall incidence and the field needed to support a hot core (N-293)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-wall-incidence-and-the-field-needed-to-support-a-hot-core-n-293",
+    "text": "10 december 2026 — wall incidence and the field needed to support a hot core (n-293) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

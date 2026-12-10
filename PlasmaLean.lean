@@ -131,6 +131,10 @@ public import PlasmaLean.Design.IsobaricHeatControl
 public import PlasmaLean.Design.IsolatedGuideStress
 public import PlasmaLean.Design.BurnEquilibriumDistance
 public import PlasmaLean.Theory.Kinetic.ChargedEdgeIncidence
+public import PlasmaLean.Design.FermionWallPressure
+public import PlasmaLean.Design.MeanBurnStress
+public import PlasmaLean.Design.HarmonicPulseWallExclusion
+public import PlasmaLean.Design.WallPressureFieldBudget
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

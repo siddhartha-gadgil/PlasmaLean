@@ -636,6 +636,12 @@
      "text": "Bounded cooling per existing alpha cannot regulate the initially ash-free ignition. An alternative fluid model maintains uniform pressure by transferring energy and momentum to a neutral receiver at each reaction. Its dense wall still exceeds the incidence limit.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "Can unresolved magnetic fluctuations support the mean pressure?",
+     "text": "The measured finite-pulse pressure contrast requires over 522 mT RMS magnetic fluctuations if the mean field stays within 1 mT of the guide and only magnetic stress supplies the balance. When both field variations stay below 1 mT, over 109 kPa of averaged work is missing from that balance.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
    "progress": "The equilibrium test uses interior measurements. A trial static equilibrium may have different coils, currents and transition pressure.",
@@ -670,10 +676,50 @@
      "text": "In a horizon-free Einstein initial-data realization with an untrapped enclosing boundary, the dense cold collar has proper width below 4.0 × 10¹⁵ m and the common hot band below 4.4 × 10¹⁶ m. A separate flat-space guide calculation counts the stresses of an isolated installation.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "How little charged power can an anisotropic wall population carry?",
+     "text": "For a locally neutral, specular D/T/e/helium wall trace obeying semiclassical electron occupation, at least 430 kPa normal and at most 481 kPa scalar kinetic pressure require over 100 MW/m² gross charged incidence. The bound allows different ion and electron temperatures and arbitrary angular distributions.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
    "progress": "Net plasma charge, a cutoff in particle energy and a finite pulse are included in the isotropic test.",
    "boundary": "An anisotropic transition can evade the incidence argument. The proper-width ceiling assumes an Einstein initial-data realization and leaves a finite range of possible sizes.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-operating-equilibrium",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Can the original harmonic field support an operating plasma?",
+   "lead": "In a filled vessel a harmonic guide in scalar equilibrium requires constant pressure up to the gas side of the wall. Electron occupation limits how much normal pressure charged particles can supply at a given incident power.",
+   "metrics": [
+    {
+     "value": ">100 MW/m²",
+     "label": "Gross charged incidence forced by the pressure of the operating core in the specified wall model"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can any pressure-matched history on the harmonic field meet the pulse target?",
+     "text": "The fixed harmonic field cannot supply both scalar-MHD equilibrium and the declared operating point in a filled vessel with the specified locally neutral, passive kinetic wall trace. The operating pressure forces at least 100.45 MW/m² of gross wall incidence against a 600 W/m² cap, even with anisotropic spectra.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much field change does a low-incidence material wall require?",
+     "text": "A 600 W/m² gross incidence cap limits the weighted mean wall pressure to less than 18.5 Pa in the stated wall model. A static field supporting the operating core must change by more than 19.17 mT in the bore or increase the wall RMS strength by more than 19.17 mT, with no transition pressure measurement.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The exclusion uses the density, temperature and incident power of one history. A separate force test prices a departure from the harmonic guide using only hot-core and wall observations.",
+   "boundary": "The harmonic-field exclusion assumes a locally neutral semiclassical wall trace with passive energy return and kinetic normal stress consistent with the scalar equilibrium pressure. The pressure-budget calculation uses its stated kinetic wall law.",
    "evidence": [
     {
      "label": "Research graph and proof status",
