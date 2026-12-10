@@ -192,6 +192,12 @@
      "text": "With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.",
      "status": "Physical exhaust or pressure change needed; actual realization open",
      "kind": "partial"
+    },
+    {
+     "title": "Charged energy at 3% and 4% burn",
+     "text": "With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.",
+     "status": "Two pressure-limited operating choices excluded",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

@@ -33,7 +33,7 @@ cycle imply an extensive pressure or exhaust budget, even if internal
 collisions completely transfer alpha energy to electrons and other ions.
 Y is the event count times the joule-per-MeV conversion. -/
 theorem retained_energy_or_exhaust {PV₀ PV E₀ E Y exported : ℝ} (hP : 0 < PV₀)
-    (hstart : 1.5 * PV₀ ≤ E₀) (hcycle : E₀ < 0.2 * 17.589 * Y)
+    (hstart : 1.5 * PV₀ ≤ E₀) (hcycle : E₀ < 0.2 * 17.590 * Y)
     (hretain : E₀ + 2.33 * Y ≤ E + exported) (hpressure : 7 * E ≤ 12 * PV) :
     2.49 * PV₀ < 12 / 7 * PV + exported := by
   linarith only [hstart, hcycle, hretain, hpressure, hP]

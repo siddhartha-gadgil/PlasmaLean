@@ -4002,6 +4002,12 @@
     "text": "10 december 2026 — how much alpha energy must leave a pressure-limited burn? (n-243) implementation plan"
   },
   {
+    "title": "10 December 2026 — Can a relativistic tail carry the energy at the two burn milestones? (N-244)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-a-relativistic-tail-carry-the-energy-at-the-two-burn-milestones-n-244",
+    "text": "10 december 2026 — can a relativistic tail carry the energy at the two burn milestones? (n-244) implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",

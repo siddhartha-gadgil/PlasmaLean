@@ -46,10 +46,10 @@ theorem three_percent_load {events rise : ℝ} (hy : 0.03 * 5e19 ≤ events)
 
 /-- Eliminate reaction count between full-startup net electricity and the
 pressure increase. This uses the same event population for both quantities.
-Each credited event supplies at most 17.589 MeV of nuclear energy. -/
+Each credited event supplies at most 17.590 MeV of nuclear energy. -/
 theorem required_headroom {initial rise count mev : ℝ} (hp : 0 < initial)
     (hf : 1.55 * mev * count ≤ rise)
-    (gain : 3 / 2 * initial < 0.2 * 17.589 * mev * count) :
+    (gain : 3 / 2 * initial < 0.2 * 17.590 * mev * count) :
     0.66 * initial < rise := by
   linarith only [hf, gain, hp]
 
@@ -59,7 +59,7 @@ The result is stated already per unit full volume. -/
 theorem core_fraction_headroom {initial rise total localCount mev : ℝ}
     (hp : 0 < initial) (hunit : 0 < mev) (hf : 1.55 * mev * localCount ≤ rise)
     (share : 0.95 * total ≤ localCount)
-    (gain : 3 / 2 * initial < 0.2 * 17.589 * mev * total) :
+    (gain : 3 / 2 * initial < 0.2 * 17.590 * mev * total) :
     0.627 * initial < rise := by
   linarith only [hf, gain, mul_le_mul_of_nonneg_left share hunit.le, hp]
 

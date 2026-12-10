@@ -727,6 +727,14 @@ run_cmd do
 #print axioms PlasmaLean.Design.CollisionalAshBudget.narrow_share
 #print axioms PlasmaLean.Design.CollisionalAshBudget.close_liner_volume
 #print axioms PlasmaLean.Design.CollisionalAshBudget.thin_liner_exhaust
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.alpha_cm_energy
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.mean_yields
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.gate_balance
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.narrow_export
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.broad_export
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.mean_yield_exports
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.neutron_only_pressure_or_exhaust
+#print axioms PlasmaLean.Design.FiniteBurnAshPressure.neutron_only_liner_exhaust
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

@@ -83,6 +83,7 @@ public import PlasmaLean.Design.ThermalWindowBurn
 public import PlasmaLean.Design.ShapedWallNeutronFlight
 public import PlasmaLean.Design.RetainedAshPressure
 public import PlasmaLean.Design.CollisionalAshBudget
+public import PlasmaLean.Design.FiniteBurnAshPressure
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

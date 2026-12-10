@@ -290,3 +290,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A finite reacting core, delayed neutron collection and the pressure of retained ash](shaped-wall-reacting-core.md) (N-242). A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.
 
 - [How much alpha energy must leave a pressure-limited burn?](shaped-wall-ash-exhaust.md) (N-243). With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.
+
+- [Can a relativistic tail carry the energy at the two burn milestones?](shaped-wall-burn-pressure.md) (N-244). With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.
