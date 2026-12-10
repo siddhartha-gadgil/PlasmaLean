@@ -1927,6 +1927,8 @@ run_cmd do
 #print axioms PlasmaLean.Design.ReactingTraceArc.performance_and_fuel_virial
 #print axioms PlasmaLean.Design.ReactingTraceArc.ignition_at_fixed_size
 #print axioms PlasmaLean.Design.ReactingTraceArc.causal_length
+#print axioms PlasmaLean.Design.ReactingTraceArc.necessary_prompt_heat
+#print axioms PlasmaLean.Design.ReactingTraceArc.initial_ash_credit
 #print axioms PlasmaLean.Design.ReactingTraceArc.duration_of_virial_tolerance
 #print axioms PlasmaLean.Design.ReactingTraceArc.position_stress_divergence
 #print axioms PlasmaLean.Design.ReactingTraceArc.stress_component_integral_zero

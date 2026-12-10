@@ -158,6 +158,21 @@ construction. The minor length is in metres and the pulse duration in seconds. -
 theorem causal_length {minorLength : ℝ} (buffer : 299792458 * 1.5 < 0.002 * minorLength) :
     224844343500 < minorLength := by linarith only [buffer]
 
+/-- Average prompt heating required at ignition if the only new thermal
+trace comes from adding kinetic energy to particles. Values are per accepted
+reaction in keV, and the comparison alpha energy is 3500 keV. -/
+theorem necessary_prompt_heat {debit credit heat : ℝ} (removed : 15.9984 < debit)
+    (offset : debit ≤ credit) (kinetic : credit ≤ 2 * heat) :
+    7.9992 < heat ∧ 0.00228 < heat / 3500 := by
+  constructor <;> linarith only [removed, offset, kinetic]
+
+/-- Bounded heating per existing fast alpha gives no thermal pressure
+credit at the initially ash-free instant. -/
+theorem initial_ash_credit {credit cap stock : ℝ} (positive : 0 ≤ credit)
+    (bounded : credit ≤ cap * stock) (empty : stock = 0) : credit = 0 := by
+  rw [empty, mul_zero] at bounded
+  exact le_antisymm bounded positive
+
 /-- Any nonzero allowance for the magnitude of this global force moment
 is a measured pressure tolerance, with a corresponding upper operating time. -/
 theorem duration_of_virial_tolerance {t virial tolerance : ℝ}
