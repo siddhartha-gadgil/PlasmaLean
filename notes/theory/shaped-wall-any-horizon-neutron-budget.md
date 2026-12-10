@@ -46,3 +46,5 @@ Let \(d\nu_t\) be the full positive neutron birth measure per unit time per init
   \frac{1-f}{2T}\int_0^T\int E(x)L(x)\,d\nu_t(x)\,dt .
 \]
 Thus a uniform upper bound on this energy-times-flight-length production moment replaces *both* a pointwise reaction-rate cap and a hard neutron-energy cutoff in the deep estimate. The actual edge energy still needs an independent inventory or moment bound. This form makes it possible to test empirically supported uncut spectra without assigning the finite-support numerical constants to them. [Lean inequalities and numerical exclusion](../../PlasmaLean/Design/ProtectedNeutronYield.lean)
+
+[The all-product cycle bound](shaped-wall-magnet-cycle-budget.md) also credits the initial hot stock, alpha energy and free neutron decay energy, and compares the result with an explicitly charged fraction of the retained field.

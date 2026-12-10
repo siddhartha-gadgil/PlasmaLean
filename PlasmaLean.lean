@@ -99,6 +99,12 @@ public import PlasmaLean.Design.CollisionalThermalBurn
 public import PlasmaLean.Design.ClosedCollisionalBurn
 public import PlasmaLean.Design.CoupledCollisionalBurn
 public import PlasmaLean.Design.ProtectedNeutronYield
+public import PlasmaLean.Theory.Equilibrium.SectionFlux
+public import PlasmaLean.Design.RadiativeBurnPulse
+public import PlasmaLean.Design.ShapedWallCoilScale
+public import PlasmaLean.Theory.Kinetic.SheathWallStress
+public import PlasmaLean.Design.LateBurnPressure
+public import PlasmaLean.Design.MarkedMagnetCycle
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

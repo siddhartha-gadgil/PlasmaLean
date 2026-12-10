@@ -18,6 +18,18 @@
     "text": "one shaped wall puts a thermal well between two winding magnetic surfaces. the degree-five wall gives physical rotations √2/8 and √2/2. the same filled euclidean field produces a local magnetic-strength minimum between those surfaces in every cell. exact integer intervals certify the finite degree-five interpolation. a single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces."
   },
   {
+    "title": "How much pressure reaches the shaped wall during a burn?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-burn-stress",
+    "text": "how much pressure reaches the shaped wall during a burn? the final ten milliseconds of the model burn give a measured time interval on which to test the required pressure against wall heat, magnetic flux and momentum conservation. the accepted reaction rate is bounded over its full support. lean checks the late pressure integral, the material traction estimate and the finite-time field test."
+  },
+  {
+    "title": "What can a finite shaped-wall pulse deliver?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-energy-scale",
+    "text": "what can a finite shaped-wall pulse deliver? the certified repeat count sets the cross section at each major radius. magnetic circulation sets a separate minimum stored energy. the bounds use the measured flux and the geometry of the actual marked torus. they allow full burn for the compact inventory bound and credit all primary products in the cycle comparison."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4102,6 +4114,36 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-a-whole-cycle-neutron-bound-independent-of-burn-duration-and-burn-fraction-n-259",
     "text": "10 december 2026 — a whole-cycle neutron bound independent of burn duration and burn fraction (n-259) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — From vessel flux and longitudinal drive to the flux inside the outer mark (N-260)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-from-vessel-flux-and-longitudinal-drive-to-the-flux-inside-the-outer-mark-n-260",
+    "text": "10 december 2026 — from vessel flux and longitudinal drive to the flux inside the outer mark (n-260) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A radiating kinetic burn and a test for photon escape (N-261)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-radiating-kinetic-burn-and-a-test-for-photon-escape-n-261",
+    "text": "10 december 2026 — a radiating kinetic burn and a test for photon escape (n-261) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Magnetic inventory and finite pulse size on the prescribed wall (N-262)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-magnetic-inventory-and-finite-pulse-size-on-the-prescribed-wall-n-262",
+    "text": "10 december 2026 — magnetic inventory and finite pulse size on the prescribed wall (n-262) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can a charge-separated sheath support the shaped wall during a finite pulse? (N-263)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-a-charge-separated-sheath-support-the-shaped-wall-during-a-finite-pulse-n-263",
+    "text": "10 december 2026 — can a charge-separated sheath support the shaped wall during a finite pulse? (n-263) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How many four-percent burns can repay a magnet charge? (N-264)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-many-four-percent-burns-can-repay-a-magnet-charge-n-264",
+    "text": "10 december 2026 — how many four-percent burns can repay a magnet charge? (n-264) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

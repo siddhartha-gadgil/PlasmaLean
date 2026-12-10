@@ -142,3 +142,13 @@ The starting design and the search for pressure obstructions came from the user'
 [N-258](../../theory/shaped-wall-coupled-collisional-burn.md). A homogeneous closed four-species collision model at 15 keV initial temperature reaches four-percent burn before 6.2 seconds. With zero mean CM emission direction per incident pair, the gate exceeds 1.04 MPa even while the ash exchanges energy with the fuels and electrons.
 
 [N-259](../../theory/shaped-wall-any-horizon-neutron-budget.md). At nominal density and at least 99.73% protected fuel, intact neutrons cannot repay full 15 keV startup for any burn duration or fraction. At 99.9% protection a density increase sufficient for break-even violates a 5.05 T ceiling in the stated unforced, flux-preserving static vessel.
+
+[N-260](../../theory/shaped-wall-cross-section-flux.md). At 320 kPa a 5.05 T cap fails on the weakly shaped vessel if the original whole-vessel flux and longitudinal drive are retained and the gap outside the outer mark is vacuum. A powered gap at the four-metre scale would have to carry over 3.9 × 10¹³ A through one full ribbon.
+
+[N-261](../../theory/shaped-wall-radiative-pulse.md). The homogeneous 15 keV mixture reaches four-percent burn before 6.2 seconds even at twice the specified electron–ion radiation rate. With nominal cooling the charged pressure exceeds 884 kPa at the crossing. The soft-photon first-scattering estimate requires a measured electron column.
+
+[N-262](../../theory/shaped-wall-coil-scale.md). At major radius up to 100 km, over half of each thermal fuel species reaches the wall within 4 ns under the stated Lorentz-field bounds. At a 10 m major radius, the entire nominal unreplenished fuel releases under 13 µJ even at full burn. At a four-metre minor scale, the required bore field stores over 3.44 EJ.
+
+[N-263](../../theory/shaped-wall-sheath-traction.md). A passive wall under 10 MW/m² carries less than 350 Pa of kinetic traction with the specified hot incident phase density. The final 10 ms of the closed four-percent burn force a peak above 5.05 T if at least 21% of the vessel follows the homogeneous history and the stated flux, force and endpoint budgets hold.
+
+[N-264](../../theory/shaped-wall-magnet-cycle-budget.md). Even full energy recovery from the hot stock and primary products at the stated efficiencies requires at least 31 fresh four-percent burns on the original outer marked core to repay one completely unrecovered magnetic charge. An already energized persistent field has a separately measured cycle debit.

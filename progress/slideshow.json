@@ -304,6 +304,80 @@
    ]
   },
   {
+   "id": "shaped-wall-burn-stress",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "How much pressure reaches the shaped wall during a burn?",
+   "lead": "The final ten milliseconds of the model burn give a measured time interval on which to test the required pressure against wall heat, magnetic flux and momentum conservation.",
+   "cards": [
+    {
+     "title": "Radiation during the closed burn",
+     "text": "The homogeneous 15 keV mixture reaches four-percent burn before 6.2 seconds even at twice the specified electron–ion radiation rate. With nominal cooling the charged pressure exceeds 884 kPa at the crossing. The soft-photon first-scattering estimate requires a measured electron column.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Charge-separated edges over a finite burn",
+     "text": "A passive wall under 10 MW/m² carries less than 350 Pa of kinetic traction with the specified hot incident phase density. The final 10 ms of the closed four-percent burn force a peak above 5.05 T if at least 21% of the vessel follows the homogeneous history and the stated flux, force and endpoint budgets hold.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Vessel flux and the outer vacuum gap",
+     "text": "At 320 kPa a 5.05 T cap fails on the weakly shaped vessel if the original whole-vessel flux and longitudinal drive are retained and the gap outside the outer mark is vacuum. A powered gap at the four-metre scale would have to carry over 3.9 × 10¹³ A through one full ribbon.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    }
+   ],
+   "boundary": "The collision and emission laws, whole-vessel flux, wall trace and internal force budgets must hold together on the tested vessel.",
+   "progress": "The accepted reaction rate is bounded over its full support. Lean checks the late pressure integral, the material traction estimate and the finite-time field test.",
+   "evidence": [
+    {
+     "label": "Registered proofs and operating assumptions",
+     "href": "implementation-plan.html"
+    }
+   ],
+   "metrics": [
+    {
+     "value": "36 GW/m²",
+     "label": "Minimum incident kinetic power for direct 320 kPa particle traction at the specified hot phase density"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-energy-scale",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What can a finite shaped-wall pulse deliver?",
+   "lead": "The certified repeat count sets the cross section at each major radius. Magnetic circulation sets a separate minimum stored energy.",
+   "cards": [
+    {
+     "title": "Full-orbit wall losses and magnetic inventory",
+     "text": "At major radius up to 100 km, over half of each thermal fuel species reaches the wall within 4 ns under the stated Lorentz-field bounds. At a 10 m major radius, the entire nominal unreplenished fuel releases under 13 µJ even at full burn. At a four-metre minor scale, the required bore field stores over 3.44 EJ.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Repaying the magnetic field over repeated pulses",
+     "text": "Even full energy recovery from the hot stock and primary products at the stated efficiencies requires at least 31 fresh four-percent burns on the original outer marked core to repay one completely unrecovered magnetic charge. An already energized persistent field has a separately measured cycle debit.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    }
+   ],
+   "boundary": "The magnetic inventory is a one-time charge for a persistent field. Any charge lost between pulses enters the operating budget.",
+   "progress": "The bounds use the measured flux and the geometry of the actual marked torus. They allow full burn for the compact inventory bound and credit all primary products in the cycle comparison.",
+   "evidence": [
+    {
+     "label": "Registered proofs and operating assumptions",
+     "href": "implementation-plan.html"
+    }
+   ],
+   "metrics": [
+    {
+     "value": "2.4 ps",
+     "label": "Upper first-contact time for over 97% of nominal D and T at the 10 m major-radius limit and stated fields"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
