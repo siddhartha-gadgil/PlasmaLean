@@ -1,0 +1,56 @@
+# First triton arrivals rule out a sharp hot sheet beside a close liner
+
+| Field | Value |
+|---|---|
+| ID | N-322 |
+| Kind | Kinetic obstruction to an ideal pressure interface and a dimensional material-load bound |
+| Addresses | G-1, G-2, G-7, G-8, Q-22, Q-39 |
+| Depends on | N-220 shaped geometry, N-225 finite-pulse sheet current, N-238 ideal close-liner stability and ordinary kinetic transmission, N-285 finite-pulse operating point, N-318 nominal pressure equilibrium, N-320 thermal birth measures, N-321 elastic scattering laws |
+| Status | Lean checks tangency at contact, the finite flight inequality, relativistic speed band, geometric acceleration, integrated dose, and failure of the finite-pulse gross-incidence contract. Measure superposition, magnetic-torus regularity and thermal weighting are manuscript inputs and derivations. |
+| Last updated | 11 December 2026 |
+
+The N-318 ideal equilibrium can support **480.65 kPa at a 5 T guide normalization**. Its exact sharp interface cannot separate a 15 keV isotropic triton population from an empty exterior for any positive collisionless time if particles can traverse the interface under bounded forces. Allowing nonnegative singular populations to carry the required sheet current leaves this obstruction in place. There is also a quantitative material consequence for a stable subfamily. On the wider four-metre template with a closed conducting liner selected within \(40\,\mu\mathrm m\) of the sheet, the tritons alone deliver **over 0.39 J per square metre of plasma-interface area** in first incidences in the first nanosecond. This excludes a gross incident-power cap of **190 MW/m²** or less in that interval. [Ideal configuration](shaped-wall-fixed-guide-tilted-sheet.md) · [Thermal launch and global confinement bounds](shaped-wall-hot-core-thermal-retention.md) · [Lean proofs](../../PlasmaLean/Design/ThermalSheetFirstContact.lean)
+
+## Why adding a sheet population cannot maintain the vacuum
+
+Let \(F(x,t)\) be a smooth signed defining function, positive outside the plasma. For a particle path with \(x'(t)=v(p(t))\) and locally bounded Lorentz force, momentum is absolutely continuous and \(F(x(t),t)\) is differentiable. If the path stays inside the closed moving plasma across an interior instant of contact, that function has a local maximum zero. Therefore \(\partial_tF+v\cdot\nabla F=0\) at contact. A jump in a bounded magnetic field can change the subsequent acceleration. A transverse particle still has a continuous velocity.
+
+The argument extends to finite nonnegative phase-space measures under the usual superposition hypotheses for the continuity equation. Use a narrowly continuous solution, a Borel electromagnetic force representative defined also on the sheet, and integrable phase-space speed against that solution. The nonnegative measure is represented by absolutely continuous physical trajectories. If each time marginal is carried by the closed plasma, apply the support condition first at countably many dense times and then use continuity of each path and \(F\). Every path in a full-measure family stays inside throughout. Thus its sheet population has only grazing velocities at an interior contact. It cannot cancel a positive number of outgoing hot trajectories. This conclusion allows arbitrary current and number concentrated on the surface, with a locally bounded force on the particles. [Bernard, Theorem 5.8](https://arxiv.org/pdf/math/0701451#page=14) · [Ordinary kinetic jump law](../reasoning/2026-12-10-shaped-wall-equilibrium/kinetic-interface.md)
+
+For a hot trace maintained up to the surface, take births in a thin inner layer with an outward normal speed greater than \(u>0\). Bounded force, bounded speed and bounded curvature on a tubular chart give relative normal speed at least \(u-At\) on a short flight. A depth less than \(uh-Ah^2/2\) guarantees a crossing by \(h\) as long as the particles are uninterrupted. For any positive proposed operating duration one can take \(h\) sufficiently small that the right side is positive. The isotropic hot volume law supplies positive mass there. At first contact the relative speed is positive when \(Ah<u\), so collisionless trajectories enter the exterior. A nonnegative occupation measure then has positive mass in the exterior at some common time by continuity and time integration. A material membrane supplying impulsive reflection, a surface reaction with unit removal on the whole outgoing cohort, or a finite transition layer changes this physical question. A finite Poisson interruption rate leaves a strictly positive surviving fraction. For a smooth moving interface the same local argument uses its relative velocity and acceleration. The numerical experiment below uses a stationary sheet.
+
+## A first-arrival test on the nominal ideal configuration
+
+Use the N-318 third magnetic surface with limiting radius \(a\in(2.72,2.80)\) m. Choose a sufficiently weak nonzero shaping. The physical surface is close in fixed high real norms on each cell to the round tube. On the \(1.6\) mm neighborhood needed for a triton flight the signed distance \(s\) is smooth and \(\|\nabla^2s\|\le1\ {\rm m^{-1}}\). For the limiting tube its poloidal curvature is at most \(1/2.72\) and its toroidal curvature is \(O(1/R_0)\). The parallel-surface curvature formula and continuity give the stated slack. The tube has uniform local tubular charts and no distant self-contact in this neighborhood by the explicit polar graph embedding about the large circular axis. The hot-side volume element in inward normal coordinates \(0\le y\le0.4\) mm exceeds \(0.99\,dy\,dA\).
+
+At each fixed device the twisted analytic exterior torus is accumulated on its outside by enclosing magnetic tori. The closeness is by ambient diffeomorphisms close to the identity in \(C^r,\ r>4\). Choose one with displacement below \(40\,\mu\mathrm m\) and derivative error less than \(\sqrt2-1\), also close enough for the N-238 ideal stability estimate. Its area \(S_L\) is then below twice the interface area \(S\), by the product of the two tangential singular-value bounds. Install a closed material liner at this torus. The estimate is for members with this chosen clearance. The existence theorem does not say that every stable machine must use so small a clearance. [Enciso, Luque and Peralta-Salas, Theorem 6.2 and Corollary 6.3](https://arxiv.org/pdf/2104.08149#page=25) · [Ideal stability for shrinking gaps](../reasoning/2026-12-10-shaped-wall-equilibrium/tilted-stability.md)
+
+Launch the 15 keV isotropic Maxwell–Jüttner tritons at \(n_T=5\times10^{19}\ {\rm m^{-3}}\) throughout the hot core. Count true first arrivals on the liner. During each pre-impact flight use \(E=0\), \(|B|\le5.12\) T and no collision or surface impulse. Energy is conserved across bounded magnetic jumps. In \(x=K/\Theta,\ \tau=\Theta/(m_Tc^2)<6\times10^{-6}\), the number density in \(x\) is proportional to
+\[
+ x^{1/2} e^{-x}(1+\tau x)\sqrt{1+\tau x/2}.
+\]
+Its normalizing integral \(Z\) is at most \(\Gamma(3/2)[1+15\tau/8+15\tau^2/16]<1\), using \(\sqrt{1+y}\le1+y/2\). The integral over \(1\le x\le1.2\) exceeds \(0.2e^{-1.2}>1/20\). Thus more than one twentieth of the tritons have kinetic energy between 15 and 18 keV. Their speed lies between \(0.9\) and \(1.2\) million m/s by the relativistic mass shell. One sixth of isotropic directions have outward cosine at least \(2/3\). This subpopulation has normal speed \(u\ge6\times10^5\) m/s.
+
+While still inside the liner, along such a path
+\[
+  \frac{d^2s}{dt^2}\ \ge\
+ -\|\nabla^2s\|\,|v|^2 - \frac{|q|\,|v|\,|B|}{m_T}
+ \ \ge\ -2.1\times10^{14}\ {\rm m\,s^{-2}}
+\]
+almost everywhere, using \(m_T\ge4.99\times10^{-27}\) kg. A particle travels at most 1.2 mm in one nanosecond, so the signed-distance chart covers the whole pre-impact trajectory. Velocity remains continuous at the sheet and the same bound integrates across it. If a triton born in the last 0.4 mm did not reach the liner, its signed distance after \(10^{-9}\) s would be at least
+\[
+       -0.0004+0.0006-0.000105=0.000095\ {\rm m},
+\]
+outside the enclosing liner. Therefore **every** member of the selected cohort has a first incidence during this time. For fixed fields these estimates require no prescribed material reaction on contact.
+
+The count per unit plasma-interface area is at least
+\[
+  (5\times10^{19})(0.0004)(0.99)/(20\cdot6)=1.65\times10^{14}\ {\rm m^{-2}} .
+\]
+At \(K\ge15\) keV this gives an integrated incident kinetic energy exceeding \(0.39S\) joules when \(S\) is in m². A bound of 190 MW/m² everywhere on the liner could supply only \(0.19 S_L<0.38S\) joules of first or subsequent incidence during that nanosecond. A measured flux density representing gross incidence must therefore exceed that cap in space-time, or its associated measure already violates domination by the cap. The operational predicate with a 600 W/m² gross monitor consequently fails for this sharp hot launch and liner selection. A 300 K specular wall can still have zero *net deposited* energy. Counting gross contact matches the stated readout; retained heat would require the material accommodation law. [Pulse readouts](../formalization/00-model-contracts.md)
+
+The first arrivals persist under both N-321 scattering laws. If the total rate of Poisson interruptions is bounded by \(10^7\ {\rm s}^{-1}\), the probability of an uninterrupted flight for one nanosecond is at least \(\exp(-0.01)\ge0.99\). Even this fraction of the selected cohort carries more than \(0.39\) joules per square metre of interface.
+
+For continuous angular diffusion with generator \((\nu/2)\Delta_{S^2}\) at fixed speed, the normal velocity \(v\cdot\nabla s\) has drift bounded below by \(-2.1\times10^{14}-\nu(1.2\times10^6)\) and martingale bracket rate at most \(\nu(1.2\times10^6)^2\) before impact. Stop at the liner, one nanosecond, or the first downward martingale excursion of \(4\times10^4\) m/s. The stopped second-moment estimate bounds the excursion probability by \(\nu(1.2\times10^6)^2\times10^{-9}/(4\times10^4)^2<0.001\) for \(0\le\nu\le1000\ {\rm s}^{-1}\). On the complement, a path still inside at the horizon would have signed distance at least \(-0.0004+(6\times10^5-4\times10^4)10^{-9}-(2.1\times10^{14}+1000\times1.2\times10^6)10^{-18}/2>0.00004\) m. Hence more than 99% of the cohort reaches the liner under diffusion as well. In particular the N-321 rate of one per second gives both a small total lost-energy fraction and an excessive prompt gross load in the same experiment. [Thermal scattering on the hot core](shaped-wall-hot-core-scattering.md)
+
+N-320 shows that almost all initial thermal particles and energy can stay in this same core for 16 s in the prescribed field. The present lower bound concerns a small subset of births close to the edge and an instantaneous material operating limit. At a fixed shape the results address distinct measurements on one field and are consistent. They reject a sharp hot-to-vacuum realization over a positive pulse under the stated kinetic laws. A diffuse pressure-bearing transition, electric fields that divert this cohort before contact, alternative marked surfaces and different liner placements still need their own calculations.

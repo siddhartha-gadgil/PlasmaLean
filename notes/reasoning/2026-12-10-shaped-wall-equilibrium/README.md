@@ -254,3 +254,17 @@ The starting design and the search for pressure obstructions came from the user'
 [N-314](../../theory/shaped-wall-marked-pressure-scaling.md). The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate.
 
 [N-315](../../theory/shaped-wall-marked-normal-crossings.md). Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core.
+
+[N-316](../../theory/shaped-wall-marked-vacuum-stress.md). If the annulus from the inner mark through the outer mark to the wall is current-free, both geometric marks fix the vacuum field up to strength, even with free winding. Bounded external strength excludes a fixed positive mean pressure excess inside, for arbitrary core currents and cut flux at sufficiently weak shaping.
+
+[N-317](../../theory/shaped-wall-beltrami-marked-core.md). A small constant force-free factor yields a smooth, ideally stable, uniform-pressure state on the original rigid vessel with both rotations on nearby surfaces. A signed normal Fourier component forces both original geometric tori to move.
+
+[N-318](../../theory/shaped-wall-fixed-guide-tilted-sheet.md). With a supported winding and a sufficiently close conducting liner, an ideal equilibrium preserves both original tori at 5 T guide normalization and 480.65 kPa. The field in the plasma and neighboring vacuum stays below 5.12 T. The standoff and allowable shaping are existential.
+
+[N-319](../../theory/finite-pulse-magnetic-well-transitions.md). A finite pulse can tolerate radial drift and changes of magnetic well. Correcting the action by one offset per well gives a first-hit bound. Cycle sums determine the smallest uniform transition discrepancy in a finite table.
+
+[N-320](../../theory/shaped-wall-hot-core-thermal-retention.md). At 5 T guide normalization and 480.65 kPa, fewer than 0.96% of tritons and 0.066% of electrons first exit the core in 16 s in the collisionless prescribed-field experiment, including the high-energy tails of their 15 keV spectra.
+
+[N-321](../../theory/shaped-wall-hot-core-scattering.md). At one isotropic direction reset per second, fewer than 1.97% of tritons first exit the 5 T core in 1.5 s. Continuous angular diffusion at the same first-moment relaxation rate gives a 2.72% bound. These are prescribed-field elastic-scattering tests.
+
+[N-322](../../theory/shaped-wall-thermal-sheet-first-contact.md). A 15 keV hot triton trace cannot maintain an exact sharp vacuum edge under bounded collisionless forces, even with singular sheet carriers. On a stable close-liner selection, first triton arrivals in one nanosecond exclude a 190 MW/m² gross incidence ceiling.

@@ -39,6 +39,20 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**First triton arrivals at a close conducting liner (11 December, N-322).** A 15 keV hot triton trace cannot maintain an exact sharp vacuum edge under bounded collisionless forces, even with singular sheet carriers. On a stable close-liner selection, first triton arrivals in one nanosecond exclude a 190 MW/m² gross incidence ceiling. [Proof and scope](notes/theory/shaped-wall-thermal-sheet-first-contact.md)
+
+**Pitch scattering in the 15 keV pressure core (11 December, N-321).** At one isotropic direction reset per second, fewer than 1.97% of tritons first exit the 5 T core in 1.5 s. Continuous angular diffusion at the same first-moment relaxation rate gives a 2.72% bound. These are prescribed-field elastic-scattering tests. [Proof and scope](notes/theory/shaped-wall-hot-core-scattering.md)
+
+**Thermal orbits in the 15 keV pressure core (11 December, N-320).** At 5 T guide normalization and 480.65 kPa, fewer than 0.96% of tritons and 0.066% of electrons first exit the core in 16 s in the collisionless prescribed-field experiment, including the high-energy tails of their 15 keV spectra. [Proof and scope](notes/theory/shaped-wall-hot-core-thermal-retention.md)
+
+**How well changes affect finite-time particle loss (11 December, N-319).** A finite pulse can tolerate radial drift and changes of magnetic well. Correcting the action by one offset per well gives a first-hit bound. Cycle sums determine the smallest uniform transition discrepancy in a finite table. [Proof and scope](notes/theory/finite-pulse-magnetic-well-transitions.md)
+
+**A pressure sheet at the specified 5 T guide strength (11 December, N-318).** With a supported winding and a sufficiently close conducting liner, an ideal equilibrium preserves both original tori at 5 T guide normalization and 480.65 kPa. The field in the plasma and neighboring vacuum stays below 5.12 T. The standoff and allowable shaping are existential. [Proof and scope](notes/theory/shaped-wall-fixed-guide-tilted-sheet.md)
+
+**A smooth current moves both original magnetic surfaces (11 December, N-317).** A small constant force-free factor yields a smooth, ideally stable, uniform-pressure state on the original rigid vessel with both rotations on nearby surfaces. A signed normal Fourier component forces both original geometric tori to move. [Proof and scope](notes/theory/shaped-wall-beltrami-marked-core.md)
+
+**Two magnetic surfaces fix the vacuum traction (11 December, N-316).** If the annulus from the inner mark through the outer mark to the wall is current-free, both geometric marks fix the vacuum field up to strength, even with free winding. Bounded external strength excludes a fixed positive mean pressure excess inside, for arbitrary core currents and cut flux at sufficiently weak shaping. [Proof and scope](notes/theory/shaped-wall-marked-vacuum-stress.md)
+
 **Four tangent planes test each original magnetic torus (11 December, N-315).** Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core. [Proof and scope](notes/theory/shaped-wall-marked-normal-crossings.md)
 
 **What survives during a burn on both magnetic tori? (11 December, N-314).** The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate. [Proof and scope](notes/theory/shaped-wall-marked-pressure-scaling.md)

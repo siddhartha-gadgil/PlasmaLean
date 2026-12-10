@@ -120,6 +120,18 @@
     "text": "what does keeping the original magnetic tori require? the measured tangent planes test the pressure core. the rotation on a torus fixes a magnetic period in the vacuum outside it. a reacting pulse supplies a separate test of the forces on the wall. a smooth modeled burn retains the two original rotations to three-percent fuel consumption."
   },
   {
+    "title": "Can the original tori carry the nominal pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-nominal-ideal",
+    "text": "can the original tori carry the nominal pressure? a freely moving pressure interface beyond the two marked tori permits an extra exterior magnetic current. a conducting liner close to that interface stabilizes the ideal perturbations. the linked research notes give the operating hypotheses, analytic derivations and lean evidence."
+  },
+  {
+    "title": "How much of the hot plasma can leave during a pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-hot-thermal-orbits",
+    "text": "how much of the hot plasma can leave during a pulse? thermal birth positions, momenta and observation time enter each loss estimate. changes of magnetic well and scattering have different effects on first crossings of a measured surface. the linked research notes give the operating hypotheses, analytic derivations and lean evidence."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4540,6 +4552,48 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-four-tangent-planes-exclude-an-axisymmetric-field-on-each-original-magnetic-torus-n-315",
     "text": "11 december 2026 — four tangent planes exclude an axisymmetric field on each original magnetic torus (n-315) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Two retained magnetic surfaces determine vacuum traction on an arbitrary pressure core (N-316)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-two-retained-magnetic-surfaces-determine-vacuum-traction-on-an-arbitrary-pressure-core-n-316",
+    "text": "11 december 2026 — two retained magnetic surfaces determine vacuum traction on an arbitrary pressure core (n-316) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A constant force-free current crosses the original inner magnetic surface (N-317)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-constant-force-free-current-crosses-the-original-inner-magnetic-surface-n-317",
+    "text": "11 december 2026 — a constant force-free current crosses the original inner magnetic surface (n-317) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A tilted pressure sheet at a fixed 5 T guide and 480.65 kPa (N-318)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-tilted-pressure-sheet-at-a-fixed-5-t-guide-and-48065-kpa-n-318",
+    "text": "11 december 2026 — a tilted pressure sheet at a fixed 5 t guide and 480.65 kpa (n-318) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How magnetic-well transitions enter a finite-pulse loss budget (N-319)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-magnetic-well-transitions-enter-a-finite-pulse-loss-budget-n-319",
+    "text": "11 december 2026 — how magnetic-well transitions enter a finite-pulse loss budget (n-319) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — All-energy thermal particle retention through 16 seconds in the fixed-guide pressure core (N-320)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-all-energy-thermal-particle-retention-through-16-seconds-in-the-fixed-guide-pressure-core-n-320",
+    "text": "11 december 2026 — all-energy thermal particle retention through 16 seconds in the fixed-guide pressure core (n-320) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Finite-pulse hot-core losses with elastic pitch scattering at 15 keV (N-321)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-finite-pulse-hot-core-losses-with-elastic-pitch-scattering-at-15-kev-n-321",
+    "text": "11 december 2026 — finite-pulse hot-core losses with elastic pitch scattering at 15 kev (n-321) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — First triton arrivals rule out a sharp hot sheet beside a close liner (N-322)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-first-triton-arrivals-rule-out-a-sharp-hot-sheet-beside-a-close-liner-n-322",
+    "text": "11 december 2026 — first triton arrivals rule out a sharp hot sheet beside a close liner (n-322) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

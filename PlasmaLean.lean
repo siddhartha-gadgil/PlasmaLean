@@ -158,6 +158,13 @@ public import PlasmaLean.Design.MantleOnset
 public import PlasmaLean.Design.HelicalPressureMatching
 public import PlasmaLean.Design.MarkedPressureScaling
 public import PlasmaLean.Design.MarkedNormalCrossings
+public import PlasmaLean.Design.MarkedVacuumStress
+public import PlasmaLean.Design.BeltramiMarkedCore
+public import PlasmaLean.Design.FixedGuideTiltedSheet
+public import PlasmaLean.Theory.Kinetic.ActionSwitchTransport
+public import PlasmaLean.Design.HotCoreThermalRetention
+public import PlasmaLean.Design.HotCoreScattering
+public import PlasmaLean.Design.ThermalSheetFirstContact
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

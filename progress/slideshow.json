@@ -1014,6 +1014,92 @@
    ]
   },
   {
+   "id": "shaped-wall-nominal-ideal",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the original tori carry the nominal pressure?",
+   "lead": "A freely moving pressure interface beyond the two marked tori permits an extra exterior magnetic current. A conducting liner close to that interface stabilizes the ideal perturbations.",
+   "metrics": [
+    {
+     "value": "5.12 T",
+     "label": "Upper bound in the plasma and adjacent vacuum at 480.65 kPa"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A pressure sheet at the specified 5 T guide strength",
+     "text": "With a supported winding and a sufficiently close conducting liner, an ideal equilibrium preserves both original tori at 5 T guide normalization and 480.65 kPa. The field in the plasma and neighboring vacuum stays below 5.12 T. The standoff and allowable shaping are existential.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Two magnetic surfaces fix the vacuum traction",
+     "text": "If the annulus from the inner mark through the outer mark to the wall is current-free, both geometric marks fix the vacuum field up to strength, even with free winding. Bounded external strength excludes a fixed positive mean pressure excess inside, for arbitrary core currents and cut flux at sufficiently weak shaping.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A smooth current moves both original magnetic surfaces",
+     "text": "A small constant force-free factor yields a smooth, ideally stable, uniform-pressure state on the original rigid vessel with both rotations on nearby surfaces. A signed normal Fourier component forces both original geometric tori to move.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes give the operating hypotheses, analytic derivations and Lean evidence.",
+   "boundary": "The required clearance is positive but unquantified. The exterior winding, kinetic current layer and burn require further physical data.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-hot-thermal-orbits",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much of the hot plasma can leave during a pulse?",
+   "lead": "Thermal birth positions, momenta and observation time enter each loss estimate. Changes of magnetic well and scattering have different effects on first crossings of a measured surface.",
+   "metrics": [
+    {
+     "value": "15 keV",
+     "label": "Initial temperature of each thermal species in the prescribed pressure-core experiments"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How well changes affect finite-time particle loss",
+     "text": "A finite pulse can tolerate radial drift and changes of magnetic well. Correcting the action by one offset per well gives a first-hit bound. Cycle sums determine the smallest uniform transition discrepancy in a finite table.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Thermal orbits in the 15 keV pressure core",
+     "text": "At 5 T guide normalization and 480.65 kPa, fewer than 0.96% of tritons and 0.066% of electrons first exit the core in 16 s in the collisionless prescribed-field experiment, including the high-energy tails of their 15 keV spectra.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Pitch scattering in the 15 keV pressure core",
+     "text": "At one isotropic direction reset per second, fewer than 1.97% of tritons first exit the 5 T core in 1.5 s. Continuous angular diffusion at the same first-moment relaxation rate gives a 2.72% bound. These are prescribed-field elastic-scattering tests.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "First triton arrivals at a close conducting liner",
+     "text": "A 15 keV hot triton trace cannot maintain an exact sharp vacuum edge under bounded collisionless forces, even with singular sheet carriers. On a stable close-liner selection, first triton arrivals in one nanosecond exclude a 190 MW/m² gross incidence ceiling.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes give the operating hypotheses, analytic derivations and Lean evidence.",
+   "boundary": "The species experiments use prescribed electromagnetic fields. Their first-exit fractions and kinetic energy weights do not specify the heating and electric output of a reacting pulse.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
