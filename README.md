@@ -39,6 +39,16 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Do local collisions change the curved-wall verdict? (11 December, N-355).** Independent of the local collision rate, gyrotropic material traces of all participating populations through an operating interval force isotropy on a certified patch. With the specified neutral semiclassical wall, its contribution alone places the whole-wall mean gross incidence above 1144 W/m². [Proof and scope](notes/theory/shaped-wall-paired-grazing.md)
+
+**What can the distribution at a specular wall sustain? (11 December, N-354).** On the original harmonic guide, a smooth collisionless trace gyrotropic only at the wall throughout an interval must be isotropic there. The qualifying operating point exceeds 104 MW/m². An endpoint test also excludes certain pulses with gyrotropy only in the time-averaged even distribution. [Proof and scope](notes/theory/shaped-wall-grazing-gyrotropy.md)
+
+**Where the reacting core loses force balance (11 December, N-353).** In the reacting N-346 pulse, peak radial stress divergence times minor length exceeds 62.8 kPa for thermal pressure alone. The force after time averaging over 1.5 s still exceeds 29.2 kPa on that scale. Both bounds are independent of the major radius. [Proof and scope](notes/theory/shaped-wall-minor-radius-force.md)
+
+**How much departure from gyrotropy does the curved wall require? (11 December, N-352).** On a positive fraction of the original wall the 600 W/m² mean gross cap requires a quantitative departure from gyrotropy in the normal stress or in the kinetic transport derivative. The curvature scale enters explicitly, so a bound on distribution values alone cannot test this condition. [Proof and scope](notes/theory/shaped-wall-gyrotropic-wall-residual.md)
+
+**Which distributions can reflect from the original curved wall? (11 December, N-351).** For the sufficiently weak fixed shaped-wall family, smooth specular evolution with a population gyrotropic in a wall collar at one time forces isotropy of its wall trace. With all charged populations of this form and the stated neutral semiclassical wall law, the original harmonic scalar-pressure branch exceeds the 600 W/m² gross wall limit. [Proof and scope](notes/theory/shaped-wall-gyrotropic-wall-compatibility.md)
+
 **A cold kinetic wall at constant scalar pressure (11 December, N-350).** A neutral current-free collisionless slab has scalar pressure 480652.9902 Pa, hot core readings and two cold walls below 600 W/m². Rotating the reservoirs onto the actual marked guide gives the same initial readouts. Starting the selected reaction separates the hot and cold pressure derivatives and excludes maintained scalar equilibrium for that loading. [Proof and scope](notes/theory/shaped-wall-gyrotropic-isobaric-slab.md)
 
 **How small can vertical stress be on the shaped wall? (11 December, N-349).** On sufficiently weak members of the actual shaped family there are positive divergence-free tensors with constant scalar pressure and arbitrarily low normal wall stress. At 480.65 kPa one example has vertical stress below 0.02 Pa throughout the inner 0.60 minor radii. [Proof and scope](notes/theory/shaped-wall-stationary-stress.md)

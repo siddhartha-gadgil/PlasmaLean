@@ -193,6 +193,11 @@ public import PlasmaLean.Design.KineticSurfaceStress
 public import PlasmaLean.Design.KineticTraceIgnition
 public import PlasmaLean.Design.ShapedWallStationaryStress
 public import PlasmaLean.Design.GyrotropicIsobaricSlab
+public import PlasmaLean.Design.GyrotropicWallCompatibility
+public import PlasmaLean.Design.GyrotropicWallResidual
+public import PlasmaLean.Design.MinorRadiusForce
+public import PlasmaLean.Design.GrazingWallGyrotropy
+public import PlasmaLean.Design.PairedGrazingWall
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

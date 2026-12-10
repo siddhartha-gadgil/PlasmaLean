@@ -1358,9 +1358,15 @@
      "text": "The closed shaped-wall pulse matches initial core and collar pressures, carries ordinary layer current and reaches an absorbed gain of at least 1.69 in 1.5 s. Loss of thermal fuel forces a negative normalized equilibrium virial after ignition, below −1470 Pa at the gate. Including fast charged products gives the opposite sign there. The launch derivative excludes uninterrupted static equilibrium at any finite size admitting this preparation and its smooth evolution.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "Where the reacting core loses force balance",
+     "text": "In the reacting N-346 pulse, peak radial stress divergence times minor length exceeds 62.8 kPa for thermal pressure alone. The force after time averaging over 1.5 s still exceeds 29.2 kPa on that scale. Both bounds are independent of the major radius.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
-   "progress": "A closed finite pulse reaches the 1.69 absorbed-gain target. Its surviving thermal fuel gives a signed stress moment below −1470 Pa at 1.5 s.",
+   "progress": "At 1.5 s the localized scalar force times minor length exceeds 62.8 kPa for the surviving thermal fuel. Averaging the stress over the entire pulse leaves a lower bound of 29.2 kPa on that scale.",
    "boundary": "The size needed for the curved kinetic construction has no evaluated upper bound. Different core loading, energy deposition or dynamic equilibrium would require a new calculation.",
    "evidence": [
     {
@@ -1408,6 +1414,56 @@
    ],
    "progress": "A static tensor on the shaped vessel and an exact kinetic slab clarify which measurements exclude a plasma loading.",
    "boundary": "Stationary kinetic continuation on the three-dimensional wall requires control of the particle distribution and its boundary derivatives.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-specular-curvature",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "When does the curved wall force an isotropic pressure?",
+   "lead": "The magnetic field and the specular reflection law sample four particle velocities at each wall point. A mixed curvature of the actual harmonic field constrains its angular distributions.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Whole-wall mean limit on gross incident particle energy"
+    },
+    {
+     "value": "1144 W/m²",
+     "label": "Lower bound on whole-wall mean gross incidence from the paired patch with local collisions"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which distributions can reflect from the original curved wall?",
+     "text": "For the sufficiently weak fixed shaped-wall family, smooth specular evolution with a population gyrotropic in a wall collar at one time forces isotropy of its wall trace. With all charged populations of this form and the stated neutral semiclassical wall law, the original harmonic scalar-pressure branch exceeds the 600 W/m² gross wall limit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much departure from gyrotropy does the curved wall require?",
+     "text": "On a positive fraction of the original wall the 600 W/m² mean gross cap requires a quantitative departure from gyrotropy in the normal stress or in the kinetic transport derivative. The curvature scale enters explicitly, so a bound on distribution values alone cannot test this condition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can the distribution at a specular wall sustain?",
+     "text": "On the original harmonic guide, a smooth collisionless trace gyrotropic only at the wall throughout an interval must be isotropic there. The qualifying operating point exceeds 104 MW/m². An endpoint test also excludes certain pulses with gyrotropy only in the time-averaged even distribution.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Do local collisions change the curved-wall verdict?",
+     "text": "Independent of the local collision rate, gyrotropic material traces of all participating populations through an operating interval force isotropy on a certified patch. With the specified neutral semiclassical wall, its contribution alone places the whole-wall mean gross incidence above 1144 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A gyroangle-independent distribution at the material over an interval forces isotropy on a patch where local collision sources agree after rotation. The rest of the wall can contribute zero and the operating limit is still exceeded.",
+   "boundary": "The result requires the kinetic equation to extend to grazing velocities on the actual wall. General gyroangle-dependent wall distributions and nonlocal surface sources remain open.",
    "evidence": [
     {
      "label": "Research graph and proof status",

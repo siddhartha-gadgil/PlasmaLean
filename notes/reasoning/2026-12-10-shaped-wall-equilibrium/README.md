@@ -24,6 +24,10 @@ A planar positive D/T/e current layer now reproduces both tilted fields, the the
 
 On the exact sharp branch the magnetic jump needs over 994 kA/m of surface current. Including massive sheet carriers in the measured scalar stress excludes the sheet even on a single time slice. A different, smooth anisotropic loading can meet the initial hot-core and cold-wall measurements on the original guide. Its hot and cold pressures separate after ignition. [Sharp-sheet stress](../../theory/shaped-wall-kinetic-surface-stress.md) · [Kinetic trace budget](../../theory/shaped-wall-kinetic-trace-ignition.md) · [Cold wall and reacting hot core](../../theory/shaped-wall-gyrotropic-isobaric-slab.md)
 
+There is now a distribution-independent exclusion within the class gyrotropic in a gas-side collar at one operating time. Smooth specular evolution on the sufficiently weak original harmonic guide forces wall isotropy for each such species. On the stated semiclassical neutral wall this excludes the 600 W/m² gross cap when all populations obey that condition. [Curved-wall compatibility](../../theory/shaped-wall-gyrotropic-wall-compatibility.md) · [Quantitative residual](../../theory/shaped-wall-gyrotropic-wall-residual.md)
+
+The specular test also applies when gyrotropy holds only at the material through an interval. At two equal-strength points all velocity distributions in a rotation-covariant local collision law agree after a rotation. An interval-certified patch then contributes more than 1144 W/m² to the whole-wall mean, above 600 W/m². For the separate smooth reacting-layer construction, the minor-length-normalized peak radial force exceeds 62.8 kPa at 1.5 s. [Grazing transport](../../theory/shaped-wall-grazing-gyrotropy.md) · [Collision-source comparison](../../theory/shaped-wall-paired-grazing.md) · [Force on the composition transition](../../theory/shaped-wall-minor-radius-force.md)
+
 ## How the stable configuration is selected
 
 Normalize the outer radius to one for the geometric construction. For physical formulas let \(a\) and \(b\) be the dimensional reference interface and outer radii, \(B_i\) the core guide field and \(\mu_0\) the permeability. Choose
@@ -332,3 +336,13 @@ The starting design and the search for pressure obstructions came from the user'
 [N-349](../../theory/shaped-wall-stationary-stress.md). On sufficiently weak members of the actual shaped family there are positive divergence-free tensors with constant scalar pressure and arbitrarily low normal wall stress. At 480.65 kPa one example has vertical stress below 0.02 Pa throughout the inner 0.60 minor radii.
 
 [N-350](../../theory/shaped-wall-gyrotropic-isobaric-slab.md). A neutral current-free collisionless slab has scalar pressure 480652.9902 Pa, hot core readings and two cold walls below 600 W/m². Rotating the reservoirs onto the actual marked guide gives the same initial readouts. Starting the selected reaction separates the hot and cold pressure derivatives and excludes maintained scalar equilibrium for that loading.
+
+[N-351](../../theory/shaped-wall-gyrotropic-wall-compatibility.md). For the sufficiently weak fixed shaped-wall family, smooth specular evolution with a population gyrotropic in a wall collar at one time forces isotropy of its wall trace. With all charged populations of this form and the stated neutral semiclassical wall law, the original harmonic scalar-pressure branch exceeds the 600 W/m² gross wall limit.
+
+[N-352](../../theory/shaped-wall-gyrotropic-wall-residual.md). On a positive fraction of the original wall the 600 W/m² mean gross cap requires a quantitative departure from gyrotropy in the normal stress or in the kinetic transport derivative. The curvature scale enters explicitly, so a bound on distribution values alone cannot test this condition.
+
+[N-353](../../theory/shaped-wall-minor-radius-force.md). In the reacting N-346 pulse, peak radial stress divergence times minor length exceeds 62.8 kPa for thermal pressure alone. The force after time averaging over 1.5 s still exceeds 29.2 kPa on that scale. Both bounds are independent of the major radius.
+
+[N-354](../../theory/shaped-wall-grazing-gyrotropy.md). On the original harmonic guide, a smooth collisionless trace gyrotropic only at the wall throughout an interval must be isotropic there. The qualifying operating point exceeds 104 MW/m². An endpoint test also excludes certain pulses with gyrotropy only in the time-averaged even distribution.
+
+[N-355](../../theory/shaped-wall-paired-grazing.md). Independent of the local collision rate, gyrotropic material traces of all participating populations through an operating interval force isotropy on a certified patch. With the specified neutral semiclassical wall, its contribution alone places the whole-wall mean gross incidence above 1144 W/m².
