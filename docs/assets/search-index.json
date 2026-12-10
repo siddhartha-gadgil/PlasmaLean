@@ -42,6 +42,18 @@
     "text": "which conditions can the reflecting burn satisfy? a reflecting-wall pulse requires a stability model, a sufficiently small wall heat loss and a physically realizable initial population. the separate tests use the same nominal thermal preparation and state the additional inputs required by each model."
   },
   {
+    "title": "Which thermal profiles can the shaped wall support?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-profiles",
+    "text": "which thermal profiles can the shaped wall support? the magnetic energy, the kinetic source and the conducting boundary impose independent tests on a proposed hot core. the susceptibility identity applies to nonmonotone isotropic spectra throughout a pulse."
+  },
+  {
+    "title": "What changes when the cold edge matches the hot-core pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-ignition",
+    "text": "what changes when the cold edge matches the hot-core pressure? dilute and dense cold edges give two finite burns on the same family of magnetic vessels. the dense edge also supports the initial static pressure. the pressure, wall incidence and travel time for newly released energy can be compared with the same pulse."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4210,6 +4222,48 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-the-early-fuel-count-bounds-the-energy-available-to-steer-the-remaining-ions-n-273",
     "text": "10 december 2026 — the early fuel count bounds the energy available to steer the remaining ions (n-273) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What pressure contrast costs on the original shaped wall (N-274)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-pressure-contrast-costs-on-the-original-shaped-wall-n-274",
+    "text": "10 december 2026 — what pressure contrast costs on the original shaped wall (n-274) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A reacting hot core and a cold material trace on the same shaped torus (N-275)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-reacting-hot-core-and-a-cold-material-trace-on-the-same-shaped-torus-n-275",
+    "text": "10 december 2026 — a reacting hot core and a cold material trace on the same shaped torus (n-275) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What can a calorimeter on the material wall recover? (N-276)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-can-a-calorimeter-on-the-material-wall-recover-n-276",
+    "text": "10 december 2026 — what can a calorimeter on the material wall recover? (n-276) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much of a thermal vessel can stay cold around a hot point? (N-277)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-of-a-thermal-vessel-can-stay-cold-around-a-hot-point-n-277",
+    "text": "10 december 2026 — how much of a thermal vessel can stay cold around a hot point? (n-277) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can an isotropic plasma sustain a hot core by separating charge? (N-278)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-an-isotropic-plasma-sustain-a-hot-core-by-separating-charge-n-278",
+    "text": "10 december 2026 — can an isotropic plasma sustain a hot core by separating charge? (n-278) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure-matched kinetic launch and the loss of static balance during burn (N-279)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-matched-kinetic-launch-and-the-loss-of-static-balance-during-burn-n-279",
+    "text": "10 december 2026 — a pressure-matched kinetic launch and the loss of static balance during burn (n-279) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The first loss of static force balance when the pressure-matched core ignites (N-280)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-first-loss-of-static-force-balance-when-the-pressure-matched-core-ignites-n-280",
+    "text": "10 december 2026 — the first loss of static force balance when the pressure-matched core ignites (n-280) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

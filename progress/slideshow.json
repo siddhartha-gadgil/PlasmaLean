@@ -476,6 +476,92 @@
    ]
   },
   {
+   "id": "shaped-wall-thermal-profiles",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Which thermal profiles can the shaped wall support?",
+   "lead": "The magnetic energy, the kinetic source and the conducting boundary impose independent tests on a proposed hot core.",
+   "metrics": [
+    {
+     "value": "1%",
+     "label": "Maximum harmonic measure of a 100 eV edge seen from a 10 keV point in the stated thermal model"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What pressure contrast costs in magnetic energy",
+     "text": "At fixed magnetic cut flux, total energy and integrated dilation work, the monatomic static state has the original harmonic field and constant pressure. A 320 kPa contrast on the specified bore regions requires more than 15.7 mT RMS field departure under the stated guide-strength bound.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How cold can the boundary of an exact thermal gas be?",
+     "text": "For a massive species that maintains an exact local drifting Jüttner law with a velocity-affine normalized source, a 10 keV point assigns at most 1% harmonic measure to gas-boundary temperatures at or below 100 eV. A four-momentum diagnostic measures departures from this closure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can charge separation maintain the hot core?",
+     "text": "On a connected neutral filled conducting vessel, charged populations with laboratory-isotropic spectra and momentum-even sources throughout an interval must have spatially uniform spectra under the stated trace and regularity hypotheses. A strictly colder edge excludes finite-pulse performance at every size in this class.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The susceptibility identity applies to nonmonotone isotropic spectra throughout a pulse.",
+   "boundary": "A transition with directional particle distributions can evade the isotropic test.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-ignition",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What changes when the cold edge matches the hot-core pressure?",
+   "lead": "Dilute and dense cold edges give two finite burns on the same family of magnetic vessels. The dense edge also supports the initial static pressure.",
+   "metrics": [
+    {
+     "value": "6.2 s",
+     "label": "Upper bound on the time to four-percent local burn in the nonradiating models"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A finite burn with a dilute cold edge",
+     "text": "At sufficiently large dilation, a nonradiating kinetic model has a 15 keV hot core and a 0.1 keV dilute material edge over a four-percent local burn shorter than 6.2 s. Whole-load absorbed gain exceeds 5.59 and charged wall incidence is below 73 kW/m². The continuation scale remains unevaluated.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "When can locally released energy reach the wall?",
+     "text": "At the minimum causal scale of the dilute cold-edge example, the earliest signal from newly released fuel energy reaches the wall after 33.28 s, beyond the burn gate. Recovery at later times depends on energy transport, collection and the cumulative cost of waiting.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A hot core and cold edge in one pressure-balanced launch",
+     "text": "The dense cold-edge model starts at 480.65 kPa in a stable ideal-MHD equilibrium and has whole-load absorbed gain above 3.249 over its four-percent core burn. The wall receives 817–818 GW/m² of one-way charged power and the gate violates static equilibrium even with arbitrary magnetic response in the transition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the pressure-balanced launch remain an equilibrium?",
+     "text": "The pressure-matched radial launch loses static scalar force balance immediately for every smooth initial electric drive. Its core pressure rises faster than 140,750 Pa/s. With fixed wall traction even a nonradial mixture of the same spectra fails if its pure hot region exceeds 37/317 of the vessel.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The pressure, wall incidence and travel time for newly released energy can be compared with the same pulse.",
+   "boundary": "Smooth kinetic continuation uses a manuscript argument at an unevaluated large scale. Collection and electrical conversion need further physical inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

@@ -114,6 +114,13 @@ public import PlasmaLean.Design.HotElectronAccommodation
 public import PlasmaLean.Design.QuantumSlabLaunch
 public import PlasmaLean.Design.MaxwellFuelExclusion
 public import PlasmaLean.Design.PassiveMaxwellBurn
+public import PlasmaLean.Design.PressureEnergyRigidity
+public import PlasmaLean.Design.CausalCoreBurn
+public import PlasmaLean.Design.LocalEnergyEscape
+public import PlasmaLean.Theory.Kinetic.JuttnerTemperature
+public import PlasmaLean.Theory.Kinetic.IsotropicChargeRigidity
+public import PlasmaLean.Design.IsobaricCoreBurn
+public import PlasmaLean.Design.IgnitionForceBalance
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
