@@ -39,6 +39,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Finite-time wall load at measured magnetic flux (10 December, N-246).** A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration. [Proof and scope](notes/theory/shaped-wall-finite-pulse-virial.md)
+
+**Intact-neutron energy at a distant blanket (10 December, N-245).** For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap. [Proof and scope](notes/theory/shaped-wall-neutron-decay.md)
+
 **Charged energy at 3% and 4% burn (10 December, N-244).** With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles. [Proof and scope](notes/theory/shaped-wall-burn-pressure.md)
 
 **Charged heat exhaust for a confined reacting pulse (10 December, N-243).** With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure. [Proof and scope](notes/theory/shaped-wall-ash-exhaust.md)

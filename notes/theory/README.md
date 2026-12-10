@@ -292,3 +292,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [How much alpha energy must leave a pressure-limited burn?](shaped-wall-ash-exhaust.md) (N-243). With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.
 
 - [Can a relativistic tail carry the energy at the two burn milestones?](shaped-wall-burn-pressure.md) (N-244). With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.
+
+- [Free-neutron lifetime and a remote shaped-wall collector](shaped-wall-neutron-decay.md) (N-245). For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.
+
+- [A kinetic-energy floor requires a measured wall-force moment over a finite pulse](shaped-wall-finite-pulse-virial.md) (N-246). A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.

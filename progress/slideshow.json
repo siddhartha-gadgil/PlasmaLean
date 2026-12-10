@@ -198,6 +198,18 @@
      "text": "With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.",
      "status": "Two pressure-limited operating choices excluded",
      "kind": "partial"
+    },
+    {
+     "title": "Intact-neutron energy at a distant blanket",
+     "text": "For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.",
+     "status": "Specified deep-neutron recovery excluded",
+     "kind": "partial"
+    },
+    {
+     "title": "Finite-time wall load at measured magnetic flux",
+     "text": "A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.",
+     "status": "Time-integrated wall inequality checked; device load open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

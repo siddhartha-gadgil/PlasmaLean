@@ -4008,6 +4008,18 @@
     "text": "10 december 2026 — can a relativistic tail carry the energy at the two burn milestones? (n-244) implementation plan"
   },
   {
+    "title": "10 December 2026 — Free-neutron lifetime and a remote shaped-wall collector (N-245)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-free-neutron-lifetime-and-a-remote-shaped-wall-collector-n-245",
+    "text": "10 december 2026 — free-neutron lifetime and a remote shaped-wall collector (n-245) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A kinetic-energy floor requires a measured wall-force moment over a finite pulse (N-246)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-kinetic-energy-floor-requires-a-measured-wall-force-moment-over-a-finite-pulse-n-246",
+    "text": "10 december 2026 — a kinetic-energy floor requires a measured wall-force moment over a finite pulse (n-246) implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",

@@ -112,3 +112,7 @@ The starting design and the search for pressure obstructions came from the user'
 [N-243](../../theory/shaped-wall-ash-exhaust.md). With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.
 
 [N-244](../../theory/shaped-wall-burn-pressure.md). With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.
+
+[N-245](../../theory/shaped-wall-neutron-decay.md). For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.
+
+[N-246](../../theory/shaped-wall-finite-pulse-virial.md). A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.
