@@ -418,9 +418,15 @@
      "text": "For reference minor length up to 0.5 nm, the stated Maxwell energy, first-hit capture, interruption and efficiency bounds exclude positive electricity at every duration, even crediting all tritium decay. A 7 km member contains 273,000 to 274,000 nominal pairs at full density and misses break-even by over 63.74 keV per pair.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "Can the plasma create enough field energy to avoid fuel capture?",
+     "text": "On a passive, fixed-flux high-repeat wall, the startup plasma and the limited early reactions bound the Maxwell field energy available to steer fuel. At a reference minor length up to 0.2 nm, even 99% permanent capture excludes gain at every duration under the specified launch, interruption and conversion bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
-   "progress": "The electrostatic and Maxwell estimates control first contact. The inventory calculation counts later fusion, and a specular solution supplies an ideal comparison.",
+   "progress": "On the passive fixed-flux branch the available steering energy follows from the hot startup and the fuel that can burn before the first flights end.",
    "boundary": "A first encounter removes fuel only to the extent that the material captures it. The ideal reflecting solution keeps the edge as hot as the core.",
    "evidence": [
     {

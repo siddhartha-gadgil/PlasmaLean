@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can the plasma create enough field energy to avoid fuel capture? (10 December, N-273).** On a passive, fixed-flux high-repeat wall, the startup plasma and the limited early reactions bound the Maxwell field energy available to steer fuel. At a reference minor length up to 0.2 nm, even 99% permanent capture excludes gain at every duration under the specified launch, interruption and conversion bounds. [Proof and scope](notes/theory/shaped-wall-passive-maxwell-burn.md)
+
 **Can a self-generated Maxwell field prevent permanent fuel loss? (10 December, N-272).** For reference minor length up to 0.5 nm, the stated Maxwell energy, first-hit capture, interruption and efficiency bounds exclude positive electricity at every duration, even crediting all tritium decay. A 7 km member contains 273,000 to 274,000 nominal pairs at full density and misses break-even by over 63.74 keV per pair. [Proof and scope](notes/theory/shaped-wall-maxwell-fuel-exclusion.md)
 
 **Can the nominal electron population fit inside the wall? (10 December, N-271).** At a 10 m major radius in the high-repeat branch, a hard nominal density cap excludes every closed-fuel reaction. A mean cap bounds the chance of even one below 0.081%. In the specified whole-space quantum model the nominal launch energy cannot localize 82.11% of the electron ensemble. [Proof and scope](notes/theory/shaped-wall-quantum-launch.md)

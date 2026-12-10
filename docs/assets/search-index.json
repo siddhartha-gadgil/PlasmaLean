@@ -33,7 +33,7 @@
     "title": "What happens to the thermal fuel when it reaches the wall?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-compact-contact",
-    "text": "what happens to the thermal fuel when it reaches the wall? the same magnetic guide admits very different finite pulses as the wall response changes. the electrostatic and maxwell estimates control first contact. the inventory calculation counts later fusion, and a specular solution supplies an ideal comparison."
+    "text": "what happens to the thermal fuel when it reaches the wall? the same magnetic guide admits very different finite pulses as the wall response changes. on the passive fixed-flux branch the available steering energy follows from the hot startup and the fuel that can burn before the first flights end."
   },
   {
     "title": "Which conditions can the reflecting burn satisfy?",
@@ -4204,6 +4204,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-first-material-contact-and-net-electric-failure-from-an-integral-maxwell-budget-n-272",
     "text": "10 december 2026 — first material contact and net-electric failure from an integral maxwell budget (n-272) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The early fuel count bounds the energy available to steer the remaining ions (N-273)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-early-fuel-count-bounds-the-energy-available-to-steer-the-remaining-ions-n-273",
+    "text": "10 december 2026 — the early fuel count bounds the energy available to steer the remaining ions (n-273) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
