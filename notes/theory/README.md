@@ -448,3 +448,19 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Finite-pulse hot-core losses with elastic pitch scattering at 15 keV](shaped-wall-hot-core-scattering.md) (N-321). At one isotropic direction reset per second, fewer than 1.97% of tritons first exit the 5 T core in 1.5 s. Continuous angular diffusion at the same first-moment relaxation rate gives a 2.72% bound. These are prescribed-field elastic-scattering tests.
 
 - [First triton arrivals rule out a sharp hot sheet beside a close liner](shaped-wall-thermal-sheet-first-contact.md) (N-322). A 15 keV hot triton trace cannot maintain an exact sharp vacuum edge under bounded collisionless forces, even with singular sheet carriers. On a stable close-liner selection, first triton arrivals in one nanosecond exclude a 190 MW/m² gross incidence ceiling.
+
+- [A relativistic thermal pedestal at the fixed-guide magnetic traces](shaped-wall-juttner-pedestal.md) (N-323). An exact neutral planar kinetic equilibrium matches the two field traces of the operating branch as asymptotes. A specular wall 41 cm beyond half pressure receives less than 15 W/m² from the full thermal spectra of deuterons, tritons and electrons.
+
+- [A full thermal momentum tail reaches the vacuum through a diffuse edge](shaped-wall-thermal-tail-access.md) (N-324). An isotropic hot triton population on any positive-volume interior subset reaches the enclosing vacuum with positive mass within 14 ns in the prescribed 5.12 T magnetic experiment. The selected high-energy cohort has probability below three times exp(−120000) at 15 keV.
+
+- [How much current can fit between the hot core and the liner?](shaped-wall-liner-current-capacity.md) (N-325). The fixed wide sheet requires over 8 MA. A 40 μm annular section with nominal charge inventory can carry less than 6.83 MA. At the same density a carrier-only repair needs more than 47 μm even at the causal speed limit.
+
+- [Liner clearance, a helical kink and the first thermal arrivals](shaped-wall-tilted-liner-gap.md) (N-326). At sufficiently weak shaping every fixed positive minimum gap admits a full-device ideal kink on the nominal wide sheet. If the liner instead comes within 5 μm and its local slope is at most 0.004, the 15 keV launch violates the gross incident-power limit near that point.
+
+- [An incompressible helical displacement rules out the second exterior tilt](shaped-wall-helical-trial-tilt.md) (N-327). A low-degree helical displacement excludes the second exterior rotation at every fixed minimum clearance in the weak-shaping limit. The trial changes sign at a third rotation while the nominal compression margin persists.
+
+- [Cooling the populated edge of the relativistic pedestal](shaped-wall-pedestal-edge-temperature.md) (N-328). The bare thermal pedestal exceeds the 0.1 keV edge ceiling. Adding neutral 1 eV gas and adjusting the hot preparation meets the core density and temperature floors, an edge temperature below 0.0111 keV, and incident power below 15.0012 W/m² in one stationary planar slab.
+
+- [Two finite liner clearances with all-mode ideal stability in the cylinder](shaped-wall-tilt-window.md) (N-329). At the nominal pressure, a rotation of one over the square root of six admits a 19 mm cylindrical liner gap. A second rotation admits 5 mm. The ideal energy estimates cover all axial periods and meridional harmonics.
+
+- [A stable tilted sheet with positive clearance on the curved vessel](shaped-wall-uniform-tilted-collar.md) (N-330). At the third tilt, one positive liner clearance independent of sufficiently weak shaping preserves the two marks, 5 T guide, 480.65 kPa pressure and full-device ideal stability. For a full thermal launch under the stated rate and density bounds, no pulse duration gives both literal vacuum and absorbed break-even.

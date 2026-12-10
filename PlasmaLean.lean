@@ -165,6 +165,14 @@ public import PlasmaLean.Theory.Kinetic.ActionSwitchTransport
 public import PlasmaLean.Design.HotCoreThermalRetention
 public import PlasmaLean.Design.HotCoreScattering
 public import PlasmaLean.Design.ThermalSheetFirstContact
+public import PlasmaLean.Design.JuttnerPedestal
+public import PlasmaLean.Design.ThermalTailAccess
+public import PlasmaLean.Design.LinerCurrentCapacity
+public import PlasmaLean.Design.TiltedSheetLinerGap
+public import PlasmaLean.Design.HelicalTrialTilt
+public import PlasmaLean.Design.PedestalEdgeTemperature
+public import PlasmaLean.Design.TiltWindow
+public import PlasmaLean.Design.UniformTiltedCollar
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

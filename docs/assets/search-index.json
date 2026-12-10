@@ -132,6 +132,24 @@
     "text": "how much of the hot plasma can leave during a pulse? thermal birth positions, momenta and observation time enter each loss estimate. changes of magnetic well and scattering have different effects on first crossings of a measured surface. the linked research notes give the operating hypotheses, analytic derivations and lean evidence."
   },
   {
+    "title": "How much room does the operating plasma edge need?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-liner",
+    "text": "how much room does the operating plasma edge need? the magnetic period fixes the current across a meridional section. the material standoff also sets the space available to a helical interface perturbation and to energetic particle orbits. the proofs compare the measured magnetic periods, kinetic populations and material limits at the specified five-tesla operating point."
+  },
+  {
+    "title": "Which exterior field direction leaves room for a stable liner?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-uniform-tilt",
+    "text": "which exterior field direction leaves room for a stable liner? the core pressure and its two magnetic markings stay fixed as the exterior rotation changes. each test uses perturbations on the entire device. the curved analytic continuation yields one positive physical standoff independent of sufficiently weak shaping."
+  },
+  {
+    "title": "Which particle distributions protect the operating wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-stable-thermal-edge",
+    "text": "which particle distributions protect the operating wall? the edge temperature, incident kinetic power and material temperature are three independent measurements. a thermal distribution with small density can still be hot. a cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4594,6 +4612,54 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-first-triton-arrivals-rule-out-a-sharp-hot-sheet-beside-a-close-liner-n-322",
     "text": "11 december 2026 — first triton arrivals rule out a sharp hot sheet beside a close liner (n-322) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A relativistic thermal pedestal at the fixed-guide magnetic traces (N-323)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-relativistic-thermal-pedestal-at-the-fixed-guide-magnetic-traces-n-323",
+    "text": "11 december 2026 — a relativistic thermal pedestal at the fixed-guide magnetic traces (n-323) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A full thermal momentum tail reaches the vacuum through a diffuse edge (N-324)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-full-thermal-momentum-tail-reaches-the-vacuum-through-a-diffuse-edge-n-324",
+    "text": "11 december 2026 — a full thermal momentum tail reaches the vacuum through a diffuse edge (n-324) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much current can fit between the hot core and the liner? (N-325)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-current-can-fit-between-the-hot-core-and-the-liner-n-325",
+    "text": "11 december 2026 — how much current can fit between the hot core and the liner? (n-325) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Liner clearance, a helical kink and the first thermal arrivals (N-326)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-liner-clearance-a-helical-kink-and-the-first-thermal-arrivals-n-326",
+    "text": "11 december 2026 — liner clearance, a helical kink and the first thermal arrivals (n-326) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An incompressible helical displacement rules out the second exterior tilt (N-327)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-incompressible-helical-displacement-rules-out-the-second-exterior-tilt-n-327",
+    "text": "11 december 2026 — an incompressible helical displacement rules out the second exterior tilt (n-327) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cooling the populated edge of the relativistic pedestal (N-328)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cooling-the-populated-edge-of-the-relativistic-pedestal-n-328",
+    "text": "11 december 2026 — cooling the populated edge of the relativistic pedestal (n-328) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Two finite liner clearances with all-mode ideal stability in the cylinder (N-329)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-two-finite-liner-clearances-with-all-mode-ideal-stability-in-the-cylinder-n-329",
+    "text": "11 december 2026 — two finite liner clearances with all-mode ideal stability in the cylinder (n-329) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A stable tilted sheet with positive clearance on the curved vessel (N-330)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-stable-tilted-sheet-with-positive-clearance-on-the-curved-vessel-n-330",
+    "text": "11 december 2026 — a stable tilted sheet with positive clearance on the curved vessel (n-330) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

@@ -1100,6 +1100,120 @@
    ]
   },
   {
+   "id": "shaped-wall-thermal-liner",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much room does the operating plasma edge need?",
+   "lead": "The magnetic period fixes the current across a meridional section. The material standoff also sets the space available to a helical interface perturbation and to energetic particle orbits.",
+   "metrics": [
+    {
+     "value": "8 MA",
+     "label": "Lower bound on the toroidal current required at the wide pressure interface"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A smooth thermal pressure transition with bounded wall power",
+     "text": "An exact neutral planar kinetic equilibrium matches the two field traces of the operating branch as asymptotes. A specular wall 41 cm beyond half pressure receives less than 15 W/m² from the full thermal spectra of deuterons, tritons and electrons.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How quickly can a thermal tail reach the vacuum?",
+     "text": "An isotropic hot triton population on any positive-volume interior subset reaches the enclosing vacuum with positive mass within 14 ns in the prescribed 5.12 T magnetic experiment. The selected high-energy cohort has probability below three times exp(−120000) at 15 keV.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much plasma current fits in the liner gap?",
+     "text": "The fixed wide sheet requires over 8 MA. A 40 μm annular section with nominal charge inventory can carry less than 6.83 MA. At the same density a carrier-only repair needs more than 47 μm even at the causal speed limit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can liner clearance stabilize the hot sheet and protect the wall?",
+     "text": "At sufficiently weak shaping every fixed positive minimum gap admits a full-device ideal kink on the nominal wide sheet. If the liner instead comes within 5 μm and its local slope is at most 0.004, the 15 keV launch violates the gross incident-power limit near that point.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The proofs compare the measured magnetic periods, kinetic populations and material limits at the specified five-tesla operating point.",
+   "boundary": "The smooth kinetic construction is planar. The kink and prompt-incidence exclusion is for the sharp sheet, under the stated clearance and thermal-launch hypotheses.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-uniform-tilt",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which exterior field direction leaves room for a stable liner?",
+   "lead": "The core pressure and its two magnetic markings stay fixed as the exterior rotation changes. Each test uses perturbations on the entire device.",
+   "metrics": [
+    {
+     "value": "19 mm",
+     "label": "Certified stable cylindrical clearance at an exterior rotation of one over the square root of six"
+    }
+   ],
+   "cards": [
+    {
+     "title": "An improved helical test rejects the second tilt",
+     "text": "A low-degree helical displacement excludes the second exterior rotation at every fixed minimum clearance in the weak-shaping limit. The trial changes sign at a third rotation while the nominal compression margin persists.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which tilts stabilize the entire cylindrical spectrum?",
+     "text": "At the nominal pressure, a rotation of one over the square root of six admits a 19 mm cylindrical liner gap. A second rotation admits 5 mm. The ideal energy estimates cover all axial periods and meridional harmonics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A stable positive clearance on the actual shaped vessel",
+     "text": "At the third tilt, one positive liner clearance independent of sufficiently weak shaping preserves the two marks, 5 T guide, 480.65 kPa pressure and full-device ideal stability. For a full thermal launch under the stated rate and density bounds, no pulse duration gives both literal vacuum and absorbed break-even.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The curved analytic continuation yields one positive physical standoff independent of sufficiently weak shaping.",
+   "boundary": "The curved clearance is unquantified. The density and reaction assumptions enter the finite-pulse gain test separately.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-stable-thermal-edge",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which particle distributions protect the operating wall?",
+   "lead": "The edge temperature, incident kinetic power and material temperature are three independent measurements. A thermal distribution with small density can still be hot.",
+   "metrics": [
+    {
+     "value": "0.1 keV",
+     "label": "Species edge pressure-temperature ceiling in the tested operating specification"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A cold populated edge on the smooth planar pedestal",
+     "text": "The bare thermal pedestal exceeds the 0.1 keV edge ceiling. Adding neutral 1 eV gas and adjusting the hot preparation meets the core density and temperature floors, an edge temperature below 0.0111 keV, and incident power below 15.0012 W/m² in one stationary planar slab.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium.",
+   "boundary": "A finite three-dimensional reacting current layer must satisfy its own particle, field, stability and gain equations.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
