@@ -378,6 +378,52 @@
    ]
   },
   {
+   "id": "shaped-wall-compact-contact",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What happens to the thermal fuel when it reaches the wall?",
+   "lead": "The same magnetic guide admits very different finite pulses as the wall response changes.",
+   "metrics": [
+    {
+     "value": "11 ps",
+     "label": "First fuel-contact window in the 10 m absorbing-wall gain test"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a grounded sheath save the compact launch?",
+     "text": "In the explicit weak-shaping range and at major radii up to 350 km, a grounded electrostatic sheath stays below 0.40 MV/m for 2.4 ps. With field strength up to 5.2 T, over 97% of each nominal hot species reaches the wall.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Wall impulse from a finite stock of plasma",
+     "text": "At a major radius up to 100 km the specified pressure and flux history lasts less than 35 µs if the wall removes at least 1% of incident rest mass and 1% of incident kinetic energy, under the stated stock and source bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Absorbing and reflecting walls give different burn outcomes",
+     "text": "At 10 m major radius, 99.5% permanent first-hit capture under the tested interruption and field bounds excludes all-duration net gain. On the same guide an ideal specular charged wall, neutron calorimeter and small net auxiliary draw permit positive continuum-model output with a hot edge.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "First contacts from the energy of the Maxwell field",
+     "text": "On the at-most-10-nm minor scale, electromagnetic energy of at most 100 keV per initially loaded pair above the harmonic guide implies that over 90% of D and T and over 83% of electrons reach the wall on their first collisionless flights. Avoiding half the fuel contacts costs over 4.3 MeV per loaded pair.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The electrostatic and Maxwell estimates control first contact. The inventory calculation counts later fusion, and a specular solution supplies an ideal comparison.",
+   "boundary": "A first encounter removes fuel only to the extent that the material captures it. The ideal reflecting solution keeps the edge as hot as the core.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

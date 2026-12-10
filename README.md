@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**First contacts from the energy of the Maxwell field (10 December, N-268).** On the at-most-10-nm minor scale, electromagnetic energy of at most 100 keV per initially loaded pair above the harmonic guide implies that over 90% of D and T and over 83% of electrons reach the wall on their first collisionless flights. Avoiding half the fuel contacts costs over 4.3 MeV per loaded pair. [Proof and scope](notes/theory/shaped-wall-maxwell-first-contact.md)
+
+**Absorbing and reflecting walls give different burn outcomes (10 December, N-267).** At 10 m major radius, 99.5% permanent first-hit capture under the tested interruption and field bounds excludes all-duration net gain. On the same guide an ideal specular charged wall, neutron calorimeter and small net auxiliary draw permit positive continuum-model output with a hot edge. [Proof and scope](notes/theory/shaped-wall-compact-fuel-gain.md)
+
+**Wall impulse from a finite stock of plasma (10 December, N-266).** At a major radius up to 100 km the specified pressure and flux history lasts less than 35 µs if the wall removes at least 1% of incident rest mass and 1% of incident kinetic energy, under the stated stock and source bounds. [Proof and scope](notes/theory/shaped-wall-compact-wall-load.md)
+
+**Can a grounded sheath save the compact launch? (10 December, N-265).** In the explicit weak-shaping range and at major radii up to 350 km, a grounded electrostatic sheath stays below 0.40 MV/m for 2.4 ps. With field strength up to 5.2 T, over 97% of each nominal hot species reaches the wall. [Proof and scope](notes/theory/shaped-wall-electrostatic-sheath.md)
+
 **Repaying the magnetic field over repeated pulses (10 December, N-264).** Even full energy recovery from the hot stock and primary products at the stated efficiencies requires at least 31 fresh four-percent burns on the original outer marked core to repay one completely unrecovered magnetic charge. An already energized persistent field has a separately measured cycle debit. [Proof and scope](notes/theory/shaped-wall-magnet-cycle-budget.md)
 
 **Charge-separated edges over a finite burn (10 December, N-263).** A passive wall under 10 MW/m² carries less than 350 Pa of kinetic traction with the specified hot incident phase density. The final 10 ms of the closed four-percent burn force a peak above 5.05 T if at least 21% of the vessel follows the homogeneous history and the stated flux, force and endpoint budgets hold. [Proof and scope](notes/theory/shaped-wall-sheath-traction.md)

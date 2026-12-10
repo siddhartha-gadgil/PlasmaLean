@@ -30,6 +30,12 @@
     "text": "what can a finite shaped-wall pulse deliver? the certified repeat count sets the cross section at each major radius. magnetic circulation sets a separate minimum stored energy. the bounds use the measured flux and the geometry of the actual marked torus. they allow full burn for the compact inventory bound and credit all primary products in the cycle comparison."
   },
   {
+    "title": "What happens to the thermal fuel when it reaches the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-compact-contact",
+    "text": "what happens to the thermal fuel when it reaches the wall? the same magnetic guide admits very different finite pulses as the wall response changes. the electrostatic and maxwell estimates control first contact. the inventory calculation counts later fusion, and a specular solution supplies an ideal comparison."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4144,6 +4150,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-how-many-four-percent-burns-can-repay-a-magnet-charge-n-264",
     "text": "10 december 2026 — how many four-percent burns can repay a magnet charge? (n-264) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A grounded sheath cannot save the compact thermal launch (N-265)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-grounded-sheath-cannot-save-the-compact-thermal-launch-n-265",
+    "text": "10 december 2026 — a grounded sheath cannot save the compact thermal launch (n-265) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How long can a compact vessel supply the hot plasma's wall impulse? (N-266)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-long-can-a-compact-vessel-supply-the-hot-plasmas-wall-impulse-n-266",
+    "text": "10 december 2026 — how long can a compact vessel supply the hot plasma's wall impulse? (n-266) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Compact shaped-wall pulses with absorbing or reflecting material (N-267)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-compact-shaped-wall-pulses-with-absorbing-or-reflecting-material-n-267",
+    "text": "10 december 2026 — compact shaped-wall pulses with absorbing or reflecting material (n-267) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — First wall contact from the energy available to a self-consistent Maxwell field (N-268)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-first-wall-contact-from-the-energy-available-to-a-self-consistent-maxwell-field-n-268",
+    "text": "10 december 2026 — first wall contact from the energy available to a self-consistent maxwell field (n-268) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

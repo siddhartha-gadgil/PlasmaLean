@@ -105,6 +105,10 @@ public import PlasmaLean.Design.ShapedWallCoilScale
 public import PlasmaLean.Theory.Kinetic.SheathWallStress
 public import PlasmaLean.Design.LateBurnPressure
 public import PlasmaLean.Design.MarkedMagnetCycle
+public import PlasmaLean.Design.CompactElectrostaticSheath
+public import PlasmaLean.Design.CompactWallLoad
+public import PlasmaLean.Design.CompactFuelGain
+public import PlasmaLean.Design.MaxwellFirstContact
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
