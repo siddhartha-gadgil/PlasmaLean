@@ -92,6 +92,10 @@ public import PlasmaLean.Theory.Kinetic.CollisionalCurrentEntropy
 public import PlasmaLean.Theory.Equilibrium.PressureLeafHodge
 public import PlasmaLean.Theory.Equilibrium.WarpedPressureJet
 public import PlasmaLean.Theory.Equilibrium.FoliatedPressureCurrent
+public import PlasmaLean.Theory.Equilibrium.ToroidalTransverseVirial
+public import PlasmaLean.Theory.Equilibrium.MeridianSeedObstruction
+public import PlasmaLean.Design.NeutronDaughterPulse
+public import PlasmaLean.Design.CollisionalThermalBurn
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

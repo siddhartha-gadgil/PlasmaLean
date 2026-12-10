@@ -308,3 +308,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Warped pressure surfaces through an actual N-220 torus](shaped-wall-warped-pressure-jet.md) (N-251). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
 
 - [A pressure drop requires poloidal current across the full toroidal ribbon](shaped-wall-poloidal-current.md) (N-252). A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.
+
+- [The pressure and cut flux inside the outer mark impose a peak field](shaped-wall-transverse-virial.md) (N-253). At 320 kPa, retaining the original cut flux inside the outer marked torus forces the peak field above 5.057 T, allowing internal free sheets and arbitrary enclosed current. The nominal single free sheet separately requires over 5.079 T.
+
+- [A meridional current test for exact pressure-equilibrium seeds](shaped-wall-axisymmetric-and-braided-seeds.md) (N-254). Axisymmetric fields with dense torus orbits, the cited small-braid family, and the explicit sheared family each carry a nonzero meridional circulation on the relevant surfaces. They cannot reproduce the specified zero-current guide trace there.
+
+- [Where the neutron energy goes by the first three-percent burn](shaped-wall-neutron-daughter-pulse.md) (N-255). In the collisionless narrow-fuel model, at least 0.495% of deep neutrons decay before the first 3% burn and each decay deposits over 11.84 MeV into charged daughters at birth. With at most 0.0064 other events per initial pair the specified prompt cycle misses startup.
+
+- [A five-second reacting core with velocity-changing collisions](shaped-wall-collisional-thermal-burn.md) (N-256). A homogeneous 15 keV thermal-bath model at the specified density burns 4% of each fuel before five seconds while both fuels stay above 10 keV. At 99% protected volume, an intact-neutron-only cycle through that crossing returns less than 83 keV against at least 90 keV of startup.

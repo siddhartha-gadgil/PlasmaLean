@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Four-percent burn with velocity-changing thermal scattering (10 December, N-256).** A homogeneous 15 keV thermal-bath model at the specified density burns 4% of each fuel before five seconds while both fuels stay above 10 keV. At 99% protected volume, an intact-neutron-only cycle through that crossing returns less than 83 keV against at least 90 keV of startup. [Proof and scope](notes/theory/shaped-wall-collisional-thermal-burn.md)
+
+**Energy in neutron-decay daughters at the burn deadline (10 December, N-255).** In the collisionless narrow-fuel model, at least 0.495% of deep neutrons decay before the first 3% burn and each decay deposits over 11.84 MeV into charged daughters at birth. With at most 0.0064 other events per initial pair the specified prompt cycle misses startup. [Proof and scope](notes/theory/shaped-wall-neutron-daughter-pulse.md)
+
+**Meridional circulation of exact pressure-equilibrium seeds (10 December, N-254).** Axisymmetric fields with dense torus orbits, the cited small-braid family, and the explicit sheared family each carry a nonzero meridional circulation on the relevant surfaces. They cannot reproduce the specified zero-current guide trace there. [Proof and scope](notes/theory/shaped-wall-axisymmetric-and-braided-seeds.md)
+
+**Pressure and magnetic flux inside the outer marked torus (10 December, N-253).** At 320 kPa, retaining the original cut flux inside the outer marked torus forces the peak field above 5.057 T, allowing internal free sheets and arbitrary enclosed current. The nominal single free sheet separately requires over 5.079 T. [Proof and scope](notes/theory/shaped-wall-transverse-virial.md)
+
 **Field ceiling for the pressure layer.** With a 5 T inner guide and the two original marked tori at sufficiently weak shaping, a 5.05 T ceiling excludes a smooth 320 kPa monotone pressure drop with zero enclosed toroidal current. This holds even if the outer circulation and magnetic flux can change. [Assumptions and proof](notes/theory/shaped-wall-warped-pressure-jet.md)
 
 **The poloidal current required for a pressure drop (10 December, N-252).** A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon. [Proof and scope](notes/theory/shaped-wall-poloidal-current.md)

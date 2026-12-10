@@ -128,3 +128,11 @@ The starting design and the search for pressure obstructions came from the user'
 [N-251](../../theory/shaped-wall-warped-pressure-jet.md). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
 
 [N-252](../../theory/shaped-wall-poloidal-current.md). A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.
+
+[N-253](../../theory/shaped-wall-transverse-virial.md). At 320 kPa, retaining the original cut flux inside the outer marked torus forces the peak field above 5.057 T, allowing internal free sheets and arbitrary enclosed current. The nominal single free sheet separately requires over 5.079 T.
+
+[N-254](../../theory/shaped-wall-axisymmetric-and-braided-seeds.md). Axisymmetric fields with dense torus orbits, the cited small-braid family, and the explicit sheared family each carry a nonzero meridional circulation on the relevant surfaces. They cannot reproduce the specified zero-current guide trace there.
+
+[N-255](../../theory/shaped-wall-neutron-daughter-pulse.md). In the collisionless narrow-fuel model, at least 0.495% of deep neutrons decay before the first 3% burn and each decay deposits over 11.84 MeV into charged daughters at birth. With at most 0.0064 other events per initial pair the specified prompt cycle misses startup.
+
+[N-256](../../theory/shaped-wall-collisional-thermal-burn.md). A homogeneous 15 keV thermal-bath model at the specified density burns 4% of each fuel before five seconds while both fuels stay above 10 keV. At 99% protected volume, an intact-neutron-only cycle through that crossing returns less than 83 keV against at least 90 keV of startup.
