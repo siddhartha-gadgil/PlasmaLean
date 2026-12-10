@@ -30,7 +30,7 @@ Use separate predicates, with explicit parameters:
 | `DesignFeasible` | Explicit conjunction of the required contracts for the same candidate and operating states |
 | `EmbeddedCurrentFreeTransform` (C1) | A nonempty family of embedded field tori with bounded net loop current and a positive lower bound on the magnitude of the rotational transform of each surface. [Stellarator contract](#stellarator-contract-c1-c2-and-c5) |
 | `BounceAveragedDrift`, `Omnigenous`, `EffectiveRippleBound` (C2, partly in Lean: `Contract.OmnigeneityContract` over `Kinetic.Boozer.OmnigenousOn`/`ApproxOmnigenousOn`, Boozer guiding-centre model; `EffectiveRippleBound` not in Lean) | Field, certified surfaces, guiding-centre model, species (thermal ions and electrons), energy and pitch ranges, trapped-orbit class, drift or ε_eff bound; see [stellarator contract](#stellarator-contract-c1-c2-and-c5) |
-| `ThermalPerformance` (C5, not yet in Lean as a contract predicate) | The same candidate as C1–C4, operating interval, power balance (Bosch–Hale alpha heating, bremsstrahlung, transport losses), neoclassical losses from C2, supplied anomalous scaling, burn threshold and wall limits; see [stellarator contract](#stellarator-contract-c1-c2-and-c5) |
+| `FinitePulsePerformance` (operational C2/C5) | On a supplied transport history for the same equilibrium, maintain the species profiles, inventory and energy floors, machine limits, and requested output throughout a specified finite pulse. The yield or gain is tested at the end of the declared interval or electric cycle. |
 
 Avoid an unqualified `Stable : Prop` encompassing all these meanings. In particular, linearly stable ideal MHD is compatible with kinetic microinstabilities and poor confinement.
 
@@ -43,9 +43,8 @@ contract (`notes/implementation-plan.md`, section "The stellarator contract"): C
 rotational transform, C2 omnigeneity or small neoclassical transport for thermal particles, C3
 finite-β MHD stability, C4 existence, C5 thermal performance on the same candidate. C3 and C4 use the existing predicates `LinearMHDStable` and
 `EquilibriumExists`/`FieldLineBarrier`. The entries below for C1, C2 and C5 are **normative
-specifications** (plan question Q-21, goal G-11); C1 and C2 are partly in Lean (status below), C5 is
-not yet in Lean. A Lean definition that
-implements them must reproduce the listed content and pass the sanity triad before any claim uses it.
+specifications** (plan question Q-21, goal G-11). The geometric C1 and C2 clauses have partial
+formalizations. The operational C2/C5 route below applies to a supplied finite-pulse history.
 
 **Lean status (30 October 2026, Q-21, Q-18): C1 and C2 partly in Lean** (default build, standard
 axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, namespace
@@ -83,7 +82,7 @@ axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, name
   certifies embeddedness on the same surfaces that carry the current, transform, ray-order
   and defect bounds. The underlying `FieldTorus` and `NestedTori` predicates still need a
   separate embedding argument in other applications. [N-52](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/irrational-return-embedding.md)
-- C2, two admissible forms (user decision, 23 November 2026): the chart form below, or the
+- C2 geometric routes (user decisions, November 2026) include the chart form below and the
   **band form**: for stated species, energy and pitch ranges and a stated birth band of phase
   space, a certified bound keeping the orbits within a stated radial range through a stated
   time (the form of N-51, `VolumeChart.exists_inverse_square_orbits`). The band form is weaker
@@ -146,6 +145,23 @@ axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, name
 | Not covered | Collisions, the radial electric field (E × B drift, which matters in stellarators and must be added as a separate clause), finite orbit width, and turbulence; C2 alone is not a transport bound (`TransportBound` remains separate) |
 
 ### C5: `ThermalPerformance` (temperature on the same candidate)
+
+**Operational C2/C5 (10 December 2026).** For a finite D–T pulse first choose a
+`PlasmaLean.Contract.PulseSpec`. At each positive-radius control volume and each time through
+the pulse, `FinitePulseTransport` checks separate D, T and electron particle balances and their
+combined thermal energy budget. The available allowance includes the initial reserve and excludes
+other identified losses. D–T fuel consumption uses the same fusion energy that counts towards
+yield. `FinitePulsePerformance` adds pointwise core density and temperature floors, deposited
+alpha heating, heating and fueling limits, edge temperatures, peak wall loads and the specified
+output target. The burn interval may end while the device still has stored energy. An optional
+effective-ripple test accepts a supplied dimensional rate law in its collisionality regime.
+
+`Bridge.DesignContracts.withFinitePulse` uses the existing robust design entry point. The
+physical realization relation must link the history to its equilibrium, geometry, species
+profiles, reactivity, electric field, turbulent fluxes and wall deposition. A maintained state
+is a separate goal from a positive fusion yield, absorbed plasma gain or net electric export.
+Geometric chart and band results remain available for estimating fluxes. A partial or piecewise
+action certificate alone supplies no thermal flux law. [Formal interface](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Contract/FinitePulse.lean)
 
 | Component | Required content |
 | --- | --- |

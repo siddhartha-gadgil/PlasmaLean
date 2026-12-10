@@ -16,16 +16,17 @@ tokamaks and are achievable by stellarators:
   bootstrap-level bound (a vacuum field is the limiting case), with rotational transform
   |ι| ≥ ι_min > 0 on embedded invariant tori. An axisymmetric current-free field has ι = 0, so C1
   excludes tokamaks.
-- **C2, omnigeneity:** small neoclassical transport for *thermal* ions and electrons (not only
-  alphas): the bounce-averaged radial drift of trapped particles vanishes or is bounded, or the
-  effective ripple ε_eff is bounded. Quasisymmetric and quasi-isodynamic fields are special cases.
+- **C2, thermal transport.** For a finite pulse, the neoclassical energy and particle losses of
+  thermal ions and electrons must fit the heating and fueling budgets through every part of the
+  pulse. Exact or approximate omnigeneity, effective ripple in its regime, and trapped-band
+  estimates can supply evidence for these losses.
 - **C3, MHD stability at finite β:** Mercier, ballooning and interchange stability, with local
   current-driven modes assessed independently of the net-current bound in C1.
 - **C4, existence:** nested flux surfaces (certified invariant tori) and force balance.
-- **C5, thermal performance:** on the *same* candidate, the core stays above a burn temperature
-  (e.g. 10 keV) over the operating interval and below wall limits, from power balance with alpha
-  heating, bremsstrahlung and transport losses; neoclassical losses come from C2, and anomalous
-  transport is a stated, supplied scaling. Poor omnigeneity can make burn inaccessible.
+- **C5, thermal performance.** On the same equilibrium maintain the specified species profiles
+  and wall limits for the requested duration. A pulse may target maintenance, fusion yield,
+  absorbed-energy gain or net electricity over a complete cycle. Its balance includes alpha heat
+  as deposited, radiation, turbulent losses and external heating. [Finite-pulse contract](PlasmaLean/Theory/Contract/FinitePulse.lean)
 
 Non-axisymmetry is a consequence of these clauses, not a goal. The contract is stated precisely in
 the [implementation plan](notes/implementation-plan.md) and as model contracts in

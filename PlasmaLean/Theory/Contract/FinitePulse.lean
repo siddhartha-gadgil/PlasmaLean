@@ -1,0 +1,284 @@
+/-
+Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PlasmaLean contributors
+-/
+module
+
+public import PlasmaLean.Theory.Contract.PulseBudget
+public import PlasmaLean.Theory.Contract.PulseGain
+public import PlasmaLean.Kernel.Fusion
+public import PlasmaLean.Bridge.Contracts
+
+/-!
+# Finite-pulse thermal transport on a common equilibrium
+
+The specification is chosen before the transport solution. A history describes a fixed family of
+nested control volumes, indexed by normalized radius from axis 0 to boundary 1. Outward fluxes
+are signed, surface-integrated rates. Each cumulative quantity uses the actual time integral.
+The neoclassical allowance is the remaining energy or particle inventory after other channels.
+
+The model relating these histories to an equilibrium is supplied in `withFinitePulse`. It must
+identify the geometry, profiles, D–T reactivity and electric-field closure, including relevant
+collisional, turbulent, impurity and exhaust physics. The ledger proves consequences of their
+fluxes. See N-221 for the kinetic regimes and the definitions of deposited heat and pulse gain.
+-/
+
+public section
+noncomputable section
+
+namespace PlasmaLean.Contract
+
+open Set
+open scoped NNReal
+
+/-- Populations tracked separately for a thermal D–T pulse. Additional species contribute to the
+other-species heat flux, charge flux and the supplied composition model. -/
+inductive PulseSpecies where
+  | deuterium | tritium | electron
+
+/-- Sum of contributions from the D, T and electron populations. -/
+@[expose] def PulseSpecies.sum (f : PulseSpecies → ℝ) : ℝ :=
+  f .deuterium + f .tritium + f .electron
+
+/-- One D and one T ion are consumed per D–T reaction. Its electrons remain in the plasma. -/
+@[expose] def PulseSpecies.burned (i : PulseSpecies) (released : ℝ) : ℝ :=
+  match i with
+  | .deuterium | .tritium => released / Fusion.fusionEnergy
+  | .electron => 0
+
+/-- Predeclared pulse targets and machine limits. Temperatures are in keV, densities in m⁻³,
+stored energy in J, powers in W, particle rates in s⁻¹ and peak incident heat flux in W/m². -/
+structure PulseSpec where
+  /-- Flat-top duration in seconds. -/
+  duration : ℝ
+  duration_pos : 0 < duration
+  /-- Outer radius of the core whose pointwise profiles must be maintained. -/
+  coreRadius : Ioc (0 : ℝ) 1
+  /-- Minimum temperature by species, radius and time. -/
+  temperatureFloor : PulseSpecies → ℝ → ℝ → Ioi (0 : ℝ)
+  /-- Minimum density by species, radius and time. -/
+  densityFloor : PulseSpecies → ℝ → ℝ → Ioi (0 : ℝ)
+  /-- Minimum thermal energy inside each radius, by time. -/
+  energyFloor : ℝ → ℝ → ℝ≥0
+  /-- Minimum number of particles inside each radius, by time. -/
+  inventoryFloor : PulseSpecies → ℝ → ℝ → ℝ≥0
+  /-- Maximum absorbed auxiliary power for the whole device. -/
+  auxLimit : ℝ → ℝ≥0
+  /-- Maximum whole-device external particle deposition rate, by species. -/
+  fuelingLimit : PulseSpecies → ℝ → ℝ≥0
+  /-- Upper bounds on species edge temperatures, in keV. -/
+  edgeLimit : PulseSpecies → ℝ≥0
+  /-- Maximum material temperature (K) and surface heat flux throughout operation. -/
+  wallTempLimit : ℝ≥0
+  wallFluxLimit : ℝ≥0
+  /-- Fast-alpha energy available at the start of the flat top, in J. -/
+  initialFastEnergy : ℝ≥0
+  /-- Required outcome of this operating point. -/
+  goal : PulseGoal
+
+/-- Profiles, particle sources and outward fluxes for one species and one control volume. -/
+structure PulseSpeciesHistory (T : ℝ) where
+  density : ℝ → ℝ
+  temperature : ℝ → ℝ
+  /-- Measured or modeled particle count inside the surface. -/
+  inventory : ℝ → ℝ
+  /-- External fueling deposited in the volume. -/
+  fueling : PulseRate T
+  /-- Other signed internal sources, excluding external fueling and D–T consumption. -/
+  otherSource : PulseRate T
+  neoParticles : PulseRate T
+  /-- Remaining net outward particle transport, including turbulent and classical flux. -/
+  otherParticles : PulseRate T
+  /-- Outward neoclassical energy flux, including convective energy under the model convention. -/
+  neoHeat : PulseRate T
+  turbulentHeat : PulseRate T
+
+/-- Net outward particle rate at a given time, in particles per second. -/
+@[expose] def PulseSpeciesHistory.outwardRate {T : ℝ} (h : PulseSpeciesHistory T) (t : ℝ) : ℝ :=
+  h.neoParticles.rate t + h.otherParticles.rate t
+
+/-- Supplied heat and particle histories at one radius. Energy channels use disjoint accounting. -/
+structure PulseVolume (T : ℝ) where
+  species : PulseSpecies → PulseSpeciesHistory T
+  /-- Actual stored thermal energy (J), excluding the fast-alpha reservoir. -/
+  energy : ℝ → ℝ
+  /-- D–T fusion energy released inside this radius per second (alpha plus neutron energy). -/
+  fusion : PulseRate T
+  aux : PulseRate T
+  /-- Alpha heat actually deposited in the thermal volume, in W. -/
+  alphaDep : PulseRate T
+  radiation : PulseRate T
+  /-- Remaining net losses, including other species, classical heat transport and work. -/
+  otherLoss : PulseRate T
+
+/-- Optional slow-time ambipolarity closure. Extra species and imposed currents are supplied
+in elementary charges per second with outward positive. Flux balance alone places no heat bound. -/
+@[expose] def PulseVolume.AmbipolarAt {T : ℝ} (v : PulseVolume T) (extraChargeRate t : ℝ) : Prop :=
+  (v.species .deuterium).outwardRate t + (v.species .tritium).outwardRate t + extraChargeRate =
+    (v.species .electron).outwardRate t
+
+/-- Cumulative outward neoclassical energy of the tracked thermal ions and electrons. -/
+@[expose] def PulseVolume.neoEnergy {T : ℝ} (v : PulseVolume T) (t : ℝ) : ℝ :=
+  PulseSpecies.sum fun i => (v.species i).neoHeat.total t
+
+/-- Integrated heating less radiation, turbulent heat and the other specified losses (J). -/
+@[expose] def PulseVolume.remainingHeat {T : ℝ} (v : PulseVolume T) (t : ℝ) : ℝ :=
+  v.aux.total t + v.alphaDep.total t - v.radiation.total t -
+    PulseSpecies.sum (fun i => (v.species i).turbulentHeat.total t) - v.otherLoss.total t
+
+/-- Integrated sources less non-neoclassical outward number flux. -/
+@[expose] def PulseVolume.remainingParticles {T : ℝ} (v : PulseVolume T)
+    (i : PulseSpecies) (t : ℝ) : ℝ :=
+  let p := v.species i
+  p.fueling.total t + p.otherSource.total t - i.burned (v.fusion.total t) - p.otherParticles.total t
+
+/-- Whole-device history. The electric field and all rates belong to the same transport solution.
+The electric ledger covers the full cycle including startup, dwell and returned storage. -/
+structure PulseHistory (T : ℝ) where
+  volume : ℝ → PulseVolume T
+  /-- Radial electric field in V/m used to produce the fluxes. -/
+  radialElectricField : ℝ → ℝ → ℝ
+  /-- Absorbed startup energy, excluded from the flat-top auxiliary channel. -/
+  startupAbsorbed : ℝ≥0
+  grossCycleElectric : ℝ≥0
+  drawnCycleElectric : ℝ≥0
+  /-- Peak material temperature in K and peak incident heat flux in W/m². -/
+  wallTemperature : ℝ → ℝ
+  wallHeatFlux : ℝ → ℝ
+
+/-- Whole-device fusion power uses the reaction history of the boundary fuel inventory. -/
+@[expose] def PulseHistory.fusion {T : ℝ} (h : PulseHistory T) : PulseRate T :=
+  (h.volume 1).fusion
+
+/-- Operational C2. Species number and total thermal energy obey balance on every prefix in
+every positive-radius control volume. Each neoclassical contribution fits its residual allowance.
+Both outward loss and inward pinch are permitted. -/
+structure FinitePulseTransport (s : PulseSpec) (h : PulseHistory s.duration) : Prop where
+  energyBalance : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration,
+    (h.volume r).energy t = (h.volume r).energy 0 + (h.volume r).remainingHeat t -
+      (h.volume r).neoEnergy t
+  particlesBalance : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration, ∀ i,
+    let p := (h.volume r).species i
+    p.inventory t = p.inventory 0 + (h.volume r).remainingParticles i t - p.neoParticles.total t
+  heatBudget : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration,
+    (h.volume r).neoEnergy t ≤ (h.volume r).energy 0 - s.energyFloor r t +
+      (h.volume r).remainingHeat t
+  particleBudget : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration, ∀ i,
+    let p := (h.volume r).species i
+    p.neoParticles.total t ≤ p.inventory 0 - s.inventoryFloor i r t +
+      (h.volume r).remainingParticles i t
+
+/-- Each radial volume maintains its stored energy floor throughout the pulse. -/
+theorem FinitePulseTransport.energy_ge {s : PulseSpec} {h : PulseHistory s.duration}
+    (c : FinitePulseTransport s h) {r t : ℝ} (hr : r ∈ Ioc (0 : ℝ) 1)
+    (ht : t ∈ Icc 0 s.duration) : (s.energyFloor r t : ℝ) ≤ (h.volume r).energy t := by
+  linarith [c.energyBalance r hr t ht, c.heatBudget r hr t ht]
+
+/-- Each population separately retains the necessary inventory even with ongoing replacement. -/
+theorem FinitePulseTransport.inventory_ge {s : PulseSpec} {h : PulseHistory s.duration}
+    (c : FinitePulseTransport s h) {r t : ℝ} (hr : r ∈ Ioc (0 : ℝ) 1)
+    (ht : t ∈ Icc 0 s.duration) (i : PulseSpecies) :
+    (s.inventoryFloor i r t : ℝ) ≤ ((h.volume r).species i).inventory t := by
+  have bal := c.particlesBalance r hr t ht i
+  have lim := c.particleBudget r hr t ht i
+  dsimp only at bal lim
+  linarith
+
+/-- Profile, fueling, power and exhaust requirements on the specified flat top. Alpha deposition
+may lag births and at any time is bounded by the initial reservoir plus D–T alpha birth energy. -/
+structure PulseOperatingLimits (s : PulseSpec) (h : PulseHistory s.duration) : Prop where
+  core : ∀ r ∈ Icc (0 : ℝ) s.coreRadius.val, ∀ t ∈ Icc 0 s.duration, ∀ i,
+    (s.densityFloor i r t).val ≤ ((h.volume r).species i).density t ∧
+    (s.temperatureFloor i r t).val ≤ ((h.volume r).species i).temperature t
+  edge : ∀ t ∈ Icc 0 s.duration, ∀ i, ((h.volume 1).species i).temperature t ≤ s.edgeLimit i
+  aux : ∀ t ∈ Icc 0 s.duration, (h.volume 1).aux.rate t ∈ Icc (0 : ℝ) (s.auxLimit t)
+  fueling : ∀ t ∈ Icc 0 s.duration, ∀ i,
+    ((h.volume 1).species i).fueling.rate t ∈ Icc (0 : ℝ) (s.fuelingLimit i t)
+  wall : ∀ t ∈ Icc 0 s.duration, h.wallTemperature t ∈ Icc (0 : ℝ) s.wallTempLimit ∧
+    h.wallHeatFlux t ∈ Icc (0 : ℝ) s.wallFluxLimit
+  /-- Unsigned deposition inside a surface cannot exceed the corresponding device input. -/
+  localInputs : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration,
+    (h.volume r).aux.rate t ∈ Icc (0 : ℝ) ((h.volume 1).aux.rate t) ∧
+    (h.volume r).alphaDep.rate t ∈ Icc (0 : ℝ) ((h.volume 1).alphaDep.rate t) ∧
+    0 ≤ (h.volume r).radiation.rate t ∧
+    (h.volume r).fusion.rate t ∈ Icc (0 : ℝ) (h.fusion.rate t) ∧
+    ∀ i, ((h.volume r).species i).fueling.rate t ∈
+      Icc (0 : ℝ) (((h.volume 1).species i).fueling.rate t)
+  alphaAvailable : ∀ t ∈ Icc 0 s.duration, (h.volume 1).alphaDep.total t ≤
+    s.initialFastEnergy + (Fusion.alphaEnergy / Fusion.fusionEnergy) * h.fusion.total t
+
+/-- Finite C2/C5 performance under the supplied physics, for the predeclared output convention. -/
+@[expose] def FinitePulsePerformance (s : PulseSpec) (h : PulseHistory s.duration) : Prop :=
+  s.goal.Met (FinitePulseTransport s h ∧ PulseOperatingLimits s h) (h.fusion.total s.duration)
+    h.startupAbsorbed ((h.volume 1).aux.total s.duration)
+    (h.grossCycleElectric - (h.drawnCycleElectric : ℝ))
+
+/-- Every output target entails both the transport budgets and the core, source and wall limits. -/
+theorem FinitePulsePerformance.maintained {s : PulseSpec} {h : PulseHistory s.duration}
+    (c : FinitePulsePerformance s h) : FinitePulseTransport s h ∧ PulseOperatingLimits s h :=
+  PulseGoal.Met.maintained c
+
+/-- Signed, surface-integrated species fluxes at one time and radius. Heat is measured in W
+and particle flux in particles per second. -/
+structure PulseFluxes where
+  neoHeat : ℝ
+  turbulentHeat : ℝ
+  neoParticles : ℝ
+  otherParticles : ℝ
+
+/-- Flux vector appearing in the species and energy ledgers. -/
+@[expose] def PulseSpeciesHistory.fluxesAt {T : ℝ} (p : PulseSpeciesHistory T) (t : ℝ) :
+    PulseFluxes :=
+  ⟨p.neoHeat.rate t, p.turbulentHeat.rate t, p.neoParticles.rate t, p.otherParticles.rate t⟩
+
+/-- A supplied transport model on a fixed equilibrium. For a history, radius, time and radial
+electric field it specifies a field closure and admissible species fluxes. Sets allow measured
+uncertainties, rigorous envelopes or a singleton kinetic prediction. A slow-time ambipolar
+model can impose `PulseVolume.AmbipolarAt` with its own impurity flux and root-selection law. -/
+structure PulseKinetics (T : ℝ) where
+  fieldLaw : PulseHistory T → ℝ → ℝ → ℝ → Prop
+  fluxes : PulseHistory T → ℝ → ℝ → ℝ → PulseSpecies → Set PulseFluxes
+
+/-- Every thermal species uses the same radial electric field over the entire transport domain. -/
+@[expose] def PulseKinetics.Matches {T : ℝ} (k : PulseKinetics T) (h : PulseHistory T) : Prop :=
+  ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 T,
+    let e := h.radialElectricField r t
+    k.fieldLaw h r t e ∧ ∀ i, ((h.volume r).species i).fluxesAt t ∈ k.fluxes h r t e i
+
+end PlasmaLean.Contract
+
+namespace PlasmaLean.Bridge.DesignContracts
+
+open PlasmaLean.Contract
+
+/-- Select the finite-pulse transport clause in the ordinary robust design interface.
+The specification depends only on the design and operating input. The supplied physical
+relation must establish that this very history arises on the equilibrium witness (including
+geometry, finite pressure, consistent field closure, reaction rates and wall deposition).
+Equilibrium, stability and component predicates are inherited from the design contract. -/
+@[expose] def withFinitePulse {D Θ E : Type*} (c : DesignContracts D Θ E)
+    (spec : D → Θ → PulseSpec)
+    (kinetics : ∀ d θ, E → PulseKinetics (spec d θ).duration)
+    (realizes : ∀ d θ, E → PulseHistory (spec d θ).duration → Prop) : DesignContracts D Θ E :=
+  { c with transport := fun d θ e => ∃ h, realizes d θ e h ∧ (kinetics d θ e).Matches h ∧
+      FinitePulsePerformance (spec d θ) h }
+
+/-- Unpacking a robust finite-pulse design exhibits one equilibrium for the transport solution,
+stability and components at each admissible operating input. -/
+theorem robust_withFinitePulse_iff {D Θ E : Type*} (c : DesignContracts D Θ E)
+    (spec : D → Θ → PulseSpec) (kinetics : ∀ d θ, E → PulseKinetics (spec d θ).duration)
+    (realizes : ∀ d θ, E → PulseHistory (spec d θ).duration → Prop)
+    (d : D) (U : Set Θ) :
+    RobustDesign (c.withFinitePulse spec kinetics realizes) d U ↔
+    ∀ θ ∈ U, ∃ e, ∃ h, c.equilibrium d θ e ∧ c.stability d θ e ∧ realizes d θ e h ∧
+      (kinetics d θ e).Matches h ∧ FinitePulsePerformance (spec d θ) h ∧ c.components d θ e := by
+  constructor
+  · intro h θ hθ
+    obtain ⟨e, he, hs, ⟨tr, hr, hk, hp⟩, hc⟩ := h θ hθ
+    exact ⟨e, tr, he, hs, hr, hk, hp, hc⟩
+  · intro h θ hθ
+    obtain ⟨e, tr, he, hs, hr, hk, hp, hc⟩ := h θ hθ
+    exact ⟨e, he, hs, ⟨tr, hr, hk, hp⟩, hc⟩
+
+end PlasmaLean.Bridge.DesignContracts

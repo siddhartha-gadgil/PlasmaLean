@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "report": "2026-11-23-annular-confinement.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
@@ -447,12 +447,12 @@
     },
     {
      "title": "C5 · thermal performance",
-     "text": "Core above burn temperature on the same candidate, with C2-derived neoclassical losses. Shown only on a Solov'ev tokamak model (transport solutions supplied) and in 0-D on stellarator parameters, with proved obstructions at measured confinement factors.",
-     "status": "Tokamak model and 0-D only",
+     "text": "The finite-pulse contract checks core profiles and wall limits on a common equilibrium. Every prefix must fit the available heat and fueling budgets. Yield, absorbed plasma gain and whole-cycle net electricity have separate targets.",
+     "status": "Verified contract and accounting fixtures. Candidate open.",
      "kind": "partial"
     }
    ],
-   "progress": "Plan restructured around the contract on 30 October (user-approved): goals restated, new questions Q-18–Q-22 on net current, drift and ε_eff, current-free finite β, definitions and thermal neoclassical bounds.",
+   "progress": "Lean checks finite-pulse heat and particle budgets for thermal D, T and electrons, including a common electric field, startup energy and the cost of a constant thermal deficit.",
    "boundary": "The C1 surface results address the certified members of each family. Thermal omnigeneity and performance on either field require additional theory and candidate evidence.",
    "evidence": [
     {

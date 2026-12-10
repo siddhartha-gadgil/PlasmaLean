@@ -245,4 +245,4 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Magnetic wells between two winding surfaces on a prescribed filled wall](../reasoning/2026-12-09-shaped-wall/README.md) (N-220). The same vacuum field confines an annular thermal cohort. An aspect-ratio obstruction and a fixed-size escape theorem quantify the limits.
 
-- [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-221). Which conditions on bounce orbits can be weakened, what W7-X measured, and how the desired pulse sets heat and particle loss budgets.
+- [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-221). Source assessment and default Lean operational contract for heat, fuel, output and common-witness composition.
