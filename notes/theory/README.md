@@ -248,3 +248,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-221). Source assessment and default Lean operational contract for heat, fuel, output and common-witness composition.
 
 - [Pressure-bearing stable core on the prescribed wall](../reasoning/2026-12-10-shaped-wall-equilibrium/README.md) (N-222). All-period ideal stability with a current sheet, pressure and current bounds, two winding surfaces and thermal operating limits.
+
+- [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.

@@ -66,6 +66,12 @@
      "text": "A moving current sheet and a close perfectly conducting wall support both winding surfaces and a positive interface-energy bound for every physical period. The pressure and allowable current constrain each other.",
      "status": "Analytic equilibrium and stability proof, scalar Lean screens",
      "kind": "partial"
+    },
+    {
+     "title": "A finite-pulse exclusion",
+     "text": "At the stated 10 keV reference both winding targets survive. A passive conductor admits a growing perturbation whose declared displacement limit is reached before absorbed gain ten is possible.",
+     "status": "Analytic mode, exact winding intervals and checked pulse implication",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

@@ -8,6 +8,7 @@ module
 public import PlasmaLean.Kernel.Fusion
 public import PlasmaLean.Theory.Contract.PulseGain
 public import PlasmaLean.Theory.Stability.ConductingWallKink
+public import PlasmaLean.Theory.Stability.ResistiveWall
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -163,5 +164,26 @@ theorem reference_current_cap_gain_ten_duration (p : DTPlasma) [PhysicalPlasma p
   have hpi := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.141592) Real.pi_gt_d6.le 2
   norm_num [fusionEnergy, keV] at hmax hpi
   linarith only [hmax, hpi]
+
+/-- At the 10 keV reference pressure, absorbed gain ten and a factor-100 displacement
+budget are incompatible for a growing-mode seed with rate at least 80 per second.
+The modal rate and seed are physical inputs. All prefixes matter, including the endpoint. -/
+theorem no_reference_gain_with_growing_seed (p : DTPlasma) [PhysicalPlasma p]
+    (pulse : FlatTopPulse) (sv : ℝ → ℝ) [BoschHaleDT sv]
+    {duration net rate seed cap : ℝ}
+    (hp : uniformPressure p 10 ≤ 320435.3268)
+    (hstartup : p.thermalEnergy 10 ≤ pulse.startupAbsorbed)
+    (hpower : pulse.fusionPower ≤ p.fusionPower sv 10)
+    (hrate : 80 ≤ rate) (hseed : 0 < seed) (hcap : cap ≤ 100 * seed)
+    (hwall : Stability.ResistiveWall.WithinDisplacement seed cap rate duration) :
+    ¬ pulse.MeetsAt (.absorbedGain 10 (by norm_num)) duration net := by
+  intro hgain
+  have ht := reference_gain_ten_duration p pulse sv hp hstartup hpower hgain
+  have hd : 0 ≤ duration := by linarith
+  have hg := mul_le_mul_of_nonneg_right hrate hd
+  have hexp : 100 < Real.exp (rate * duration) := by
+    linarith only [Real.add_one_le_exp (rate * duration), ht, hg]
+  have hfinal := hwall duration ⟨hd, le_rfl⟩
+  linarith only [hfinal, hcap, mul_lt_mul_of_pos_left hexp hseed]
 
 end PlasmaLean.Design.ShapedWallPulse

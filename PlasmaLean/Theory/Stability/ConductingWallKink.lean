@@ -117,4 +117,44 @@ theorem close_wall_operating_exclusion {a μ I Δp pMin iMax : ℝ} (hμ : 0 < �
     (show 0 ≤ 32 * Real.pi ^ 2 * a ^ 2 by positivity)
   linarith only [hp, hbudget, mul_le_mul_of_nonneg_left hi hμ.le]
 
+/-- In a smooth radial MHD core the rigid helical translation cancels the guide-field
+derivative and the bulk current terms. Here tOverR is the azimuthal field divided by
+radius, and dt and dz are the radial derivatives of azimuthal and axial field. -/
+theorem distributed_bulk_cancellation (k z tOverR dt dz : ℝ) :
+    (k * z + tOverR) ^ 2 + (k * z + dt) ^ 2 + dz ^ 2 - dz ^ 2 -
+        (dt + tOverR) * (2 * k * z + dt + tOverR) =
+      2 * k ^ 2 * z ^ 2 - 2 * dt * tOverR := by
+  ring
+
+/-- Transparent-wall upper stiffness for the rigid helical translation.
+The guide square is the cross-section mean of the squared internal axial field.
+The edge variables give the exterior guide and azimuthal field at the plasma radius. -/
+@[expose] noncomputable def transparentTrial
+    (a guideSquare exteriorGuide edgeAzimuthal k : ℝ) : ℝ :=
+  a * guideSquare * k ^ 2 + a * (exteriorGuide * k + edgeAzimuthal / a) ^ 2 -
+    edgeAzimuthal ^ 2 / a
+
+theorem transparentTrial_factor {a : ℝ} (ha : a ≠ 0) (zSq z t k : ℝ) :
+    transparentTrial a zSq z t k = k * (a * (zSq + z ^ 2) * k + 2 * z * t) := by
+  unfold transparentTrial
+  field_simp [ha]
+  ring
+
+/-- Any nonzero edge current with a nonzero axial exterior guide has a negative
+trial at some axial wave number under the supplied transparent-vacuum bound.
+Arbitrary internal radial guide profiles enter through their one nonnegative moment. -/
+theorem distributed_transparent_kink {a zSq z t : ℝ} (ha : 0 < a) (hzSq : 0 ≤ zSq)
+    (hz : z ≠ 0) (ht : t ≠ 0) :
+    transparentTrial a zSq z t (-(z * t) / (a * (zSq + z ^ 2))) < 0 := by
+  have hsum : 0 < zSq + z ^ 2 := add_pos_of_nonneg_of_pos hzSq (sq_pos_of_ne_zero hz)
+  have hd := mul_pos ha hsum
+  rw [transparentTrial_factor ha.ne']
+  have hid : a * (zSq + z ^ 2) * (-(z * t) / (a * (zSq + z ^ 2))) = -(z * t) := by
+    field_simp [hd.ne']
+  rw [hid]
+  have heq : -(z * t) / (a * (zSq + z ^ 2)) * (-(z * t) + 2 * z * t) =
+      -(z * t) ^ 2 / (a * (zSq + z ^ 2)) := by ring
+  rw [heq]
+  exact div_neg_of_neg_of_pos (neg_neg_of_pos (sq_pos_of_ne_zero (mul_ne_zero hz ht))) hd
+
 end PlasmaLean.Stability.ConductingWallKink

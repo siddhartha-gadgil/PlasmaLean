@@ -823,6 +823,13 @@ run_cmd do
 #print axioms PlasmaLean.Design.ShapedWallPulse.no_gain_of_short_pulse
 #print axioms PlasmaLean.Design.ShapedWallPulse.reference_gain_ten_duration
 #print axioms PlasmaLean.Design.ShapedWallPulse.reference_current_cap_gain_ten_duration
+#print axioms PlasmaLean.Design.ShapedWallPulse.no_reference_gain_with_growing_seed
+#print axioms PlasmaLean.Stability.ResistiveWall.Mode.exists_unique_growth
+#print axioms PlasmaLean.Stability.ResistiveWall.Mode.rate_gt_of_negative
+#print axioms PlasmaLean.Stability.ResistiveWall.all_prefixes_iff
+#print axioms PlasmaLean.Stability.ResistiveWall.trial_pencil_eighty_negative
+#print axioms PlasmaLean.Stability.ConductingWallKink.distributed_bulk_cancellation
+#print axioms PlasmaLean.Stability.ConductingWallKink.distributed_transparent_kink
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_floor
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_gap
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.signed_helicity_lower
