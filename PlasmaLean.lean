@@ -68,6 +68,9 @@ public import PlasmaLean.Theory.Equilibrium.SheetCurrentTilt
 public import PlasmaLean.Theory.Stability.VacuumGapFlux
 public import PlasmaLean.Theory.Stability.ThinSheetStability
 public import PlasmaLean.Design.PressureSheetCarriers
+public import PlasmaLean.Theory.Stability.TiltedWallPulse
+public import PlasmaLean.Design.TiltedKineticPulse
+public import PlasmaLean.Design.TiltedPulseGain
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

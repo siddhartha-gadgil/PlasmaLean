@@ -162,6 +162,12 @@
      "text": "Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment.",
      "status": "Positive-pressure ideal stability with additional conducting liner; reactor pulse open",
      "kind": "partial"
+    },
+    {
+     "title": "A smooth finite-time edge and a minimum pulse pressure",
+     "text": "A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20.",
+     "status": "Finite-time models and gain exclusion; common operating point open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

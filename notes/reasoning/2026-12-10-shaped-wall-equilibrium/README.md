@@ -100,3 +100,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-237](../../theory/shaped-wall-sheet-instability.md). Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping.
 
 [N-238](../../theory/shaped-wall-tilted-sheet.md). Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment.
+
+[N-239](../../theory/shaped-wall-finite-conductivity-pulse.md). A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20.

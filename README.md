@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A smooth finite-time edge and a minimum pulse pressure (10 December, N-239).** A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20. [Proof and scope](notes/theory/shaped-wall-finite-conductivity-pulse.md)
+
 **A tilted sheet stabilized by a close conducting liner (10 December, N-238).** Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment. [Proof and scope](notes/theory/shaped-wall-tilted-sheet.md)
 
 **An unstable pressure sheet on both marked tori (10 December, N-237).** Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping. [Proof and scope](notes/theory/shaped-wall-sheet-instability.md)
