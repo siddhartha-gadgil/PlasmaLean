@@ -1202,6 +1202,18 @@
      "text": "The bare thermal pedestal exceeds the 0.1 keV edge ceiling. Adding neutral 1 eV gas and adjusting the hot preparation meets the core density and temperature floors, an edge temperature below 0.0111 keV, and incident power below 15.0012 W/m² in one stationary planar slab.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "How much power reaches the stable liner?",
+     "text": "On the curved 15 keV sharp launch, 195–255 keV tritons exceed 800 W/m² of gross incidence within 9.1 ns across gaps up to 19.05 mm. Shorter pulses cannot repay startup under the stated reaction and inventory bounds. Every pulse duration fails the operating specification.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A thermal transition at the stable field orientation",
+     "text": "Two canonical momenta and a neutral cold population give an exact planar current layer at the stable branch's end fields. The same slab meets the nominal hot floors, keeps all three edge temperatures below 0.020 keV and limits gross wall incidence to less than 27 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
    "progress": "A cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium.",

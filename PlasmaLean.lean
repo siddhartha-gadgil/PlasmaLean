@@ -173,6 +173,8 @@ public import PlasmaLean.Design.HelicalTrialTilt
 public import PlasmaLean.Design.PedestalEdgeTemperature
 public import PlasmaLean.Design.TiltWindow
 public import PlasmaLean.Design.UniformTiltedCollar
+public import PlasmaLean.Design.FiniteGapTritonDose
+public import PlasmaLean.Design.ReflectedThermalPedestal
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

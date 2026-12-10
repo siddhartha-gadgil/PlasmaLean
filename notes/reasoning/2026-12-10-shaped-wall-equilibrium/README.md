@@ -284,3 +284,7 @@ The starting design and the search for pressure obstructions came from the user'
 [N-329](../../theory/shaped-wall-tilt-window.md). At the nominal pressure, a rotation of one over the square root of six admits a 19 mm cylindrical liner gap. A second rotation admits 5 mm. The ideal energy estimates cover all axial periods and meridional harmonics.
 
 [N-330](../../theory/shaped-wall-uniform-tilted-collar.md). At the third tilt, one positive liner clearance independent of sufficiently weak shaping preserves the two marks, 5 T guide, 480.65 kPa pressure and full-device ideal stability. For a full thermal launch under the stated rate and density bounds, no pulse duration gives both literal vacuum and absorbed break-even.
+
+[N-331](../../theory/shaped-wall-finite-gap-triton-dose.md). On the curved 15 keV sharp launch, 195–255 keV tritons exceed 800 W/m² of gross incidence within 9.1 ns across gaps up to 19.05 mm. Shorter pulses cannot repay startup under the stated reaction and inventory bounds. Every pulse duration fails the operating specification.
+
+[N-332](../../theory/shaped-wall-reflected-thermal-pedestal.md). Two canonical momenta and a neutral cold population give an exact planar current layer at the stable branch's end fields. The same slab meets the nominal hot floors, keeps all three edge temperatures below 0.020 keV and limits gross wall incidence to less than 27 W/m².

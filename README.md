@@ -39,6 +39,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A thermal transition at the stable field orientation (11 December, N-332).** Two canonical momenta and a neutral cold population give an exact planar current layer at the stable branch's end fields. The same slab meets the nominal hot floors, keeps all three edge temperatures below 0.020 keV and limits gross wall incidence to less than 27 W/m². [Proof and scope](notes/theory/shaped-wall-reflected-thermal-pedestal.md)
+
+**How much power reaches the stable liner? (11 December, N-331).** On the curved 15 keV sharp launch, 195–255 keV tritons exceed 800 W/m² of gross incidence within 9.1 ns across gaps up to 19.05 mm. Shorter pulses cannot repay startup under the stated reaction and inventory bounds. Every pulse duration fails the operating specification. [Proof and scope](notes/theory/shaped-wall-finite-gap-triton-dose.md)
+
 **A stable positive clearance on the actual shaped vessel (11 December, N-330).** At the third tilt, one positive liner clearance independent of sufficiently weak shaping preserves the two marks, 5 T guide, 480.65 kPa pressure and full-device ideal stability. For a full thermal launch under the stated rate and density bounds, no pulse duration gives both literal vacuum and absorbed break-even. [Proof and scope](notes/theory/shaped-wall-uniform-tilted-collar.md)
 
 **Which tilts stabilize the entire cylindrical spectrum? (11 December, N-329).** At the nominal pressure, a rotation of one over the square root of six admits a 19 mm cylindrical liner gap. A second rotation admits 5 mm. The ideal energy estimates cover all axial periods and meridional harmonics. [Proof and scope](notes/theory/shaped-wall-tilt-window.md)
