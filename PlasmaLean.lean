@@ -126,6 +126,11 @@ public import PlasmaLean.Theory.Kinetic.EvenFuelTransport
 public import PlasmaLean.Design.FiniteFuelLeakage
 public import PlasmaLean.Design.SlowProfileTransport
 public import PlasmaLean.Theory.Contract.CombinedPulseFlux
+public import PlasmaLean.Design.ProtectedPulsePerformance
+public import PlasmaLean.Design.IsobaricHeatControl
+public import PlasmaLean.Design.IsolatedGuideStress
+public import PlasmaLean.Design.BurnEquilibriumDistance
+public import PlasmaLean.Theory.Kinetic.ChargedEdgeIncidence
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

@@ -192,3 +192,13 @@ The starting design and the search for pressure obstructions came from the user'
 [N-283](../../theory/shaped-wall-finite-fuel-leakage.md). In the hot-core model a sufficiently large admissible dilation with minor reference length at least 5.7 × 10¹¹ m bounds the cumulative net outward tritium at its initial support edge below 1% of the loaded stock at every prefix through the four-percent core burn. Tighter positive allowances can be achieved by dilation.
 
 [N-284](../../theory/shaped-wall-slow-profile-transport.md). Under the large-dilation kinetic continuation estimate, signed D, T and electron number and kinetic-energy flux densities in the transition are bounded by a constant divided by minor length. Over the finite pulse the cumulative flux divided by an extensive reference stock decays as the inverse square of dilation for a bounded-area family of scaled surfaces.
+
+[N-285](../../theory/shaped-wall-protected-pulse-performance.md). The dilute-edge kinetic construction meets a fixed 1.5-second operating point with absorbed gain at least 1.69 and gross charged wall incidence below 546 W/m². Lean proves the finite-pulse predicate from the physical moment inputs. Smooth kinetic continuation still requires an unevaluated large dilation.
+
+[N-286](../../theory/shaped-wall-isobaric-heat-control.md). Bounded cooling per existing alpha cannot regulate the initially ash-free ignition. An alternative fluid model maintains uniform pressure by transferring energy and momentum to a neutral receiver at each reaction. Its dense wall still exceeds the incidence limit.
+
+[N-287](../../theory/shaped-wall-isolated-guide-stress.md). In a horizon-free Einstein initial-data realization with an untrapped enclosing boundary, the dense cold collar has proper width below 4.0 × 10¹⁵ m and the common hot band below 4.4 × 10¹⁶ m. A separate flat-space guide calculation counts the stresses of an isolated installation.
+
+[N-288](../../theory/shaped-wall-burn-equilibrium-distance.md). Throughout the fixed 1.5-second pulse a static equilibrium fitting both pressure measurements within 10 kPa needs a field more than 27 mT RMS from the actual field, under the guide and response bounds. At the four-percent core crossing the gaps exceed 36 mT for the dense edge and 69 mT for the dilute edge.
+
+[N-289](../../theory/shaped-wall-charged-edge-incidence.md). With persistent lab-frame isotropy for the mobile charges, momentum-even sources and a connected conducting wall, at least one hot charge sign reaches the wall with gross incidence above 28.6 GW/m² under the stated density and temperature floors. The test permits arbitrary net charge and finite momentum support.

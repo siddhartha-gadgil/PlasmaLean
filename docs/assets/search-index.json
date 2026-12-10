@@ -60,6 +60,18 @@
     "text": "how much thermal transport does the finite burn tolerate? a high-energy tritium tail puts some fuel outside its initially loaded region. the cumulative amount is bounded over each part of the burn. the lower bound uses positivity of the actual kinetic solution. a causal collar gives an upper bound on particle loss, and the local kinetic comparison also controls signed energy flux in the transition."
   },
   {
+    "title": "Does one field support the finite operating point?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-common-burn",
+    "text": "does one field support the finite operating point? the dilute-edge pulse maintains the required fuel density, temperature and output for a time fixed before ignition. its pressure measurements also test whether that same field can be static. the equilibrium test uses interior measurements. a trial static equilibrium may have different coils, currents and transition pressure."
+  },
+  {
+    "title": "What do charge and physical size allow?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-charge-and-scale",
+    "text": "what do charge and physical size allow? a spectral comparison constrains the wall power of an isotropic plasma. the proper width of a prescribed density band gives a separate relativistic limit on dilation. net plasma charge, a cutoff in particle energy and a finite pulse are included in the isotropic test."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4294,6 +4306,36 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-finite-pulse-particle-and-kinetic-energy-transport-across-a-slowly-varying-profile-n-284",
     "text": "10 december 2026 — finite-pulse particle and kinetic-energy transport across a slowly varying profile (n-284) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A fixed 1.5-second thermal operating point on the shaped kinetic pulse (N-285)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-fixed-15-second-thermal-operating-point-on-the-shaped-kinetic-pulse-n-285",
+    "text": "10 december 2026 — a fixed 1.5-second thermal operating point on the shaped kinetic pulse (n-285) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What it takes to keep a reacting plasma isobaric on the original guide (N-286)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-it-takes-to-keep-a-reacting-plasma-isobaric-on-the-original-guide-n-286",
+    "text": "10 december 2026 — what it takes to keep a reacting plasma isobaric on the original guide (n-286) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Proper width and stress support of an isolated toroidal guide (N-287)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-proper-width-and-stress-support-of-an-isolated-toroidal-guide-n-287",
+    "text": "10 december 2026 — proper width and stress support of an isolated toroidal guide (n-287) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The magnetic distance between a burning pulse and a static equilibrium (N-288)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-magnetic-distance-between-a-burning-pulse-and-a-static-equilibrium-n-288",
+    "text": "10 december 2026 — the magnetic distance between a burning pulse and a static equilibrium (n-288) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A conducting wall must see one sign of an isotropic hot plasma (N-289)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-conducting-wall-must-see-one-sign-of-an-isotropic-hot-plasma-n-289",
+    "text": "10 december 2026 — a conducting wall must see one sign of an isotropic hot plasma (n-289) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
