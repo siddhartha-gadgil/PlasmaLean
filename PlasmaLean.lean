@@ -55,6 +55,12 @@ public import PlasmaLean.Theory.Equilibrium.HarmonicRescaling
 public import PlasmaLean.Theory.Equilibrium.MagneticCollar
 public import PlasmaLean.Theory.Equilibrium.PressureLayerLip
 public import PlasmaLean.Theory.Fields.CylindricalWallMode
+public import PlasmaLean.Theory.Equilibrium.SheetPressureModes
+public import PlasmaLean.Theory.Equilibrium.ClosedSurfaceStrength
+public import PlasmaLean.Theory.Equilibrium.SheetAction
+public import PlasmaLean.Theory.Equilibrium.WindingError
+public import PlasmaLean.Theory.Stability.SheetAlignment
+public import PlasmaLean.Design.ShapedWallSheet
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

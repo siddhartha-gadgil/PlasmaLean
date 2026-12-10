@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A pressure sheet with the original wall drive (10 December, N-236).** A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus. [Proof and scope](notes/theory/shaped-wall-invariant-sheet.md)
+
 **The shaped-wall collar fails local equilibrium (10 December, N-235).** The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface. [Proof and scope](notes/theory/shaped-wall-pressure-levels.md)
 
 **A current-neutral magnetic layer (10 December, N-234).** Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test. [Proof and scope](notes/theory/shaped-wall-magnetic-layer.md)

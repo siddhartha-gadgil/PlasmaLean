@@ -144,6 +144,12 @@
      "text": "The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface.",
      "status": "Local scalar equilibrium excluded for this pressure layer",
      "kind": "partial"
+    },
+    {
+     "title": "A pressure sheet with the original wall drive",
+     "text": "A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus.",
+     "status": "Static sheet with supported windings; operating stability and transport open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
