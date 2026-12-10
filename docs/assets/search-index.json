@@ -192,6 +192,12 @@
     "text": "what can a cold population sustain at the curved wall? an exact kinetic collar supplies its own magnetic field. specular curvature, collision-induced wall power and averaged electron thermometry test different requirements of the same design. collisionless trajectories can carry the hot and cold readouts at a fixed minor length on sufficiently weak members."
   },
   {
+    "title": "How far can a grazing population preserve pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-grazing-collar",
+    "text": "how far can a grazing population preserve pressure? a material population with occupied grazing velocities can satisfy additional pressure and magnetic derivative conditions. transport into the volume gives independent restrictions. the curved kinetic collar matches material force and current. short flights on the torus rule out analytic angular spectra symmetric about the wall normal at the operating pressure."
+  },
+  {
     "title": "How much radial transport fits inside a finite pulse?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-finite-exits",
@@ -4900,6 +4906,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-specular-characteristics-carrying-hot-core-and-cold-wall-pressures-n-362",
     "text": "11 december 2026 — specular characteristics carrying hot-core and cold-wall pressures (n-362) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A grazing population that cancels the first wall force (N-363)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-grazing-population-that-cancels-the-first-wall-force-n-363",
+    "text": "11 december 2026 — a grazing population that cancels the first wall force (n-363) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What the pressure inside a spherical billiard determines at its wall (N-364)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-the-pressure-inside-a-spherical-billiard-determines-at-its-wall-n-364",
+    "text": "11 december 2026 — what the pressure inside a spherical billiard determines at its wall (n-364) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A submicrometre gas layer tests collisional wall power on the original guide (N-365)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-submicrometre-gas-layer-tests-collisional-wall-power-on-the-original-guide-n-365",
+    "text": "11 december 2026 — a submicrometre gas layer tests collisional wall power on the original guide (n-365) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Short grazing flights constrain a wall distribution throughout a finite pulse (N-366)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-short-grazing-flights-constrain-a-wall-distribution-throughout-a-finite-pulse-n-366",
+    "text": "11 december 2026 — short grazing flights constrain a wall distribution throughout a finite pulse (n-366) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

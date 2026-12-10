@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**What can short grazing flights determine about angular wall spectra? (11 December, N-366).** On the sufficiently weak shaped guide, short collisionless flights force a continuous wall spectrum symmetric about the material normal to be constant on a band of grazing angles. Analyticity in pitch then forces isotropy and over 104 MW/m² at the operating pressure. [Proof and scope](notes/theory/shaped-wall-glancing-pitch-rigidity.md)
+
+**Can slow electrons refill the wall flux in a submicrometre gas layer? (11 December, N-365).** On sufficiently weak original members, a 0.83 micrometre gas layer with the stated cold raw particle readings and slow total flow forces more than 610 W/m² over the full 1.5 s gate. Electrons below 0.32 eV suffice independently of the initial angular distribution. [Proof and scope](notes/theory/shaped-wall-magnetized-wall-refill.md)
+
+**Which wall distributions can sustain constant pressure in a spherical billiard? (11 December, N-364).** In a stationary field-free ball, uniform volume pressure fixes the reversal-even angular trace and excludes the wall-power cap. An exactly self-consistent, low-power, isobaric open spherical collar shows why extending the pressure condition to the interior matters. [Proof and scope](notes/theory/shaped-wall-spherical-billiard-rigidity.md)
+
+**Can particles at grazing cancel the material force error? (11 December, N-363).** An exact kinetic collar with nonzero grazing population has zero material force and zero current gradient. The first chosen distribution fails the next scalar force derivative at every size. A second can match it, but every fixed nonconstant angular profile of the stated family fails on sufficiently dilated copies. [Proof and scope](notes/theory/shaped-wall-grazing-pressure-collar.md)
+
 **Can narrow particle beams stay confined at fixed minor radius? (11 December, N-362).** For every fixed finite pulse and minor length at least 1 mm, sufficiently weak original members retain the collisionless hot-core and cold-wall readouts in the prescribed guide. The excursion estimate permits arbitrarily many specular returns. [Proof and scope](notes/theory/shaped-wall-characteristic-aperture.md)
 
 **Do averaged edge temperatures still rule out a thermal electron gas? (11 December, N-361).** Even with varying electron drift and only ratios of whole-gate pressure and density means, one electron rest frame with a radial distribution requires gross incidence above 920 W/m² at the operating pressure. Ion directions may vary freely under the stated temperature budgets. [Proof and scope](notes/theory/shaped-wall-thermal-wall-mixtures.md)

@@ -205,6 +205,10 @@ public import PlasmaLean.Design.CollisionalWallRefill
 public import PlasmaLean.Design.AmpereCollarContinuation
 public import PlasmaLean.Design.ThermalWallMixtures
 public import PlasmaLean.Design.CharacteristicAperture
+public import PlasmaLean.Design.GrazingPressureCollar
+public import PlasmaLean.Design.SphericalBilliardRigidity
+public import PlasmaLean.Design.MagnetizedWallRefill
+public import PlasmaLean.Design.GlancingPitchRigidity
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

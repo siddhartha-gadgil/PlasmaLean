@@ -1558,6 +1558,52 @@
    ]
   },
   {
+   "id": "shaped-wall-grazing-collar",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How far can a grazing population preserve pressure?",
+   "lead": "A material population with occupied grazing velocities can satisfy additional pressure and magnetic derivative conditions. Transport into the volume gives independent restrictions.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Gross incidence ceiling used to test the material preparations"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can particles at grazing cancel the material force error?",
+     "text": "An exact kinetic collar with nonzero grazing population has zero material force and zero current gradient. The first chosen distribution fails the next scalar force derivative at every size. A second can match it, but every fixed nonconstant angular profile of the stated family fails on sufficiently dilated copies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which wall distributions can sustain constant pressure in a spherical billiard?",
+     "text": "In a stationary field-free ball, uniform volume pressure fixes the reversal-even angular trace and excludes the wall-power cap. An exactly self-consistent, low-power, isobaric open spherical collar shows why extending the pressure condition to the interior matters.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can slow electrons refill the wall flux in a submicrometre gas layer?",
+     "text": "On sufficiently weak original members, a 0.83 micrometre gas layer with the stated cold raw particle readings and slow total flow forces more than 610 W/m² over the full 1.5 s gate. Electrons below 0.32 eV suffice independently of the initial angular distribution.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can short grazing flights determine about angular wall spectra?",
+     "text": "On the sufficiently weak shaped guide, short collisionless flights force a continuous wall spectrum symmetric about the material normal to be constant on a band of grazing angles. Analyticity in pitch then forces isotropy and over 104 MW/m² at the operating pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The curved kinetic collar matches material force and current. Short flights on the torus rule out analytic angular spectra symmetric about the wall normal at the operating pressure.",
+   "boundary": "The spherical free-flight comparison has different dynamics from the shaped magnetic torus.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-finite-exits",
    "eyebrow": "Research · 11 December 2026",
    "title": "How much radial transport fits inside a finite pulse?",
