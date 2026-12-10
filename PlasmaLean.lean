@@ -33,8 +33,12 @@ public import PlasmaLean.Theory.Stability.CylinderInterfaceGap
 public import PlasmaLean.Theory.Stability.ConductingWallKink
 public import PlasmaLean.Theory.Equilibrium.NeutralizedSheets
 public import PlasmaLean.Theory.Equilibrium.WallVirial
+public import PlasmaLean.Theory.Equilibrium.VacuumPressure
 public import PlasmaLean.Design.ShapedWallPulse
 public import PlasmaLean.Design.ShapedWallSize
+public import PlasmaLean.Design.ShapedWallFuel
+public import PlasmaLean.Design.ShapedWallPressure
+public import PlasmaLean.Design.ShapedWallEdge
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
@@ -157,6 +161,8 @@ public import PlasmaLean.Theory.Kinetic.OmnigeneityBranches
 public import PlasmaLean.Theory.Kinetic.CollisionalBarrier
 public import PlasmaLean.Theory.Kinetic.WallMomentum
 public import PlasmaLean.Theory.Kinetic.IsotropicWall
+public import PlasmaLean.Theory.Kinetic.NeutralEnergyProfile
+public import PlasmaLean.Theory.Kinetic.WallFluxPressure
 public import PlasmaLean.Theory.Kinetic.CylindricalSupport
 public import PlasmaLean.Theory.Contract.TrappedBirthCoordinates
 public import PlasmaLean.Sanity.EmbeddedSurfaces

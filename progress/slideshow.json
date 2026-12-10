@@ -108,6 +108,12 @@
      "text": "The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.",
      "status": "Necessary geometry from exact pointwise coefficient bounds",
      "kind": "partial"
+    },
+    {
+     "title": "Can the core and edge have different temperatures?",
+     "text": "A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.",
+     "status": "Exact and error-tolerant profile exclusions",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

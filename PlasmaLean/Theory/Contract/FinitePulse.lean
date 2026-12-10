@@ -273,6 +273,18 @@ theorem FinitePulsePerformance.maintained {s : PulseSpec} {h : PulseHistory s.du
     (c : FinitePulsePerformance s h) : FinitePulseTransport s h ∧ PulseOperatingLimits s h :=
   PulseGoal.Met.maintained c
 
+/-- A kinetic closure that forces equal core and edge temperatures at even one
+time is incompatible with a strictly cooler specified edge for that species. -/
+theorem not_performance_of_equal_temperature {s : PulseSpec} {h : PulseHistory s.duration}
+    (i : PulseSpecies) {r t : ℝ} (hr : r ∈ Icc (0 : ℝ) s.coreRadius.val)
+    (ht : t ∈ Icc 0 s.duration) (contrast : (s.edgeLimit i : ℝ) < (s.temperatureFloor i r t).val)
+    (equal : ((h.volume r).species i).temperature t = ((h.volume 1).species i).temperature t) :
+    ¬ FinitePulsePerformance s h := by
+  intro meets
+  have limits := meets.maintained.2
+  have upper := ((limits.core r hr t ht i).2.trans_eq equal).trans (limits.edge t ht i)
+  exact (not_lt_of_ge upper) contrast
+
 /-- Signed, surface-integrated species fluxes at one time and radius. Heat is measured in W
 and particle flux in particles per second. -/
 structure PulseFluxes where
