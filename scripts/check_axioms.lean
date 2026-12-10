@@ -830,6 +830,14 @@ run_cmd do
 #print axioms PlasmaLean.Stability.ResistiveWall.trial_pencil_eighty_negative
 #print axioms PlasmaLean.Stability.ConductingWallKink.distributed_bulk_cancellation
 #print axioms PlasmaLean.Stability.ConductingWallKink.distributed_transparent_kink
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.core_pressure_current
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.excludes_core_pressure
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.outer_translation_floor
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.core_pressure_thickness
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.core_pressure_quadratic
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.reference_thin_layer_excluded
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.normalized_beta_mono
+#print axioms PlasmaLean.Equilibrium.NeutralizedSheets.reference_thickness_interval
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_floor
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_gap
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.signed_helicity_lower

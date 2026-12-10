@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Opposing currents on the shaped wall (10 December, N-224).** The analytic ideal-wall model admits positive core pressure and two prescribed rotations with exactly zero net plasma current. A rational replay checks the limiting winding and pinning inequalities. At 5 T the reference pressure requires a layer thickness between 3.88% and 3.89% of the wall radius on this branch. Lean checks the thickness condition. [Model, hypotheses and pressure limits](notes/theory/current-neutral-shaped-wall.md)
+
 **Finite-pulse exclusion (10 December, N-223).** A 10 keV, 1 m reference on the shaped wall retains both winding surfaces. With the specified passive conductor, a 1 μm growing-mode seed exhausts a 0.10 mm displacement budget in under 0.058 s. Absorbed gain ten needs more than 5.94 s at that pressure. The mode is an analytic result and Lean checks the pulse incompatibility. [Operating conditions and evidence](notes/theory/shaped-wall-operating-exclusion.md)
 
 **Finite-pressure shaped wall (10 December, N-222).** An analytic construction gives a stepped-pressure core with both specified winding surfaces and positive ideal interface energy on the prescribed wall. The conducting boundary must lie close to the plasma, and the sheet current must fit the device limit. Lean checks the current required for a specified pressure and a kink exclusion for a competing branch. A finite D–T burn on this configuration remains open. [Analysis and evidence](notes/reasoning/2026-12-10-shaped-wall-equilibrium/README.md)

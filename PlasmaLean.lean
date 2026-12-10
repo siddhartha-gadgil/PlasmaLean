@@ -31,6 +31,7 @@ public import PlasmaLean.Theory.Stability.InterfaceFourierTaylor
 public import PlasmaLean.Theory.Stability.InterfacePrincipalDirection
 public import PlasmaLean.Theory.Stability.CylinderInterfaceGap
 public import PlasmaLean.Theory.Stability.ConductingWallKink
+public import PlasmaLean.Theory.Equilibrium.NeutralizedSheets
 public import PlasmaLean.Design.ShapedWallPulse
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds

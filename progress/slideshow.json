@@ -72,6 +72,12 @@
      "text": "At the stated 10 keV reference both winding targets survive. A passive conductor admits a growing perturbation whose declared displacement limit is reached before absorbed gain ten is possible.",
      "status": "Analytic mode, exact winding intervals and checked pulse implication",
      "kind": "partial"
+    },
+    {
+     "title": "An equilibrium with cancelling currents",
+     "text": "On two relocated internal collars the target rotations persist in a weak ideal model. A nonzero thickness is necessary to sustain the 5 T reference pressure.",
+     "status": "Conditional analytic branch, checked scalar pressure bounds",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
