@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Necessary wall size (10 December, N-229).** The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ. [Results and assumptions](notes/theory/shaped-wall-size-bound.md)
+
 **Static pressure and wall force (10 December, N-228).** The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields. [Results and assumptions](notes/theory/shaped-wall-stress-obstruction.md)
 
 **Smooth finite-duration plasma (10 December, N-227).** A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain. [Results and assumptions](notes/theory/smooth-kinetic-shaped-pulse.md)

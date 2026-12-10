@@ -34,6 +34,7 @@ public import PlasmaLean.Theory.Stability.ConductingWallKink
 public import PlasmaLean.Theory.Equilibrium.NeutralizedSheets
 public import PlasmaLean.Theory.Equilibrium.WallVirial
 public import PlasmaLean.Design.ShapedWallPulse
+public import PlasmaLean.Design.ShapedWallSize
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

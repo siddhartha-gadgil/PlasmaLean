@@ -102,6 +102,12 @@
      "text": "The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields.",
      "status": "Static stress obstruction with explicit boundary and flux assumptions",
      "kind": "partial"
+    },
+    {
+     "title": "A necessary size for the prescribed wall",
+     "text": "The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.",
+     "status": "Necessary geometry from exact pointwise coefficient bounds",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

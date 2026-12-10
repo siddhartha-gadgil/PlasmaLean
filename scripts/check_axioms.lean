@@ -458,6 +458,11 @@ run_cmd do
 #print axioms PlasmaLean.SheetCurrent.no_diffuse_exact_pulse
 #print axioms PlasmaLean.SheetCurrent.no_bulk_exact_pulse
 #print axioms PlasmaLean.Design.ShapedWallPulse.no_sharp_sheet_transport
+#print axioms PlasmaLean.Design.ShapedWallSize.mode_bound
+#print axioms PlasmaLean.Design.ShapedWallSize.nominal_repeats
+#print axioms PlasmaLean.Design.ShapedWallSize.nominal_point_repeats
+#print axioms PlasmaLean.Design.ShapedWallSize.radialVolume_average
+#print axioms PlasmaLean.Design.ShapedWallSize.thermal_startup_floor
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon
