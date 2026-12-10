@@ -88,3 +88,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-231](../../theory/shaped-wall-orbit-momentum.md). A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.
 
 [N-232](../../theory/shaped-wall-hot-cold-pulse.md). A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.
+
+[N-233](../../theory/shaped-wall-material-edge.md). A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.

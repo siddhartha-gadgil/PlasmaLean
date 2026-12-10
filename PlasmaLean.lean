@@ -46,6 +46,10 @@ public import PlasmaLean.Theory.Kinetic.RestPopulation
 public import PlasmaLean.Theory.Kinetic.HotColdEnergy
 public import PlasmaLean.Theory.Kinetic.MaxwellianPulseGradient
 public import PlasmaLean.Design.ShapedWallReaction
+public import PlasmaLean.Theory.Kinetic.PhaseOccupation
+public import PlasmaLean.Theory.Kinetic.MaxwellianIncidence
+public import PlasmaLean.Theory.Kinetic.LandauLaunch
+public import PlasmaLean.Theory.Kinetic.WallFirstFlight
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

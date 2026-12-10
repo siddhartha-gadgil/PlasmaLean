@@ -9,6 +9,7 @@ public import PlasmaLean.Design.ShapedWallSize
 public import PlasmaLean.Theory.Equilibrium.VacuumPressure
 public import PlasmaLean.Theory.Contract.FinitePulse
 public import PlasmaLean.Theory.Kinetic.NeutralEnergyProfile
+public import PlasmaLean.Theory.Kinetic.MaxwellianIncidence
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
@@ -120,13 +121,44 @@ theorem nominal_hot_wall_incidence {β δ m flux : ℝ} (hβ : β ∈ Ioo (0 : �
     (show 0 ≤ 2 * ((1 - δ) * 160217.6634) by linarith only [hδ])
   linarith only [hprod, incidence, hδ]
 
+/-- A physical lower bound on gross wall incidence at any time in the specified
+pulse excludes a smaller incident limit, including a 10 MW/m² operating point
+when the semiclassical passive-wall bound of 51.2 MW/m² applies. -/
+theorem no_pulse_of_wall_floor {spec : PulseSpec} {hist : PulseHistory spec.duration}
+    {t lower : ℝ} (ht : t ∈ Icc 0 spec.duration)
+    (cap : (spec.wallFluxLimit : ℝ) < lower) (trace : lower ≤ hist.wallHeatFlux t) :
+    ¬ FinitePulsePerformance spec hist := by
+  intro h
+  exact (not_lt_of_ge (trace.trans (h.maintained.2.wall t ht).2.2)) cap
+
 /-- The pulse checks the initial trace as well as the flat top. A cap below the
 proved one-way incidence excludes the profile for any positive duration. -/
 theorem no_pulse_of_initial_incident_flux {spec : PulseSpec} {hist : PulseHistory spec.duration}
     {flux : ℝ} (cap : (spec.wallFluxLimit : ℝ) < flux) (trace : flux ≤ hist.wallHeatFlux 0) :
-    ¬ FinitePulsePerformance spec hist := by
-  intro h
-  have limit := (h.maintained.2.wall 0 ⟨le_rfl, spec.duration_pos.le⟩).2.2
-  exact (not_lt_of_ge (trace.trans limit)) cap
+    ¬ FinitePulsePerformance spec hist :=
+  no_pulse_of_wall_floor ⟨le_rfl, spec.duration_pos.le⟩ cap trace
+
+/-- The lower bound for the launch comes directly from the normalized electron
+distribution and its one-way energy integral, for any choice of charge q. -/
+theorem hot_electron_integral_floor {β δ m : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 1)
+    (hδ : δ ≤ 1 / 100) (hm : 0 < m) (hmass : m ≤ 9.11e-31) (q : ℝ) :
+    5.25e12 < (maxwellianSpecies ((1 - β) * 10 ^ 20)
+      ((1 - δ) * 1.602176634e-15 / (1 - β)) m q hm).incident 0 :=
+  nominal_hot_wall_incidence hβ hδ hm hmass
+    (nominal_hot_maxwellian_incidence hβ hδ hm q).symm.le
+
+/-- A tangential magnetic layer replacing the missing particle traction must
+strengthen a 5 T inner field by over 52 mT under scalar total-pressure matching.
+Electric traction, flow forces and external mechanical supports are separate
+possibilities and are excluded by the stated balance equation. -/
+theorem magnetic_layer_at_ten_megawatts {p wallStress Bout μ : ℝ}
+    (hp : 320000 ≤ p) (stress : wallStress < 0.34 * p) (hμ : 1.25e-6 ≤ μ)
+    (balance : 2 * μ * (p - wallStress) = Bout ^ 2 - 5 ^ 2) (hB : 0 ≤ Bout) :
+    5.052 < Bout := by
+  by_contra! upper
+  have diff : 211200 < p - wallStress := by linarith only [hp, stress]
+  have mag := mul_le_mul_of_nonneg_right hμ (show 0 ≤ p - wallStress by linarith only [diff])
+  have bs := pow_le_pow_left₀ hB upper 2
+  linarith only [balance, mag, diff, bs]
 
 end PlasmaLean.Design.ShapedWallPressure

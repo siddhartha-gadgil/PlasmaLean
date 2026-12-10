@@ -126,6 +126,12 @@
      "text": "A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.",
      "status": "Bulk estimates and an initial wall-incidence exclusion",
      "kind": "partial"
+    },
+    {
+     "title": "Pressure at the material edge",
+     "text": "A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.",
+     "status": "Conditional distribution-independent exclusion at 10 MW/m²",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
