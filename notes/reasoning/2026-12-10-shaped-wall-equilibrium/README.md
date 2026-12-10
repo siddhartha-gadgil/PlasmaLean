@@ -92,3 +92,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-233](../../theory/shaped-wall-material-edge.md). A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.
 
 [N-234](../../theory/shaped-wall-magnetic-layer.md). Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test.
+
+[N-235](../../theory/shaped-wall-pressure-levels.md). The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface.

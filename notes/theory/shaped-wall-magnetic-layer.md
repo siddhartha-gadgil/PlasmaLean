@@ -14,7 +14,9 @@
 | Audit evidence | A round-torus exception, flow and pressure-tensor variants, a failed proportional wall field, and all nine linear wall moments examined |
 | Last updated | 10 December 2026 |
 
-**The wall admits a smooth magnetic layer with 320.44 kPa core pressure, zero edge pressure, unchanged protected interior field and zero net toroidal plasma current. All Euclidean affine force and torque tests hold exactly.** In physical units at fixed collar width, the local force residual is bounded by a constant times the small shaping amplitude. Controlling or removing this residual for a specific finite torus remains necessary before this field is an equilibrium witness. [Construction, virial checks and scope](../reasoning/2026-12-10-shaped-wall-equilibrium/divergence-free-collar.md) · [Verified collar and wall-work results](../../PlasmaLean/Theory/Equilibrium/MagneticCollar.lean)
+**Subsequent local test (N-235).** The original vacuum field crosses the inner parallel surface of this particular layer. Its distance-based pressure profile therefore fails static scalar force balance for all sufficiently small positive amplitudes. The global force tests below still hold. [Candidate rejection and first-order repair](shaped-wall-pressure-levels.md)
+
+**The wall admits a smooth magnetic layer with 320.44 kPa core pressure, zero edge pressure, unchanged protected interior field and zero net toroidal plasma current. All Euclidean affine force and torque tests hold exactly.** In physical units at fixed collar width, the local force residual is bounded by a constant times the small shaping amplitude. The local calculation in N-235 gives a matching lower bound at fixed collar width. [Construction, virial checks and scope](../reasoning/2026-12-10-shaped-wall-equilibrium/divergence-free-collar.md) · [Verified collar and wall-work results](../../PlasmaLean/Theory/Equilibrium/MagneticCollar.lean)
 
 ### The field must change direction
 

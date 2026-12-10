@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**The shaped-wall collar fails local equilibrium (10 December, N-235).** The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface. [Proof and scope](notes/theory/shaped-wall-pressure-levels.md)
+
 **A current-neutral magnetic layer (10 December, N-234).** Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test. [Proof and scope](notes/theory/shaped-wall-magnetic-layer.md)
 
 **Pressure at the material edge (10 December, N-233).** A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress. [Proof and scope](notes/theory/shaped-wall-material-edge.md)

@@ -138,6 +138,12 @@
      "text": "Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test.",
      "status": "All affine force tests; local equilibrium remains open",
      "kind": "partial"
+    },
+    {
+     "title": "The shaped-wall collar fails local equilibrium",
+     "text": "The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface.",
+     "status": "Local scalar equilibrium excluded for this pressure layer",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

@@ -551,6 +551,17 @@ run_cmd do
 #print axioms PlasmaLean.Equilibrium.MagneticCollar.exists_wall_adjustment
 #print axioms PlasmaLean.Equilibrium.MagneticCollar.simultaneous_wall_adjustment
 #print axioms PlasmaLean.Equilibrium.MagneticCollar.dihedral_affine_zero
+#print axioms PlasmaLean.VacuumPressure.BalanceOn.pressure_derivative_field
+#print axioms PlasmaLean.VacuumPressure.BalanceOn.lip_tangent_of_frequently_active
+#print axioms PlasmaLean.VacuumPressure.BalanceOn.lip_field_change_lower_bound
+#print axioms PlasmaLean.VacuumPressure.not_balanceOn_of_transverse_profile_lip
+#print axioms PlasmaLean.VacuumPressure.pressure_layer_force_error
+#print axioms PlasmaLean.VacuumPressure.exists_transverse_of_mode
+#print axioms PlasmaLean.VacuumPressure.radial_mode_of_two_radii
+#print axioms PlasmaLean.VacuumPressure.two_radii_stationary_lip_example
+#print axioms PlasmaLean.Fields.CylindricalWallMode.slopeTerm_summable
+#print axioms PlasmaLean.Fields.CylindricalWallMode.radial_slope_gap
+#print axioms PlasmaLean.Fields.CylindricalWallMode.fitted_amplitude
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

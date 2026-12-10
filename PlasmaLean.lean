@@ -53,6 +53,8 @@ public import PlasmaLean.Theory.Kinetic.WallFirstFlight
 public import PlasmaLean.Theory.Equilibrium.ParallelFieldBalance
 public import PlasmaLean.Theory.Equilibrium.HarmonicRescaling
 public import PlasmaLean.Theory.Equilibrium.MagneticCollar
+public import PlasmaLean.Theory.Equilibrium.PressureLayerLip
+public import PlasmaLean.Theory.Fields.CylindricalWallMode
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
