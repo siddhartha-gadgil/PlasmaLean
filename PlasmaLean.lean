@@ -201,6 +201,10 @@ public import PlasmaLean.Design.PairedGrazingWall
 public import PlasmaLean.Design.AngularWallBudget
 public import PlasmaLean.Design.TransverseWallPopulation
 public import PlasmaLean.Design.DriftingThermalWall
+public import PlasmaLean.Design.CollisionalWallRefill
+public import PlasmaLean.Design.AmpereCollarContinuation
+public import PlasmaLean.Design.ThermalWallMixtures
+public import PlasmaLean.Design.CharacteristicAperture
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

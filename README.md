@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can narrow particle beams stay confined at fixed minor radius? (11 December, N-362).** For every fixed finite pulse and minor length at least 1 mm, sufficiently weak original members retain the collisionless hot-core and cold-wall readouts in the prescribed guide. The excursion estimate permits arbitrarily many specular returns. [Proof and scope](notes/theory/shaped-wall-characteristic-aperture.md)
+
+**Do averaged edge temperatures still rule out a thermal electron gas? (11 December, N-361).** Even with varying electron drift and only ratios of whole-gate pressure and density means, one electron rest frame with a radial distribution requires gross incidence above 920 W/m² at the operating pressure. Ion directions may vary freely under the stated temperature budgets. [Proof and scope](notes/theory/shaped-wall-thermal-wall-mixtures.md)
+
+**Can the curved wall population produce its own magnetic field? (11 December, N-360).** A positive-width stationary Vlasov–Maxwell collar realizes the low-power material distributions with its own magnetic field. At a convex patch the scalar pressure derivative times the minor length exceeds 432587 Pa in magnitude while the wall current vanishes. [Proof and scope](notes/theory/shaped-wall-ampere-collar-continuation.md)
+
+**How quickly do collisions refill the incoming wall directions? (11 December, N-359).** In the dense cold D/e preparation, energy-conserving relaxation at one inverse second forces wall incidence above 750 W/m² at 3 ns on sufficiently weak or dilated members under the specified clearance. A separate 0.63 m source measurement tests arbitrary pre-existing angles. [Proof and scope](notes/theory/shaped-wall-collisional-wall-refill.md)
+
 **Can separately drifting thermal species support the cold wall? (11 December, N-358).** Wall-tangent species drifts allow less than 18.47 Pa of mean proper thermal pressure at 600 W/m² when each population is isotropic in its own rest frame and the electron gas has one such frame. With material-frame edge thermometry under the stated 100 eV cap, a single isotropic electron rest population also excludes D/T ions with arbitrary angular distributions. [Proof and scope](notes/theory/shaped-wall-drifting-thermal-wall.md)
 
 **Can a distribution avoid grazing and carry the wall pressure? (11 December, N-357).** A neutral, smooth stationary test-particle collar on the actual curved wall can have low incident power and vanish near grazing. Its interior current has a nonzero normal derivative at the material, which rules out a self-consistent realization with the prescribed harmonic field. [Proof and scope](notes/theory/shaped-wall-transverse-wall-population.md)

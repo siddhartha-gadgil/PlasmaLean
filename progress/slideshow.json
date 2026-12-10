@@ -1512,6 +1512,52 @@
    ]
   },
   {
+   "id": "shaped-wall-collision-refill",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What can a cold population sustain at the curved wall?",
+   "lead": "An exact kinetic collar supplies its own magnetic field. Specular curvature, collision-induced wall power and averaged electron thermometry test different requirements of the same design.",
+   "metrics": [
+    {
+     "value": "3 ns",
+     "label": "Time at which the dense collisional preparation already violates its 600 W/m² limit"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How quickly do collisions refill the incoming wall directions?",
+     "text": "In the dense cold D/e preparation, energy-conserving relaxation at one inverse second forces wall incidence above 750 W/m² at 3 ns on sufficiently weak or dilated members under the specified clearance. A separate 0.63 m source measurement tests arbitrary pre-existing angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the curved wall population produce its own magnetic field?",
+     "text": "A positive-width stationary Vlasov–Maxwell collar realizes the low-power material distributions with its own magnetic field. At a convex patch the scalar pressure derivative times the minor length exceeds 432587 Pa in magnitude while the wall current vanishes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Do averaged edge temperatures still rule out a thermal electron gas?",
+     "text": "Even with varying electron drift and only ratios of whole-gate pressure and density means, one electron rest frame with a radial distribution requires gross incidence above 920 W/m² at the operating pressure. Ion directions may vary freely under the stated temperature budgets.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can narrow particle beams stay confined at fixed minor radius?",
+     "text": "For every fixed finite pulse and minor length at least 1 mm, sufficiently weak original members retain the collisionless hot-core and cold-wall readouts in the prescribed guide. The excursion estimate permits arbitrarily many specular returns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Collisionless trajectories can carry the hot and cold readouts at a fixed minor length on sufficiently weak members.",
+   "boundary": "The self-consistent collar fails scalar equilibrium. The collisionless trajectory result uses the prescribed guide. Neither supplies a reacting equilibrium.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-finite-exits",
    "eyebrow": "Research · 11 December 2026",
    "title": "How much radial transport fits inside a finite pulse?",

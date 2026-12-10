@@ -186,6 +186,12 @@
     "text": "how tangential must the wall population be? the material power cap constrains angular populations even at one instant. transporting a low-power nongyrotropic population into the actual curved wall collar exposes a separate incompatibility with the frozen magnetic field. the wall tests now distinguish angular pressure, proper thermal pressure carried by drifting species, and the current produced inside the material collar."
   },
   {
+    "title": "What can a cold population sustain at the curved wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-collision-refill",
+    "text": "what can a cold population sustain at the curved wall? an exact kinetic collar supplies its own magnetic field. specular curvature, collision-induced wall power and averaged electron thermometry test different requirements of the same design. collisionless trajectories can carry the hot and cold readouts at a fixed minor length on sufficiently weak members."
+  },
+  {
     "title": "How much radial transport fits inside a finite pulse?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-finite-exits",
@@ -4870,6 +4876,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-gross-wall-power-of-tangentially-drifting-thermal-populations-n-358",
     "text": "11 december 2026 — gross wall power of tangentially drifting thermal populations (n-358) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Electrons scattered toward the curved material wall during a finite pulse (N-359)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-electrons-scattered-toward-the-curved-material-wall-during-a-finite-pulse-n-359",
+    "text": "11 december 2026 — electrons scattered toward the curved material wall during a finite pulse (n-359) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A self-consistent magnetic collar and its scalar-pressure obstruction (N-360)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-self-consistent-magnetic-collar-and-its-scalar-pressure-obstruction-n-360",
+    "text": "11 december 2026 — a self-consistent magnetic collar and its scalar-pressure obstruction (n-360) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Averaged edge thermometry bounds wall power even with unbounded electron drift (N-361)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-averaged-edge-thermometry-bounds-wall-power-even-with-unbounded-electron-drift-n-361",
+    "text": "11 december 2026 — averaged edge thermometry bounds wall power even with unbounded electron drift (n-361) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Specular characteristics carrying hot-core and cold-wall pressures (N-362)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-specular-characteristics-carrying-hot-core-and-cold-wall-pressures-n-362",
+    "text": "11 december 2026 — specular characteristics carrying hot-core and cold-wall pressures (n-362) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
