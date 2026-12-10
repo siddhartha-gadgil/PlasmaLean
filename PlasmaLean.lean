@@ -109,6 +109,10 @@ public import PlasmaLean.Design.CompactElectrostaticSheath
 public import PlasmaLean.Design.CompactWallLoad
 public import PlasmaLean.Design.CompactFuelGain
 public import PlasmaLean.Design.MaxwellFirstContact
+public import PlasmaLean.Theory.Stability.ReactingWallEnergy
+public import PlasmaLean.Design.HotElectronAccommodation
+public import PlasmaLean.Design.QuantumSlabLaunch
+public import PlasmaLean.Design.MaxwellFuelExclusion
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

@@ -36,6 +36,12 @@
     "text": "what happens to the thermal fuel when it reaches the wall? the same magnetic guide admits very different finite pulses as the wall response changes. the electrostatic and maxwell estimates control first contact. the inventory calculation counts later fusion, and a specular solution supplies an ideal comparison."
   },
   {
+    "title": "Which conditions can the reflecting burn satisfy?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-specular-conditions",
+    "text": "which conditions can the reflecting burn satisfy? a reflecting-wall pulse requires a stability model, a sufficiently small wall heat loss and a physically realizable initial population. the separate tests use the same nominal thermal preparation and state the additional inputs required by each model."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4174,6 +4180,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-first-wall-contact-from-the-energy-available-to-a-self-consistent-maxwell-field-n-268",
     "text": "10 december 2026 — first wall contact from the energy available to a self-consistent maxwell field (n-268) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Stability of a rigid-wall fluid along the homogeneous radiating burn (N-269)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-stability-of-a-rigid-wall-fluid-along-the-homogeneous-radiating-burn-n-269",
+    "text": "10 december 2026 — stability of a rigid-wall fluid along the homogeneous radiating burn (n-269) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much electron kinetic energy can the material remove through the burn gate? (N-270)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-electron-kinetic-energy-can-the-material-remove-through-the-burn-gate-n-270",
+    "text": "10 december 2026 — how much electron kinetic energy can the material remove through the burn gate? (n-270) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite particle count and quantum localization of the hot launch (N-271)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-particle-count-and-quantum-localization-of-the-hot-launch-n-271",
+    "text": "10 december 2026 — finite particle count and quantum localization of the hot launch (n-271) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — First material contact and net-electric failure from an integral Maxwell budget (N-272)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-first-material-contact-and-net-electric-failure-from-an-integral-maxwell-budget-n-272",
+    "text": "10 december 2026 — first material contact and net-electric failure from an integral maxwell budget (n-272) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

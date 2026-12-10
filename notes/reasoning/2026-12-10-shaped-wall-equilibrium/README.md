@@ -160,3 +160,11 @@ The starting design and the search for pressure obstructions came from the user'
 [N-267](../../theory/shaped-wall-compact-fuel-gain.md). At 10 m major radius, 99.5% permanent first-hit capture under the tested interruption and field bounds excludes all-duration net gain. On the same guide an ideal specular charged wall, neutron calorimeter and small net auxiliary draw permit positive continuum-model output with a hot edge.
 
 [N-268](../../theory/shaped-wall-maxwell-first-contact.md). On the at-most-10-nm minor scale, electromagnetic energy of at most 100 keV per initially loaded pair above the harmonic guide implies that over 90% of D and T and over 83% of electrons reach the wall on their first collisionless flights. Avoiding half the fuel contacts costs over 4.3 MeV per loaded pair.
+
+[N-269](../../theory/shaped-wall-reactive-wall-stability.md). On the original rigid wall, the linear density-responsive fluid has perturbation-energy amplification below 11 through the first 4% burn at nominal radiation and below 17 through double radiation. The response law is specified independently of the kinetic base state.
+
+[N-270](../../theory/shaped-wall-electron-accommodation.md). A wall fed by the homogeneous radiating electron trace sees over 5.62 TW/m² of incident electron power. At a 10 m major radius, the full-stock budget requires the product of hot-trace participation and net energy accommodation to be below three parts in 10¹⁴.
+
+[N-271](../../theory/shaped-wall-quantum-launch.md). At a 10 m major radius in the high-repeat branch, a hard nominal density cap excludes every closed-fuel reaction. A mean cap bounds the chance of even one below 0.081%. In the specified whole-space quantum model the nominal launch energy cannot localize 82.11% of the electron ensemble.
+
+[N-272](../../theory/shaped-wall-maxwell-fuel-exclusion.md). For reference minor length up to 0.5 nm, the stated Maxwell energy, first-hit capture, interruption and efficiency bounds exclude positive electricity at every duration, even crediting all tritium decay. A 7 km member contains 273,000 to 274,000 nominal pairs at full density and misses break-even by over 63.74 keV per pair.

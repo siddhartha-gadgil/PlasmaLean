@@ -412,10 +412,56 @@
      "text": "On the at-most-10-nm minor scale, electromagnetic energy of at most 100 keV per initially loaded pair above the harmonic guide implies that over 90% of D and T and over 83% of electrons reach the wall on their first collisionless flights. Avoiding half the fuel contacts costs over 4.3 MeV per loaded pair.",
      "status": "Model-specific result",
      "kind": "partial"
+    },
+    {
+     "title": "Can a self-generated Maxwell field prevent permanent fuel loss?",
+     "text": "For reference minor length up to 0.5 nm, the stated Maxwell energy, first-hit capture, interruption and efficiency bounds exclude positive electricity at every duration, even crediting all tritium decay. A 7 km member contains 273,000 to 274,000 nominal pairs at full density and misses break-even by over 63.74 keV per pair.",
+     "status": "Model-specific result",
+     "kind": "partial"
     }
    ],
    "progress": "The electrostatic and Maxwell estimates control first contact. The inventory calculation counts later fusion, and a specular solution supplies an ideal comparison.",
    "boundary": "A first encounter removes fuel only to the extent that the material captures it. The ideal reflecting solution keeps the edge as hot as the core.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-specular-conditions",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Which conditions can the reflecting burn satisfy?",
+   "lead": "A reflecting-wall pulse requires a stability model, a sufficiently small wall heat loss and a physically realizable initial population.",
+   "metrics": [
+    {
+     "value": "15 keV",
+     "label": "Initial electron and fuel temperature in the homogeneous comparison"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Finite-time stability of a pressure-changing reflecting plasma",
+     "text": "On the original rigid wall, the linear density-responsive fluid has perturbation-energy amplification below 11 through the first 4% burn at nominal radiation and below 17 through double radiation. The response law is specified independently of the kinetic base state.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much wall heat can the specular burn afford?",
+     "text": "A wall fed by the homogeneous radiating electron trace sees over 5.62 TW/m² of incident electron power. At a 10 m major radius, the full-stock budget requires the product of hot-trace participation and net energy accommodation to be below three parts in 10¹⁴.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the nominal electron population fit inside the wall?",
+     "text": "At a 10 m major radius in the high-repeat branch, a hard nominal density cap excludes every closed-fuel reaction. A mean cap bounds the chance of even one below 0.081%. In the specified whole-space quantum model the nominal launch energy cannot localize 82.11% of the electron ensemble.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The separate tests use the same nominal thermal preparation and state the additional inputs required by each model.",
+   "boundary": "Programmed fluid sources and an ideal energy-return law are separate assumptions from a physical kinetic and material response.",
    "evidence": [
     {
      "label": "Research graph and proof status",
