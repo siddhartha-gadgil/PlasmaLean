@@ -189,6 +189,10 @@ public import PlasmaLean.Design.TraceThermalEquilibrium
 public import PlasmaLean.Design.ShapedThermalTraceArc
 public import PlasmaLean.Design.KineticWallImpulse
 public import PlasmaLean.Design.ReactingTraceArc
+public import PlasmaLean.Design.KineticSurfaceStress
+public import PlasmaLean.Design.KineticTraceIgnition
+public import PlasmaLean.Design.ShapedWallStationaryStress
+public import PlasmaLean.Design.GyrotropicIsobaricSlab
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
