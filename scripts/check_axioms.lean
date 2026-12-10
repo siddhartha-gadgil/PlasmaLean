@@ -485,6 +485,15 @@ run_cmd do
 #print axioms PlasmaLean.Design.ShapedWallFuel.duration_le_of_deficit
 #print axioms PlasmaLean.Design.ShapedWallFuel.nominal_mass_floor
 #print axioms PlasmaLean.Contract.not_performance_of_equal_temperature
+#print axioms PlasmaLean.Kinetic.affineMomentum_hasDerivAt
+#print axioms PlasmaLean.Kinetic.affineMomentum_jet_iff
+#print axioms PlasmaLean.Kinetic.affineMomentum_speedSphere_iff
+#print axioms PlasmaLean.Kinetic.affineMomentum_zero_at_morse
+#print axioms PlasmaLean.Kinetic.affineMomentum_rigid_zero_of_three
+#print axioms PlasmaLean.Kinetic.affineMomentum_vacuum_axis_derivative_zero
+#print axioms PlasmaLean.Kinetic.FullOrbitPulse.center_hasDerivAt
+#print axioms PlasmaLean.Kinetic.FullOrbitPulse.cylindrical_excursion
+#print axioms PlasmaLean.Kinetic.FullOrbitPulse.sixteen_second_heat_margin
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon

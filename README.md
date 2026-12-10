@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Full charged-particle confinement (10 December, N-231).** A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison. [Proof and scope](notes/theory/shaped-wall-orbit-momentum.md)
+
 **Fixed-field thermal profiles (10 December, N-230).** A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure. [Proofs and operating assumptions](notes/theory/fixed-field-thermal-profiles.md)
 
 **Necessary wall size (10 December, N-229).** The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ. [Results and assumptions](notes/theory/shaped-wall-size-bound.md)

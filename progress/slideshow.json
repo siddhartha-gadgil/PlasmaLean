@@ -114,6 +114,12 @@
      "text": "A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.",
      "status": "Exact and error-tolerant profile exclusions",
      "kind": "partial"
+    },
+    {
+     "title": "Full charged-particle confinement",
+     "text": "A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.",
+     "status": "Conditional 16-second orbit retention with explicit field tolerance",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

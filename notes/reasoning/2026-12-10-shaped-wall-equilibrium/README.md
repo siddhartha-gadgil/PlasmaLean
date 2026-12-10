@@ -84,3 +84,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-229](../../theory/shaped-wall-size-bound.md). The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
 
 [N-230](../../theory/fixed-field-thermal-profiles.md). A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.
+
+[N-231](../../theory/shaped-wall-orbit-momentum.md). A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.

@@ -264,3 +264,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [The prescribed shaped wall requires over a billion repeats](shaped-wall-size-bound.md) (N-229). The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
 
 - [Can the original harmonic field sustain a hot core and a cool edge?](fixed-field-thermal-profiles.md) (N-230). A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.
+
+- [Which momenta confine full particles on the shaped wall?](shaped-wall-orbit-momentum.md) (N-231). A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.
