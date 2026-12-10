@@ -114,6 +114,12 @@
     "text": "can a dilute cold gas hold a steady current? two angular components of the deuteron and electron distributions cancel the initial current loss in a magnetized periodic slab. their subsequent motion produces a pressure difference with bounded storage. the time estimate allows arbitrary higher velocity harmonics and uses a finite kinetic-energy bound."
   },
   {
+    "title": "What does keeping the original magnetic tori require?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-original-marks",
+    "text": "what does keeping the original magnetic tori require? the measured tangent planes test the pressure core. the rotation on a torus fixes a magnetic period in the vacuum outside it. a reacting pulse supplies a separate test of the forces on the wall. a smooth modeled burn retains the two original rotations to three-percent fuel consumption."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4510,6 +4516,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-how-long-can-the-compensated-cold-current-carry-a-static-magnetic-helix-n-311",
     "text": "11 december 2026 — how long can the compensated cold current carry a static magnetic helix? (n-311) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Starting a smooth force-free mantle on the actual shaped wall (N-312)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-starting-a-smooth-force-free-mantle-on-the-actual-shaped-wall-n-312",
+    "text": "11 december 2026 — starting a smooth force-free mantle on the actual shaped wall (n-312) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How a retained magnetic rotation determines the vacuum exterior (N-313)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-a-retained-magnetic-rotation-determines-the-vacuum-exterior-n-313",
+    "text": "11 december 2026 — how a retained magnetic rotation determines the vacuum exterior (n-313) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A scaled free interface and a reacting core on both original magnetic tori (N-314)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-scaled-free-interface-and-a-reacting-core-on-both-original-magnetic-tori-n-314",
+    "text": "11 december 2026 — a scaled free interface and a reacting core on both original magnetic tori (n-314) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Four tangent planes exclude an axisymmetric field on each original magnetic torus (N-315)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-four-tangent-planes-exclude-an-axisymmetric-field-on-each-original-magnetic-torus-n-315",
+    "text": "11 december 2026 — four tangent planes exclude an axisymmetric field on each original magnetic torus (n-315) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

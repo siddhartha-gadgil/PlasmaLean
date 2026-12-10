@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Four tangent planes test each original magnetic torus (11 December, N-315).** Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core. [Proof and scope](notes/theory/shaped-wall-marked-normal-crossings.md)
+
+**What survives during a burn on both magnetic tori? (11 December, N-314).** The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate. [Proof and scope](notes/theory/shaped-wall-marked-pressure-scaling.md)
+
+**A measured rotation determines a vacuum period (11 December, N-313).** One retained signed winding fixes the vacuum exterior up to field strength. Any single free pressure sheet below this mark has zero pressure jump when its core is also current-free. Adjusting a harmonic period realizes nearby rotations on the same marked torus. [Proof and scope](notes/theory/shaped-wall-helical-pressure-matching.md)
+
+**How much current does a smooth mantle need? (11 December, N-312).** Outside the pressure core, closing the shaped wall with a normalized magnetic change of order ε requires a parallel-current factor bounded away from zero. The estimate allows smooth thin layers and fields that break cell symmetry. [Proof and scope](notes/theory/shaped-wall-mantle-onset.md)
+
 **How long can the cold gas maintain the static helix? (11 December, N-311).** In the periodic cold 5 T benchmark, static field maintenance with zero electric field ends before 50.4 ps for arbitrary angular spectra at the measured energy. The pressure-isotropic launch gives 25.2 ps. A separate tensor test retains the current, geometry and boundary fluxes of a curved mantle. [Proof and scope](notes/theory/shaped-wall-cold-current-residence.md)
 
 **Cold particles can cancel the initial collisional current loss (11 December, N-310).** In a flat periodic 5 T helix, a smooth deuteron and electron preparation cancels the initial current derivative while preserving its total pressure tensor. A signed component of the magnetic field departs at fourth order. [Proof and scope](notes/theory/shaped-wall-cold-quadrupole-carriers.md)

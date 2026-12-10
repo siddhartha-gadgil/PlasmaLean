@@ -968,6 +968,52 @@
    ]
   },
   {
+   "id": "shaped-wall-original-marks",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What does keeping the original magnetic tori require?",
+   "lead": "The measured tangent planes test the pressure core. The rotation on a torus fixes a magnetic period in the vacuum outside it. A reacting pulse supplies a separate test of the forces on the wall.",
+   "metrics": [
+    {
+     "value": "4 points",
+     "label": "Samples at one cylindrical radius and height on each magnetic torus"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much current does a smooth mantle need?",
+     "text": "Outside the pressure core, closing the shaped wall with a normalized magnetic change of order ε requires a parallel-current factor bounded away from zero. The estimate allows smooth thin layers and fields that break cell symmetry.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A measured rotation determines a vacuum period",
+     "text": "One retained signed winding fixes the vacuum exterior up to field strength. Any single free pressure sheet below this mark has zero pressure jump when its core is also current-free. Adjusting a harmonic period realizes nearby rotations on the same marked torus.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What survives during a burn on both magnetic tori?",
+     "text": "The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Four tangent planes test each original magnetic torus",
+     "text": "Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A smooth modeled burn retains the two original rotations to three-percent fuel consumption.",
+   "boundary": "Static force balance at burn, the original five-tesla operating point and the thermal readouts require one shared field and plasma history.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

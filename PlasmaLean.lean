@@ -154,6 +154,10 @@ public import PlasmaLean.Design.ShieldedPulseEquilibrium
 public import PlasmaLean.Design.ColdMantleCurrent
 public import PlasmaLean.Design.ColdQuadrupoleCarriers
 public import PlasmaLean.Design.ColdCurrentResidence
+public import PlasmaLean.Design.MantleOnset
+public import PlasmaLean.Design.HelicalPressureMatching
+public import PlasmaLean.Design.MarkedPressureScaling
+public import PlasmaLean.Design.MarkedNormalCrossings
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

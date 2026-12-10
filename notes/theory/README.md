@@ -426,3 +426,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Cold quadrupole carriers that cancel collisional current loss at ignition](shaped-wall-cold-quadrupole-carriers.md) (N-310). In a flat periodic 5 T helix, a smooth deuteron and electron preparation cancels the initial current derivative while preserving its total pressure tensor. A signed component of the magnetic field departs at fourth order.
 
 - [How long can the compensated cold current carry a static magnetic helix?](shaped-wall-cold-current-residence.md) (N-311). In the periodic cold 5 T benchmark, static field maintenance with zero electric field ends before 50.4 ps for arbitrary angular spectra at the measured energy. The pressure-isotropic launch gives 25.2 ps. A separate tensor test retains the current, geometry and boundary fluxes of a curved mantle.
+
+- [Starting a smooth force-free mantle on the actual shaped wall](shaped-wall-mantle-onset.md) (N-312). Outside the pressure core, closing the shaped wall with a normalized magnetic change of order ε requires a parallel-current factor bounded away from zero. The estimate allows smooth thin layers and fields that break cell symmetry.
+
+- [How a retained magnetic rotation determines the vacuum exterior](shaped-wall-helical-pressure-matching.md) (N-313). One retained signed winding fixes the vacuum exterior up to field strength. Any single free pressure sheet below this mark has zero pressure jump when its core is also current-free. Adjusting a harmonic period realizes nearby rotations on the same marked torus.
+
+- [A scaled free interface and a reacting core on both original magnetic tori](shaped-wall-marked-pressure-scaling.md) (N-314). The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate.
+
+- [Four tangent planes exclude an axisymmetric field on each original magnetic torus](shaped-wall-marked-normal-crossings.md) (N-315). Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core.
