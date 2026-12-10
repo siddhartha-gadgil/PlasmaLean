@@ -135,6 +135,10 @@ public import PlasmaLean.Design.FermionWallPressure
 public import PlasmaLean.Design.MeanBurnStress
 public import PlasmaLean.Design.HarmonicPulseWallExclusion
 public import PlasmaLean.Design.WallPressureFieldBudget
+public import PlasmaLean.Design.AxisymmetricCoreMatching
+public import PlasmaLean.Design.ResonantPressureCurrent
+public import PlasmaLean.Design.GyrotropicPressureSupport
+public import PlasmaLean.Design.ReactiveFieldSlew
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

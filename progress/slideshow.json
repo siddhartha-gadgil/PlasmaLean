@@ -728,6 +728,52 @@
    ]
   },
   {
+   "id": "shaped-wall-repair",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Can plasma currents repair the shaped-wall candidate?",
+   "lead": "A current can balance a pressure gradient at launch. The construction must also deliver the observed pressure rise on the same field history, with a measured edge and a finite electric drive.",
+   "metrics": [
+    {
+     "value": ">7.4 mT",
+     "label": "Magnetic change required between ignition and 1.5 seconds for the measured hot and cold pressure changes"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can an axisymmetric current core match the prescribed wall?",
+     "text": "The Fourier wall excludes a nonzero laboratory-axisymmetric vacuum exterior in the stated weak-shaping range. A localized smooth equilibrium attains arbitrary positive pressure contrast, but its field vanishes on the plateaus and its hot volume fails the operating pressure and wall tests.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much parallel current must a pressure gradient drive?",
+     "text": "On either irrational marked torus a pressure gradient forces parallel current. Its mean-zero profile approaches a cosine as shaping weakens. Rational surfaces impose a distinct orbit-average condition whose failure on a dense set is open.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a finite-thickness kinetic current layer sustain the burn?",
+     "text": "The planar Vlasov moment equations bound the departure from gyrotropy needed to reach a vacuum edge. A sheared positive scalar-pressure solution uses a populated exterior. In a curved layer of buffered radius ratio at most 1.0081 with fixed endpoint tractions, the modeled burn needs over 372 kPa while the 5.2 T magnetic fields can supply less than 350.5 kPa.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a preloaded magnetic field change fast enough during the finite burn?",
+     "text": "The homogeneous hot model exceeds 637 kPa at 1.5 s. Fitting the pressure change requires over 7.4 mT of magnetic motion even when the field already carries current at ignition. Two endpoint fields with the specified spatial derivative limits require more than 172 kV/m of time-mean RMS electric field at the geometric scale.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "An exact compact current shell, the pressure-driven currents on the marked tori and a finite-thickness kinetic layer each give a different test of a proposed repair.",
+   "boundary": "The pressure-growth calculation uses the stated closed D–T kinetic model. A different pressure regulator, a larger inductive drive or a different current distribution changes the measured inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

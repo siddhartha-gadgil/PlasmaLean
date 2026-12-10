@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can a preloaded magnetic field change fast enough during the finite burn? (10 December, N-297).** The homogeneous hot model exceeds 637 kPa at 1.5 s. Fitting the pressure change requires over 7.4 mT of magnetic motion even when the field already carries current at ignition. Two endpoint fields with the specified spatial derivative limits require more than 172 kV/m of time-mean RMS electric field at the geometric scale. [Proof and scope](notes/theory/shaped-wall-reactive-field-slew.md)
+
+**Can a finite-thickness kinetic current layer sustain the burn? (10 December, N-296).** The planar Vlasov moment equations bound the departure from gyrotropy needed to reach a vacuum edge. A sheared positive scalar-pressure solution uses a populated exterior. In a curved layer of buffered radius ratio at most 1.0081 with fixed endpoint tractions, the modeled burn needs over 372 kPa while the 5.2 T magnetic fields can supply less than 350.5 kPa. [Proof and scope](notes/theory/shaped-wall-gyrotropic-pressure-support.md)
+
+**How much parallel current must a pressure gradient drive? (10 December, N-295).** On either irrational marked torus a pressure gradient forces parallel current. Its mean-zero profile approaches a cosine as shaping weakens. Rational surfaces impose a distinct orbit-average condition whose failure on a dense set is open. [Proof and scope](notes/theory/shaped-wall-resonant-pressure-current.md)
+
+**Can an axisymmetric current core match the prescribed wall? (10 December, N-294).** The Fourier wall excludes a nonzero laboratory-axisymmetric vacuum exterior in the stated weak-shaping range. A localized smooth equilibrium attains arbitrary positive pressure contrast, but its field vanishes on the plateaus and its hot volume fails the operating pressure and wall tests. [Proof and scope](notes/theory/shaped-wall-axisymmetric-core-matching.md)
+
 **How much field change does a low-incidence material wall require? (10 December, N-293).** A 600 W/m² gross incidence cap limits the weighted mean wall pressure to less than 18.5 Pa in the stated wall model. A static field supporting the operating core must change by more than 19.17 mT in the bore or increase the wall RMS strength by more than 19.17 mT, with no transition pressure measurement. [Proof and scope](notes/theory/shaped-wall-wall-pressure-field-budget.md)
 
 **Can any pressure-matched history on the harmonic field meet the pulse target? (10 December, N-292).** The fixed harmonic field cannot supply both scalar-MHD equilibrium and the declared operating point in a filled vessel with the specified locally neutral, passive kinetic wall trace. The operating pressure forces at least 100.45 MW/m² of gross wall incidence against a 600 W/m² cap, even with anisotropic spectra. [Proof and scope](notes/theory/shaped-wall-harmonic-pulse-wall-exclusion.md)

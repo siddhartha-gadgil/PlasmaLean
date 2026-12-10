@@ -78,6 +78,12 @@
     "text": "can the original harmonic field support an operating plasma? in a filled vessel a harmonic guide in scalar equilibrium requires constant pressure up to the gas side of the wall. electron occupation limits how much normal pressure charged particles can supply at a given incident power. the exclusion uses the density, temperature and incident power of one history. a separate force test prices a departure from the harmonic guide using only hot-core and wall observations."
   },
   {
+    "title": "Can plasma currents repair the shaped-wall candidate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-repair",
+    "text": "can plasma currents repair the shaped-wall candidate? a current can balance a pressure gradient at launch. the construction must also deliver the observed pressure rise on the same field history, with a measured edge and a finite electric drive. an exact compact current shell, the pressure-driven currents on the marked tori and a finite-thickness kinetic layer each give a different test of a proposed repair."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4366,6 +4372,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-wall-incidence-and-the-field-needed-to-support-a-hot-core-n-293",
     "text": "10 december 2026 — wall incidence and the field needed to support a hot core (n-293) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — An axisymmetric pressure core inside the original shaped vessel (N-294)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-an-axisymmetric-pressure-core-inside-the-original-shaped-vessel-n-294",
+    "text": "10 december 2026 — an axisymmetric pressure core inside the original shaped vessel (n-294) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Pressure-driven current on the two marked tori of the shaped wall (N-295)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-pressure-driven-current-on-the-two-marked-tori-of-the-shaped-wall-n-295",
+    "text": "10 december 2026 — pressure-driven current on the two marked tori of the shaped wall (n-295) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Which finite-Larmor-radius layers can carry the pressure through a burn? (N-296)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-which-finite-larmor-radius-layers-can-carry-the-pressure-through-a-burn-n-296",
+    "text": "10 december 2026 — which finite-larmor-radius layers can carry the pressure through a burn? (n-296) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How fast must a pressure-supporting magnetic field change during the burn? (N-297)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-fast-must-a-pressure-supporting-magnetic-field-change-during-the-burn-n-297",
+    "text": "10 december 2026 — how fast must a pressure-supporting magnetic field change during the burn? (n-297) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
