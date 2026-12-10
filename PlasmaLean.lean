@@ -71,6 +71,10 @@ public import PlasmaLean.Design.PressureSheetCarriers
 public import PlasmaLean.Theory.Stability.TiltedWallPulse
 public import PlasmaLean.Design.TiltedKineticPulse
 public import PlasmaLean.Design.TiltedPulseGain
+public import PlasmaLean.Design.UnequalTemperatureGain
+public import PlasmaLean.Design.ShapedWallStartup
+public import PlasmaLean.Design.LinerDilation
+public import PlasmaLean.Theory.Stability.QuantifiedLinerGap
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

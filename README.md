@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A pressure, current and size window for a finite pulse (10 December, N-240).** At a four-metre reference length the full-core 16 s startup exceeds 24.35 PJ for common species temperatures and 0.6125 PJ for the broader thermal model. A Diophantine trace yields an explicit sufficient liner-gap formula in terms of device constants. [Proof and scope](notes/theory/shaped-wall-pulse-window.md)
+
 **A smooth finite-time edge and a minimum pulse pressure (10 December, N-239).** A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20. [Proof and scope](notes/theory/shaped-wall-finite-conductivity-pulse.md)
 
 **A tilted sheet stabilized by a close conducting liner (10 December, N-238).** Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment. [Proof and scope](notes/theory/shaped-wall-tilted-sheet.md)
