@@ -74,3 +74,5 @@ The starting design and the search for pressure obstructions came from the user'
 [Follow-up N-224](../../theory/current-neutral-shaped-wall.md) constructs the eccentric pair, checks both prescribed twists on relocated collars, studies all ideal Bloch sectors and bounds the pressure that a thin intervening layer can support.
 
 [N-225](../../theory/sharp-sheets-finite-pulse.md). At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.
+
+[N-226](../../theory/nominal-winding-and-wall-incidence.md). The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.

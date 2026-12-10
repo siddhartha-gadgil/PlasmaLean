@@ -254,3 +254,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
 
 - [Can the two-sheet equilibrium last for a finite pulse?](sharp-sheets-finite-pulse.md) (N-225). At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.
+
+- [Magnetic surfaces and wall heat at the five-tesla operating point](nominal-winding-and-wall-incidence.md) (N-226). The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.

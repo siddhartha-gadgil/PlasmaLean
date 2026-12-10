@@ -84,6 +84,12 @@
      "text": "At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.",
      "status": "Analytic ideal branch, interval pinning and compiled finite-pulse exclusion",
      "kind": "partial"
+    },
+    {
+     "title": "Winding and wall heat at 5 T",
+     "text": "The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.",
+     "status": "Interval winding and compiled two-charge wall exclusion",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

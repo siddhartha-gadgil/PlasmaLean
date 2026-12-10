@@ -154,6 +154,7 @@ public import PlasmaLean.Theory.Contract.FinitePulse
 public import PlasmaLean.Theory.Kinetic.OmnigeneityBranches
 public import PlasmaLean.Theory.Kinetic.CollisionalBarrier
 public import PlasmaLean.Theory.Kinetic.WallMomentum
+public import PlasmaLean.Theory.Kinetic.IsotropicWall
 public import PlasmaLean.Theory.Contract.TrappedBirthCoordinates
 public import PlasmaLean.Sanity.EmbeddedSurfaces
 public import PlasmaLean.Theory.Fluids.EulerianODE

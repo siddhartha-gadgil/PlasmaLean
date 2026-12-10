@@ -439,6 +439,11 @@ run_cmd do
 #print axioms PlasmaLean.Kinetic.CollisionalBarrier.no_crossing_of_envelope
 #print axioms PlasmaLean.Kinetic.CollisionalBarrier.measure_hit_le
 #print axioms PlasmaLean.WallMomentum.specular_incident
+#print axioms PlasmaLean.IsotropicWall.Species.nominal_dt_wall
+#print axioms PlasmaLean.IsotropicWall.Species.no_empty_gap
+#print axioms PlasmaLean.IsotropicWall.Species.hemisphere_cosine
+#print axioms PlasmaLean.IsotropicWall.Species.core_moment_floor
+#print axioms PlasmaLean.IsotropicWall.Species.retained_fraction_for_cap
 #print axioms PlasmaLean.WallMomentum.absorbing_incident
 #print axioms PlasmaLean.WallMomentum.passive_incident
 #print axioms PlasmaLean.WallMomentum.normal_pressure_transmission
