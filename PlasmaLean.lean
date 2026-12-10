@@ -121,6 +121,11 @@ public import PlasmaLean.Theory.Kinetic.JuttnerTemperature
 public import PlasmaLean.Theory.Kinetic.IsotropicChargeRigidity
 public import PlasmaLean.Design.IsobaricCoreBurn
 public import PlasmaLean.Design.IgnitionForceBalance
+public import PlasmaLean.Theory.Kinetic.ElectricWorkSpectrum
+public import PlasmaLean.Theory.Kinetic.EvenFuelTransport
+public import PlasmaLean.Design.FiniteFuelLeakage
+public import PlasmaLean.Design.SlowProfileTransport
+public import PlasmaLean.Theory.Contract.CombinedPulseFlux
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

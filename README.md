@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Thermal particle and energy transport through the transition (10 December, N-284).** Under the large-dilation kinetic continuation estimate, signed D, T and electron number and kinetic-energy flux densities in the transition are bounded by a constant divided by minor length. Over the finite pulse the cumulative flux divided by an extensive reference stock decays as the inverse square of dilation for a bounded-area family of scaled surfaces. [Proof and scope](notes/theory/shaped-wall-slow-profile-transport.md)
+
+**How much tritium can cross during a finite burn? (10 December, N-283).** In the hot-core model a sufficiently large admissible dilation with minor reference length at least 5.7 × 10¹¹ m bounds the cumulative net outward tritium at its initial support edge below 1% of the loaded stock at every prefix through the four-percent core burn. Tighter positive allowances can be achieved by dilation. [Proof and scope](notes/theory/shaped-wall-finite-fuel-leakage.md)
+
+**Does any tritium have to cross the initial fuel edge? (10 December, N-282).** For every positive prefix of the model burn, some tritium crosses the initial outer edge of its support. The protected core still has zero signed flux. Sustained directional symmetry throughout the transition is incompatible with the hot tail and tritium-free cold gas under the stated source law. [Proof and scope](notes/theory/shaped-wall-even-fuel-transport.md)
+
+**What can an electric potential do to a thermal spectrum? (10 December, N-281).** For a persistently isotropic species with an even source, finite electric work cannot turn the hot tritium tail into an empty edge. An explicitly charged stationary two-temperature mixture nevertheless has pressure temperatures of 11.2625 and 0.06495 keV at its two ends. [Proof and scope](notes/theory/shaped-wall-electric-work-spectrum.md)
+
 **Does the pressure-balanced launch remain an equilibrium? (10 December, N-280).** The pressure-matched radial launch loses static scalar force balance immediately for every smooth initial electric drive. Its core pressure rises faster than 140,750 Pa/s. With fixed wall traction even a nonradial mixture of the same spectra fails if its pure hot region exceeds 37/317 of the vessel. [Proof and scope](notes/theory/shaped-wall-ignition-force-balance.md)
 
 **A hot core and cold edge in one pressure-balanced launch (10 December, N-279).** The dense cold-edge model starts at 480.65 kPa in a stable ideal-MHD equilibrium and has whole-load absorbed gain above 3.249 over its four-percent core burn. The wall receives 817–818 GW/m² of one-way charged power and the gate violates static equilibrium even with arbitrary magnetic response in the transition. [Proof and scope](notes/theory/shaped-wall-isobaric-causal-burn.md)

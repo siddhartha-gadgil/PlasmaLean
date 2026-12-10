@@ -54,6 +54,12 @@
     "text": "what changes when the cold edge matches the hot-core pressure? dilute and dense cold edges give two finite burns on the same family of magnetic vessels. the dense edge also supports the initial static pressure. the pressure, wall incidence and travel time for newly released energy can be compared with the same pulse."
   },
   {
+    "title": "How much thermal transport does the finite burn tolerate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-finite-transport",
+    "text": "how much thermal transport does the finite burn tolerate? a high-energy tritium tail puts some fuel outside its initially loaded region. the cumulative amount is bounded over each part of the burn. the lower bound uses positivity of the actual kinetic solution. a causal collar gives an upper bound on particle loss, and the local kinetic comparison also controls signed energy flux in the transition."
+  },
+  {
     "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
     "section": "Progress slideshow",
     "url": "slides.html#hodge-and-complex-vacuum",
@@ -4264,6 +4270,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#10-december-2026-the-first-loss-of-static-force-balance-when-the-pressure-matched-core-ignites-n-280",
     "text": "10 december 2026 — the first loss of static force balance when the pressure-matched core ignites (n-280) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How electric work constrains thermal spectra during a finite pulse (N-281)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-electric-work-constrains-thermal-spectra-during-a-finite-pulse-n-281",
+    "text": "10 december 2026 — how electric work constrains thermal spectra during a finite pulse (n-281) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Antipodal fuel symmetry and outward tritium transport on every burn prefix (N-282)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-antipodal-fuel-symmetry-and-outward-tritium-transport-on-every-burn-prefix-n-282",
+    "text": "10 december 2026 — antipodal fuel symmetry and outward tritium transport on every burn prefix (n-282) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much tritium can cross its initial support boundary during the burn? (N-283)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-tritium-can-cross-its-initial-support-boundary-during-the-burn-n-283",
+    "text": "10 december 2026 — how much tritium can cross its initial support boundary during the burn? (n-283) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite-pulse particle and kinetic-energy transport across a slowly varying profile (N-284)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-pulse-particle-and-kinetic-energy-transport-across-a-slowly-varying-profile-n-284",
+    "text": "10 december 2026 — finite-pulse particle and kinetic-energy transport across a slowly varying profile (n-284) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

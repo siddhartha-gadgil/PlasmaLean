@@ -562,6 +562,52 @@
    ]
   },
   {
+   "id": "shaped-wall-finite-transport",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "How much thermal transport does the finite burn tolerate?",
+   "lead": "A high-energy tritium tail puts some fuel outside its initially loaded region. The cumulative amount is bounded over each part of the burn.",
+   "metrics": [
+    {
+     "value": "<1%",
+     "label": "Net tritium crossing the initial fuel boundary at the specified large scale"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What can an electric potential do to a thermal spectrum?",
+     "text": "For a persistently isotropic species with an even source, finite electric work cannot turn the hot tritium tail into an empty edge. An explicitly charged stationary two-temperature mixture nevertheless has pressure temperatures of 11.2625 and 0.06495 keV at its two ends.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does any tritium have to cross the initial fuel edge?",
+     "text": "For every positive prefix of the model burn, some tritium crosses the initial outer edge of its support. The protected core still has zero signed flux. Sustained directional symmetry throughout the transition is incompatible with the hot tail and tritium-free cold gas under the stated source law.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much tritium can cross during a finite burn?",
+     "text": "In the hot-core model a sufficiently large admissible dilation with minor reference length at least 5.7 × 10¹¹ m bounds the cumulative net outward tritium at its initial support edge below 1% of the loaded stock at every prefix through the four-percent core burn. Tighter positive allowances can be achieved by dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Thermal particle and energy transport through the transition",
+     "text": "Under the large-dilation kinetic continuation estimate, signed D, T and electron number and kinetic-energy flux densities in the transition are bounded by a constant divided by minor length. Over the finite pulse the cumulative flux divided by an extensive reference stock decays as the inverse square of dilation for a bounded-area family of scaled surfaces.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The lower bound uses positivity of the actual kinetic solution. A causal collar gives an upper bound on particle loss, and the local kinetic comparison also controls signed energy flux in the transition.",
+   "boundary": "The scale and transport model enter each conclusion. The pulse budgets for a physical reactor still require measured or validated transport and wall inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "hodge-and-complex-vacuum",
    "eyebrow": "Research · 9 December 2026",
    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",

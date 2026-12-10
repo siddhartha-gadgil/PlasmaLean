@@ -81,3 +81,5 @@ A layer with additional currents and changed boundary traction can pass a straig
 The theorem `no_pulse_of_cold_incidence` applies the two cold species' launch flux directly to the operating specification in W/m². An incident-power limit of 817 GW/m² or lower excludes `FinitePulsePerformance` for this launch, including when every incident particle reflects elastically. [Pulse exclusion and flux normalization](../../PlasmaLean/Design/IsobaricCoreBurn.lean)
 
 The C1 statements concern the two marked surfaces on the accepted family. The common launch and finite-pulse calculations leave the full five-criterion claim on a single equilibrium unresolved. [Normative stellarator contract](../formalization/00-model-contracts.md)
+
+The [launch derivative and weak force test](shaped-wall-ignition-force-balance.md) exclude smooth static continuation for this radial ignition, even allowing a smooth launch electric drive. The [finite thermal flux estimate](shaped-wall-slow-profile-transport.md) also applies in the evolving transition.
