@@ -120,6 +120,12 @@
      "text": "A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.",
      "status": "Conditional 16-second orbit retention with explicit field tolerance",
      "kind": "partial"
+    },
+    {
+     "title": "Hot and cold populations on the prescribed wall",
+     "text": "A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.",
+     "status": "Bulk estimates and an initial wall-incidence exclusion",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

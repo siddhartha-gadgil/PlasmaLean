@@ -41,6 +41,11 @@ public import PlasmaLean.Design.ShapedWallPressure
 public import PlasmaLean.Design.ShapedWallEdge
 public import PlasmaLean.Theory.Kinetic.AffineMomentum
 public import PlasmaLean.Theory.Kinetic.FullOrbitPulse
+public import PlasmaLean.Theory.Kinetic.GyrocentreProfile
+public import PlasmaLean.Theory.Kinetic.RestPopulation
+public import PlasmaLean.Theory.Kinetic.HotColdEnergy
+public import PlasmaLean.Theory.Kinetic.MaxwellianPulseGradient
+public import PlasmaLean.Design.ShapedWallReaction
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

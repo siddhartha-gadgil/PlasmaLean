@@ -86,3 +86,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-230](../../theory/fixed-field-thermal-profiles.md). A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.
 
 [N-231](../../theory/shaped-wall-orbit-momentum.md). A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.
+
+[N-232](../../theory/shaped-wall-hot-cold-pulse.md). A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.

@@ -199,6 +199,29 @@ theorem volume_floor_of_density_error {X : Type*} [MeasurableSpace X]
     smul_eq_mul] at h
   linarith only [h, hreserve]
 
+/-- Convert weak transport of two bounded smooth probes into a sharp control-volume
+inventory bound. The layer errors are measured in the initial state only. This allows
+cold particles to develop a rough density at later times. For Lipschitz cutoffs of
+width h the drift error typically scales as 1/h times the weak displacement bound. -/
+theorem inventory_error_of_cutoffs {X : Type*} [MeasurableSpace X] (μ₀ μ : Measure X)
+    [IsFiniteMeasure μ₀] [IsFiniteMeasure μ] {A : Set X} (hA : MeasurableSet A)
+    (lo hi : X → ℝ) (hl : Integrable lo μ) (hu : Integrable hi μ)
+    {layer drift : ℝ}
+    (lower : ∀ᵐ x ∂μ, lo x ≤ A.indicator (1 : X → ℝ) x)
+    (upper : ∀ᵐ x ∂μ, A.indicator (1 : X → ℝ) x ≤ hi x)
+    (hinitL : μ₀.real A - (∫ x, lo x ∂μ₀) ≤ layer)
+    (hinitU : (∫ x, hi x ∂μ₀) - μ₀.real A ≤ layer)
+    (hmoveL : |(∫ x, lo x ∂μ) - (∫ x, lo x ∂μ₀)| ≤ drift)
+    (hmoveU : |(∫ x, hi x ∂μ) - (∫ x, hi x ∂μ₀)| ≤ drift) :
+    |μ.real A - μ₀.real A| ≤ layer + drift := by
+  have hi₁ : Integrable (A.indicator (1 : X → ℝ)) μ :=
+    (integrable_const 1).indicator hA
+  have h₁ := integral_mono_ae hl hi₁ lower
+  have h₂ := integral_mono_ae hi₁ hu upper
+  rw [integral_indicator_one hA] at h₁ h₂
+  exact abs_le.mpr ⟨by linarith only [h₁, hinitL, (abs_le.mp hmoveL).1],
+    by linarith only [h₂, hinitU, (abs_le.mp hmoveU).2]⟩
+
 /-- For actual energy and particle balances, lower bounds on the stored quantities
 suffice to verify the operational transport clause. Each species and each prefix is
 checked on its own volume, including arbitrarily small volumes around the axis. -/

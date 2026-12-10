@@ -97,4 +97,36 @@ theorem no_neutral_energy_pulse {spec : PulseSpec} {hist : PulseHistory spec.dur
   exact mul_left_cancel₀ (by norm_num [Fusion.keV] : Fusion.keV ≠ 0)
     (ha.species_temperature_eq hb hD hT he hn hi hcore hedge)
 
+/-- The spatially uniform hot electron tag at nominal core density and temperature
+intercepts over 5.25 TW/m² at launch if at most 1% of the initial pressure is
+assigned to the cold tag. The input is the one-way Maxwellian kinetic flux in SI.
+An elastically reflecting wall returns this energy to the plasma. -/
+theorem nominal_hot_wall_incidence {β δ m flux : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 1)
+    (hδ : δ ≤ 1 / 100) (hm : 0 < m) (hmass : m ≤ 9.11e-31)
+    (incidence : 2 * ((1 - δ) * 160217.6634) *
+      Real.sqrt (((1 - δ) * 1.602176634e-15 / (1 - β)) / (2 * Real.pi * m)) ≤ flux) :
+    5.25e12 < flux := by
+  have htemp : (0.99 : ℝ) * 1.602176634e-15 ≤ (1 - δ) * 1.602176634e-15 / (1 - β) := by
+    apply (le_div_iff₀ (sub_pos.mpr hβ.2)).2
+    linarith only [hδ, hβ.1]
+  have hden := mul_le_mul_of_nonneg_right Real.pi_lt_d4.le hm.le
+  have hsq : (16600000 : ℝ) ^ 2 ≤
+      ((1 - δ) * 1.602176634e-15 / (1 - β)) / (2 * Real.pi * m) := by
+    apply (le_div_iff₀ (by positivity)).2
+    linarith only [hden, hmass, htemp]
+  have hspeed := Real.sqrt_le_sqrt hsq
+  rw [Real.sqrt_sq (by norm_num)] at hspeed
+  have hprod := mul_le_mul_of_nonneg_left hspeed
+    (show 0 ≤ 2 * ((1 - δ) * 160217.6634) by linarith only [hδ])
+  linarith only [hprod, incidence, hδ]
+
+/-- The pulse checks the initial trace as well as the flat top. A cap below the
+proved one-way incidence excludes the profile for any positive duration. -/
+theorem no_pulse_of_initial_incident_flux {spec : PulseSpec} {hist : PulseHistory spec.duration}
+    {flux : ℝ} (cap : (spec.wallFluxLimit : ℝ) < flux) (trace : flux ≤ hist.wallHeatFlux 0) :
+    ¬ FinitePulsePerformance spec hist := by
+  intro h
+  have limit := (h.maintained.2.wall 0 ⟨le_rfl, spec.duration_pos.le⟩).2.2
+  exact (not_lt_of_ge (trace.trans limit)) cap
+
 end PlasmaLean.Design.ShapedWallPressure
