@@ -174,6 +174,18 @@
      "text": "At a four-metre reference length the full-core 16 s startup exceeds 24.35 PJ for common species temperatures and 0.6125 PJ for the broader thermal model. A Diophantine trace yields an explicit sufficient liner-gap formula in terms of device constants.",
      "status": "Quantitative conditional thresholds; reacting state open",
      "kind": "partial"
+    },
+    {
+     "title": "Prescribed pressure and current on a stable ideal sheet",
+     "text": "Adjustable guide drive permits a stable sharp sheet at any prescribed dimensional pressure and positive current allowance. Six quadratic frequencies give a full-clock divisor. Smooth warm carriers face a static vacuum-edge obstruction.",
+     "status": "Ideal state and pressure-preserving current scaling; smooth equilibrium open",
+     "kind": "partial"
+    },
+    {
+     "title": "A reacting shaped-wall pulse and its ash-pressure exclusion",
+     "text": "A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.",
+     "status": "Finite reacting evolution in a cutoff kinetic model; common equilibrium and engineered cycle open",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

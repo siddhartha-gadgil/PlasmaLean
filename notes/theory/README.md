@@ -284,3 +284,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Finite conductivity, a smooth plasma edge and a minimum pulse pressure](shaped-wall-finite-conductivity-pulse.md) (N-239). A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20.
 
 - [What size, temperature history and liner clearance can a pulse tolerate?](shaped-wall-pulse-window.md) (N-240). At a four-metre reference length the full-core 16 s startup exceeds 24.35 PJ for common species temperatures and 0.6125 PJ for the broader thermal model. A Diophantine trace yields an explicit sufficient liner-gap formula in terms of device constants.
+
+- [What can a stronger guide achieve on the shaped wall?](shaped-wall-drive-and-edge.md) (N-241). Adjustable guide drive permits a stable sharp sheet at any prescribed dimensional pressure and positive current allowance. Six quadratic frequencies give a full-clock divisor. Smooth warm carriers face a static vacuum-edge obstruction.
+
+- [A finite reacting core, delayed neutron collection and the pressure of retained ash](shaped-wall-reacting-core.md) (N-242). A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.

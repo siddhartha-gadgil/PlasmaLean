@@ -75,6 +75,13 @@ public import PlasmaLean.Design.UnequalTemperatureGain
 public import PlasmaLean.Design.ShapedWallStartup
 public import PlasmaLean.Design.LinerDilation
 public import PlasmaLean.Theory.Stability.QuantifiedLinerGap
+public import PlasmaLean.Design.ShapedWallGuideDrive
+public import PlasmaLean.Theory.Equilibrium.QuadraticPressureFrequency
+public import PlasmaLean.Theory.Equilibrium.CarrierPressureEdge
+public import PlasmaLean.Design.ReactingCorePulse
+public import PlasmaLean.Design.ThermalWindowBurn
+public import PlasmaLean.Design.ShapedWallNeutronFlight
+public import PlasmaLean.Design.RetainedAshPressure
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
