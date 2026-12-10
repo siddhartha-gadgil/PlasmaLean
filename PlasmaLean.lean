@@ -30,6 +30,8 @@ public import PlasmaLean.Theory.Geometry.PlacedCircle
 public import PlasmaLean.Theory.Stability.InterfaceFourierTaylor
 public import PlasmaLean.Theory.Stability.InterfacePrincipalDirection
 public import PlasmaLean.Theory.Stability.CylinderInterfaceGap
+public import PlasmaLean.Theory.Stability.ConductingWallKink
+public import PlasmaLean.Design.ShapedWallPulse
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
@@ -149,6 +151,8 @@ public import PlasmaLean.Theory.Contract.TrappedBirthBand
 public import PlasmaLean.Theory.Contract.BandSpec
 public import PlasmaLean.Theory.Contract.FinitePulse
 public import PlasmaLean.Theory.Kinetic.OmnigeneityBranches
+public import PlasmaLean.Theory.Kinetic.CollisionalBarrier
+public import PlasmaLean.Theory.Kinetic.WallMomentum
 public import PlasmaLean.Theory.Contract.TrappedBirthCoordinates
 public import PlasmaLean.Sanity.EmbeddedSurfaces
 public import PlasmaLean.Theory.Fluids.EulerianODE

@@ -433,6 +433,16 @@ run_cmd do
 #print axioms PlasmaLean.Sanity.FinitePulse.common_field_response_iff
 #print axioms PlasmaLean.Sanity.FinitePulse.unearned_alpha_heat_rejected
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.normalizedBounceAction_compound
+#print axioms PlasmaLean.Kinetic.CollisionalBarrier.crossing_drop
+#print axioms PlasmaLean.Kinetic.CollisionalBarrier.corrector_cancels
+#print axioms PlasmaLean.Kinetic.CollisionalBarrier.endpoint_excursion
+#print axioms PlasmaLean.Kinetic.CollisionalBarrier.no_crossing_of_envelope
+#print axioms PlasmaLean.Kinetic.CollisionalBarrier.measure_hit_le
+#print axioms PlasmaLean.WallMomentum.specular_incident
+#print axioms PlasmaLean.WallMomentum.absorbing_incident
+#print axioms PlasmaLean.WallMomentum.passive_incident
+#print axioms PlasmaLean.WallMomentum.normal_pressure_transmission
+#print axioms PlasmaLean.WallMomentum.no_positive_pressure_to_vacuum
 #print axioms PlasmaLean.Kinetic.OmnigeneityBranches.splitExample_piecewise_iff
 #print axioms PlasmaLean.Contract.MeetsBand.exists_birth
 #print axioms PlasmaLean.Contract.MeetsBand.mono_horizon
@@ -800,6 +810,19 @@ run_cmd do
 #print axioms PlasmaLean.PeriodicLevelGraphs.folded_profile
 
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.close_wall
+#print axioms PlasmaLean.Stability.ConductingWallKink.trialBound_neg_iff
+#print axioms PlasmaLean.Stability.ConductingWallKink.radius_fraction
+#print axioms PlasmaLean.Stability.ConductingWallKink.exists_periodic_trial
+#print axioms PlasmaLean.Stability.ConductingWallKink.energy_neg_of_bound
+#print axioms PlasmaLean.Stability.ConductingWallKink.shaped_wall_margin
+#print axioms PlasmaLean.Stability.ConductingWallKink.close_wall_pressure_current
+#print axioms PlasmaLean.Stability.ConductingWallKink.close_wall_operating_exclusion
+#print axioms PlasmaLean.Design.ShapedWallPulse.fusionPower_pressure_bound
+#print axioms PlasmaLean.Design.ShapedWallPulse.pressure_duration_of_gain
+#print axioms PlasmaLean.Design.ShapedWallPulse.current_duration_of_gain
+#print axioms PlasmaLean.Design.ShapedWallPulse.no_gain_of_short_pulse
+#print axioms PlasmaLean.Design.ShapedWallPulse.reference_gain_ten_duration
+#print axioms PlasmaLean.Design.ShapedWallPulse.reference_current_cap_gain_ten_duration
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_floor
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.nonaxisymmetric_gap
 #print axioms PlasmaLean.Stability.CylinderInterfaceGap.signed_helicity_lower

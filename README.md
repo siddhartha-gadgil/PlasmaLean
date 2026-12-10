@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Finite-pressure shaped wall (10 December, N-222).** An analytic construction gives a stepped-pressure core with both specified winding surfaces and positive ideal interface energy on the prescribed wall. The conducting boundary must lie close to the plasma, and the sheet current must fit the device limit. Lean checks the current required for a specified pressure and a kink exclusion for a competing branch. A finite D–T burn on this configuration remains open. [Analysis and evidence](notes/reasoning/2026-12-10-shaped-wall-equilibrium/README.md)
+
 **Thermal wells between winding surfaces (9 December, N-220).** A finite Fourier wall produces one filled Euclidean vacuum field with two winding magnetic tori and an all-time trapped Maxwellian cohort between them. The guaranteed fraction is at least c ε² for the degree-five example. A separate fixed-size loss obstruction has a Lean-checked residence estimate. [Research note](notes/reasoning/2026-12-09-shaped-wall/README.md)
 
 **Hodge and complex vacuum fields (9 December, N-219).** Moving the wall of a filled torus can prescribe interior magnetic wells. An explicit Hopf shell has irrational winding and controlled finite bounces. A quadratic boundary test excludes its continuation through the core. Lean checks a particle escape bound for a separate class of holomorphic fields. [Research brief](notes/reasoning/2026-12-09-chern-hodge-complex/05_research_brief.md)

@@ -60,10 +60,16 @@
      "text": "At fixed size and field, a smooth approach to an axisymmetric wall has all-time Maxwellian survival at most O(δ⁶) in the static guiding-centre model.",
      "status": "Analytic proof and conditional Lean inequality",
      "kind": "partial"
+    },
+    {
+     "title": "A pressurized core on the same wall",
+     "text": "A moving current sheet and a close perfectly conducting wall support both winding surfaces and a positive interface-energy bound for every physical period. The pressure and allowable current constrain each other.",
+     "status": "Analytic equilibrium and stability proof, scalar Lean screens",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
-   "boundary": "The construction is an analytic small-amplitude existence result. Useful numerical amplitude, full-device thermal transport and finite-pressure stability remain open.",
+   "boundary": "The original vacuum well has an asymptotic population bound. A separate finite-pressure equilibrium on this wall has ideal interface stability and both transforms. A common finite-pulse thermal history is open.",
    "evidence": [
     {
      "label": "Proofs and model scope",
