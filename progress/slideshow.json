@@ -1604,6 +1604,86 @@
    ]
   },
   {
+   "id": "shaped-wall-angular-evolution",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How do rotating beams evolve on the torus?",
+   "lead": "Two rotating particle populations realize a smooth, low-power launch. The sphere of wall normals and the torus geodesic flow determine which angular descriptions can persist.",
+   "metrics": [
+    {
+     "value": "597 W/m²",
+     "label": "Upper bound on gross incidence of the two-axis launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much angular detail does a low-power wall require?",
+     "text": "At the operating pressure and power cap, a positive aggregate angular polynomial of degree at most 1,313,269 cannot carry the measured wall trace. The shellwise exclusion reaches degree 1,412,945. Smooth collisionless grazing traces of uniformly finite degree are stationary geodesic integrals on the torus.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can rotating two particle populations achieve?",
+     "text": "Two rotated populations give a smooth angular loading below 597 W/m². The first fails scalar force balance at the actual curved wall. A revised loading matches that force there and requires infinitely many angular harmonics at all but countably many times of a smooth collisionless pulse. A Chern-class argument gives the same degree obstruction for nonconstant finite-degree grazing laws that depend on position only through the wall normal.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the material admit a local continuous isometry?",
+     "text": "On sufficiently weak members of the actual shaped family, intrinsic curvature and its gradient exclude a nonzero local Killing field on any open part of the wall. A source-free grazing trace with the stated persistent symmetry therefore excludes nonconstant single tangent-axis profiles in the tested class.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A positive two-beam profile fails the material force test. Adjusting its value on the beam axis restores that derivative. Arbitrarily high angular harmonics then appear on any smooth source-free collisionless history.",
+   "boundary": "The repaired launch still requires a reacting, force-balanced interior history.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-curvature-force",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What does a curved wall require of the pressure?",
+   "lead": "A kinetic magnetic collar can match any prescribed number of material force derivatives. A second test integrates the curvature of the pressure-weighted angular distribution.",
+   "metrics": [
+    {
+     "value": "495 kW/m²",
+     "label": "Whole-wall gross power floor if the convex angular gas meets scalar force balance on the specified elliptic patch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the tuned magnetic collar keep scalar force balanced?",
+     "text": "Every fixed nonconstant common angular aperture in the tuned collisionless collar fails a finite scalar-pressure derivative on the actual curved wall at every size. For any chosen finite derivative order, a different positive aperture passes all tests up to that order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does a low wall flux force the gas to have small drift?",
+     "text": "Two cold neutral layers with zero current and opposite bulk drifts leave less than 0.00007 W/m² in any common electron gain profile. A separate moving material population exceeds 100 m/s in momentum per rest-mass density with incident power below 597 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How does angular convexity affect force at a curved wall?",
+     "text": "For a reversal-even gas, convexity of its pressure-weighted angular density as a function of tangential momentum direction forces either a scalar-force error on an elliptic wall patch or isotropic stress there. At the operating pressure the resulting whole-wall mean is at least 495 kW/m² on sufficiently weak members.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Every fixed nonconstant common aperture in the tuned magnetic collar fails at some finite order on the actual wall.",
+   "boundary": "The collisional exclusion requires a measurement of gas flow. Opposite drifts can leave a negligible common collision gain.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-finite-exits",
    "eyebrow": "Research · 11 December 2026",
    "title": "How much radial transport fits inside a finite pulse?",

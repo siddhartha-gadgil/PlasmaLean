@@ -198,6 +198,18 @@
     "text": "how far can a grazing population preserve pressure? a material population with occupied grazing velocities can satisfy additional pressure and magnetic derivative conditions. transport into the volume gives independent restrictions. the curved kinetic collar matches material force and current. short flights on the torus rule out analytic angular spectra symmetric about the wall normal at the operating pressure."
   },
   {
+    "title": "How do rotating beams evolve on the torus?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-evolution",
+    "text": "how do rotating beams evolve on the torus? two rotating particle populations realize a smooth, low-power launch. the sphere of wall normals and the torus geodesic flow determine which angular descriptions can persist. a positive two-beam profile fails the material force test. adjusting its value on the beam axis restores that derivative. arbitrarily high angular harmonics then appear on any smooth source-free collisionless history."
+  },
+  {
+    "title": "What does a curved wall require of the pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-curvature-force",
+    "text": "what does a curved wall require of the pressure? a kinetic magnetic collar can match any prescribed number of material force derivatives. a second test integrates the curvature of the pressure-weighted angular distribution. every fixed nonconstant common aperture in the tuned magnetic collar fails at some finite order on the actual wall."
+  },
+  {
     "title": "How much radial transport fits inside a finite pulse?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-finite-exits",
@@ -4930,6 +4942,42 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-short-grazing-flights-constrain-a-wall-distribution-throughout-a-finite-pulse-n-366",
     "text": "11 december 2026 — short grazing flights constrain a wall distribution throughout a finite pulse (n-366) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Angular degree required by the wall-power cap (N-367)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-angular-degree-required-by-the-wall-power-cap-n-367",
+    "text": "11 december 2026 — angular degree required by the wall-power cap (n-367) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A fixed-size obstruction for the grazing pressure collar (N-368)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-fixed-size-obstruction-for-the-grazing-pressure-collar-n-368",
+    "text": "11 december 2026 — a fixed-size obstruction for the grazing pressure collar (n-368) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which rotations of a particle distribution work on the shaped wall? (N-369)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-rotations-of-a-particle-distribution-work-on-the-shaped-wall-n-369",
+    "text": "11 december 2026 — which rotations of a particle distribution work on the shaped wall? (n-369) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Opposite bulk drifts in the shaped-wall gas layer (N-370)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-opposite-bulk-drifts-in-the-shaped-wall-gas-layer-n-370",
+    "text": "11 december 2026 — opposite bulk drifts in the shaped-wall gas layer (n-370) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Convex angular pressure at the shaped material (N-371)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-convex-angular-pressure-at-the-shaped-material-n-371",
+    "text": "11 december 2026 — convex angular pressure at the shaped material (n-371) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The shaped wall has no local intrinsic Killing field (N-372)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-shaped-wall-has-no-local-intrinsic-killing-field-n-372",
+    "text": "11 december 2026 — the shaped wall has no local intrinsic killing field (n-372) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

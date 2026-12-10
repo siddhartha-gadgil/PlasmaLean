@@ -209,6 +209,13 @@ public import PlasmaLean.Design.GrazingPressureCollar
 public import PlasmaLean.Design.SphericalBilliardRigidity
 public import PlasmaLean.Design.MagnetizedWallRefill
 public import PlasmaLean.Design.GlancingPitchRigidity
+public import PlasmaLean.Design.AngularWallDegree
+public import PlasmaLean.Design.FixedSizeCollarRigidity
+public import PlasmaLean.Design.GaussGrazingHarmonics
+public import PlasmaLean.Design.WallRotationOrbits
+public import PlasmaLean.Design.OppositeBulkDrifts
+public import PlasmaLean.Design.ConvexAngularPressure
+public import PlasmaLean.Design.IntrinsicWallKilling
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
