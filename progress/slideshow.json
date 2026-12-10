@@ -90,6 +90,12 @@
      "text": "The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.",
      "status": "Interval winding and compiled two-charge wall exclusion",
      "kind": "partial"
+    },
+    {
+     "title": "Smooth finite-duration plasma",
+     "text": "A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain.",
+     "status": "Analytic kinetic construction and compiled support and gain tests",
+     "kind": "partial"
     }
    ],
    "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",

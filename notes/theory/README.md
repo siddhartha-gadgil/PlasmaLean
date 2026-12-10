@@ -256,3 +256,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Can the two-sheet equilibrium last for a finite pulse?](sharp-sheets-finite-pulse.md) (N-225). At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.
 
 - [Magnetic surfaces and wall heat at the five-tesla operating point](nominal-winding-and-wall-incidence.md) (N-226). The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.
+
+- [A smooth plasma pulse on the shaped wall](smooth-kinetic-shaped-pulse.md) (N-227). A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain.

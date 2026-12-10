@@ -76,3 +76,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-225](../../theory/sharp-sheets-finite-pulse.md). At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.
 
 [N-226](../../theory/nominal-winding-and-wall-incidence.md). The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.
+
+[N-227](../../theory/smooth-kinetic-shaped-pulse.md). A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain.

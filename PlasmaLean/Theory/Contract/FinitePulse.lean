@@ -29,7 +29,7 @@ noncomputable section
 
 namespace PlasmaLean.Contract
 
-open Set
+open Set MeasureTheory
 open scoped NNReal
 
 /-- Populations tracked separately for a thermal D–T pulse. Additional species contribute to the
@@ -185,6 +185,43 @@ theorem FinitePulseTransport.inventory_ge {s : PulseSpec} {h : PulseHistory s.du
   dsimp only at bal lim
   linarith
 
+/-- A bound on energy or number density transfers the reference volume's reserve to
+the perturbed integral. For a moving volume, the actual density includes the Jacobian
+of the pullback. The allowable integral error shrinks with the volume near the axis. -/
+theorem volume_floor_of_density_error {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) [IsFiniteMeasure μ] (reference actual : X → ℝ)
+    (href : Integrable reference μ) (hact : Integrable actual μ) {floor error : ℝ}
+    (herror : ∀ᵐ x ∂μ, reference x - error ≤ actual x)
+    (hreserve : floor + μ.real Set.univ * error ≤ ∫ x, reference x ∂μ) :
+    floor ≤ ∫ x, actual x ∂μ := by
+  have h := integral_mono_ae (href.sub (integrable_const error)) hact herror
+  simp only [Pi.sub_apply, integral_sub href (integrable_const error), integral_const,
+    smul_eq_mul] at h
+  linarith only [h, hreserve]
+
+/-- For actual energy and particle balances, lower bounds on the stored quantities
+suffice to verify the operational transport clause. Each species and each prefix is
+checked on its own volume, including arbitrarily small volumes around the axis. -/
+theorem FinitePulseTransport.of_profile_floors {s : PulseSpec} {h : PulseHistory s.duration}
+    (he : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration,
+      (h.volume r).energy t = (h.volume r).energy 0 + (h.volume r).remainingHeat t -
+        (h.volume r).neoEnergy t)
+    (hn : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration, ∀ i,
+      let p := (h.volume r).species i
+      p.inventory t = p.inventory 0 + (h.volume r).remainingParticles i t - p.neoParticles.total t)
+    (heFloor : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration,
+      (s.energyFloor r t : ℝ) ≤ (h.volume r).energy t)
+    (hnFloor : ∀ r ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Icc 0 s.duration, ∀ i,
+      (s.inventoryFloor i r t : ℝ) ≤ ((h.volume r).species i).inventory t) :
+    FinitePulseTransport s h := by
+  refine ⟨he, hn, ?_, ?_⟩
+  · intro r hr t ht
+    linarith only [he r hr t ht, heFloor r hr t ht]
+  · intro r hr t ht i
+    have hb := hn r hr t ht i
+    dsimp only at hb ⊢
+    linarith only [hb, hnFloor r hr t ht i]
+
 /-- Profile, fueling, power and exhaust requirements on the specified flat top. Alpha deposition
 may lag births and at any time is bounded by the initial reservoir plus D–T alpha birth energy. -/
 structure PulseOperatingLimits (s : PulseSpec) (h : PulseHistory s.duration) : Prop where
@@ -213,6 +250,23 @@ structure PulseOperatingLimits (s : PulseSpec) (h : PulseHistory s.duration) : P
   s.goal.Met (FinitePulseTransport s h ∧ PulseOperatingLimits s h) (h.fusion.total s.duration)
     h.startupAbsorbed ((h.volume 1).aux.total s.duration)
     (h.grossCycleElectric - (h.drawnCycleElectric : ℝ))
+
+/-- In a family with binary reactions, fuel dilution makes fusion power quadratic
+in density while the thermal startup is linear. The required density-duration
+product for absorbed gain is independent of a common factor in the device volume. -/
+theorem FinitePulsePerformance.density_time_of_absorbed_gain {s : PulseSpec}
+    {h : PulseHistory s.duration} {Q density volume w c : ℝ} (hq : 0 < Q)
+    (goal : s.goal = .absorbedGain Q hq) (meets : FinitePulsePerformance s h)
+    (hn : 0 < density) (hV : 0 < volume)
+    (hs : w * density * volume ≤ h.startupAbsorbed)
+    (hf : h.fusion.total s.duration ≤ c * density ^ 2 * volume * s.duration) :
+    Q * w ≤ c * density * s.duration := by
+  unfold FinitePulsePerformance at meets
+  rw [goal] at meets
+  obtain ⟨_, _, haux, _, hgain⟩ := meets
+  apply le_of_mul_le_mul_right (a := density * volume) _ (mul_pos hn hV)
+  linarith only [mul_le_mul_of_nonneg_left hs hq.le,
+    mul_nonneg hq.le haux, hgain, hf]
 
 /-- Every output target entails both the transport budgets and the core, source and wall limits. -/
 theorem FinitePulsePerformance.maintained {s : PulseSpec} {h : PulseHistory s.duration}

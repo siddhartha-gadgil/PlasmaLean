@@ -420,6 +420,11 @@ run_cmd do
 #print axioms PlasmaLean.Sanity.TrappedBirthBand.quadratic_fieldDiv
 #print axioms PlasmaLean.Contract.MeetsBand.radial_loss_le
 #print axioms PlasmaLean.Contract.FinitePulseTransport.energy_ge
+#print axioms PlasmaLean.Contract.FinitePulseTransport.of_profile_floors
+#print axioms PlasmaLean.Contract.volume_floor_of_density_error
+#print axioms PlasmaLean.Contract.FinitePulsePerformance.density_time_of_absorbed_gain
+#print axioms PlasmaLean.Kinetic.cutoff_vanishes_on_collar
+#print axioms PlasmaLean.Kinetic.stays_inside_guard
 #print axioms PlasmaLean.Contract.FinitePulseTransport.inventory_ge
 #print axioms PlasmaLean.Contract.FinitePulsePerformance.maintained
 #print axioms PlasmaLean.Bridge.DesignContracts.withFinitePulse
