@@ -244,3 +244,5 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Hodge wall control, projective flux and complex vacuum fields](../reasoning/2026-12-09-chern-hodge-complex/README.md) (N-219). Euclidean spatial wells, a twisted Hopf shell with an obstruction to filling, and a Lean-checked angular residence theorem.
 
 - [Magnetic wells between two winding surfaces on a prescribed filled wall](../reasoning/2026-12-09-shaped-wall/README.md) (N-220). The same vacuum field confines an annular thermal cohort. An aspect-ratio obstruction and a fixed-size escape theorem quantify the limits.
+
+- [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-221). Which conditions on bounce orbits can be weakened, what W7-X measured, and how the desired pulse sets heat and particle loss budgets.

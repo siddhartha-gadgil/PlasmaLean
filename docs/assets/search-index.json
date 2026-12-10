@@ -3858,6 +3858,12 @@
     "text": "9 december 2026 — winding and thermal wells between the same two tori (n-220) implementation plan"
   },
   {
+    "title": "10 December 2026 — Finite-pulse thermal transport (N-221)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-pulse-thermal-transport-n-221",
+    "text": "10 december 2026 — finite-pulse thermal transport (n-221) implementation plan"
+  },
+  {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
     "section": "Implementation plan · Lean verified — exact slab, screw-pinch, Solov'ev and helical equilibria with kernel force balance, all-time field-line/orbit confinement, Suydam both ways and screw-pinch Newcomb stability for every m ≠ 0 (reduced form supplied; idealized symmetric models).",
     "url": "implementation-plan.html",
