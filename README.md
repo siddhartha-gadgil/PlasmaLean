@@ -39,6 +39,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**A tilted sheet stabilized by a close conducting liner (10 December, N-238).** Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment. [Proof and scope](notes/theory/shaped-wall-tilted-sheet.md)
+
 **An unstable pressure sheet on both marked tori (10 December, N-237).** Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping. [Proof and scope](notes/theory/shaped-wall-sheet-instability.md)
 
 **A pressure sheet with the original wall drive (10 December, N-236).** A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus. [Proof and scope](notes/theory/shaped-wall-invariant-sheet.md)

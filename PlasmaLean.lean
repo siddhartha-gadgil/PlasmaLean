@@ -64,6 +64,10 @@ public import PlasmaLean.Design.ShapedWallSheet
 public import PlasmaLean.Theory.Equilibrium.SheetActionMoments
 public import PlasmaLean.Theory.Stability.SheetBracket
 public import PlasmaLean.Theory.Stability.SheetPacketEnergy
+public import PlasmaLean.Theory.Equilibrium.SheetCurrentTilt
+public import PlasmaLean.Theory.Stability.VacuumGapFlux
+public import PlasmaLean.Theory.Stability.ThinSheetStability
+public import PlasmaLean.Design.PressureSheetCarriers
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

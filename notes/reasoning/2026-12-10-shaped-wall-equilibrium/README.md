@@ -98,3 +98,5 @@ The starting design and the search for pressure obstructions came from the user'
 [N-236](../../theory/shaped-wall-invariant-sheet.md). A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus.
 
 [N-237](../../theory/shaped-wall-sheet-instability.md). Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping.
+
+[N-238](../../theory/shaped-wall-tilted-sheet.md). Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment.
