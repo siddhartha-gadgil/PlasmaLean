@@ -270,6 +270,18 @@
     "text": "can d–t recoil hold the prepared dense layer in place? the curved material gives cold electrons short paths on which the normal momentum flux in the gas exceeds its value at the wall. the reacting layer would need an inward force to last the full pulse. the birth directions that produce outward mean neutron momentum also aim a fraction of their alpha energy at the material before the gate closes."
   },
   {
+    "title": "Can changing the cold ion orbits rescue the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-skipping-ions",
+    "text": "can changing the cold ion orbits rescue the pulse? the wall temperature, density and pressure leave freedom to choose opposite tangential ion velocities. measurements at different distances inside the same gas test that choice. the repaired material spectrum passes the first normal-stress test. within 0.90 μm its reacting history would require over 3.786 mj/m² of first-impact alpha energy against 900 j/m² allowed."
+  },
+  {
+    "title": "Which wall populations can satisfy every depth test?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-depth-feasibility",
+    "text": "which wall populations can satisfy every depth test? a single spectrum has to fit the measured material state and every section of the same gas. positive averages of depth measurements expose conflicts between populations. two depth measurements can jointly reject a search class even when each one on its own allows a solution. a smooth low-power launch gives a separate example that passes all the planar inequalities."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5206,6 +5218,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-wall-incidence-of-the-alphas-paired-with-useful-neutron-recoil-n-399",
     "text": "11 december 2026 — wall incidence of the alphas paired with useful neutron recoil (n-399) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Opposite ion streams reverse the first interior stress comparison (N-400)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-opposite-ion-streams-reverse-the-first-interior-stress-comparison-n-400",
+    "text": "11 december 2026 — opposite ion streams reverse the first interior stress comparison (n-400) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A deeper normal-stress test for the four-box ion preparation (N-401)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-deeper-normal-stress-test-for-the-four-box-ion-preparation-n-401",
+    "text": "11 december 2026 — a deeper normal-stress test for the four-box ion preparation (n-401) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which wall spectra pass every normal-stress depth test? (N-402)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-wall-spectra-pass-every-normal-stress-depth-test-n-402",
+    "text": "11 december 2026 — which wall spectra pass every normal-stress depth test? (n-402) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which particle directions pass every planar depth test in an isolated pair? (N-403)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-particle-directions-pass-every-planar-depth-test-in-an-isolated-pair-n-403",
+    "text": "11 december 2026 — which particle directions pass every planar depth test in an isolated pair? (n-403) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

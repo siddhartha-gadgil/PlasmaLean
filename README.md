@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**How many electron directions require compensation between populations? (11 December, N-403).** For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits. [Proof and scope](notes/theory/shaped-wall-depth-safe-directions.md)
+
+**Which spectra satisfy the normal-stress tests at all depths? (11 December, N-402).** Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m². [Proof and scope](notes/theory/shaped-wall-depth-duality.md)
+
+**What does a deeper cut measure in the paired cold ions? (11 December, N-401).** Within 0.90 μm of the wall the inward-moving quarter of each cold ion population already requires more than 0.103 Pa·s of additional impulse over the gate. If D–T recoil supplies it, its alphas deliver over 3.786 MJ/m² against the 900 J/m² allowance. [Proof and scope](notes/theory/shaped-wall-deep-skipping-stress.md)
+
+**Can cold ion orbits repair the first normal-stress discrepancy? (11 December, N-400).** Changing the cold ions at fixed pressure and electron density can pass the necessary normal-stress test in the first nanometres under the material limits. The result concerns the selected inner section. [Proof and scope](notes/theory/shaped-wall-skipping-ion-trace.md)
+
 **Can reacting fuel supply the force without overheating the wall? (11 December, N-399).** Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs. [Proof and scope](notes/theory/shaped-wall-alpha-recoil-incidence.md)
 
 **How much force does the maintained dense belt need on the curved wall? (11 December, N-398).** At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations. [Proof and scope](notes/theory/shaped-wall-curved-belt-momentum.md)

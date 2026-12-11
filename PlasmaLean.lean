@@ -243,6 +243,10 @@ public import PlasmaLean.Design.WallCountCapacity
 public import PlasmaLean.Design.IntegratedIncidence
 public import PlasmaLean.Design.CurvedBeltMomentum
 public import PlasmaLean.Design.AlphaRecoilIncidence
+public import PlasmaLean.Design.SkippingIonTrace
+public import PlasmaLean.Design.DeepSkippingStress
+public import PlasmaLean.Design.WallDepthDuality
+public import PlasmaLean.Design.DepthSafeDirections
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

@@ -2060,6 +2060,74 @@
    ]
   },
   {
+   "id": "shaped-wall-skipping-ions",
+   "title": "Can changing the cold ion orbits rescue the pulse?",
+   "lead": "The wall temperature, density and pressure leave freedom to choose opposite tangential ion velocities. Measurements at different distances inside the same gas test that choice.",
+   "metrics": [
+    {
+     "value": "2",
+     "label": "Distinct depths detecting the role of the opposite-bending ion populations"
+    }
+   ],
+   "progress": "The repaired material spectrum passes the first normal-stress test. Within 0.90 μm its reacting history would require over 3.786 MJ/m² of first-impact alpha energy against 900 J/m² allowed.",
+   "boundary": "The orbit comparisons apply to the specified cold ion populations and guide. Full design criteria still require a common operating history.",
+   "eyebrow": "Research · 11 December 2026",
+   "cards": [
+    {
+     "title": "Can cold ion orbits repair the first normal-stress discrepancy?",
+     "text": "Changing the cold ions at fixed pressure and electron density can pass the necessary normal-stress test in the first nanometres under the material limits. The result concerns the selected inner section.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What does a deeper cut measure in the paired cold ions?",
+     "text": "Within 0.90 μm of the wall the inward-moving quarter of each cold ion population already requires more than 0.103 Pa·s of additional impulse over the gate. If D–T recoil supplies it, its alphas deliver over 3.786 MJ/m² against the 900 J/m² allowance.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-depth-feasibility",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which wall populations can satisfy every depth test?",
+   "lead": "A single spectrum has to fit the measured material state and every section of the same gas. Positive averages of depth measurements expose conflicts between populations.",
+   "metrics": [
+    {
+     "value": ">15%",
+     "label": "Fraction of electrons outside the single-pair admissible cone at the ash-free launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which spectra satisfy the normal-stress tests at all depths?",
+     "text": "Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many electron directions require compensation between populations?",
+     "text": "For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Two depth measurements can jointly reject a search class even when each one on its own allows a solution. A smooth low-power launch gives a separate example that passes all the planar inequalities.",
+   "boundary": "The convex feasibility result concerns wall-connected normal stress. Completing the interior distribution, kinetic evolution and magnetic equilibrium requires additional conditions.",
+   "evidence": [
+    {
+     "label": "Research graph and hypotheses",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

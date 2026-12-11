@@ -602,3 +602,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Normal momentum required by the dense cold belt on the shaped vessel](shaped-wall-curved-belt-momentum.md) (N-398). At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations.
 
 - [Wall incidence of the alphas paired with useful neutron recoil](shaped-wall-alpha-recoil-incidence.md) (N-399). Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs.
+
+- [Opposite ion streams reverse the first interior stress comparison](shaped-wall-skipping-ion-trace.md) (N-400). Changing the cold ions at fixed pressure and electron density can pass the necessary normal-stress test in the first nanometres under the material limits. The result concerns the selected inner section.
+
+- [A deeper normal-stress test for the four-box ion preparation](shaped-wall-deep-skipping-stress.md) (N-401). Within 0.90 μm of the wall the inward-moving quarter of each cold ion population already requires more than 0.103 Pa·s of additional impulse over the gate. If D–T recoil supplies it, its alphas deliver over 3.786 MJ/m² against the 900 J/m² allowance.
+
+- [Which wall spectra pass every normal-stress depth test?](shaped-wall-depth-duality.md) (N-402). Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m².
+
+- [Which particle directions pass every planar depth test in an isolated pair?](shaped-wall-depth-safe-directions.md) (N-403). For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits.
