@@ -1804,6 +1804,46 @@
    ]
   },
   {
+   "id": "shaped-wall-separated-fuel",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can fuel separation keep the core and buffer in equilibrium?",
+   "lead": "Exchanging the hot ion populations before adding cold fuel preserves the pressure and the initial heating rate everywhere. The next time derivative tests whether that agreement can last.",
+   "metrics": [
+    {
+     "value": ">676,000 Pa/s²",
+     "label": "Difference in initial pressure acceleration for the new staged preparation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can separated fuels start with the same pressure and heating everywhere?",
+     "text": "A neutral loading on the shaped vessel matches initial pressure and its first time derivative everywhere. The hot core and a fuel-separated plateau then differ in pressure acceleration by over 676,000 Pa/s². In a prescribed field the gross electron incidence exceeds 632 W/m² by 2.5 ns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much pressure acceleration can a cold region supply?",
+     "text": "A buffer containing an interior ball of radius 10¹⁰ m cannot preserve scalar equilibrium through ignition in the stated cold or fuel-separated model. The estimate permits arbitrary angular structure and spatially varying relaxation with initial core rate at most twice per second.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How large can a region without reacting fuel be?",
+     "text": "At unit scattering rate, a tritium-free ball of radius 2.00 × 10⁹ m or greater cannot balance the reacting core under the stated launch conditions. The geometric constant for a ball is sharp among positive tensors with the prescribed trace cap.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "At the nominal unit scattering rate, no tritium-free ball with radius as large as 2.00 × 10⁹ m can supply the measured core acceleration, even if the angular populations in the ball vary freely.",
+   "boundary": "The geometric result uses scalar equilibrium, the specified initial fields and interior pressure derivatives. A different fuel loading or a rate that changes through ignition changes the source.",
+   "evidence": [
+    {
+     "label": "Assumptions and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

@@ -226,6 +226,9 @@ public import PlasmaLean.Design.WeakAngularWallPulse
 public import PlasmaLean.Design.ReactingWeakWallRefill
 public import PlasmaLean.Design.InitialPressureSplit
 public import PlasmaLean.Design.MixedFuelIgnition
+public import PlasmaLean.Design.StagedPressureProduction
+public import PlasmaLean.Design.FuelBufferCurvature
+public import PlasmaLean.Design.FuelBufferGeometry
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

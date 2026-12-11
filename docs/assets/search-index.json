@@ -228,6 +228,12 @@
     "text": "can magnetic forces hold the repaired plasma through ignition? the core and the transition start at the same pressure. hot deuterons encounter dense cold tritons in the transition, raising its pressure much faster than in the core. the pressure difference appears to first order in time. with zero initial electric field and the harmonic magnetic guide, the measured magnetic stress changes by a smaller order even when maxwell’s equations evolve freely."
   },
   {
+    "title": "Can fuel separation keep the core and buffer in equilibrium?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-separated-fuel",
+    "text": "can fuel separation keep the core and buffer in equilibrium? exchanging the hot ion populations before adding cold fuel preserves the pressure and the initial heating rate everywhere. the next time derivative tests whether that agreement can last. at the nominal unit scattering rate, no tritium-free ball with radius as large as 2.00 × 10⁹ m can supply the measured core acceleration, even if the angular populations in the ball vary freely."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5062,6 +5068,24 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-hot-deuterons-striking-cold-tritons-exclude-the-mixed-launch-n-382",
     "text": "11 december 2026 — hot deuterons striking cold tritons exclude the mixed launch (n-382) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Separating the fuels matches the initial pressure rise but fails its acceleration (N-383)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-separating-the-fuels-matches-the-initial-pressure-rise-but-fails-its-acceleration-n-383",
+    "text": "11 december 2026 — separating the fuels matches the initial pressure rise but fails its acceleration (n-383) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How wide can a fuel-separated buffer be at ignition? (N-384)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-wide-can-a-fuel-separated-buffer-be-at-ignition-n-384",
+    "text": "11 december 2026 — how wide can a fuel-separated buffer be at ignition? (n-384) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The maximum size of a fuel-free region during pressure-matched ignition (N-385)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-maximum-size-of-a-fuel-free-region-during-pressure-matched-ignition-n-385",
+    "text": "11 december 2026 — the maximum size of a fuel-free region during pressure-matched ignition (n-385) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

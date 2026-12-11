@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**How large can a region without reacting fuel be? (11 December, N-385).** At unit scattering rate, a tritium-free ball of radius 2.00 × 10⁹ m or greater cannot balance the reacting core under the stated launch conditions. The geometric constant for a ball is sharp among positive tensors with the prescribed trace cap. [Proof and scope](notes/theory/shaped-wall-fuel-buffer-geometry.md)
+
+**How much pressure acceleration can a cold region supply? (11 December, N-384).** A buffer containing an interior ball of radius 10¹⁰ m cannot preserve scalar equilibrium through ignition in the stated cold or fuel-separated model. The estimate permits arbitrary angular structure and spatially varying relaxation with initial core rate at most twice per second. [Proof and scope](notes/theory/shaped-wall-fuel-buffer-curvature.md)
+
+**Can separated fuels start with the same pressure and heating everywhere? (11 December, N-383).** A neutral loading on the shaped vessel matches initial pressure and its first time derivative everywhere. The hot core and a fuel-separated plateau then differ in pressure acceleration by over 676,000 Pa/s². In a prescribed field the gross electron incidence exceeds 632 W/m² by 2.5 ns. [Proof and scope](notes/theory/shaped-wall-staged-pressure-production.md)
+
 **Can changing the scattering rate repair the reacting launch? (11 December, N-382).** Near equal mixing in the smooth fuel transition, fusion between hot deuterons and cold tritons alone raises pressure by more than 1.94 MPa/s. This excludes maintained scalar equilibrium at every nonnegative scalar relaxation rate with the stated interior launch traces. [Proof and scope](notes/theory/shaped-wall-mixed-fuel-ignition.md)
 
 **How quickly do the core and the outer plasma separate in pressure? (11 December, N-381).** The repaired pulse begins with uniform pressure. At the specified unit relaxation rate the outer gas gains over 479,050 Pa/s and the hot core gains less than 315,102 Pa/s. An evolving Maxwell field with the stated initial data cannot maintain scalar force balance through ignition. [Proof and scope](notes/theory/shaped-wall-initial-pressure-split.md)
