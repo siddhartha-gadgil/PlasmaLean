@@ -39,6 +39,22 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Does the weak low-power pulse survive thermal relaxation and fusion? (11 December, N-380).** In the prescribed guide, restoring the specified complete thermal relaxation and D–T reaction channel to the repaired exterior takes the characteristic solution above 729 W/m² by 1 ns, against its 600 W/m² material cap, at sufficiently large shell momentum and dilation. [Proof and scope](notes/theory/shaped-wall-reacting-weak-wall-refill.md)
+
+**What happens to wall heat if smoothness at grazing is relaxed? (11 December, N-379).** An exact weak collisionless history for the prescribed magnetic guide can start from the repaired two-beam family and keep wall power below 600 W/m² for any fixed finite gate at sufficient energy and dilation. The associated collar moments can approximate the prescribed pressure and temperatures. [Proof and scope](notes/theory/shaped-wall-weak-angular-pulse.md)
+
+**Can retuning the beam axes and weights evade the launch test? (11 December, N-378).** For a compact family of repaired angular spectra with a uniformly positive average second pitch coefficient, retuning the weights and axes as the shaping changes cannot produce smooth launches on arbitrarily weak members. A nonzero helical mode detects the discrepancy. [Proof and scope](notes/theory/shaped-wall-phase-pair-obstruction.md)
+
+**Can collisions rescue the repaired beams at ignition? (11 December, N-377).** The repaired two-beam loading also fails smooth Maxwell–BGK launch under the stated initial field and specular wall conditions. The argument admits a smooth positive common relaxation rate and unrestricted later angles. [Proof and scope](notes/theory/shaped-wall-bgk-grazing-launch.md)
+
+**Can opposite gas drifts suppress returning electrons? (11 December, N-376).** Electron gains with the specified very cold proper temperature and bulk speeds of 92.5–93.5 km/s, in arbitrary directions, force mean gross wall incidence above 845 W/m² on sufficiently weak members. The gain measurement need extend only 1.5 nm into the gas. [Proof and scope](notes/theory/shaped-wall-emitted-wall-returns.md)
+
+**Which fixed angular prescriptions admit a smooth launch? (11 December, N-375).** Every fixed nonisotropic analytic angular law depending on wall position through its normal and shared by one species over an open momentum band fails as a smooth collisionless launch on sufficiently weak members. This includes positive mixtures of repaired lobes. [Proof and scope](notes/theory/shaped-wall-grazing-launch-holonomy.md)
+
+**How many localized coils can reproduce the repeated guide? (11 December, N-374).** Exact filament generation of the prescribed guide requires at least 1,013,916,310 linked current loops unless one conductor spans more than √3 times the major radius. At the four-metre scale, 70 kilometre-wide current packages matching the guide within 0.1 T require more than 1.38 × 10²⁹ A m. [Proof and scope](notes/theory/shaped-wall-repeated-coils.md)
+
+**Can the repaired two-beam preparation start a pulse? (11 December, N-373).** The repaired beams cannot start a smooth collisionless pulse of any positive duration on the sufficiently weak shaped wall, for every degree and orientation. A zero in the launch spectrum would propagate along a straight line trapped on the compact material. [Proof and scope](notes/theory/shaped-wall-resonant-grazing-launch.md)
+
 **Does the material admit a local continuous isometry? (11 December, N-372).** On sufficiently weak members of the actual shaped family, intrinsic curvature and its gradient exclude a nonzero local Killing field on any open part of the wall. A source-free grazing trace with the stated persistent symmetry therefore excludes nonconstant single tangent-axis profiles in the tested class. [Proof and scope](notes/theory/shaped-wall-intrinsic-killing-obstruction.md)
 
 **How does angular convexity affect force at a curved wall? (11 December, N-371).** For a reversal-even gas, convexity of its pressure-weighted angular density as a function of tangential momentum direction forces either a scalar-force error on an elliptic wall patch or isotropic stress there. At the operating pressure the resulting whole-wall mean is at least 495 kW/m² on sufficiently weak members. [Proof and scope](notes/theory/shaped-wall-convex-angular-pressure.md)

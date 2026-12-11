@@ -210,6 +210,24 @@
     "text": "what does a curved wall require of the pressure? a kinetic magnetic collar can match any prescribed number of material force derivatives. a second test integrates the curvature of the pressure-weighted angular distribution. every fixed nonconstant common aperture in the tuned magnetic collar fails at some finite order on the actual wall."
   },
   {
+    "title": "Which wall populations can start a finite pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-launch-compatibility",
+    "text": "which wall populations can start a finite pulse? near a grazing trajectory, specular reflection constrains the angular population and its derivatives before the plasma moves appreciably. the second boundary condition excludes both repaired beams. transport around spherical meridians excludes fixed nonisotropic analytic prescriptions of the stated class. comparing two phases within a single physical cell also tests beam families whose axes and weights change with the vessel."
+  },
+  {
+    "title": "Does the weak pulse keep its wall power below 600 W/m²?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-weak-pulse",
+    "text": "does the weak pulse keep its wall power below 600 w/m²? the repaired beams give a 15 kev protected core and a low-power wall in the prescribed collisionless field. the same exterior responds differently when collisions scatter electrons. the collisionless pulse releases zero fusion energy. with thermal relaxation and d–t reactions, the prepared high-energy particles supply the energy for a radial electron population that strikes the material."
+  },
+  {
+    "title": "How many localized coils could make the exact guide?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-repeated-filaments",
+    "text": "how many localized coils could make the exact guide? the vacuum field repeats around the torus. analytic continuation carries this symmetry into the current distribution for a finite set of closed filaments. a separate 0.1 t field-error test at the four-metre reference scale requires more than 1.38 × 10²⁹ a m for 70 closed current packages each at most one kilometre across."
+  },
+  {
     "title": "How much radial transport fits inside a finite pulse?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-finite-exits",
@@ -4978,6 +4996,54 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-the-shaped-wall-has-no-local-intrinsic-killing-field-n-372",
     "text": "11 december 2026 — the shaped wall has no local intrinsic killing field (n-372) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A second grazing compatibility excludes the repaired two-lobe launch (N-373)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-second-grazing-compatibility-excludes-the-repaired-two-lobe-launch-n-373",
+    "text": "11 december 2026 — a second grazing compatibility excludes the repaired two-lobe launch (n-373) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Coil count and field error on the repeated shaped wall (N-374)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-coil-count-and-field-error-on-the-repeated-shaped-wall-n-374",
+    "text": "11 december 2026 — coil count and field error on the repeated shaped wall (n-374) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Grazing launch jets and spherical meridian holonomy (N-375)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-grazing-launch-jets-and-spherical-meridian-holonomy-n-375",
+    "text": "11 december 2026 — grazing launch jets and spherical meridian holonomy (n-375) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Counting collisions at their point of emission on the shaped wall (N-376)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-counting-collisions-at-their-point-of-emission-on-the-shaped-wall-n-376",
+    "text": "11 december 2026 — counting collisions at their point of emission on the shaped wall (n-376) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — BGK gain calibration excludes the repaired angular launch (N-377)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-bgk-gain-calibration-excludes-the-repaired-angular-launch-n-377",
+    "text": "11 december 2026 — bgk gain calibration excludes the repaired angular launch (n-377) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Comparing two wall phases rules out bounded retuning of grazing profiles (N-378)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-comparing-two-wall-phases-rules-out-bounded-retuning-of-grazing-profiles-n-378",
+    "text": "11 december 2026 — comparing two wall phases rules out bounded retuning of grazing profiles (n-378) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A weak collisionless pulse with low wall power on the shaped vessel (N-379)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-weak-collisionless-pulse-with-low-wall-power-on-the-shaped-vessel-n-379",
+    "text": "11 december 2026 — a weak collisionless pulse with low wall power on the shaped vessel (n-379) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Thermal relaxation refills the incident electron population of the repaired weak pulse (N-380)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-thermal-relaxation-refills-the-incident-electron-population-of-the-repaired-weak-pulse-n-380",
+    "text": "11 december 2026 — thermal relaxation refills the incident electron population of the repaired weak pulse (n-380) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

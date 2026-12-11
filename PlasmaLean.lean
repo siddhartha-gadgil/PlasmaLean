@@ -216,6 +216,14 @@ public import PlasmaLean.Design.WallRotationOrbits
 public import PlasmaLean.Design.OppositeBulkDrifts
 public import PlasmaLean.Design.ConvexAngularPressure
 public import PlasmaLean.Design.IntrinsicWallKilling
+public import PlasmaLean.Design.ResonantGrazingLaunch
+public import PlasmaLean.Design.RepeatedWallCoils
+public import PlasmaLean.Design.GrazingLaunchHolonomy
+public import PlasmaLean.Design.EmittedWallReturns
+public import PlasmaLean.Design.BGKGrazingLaunch
+public import PlasmaLean.Design.PhasePairObstruction
+public import PlasmaLean.Design.WeakAngularWallPulse
+public import PlasmaLean.Design.ReactingWeakWallRefill
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

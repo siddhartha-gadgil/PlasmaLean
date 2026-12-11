@@ -1635,7 +1635,7 @@
     }
    ],
    "progress": "A positive two-beam profile fails the material force test. Adjusting its value on the beam axis restores that derivative. Arbitrarily high angular harmonics then appear on any smooth source-free collisionless history.",
-   "boundary": "The repaired launch still requires a reacting, force-balanced interior history.",
+   "boundary": "Later launch tests exclude smooth evolution of the repaired lobes in the specified collisionless and thermal-relaxation models. A weak prescribed-field solution can maintain the finite-gate wall readings.",
    "evidence": [
     {
      "label": "Research graph and proof status",
@@ -1679,6 +1679,120 @@
    "evidence": [
     {
      "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-launch-compatibility",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which wall populations can start a finite pulse?",
+   "lead": "Near a grazing trajectory, specular reflection constrains the angular population and its derivatives before the plasma moves appreciably.",
+   "metrics": [
+    {
+     "value": "Any positive duration",
+     "label": "Gate lengths excluded for the repaired two-beam launch under the stated kinetic hypotheses"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the repaired two-beam preparation start a pulse?",
+     "text": "The repaired beams cannot start a smooth collisionless pulse of any positive duration on the sufficiently weak shaped wall, for every degree and orientation. A zero in the launch spectrum would propagate along a straight line trapped on the compact material.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which fixed angular prescriptions admit a smooth launch?",
+     "text": "Every fixed nonisotropic analytic angular law depending on wall position through its normal and shared by one species over an open momentum band fails as a smooth collisionless launch on sufficiently weak members. This includes positive mixtures of repaired lobes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can collisions rescue the repaired beams at ignition?",
+     "text": "The repaired two-beam loading also fails smooth Maxwell–BGK launch under the stated initial field and specular wall conditions. The argument admits a smooth positive common relaxation rate and unrestricted later angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can retuning the beam axes and weights evade the launch test?",
+     "text": "For a compact family of repaired angular spectra with a uniformly positive average second pitch coefficient, retuning the weights and axes as the shaping changes cannot produce smooth launches on arbitrarily weak members. A nonzero helical mode detects the discrepancy.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The second boundary condition excludes both repaired beams. Transport around spherical meridians excludes fixed nonisotropic analytic prescriptions of the stated class. Comparing two phases within a single physical cell also tests beam families whose axes and weights change with the vessel.",
+   "boundary": "The shape threshold can depend on the angular law. Unrestricted momentum-dependent or nonsmooth spectra require separate evidence.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-weak-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does the weak pulse keep its wall power below 600 W/m²?",
+   "lead": "The repaired beams give a 15 keV protected core and a low-power wall in the prescribed collisionless field. The same exterior responds differently when collisions scatter electrons.",
+   "metrics": [
+    {
+     "value": "1 ns",
+     "label": "Time by which the specified reacting and collisional exterior exceeds the wall cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can opposite gas drifts suppress returning electrons?",
+     "text": "Electron gains with the specified very cold proper temperature and bulk speeds of 92.5–93.5 km/s, in arbitrary directions, force mean gross wall incidence above 845 W/m² on sufficiently weak members. The gain measurement need extend only 1.5 nm into the gas.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What happens to wall heat if smoothness at grazing is relaxed?",
+     "text": "An exact weak collisionless history for the prescribed magnetic guide can start from the repaired two-beam family and keep wall power below 600 W/m² for any fixed finite gate at sufficient energy and dilation. The associated collar moments can approximate the prescribed pressure and temperatures.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the weak low-power pulse survive thermal relaxation and fusion?",
+     "text": "In the prescribed guide, restoring the specified complete thermal relaxation and D–T reaction channel to the repaired exterior takes the characteristic solution above 729 W/m² by 1 ns, against its 600 W/m² material cap, at sufficiently large shell momentum and dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The collisionless pulse releases zero fusion energy. With thermal relaxation and D–T reactions, the prepared high-energy particles supply the energy for a radial electron population that strikes the material.",
+   "boundary": "The quantitative reacting comparison uses a prescribed magnetic field and zero electric field.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-repeated-filaments",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How many localized coils could make the exact guide?",
+   "lead": "The vacuum field repeats around the torus. Analytic continuation carries this symmetry into the current distribution for a finite set of closed filaments.",
+   "metrics": [
+    {
+     "value": "1,013,916,310",
+     "label": "Minimum linked loops unless one conductor spans more than √3 times the major radius"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How many localized coils can reproduce the repeated guide?",
+     "text": "Exact filament generation of the prescribed guide requires at least 1,013,916,310 linked current loops unless one conductor spans more than √3 times the major radius. At the four-metre scale, 70 kilometre-wide current packages matching the guide within 0.1 T require more than 1.38 × 10²⁹ A m.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A separate 0.1 T field-error test at the four-metre reference scale requires more than 1.38 × 10²⁹ A m for 70 closed current packages each at most one kilometre across.",
+   "boundary": "The package count and diameter are explicit engineering assumptions. A supported surface current has different constraints.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
      "href": "implementation-plan.html"
     }
    ]
