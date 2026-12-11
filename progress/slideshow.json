@@ -1770,6 +1770,40 @@
    ]
   },
   {
+   "id": "shaped-wall-mixed-fuel-ignition",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can magnetic forces hold the repaired plasma through ignition?",
+   "lead": "The core and the transition start at the same pressure. Hot deuterons encounter dense cold tritons in the transition, raising its pressure much faster than in the core.",
+   "metrics": [
+    {
+     "value": ">1.94 MPa/s",
+     "label": "Initial pressure rise from one reaction population near equal mixing"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How quickly do the core and the outer plasma separate in pressure?",
+     "text": "The repaired pulse begins with uniform pressure. At the specified unit relaxation rate the outer gas gains over 479,050 Pa/s and the hot core gains less than 315,102 Pa/s. An evolving Maxwell field with the stated initial data cannot maintain scalar force balance through ignition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can changing the scattering rate repair the reacting launch?",
+     "text": "Near equal mixing in the smooth fuel transition, fusion between hot deuterons and cold tritons alone raises pressure by more than 1.94 MPa/s. This excludes maintained scalar equilibrium at every nonnegative scalar relaxation rate with the stated interior launch traces.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The pressure difference appears to first order in time. With zero initial electric field and the harmonic magnetic guide, the measured magnetic stress changes by a smaller order even when Maxwell’s equations evolve freely.",
+   "boundary": "The tests require the specified initial fuel spectra and local kinetic moment traces. The quantitative wall-power prediction also uses a prescribed field.",
+   "evidence": [
+    {
+     "label": "Manuscript results and Lean checks",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

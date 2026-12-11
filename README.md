@@ -39,6 +39,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can changing the scattering rate repair the reacting launch? (11 December, N-382).** Near equal mixing in the smooth fuel transition, fusion between hot deuterons and cold tritons alone raises pressure by more than 1.94 MPa/s. This excludes maintained scalar equilibrium at every nonnegative scalar relaxation rate with the stated interior launch traces. [Proof and scope](notes/theory/shaped-wall-mixed-fuel-ignition.md)
+
+**How quickly do the core and the outer plasma separate in pressure? (11 December, N-381).** The repaired pulse begins with uniform pressure. At the specified unit relaxation rate the outer gas gains over 479,050 Pa/s and the hot core gains less than 315,102 Pa/s. An evolving Maxwell field with the stated initial data cannot maintain scalar force balance through ignition. [Proof and scope](notes/theory/shaped-wall-initial-pressure-split.md)
+
 **Does the weak low-power pulse survive thermal relaxation and fusion? (11 December, N-380).** In the prescribed guide, restoring the specified complete thermal relaxation and D–T reaction channel to the repaired exterior takes the characteristic solution above 729 W/m² by 1 ns, against its 600 W/m² material cap, at sufficiently large shell momentum and dilation. [Proof and scope](notes/theory/shaped-wall-reacting-weak-wall-refill.md)
 
 **What happens to wall heat if smoothness at grazing is relaxed? (11 December, N-379).** An exact weak collisionless history for the prescribed magnetic guide can start from the repaired two-beam family and keep wall power below 600 W/m² for any fixed finite gate at sufficient energy and dilation. The associated collar moments can approximate the prescribed pressure and temperatures. [Proof and scope](notes/theory/shaped-wall-weak-angular-pulse.md)

@@ -224,6 +224,8 @@ public import PlasmaLean.Design.BGKGrazingLaunch
 public import PlasmaLean.Design.PhasePairObstruction
 public import PlasmaLean.Design.WeakAngularWallPulse
 public import PlasmaLean.Design.ReactingWeakWallRefill
+public import PlasmaLean.Design.InitialPressureSplit
+public import PlasmaLean.Design.MixedFuelIgnition
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

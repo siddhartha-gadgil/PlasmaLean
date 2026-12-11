@@ -222,6 +222,12 @@
     "text": "does the weak pulse keep its wall power below 600 w/m²? the repaired beams give a 15 kev protected core and a low-power wall in the prescribed collisionless field. the same exterior responds differently when collisions scatter electrons. the collisionless pulse releases zero fusion energy. with thermal relaxation and d–t reactions, the prepared high-energy particles supply the energy for a radial electron population that strikes the material."
   },
   {
+    "title": "Can magnetic forces hold the repaired plasma through ignition?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-mixed-fuel-ignition",
+    "text": "can magnetic forces hold the repaired plasma through ignition? the core and the transition start at the same pressure. hot deuterons encounter dense cold tritons in the transition, raising its pressure much faster than in the core. the pressure difference appears to first order in time. with zero initial electric field and the harmonic magnetic guide, the measured magnetic stress changes by a smaller order even when maxwell’s equations evolve freely."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5044,6 +5050,18 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-thermal-relaxation-refills-the-incident-electron-population-of-the-repaired-weak-pulse-n-380",
     "text": "11 december 2026 — thermal relaxation refills the incident electron population of the repaired weak pulse (n-380) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The core and repaired collar have incompatible initial pressure rates (N-381)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-core-and-repaired-collar-have-incompatible-initial-pressure-rates-n-381",
+    "text": "11 december 2026 — the core and repaired collar have incompatible initial pressure rates (n-381) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Hot deuterons striking cold tritons exclude the mixed launch (N-382)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-hot-deuterons-striking-cold-tritons-exclude-the-mixed-launch-n-382",
+    "text": "11 december 2026 — hot deuterons striking cold tritons exclude the mixed launch (n-382) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
