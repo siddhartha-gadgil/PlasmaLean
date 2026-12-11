@@ -39,6 +39,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can a stationary plasma carry less wall power than the gyrotropic optimum? (11 December, N-405).** A tangential canonical-momentum harmonic lowers electron incidence below the gyrotropic minimum in the stated bounded search while preserving density, current and scalar pressure in the whole planar slab. Selected smooth neutral preparations also attain the stated material operating range. [Proof and scope](notes/theory/shaped-wall-canonical-harmonic.md)
+
+**Can a fuel-free interior track the core for the full pulse? (11 December, N-404).** The nominal reacting hot pressure increases and stays below 955137 Pa through 1.5 s. The fuel-free interior buffer has pressure capacity above 959000 Pa and follows the actual core exactly over the entire gate with a finite nonnegative scattering rate. [Proof and scope](notes/theory/shaped-wall-full-buffer-tracking.md)
+
 **How many electron directions require compensation between populations? (11 December, N-403).** For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits. [Proof and scope](notes/theory/shaped-wall-depth-safe-directions.md)
 
 **Which spectra satisfy the normal-stress tests at all depths? (11 December, N-402).** Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m². [Proof and scope](notes/theory/shaped-wall-depth-duality.md)

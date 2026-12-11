@@ -282,6 +282,12 @@
     "text": "which wall populations can satisfy every depth test? a single spectrum has to fit the measured material state and every section of the same gas. positive averages of depth measurements expose conflicts between populations. two depth measurements can jointly reject a search class even when each one on its own allows a solution. a smooth low-power launch gives a separate example that passes all the planar inequalities."
   },
   {
+    "title": "How far can exact interior constructions go?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-controlled-interiors",
+    "text": "how far can exact interior constructions go? conservative relaxation controls the pressure of a fuel-free buffer. canonical momentum in a tangent guide gives a second construction in which the wall heat changes while the density, scalar pressure and electric current stay fixed throughout a slab. the buffer retains a pressure margin at the end of the actual burn. the stationary construction supplies another class of low-power spectra which already solve the equations in the flat slab."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5242,6 +5248,18 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-which-particle-directions-pass-every-planar-depth-test-in-an-isolated-pair-n-403",
     "text": "11 december 2026 — which particle directions pass every planar depth test in an isolated pair? (n-403) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A fuel-free buffer tracks the actual nominal burn for the whole pulse (N-404)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-fuel-free-buffer-tracks-the-actual-nominal-burn-for-the-whole-pulse-n-404",
+    "text": "11 december 2026 — a fuel-free buffer tracks the actual nominal burn for the whole pulse (n-404) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A stationary canonical harmonic reduces wall heat at fixed bulk moments (N-405)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-stationary-canonical-harmonic-reduces-wall-heat-at-fixed-bulk-moments-n-405",
+    "text": "11 december 2026 — a stationary canonical harmonic reduces wall heat at fixed bulk moments (n-405) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

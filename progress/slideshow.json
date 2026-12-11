@@ -2128,6 +2128,40 @@
    ]
   },
   {
+   "id": "shaped-wall-controlled-interiors",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How far can exact interior constructions go?",
+   "lead": "Conservative relaxation controls the pressure of a fuel-free buffer. Canonical momentum in a tangent guide gives a second construction in which the wall heat changes while the density, scalar pressure and electric current stay fixed throughout a slab.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Exact matching between the burning core and a separated controlled buffer"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a fuel-free interior track the core for the full pulse?",
+     "text": "The nominal reacting hot pressure increases and stays below 955137 Pa through 1.5 s. The fuel-free interior buffer has pressure capacity above 959000 Pa and follows the actual core exactly over the entire gate with a finite nonnegative scattering rate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a stationary plasma carry less wall power than the gyrotropic optimum?",
+     "text": "A tangential canonical-momentum harmonic lowers electron incidence below the gyrotropic minimum in the stated bounded search while preserving density, current and scalar pressure in the whole planar slab. Selected smooth neutral preparations also attain the stated material operating range.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The buffer retains a pressure margin at the end of the actual burn. The stationary construction supplies another class of low-power spectra which already solve the equations in the flat slab.",
+   "boundary": "The buffer result leaves the transitions and material to be matched. The slab uses a constant tangent guide and its own collision assumptions.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

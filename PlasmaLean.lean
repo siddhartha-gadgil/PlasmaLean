@@ -247,6 +247,8 @@ public import PlasmaLean.Design.SkippingIonTrace
 public import PlasmaLean.Design.DeepSkippingStress
 public import PlasmaLean.Design.WallDepthDuality
 public import PlasmaLean.Design.DepthSafeDirections
+public import PlasmaLean.Design.FullBufferTracking
+public import PlasmaLean.Design.CanonicalHarmonic
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

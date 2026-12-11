@@ -296,6 +296,27 @@ theorem FinitePulsePerformance.maintained {s : PulseSpec} {h : PulseHistory s.du
     (c : FinitePulsePerformance s h) : FinitePulseTransport s h ∧ PulseOperatingLimits s h :=
   PulseGoal.Met.maintained c
 
+/-- An interval of a successful operating pulse admits at most its duration
+times the specified wall-flux ceiling in measured wall energy per area. -/
+theorem FinitePulsePerformance.wall_energy_interval {s : PulseSpec} {h : PulseHistory s.duration}
+    (met : FinitePulsePerformance s h) {a b : ℝ} (start : 0 ≤ a) (order : a ≤ b)
+    (stop : b ≤ s.duration) (finite : IntervalIntegrable h.wallHeatFlux volume a b) :
+    (∫ t in a..b, h.wallHeatFlux t) ≤ (b - a) * (s.wallFluxLimit : ℝ) := by
+  have upper (t : ℝ) (ht : t ∈ Icc a b) : h.wallHeatFlux t ≤ s.wallFluxLimit :=
+    (met.maintained.2.wall t ⟨start.trans ht.1, ht.2.trans stop⟩).2.2
+  have cmp := intervalIntegral.integral_mono_on (μ := volume) order finite
+    (intervalIntegrable_const (c := (s.wallFluxLimit : ℝ))) upper
+  simpa only [intervalIntegral.integral_const, smul_eq_mul] using cmp
+
+/-- A measured cohort whose incident energy already exceeds the interval budget
+excludes the pulse whenever that energy enters the declared wall readout. -/
+theorem not_performance_of_wall_energy {s : PulseSpec} {h : PulseHistory s.duration}
+    {a b energy : ℝ} (start : 0 ≤ a) (order : a ≤ b) (stop : b ≤ s.duration)
+    (finite : IntervalIntegrable h.wallHeatFlux volume a b)
+    (observed : energy ≤ ∫ t in a..b, h.wallHeatFlux t)
+    (excess : (b - a) * (s.wallFluxLimit : ℝ) < energy) : ¬ FinitePulsePerformance s h :=
+  fun met => excess.not_ge (observed.trans (met.wall_energy_interval start order stop finite))
+
 /-- A kinetic closure that forces equal core and edge temperatures at even one
 time is incompatible with a strictly cooler specified edge for that species. -/
 theorem not_performance_of_equal_temperature {s : PulseSpec} {h : PulseHistory s.duration}

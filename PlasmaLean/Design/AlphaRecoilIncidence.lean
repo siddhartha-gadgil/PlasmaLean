@@ -131,13 +131,11 @@ theorem wall_contract_budget {V : NNReal} {h : Contract.PulseHistory 1.5}
     (meas : IntervalIntegrable h.wallHeatFlux volume 0 1.5)
     (met : Contract.FinitePulsePerformance (ProtectedPulsePerformance.operatingPoint V) h) :
     (∫ t in (0 : ℝ)..1.5, h.wallHeatFlux t) ≤ 900 := by
-  have hcap (t : ℝ) (ht : t ∈ Icc 0 1.5) : h.wallHeatFlux t ≤ 600 :=
-    ((met.maintained.2.wall t ht).2).2
-  have cmp := intervalIntegral.integral_mono_on (μ := volume) (by norm_num : (0 : ℝ) ≤ 1.5)
-    meas (intervalIntegrable_const (c := (600 : ℝ))) hcap
-  norm_num [intervalIntegral.integral_const] at cmp
-  norm_num
-  exact cmp
+  have budget := met.wall_energy_interval (a := 0) (b := 1.5)
+    (by norm_num) (by norm_num) (by rfl) meas
+  change (∫ t in (0 : ℝ)..1.5, h.wallHeatFlux t) ≤ (1.5 - 0) * 600 at budget
+  norm_num at budget ⊢
+  exact budget
 
 /-- A maintained curved belt cannot draw its entire signed normal source
 from isotropic D–T recoil while the actual pulse meets its operating limits.

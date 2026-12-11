@@ -610,3 +610,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Which wall spectra pass every normal-stress depth test?](shaped-wall-depth-duality.md) (N-402). Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m².
 
 - [Which particle directions pass every planar depth test in an isolated pair?](shaped-wall-depth-safe-directions.md) (N-403). For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits.
+
+- [A fuel-free buffer tracks the actual nominal burn for the whole pulse](shaped-wall-full-buffer-tracking.md) (N-404). The nominal reacting hot pressure increases and stays below 955137 Pa through 1.5 s. The fuel-free interior buffer has pressure capacity above 959000 Pa and follows the actual core exactly over the entire gate with a finite nonnegative scattering rate.
+
+- [A stationary canonical harmonic reduces wall heat at fixed bulk moments](shaped-wall-canonical-harmonic.md) (N-405). A tangential canonical-momentum harmonic lowers electron incidence below the gyrotropic minimum in the stated bounded search while preserving density, current and scalar pressure in the whole planar slab. Selected smooth neutral preparations also attain the stated material operating range.
