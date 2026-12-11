@@ -22,6 +22,37 @@ namespace PlasmaLean.Design.PressureMatchedEdge
 
 open Set MeasureTheory
 
+/-- The angular bump and its ordinary-angle compensator have exactly zero
+mean at every sufficiently small scale. Here angular integration is over the
+absolute normal cosine, which is uniform on [0,1] for spherical directions. -/
+theorem angular_packet_zero (b β : ℝ → ℝ) (hb : Continuous b) (hβ : Continuous β)
+    (supportB : Function.support b ⊆ Ioo 1 2) (one : ∫ u, b u = 1)
+    (other : (∫ u in (0 : ℝ)..1, β u) = 1) {a : ℝ} (scale : a ∈ Ioc 0 0.1) :
+    (∫ u in (0 : ℝ)..1, b (u / a) - a * β u) = 0 := by
+  have aPos := scale.1
+  have room : 2 ≤ 1 / a := (le_div_iff₀ aPos).mpr (by linarith [scale.2])
+  have mass : (∫ u in (0 : ℝ)..(1 / a), b u) = 1 := by
+    rw [intervalIntegral.integral_of_le (by linarith : 0 ≤ 1 / a)]
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero, one]
+    intro x hx
+    by_contra nonzero
+    obtain ⟨lo, hi⟩ := supportB (Function.mem_support.mpr nonzero)
+    exact hx ⟨by linarith, hi.le.trans room⟩
+  have first : Continuous (fun u : ℝ => b (u / a)) := hb.comp (continuous_id.div_const a)
+  have second : Continuous (fun u : ℝ => a * β u) := continuous_const.mul hβ
+  rw [intervalIntegral.integral_sub (first.intervalIntegrable ..)
+    (second.intervalIntegrable ..), intervalIntegral.integral_comp_div b aPos.ne',
+    zero_div, mass, intervalIntegral.integral_const_mul, other]
+  simp
+
+/-- Fubini transfers the signed angular correction to the physical product of
+radial and angular measures for any radial test function. -/
+theorem shell_packet_moment {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
+    (radial : X → ℝ) (angular : Y → ℝ) (zero : ∫ u, angular u ∂ν = 0) :
+    (∫ z : X × Y, radial z.1 * angular z.2 ∂μ.prod ν) = 0 := by
+  rw [integral_prod_mul, zero, mul_zero]
+
 /-- A redistribution with zero spherical mean at every radius preserves each
 integrable radial moment, including count, kinetic energy and trace pressure. -/
 theorem radial_moment_unchanged {X : Type*} [MeasurableSpace X] (μ : Measure X)

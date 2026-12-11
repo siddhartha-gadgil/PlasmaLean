@@ -2861,6 +2861,8 @@ run_cmd do
 #print axioms PlasmaLean.Design.TransportedThermalEdge.net_transfer
 #print axioms PlasmaLean.Design.TransportedThermalEdge.some_depth
 #print axioms PlasmaLean.Design.TransportedThermalEdge.weak_leg_pair
+#print axioms PlasmaLean.Design.PressureMatchedEdge.angular_packet_zero
+#print axioms PlasmaLean.Design.PressureMatchedEdge.shell_packet_moment
 #print axioms PlasmaLean.Design.PressureMatchedEdge.radial_moment_unchanged
 #print axioms PlasmaLean.Design.PressureMatchedEdge.angular_leverage
 #print axioms PlasmaLean.Design.PressureMatchedEdge.shell_determinant
