@@ -1844,6 +1844,46 @@
    ]
   },
   {
+   "id": "shaped-wall-controlled-burn",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What survives a time-dependent choice of scattering rate?",
+   "lead": "A controlled interior buffer can follow the reacting core for a positive time. The material edge, the whole-vessel mean pressure and the full cost of the initial gas provide independent measurements.",
+   "metrics": [
+    {
+     "value": "0.23 s",
+     "label": "Verified interval of exact pressure tracking in separated homogeneous interiors"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a time-dependent scattering rate make the buffer follow the burn?",
+     "text": "A fuel-free interior gas follows the actual burning-core pressure for at least 0.23 s. For the original reacting exterior in the prescribed harmonic guide, every time-dependent rate uniform across the collar fails the full 1.5 s pressure and wall tests under the stated scale conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much of the vessel must compensate for missing reactions?",
+     "text": "With 50% ordinary hot gas, 0.3% fuel exchange and rate ramp, and 49.7% inactive gas, the core pressure accelerates over 5600 Pa/s² faster than the vessel mean. This excludes maintained scalar equilibrium at every size for the specified loading and boundary conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What must a gain of 1.69 register at the wall or in the field?",
+     "text": "A separated loading with energetic reservoirs over at least 56% of the vessel requires more than 7742 J/m³ in combined traction change, electric storage and exported energy. In the closed harmonic guide a measured gate pressure at most 482270 Pa caps gain below 1.676.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "In the prescribed guide, the protected core exceeds 636 kPa near the 1.5 s gate. Passing the wall tests would keep the original exterior below 485 kPa for every temporal rate uniform across that collar.",
+   "boundary": "Pressure tracking in separated interiors leaves the transition and wall to be tested. The mechanical gain bound uses actual endpoint traction and electric energy.",
+   "evidence": [
+    {
+     "label": "Operating assumptions and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

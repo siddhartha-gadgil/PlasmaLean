@@ -234,6 +234,12 @@
     "text": "can fuel separation keep the core and buffer in equilibrium? exchanging the hot ion populations before adding cold fuel preserves the pressure and the initial heating rate everywhere. the next time derivative tests whether that agreement can last. at the nominal unit scattering rate, no tritium-free ball with radius as large as 2.00 × 10⁹ m can supply the measured core acceleration, even if the angular populations in the ball vary freely."
   },
   {
+    "title": "What survives a time-dependent choice of scattering rate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-controlled-burn",
+    "text": "what survives a time-dependent choice of scattering rate? a controlled interior buffer can follow the reacting core for a positive time. the material edge, the whole-vessel mean pressure and the full cost of the initial gas provide independent measurements. in the prescribed guide, the protected core exceeds 636 kpa near the 1.5 s gate. passing the wall tests would keep the original exterior below 485 kpa for every temporal rate uniform across that collar."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5086,6 +5092,24 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-the-maximum-size-of-a-fuel-free-region-during-pressure-matched-ignition-n-385",
     "text": "11 december 2026 — the maximum size of a fuel-free region during pressure-matched ignition (n-385) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A controlled fuel-free buffer follows the burning core for 0.23 seconds (N-386)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-controlled-fuel-free-buffer-follows-the-burning-core-for-023-seconds-n-386",
+    "text": "11 december 2026 — a controlled fuel-free buffer follows the burning core for 0.23 seconds (n-386) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of a staged burn must compensate the outer gas at ignition? (N-387)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-a-staged-burn-must-compensate-the-outer-gas-at-ignition-n-387",
+    "text": "11 december 2026 — how much of a staged burn must compensate the outer gas at ignition? (n-387) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What absorbed gain costs in wall traction or electric energy (N-388)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-absorbed-gain-costs-in-wall-traction-or-electric-energy-n-388",
+    "text": "11 december 2026 — what absorbed gain costs in wall traction or electric energy (n-388) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

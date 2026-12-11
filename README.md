@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**What must a gain of 1.69 register at the wall or in the field? (11 December, N-388).** A separated loading with energetic reservoirs over at least 56% of the vessel requires more than 7742 J/m³ in combined traction change, electric storage and exported energy. In the closed harmonic guide a measured gate pressure at most 482270 Pa caps gain below 1.676. [Proof and scope](notes/theory/shaped-wall-burn-gain-traction.md)
+
+**How much of the vessel must compensate for missing reactions? (11 December, N-387).** With 50% ordinary hot gas, 0.3% fuel exchange and rate ramp, and 49.7% inactive gas, the core pressure accelerates over 5600 Pa/s² faster than the vessel mean. This excludes maintained scalar equilibrium at every size for the specified loading and boundary conditions. [Proof and scope](notes/theory/shaped-wall-global-ignition-balance.md)
+
+**Can a time-dependent scattering rate make the buffer follow the burn? (11 December, N-386).** A fuel-free interior gas follows the actual burning-core pressure for at least 0.23 s. For the original reacting exterior in the prescribed harmonic guide, every time-dependent rate uniform across the collar fails the full 1.5 s pressure and wall tests under the stated scale conditions. [Proof and scope](notes/theory/shaped-wall-synchronized-buffer.md)
+
 **How large can a region without reacting fuel be? (11 December, N-385).** At unit scattering rate, a tritium-free ball of radius 2.00 × 10⁹ m or greater cannot balance the reacting core under the stated launch conditions. The geometric constant for a ball is sharp among positive tensors with the prescribed trace cap. [Proof and scope](notes/theory/shaped-wall-fuel-buffer-geometry.md)
 
 **How much pressure acceleration can a cold region supply? (11 December, N-384).** A buffer containing an interior ball of radius 10¹⁰ m cannot preserve scalar equilibrium through ignition in the stated cold or fuel-separated model. The estimate permits arbitrary angular structure and spatially varying relaxation with initial core rate at most twice per second. [Proof and scope](notes/theory/shaped-wall-fuel-buffer-curvature.md)

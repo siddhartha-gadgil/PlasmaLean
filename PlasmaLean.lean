@@ -229,6 +229,9 @@ public import PlasmaLean.Design.MixedFuelIgnition
 public import PlasmaLean.Design.StagedPressureProduction
 public import PlasmaLean.Design.FuelBufferCurvature
 public import PlasmaLean.Design.FuelBufferGeometry
+public import PlasmaLean.Design.SynchronizedBuffer
+public import PlasmaLean.Design.GlobalIgnitionBalance
+public import PlasmaLean.Design.BurnGainTraction
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
