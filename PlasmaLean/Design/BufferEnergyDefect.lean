@@ -66,6 +66,110 @@ theorem forced_fast_pressure {cutoff U now later fast : ℝ} (valid : 1 ≤ cuto
   field_simp at d
   nlinarith
 
+/-- Particle kinetic energy from the rest energy and the Lorentz factor.
+The phase variable may include a species index. -/
+@[expose] def shellEnergy {X : Type*} (rest gamma : X → ℝ) (x : X) : ℝ :=
+  rest x * (gamma x - 1)
+
+/-- One third of the raw momentum-velocity trace of the same particle. -/
+@[expose] def shellPressure {X : Type*} (rest gamma : X → ℝ) (x : X) : ℝ :=
+  rest x * (gamma x - 1 / gamma x) / 3
+
+/-- A nonnegative distribution on the massive relativistic shell always
+carries at least three halves of its integrated raw scalar pressure in energy. -/
+theorem mass_shell_energy_floor {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (rest gamma : X → ℝ) (hm : ∀ x, 0 ≤ rest x) (hγ : ∀ x, 1 ≤ gamma x)
+    (energy : Integrable (shellEnergy rest gamma) μ)
+    (pressure : Integrable (shellPressure rest gamma) μ) :
+    1.5 * (∫ x, shellPressure rest gamma x ∂μ) ≤ ∫ x, shellEnergy rest gamma x ∂μ := by
+  rw [← integral_const_mul]
+  apply integral_mono_ae (pressure.const_mul _) energy
+  filter_upwards with x
+  have pos : 0 < gamma x := by linarith only [hγ x]
+  have identity : shellEnergy rest gamma x - 1.5 * shellPressure rest gamma x =
+      rest x * (gamma x - 1) ^ 2 / (2 * gamma x) := by
+    unfold shellEnergy shellPressure
+    field_simp
+    ring
+  have nonneg := div_nonneg (mul_nonneg (hm x) (sq_nonneg (gamma x - 1)))
+    (by positivity : 0 ≤ 2 * gamma x)
+  linarith only [identity, nonneg]
+
+/-- Restricting the early measure to its actual measurable Lorentz-factor
+superlevel controls the stated signed combination of its two moments. -/
+theorem fast_pressure_superlevel {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (rest gamma : X → ℝ) (hm : ∀ x, 0 ≤ rest x) (hγ : ∀ x, 1 ≤ gamma x)
+    {cutoff : ℝ} (valid : 1 ≤ cutoff) (meas : MeasurableSet {x | cutoff ≤ gamma x})
+    (energy : Integrable (shellEnergy rest gamma) μ)
+    (pressure : Integrable (shellPressure rest gamma) μ) :
+    (cutoff + 1) / 3 * (∫ x, shellEnergy rest gamma x ∂μ) -
+      cutoff * (∫ x, shellPressure rest gamma x ∂μ) ≤
+      ∫ x in {x | cutoff ≤ gamma x}, shellPressure rest gamma x ∂μ := by
+  rw [← integral_indicator meas, ← integral_const_mul, ← integral_const_mul,
+    ← integral_sub (energy.const_mul _) (pressure.const_mul _)]
+  apply integral_mono_ae ((energy.const_mul _).sub (pressure.const_mul _)) (pressure.indicator meas)
+  filter_upwards with x
+  have pos : 0 < gamma x := by linarith only [hγ x]
+  have pref : 0 ≤ rest x * (gamma x - 1) := mul_nonneg (hm x) (by linarith only [hγ x])
+  have denom : 0 < 3 * gamma x := by positivity
+  have residual : (cutoff + 1) / 3 * shellEnergy rest gamma x -
+      cutoff * shellPressure rest gamma x =
+      rest x * (gamma x - 1) * (gamma x - cutoff) / (3 * gamma x) := by
+    unfold shellEnergy shellPressure
+    field_simp
+    ring
+  change (cutoff + 1) / 3 * shellEnergy rest gamma x - cutoff * shellPressure rest gamma x ≤ _
+  rw [residual]
+  by_cases high : cutoff ≤ gamma x
+  · rw [indicator_of_mem (show x ∈ {y | cutoff ≤ gamma y} from high)]
+    have identity : shellPressure rest gamma x =
+        rest x * (gamma x - 1) * (gamma x + 1) / (3 * gamma x) := by
+      unfold shellPressure
+      field_simp
+      ring
+    rw [identity]
+    apply div_le_div_of_nonneg_right _ denom.le
+    exact mul_le_mul_of_nonneg_left (by linarith only [valid]) pref
+  · rw [indicator_of_notMem (show x ∉ {y | cutoff ≤ gamma y} from high)]
+    exact div_nonpos_of_nonpos_of_nonneg
+      (mul_nonpos_of_nonneg_of_nonpos pref (by linarith only [lt_of_not_ge high])) denom.le
+
+/-- Fast pressure of the earlier of two arbitrary nonnegative particle
+measures, with the signed change of their actual kinetic energies. Their phase
+spaces, species and particle numbers may differ. -/
+theorem two_measure_fast_pressure {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (before : Measure X) (after : Measure Y) (m₀ g₀ : X → ℝ) (m₁ g₁ : Y → ℝ)
+    (hm₀ : ∀ x, 0 ≤ m₀ x) (hg₀ : ∀ x, 1 ≤ g₀ x)
+    (hm₁ : ∀ y, 0 ≤ m₁ y) (hg₁ : ∀ y, 1 ≤ g₁ y)
+    {cutoff : ℝ} (hc : 1 ≤ cutoff) (set : MeasurableSet {x | cutoff ≤ g₀ x})
+    (e₀ : Integrable (shellEnergy m₀ g₀) before) (p₀ : Integrable (shellPressure m₀ g₀) before)
+    (e₁ : Integrable (shellEnergy m₁ g₁) after) (p₁ : Integrable (shellPressure m₁ g₁) after) :
+    (cutoff + 1) / 2 * (∫ y, shellPressure m₁ g₁ y ∂after) -
+      cutoff * (∫ x, shellPressure m₀ g₀ x ∂before) -
+      (cutoff + 1) / 3 * ((∫ y, shellEnergy m₁ g₁ y ∂after) - ∫ x, shellEnergy m₀ g₀ x ∂before) ≤
+      ∫ x in {x | cutoff ≤ g₀ x}, shellPressure m₀ g₀ x ∂before := by
+  have first := fast_pressure_superlevel before m₀ g₀ hm₀ hg₀ hc set e₀ p₀
+  have last := mass_shell_energy_floor after m₁ g₁ hm₁ hg₁ e₁ p₁
+  have price := mul_le_mul_of_nonneg_left last (show 0 ≤ (cutoff + 1) / 3 by linarith)
+  linarith only [first, price]
+
+/-- When the two populations have the same kinetic energy, only their actual
+scalar pressures enter the high-energy tail requirement. -/
+theorem conserved_measure_fast_pressure {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (before : Measure X) (after : Measure Y) (m₀ g₀ : X → ℝ) (m₁ g₁ : Y → ℝ)
+    (hm₀ : ∀ x, 0 ≤ m₀ x) (hg₀ : ∀ x, 1 ≤ g₀ x)
+    (hm₁ : ∀ y, 0 ≤ m₁ y) (hg₁ : ∀ y, 1 ≤ g₁ y)
+    {cutoff : ℝ} (hc : 1 ≤ cutoff) (set : MeasurableSet {x | cutoff ≤ g₀ x})
+    (e₀ : Integrable (shellEnergy m₀ g₀) before) (p₀ : Integrable (shellPressure m₀ g₀) before)
+    (e₁ : Integrable (shellEnergy m₁ g₁) after) (p₁ : Integrable (shellPressure m₁ g₁) after)
+    (same : (∫ y, shellEnergy m₁ g₁ y ∂after) = ∫ x, shellEnergy m₀ g₀ x ∂before) :
+    (cutoff + 1) / 2 * (∫ y, shellPressure m₁ g₁ y ∂after) -
+      cutoff * (∫ x, shellPressure m₀ g₀ x ∂before) ≤
+      ∫ x in {x | cutoff ≤ g₀ x}, shellPressure m₀ g₀ x ∂before := by
+  have h := two_measure_fast_pressure before after m₀ g₀ m₁ g₁
+    hm₀ hg₀ hm₁ hg₁ hc set e₀ p₀ e₁ p₁
+  simpa only [same, sub_self, mul_zero, sub_zero] using h
+
 /-- The nominal pressure through the first four microseconds follows from the
 global microscopic burn ceiling and the retained electron defect. -/
 theorem early_pressure {t b halfTrace pressure : ℝ} (early : t ≤ 4e-6)

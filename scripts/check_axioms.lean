@@ -2710,6 +2710,10 @@ run_cmd do
 #print axioms PlasmaLean.Design.BufferEnergyDefect.thicker_fluence
 #print axioms PlasmaLean.Design.BufferEnergyDefect.no_operating_pulse
 #print axioms PlasmaLean.Design.BufferEnergyDefect.no_prepared_duration
+#print axioms PlasmaLean.Design.BufferEnergyDefect.mass_shell_energy_floor
+#print axioms PlasmaLean.Design.BufferEnergyDefect.fast_pressure_superlevel
+#print axioms PlasmaLean.Design.BufferEnergyDefect.two_measure_fast_pressure
+#print axioms PlasmaLean.Design.BufferEnergyDefect.conserved_measure_fast_pressure
 #print axioms PlasmaLean.Design.BoundedElectricFlight.flight_constants
 #print axioms PlasmaLean.Design.BoundedElectricFlight.energy_survives
 #print axioms PlasmaLean.Design.BoundedElectricFlight.shell_after_work
