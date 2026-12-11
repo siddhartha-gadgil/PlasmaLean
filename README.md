@@ -39,6 +39,16 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can the dense cold fuel supply the missing reactions? (11 December, N-415).** The original dense homogeneous cold buffer produces fewer than 4.35 × 10¹⁰ D–T events per cubic metre in 1.5 s. Even admitting all possible transition births, the specified fuel-rich shaped layout has gain below 1.583 at uniform endpoint pressure. [Proof and scope](notes/theory/shaped-wall-cold-fuel-yield.md)
+
+**Which core volumes can pay for a pressure-loaded vessel? (11 December, N-414).** The fuel-separated layout has absorbed gain below 1.534 on every prefix through 1.5 s at equal pressure. A wider protected core clears 1.935 at the endpoint, but its direct buffer continuation fails the 100 eV edge test. [Proof and scope](notes/theory/shaped-wall-exterior-burn-budget.md)
+
+**Can a gyrotropic bridge connect hot fuel to a tritium-free buffer? (11 December, N-413).** Under the stated kinetic sources, smooth maintained gyrotropy forces each species to be radial and spatially constant on every connected open region of the sufficiently weak shaped guide. A bridge between the two tritium counts must break this symmetry. [Proof and scope](notes/theory/shaped-wall-homogeneous-buffer-rigidity.md)
+
+**Can one beam direction avoid the surface of a torus? (11 December, N-412).** Every fixed direction meets an outward cone with cosine above 0.8 on more than 5.9% of a sufficiently weak shaped torus. The specified fast population crossing a 120 μm layer exceeds the material limit even with one percent angular deficit. [Proof and scope](notes/theory/shaped-wall-toroidal-normal-coverage.md)
+
+**How much thermal refill reaches material next to the buffer? (11 December, N-411).** With the fixed D/e target through the last 16 mm, tracking the hot pressure without inward pressure supply sends over 949 J/m² to material in 1.5 s against the 900 J/m² limit, for arbitrary launch angles. [Proof and scope](notes/theory/shaped-wall-pressure-driven-refill.md)
+
 **Can an electric field deflect the buffer particles in time? (11 December, N-410).** With electric field up to 100 MV/m and magnetic field up to 5.2 T, the original buffer still delivers over 565000 J/m² by four microseconds across the specified 350 m layer. The duration test survives a wall limit averaged over the entire 1.5 s when at least 0.16% of the wall has the stated transmission. [Proof and scope](notes/theory/shaped-wall-bounded-electric-flight.md)
 
 **Can a radial buffer carry the required pressure with slower particles? (11 December, N-409).** Any radial fuel-free D/e buffer conserving kinetic energy and tracking the full core pressure must carry fast particles near ignition. An exposed thin transmitting layer receives more energy than the specified wall allows under the stated field, curvature and survival bounds. [Proof and scope](notes/theory/shaped-wall-buffer-energy-defect.md)

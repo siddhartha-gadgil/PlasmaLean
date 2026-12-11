@@ -2214,6 +2214,80 @@
    ]
   },
   {
+   "id": "shaped-wall-angular-pressure",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the buffer direct its particles away from the wall?",
+   "lead": "Three tests use different measurements of the same pressure reservoir. They count newly scattered electrons, compare beam directions with the normals of the torus, and use the measured shear of the harmonic guide.",
+   "metrics": [
+    {
+     "value": "16 mm",
+     "label": "Depth of the fixed thermal target in the electron refill test"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much thermal refill reaches material next to the buffer?",
+     "text": "With the fixed D/e target through the last 16 mm, tracking the hot pressure without inward pressure supply sends over 949 J/m² to material in 1.5 s against the 900 J/m² limit, for arbitrary launch angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can one beam direction avoid the surface of a torus?",
+     "text": "Every fixed direction meets an outward cone with cosine above 0.8 on more than 5.9% of a sufficiently weak shaped torus. The specified fast population crossing a 120 μm layer exceeds the material limit even with one percent angular deficit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a gyrotropic bridge connect hot fuel to a tritium-free buffer?",
+     "text": "Under the stated kinetic sources, smooth maintained gyrotropy forces each species to be radial and spatially constant on every connected open region of the sufficiently weak shaped guide. A bridge between the two tritium counts must break this symmetry.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The shear test applies in any open region of the guide, including a buried transition.",
+   "boundary": "The tests have separate hypotheses on the local collision target, the spatial alignment of a fast population and maintained gyrotropy.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-exterior-fuel",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the burn pay for pressure throughout the vessel?",
+   "lead": "The charged energy balance and tritium count put a price on an exterior matching the hot-core pressure. Moving the hot cut outward changes the answer even on the same magnetic wall.",
+   "metrics": [
+    {
+     "value": "1.935",
+     "label": "Gain cleared by the wider protected core with the entire initial load billed"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which core volumes can pay for a pressure-loaded vessel?",
+     "text": "The fuel-separated layout has absorbed gain below 1.534 on every prefix through 1.5 s at equal pressure. A wider protected core clears 1.935 at the endpoint, but its direct buffer continuation fails the 100 eV edge test.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the dense cold fuel supply the missing reactions?",
+     "text": "The original dense homogeneous cold buffer produces fewer than 4.35 × 10¹⁰ D–T events per cubic metre in 1.5 s. Even admitting all possible transition births, the specified fuel-rich shaped layout has gain below 1.583 at uniform endpoint pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A narrow hot core misses the 1.69 target in both specified fuel-poor and fuel-rich layouts.",
+   "boundary": "The larger hot core still needs a different edge population. Its direct controlled buffer exceeds the species temperature limits at the material.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

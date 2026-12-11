@@ -254,6 +254,11 @@ public import PlasmaLean.Design.BufferTransmission
 public import PlasmaLean.Design.BufferGainDuration
 public import PlasmaLean.Design.BufferEnergyDefect
 public import PlasmaLean.Design.BoundedElectricFlight
+public import PlasmaLean.Design.PressureDrivenRefill
+public import PlasmaLean.Design.ToroidalNormalCoverage
+public import PlasmaLean.Design.HomogeneousBufferRigidity
+public import PlasmaLean.Design.ExteriorBurnBudget
+public import PlasmaLean.Design.ColdFuelYield
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

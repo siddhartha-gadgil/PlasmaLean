@@ -294,6 +294,18 @@
     "text": "does a short enough pulse protect the wall? the same operating gate must pay back the absorbed startup and respect the wall limit from ignition. first impacts of the pressure-carrying buffer test these requirements at very different times. the duration exclusion also allows a reacting transition with a measured bound on its fuel overlap."
   },
   {
+    "title": "Can the buffer direct its particles away from the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-pressure",
+    "text": "can the buffer direct its particles away from the wall? three tests use different measurements of the same pressure reservoir. they count newly scattered electrons, compare beam directions with the normals of the torus, and use the measured shear of the harmonic guide. the shear test applies in any open region of the guide, including a buried transition."
+  },
+  {
+    "title": "Can the burn pay for pressure throughout the vessel?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-exterior-fuel",
+    "text": "can the burn pay for pressure throughout the vessel? the charged energy balance and tritium count put a price on an exterior matching the hot-core pressure. moving the hot cut outward changes the answer even on the same magnetic wall. a narrow hot core misses the 1.69 target in both specified fuel-poor and fuel-rich layouts."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5296,6 +5308,36 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-electric-work-allowed-on-the-buffers-first-flight-to-the-material-n-410",
     "text": "11 december 2026 — electric work allowed on the buffer's first flight to the material (n-410) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure tracking forces thermal electron incidence through a 16 mm material layer (N-411)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-tracking-forces-thermal-electron-incidence-through-a-16-mm-material-layer-n-411",
+    "text": "11 december 2026 — pressure tracking forces thermal electron incidence through a 16 mm material layer (n-411) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A toroidal material exposes every common Cartesian beam direction (N-412)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-toroidal-material-exposes-every-common-cartesian-beam-direction-n-412",
+    "text": "11 december 2026 — a toroidal material exposes every common cartesian beam direction (n-412) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A homogeneous pressure reservoir on the shaped guide must be radial (N-413)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-homogeneous-pressure-reservoir-on-the-shaped-guide-must-be-radial-n-413",
+    "text": "11 december 2026 — a homogeneous pressure reservoir on the shaped guide must be radial (n-413) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much exterior fusion pays for a pressure-matched vessel? (N-414)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-exterior-fusion-pays-for-a-pressure-matched-vessel-n-414",
+    "text": "11 december 2026 — how much exterior fusion pays for a pressure-matched vessel? (n-414) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The original dense cold fuel does not supply the missing fusion yield (N-415)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-original-dense-cold-fuel-does-not-supply-the-missing-fusion-yield-n-415",
+    "text": "11 december 2026 — the original dense cold fuel does not supply the missing fusion yield (n-415) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
