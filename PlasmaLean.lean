@@ -249,6 +249,11 @@ public import PlasmaLean.Design.WallDepthDuality
 public import PlasmaLean.Design.DepthSafeDirections
 public import PlasmaLean.Design.FullBufferTracking
 public import PlasmaLean.Design.CanonicalHarmonic
+public import PlasmaLean.Design.HarmonicDensityCeiling
+public import PlasmaLean.Design.BufferTransmission
+public import PlasmaLean.Design.BufferGainDuration
+public import PlasmaLean.Design.BufferEnergyDefect
+public import PlasmaLean.Design.BoundedElectricFlight
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

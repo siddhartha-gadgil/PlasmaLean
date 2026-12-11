@@ -2162,6 +2162,58 @@
    ]
   },
   {
+   "id": "shaped-wall-buffer-duration",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does a short enough pulse protect the wall?",
+   "lead": "The same operating gate must pay back the absorbed startup and respect the wall limit from ignition. First impacts of the pressure-carrying buffer test these requirements at very different times.",
+   "metrics": [
+    {
+     "value": "4 µs",
+     "label": "Time by which the transmitting buffer exceeds the wall allowance"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can canonical harmonics support the late pressure?",
+     "text": "Under 600 W/m² and 100 eV thermometry, the three measured species carry less than 604500 Pa for any convex mixture of individually occupation-capped single harmonics. An ash-free 637000 Pa trace costs over 666 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What reaches the material from the controlled buffer?",
+     "text": "A transparent interface cannot join the radial buffer to the canonical slab. A fully covering transmitting layer up to 350 m thick under the stated field and curvature bounds delivers over 577000 J/m² by four microseconds at unit relaxation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a shorter burn rescue the transmitting buffer?",
+     "text": "The nominal core alone needs more than 0.2494 s to reach absorbed breakeven. An assembly exposing the controlled buffer to the stated transparent collar fails at every duration under the early fuel-overlap and emitting-area bounds, including when its transition burns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a radial buffer carry the required pressure with slower particles?",
+     "text": "Any radial fuel-free D/e buffer conserving kinetic energy and tracking the full core pressure must carry fast particles near ignition. An exposed thin transmitting layer receives more energy than the specified wall allows under the stated field, curvature and survival bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an electric field deflect the buffer particles in time?",
+     "text": "With electric field up to 100 MV/m and magnetic field up to 5.2 T, the original buffer still delivers over 565000 J/m² by four microseconds across the specified 350 m layer. The duration test survives a wall limit averaged over the entire 1.5 s when at least 0.16% of the wall has the stated transmission.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The duration exclusion also allows a reacting transition with a measured bound on its fuel overlap.",
+   "boundary": "The first-impact proof uses a specified exiting distribution, geometry, electric and magnetic fields, and transmission to the material.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

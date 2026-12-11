@@ -288,6 +288,12 @@
     "text": "how far can exact interior constructions go? conservative relaxation controls the pressure of a fuel-free buffer. canonical momentum in a tangent guide gives a second construction in which the wall heat changes while the density, scalar pressure and electric current stay fixed throughout a slab. the buffer retains a pressure margin at the end of the actual burn. the stationary construction supplies another class of low-power spectra which already solve the equations in the flat slab."
   },
   {
+    "title": "Does a short enough pulse protect the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-buffer-duration",
+    "text": "does a short enough pulse protect the wall? the same operating gate must pay back the absorbed startup and respect the wall limit from ignition. first impacts of the pressure-carrying buffer test these requirements at very different times. the duration exclusion also allows a reacting transition with a measured bound on its fuel overlap."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5260,6 +5266,36 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-a-stationary-canonical-harmonic-reduces-wall-heat-at-fixed-bulk-moments-n-405",
     "text": "11 december 2026 — a stationary canonical harmonic reduces wall heat at fixed bulk moments (n-405) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A single canonical harmonic cannot carry the late pressure at the wall-power limit (N-406)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-single-canonical-harmonic-cannot-carry-the-late-pressure-at-the-wall-power-limit-n-406",
+    "text": "11 december 2026 — a single canonical harmonic cannot carry the late pressure at the wall-power limit (n-406) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The controlled buffer cannot feed a transparent thin wall layer (N-407)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-controlled-buffer-cannot-feed-a-transparent-thin-wall-layer-n-407",
+    "text": "11 december 2026 — the controlled buffer cannot feed a transparent thin wall layer (n-407) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can a shorter pulse rescue the fuel-free buffer near the wall? (N-408)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-a-shorter-pulse-rescue-the-fuel-free-buffer-near-the-wall-n-408",
+    "text": "11 december 2026 — can a shorter pulse rescue the fuel-free buffer near the wall? (n-408) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Energy conservation forces fast particles in every radial tracking buffer (N-409)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-energy-conservation-forces-fast-particles-in-every-radial-tracking-buffer-n-409",
+    "text": "11 december 2026 — energy conservation forces fast particles in every radial tracking buffer (n-409) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Electric work allowed on the buffer's first flight to the material (N-410)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-electric-work-allowed-on-the-buffers-first-flight-to-the-material-n-410",
+    "text": "11 december 2026 — electric work allowed on the buffer's first flight to the material (n-410) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

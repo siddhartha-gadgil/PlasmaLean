@@ -391,4 +391,19 @@ theorem robust_withFinitePulse_iff {D Θ E : Type*} (c : DesignContracts D Θ E)
     obtain ⟨e, tr, he, hs, hr, hk, hp, hc⟩ := h θ hθ
     exact ⟨e, he, hs, ⟨tr, hr, hk, hp⟩, hc⟩
 
+
+/-- A rejected operating input excludes a robust design when every otherwise
+admissible equilibrium and transport history at that input fails its pulse. -/
+theorem not_robust_withFinitePulse_of_rejection {D Θ E : Type*} (c : DesignContracts D Θ E)
+    (spec : D → Θ → PulseSpec) (kinetics : ∀ d θ, E → PulseKinetics (spec d θ).duration)
+    (realizes : ∀ d θ, E → PulseHistory (spec d θ).duration → Prop) {d : D} {U : Set Θ}
+    {θ : Θ} (input : θ ∈ U) (rejected : ∀ e h, c.equilibrium d θ e → c.stability d θ e →
+      c.components d θ e → realizes d θ e h → (kinetics d θ e).Matches h →
+      ¬ FinitePulsePerformance (spec d θ) h) :
+    ¬ RobustDesign (c.withFinitePulse spec kinetics realizes) d U := by
+  intro robust
+  obtain ⟨e, h, equilibrium, stable, actual, matched, pulse, components⟩ :=
+    (robust_withFinitePulse_iff c spec kinetics realizes d U).mp robust θ input
+  exact rejected e h equilibrium stable components actual matched pulse
+
 end PlasmaLean.Bridge.DesignContracts

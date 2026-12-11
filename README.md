@@ -39,6 +39,16 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can an electric field deflect the buffer particles in time? (11 December, N-410).** With electric field up to 100 MV/m and magnetic field up to 5.2 T, the original buffer still delivers over 565000 J/m² by four microseconds across the specified 350 m layer. The duration test survives a wall limit averaged over the entire 1.5 s when at least 0.16% of the wall has the stated transmission. [Proof and scope](notes/theory/shaped-wall-bounded-electric-flight.md)
+
+**Can a radial buffer carry the required pressure with slower particles? (11 December, N-409).** Any radial fuel-free D/e buffer conserving kinetic energy and tracking the full core pressure must carry fast particles near ignition. An exposed thin transmitting layer receives more energy than the specified wall allows under the stated field, curvature and survival bounds. [Proof and scope](notes/theory/shaped-wall-buffer-energy-defect.md)
+
+**Can a shorter burn rescue the transmitting buffer? (11 December, N-408).** The nominal core alone needs more than 0.2494 s to reach absorbed breakeven. An assembly exposing the controlled buffer to the stated transparent collar fails at every duration under the early fuel-overlap and emitting-area bounds, including when its transition burns. [Proof and scope](notes/theory/shaped-wall-buffer-gain-duration.md)
+
+**What reaches the material from the controlled buffer? (11 December, N-407).** A transparent interface cannot join the radial buffer to the canonical slab. A fully covering transmitting layer up to 350 m thick under the stated field and curvature bounds delivers over 577000 J/m² by four microseconds at unit relaxation. [Proof and scope](notes/theory/shaped-wall-buffer-transmission.md)
+
+**Can canonical harmonics support the late pressure? (11 December, N-406).** Under 600 W/m² and 100 eV thermometry, the three measured species carry less than 604500 Pa for any convex mixture of individually occupation-capped single harmonics. An ash-free 637000 Pa trace costs over 666 W/m². [Proof and scope](notes/theory/shaped-wall-harmonic-density-ceiling.md)
+
 **Can a stationary plasma carry less wall power than the gyrotropic optimum? (11 December, N-405).** A tangential canonical-momentum harmonic lowers electron incidence below the gyrotropic minimum in the stated bounded search while preserving density, current and scalar pressure in the whole planar slab. Selected smooth neutral preparations also attain the stated material operating range. [Proof and scope](notes/theory/shaped-wall-canonical-harmonic.md)
 
 **Can a fuel-free interior track the core for the full pulse? (11 December, N-404).** The nominal reacting hot pressure increases and stays below 955137 Pa through 1.5 s. The fuel-free interior buffer has pressure capacity above 959000 Pa and follows the actual core exactly over the entire gate with a finite nonnegative scattering rate. [Proof and scope](notes/theory/shaped-wall-full-buffer-tracking.md)
