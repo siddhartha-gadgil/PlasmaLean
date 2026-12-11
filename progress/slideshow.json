@@ -2596,6 +2596,80 @@
    ]
   },
   {
+   "id": "shaped-wall-sign-crossing",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Tracking pressure through a change in collision response",
+   "lead": "At an interior crossing the pressure effect of increasing the collision rate passes through zero. A cold material edge adds an independent restriction on that same rate.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Predeclared operating interval for the reacting crossing construction"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a reacting gas pass through zero pressure response during operation?",
+     "text": "A fueled gas crosses zero pressure response inside the gate. A local spatial crossing tracks exactly on a prescribed straight guide. A separate shaped-field gas attains arbitrarily small pressure error over 1.5 s and fails the hot-material test.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much thermal relaxation can a cold edge hide from the wall?",
+     "text": "Under the measured thermal source and return conditions, a cold fuel-free edge must import pressure. In the first half micrometre and first second the mean clipped relaxation rate must be below 0.000039 per second.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a 20 micrometre cold edge pass the finite material heat test?",
+     "text": "At the specified positive electron target and a BGK rate of at least 19,700/s, the material receives over 967 J/m² in 1.5 s, against 900 J/m² allowed. No large-device limit is needed.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The research notes identify the physical hypotheses and the reductions verified by Lean.",
+   "boundary": "The short-flight exclusion uses a measured thermal source through 20 µm. The separate bound for an arbitrarily varying rate uses measured magnetic returns or sufficiently large finite dilation.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-toroidal-momentum",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What toroidal angular momentum lets the material see",
+   "lead": "An exact curved comparison changes a one-way particle count while preserving tensor pressure. Its transfer to the shaped material places a quantitative limit on the meridional part of the core electron stress.",
+   "metrics": [
+    {
+     "value": "0.015 eV",
+     "label": "Upper gate-mean meridional pressure per core electron for full transmission at the 600 W/m² cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a curved field carry a nonuniform distribution invisible to pressure?",
+     "text": "In an axisymmetric toroidal vacuum guide a reacting gas changes actual one-way wall counts while preserving all stress and field moments under the stated angular construction. The shaped wall obstructs the same invariant.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a toroidal angular-momentum distribution protect the shaped wall?",
+     "text": "A transmitted angular-momentum population meeting the 600 W/m² wall cap needs a gate-mean meridional pressure below 0.015 eV per core electron. An isotropic 15 keV core tensor gives over 1.75 TW/m² in the mechanical-momentum case.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The research notes identify the physical hypotheses and the reductions verified by Lean.",
+   "boundary": "The material test uses the actual outgoing population or its measured deficit relative to the transferred spectrum.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

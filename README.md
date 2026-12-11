@@ -39,6 +39,16 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can a 20 micrometre cold edge pass the finite material heat test? (11 December, N-442).** At the specified positive electron target and a BGK rate of at least 19,700/s, the material receives over 967 J/m² in 1.5 s, against 900 J/m² allowed. No large-device limit is needed. [Proof and scope](notes/theory/shaped-wall-cold-edge-collision-clock.md)
+
+**Can a toroidal angular-momentum distribution protect the shaped wall? (11 December, N-441).** A transmitted angular-momentum population meeting the 600 W/m² wall cap needs a gate-mean meridional pressure below 0.015 eV per core electron. An isotropic 15 keV core tensor gives over 1.75 TW/m² in the mechanical-momentum case. [Proof and scope](notes/theory/shaped-wall-toroidal-momentum-exposure.md)
+
+**How much thermal relaxation can a cold edge hide from the wall? (11 December, N-440).** Under the measured thermal source and return conditions, a cold fuel-free edge must import pressure. In the first half micrometre and first second the mean clipped relaxation rate must be below 0.000039 per second. [Proof and scope](notes/theory/shaped-wall-spatial-electron-shielding.md)
+
+**Can a curved field carry a nonuniform distribution invisible to pressure? (11 December, N-439).** In an axisymmetric toroidal vacuum guide a reacting gas changes actual one-way wall counts while preserving all stress and field moments under the stated angular construction. The shaped wall obstructs the same invariant. [Proof and scope](notes/theory/shaped-wall-curved-angular-transport.md)
+
+**Can a reacting gas pass through zero pressure response during operation? (11 December, N-438).** A fueled gas crosses zero pressure response inside the gate. A local spatial crossing tracks exactly on a prescribed straight guide. A separate shaped-field gas attains arbitrarily small pressure error over 1.5 s and fails the hot-material test. [Proof and scope](notes/theory/shaped-wall-interior-pressure-crossing.md)
+
 **Can the core meet its operating temperatures and survive direct material contact? (11 December, N-437).** Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone. [Proof and scope](notes/theory/shaped-wall-hot-core-thermometry.md)
 
 **What can a graded or angular particle distribution change over the pulse? (11 December, N-436).** Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide. [Proof and scope](notes/theory/shaped-wall-prepared-hot-pulse.md)

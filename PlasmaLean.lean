@@ -281,6 +281,11 @@ public import PlasmaLean.Design.GradedCurrentResponse
 public import PlasmaLean.Design.HotPressureControl
 public import PlasmaLean.Design.PreparedHotPulse
 public import PlasmaLean.Design.HotCoreThermometry
+public import PlasmaLean.Design.InteriorPressureCrossing
+public import PlasmaLean.Design.CurvedAngularTransport
+public import PlasmaLean.Design.SpatialElectronShielding
+public import PlasmaLean.Design.ToroidalMomentumExposure
+public import PlasmaLean.Design.ColdEdgeCollisionClock
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

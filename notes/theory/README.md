@@ -678,3 +678,13 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Prepared hot fuel and exact angular transport on a straight guide](shaped-wall-prepared-hot-pulse.md) (N-436). Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide.
 
 - [The pressure-controlled hot core meets its thermometry floors and fails at the wall](shaped-wall-hot-core-thermometry.md) (N-437). Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone.
+
+- [A positive reacting gas crosses zero pressure response inside its operating pulse](shaped-wall-interior-pressure-crossing.md) (N-438). A fueled gas crosses zero pressure response inside the gate. A local spatial crossing tracks exactly on a prescribed straight guide. A separate shaped-field gas attains arbitrarily small pressure error over 1.5 s and fails the hot-material test.
+
+- [Hidden angular transport on a curved torus and the shaped-wall test](shaped-wall-curved-angular-transport.md) (N-439). In an axisymmetric toroidal vacuum guide a reacting gas changes actual one-way wall counts while preserving all stress and field moments under the stated angular construction. The shaped wall obstructs the same invariant.
+
+- [How much relaxation can a cold electron layer hide from the material?](shaped-wall-spatial-electron-shielding.md) (N-440). Under the measured thermal source and return conditions, a cold fuel-free edge must import pressure. In the first half micrometre and first second the mean clipped relaxation rate must be below 0.000039 per second.
+
+- [An angular-momentum population exposes the outer shaped wall](shaped-wall-toroidal-momentum-exposure.md) (N-441). A transmitted angular-momentum population meeting the 600 W/m² wall cap needs a gate-mean meridional pressure below 0.015 eV per core electron. An isotropic 15 keV core tensor gives over 1.75 TW/m² in the mechanical-momentum case.
+
+- [A short thermal flight excludes a calibrated cold edge at finite device size](shaped-wall-cold-edge-collision-clock.md) (N-442). At the specified positive electron target and a BGK rate of at least 19,700/s, the material receives over 967 J/m² in 1.5 s, against 900 J/m² allowed. No large-device limit is needed.
