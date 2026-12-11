@@ -2596,6 +2596,120 @@
    ]
   },
   {
+   "id": "shaped-wall-material-inflow",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Transporting pressure into a cold material layer",
+   "lead": "Particle flight supplies the full pressure curve in a planar collar. On the curved material, reflection also fixes part of the gas-side pressure gradient.",
+   "metrics": [
+    {
+     "value": "400 W/m²",
+     "label": "Upper gross wall power in the closed planar comparison through 1.5 seconds"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can inward pressure transport supply the curved cold layer?",
+     "text": "A cold inner annulus tracks the prescribed pressure locally. At the material, every smooth continuation of the centered grazing trace has a curvature-forced pressure gradient and fails harmonic force balance.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a reflecting material layer carry the full pressure history?",
+     "text": "A neutral collisionless slab matches both raw thermometers and the full 1.5-second pressure on a positive submicrometre collar below 400 W/m². Finite families of regular spectra fail on the fixed shaped guide when its measured flight-time rows detect the wall pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the curved material support the correct pressure at ignition?",
+     "text": "A small angular depletion repairs the first curved-wall condition. Ordinary and cubic dipoles fail at the second reflection derivative. A smooth two-band inflow and a corrected normal derivative satisfy both reflection and force balance through second order at ignition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The flat comparison has no magnetic field or fuel. The corrected curved material is verified at ignition through the orders stated in its note.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-scattering-curvature",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which angular distributions can reach the wall?",
+   "lead": "The material heat budget constrains the polar distribution weighted by kinetic energy and speed. A separate test detects whether collisions erase the angular structure that supports pressure.",
+   "metrics": [
+    {
+     "value": "0.88",
+     "label": "Lower bound on total variation error for a degree-one-million fit at the measured D/e density"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What changes when collisions scatter directions at fixed speed?",
+     "text": "A cold electron ball stays outside the thermal gain shell at every angular-scattering rate. At 19700/s a gas satisfying the deuteron thermometer and 600 W/m² heat cap needs at least 168433800 W/m² of integrated angular-moment divergence.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can angular diffusion preserve a curvature-compatible trace?",
+     "text": "Freely angular-diffusing zonal pressure with the stated curvature condition has isotropic normal stress on an open interval even for shell rates whose maximum-to-minimum ratio is below 10/3. Under the neutral D/e spin and pressure bounds this costs over 115 MW/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What angular resolution can distinguish a pressure-bearing cold edge?",
+     "text": "At the measured D/e density and 600 W/m² cap the energy-transport angular marginal cannot have degree at most 79730000. Every degree-one-million approximation misses it by over 0.88 in total variation. A second bound prices the angular sharpness of a curvature repair.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The spectral rigidity result needs a specified angular collision law and spatial source. The angular-resolution estimate uses measured pressure and power.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-shifted-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Testing the same pressure and field over a finite gate",
+   "lead": "Changing the observation window preserves the stress mismatch of the original protected pulse. A driven exterior instead has an electric and mechanical momentum budget on the same vessel.",
+   "metrics": [
+    {
+     "value": "204.1 mT",
+     "label": "Minimum discrepancy between the time-mean fields of the pulse and an equilibrium fit with matching pressure and boundary work at RMS guide strength up to 5.2 T"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Does any finite window of the original pulse admit a common equilibrium?",
+     "text": "The specified dilute preparation fails at ignition at every dilation. On the protected pulse, every normalized time exposure has a joint error floor above 832.4 kPa. At RMS guide strength up to 5.2 T, an equilibrium fit preserving pressure and cut traction moves the time-mean field by over 204.1 mT RMS.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an electrical drive cycle maintain scalar equilibrium?",
+     "text": "On the stated weak torus a closed field cycle with zero mechanical momentum residual places at most 1.5 × 10⁻¹⁴ of integrated electric energy in the toroidal component. If charge is also pointwise mean-neutral and the normal electric field at the material is time-independent, the electric field vanishes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The fixed-preparation verdict and closed-drive tests have different hypotheses. The established gain is absorbed model gain.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-sign-crossing",
    "eyebrow": "Research · 11 December 2026",
    "title": "Tracking pressure through a change in collision response",

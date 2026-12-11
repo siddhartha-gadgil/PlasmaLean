@@ -286,6 +286,14 @@ public import PlasmaLean.Design.CurvedAngularTransport
 public import PlasmaLean.Design.SpatialElectronShielding
 public import PlasmaLean.Design.ToroidalMomentumExposure
 public import PlasmaLean.Design.ColdEdgeCollisionClock
+public import PlasmaLean.Design.InflowPressureLayer
+public import PlasmaLean.Design.AngularDiffusionEdge
+public import PlasmaLean.Design.DynamicPressureSupport
+public import PlasmaLean.Design.BallisticPressureInflow
+public import PlasmaLean.Design.GrazingNotch
+public import PlasmaLean.Design.AngularCurvatureRigidity
+public import PlasmaLean.Design.FixedPulseVerdict
+public import PlasmaLean.Design.MaterialAngularResolution
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

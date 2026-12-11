@@ -354,6 +354,24 @@
     "text": "a reacting core that meets the operating thermometers one shaped-field trajectory keeps the prescribed pressure and core temperatures for the full pulse. carrying that same electron distribution to the material determines its incident power. the full hot loading releases more than 2.30 times its absorbed charged startup energy in the adopted finite model."
   },
   {
+    "title": "Transporting pressure into a cold material layer",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-material-inflow",
+    "text": "transporting pressure into a cold material layer particle flight supplies the full pressure curve in a planar collar. on the curved material, reflection also fixes part of the gas-side pressure gradient. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
+    "title": "Which angular distributions can reach the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-scattering-curvature",
+    "text": "which angular distributions can reach the wall? the material heat budget constrains the polar distribution weighted by kinetic energy and speed. a separate test detects whether collisions erase the angular structure that supports pressure. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
+    "title": "Testing the same pressure and field over a finite gate",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-shifted-pulse",
+    "text": "testing the same pressure and field over a finite gate changing the observation window preserves the stress mismatch of the original protected pulse. a driven exterior instead has an electric and mechanical momentum budget on the same vessel. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
     "title": "Tracking pressure through a change in collision response",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-sign-crossing",
@@ -5560,6 +5578,54 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-a-short-thermal-flight-excludes-a-calibrated-cold-edge-at-finite-device-size-n-442",
     "text": "11 december 2026 — a short thermal flight excludes a calibrated cold edge at finite device size (n-442) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Inward pressure transport in a cold layer on the self-consistent field (N-443)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-inward-pressure-transport-in-a-cold-layer-on-the-self-consistent-field-n-443",
+    "text": "11 december 2026 — inward pressure transport in a cold layer on the self-consistent field (n-443) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What angular diffusion forces at a specular material (N-444)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-angular-diffusion-forces-at-a-specular-material-n-444",
+    "text": "11 december 2026 — what angular diffusion forces at a specular material (n-444) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can a time-dependent magnetic pressure layer close its electric drive cycle? (N-445)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-a-time-dependent-magnetic-pressure-layer-close-its-electric-drive-cycle-n-445",
+    "text": "11 december 2026 — can a time-dependent magnetic pressure layer close its electric drive cycle? (n-445) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A reflecting layer can carry the entire pressure history by free flight (N-446)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-reflecting-layer-can-carry-the-entire-pressure-history-by-free-flight-n-446",
+    "text": "11 december 2026 — a reflecting layer can carry the entire pressure history by free flight (n-446) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A small change at grazing repairs the first curved-wall condition (N-447)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-small-change-at-grazing-repairs-the-first-curved-wall-condition-n-447",
+    "text": "11 december 2026 — a small change at grazing repairs the first curved-wall condition (n-447) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can angular diffusion preserve the pressure condition at a curved material? (N-448)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-angular-diffusion-preserve-the-pressure-condition-at-a-curved-material-n-448",
+    "text": "11 december 2026 — can angular diffusion preserve the pressure condition at a curved material? (n-448) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The specified dilute shaped-wall pulse fails on every observation window (N-449)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-specified-dilute-shaped-wall-pulse-fails-on-every-observation-window-n-449",
+    "text": "11 december 2026 — the specified dilute shaped-wall pulse fails on every observation window (n-449) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How accurately must the cold material's angular distribution be resolved? (N-450)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-accurately-must-the-cold-materials-angular-distribution-be-resolved-n-450",
+    "text": "11 december 2026 — how accurately must the cold material's angular distribution be resolved? (n-450) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

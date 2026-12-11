@@ -39,6 +39,22 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**What angular resolution can distinguish a pressure-bearing cold edge? (11 December, N-450).** At the measured D/e density and 600 W/m² cap the energy-transport angular marginal cannot have degree at most 79730000. Every degree-one-million approximation misses it by over 0.88 in total variation. A second bound prices the angular sharpness of a curvature repair. [Proof and scope](notes/theory/shaped-wall-material-angular-resolution.md)
+
+**Does any finite window of the original pulse admit a common equilibrium? (11 December, N-449).** The specified dilute preparation fails at ignition at every dilation. On the protected pulse, every normalized time exposure has a joint error floor above 832.4 kPa. At RMS guide strength up to 5.2 T, an equilibrium fit preserving pressure and cut traction moves the time-mean field by over 204.1 mT RMS. [Proof and scope](notes/theory/shaped-wall-fixed-pulse-verdict.md)
+
+**Can angular diffusion preserve a curvature-compatible trace? (11 December, N-448).** Freely angular-diffusing zonal pressure with the stated curvature condition has isotropic normal stress on an open interval even for shell rates whose maximum-to-minimum ratio is below 10/3. Under the neutral D/e spin and pressure bounds this costs over 115 MW/m². [Proof and scope](notes/theory/shaped-wall-angular-curvature-rigidity.md)
+
+**Can the curved material support the correct pressure at ignition? (11 December, N-447).** A small angular depletion repairs the first curved-wall condition. Ordinary and cubic dipoles fail at the second reflection derivative. A smooth two-band inflow and a corrected normal derivative satisfy both reflection and force balance through second order at ignition. [Proof and scope](notes/theory/shaped-wall-grazing-notch.md)
+
+**Can a reflecting material layer carry the full pressure history? (11 December, N-446).** A neutral collisionless slab matches both raw thermometers and the full 1.5-second pressure on a positive submicrometre collar below 400 W/m². Finite families of regular spectra fail on the fixed shaped guide when its measured flight-time rows detect the wall pressure. [Proof and scope](notes/theory/shaped-wall-ballistic-pressure-inflow.md)
+
+**Can an electrical drive cycle maintain scalar equilibrium? (11 December, N-445).** On the stated weak torus a closed field cycle with zero mechanical momentum residual places at most 1.5 × 10⁻¹⁴ of integrated electric energy in the toroidal component. If charge is also pointwise mean-neutral and the normal electric field at the material is time-independent, the electric field vanishes. [Proof and scope](notes/theory/shaped-wall-dynamic-pressure-support.md)
+
+**What changes when collisions scatter directions at fixed speed? (11 December, N-444).** A cold electron ball stays outside the thermal gain shell at every angular-scattering rate. At 19700/s a gas satisfying the deuteron thermometer and 600 W/m² heat cap needs at least 168433800 W/m² of integrated angular-moment divergence. [Proof and scope](notes/theory/shaped-wall-angular-diffusion-edge.md)
+
+**Can inward pressure transport supply the curved cold layer? (11 December, N-443).** A cold inner annulus tracks the prescribed pressure locally. At the material, every smooth continuation of the centered grazing trace has a curvature-forced pressure gradient and fails harmonic force balance. [Proof and scope](notes/theory/shaped-wall-inflow-pressure-layer.md)
+
 **Can a 20 micrometre cold edge pass the finite material heat test? (11 December, N-442).** At the specified positive electron target and a BGK rate of at least 19,700/s, the material receives over 967 J/m² in 1.5 s, against 900 J/m² allowed. No large-device limit is needed. [Proof and scope](notes/theory/shaped-wall-cold-edge-collision-clock.md)
 
 **Can a toroidal angular-momentum distribution protect the shaped wall? (11 December, N-441).** A transmitted angular-momentum population meeting the 600 W/m² wall cap needs a gate-mean meridional pressure below 0.015 eV per core electron. An isotropic 15 keV core tensor gives over 1.75 TW/m² in the mechanical-momentum case. [Proof and scope](notes/theory/shaped-wall-toroidal-momentum-exposure.md)
