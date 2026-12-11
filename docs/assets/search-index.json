@@ -240,6 +240,18 @@
     "text": "what survives a time-dependent choice of scattering rate? a controlled interior buffer can follow the reacting core for a positive time. the material edge, the whole-vessel mean pressure and the full cost of the initial gas provide independent measurements. in the prescribed guide, the protected core exceeds 636 kpa near the 1.5 s gate. passing the wall tests would keep the original exterior below 485 kpa for every temporal rate uniform across that collar."
   },
   {
+    "title": "Can a varying scattering rate save the exterior?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-spatial-scattering",
+    "text": "can a varying scattering rate save the exterior? the same 1.5-second pulse supplies measurements in the hot core, the outer gas and at the material. helium from earlier reactions contributes to the pressure even though the wall thermometers omit it. the linked research notes state the hypotheses and separate the physical reductions from their lean proofs."
+  },
+  {
+    "title": "What can the field geometry and electron count sustain?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-electron-count",
+    "text": "what can the field geometry and electron count sustain? the filled vacuum field has a low-winding central region. at the material, the measured gross energy supply also limits the cold electron count for a population independent of gyrophase. the linked research notes state the hypotheses and separate the physical reductions from their lean proofs."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5110,6 +5122,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-what-absorbed-gain-costs-in-wall-traction-or-electric-energy-n-388",
     "text": "11 december 2026 — what absorbed gain costs in wall traction or electric energy (n-388) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Spatially varying relaxation and wall-averaged measurements (N-389)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-spatially-varying-relaxation-and-wall-averaged-measurements-n-389",
+    "text": "11 december 2026 — spatially varying relaxation and wall-averaged measurements (n-389) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure that regenerated particles can carry at a low-power wall (N-390)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-that-regenerated-particles-can-carry-at-a-low-power-wall-n-390",
+    "text": "11 december 2026 — pressure that regenerated particles can carry at a low-power wall (n-390) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A magnetic axis and a low-transform inner region of the shaped vacuum field (N-391)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-magnetic-axis-and-a-low-transform-inner-region-of-the-shaped-vacuum-field-n-391",
+    "text": "11 december 2026 — a magnetic axis and a low-transform inner region of the shaped vacuum field (n-391) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How many cold electrons can the wall accommodate? (N-392)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-many-cold-electrons-can-the-wall-accommodate-n-392",
+    "text": "11 december 2026 — how many cold electrons can the wall accommodate? (n-392) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

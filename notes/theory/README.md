@@ -580,3 +580,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [How much of a staged burn must compensate the outer gas at ignition?](shaped-wall-global-ignition-balance.md) (N-387). With 50% ordinary hot gas, 0.3% fuel exchange and rate ramp, and 49.7% inactive gas, the core pressure accelerates over 5600 Pa/s² faster than the vessel mean. This excludes maintained scalar equilibrium at every size for the specified loading and boundary conditions.
 
 - [What absorbed gain costs in wall traction or electric energy](shaped-wall-burn-gain-traction.md) (N-388). A separated loading with energetic reservoirs over at least 56% of the vessel requires more than 7742 J/m³ in combined traction change, electric storage and exported energy. In the closed harmonic guide a measured gate pressure at most 482270 Pa caps gain below 1.676.
+
+- [Spatially varying relaxation and wall-averaged measurements](shaped-wall-spatial-collar.md) (N-389). With controlled spatial variation in the scattering rate the original prepared exterior and protected core cannot match pressures. For a bounded total exposure even diagnostics averaged over the full wall and 1.5 s gate give under 484001 Pa outside and over 533000 Pa in the core.
+
+- [Pressure that regenerated particles can carry at a low-power wall](shaped-wall-grazing-envelope.md) (N-390). For the measured bounds on target temperature, density and drift, arbitrary changes in scattering leave wall pressure below 597000 Pa at the required incidence. The reacting core exceeds 636000 Pa near the declared gate.
+
+- [A magnetic axis and a low-transform inner region of the shaped vacuum field](shaped-wall-vacuum-return.md) (N-391). An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8.
+
+- [How many cold electrons can the wall accommodate?](shaped-wall-gyrophase-density.md) (N-392). At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m².

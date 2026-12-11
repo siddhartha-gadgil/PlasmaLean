@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**How many cold electrons can reach the wall within its power budget? (11 December, N-392).** At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m². [Proof and scope](notes/theory/shaped-wall-gyrophase-density.md)
+
+**How much of the vessel lies inside the low-transform core? (11 December, N-391).** An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8. [Proof and scope](notes/theory/shaped-wall-vacuum-return.md)
+
+**Can rapid changes in scattering hide regenerated pressure? (11 December, N-390).** For the measured bounds on target temperature, density and drift, arbitrary changes in scattering leave wall pressure below 597000 Pa at the required incidence. The reacting core exceeds 636000 Pa near the declared gate. [Proof and scope](notes/theory/shaped-wall-grazing-envelope.md)
+
+**Can scattered patches hide pressure from averaged wall diagnostics? (11 December, N-389).** With controlled spatial variation in the scattering rate the original prepared exterior and protected core cannot match pressures. For a bounded total exposure even diagnostics averaged over the full wall and 1.5 s gate give under 484001 Pa outside and over 533000 Pa in the core. [Proof and scope](notes/theory/shaped-wall-spatial-collar.md)
+
 **What must a gain of 1.69 register at the wall or in the field? (11 December, N-388).** A separated loading with energetic reservoirs over at least 56% of the vessel requires more than 7742 J/m³ in combined traction change, electric storage and exported energy. In the closed harmonic guide a measured gate pressure at most 482270 Pa caps gain below 1.676. [Proof and scope](notes/theory/shaped-wall-burn-gain-traction.md)
 
 **How much of the vessel must compensate for missing reactions? (11 December, N-387).** With 50% ordinary hot gas, 0.3% fuel exchange and rate ramp, and 49.7% inactive gas, the core pressure accelerates over 5600 Pa/s² faster than the vessel mean. This excludes maintained scalar equilibrium at every size for the specified loading and boundary conditions. [Proof and scope](notes/theory/shaped-wall-global-ignition-balance.md)

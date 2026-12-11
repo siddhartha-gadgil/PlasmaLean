@@ -1884,6 +1884,74 @@
    ]
   },
   {
+   "id": "shaped-wall-spatial-scattering",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a varying scattering rate save the exterior?",
+   "lead": "The same 1.5-second pulse supplies measurements in the hot core, the outer gas and at the material. Helium from earlier reactions contributes to the pressure even though the wall thermometers omit it.",
+   "metrics": [
+    {
+     "value": ">48 kPa",
+     "label": "Minimum gap between the core and exterior mean pressures for the prepared, slowly varying collar"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can scattered patches hide pressure from averaged wall diagnostics?",
+     "text": "With controlled spatial variation in the scattering rate the original prepared exterior and protected core cannot match pressures. For a bounded total exposure even diagnostics averaged over the full wall and 1.5 s gate give under 484001 Pa outside and over 533000 Pa in the core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can rapid changes in scattering hide regenerated pressure?",
+     "text": "For the measured bounds on target temperature, density and drift, arbitrary changes in scattering leave wall pressure below 597000 Pa at the required incidence. The reacting core exceeds 636000 Pa near the declared gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state the hypotheses and separate the physical reductions from their Lean proofs.",
+   "boundary": "The test using a smooth spatial profile permits wall and gate averages. A second estimate covers arbitrary rate changes under measured bounds on the collision gains.",
+   "evidence": [
+    {
+     "label": "Research graph and proofs",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-electron-count",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What can the field geometry and electron count sustain?",
+   "lead": "The filled vacuum field has a low-winding central region. At the material, the measured gross energy supply also limits the cold electron count for a population independent of gyrophase.",
+   "metrics": [
+    {
+     "value": ">20%",
+     "label": "Fraction of the vessel enclosed by the additional low-transform magnetic torus"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the vessel lies inside the low-transform core?",
+     "text": "An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many cold electrons can reach the wall within its power budget?",
+     "text": "At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state the hypotheses and separate the physical reductions from their Lean proofs.",
+   "boundary": "The two original marked tori retain their assigned rotations. The dense angular distributions satisfy the instantaneous wall tests and require their own kinetic history.",
+   "evidence": [
+    {
+     "label": "Research graph and proofs",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",
