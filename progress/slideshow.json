@@ -2288,6 +2288,46 @@
    ]
   },
   {
+   "id": "shaped-wall-returning-population",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can an edge pass every instantaneous test and still fail during the pulse?",
+   "lead": "The pressure increase can be met at fixed particle count and kinetic energy by changing which momenta carry the pressure. Short return flights test whether a plasma can make that change.",
+   "metrics": [
+    {
+     "value": "470 W/m²",
+     "label": "Upper gross flux of the constructed wall spectra against the 600 W/m² cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What reaches the wall when local thermal targets vary?",
+     "text": "The tested density and pressure interval guarantees a thermal electron component carrying over 11850 J/m³. Through 21 cm at unit minimum relaxation it produces more than 932 J/m² in 1.5 s, even when the temperature and density vary.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which wall spectra track the burn at fixed particle energy?",
+     "text": "Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can returning particles realize those wall spectra?",
+     "text": "The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The exact trial is excluded for every admissible relaxation schedule under the tested kinetic and material conditions.",
+   "boundary": "The empty-band proof uses the detailed spectra. The separate finite-power exclusion uses a measured bound on the spatial variation of the collision rate.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

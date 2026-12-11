@@ -39,6 +39,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can returning particles realize those wall spectra? (11 December, N-418).** The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated. [Proof and scope](notes/theory/shaped-wall-returning-trace-gap.md)
+
+**Which wall spectra track the burn at fixed particle energy? (11 December, N-417).** Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m². [Proof and scope](notes/theory/shaped-wall-conservative-edge-trace.md)
+
+**What reaches the wall when local thermal targets vary? (11 December, N-416).** The tested density and pressure interval guarantees a thermal electron component carrying over 11850 J/m³. Through 21 cm at unit minimum relaxation it produces more than 932 J/m² in 1.5 s, even when the temperature and density vary. [Proof and scope](notes/theory/shaped-wall-variable-target-refill.md)
+
 **Can the dense cold fuel supply the missing reactions? (11 December, N-415).** The original dense homogeneous cold buffer produces fewer than 4.35 × 10¹⁰ D–T events per cubic metre in 1.5 s. Even admitting all possible transition births, the specified fuel-rich shaped layout has gain below 1.583 at uniform endpoint pressure. [Proof and scope](notes/theory/shaped-wall-cold-fuel-yield.md)
 
 **Which core volumes can pay for a pressure-loaded vessel? (11 December, N-414).** The fuel-separated layout has absorbed gain below 1.534 on every prefix through 1.5 s at equal pressure. A wider protected core clears 1.935 at the endpoint, but its direct buffer continuation fails the 100 eV edge test. [Proof and scope](notes/theory/shaped-wall-exterior-burn-budget.md)

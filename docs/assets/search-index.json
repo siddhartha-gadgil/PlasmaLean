@@ -306,6 +306,12 @@
     "text": "can the burn pay for pressure throughout the vessel? the charged energy balance and tritium count put a price on an exterior matching the hot-core pressure. moving the hot cut outward changes the answer even on the same magnetic wall. a narrow hot core misses the 1.69 target in both specified fuel-poor and fuel-rich layouts."
   },
   {
+    "title": "Can an edge pass every instantaneous test and still fail during the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-returning-population",
+    "text": "can an edge pass every instantaneous test and still fail during the pulse? the pressure increase can be met at fixed particle count and kinetic energy by changing which momenta carry the pressure. short return flights test whether a plasma can make that change. the exact trial is excluded for every admissible relaxation schedule under the tested kinetic and material conditions."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5338,6 +5344,24 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-the-original-dense-cold-fuel-does-not-supply-the-missing-fusion-yield-n-415",
     "text": "11 december 2026 — the original dense cold fuel does not supply the missing fusion yield (n-415) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure determines a common thermal electron source even when the gas changes (N-416)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-determines-a-common-thermal-electron-source-even-when-the-gas-changes-n-416",
+    "text": "11 december 2026 — pressure determines a common thermal electron source even when the gas changes (n-416) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Fixed-energy wall spectra track the full nominal pressure curve (N-417)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-fixed-energy-wall-spectra-track-the-full-nominal-pressure-curve-n-417",
+    "text": "11 december 2026 — fixed-energy wall spectra track the full nominal pressure curve (n-417) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Why the fixed-energy, low-incidence wall history fails kinetic transport (N-418)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-why-the-fixed-energy-low-incidence-wall-history-fails-kinetic-transport-n-418",
+    "text": "11 december 2026 — why the fixed-energy, low-incidence wall history fails kinetic transport (n-418) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

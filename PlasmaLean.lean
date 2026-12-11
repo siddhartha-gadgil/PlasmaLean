@@ -259,6 +259,9 @@ public import PlasmaLean.Design.ToroidalNormalCoverage
 public import PlasmaLean.Design.HomogeneousBufferRigidity
 public import PlasmaLean.Design.ExteriorBurnBudget
 public import PlasmaLean.Design.ColdFuelYield
+public import PlasmaLean.Design.VariableTargetRefill
+public import PlasmaLean.Design.ConservativeEdgeTrace
+public import PlasmaLean.Design.ReturningTraceGap
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

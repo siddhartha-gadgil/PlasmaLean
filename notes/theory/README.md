@@ -634,3 +634,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [How much exterior fusion pays for a pressure-matched vessel?](shaped-wall-exterior-burn-budget.md) (N-414). The fuel-separated layout has absorbed gain below 1.534 on every prefix through 1.5 s at equal pressure. A wider protected core clears 1.935 at the endpoint, but its direct buffer continuation fails the 100 eV edge test.
 
 - [The original dense cold fuel does not supply the missing fusion yield](shaped-wall-cold-fuel-yield.md) (N-415). The original dense homogeneous cold buffer produces fewer than 4.35 × 10¹⁰ D–T events per cubic metre in 1.5 s. Even admitting all possible transition births, the specified fuel-rich shaped layout has gain below 1.583 at uniform endpoint pressure.
+
+- [Pressure determines a common thermal electron source even when the gas changes](shaped-wall-variable-target-refill.md) (N-416). The tested density and pressure interval guarantees a thermal electron component carrying over 11850 J/m³. Through 21 cm at unit minimum relaxation it produces more than 932 J/m² in 1.5 s, even when the temperature and density vary.
+
+- [Fixed-energy wall spectra track the full nominal pressure curve](shaped-wall-conservative-edge-trace.md) (N-417). Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m².
+
+- [Why the fixed-energy, low-incidence wall history fails kinetic transport](shaped-wall-returning-trace-gap.md) (N-418). The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated.
