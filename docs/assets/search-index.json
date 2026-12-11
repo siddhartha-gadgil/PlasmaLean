@@ -336,6 +336,24 @@
     "text": "can the thermal source and the core supply the required particles? returning particles record how much a thermal source can add without exceeding the measured heat. at the core boundary, hot tritons themselves give a separate minimum transmission. complete magnetic returns and the same finite gate exclude the tested thermal repair for every nonnegative local relaxation rate."
   },
   {
+    "title": "Can magnetic currents supply the missing pressure force?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-magnetic-continuation",
+    "text": "can magnetic currents supply the missing pressure force? a fixed magnetic stress preserves the pressure increment across the vessel. an evolving field has to supply the missing stress while respecting the initial electric field, the shape of the flux surfaces and the protected core. magnetic preload alone cannot supply the first rise in pressure on the passive conducting branch."
+  },
+  {
+    "title": "Transmitting fuel across a pressure-controlled transition",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-transmitted-thermal-control",
+    "text": "transmitting fuel across a pressure-controlled transition tritium can move through a graded buffer throughout the finite pulse on a prescribed guide. the actual hot plasma and buffer have opposite pressure responses to changing the collision rate. adjusting both ion and electron spectra enlarges the set of compatible initial pressure and field derivatives."
+  },
+  {
+    "title": "A reacting core that meets the operating thermometers",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-hot-pulse-control",
+    "text": "a reacting core that meets the operating thermometers one shaped-field trajectory keeps the prescribed pressure and core temperatures for the full pulse. carrying that same electron distribution to the material determines its incident power. the full hot loading releases more than 2.30 times its absorbed charged startup energy in the adopted finite model."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5452,6 +5470,54 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-a-homogeneous-reacting-core-cannot-meet-an-exactly-fuel-free-buffer-at-a-transparent-cut-n-429",
     "text": "11 december 2026 — a homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut (n-429) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Magnetic field change required by exterior pressure production (N-430)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-magnetic-field-change-required-by-exterior-pressure-production-n-430",
+    "text": "11 december 2026 — magnetic field change required by exterior pressure production (n-430) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which magnetic conjugacies preserve force balance in the shaped cavity? (N-431)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-magnetic-conjugacies-preserve-force-balance-in-the-shaped-cavity-n-431",
+    "text": "11 december 2026 — which magnetic conjugacies preserve force balance in the shaped cavity? (n-431) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure feedback across a graded, tritium-transmitting gas (N-432)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-feedback-across-a-graded-tritium-transmitting-gas-n-432",
+    "text": "11 december 2026 — pressure feedback across a graded, tritium-transmitting gas (n-432) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of a pressure or current repair can be hidden outside the hot core? (N-433)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-a-pressure-or-current-repair-can-be-hidden-outside-the-hot-core-n-433",
+    "text": "11 december 2026 — how much of a pressure or current repair can be hidden outside the hot core? (n-433) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A graded hot rim matches the current and cubic pressure response (N-434)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-graded-hot-rim-matches-the-current-and-cubic-pressure-response-n-434",
+    "text": "11 december 2026 — a graded hot rim matches the current and cubic pressure response (n-434) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A changed hot fuel ratio tracks the entire nominal pressure history (N-435)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-changed-hot-fuel-ratio-tracks-the-entire-nominal-pressure-history-n-435",
+    "text": "11 december 2026 — a changed hot fuel ratio tracks the entire nominal pressure history (n-435) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Prepared hot fuel and exact angular transport on a straight guide (N-436)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-prepared-hot-fuel-and-exact-angular-transport-on-a-straight-guide-n-436",
+    "text": "11 december 2026 — prepared hot fuel and exact angular transport on a straight guide (n-436) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The pressure-controlled hot core meets its thermometry floors and fails at the wall (N-437)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-pressure-controlled-hot-core-meets-its-thermometry-floors-and-fails-at-the-wall-n-437",
+    "text": "11 december 2026 — the pressure-controlled hot core meets its thermometry floors and fails at the wall (n-437) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

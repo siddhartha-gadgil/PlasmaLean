@@ -2482,6 +2482,120 @@
    ]
   },
   {
+   "id": "shaped-wall-magnetic-continuation",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can magnetic currents supply the missing pressure force?",
+   "lead": "A fixed magnetic stress preserves the pressure increment across the vessel. An evolving field has to supply the missing stress while respecting the initial electric field, the shape of the flux surfaces and the protected core.",
+   "metrics": [
+    {
+     "value": "39",
+     "label": "Minimum meridional pressure degree for a 100 Pa core-increment tolerance under the stated closed-exterior and wall measurements"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a preloaded magnetic field respond to the first rise in core pressure?",
+     "text": "An initially current-carrying field still fails at ignition for a passive exterior on a stationary conducting vessel with zero initial electric field and the stated finite-current bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which deformations preserve scalar magnetic equilibrium?",
+     "text": "A leafwise metric test characterizes scalar equilibrium in a deformed regular annulus. The actual wall excludes the tested purely radial deformations of toroidal circles. A smooth cylindrical layer supports less than 84 kPa under the stated field and radius limits.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How accurately can a low-degree field protect the wide core?",
+     "text": "An open nominal core excludes an analytic current-bearing magnetic repair. With inert exterior mean and a wall tracking the core increment, a meridional polynomial needs degree at least 39 for 100 Pa accuracy throughout the wide core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Magnetic preload alone cannot supply the first rise in pressure on the passive conducting branch.",
+   "boundary": "Externally driven fields and distributed plasma sources require their own same-state test.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-transmitted-thermal-control",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Transmitting fuel across a pressure-controlled transition",
+   "lead": "Tritium can move through a graded buffer throughout the finite pulse on a prescribed guide. The actual hot plasma and buffer have opposite pressure responses to changing the collision rate.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Exact pressure tracking in the dilute graded straight-guide construction"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can moving tritons enter the buffer while pressure keeps tracking the burn?",
+     "text": "A nonuniform reacting gas tracks the nominal pressure throughout 1.5 s near the buffer on a prescribed straight guide. At the curved hot end a separate five-moment repair matches Maxwell and scalar pressure through second order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can fuel and electron spectra cancel the next electromagnetic response together?",
+     "text": "On the actual curved hot rim, coupled deuterium and electron adjustments give a graded launch with zero current through second order and pressure tracking through third order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Adjusting both ion and electron spectra enlarges the set of compatible initial pressure and field derivatives.",
+   "boundary": "The full-pulse buffer result and the finite-order hot-rim result apply on different domains.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-hot-pulse-control",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "A reacting core that meets the operating thermometers",
+   "lead": "One shaped-field trajectory keeps the prescribed pressure and core temperatures for the full pulse. Carrying that same electron distribution to the material determines its incident power.",
+   "metrics": [
+    {
+     "value": "8 TW/m²",
+     "label": "Lower bound on electron incidence at each material point for the homogeneous hot continuation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a different hot fuel ratio reproduce the whole nominal burn pressure?",
+     "text": "A family with different D/T ratios tracks the nominal pressure on the shaped harmonic field for 1.5 s. The homogeneous material receives over 59 GW/m² from tritons. The simple changed-ratio preparation also misses the electron core floor.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can a graded or angular particle distribution change over the pulse?",
+     "text": "Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the core meet its operating temperatures and survive direct material contact?",
+     "text": "Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The full hot loading releases more than 2.30 times its absorbed charged startup energy in the adopted finite model.",
+   "boundary": "The prescribed material allows 600 W/m². A spatially distinct compatible cold transition is still open.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

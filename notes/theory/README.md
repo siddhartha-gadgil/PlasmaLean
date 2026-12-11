@@ -662,3 +662,19 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A thermal return cannot supply the required cold population at the allowed wall power](shaped-wall-thermal-return-aperture.md) (N-428). On the complete electron return paths in the tested 80 µm layer, the required renewed moment exceeds 239,000 J/m³. The allowed thermal source and peak heat limit supply less than 566 J/m³ at any collision rate.
 
 - [A homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut](shaped-wall-core-tritium-transmission.md) (N-429). The nominal gas sends more than 1.23×10²⁵ tritons per square metre per second across a stationary surface. A sharp tritium-free buffer conflicts with this trace, and a smooth adjoining layer must carry some transmitted fuel.
+
+- [Magnetic field change required by exterior pressure production](shaped-wall-magnetic-pressure-production.md) (N-430). An initially current-carrying field still fails at ignition for a passive exterior on a stationary conducting vessel with zero initial electric field and the stated finite-current bounds.
+
+- [Which magnetic conjugacies preserve force balance in the shaped cavity?](shaped-wall-magnetic-conjugacy.md) (N-431). A leafwise metric test characterizes scalar equilibrium in a deformed regular annulus. The actual wall excludes the tested purely radial deformations of toroidal circles. A smooth cylindrical layer supports less than 84 kPa under the stated field and radius limits.
+
+- [Pressure feedback across a graded, tritium-transmitting gas](shaped-wall-controlled-pressure-transition.md) (N-432). A nonuniform reacting gas tracks the nominal pressure throughout 1.5 s near the buffer on a prescribed straight guide. At the curved hot end a separate five-moment repair matches Maxwell and scalar pressure through second order.
+
+- [How much of a pressure or current repair can be hidden outside the hot core?](shaped-wall-protected-core-continuation.md) (N-433). An open nominal core excludes an analytic current-bearing magnetic repair. With inert exterior mean and a wall tracking the core increment, a meridional polynomial needs degree at least 39 for 100 Pa accuracy throughout the wide core.
+
+- [A graded hot rim matches the current and cubic pressure response](shaped-wall-graded-current-response.md) (N-434). On the actual curved hot rim, coupled deuterium and electron adjustments give a graded launch with zero current through second order and pressure tracking through third order.
+
+- [A changed hot fuel ratio tracks the entire nominal pressure history](shaped-wall-hot-pressure-control.md) (N-435). A family with different D/T ratios tracks the nominal pressure on the shaped harmonic field for 1.5 s. The homogeneous material receives over 59 GW/m² from tritons. The simple changed-ratio preparation also misses the electron core floor.
+
+- [Prepared hot fuel and exact angular transport on a straight guide](shaped-wall-prepared-hot-pulse.md) (N-436). Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide.
+
+- [The pressure-controlled hot core meets its thermometry floors and fails at the wall](shaped-wall-hot-core-thermometry.md) (N-437). Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone.

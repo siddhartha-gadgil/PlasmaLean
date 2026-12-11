@@ -39,6 +39,22 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can the core meet its operating temperatures and survive direct material contact? (11 December, N-437).** Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone. [Proof and scope](notes/theory/shaped-wall-hot-core-thermometry.md)
+
+**What can a graded or angular particle distribution change over the pulse? (11 December, N-436).** Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide. [Proof and scope](notes/theory/shaped-wall-prepared-hot-pulse.md)
+
+**Can a different hot fuel ratio reproduce the whole nominal burn pressure? (11 December, N-435).** A family with different D/T ratios tracks the nominal pressure on the shaped harmonic field for 1.5 s. The homogeneous material receives over 59 GW/m² from tritons. The simple changed-ratio preparation also misses the electron core floor. [Proof and scope](notes/theory/shaped-wall-hot-pressure-control.md)
+
+**Can fuel and electron spectra cancel the next electromagnetic response together? (11 December, N-434).** On the actual curved hot rim, coupled deuterium and electron adjustments give a graded launch with zero current through second order and pressure tracking through third order. [Proof and scope](notes/theory/shaped-wall-graded-current-response.md)
+
+**How accurately can a low-degree field protect the wide core? (11 December, N-433).** An open nominal core excludes an analytic current-bearing magnetic repair. With inert exterior mean and a wall tracking the core increment, a meridional polynomial needs degree at least 39 for 100 Pa accuracy throughout the wide core. [Proof and scope](notes/theory/shaped-wall-protected-core-continuation.md)
+
+**Can moving tritons enter the buffer while pressure keeps tracking the burn? (11 December, N-432).** A nonuniform reacting gas tracks the nominal pressure throughout 1.5 s near the buffer on a prescribed straight guide. At the curved hot end a separate five-moment repair matches Maxwell and scalar pressure through second order. [Proof and scope](notes/theory/shaped-wall-controlled-pressure-transition.md)
+
+**Which deformations preserve scalar magnetic equilibrium? (11 December, N-431).** A leafwise metric test characterizes scalar equilibrium in a deformed regular annulus. The actual wall excludes the tested purely radial deformations of toroidal circles. A smooth cylindrical layer supports less than 84 kPa under the stated field and radius limits. [Proof and scope](notes/theory/shaped-wall-magnetic-conjugacy.md)
+
+**Can a preloaded magnetic field respond to the first rise in core pressure? (11 December, N-430).** An initially current-carrying field still fails at ignition for a passive exterior on a stationary conducting vessel with zero initial electric field and the stated finite-current bounds. [Proof and scope](notes/theory/shaped-wall-magnetic-pressure-production.md)
+
 **Can the protected core meet a tritium-free buffer directly? (11 December, N-429).** The nominal gas sends more than 1.23×10²⁵ tritons per square metre per second across a stationary surface. A sharp tritium-free buffer conflicts with this trace, and a smooth adjoining layer must carry some transmitted fuel. [Proof and scope](notes/theory/shaped-wall-core-tritium-transmission.md)
 
 **Can thermal relaxation supply the missing returning particles? (11 December, N-428).** On the complete electron return paths in the tested 80 µm layer, the required renewed moment exceeds 239,000 J/m³. The allowed thermal source and peak heat limit supply less than 566 J/m³ at any collision rate. [Proof and scope](notes/theory/shaped-wall-thermal-return-aperture.md)

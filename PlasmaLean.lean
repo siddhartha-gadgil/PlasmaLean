@@ -273,6 +273,14 @@ public import PlasmaLean.Design.PressureClockRigidity
 public import PlasmaLean.Design.ExteriorPressureProduction
 public import PlasmaLean.Design.ThermalReturnAperture
 public import PlasmaLean.Design.CoreTritiumTransmission
+public import PlasmaLean.Design.MagneticPressureProduction
+public import PlasmaLean.Design.MagneticConjugacy
+public import PlasmaLean.Design.ControlledPressureTransition
+public import PlasmaLean.Design.ProtectedCoreContinuation
+public import PlasmaLean.Design.GradedCurrentResponse
+public import PlasmaLean.Design.HotPressureControl
+public import PlasmaLean.Design.PreparedHotPulse
+public import PlasmaLean.Design.HotCoreThermometry
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
