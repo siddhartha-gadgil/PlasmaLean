@@ -312,6 +312,12 @@
     "text": "can an edge pass every instantaneous test and still fail during the pulse? the pressure increase can be met at fixed particle count and kinetic energy by changing which momenta carry the pressure. short return flights test whether a plasma can make that change. the exact trial is excluded for every admissible relaxation schedule under the tested kinetic and material conditions."
   },
   {
+    "title": "A gas layer that carries the finite burn pressure to the material",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-transported-edge",
+    "text": "a gas layer that carries the finite burn pressure to the material matching the thermal population at grazing velocities makes it possible to propagate the corrected wall data through a thin layer of the actual vessel. three electron momentum intervals then adjust the pressure and electromagnetic source derivatives. the wall history comes from an explicit transported population for the full 1.5 s gate."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5362,6 +5368,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-why-the-fixed-energy-low-incidence-wall-history-fails-kinetic-transport-n-418",
     "text": "11 december 2026 — why the fixed-energy, low-incidence wall history fails kinetic transport (n-418) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A strictly positive pressure-tracking wall trace with a thermal grazing strip (N-419)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-strictly-positive-pressure-tracking-wall-trace-with-a-thermal-grazing-strip-n-419",
+    "text": "11 december 2026 — a strictly positive pressure-tracking wall trace with a thermal grazing strip (n-419) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Returning electrons detect relaxation above a positive thermal floor (N-420)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-returning-electrons-detect-relaxation-above-a-positive-thermal-floor-n-420",
+    "text": "11 december 2026 — returning electrons detect relaxation above a positive thermal floor (n-420) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A collisionless layer realizing the complete low-incidence wall history (N-421)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-collisionless-layer-realizing-the-complete-low-incidence-wall-history-n-421",
+    "text": "11 december 2026 — a collisionless layer realizing the complete low-incidence wall history (n-421) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Matching pressure, charge and current derivatives at the material throughout the burn (N-422)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-matching-pressure-charge-and-current-derivatives-at-the-material-throughout-the-burn-n-422",
+    "text": "11 december 2026 — matching pressure, charge and current derivatives at the material throughout the burn (n-422) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

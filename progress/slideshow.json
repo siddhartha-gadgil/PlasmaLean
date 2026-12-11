@@ -2328,6 +2328,52 @@
    ]
   },
   {
+   "id": "shaped-wall-transported-edge",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "A gas layer that carries the finite burn pressure to the material",
+   "lead": "Matching the thermal population at grazing velocities makes it possible to propagate the corrected wall data through a thin layer of the actual vessel. Three electron momentum intervals then adjust the pressure and electromagnetic source derivatives.",
+   "metrics": [
+    {
+     "value": "480 W/m²",
+     "label": "Upper gross material incidence after matching the pressure, charge and current derivatives"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the edge carry a positive thermal background?",
+     "text": "A strictly positive D/e trace tracks the 1.5 s burn with constant counts and energies and under 472 W/m² incident power. It equals its own matched thermal state throughout a grazing strip and at all sufficiently high energies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What do returns reveal above a positive thermal background?",
+     "text": "In the specified 3 µm gas neighborhood, 4 ps of rising pressure exclude every fixed heat-admissible repair at sufficiently large finite dilation. Returning 125 eV electrons reveal the rate, and a second population tests it.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a kinetic gas carry the wall spectra for the full finite burn?",
+     "text": "A positive collisionless gas in a nonzero layer of the actual shaped wall realizes the entire 1.5 s material history under 475 W/m². The required initial data, inner inflow and signed transfer are identified.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the transported layer also satisfy the magnetic force at the material?",
+     "text": "The transported positive layer can keep pressure, charge and current gradients zero at the material throughout 1.5 s, with incidence below 480 W/m² and fixed species counts and kinetic energies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The wall history comes from an explicit transported population for the full 1.5 s gate.",
+   "boundary": "The construction supplies inflow at the inner cut and uses the prescribed guide. Exact force balance in an open gas region and a whole-device source for that inflow remain open.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

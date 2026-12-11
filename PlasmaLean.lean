@@ -262,6 +262,10 @@ public import PlasmaLean.Design.ColdFuelYield
 public import PlasmaLean.Design.VariableTargetRefill
 public import PlasmaLean.Design.ConservativeEdgeTrace
 public import PlasmaLean.Design.ReturningTraceGap
+public import PlasmaLean.Design.GrazingThermalTrace
+public import PlasmaLean.Design.ReturningThermalFloor
+public import PlasmaLean.Design.TransportedThermalEdge
+public import PlasmaLean.Design.PressureMatchedEdge
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can the transported layer also satisfy the magnetic force at the material? (11 December, N-422).** The transported positive layer can keep pressure, charge and current gradients zero at the material throughout 1.5 s, with incidence below 480 W/m² and fixed species counts and kinetic energies. [Proof and scope](notes/theory/shaped-wall-pressure-matched-edge.md)
+
+**Can a kinetic gas carry the wall spectra for the full finite burn? (11 December, N-421).** A positive collisionless gas in a nonzero layer of the actual shaped wall realizes the entire 1.5 s material history under 475 W/m². The required initial data, inner inflow and signed transfer are identified. [Proof and scope](notes/theory/shaped-wall-transported-thermal-edge.md)
+
+**What do returns reveal above a positive thermal background? (11 December, N-420).** In the specified 3 µm gas neighborhood, 4 ps of rising pressure exclude every fixed heat-admissible repair at sufficiently large finite dilation. Returning 125 eV electrons reveal the rate, and a second population tests it. [Proof and scope](notes/theory/shaped-wall-returning-thermal-floor.md)
+
+**Can the edge carry a positive thermal background? (11 December, N-419).** A strictly positive D/e trace tracks the 1.5 s burn with constant counts and energies and under 472 W/m² incident power. It equals its own matched thermal state throughout a grazing strip and at all sufficiently high energies. [Proof and scope](notes/theory/shaped-wall-grazing-thermal-trace.md)
+
 **Can returning particles realize those wall spectra? (11 December, N-418).** The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated. [Proof and scope](notes/theory/shaped-wall-returning-trace-gap.md)
 
 **Which wall spectra track the burn at fixed particle energy? (11 December, N-417).** Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m². [Proof and scope](notes/theory/shaped-wall-conservative-edge-trace.md)

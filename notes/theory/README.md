@@ -640,3 +640,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Fixed-energy wall spectra track the full nominal pressure curve](shaped-wall-conservative-edge-trace.md) (N-417). Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m².
 
 - [Why the fixed-energy, low-incidence wall history fails kinetic transport](shaped-wall-returning-trace-gap.md) (N-418). The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated.
+
+- [A strictly positive pressure-tracking wall trace with a thermal grazing strip](shaped-wall-grazing-thermal-trace.md) (N-419). A strictly positive D/e trace tracks the 1.5 s burn with constant counts and energies and under 472 W/m² incident power. It equals its own matched thermal state throughout a grazing strip and at all sufficiently high energies.
+
+- [Returning electrons detect relaxation above a positive thermal floor](shaped-wall-returning-thermal-floor.md) (N-420). In the specified 3 µm gas neighborhood, 4 ps of rising pressure exclude every fixed heat-admissible repair at sufficiently large finite dilation. Returning 125 eV electrons reveal the rate, and a second population tests it.
+
+- [A collisionless layer realizing the complete low-incidence wall history](shaped-wall-transported-thermal-edge.md) (N-421). A positive collisionless gas in a nonzero layer of the actual shaped wall realizes the entire 1.5 s material history under 475 W/m². The required initial data, inner inflow and signed transfer are identified.
+
+- [Matching pressure, charge and current derivatives at the material throughout the burn](shaped-wall-pressure-matched-edge.md) (N-422). The transported positive layer can keep pressure, charge and current gradients zero at the material throughout 1.5 s, with incidence below 480 W/m² and fixed species counts and kinetic energies.
