@@ -241,6 +241,8 @@ public import PlasmaLean.Design.CanonicalBelt
 public import PlasmaLean.Design.CorePressureWindow
 public import PlasmaLean.Design.WallCountCapacity
 public import PlasmaLean.Design.IntegratedIncidence
+public import PlasmaLean.Design.CurvedBeltMomentum
+public import PlasmaLean.Design.AlphaRecoilIncidence
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

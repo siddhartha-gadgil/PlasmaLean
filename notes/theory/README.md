@@ -598,3 +598,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A density ceiling for arbitrary electron directions at the material](shaped-wall-wall-count-capacity.md) (N-396). The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m².
 
 - [A gate-mean incidence ceiling bounds the pressure of the two-beam collar](shaped-wall-integrated-incidence.md) (N-397). For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes.
+
+- [Normal momentum required by the dense cold belt on the shaped vessel](shaped-wall-curved-belt-momentum.md) (N-398). At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations.
+
+- [Wall incidence of the alphas paired with useful neutron recoil](shaped-wall-alpha-recoil-incidence.md) (N-399). Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs.

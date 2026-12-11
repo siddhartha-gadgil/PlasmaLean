@@ -2026,6 +2026,40 @@
    ]
   },
   {
+   "id": "shaped-wall-recoil-power",
+   "title": "Can D–T recoil hold the prepared dense layer in place?",
+   "lead": "The curved material gives cold electrons short paths on which the normal momentum flux in the gas exceeds its value at the wall. The reacting layer would need an inward force to last the full pulse.",
+   "metrics": [
+    {
+     "value": ">5604 J/m²",
+     "label": "Gross first-impact alpha energy required at the wall, against a 900 J/m² operating allowance"
+    }
+   ],
+   "progress": "The birth directions that produce outward mean neutron momentum also aim a fraction of their alpha energy at the material before the gate closes.",
+   "boundary": "The exclusion is for the maintained belt spectra, the nominal first-flight survival, the current-free guide and the stated reaction and gross-incidence model.",
+   "eyebrow": "Research · 11 December 2026",
+   "cards": [
+    {
+     "title": "How much force does the maintained dense belt need on the curved wall?",
+     "text": "At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can reacting fuel supply the force without overheating the wall?",
+     "text": "Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

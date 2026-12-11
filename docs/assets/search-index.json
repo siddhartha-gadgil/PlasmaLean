@@ -264,6 +264,12 @@
     "text": "what do averaged material measurements rule out? the wall counts electrons with arbitrary directions. on the prepared reacting exterior, the total energy of the original fast particles also constrains how much pressure can change before the gate ends. each study compares quantities measured in a single specified geometry or pulse."
   },
   {
+    "title": "Can D–T recoil hold the prepared dense layer in place?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-recoil-power",
+    "text": "can d–t recoil hold the prepared dense layer in place? the curved material gives cold electrons short paths on which the normal momentum flux in the gas exceeds its value at the wall. the reacting layer would need an inward force to last the full pulse. the birth directions that produce outward mean neutron momentum also aim a fraction of their alpha energy at the material before the gate closes."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5188,6 +5194,18 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-a-gate-mean-incidence-ceiling-bounds-the-pressure-of-the-two-beam-collar-n-397",
     "text": "11 december 2026 — a gate-mean incidence ceiling bounds the pressure of the two-beam collar (n-397) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Normal momentum required by the dense cold belt on the shaped vessel (N-398)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-normal-momentum-required-by-the-dense-cold-belt-on-the-shaped-vessel-n-398",
+    "text": "11 december 2026 — normal momentum required by the dense cold belt on the shaped vessel (n-398) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Wall incidence of the alphas paired with useful neutron recoil (N-399)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-wall-incidence-of-the-alphas-paired-with-useful-neutron-recoil-n-399",
+    "text": "11 december 2026 — wall incidence of the alphas paired with useful neutron recoil (n-399) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

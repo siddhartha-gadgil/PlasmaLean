@@ -39,6 +39,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can reacting fuel supply the force without overheating the wall? (11 December, N-399).** Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs. [Proof and scope](notes/theory/shaped-wall-alpha-recoil-incidence.md)
+
+**How much force does the maintained dense belt need on the curved wall? (11 December, N-398).** At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations. [Proof and scope](notes/theory/shaped-wall-curved-belt-momentum.md)
+
 **Can time averaging hide the difference in core and outer pressure? (11 December, N-397).** For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes. [Proof and scope](notes/theory/shaped-wall-integrated-incidence.md)
 
 **What is the wall density ceiling with arbitrary electron directions? (11 December, N-396).** The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m². [Proof and scope](notes/theory/shaped-wall-wall-count-capacity.md)
