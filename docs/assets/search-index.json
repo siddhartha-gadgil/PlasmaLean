@@ -318,6 +318,24 @@
     "text": "a gas layer that carries the finite burn pressure to the material matching the thermal population at grazing velocities makes it possible to propagate the corrected wall data through a thin layer of the actual vessel. three electron momentum intervals then adjust the pressure and electromagnetic source derivatives. the wall history comes from an explicit transported population for the full 1.5 s gate."
   },
   {
+    "title": "Where can the returning wall particles come from?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-closed-return-supply",
+    "text": "where can the returning wall particles come from? short magnetic returns carry the history of the same particles back to the wall. a separate high-rigidity construction gives each programmed particle just one encounter during the pulse. both the renewal test and the positive closed kinetic construction use finite observation times."
+  },
+  {
+    "title": "Where does the pressure outside the hot core come from?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-open-collar-pressure",
+    "text": "where does the pressure outside the hot core come from? a wall pressure history fixes moments of the particles that enter the gas. their different transit times constrain the pressure within the layer. a second test measures how much scalar pressure the whole exterior must produce. the two-endpoint material law fails exact scalar force balance on any open subinterval of the burn."
+  },
+  {
+    "title": "Can the thermal source and the core supply the required particles?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-source-supply",
+    "text": "can the thermal source and the core supply the required particles? returning particles record how much a thermal source can add without exceeding the measured heat. at the core boundary, hot tritons themselves give a separate minimum transmission. complete magnetic returns and the same finite gate exclude the tested thermal repair for every nonnegative local relaxation rate."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5392,6 +5410,48 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-matching-pressure-charge-and-current-derivatives-at-the-material-throughout-the-burn-n-422",
     "text": "11 december 2026 — matching pressure, charge and current derivatives at the material throughout the burn (n-422) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Returning electrons require new cold pressure at the material (N-423)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-returning-electrons-require-new-cold-pressure-at-the-material-n-423",
+    "text": "11 december 2026 — returning electrons require new cold pressure at the material (n-423) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An electrostatic sheath and the two returning wall populations (N-424)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-electrostatic-sheath-and-the-two-returning-wall-populations-n-424",
+    "text": "11 december 2026 — an electrostatic sheath and the two returning wall populations (n-424) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A closed collisionless vessel realizes the material history from initial data (N-425)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-closed-collisionless-vessel-realizes-the-material-history-from-initial-data-n-425",
+    "text": "11 december 2026 — a closed collisionless vessel realizes the material history from initial data (n-425) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Flight-time moments exclude exact pressure balance for the affine wall spectra (N-426)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-flight-time-moments-exclude-exact-pressure-balance-for-the-affine-wall-spectra-n-426",
+    "text": "11 december 2026 — flight-time moments exclude exact pressure balance for the affine wall spectra (n-426) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Finite pressure production required outside the protected core (N-427)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-finite-pressure-production-required-outside-the-protected-core-n-427",
+    "text": "11 december 2026 — finite pressure production required outside the protected core (n-427) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A thermal return cannot supply the required cold population at the allowed wall power (N-428)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-thermal-return-cannot-supply-the-required-cold-population-at-the-allowed-wall-power-n-428",
+    "text": "11 december 2026 — a thermal return cannot supply the required cold population at the allowed wall power (n-428) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut (N-429)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-homogeneous-reacting-core-cannot-meet-an-exactly-fuel-free-buffer-at-a-transparent-cut-n-429",
+    "text": "11 december 2026 — a homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut (n-429) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

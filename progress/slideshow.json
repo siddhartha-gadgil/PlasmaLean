@@ -2374,6 +2374,114 @@
    ]
   },
   {
+   "id": "shaped-wall-closed-return-supply",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Where can the returning wall particles come from?",
+   "lead": "Short magnetic returns carry the history of the same particles back to the wall. A separate high-rigidity construction gives each programmed particle just one encounter during the pulse.",
+   "metrics": [
+    {
+     "value": "425 W/m²",
+     "label": "Upper gross incidence for the closed initial loading"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the late electron population must be renewed?",
+     "text": "Complete returns through an 80 µm gas layer require more than 239 kJ/m³ of regenerated electron kinetic energy at the material for each fixed smooth trace at sufficiently large finite dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a static electric sheath remove the conflicting returns?",
+     "text": "For the fixed tested spectra, monotone distance sheaths of either sign still admit incompatible returns at large finite dilation. Bounded space charge also excludes a sign-changing distance sheath through the first 3 nm under the stated gas measurements.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can initial particles supply the changing material pressure?",
+     "text": "A closed collisionless gas supplies the wall history from initial data alone at less than 425 W/m². Its programmed particles cost below 258 J/m² of wall area and have individual energies above 2×10¹⁹ eV.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Both the renewal test and the positive closed kinetic construction use finite observation times.",
+   "boundary": "The closed model needs particles above 2×10¹⁹ eV on a sufficiently large vessel. The source-free guide is prescribed.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-open-collar-pressure",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Where does the pressure outside the hot core come from?",
+   "lead": "A wall pressure history fixes moments of the particles that enter the gas. Their different transit times constrain the pressure within the layer. A second test measures how much scalar pressure the whole exterior must produce.",
+   "metrics": [
+    {
+     "value": "0.286",
+     "label": "Lower average integrated relaxation dose for a fuel-free exterior under the stated matching law"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the transported wall spectra sustain exact pressure in an open layer?",
+     "text": "The implemented two-endpoint spectra fail exact scalar force balance on every positive-thickness collar and every open pulse subinterval. The separate closed loading also fails on each fixed local collar at sufficiently large dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which plasma outside the hot core must produce scalar pressure?",
+     "text": "A collisionless exterior fails independently of its spectra and initial loading. A fuel-free thermal relaxation exterior needs an average integrated dose above 0.286 over the nominal 1.5 s gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The two-endpoint material law fails exact scalar force balance on any open subinterval of the burn.",
+   "boundary": "Current-carrying fields or a source-bearing exterior with a different particle history require a new common-state test.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-thermal-source-supply",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the thermal source and the core supply the required particles?",
+   "lead": "Returning particles record how much a thermal source can add without exceeding the measured heat. At the core boundary, hot tritons themselves give a separate minimum transmission.",
+   "metrics": [
+    {
+     "value": "566 J/m³",
+     "label": "Upper renewed electron moment at the tested peak heat and count"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can thermal relaxation supply the missing returning particles?",
+     "text": "On the complete electron return paths in the tested 80 µm layer, the required renewed moment exceeds 239,000 J/m³. The allowed thermal source and peak heat limit supply less than 566 J/m³ at any collision rate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the protected core meet a tritium-free buffer directly?",
+     "text": "The nominal gas sends more than 1.23×10²⁵ tritons per square metre per second across a stationary surface. A sharp tritium-free buffer conflicts with this trace, and a smooth adjoining layer must carry some transmitted fuel.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Complete magnetic returns and the same finite gate exclude the tested thermal repair for every nonnegative local relaxation rate.",
+   "boundary": "These comparisons require the stated gas-side target measurements and the actual transmitted core trace.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

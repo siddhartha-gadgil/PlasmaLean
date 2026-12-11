@@ -266,6 +266,13 @@ public import PlasmaLean.Design.GrazingThermalTrace
 public import PlasmaLean.Design.ReturningThermalFloor
 public import PlasmaLean.Design.TransportedThermalEdge
 public import PlasmaLean.Design.PressureMatchedEdge
+public import PlasmaLean.Design.WallReturnAveraging
+public import PlasmaLean.Design.ElectrostaticEdgeBarrier
+public import PlasmaLean.Design.KineticAnnularExtension
+public import PlasmaLean.Design.PressureClockRigidity
+public import PlasmaLean.Design.ExteriorPressureProduction
+public import PlasmaLean.Design.ThermalReturnAperture
+public import PlasmaLean.Design.CoreTritiumTransmission
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

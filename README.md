@@ -39,6 +39,20 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can the protected core meet a tritium-free buffer directly? (11 December, N-429).** The nominal gas sends more than 1.23×10²⁵ tritons per square metre per second across a stationary surface. A sharp tritium-free buffer conflicts with this trace, and a smooth adjoining layer must carry some transmitted fuel. [Proof and scope](notes/theory/shaped-wall-core-tritium-transmission.md)
+
+**Can thermal relaxation supply the missing returning particles? (11 December, N-428).** On the complete electron return paths in the tested 80 µm layer, the required renewed moment exceeds 239,000 J/m³. The allowed thermal source and peak heat limit supply less than 566 J/m³ at any collision rate. [Proof and scope](notes/theory/shaped-wall-thermal-return-aperture.md)
+
+**Which plasma outside the hot core must produce scalar pressure? (11 December, N-427).** A collisionless exterior fails independently of its spectra and initial loading. A fuel-free thermal relaxation exterior needs an average integrated dose above 0.286 over the nominal 1.5 s gate. [Proof and scope](notes/theory/shaped-wall-exterior-pressure-production.md)
+
+**Can the transported wall spectra sustain exact pressure in an open layer? (11 December, N-426).** The implemented two-endpoint spectra fail exact scalar force balance on every positive-thickness collar and every open pulse subinterval. The separate closed loading also fails on each fixed local collar at sufficiently large dilation. [Proof and scope](notes/theory/shaped-wall-pressure-clock-rigidity.md)
+
+**Can initial particles supply the changing material pressure? (11 December, N-425).** A closed collisionless gas supplies the wall history from initial data alone at less than 425 W/m². Its programmed particles cost below 258 J/m² of wall area and have individual energies above 2×10¹⁹ eV. [Proof and scope](notes/theory/shaped-wall-kinetic-annular-extension.md)
+
+**Can a static electric sheath remove the conflicting returns? (11 December, N-424).** For the fixed tested spectra, monotone distance sheaths of either sign still admit incompatible returns at large finite dilation. Bounded space charge also excludes a sign-changing distance sheath through the first 3 nm under the stated gas measurements. [Proof and scope](notes/theory/shaped-wall-electrostatic-edge-barrier.md)
+
+**How much of the late electron population must be renewed? (11 December, N-423).** Complete returns through an 80 µm gas layer require more than 239 kJ/m³ of regenerated electron kinetic energy at the material for each fixed smooth trace at sufficiently large finite dilation. [Proof and scope](notes/theory/shaped-wall-return-averaging.md)
+
 **Can the transported layer also satisfy the magnetic force at the material? (11 December, N-422).** The transported positive layer can keep pressure, charge and current gradients zero at the material throughout 1.5 s, with incidence below 480 W/m² and fixed species counts and kinetic energies. [Proof and scope](notes/theory/shaped-wall-pressure-matched-edge.md)
 
 **Can a kinetic gas carry the wall spectra for the full finite burn? (11 December, N-421).** A positive collisionless gas in a nonzero layer of the actual shaped wall realizes the entire 1.5 s material history under 475 W/m². The required initial data, inner inflow and signed transfer are identified. [Proof and scope](notes/theory/shaped-wall-transported-thermal-edge.md)
