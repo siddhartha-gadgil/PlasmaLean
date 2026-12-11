@@ -1952,6 +1952,80 @@
    ]
   },
   {
+   "id": "shaped-wall-dense-wall-histories",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which dense wall spectra persist for the pulse?",
+   "lead": "The temperature and power limits admit cold electrons in narrow bands of momentum directions. Their subsequent orbits determine whether the low incidence can persist.",
+   "metrics": [
+    {
+     "value": ">695 W/m²",
+     "label": "Gate mean from a subset of the cold electrons for the normal extension at the nominal rate"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Does the dense angular belt survive magnetic rotation?",
+     "text": "Continuing the dense wall belt by the material normal into the first 0.1 μm of gas produces mean gross incidence above 1480 W/m² collisionlessly and above 695 W/m² at the nominal collision rate. This includes weak shaping at each fixed minor radius of at least 1 mm.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can conserved momenta continue the measured wall belt?",
+     "text": "In a flat 5 T guide, wall-connected electrons 1.63 nm inside the gas supply more normal stress than all particles at the wall. Maintaining this trace for 1.5 s also exhausts the available momentum in the stated collisionless current-free slab.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the dense wall spectrum have enough pressure capacity for the core?",
+     "text": "The stated homogeneous reacting core stays within the dense spectrum’s instantaneous pressure capacity through the 1.5-second gate under the hypotheses of the note.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each study compares quantities measured in a single specified geometry or pulse.",
+   "boundary": "Repeated wall impacts apply to the stated extension on the shaped wall. The independent momentum test concerns a flat guide and traces held fixed.",
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-averaged-inventory",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What do averaged material measurements rule out?",
+   "lead": "The wall counts electrons with arbitrary directions. On the prepared reacting exterior, the total energy of the original fast particles also constrains how much pressure can change before the gate ends.",
+   "metrics": [
+    {
+     "value": "1.923 MPa",
+     "label": "Upper bound on the measured D, T and electron pressure from thermometry and gross incidence"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What is the wall density ceiling with arbitrary electron directions?",
+     "text": "The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can time averaging hide the difference in core and outer pressure?",
+     "text": "For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each study compares quantities measured in a single specified geometry or pulse.",
+   "boundary": "The density bound uses the spin ceiling, charge balance and measured raw moments. The bulk-pressure test uses the original preparation and the prescribed guide.",
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-repeated-filaments",
    "eyebrow": "Research · 11 December 2026",
    "title": "How many localized coils could make the exact guide?",

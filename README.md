@@ -39,6 +39,16 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can time averaging hide the difference in core and outer pressure? (11 December, N-397).** For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes. [Proof and scope](notes/theory/shaped-wall-integrated-incidence.md)
+
+**What is the wall density ceiling with arbitrary electron directions? (11 December, N-396).** The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m². [Proof and scope](notes/theory/shaped-wall-wall-count-capacity.md)
+
+**Does the dense wall spectrum have enough pressure capacity for the core? (11 December, N-395).** The stated homogeneous reacting core stays within the dense spectrum’s instantaneous pressure capacity through the 1.5-second gate under the hypotheses of the note. [Proof and scope](notes/theory/shaped-wall-core-pressure-window.md)
+
+**Can conserved momenta continue the measured wall belt? (11 December, N-394).** In a flat 5 T guide, wall-connected electrons 1.63 nm inside the gas supply more normal stress than all particles at the wall. Maintaining this trace for 1.5 s also exhausts the available momentum in the stated collisionless current-free slab. [Proof and scope](notes/theory/shaped-wall-canonical-belt.md)
+
+**Does the dense angular belt survive magnetic rotation? (11 December, N-393).** Continuing the dense wall belt by the material normal into the first 0.1 μm of gas produces mean gross incidence above 1480 W/m² collisionlessly and above 695 W/m² at the nominal collision rate. This includes weak shaping at each fixed minor radius of at least 1 mm. [Proof and scope](notes/theory/shaped-wall-dense-belt-evolution.md)
+
 **How many cold electrons can reach the wall within its power budget? (11 December, N-392).** At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m². [Proof and scope](notes/theory/shaped-wall-gyrophase-density.md)
 
 **How much of the vessel lies inside the low-transform core? (11 December, N-391).** An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8. [Proof and scope](notes/theory/shaped-wall-vacuum-return.md)

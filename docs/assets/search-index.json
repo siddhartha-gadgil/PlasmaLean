@@ -252,6 +252,18 @@
     "text": "what can the field geometry and electron count sustain? the filled vacuum field has a low-winding central region. at the material, the measured gross energy supply also limits the cold electron count for a population independent of gyrophase. the linked research notes state the hypotheses and separate the physical reductions from their lean proofs."
   },
   {
+    "title": "Which dense wall spectra persist for the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-dense-wall-histories",
+    "text": "which dense wall spectra persist for the pulse? the temperature and power limits admit cold electrons in narrow bands of momentum directions. their subsequent orbits determine whether the low incidence can persist. each study compares quantities measured in a single specified geometry or pulse."
+  },
+  {
+    "title": "What do averaged material measurements rule out?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-averaged-inventory",
+    "text": "what do averaged material measurements rule out? the wall counts electrons with arbitrary directions. on the prepared reacting exterior, the total energy of the original fast particles also constrains how much pressure can change before the gate ends. each study compares quantities measured in a single specified geometry or pulse."
+  },
+  {
     "title": "How many localized coils could make the exact guide?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-repeated-filaments",
@@ -5146,6 +5158,36 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-how-many-cold-electrons-can-the-wall-accommodate-n-392",
     "text": "11 december 2026 — how many cold electrons can the wall accommodate? (n-392) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The dense cold electron belt rotates into the shaped wall (N-393)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-dense-cold-electron-belt-rotates-into-the-shaped-wall-n-393",
+    "text": "11 december 2026 — the dense cold electron belt rotates into the shaped wall (n-393) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A cold electron belt forces a normal-stress rise inside a flat magnetic wall (N-394)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-cold-electron-belt-forces-a-normal-stress-rise-inside-a-flat-magnetic-wall-n-394",
+    "text": "11 december 2026 — a cold electron belt forces a normal-stress rise inside a flat magnetic wall (n-394) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The protected core stays inside the wall pressure window (N-395)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-protected-core-stays-inside-the-wall-pressure-window-n-395",
+    "text": "11 december 2026 — the protected core stays inside the wall pressure window (n-395) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A density ceiling for arbitrary electron directions at the material (N-396)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-density-ceiling-for-arbitrary-electron-directions-at-the-material-n-396",
+    "text": "11 december 2026 — a density ceiling for arbitrary electron directions at the material (n-396) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A gate-mean incidence ceiling bounds the pressure of the two-beam collar (N-397)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-gate-mean-incidence-ceiling-bounds-the-pressure-of-the-two-beam-collar-n-397",
+    "text": "11 december 2026 — a gate-mean incidence ceiling bounds the pressure of the two-beam collar (n-397) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

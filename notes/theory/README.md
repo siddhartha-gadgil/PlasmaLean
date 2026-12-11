@@ -588,3 +588,13 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A magnetic axis and a low-transform inner region of the shaped vacuum field](shaped-wall-vacuum-return.md) (N-391). An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8.
 
 - [How many cold electrons can the wall accommodate?](shaped-wall-gyrophase-density.md) (N-392). At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m².
+
+- [The dense cold electron belt rotates into the shaped wall](shaped-wall-dense-belt-evolution.md) (N-393). Continuing the dense wall belt by the material normal into the first 0.1 μm of gas produces mean gross incidence above 1480 W/m² collisionlessly and above 695 W/m² at the nominal collision rate. This includes weak shaping at each fixed minor radius of at least 1 mm.
+
+- [A cold electron belt forces a normal-stress rise inside a flat magnetic wall](shaped-wall-canonical-belt.md) (N-394). In a flat 5 T guide, wall-connected electrons 1.63 nm inside the gas supply more normal stress than all particles at the wall. Maintaining this trace for 1.5 s also exhausts the available momentum in the stated collisionless current-free slab.
+
+- [The protected core stays inside the wall pressure window](shaped-wall-core-pressure-window.md) (N-395). The stated homogeneous reacting core stays within the dense spectrum’s instantaneous pressure capacity through the 1.5-second gate under the hypotheses of the note.
+
+- [A density ceiling for arbitrary electron directions at the material](shaped-wall-wall-count-capacity.md) (N-396). The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m².
+
+- [A gate-mean incidence ceiling bounds the pressure of the two-beam collar](shaped-wall-integrated-incidence.md) (N-397). For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes.
