@@ -93,6 +93,8 @@ public import PlasmaLean.Theory.Fields.ExteriorExpansion
 public import PlasmaLean.Theory.Fields.LeadingMultipole
 public import PlasmaLean.Theory.Fields.LeadingPotential
 public import PlasmaLean.Theory.Fields.NullConeAlgebra
+public import PlasmaLean.Theory.Fields.NullConePoly
+public import PlasmaLean.Theory.Fields.NullConeBridge
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
