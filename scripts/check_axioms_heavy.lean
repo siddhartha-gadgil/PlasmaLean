@@ -224,6 +224,7 @@ import PlasmaLean.Design.DommaschkOppositeInnerTrajectory
 import PlasmaLean.Design.DommaschkPeriodicCollarCartesian
 import PlasmaLean.Design.DommaschkHeightBandActionExit
 import PlasmaLean.Theory.Fields.PoleJetCore
+import PlasmaLean.Theory.Fields.PoleJetModes
 
 /-! Audit all declarations owned by project modules in the import closure (the on-demand top
 modules and everything they import). Fails on any non-standard axiom. -/
@@ -841,3 +842,5 @@ run_cmd do
 #print axioms PlasmaLean.Design.DommaschkHeightBandActionExit.stays_inside
 #print axioms PlasmaLean.Design.DommaschkHeightBandActionExit.stays_inside_of_correction
 #print axioms PlasmaLean.Design.DommaschkHeightBandActionExit.guard
+#print axioms PlasmaLean.Fields.PoleJet.pole_eq_zero
+#print axioms PlasmaLean.Fields.PoleJet.modes_eq_one
