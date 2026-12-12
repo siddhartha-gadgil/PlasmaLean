@@ -480,6 +480,7 @@ run_cmd do
 #print axioms PlasmaLean.Fields.QSRank.rankForm_conj
 #print axioms PlasmaLean.Fields.QSRank.tendsto_order
 #print axioms PlasmaLean.Fields.QSRank.rankLin_conj_eq
+#print axioms PlasmaLean.Fields.NullCone.rankLin_BV
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
