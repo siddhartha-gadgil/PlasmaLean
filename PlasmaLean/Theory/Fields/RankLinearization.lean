@@ -19,7 +19,8 @@ Part of Q-40 (N-219).
   then `f(s, 0)/s^j → −∂_τ f(0, 0)` (mean value theorem).
 * `rankLin B C x = d/dτ R(B + τ C)(x)|₀`, the linearized rank form, and
   `tendsto_rankForm_div`: if `R(A_s + s^j C_s)(x) = 0` for small `s > 0` (jointly smooth
-  families), then `R(A_s)(x)/s^j → −dR_{A₀}[C₀](x)`. The parameter calculus `PSmoothP`
+  families), then `R(A_s)(x)/s^j → −dR_{A₀}[C₀](x)`; `rankLin_add`: `dR_B` is additive in
+  the direction for fields smooth near `x`. The parameter calculus `PSmoothP`
   generalizes `PSmooth` to a parameter in any normed space.
 * `exists_taylor_param`: `u(s y) = Σ_{k<N} s^k p_k(y) + s^N g(s, y)` with `g` jointly smooth
   and `g(0, ·) = p_N` (Hadamard's lemma with parameters).
@@ -233,6 +234,48 @@ theorem tendsto_rankForm_div {A C : ℝ → Space → Space} {x : Space} {j : �
   rw [hlin] at key
   refine key.congr fun s => ?_
   simp only [hf, hΦ, zero_smul, add_zero]
+
+/-- `(τ₁, τ₂) ↦ R(B + τ₁ C₁ + τ₂ C₂)(x)` is smooth for fields smooth near `x`. -/
+theorem contDiffAt_rankForm_two {B C₁ C₂ : Space → Space} {x : Space}
+    (hB : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ B y) (h₁ : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ C₁ y)
+    (h₂ : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ C₂ y) :
+    ContDiffAt ℝ ∞ (fun t : ℝ × ℝ => rankForm (fun y => B y + t.1 • C₁ y + t.2 • C₂ y) x) 0 := by
+  set Φ : ℝ × ℝ → Space → Space := fun t y => B y + t.1 • C₁ y + t.2 • C₂ y
+  have hπ : Tendsto (fun w : (ℝ × ℝ) × Space => w.2) (𝓝 ((0 : ℝ × ℝ), x)) (𝓝 x) :=
+    continuous_snd.tendsto _
+  have hsm : ∀ᶠ w in 𝓝 ((0 : ℝ × ℝ), x), PSmoothP Φ w := by
+    filter_upwards [hπ.eventually hB, hπ.eventually h₁, hπ.eventually h₂] with w e0 e1 e2
+    exact ((e0.comp w contDiffAt_snd).add ((contDiffAt_fst.fst).smul (e1.comp w contDiffAt_snd)))
+      |>.add ((contDiffAt_fst.snd).smul (e2.comp w contDiffAt_snd))
+  exact (PSmoothP.rankForm hsm).comp (0 : ℝ × ℝ) (f := fun t : ℝ × ℝ => (t, x)) (by fun_prop)
+
+/-- **Linearity of `dR_B`** in the direction. -/
+theorem rankLin_add {B C₁ C₂ : Space → Space} {x : Space}
+    (hB : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ B y) (h₁ : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ C₁ y)
+    (h₂ : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ C₂ y) :
+    rankLin B (fun y => C₁ y + C₂ y) x = rankLin B C₁ x + rankLin B C₂ x := by
+  set f : ℝ × ℝ → ℝ := fun t => rankForm (fun y => B y + t.1 • C₁ y + t.2 • C₂ y) x with hfdef
+  have hf : DifferentiableAt ℝ f 0 := (contDiffAt_rankForm_two hB h₁ h₂).differentiableAt (by simp)
+  have key : ∀ v : ℝ × ℝ, deriv (fun τ : ℝ => f (τ • v)) 0 = fderiv ℝ f 0 v := fun v => by
+    have h := hf.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).smul_const v)
+      (by simp)
+    simp only [Function.comp_def, one_smul, id] at h
+    exact h.deriv
+  have e1 : rankLin B (fun y => C₁ y + C₂ y) x =
+      deriv (fun τ : ℝ => f (τ • ((1 : ℝ), (1 : ℝ)))) 0 := by
+    simp only [rankLin, hfdef]
+    congr 1; funext τ; congr 1; funext y
+    simp [smul_add, add_assoc]
+  have e2 : rankLin B C₁ x = deriv (fun τ : ℝ => f (τ • ((1 : ℝ), (0 : ℝ)))) 0 := by
+    simp only [rankLin, hfdef]
+    congr 1; funext τ; congr 1; funext y
+    simp
+  have e3 : rankLin B C₂ x = deriv (fun τ : ℝ => f (τ • ((0 : ℝ), (1 : ℝ)))) 0 := by
+    simp only [rankLin, hfdef]
+    congr 1; funext τ; congr 1; funext y
+    simp
+  rw [e1, e2, e3, key, key, key, ← map_add]
+  norm_num
 
 end Extraction
 
