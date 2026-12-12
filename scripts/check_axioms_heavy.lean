@@ -223,6 +223,7 @@ import PlasmaLean.Design.DommaschkOuterFaceFlight
 import PlasmaLean.Design.DommaschkOppositeInnerTrajectory
 import PlasmaLean.Design.DommaschkPeriodicCollarCartesian
 import PlasmaLean.Design.DommaschkHeightBandActionExit
+import PlasmaLean.Theory.Fields.PoleJetCore
 
 /-! Audit all declarations owned by project modules in the import closure (the on-demand top
 modules and everything they import). Fails on any non-standard axiom. -/

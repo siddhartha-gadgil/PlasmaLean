@@ -148,7 +148,8 @@ theorem Sc_dvd_of_Nc {F : MvPolynomial (Fin 3) ℂ} {L : ℕ} (hF : F.IsHomogene
   rw [hF.eval_smul, h, mul_zero]
 
 theorem laplacian_map_complex (p : Poly) :
-    MvPolynomial.laplacian (map (algebraMap ℝ ℂ) p) = map (algebraMap ℝ ℂ) (MvPolynomial.laplacian p) := by
+    MvPolynomial.laplacian (map (algebraMap ℝ ℂ) p) =
+      map (algebraMap ℝ ℂ) (MvPolynomial.laplacian p) := by
   simp [laplacian_apply, pderiv_map]
 
 theorem normSq_complex : normSq (Fin 3) ℂ = Sc := by

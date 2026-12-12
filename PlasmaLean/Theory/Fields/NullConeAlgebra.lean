@@ -47,6 +47,11 @@ namespace PlasmaLean.Fields.NullCone
 
 open Matrix
 
+-- The generated atoms share the signature `(L H G K M S)`, and the generated identities one simp
+-- set; not every atom uses every variable, nor every identity every simp lemma.
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+
 variable {R : Type*} [CommRing R]
 
 /-- `Q1 = m H² + S G`. -/

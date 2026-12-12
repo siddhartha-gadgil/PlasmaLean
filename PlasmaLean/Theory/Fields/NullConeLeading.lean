@@ -71,14 +71,14 @@ def diagPoly : Poly :=
 
 theorem eq_sum_single (x : Space) : x = ∑ j : Fin 3, x j • EuclideanSpace.single j (1 : ℝ) := by
   ext i
-  simp [Fin.sum_univ_three]
-  fin_cases i <;> simp
+  fin_cases i <;> simp [Fin.sum_univ_three]
 
 theorem diag_apply (x : Space) (i : Fin 3) :
     P (fun _ => x) i =
       ∑ f : Fin l → Fin 3, (∏ k, x (f k)) * P (fun k => EuclideanSpace.single (f k) 1) i := by
   conv_lhs => rw [show (fun _ : Fin l => x) =
-    fun _ => ∑ j : Fin 3, x j • EuclideanSpace.single j (1 : ℝ) from funext fun _ => eq_sum_single x]
+    fun _ => ∑ j : Fin 3, x j • EuclideanSpace.single j (1 : ℝ) from
+      funext fun _ => eq_sum_single x]
   rw [P.map_sum]
   simp only [P.map_smul_univ, WithLp.ofLp_sum, Finset.sum_apply]
   simp [PiLp.smul_apply]
@@ -145,7 +145,7 @@ section Leading
 
 variable {l : ℕ} (P : ContinuousMultilinearMap ℝ (fun _ : Fin l => Space) Space)
 
-theorem leadPot_eq_normPow (hl : 1 ≤ l) (y : Space) :
+theorem leadPot_eq_normPow (_hl : 1 ≤ l) (y : Space) :
     leadPot P y = -((l : ℝ)⁻¹) *
       (‖y‖ ^ (-((2 * l + 1 : ℕ) : ℝ)) * eval y (diagPoly P)) := by
   rw [leadPot_eq, eval_diagPoly, Real.rpow_neg (norm_nonneg _), Real.rpow_natCast]
@@ -169,7 +169,8 @@ theorem normSq_mul_laplacian_diagPoly (hl : 1 ≤ l) {ρ : ℝ}
   have hl0 : ((l : ℝ)⁻¹) ≠ 0 := inv_ne_zero (by exact_mod_cast (by omega : l ≠ 0))
   have hp : ‖x‖ ^ (-((2 * l + 1 : ℕ) : ℝ) - 2) ≠ 0 :=
     (Real.rpow_pos_of_pos (norm_pos_iff.mpr hx0) _).ne'
-  have h2 := (mul_eq_zero.mp ((mul_eq_zero.mp hΔ).resolve_left (neg_ne_zero.mpr hl0))).resolve_left hp
+  have h2 :=
+    (mul_eq_zero.mp ((mul_eq_zero.mp hΔ).resolve_left (neg_ne_zero.mpr hl0))).resolve_left hp
   simp only [map_sub, map_mul, map_natCast] at h2 ⊢
   push_cast at h2 ⊢
   linear_combination h2
@@ -238,7 +239,7 @@ theorem rankForm_Bf_eq_zero (hl : 1 ≤ l) {ρ : ℝ}
   have hev : ∇ (leadPot P) =ᶠ[𝓝 x]
       fun z => (-((l : ℝ)⁻¹)) • Bf (l - 1) (leadPoly P) ((1 : ℝ) • z) :=
     Filter.eventually_of_mem (isOpen_ne.mem_nhds hx0) fun z hz => by
-      show ∇ (leadPot P) z = (-((l : ℝ)⁻¹)) • Bf (l - 1) (leadPoly P) ((1 : ℝ) • z)
+      change ∇ (leadPot P) z = (-((l : ℝ)⁻¹)) • Bf (l - 1) (leadPoly P) ((1 : ℝ) • z)
       rw [one_smul]; exact gradient_leadPot_eq hl hh hz
   have h := hR x hxρ
   rw [rankForm_congr hev, rankForm_smul_comp_smul hc one_ne_zero, one_smul] at h

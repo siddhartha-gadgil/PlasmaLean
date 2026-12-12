@@ -101,6 +101,9 @@ public import PlasmaLean.Theory.Fields.BinaryForms
 public import PlasmaLean.Theory.Fields.LeadingAxis
 public import PlasmaLean.Theory.Fields.RankLinearization
 public import PlasmaLean.Theory.Fields.LinearizedBridge
+public import PlasmaLean.Theory.Fields.PoleJet
+public import PlasmaLean.Theory.Fields.PoleJetForms
+public import PlasmaLean.Theory.Fields.PoleJetArith
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

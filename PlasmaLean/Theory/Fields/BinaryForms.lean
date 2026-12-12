@@ -71,11 +71,15 @@ theorem CI_sq : (Polynomial.C Complex.I : ℂ[X]) ^ 2 = -1 := by
 theorem dNt0 : d (Nt 0) = 1 := by simp [Nt]
 theorem dNt1 : d (Nt 1) = -Polynomial.X := by
   have h2 : (1 : ℂ[X]) + 1 = Polynomial.C 2 := by rw [map_ofNat]; norm_num
-  simp [Nt, Polynomial.derivative_mul]
+  simp only [Nt, one_div, Fin.isValue, cons_val_one, cons_val_zero, derivative_mul, derivative_C,
+    zero_mul, derivative_sub, derivative_one, derivative_X_pow_succ, Nat.cast_one, map_add, map_one,
+    pow_one, zero_sub, mul_neg, zero_add, neg_inj]
   rw [h2, ← mul_assoc, ← Polynomial.C_mul]; norm_num
 theorem dNt2 : d (Nt 2) = Polynomial.C Complex.I * Polynomial.X := by
   have h2 : (1 : ℂ[X]) + 1 = Polynomial.C 2 := by rw [map_ofNat]; norm_num
-  simp [Nt, Polynomial.derivative_mul]
+  simp only [Nt, one_div, Fin.isValue, cons_val, derivative_mul, derivative_C, zero_mul,
+    derivative_one, derivative_X_pow_succ, Nat.cast_one, map_add, map_one, pow_one,
+    zero_add]
   rw [h2, ← mul_assoc, ← Polynomial.C_mul]; congr 2; ring
 
 section Fourteen
