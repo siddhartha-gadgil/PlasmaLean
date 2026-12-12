@@ -13,7 +13,7 @@
 | Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
 | Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity, §10–15) unverified, all falsification tests passed |
-| Lean evidence | `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Lean evidence | `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
 | Last updated | 12 December 2026: created |
 
@@ -144,6 +144,28 @@ So the exterior theorem now splits into a compiled implication (rotational symme
 `K · B = 0` ⇒ no regular axis) and an uncompiled analytic part (decay and weak QS ⇒ that
 symmetry, §10–15), whose concrete predictions passed every falsification test above. The wall
 argument (Stokes on the meridian disk) and the identity return map are not formalized.
+
+**Q-40, step 1 (continuation, using TauCeti).** `Theory/Fields/QSContinuation` (default build):
+a vacuum field has zero vector Laplacian (`VacuumField.laplacian_eq_zero`), so it is harmonic
+(`VacuumField.harmonicOnNhd`) and, by TauCeti's `InnerProductSpace.HarmonicOnNhd.analyticOnNhd`,
+real analytic (`VacuumField.analyticOnNhd`); the rank form is then analytic
+(`QSRank.analyticOnNhd_rankForm`). By the identity principle:
+`VacuumField.rankForm_eq_zero_of_weakQS` (weak QS on one nonempty open subset of a connected
+vacuum region forces `R(B) = 0` on the whole region, note §1), and
+`VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually` (a
+rotational symmetry `[K, B] = 0`, `K · B = 0` near one point holds on the whole region, note §16).
+
+**Q-40, where it stops: unformalized basic mathematics.** The next step (§10) expands the exterior
+potential as `Φ = Σ_k H_k/|x|^(2k+1)` with `H_k` harmonic homogeneous polynomials. Its standard
+proof needs (i) the **Kelvin transform**: `y ↦ |y|⁻¹ Φ(y/|y|²)` is harmonic when `Φ` is
+(Mathlib has only the geometric inversion map `EuclideanGeometry.inversion` and its derivatives),
+and (ii) **removability of an isolated singularity** of a harmonic function in ℝ³ that is `O(|y|)`
+(TauCeti has only the weak-derivative step across countable sets,
+`hasWeakFDerivOn_of_hasFDerivAt_off_countable`, and Weyl's lemma). With these, TauCeti's
+analyticity and `HasFPowerSeriesAt.harmonicAt_apply` (homogeneous Taylor terms are harmonic)
+give the expansion. After it, §11–12 need new algebra on the complex null cone (binary forms,
+root multiplicities), and §13–15 an induction with explicit Legendre computations; the harmonic
+polynomial algebra (Fischer decomposition, `harmonicSubmodule`, orthogonal action) is in TauCeti.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

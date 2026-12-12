@@ -86,6 +86,7 @@ public import PlasmaLean.Sanity.AuditForms
 public import PlasmaLean.Theory.Fields.FormCalculus
 public import PlasmaLean.Theory.Fields.QSRankIdentity
 public import PlasmaLean.Theory.Fields.QSAxisObstruction
+public import PlasmaLean.Theory.Fields.QSContinuation
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

@@ -439,6 +439,13 @@ run_cmd do
 #print axioms PlasmaLean.Fields.QSRank.hessian_rank_le_one
 #print axioms PlasmaLean.Sanity.QSAxisObstruction.instance_hypotheses
 #print axioms PlasmaLean.Sanity.QSAxisObstruction.instance_hessian
+#print axioms PlasmaLean.Vacuum.VacuumField.laplacian_eq_zero
+#print axioms PlasmaLean.Vacuum.VacuumField.harmonicOnNhd
+#print axioms PlasmaLean.Vacuum.VacuumField.analyticOnNhd
+#print axioms PlasmaLean.Fields.QSRank.analyticOnNhd_rankForm
+#print axioms PlasmaLean.Vacuum.VacuumField.rankForm_eq_zero_of_weakQS
+#print axioms PlasmaLean.Vacuum.VacuumField.lieBracket_eq_zero_of_eventually
+#print axioms PlasmaLean.Vacuum.VacuumField.inner_eq_zero_of_eventually
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
