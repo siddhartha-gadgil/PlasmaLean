@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-12",
  "report": "2026-11-23-annular-confinement.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
@@ -36,6 +36,58 @@
     {
      "label": "Original motivation & graphics",
      "href": "index.html#background"
+    }
+   ]
+  },
+  {
+   "id": "period-rigidity",
+   "eyebrow": "Exact quasisymmetry · 12 December 2026",
+   "title": "Exact weak quasisymmetry forces a rank identity; where it fails, the defect is bounded below.",
+   "lead": "A new research note argues that vacuum fields from localized coils cannot be exactly weakly quasisymmetric. Its local core is now a Lean theorem, with a quantitative form the note lacks.",
+   "metrics": [
+    {
+     "value": "R(B) = 0",
+     "label": "dq ∧ dp ∧ dw vanishes wherever a C³ vacuum field is weakly quasisymmetric (q = |B|², p = B·∇q, w = B·∇p)"
+    },
+    {
+     "value": "46080",
+     "label": "R(1,1,1) for the vacuum field (x, 2y, −3z): not weakly quasisymmetric near that point"
+    },
+    {
+     "value": "≥ 1/2",
+     "label": "defect of every unit candidate generator at (1,1,1) for that field"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Rank identity",
+     "text": "WeakQS.rankForm_eq_zero: the generator annihilates q, and p and w because [ξ, B] = 0, so the three gradients have a common kernel.",
+     "status": "Lean verified",
+     "kind": "checked"
+    },
+    {
+     "title": "Quantitative bound",
+     "text": "For every vector field ξ: |R(B)| ‖ξ‖ ≤ max(|ξq|, |ξp|, |ξw|)·G. Approximate quasisymmetry can therefore certify confinement only up to a horizon inversely proportional to |R(B)|/G.",
+     "status": "Lean verified",
+     "kind": "checked"
+    },
+    {
+     "title": "The note's headline",
+     "text": "It excludes exact weak quasisymmetry of decaying vacuum fields from localized coils. No clause of C1–C5 requires exact quasisymmetry, so stellarators are not excluded. The global exterior theorem is plausible but unverified.",
+     "status": "Q-40 open",
+     "kind": "next"
+    }
+   ],
+   "progress": "C1–C5 were not changed in Lean since N-213; their targets were weakened (band form of C2, ε_eff from C5, the helical-mirror route), and none needs exact quasisymmetry.",
+   "boundary": "The bound limits certificates built on approximate quasisymmetry, not true confinement times; KAM tori confine field lines for all time without symmetry.",
+   "evidence": [
+    {
+     "label": "Implementation plan",
+     "href": "implementation-plan.html"
+    },
+    {
+     "label": "Progress report",
+     "href": "progress.html#period-rigidity-and-the-rank-identity-12-december-2026"
     }
    ]
   },

@@ -1,0 +1,162 @@
+# Assessment: "Period integrals and the rigidity of vacuum quasisymmetry", and the rank identity in Lean
+
+## Metadata
+
+| Field | Value |
+| --- | --- |
+| ID | `N-219` |
+| Title | Source assessment of the period-rigidity research note (12 December 2026); the rank identity of weak quasisymmetry, exact and quantitative, in Lean |
+| Kind | source assessment; formalization |
+| Addresses | `G-10` (C2), `G-1` (C1), `Q-16`, `Q-25` (d), `Q-24`; new `Q-40` |
+| Depends on | N-27 (`WeakQS`), N-48 (`WeakQS.lieBracket_eq_zero`), N-32/Q-25 (strong-QS jet obstruction), N-213, N-217, N-218 |
+| Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
+| Produces | `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
+| Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
+| Status | assessment complete; rank identity and its quantitative form **verified**; exterior rigidity theorem unverified (numerical spot checks consistent) |
+| Lean evidence | `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Audit evidence | not audited |
+| Last updated | 12 December 2026: created |
+
+## 1. The C1–C5 conditions now (what changed since 25 November)
+
+No Lean definition of C1–C5 changed after N-213 (`BandSpec`, 25 November). What changed is the
+target of the conditions, in four steps, each weakening what a candidate must show:
+
+| Date | Change | Effect |
+| --- | --- | --- |
+| 25–28 Nov (N-213, user decision) | `BandContract` adopted as the band form of C2, with an acceptance rule (horizon against the bounce time, excursion against the orbit width, support independent of the trapped population) | C2 can be met by **finite-time** confinement of a **stated fraction** of a population; neither omnigeneity nor quasisymmetry is required |
+| 4 Dec (N-217, Helander et al.) | remarks on G-10 and G-2: an ε_eff threshold for C2 should come from C5, not a fixed W7-X value; exact omnigeneity may even be undesirable (electron root) | the chart form of C2 is no longer the natural target |
+| 9 Dec (N-218, helical mirror) | informal construction: a coil-generated Euclidean vacuum field with nested tori and twist (C1) and a localized population capturing at least c ε⁵ (three helices: c ε³) of a Maxwellian over finitely many bounces (Q-39) | a C2-type claim for a small population over a finite number of bounces, with no symmetry at all |
+| — | C1 (embedded tori with \|ι\| ≥ ι_min and bounded current), C3, C4, C5 | unchanged |
+
+Consequence for this source: **no clause of C1–C5 requires exact quasisymmetry.** Exact QS
+enters only as a sufficient route to C2 (the Q-23 bridge, QS ⇒ omnigeneity), and the chart form
+of C2 was already found unsatisfiable on any open region containing a resonant surface of a
+non-integrable field (N-34, 1 November).
+
+## 2. Provenance and summary of the source
+
+- **Source:** `sources/period-rigidity.pdf`, "Period integrals and the rigidity of vacuum
+  quasisymmetry", research draft, 12 December 2026, author "Research note", 23 pages; committed
+  by the user (`f6ef3c5`). SHA-256 `b09ff3d8e0b4f4c4b7d55a1f932a7d6ca5ea4a20649600b5a4de970ac6b32a8e`.
+  Read in full. Its scripts (`periods.py`, `exterior.py`, `cartesian.py`, `wire.py`) are not
+  included and were not run.
+- **Main claims.**
+  1. (§1) **Rank identity.** Exact weak quasisymmetry (B × u = ∇ψ, ∇·u = 0, u(|B|²) = 0, u ≢ 0)
+     of a vacuum field on an open set forces R(B) = dq ∧ dp ∧ dw = 0 there (q = |B|²,
+     p = B·∇q, w = B·∇p), hence on the whole connected analytic domain.
+  2. (§2–3) The circular filament gives an exact example (axisymmetric, zero winding, flux
+     function varying on the wall).
+  3. (§4–9) **Period theorem.** For the hyperelliptic family of harmonic periods built from the
+     null quadric, R(∇Φ) ≢ 0 (Picard–Lefschetz monodromy and determinant certificates).
+  4. (§10–16) **Exterior rigidity theorem.** If D ⊂ ℝ³ is a connected open vacuum region
+     containing {|x| > R₀}, B ≢ 0, B = O(|x|⁻³), and weak QS holds on one open subset of D, then
+     B is rotationally symmetric about a line with K·B = 0; every u is parallel to K; closed
+     field lines have identity return map; a regular magnetic axis, and a nonconstant flux
+     constant on a toroidal wall, are impossible.
+  5. (§17–20) A local version at a filament: a wire satisfying the rank identity in a punctured
+     tube is a circle and the total field is locally axisymmetric.
+  6. (§21) Scope: compact coils with gaps satisfy the connectivity hypothesis; a perfectly
+     enclosing current sheet does not; "approximation is a separate question … no step bounds
+     how small a symmetry error can be".
+
+## 3. Checks
+
+| Claim | Check | Result |
+| --- | --- | --- |
+| §1 rank identity | **proved in Lean** (`WeakQS.rankForm_eq_zero`) for a `C³`, divergence-free field and a `C²` potential, on an open set where the generator does not vanish (the project's `WeakQS` requires that) | **correct** |
+| §1 derivation of `[u, B] = 0` | already compiled (`WeakQS.lieBracket_eq_zero`, N-48) | correct |
+| §1 "a nonzero vector annihilated by three covectors" | `tripleDet_eq_zero_of_inner_eq_zero`, from the expansion `tripleDet_smul` | correct |
+| §11–12 axisymmetry of the leading multipole | `scripts/period_rigidity/check_rank_identity.py` (sympy): R = 0 for the dipole and the axisymmetric quadrupole at two points; R ≠ 0 for (x² − y²)/r⁵ and xz/r⁵ at generic points | consistent |
+| §16 "dq ∧ dp ≠ 0 on a dense set" | dipole: \|dq ∧ dp\| ≈ 0.062 at (1, 0, 1) | consistent |
+| §16 the wall argument | by reading: the bounded side of the level torus lies in Ω (complement of a solid torus is connected to infinity), the meridian is a field line, Stokes gives zero circulation against ∮\|B\| ds > 0 | correct, given the axisymmetry |
+| §10 setup | by reading: B = O(\|x\|⁻³) excludes a monopole; the exterior of a ball is simply connected; rescaling preserves R = 0 (homogeneity) | correct |
+| §21 physical scope | by reading: the monopole of the vector potential of a divergence-free compact current vanishes | correct |
+| §4–9, §13–15, §17–20 | not checked (long symbolic arguments; the source's scripts are not available) | unverified |
+
+No error was found in what was checked.
+
+## 4. What is wrong, or overstated
+
+- **"A stellarator is impossible" does not follow.** The abstract speaks of "an obstruction to
+  obtaining a stellarator with rotational transform from localized coils". The theorem is an
+  obstruction to **exact weak quasisymmetry** of vacuum fields from localized coils. A
+  stellarator in the project's sense (C1–C5) needs neither: C1 is met by vacuum fields with
+  certified embedded tori and transform that are not quasisymmetric (Dommaschk QA2R, the
+  rational stellarator; their non-QS points are certified by Q-25 (c)); C2 is now the band form
+  (finite-time confinement of a stated population). The missing qualifier is "quasisymmetric".
+- **The theorem gives no upper bound on confinement times by itself.** It says nothing about
+  approximate quasisymmetry (the source says so, §21). An upper bound of any kind needs a
+  quantitative version; the rank identity supplies one (below), and it bounds the horizon of
+  confinement **certificates built on an approximately conserved quasisymmetric momentum**, not
+  the true confinement time. All-time confinement of field lines by KAM tori, which uses no
+  symmetry, is untouched (`rationalStellarator_confined_forever_exists`).
+- Consistency with earlier project findings: the chart form of C2 was found unsatisfiable on
+  open regions containing a resonant surface of a non-integrable field (N-34), and the strong-QS
+  jet obstruction (Q-25) excludes strong QS at certified points of both candidates. The source
+  extends this in two directions: weak QS (a weaker hypothesis) and a global statement for
+  decaying fields.
+
+## 5. What is now proved in Lean
+
+`Theory/Fields/QSRankIdentity` (default build):
+
+- `WeakQS.rankForm_eq_zero`: the rank identity (§1), for `WeakQS B ξ ψ T` on an open set `T`,
+  `B` of class `C³` and divergence-free on `T`, `ψ` of class `C²`.
+- `not_weakQS_of_rankForm_ne_zero`: **local impossibility**: `R(B)(x₀) ≠ 0` excludes weak
+  quasisymmetry on every open set containing `x₀`, for every generator and potential.
+- `abs_rankForm_mul_norm_le`, `abs_rankForm_mul_norm_le_max` (**new, quantitative**): for every
+  vector field `ξ`, at every point,
+  `|R(B)| ‖ξ‖ ≤ max(|ξ q|, |ξ p|, |ξ w|) · G`, with
+  `G = ‖∇p‖‖∇w‖ + ‖∇w‖‖∇q‖ + ‖∇q‖‖∇p‖`.
+  So where `R(B) ≠ 0`, every unit-size candidate generator has a quasisymmetry defect at least
+  `|R(B)|/G`. With `along_xi_p_eq` (`ξ p = B(ξ q) + [ξ, B] q`) the defect of `p` is controlled by
+  the derivative of the defect of `q` along `B` and the commutator; similarly for `w`.
+- `along_sub_along`: `V(W f) − W(V f) = [V, W] f` for `C²` scalars.
+
+`Sanity/QSRankIdentity` (default build): for the diagonal linear field `(a₀x₀, a₁x₁, a₂x₂)`
+(vacuum iff `a₀ + a₁ + a₂ = 0`: `diag_fieldDiv`, `diag_fieldCurl`),
+`R = 64 (a₀a₁a₂)² x₀x₁x₂ (a₁ − a₀)(a₂ − a₀)(a₂ − a₁)` (`rankForm_diag`). The axisymmetric
+case `(1, 1, −2)` has `R ≡ 0` (`rankForm_axisymmetric`). For `(1, 2, −3)`,
+`R(1, 1, 1) = 46080` (`rankForm_witness`), so this vacuum field is weakly quasisymmetric on no
+neighbourhood of `(1, 1, 1)` (`not_weakQS_witness`), and every unit vector field has one of the
+three defects at least `1/2` there (`witness_defect_ge_half`).
+
+**The upper bound, precisely.** A confinement certificate from an approximately conserved
+quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
+of the momentum by the defect, so its horizon is of the form `Δ/(C δ)` with `δ` the sup of the
+defect over the region. By `abs_rankForm_mul_norm_le_max`, at any point of the region with
+`R(B) ≠ 0`, `δ ≥ |R(B)| ‖ξ‖ / G`, so every such certificate has horizon at most
+`Δ G / (C |R(B)| ‖ξ‖)`. This is an upper bound on **what the quasisymmetry route can certify**,
+not on how long particles actually stay. The link from the field-level defect `(ξ q, ξ p, ξ w)`
+to the momentum drift is N-43 (Q-29), not yet compiled.
+
+## 6. Techniques
+
+- **Annihilator / triple-product expansion** (`tripleDet_smul`): the exact identity behind both
+  the rank identity and its quantitative form. Reusable for any "three first integrals in three
+  dimensions" argument.
+- **Analytic continuation of a polynomial differential identity** (source §1, §10): not
+  formalized (needs real analyticity of harmonic fields; Mathlib has it only in one complex
+  variable).
+
+## 7. Verdict
+
+The note's local core is correct and is now a compiled theorem with a quantitative strengthening
+the note lacks. The global exterior theorem is plausible: every spot check agrees, but its
+proof is long and unverified here. The headline is overstated: it rules out exactly
+quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
+removes only the exact-QS route to C2, which the contract no longer requires. Its practical
+content, through the quantitative bound, is that approximate quasisymmetry can certify
+confinement only up to a horizon inversely proportional to the computable lower bound
+`|R(B)|/G` of the defect.
+
+## 8. Changes to the graph
+
+| Source item | Note or registry | Result |
+| --- | --- | --- |
+| Whole source; C1–C5 assessment | — | this note, N-219 |
+| §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
+| quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
+| §10–16 exterior theorem | — | new Q-40 (research): formalize, or test with certified multipoles |
+| headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |

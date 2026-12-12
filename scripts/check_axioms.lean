@@ -426,6 +426,14 @@ run_cmd do
 #print axioms PlasmaLean.Sanity.BandSpec.dirac_not_admissible
 #print axioms PlasmaLean.Sanity.BandSpec.quadratic_fixture_not_admissible
 #print axioms PlasmaLean.Sanity.BandSpec.mirror_not_meetsBand
+#print axioms PlasmaLean.Fields.WeakQS.rankForm_eq_zero
+#print axioms PlasmaLean.Fields.QSRank.not_weakQS_of_rankForm_ne_zero
+#print axioms PlasmaLean.Fields.QSRank.abs_rankForm_mul_norm_le_max
+#print axioms PlasmaLean.Fields.QSRank.along_xi_p_eq
+#print axioms PlasmaLean.Sanity.QSRankIdentity.rankForm_diag
+#print axioms PlasmaLean.Sanity.QSRankIdentity.not_weakQS_witness
+#print axioms PlasmaLean.Sanity.QSRankIdentity.witness_defect_ge_half
+#print axioms PlasmaLean.Sanity.QSRankIdentity.rankForm_axisymmetric
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
