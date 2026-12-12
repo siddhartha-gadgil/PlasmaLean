@@ -477,6 +477,9 @@ run_cmd do
 #print axioms PlasmaLean.Fields.NullCone.laplacian_rotGen
 #print axioms PlasmaLean.Fields.NullCone.exists_axis
 #print axioms PlasmaLean.Vacuum.VacuumField.leading_axisymmetric
+#print axioms PlasmaLean.Fields.QSRank.rankForm_conj
+#print axioms PlasmaLean.Fields.QSRank.tendsto_order
+#print axioms PlasmaLean.Fields.QSRank.rankLin_conj_eq
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
