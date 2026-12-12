@@ -508,6 +508,10 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.hasDerivAt_Bf
 #print axioms PlasmaLean.Fields.PoleJet.conj_series
 #print axioms PlasmaLean.Fields.PoleJet.rankForm_comp_add
+#print axioms PlasmaLean.Fields.PoleJet.lieBracket_of_eqv
+#print axioms PlasmaLean.Fields.PoleJet.diag_one_eq_zero_of_decay
+#print axioms PlasmaLean.Fields.PoleJet.series_data
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty

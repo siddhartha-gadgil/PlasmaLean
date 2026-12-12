@@ -111,6 +111,7 @@ public import PlasmaLean.Theory.Fields.PoleModesCore
 public import PlasmaLean.Theory.Fields.ExteriorLink
 public import PlasmaLean.Theory.Fields.ExteriorInduction
 public import PlasmaLean.Theory.Fields.ExteriorTranslate
+public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
