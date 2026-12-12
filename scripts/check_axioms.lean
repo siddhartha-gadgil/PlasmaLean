@@ -471,6 +471,8 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.leading_null_cone
 #print axioms PlasmaLean.Fields.NullCone.cone_cross_eq_zero
 #print axioms PlasmaLean.Fields.NullCone.eq_zero_of_Nc
+#print axioms PlasmaLean.Fields.NullCone.fourteen
+#print axioms PlasmaLean.Fields.NullCone.odeW_eq_zero
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
