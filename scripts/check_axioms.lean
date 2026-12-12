@@ -434,6 +434,11 @@ run_cmd do
 #print axioms PlasmaLean.Sanity.QSRankIdentity.not_weakQS_witness
 #print axioms PlasmaLean.Sanity.QSRankIdentity.witness_defect_ge_half
 #print axioms PlasmaLean.Sanity.QSRankIdentity.rankForm_axisymmetric
+#print axioms PlasmaLean.Fields.QSRank.generator_parallel
+#print axioms PlasmaLean.Fields.QSRank.gradient_ne_zero_of_weakQS
+#print axioms PlasmaLean.Fields.QSRank.hessian_rank_le_one
+#print axioms PlasmaLean.Sanity.QSAxisObstruction.instance_hypotheses
+#print axioms PlasmaLean.Sanity.QSAxisObstruction.instance_hessian
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty

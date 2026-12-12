@@ -10,10 +10,10 @@
 | Addresses | `G-10` (C2), `G-1` (C1), `Q-16`, `Q-25` (d), `Q-24`; new `Q-40` |
 | Depends on | N-27 (`WeakQS`), N-48 (`WeakQS.lieBracket_eq_zero`), N-32/Q-25 (strong-QS jet obstruction), N-213, N-217, N-218 |
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
-| Produces | `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
+| Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
-| Status | assessment complete; rank identity and its quantitative form **verified**; exterior rigidity theorem unverified (numerical spot checks consistent) |
-| Lean evidence | `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity, §10–15) unverified, all falsification tests passed |
+| Lean evidence | `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
 | Last updated | 12 December 2026: created |
 
@@ -66,6 +66,8 @@ non-integrable field (N-34, 1 November).
 | --- | --- | --- |
 | §1 rank identity | **proved in Lean** (`WeakQS.rankForm_eq_zero`) for a `C³`, divergence-free field and a `C²` potential, on an open set where the generator does not vanish (the project's `WeakQS` requires that) | **correct** |
 | §1 derivation of `[u, B] = 0` | already compiled (`WeakQS.lieBracket_eq_zero`, N-48) | correct |
+| §11–12 leading multipoles (falsification) | `scripts/period_rigidity/check_multipole_steps.py` (4-jets, truncated polynomial arithmetic): all twelve degree-2 and degree-3 multipoles at two points; R vanishes exactly for the two axisymmetric ones and is nonzero for all ten others | **as predicted** |
+| §13–15 first non-invariant term (falsification) | same script: first-order variation dR/dε around the dipole and the axisymmetric quadrupole for all modes of degree l+1 and l+2 with frequency m ≥ 1 (twelve cases, two points each): nonzero except exactly the translation modes (degree l+1, m = 1), as §14–15 state | **as predicted** |
 | §1 "a nonzero vector annihilated by three covectors" | `tripleDet_eq_zero_of_inner_eq_zero`, from the expansion `tripleDet_smul` | correct |
 | §11–12 axisymmetry of the leading multipole | `scripts/period_rigidity/check_rank_identity.py` (sympy): R = 0 for the dipole and the axisymmetric quadrupole at two points; R ≠ 0 for (x² − y²)/r⁵ and xz/r⁵ at generic points | consistent |
 | §16 "dq ∧ dp ≠ 0 on a dense set" | dipole: \|dq ∧ dp\| ≈ 0.062 at (1, 0, 1) | consistent |
@@ -122,6 +124,25 @@ case `(1, 1, −2)` has `R ≡ 0` (`rankForm_axisymmetric`). For `(1, 2, −3)`,
 neighbourhood of `(1, 1, 1)` (`not_weakQS_witness`), and every unit vector field has one of the
 three defects at least `1/2` there (`witness_defect_ge_half`).
 
+`Theory/Fields/QSAxisObstruction` (default build) formalizes the **second half of the exterior
+theorem** (§16), the step from symmetry to impossibility, with the symmetry as hypothesis:
+
+- `generator_parallel`: where `∇q × ∇p ≠ 0`, any two fields annihilating `q` and `p` are parallel;
+  so a weak-QS generator is parallel to the rotation generator `K` of a symmetric field.
+- `gradient_ne_zero_of_weakQS`: with the project's `WeakQS` (non-vanishing generator), if
+  `ξ ∥ K`, `K ≠ 0` and `K × B ≠ 0` (true when `K · B = 0`, `B, K ≠ 0`), then `∇ψ ≠ 0`: the flux
+  has no critical point off the axis, so there is no magnetic axis on which `ψ` is extremal.
+- `hessian_rank_le_one`: in the note's weaker setting (only `B × ξ = −∇ψ`; the generator may
+  vanish), at a critical point with `ξ ∥ K` and `K × B ≠ 0` the Hessian of `ψ` has rank at most
+  one, so `ψ` has no Morse–Bott extremum along a closed axis. `Sanity/QSAxisObstruction` meets
+  every hypothesis (`B = (−x, −y, 2z)`, `ξ = (ψ₀ − 1)∂_φ`, `ψ = ψ₀²/2 − ψ₀`, `ψ₀ = (x² + y²)z`, at
+  `(1, 0, 1)`), so the theorem is not vacuous; there the critical set is the surface `ψ₀ = 1`.
+
+So the exterior theorem now splits into a compiled implication (rotational symmetry with
+`K · B = 0` ⇒ no regular axis) and an uncompiled analytic part (decay and weak QS ⇒ that
+symmetry, §10–15), whose concrete predictions passed every falsification test above. The wall
+argument (Stokes on the meridian disk) and the identity return map are not formalized.
+
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
 of the momentum by the defect, so its horizon is of the form `Δ/(C δ)` with `δ` the sup of the
@@ -143,8 +164,10 @@ to the momentum drift is N-43 (Q-29), not yet compiled.
 ## 7. Verdict
 
 The note's local core is correct and is now a compiled theorem with a quantitative strengthening
-the note lacks. The global exterior theorem is plausible: every spot check agrees, but its
-proof is long and unverified here. The headline is overstated: it rules out exactly
+the note lacks. Of the global exterior theorem, the step from symmetry to the impossibility of a
+regular axis is compiled; the analytic step to symmetry (§10–15) is unverified, but all 24
+falsification tests of its predictions (leading multipoles, first non-invariant terms, the
+translation exception) came out exactly as the note states. No mathematical error was found. The headline is overstated: it rules out exactly
 quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
 removes only the exact-QS route to C2, which the contract no longer requires. Its practical
 content, through the quantitative bound, is that approximate quasisymmetry can certify
@@ -158,5 +181,5 @@ confinement only up to a horizon inversely proportional to the computable lower 
 | Whole source; C1–C5 assessment | — | this note, N-219 |
 | §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
 | quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
-| §10–16 exterior theorem | — | new Q-40 (research): formalize, or test with certified multipoles |
+| §10–16 exterior theorem | — | §16 compiled (`QSAxisObstruction`); §10–15 is new Q-40 (research) |
 | headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |

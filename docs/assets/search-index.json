@@ -15,7 +15,7 @@
     "title": "Exact weak quasisymmetry forces a rank identity; where it fails, the defect is bounded below.",
     "section": "Progress slideshow",
     "url": "slides.html#period-rigidity",
-    "text": "exact weak quasisymmetry forces a rank identity; where it fails, the defect is bounded below. a new research note argues that vacuum fields from localized coils cannot be exactly weakly quasisymmetric. its local core is now a lean theorem, with a quantitative form the note lacks. c1–c5 were not changed in lean since n-213; their targets were weakened (band form of c2, ε_eff from c5, the helical-mirror route), and none needs exact quasisymmetry."
+    "text": "exact weak quasisymmetry forces a rank identity; where it fails, the defect is bounded below. a new research note argues that vacuum fields from localized coils cannot be exactly weakly quasisymmetric. its local core is now a lean theorem, with a quantitative form the note lacks. the note's headline overstates it: it excludes exact weak quasisymmetry of vacuum fields from localized coils, not stellarators. c1–c5 were not changed in lean since n-213; their targets were weakened, and none needs exact quasisymmetry."
   },
   {
     "title": "A helical vacuum mirror can also have nested magnetic surfaces.",
@@ -3844,6 +3844,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#12-december-2026-period-rigidity-note-assessed-the-rank-identity-of-weak-quasisymmetry-in-lean-n-219",
     "text": "12 december 2026 — period-rigidity note assessed; the rank identity of weak quasisymmetry in lean (n-219) implementation plan"
+  },
+  {
+    "title": "12 December 2026 — Second half of the exterior theorem compiled; falsification tests of the first half (N-219)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#12-december-2026-second-half-of-the-exterior-theorem-compiled-falsification-tests-of-the-first-half-n-219",
+    "text": "12 december 2026 — second half of the exterior theorem compiled; falsification tests of the first half (n-219) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

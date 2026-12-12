@@ -72,13 +72,13 @@
      "kind": "checked"
     },
     {
-     "title": "The note's headline",
-     "text": "It excludes exact weak quasisymmetry of decaying vacuum fields from localized coils. No clause of C1–C5 requires exact quasisymmetry, so stellarators are not excluded. The global exterior theorem is plausible but unverified.",
-     "status": "Q-40 open",
-     "kind": "next"
+     "title": "The exterior theorem",
+     "text": "Its second half is compiled: with a rotation generator K and K × B ≠ 0, a weak-QS flux has no critical point off the axis, and in the note's weaker setting its Hessian has rank ≤ 1, so no Morse–Bott magnetic axis (QSRank.gradient_ne_zero_of_weakQS, QSRank.hessian_rank_le_one). The first half (decay ⇒ symmetry) passed 24 falsification tests but is not compiled.",
+     "status": "Half compiled · Q-40",
+     "kind": "checked"
     }
    ],
-   "progress": "C1–C5 were not changed in Lean since N-213; their targets were weakened (band form of C2, ε_eff from C5, the helical-mirror route), and none needs exact quasisymmetry.",
+   "progress": "The note's headline overstates it: it excludes exact weak quasisymmetry of vacuum fields from localized coils, not stellarators. C1–C5 were not changed in Lean since N-213; their targets were weakened, and none needs exact quasisymmetry.",
    "boundary": "The bound limits certificates built on approximate quasisymmetry, not true confinement times; KAM tori confine field lines for all time without symmetry.",
    "evidence": [
     {

@@ -85,6 +85,7 @@ public import PlasmaLean.Theory.Fields.FormBridges
 public import PlasmaLean.Sanity.AuditForms
 public import PlasmaLean.Theory.Fields.FormCalculus
 public import PlasmaLean.Theory.Fields.QSRankIdentity
+public import PlasmaLean.Theory.Fields.QSAxisObstruction
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
@@ -122,6 +123,7 @@ public import PlasmaLean.Sanity.MeridianCoil
 public import PlasmaLean.Sanity.TrappedBirthBand
 public import PlasmaLean.Sanity.BandSpec
 public import PlasmaLean.Sanity.QSRankIdentity
+public import PlasmaLean.Sanity.QSAxisObstruction
 public import PlasmaLean.Theory.Kinetic.NoetherGaugeBridge
 public import PlasmaLean.Sanity.NoetherGaugeBridge
 public import PlasmaLean.Theory.Fields.FormHYMCircle
