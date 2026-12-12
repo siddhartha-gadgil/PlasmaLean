@@ -196,8 +196,9 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
     {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
-    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 1 ≤ l ∧ p l ≠ 0 ∧
-      (∀ k < l, p k = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 1 ≤ l ∧
+      (∃ y, p l (fun _ => y) ≠ 0) ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧
+      ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
         HarmonicAt (leadPot (p l)) x ∧ gradient (leadPot (p l)) x = multipole (p l) x ∧
         rankForm (gradient (leadPot (p l))) x = 0 ∧

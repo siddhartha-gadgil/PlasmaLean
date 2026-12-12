@@ -342,7 +342,7 @@ the leading multipole `B_l x = ‖x‖⁻¹ p_l (x / ‖x‖²)` outside some ba
 theorem leading_eq_zero_of_covariant {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {T : (Space → Space) → Space → X} (hT : Covariant T) {u : Space → Space}
     {p : FormalMultilinearSeries ℝ Space Space} {r : ℝ≥0∞} (hp : HasFPowerSeriesOnBall u p 0 r)
-    {l : ℕ} (hl : ∀ k < l, p k = 0) {ρ₀ : ℝ}
+    {l : ℕ} (hl : ∀ k < l, ∀ y, p k (fun _ => y) = 0) {ρ₀ : ℝ}
     (hR : ∀ x : Space, ρ₀ < ‖x‖ → T (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ x : Space, ρ < ‖x‖ →
       T (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0 := by
@@ -377,7 +377,7 @@ theorem leading_eq_zero_of_covariant {X : Type*} [NormedAddCommGroup X] [NormedS
     (hu _ (hsmul_lt z hz)).comp z (by fun_prop)
   -- Taylor bounds
   have hpart : ∀ y : Space, p.partialSum l y = 0 := fun y =>
-    Finset.sum_eq_zero fun k hk => by rw [hl k (Finset.mem_range.mp hk)]; rfl
+    Finset.sum_eq_zero fun k hk => hl k (Finset.mem_range.mp hk) y
   have hpart' : ∀ y : Space, p.partialSum (l + 1) y = p l (fun _ => y) := fun y => by
     rw [FormalMultilinearSeries.partialSum, Finset.sum_range_succ]
     rw [show (∑ k ∈ Finset.range l, p k fun _ => y) = p.partialSum l y from rfl, hpart, zero_add]
@@ -497,7 +497,7 @@ theorem leading_eq_zero_of_covariant {X : Type*} [NormedAddCommGroup X] [NormedS
 /-- **The leading multipole inherits `R = 0`.** -/
 theorem rankForm_leading_eq_zero {u : Space → Space}
     {p : FormalMultilinearSeries ℝ Space Space} {r : ℝ≥0∞} (hp : HasFPowerSeriesOnBall u p 0 r)
-    {l : ℕ} (hl : ∀ k < l, p k = 0) {ρ₀ : ℝ}
+    {l : ℕ} (hl : ∀ k < l, ∀ y, p k (fun _ => y) = 0) {ρ₀ : ℝ}
     (hR : ∀ x : Space, ρ₀ < ‖x‖ →
       rankForm (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ x : Space, ρ < ‖x‖ →
@@ -514,8 +514,8 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) {ρ₀ : ℝ}
     (hrank : ∀ x : Space, ρ₀ < ‖x‖ → rankForm B x = 0) :
-    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 0 < ρ ∧ 1 ≤ l ∧ p l ≠ 0 ∧
-      (∀ k < l, p k = 0) ∧
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 0 < ρ ∧ 1 ≤ l ∧
+      (∃ y, p l (fun _ => y) ≠ 0) ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧
       (∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x)) ∧
       (∀ x : Space, ρ < ‖x‖ →
@@ -573,17 +573,17 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
     rw [zero_add, hBu x hxR] at h
     exact h
   -- some coefficient is nonzero
-  have hex : ∃ k, p k ≠ 0 := by
+  have hex : ∃ k, ∃ y, p k (fun _ => y) ≠ 0 := by
     by_contra hall
     push Not at hall
     obtain ⟨x, hx, hBx⟩ := hne ρ₁
     have h := hsum x hx
-    simp only [hall, zero_apply, smul_zero] at h
+    simp only [hall, smul_zero] at h
     exact hBx (h.unique hasSum_zero)
   classical
   set l := Nat.find hex with hl
-  have hpl : p l ≠ 0 := Nat.find_spec hex
-  have hlow : ∀ k < l, p k = 0 := fun k hk => by
+  have hpl : ∃ y, p l (fun _ => y) ≠ 0 := Nat.find_spec hex
+  have hlow : ∀ k < l, ∀ y, p k (fun _ => y) = 0 := fun k hk => by
     have := Nat.find_min hex hk
     simpa using this
   -- the rank form of `‖x‖⁻¹ u (I x)` vanishes near infinity
@@ -600,15 +600,12 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
   have hl1 : 1 ≤ l := by
     rcases Nat.eq_zero_or_pos l with h0 | h0
     · exfalso
-      apply hpl
-      rw [h0]
-      ext v
-      rw [hp.coeff_zero]
-      have : u 0 = 0 := by
-        ext i
-        change ui i 0 = 0
-        simp [hui]
-      simp [this]
+      obtain ⟨y, hy⟩ := hpl
+      apply hy
+      rw [h0, hp.coeff_zero]
+      ext i
+      change ui i 0 = 0
+      simp [hui]
     · exact h0
   refine ⟨p, l, max ρ₁ ρ₂, lt_max_of_lt_left hρ₁0, hl1, hpl, hlow, fun x hx => ?_,
     fun x hx => ?_, fun L ρ₃ hL => ?_⟩
