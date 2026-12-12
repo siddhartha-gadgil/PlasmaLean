@@ -10,12 +10,12 @@
 | Addresses | `G-10` (C2), `G-1` (C1), `Q-16`, `Q-25` (d), `Q-24`; new `Q-40` |
 | Depends on | N-27 (`WeakQS`), N-48 (`WeakQS.lieBracket_eq_zero`), N-32/Q-25 (strong-QS jet obstruction), N-213, N-217, N-218 |
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
-| Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
+| Produces | `Theory/Fields/ExteriorRigidity` (default build), `Theory/Fields/ExteriorRigidityFull` (on demand), `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
-| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10–12 **verified** (expansion at infinity; the leading multipole has `R = 0`, satisfies (13) on the complex null cone, and is axisymmetric: `VacuumField.leading_axisymmetric`), §13–15 partly **verified** (the analytic frame `RankLinearization`/`LinearizedBridge` and the core pole computation `PoleJet.pole_eq_zero`; the link (B) and the assembly (E) open), all falsification tests passed |
-| Lean evidence | `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Status | assessment complete; rank identity and its quantitative form **verified**; **the exterior theorem (§10–16) verified** (Q-40): a decaying vacuum field, weakly quasisymmetric on one open set, has `[K, B] = 0` and `K · B = 0` for a rotation generator `K` (`VacuumField.exterior_rigidity`, on demand through the pole-test certificate; `VacuumField.exterior_rigidity_of_poleTest` in the default build); second half (symmetry ⇒ no regular axis) **verified**; all falsification tests passed |
+| Lean evidence | `VacuumField.exterior_rigidity`, `VacuumField.exterior_rigidity_of_poleTest`, `PoleJet.series_data`, `PoleJet.translate_mpole`, `PoleJet.exists_correction`, `PoleJet.eqvZ_all`, `PoleJet.invZ_all`, `PoleJet.inner_K_Bf`, `PoleJet.lieBracket_of_eqv`, `PoleJet.pole_zero_of_snd`; `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
-| Last updated | 12 December 2026: created; Q-40 steps 7–8 (pole test) |
+| Last updated | 12 December 2026: created; Q-40 steps 7–8 (pole test); Q-40 completed (link (B) and assembly (E)) |
 
 ## 1. The C1–C5 conditions now (what changed since 25 November)
 
@@ -264,14 +264,40 @@ infrastructure. Two of the three turned out to be modest, and the third was avoi
   axioms. `scripts/period_rigidity/pole_jet.py` derives the closed forms (4 s), and they agree
   with a brute-force Cartesian evaluation.
 
-**Q-40, what remains.** (B) The link from `rankLin_BV`'s symbolic determinant to the pole jets:
-a complex jet map `J(f)(u) = f((1+u)/2, (1−u)/(2i), 1)`, the chain rule, mode and Euler
-identities, the jet accuracy used (orders 0 and 1), and the identification of harmonic jets with
-the canonical coefficients. (E) The assembly: per-order potentials, the projection onto one
-azimuthal mode by averaging over rotations, translation re-expansion, the induction over orders,
-and `VacuumField.lieBracket_eq_zero_of_eventually`. Neither needs a theory of Legendre
-functions; both are routine but long. §16 is compiled with the symmetry as hypothesis
-(`QSAxisObstruction`).
+**Q-40, completed: link (B) and assembly (E).** The exterior theorem is now a Lean theorem.
+- (B) `PoleJetLink`: the pole chart `J f(u) = f((1+u)/2, i(u−1)/2, 1)`, its chain rule and the
+  jet rules under Euler's and the mode identity, and a semantic relation for the pipeline's dual
+  jets, proved operation by operation. The pole coefficients of the pipeline are `−128 i` times
+  the first two pole-jet coefficients of the τ-part of the symbolic determinant of
+  `rankLin_BV`; with the normalization of harmonic jets this gives `PoleJet.pole_zero_of_snd`,
+  and with the pole test only `(j, k) = (1, 1)` survives (`PoleJet.modes_eq_one`, on demand).
+- (E) `MultipoleOrders`, `PolyModes`, `PoleModesCore`, `ExteriorLink`, `ExteriorInduction`,
+  `ExteriorTranslate`, `ExteriorRigidity`:
+  - every multipole is `Bf n F` for a harmonic homogeneous `F` (`NullCone.exists_pot`);
+  - azimuthal modes by a complex change of variables, not by averaging over rotations
+    (`modes_eq_zero`, `lsub_rzC_modeP`); a rotated frame with the axis along `z`
+    (`exists_frame`, `conj_Bf`, `rotGen_lsub`);
+  - the order-`l+1` correction is a transverse translation (`exists_correction`). Re-expansion
+    about the translated origin (`translate_mpole`, `hasDerivAt_Bf`) removes it, and
+    `series_data` gives the Kelvin series of the rotated and translated field with the rank
+    identity and harmonic potentials at every order;
+  - the induction over orders (`eqvZ_all`, `invZ_all`): every multipole is the field of a
+    rotation-invariant harmonic. So the field commutes with the rotations far out
+    (`lieBracket_of_eqv`) and has no azimuthal component (`inner_K_Bf`);
+  - `O(‖x‖⁻³)` decay excludes the dipole (`diag_one_eq_zero_of_decay`), so `L ≥ 1`;
+  - continuation over the region (`VacuumField.lieBracket_eq_zero_of_eventually`,
+    `VacuumField.inner_eq_zero_of_eventually`).
+- **`VacuumField.exterior_rigidity_of_poleTest`** (default build) takes the pole test as a
+  hypothesis `PoleTest`. **`VacuumField.exterior_rigidity`** (`ExteriorRigidityFull`, on demand,
+  `scripts/check_axioms_heavy.lean`) discharges it with `pole_eq_zero`. Hypotheses:
+  - a vacuum field on a preconnected region `D ⊇ {‖x‖ > R}`;
+  - `‖B x‖ ≤ C‖x‖⁻³` there, and `B` not eventually zero;
+  - weak quasisymmetry on a nonempty open `T ⊆ D` with a `C²` potential.
+
+  Conclusion: `c, a ≠ 0` with `[K, B] = 0` and `K · B = 0` on `D`, for `K y = a × (y − c)`.
+  Standard axioms only. No Legendre theory was needed.
+- The note's `B ≢ 0` enters as "`B` is nonzero at points arbitrarily far out". By analyticity
+  on the connected region the two are equivalent.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
@@ -297,7 +323,8 @@ to the momentum drift is N-43 (Q-29), not yet compiled.
 
 The note's local core is correct and is now a compiled theorem with a quantitative strengthening
 the note lacks. Of the global exterior theorem, the step from symmetry to the impossibility of a
-regular axis is compiled; of the analytic step to symmetry, §10–12 is compiled (the leading multipole is axisymmetric); of §13–15 the analytic frame and the core computation (only translation modes pass the pole test) are compiled, and the link and the assembly are open, but all 29
+regular axis is compiled, and so is the analytic step to symmetry (§10–15, Q-40:
+`VacuumField.exterior_rigidity`, with the pole test replacing the Legendre analysis). All 29
 falsification tests of its predictions (leading multipoles, first non-invariant terms, the
 translation exception) came out exactly as the note states. No mathematical error was found. The headline is overstated: it rules out exactly
 quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
@@ -313,5 +340,5 @@ confinement only up to a horizon inversely proportional to the computable lower 
 | Whole source; C1–C5 assessment | — | this note, N-219 |
 | §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
 | quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
-| §10–16 exterior theorem | — | §10–12 and §16 compiled (`LeadingAxis`, `QSAxisObstruction`); §13–15 core compiled (`RankLinearization`, `LinearizedBridge`, `PoleJet*`), link and assembly open, Q-40 |
+| §10–16 exterior theorem | — | compiled: `VacuumField.exterior_rigidity` (`ExteriorRigidityFull`, on demand) and `VacuumField.exterior_rigidity_of_poleTest` (default build); §16 in `QSAxisObstruction`; Q-40 answered |
 | headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |
