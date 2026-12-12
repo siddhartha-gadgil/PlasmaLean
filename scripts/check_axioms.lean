@@ -464,6 +464,8 @@ run_cmd do
 #print axioms PlasmaLean.Fields.QSRank.gradient_leadPot
 #print axioms PlasmaLean.Fields.QSRank.harmonicAt_leadPot
 #print axioms PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS
+#print axioms PlasmaLean.Fields.NullCone.cross_u_w
+#print axioms PlasmaLean.Fields.NullCone.smul_cross_add
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
