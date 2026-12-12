@@ -504,6 +504,10 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.rotGen_lsub
 #print axioms PlasmaLean.Fields.PoleJet.exists_correction
 #print axioms PlasmaLean.Fields.PoleJet.eqvZ_all
+#print axioms PlasmaLean.Fields.PoleJet.translate_mpole
+#print axioms PlasmaLean.Fields.PoleJet.hasDerivAt_Bf
+#print axioms PlasmaLean.Fields.PoleJet.conj_series
+#print axioms PlasmaLean.Fields.PoleJet.rankForm_comp_add
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
