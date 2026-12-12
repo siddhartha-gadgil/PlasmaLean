@@ -17,13 +17,16 @@ Part of Q-40 (N-219), step (E) of the assembly.
 
 * `lieBracket_of_eqv`: a field commuting with the rotations about a line has vanishing Lie
   bracket with the rotation generator about that line.
-* `mpole_one_eq_zero_of_decay`: decay `O(‖x‖⁻³)` excludes the dipole order.
+* `diag_one_eq_zero_of_decay`: decay `O(‖x‖⁻³)` excludes the dipole order.
+* `inner_K_Bf`, `invZ_all`: every multipole is the field of a rotation-invariant harmonic, so it
+  has no azimuthal component.
 * `series_data`: the Kelvin series of a rotated and translated decaying vacuum field, with the
   rank identity and harmonic potentials at every order.
 * `VacuumField.exterior_rigidity_of_poleTest`: **the exterior theorem, given the pole test.** A
   vacuum field on a connected region containing the exterior of a ball, decaying as `O(‖x‖⁻³)`
-  and weakly quasisymmetric on one open subset, commutes with the rotations about a line:
-  `[K, B] = 0` on the whole region, `K y = a × (y − c)`, `a ≠ 0`.
+  and weakly quasisymmetric on one open subset, is rotationally symmetric about a line:
+  `[K, B] = 0` and `K · B = 0` on the whole region, `K y = a × (y − c)`, `a ≠ 0`. The pole test
+  is discharged in the on-demand module `ExteriorRigidityFull` (`VacuumField.exterior_rigidity`).
 -/
 
 open MvPolynomial Filter Topology
@@ -361,12 +364,89 @@ theorem lsub_ne_zero {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ' : Q * Qᵀ = 1) {F : 
   have := congrArg (lsub Qᵀ) h
   rwa [lsub_lsub, hQ', lsub_one', map_zero] at this)
 
+/-! ## No azimuthal component -/
+
+/-- **An invariant harmonic has no azimuthal field.** -/
+theorem inner_K_Bf {n : ℕ} {F : Poly} (hF : ∀ θ, lsub (rzR θ) F = F) {x : Space} (hx : x ≠ 0) :
+    ⟪cross ezS x, Bf n F x⟫ = 0 := by
+  obtain ⟨g, hg⟩ : ∃ g : Space → ℝ,
+      g = fun y : Space => ‖y‖ ^ (-((2 * n + 1 : ℕ) : ℝ)) * MvPolynomial.eval y F := ⟨_, rfl⟩
+  have hgd : DifferentiableAt ℝ g x := by
+    rw [hg]
+    exact ((NullCone.contDiffAt_normPow _ hx).mul (NullCone.contDiffAt_eval F x)).differentiableAt
+      (by norm_num)
+  have hconst : (fun θ : ℝ => g (rotZ θ x)) = fun _ => g x := by
+    funext θ
+    rw [hg]
+    beta_reduce
+    rw [LinearIsometryEquiv.norm_map, rotZ_ofLp, ← eval_lsub, hF θ]
+  have hd := hgd.hasFDerivAt.comp_hasDerivAt_of_eq 0 (hasDerivAt_rotZ x) (rotZ_zero x).symm
+  have hd' : HasDerivAt (fun θ : ℝ => g (rotZ θ x)) (fderiv ℝ g x (cross ezS x)) 0 := hd
+  rw [hconst] at hd'
+  have h0 := hd'.unique (hasDerivAt_const 0 (g x))
+  have hgr : gradient g x = Bf n F x := by rw [hg]; exact NullCone.gradient_pot n F hx
+  rw [← hgr, real_inner_comm, gradient, InnerProductSpace.toDual_symm_apply]
+  exact h0
+
+theorem Bf_zero_poly (n : ℕ) (x : Space) : Bf n 0 x = 0 := by
+  have h := Bf_add n 0 0 x
+  rw [add_zero] at h
+  exact left_eq_add.mp h
+
+/-- **Every multipole is the field of an invariant harmonic**, given the induction start. -/
+theorem invZ_all (hP : PoleTest) {u : Space → Space}
+    {p : FormalMultilinearSeries ℝ Space Space} {r : ℝ≥0∞} (hp : HasFPowerSeriesOnBall u p 0 r)
+    {ρ₀ : ℝ}
+    (hR : ∀ x : Space, ρ₀ < ‖x‖ → rankForm (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0)
+    {L : ℕ} (hL : 1 ≤ L) (hlow : ∀ k < L + 1, ∀ y, p k (fun _ => y) = 0)
+    (hrep : ∀ n : ℕ, ∃ F : Poly, F.IsHomogeneous n ∧ MvPolynomial.laplacian F = 0 ∧
+      ∃ R : ℝ, ∀ x : Space, R < ‖x‖ → mpole p (n + 1) x = Bf n F x)
+    {H0 : Poly} (hH0 : H0.IsHomogeneous L) (lH0 : MvPolynomial.laplacian H0 = 0) (nH0 : H0 ≠ 0)
+    (rH0 : rotOp (map Complex.ofRealHom H0) = 0) {R0 : ℝ}
+    (hM0 : ∀ x : Space, R0 < ‖x‖ → mpole p (L + 1) x = Bf L H0 x) {G : Poly}
+    (hG : ∀ θ, lsub (rzR θ) G = G) {R1 : ℝ}
+    (hM1 : ∀ x : Space, R1 < ‖x‖ → mpole p (L + 1 + 1) x = Bf (L + 1) G x) (n : ℕ) :
+    ∃ F : Poly, (∀ θ, lsub (rzR θ) F = F) ∧
+      ∃ R : ℝ, ∀ x : Space, R < ‖x‖ → mpole p (n + 1) x = Bf n F x := by
+  have hE := eqvZ_all hP hp hR hL hlow hrep hH0 lH0 nH0 rH0 hM0 (eqvZ_of_Bf hM1 hG)
+  rcases lt_or_ge n L with hn | hn
+  · refine ⟨0, fun θ => map_zero _, 0, fun x _ => ?_⟩
+    rw [mpole_eq_zero_of_low p (hlow (n + 1) (by omega)), Bf_zero_poly]
+    rfl
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hn
+  rcases Nat.lt_or_ge j 2 with hj | hj
+  · interval_cases j
+    · exact ⟨H0, invariant_of_rotOp rH0, R0, hM0⟩
+    · exact ⟨G, hG, R1, hM1⟩
+  obtain ⟨F, hF, lF, R2, hM2⟩ := hrep (L + j)
+  have hM2' : ∀ x : Space, R2 < ‖x‖ → mpole p (L + 1 + j) x = Bf (L + j) F x := fun x hx => by
+    rw [show L + 1 + j = L + j + 1 by omega]; exact hM2 x hx
+  have hrot := hrot_of_rankLin hp hR (by omega) hlow (fun i _ => hE (L + 1 + i)) hM0 hM2'
+  exact ⟨F, invariant_of_lam hP hL hj hH0 rH0 lH0 nH0 hF lF hrot, R2, hM2⟩
+
+/-- **Homogeneity spreads `K · M = 0` from near infinity to all of `ℝ³ ∖ 0`.** -/
+theorem inner_K_mpole {p : FormalMultilinearSeries ℝ Space Space} {k : ℕ} {R : ℝ}
+    (h : ∀ x : Space, R < ‖x‖ → ⟪cross ezS x, mpole p k x⟫ = 0) {x : Space} (hx : x ≠ 0) :
+    ⟪cross ezS x, mpole p k x⟫ = 0 := by
+  have hnx : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, t = (|R| + 1) / ‖x‖ := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  have htx : R < ‖t • x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht0, ht, div_mul_cancel₀ _ hnx.ne']
+    linarith [le_abs_self R]
+  have h1 := h (t • x) htx
+  rw [show mpole p k = multipole (p k) from rfl, multipole_smul _ ht0, ← crossCLM_apply,
+    map_smul, inner_smul_left, inner_smul_right, crossCLM_apply] at h1
+  have hc : (t ^ (k + 1))⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ ht0.ne')
+  simp only [RCLike.conj_to_real, mul_eq_zero, ht0.ne', hc, false_or] at h1
+  exact h1
+
 /-! ## The exterior theorem -/
 
 /-- **The exterior rigidity theorem (note §10–16), given the pole test.** A vacuum field on a
 connected region containing the exterior of a ball, decaying as `O(‖x‖⁻³)`, not eventually zero,
-and weakly quasisymmetric on a nonempty open subset, commutes with the rotations about a line:
-`[K, B] = 0` on the whole region for `K y = a × (y − c)` with `a ≠ 0`. -/
+and weakly quasisymmetric on a nonempty open subset, is rotationally symmetric about a line:
+`[K, B] = 0` and `K · B = 0` on the whole region for `K y = a × (y − c)` with `a ≠ 0`. -/
 theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP : PoleTest)
     {D T : Set Space} {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
     (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
@@ -374,7 +454,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP :
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
     {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
     ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
-      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 := by
+      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 := by
   -- decay `O(‖x‖⁻²)` outside the ball of radius `R + 1`
   set R2 : ℝ := R + 1 with hR2
   have hR20 : 0 < R2 := by positivity
@@ -518,6 +598,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP :
   -- step 7: every multipole is equivariant
   have hall2 := eqvZ_all hP hu2 hr2 hL hlow2 hrep2 hH0' lH0' nH0' rH0' hM20
     (eqvZ_of_Bf hM2 hinv)
+  have hinvall := invZ_all hP hu2 hr2 hL hlow2 hrep2 hH0' lH0' nH0' rH0' hM20 hinv hM2
   -- step 8: the field is equivariant far out
   set c' : Space := ρ0 cv with hc'
   have hfar : ∀ z : Space, R3 < ‖z‖ → ∀ θ : ℝ,
@@ -549,19 +630,55 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP :
     rw [LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.apply_symm_apply,
       sub_add_cancel, add_comm] at h1
     exact h1
+  -- and has no azimuthal component far out
+  have hKB : ∀ y : Space, Rf < ‖y‖ → ⟪cross (ρ0 ezS) (y - c'), B y⟫ = 0 := by
+    intro y hy
+    obtain ⟨z, hz⟩ : ∃ z, z = ρ0.symm (y - c') := ⟨_, rfl⟩
+    have hzn : max R3 R2 < ‖z‖ := by
+      rw [hz, LinearIsometryEquiv.norm_map]
+      have := norm_sub_norm_le y c'
+      linarith
+    have hz0 : z ≠ 0 := fun h0 => by
+      rw [h0, norm_zero] at hzn
+      linarith [le_max_right R3 R2]
+    have hsum := (innerSL ℝ (cross ezS z)).hasSum (hs2 z ((le_max_left _ _).trans_lt hzn))
+    have hterm : ∀ k, innerSL ℝ (cross ezS z) (mpole p2 k z) = 0 := by
+      intro k
+      rw [innerSL_apply_apply]
+      rcases k with _ | n
+      · rw [mpole_eq_zero_of_low p2 (hlow2 0 (by omega))]
+        simp
+      · obtain ⟨F, hF, Rn, hRn⟩ := hinvall n
+        refine inner_K_mpole (R := max Rn 0) (fun x hx => ?_) hz0
+        have hx0 : x ≠ 0 := norm_pos_iff.mp ((le_max_right _ _).trans_lt hx)
+        rw [hRn x ((le_max_left _ _).trans_lt hx)]
+        exact inner_K_Bf hF hx0
+    have hf : (fun k => innerSL ℝ (cross ezS z) (mpole p2 k z)) = fun _ => 0 := funext hterm
+    rw [hf] at hsum
+    have h0 := hsum.unique hasSum_zero
+    have hy' : ρ0 z + c' = y := by rw [hz, LinearIsometryEquiv.apply_symm_apply, sub_add_cancel]
+    have hyz : y - c' = ρ0 z := by rw [hz, LinearIsometryEquiv.apply_symm_apply]
+    rw [hy', innerSL_apply_apply] at h0
+    rw [hyz, ← hρc]
+    calc ⟪ρ0 (cross ezS z), B y⟫ = ⟪ρ0 (cross ezS z), ρ0 (ρ0.symm (B y))⟫ := by
+          rw [LinearIsometryEquiv.apply_symm_apply]
+      _ = 0 := by rw [LinearIsometryEquiv.inner_map_map]; exact h0
   -- step 10: continuation
-  refine ⟨c', ρ0 ezS, ?_, fun x hx => ?_⟩
-  · intro h0
-    have := congrArg norm h0
-    simp [ezS] at this
   obtain ⟨y0, hy0, -⟩ := hne Rf
   have hK : AnalyticOnNhd ℝ (fun z => cross (ρ0 ezS) (z - c')) D := fun z _ => by
     change AnalyticAt ℝ (fun z => crossCLM (ρ0 ezS) (z - c')) z
     exact ((crossCLM (ρ0 ezS)).analyticAt _).comp (analyticAt_id.sub analyticAt_const)
   have hy0D : y0 ∈ D := hext2 (by
     change R2 < ‖y0‖; linarith [le_max_right R3 R2, norm_nonneg c'])
-  refine hB.lieBracket_eq_zero_of_eventually hD hK hy0D ?_ x hx
-  exact Filter.eventually_of_mem
-    ((isOpen_lt continuous_const continuous_norm).mem_nhds hy0) fun y hy => hbr y hy
+  refine ⟨c', ρ0 ezS, ?_, fun x hx => ⟨?_, ?_⟩⟩
+  · intro h0
+    have := congrArg norm h0
+    simp [ezS] at this
+  · refine hB.lieBracket_eq_zero_of_eventually hD hK hy0D ?_ x hx
+    exact Filter.eventually_of_mem
+      ((isOpen_lt continuous_const continuous_norm).mem_nhds hy0) fun y hy => hbr y hy
+  · refine hB.inner_eq_zero_of_eventually hD hK hy0D ?_ x hx
+    exact Filter.eventually_of_mem
+      ((isOpen_lt continuous_const continuous_norm).mem_nhds hy0) fun y hy => hKB y hy
 
 end PlasmaLean.Fields.PoleJet
