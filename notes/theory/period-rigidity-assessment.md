@@ -155,17 +155,23 @@ vacuum region forces `R(B) = 0` on the whole region, note §1), and
 `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually` (a
 rotational symmetry `[K, B] = 0`, `K · B = 0` near one point holds on the whole region, note §16).
 
-**Q-40, where it stops: unformalized basic mathematics.** The next step (§10) expands the exterior
-potential as `Φ = Σ_k H_k/|x|^(2k+1)` with `H_k` harmonic homogeneous polynomials. Its standard
-proof needs (i) the **Kelvin transform**: `y ↦ |y|⁻¹ Φ(y/|y|²)` is harmonic when `Φ` is
-(Mathlib has only the geometric inversion map `EuclideanGeometry.inversion` and its derivatives),
-and (ii) **removability of an isolated singularity** of a harmonic function in ℝ³ that is `O(|y|)`
-(TauCeti has only the weak-derivative step across countable sets,
-`hasWeakFDerivOn_of_hasFDerivAt_off_countable`, and Weyl's lemma). With these, TauCeti's
-analyticity and `HasFPowerSeriesAt.harmonicAt_apply` (homogeneous Taylor terms are harmonic)
-give the expansion. After it, §11–12 need new algebra on the complex null cone (binary forms,
-root multiplicities), and §13–15 an induction with explicit Legendre computations; the harmonic
-polynomial algebra (Fischer decomposition, `harmonicSubmodule`, orthogonal action) is in TauCeti.
+**Q-40, step 2 (basic potential theory, formalized 2026-12-12).** The expansion at infinity
+(§10) needed two standard results absent from Mathlib and TauCeti; both are now compiled
+(default build):
+- `Theory/Fields/PotentialTheory`: **removable singularity** in ℝ³
+  (`Potential.harmonicOnNhd_ball_of_punctured`, and `..._radius` for any radius): harmonic on a
+  punctured ball and continuous on the closed ball ⇒ harmonic on the ball. Proof by the Dirichlet
+  problem on the ball (TauCeti) and the comparison principle against the barrier `ε(‖y‖⁻¹ − 1)`.
+- `Theory/Fields/KelvinTransform`: the **Kelvin transform** `K u y = ‖y‖⁻¹ u(y/‖y‖²)`, with the
+  identity `Δ(K u)(y) = ‖y‖⁻⁵ Δu(y/‖y‖²)` (`Potential.laplacian_kelvin`, via a second-derivative
+  chain rule and `Δ I = −2‖y‖⁻⁴ y`) and `Potential.harmonicAt_kelvin`.
+- `Theory/Fields/ExteriorExpansion`: `Potential.kelvin_kelvin` (involution) and
+  **`Potential.exterior_expansion`**: harmonic outside a ball with `|v| ≤ C‖x‖⁻²` ⇒
+  `v x = Σ_k p_k(x)/‖x‖^(2k+1)` for large `‖x‖`, `p_k` harmonic homogeneous of degree `k`,
+  `p_0 = 0` (note eq. (10)).
+
+Remaining for Q-40: the leading-term identity `R(∇(H_l/r^(2l+1))) = 0` (rescaling limit of §10),
+then §11–12 (algebra on the complex null cone, binary forms) and §13–15 (linearized induction).
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

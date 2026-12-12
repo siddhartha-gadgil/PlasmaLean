@@ -446,6 +446,13 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.rankForm_eq_zero_of_weakQS
 #print axioms PlasmaLean.Vacuum.VacuumField.lieBracket_eq_zero_of_eventually
 #print axioms PlasmaLean.Vacuum.VacuumField.inner_eq_zero_of_eventually
+#print axioms PlasmaLean.Potential.harmonicOnNhd_ball_of_punctured
+#print axioms PlasmaLean.Potential.harmonicOnNhd_ball_of_punctured_radius
+#print axioms PlasmaLean.Potential.laplacian_kelvin
+#print axioms PlasmaLean.Potential.harmonicAt_kelvin
+#print axioms PlasmaLean.Potential.kelvin_kelvin
+#print axioms PlasmaLean.Potential.harmonicOnNhd_update_kelvin
+#print axioms PlasmaLean.Potential.exterior_expansion
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
