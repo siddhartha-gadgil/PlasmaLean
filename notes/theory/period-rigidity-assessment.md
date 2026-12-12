@@ -12,8 +12,8 @@
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
 | Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
-| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10 **verified** (expansion at infinity, leading multipole has `R = 0`), §11–15 unverified (large infrastructure), all falsification tests passed |
-| Lean evidence | `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10–12 **verified** (expansion at infinity; the leading multipole has `R = 0`, satisfies (13) on the complex null cone, and is axisymmetric: `VacuumField.leading_axisymmetric`), §13–15 unverified (large infrastructure), all falsification tests passed |
+| Lean evidence | `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
 | Last updated | 12 December 2026: created |
 
@@ -200,23 +200,66 @@ eventually zero, and weakly quasisymmetric on one open subset has such a leading
 near infinity with `R(∇Φ₀) = 0`. This is exactly the input of §11 (`Φ₀ = H S^(−m/2)` with
 `Q = −⟪x, p_l⟫/l = S H`).
 
-**Q-40, where it stops (2026-12-12): large infrastructure.** §11–12 classify homogeneous
-harmonic `H` with `R(∇(H r^-(2l+1))) = 0`. The argument complexifies and works in the local ring
-of the complex null cone `S = x·x = 0` at a generic point. It expands `R` to first nontrivial order
-in `S`, through the change of variables `(q, p, w) → (q, U, V)` with fractional powers and
-logarithmic differentials. The resulting identity `lH dG − 2(l−1)G dH = 0` on the cone (13) is
-then turned, via the parametrized conic `N(t)`, into root-multiplicity counting for a binary form
-of degree `2l` under the antipodal real structure (14). Formalizing this needs three kinds of
-machinery, none of which Mathlib or TauCeti has in usable form:
-- symbolic differential algebra for an *abstract* harmonic homogeneous polynomial of arbitrary
-  degree, to fourth order: the note's "direct differentiation", done by hand without a CAS;
-- orders of vanishing along the irreducible cone in `ℂ[x, y, z]`, with differentials;
-- binary forms with a real structure.
+**Q-40, steps 5–6 (§11–12 complete).** The earlier stop at §11 was wrong. The machinery
+listed for it turned out to be modest: a ring identity, Euler relations, divisibility by `S`, and
+root multiplicities of one-variable polynomials. Each step avoids the note's local ring of the
+cone, fractional powers and logarithmic differentials:
+- `Theory/Fields/NullConeAlgebra`, `NullConePoly`, `NullConeBridge`: §11 as polynomial algebra.
+  With `G = ∇H·∇H` and the polynomial forms `Q₁, P₁, W₁` of `q, p, w`, there are vectors `u, w`
+  such that `u × w = S²(c₀ H¹¹ (x × Θ) + S R)`, where `Θ = L H ∇G − 2(L−1) G ∇H` and
+  `c₀ = −32(2L+1)⁴(3L+2)²(4L+1) ≠ 0` (`cross_u_w`, a ring identity checked by `ring` in chunks).
+  The Euler reduction `S (u × w) + P₁Q₁ det(a, b, c) x = 0` holds for harmonic homogeneous `H`.
+  On the field side, `R(∇(H‖x‖^−(2L+1)))` is a positive multiple of `det(a, b, c)`
+  (`rankForm_Bf`), so `R = 0` forces the polynomial vector `Z = c₀H¹¹(x × Θ) + S R` to vanish
+  (`eval_Zp_eq_zero`).
+- `NullConeLeading`, **`VacuumField.leading_null_cone`**: the leading potential is
+  `−l⁻¹ H ‖x‖^−(2L+1)` with `H ≠ 0` harmonic and homogeneous of degree `L = l − 1`, and `Z = 0`.
+  §10 needed a fix here: the leading index is now the first `k` whose diagonal `p_k(x, …, x)` is
+  nonzero (a nonzero `p_k` can vanish on the diagonal). `cone_cross_eq_zero` gives (13) on the
+  cone: `z × Θ(z) = 0` wherever `z·z = 0` and `H(z) ≠ 0`.
+- `ConeRestriction`, `eq_zero_of_Nc`: a harmonic homogeneous polynomial vanishing on the
+  complex null cone is zero. A polynomial vanishing there is divisible by `S` (division monic in
+  `x₀`), and TauCeti's Fischer disjointness does the rest.
+- `BinaryForms`: on `N(t) = (t, (1−t²)/2, i(1+t²)/2)`, `P = H∘N` and `g = G∘N` satisfy (14):
+  `(2L−1) g = (2L−1) P'² − 2L P P''` (`fourteen`). They also satisfy the logarithmic form of (13),
+  `L P g' = 2(L−1) g P'` (`odeW_eq_zero`).
+- `LeadingAxis`:
+  - every root of `P` has multiplicity `L` or `2L` (`rootMultiplicity_eq`), so `P = κ q^L` with
+    `deg q ≤ 2`, and `q = e·N` for some `e ∈ ℂ³`;
+  - then `H − κ(e·x)^L = S R`, and the rotation generator `(e × x)·∇` commutes with `Δ`
+    (`laplacian_rotGen`) and kills `e·x` and `S`;
+  - by Fischer it kills `H`, and the real or the imaginary part of `e` is a nonzero real axis
+    (`exists_axis`);
+  - this route needs no antipodal root pairing.
+- **`VacuumField.leading_axisymmetric`**: a decaying vacuum field that is weakly quasisymmetric
+  on an open set has an axisymmetric leading multipole: `(e × x)·∇H = 0` for a real `e ≠ 0`.
 
-§13–15 add a linearization at the next order of the rescaling, asymptotics of associated
-Legendre functions at the pole, and an induction over all orders. This is a multi-week research
-formalization, not a modest gap. The 29 falsification tests of these sections remain the
-evidence for them.
+**Q-40, where it stops (2026-12-12): §13–15, large infrastructure.** What remains is to show
+that every later multipole is axisymmetric too, after one translation of the origin. Checked
+against the libraries, this needs:
+- **Spherical harmonics by azimuthal frequency and associated Legendre functions.** The
+  noninvariant term must be projected onto one Fourier mode about `e`. §14 then expands it at the
+  pole (`h₁ = θ^k + O(θ^(k+2))`, `P_{n−1}(cos θ) = 1 − βθ²/2 + O(θ⁴)`). Neither Mathlib, TauCeti
+  nor PlasmaLean defines Legendre polynomials, associated Legendre functions or spherical
+  harmonics (`rg` finds only the Legendre symbol).
+- **The rank form to every order of the multipole series.** §10–12 used only the leading order
+  of the rescaling. §13 needs the coefficient of `λ^−j` of `R(∇Φ)(λx)` as an analytic function of
+  `1/λ`. It must be identified with the linearization at `Φ₀` in the direction `Φ_{l+j}`, plus
+  products of lower terms that are rotation invariant. That requires the rotation equivariance of
+  `R` and the invariance of the lower terms, so the expansion must be redone order by order with
+  remainders.
+- **Translations of the multipole series.** §15 removes the frequency-one correction by moving
+  the origin. This needs the re-expansion of the series under translation and the injectivity of
+  `a ↦ ∂_a Φ₀` onto frequency-one modes. Then an induction over all orders must show that the
+  summed series is rotation invariant.
+- The exceptional case `(n, k) = (5, 3)` is an exact rational evaluation, feasible on the laptop.
+  It is not the obstacle.
+
+This is a multi-week formalization: a theory of spherical harmonics and an order-by-order
+perturbation theory of the rank form. The 29 falsification tests of these sections remain the
+evidence for them. §16 is compiled with the symmetry as hypothesis (`QSAxisObstruction`), and
+`VacuumField.lieBracket_eq_zero_of_eventually` / `inner_eq_zero_of_eventually` propagate a symmetry
+from the exterior to the whole region. So §13–15 is the only gap in the exterior theorem.
 
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
@@ -233,15 +276,17 @@ to the momentum drift is N-43 (Q-29), not yet compiled.
 - **Annihilator / triple-product expansion** (`tripleDet_smul`): the exact identity behind both
   the rank identity and its quantitative form. Reusable for any "three first integrals in three
   dimensions" argument.
-- **Analytic continuation of a polynomial differential identity** (source §1, §10): not
-  formalized (needs real analyticity of harmonic fields; Mathlib has it only in one complex
-  variable).
+- **Analytic continuation of a polynomial differential identity** (source §1, §10): formalized
+  through TauCeti's real analyticity of harmonic functions (`VacuumField.rankForm_eq_zero_of_weakQS`).
+- **Cone restriction instead of local rings** (§11–12): replace "order of vanishing along the
+  null cone" by divisibility by `S` and Fischer disjointness, and the conic by the polynomial
+  parametrization `N(t)`; root counting is then about one-variable polynomials.
 
 ## 7. Verdict
 
 The note's local core is correct and is now a compiled theorem with a quantitative strengthening
 the note lacks. Of the global exterior theorem, the step from symmetry to the impossibility of a
-regular axis is compiled; the analytic step to symmetry (§10–15) is unverified, but all 29
+regular axis is compiled; of the analytic step to symmetry, §10–12 is compiled (the leading multipole is axisymmetric) and §13–15 is unverified, but all 29
 falsification tests of its predictions (leading multipoles, first non-invariant terms, the
 translation exception) came out exactly as the note states. No mathematical error was found. The headline is overstated: it rules out exactly
 quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
@@ -257,5 +302,5 @@ confinement only up to a horizon inversely proportional to the computable lower 
 | Whole source; C1–C5 assessment | — | this note, N-219 |
 | §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
 | quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
-| §10–16 exterior theorem | — | §16 compiled (`QSAxisObstruction`); §10–15 is new Q-40 (research) |
+| §10–16 exterior theorem | — | §10–12 and §16 compiled (`LeadingAxis`, `QSAxisObstruction`); §13–15 open, Q-40 (research) |
 | headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |
