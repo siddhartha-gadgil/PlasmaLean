@@ -73,8 +73,8 @@
     },
     {
      "title": "The exterior theorem",
-     "text": "Its second half is compiled: with a rotation generator K and K × B ≠ 0, a weak-QS flux has no critical point off the axis, and its Hessian has rank ≤ 1, so no Morse–Bott magnetic axis. Of the first half, §10–12 are compiled. §10 gives the multipole expansion at infinity, whose leading term also has R = 0. §11–12 give the null-cone identity and root counting for a binary form, so the leading multipole is axisymmetric (VacuumField.leading_axisymmetric). §13–15 (the induction over later multipoles) passed all 29 falsification tests. Formalizing them needs spherical harmonics and order-by-order perturbation theory of the rank form, which is large new infrastructure.",
-     "status": "§10–12 and §16 compiled · Q-40",
+     "text": "Its second half is compiled: with a rotation generator K and K × B ≠ 0, a weak-QS flux has no critical point off the axis, and its Hessian has rank ≤ 1, so no Morse–Bott magnetic axis. Of the first half, §10–12 are compiled. §10 gives the multipole expansion at infinity, whose leading term also has R = 0. §11–12 give the null-cone identity and root counting for a binary form, so the leading multipole is axisymmetric (VacuumField.leading_axisymmetric). Of §13–15 (the induction over later multipoles), the order-by-order frame is compiled, and a pole test replaces the note's Legendre analysis: two pole coefficients of the linearized rank numerator vanish only for translation modes, proved uniformly in degree, order and mode (PoleJet.pole_eq_zero). The link from the rank determinant to the pole jets and the assembly over orders remain.",
+     "status": "§10–12, §16 and the §13–15 core compiled · Q-40",
      "kind": "checked"
     }
    ],

@@ -12,10 +12,10 @@
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
 | Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
-| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10–12 **verified** (expansion at infinity; the leading multipole has `R = 0`, satisfies (13) on the complex null cone, and is axisymmetric: `VacuumField.leading_axisymmetric`), §13–15 unverified (large infrastructure), all falsification tests passed |
+| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10–12 **verified** (expansion at infinity; the leading multipole has `R = 0`, satisfies (13) on the complex null cone, and is axisymmetric: `VacuumField.leading_axisymmetric`), §13–15 partly **verified** (the analytic frame `RankLinearization`/`LinearizedBridge` and the core pole computation `PoleJet.pole_eq_zero`; the link (B) and the assembly (E) open), all falsification tests passed |
 | Lean evidence | `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
-| Last updated | 12 December 2026: created |
+| Last updated | 12 December 2026: created; Q-40 steps 7–8 (pole test) |
 
 ## 1. The C1–C5 conditions now (what changed since 25 November)
 
@@ -76,7 +76,8 @@ non-integrable field (N-34, 1 November).
 | §16 the wall argument | by reading: the bounded side of the level torus lies in Ω (complement of a solid torus is connected to infinity), the meridian is a field line, Stokes gives zero circulation against ∮\|B\| ds > 0 | correct, given the axisymmetry |
 | §10 setup | by reading: B = O(\|x\|⁻³) excludes a monopole; the exterior of a ball is simply connected; rescaling preserves R = 0 (homogeneity) | correct |
 | §21 physical scope | by reading: the monopole of the vector potential of a divergence-free compact current vanishes | correct |
-| §4–9, §13–15, §17–20 | not checked (long symbolic arguments; the source's scripts are not available) | unverified |
+| §14–15 only translation modes survive | **proved in Lean** by the pole test (`PoleJet.pole_eq_zero`, on demand), uniformly in the degree `L`, the order `j` and the mode `k`; covers the exceptional `(5, 3)` | **correct** (via a different route) |
+| §4–9, §17–20; §13–15 link and assembly | not checked (long symbolic arguments; the source's scripts are not available) | unverified |
 
 No error was found in what was checked.
 
@@ -234,33 +235,43 @@ cone, fractional powers and logarithmic differentials:
 - **`VacuumField.leading_axisymmetric`**: a decaying vacuum field that is weakly quasisymmetric
   on an open set has an axisymmetric leading multipole: `(e × x)·∇H = 0` for a real `e ≠ 0`.
 
-**Q-40, where it stops (2026-12-12): §13–15, large infrastructure.** What remains is to show
-that every later multipole is axisymmetric too, after one translation of the origin. Checked
-against the libraries, this needs:
-- **Spherical harmonics by azimuthal frequency and associated Legendre functions.** The
-  noninvariant term must be projected onto one Fourier mode about `e`. §14 then expands it at the
-  pole (`h₁ = θ^k + O(θ^(k+2))`, `P_{n−1}(cos θ) = 1 − βθ²/2 + O(θ⁴)`). Neither Mathlib, TauCeti
-  nor PlasmaLean defines Legendre polynomials, associated Legendre functions or spherical
-  harmonics (`rg` finds only the Legendre symbol).
-- **The rank form to every order of the multipole series.** §10–12 used only the leading order
-  of the rescaling. §13 needs the coefficient of `λ^−j` of `R(∇Φ)(λx)` as an analytic function of
-  `1/λ`. It must be identified with the linearization at `Φ₀` in the direction `Φ_{l+j}`, plus
-  products of lower terms that are rotation invariant. That requires the rotation equivariance of
-  `R` and the invariance of the lower terms, so the expansion must be redone order by order with
-  remainders.
-- **Translations of the multipole series.** §15 removes the frequency-one correction by moving
-  the origin. This needs the re-expansion of the series under translation and the injectivity of
-  `a ↦ ∂_a Φ₀` onto frequency-one modes. Then an induction over all orders must show that the
-  summed series is rotation invariant.
-- The exceptional case `(n, k) = (5, 3)` is an exact rational evaluation, feasible on the laptop.
-  It is not the obstacle.
+**Q-40, steps 7–8 (§13–15: the analytic frame and the core computation).** An earlier stop
+here listed spherical harmonics, the rank form to every order, and translations as large
+infrastructure. Two of the three turned out to be modest, and the third was avoided:
+- `RankLinearization` (step 7a): rotation equivariance of `R` (`QSRank.rankForm_conj`), the
+  rank identity at order `j` of the multipole series with remainders (`QSRank.tendsto_order`),
+  and the invariance of the linearized identity at the first non-invariant order
+  (`QSRank.rankLin_conj_eq`). Step 7b: additivity in the direction (`QSRank.rankLin_add`).
+- `LinearizedBridge` (step 7c): for polynomial fields `B = ‖x‖^(−e) V`, the linearized rank
+  form is a power of `‖x‖` times the `τ`-linear part of a symbolic determinant
+  (`NullCone.rankLin_BV`).
+- **The pole test** (step 8) replaces the note's §14 analysis at the pole (associated Legendre
+  expansions in `θ`) and its exceptional check `(n, k) = (5, 3)`. Write a homogeneous polynomial
+  of degree `D` and azimuthal mode `μ` as `w^μ z^(D−μ) φ(u)`, with `u = w w̄ / z²`. Then `∂_w`,
+  `∂_w̄` and `∂_z` act on the one-variable jet `φ` by explicit rules. The linearized rank
+  numerator, with the axisymmetric leading harmonic of degree `L` and a perturbation of degree
+  `L + j` and mode `k`, has two pole coefficients `c₀, c₁` that are polynomials in `(L, j, k)`.
+  In closed form, `c₀ = K₀ L k (L+1)⁸ (L+2)² ∏ᵢ₌₁⁶ (k+i) (2L+2j+2−Lk) B` with
+  `B = (2j−1−L(k−1))² + L(L+2)(k−1) − 1`. On the family `Lk = 2L+2j+2`, `32 c₁` is a factored
+  polynomial with a positive-coefficient factor. Hence `c₀ = c₁ = 0` forces `(j, k) = (1, 1)`,
+  the translation mode (`PoleJet.pole_zero_imp`, default build).
+- The closed forms are proved for **all** integer `(L, j, k)`, not sampled: the pipeline is
+  written over an abstract operations record, and a parametricity theorem gives both naturality
+  (`PoleJet.pole_rel`, `PoleJet.check_rel`) and degree bounds by max-plus evaluation. Checks on
+  a grid exceeding those bounds then prove the identities by the combinatorial Nullstellensatz
+  (`PoleJet.pole_eq_zero`). This last part is on demand (`PoleJetGrid0A`, `PoleJetGrid0B`,
+  `PoleJetGridF`, `PoleJetCore`; about 3.5 GB peak, 11 minutes on the laptop), standard
+  axioms. `scripts/period_rigidity/pole_jet.py` derives the closed forms (4 s), and they agree
+  with a brute-force Cartesian evaluation.
 
-This is a multi-week formalization: a theory of spherical harmonics and an order-by-order
-perturbation theory of the rank form. The 29 falsification tests of these sections remain the
-evidence for them. §16 is compiled with the symmetry as hypothesis (`QSAxisObstruction`), and
-`VacuumField.lieBracket_eq_zero_of_eventually` / `inner_eq_zero_of_eventually` propagate a symmetry
-from the exterior to the whole region. So §13–15 is the only gap in the exterior theorem.
-
+**Q-40, what remains.** (B) The link from `rankLin_BV`'s symbolic determinant to the pole jets:
+a complex jet map `J(f)(u) = f((1+u)/2, (1−u)/(2i), 1)`, the chain rule, mode and Euler
+identities, the jet accuracy used (orders 0 and 1), and the identification of harmonic jets with
+the canonical coefficients. (E) The assembly: per-order potentials, the projection onto one
+azimuthal mode by averaging over rotations, translation re-expansion, the induction over orders,
+and `VacuumField.lieBracket_eq_zero_of_eventually`. Neither needs a theory of Legendre
+functions; both are routine but long. §16 is compiled with the symmetry as hypothesis
+(`QSAxisObstruction`).
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
@@ -286,7 +297,7 @@ to the momentum drift is N-43 (Q-29), not yet compiled.
 
 The note's local core is correct and is now a compiled theorem with a quantitative strengthening
 the note lacks. Of the global exterior theorem, the step from symmetry to the impossibility of a
-regular axis is compiled; of the analytic step to symmetry, §10–12 is compiled (the leading multipole is axisymmetric) and §13–15 is unverified, but all 29
+regular axis is compiled; of the analytic step to symmetry, §10–12 is compiled (the leading multipole is axisymmetric); of §13–15 the analytic frame and the core computation (only translation modes pass the pole test) are compiled, and the link and the assembly are open, but all 29
 falsification tests of its predictions (leading multipoles, first non-invariant terms, the
 translation exception) came out exactly as the note states. No mathematical error was found. The headline is overstated: it rules out exactly
 quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
@@ -302,5 +313,5 @@ confinement only up to a horizon inversely proportional to the computable lower 
 | Whole source; C1–C5 assessment | — | this note, N-219 |
 | §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
 | quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
-| §10–16 exterior theorem | — | §10–12 and §16 compiled (`LeadingAxis`, `QSAxisObstruction`); §13–15 open, Q-40 (research) |
+| §10–16 exterior theorem | — | §10–12 and §16 compiled (`LeadingAxis`, `QSAxisObstruction`); §13–15 core compiled (`RankLinearization`, `LinearizedBridge`, `PoleJet*`), link and assembly open, Q-40 |
 | headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |
