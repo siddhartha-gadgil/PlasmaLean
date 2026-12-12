@@ -301,19 +301,21 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_null_cone {D T : Set Space}
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
     {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
     ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ) (H : Poly), 1 ≤ l ∧
+      (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
       H.IsHomogeneous (l - 1) ∧ MvPolynomial.laplacian H = 0 ∧ H ≠ 0 ∧ Zp (l - 1) H = 0 ∧
       (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
         ∇ (leadPot (p l)) x = multipole (p l) x ∧
         ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * eval x H := by
-  obtain ⟨p, l, ρ, hl1, hpl, hlow, hall⟩ :=
+  obtain ⟨p, l, ρ, hl1, hu, hpl, hlow, hall⟩ :=
     hB.leading_potential_of_weakQS hD hR hext hdec hne hTD hT hx₀ h hψ
   have hh : ∀ x : Space, ρ < ‖x‖ → HarmonicAt (leadPot (p l)) x := fun x hx => (hall x hx).2.1
   have hg : ∀ x : Space, ρ < ‖x‖ → ∇ (leadPot (p l)) x = multipole (p l) x :=
     fun x hx => (hall x hx).2.2.1
   have hrk : ∀ x : Space, ρ < ‖x‖ → rankForm (∇ (leadPot (p l))) x = 0 :=
     fun x hx => (hall x hx).2.2.2.1
-  refine ⟨p, l, ρ, leadPoly (p l), hl1, isHomogeneous_leadPoly _, laplacian_leadPoly hl1 hh,
+  refine ⟨p, l, ρ, leadPoly (p l), hl1, hu, isHomogeneous_leadPoly _, laplacian_leadPoly hl1 hh,
     leadPoly_ne_zero hl1 hh hg hpl, ?_, hlow, fun x hx => ⟨(hall x hx).1, hg x hx, ?_⟩⟩
   · funext i
     refine poly_eq_zero_of_eval (ρ := max ρ 0) fun x hx => ?_

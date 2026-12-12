@@ -385,15 +385,17 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_axisymmetric {D T : Set Spa
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
     {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
     ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ) (H : Poly) (e : Fin 3 → ℝ),
-      1 ≤ l ∧ H.IsHomogeneous (l - 1) ∧ MvPolynomial.laplacian H = 0 ∧ H ≠ 0 ∧ e ≠ 0 ∧
+      1 ≤ l ∧ (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
+      H.IsHomogeneous (l - 1) ∧ MvPolynomial.laplacian H = 0 ∧ H ≠ 0 ∧ e ≠ 0 ∧
       rotGen e H = 0 ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
         ∇ (leadPot (p l)) x = multipole (p l) x ∧
         ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * MvPolynomial.eval x H := by
-  obtain ⟨p, l, ρ, H, hl, hH, hΔ, hH0, hZ, hlow, hall⟩ :=
+  obtain ⟨p, l, ρ, H, hl, hu, hH, hΔ, hH0, hZ, hlow, hall⟩ :=
     hB.leading_null_cone hD hR hext hdec hne hTD hT hx₀ h hψ
   obtain ⟨e, he0, he⟩ := exists_axis hH hΔ hH0 hZ
-  exact ⟨p, l, ρ, H, e, hl, hH, hΔ, hH0, he0, he, hlow, hall⟩
+  exact ⟨p, l, ρ, H, e, hl, hu, hH, hΔ, hH0, he0, he, hlow, hall⟩
 
 end Field
 

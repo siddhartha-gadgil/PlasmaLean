@@ -498,6 +498,12 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.mode1_eq
 #print axioms PlasmaLean.Fields.PoleJet.invariant_of_lam
 #print axioms PlasmaLean.Fields.PoleJet.correction_of_lam
+#print axioms PlasmaLean.Fields.PoleJet.lam_eq_of_rankLin
+#print axioms PlasmaLean.Fields.PoleJet.conj_Bf
+#print axioms PlasmaLean.Fields.PoleJet.exists_frame
+#print axioms PlasmaLean.Fields.PoleJet.rotGen_lsub
+#print axioms PlasmaLean.Fields.PoleJet.exists_correction
+#print axioms PlasmaLean.Fields.PoleJet.eqvZ_all
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty

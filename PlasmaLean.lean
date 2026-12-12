@@ -108,6 +108,8 @@ public import PlasmaLean.Theory.Fields.PoleJetLink
 public import PlasmaLean.Theory.Fields.MultipoleOrders
 public import PlasmaLean.Theory.Fields.PolyModes
 public import PlasmaLean.Theory.Fields.PoleModesCore
+public import PlasmaLean.Theory.Fields.ExteriorLink
+public import PlasmaLean.Theory.Fields.ExteriorInduction
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

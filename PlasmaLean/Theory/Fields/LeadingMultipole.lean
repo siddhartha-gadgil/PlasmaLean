@@ -515,6 +515,8 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) {ρ₀ : ℝ}
     (hrank : ∀ x : Space, ρ₀ < ‖x‖ → rankForm B x = 0) :
     ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 0 < ρ ∧ 1 ≤ l ∧
+      (∃ (u : Space → Space) (r : ℝ≥0∞), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
       (∃ y, p l (fun _ => y) ≠ 0) ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧
       (∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x)) ∧
@@ -607,7 +609,7 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
       change ui i 0 = 0
       simp [hui]
     · exact h0
-  refine ⟨p, l, max ρ₁ ρ₂, lt_max_of_lt_left hρ₁0, hl1, hpl, hlow, fun x hx => ?_,
+  refine ⟨p, l, max ρ₁ ρ₂, lt_max_of_lt_left hρ₁0, hl1, ⟨u, r, hp, hBu⟩, hpl, hlow, fun x hx => ?_,
     fun x hx => ?_, fun L ρ₃ hL => ?_⟩
   · exact hsum x ((le_max_left _ _).trans_lt hx)
   · exact hlead x ((le_max_right _ _).trans_lt hx)

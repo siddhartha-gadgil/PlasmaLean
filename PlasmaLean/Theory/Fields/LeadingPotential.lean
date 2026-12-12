@@ -197,6 +197,8 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
     {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
     ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 1 ≤ l ∧
+      (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
       (∃ y, p l (fun _ => y) ≠ 0) ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧
       ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
@@ -205,7 +207,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
         leadPot (p l) x = -((l : ℝ)⁻¹) * ⟪x, p l (fun _ => x)⟫ / ‖x‖ ^ (2 * l + 1) := by
   have hrank := hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ
   have hH : HarmonicOnNhd B {x : Space | R < ‖x‖} := fun x hx => hB.harmonicOnNhd x (hext hx)
-  obtain ⟨p, l, ρ, hρ, hl1, hpl, hlow, hsum, hrankl, hL⟩ :=
+  obtain ⟨p, l, ρ, hρ, hl1, hu, hpl, hlow, hsum, hrankl, hL⟩ :=
     QSRank.exists_leading_multipole hR hH hdec hne (ρ₀ := R)
       (fun x hx => hrank x (hext hx))
   -- curl and divergence of the leading multipole vanish near infinity
@@ -247,7 +249,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
   have hdU : ∀ x ∈ U, divergence (fderiv ℝ (multipole (p l)) x) = 0 := fun x hx =>
     hρd x (((le_max_left _ _).trans (le_max_right _ _)).trans_lt hx)
   have hneU : ∀ x ∈ U, x ≠ 0 := fun x hx h => h0U (h ▸ hx)
-  refine ⟨p, l, ρs, hl1, hpl, hlow, fun x hx => ⟨?_, ?_, ?_, ?_, leadPot_eq _ x⟩⟩
+  refine ⟨p, l, ρs, hl1, hu, hpl, hlow, fun x hx => ⟨?_, ?_, ?_, ?_, leadPot_eq _ x⟩⟩
   · exact hsum x (((le_max_left _ _).trans (le_max_left _ _)).trans_lt hx)
   · exact harmonicAt_leadPot (p l) hUo h0U hl1 hcU hdU hx
   · exact gradient_leadPot (p l) (hneU x hx) hl1 (hcU x hx)
