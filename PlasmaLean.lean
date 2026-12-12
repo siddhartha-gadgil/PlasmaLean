@@ -98,6 +98,7 @@ public import PlasmaLean.Theory.Fields.NullConeBridge
 public import PlasmaLean.Theory.Fields.NullConeLeading
 public import PlasmaLean.Theory.Fields.ConeRestriction
 public import PlasmaLean.Theory.Fields.BinaryForms
+public import PlasmaLean.Theory.Fields.LeadingAxis
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
