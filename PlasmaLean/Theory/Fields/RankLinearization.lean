@@ -105,7 +105,6 @@ open Set
 /-- **A one-variable extraction lemma.** If `f` is `C¹` near `0` and `f(s, s^j) = 0` for small
 `s > 0`, then `f(s, 0) / s^j → −∂_τ f(0, 0)`. Proof: the mean value theorem in `τ` on
 `[0, s^j]`. -/
-
 theorem tendsto_div_pow_of_vanish {f : ℝ × ℝ → ℝ} (hf : ContDiffAt ℝ 1 f 0) {j : ℕ} (hj : 1 ≤ j)
     (h0 : ∀ᶠ s in 𝓝[>] (0 : ℝ), f (s, s ^ j) = 0) :
     Tendsto (fun s => f (s, 0) / s ^ j) (𝓝[>] 0) (𝓝 (-(fderiv ℝ f 0 (0, 1)))) := by
