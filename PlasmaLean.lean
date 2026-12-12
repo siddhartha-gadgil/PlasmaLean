@@ -105,6 +105,9 @@ public import PlasmaLean.Theory.Fields.PoleJet
 public import PlasmaLean.Theory.Fields.PoleJetForms
 public import PlasmaLean.Theory.Fields.PoleJetArith
 public import PlasmaLean.Theory.Fields.PoleJetLink
+public import PlasmaLean.Theory.Fields.MultipoleOrders
+public import PlasmaLean.Theory.Fields.PolyModes
+public import PlasmaLean.Theory.Fields.PoleModesCore
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

@@ -488,6 +488,16 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.pole_link
 #print axioms PlasmaLean.Fields.PoleJet.exists_normalize
 #print axioms PlasmaLean.Fields.PoleJet.pole_zero_of_snd
+#print axioms PlasmaLean.Fields.NullCone.clm_mpole_eq_zero
+#print axioms PlasmaLean.Fields.NullCone.exists_pot
+#print axioms PlasmaLean.Fields.NullCone.mpole_equivariant
+#print axioms PlasmaLean.Fields.PoleJet.modes_eq_zero
+#print axioms PlasmaLean.Fields.PoleJet.lsub_rzC_modeP
+#print axioms PlasmaLean.Fields.PoleJet.modeP_neg_real
+#print axioms PlasmaLean.Fields.PoleJet.lam_modes
+#print axioms PlasmaLean.Fields.PoleJet.mode1_eq
+#print axioms PlasmaLean.Fields.PoleJet.invariant_of_lam
+#print axioms PlasmaLean.Fields.PoleJet.correction_of_lam
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
