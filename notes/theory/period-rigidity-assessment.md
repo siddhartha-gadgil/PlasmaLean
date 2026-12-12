@@ -68,6 +68,8 @@ non-integrable field (N-34, 1 November).
 | §1 derivation of `[u, B] = 0` | already compiled (`WeakQS.lieBracket_eq_zero`, N-48) | correct |
 | §11–12 leading multipoles (falsification) | `scripts/period_rigidity/check_multipole_steps.py` (4-jets, truncated polynomial arithmetic): all twelve degree-2 and degree-3 multipoles at two points; R vanishes exactly for the two axisymmetric ones and is nonzero for all ten others | **as predicted** |
 | §13–15 first non-invariant term (falsification) | same script: first-order variation dR/dε around the dipole and the axisymmetric quadrupole for all modes of degree l+1 and l+2 with frequency m ≥ 1 (twelve cases, two points each): nonzero except exactly the translation modes (degree l+1, m = 1), as §14–15 state | **as predicted** |
+| §15 exceptional case (n, k) = (5, 3) (falsification) | `scripts/period_rigidity/check_exceptional_mode.py`: leading term P₄/r⁵, degree-5 corrections with m = 1…5 at two points: dR/dε ≠ 0 for m = 2…5, including the exceptional m = 3, and 0 only for the translation m = 1 | **as predicted** |
+| §8–9 Gauss–Manin formula (8) and recurrence (9) | re-derived by hand from d(s^{r+1}/y^{2k−1}) and d(s^{r+1}y) | correct |
 | §1 "a nonzero vector annihilated by three covectors" | `tripleDet_eq_zero_of_inner_eq_zero`, from the expansion `tripleDet_smul` | correct |
 | §11–12 axisymmetry of the leading multipole | `scripts/period_rigidity/check_rank_identity.py` (sympy): R = 0 for the dipole and the axisymmetric quadrupole at two points; R ≠ 0 for (x² − y²)/r⁵ and xz/r⁵ at generic points | consistent |
 | §16 "dq ∧ dp ≠ 0 on a dense set" | dipole: \|dq ∧ dp\| ≈ 0.062 at (1, 0, 1) | consistent |
@@ -165,7 +167,7 @@ to the momentum drift is N-43 (Q-29), not yet compiled.
 
 The note's local core is correct and is now a compiled theorem with a quantitative strengthening
 the note lacks. Of the global exterior theorem, the step from symmetry to the impossibility of a
-regular axis is compiled; the analytic step to symmetry (§10–15) is unverified, but all 24
+regular axis is compiled; the analytic step to symmetry (§10–15) is unverified, but all 29
 falsification tests of its predictions (leading multipoles, first non-invariant terms, the
 translation exception) came out exactly as the note states. No mathematical error was found. The headline is overstated: it rules out exactly
 quasisymmetric vacuum fields from localized coils, not stellarators. Under the weakened C1–C5 it
