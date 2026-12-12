@@ -188,10 +188,17 @@ build):
   supplies under weak QS), we get `B x = Σ_k ‖x‖⁻¹ p_k(x/‖x‖²)` for large `‖x‖`, a first nonzero
   term `p_l`, and `R(B_l) = 0` near infinity.
 
-These results feed §11: the leading multipole of a weakly quasisymmetric decaying vacuum field is a
-homogeneous field `P_l(x)/‖x‖^(2l+1)` with `R = 0`. (Writing it as `∇(H/r^(2l−1))` with `H`
-harmonic, the form §11 uses, is not yet compiled; it needs the curl of the leading term, by the
-same rescaling, and Euler's identity.)
+**Q-40, step 4 (§10 complete).** `Theory/Fields/LeadingPotential` (default build). The
+rescaling limit is generalized to any local, scaling-covariant operator that is continuous along
+smooth families (`QSRank.leading_eq_zero_of_covariant`: the rank form, and every continuous linear
+function of the derivative). So the leading multipole is also curl and divergence free. By
+Euler's identity for the homogeneous field (`QSRank.fderiv_multipole_self`), its potential
+`Φ₀ x = −⟪x, p_l(x, …, x)⟫ / (l ‖x‖^(2l+1))` has `∇Φ₀ = B_l` (`QSRank.gradient_leadPot`) and is
+harmonic (`QSRank.harmonicAt_leadPot`). **`VacuumField.leading_potential_of_weakQS`**: a vacuum
+field on a connected region containing the exterior of a ball, decaying like `‖x‖⁻²`, not
+eventually zero, and weakly quasisymmetric on one open subset has such a leading potential, harmonic
+near infinity with `R(∇Φ₀) = 0`. This is exactly the input of §11 (`Φ₀ = H S^(−m/2)` with
+`Q = −⟪x, p_l⟫/l = S H`).
 
 **Q-40, where it stops (2026-12-12): large infrastructure.** §11–12 classify homogeneous
 harmonic `H` with `R(∇(H r^-(2l+1))) = 0`. The argument complexifies and works in the local ring

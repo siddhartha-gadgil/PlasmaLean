@@ -91,6 +91,7 @@ public import PlasmaLean.Theory.Fields.PotentialTheory
 public import PlasmaLean.Theory.Fields.KelvinTransform
 public import PlasmaLean.Theory.Fields.ExteriorExpansion
 public import PlasmaLean.Theory.Fields.LeadingMultipole
+public import PlasmaLean.Theory.Fields.LeadingPotential
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

@@ -303,17 +303,49 @@ theorem inv_smul_apply {c : ℝ} (hc : c ≠ 0) (y : Space) :
   have : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
   field_simp
 
-/-- **The leading multipole inherits `R = 0`** (note §10, rescaling). Let `u` have the power
-series `p` on a ball at `0`, with `p k = 0` for `k < l`, and let `B x = ‖x‖⁻¹ u (x / ‖x‖²)`. If
-`R(B) = 0` outside some ball, then the leading multipole `B_l x = ‖x‖⁻¹ p_l (x / ‖x‖²)` has
-`R(B_l) = 0` outside some ball. -/
-theorem rankForm_leading_eq_zero {u : Space → Space}
+/-- An operator `T` on vector fields that is local, scaling-covariant (it vanishes on
+`c B(e ·)` at `x` whenever it vanishes on `B` at `e x`), and continuous along smooth families.
+Examples: the rank form, and any continuous linear function of the derivative (curl, divergence). -/
+structure Covariant {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (T : (Space → Space) → Space → X) : Prop where
+  congr : ∀ {B₁ B₂ : Space → Space} {x : Space}, B₁ =ᶠ[𝓝 x] B₂ → T B₁ x = T B₂ x
+  scale : ∀ (B : Space → Space) {c e : ℝ} (x : Space), c ≠ 0 → e ≠ 0 → T B (e • x) = 0 →
+    T (fun z => c • B (e • z)) x = 0
+  param : ∀ {Φ : ℝ → Space → Space} {O : Set (ℝ × Space)} {x : Space}, PSmooth Φ O →
+    ((0 : ℝ), x) ∈ O → ContinuousAt (fun s => T (Φ s) x) 0
+
+theorem covariant_rankForm : Covariant rankForm where
+  congr h := rankForm_congr h
+  scale B c e x hc he h := by rw [rankForm_smul_comp_smul hc he, h, mul_zero]
+  param hΦ hx := hΦ.rankForm.continuousAt_param hx
+
+theorem fderiv_smul_comp_smul {B : Space → Space} {c e : ℝ} (hc : c ≠ 0) (x : Space) :
+    fderiv ℝ (fun z => c • B (e • z)) x = (c * e) • fderiv ℝ B (e • x) := by
+  have := invertibleOfNonzero hc
+  have h : (fun z => c • B (e • z)) = c • (fun z => B (e • z)) := rfl
+  rw [h, fderiv_const_smul_of_invertible, fderiv_comp_smul, smul_smul]
+
+/-- A continuous linear function of the derivative is covariant. -/
+theorem covariant_clm {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (L : (Space →L[ℝ] Space) →L[ℝ] X) : Covariant (fun B x => L (fderiv ℝ B x)) where
+  congr h := by simp only [h.fderiv_eq]
+  scale B c e x hc _ h := by
+    rw [fderiv_smul_comp_smul hc, map_smul]
+    change (c * e) • L (fderiv ℝ B (e • x)) = 0
+    rw [h, smul_zero]
+  param hΦ hx := (hΦ.fderiv.clm L).continuousAt_param hx
+
+/-- **The leading multipole inherits every covariant identity** (note §10, rescaling). Let `u`
+have the power series `p` on a ball at `0`, with `p k = 0` for `k < l`, and let
+`B x = ‖x‖⁻¹ u (x / ‖x‖²)`. If a covariant `T` vanishes on `B` outside some ball, it vanishes on
+the leading multipole `B_l x = ‖x‖⁻¹ p_l (x / ‖x‖²)` outside some ball. -/
+theorem leading_eq_zero_of_covariant {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {T : (Space → Space) → Space → X} (hT : Covariant T) {u : Space → Space}
     {p : FormalMultilinearSeries ℝ Space Space} {r : ℝ≥0∞} (hp : HasFPowerSeriesOnBall u p 0 r)
     {l : ℕ} (hl : ∀ k < l, p k = 0) {ρ₀ : ℝ}
-    (hR : ∀ x : Space, ρ₀ < ‖x‖ →
-      rankForm (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0) :
+    (hR : ∀ x : Space, ρ₀ < ‖x‖ → T (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ x : Space, ρ < ‖x‖ →
-      rankForm (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0 := by
+      T (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0 := by
   obtain ⟨s₀, hs0, hsr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
   set a : ℝ := (s₀ : ℝ) with ha
   have ha0 : 0 < a := by exact_mod_cast hs0
@@ -421,7 +453,7 @@ theorem rankForm_leading_eq_zero {u : Space → Space}
   have hnhds : ∀ᶠ z in 𝓝 x₀, a⁻¹ < ‖z‖ :=
     (isOpen_lt continuous_const continuous_norm).mem_nhds hx₀
   -- `R(Φ s) = 0` for small `s > 0`
-  have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), rankForm (Φ s) x₀ = 0 := by
+  have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), T (Φ s) x₀ = 0 := by
     have hδ : 0 < min 1 (‖x₀‖ / (|ρ₀| + 1)) :=
       lt_min one_pos (div_pos hn₀ (by positivity))
     filter_upwards [Ioo_mem_nhdsGT hδ] with s hs
@@ -441,9 +473,9 @@ theorem rankForm_leading_eq_zero {u : Space → Space}
       have : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
       field_simp
       ring
-    rw [rankForm_congr hgerm, rankForm_smul_comp_smul
-      (B := fun x => ‖x‖⁻¹ • u (Potential.inv x)) (inv_ne_zero (pow_ne_zero _ hsne))
-      (inv_ne_zero hsne), hR, mul_zero]
+    rw [hT.congr hgerm]
+    refine hT.scale (fun x => ‖x‖⁻¹ • u (Potential.inv x)) x₀ (inv_ne_zero (pow_ne_zero _ hsne))
+      (inv_ne_zero hsne) (hR _ ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hs0, inv_mul_eq_div,
       lt_div_iff₀ hs0]
     have h1 : s * (|ρ₀| + 1) < ‖x₀‖ := by
@@ -451,16 +483,26 @@ theorem rankForm_leading_eq_zero {u : Space → Space}
       rwa [lt_div_iff₀ (by positivity)] at this
     nlinarith [le_abs_self ρ₀]
   -- pass to the limit `s → 0`
-  have hc : ContinuousAt (fun s => rankForm (Φ s) x₀) 0 :=
-    hΦ.rankForm.continuousAt_param (show ((0 : ℝ), x₀) ∈ O from ⟨by simp, hx₀⟩)
-  have h0 : rankForm (Φ 0) x₀ = 0 :=
+  have hc : ContinuousAt (fun s => T (Φ s) x₀) 0 :=
+    hT.param hΦ (show ((0 : ℝ), x₀) ∈ O from ⟨by simp, hx₀⟩)
+  have h0 : T (Φ 0) x₀ = 0 :=
     tendsto_nhds_unique (hc.tendsto.mono_left nhdsWithin_le_nhds)
       (tendsto_const_nhds.congr' (hev.mono fun s hs => hs.symm))
   rw [← h0]
-  apply rankForm_congr
+  apply hT.congr
   filter_upwards [hnhds] with z hz
   simp only [hΦdef]
   rw [hg0 _ (by rw [Potential.norm_inv]; exact inv_lt_of_inv_lt₀ ha0 hz)]
+
+/-- **The leading multipole inherits `R = 0`.** -/
+theorem rankForm_leading_eq_zero {u : Space → Space}
+    {p : FormalMultilinearSeries ℝ Space Space} {r : ℝ≥0∞} (hp : HasFPowerSeriesOnBall u p 0 r)
+    {l : ℕ} (hl : ∀ k < l, p k = 0) {ρ₀ : ℝ}
+    (hR : ∀ x : Space, ρ₀ < ‖x‖ →
+      rankForm (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x = 0) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ x : Space, ρ < ‖x‖ →
+      rankForm (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0 :=
+  leading_eq_zero_of_covariant covariant_rankForm hp hl hR
 
 /-- **The leading multipole of a decaying exterior field** (note §10). Let `B` be harmonic
 outside the ball of radius `R > 0`, `‖B x‖ ≤ C ‖x‖⁻²` there, `B` not eventually zero at
@@ -472,12 +514,16 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
     (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) {ρ₀ : ℝ}
     (hrank : ∀ x : Space, ρ₀ < ‖x‖ → rankForm B x = 0) :
-    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 0 < ρ ∧ p l ≠ 0 ∧
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 0 < ρ ∧ 1 ≤ l ∧ p l ≠ 0 ∧
       (∀ k < l, p k = 0) ∧
       (∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x)) ∧
-      ∀ x : Space, ρ < ‖x‖ →
-        rankForm (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0 := by
+      (∀ x : Space, ρ < ‖x‖ →
+        rankForm (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x = 0) ∧
+      ∀ (L : (Space →L[ℝ] Space) →L[ℝ] ℝ) (ρ₁ : ℝ),
+        (∀ x : Space, ρ₁ < ‖x‖ → L (fderiv ℝ B x) = 0) →
+        ∃ ρ' : ℝ, ∀ x : Space, ρ' < ‖x‖ →
+          L (fderiv ℝ (fun z => ‖z‖⁻¹ • p l (fun _ => Potential.inv z)) x) = 0 := by
   -- components and their Kelvin transforms
   set Bi : Fin 3 → Space → ℝ := fun i y => EuclideanSpace.proj i (B y) with hBi
   have hBih : ∀ i, HarmonicOnNhd (Bi i) {x | R < ‖x‖} := fun i x hx =>
@@ -550,8 +596,33 @@ theorem exists_leading_multipole {B : Space → Space} {R C : ℝ} (hR : 0 < R)
       ((le_max_right _ _).trans_lt hx)] with z hz
     exact hBu z hz
   obtain ⟨ρ₂, hρ₂, hlead⟩ := rankForm_leading_eq_zero hp hlow hrank'
-  refine ⟨p, l, max ρ₁ ρ₂, lt_max_of_lt_left hρ₁0, hpl, hlow, fun x hx => ?_, fun x hx => ?_⟩
+  -- `p 0 = 0`, since `u 0 = 0`
+  have hl1 : 1 ≤ l := by
+    rcases Nat.eq_zero_or_pos l with h0 | h0
+    · exfalso
+      apply hpl
+      rw [h0]
+      ext v
+      rw [hp.coeff_zero]
+      have : u 0 = 0 := by
+        ext i
+        change ui i 0 = 0
+        simp [hui]
+      simp [this]
+    · exact h0
+  refine ⟨p, l, max ρ₁ ρ₂, lt_max_of_lt_left hρ₁0, hl1, hpl, hlow, fun x hx => ?_,
+    fun x hx => ?_, fun L ρ₃ hL => ?_⟩
   · exact hsum x ((le_max_left _ _).trans_lt hx)
   · exact hlead x ((le_max_right _ _).trans_lt hx)
+  · have hL' : ∀ x : Space, max ρ₃ R < ‖x‖ →
+        L (fderiv ℝ (fun z => ‖z‖⁻¹ • u (Potential.inv z)) x) = 0 := by
+      intro x hx
+      rw [← hL x ((le_max_left _ _).trans_lt hx)]
+      apply (covariant_clm L).congr
+      filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds
+        ((le_max_right _ _).trans_lt hx)] with z hz
+      exact hBu z hz
+    obtain ⟨ρ', -, h⟩ := leading_eq_zero_of_covariant (covariant_clm L) hp hlow hL'
+    exact ⟨ρ', h⟩
 
 end PlasmaLean.Fields.QSRank

@@ -459,6 +459,11 @@ run_cmd do
 #print axioms PlasmaLean.Fields.QSRank.hadamard_pow
 #print axioms PlasmaLean.Fields.QSRank.rankForm_leading_eq_zero
 #print axioms PlasmaLean.Fields.QSRank.exists_leading_multipole
+#print axioms PlasmaLean.Fields.QSRank.leading_eq_zero_of_covariant
+#print axioms PlasmaLean.Fields.QSRank.fderiv_multipole_self
+#print axioms PlasmaLean.Fields.QSRank.gradient_leadPot
+#print axioms PlasmaLean.Fields.QSRank.harmonicAt_leadPot
+#print axioms PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
