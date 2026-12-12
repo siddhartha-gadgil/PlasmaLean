@@ -12,7 +12,7 @@
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
 | Produces | `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
-| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity, §10–15) unverified, all falsification tests passed |
+| Status | assessment complete; rank identity and its quantitative form **verified**; second half of the exterior theorem (symmetry ⇒ no regular axis) **verified** with the symmetry as hypothesis; first half (analytic rigidity): §10 **verified** (expansion at infinity, leading multipole has `R = 0`), §11–15 unverified (large infrastructure), all falsification tests passed |
 | Lean evidence | `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
 | Last updated | 12 December 2026: created |
@@ -170,8 +170,47 @@ rotational symmetry `[K, B] = 0`, `K · B = 0` near one point holds on the whole
   `v x = Σ_k p_k(x)/‖x‖^(2k+1)` for large `‖x‖`, `p_k` harmonic homogeneous of degree `k`,
   `p_0 = 0` (note eq. (10)).
 
-Remaining for Q-40: the leading-term identity `R(∇(H_l/r^(2l+1))) = 0` (rescaling limit of §10),
-then §11–12 (algebra on the complex null cone, binary forms) and §13–15 (linearized induction).
+**Q-40, step 3 (the rescaling of §10, compiled).** `Theory/Fields/LeadingMultipole` (default
+build):
+- `QSRank.rankForm_congr` (the rank form depends only on the germ) and
+  `QSRank.rankForm_smul_comp_smul`: `R(c B(λ·))(x) = c⁹ λ⁶ R(B)(λx)`;
+- `QSRank.PSmooth.rankForm`: for a jointly smooth family `B_s`, `(s, x) ↦ R(B_s)(x)` is smooth;
+- `QSRank.hadamard_pow`: **Hadamard's lemma with parameters**. A smooth `f(s, y) = O(|s|^l)` is
+  `s^l g(s, y)` with `g` smooth (from Mathlib's `ContDiffOn.parametric_intervalIntegral`);
+- `QSRank.rankForm_leading_eq_zero`: if `B x = ‖x‖⁻¹ u(x/‖x‖²)` with `u` analytic and Taylor terms
+  vanishing below degree `l`, and `R(B) = 0` near infinity, then the leading multipole
+  `B_l x = ‖x‖⁻¹ p_l(x/‖x‖²) = p_l(x)/‖x‖^(2l+1)` has `R(B_l) = 0` near infinity. Proof: the
+  rescaled family `B_s(x) = s^-(l+1) B(x/s)` equals `‖x‖⁻¹ ũ(s, x/‖x‖²)` with
+  `ũ(s, y) = s^-l u(s y)` smooth up to `s = 0` and `ũ(0, ·) = p_l`; then
+  `R(B_s) = s^(−9(l+1)−6) R(B)(x/s) = 0` for `s > 0`, and continuity at `s = 0`;
+- `QSRank.exists_leading_multipole`: for `B` harmonic outside a ball, `‖B‖ ≤ C‖x‖⁻²`, not
+  eventually zero, and `R(B) = 0` near infinity (which `VacuumField.rankForm_eq_zero_of_weakQS`
+  supplies under weak QS), we get `B x = Σ_k ‖x‖⁻¹ p_k(x/‖x‖²)` for large `‖x‖`, a first nonzero
+  term `p_l`, and `R(B_l) = 0` near infinity.
+
+These results feed §11: the leading multipole of a weakly quasisymmetric decaying vacuum field is a
+homogeneous field `P_l(x)/‖x‖^(2l+1)` with `R = 0`. (Writing it as `∇(H/r^(2l−1))` with `H`
+harmonic, the form §11 uses, is not yet compiled; it needs the curl of the leading term, by the
+same rescaling, and Euler's identity.)
+
+**Q-40, where it stops (2026-12-12): large infrastructure.** §11–12 classify homogeneous
+harmonic `H` with `R(∇(H r^-(2l+1))) = 0`. The argument complexifies and works in the local ring
+of the complex null cone `S = x·x = 0` at a generic point. It expands `R` to first nontrivial order
+in `S`, through the change of variables `(q, p, w) → (q, U, V)` with fractional powers and
+logarithmic differentials. The resulting identity `lH dG − 2(l−1)G dH = 0` on the cone (13) is
+then turned, via the parametrized conic `N(t)`, into root-multiplicity counting for a binary form
+of degree `2l` under the antipodal real structure (14). Formalizing this needs three kinds of
+machinery, none of which Mathlib or TauCeti has in usable form:
+- symbolic differential algebra for an *abstract* harmonic homogeneous polynomial of arbitrary
+  degree, to fourth order: the note's "direct differentiation", done by hand without a CAS;
+- orders of vanishing along the irreducible cone in `ℂ[x, y, z]`, with differentials;
+- binary forms with a real structure.
+
+§13–15 add a linearization at the next order of the rescaling, asymptotics of associated
+Legendre functions at the pole, and an induction over all orders. This is a multi-week research
+formalization, not a modest gap. The 29 falsification tests of these sections remain the
+evidence for them.
+
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

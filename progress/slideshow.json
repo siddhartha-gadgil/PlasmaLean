@@ -73,8 +73,8 @@
     },
     {
      "title": "The exterior theorem",
-     "text": "Its second half is compiled: with a rotation generator K and K × B ≠ 0, a weak-QS flux has no critical point off the axis, and in the note's weaker setting its Hessian has rank ≤ 1, so no Morse–Bott magnetic axis (QSRank.gradient_ne_zero_of_weakQS, QSRank.hessian_rank_le_one). The first half (decay ⇒ symmetry) passed 24 falsification tests but is not compiled.",
-     "status": "Half compiled · Q-40",
+     "text": "Its second half is compiled: with a rotation generator K and K × B ≠ 0, a weak-QS flux has no critical point off the axis, and its Hessian has rank ≤ 1, so no Morse–Bott magnetic axis. Of the first half, §10 is compiled: removable singularities, the Kelvin transform and the multipole expansion at infinity (Potential.exterior_expansion), and the leading multipole of a decaying field with R = 0 also has R = 0 (QSRank.exists_leading_multipole). §11–15 (null-cone and binary-form classification, linearized induction) passed all 29 falsification tests but need large new infrastructure to formalize.",
+     "status": "§10 and §16 compiled · Q-40",
      "kind": "checked"
     }
    ],
