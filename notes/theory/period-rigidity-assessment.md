@@ -143,8 +143,10 @@ theorem** (§16), the step from symmetry to impossibility, with the symmetry as 
 
 So the exterior theorem now splits into a compiled implication (rotational symmetry with
 `K · B = 0` ⇒ no regular axis) and an uncompiled analytic part (decay and weak QS ⇒ that
-symmetry, §10–15), whose concrete predictions passed every falsification test above. The wall
-argument (Stokes on the meridian disk) and the identity return map are not formalized.
+symmetry, §10–15), whose concrete predictions passed every falsification test above. The
+identity return map is not formalized. (Update: the wall argument is now formalized, with
+winding-weighted Green on the meridional half-plane in place of Stokes on the meridian disk; see
+Corollary [wall] below.)
 
 **Q-40, step 1 (continuation, using TauCeti).** `Theory/Fields/QSContinuation` (default build):
 a vacuum field has zero vector Laplacian (`VacuumField.laplacian_eq_zero`), so it is harmonic
