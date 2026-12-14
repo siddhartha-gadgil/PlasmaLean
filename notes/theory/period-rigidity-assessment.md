@@ -383,6 +383,15 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   `ε = ±1` in `u` and `h ∈ ℤ` in `φ`, with `ι = h − εQ/P`. The paper's hypothesis that each
   section is a simple closed curve is replaced by the winding hypothesis (the C¹ Jordan-curve
   winding lemma is not formalized).
+- **Proposition [currents]** (`Theory/Fields/CurrentMeasure`, default build). A compactly
+  supported finite vector measure is `J = j μ` (`μ` finite, `μ Kᶜ = 0` for a compact `K`, `j`
+  bounded measurable; general by the polar decomposition), with `div J = 0` meaning
+  `∫ ⟪∇φ, j⟫ dμ = 0` for smooth compactly supported `φ` (`DivFreeCurrent`). Its Biot–Savart field
+  is `C^∞` and a vacuum field on `Kᶜ` (`vacuumField_biotSavartMeasure`; the curl uses a smooth
+  cut-off, `integral_fderiv_current_eq_zero`) and satisfies `‖B x‖ ≤ C‖x‖^(−3)` for large `‖x‖`
+  (`biotSavartMeasure_decay`, through `∫ dJ = 0`, `integral_current_eq_zero`). Integrable
+  densities: `vacuumField_biotSavart_density`. The proof works with `B` directly rather than
+  with the vector potential `A`.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
