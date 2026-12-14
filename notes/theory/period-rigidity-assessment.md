@@ -392,6 +392,14 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   (`biotSavartMeasure_decay`, through `∫ dJ = 0`, `integral_current_eq_zero`). Integrable
   densities: `vacuumField_biotSavart_density`. The proof works with `B` directly rather than
   with the vector potential `A`.
+- **Example [loop]** (`Theory/Fields/CircularLoopQS`, default build). For a circular wire of
+  radius `a` in the plane `z = z₀` with current `I`: `curl A = B` off the wire
+  (`fieldCurl_loopPotential`); `A`, `B` commute with rotations about the `z`-axis; `B × K = −∇P`
+  with `P = ⟪A, K⟫` (`cross_loopField_rotGen`, from `DA·K = e_z × A`); hence `weakQS_loop`: `ξ = K`,
+  `ψ = P` solve the weak quasisymmetry equations off the axis, the wire and the zeros of `B`.
+  `B = μ₀I/(2a) e_z` at the centre (`loopField_center`), and `P` is the elliptic integral
+  `(μ₀IaR/4π) ∫ cos t /√(R² + a² + (z − z₀)² − 2aR cos t) dt` (`loopFlux_cyl`). The
+  logarithmic asymptotics of `P` near the wire are not formalized.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
