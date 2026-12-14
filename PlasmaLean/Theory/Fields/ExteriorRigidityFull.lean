@@ -10,7 +10,7 @@ public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Theory.Fields.ExteriorTorus
 
 /-!
-# The exterior rigidity theorem (note §10–16; paper, Theorem 1.1), unconditional
+# The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
 
 Discharges the hypothesis `PoleTest` of `VacuumField.exterior_rigidity_of_poleTest` with the
 certified pole test `pole_eq_zero`.
@@ -29,7 +29,7 @@ open scoped RealInnerProductSpace
 /-- **The pole test holds**, by the certificate `pole_eq_zero`. -/
 theorem poleTest : PoleTest := fun _ _ _ hL hj hk h0 h1 => pole_eq_zero hL hj hk h0 h1
 
-/-- **The exterior rigidity theorem (note §10–16; paper, Theorem 1.1).** A vacuum field on a
+/-- **The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]).** A vacuum field on a
 connected region containing the exterior of a ball, decaying as `O(‖x‖⁻³)`, not eventually
 zero, and weakly quasisymmetric on a nonempty open subset, is rotationally symmetric about a
 line: `[K, B] = 0` and `K · B = 0` on the whole region for `K y = a × (y − c)` with `a ≠ 0`. -/
@@ -66,7 +66,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_rigidity {D U : Set Space}
       VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
   hB.rank_rigidity_of_poleTest poleTest hD hR hext hdec hne hU hUD hx₀ hU0
 
-/-- **No rotational transform (paper, Theorem 1.2).** An exterior vacuum field (connected `D`
+/-- **No rotational transform (paper, Theorem [twist]).** An exterior vacuum field (connected `D`
 containing the exterior of a ball, `O(‖x‖⁻³)` decay) that is weakly quasisymmetric on a nonempty
 open subset of `D` has `ι = 0` on every field torus (about the `z`-axis) **lying in `D`**. -/
 theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero {D T : Set Space}
@@ -87,7 +87,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_rank {D : Set
     (hι : IotaOnTorus B R z ι) (hFD : ∀ θ φ, cylPoint (R θ φ) φ (z θ φ) ∈ D) : ι = 0 :=
   hB.exterior_iota_zero_of_rank_of_poleTest poleTest hD hR hext hdec hrank hι hFD
 
-/-- **Density of the obstruction (paper, density theorem).** If an exterior vacuum field has a
+/-- **Density of the obstruction (paper, Corollary [dense]).** If an exterior vacuum field has a
 field torus in `D` with `ι ≠ 0`, the set `{x ∈ D | R(B)(x) ≠ 0}` is open and dense in `D`. -/
 theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense {D : Set Space} {B : Space → Space}
     (hB : VacuumField D B) (hD : IsPreconnected D)

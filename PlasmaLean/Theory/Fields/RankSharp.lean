@@ -16,7 +16,7 @@ vectors is `(‖N 𝟙‖)⁻¹`, attained at `u = N 𝟙 / ‖N 𝟙‖` (`isLe
 
 Proof: with `v = M u`, `u = N v` and
 `|u|² = Σ_{k,l} v_k v_l (n_k · n_l) ≤ μ(u)² Σ_{k,l} n_k · n_l = μ(u)² ‖N 𝟙‖²`
-(exterior-rigidity paper, §5.2: the maximum of the convex function `‖N v‖` on the cube
+(exterior-rigidity paper, eq. [sharp]: the maximum of the convex function `‖N v‖` on the cube
 `‖v‖_∞ ≤ 1` is at a vertex, here `±𝟙`).
 -/
 

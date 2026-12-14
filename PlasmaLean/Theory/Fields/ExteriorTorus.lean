@@ -17,7 +17,7 @@ If a vacuum field `B` on `D` satisfies `[K, B] = 0` and `K · B = 0` on `D` for 
 `z`-axis, with image in `D`) has rotational transform `ι = 0`
 (`iota_eq_zero_of_rotation`). The line `c + ℝ a` may be tilted and far from the torus.
 
-The proof (the argument of the exterior-rigidity paper, §4):
+The proof (the argument of the exterior-rigidity paper, §[geometry]):
 1. along each field line `X` of the torus, `κ = K(X)` satisfies `κ' = γ κ` with `γ` locally
    bounded, so by Grönwall `κ` keeps a fixed direction `n` and the line lies in the plane
    through `c` normal to `n`;

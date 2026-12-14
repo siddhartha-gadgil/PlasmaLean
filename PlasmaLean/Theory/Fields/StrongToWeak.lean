@@ -21,7 +21,7 @@ differentiable function of one variable, and on `T`
 * `StrongQS.weakQS` (`strong_to_weak`): `B` is weakly quasisymmetric on `T` with generator
   `ξ = -u` and the same `ψ`.
 
-The proof (exterior-rigidity paper, Proposition 2.3): `u = v/q` with
+The proof (exterior-rigidity paper, Prop. [strong]): `u = v/q` with
 `v = ∇ψ × B + C_s(ψ) B`, `div v = 0`, so `0 = div u = -(u · ∇q)/q`.
 -/
 
@@ -75,7 +75,7 @@ theorem divergence_fqsGenFun_of_hasFDerivAt {B G : Space → Space} {c : Space �
     smul_eq_mul]
   linear_combination (⟪B x, B x⟫)⁻¹ * hcB'
 
-/-- **Strong quasisymmetry on `T`** (exterior-rigidity paper, §2.2): a nowhere-zero
+/-- **Strong quasisymmetry on `T`** (exterior-rigidity paper, §[setting]): a nowhere-zero
 differentiable generator `u`, a `C²` potential `ψ` and a differentiable function `C_s` of one
 variable with `B × u = ∇ψ`, `B · u = C_s(ψ)` and `div u = 0` on `T`. -/
 structure StrongQS (B u : Space → Space) (ψ : Space → ℝ) (Cs : ℝ → ℝ) (T : Set Space) :
@@ -95,7 +95,7 @@ structure StrongQS (B u : Space → Space) (ψ : Space → ℝ) (Cs : ℝ → �
   /-- `div u = 0`. -/
   div_eq : ∀ x ∈ T, fieldDiv u x = 0
 
-/-- **Strong quasisymmetry makes `u` preserve `|B|²`** (paper, Proposition 2.3, first part): for
+/-- **Strong quasisymmetry makes `u` preserve `|B|²`** (paper, Prop. [strong], first part): for
 a vacuum field nowhere zero on the open set `T ⊆ D`, `u · ∇|B|² = 0` on `T`. -/
 theorem StrongQS.inner_gradient_fieldQ_eq_zero {D T : Set Space} {B u : Space → Space}
     {ψ : Space → ℝ} {Cs : ℝ → ℝ} (h : StrongQS B u ψ Cs T) (hB : VacuumField D B)
@@ -128,7 +128,7 @@ theorem StrongQS.inner_gradient_fieldQ_eq_zero {D T : Set Space} {B u : Space �
     map_smul, inner_smul_right, inner_add_right, inner_smul_right]
   linear_combination (⟪B x, B x⟫)⁻¹ * hnum
 
-/-- **Strong quasisymmetry implies weak quasisymmetry** (paper, Proposition 2.3): a vacuum field
+/-- **Strong quasisymmetry implies weak quasisymmetry** (paper, Prop. [strong]): a vacuum field
 nowhere zero on the open set `T ⊆ D` and strongly quasisymmetric there with generator `u` is
 weakly quasisymmetric on `T` with generator `ξ = -u` and the same potential `ψ`. -/
 theorem StrongQS.weakQS {D T : Set Space} {B u : Space → Space} {ψ : Space → ℝ} {Cs : ℝ → ℝ}
@@ -158,7 +158,7 @@ theorem StrongQS.weakQS {D T : Set Space} {B u : Space → Space} {ψ : Space �
     · simp [hb] at h1
     · exact h1
 
-/-- **`strong_to_weak`** (paper, Proposition 2.3): both conclusions together. -/
+/-- **`strong_to_weak`** (paper, Prop. [strong]): both conclusions together. -/
 theorem strong_to_weak {D T : Set Space} {B u : Space → Space} {ψ : Space → ℝ} {Cs : ℝ → ℝ}
     (h : StrongQS B u ψ Cs T) (hB : VacuumField D B) (hTD : T ⊆ D) (hT : IsOpen T)
     (hne : ∀ x ∈ T, B x ≠ 0) :
