@@ -12,6 +12,7 @@ public import PlasmaLean.Theory.Fields.ExteriorLine
 public import PlasmaLean.Theory.Fields.QSParallel
 public import PlasmaLean.Theory.Fields.QSWall
 public import PlasmaLean.Theory.Fields.QSWallSard
+public import PlasmaLean.Theory.Fields.RankConverse
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -204,5 +205,19 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.eq_of_wall_boundary
     ∀ x ∈ Ω, ψ x = c₀ :=
   hB.eq_of_wall_boundary_of_poleTest poleTest hD hR hext hdec hΩ hΩb hΩc hΩD hξ hψ hdiv hcross
     hqs hcont hbd
+
+/-- **The converse to Prop [rankzero]** (paper, after Theorem [rankrig]): if the rank form
+vanishes on a nonempty open `U` (for a field as in the exterior rigidity theorem), then some
+small ball in `U` carries a local flux `ψ` with `K` as weak generator, `K y = a × (y − c)`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exists_ball_weakQS_of_rank {D U : Set Space}
+    {B : Space → Space} (hB : VacuumField D B) (hD : IsPreconnected D)
+    {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hU : IsOpen U) (hUD : U ⊆ D)
+    {x₀ : Space} (hx₀ : x₀ ∈ U) (hU0 : ∀ x ∈ U, rankForm B x = 0) :
+    ∃ c a : Space, a ≠ 0 ∧ ∃ x r, 0 < r ∧ Metric.ball x r ⊆ U ∧ ∃ ψ : Space → ℝ,
+      ContDiffOn ℝ 2 ψ (Metric.ball x r) ∧
+      WeakQS B (fun y => cross a (y - c)) ψ (Metric.ball x r) :=
+  hB.exists_ball_weakQS_of_rank_of_poleTest poleTest hD hR hext hdec hne hU hUD hx₀ hU0
 
 end PlasmaLean.Fields.PoleJet

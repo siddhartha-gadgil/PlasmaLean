@@ -125,10 +125,12 @@ public import PlasmaLean.Theory.Fields.CurrentPolar
 public import PlasmaLean.Theory.Fields.CircularLoopQS
 public import PlasmaLean.Theory.Fields.LoopAsymptotics
 public import PlasmaLean.Theory.Fields.LoopEllipticCurve
+public import PlasmaLean.Theory.Fields.LoopSolidTorus
 public import PlasmaLean.Theory.Fields.QSBallEstimate
 public import PlasmaLean.Theory.Fields.PlanarOrbit
 public import PlasmaLean.Theory.Fields.QSWall
 public import PlasmaLean.Theory.Fields.QSWallSard
+public import PlasmaLean.Theory.Fields.RankConverse
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
@@ -480,6 +482,8 @@ public import PlasmaLean.Theory.Fields.CylAlgebra
 public import PlasmaLean.Theory.Fields.CylTrig
 public import PlasmaLean.Theory.Fields.QSLinearSystem
 public import PlasmaLean.Theory.Fields.StrongToWeak
+public import PlasmaLean.Theory.Fields.UsualStrong
+public import PlasmaLean.Theory.Fields.StrongNormalize
 public import PlasmaLean.Design.LandremanNotQS
 public import PlasmaLean.Design.LandremanGradCounterexample
 public import PlasmaLean.Theory.Kinetic.Omnigeneity

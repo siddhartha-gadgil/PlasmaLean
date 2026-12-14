@@ -227,6 +227,7 @@ import PlasmaLean.Theory.Fields.PoleJetCore
 import PlasmaLean.Theory.Fields.PoleJetModes
 import PlasmaLean.Theory.Fields.ExteriorRigidityFull
 import PlasmaLean.Design.DommaschkQA2RRank
+import PlasmaLean.Design.DommaschkQA2RConstants
 
 /-! Audit all declarations owned by project modules in the import closure (the on-demand top
 modules and everything they import). Fails on any non-standard axiom. -/

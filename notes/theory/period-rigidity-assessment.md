@@ -343,7 +343,19 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   - **`qa2r_separation`**, **`qa2r_separation_small`**: a constant unit `u ⊥ ∇|B|(x_*)`
     (`exists_perp`) with `ψ(x) = −(B(x_*) × u) · x` has all three weak-QS residuals zero at
     `x_*` (`div ξ = 0` everywhere) and at most `δ` on a ball, although `μ(u) ≥ μ_* > 0`. So the
-    pointwise obstruction gives no lower bound on the residuals over a region.
+    pointwise obstruction gives no lower bound on the residuals over a region;
+  - **`no_QA2R_usual_strong_patch`** (`Design/DommaschkQA2RConstants`, on demand; Cor [noqa]
+    for the usual strong condition): the usual strong condition (`UsualStrongQS`,
+    `Theory/Fields/UsualStrong`, default build: `B × u = ∇ψ`, `∇ · u = 0` and
+    `L_u (B·) = 0`, i.e. `⟪DB(u), v⟫ + ⟪B, Du(v)⟫ = 0`) holds for QA2R on no nonempty open subset
+    of `{x² + y² > 0}`. By Cartan's formula `D(B·u) = L_u(B·)` when `curl B = 0`
+    (`fderiv_inner_eq_lie_flat`), so `B·u` is locally constant and the usual condition gives
+    `StrongQS` on a ball (`UsualStrongQS.strongQS`, `exists_ball_strongQS`) and `WeakQS B (−u) ψ`
+    where `B ≠ 0` (`UsualStrongQS.weakQS`); `u(|B|) = 0` is not assumed, it follows;
+  - **the constants after Prop [quant]** (`Design/DommaschkQA2RConstants`): at `x_*`,
+    `17.31970804 < N = |∇p||∇w| + |∇w||∇q| + |∇q||∇p| < 17.31970805` (`rankWeight_interval`)
+    and `0.011240269 < |R(B)|/N < 0.01124027` (`rank_div_weight_interval`), from the exact
+    rational gradients and 18-digit rational square-root brackets (kernel-checked).
   The table generator is `scripts/dommaschk_qa/emit_rank_table.py` (untrusted; Lean re-checks).
 - **The paper's definition of the QA2R field** (Appendix A; `Theory/Fields/CylTrig`,
   `Design/DommaschkQA2RPaperData`, `Design/DommaschkQA2RPaper`, default build). The 42 records
@@ -455,6 +467,29 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   step is TauCeti's Morse–Sard theorem `addHaar_image_criticalPoints_eq_zero`, at the sharp
   regularity `C³` for `ℝ³ → ℝ`; `Wall.exists_regular_compact_level` produces the compact regular
   level component.
+- **Remark after Prop [strong]** (`Theory/Fields/StrongNormalize`, default build):
+  `StrongQS.exists_normalized`: if `C_s ∈ C¹` and `C_s(ψ x₀) ≠ 0`, then on a ball about `x₀`
+  the rescaled `u / C_s(ψ)` with flux `G ∘ ψ`, `G' = 1 / C_s`, is strongly quasisymmetric with
+  `B · u = 1`. (`C¹` of `C_s` is assumed; the case `C_s ≡ 0` is not treated.)
+- **Converse to Prop [rankzero]** (`Theory/Fields/RankConverse`, default build, and
+  `ExteriorRigidityFull`, on demand): `VacuumField.exists_ball_weakQS_of_rank_of_poleTest` (and
+  the unconditional `VacuumField.exists_ball_weakQS_of_rank`): if `R(B) = 0` on a nonempty open
+  `U`, under the hypotheses of Theorem [rankrig], some ball in `U` carries a `C²` flux `ψ` with
+  `WeakQS B K ψ`, `K y = a × (y − c)`. Theorem [rankrig] gives `[K, B] = 0`; the flux comes from
+  the Poincaré lemma on the ball (`weakQS_rotation_of_lieBracket`). Instead of analyticity, the
+  proof splits on whether `B ≡ 0` on `U`, and the ball is moved off the axis.
+- **Example [loop], the small solid torus** (`Theory/Fields/LoopSolidTorus`, default build).
+  `inner_loopField_rotGen`: `⟪B, K⟫ = 0` off the wire (the integrand
+  `aR(z − z₀) sin(t − φ)/|x − c(t)|³` is odd about `t = φ`). `fieldLine_mem_halfPlane`: for any
+  `B` with `⟪B, K⟫ = 0`, a field line off the axis starting in the half-plane `φ = φ₀` stays in
+  it (`g/√(g² + h²)` is constant, `g`, `h` the components of `γ` normal and radial to the plane).
+  `loopFieldLine`: a field line of the loop stays in its half-plane and on its level of `P`, so
+  it does not twist. `wireFlux_deriv_neg`, `wireFlux_strictAntiOn`: for `μ₀I > 0`, `∂P/∂ρ < 0`
+  for `0 < ρ ≤ ρ₀`, uniformly in `θ`, `φ` (from `loopFlux_deriv_asymptotic` and
+  `x|log x| < 2√x`). `wireFlux_level`: every level `P_* > P₁` meets each ray `θ = const` of each
+  half-plane in exactly one point `ρ_*(θ) ∈ (0, ρ₀)`, and `ρ_*` is continuous and `2π`-periodic.
+  So the level set in each half-plane is the closed curve `ρ = ρ_*(θ)`. The paper's coordinates
+  `(θ, P, φ)` are not built as a chart.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
