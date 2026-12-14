@@ -462,6 +462,7 @@ public import PlasmaLean.Theory.Kinetic.MirrorWellCriterion
 public import PlasmaLean.Theory.Fields.WeakQuasisymmetry
 public import PlasmaLean.Theory.Fields.CylAlgebra
 public import PlasmaLean.Theory.Fields.QSLinearSystem
+public import PlasmaLean.Theory.Fields.StrongToWeak
 public import PlasmaLean.Design.LandremanNotQS
 public import PlasmaLean.Design.LandremanGradCounterexample
 public import PlasmaLean.Theory.Kinetic.Omnigeneity

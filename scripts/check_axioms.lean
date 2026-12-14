@@ -521,6 +521,10 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_poleTest
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_rigidity_of_poleTest
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_of_poleTest
+#print axioms PlasmaLean.Fields.QSLinear.divergence_fqsGenFun_of_hasFDerivAt
+#print axioms PlasmaLean.Fields.QSLinear.StrongQS.inner_gradient_fieldQ_eq_zero
+#print axioms PlasmaLean.Fields.QSLinear.StrongQS.weakQS
+#print axioms PlasmaLean.Fields.QSLinear.strong_to_weak
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty
