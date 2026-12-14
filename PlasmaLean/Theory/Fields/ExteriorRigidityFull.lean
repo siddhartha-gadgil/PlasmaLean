@@ -11,6 +11,7 @@ public import PlasmaLean.Theory.Fields.ExteriorTorus
 public import PlasmaLean.Theory.Fields.ExteriorLine
 public import PlasmaLean.Theory.Fields.QSParallel
 public import PlasmaLean.Theory.Fields.QSWall
+public import PlasmaLean.Theory.Fields.QSWallSard
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -185,5 +186,23 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.not_wall
     False :=
   hB.not_wall_of_poleTest poleTest hD hR hext hdec hΩ hΩb hΩc hΩD hξ hψ hdiv hcross hqs hx₀ hS
     hgrad
+
+/-- **No weak quasisymmetry with a flux constant on the boundary** (paper, the consequence of
+Corollary [wall] obtained from Sard's theorem). Under the hypotheses of `VacuumField.not_wall`,
+if `ψ` is `C³` on `Ω`, continuous on `closure Ω` and equal to `c₀` on `frontier Ω`, then
+`ψ = c₀` on `Ω`: there is no such solution with `ψ` nonconstant. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.eq_of_wall_boundary
+    {D Ω : Set Space} {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ωᶜ) (hΩD : Ω ⊆ D)
+    (hξ : ContDiffOn ℝ 1 ξ Ω) (hψ : ContDiffOn ℝ 3 ψ Ω)
+    (hdiv : ∀ x ∈ Ω, divergence (fderiv ℝ ξ x) = 0)
+    (hcross : ∀ x ∈ Ω, cross (B x) (ξ x) = -gradient ψ x)
+    (hqs : ∀ x ∈ Ω, qsError B ξ x = 0) {c₀ : ℝ} (hcont : ContinuousOn ψ (closure Ω))
+    (hbd : ∀ y ∈ frontier Ω, ψ y = c₀) :
+    ∀ x ∈ Ω, ψ x = c₀ :=
+  hB.eq_of_wall_boundary_of_poleTest poleTest hD hR hext hdec hΩ hΩb hΩc hΩD hξ hψ hdiv hcross
+    hqs hcont hbd
 
 end PlasmaLean.Fields.PoleJet

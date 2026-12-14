@@ -448,7 +448,13 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   number vanishes off the swept region because `proj(ℝ³ ∖ Ω)` and `{Re ≤ 0}` are connected,
   unbounded and miss the orbit. The hypotheses `closure Ω ⊆ D` and `B ≠ 0` on `closure Ω` agreed
   for the statement are not needed (only `Ω ⊆ D`; `B ≠ 0` on the component follows from
-  `∇ψ ≠ 0`). The "in particular" clause (Sard) is not formalized.
+  `∇ψ ≠ 0`). The "in particular" clause (Sard) is `Theory/Fields/QSWallSard` (default build):
+  `VacuumField.eq_of_wall_boundary_of_poleTest` (and the unconditional
+  `VacuumField.eq_of_wall_boundary` in `ExteriorRigidityFull`). If `ψ` is `C³` on `Ω`,
+  continuous on `closure Ω` and equal to `c₀` on `frontier Ω`, then `ψ = c₀` on `Ω`. The Sard
+  step is TauCeti's Morse–Sard theorem `addHaar_image_criticalPoints_eq_zero`, at the sharp
+  regularity `C³` for `ℝ³ → ℝ`; `Wall.exists_regular_compact_level` produces the compact regular
+  level component.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
