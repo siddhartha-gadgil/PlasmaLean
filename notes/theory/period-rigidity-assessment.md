@@ -368,6 +368,20 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   `trig(mφ) R^m` = Re/Im `(x + iy)^m`), **`field_eq_paper`** (on `D_*`,
   `field candidate y = toroidal y + Σ_k a_k ∇V_k(y)`), `toroidal_eq`
   (`toroidal = (−y, x, 0)/(x² + y²)`) and `hasGradientAt_cylPhi` (`∇φ = toroidal` off the cut).
+  **The printed Appendix A** (`Design/DommaschkQA2RAppendix`, default build) identifies the
+  records with the printed definition `V_k = trig_k(m_k φ) F_k`, `F_k = D_{m,l}` or `N_{m,l}`
+  given by `F_RR + F_R/R − m² F/R² + F_zz = 0` and Cauchy data `(z^l/l!, 0)` or `(0, z^l/l!)`
+  at `R = 1`: `layout_eq` (each record's `cos/sin` and `m` follow the printed layout `layout k`);
+  `radial_pde`, `cauchy_value`, `cauchy_deriv` (every record's monomial sum solves the radial
+  equation and has the data of its layout type and `l`; kernel check `recordCheck_all` of a
+  symbolic operator `opList` with soundness `radialSum_dR`, `radialSum_dz`,
+  `radialSum_normalize`); `recurrence_unique` (the paper's construction
+  `f_j'' − m² f_j = −e^{2u} f_{j+2}` determines the `f_j` from their data at `u = 0`, by ODE
+  uniqueness solved downward; stated for the coefficient families, i.e. in the class
+  `F(e^u, z) = Σ_j f_j(u) z^j/j!`); `table1` (the 33 rows of Table 1 transcribed from the
+  LaTeX), `paperA_eq_table1` (`paperA k` is the table entry, `0` if absent) and `table1_labels`
+  (the printed labels are `layout k`, coefficients nonzero). Examples `F0_eq` (`D_{0,1} = z`),
+  `F7_eq` (`N_{2,0} = (R² − R⁻²)/4`).
 - **Glue for the paper's §[formal]** (`Theory/Fields/ExteriorLine`, default build; unconditional
   forms in `ExteriorRigidityFull`, on demand). Field tori about an arbitrary line
   (`IotaOnTorusAbout ρ d B`: the field moved by the orientation-preserving rigid motion

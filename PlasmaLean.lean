@@ -509,6 +509,7 @@ public import PlasmaLean.Design.DommaschkQA2RRankData
 public import PlasmaLean.Design.DommaschkQA2RSharpData
 public import PlasmaLean.Design.DommaschkQA2RPaperData
 public import PlasmaLean.Design.DommaschkQA2RPaper
+public import PlasmaLean.Design.DommaschkQA2RAppendix
 public import PlasmaLean.Design.DommaschkKamDio
 public import PlasmaLean.Design.DommaschkKamPoly
 public import PlasmaLean.Design.DommaschkKamFieldData
