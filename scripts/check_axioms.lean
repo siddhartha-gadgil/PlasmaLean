@@ -514,6 +514,13 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.inner_K_Bf
 #print axioms PlasmaLean.Fields.PoleJet.invZ_all
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_rank_of_poleTest
+#print axioms PlasmaLean.Fields.PoleJet.iota_eq_zero_of_rotation
+#print axioms PlasmaLean.Fields.PoleJet.ne_far_of_fieldTorus
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_rank_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_rigidity_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_of_poleTest
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty

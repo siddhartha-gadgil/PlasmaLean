@@ -290,6 +290,36 @@ end Leading
 
 /-! ## Note §11 -/
 
+/-- The same, with the rank identity `R(B) = 0` on `D` as hypothesis in place of weak
+quasisymmetry. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_null_cone_of_rank {D : Set Space}
+    {B : Space → Space} (hB : PlasmaLean.Vacuum.VacuumField D B) {R C : ℝ} (hR : 0 < R)
+    (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hrank : ∀ x ∈ D, rankForm B x = 0) :
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ) (H : Poly), 1 ≤ l ∧
+      (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
+      H.IsHomogeneous (l - 1) ∧ MvPolynomial.laplacian H = 0 ∧ H ≠ 0 ∧ Zp (l - 1) H = 0 ∧
+      (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
+        HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
+        ∇ (leadPot (p l)) x = multipole (p l) x ∧
+        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * eval x H := by
+  obtain ⟨p, l, ρ, hl1, hu, hpl, hlow, hall⟩ :=
+    hB.leading_potential_of_rank hR hext hdec hne hrank
+  have hh : ∀ x : Space, ρ < ‖x‖ → HarmonicAt (leadPot (p l)) x := fun x hx => (hall x hx).2.1
+  have hg : ∀ x : Space, ρ < ‖x‖ → ∇ (leadPot (p l)) x = multipole (p l) x :=
+    fun x hx => (hall x hx).2.2.1
+  have hrk : ∀ x : Space, ρ < ‖x‖ → rankForm (∇ (leadPot (p l))) x = 0 :=
+    fun x hx => (hall x hx).2.2.2.1
+  refine ⟨p, l, ρ, leadPoly (p l), hl1, hu, isHomogeneous_leadPoly _, laplacian_leadPoly hl1 hh,
+    leadPoly_ne_zero hl1 hh hg hpl, ?_, hlow, fun x hx => ⟨(hall x hx).1, hg x hx, ?_⟩⟩
+  · funext i
+    refine poly_eq_zero_of_eval (ρ := max ρ 0) fun x hx => ?_
+    have hx0 : x ≠ 0 := norm_pos_iff.mp ((le_max_right _ _).trans_lt hx)
+    exact eval_Zp_eq_zero (isHomogeneous_leadPoly _) hx0 (rankForm_Bf_eq_zero hl1 hh hrk hx) i
+  · rw [← eval_diagPoly, diagPoly_eq hl1 hh, map_mul, eval_Sp]
+
 /-- **Note §11, the leading multipole on the null cone.** Under the hypotheses of §10, the
 leading potential is `Φ₀ = −l⁻¹ H ‖x‖^(−(2L+1))` for a nonzero harmonic polynomial `H`,
 homogeneous of degree `L = l − 1`, with `⟪x, p_l(x, …, x)⟫ = ‖x‖² H(x)`, and the polynomial
@@ -307,21 +337,9 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_null_cone {D T : Set Space}
       (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
         ∇ (leadPot (p l)) x = multipole (p l) x ∧
-        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * eval x H := by
-  obtain ⟨p, l, ρ, hl1, hu, hpl, hlow, hall⟩ :=
-    hB.leading_potential_of_weakQS hD hR hext hdec hne hTD hT hx₀ h hψ
-  have hh : ∀ x : Space, ρ < ‖x‖ → HarmonicAt (leadPot (p l)) x := fun x hx => (hall x hx).2.1
-  have hg : ∀ x : Space, ρ < ‖x‖ → ∇ (leadPot (p l)) x = multipole (p l) x :=
-    fun x hx => (hall x hx).2.2.1
-  have hrk : ∀ x : Space, ρ < ‖x‖ → rankForm (∇ (leadPot (p l))) x = 0 :=
-    fun x hx => (hall x hx).2.2.2.1
-  refine ⟨p, l, ρ, leadPoly (p l), hl1, hu, isHomogeneous_leadPoly _, laplacian_leadPoly hl1 hh,
-    leadPoly_ne_zero hl1 hh hg hpl, ?_, hlow, fun x hx => ⟨(hall x hx).1, hg x hx, ?_⟩⟩
-  · funext i
-    refine poly_eq_zero_of_eval (ρ := max ρ 0) fun x hx => ?_
-    have hx0 : x ≠ 0 := norm_pos_iff.mp ((le_max_right _ _).trans_lt hx)
-    exact eval_Zp_eq_zero (isHomogeneous_leadPoly _) hx0 (rankForm_Bf_eq_zero hl1 hh hrk hx) i
-  · rw [← eval_diagPoly, diagPoly_eq hl1 hh, map_mul, eval_Sp]
+        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * eval x H :=
+  hB.leading_null_cone_of_rank hR hext hdec hne
+    (hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ)
 
 /-- `c₀ ≠ 0` over `ℂ`. -/
 theorem c0_ne_zero (L : ℕ) : c0 (L : ℂ) ≠ 0 := by

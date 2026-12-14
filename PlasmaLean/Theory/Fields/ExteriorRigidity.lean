@@ -443,16 +443,13 @@ theorem inner_K_mpole {p : FormalMultilinearSeries ℝ Space Space} {k : ℕ} {R
 
 /-! ## The exterior theorem -/
 
-/-- **The exterior rigidity theorem (note §10–16), given the pole test.** A vacuum field on a
-connected region containing the exterior of a ball, decaying as `O(‖x‖⁻³)`, not eventually zero,
-and weakly quasisymmetric on a nonempty open subset, is rotationally symmetric about a line:
-`[K, B] = 0` and `K · B = 0` on the whole region for `K y = a × (y − c)` with `a ≠ 0`. -/
-theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP : PoleTest)
-    {D T : Set Space} {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+/-- The same, with the rank identity `R(B) = 0` on `D` as hypothesis in place of weak
+quasisymmetry. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_rank_of_poleTest
+    (hP : PoleTest) {D : Set Space} {B : Space → Space} (hB : VacuumField D B)
     (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
-    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
-    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hrank : ∀ x ∈ D, rankForm B x = 0) :
     ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
       VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 := by
   -- decay `O(‖x‖⁻²)` outside the ball of radius `R + 1`
@@ -470,10 +467,9 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP :
       _ ≤ max C 0 * ‖x‖ ^ (-2 : ℝ) :=
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le h1 (by norm_num))
           (le_max_right _ _)
-  have hrank := hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ
   -- step 1: the leading multipole and its axis
   obtain ⟨p, l, ρ, H, e, hl, ⟨u, r, hu, huB⟩, hH, hΔ, hH0, he0, he, hlow, hall⟩ :=
-    hB.leading_axisymmetric hD hR20 hext2 hdec2 hne hTD hT hx₀ h hψ
+    hB.leading_axisymmetric_of_rank hR20 hext2 hdec2 hne hrank
   -- step 2: no dipole
   have hp1 : ∀ y, p 1 (fun _ => y) = 0 := by
     refine diag_one_eq_zero_of_decay hu (hlow 0 (by omega)) (R := R2) (C := C) (fun x hx => ?_)
@@ -680,5 +676,20 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP :
   · refine hB.inner_eq_zero_of_eventually hD hK hy0D ?_ x hx
     exact Filter.eventually_of_mem
       ((isOpen_lt continuous_const continuous_norm).mem_nhds hy0) fun y hy => hKB y hy
+
+/-- **The exterior rigidity theorem (note §10–16), given the pole test.** A vacuum field on a
+connected region containing the exterior of a ball, decaying as `O(‖x‖⁻³)`, not eventually zero,
+and weakly quasisymmetric on a nonempty open subset, is rotationally symmetric about a line:
+`[K, B] = 0` and `K · B = 0` on the whole region for `K y = a × (y − c)` with `a ≠ 0`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_poleTest (hP : PoleTest)
+    {D T : Set Space} {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
+      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
+  hB.exterior_rigidity_of_rank_of_poleTest hP hD hR hext hdec hne
+    (hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ)
 
 end PlasmaLean.Fields.PoleJet

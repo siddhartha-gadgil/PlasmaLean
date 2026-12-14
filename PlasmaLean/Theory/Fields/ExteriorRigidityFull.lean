@@ -7,6 +7,7 @@ module
 
 public import PlasmaLean.Theory.Fields.PoleJetCore
 public import PlasmaLean.Theory.Fields.ExteriorRigidity
+public import PlasmaLean.Theory.Fields.ExteriorTorus
 
 /-!
 # The exterior rigidity theorem (note §10–16), unconditional
@@ -22,7 +23,7 @@ build); checked by `scripts/check_axioms_heavy.lean`. Completes Q-40 (N-219).
 
 namespace PlasmaLean.Fields.PoleJet
 
-open PlasmaLean.Vacuum PlasmaLean.Fields.QSRank
+open PlasmaLean.Vacuum PlasmaLean.Fields.QSRank PlasmaLean.Contract
 open scoped RealInnerProductSpace
 
 /-- **The pole test holds**, by the certificate `pole_eq_zero`. -/
@@ -41,5 +42,60 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity {D T : Set Space}
     ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
       VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
   hB.exterior_rigidity_of_poleTest poleTest hD hR hext hdec hne hTD hT hx₀ h hψ
+
+/-- **The exterior rigidity theorem, rank form.** As `exterior_rigidity`, with the rank identity
+`R(B) = 0` on `D` as hypothesis in place of weak quasisymmetry. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_rank {D : Set Space}
+    {B : Space → Space} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hrank : ∀ x ∈ D, rankForm B x = 0) :
+    ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
+      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
+  hB.exterior_rigidity_of_rank_of_poleTest poleTest hD hR hext hdec hne hrank
+
+/-- **Rank rigidity.** If `R(B)` vanishes on a nonempty open subset `U` of `D`, then
+`[K, B] = 0` and `K · B = 0` on `D` for a rotation field `K y = a × (y − c)`, `a ≠ 0`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_rigidity {D U : Set Space}
+    {B : Space → Space} (hB : VacuumField D B) (hD : IsPreconnected D)
+    {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hU : IsOpen U) (hUD : U ⊆ D)
+    {x₀ : Space} (hx₀ : x₀ ∈ U) (hU0 : ∀ x ∈ U, rankForm B x = 0) :
+    ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
+      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
+  hB.rank_rigidity_of_poleTest poleTest hD hR hext hdec hne hU hUD hx₀ hU0
+
+/-- **No rotational transform (paper, Theorem 4.3).** An exterior vacuum field (connected `D`
+containing the exterior of a ball, `O(‖x‖⁻³)` decay) that is weakly quasisymmetric on a nonempty
+open subset of `D` has `ι = 0` on every field torus (about the `z`-axis) **lying in `D`**. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero {D T : Set Space}
+    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ)) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x)
+    {R z : ℝ → ℝ → ℝ} {ι : ℝ} (hι : IotaOnTorus B R z ι)
+    (hFD : ∀ θ φ, cylPoint (R θ φ) φ (z θ φ) ∈ D) : ι = 0 :=
+  hB.exterior_iota_zero_of_poleTest poleTest hD hR hext hdec hTD hT hx₀ h hψ hι hFD
+
+/-- **No rotational transform, rank form**: as `exterior_iota_zero`, with `R(B) = 0` on `D`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_rank {D : Set Space}
+    {B : Space → Space} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hrank : ∀ x ∈ D, rankForm B x = 0) {R z : ℝ → ℝ → ℝ} {ι : ℝ}
+    (hι : IotaOnTorus B R z ι) (hFD : ∀ θ φ, cylPoint (R θ φ) φ (z θ φ) ∈ D) : ι = 0 :=
+  hB.exterior_iota_zero_of_rank_of_poleTest poleTest hD hR hext hdec hrank hι hFD
+
+/-- **Density of the obstruction (paper, density theorem).** If an exterior vacuum field has a
+field torus in `D` with `ι ≠ 0`, the set `{x ∈ D | R(B)(x) ≠ 0}` is open and dense in `D`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense {D : Set Space} {B : Space → Space}
+    (hB : VacuumField D B) (hD : IsPreconnected D)
+    {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    {R z : ℝ → ℝ → ℝ} {ι : ℝ} (hT : IotaOnTorus B R z ι)
+    (hFD : ∀ θ φ, cylPoint (R θ φ) φ (z θ φ) ∈ D) (hι : ι ≠ 0) :
+    IsOpen {x | x ∈ D ∧ rankForm B x ≠ 0} ∧ D ⊆ closure {x | x ∈ D ∧ rankForm B x ≠ 0} :=
+  hB.rank_dense_of_poleTest poleTest hD hR hext hdec hT hFD hι
 
 end PlasmaLean.Fields.PoleJet

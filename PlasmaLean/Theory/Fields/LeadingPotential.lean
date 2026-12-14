@@ -184,18 +184,13 @@ theorem curlEntry_apply (i j : Fin 3) (M : Space →L[ℝ] Space) :
     curlEntry i j M = M (basis j) i - M (basis i) j := by
   simp [curlEntry]
 
-/-- **Note §10, complete.** Let `B` be a vacuum field on a connected region `D` containing the
-exterior `‖x‖ > R` of a ball, with `‖B x‖ ≤ C ‖x‖⁻²` there and `B` not eventually zero, weakly
-quasisymmetric on a nonempty open `T ⊆ D`. Then `B x = Σ_k ‖x‖⁻¹ p_k(x/‖x‖²)` near infinity with
-a first nonzero term of degree `l ≥ 1`, and the leading potential
-`Φ₀ x = −⟪x, p_l(x, …, x)⟫ / (l ‖x‖^(2l+1))` is harmonic near infinity, with `∇Φ₀ = B_l` (the
-leading multipole) and `R(∇Φ₀) = 0` there. -/
-theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : Set Space}
-    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : PlasmaLean.Vacuum.VacuumField D B)
-    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+/-- The same, with the rank identity `R(B) = 0` on `D` as hypothesis in place of weak
+quasisymmetry. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_rank {D : Set Space}
+    {B : Space → Space} (hB : PlasmaLean.Vacuum.VacuumField D B) {R C : ℝ} (hR : 0 < R)
+    (hext : {x : Space | R < ‖x‖} ⊆ D)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
-    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
-    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hrank : ∀ x ∈ D, rankForm B x = 0) :
     ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 1 ≤ l ∧
       (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
         ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
@@ -205,7 +200,6 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
         HarmonicAt (leadPot (p l)) x ∧ gradient (leadPot (p l)) x = multipole (p l) x ∧
         rankForm (gradient (leadPot (p l))) x = 0 ∧
         leadPot (p l) x = -((l : ℝ)⁻¹) * ⟪x, p l (fun _ => x)⟫ / ‖x‖ ^ (2 * l + 1) := by
-  have hrank := hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ
   have hH : HarmonicOnNhd B {x : Space | R < ‖x‖} := fun x hx => hB.harmonicOnNhd x (hext hx)
   obtain ⟨p, l, ρ, hρ, hl1, hu, hpl, hlow, hsum, hrankl, hL⟩ :=
     QSRank.exists_leading_multipole hR hH hdec hne (ρ₀ := R)
@@ -257,5 +251,29 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : 
     apply rankForm_congr
     filter_upwards [hUo.mem_nhds hx] with z hz
     exact gradient_leadPot (p l) (hneU z hz) hl1 (hcU z hz)
+
+/-- **Note §10, complete.** Let `B` be a vacuum field on a connected region `D` containing the
+exterior `‖x‖ > R` of a ball, with `‖B x‖ ≤ C ‖x‖⁻²` there and `B` not eventually zero, weakly
+quasisymmetric on a nonempty open `T ⊆ D`. Then `B x = Σ_k ‖x‖⁻¹ p_k(x/‖x‖²)` near infinity with
+a first nonzero term of degree `l ≥ 1`, and the leading potential
+`Φ₀ x = −⟪x, p_l(x, …, x)⟫ / (l ‖x‖^(2l+1))` is harmonic near infinity, with `∇Φ₀ = B_l` (the
+leading multipole) and `R(∇Φ₀) = 0` there. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_potential_of_weakQS {D T : Set Space}
+    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : PlasmaLean.Vacuum.VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ), 1 ≤ l ∧
+      (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
+      (∃ y, p l (fun _ => y) ≠ 0) ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧
+      ∀ x : Space, ρ < ‖x‖ →
+        HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
+        HarmonicAt (leadPot (p l)) x ∧ gradient (leadPot (p l)) x = multipole (p l) x ∧
+        rankForm (gradient (leadPot (p l))) x = 0 ∧
+        leadPot (p l) x = -((l : ℝ)⁻¹) * ⟪x, p l (fun _ => x)⟫ / ‖x‖ ^ (2 * l + 1) :=
+  hB.leading_potential_of_rank hR hext hdec hne
+    (hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ)
 
 end PlasmaLean.Fields.QSRank

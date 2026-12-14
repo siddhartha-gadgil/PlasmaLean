@@ -374,6 +374,26 @@ section Field
 open Metric InnerProductSpace PlasmaLean.Vacuum PlasmaLean.Fields.QSRank
 open scoped RealInnerProductSpace Gradient
 
+/-- The same, with the rank identity `R(B) = 0` on `D` as hypothesis in place of weak
+quasisymmetry. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_axisymmetric_of_rank {D : Set Space}
+    {B : Space → Space} (hB : PlasmaLean.Vacuum.VacuumField D B) {R C : ℝ} (hR : 0 < R)
+    (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-2 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hrank : ∀ x ∈ D, rankForm B x = 0) :
+    ∃ (p : FormalMultilinearSeries ℝ Space Space) (l : ℕ) (ρ : ℝ) (H : Poly) (e : Fin 3 → ℝ),
+      1 ≤ l ∧ (∃ (u : Space → Space) (r : ENNReal), HasFPowerSeriesOnBall u p 0 r ∧
+        ∀ x : Space, R < ‖x‖ → ‖x‖⁻¹ • u (Potential.inv x) = B x) ∧
+      H.IsHomogeneous (l - 1) ∧ MvPolynomial.laplacian H = 0 ∧ H ≠ 0 ∧ e ≠ 0 ∧
+      rotGen e H = 0 ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
+        HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
+        ∇ (leadPot (p l)) x = multipole (p l) x ∧
+        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * MvPolynomial.eval x H := by
+  obtain ⟨p, l, ρ, H, hl, hu, hH, hΔ, hH0, hZ, hlow, hall⟩ :=
+    hB.leading_null_cone_of_rank hR hext hdec hne hrank
+  obtain ⟨e, he0, he⟩ := exists_axis hH hΔ hH0 hZ
+  exact ⟨p, l, ρ, H, e, hl, hu, hH, hΔ, hH0, he0, he, hlow, hall⟩
+
 /-- **§12 for the field.** For a decaying vacuum field, weakly quasisymmetric on an open set, the
 leading potential is `Φ₀ = −l⁻¹ H ‖x‖^(−(2L+1))` with `H` a nonzero harmonic polynomial,
 homogeneous of degree `L = l − 1`, annihilated by the infinitesimal rotation about a real axis
@@ -391,11 +411,9 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.leading_axisymmetric {D T : Set Spa
       rotGen e H = 0 ∧ (∀ k < l, ∀ y, p k (fun _ => y) = 0) ∧ ∀ x : Space, ρ < ‖x‖ →
         HasSum (fun k => ‖x‖⁻¹ • p k (fun _ => Potential.inv x)) (B x) ∧
         ∇ (leadPot (p l)) x = multipole (p l) x ∧
-        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * MvPolynomial.eval x H := by
-  obtain ⟨p, l, ρ, H, hl, hu, hH, hΔ, hH0, hZ, hlow, hall⟩ :=
-    hB.leading_null_cone hD hR hext hdec hne hTD hT hx₀ h hψ
-  obtain ⟨e, he0, he⟩ := exists_axis hH hΔ hH0 hZ
-  exact ⟨p, l, ρ, H, e, hl, hu, hH, hΔ, hH0, he0, he, hlow, hall⟩
+        ⟪x, p l (fun _ => x)⟫ = ‖x‖ ^ 2 * MvPolynomial.eval x H :=
+  hB.leading_axisymmetric_of_rank hR hext hdec hne
+    (hB.rankForm_eq_zero_of_weakQS hD hTD hT hx₀ h hψ)
 
 end Field
 
