@@ -400,6 +400,15 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   `B = μ₀I/(2a) e_z` at the centre (`loopField_center`), and `P` is the elliptic integral
   `(μ₀IaR/4π) ∫ cos t /√(R² + a² + (z − z₀)² − 2aR cos t) dt` (`loopFlux_cyl`). The
   logarithmic asymptotics of `P` near the wire are not formalized.
+- **Remark [ball]** (`Theory/Fields/QSBallEstimate`, default build). `ball_estimate`: if `B` is
+  `C^∞`, nonzero and `R(B) ≠ 0` on `U = B_r(x₀)`, there is `C = C(B, x₀, r)` with
+  `1 − L r ≤ C δ` for every `C¹` generator `ξ` with `|ξ(x₀)| = 1` and Lipschitz constant `L` on
+  `U`, every `C¹` potential `ψ`, and every `δ` bounding `|∇ · ξ|`, `|B × ξ + ∇ψ|`, `|ξ · ∇|B||` on
+  `U`; `VacuumField.ball_estimate` for vacuum fields. The proof follows the paper (bump `χ`,
+  `α = M^{-t}(χ v)`, `b = α₁ − Lα₂`, `f = α₀ − Lb`, two integrations by parts), with the
+  coefficients written as `⟪v, ·⟫` against fixed vector fields so that the constant is visibly
+  uniform in `|v| = 1`. Each integration by parts uses only `∇ · ξ = d`, the Lagrange identity
+  and `∇ · (∇a × ∇g) = 0` (`along_xi_along_eq`); `∇ · B = 0` is not needed, nor is `L r < 1`.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
