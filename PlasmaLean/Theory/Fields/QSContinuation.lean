@@ -33,9 +33,9 @@ The identity principle then gives the two continuation steps of the note:
   if `[K, B] = 0`, respectively `K · B = 0`, near one point of a connected `D`, then on all of `D`.
   So a rotational symmetry of the far field holds throughout the vacuum region connected to it.
 
-Not formalized: that a decaying vacuum field with `R(B) ≡ 0` is rotationally symmetric in the far
-field (note §10–15), which needs the expansion of exterior harmonic functions at infinity
-(Kelvin transform), not available in Mathlib or TauCeti.
+That a decaying vacuum field with `R(B) ≡ 0` is rotationally symmetric (note §10–15) is formalized
+in `ExteriorRigidityFull`: `VacuumField.exterior_rigidity` and
+`VacuumField.exterior_rigidity_of_rank`.
 -/
 
 open scoped RealInnerProductSpace Topology Laplacian

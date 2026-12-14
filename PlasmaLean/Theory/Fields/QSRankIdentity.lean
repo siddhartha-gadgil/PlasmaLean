@@ -41,9 +41,9 @@ For a field `B` put `q = |B|²`, `p = B · ∇q`, `w = B · ∇p` and
   bound on the defect of any approximate weak quasisymmetry, which is what limits the horizon of
   confinement certificates built on an approximately conserved quasisymmetric momentum.
 
-Not formalized here: the first half of the exterior rigidity theorem (Sections 10–15; the
-second half is `QSAxisObstruction`), which needs real
-analyticity of harmonic fields, multipole expansions and the analysis on the complex null cone.
+The first half of the exterior rigidity theorem (Sections 10–15) is formalized elsewhere:
+`VacuumField.exterior_rigidity` and `VacuumField.exterior_rigidity_of_rank`
+(`ExteriorRigidityFull`); the second half is `QSAxisObstruction`.
 -/
 
 open scoped RealInnerProductSpace

@@ -36,7 +36,7 @@ field on `D_* = {x² + y² > 0}`) at `x_* = (1, 0, 1/32)` (exterior-rigidity pap
 * **`sharp_value`**, **`sharp_interval`**: the least value `μ_*` of
   `μ(u) = max(|u · ∇q|, |u · ∇p|, |u · ∇w|)` on unit vectors at `x_*` is `(‖N 𝟙‖)⁻¹`,
   `N = M(x_*)⁻¹`, and `0.012892288699 < μ_* < 0.012892288700`;
-* **`qa2r_separation`**, **`qa2r_separation_small`** (paper, Example 5.6): for a constant unit
+* **`qa2r_separation`**, **`qa2r_separation_small`** (paper, Example 5.4): for a constant unit
   `u ⊥ ∇|B|(x_*)` (`exists_perp`), `ξ = u` and `ψ(x) = −(B(x_*) × u) · x`, the residuals
   `div ξ`, `B × ξ + ∇ψ`, `ξ · ∇|B|` vanish at `x_*` (the first everywhere) and are `≤ δ` on a
   ball about `x_*`, although `μ(u) ≥ μ_* > 0`.
@@ -216,7 +216,7 @@ theorem gram_check : ∀ k l : Fin 3,
 /-- `μ_* = (‖N 𝟙‖)⁻¹`. -/
 @[expose] def muStar : ℝ := (Real.sqrt (Ssq : ℝ))⁻¹
 
-/-- **The sharp constant (paper, eq. (5.3))**: `μ_*` is the least value of `μ` on unit
+/-- **The sharp constant (paper, eq. (5.1))**: `μ_*` is the least value of `μ` on unit
 vectors. -/
 theorem sharp_value : IsLeast {m | ∃ u : Space, ‖u‖ = 1 ∧ m = mu u} muStar := by
   obtain ⟨hq, hp, hw⟩ := gradient_eq_rowQ isOpen_domain isJet field_eqOn xstar_mem G_xstar_tab
@@ -243,7 +243,7 @@ theorem Ssq_bounds : (10000000000 / 128922887 : ℚ) ^ 2 < Ssq ∧
     Ssq < (1000000000000 / 12892288699 : ℚ) ^ 2 := by
   kernel_fact
 
-/-- **`0.012892288699 < μ_* < 0.012892288700`** (paper, eq. (5.3)). -/
+/-- **`0.012892288699 < μ_* < 0.012892288700`** (paper, eq. (5.1)). -/
 theorem sharp_interval : (0.012892288699 : ℝ) < muStar ∧ muStar < 0.0128922887 := by
   obtain ⟨h1, h2⟩ := Ssq_bounds
   have h1' : ((10000000000 / 128922887 : ℚ) : ℝ) ^ 2 < (Ssq : ℝ) := by exact_mod_cast h1
@@ -260,7 +260,7 @@ theorem sharp_interval : (0.012892288699 : ℝ) < muStar ∧ muStar < 0.01289228
 
 theorem muStar_pos : 0 < muStar := lt_trans (by norm_num) sharp_interval.1
 
-/-! ## Small residuals without quasisymmetry (paper, Example 5.6) -/
+/-! ## Small residuals without quasisymmetry (paper, Example 5.4) -/
 
 /-- The gradient of `ψ(x) = −a · x` is `−a`. -/
 theorem gradient_neg_inner (a x : Space) : gradient (fun y => -⟪a, y⟫) x = -a := by
@@ -273,7 +273,7 @@ theorem gradient_neg_inner (a x : Space) : gradient (fun y => -⟪a, y⟫) x = -
     simp
   exact hg.gradient
 
-/-- **Example 5.6 (paper)**: for a unit vector `u ⊥ ∇|B|(x_*)`, the constant generator `ξ = u` and
+/-- **Example 5.4 (paper)**: for a unit vector `u ⊥ ∇|B|(x_*)`, the constant generator `ξ = u` and
 `ψ(x) = −(B(x_*) × u) · x` have `div ξ = 0` everywhere and `B × ξ + ∇ψ = 0`, `ξ · ∇|B| = 0` at
 `x_*`, although `μ(u) ≥ μ_* > 0`. -/
 theorem qa2r_separation (u : Space) (hu : ‖u‖ = 1)
@@ -304,7 +304,7 @@ theorem exists_perp (g : Space) : ∃ u : Space, ‖u‖ = 1 ∧ ⟪g, u⟫ = 0 
   · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hw)]
   · rw [inner_smul_right, hgw, mul_zero]
 
-/-- **The residuals are small near `x_*`** (paper, Example 5.6): for every `δ > 0` there is a ball
+/-- **The residuals are small near `x_*`** (paper, Example 5.4): for every `δ > 0` there is a ball
 about `x_*` on which `|B × ξ + ∇ψ| ≤ δ` and `|ξ · ∇|B|| ≤ δ`. -/
 theorem qa2r_separation_small (u : Space)
     (hperp : ⟪gradient (fun y => ‖field candidate y‖) xstar, u⟫ = 0) {δ : ℝ} (hδ : 0 < δ) :

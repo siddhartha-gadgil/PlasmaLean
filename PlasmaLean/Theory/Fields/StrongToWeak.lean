@@ -75,7 +75,7 @@ theorem divergence_fqsGenFun_of_hasFDerivAt {B G : Space → Space} {c : Space �
     smul_eq_mul]
   linear_combination (⟪B x, B x⟫)⁻¹ * hcB'
 
-/-- **Strong quasisymmetry on `T`** (exterior-rigidity paper, §2.3): a nowhere-zero
+/-- **Strong quasisymmetry on `T`** (exterior-rigidity paper, §2.2): a nowhere-zero
 differentiable generator `u`, a `C²` potential `ψ` and a differentiable function `C_s` of one
 variable with `B × u = ∇ψ`, `B · u = C_s(ψ)` and `div u = 0` on `T`. -/
 structure StrongQS (B u : Space → Space) (ψ : Space → ℝ) (Cs : ℝ → ℝ) (T : Set Space) :

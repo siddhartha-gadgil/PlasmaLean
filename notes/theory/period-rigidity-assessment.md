@@ -300,7 +300,7 @@ infrastructure. Two of the three turned out to be modest, and the third was avoi
   on the connected region the two are equivalent.
 
 **Consequences, compiled (14 December 2026).** Follow-up results requested for the
-exterior-rigidity paper in preparation (its §§2.3, 4, 5):
+exterior-rigidity paper in preparation (its §§2.2, 4, 5):
 - **No rotational transform** (`Theory/Fields/ExteriorTorus`): if `[K, B] = 0` and `K · B = 0`
   on `D` for a rotation field `K y = a × (y − c)`, `a ≠ 0` (any line, possibly tilted and far
   away), then every field torus about the `z`-axis **with image in `D`** has `ι = 0`
