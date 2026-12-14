@@ -391,13 +391,18 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   logarithm on simply connected sets.
 - **Proposition [currents]** (`Theory/Fields/CurrentMeasure`, default build). A compactly
   supported finite vector measure is `J = j μ` (`μ` finite, `μ Kᶜ = 0` for a compact `K`, `j`
-  bounded measurable; general by the polar decomposition), with `div J = 0` meaning
+  bounded measurable), with `div J = 0` meaning
   `∫ ⟪∇φ, j⟫ dμ = 0` for smooth compactly supported `φ` (`DivFreeCurrent`). Its Biot–Savart field
   is `C^∞` and a vacuum field on `Kᶜ` (`vacuumField_biotSavartMeasure`; the curl uses a smooth
   cut-off, `integral_fderiv_current_eq_zero`) and satisfies `‖B x‖ ≤ C‖x‖^(−3)` for large `‖x‖`
   (`biotSavartMeasure_decay`, through `∫ dJ = 0`, `integral_current_eq_zero`). Integrable
   densities: `vacuumField_biotSavart_density`. The proof works with `B` directly rather than
-  with the vector potential `A`.
+  with the vector potential `A`. The polar decomposition (`Theory/Fields/CurrentPolar`, default
+  build): every vector measure `J` with values in `ℝ³` has finite variation `|J|`
+  (`Polar.isFiniteMeasure_variation`) and is `J = j |J|` with `j` measurable and `|j| = 1`
+  everywhere (`Polar.exists_polar`, from the Radon–Nikodym derivatives of the components and
+  `|j μ| = |j| μ`). If `J` vanishes on subsets of `Kᶜ`, then `|J| Kᶜ = 0`, and
+  `biotSavart_vectorMeasure` applies the two results above to every compactly supported `J`.
 - **Example [loop]** (`Theory/Fields/CircularLoopQS`, default build). For a circular wire of
   radius `a` in the plane `z = z₀` with current `I`: `curl A = B` off the wire
   (`fieldCurl_loopPotential`); `A`, `B` commute with rotations about the `z`-axis; `B × K = −∇P`
@@ -408,7 +413,15 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   wire (`Theory/Fields/LoopAsymptotics`, default build), with `R = a + ρ cos θ`,
   `z = z₀ + ρ sin θ` and uniformly in `θ`, `φ`: `P = (μ₀Ia/2π) log (a/ρ) + O(1)`
   (`loopFlux_asymptotic`) and `∂P/∂ρ = −μ₀Ia/(2πρ) + O(1 + |log (ρ/a)|)`
-  (`loopFlux_deriv_asymptotic`), for `0 < ρ ≤ a/2`.
+  (`loopFlux_deriv_asymptotic`), for `0 < ρ ≤ a/2`. The elliptic curve
+  (`Theory/Fields/LoopEllipticCurve`, default build): with `d± = (R ± a)² + (z − z₀)²`,
+  `δ = d₋/d₊` and `x = tan²(t/2)`, `P = μ₀IaR/(π√d₊) ∫_{x>0} (1 − x)/(1 + x) dx/√Ψ₂(x)`
+  (`loopFlux_eq_curve_integral`). Here `Ψ₂ = 4x(x + 1)(x + δ)` is the 2-torsion polynomial of
+  `y² = x(x + 1)(x + δ)` (`loopCurve`), which is nonsingular for `0 < δ < 1`
+  (`isElliptic_loopCurve`, `Δ = 16δ²(1 − δ)²`). So `P` is half the integral of `f ω`, with
+  `ω = dx/2y` the invariant differential and `f = (1 − x)/(1 + x)`, over the identity component
+  of the real points. The paper's quartic in `u = tan(t/2)` is even, and `x = u²` gives this
+  cubic model.
 - **Remark [ball]** (`Theory/Fields/QSBallEstimate`, default build). `ball_estimate`: if `B` is
   `C^∞`, nonzero and `R(B) ≠ 0` on `U = B_r(x₀)`, there is `C = C(B, x₀, r)` with
   `1 − L r ≤ C δ` for every `C¹` generator `ξ` with `|ξ(x₀)| = 1` and Lipschitz constant `L` on
