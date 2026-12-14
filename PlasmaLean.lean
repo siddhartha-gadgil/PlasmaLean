@@ -463,6 +463,7 @@ public import PlasmaLean.Theory.Kinetic.MirrorActionFlightExamples
 public import PlasmaLean.Theory.Kinetic.MirrorWellCriterion
 public import PlasmaLean.Theory.Fields.WeakQuasisymmetry
 public import PlasmaLean.Theory.Fields.CylAlgebra
+public import PlasmaLean.Theory.Fields.CylTrig
 public import PlasmaLean.Theory.Fields.QSLinearSystem
 public import PlasmaLean.Theory.Fields.StrongToWeak
 public import PlasmaLean.Design.LandremanNotQS
@@ -488,6 +489,8 @@ public import PlasmaLean.Design.DommaschkQA2R
 public import PlasmaLean.Design.DommaschkQA2RJet
 public import PlasmaLean.Design.DommaschkQA2RRankData
 public import PlasmaLean.Design.DommaschkQA2RSharpData
+public import PlasmaLean.Design.DommaschkQA2RPaperData
+public import PlasmaLean.Design.DommaschkQA2RPaper
 public import PlasmaLean.Design.DommaschkKamDio
 public import PlasmaLean.Design.DommaschkKamPoly
 public import PlasmaLean.Design.DommaschkKamFieldData

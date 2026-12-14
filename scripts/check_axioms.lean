@@ -751,6 +751,15 @@ run_cmd do
 #print axioms PlasmaLean.Design.DommaschkQA2R.candidate_currentFreeTransform
 #print axioms PlasmaLean.Design.DommaschkQA2R.field_stellSym
 #print axioms PlasmaLean.Design.DommaschkQA2R.candidate_log_free
+#print axioms PlasmaLean.Fields.CylAlgebra.trigR_eq
+#print axioms PlasmaLean.Fields.CylAlgebra.cylPotential_eq_of_check
+#print axioms PlasmaLean.Design.DommaschkQA2R.paperCheck_all
+#print axioms PlasmaLean.Design.DommaschkQA2R.paperA_eq
+#print axioms PlasmaLean.Design.DommaschkQA2R.Vpaper_eq
+#print axioms PlasmaLean.Design.DommaschkQA2R.toroidal_eq
+#print axioms PlasmaLean.Design.DommaschkQA2R.gradient_Vpaper
+#print axioms PlasmaLean.Design.DommaschkQA2R.field_eq_paper
+#print axioms PlasmaLean.Design.DommaschkQA2R.hasGradientAt_cylPhi
 #print axioms PlasmaLean.Contract.poloidalAngle_const_iff
 #print axioms PlasmaLean.Contract.PoloidalAngle.exists_R_gt
 #print axioms PlasmaLean.Contract.iota_eq_zero_of_purelyToroidal

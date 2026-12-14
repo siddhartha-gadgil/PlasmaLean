@@ -3585,6 +3585,7 @@ Build 12,309 jobs, zero warnings; axiom audit passed for 57,332 declarations; `V
 - **Density:** `VacuumField.rank_rigidity`, `VacuumField.rank_dense`; rank forms of the leading chain (`leading_axisymmetric_of_rank`, `exterior_rigidity_of_rank`).
 - **Strong ⇒ weak:** `StrongQS` with `B · u = C_s(ψ)`; `QSLinear.strong_to_weak`.
 - **QA2R:** jets of `R(B)` by formal differentiation (`RankJet.rankForm_eq_rankQ`); 120 exact rational jets at x_* = (1, 0, 1/32), kernel-checked; `DommaschkQA2R.rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch` (Q-25 (c) for the Dommaschk target), `sharp_value`, `sharp_interval`, `qa2r_separation`, `qa2r_separation_small`.
+- **The paper's field definition:** `Theory/Fields/CylTrig`, `Design/DommaschkQA2RPaperData` (generated from the paper's `qa2r_field.txt` by `scripts/dommaschk_qa/emit_paper_field.py`), `Design/DommaschkQA2RPaper` (default build): `DommaschkQA2R.field_eq_paper` (on {x² + y² > 0}, `field candidate = toroidal + Σ_k a_k ∇V_k` with `V_k` read literally in cylindrical coordinates), `paperA_eq`, `Vpaper_eq`, `toroidal_eq`, `hasGradientAt_cylPhi`.
 
 ### 12 December 2026 — Q-40 steps 7–8: the analytic frame of §13 and the pole test
 
