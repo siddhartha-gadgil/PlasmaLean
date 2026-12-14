@@ -1087,3 +1087,10 @@ run_cmd do
 #print axioms PlasmaLean.UniformRadialWindow.HasInterval.volume
 #print axioms PlasmaLean.MovingRadialFaces.separator
 #print axioms PlasmaLean.MovingRadialFaces.stays_between
+#print axioms PlasmaLean.Vacuum.VacuumField.exists_far_ne_iff
+#print axioms PlasmaLean.Vacuum.VacuumField.motion
+#print axioms PlasmaLean.Fields.PoleJet.rankForm_motion
+#print axioms PlasmaLean.Fields.PoleJet.exterior_motion
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_rank_of_poleTest
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_about_of_poleTest

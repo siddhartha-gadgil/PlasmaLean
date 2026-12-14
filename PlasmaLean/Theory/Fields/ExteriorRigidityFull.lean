@@ -8,6 +8,7 @@ module
 public import PlasmaLean.Theory.Fields.PoleJetCore
 public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Theory.Fields.ExteriorTorus
+public import PlasmaLean.Theory.Fields.ExteriorLine
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -97,5 +98,53 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense {D : Set Space} {B : Spa
     (hFD : ∀ θ φ, cylPoint (R θ φ) φ (z θ φ) ∈ D) (hι : ι ≠ 0) :
     IsOpen {x | x ∈ D ∧ rankForm B x ≠ 0} ∧ D ⊆ closure {x | x ∈ D ∧ rankForm B x ≠ 0} :=
   hB.rank_dense_of_poleTest poleTest hD hR hext hdec hT hFD hι
+
+/-- **The exterior rigidity theorem with `B ≢ 0`** (paper, Theorem [rigid] as stated): as
+`exterior_rigidity`, with the hypothesis that `B` is nonzero somewhere in `D` in place of nonzero
+at points of arbitrarily large norm (equivalent by `VacuumField.exists_far_ne_iff`). -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_exists_ne {D T : Set Space}
+    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∃ x ∈ D, B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    ∃ c a : Space, a ≠ 0 ∧ ∀ x ∈ D,
+      VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧ ⟪cross a (x - c), B x⟫ = 0 :=
+  hB.exterior_rigidity hD hR hext hdec ((hB.exists_far_ne_iff hD hext).2 hne) hTD hT hx₀ h hψ
+
+/-- **No rotational transform about any line (paper, Theorem [twist], general line).** As
+`exterior_iota_zero`, for a field torus about the line `{d + t ρ e_z}` (`IotaOnTorusAbout`, with
+`ρ` an orientation-preserving rotation) lying in `D`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about {D T : Set Space}
+    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ)) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x)
+    {ρ : Space ≃ₗᵢ[ℝ] Space} (hρ : ∀ a b, ρ (cross a b) = cross (ρ a) (ρ b)) {d : Space}
+    {R z : ℝ → ℝ → ℝ} {ι : ℝ} (hι : IotaOnTorusAbout ρ d B R z ι)
+    (hFD : ∀ θ φ, ρ (cylPoint (R θ φ) φ (z θ φ)) + d ∈ D) : ι = 0 :=
+  hB.exterior_iota_zero_about_of_poleTest poleTest hD hR hext hdec hTD hT hx₀ h hψ hρ hι hFD
+
+/-- **No rotational transform about any line, rank form.** -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_rank {D : Set Space}
+    {B : Space → Space} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hrank : ∀ x ∈ D, rankForm B x = 0)
+    {ρ : Space ≃ₗᵢ[ℝ] Space} (hρ : ∀ a b, ρ (cross a b) = cross (ρ a) (ρ b)) {d : Space}
+    {R z : ℝ → ℝ → ℝ} {ι : ℝ} (hι : IotaOnTorusAbout ρ d B R z ι)
+    (hFD : ∀ θ φ, ρ (cylPoint (R θ φ) φ (z θ φ)) + d ∈ D) : ι = 0 :=
+  hB.exterior_iota_zero_about_of_rank_of_poleTest poleTest hD hR hext hdec hrank hρ hι hFD
+
+/-- **Density of the obstruction, any line (paper, Corollary [dense], general line).** -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_about {D : Set Space}
+    {B : Space → Space} (hB : VacuumField D B) (hD : IsPreconnected D)
+    {R₁ C : ℝ} (hR : 0 < R₁) (hext : {x : Space | R₁ < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R₁ < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    {ρ : Space ≃ₗᵢ[ℝ] Space} (hρ : ∀ a b, ρ (cross a b) = cross (ρ a) (ρ b)) {d : Space}
+    {R z : ℝ → ℝ → ℝ} {ι : ℝ} (hT : IotaOnTorusAbout ρ d B R z ι)
+    (hFD : ∀ θ φ, ρ (cylPoint (R θ φ) φ (z θ φ)) + d ∈ D) (hι : ι ≠ 0) :
+    IsOpen {x | x ∈ D ∧ rankForm B x ≠ 0} ∧ D ⊆ closure {x | x ∈ D ∧ rankForm B x ≠ 0} :=
+  hB.rank_dense_about_of_poleTest poleTest hD hR hext hdec hρ hT hFD hι
 
 end PlasmaLean.Fields.PoleJet

@@ -354,6 +354,14 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   `trig(mφ) R^m` = Re/Im `(x + iy)^m`), **`field_eq_paper`** (on `D_*`,
   `field candidate y = toroidal y + Σ_k a_k ∇V_k(y)`), `toroidal_eq`
   (`toroidal = (−y, x, 0)/(x² + y²)`) and `hasGradientAt_cylPhi` (`∇φ = toroidal` off the cut).
+- **Glue for the paper's §[formal]** (`Theory/Fields/ExteriorLine`, default build; unconditional
+  forms in `ExteriorRigidityFull`, on demand). Field tori about an arbitrary line
+  (`IotaOnTorusAbout ρ d B`: the field moved by the orientation-preserving rigid motion
+  `y ↦ ρ y + d` has a field torus about the `z`-axis); vacuum fields, `R(B)`, exterior containment
+  and decay move with the field (`VacuumField.motion`, `rankForm_motion`, `exterior_motion`);
+  hence `VacuumField.exterior_iota_zero_about`, `exterior_iota_zero_about_of_rank`,
+  `rank_dense_about`. Nontriviality: `VacuumField.exists_far_ne_iff` (nonzero at arbitrarily large
+  norm ⇔ `B ≢ 0` on `D`) and `exterior_rigidity_of_exists_ne`.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

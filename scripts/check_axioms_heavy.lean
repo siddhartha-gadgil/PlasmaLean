@@ -860,3 +860,7 @@ run_cmd do
 #print axioms PlasmaLean.Design.DommaschkQA2R.sharp_interval
 #print axioms PlasmaLean.Design.DommaschkQA2R.qa2r_separation
 #print axioms PlasmaLean.Design.DommaschkQA2R.qa2r_separation_small
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_exists_ne
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_rank
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_about
