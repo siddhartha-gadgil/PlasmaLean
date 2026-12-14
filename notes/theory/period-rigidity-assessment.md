@@ -373,6 +373,16 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   `p q^(−s)`, `s = (3L+7)/(2L+4)`, constant on `ℝ³ ∖ 0`; its values at the north pole and at the
   south pole (`L` odd) or on the equator (`L` even, `|Z_L(e_x)| < 1`) differ
   (`crossQP_Bf_zonal_ne`).
+- **Proposition [regular]** (`Theory/Fields/RegularTorus`, default build).
+  `Forms.fieldTorus_of_regular_level`: a `C²` doubly periodic immersed torus
+  `K(u, φ) = cylPoint (R u φ) φ (Z u φ)` in `{R > 0}`, inside an open set where `B` is `C¹` and
+  divergence-free and `s` is a `C²` first integral with `s ∘ K` constant, `∇s ≠ 0` and `B_φ ≠ 0`
+  on the torus, whose sections wind `(1, 0)` about a continuous periodic reference point, is after
+  reparametrising `u` a field torus (`IotaOnTorus`) with `ι = −Q/P` (`P ≠ 0`), where `P`, `Q` are
+  the periods of `λ = ⟪∇s/|∇s|² × B, ·⟫`. `fieldTorus_of_regular_level_winding` allows winding
+  `ε = ±1` in `u` and `h ∈ ℤ` in `φ`, with `ι = h − εQ/P`. The paper's hypothesis that each
+  section is a simple closed curve is replaced by the winding hypothesis (the C¹ Jordan-curve
+  winding lemma is not formalized).
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
