@@ -362,6 +362,17 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   hence `VacuumField.exterior_iota_zero_about`, `exterior_iota_zero_about_of_rank`,
   `rank_dense_about`. Nontriviality: `VacuumField.exists_far_ne_iff` (nonzero at arbitrarily large
   norm ⇔ `B ≢ 0` on `D`) and `exterior_rigidity_of_exists_ne`.
+- **Proposition [parallel]** (`Theory/Fields/QSParallel`, `Theory/Fields/ZonalHarmonic`, default
+  build; unconditional form in `ExteriorRigidityFull`). `VacuumField.weakQS_parallel`: under the
+  hypotheses of Theorem [rigid], with `K y = a × (y − c)` the rotation field, `ξ × K = 0` on `T`
+  and `∇ψ ≠ 0` wherever `B ≠ 0` and `K ≠ 0`. The key step `VacuumField.crossQP_dense`
+  (`∇q × ∇p ≠ 0` on an open dense subset of `D`) is proved differently from the paper: the
+  leading multipole is, after a rotation, `c ∇(‖x‖^(−(2L+1)) Z_L)` with `Z_L` the zonal
+  harmonic (`eq_C_mul_zonal`); for it `B ≠ 0` off the origin (`Z_L` has no singular zeros,
+  `exists_pderiv_zonal_ne`), and `∇q × ∇p ≡ 0` with the Euler relations would make
+  `p q^(−s)`, `s = (3L+7)/(2L+4)`, constant on `ℝ³ ∖ 0`; its values at the north pole and at the
+  south pole (`L` odd) or on the equator (`L` even, `|Z_L(e_x)| < 1`) differ
+  (`crossQP_Bf_zonal_ne`).
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

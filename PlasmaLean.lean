@@ -116,6 +116,8 @@ public import PlasmaLean.Theory.Fields.ExteriorTranslate
 public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Theory.Fields.ExteriorTorus
 public import PlasmaLean.Theory.Fields.ExteriorLine
+public import PlasmaLean.Theory.Fields.ZonalHarmonic
+public import PlasmaLean.Theory.Fields.QSParallel
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

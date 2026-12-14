@@ -9,6 +9,7 @@ public import PlasmaLean.Theory.Fields.PoleJetCore
 public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Theory.Fields.ExteriorTorus
 public import PlasmaLean.Theory.Fields.ExteriorLine
+public import PlasmaLean.Theory.Fields.QSParallel
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -25,7 +26,7 @@ build); checked by `scripts/check_axioms_heavy.lean`. Completes Q-40 (N-219).
 namespace PlasmaLean.Fields.PoleJet
 
 open PlasmaLean.Vacuum PlasmaLean.Fields.QSRank PlasmaLean.Contract
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace Gradient
 
 /-- **The pole test holds**, by the certificate `pole_eq_zero`. -/
 theorem poleTest : PoleTest := fun _ _ _ hL hj hk h0 h1 => pole_eq_zero hL hj hk h0 h1
@@ -146,5 +147,22 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_about {D : Set Space}
     (hFD : ∀ θ φ, ρ (cylPoint (R θ φ) φ (z θ φ)) + d ∈ D) (hι : ι ≠ 0) :
     IsOpen {x | x ∈ D ∧ rankForm B x ≠ 0} ∧ D ⊆ closure {x | x ∈ D ∧ rankForm B x ≠ 0} :=
   hB.rank_dense_about_of_poleTest poleTest hD hR hext hdec hρ hT hFD hι
+
+/-- **Weak generators are parallel to the rotation field (paper, Proposition [parallel]).** Under
+the hypotheses of `exterior_rigidity`, with `K y = a × (y − c)` the rotation field it provides,
+every weak generator satisfies `ξ × K = 0` on `T`, and `∇ψ ≠ 0` wherever `B ≠ 0` and `K ≠ 0`
+(off the axis). -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.weakQS_parallel {D T : Set Space}
+    {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hne : ∀ ρ : ℝ, ∃ x : Space, ρ < ‖x‖ ∧ B x ≠ 0) (hTD : T ⊆ D) (hT : IsOpen T)
+    {x₀ : Space} (hx₀ : x₀ ∈ T) (h : WeakQS B ξ ψ T) (hψ : ∀ x ∈ T, ContDiffAt ℝ 2 ψ x) :
+    ∃ c a : Space, a ≠ 0 ∧
+      (∀ x ∈ D, VectorField.lieBracket ℝ (fun y => cross a (y - c)) B x = 0 ∧
+        ⟪cross a (x - c), B x⟫ = 0) ∧
+      (∀ x ∈ T, cross (ξ x) (cross a (x - c)) = 0) ∧
+      ∀ x ∈ T, B x ≠ 0 → cross a (x - c) ≠ 0 → ∇ ψ x ≠ 0 :=
+  hB.weakQS_parallel_of_poleTest poleTest hD hR hext hdec hne hTD hT hx₀ h hψ
 
 end PlasmaLean.Fields.PoleJet
