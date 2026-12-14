@@ -273,6 +273,17 @@ infrastructure. Two of the three turned out to be modest, and the third was avoi
   the first two pole-jet coefficients of the τ-part of the symbolic determinant of
   `rankLin_BV`; with the normalization of harmonic jets this gives `PoleJet.pole_zero_of_snd`,
   and with the pole test only `(j, k) = (1, 1)` survives (`PoleJet.modes_eq_one`, on demand).
+  **Lemma [modes] in the form stated** (`Theory/Fields/ModesLemma`, default build;
+  unconditional `Modes.modes`, `Modes.modes_int` in `ExteriorRigidityFull`, on demand): for
+  complex fields the gradient is taken by partial derivatives (`cgrad`) and the rank form is
+  complex bilinear (`crank`: `q = B·B`, `p = B·∇q`, `w = B·∇p`, `R = ∇q·(∇p × ∇w)`). With
+  `Φ₀ = r^{−2ℓ−1} Ψ`, `Φ₁ = r^{−2ℓ−2j−1} η` (`Ψ`, `η` complex polynomials allowed), if
+  `d/dτ|₀ R(∇(Φ₀ + τ Φ₁)) = 0` on `ℝ³ ∖ {0}` then `j = k = 1` (`modes_of_poleTest`), and
+  for any `k ∈ ℤ ∖ {0}`, `j = 1`, `k = ±1` (`modes_int_of_poleTest`, by conjugation). The
+  reduction `snd_eq_zero_of_rank`: off the origin `∇(Φ₀ + τΦ₁) = r^{−e}(V₀ + τV₁)`
+  (`fieldTau_eq`), `R(r^{−e}V) = r^{−9e−12} detV e V` (`crank_of_eq`), the `τ`-derivative is
+  the `τ`-coefficient (`coeff_one_evalX`), and a complex polynomial vanishing on `ℝ³ ∖ {0}` is
+  zero (`poly_eq_zero_of_eval`, `MvPolynomial.funext_set` on positive reals).
 - (E) `MultipoleOrders`, `PolyModes`, `PoleModesCore`, `ExteriorLink`, `ExteriorInduction`,
   `ExteriorTranslate`, `ExteriorRigidity`:
   - every multipole is `Bf n F` for a harmonic homogeneous `F` (`NullCone.exists_pot`);

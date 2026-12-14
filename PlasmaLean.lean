@@ -111,6 +111,7 @@ public import PlasmaLean.Theory.Fields.MultipoleOrders
 public import PlasmaLean.Theory.Fields.PolyModes
 public import PlasmaLean.Theory.Fields.PoleModesCore
 public import PlasmaLean.Theory.Fields.ExteriorLink
+public import PlasmaLean.Theory.Fields.ModesLemma
 public import PlasmaLean.Theory.Fields.ExteriorInduction
 public import PlasmaLean.Theory.Fields.ExteriorTranslate
 public import PlasmaLean.Theory.Fields.ExteriorRigidity

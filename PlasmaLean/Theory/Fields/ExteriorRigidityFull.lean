@@ -13,6 +13,7 @@ public import PlasmaLean.Theory.Fields.QSParallel
 public import PlasmaLean.Theory.Fields.QSWall
 public import PlasmaLean.Theory.Fields.QSWallSard
 public import PlasmaLean.Theory.Fields.RankConverse
+public import PlasmaLean.Theory.Fields.ModesLemma
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -219,5 +220,28 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.exists_ball_weakQS_of_rank {D U : S
       ContDiffOn ℝ 2 ψ (Metric.ball x r) ∧
       WeakQS B (fun y => cross a (y - c)) ψ (Metric.ball x r) :=
   hB.exists_ball_weakQS_of_rank_of_poleTest poleTest hD hR hext hdec hne hU hUD hx₀ hU0
+
+/-- **Lemma [modes] (paper, §"The linearised equation")**: for `Ψ` axisymmetric harmonic of
+degree `ℓ ≥ 1`, `η` harmonic of degree `ℓ + j`, `j ≥ 1`, with azimuthal mode `k ≥ 1`, if
+`d/dτ|_{τ=0} R(∇(r^{−2ℓ−1} Ψ + τ r^{−2ℓ−2j−1} η)) = 0` on `ℝ³ ∖ {0}` (complex-bilinear rank
+form), then `j = k = 1`. -/
+theorem _root_.PlasmaLean.Fields.Modes.modes {L j k : ℕ} (hL : 1 ≤ L) (hj : 1 ≤ j)
+    (hk : 1 ≤ k) {Ψ η : CP} (hH : Ψ.IsHomogeneous L) (rH : rotOp Ψ = 0)
+    (lH : MvPolynomial.laplacian Ψ = 0) (nH : Ψ ≠ 0) (hh : η.IsHomogeneous (L + j))
+    (rh : rotOp η = MvPolynomial.C (Complex.I * k) * η) (lh : MvPolynomial.laplacian η = 0)
+    (nh : η ≠ 0) (hrank : ∀ x : Space, x ≠ 0 →
+      deriv (fun τ : ℝ => Modes.crank (Modes.fieldTau L j Ψ η τ) x) 0 = 0) :
+    j = 1 ∧ k = 1 :=
+  Modes.modes_of_poleTest poleTest hL hj hk hH rH lH nH hh rh lh nh hrank
+
+/-- **Lemma [modes] for any nonzero `k ∈ ℤ`**: `j = 1` and `k = ±1`. -/
+theorem _root_.PlasmaLean.Fields.Modes.modes_int {L j : ℕ} {k : ℤ} (hL : 1 ≤ L) (hj : 1 ≤ j)
+    (hk : k ≠ 0) {Ψ η : CP} (hH : Ψ.IsHomogeneous L) (rH : rotOp Ψ = 0)
+    (lH : MvPolynomial.laplacian Ψ = 0) (nH : Ψ ≠ 0) (hh : η.IsHomogeneous (L + j))
+    (rh : rotOp η = MvPolynomial.C (Complex.I * k) * η) (lh : MvPolynomial.laplacian η = 0)
+    (nh : η ≠ 0) (hrank : ∀ x : Space, x ≠ 0 →
+      deriv (fun τ : ℝ => Modes.crank (Modes.fieldTau L j Ψ η τ) x) 0 = 0) :
+    j = 1 ∧ (k = 1 ∨ k = -1) :=
+  Modes.modes_int_of_poleTest poleTest hL hj hk hH rH lH nH hh rh lh nh hrank
 
 end PlasmaLean.Fields.PoleJet
