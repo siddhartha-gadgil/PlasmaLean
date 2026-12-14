@@ -525,6 +525,12 @@ run_cmd do
 #print axioms PlasmaLean.Fields.QSLinear.StrongQS.inner_gradient_fieldQ_eq_zero
 #print axioms PlasmaLean.Fields.QSLinear.StrongQS.weakQS
 #print axioms PlasmaLean.Fields.QSLinear.strong_to_weak
+#print axioms PlasmaLean.Fields.RankJet.rankForm_eq_rankQ
+#print axioms PlasmaLean.Fields.RankJet.gradient_eq_rowQ
+#print axioms PlasmaLean.Fields.RankJet.isLeast_muOf
+#print axioms PlasmaLean.Design.DommaschkQA2R.isJet
+#print axioms PlasmaLean.Design.DommaschkQA2R.field_eq
+#print axioms PlasmaLean.Design.DommaschkQA2R.G_xstar_eq_of_check
 #print axioms PlasmaLean.Contract.BirthCoverage.covered_pos
 #print axioms PlasmaLean.Contract.BirthCoverage.loss_le
 #print axioms PlasmaLean.Contract.not_birthCoverage_empty

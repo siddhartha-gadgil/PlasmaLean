@@ -85,6 +85,8 @@ public import PlasmaLean.Theory.Fields.FormBridges
 public import PlasmaLean.Sanity.AuditForms
 public import PlasmaLean.Theory.Fields.FormCalculus
 public import PlasmaLean.Theory.Fields.QSRankIdentity
+public import PlasmaLean.Theory.Fields.RankJet
+public import PlasmaLean.Theory.Fields.RankSharp
 public import PlasmaLean.Theory.Fields.QSAxisObstruction
 public import PlasmaLean.Theory.Fields.QSContinuation
 public import PlasmaLean.Theory.Fields.PotentialTheory
@@ -483,6 +485,9 @@ public import PlasmaLean.Design.DommaschkQA2RDataCheck0
 public import PlasmaLean.Design.DommaschkQA2RDataCheck1
 public import PlasmaLean.Design.DommaschkQA2RDataCheck2
 public import PlasmaLean.Design.DommaschkQA2R
+public import PlasmaLean.Design.DommaschkQA2RJet
+public import PlasmaLean.Design.DommaschkQA2RRankData
+public import PlasmaLean.Design.DommaschkQA2RSharpData
 public import PlasmaLean.Design.DommaschkKamDio
 public import PlasmaLean.Design.DommaschkKamPoly
 public import PlasmaLean.Design.DommaschkKamFieldData

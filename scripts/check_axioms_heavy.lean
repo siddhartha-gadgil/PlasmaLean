@@ -226,6 +226,7 @@ import PlasmaLean.Design.DommaschkHeightBandActionExit
 import PlasmaLean.Theory.Fields.PoleJetCore
 import PlasmaLean.Theory.Fields.PoleJetModes
 import PlasmaLean.Theory.Fields.ExteriorRigidityFull
+import PlasmaLean.Design.DommaschkQA2RRank
 
 /-! Audit all declarations owned by project modules in the import closure (the on-demand top
 modules and everything they import). Fails on any non-standard axiom. -/
@@ -847,3 +848,15 @@ run_cmd do
 #print axioms PlasmaLean.Fields.PoleJet.modes_eq_one
 #print axioms PlasmaLean.Fields.PoleJet.poleTest
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_of_rank
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_rigidity
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_rigidity_of_rank
+#print axioms PlasmaLean.Design.DommaschkQA2R.rank_interval
+#print axioms PlasmaLean.Design.DommaschkQA2R.no_QA2R_patch
+#print axioms PlasmaLean.Design.DommaschkQA2R.no_QA2R_strong_patch
+#print axioms PlasmaLean.Design.DommaschkQA2R.sharp_value
+#print axioms PlasmaLean.Design.DommaschkQA2R.sharp_interval
+#print axioms PlasmaLean.Design.DommaschkQA2R.qa2r_separation
+#print axioms PlasmaLean.Design.DommaschkQA2R.qa2r_separation_small

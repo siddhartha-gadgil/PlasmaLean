@@ -10,12 +10,12 @@
 | Addresses | `G-10` (C2), `G-1` (C1), `Q-16`, `Q-25` (d), `Q-24`; new `Q-40` |
 | Depends on | N-27 (`WeakQS`), N-48 (`WeakQS.lieBracket_eq_zero`), N-32/Q-25 (strong-QS jet obstruction), N-213, N-217, N-218 |
 | Dependency requirement | the compiled weak-QS definition and the commutator `[ξ, B] = 0` (default build) |
-| Produces | `Theory/Fields/ExteriorRigidity` (default build), `Theory/Fields/ExteriorRigidityFull` (on demand), `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
+| Produces | `Theory/Fields/ExteriorRigidity`, `ExteriorTorus`, `StrongToWeak`, `RankJet`, `RankSharp`, `Design/DommaschkQA2RJet` (default build), `Theory/Fields/ExteriorRigidityFull`, `Design/DommaschkQA2RRank` (on demand), `Theory/Fields/QSRankIdentity`, `Theory/Fields/QSAxisObstruction`, `Sanity/QSRankIdentity`, `Sanity/QSAxisObstruction` (default build); an assessment of the C1–C5 changes since 25 November; Q-40 |
 | Difficulty | routine (rank identity, quantitative bound); research (the exterior theorem, Q-40) |
 | Status | assessment complete; rank identity and its quantitative form **verified**; **the exterior theorem (§10–16) verified** (Q-40): a decaying vacuum field, weakly quasisymmetric on one open set, has `[K, B] = 0` and `K · B = 0` for a rotation generator `K` (`VacuumField.exterior_rigidity`, on demand through the pole-test certificate; `VacuumField.exterior_rigidity_of_poleTest` in the default build); second half (symmetry ⇒ no regular axis) **verified**; all falsification tests passed |
-| Lean evidence | `VacuumField.exterior_rigidity`, `VacuumField.exterior_rigidity_of_poleTest`, `PoleJet.series_data`, `PoleJet.translate_mpole`, `PoleJet.exists_correction`, `PoleJet.eqvZ_all`, `PoleJet.invZ_all`, `PoleJet.inner_K_Bf`, `PoleJet.lieBracket_of_eqv`, `PoleJet.pole_zero_of_snd`; `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
+| Lean evidence | `VacuumField.exterior_iota_zero`, `VacuumField.rank_rigidity`, `VacuumField.rank_dense`, `PoleJet.iota_eq_zero_of_rotation`, `QSLinear.strong_to_weak`, `DommaschkQA2R.rank_interval`, `DommaschkQA2R.no_QA2R_patch`, `DommaschkQA2R.no_QA2R_strong_patch`, `DommaschkQA2R.sharp_value`, `DommaschkQA2R.sharp_interval`, `DommaschkQA2R.qa2r_separation`; `VacuumField.exterior_rigidity`, `VacuumField.exterior_rigidity_of_poleTest`, `PoleJet.series_data`, `PoleJet.translate_mpole`, `PoleJet.exists_correction`, `PoleJet.eqvZ_all`, `PoleJet.invZ_all`, `PoleJet.inner_K_Bf`, `PoleJet.lieBracket_of_eqv`, `PoleJet.pole_zero_of_snd`; `VacuumField.leading_axisymmetric`, `VacuumField.leading_null_cone`, `NullCone.exists_axis`, `NullCone.rootMultiplicity_eq`, `NullCone.fourteen`, `NullCone.odeW_eq_zero`, `NullCone.eq_zero_of_Nc`, `NullCone.cross_u_w`, `NullCone.eval_Zp_eq_zero`; `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.lieBracket_eq_zero_of_eventually`, `VacuumField.inner_eq_zero_of_eventually`, `VacuumField.analyticOnNhd` (via TauCeti); `QSRank.generator_parallel`, `QSRank.gradient_ne_zero_of_weakQS`, `QSRank.hessian_rank_le_one` (sanity `instance_hypotheses`, `instance_hessian`); `WeakQS.rankForm_eq_zero`, `QSRank.not_weakQS_of_rankForm_ne_zero`, `QSRank.abs_rankForm_mul_norm_le`, `QSRank.abs_rankForm_mul_norm_le_max`, `QSRank.along_sub_along`, `QSRank.along_xi_p_eq`, `QSRank.tripleDet_smul`; sanity `rankForm_diag`, `rankForm_axisymmetric`, `rankForm_witness`, `not_weakQS_witness`, `witness_defect_ge_half`, `diag_fieldDiv`, `diag_fieldCurl` (default build, standard axioms) |
 | Audit evidence | not audited |
-| Last updated | 12 December 2026: created; Q-40 steps 7–8 (pole test); Q-40 completed (link (B) and assembly (E)) |
+| Last updated | 14 December 2026: created 12 December; Q-40 steps 7–8 (pole test); Q-40 completed (link (B) and assembly (E)); consequences (no transform on tori in D, density, strong ⇒ weak, the QA2R field) |
 
 ## 1. The C1–C5 conditions now (what changed since 25 November)
 
@@ -299,6 +299,51 @@ infrastructure. Two of the three turned out to be modest, and the third was avoi
 - The note's `B ≢ 0` enters as "`B` is nonzero at points arbitrarily far out". By analyticity
   on the connected region the two are equivalent.
 
+**Consequences, compiled (14 December 2026).** Follow-up results requested for the
+exterior-rigidity paper in preparation (its §§2.3, 4, 5):
+- **No rotational transform** (`Theory/Fields/ExteriorTorus`): if `[K, B] = 0` and `K · B = 0`
+  on `D` for a rotation field `K y = a × (y − c)`, `a ≠ 0` (any line, possibly tilted and far
+  away), then every field torus about the `z`-axis **with image in `D`** has `ι = 0`
+  (`PoleJet.iota_eq_zero_of_rotation`). The proof is the paper's §4: Grönwall makes `K` keep a
+  fixed direction along each field line, a curve visiting every azimuth lies in no vertical
+  plane, and an extremal line of `S = (a_y K_x − a_x K_y)/K_z` with `ι ≠ 0` forces `K_z` to
+  change sign. `IotaOnTorus` has no condition that the torus lies in `D`; the hypothesis is
+  explicit. A field torus in `D` makes `B` nonzero arbitrarily far out
+  (`PoleJet.ne_far_of_fieldTorus`), so this hypothesis of the exterior theorem is discharged.
+  Composed: **`VacuumField.exterior_iota_zero`** (weak QS on an open set) and
+  `VacuumField.exterior_iota_zero_of_rank` (`R(B) = 0` on `D`), on demand; default-build
+  versions take the pole test as hypothesis (`…_of_poleTest`).
+- **Density of the obstruction**: `VacuumField.rank_rigidity` (`R(B) = 0` on a nonempty open
+  subset gives the rotation symmetry) and `VacuumField.rank_dense` (a field torus in `D` with
+  `ι ≠ 0` makes `{x ∈ D | R(B)(x) ≠ 0}` open and dense in `D`). The leading chain now has rank
+  forms (`leading_potential_of_rank`, `leading_null_cone_of_rank`,
+  `leading_axisymmetric_of_rank`, `exterior_rigidity_of_rank_of_poleTest`).
+- **Strong ⇒ weak** (`Theory/Fields/StrongToWeak`): `StrongQS B u ψ C_s T` (`B × u = ∇ψ`,
+  `B · u = C_s(ψ)` with `C_s` a differentiable function, `div u = 0`) on an open `T` where the
+  vacuum field `B` is nonzero gives `u · ∇|B|² = 0` and `WeakQS B (−u) ψ T` (`strong_to_weak`).
+  This extends `StrongQSAt` (constant `C`) and the divergence formula `fieldDiv_fqsGen` to a
+  variable coefficient (`divergence_fqsGenFun_of_hasFDerivAt`).
+- **The QA2R field** (`Design/DommaschkQA2RRank`, on demand): `R(B)` is computed from the jets of
+  `B` by a small expression language with a soundness theorem for formal differentiation
+  (`Theory/Fields/RankJet`: `RankJet.rankForm_eq_rankQ`). At `x_* = (1, 0, 1/32)`, where
+  `r₂ = 1` and `log r₂ = 0`, the `120` jets `∂_α B_i(x_*)`, `|α| ≤ 3`, are exact rationals
+  (generated table `DommaschkQA2RRankData`, every entry re-checked by kernel evaluation in
+  `DommaschkQA2RRankCheck00`–`22`, about 6 GB each, built alone). Results:
+  - **`rank_interval`**: `0.194678178521 < R(B)(x_*) < 0.194678178522`;
+  - **`no_QA2R_patch`**, **`no_QA2R_strong_patch`**: the QA2R field is weakly quasisymmetric
+    (with `C²` potential) on no nonempty open subset of `{x² + y² > 0}`, and strongly
+    quasisymmetric on none (the region is connected, `isPreconnected_domain`). This answers
+    Q-25 (c) for the Dommaschk target, in the strong form: no open set at all;
+  - **`sharp_value`**, **`sharp_interval`**: the least value `μ_*` of
+    `max(|u · ∇q|, |u · ∇p|, |u · ∇w|)` on unit vectors at `x_*` is `‖M⁻¹ 𝟙‖⁻¹`
+    (`RankJet.isLeast_muOf`: the columns of `M⁻¹` have pairwise non-negative inner products,
+    kernel-checked), and `0.012892288699 < μ_* < 0.012892288700`;
+  - **`qa2r_separation`**, **`qa2r_separation_small`**: a constant unit `u ⊥ ∇|B|(x_*)`
+    (`exists_perp`) with `ψ(x) = −(B(x_*) × u) · x` has all three weak-QS residuals zero at
+    `x_*` (`div ξ = 0` everywhere) and at most `δ` on a ball, although `μ(u) ≥ μ_* > 0`. So the
+    pointwise obstruction gives no lower bound on the residuals over a region.
+  The table generator is `scripts/dommaschk_qa/emit_rank_table.py` (untrusted; Lean re-checks).
+
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift
 of the momentum by the defect, so its horizon is of the form `Δ/(C δ)` with `δ` the sup of the
@@ -339,6 +384,7 @@ confinement only up to a horizon inversely proportional to the computable lower 
 | --- | --- | --- |
 | Whole source; C1–C5 assessment | — | this note, N-219 |
 | §1 rank identity | — | compiled: `Theory/Fields/QSRankIdentity`, `Sanity/QSRankIdentity` |
-| quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G` |
+| quantitative defect bound | Q-25 row | (d) partly answered for weak QS: pointwise lower bound `|R(B)|/G`; certified `R(B)(x_*)` and sharp `μ_*` for QA2R |
+| exterior-rigidity paper, §§2.3, 4, 5 | Q-25 row | compiled: `exterior_iota_zero`, `rank_rigidity`, `rank_dense`, `strong_to_weak`, QA2R `rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch`, `sharp_value`, `sharp_interval`, `qa2r_separation`; Q-25 (c) answered for the Dommaschk target |
 | §10–16 exterior theorem | — | compiled: `VacuumField.exterior_rigidity` (`ExteriorRigidityFull`, on demand) and `VacuumField.exterior_rigidity_of_poleTest` (default build); §16 in `QSAxisObstruction`; Q-40 answered |
 | headline "stellarator impossible" | G-10 row | remark: only exact QS is excluded; no clause of C1–C5 needs it |
