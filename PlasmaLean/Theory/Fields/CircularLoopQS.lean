@@ -27,7 +27,8 @@ current `I`; its field is the filament field `loopField μ₀ I a z₀`. With th
   `P = (μ₀ I a R / 4π) ∫₀^{2π} cos t / √(R² + a² + (z − z₀)² − 2aR cos t) dt`.
 
 The identity `∇⟪A, K⟫ = K × curl A` uses only `DA·K = e_z × A`, the infinitesimal form of the
-equivariance of `A`. Not formalized: the logarithmic asymptotics of `P` near the wire.
+equivariance of `A`. The logarithmic asymptotics of `P` near the wire are in
+`Theory/Fields/LoopAsymptotics`.
 -/
 
 open scoped RealInnerProductSpace Gradient

@@ -122,6 +122,7 @@ public import PlasmaLean.Theory.Fields.RegularTorus
 public import PlasmaLean.Theory.Fields.RegularTorusJordan
 public import PlasmaLean.Theory.Fields.CurrentMeasure
 public import PlasmaLean.Theory.Fields.CircularLoopQS
+public import PlasmaLean.Theory.Fields.LoopAsymptotics
 public import PlasmaLean.Theory.Fields.QSBallEstimate
 public import PlasmaLean.Theory.Fields.PlanarOrbit
 public import PlasmaLean.Theory.Fields.QSWall

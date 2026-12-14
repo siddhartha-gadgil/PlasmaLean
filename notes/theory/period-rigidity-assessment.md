@@ -404,8 +404,11 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   with `P = ⟪A, K⟫` (`cross_loopField_rotGen`, from `DA·K = e_z × A`); hence `weakQS_loop`: `ξ = K`,
   `ψ = P` solve the weak quasisymmetry equations off the axis, the wire and the zeros of `B`.
   `B = μ₀I/(2a) e_z` at the centre (`loopField_center`), and `P` is the elliptic integral
-  `(μ₀IaR/4π) ∫ cos t /√(R² + a² + (z − z₀)² − 2aR cos t) dt` (`loopFlux_cyl`). The
-  logarithmic asymptotics of `P` near the wire are not formalized.
+  `(μ₀IaR/4π) ∫ cos t /√(R² + a² + (z − z₀)² − 2aR cos t) dt` (`loopFlux_cyl`). Near the
+  wire (`Theory/Fields/LoopAsymptotics`, default build), with `R = a + ρ cos θ`,
+  `z = z₀ + ρ sin θ` and uniformly in `θ`, `φ`: `P = (μ₀Ia/2π) log (a/ρ) + O(1)`
+  (`loopFlux_asymptotic`) and `∂P/∂ρ = −μ₀Ia/(2πρ) + O(1 + |log (ρ/a)|)`
+  (`loopFlux_deriv_asymptotic`), for `0 < ρ ≤ a/2`.
 - **Remark [ball]** (`Theory/Fields/QSBallEstimate`, default build). `ball_estimate`: if `B` is
   `C^∞`, nonzero and `R(B) ≠ 0` on `U = B_r(x₀)`, there is `C = C(B, x₀, r)` with
   `1 − L r ≤ C δ` for every `C¹` generator `ξ` with `|ξ(x₀)| = 1` and Lipschitz constant `L` on
