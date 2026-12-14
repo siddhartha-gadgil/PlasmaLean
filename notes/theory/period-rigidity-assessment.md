@@ -382,9 +382,13 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   on the torus, whose sections wind `(1, 0)` about a continuous periodic reference point, is after
   reparametrising `u` a field torus (`IotaOnTorus`) with `ι = −Q/P` (`P ≠ 0`), where `P`, `Q` are
   the periods of `λ = ⟪∇s/|∇s|² × B, ·⟫`. `fieldTorus_of_regular_level_winding` allows winding
-  `ε = ±1` in `u` and `h ∈ ℤ` in `φ`, with `ι = h − εQ/P`. The paper's hypothesis that each
-  section is a simple closed curve is replaced by the winding hypothesis (the C¹ Jordan-curve
-  winding lemma is not formalized).
+  `ε = ±1` in `u` and `h ∈ ℤ` in `φ`, with `ι = h − εQ/P`. The paper's form,
+  `fieldTorus_of_regular_level_jordan` (`Theory/Fields/RegularTorusJordan`): each section is a
+  simple closed curve and the reference point lies off it in a bounded component of the
+  complement; the winding hypothesis is then derived from TauCeti's Jordan index theorem
+  (winding number `±1` inside a simple closed curve) and its degree theorem (winding number =
+  argument change / `2π`), with a continuous argument on the plane from Mathlib's continuous
+  logarithm on simply connected sets.
 - **Proposition [currents]** (`Theory/Fields/CurrentMeasure`, default build). A compactly
   supported finite vector measure is `J = j μ` (`μ` finite, `μ Kᶜ = 0` for a compact `K`, `j`
   bounded measurable; general by the polar decomposition), with `div J = 0` meaning

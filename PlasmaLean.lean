@@ -119,6 +119,7 @@ public import PlasmaLean.Theory.Fields.ExteriorLine
 public import PlasmaLean.Theory.Fields.ZonalHarmonic
 public import PlasmaLean.Theory.Fields.QSParallel
 public import PlasmaLean.Theory.Fields.RegularTorus
+public import PlasmaLean.Theory.Fields.RegularTorusJordan
 public import PlasmaLean.Theory.Fields.CurrentMeasure
 public import PlasmaLean.Theory.Fields.CircularLoopQS
 public import PlasmaLean.Theory.Fields.QSBallEstimate
