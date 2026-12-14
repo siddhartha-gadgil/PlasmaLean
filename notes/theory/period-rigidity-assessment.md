@@ -409,6 +409,24 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   coefficients written as `⟪v, ·⟫` against fixed vector fields so that the constant is visibly
   uniform in `|v| = 1`. Each integration by parts uses only `∇ · ξ = d`, the Lagrange identity
   and `∇ · (∇a × ∇g) = 0` (`along_xi_along_eq`); `∇ · B = 0` is not needed, nor is `L r < 1`.
+- **Corollary [wall]** (`Theory/Fields/QSWall`, default build, and `ExteriorRigidityFull`,
+  on demand). `VacuumField.not_wall_of_poleTest` (and the unconditional `VacuumField.not_wall`):
+  under the hypotheses of the exterior rigidity theorem, if `Ω ⊆ D` is open and bounded with
+  `ℝ³ ∖ Ω` connected, no weak quasisymmetry `(ξ, ψ)` on `Ω` (`ξ ∈ C¹`, `ψ ∈ C²`) has a level set
+  of `ψ` with a compact connected component free of critical points. The paper's Stokes step
+  on a disk is replaced by Green's theorem with winding weights (TauCeti
+  `green_ac_winding`) on the meridional half-plane. In order: Prop [parallel] gives the axis
+  `c + ℝa`; `ξ ∥ K` forces the level component `S₀` off the axis (`eq_zero_of_cross_axis`) and
+  makes it a surface of revolution (`Core.circ_mem`); the meridional field `(B·e₁, B·u)` is
+  cut off near the section `Cs` of `S₀` (`Core.exists_cutoff`), is transverse to `ψ ∘ ι`
+  there (`Core.transverse`), and leaves `Cs` invariant (`Core.invariant`), so it has a closed
+  orbit (`PlanarOrbit.exists_closed_orbit`, compactness and pigeonhole on Picard–Lindelöf
+  solutions); its circulation `∫|V|²` is positive, while Green's theorem on the swept region
+  (circles about the axis lying in `Ω`) gives `∫ w · curl = 0` because `curl B = 0`. The winding
+  number vanishes off the swept region because `proj(ℝ³ ∖ Ω)` and `{Re ≤ 0}` are connected,
+  unbounded and miss the orbit. The hypotheses `closure Ω ⊆ D` and `B ≠ 0` on `closure Ω` agreed
+  for the statement are not needed (only `Ω ⊆ D`; `B ≠ 0` on the component follows from
+  `∇ψ ≠ 0`). The "in particular" clause (Sard) is not formalized.
 
 **The upper bound, precisely.** A confinement certificate from an approximately conserved
 quasisymmetric momentum (the route of N-43, Q-29, and the gyro-Noether bound) controls the drift

@@ -10,6 +10,7 @@ public import PlasmaLean.Theory.Fields.ExteriorRigidity
 public import PlasmaLean.Theory.Fields.ExteriorTorus
 public import PlasmaLean.Theory.Fields.ExteriorLine
 public import PlasmaLean.Theory.Fields.QSParallel
+public import PlasmaLean.Theory.Fields.QSWall
 
 /-!
 # The exterior rigidity theorem (note §10–16; paper, Theorem [rigid]), unconditional
@@ -164,5 +165,25 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.weakQS_parallel {D T : Set Space}
       (∀ x ∈ T, cross (ξ x) (cross a (x - c)) = 0) ∧
       ∀ x ∈ T, B x ≠ 0 → cross a (x - c) ≠ 0 → ∇ ψ x ≠ 0 :=
   hB.weakQS_parallel_of_poleTest poleTest hD hR hext hdec hne hTD hT hx₀ h hψ
+
+/-- **No weakly quasisymmetric wall (paper, Corollary [wall]).** For a vacuum field `B` on a
+connected exterior domain `D` with the decay of `exterior_rigidity`, and a bounded open
+`Ω ⊆ D` with connected complement, there is no weak quasisymmetry `(ξ, ψ)` on `Ω` (`ξ ∈ C¹`,
+`ψ ∈ C²`) for which the connected component through `x₀` of the level set
+`{x ∈ Ω | ψ x = ψ x₀}` is compact and free of critical points of `ψ`. -/
+theorem _root_.PlasmaLean.Vacuum.VacuumField.not_wall
+    {D Ω : Set Space} {B ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
+    (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
+    (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
+    (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ωᶜ) (hΩD : Ω ⊆ D)
+    (hξ : ContDiffOn ℝ 1 ξ Ω) (hψ : ContDiffOn ℝ 2 ψ Ω)
+    (hdiv : ∀ x ∈ Ω, divergence (fderiv ℝ ξ x) = 0)
+    (hcross : ∀ x ∈ Ω, cross (B x) (ξ x) = -gradient ψ x)
+    (hqs : ∀ x ∈ Ω, qsError B ξ x = 0) {x₀ : Space} (hx₀ : x₀ ∈ Ω)
+    (hS : IsCompact (connectedComponentIn {x | x ∈ Ω ∧ ψ x = ψ x₀} x₀))
+    (hgrad : ∀ x ∈ connectedComponentIn {x | x ∈ Ω ∧ ψ x = ψ x₀} x₀, gradient ψ x ≠ 0) :
+    False :=
+  hB.not_wall_of_poleTest poleTest hD hR hext hdec hΩ hΩb hΩc hΩD hξ hψ hdiv hcross hqs hx₀ hS
+    hgrad
 
 end PlasmaLean.Fields.PoleJet
