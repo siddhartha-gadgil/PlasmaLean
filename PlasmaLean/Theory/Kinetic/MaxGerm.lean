@@ -263,6 +263,13 @@ private theorem even_int (ρ t : ℝ) (n : ℕ) :
     (hc.intervalIntegrable _ _), hneg, h0]
   ring
 
+/-- The window action at an interior maximum, in the Morse coordinate. -/
+def M (ρ : ℝ) (e : ℝ → ℝ) (t : ℝ) : ℝ := ∫ x in -ρ..ρ, √(x ^ 2 + t) * e x
+
+/-- The logarithmic coefficient of `M ρ e`, from the power series `p` of `e`. -/
+def Vser (p : FormalMultilinearSeries ℝ ℝ ℝ) (t : ℝ) : ℝ :=
+  ∑' n, 2 * p.coeff (2 * n) * q n * t ^ (n + 1)
+
 /-- A series of holomorphic functions, uniformly summable on a disc and real on the real
 segment, sums to a real-analytic function. -/
 private theorem analyticAt_tsum {F : ℕ → ℂ → ℂ} {f : ℕ → ℝ → ℝ} {u : ℕ → ℝ} {R : ℝ}
@@ -278,13 +285,14 @@ private theorem analyticAt_tsum {F : ℕ → ℂ → ℂ} {f : ℕ → ℝ → �
   have htR : |t| < R := abs_lt.mpr ht
   simp only [hre _ t htR, ← Complex.ofReal_tsum, Complex.ofReal_re]
 
-/-- **The log-analytic germ of a symmetric window at an interior maximum.** If the density `e`
-is analytic at `0`, then for every small `ρ > 0` the function
-`t ↦ ∫_{−ρ}^{ρ} √(x² + t) e(x) dx` is `U(t) + V(t) log |t|` near `t = 0`, `U`, `V` analytic. -/
-theorem maxPiece_logGerm {e : ℝ → ℝ} (he : AnalyticAt ℝ e 0) :
-    ∃ ρ₀ > 0, ∀ ρ, 0 < ρ → ρ < ρ₀ →
-      LogGerm.HasLogGerm (fun t => ∫ x in -ρ..ρ, √(x ^ 2 + t) * e x) 0 := by
-  obtain ⟨p, r, hp⟩ := he
+/-- **The log-analytic expansion of a symmetric window at an interior maximum.** If the density
+`e` has the power series `p` at `0`, then for every small `ρ > 0` the window action `M ρ e` is
+`U(t) + Vser p (t) log |t|` near `t = 0`, with `U` analytic and the explicit logarithmic
+coefficient `Vser p (t) = ∑ 2 aₙ qₙ t^{n+1}`, `aₙ` the even Taylor coefficients of `e`. -/
+theorem maxPiece_expansion {e : ℝ → ℝ} {p : FormalMultilinearSeries ℝ ℝ ℝ} {r : ENNReal}
+    (hp : HasFPowerSeriesOnBall e p 0 r) :
+    ∃ ρ₀ > 0, ∀ ρ, 0 < ρ → ρ < ρ₀ → ∃ U : ℝ → ℝ, AnalyticAt ℝ U 0 ∧ AnalyticAt ℝ (Vser p) 0 ∧
+      ∀ᶠ t in 𝓝[≠] 0, M ρ e t = U t + Vser p t * log |t| := by
   obtain ⟨R, hR0, hRr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
   have hR : (0 : ℝ) < R := by exact_mod_cast hR0
   refine ⟨R, hR, fun ρ hρ hρR => ?_⟩
@@ -402,7 +410,7 @@ theorem maxPiece_logGerm {e : ℝ → ℝ} (he : AnalyticAt ℝ e 0) :
           mul_le_mul (mul_le_mul_of_nonneg_left hq (by positivity)) hzp (by positivity)
             (by positivity)
       _ = w n * ρ ^ 2 / 2 := by simp only [hw]; ring
-  refine ⟨U, V, hUa, hVa, ?_⟩
+  refine ⟨U, hUa, hVa, ?_⟩
   have hI : Ioo (-(ρ ^ 2 / 4)) (ρ ^ 2 / 4) ∈ 𝓝[≠] (0 : ℝ) :=
     nhdsWithin_le_nhds (Ioo_mem_nhds (by linarith) hρ4)
   filter_upwards [hI, self_mem_nhdsWithin] with t ht (ht0 : t ≠ 0)
@@ -435,7 +443,192 @@ theorem maxPiece_logGerm {e : ℝ → ℝ} (he : AnalyticAt ℝ e 0) :
   have hsum : HasSum (fun n => 2 * a (2 * n) * I n ρ t) (U t + V t * log |t|) := by
     refine (hPs.hasSum.add (hQs.hasSum.mul_right (log |t|))).congr_fun fun n => ?_
     rw [I_eq hρ ht0 htρ n]; ring
-  rw [zero_add]
   exact (hM t htρ).unique hsum
+
+/-- **The log-analytic germ of a symmetric window at an interior maximum.** -/
+theorem maxPiece_logGerm {e : ℝ → ℝ} (he : AnalyticAt ℝ e 0) :
+    ∃ ρ₀ > 0, ∀ ρ, 0 < ρ → ρ < ρ₀ →
+      LogGerm.HasLogGerm (fun t => ∫ x in -ρ..ρ, √(x ^ 2 + t) * e x) 0 := by
+  obtain ⟨p, r, hp⟩ := he
+  obtain ⟨ρ₀, hρ₀, h⟩ := maxPiece_expansion hp
+  refine ⟨ρ₀, hρ₀, fun ρ hρ hρρ => ?_⟩
+  obtain ⟨U, hU, hV, heq⟩ := h ρ hρ hρρ
+  exact ⟨U, Vser p, hU, hV, by simpa only [zero_add, M] using heq⟩
+
+/-! ### Reading the density back from the logarithmic coefficient -/
+
+theorem q_ne_zero : ∀ n, q n ≠ 0
+  | 0 => by simp only [q]; norm_num
+  | n + 1 => by
+    simp only [q]
+    exact mul_ne_zero (div_ne_zero (neg_ne_zero.mpr (by positivity)) (by positivity))
+      (q_ne_zero n)
+
+/-- **A vanishing logarithmic coefficient kills the even Taylor coefficients.** -/
+theorem coeff_even_eq_zero {e : ℝ → ℝ} {p : FormalMultilinearSeries ℝ ℝ ℝ} {r : ENNReal}
+    (hp : HasFPowerSeriesOnBall e p 0 r) (hV : ∀ᶠ t in 𝓝 0, Vser p t = 0) :
+    ∀ n, p.coeff (2 * n) = 0 := by
+  obtain ⟨R, hR0, hRr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
+  have hR : (0 : ℝ) < R := by exact_mod_cast hR0
+  obtain ⟨C, hC0, hC⟩ := p.norm_mul_pow_le_of_lt_radius (hRr.trans_le hp.r_le)
+  set c : ℕ → ℝ := fun n => if n = 0 then 0 else 2 * p.coeff (2 * (n - 1)) * q (n - 1) with hc
+  set Q := FormalMultilinearSeries.ofScalars ℝ c with hQ
+  -- the radius of `Q` is at least `R²`
+  have hrad : ((R ^ 2 : NNReal) : ENNReal) ≤ Q.radius := by
+    refine Q.le_radius_of_bound (C * R ^ 2) fun n => ?_
+    rw [hQ, FormalMultilinearSeries.ofScalars_norm, Real.norm_eq_abs]
+    rcases n with _ | n
+    · simp only [hc, ite_true, abs_zero, pow_zero, mul_one]; positivity
+    · simp only [hc, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel, NNReal.coe_pow]
+      have h1 := hC (2 * n)
+      rw [FormalMultilinearSeries.norm_apply_eq_norm_coef, Real.norm_eq_abs] at h1
+      have hq := abs_q_le n
+      rw [abs_mul, abs_mul, abs_two]
+      calc 2 * |p.coeff (2 * n)| * |q n| * ((R : ℝ) ^ 2) ^ (n + 1)
+          ≤ 2 * |p.coeff (2 * n)| * (1 / 4) * ((R : ℝ) ^ 2) ^ (n + 1) := by gcongr
+        _ = (|p.coeff (2 * n)| * (R : ℝ) ^ (2 * n)) * (R ^ 2 / 2) := by ring
+        _ ≤ C * (R ^ 2 / 2) := by gcongr
+        _ ≤ C * R ^ 2 := by nlinarith [sq_nonneg (R : ℝ)]
+  have hQpos : 0 < Q.radius := by
+    refine lt_of_lt_of_le ?_ hrad
+    rw [ENNReal.coe_pos]; exact pow_pos (ENNReal.coe_pos.mp hR0) 2
+  have hQs := Q.hasFPowerSeriesOnBall hQpos
+  -- `Q.sum = Vser p` near `0`
+  have hsum : ∀ᶠ t in 𝓝 (0 : ℝ), Q.sum t = Vser p t := by
+    have hmem : Metric.eball (0 : ℝ) Q.radius ∈ 𝓝 (0 : ℝ) :=
+      Metric.isOpen_eball.mem_nhds (Metric.mem_eball_self hQpos)
+    filter_upwards [hmem] with t ht
+    have hs := hQs.hasSum ht
+    rw [zero_add] at hs
+    have hs' : HasSum (fun n => c n * t ^ n) (Q.sum t) := by
+      refine hs.congr_fun fun n => ?_
+      rw [hQ, FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul]
+    rw [← hs'.tsum_eq, hs'.summable.tsum_eq_zero_add]
+    simp only [hc, ite_true, zero_mul, zero_add, Nat.add_one_ne_zero, ite_false,
+      Nat.add_sub_cancel, Vser]
+  have hzero : Q = 0 :=
+    hQs.hasFPowerSeriesAt.eq_zero_of_eventually (by
+      filter_upwards [hsum, hV] with t h1 h2; rw [h1, h2]; rfl)
+  intro n
+  have hcn : c (n + 1) = 0 := by
+    have := congrArg (fun Q : FormalMultilinearSeries ℝ ℝ ℝ => Q.coeff (n + 1)) hzero
+    simp only [hQ, FormalMultilinearSeries.coeff_ofScalars] at this
+    rw [this]; rfl
+  have hcs : c (n + 1) = 2 * p.coeff (2 * n) * q n := by
+    simp only [hc, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel]
+  rw [hcs] at hcn
+  rcases mul_eq_zero.mp hcn with h | h
+  · rcases mul_eq_zero.mp h with h' | h'
+    · norm_num at h'
+    · exact h'
+  · exact absurd h (q_ne_zero n)
+
+/-- Vanishing even Taylor coefficients make the function odd on its disc. -/
+theorem odd_of_coeff_even {e : ℝ → ℝ} {p : FormalMultilinearSeries ℝ ℝ ℝ} {r : ENNReal}
+    (hp : HasFPowerSeriesOnBall e p 0 r) (h : ∀ n, p.coeff (2 * n) = 0) {x : ℝ}
+    (hx : x ∈ Metric.eball (0 : ℝ) r) : e x + e (-x) = 0 := by
+  have hx' : -x ∈ Metric.eball (0 : ℝ) r := by
+    rw [Metric.mem_eball, edist_zero_right] at *
+    rwa [eNorm_neg]
+  have h1 := hp.hasSum hx
+  have h2 := hp.hasSum hx'
+  rw [zero_add] at h1 h2
+  have h3 := h1.add h2
+  have h0 : HasSum (fun n => p n (fun _ => x) + p n (fun _ => -x)) 0 := by
+    refine (hasSum_zero).congr_fun fun n => ?_
+    rw [FormalMultilinearSeries.apply_eq_pow_smul_coeff,
+      FormalMultilinearSeries.apply_eq_pow_smul_coeff, smul_eq_mul, smul_eq_mul]
+    rcases Nat.even_or_odd' n with ⟨m, rfl | rfl⟩
+    · rw [h m]; ring
+    · rw [Odd.neg_pow (odd_two_mul_add_one m)]; ring
+  exact h3.unique h0
+
+/-- An even weight against an odd density integrates to zero. -/
+theorem integral_even_mul_odd {f e : ℝ → ℝ} {ρ : ℝ} (hρ : 0 ≤ ρ) (hf : ∀ x, f (-x) = f x)
+    (he : ∀ x ∈ Icc (-ρ) ρ, e (-x) = -e x) : ∫ x in -ρ..ρ, f x * e x = 0 := by
+  have h := intervalIntegral.integral_comp_neg (a := -ρ) (b := ρ) (f := fun x => f x * e x)
+  simp only [neg_neg] at h
+  have h2 : ∫ x in -ρ..ρ, f (-x) * e (-x) = -∫ x in -ρ..ρ, f x * e x := by
+    rw [← intervalIntegral.integral_neg]
+    refine intervalIntegral.integral_congr fun x hx => ?_
+    rw [uIcc_of_le (by linarith)] at hx
+    simp only [hf, he x hx]; ring
+  linarith
+
+/-- An even weight sees only the even part of the density. -/
+theorem integral_even_eq {f e₁ e₂ : ℝ → ℝ} {ρ : ℝ} (hρ : 0 ≤ ρ) (hf : ∀ x, f (-x) = f x)
+    (h : ∀ x ∈ Icc (-ρ) ρ, e₁ x + e₁ (-x) = e₂ x + e₂ (-x))
+    (hi₁ : IntervalIntegrable (fun x => f x * e₁ x) volume (-ρ) ρ)
+    (hi₂ : IntervalIntegrable (fun x => f x * e₂ x) volume (-ρ) ρ) :
+    ∫ x in -ρ..ρ, f x * e₁ x = ∫ x in -ρ..ρ, f x * e₂ x := by
+  have hd := integral_even_mul_odd (e := fun x => e₁ x - e₂ x) hρ hf fun x hx => by
+    have := h x hx; linarith
+  have hsub := intervalIntegral.integral_sub hi₁ hi₂
+  have : ∫ x in -ρ..ρ, (f x * e₁ x - f x * e₂ x) = ∫ x in -ρ..ρ, f x * (e₁ x - e₂ x) :=
+    intervalIntegral.integral_congr fun x _ => by ring
+  linarith
+
+/-- **The max event.** If, for arbitrarily small windows, the difference of two window actions
+plus an analytic function vanishes just above `0`, then the two densities have the same even
+part near `0`. -/
+theorem even_eq_of_window {e₁ e₂ : ℝ → ℝ} (h₁ : AnalyticAt ℝ e₁ 0) (h₂ : AnalyticAt ℝ e₂ 0)
+    (hdec : ∀ ρ₀ > 0, ∃ ρ, 0 < ρ ∧ ρ < ρ₀ ∧ ∃ R : ℝ → ℝ, AnalyticAt ℝ R 0 ∧
+      ∀ᶠ t in 𝓝[>] 0, R t + (M ρ e₁ t - M ρ e₂ t) = 0) :
+    ∀ᶠ x in 𝓝 0, e₁ x + e₁ (-x) = e₂ x + e₂ (-x) := by
+  obtain ⟨p₁, r₁, hp₁⟩ := h₁
+  obtain ⟨p₂, r₂, hp₂⟩ := h₂
+  have hr : 0 < min r₁ r₂ := lt_min hp₁.r_pos hp₂.r_pos
+  have hp := (hp₁.mono hr (min_le_left _ _)).sub (hp₂.mono hr (min_le_right _ _))
+  obtain ⟨R', hR'0, hR'r⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hr
+  have hR' : (0 : ℝ) < R' := by exact_mod_cast hR'0
+  obtain ⟨ρ₀, hρ₀, hexp⟩ := maxPiece_expansion hp
+  obtain ⟨ρ, hρ, hρρ, R, hRa, hR⟩ := hdec (min ρ₀ R') (lt_min hρ₀ hR')
+  obtain ⟨U, hU, hV, heq⟩ := hexp ρ hρ (hρρ.trans_le (min_le_left _ _))
+  have hρR : ρ < R' := hρρ.trans_le (min_le_right _ _)
+  have hball : ∀ x ∈ uIcc (-ρ) ρ, x ∈ Metric.eball (0 : ℝ) (min r₁ r₂) := by
+    intro x hx
+    rw [uIcc_of_le (by linarith)] at hx
+    rw [Metric.mem_eball, edist_dist, dist_zero_right, Real.norm_eq_abs]
+    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (abs_nonneg _) |>.mpr
+      ((abs_le.mpr ⟨hx.1, hx.2⟩).trans_lt hρR) |>.trans_le
+      (by rw [ENNReal.ofReal_coe_nnreal])).trans hR'r
+  have hc₁ : ContinuousOn e₁ (uIcc (-ρ) ρ) :=
+    (hp₁.mono hr (min_le_left _ _)).continuousOn.mono hball
+  have hc₂ : ContinuousOn e₂ (uIcc (-ρ) ρ) :=
+    (hp₂.mono hr (min_le_right _ _)).continuousOn.mono hball
+  have hsq : ∀ t, Continuous fun x : ℝ => √(x ^ 2 + t) := fun t => by fun_prop
+  have hMd : ∀ t, M ρ e₁ t - M ρ e₂ t = M ρ (e₁ - e₂) t := by
+    intro t
+    have hsub := intervalIntegral.integral_sub (f := fun x => √(x ^ 2 + t) * e₁ x)
+      (g := fun x => √(x ^ 2 + t) * e₂ x) (μ := volume) (a := -ρ) (b := ρ)
+      (((hsq t).continuousOn.mul hc₁).intervalIntegrable)
+      (((hsq t).continuousOn.mul hc₂).intervalIntegrable)
+    rw [M, M, M, ← hsub]
+    refine intervalIntegral.integral_congr fun x _ => ?_
+    simp only [Pi.sub_apply]; ring
+  have hlog : ∀ᶠ t in 𝓝[>] (0 : ℝ), (R t + U t) + Vser (p₁ - p₂) t * log t = 0 := by
+    filter_upwards [hR, heq.filter_mono (nhdsWithin_mono _ fun _ ht => ne_of_gt ht),
+      self_mem_nhdsWithin] with t h1 h2 (h3 : 0 < t)
+    rw [hMd, h2, abs_of_pos h3] at h1
+    linarith
+  obtain ⟨-, hV0⟩ := LogGerm.logGerm_eq_zero (hRa.add hU) hV hlog
+  have hcoef := coeff_even_eq_zero hp hV0
+  have hmem : Metric.eball (0 : ℝ) (min r₁ r₂) ∈ 𝓝 (0 : ℝ) :=
+    Metric.isOpen_eball.mem_nhds (Metric.mem_eball_self hr)
+  filter_upwards [hmem] with x hx
+  have := odd_of_coeff_even hp hcoef hx
+  simp only [Pi.sub_apply] at this
+  linarith
+
+/-- Equal even parts give equal window actions. -/
+theorem M_eq_of_even {e₁ e₂ : ℝ → ℝ} {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hc₁ : ContinuousOn e₁ (Icc (-ρ) ρ)) (hc₂ : ContinuousOn e₂ (Icc (-ρ) ρ))
+    (h : ∀ x ∈ Icc (-ρ) ρ, e₁ x + e₁ (-x) = e₂ x + e₂ (-x)) (t : ℝ) :
+    M ρ e₁ t = M ρ e₂ t := by
+  have hsq : Continuous fun x : ℝ => √(x ^ 2 + t) := by fun_prop
+  have hI : uIcc (-ρ) ρ = Icc (-ρ) ρ := uIcc_of_le (by linarith)
+  exact integral_even_eq hρ (fun x => by simp only [neg_sq]) h
+    ((hsq.continuousOn.mul hc₁).intervalIntegrable_of_Icc (by linarith))
+    ((hsq.continuousOn.mul hc₂).intervalIntegrable_of_Icc (by linarith))
 
 end PlasmaLean.Kinetic.MaxGerm

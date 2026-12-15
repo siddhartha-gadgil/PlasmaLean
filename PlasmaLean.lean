@@ -451,6 +451,9 @@ public import PlasmaLean.Theory.Kinetic.LogGerm
 public import PlasmaLean.Theory.Kinetic.MaxGerm
 public import PlasmaLean.Theory.Kinetic.MorseCoordinate
 public import PlasmaLean.Theory.Kinetic.MultiWell
+public import PlasmaLean.Theory.Kinetic.ParityGerm
+public import PlasmaLean.Theory.Kinetic.MultiWellCells
+public import PlasmaLean.Theory.Kinetic.MultiWellTwo
 public import PlasmaLean.Theory.Kinetic.MirrorProfileStability
 public import PlasmaLean.Theory.Kinetic.MirrorActionCollar
 public import PlasmaLean.Theory.Kinetic.MirrorActionDensity

@@ -13,7 +13,7 @@
 | Produces | extraction table (46 claims, 3 scope statements); 71 explicit checks (`scripts/proofs_source/rederive.py`); analysis folder `notes/reasoning/2026-12-15-source-plasmalean-proofs/`; updates to the Q-10, Q-30, Q-37, Q-38, Q-39 rows |
 | Difficulty | routine (assessment); the source's long proofs (Q-30(b), Q-37(b) multi-well) are research-level |
 | Status | assessment complete: 30 claims checked (23 correct in full, 7 in their checked parts), 0 incorrect, 16 unverified |
-| Lean evidence | ten new default-build modules formalize every claim of the source that needs no external certificate and no large infrastructure (section "Formalization"); no claim was found false |
+| Lean evidence | nineteen new default-build modules formalize every claim of the source that needs no external certificate and no large infrastructure (section "Formalization"); no claim was found false |
 | Audit evidence | not audited |
 | Last updated | 15 December 2026: created; formalization of the elementary and analytic parts added |
 
@@ -123,7 +123,7 @@ output and the examples checked against project definitions are in
 
 ## Formalization
 
-Sixteen modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`, no new axioms
+Nineteen modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`, no new axioms
 (the axiom audit passed) and no warnings. By section of the source:
 
 | Section | Module | Main declarations |
@@ -132,6 +132,7 @@ Sixteen modules, all in the default build (`PlasmaLean.lean`). They have no `sor
 | Q-37(a), Q-37(b) Part I | `Theory/Kinetic/AbelWell` | `action_eq_abel` (J = AL/√2), `abel_abel` (A²f = π∫f), `difference_integral`, `difference_hasDerivAt`, `difference_formula` (claim 33, necessary direction), `abel_hasDerivAt`, `abel_inverse` (claim 33, every C¹ difference arises), `floor_counterexample` (claim 8); Part III one-dimensional part (claim 38): `perturbed_action` (width L₀ + cK has action J₀ + c d), `perturbation_formula` (K(h) = −(1/(√2π))∫_m^a d(t)(h − t)^{−3/2}, so K(H) = 0 is the stated linear condition) |
 | Q-37(b), claim 34; claim 33 continuation | `Theory/Kinetic/AnalyticAction`, `Theory/Kinetic/AnalyticWell` | `differentiableOn_intervalIntegral` (holomorphic parametric integrals), `exists_complex_extension`, `analyticAt_real_of_complex`, `abel_analyticAt` (A L analytic wherever L is), `tail_analyticAt` (L₁ − L₂ continues analytically through H); `AnalyticWell` (analytic profile, one interior minimum, no stationary points on the sides; no nondegeneracy at the minimum), `L_analyticAt`, `J_analyticAt`, `analytic_single_well` (**claim 34**: equal actions on a set accumulating in (max mᵢ, H) give m₁ = m₂ and equal sublevel lengths at every height) |
 | Q-37(b), claim 36 case 1 | `Theory/Kinetic/LogGerm`, `Theory/Kinetic/MaxGerm`, `Theory/Kinetic/MorseCoordinate`, `Theory/Kinetic/MultiWell` | `logGerm_eq_zero` (U + V log t = 0 on (0, ε) forces U = V = 0 near 0), `HasLogGerm`, `HasLogGerm.eventuallyEq_left` (germs agreeing just above c agree just below); `I_eq` (Iₙ = Pₙ + qₙ t^{n+1} log\|t\|), `Pc_bound` (holomorphic Pₙ, ‖Pₙ‖ ≤ Kρ^{2n}), `maxPiece_logGerm` (∫_{−ρ}^{ρ} √(x² + t) e(x) dx has a log-analytic germ; odd Taylor terms cancel); `quadratic_factor`, `strict_max`, `morse_coordinate` (analytic g with b(g(u)) = c − u²); `piece_analyticAt_of_sublevel` (layer cake), `crossing_local`, `max_local`, `Cell`, `Cell.J_logGerm` (the total action has a log-analytic germ at every height of (m, H)), `J_eq_of_top`, `multi_well_case_one` (**claim 36, case 1**: equality just below H gives m₁ = m₂, equal total sublevel lengths and equal total actions at every height) |
+| Q-37(b), claim 36 case 2 | `Theory/Kinetic/ParityGerm`, `Theory/Kinetic/MultiWellCells`, `Theory/Kinetic/MultiWellTwo` | `even_of_sqrt_germ`, `not_sqrt_germ` (if G(∓√t) is analytic in t for small t > 0 then G is even; an increasing coordinate has no such germ), `odd_part_deriv`, `odd_part_of_deriv`, `morse_coordinate_min`; `MaxGerm.coeff_even_eq_zero` (a vanishing log coefficient kills every even Taylor coefficient of g′), `even_eq_of_window`, `M_eq_of_even`, `integral_even_eq`; `Cell2` (critical points s₀ = lo < … < s_{k+1} = hi, alternately nondegenerate maxima and minima, pairwise distinct interior critical values), inverse branches `σ`, `σ_analyticAt`, `MorseData.σ_left`/`σ_right` (the branches meeting at s_j are g(∓√t)), `MorseData.split` (total action = analytic remainder + Morse window), `exists_min_eq_m`; `IP`/`comp` (interior components of {b > h} and their lengths), `exists_incident`, `no_lone_max`, `no_lone_min` (the first arriving height is shared), `max_event`, `min_oddPart`, `min_event`, `comps_avoid`/`comps_max`/`comps_min`, `step`, `descent`, `multi_well_case_two` (**claim 36, case 2**, for cells of the same combinatorial type: equality just below H gives m₁ = m₂, equal total sublevel lengths and equal total actions at every height) |
 | Q-37(b) | `Theory/Kinetic/WellIdentities` | `beta_kernel`, `I0_eq`, `In_recurrence`, `c_beta_eq`, `reference_slope_le`, `regional_constant`, `mollifier_mass`/`_D`/`_H`, `grad_psi_lower`, `freeze_bound`, `qa2r_bound` |
 | Q-38 | `Theory/Kinetic/ElectricBand` | `kinetic_energy_identity`, `flux_rate_eq`, `flux_excursion`, `stays_in_of_energy_box`, `exists_global_of_energy_box` |
 | Q-38 | `Theory/Contract/ElectricBandContract` | `ElectricGCBand`, `MeetsBandE`, `Band`, `band_const_iff` (Band ⇔ `BandContract` at constant voltage), `ReferenceArcs`, `FluxBand.band`, `fluxBand_of_energy_boxes` |
@@ -163,17 +164,18 @@ Sixteen modules, all in the default build (`PlasmaLean.lean`). They have no `sor
   volume.
 - N-213: the 24 960-box orbit certificate (four reversals, diameter < 21.6 mm, 2.17–2.75 bounce
   periods), hence the `BandContract` instance itself.
-- Q-37(b): case 2 of the multi-well result; the action-to-rank obstruction; the Part III smooth construction and analytic
+- Q-37(b): the action-to-rank obstruction; the Part III smooth construction and analytic
   approximations; the regional bound argument; the peak section; the QA2R field enclosures.
   Only their explicit identities and constants are formalized (`WellIdentities`).
-- Q-37(b), claim 36 case 2, claims 37, 41 (connected families with unequal minima, the
-  action-to-rank obstruction, degenerate maxima). Case 1 of claim 36 is compiled
-  (`MultiWell.multi_well_case_one`), with the log-analytic germ at every interior maximum height.
-  Case 2 still needs:
-  - tracking the lengths of interior components of {b > h} through events;
-  - the square-root germ of a length at an approaching minimum, and determination of the odd
-    coefficients of g from it;
-  - the C² compactness argument matching critical points of nearby cells.
+- Q-37(b), claim 36 case 2 (family step), claims 37, 41. Both cases of claim 36 are compiled
+  (`MultiWell.multi_well_case_one`, `MultiWell.multi_well_case_two`). Case 2 is compiled for two
+  cells of the same combinatorial type (`Similar`: same top, same number and types of critical
+  points, same height order of the critical values); the critical heights may be arbitrary.
+  Not formalized:
+  - the source's derivation of `Similar` for nearby cells of a family that is continuous in C²
+    after rescaling (stability of nondegenerate critical points, separation and compactness);
+  - the final step "equality is locally constant as a relation, hence constant on the connected
+    family".
   Claim 37 needs the torus and rank argument and Bierstone–Milman. Claim 41 needs the
   fractional-power expansions at degenerate maxima.
 - Q-37(b), claims 38 (embedding), 39, 40, 42:

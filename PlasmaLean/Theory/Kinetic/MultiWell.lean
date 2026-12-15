@@ -301,12 +301,109 @@ theorem max_local {b : ℝ → ℝ} {x : ℝ} (hb : AnalyticAt ℝ b x) (h1 : de
   exact (((HasLogGerm.of_analyticAt hleft).add hmidG).add (HasLogGerm.of_analyticAt hright)).congr
     (Eventually.of_forall fun h => (hsplit h).symm)
 
+/-! ### A generic sweep -/
+
+private theorem mem_between' {x y z s δ : ℝ} (hy : |y - x| < δ) (hz : |z - x| < δ)
+    (hs : s ∈ Icc y z) : |s - x| < δ := by
+  rw [abs_lt] at *
+  exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
+
+/-- **The sweep.** A property of piece actions, closed under sums and pointwise equality and
+true of the zero function, holds for `[α, β]` if it holds for small windows around every point:
+arbitrary windows around points off the level `c`, two-sided windows around points on it. -/
+theorem sweep {b : ℝ → ℝ} {α β c : ℝ} (Good : (ℝ → ℝ) → Prop) (hzero : Good fun _ => 0)
+    (hadd : ∀ f g, Good f → Good g → Good fun h => f h + g h)
+    (hext : ∀ f g, Good f → (∀ h, f h = g h) → Good g)
+    (hαβ : α ≤ β) (hcont : ContinuousOn b (Icc α β)) (hα : b α ≠ c) (hβ : b β ≠ c)
+    (hne : ∀ x ∈ Icc α β, b x ≠ c → ∃ δ > 0, (∀ s, |s - x| < δ → b s ≠ c) ∧
+      ∀ y z, |y - x| < δ → |z - x| < δ → y ≤ z → Good (piece b y z))
+    (heq : ∀ x ∈ Icc α β, b x = c → ∃ δ > 0, (∀ s ∈ Ioo (x - δ) (x + δ), s ≠ x → b s ≠ c) ∧
+      ∀ y z, x - δ < y → y < x → x < z → z < x + δ → Good (piece b y z)) :
+    Good (piece b α β) := by
+  have hc : ∀ y z, α ≤ y → y ≤ z → z ≤ β → ContinuousOn b (uIcc y z) :=
+    fun y z h1 h2 h3 => hcont.mono (by rw [uIcc_of_le h2]; exact Icc_subset_Icc h1 h3)
+  set S := {x | x ∈ Icc α β ∧ b x ≠ c ∧ Good (piece b α x)} with hS
+  have hlo : α ∈ S := ⟨⟨le_rfl, hαβ⟩, hα, hext _ _ hzero fun h => by simp [piece]⟩
+  have hSne : S.Nonempty := ⟨_, hlo⟩
+  have hbdd : BddAbove S := ⟨β, fun x hx => hx.1.2⟩
+  have hgrow : ∀ y z, y ∈ S → y ≤ z → z ≤ β → Good (piece b y z) → Good (piece b α z) := by
+    intro y z hy hyz hz hg
+    refine hext _ _ (hadd _ _ hy.2.2 hg) fun h => piece_add
+      (hc _ _ le_rfl (hy.1.1.trans hyz) hz) ?_ h
+    rw [uIcc_of_le (hy.1.1.trans hyz)]; exact ⟨hy.1.1, hyz⟩
+  set x := sSup S with hx
+  have hxlo : α ≤ x := le_csSup hbdd hlo
+  have hxhi : x ≤ β := csSup_le hSne fun y hy => hy.1.2
+  have hxI : x ∈ Icc α β := ⟨hxlo, hxhi⟩
+  by_cases hbx : b x = c
+  · exfalso
+    obtain ⟨δ, hδ, hpunct, hgood⟩ := heq x hxI hbx
+    have hxhi' : x < β := lt_of_le_of_ne hxhi fun h => hβ (h ▸ hbx)
+    obtain ⟨y, hyS, hy⟩ := exists_lt_of_lt_csSup hSne (show x - δ < x by linarith)
+    have hyx : y < x := lt_of_le_of_ne (le_csSup hbdd hyS) fun h => hyS.2.1 (h ▸ hbx)
+    set z := min (x + δ / 2) β with hz
+    have hxz : x < z := lt_min (by linarith) hxhi'
+    have hzx : z < x + δ := by have := min_le_left (x + δ / 2) β; linarith
+    have hzhi : z ≤ β := min_le_right _ _
+    have hzS : z ∈ S := ⟨⟨by linarith, hzhi⟩, hpunct z ⟨by linarith, hzx⟩ hxz.ne',
+      hgrow y z hyS (by linarith) hzhi (hgood y z hy hyx hxz hzx)⟩
+    have := le_csSup hbdd hzS
+    linarith
+  · obtain ⟨δ, hδ, hne', hgood⟩ := hne x hxI hbx
+    obtain ⟨y, hyS, hy⟩ := exists_lt_of_lt_csSup hSne (show x - δ < x by linarith)
+    have hyx : y ≤ x := le_csSup hbdd hyS
+    have hy' : |y - x| < δ := abs_sub_lt_iff.mpr ⟨by linarith, by linarith⟩
+    rcases eq_or_lt_of_le hxhi with hxe | hxlt
+    · have hyhi : y ≤ β := by rw [← hxe]; exact hyx
+      have hhi : |β - x| < δ := by rw [← hxe, sub_self, abs_zero]; exact hδ
+      exact hgrow y β hyS hyhi le_rfl (hgood y β hy' hhi hyhi)
+    · exfalso
+      set z := min (x + δ / 2) β with hz
+      have hxz : x < z := lt_min (by linarith) hxlt
+      have hzx : z < x + δ := by have := min_le_left (x + δ / 2) β; linarith
+      have hzhi : z ≤ β := min_le_right _ _
+      have hz' : |z - x| < δ := abs_sub_lt_iff.mpr ⟨by linarith, by linarith⟩
+      have hzS : z ∈ S := ⟨⟨by linarith, hzhi⟩, hne' z hz',
+        hgrow y z hyS (by linarith) hzhi (hgood y z hy' hz' (by linarith))⟩
+      have := le_csSup hbdd hzS
+      linarith
+
+/-- Near a point off the level `c`, every window is analytic at `c`. -/
+theorem local_off_level {b : ℝ → ℝ} {c x : ℝ} (hb : AnalyticAt ℝ b x) (hbx : b x ≠ c) :
+    ∃ δ > 0, (∀ s, |s - x| < δ → b s ≠ c) ∧
+      ∀ y z, |y - x| < δ → |z - x| < δ → y ≤ z → AnalyticAt ℝ (piece b y z) c := by
+  rcases lt_or_gt_of_ne hbx with hlt | hgt
+  · obtain ⟨δ, hδ, hP⟩ := exists_ball (hb.eventually_analyticAt.and
+      (hb.continuousAt.eventually (gt_mem_nhds hlt)))
+    refine ⟨δ, hδ, fun s hs => (hP s hs).2.ne, fun y z hy hz hyz => ?_⟩
+    exact piece_analyticAt_below hyz
+      (fun s hs => (hP s (mem_between' hy hz hs)).1.continuousAt.continuousWithinAt)
+      fun s hs => (hP s (mem_between' hy hz hs)).2
+  · obtain ⟨δ, hδ, hP⟩ := exists_ball (hb.eventually_analyticAt.and
+      (hb.continuousAt.eventually (lt_mem_nhds hgt)))
+    refine ⟨δ, hδ, fun s hs => (hP s hs).2.ne', fun y z hy hz hyz => ?_⟩
+    exact piece_analyticAt_above hyz
+      (fun s hs => (hP s (mem_between' hy hz hs)).1.continuousAt.continuousWithinAt)
+      fun s hs => (hP s (mem_between' hy hz hs)).2
+
+/-- **Analytic pieces.** A piece whose points at height `c` are all regular crossings, with
+ends off the level `c`, is analytic at `c`. -/
+theorem piece_analyticAt_regular {b : ℝ → ℝ} {α β c : ℝ} (hαβ : α ≤ β)
+    (han : ∀ x ∈ Icc α β, AnalyticAt ℝ b x) (hα : b α ≠ c) (hβ : b β ≠ c)
+    (hreg : ∀ x ∈ Icc α β, b x = c → deriv b x ≠ 0) : AnalyticAt ℝ (piece b α β) c := by
+  refine sweep (fun f => AnalyticAt ℝ f c) analyticAt_const (fun f g hf hg => hf.add hg)
+    (fun f g hf hfg => hf.congr (Eventually.of_forall hfg)) hαβ
+    (fun x hx => (han x hx).continuousAt.continuousWithinAt) hα hβ
+    (fun x hx hbx => local_off_level (han x hx) hbx) fun x hx hbx => ?_
+  obtain ⟨δ, hδ, hne, hgood⟩ := crossing_local (han x hx) (hreg x hx hbx)
+  exact ⟨δ, hδ, fun s hs hsx => hbx ▸ hne s hs hsx,
+    fun y z h1 h2 h3 h4 => hbx ▸ hgood y z h1 h2 h3 h4⟩
+
 /-! ### Cells -/
 
-/-- A cell between two maxima of height `H` (case 1 of claim 36): an analytic profile on
-`[lo, hi]`, equal to `H` at both ends and below `H` inside, with minimum value `m`, and every
-critical point above `m` a nondegenerate maximum (interior maximum heights may repeat). -/
-structure Cell where
+/-- An analytic profile on `[lo, hi]`, equal to `H` at both ends and below `H` inside, with
+minimum value `m`. The total action `J` and total sublevel length `L` are defined for it. -/
+structure Profile where
   lo : ℝ
   hi : ℝ
   H : ℝ
@@ -319,11 +416,16 @@ structure Cell where
   lt_H : ∀ s ∈ Ioo lo hi, b s < H
   m_le : ∀ s ∈ Icc lo hi, m ≤ b s
   m_attained : ∃ s ∈ Icc lo hi, b s = m
+
+/-- A cell between two maxima of height `H` (case 1 of claim 36): a profile in which every
+critical point above the minimum value `m` is a nondegenerate maximum (interior maximum heights
+may repeat). -/
+structure Cell extends Profile where
   crit : ∀ s ∈ Ioo lo hi, deriv b s = 0 → m < b s → deriv (deriv b) s < 0
 
-namespace Cell
+namespace Profile
 
-variable (C : Cell)
+variable (C : Profile)
 
 /-- Arclength on the cell. -/
 def μ : Measure ℝ := volume.restrict (Icc C.lo C.hi)
@@ -392,6 +494,12 @@ private theorem local_ne {c x : ℝ} (hx : x ∈ Icc C.lo C.hi) (hbx : C.b x ≠
     exact HasLogGerm.of_analyticAt (piece_analyticAt_above hyz
       (fun s hs => (hP s (mem_between hy hz hs)).1.continuousAt.continuousWithinAt)
       fun s hs => (hP s (mem_between hy hz hs)).2)
+
+end Profile
+
+namespace Cell
+
+variable (C : Cell)
 
 /-- Near a point on the level `c ∈ (m, H)`: a regular crossing or a nondegenerate maximum. -/
 private theorem local_eq {c x : ℝ} (hc : c ∈ Ioo C.m C.H) (hx : x ∈ Icc C.lo C.hi)
@@ -469,6 +577,12 @@ theorem J_logGerm {c : ℝ} (hc : c ∈ Ioo C.m C.H) : HasLogGerm C.J c := by
         hext y z hyS (by linarith) hzhi (hgood y z hy' hz' (by linarith))⟩
       have := le_csSup hbdd hzS
       linarith
+
+end Cell
+
+namespace Profile
+
+variable (C : Profile)
 
 /-! ### Continuity, positivity and the total length -/
 
@@ -582,11 +696,11 @@ theorem L_tendsto_total : Tendsto (fun n => C.L (C.hseq n)) atTop (𝓝 (C.hi - 
   rw [← htot]
   exact (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp ht
 
-end Cell
+end Profile
 
 /-! ### Descent and the theorem -/
 
-open Cell
+open Profile
 
 /-- **Descent.** Equality of total actions just below the common top `H` propagates down to
 `max m₁ m₂`: at the infimum of the heights above which the actions agree, the germ continuation
@@ -639,7 +753,7 @@ theorem J_eq_of_top (C₁ C₂ : Cell) (hH : C₁.H = C₂.H)
     have h2 : max l a₀ < a := max_lt hl hlt
     linarith
 
-private theorem floors_differ (C₁ C₂ : Cell) (hH : C₁.H = C₂.H) (hlt : C₁.m < C₂.m)
+private theorem floors_differ (C₁ C₂ : Profile) (hH : C₁.H = C₂.H) (hlt : C₁.m < C₂.m)
     (heq : ∀ h ∈ Ioo C₂.m C₁.H, C₁.J h = C₂.J h) : False := by
   have hm2 : C₂.m < C₁.H := hH ▸ C₂.m_lt_H
   have hev : C₁.J =ᶠ[𝓝[>] C₂.m] C₂.J := by
@@ -650,14 +764,10 @@ private theorem floors_differ (C₁ C₂ : Cell) (hH : C₁.H = C₂.H) (hlt : C
   rw [C₂.J_eq_zero le_rfl] at this
   exact (C₁.J_pos hlt).ne' this
 
-/-- **Multiple-well continuation, case 1** (claim 36). Two cells with the same top `H`, each
-with all its minima at one value and only nondegenerate maxima above it, whose total actions
-agree just below `H`, have the same minimum value, the same total sublevel length at every
-height, and the same total action at every height. -/
-theorem multi_well_case_one (C₁ C₂ : Cell) (hH : C₁.H = C₂.H)
-    (htop : ∀ᶠ h in 𝓝[<] C₁.H, C₁.J h = C₂.J h) :
+/-- **From equal actions above the floors to equal minima, lengths and actions.** -/
+theorem Profile.conclude (C₁ C₂ : Profile) (hH : C₁.H = C₂.H)
+    (heq : ∀ h ∈ Ioo (max C₁.m C₂.m) C₁.H, C₁.J h = C₂.J h) :
     C₁.m = C₂.m ∧ (∀ h, C₁.L h = C₂.L h) ∧ ∀ h, C₁.J h = C₂.J h := by
-  have heq := J_eq_of_top C₁ C₂ hH htop
   have hm : C₁.m = C₂.m := by
     rcases lt_trichotomy C₁.m C₂.m with h | h | h
     · exact (floors_differ C₁ C₂ hH h fun x hx => heq x (by rwa [max_eq_right h.le])).elim
@@ -676,7 +786,7 @@ theorem multi_well_case_one (C₁ C₂ : Cell) (hH : C₁.H = C₂.H)
     · exact hbelow h ⟨h1, h2⟩
     rw [C₁.L_eq_total h2, C₂.L_eq_total (hH ▸ h2)]
     have hs_eq : ∀ n, C₁.hseq n = C₂.hseq n := fun n => by
-      unfold Cell.hseq; rw [hm, hH]
+      unfold Profile.hseq; rw [hm, hH]
     refine tendsto_nhds_unique C₁.L_tendsto_total ?_
     refine C₂.L_tendsto_total.congr fun n => ?_
     rw [← hs_eq n]
@@ -688,5 +798,14 @@ theorem multi_well_case_one (C₁ C₂ : Cell) (hH : C₁.H = C₂.H)
     AbelWell.action_eq_abel C₂.μ C₂.measurable_B.aemeasurable hfl2 h1.le]
   change AbelWell.A C₁.m C₁.L h / √2 = AbelWell.A C₁.m C₂.L h / √2
   rw [show C₁.L = C₂.L from funext hL]
+
+/-- **Multiple-well continuation, case 1** (claim 36). Two cells with the same top `H`, each
+with all its minima at one value and only nondegenerate maxima above it, whose total actions
+agree just below `H`, have the same minimum value, the same total sublevel length at every
+height, and the same total action at every height. -/
+theorem multi_well_case_one (C₁ C₂ : Cell) (hH : C₁.H = C₂.H)
+    (htop : ∀ᶠ h in 𝓝[<] C₁.H, C₁.J h = C₂.J h) :
+    C₁.m = C₂.m ∧ (∀ h, C₁.L h = C₂.L h) ∧ ∀ h, C₁.J h = C₂.J h :=
+  Profile.conclude C₁.toProfile C₂.toProfile hH (J_eq_of_top C₁ C₂ hH htop)
 
 end PlasmaLean.Kinetic.MultiWell
