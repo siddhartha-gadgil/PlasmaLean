@@ -436,7 +436,14 @@ exterior-rigidity paper in preparation (its §§2.2, 4, 5):
   cut-off, `integral_fderiv_current_eq_zero`) and satisfies `‖B x‖ ≤ C‖x‖^(−3)` for large `‖x‖`
   (`biotSavartMeasure_decay`, through `∫ dJ = 0`, `integral_current_eq_zero`). Integrable
   densities: `vacuumField_biotSavart_density`. The proof works with `B` directly rather than
-  with the vector potential `A`. The polar decomposition (`Theory/Fields/CurrentPolar`, default
+  with the vector potential `A`. **The paper's revised proof through `A` (15 Dec):**
+  `Theory/Fields/CurrentPotential` (default build) follows it step by step for `J = j μ`. Steps:
+  `div A = 0` by the cut-off argument (`divergence_fderiv_vecPot`); `curl B = ∇ div A − ΔA = 0`
+  (`fieldCurl_curl_vecPot`, with `D2_symm` and `D2_laplacian` from the kernel);
+  `A(x) = −(4π)⁻¹ ∫ ⟪(x − y)/|x − y|³, j⟫ y dμ` (`vecPot_eq_moment`); the `D²G` bound for
+  `|x| > 2ρ` (`norm_fderiv_vecPot_le`, `curl_vecPot_decay`). `curl A` is the Biot–Savart field
+  (`curl_vecPot_eq_biotSavart`). For a compactly supported `C¹` density with `div J = 0` the
+  proposition is `currents_density`. The polar decomposition (`Theory/Fields/CurrentPolar`, default
   build): every vector measure `J` with values in `ℝ³` has finite variation `|J|`
   (`Polar.isFiniteMeasure_variation`) and is `J = j |J|` with `j` measurable and `|j| = 1`
   everywhere (`Polar.exists_polar`, from the Radon–Nikodym derivatives of the components and

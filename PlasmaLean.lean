@@ -125,6 +125,10 @@ public import PlasmaLean.Theory.Fields.RegularTorusJordan
 public import PlasmaLean.Theory.Fields.CurrentMeasure
 public import PlasmaLean.Theory.Fields.CurrentPolar
 public import PlasmaLean.Theory.Fields.CircularLoopQS
+public import PlasmaLean.Theory.Fields.ShellTheorem
+public import PlasmaLean.Theory.Fields.AxisymmetricCurrent
+public import PlasmaLean.Theory.Fields.ThickCoil
+public import PlasmaLean.Theory.Fields.CurrentPotential
 public import PlasmaLean.Theory.Fields.LoopAsymptotics
 public import PlasmaLean.Theory.Fields.LoopEllipticCurve
 public import PlasmaLean.Theory.Fields.LoopSolidTorus

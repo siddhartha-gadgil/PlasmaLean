@@ -3597,6 +3597,26 @@ Build 12,309 jobs, zero warnings; axiom audit passed for 57,332 declarations; `V
 - **Usual strong condition, normalisation, rank-zero converse, solid torus, constants (paper, Cor [noqa], Prop [strong], after Thm [rankrig], Example [loop], after Prop [quant]):** `Theory/Fields/UsualStrong` (default build), namespace `Fields.QSLinear`: `UsualStrongQS`, `fderiv_inner_eq_lie_flat`, `UsualStrongQS.strongQS`, `UsualStrongQS.exists_ball_strongQS`, `UsualStrongQS.weakQS`. `Theory/Fields/StrongNormalize` (default build): `StrongQS.exists_normalized`. `Theory/Fields/RankConverse` (default build), namespace `Fields.PoleJet`: `weakQS_rotation_of_lieBracket`, `VacuumField.exists_ball_weakQS_of_rank_of_poleTest`; unconditional `VacuumField.exists_ball_weakQS_of_rank` in `ExteriorRigidityFull`. `Theory/Fields/LoopSolidTorus` (default build), namespace `Fields.Loop`: `inner_loopField_rotGen`, `fieldLine_mem_halfPlane`, `loopFieldLine`, `wireFlux`, `wireFlux_deriv_neg`, `wireFlux_strictAntiOn`, `wireFlux_level`. `Design/DommaschkQA2RConstants` (on demand): `no_QA2R_usual_strong_patch`, `rankWeight_interval`, `rank_div_weight_interval`.
 - **The printed Appendix A (paper, Appendix A, Table 1):** `Design/DommaschkQA2RAppendix` (default build): `AppLabel`, `layoutN`, `layout`, `layout_eq`; `termVal`, `dR`, `dz`, `shiftR`, `opList`, `normalize`, `isZeroList`, `radialSum_dR`, `radialSum_dz`, `radialSum_normalize`, `radial_pde_of_check`, `at1`, `dataCheck`, `cauchy_of_check`; `Fk`, `Vpaper_eq_Fk`, `recordCheck_all`, `radial_pde`, `cauchy_value`, `cauchy_deriv`, `F0_eq`, `F7_eq`; `recurrence_unique`; `table1`, `table1A`, `paperA_eq_table1`, `table1_labels`.
 
+### 15 December 2026 — Proposition [currents] by the vector potential; shell theorem; axisymmetric currents (N-219)
+
+Requested by the paper session, whose coauthor rewrote the proof of Prop. [currents]. Four default-build modules.
+- `Theory/Fields/CurrentPotential`, namespace `Fields.Potential`: the paper's route, for `J = j μ` carried by a compact `K`. This also covers the distributional proof of Remark [measures].
+  - `vecPot μ j x = (4π)⁻¹ ∫ j(y)/|x − y| dμ`.
+  - Step 1: `hasFDerivAt_vecPot`, `contDiffOn_vecPot` (differentiation under the integral), `hasFDerivAt_fderiv_vecPot` (D²A).
+  - Step 2: `divergence_fderiv_vecPot` (div A = 0; the cut-off argument applied to y ↦ |x − y|⁻¹). `D2_symm` and `D2_laplacian` (ΔA = 0) are read off the kernel. `D2_grad_div` (∇ div A = 0). `fieldDiv_curl_vecPot`, `fieldCurl_curl_vecPot` (curl B = ∇ div A − ΔA = 0 in coordinates), `vacuumField_curl_vecPot`.
+  - `curl_vecPot_eq_biotSavart`: curl A is the Biot–Savart field.
+  - Step 3: `vecPot_eq_moment`, A(x) = −(4π)⁻¹ ∫ ⟪(x − y)/|x − y|³, j(y)⟫ y dμ (the cut-off argument applied to ⟪w, y⟫ |x − y|⁻¹).
+  - Step 4: `norm_fderiv_vecPot_le`, ‖DA(x)‖ ≤ (4π)⁻¹ · 32 |x|⁻³ ∫ |y| |j| dμ for |x| > 2ρ, from ‖D(r/|r|³)‖ ≤ 4/|r|³. `curl_vecPot_decay`.
+  - `divFreeCurrent_of_density`: pointwise div J = 0 for a C¹ density gives the distributional condition (Mathlib integration by parts).
+  - `currents_density`: the proposition as stated, for a compactly supported C¹ J with div J = 0.
+- `Theory/Fields/ShellTheorem`, namespace `Fields.Shell`: `lintegral_zonal` (spherical coordinates for zonal integrands), `integral_angular`, `lintegral_shell`, `integral_shell` (Newton's shell theorem: ∫ f(|y − c|)/|x − y| dy = |x − c|⁻¹ ∫ f(|y − c|) dy outside the support, f ≥ 0 measurable; Mathlib has no 3D mean value property).
+- `Theory/Fields/AxisymmetricCurrent`, namespace `Fields.Axisym`, the structural part of Example [loop] for azimuthal currents.
+  - `newtonPotential`: the convolution |·|⁻¹ ⋆ J, which is C^n everywhere for compactly supported C^n J.
+  - `newtonPotential_comp`, `azimuthal_of_symm`, `newtonPotential_cyl`: A = A_φ e_φ.
+  - `cross_fieldCurl_rotGen`: B × K = −∇P.
+  - `fieldCurl_rot`, `weakQS_of_rot`, `weakQS_newtonPotential`: weak quasisymmetry off the axis and the zeros of B, inside the conductor too, for C² currents.
+- `Theory/Fields/ThickCoil`: `meridDist_le`, `thick_potential` (outside the tube, the Newton potential of J = I ∫ η(|y − γ(t)|) γ′(t) dt is `loopPotential`). The paper session then withdrew the thick-coil example; the field-level corollaries were not pursued.
+
 ### 15 December 2026 — Multiple-well continuation, case 2 (N-220, claim 36)
 
 Three default-build modules:
