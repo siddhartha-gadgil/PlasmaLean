@@ -13,9 +13,9 @@
 | Produces | extraction table (46 claims, 3 scope statements); 71 explicit checks (`scripts/proofs_source/rederive.py`); analysis folder `notes/reasoning/2026-12-15-source-plasmalean-proofs/`; updates to the Q-10, Q-30, Q-37, Q-38, Q-39 rows |
 | Difficulty | routine (assessment); the source's long proofs (Q-30(b), Q-37(b) multi-well) are research-level |
 | Status | assessment complete: 30 claims checked (23 correct in full, 7 in their checked parts), 0 incorrect, 16 unverified |
-| Lean evidence | none new; the comparisons use the compiled declarations listed under "Depends on" (default build except `VacuumField.rank_dense`, whose module `ExteriorRigidityFull` is on demand) |
+| Lean evidence | ten new default-build modules formalize every claim of the source that needs no external certificate and no large infrastructure (section "Formalization"); no claim was found false |
 | Audit evidence | not audited |
-| Last updated | 15 December 2026: created |
+| Last updated | 15 December 2026: created; formalization of the elementary and analytic parts added |
 
 ## Provenance
 
@@ -121,6 +121,55 @@ output and the examples checked against project definitions are in
   effective aspect ratio and no global evolution. The cylinder section supplies elementary
   justifications of the two multiplier hypotheses of the compiled Q-30(a) chain.
 
+## Formalization
+
+Ten modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`, no new axioms
+(the axiom audit passed) and no warnings. By section of the source:
+
+| Section | Module | Main declarations |
+| --- | --- | --- |
+| Q-37(a) | `Theory/Kinetic/MirrorSublevelInverse` | `velocity_integral_eq_abel`, `ramp_eq_abel`, `sublevels_eq_of_actions` (pointwise converse), `sublevels_eq_of_analytic_actions`, `ceiling_counterexample`, `sublevel_stability` (4√2ε/(π√δ)), `sublevel_holder`, `holder_balance`, `sharpness_example` |
+| Q-37(a), Q-37(b) Part I | `Theory/Kinetic/AbelWell` | `action_eq_abel` (J = AL/√2), `abel_abel` (A²f = π∫f), `difference_integral`, `difference_hasDerivAt`, `difference_formula` (claim 33, necessary direction), `abel_hasDerivAt`, `abel_inverse` (claim 33, every C¹ difference arises), `floor_counterexample` (claim 8) |
+| Q-37(b) | `Theory/Kinetic/WellIdentities` | `beta_kernel`, `I0_eq`, `In_recurrence`, `c_beta_eq`, `reference_slope_le`, `regional_constant`, `mollifier_mass`/`_D`/`_H`, `grad_psi_lower`, `freeze_bound`, `qa2r_bound` |
+| Q-38 | `Theory/Kinetic/ElectricBand` | `kinetic_energy_identity`, `flux_rate_eq`, `flux_excursion`, `stays_in_of_energy_box`, `exists_global_of_energy_box` |
+| Q-38 | `Theory/Contract/ElectricBandContract` | `ElectricGCBand`, `MeetsBandE`, `Band`, `band_const_iff` (Band ⇔ `BandContract` at constant voltage), `ReferenceArcs`, `FluxBand.band`, `fluxBand_of_energy_boxes` |
+| Q-38 | `Theory/Contract/ElectricResonance` | `velocity_eq`, `rotation_orbit`, `no_trapped_birth` |
+| Q-38 | `Theory/Contract/VoltageGraph` | `slope_feasible_iff`, `two_cycle`, `both_signs`, `smooth_profile`, `smooth_strict` |
+| Q-10 | `Design/PressureEqualityQ10` | `edge_pressure_gt`, `original_edge_pressure_lt`, `steady_iff`, `decay_rate`, `energy_rate`, the similarity scalings, `gradShafranov`, `current_eq`, `current_ref_gt`, `current_conservative_gt`, `minimiser`, `current_sharp_gt` (> 6.29 MA) |
+| N-213 | `Design/RationalStellaratorTwoBounces` | `helical_potential_eq` (the source's potential is `field (1/4)`), `muStar_bounds`, `u_bounds`, `pitch_bounds`, `delta_lt`, `horizon_*`, `covered_mass_gt`, `covered_fraction_gt`, `excursion_eq`, `rotation_gt` |
+| Q-30(b) | `Theory/Stability/SteppedPressureElementary` | `jump_identity`, `exterior_frequency_strictAnti`, `limiting_action`, `core_energy`, `shell_energy`, `wall_budget`, `floor_of_dirichlet` (discharges `hp`, `hn`, `hw` of `CylinderInterfaceGap.nonaxisymmetric_floor`), `sheet_current_bounds`, `cap_needs`, `transfer_identity` |
+
+**Errors found: none.** Every claim formalized holds as stated, up to these points:
+
+- N-213: in the PDF the width is rendered δ = mΘμ*/(qB₀R₀). The dimensions and the source's
+  numbers need δ = √(mΘμ*)/(qB₀R₀), which is what `delta_lt` proves. This is a typesetting
+  loss, not a mathematical error.
+- Q-10: the current identity I = 3|A|V/(2πμ₀L²) uses ∫_S R ≥ 0, which holds for every cross
+  section in R > 0. `current_eq` states it as a hypothesis.
+- Claim 8: the source perturbs L₁ = t − m + εK with K = (√2/π)(A d)′ and d ∈ C_c^∞((m, a)).
+  `floor_counterexample` uses explicit wells instead: L₁ = 4√(t − m)₊ + 4√(t − a)₊ and
+  L₂ = 8√(t − (m + a)/2)₊, since A[√(· − α)₊](h) = π(h − α)/2. The source's mechanism is
+  `abel_inverse` together with `perturbation_eq_deriv`. The wells of that particular smooth
+  perturbation are not constructed (monotonicity of t − m + εK would need K′ bounded, that is
+  d ∈ C³).
+
+**Not formalized** (unsupplied certificates or large missing infrastructure):
+
+- Q-10: existence of the pressure-equality state (Schauder fixed point with Arb barriers, the
+  51 860-interval certificate, the supersolution); the bounds on T*(0), the density and the
+  power; global PDE existence (Krylov–Safonov and Schauder estimates); the 959 m³ Jensen
+  volume.
+- N-213: the 24 960-box orbit certificate (four reversals, diameter < 21.6 mm, 2.17–2.75 bounce
+  periods), hence the `BandContract` instance itself.
+- Q-37(b): the analytic single-well theorem and its continuation argument; the multi-well
+  results; the action-to-rank obstruction; the Part III smooth construction and analytic
+  approximations; the regional bound argument; the peak section; the QA2R field enclosures.
+  Only their explicit identities and constants are formalized (`WellIdentities`).
+- Q-37(a), claim 33: the real-analytic continuation of L₁ − L₂ through H. Mathlib has no
+  analyticity theory for the Abel transform in its upper limit.
+- Q-30(b): Theorem 1 (KAM tori, analytic collar, period-independent transfer, §8–9) and
+  Lemma 1 (local KAM).
+
 ## Techniques
 
 Listed per result in the analysis folder. Reusable ones:
@@ -165,10 +214,11 @@ No registry gap was found.
 - Pointers added in N-6, N-44, N-72, N-213, N-217 and N-219 (bookkeeping only; all are
   implemented notes).
 - No audit item: no defect in a compiled definition was found.
+- Formalized (15 December 2026, section "Formalization"): the Q-37(a) pointwise converse and
+  stability estimate, the Abel-transform identities of claims 32–33 and the claim 8
+  counterexample, the Q-38 framework, the Q-10 current obstruction, the N-213 arithmetic, and
+  the Q-30(b) elementary multiplier bounds.
 - Ready next choices:
-  - `plasmalean-try-to-prove` (formalize) the Q-37(a) pointwise converse;
-  - the Q-10 current obstruction as a Lean lemma on `Solovev.psiT`;
-  - the Dirichlet multiplier bounds discharging `hp`, `hn` in the 1-D form;
-  - `VoltageGraph.slope_feasible_iff`;
+  - a kernel-checked replacement of the N-213 orbit boxes;
   - `plasmalean-explore-mathematics` on whether the Q-30(b) family can be modified to lower the
     sheet current.

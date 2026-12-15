@@ -40,3 +40,10 @@ correct in their checked parts; 16 unverified (external Lean, interval certifica
 supplied, long analytic proofs). No claim was found incorrect and none contradicts a compiled
 declaration. Details and the verdict are in
 N-220.
+
+## Formalization (15 December 2026)
+
+The claims not resting on unsupplied certificates or large infrastructure were formalized in
+ten default-build modules. The per-claim list and the not-formalized parts are in N-220,
+section "Formalization". No claim was found false. In claim 8, `AbelWell.floor_counterexample`
+uses explicit half-root wells in place of the smooth perturbation t − m + εK.
