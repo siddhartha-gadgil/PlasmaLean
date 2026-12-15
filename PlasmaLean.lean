@@ -30,6 +30,7 @@ public import PlasmaLean.Theory.Geometry.PlacedCircle
 public import PlasmaLean.Theory.Stability.InterfaceFourierTaylor
 public import PlasmaLean.Theory.Stability.InterfacePrincipalDirection
 public import PlasmaLean.Theory.Stability.CylinderInterfaceGap
+public import PlasmaLean.Theory.Stability.SteppedPressureElementary
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds
@@ -196,6 +197,9 @@ public import PlasmaLean.Sanity.FormHYMBundle
 public import PlasmaLean.Theory.Contract.EmbeddedSurfaces
 public import PlasmaLean.Theory.Contract.TrappedBirthBand
 public import PlasmaLean.Theory.Contract.BandSpec
+public import PlasmaLean.Theory.Contract.ElectricBandContract
+public import PlasmaLean.Theory.Contract.ElectricResonance
+public import PlasmaLean.Theory.Contract.VoltageGraph
 public import PlasmaLean.Theory.Contract.TrappedBirthCoordinates
 public import PlasmaLean.Sanity.EmbeddedSurfaces
 public import PlasmaLean.Theory.Fluids.EulerianODE
@@ -278,6 +282,8 @@ public import PlasmaLean.Design.SolovevBallooning
 public import PlasmaLean.Theory.Kinetic.BounceOrbits
 public import PlasmaLean.Design.NearAxisQATrappedBounce
 public import PlasmaLean.Design.RationalStellarator
+public import PlasmaLean.Design.RationalStellaratorTwoBounces
+public import PlasmaLean.Design.PressureEqualityQ10
 public import PlasmaLean.Design.RationalStellaratorAxis
 public import PlasmaLean.Theory.Fields.DefectConfinement
 public import PlasmaLean.Theory.Fields.DefectConfinementLocal
@@ -436,6 +442,8 @@ public import PlasmaLean.Theory.Kinetic.MirrorAction
 public import PlasmaLean.Theory.Kinetic.MirrorArclength
 public import PlasmaLean.Theory.Kinetic.MirrorHeightAction
 public import PlasmaLean.Theory.Kinetic.MirrorSublevelAction
+public import PlasmaLean.Theory.Kinetic.MirrorSublevelInverse
+public import PlasmaLean.Theory.Kinetic.WellIdentities
 public import PlasmaLean.Theory.Kinetic.MirrorProfileStability
 public import PlasmaLean.Theory.Kinetic.MirrorActionCollar
 public import PlasmaLean.Theory.Kinetic.MirrorActionDensity
@@ -471,6 +479,7 @@ public import PlasmaLean.Theory.Fields.LipschitzLabel
 public import PlasmaLean.Theory.Fields.PiecewiseTube
 public import PlasmaLean.Theory.Kinetic.CylindricalDrift
 public import PlasmaLean.Theory.Kinetic.LabelDrift
+public import PlasmaLean.Theory.Kinetic.ElectricBand
 public import PlasmaLean.Theory.Kinetic.VacuumLittlejohnLocal
 public import PlasmaLean.Theory.Kinetic.VacuumLittlejohnWindow
 public import PlasmaLean.Theory.Kinetic.MirrorTimeActionBounds
