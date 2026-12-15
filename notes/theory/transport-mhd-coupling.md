@@ -1,5 +1,7 @@
 # Transport–MHD coupling: one plasma for the G1 and G2 chains
 
+*Pointer (15 December 2026):* [N-220](plasmalean-proofs-assessment.md) assesses a source answering a modified Q-10. The density is designed, n = d/T*, with zero offset and an unsupplied Arb certificate. The same source gives an elementary current obstruction: every zero-offset Solov'ev configuration meeting the fuel and 10 keV floors on 100 m³ carries more than 6.29 MA.
+
 Alternative method: N-38 (burn dynamics, fuel depletion, kinetic yield, alpha deposition).
 
 ## Metadata

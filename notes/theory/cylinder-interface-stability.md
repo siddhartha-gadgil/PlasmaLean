@@ -1,5 +1,7 @@
 # A fully signed free-boundary ideal-MHD benchmark and a toroidal interface criterion
 
+*Pointer (15 December 2026):* [N-220](plasmalean-proofs-assessment.md) assesses a source proof of Q-30 (b) for bent tubes with a passive wall (unverified; the pressure jump carries a surface current of about 10 MA at reactor scale). Its cylinder section derives the multiplier lower bounds supplied as `hp`, `hn` in `CylinderInterfaceGap.nonaxisymmetric_floor` from Dirichlet test functions, without Bessel functions.
+
 See [N-55](dommaschk-interface-obstruction.md) for the outcome of the toroidal interface test.
 
 ## Metadata

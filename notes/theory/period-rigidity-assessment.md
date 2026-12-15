@@ -1,5 +1,7 @@
 # Assessment: "Period integrals and the rigidity of vacuum quasisymmetry", and the rank identity in Lean
 
+*Pointer (15 December 2026):* [N-220](plasmalean-proofs-assessment.md) assesses a source combining `VacuumField.rank_dense` with exact action equality on tori (no positive-volume union of such tori in an exterior vacuum). It also gives a regional r² lower bound for the weak-QS residuals, with the QA2R constant 5·10⁻¹⁵ (unverified).
+
 ## Metadata
 
 | Field | Value |

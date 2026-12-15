@@ -1,5 +1,7 @@
 # Assessment: "Optimised stellarators with a positive radial electric field" (Helander et al. 2024)
 
+*Pointer (15 December 2026):* [N-220](plasmalean-proofs-assessment.md): for real-analytic single wells, equal shallow actions force equal actions at all heights, so the shallow-only construction of §3 needs non-analytic or multi-well data. A smooth realisation exists but carries current.
+
 ## Metadata
 
 | Field | Value |

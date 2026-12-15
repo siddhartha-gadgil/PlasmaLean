@@ -241,3 +241,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Helical vacuum field with twisted flux surfaces and a magnetic well](helical-mirror-and-twist.md) (N-218). Informal same-field existence and Maxwellian population estimate, fixed-energy action and pressure obstructions, with standalone Lean checks of the jets and two evolutionary benchmarks.
 - [Source assessment of the period-rigidity note; the rank identity of weak quasisymmetry in Lean](period-rigidity-assessment.md) (N-219). Weak quasisymmetry forces R(B) = dq ∧ dp ∧ dw = 0 (compiled), with a quantitative lower bound on the defect where R ≠ 0. The exterior theorem is compiled: a decaying vacuum field, weakly quasisymmetric on one open set, has [K, B] = 0 and K · B = 0 for a rotation generator K (Q-40). The note excludes exact quasisymmetry from localized coils, not stellarators.
+- [Source assessment of "Proofs for PlasmaLean" (Q-37, Q-38, Q-10, N-213, Q-30(b))](plasmalean-proofs-assessment.md) (N-220). 46 claims: 30 checked (23 correct in full, 7 in their checked parts), 0 incorrect, 16 unverified. The source's Lean modules and interval certificates were not supplied. Its main findings:
+  - the Q-37 (a) pointwise converse, ready to formalize;
+  - analytic propagation of shallow action equality (Q-37 (b));
+  - a zero-offset Solov'ev current obstruction above 6.29 MA (Q-10, C1);
+  - a Q-30 (b) bent-tube energy gap with a surface current of about 10 MA.

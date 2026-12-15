@@ -1,5 +1,7 @@
 # The band form of C2 with fixed inputs
 
+*Pointer (15 December 2026):* [N-220](plasmalean-proofs-assessment.md) assesses a source claiming a positive `BandContract` instance on `RationalStellarator.field (1/4)`. The instance covers a population of relative mass about 10⁻⁸ and is unverified, depending on an unsupplied Arb checker. The source also claims an electric extension (`FluxBand`, Q-38) in Lean modules not in this checkout.
+
 *Pointer (4 December 2026):* the band form uses zero electric field; for thermal particles the ambipolar E × B drift is of the same order as the magnetic drift. See Q-38 and [N-217](helander-positive-er-assessment.md).
 
 ## Metadata
