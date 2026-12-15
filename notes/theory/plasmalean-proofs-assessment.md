@@ -130,6 +130,7 @@ Ten modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`,
 | --- | --- | --- |
 | Q-37(a) | `Theory/Kinetic/MirrorSublevelInverse` | `velocity_integral_eq_abel`, `ramp_eq_abel`, `sublevels_eq_of_actions` (pointwise converse), `sublevels_eq_of_analytic_actions`, `ceiling_counterexample`, `sublevel_stability` (4√2ε/(π√δ)), `sublevel_holder`, `holder_balance`, `sharpness_example` |
 | Q-37(a), Q-37(b) Part I | `Theory/Kinetic/AbelWell` | `action_eq_abel` (J = AL/√2), `abel_abel` (A²f = π∫f), `difference_integral`, `difference_hasDerivAt`, `difference_formula` (claim 33, necessary direction), `abel_hasDerivAt`, `abel_inverse` (claim 33, every C¹ difference arises), `floor_counterexample` (claim 8); Part III one-dimensional part (claim 38): `perturbed_action` (width L₀ + cK has action J₀ + c d), `perturbation_formula` (K(h) = −(1/(√2π))∫_m^a d(t)(h − t)^{−3/2}, so K(H) = 0 is the stated linear condition) |
+| Q-37(b), claim 34; claim 33 continuation | `Theory/Kinetic/AnalyticAction`, `Theory/Kinetic/AnalyticWell` | `differentiableOn_intervalIntegral` (holomorphic parametric integrals), `exists_complex_extension`, `analyticAt_real_of_complex`, `abel_analyticAt` (A L analytic wherever L is), `tail_analyticAt` (L₁ − L₂ continues analytically through H); `AnalyticWell` (analytic profile, one interior minimum, no stationary points on the sides; no nondegeneracy at the minimum), `L_analyticAt`, `J_analyticAt`, `analytic_single_well` (**claim 34**: equal actions on a set accumulating in (max mᵢ, H) give m₁ = m₂ and equal sublevel lengths at every height) |
 | Q-37(b) | `Theory/Kinetic/WellIdentities` | `beta_kernel`, `I0_eq`, `In_recurrence`, `c_beta_eq`, `reference_slope_le`, `regional_constant`, `mollifier_mass`/`_D`/`_H`, `grad_psi_lower`, `freeze_bound`, `qa2r_bound` |
 | Q-38 | `Theory/Kinetic/ElectricBand` | `kinetic_energy_identity`, `flux_rate_eq`, `flux_excursion`, `stays_in_of_energy_box`, `exists_global_of_energy_box` |
 | Q-38 | `Theory/Contract/ElectricBandContract` | `ElectricGCBand`, `MeetsBandE`, `Band`, `band_const_iff` (Band ⇔ `BandContract` at constant voltage), `ReferenceArcs`, `FluxBand.band`, `fluxBand_of_energy_boxes` |
@@ -165,12 +166,11 @@ Ten modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`,
   results; the action-to-rank obstruction; the Part III smooth construction and analytic
   approximations; the regional bound argument; the peak section; the QA2R field enclosures.
   Only their explicit identities and constants are formalized (`WellIdentities`).
-- Q-37(a), claim 33, and Q-37(b), claims 34, 36, 37, 41: the real-analytic statements. Each
-  needs J real-analytic in h for analytic profiles: an analytic inverse function theorem for the
-  sublevel branches, plus analytic dependence of a singular parametric integral, obtained by
-  complexifying h. Neither is in Mathlib or the project. Once J is analytic, the rest of claim 34
-  reduces to the compiled `sublevels_eq_of_analytic_actions`. Claim 37 also needs
-  Bierstone–Milman.
+- Q-37(b), claims 36, 37, 41 (multi-well continuation, the action-to-rank obstruction,
+  degenerate maxima). The analytic-action layer they rest on is now compiled
+  (`AnalyticAction`, `AnalyticWell`). Still missing: continuation across separatrix heights
+  through the log and fractional-power expansions of J; the torus and rank argument for claim 37,
+  which also needs Bierstone–Milman.
 - Q-37(b), claims 38 (embedding), 39, 40, 42:
   - the divergence-free embedding B = DX/V needs a curvilinear divergence formula;
   - claim 39 is a sketch;

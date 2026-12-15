@@ -445,6 +445,8 @@ public import PlasmaLean.Theory.Kinetic.MirrorSublevelAction
 public import PlasmaLean.Theory.Kinetic.MirrorSublevelInverse
 public import PlasmaLean.Theory.Kinetic.WellIdentities
 public import PlasmaLean.Theory.Kinetic.AbelWell
+public import PlasmaLean.Theory.Kinetic.AnalyticAction
+public import PlasmaLean.Theory.Kinetic.AnalyticWell
 public import PlasmaLean.Theory.Kinetic.MirrorProfileStability
 public import PlasmaLean.Theory.Kinetic.MirrorActionCollar
 public import PlasmaLean.Theory.Kinetic.MirrorActionDensity
