@@ -9,6 +9,7 @@ public import PlasmaLean.Design.RationalStellarator
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Calculus.Gradient.Basic
 
 /-!
 # "Two bounces on the rational stellarator": the elementary parts (N-213, N-220)
@@ -226,5 +227,36 @@ theorem covered_fraction_gt : 8e-9 * referenceBound < coveredMass := by
 theorem excursion_eq : (0.0009 : ℝ) * 24 = 0.0216 := by norm_num
 
 theorem rotation_gt : 4 * π < 12.73 := by linarith [pi_lt_d2]
+
+/-! ### The dimensionless orbit equations (p. 14) -/
+
+section Orbit
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- **`S + u²/2` is conserved** by the dimensionless equations `Ẋ = u b + δ W`, `u̇ = −b · ∇S`,
+whenever the drift `W` is perpendicular to `∇S` (as `W ∝ b × ∇S` is). The parallel denominator
+equal to `S` is `VacuumLittlejohnLocal.parallel_eq_norm` and `LabelDrift.velocity_vacuum`. -/
+theorem dimensionless_energy {S : E → ℝ} {gS b W : E} {X : ℝ → E} {u : ℝ → ℝ} {τ δ : ℝ}
+    (hS : HasGradientAt S gS (X τ)) (hX : HasDerivAt X (u τ • b + δ • W) τ)
+    (hu : HasDerivAt u (-inner ℝ b gS) τ) (hW : inner ℝ W gS = 0) :
+    HasDerivAt (fun s => S (X s) + u s ^ 2 / 2) 0 τ := by
+  have h1 := hS.hasFDerivAt.comp_hasDerivAt τ hX
+  have h2 := (hu.pow 2).div_const 2
+  refine (h1.add h2).congr_deriv ?_
+  simp only [InnerProductSpace.toDual_apply_apply, inner_add_right, inner_smul_right,
+    real_inner_comm b gS, real_inner_comm W gS, hW]
+  ring
+
+/-- `Ġ = a u + δ E₁` with `a = b · ∇G`, `E₁ = W · ∇G` (chain rule along the orbit). -/
+theorem dimensionless_G {G : E → ℝ} {gG b W : E} {X : ℝ → E} {u : ℝ → ℝ} {τ δ : ℝ}
+    (hG : HasGradientAt G gG (X τ)) (hX : HasDerivAt X (u τ • b + δ • W) τ) :
+    HasDerivAt (fun s => G (X s)) (inner ℝ b gG * u τ + δ * inner ℝ W gG) τ := by
+  refine (hG.hasFDerivAt.comp_hasDerivAt τ hX).congr_deriv ?_
+  simp only [InnerProductSpace.toDual_apply_apply, inner_add_right, inner_smul_right,
+    real_inner_comm b gG, real_inner_comm W gG]
+  ring
+
+end Orbit
 
 end PlasmaLean.Design.RationalStellaratorTwoBounces

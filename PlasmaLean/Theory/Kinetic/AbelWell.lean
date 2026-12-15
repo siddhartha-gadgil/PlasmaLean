@@ -766,4 +766,51 @@ theorem perturbation_eq_deriv {m : ℝ} {d d1 : ℝ → ℝ} (hd : ∀ x, HasDer
     HasDerivAt (fun x => √2 / π * A m d x) (√2 / π * A m d1 y) y :=
   (abel_hasDerivAt hd hd1c hd0 y).const_mul _
 
+/-! ### The smooth realisation of Part III, one-dimensional part (claim 38) -/
+
+theorem abel_add {m h : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable (fun t => f t / √(h - t)) volume m h)
+    (hg : IntervalIntegrable (fun t => g t / √(h - t)) volume m h) :
+    A m (fun t => f t + g t) h = A m f h + A m g h := by
+  simp only [A, add_div]
+  exact intervalIntegral.integral_add hf hg
+
+/-- **The perturbed width has exactly the perturbed action.** If `L₀` has action
+`A L₀/√2` and `K = (√2/π) A d′`, then the width `L₀ + c K` has action `A L₀/√2 + c d`. In
+Part III, `c = ε (f(Pα) − f(α))`. -/
+theorem perturbed_action {m h c : ℝ} (hmh : m ≤ h) {L₀ d d1 : ℝ → ℝ}
+    (hL : IntervalIntegrable (fun t => L₀ t / √(h - t)) volume m h)
+    (hd : ∀ x, HasDerivAt d (d1 x) x) (hd1c : Continuous d1) (hd0 : ∀ t ≤ m, d t = 0) :
+    A m (fun t => L₀ t + c * (√2 / π * A m d1 t)) h / √2 = A m L₀ h / √2 + c * d h := by
+  have hK : IntervalIntegrable (fun t => A m d1 t / √(h - t)) volume m h :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le hmh).mpr
+      (abel_div_integrableOn hd1c.measurable (hd1c.integrableOn_Icc.mono_set Ioc_subset_Icc_self))
+  have hcK : IntervalIntegrable (fun t => c * (√2 / π * A m d1 t) / √(h - t)) volume m h := by
+    simpa only [mul_div_assoc] using (hK.const_mul (√2 / π)).const_mul c
+  rw [abel_add hL hcK, abel_const_mul m c, ← abel_inverse hd hd1c hd0 hmh]
+  ring
+
+/-- **The perturbation above the support of `d`** (Part III, claim 33). If `d` is `C¹` and
+vanishes outside `(m, a)`, then for `h > a`,
+`K(h) = (√2/π) A d′(h) = −(1/(√2 π)) ∫_m^a d(t) (h − t)^{−3/2} dt`. In particular `K(H) = 0`
+exactly when `∫_m^a d(t)/(H − t)^{3/2} dt = 0`, the linear condition imposed in Part III. -/
+theorem perturbation_formula {m a h : ℝ} (hma : m ≤ a) (hah : a < h) {d d1 : ℝ → ℝ}
+    (hd : ∀ x, HasDerivAt d (d1 x) x) (hd1c : Continuous d1) (hd0 : ∀ t ≤ m, d t = 0)
+    (hda : ∀ t, a < t → d t = 0) :
+    √2 / π * A m d1 h = -(1 / (√2 * π)) * ∫ t in m..a, d t * (h - t) ^ (-(3 / 2 : ℝ)) := by
+  have hdc : Continuous d := continuous_iff_continuousAt.mpr fun x => (hd x).continuousAt
+  have hdi : IntervalIntegrable d volume m a := hdc.intervalIntegrable _ _
+  have h1 := abel_hasDerivAt hd hd1c hd0 h
+  have h2 := hasDerivAt_tail hma hah hdi
+  have heq : A m d =ᶠ[𝓝 h] fun y => ∫ t in m..a, d t / √(y - t) := by
+    filter_upwards [lt_mem_nhds hah] with y hy
+    exact abel_of_vanish hma hy hdi fun t ht => hda t ht.1
+  have := h1.unique (h2.congr_of_eventuallyEq heq)
+  rw [this]
+  have h2' : √2 ≠ 0 := by positivity
+  have hpi : π ≠ 0 := pi_ne_zero
+  field_simp
+  have hs : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  linear_combination (-∫ t in m..a, d t * (h - t) ^ (-(3 / 2 : ℝ))) * hs
+
 end PlasmaLean.Kinetic.AbelWell

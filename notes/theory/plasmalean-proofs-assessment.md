@@ -129,14 +129,14 @@ Ten modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`,
 | Section | Module | Main declarations |
 | --- | --- | --- |
 | Q-37(a) | `Theory/Kinetic/MirrorSublevelInverse` | `velocity_integral_eq_abel`, `ramp_eq_abel`, `sublevels_eq_of_actions` (pointwise converse), `sublevels_eq_of_analytic_actions`, `ceiling_counterexample`, `sublevel_stability` (4√2ε/(π√δ)), `sublevel_holder`, `holder_balance`, `sharpness_example` |
-| Q-37(a), Q-37(b) Part I | `Theory/Kinetic/AbelWell` | `action_eq_abel` (J = AL/√2), `abel_abel` (A²f = π∫f), `difference_integral`, `difference_hasDerivAt`, `difference_formula` (claim 33, necessary direction), `abel_hasDerivAt`, `abel_inverse` (claim 33, every C¹ difference arises), `floor_counterexample` (claim 8) |
+| Q-37(a), Q-37(b) Part I | `Theory/Kinetic/AbelWell` | `action_eq_abel` (J = AL/√2), `abel_abel` (A²f = π∫f), `difference_integral`, `difference_hasDerivAt`, `difference_formula` (claim 33, necessary direction), `abel_hasDerivAt`, `abel_inverse` (claim 33, every C¹ difference arises), `floor_counterexample` (claim 8); Part III one-dimensional part (claim 38): `perturbed_action` (width L₀ + cK has action J₀ + c d), `perturbation_formula` (K(h) = −(1/(√2π))∫_m^a d(t)(h − t)^{−3/2}, so K(H) = 0 is the stated linear condition) |
 | Q-37(b) | `Theory/Kinetic/WellIdentities` | `beta_kernel`, `I0_eq`, `In_recurrence`, `c_beta_eq`, `reference_slope_le`, `regional_constant`, `mollifier_mass`/`_D`/`_H`, `grad_psi_lower`, `freeze_bound`, `qa2r_bound` |
 | Q-38 | `Theory/Kinetic/ElectricBand` | `kinetic_energy_identity`, `flux_rate_eq`, `flux_excursion`, `stays_in_of_energy_box`, `exists_global_of_energy_box` |
 | Q-38 | `Theory/Contract/ElectricBandContract` | `ElectricGCBand`, `MeetsBandE`, `Band`, `band_const_iff` (Band ⇔ `BandContract` at constant voltage), `ReferenceArcs`, `FluxBand.band`, `fluxBand_of_energy_boxes` |
 | Q-38 | `Theory/Contract/ElectricResonance` | `velocity_eq`, `rotation_orbit`, `no_trapped_birth` |
 | Q-38 | `Theory/Contract/VoltageGraph` | `slope_feasible_iff`, `two_cycle`, `both_signs`, `smooth_profile`, `smooth_strict` |
 | Q-10 | `Design/PressureEqualityQ10` | `edge_pressure_gt`, `original_edge_pressure_lt`, `steady_iff`, `decay_rate`, `energy_rate`, the similarity scalings, `gradShafranov`, `current_eq`, `current_ref_gt`, `current_conservative_gt`, `minimiser`, `current_sharp_gt` (> 6.29 MA) |
-| N-213 | `Design/RationalStellaratorTwoBounces` | `helical_potential_eq` (the source's potential is `field (1/4)`), `muStar_bounds`, `u_bounds`, `pitch_bounds`, `delta_lt`, `horizon_*`, `covered_mass_gt`, `covered_fraction_gt`, `excursion_eq`, `rotation_gt` |
+| N-213 | `Design/RationalStellaratorTwoBounces` | `helical_potential_eq` (the source's potential is `field (1/4)`), `muStar_bounds`, `u_bounds`, `pitch_bounds`, `delta_lt`, `horizon_*`, `covered_mass_gt`, `covered_fraction_gt`, `excursion_eq`, `rotation_gt`; claim 28: `dimensionless_energy` (S + u²/2 conserved), `dimensionless_G` (Ġ = au + δE₁), with the parallel denominator S from the existing `VacuumLittlejohnLocal.parallel_eq_norm` and `LabelDrift.velocity_vacuum` |
 | Q-30(b) | `Theory/Stability/SteppedPressureElementary` | `jump_identity`, `exterior_frequency_strictAnti`, `limiting_action`, `core_energy`, `shell_energy`, `wall_budget`, `floor_of_dirichlet` (discharges `hp`, `hn`, `hw` of `CylinderInterfaceGap.nonaxisymmetric_floor`), `sheet_current_bounds`, `cap_needs`, `transfer_identity` |
 
 **Errors found: none.** Every claim formalized holds as stated, up to these points:
@@ -165,8 +165,19 @@ Ten modules, all in the default build (`PlasmaLean.lean`). They have no `sorry`,
   results; the action-to-rank obstruction; the Part III smooth construction and analytic
   approximations; the regional bound argument; the peak section; the QA2R field enclosures.
   Only their explicit identities and constants are formalized (`WellIdentities`).
-- Q-37(a), claim 33: the real-analytic continuation of L₁ − L₂ through H. Mathlib has no
-  analyticity theory for the Abel transform in its upper limit.
+- Q-37(a), claim 33, and Q-37(b), claims 34, 36, 37, 41: the real-analytic statements. Each
+  needs J real-analytic in h for analytic profiles: an analytic inverse function theorem for the
+  sublevel branches, plus analytic dependence of a singular parametric integral, obtained by
+  complexifying h. Neither is in Mathlib or the project. Once J is analytic, the rest of claim 34
+  reduces to the compiled `sublevels_eq_of_analytic_actions`. Claim 37 also needs
+  Bierstone–Milman.
+- Q-37(b), claims 38 (embedding), 39, 40, 42:
+  - the divergence-free embedding B = DX/V needs a curvilinear divergence formula;
+  - claim 39 is a sketch;
+  - the regional r² bound (claim 40) needs distributional second-order identities for C¹
+    generators, mollifier transfer and a gradient-curve argument (only its constant is
+    compiled);
+  - the peak section (claim 42) needs flows on a torus, minimality, first-return maps and Sard.
 - Q-30(b): Theorem 1 (KAM tori, analytic collar, period-independent transfer, §8–9) and
   Lemma 1 (local KAM).
 
