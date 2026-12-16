@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderSlideshow } from './render_slideshow.mjs';
+const FUNDING_CREDIT = "AI tokens: Emergence (commits by sidd-gadgil, 12 Oct – 3 Nov 2026); an IISc Claude Code subscription and Codex tokens funded by a Renaissance Philanthropy grant (commits by siddhartha-gadgil, and workstation runs after 3 Nov 2026 on an IISc workstation bought with that grant).";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docsDir = path.join(root, 'docs');
@@ -233,7 +234,7 @@ function documentPage(page, title, rendered) {
     <section class="doc-hero"><div class="eyebrow">${page.group} · PlasmaLean handbook</div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(page.summary)}</p><div class="hero-meta"><span>Lean 4.34.1</span><span>Mathlib 4.34.1</span><span>${rendered.tasks.length} tracked tasks</span></div></section>
     <div class="progress-banner"><span class="progress-dot"></span><div><strong>Implementation status · ${escapeHtml(progress.updated)}</strong>${escapeHtml(progress.summary)} <a href="progress.html">Compiled declarations, build results and assumptions →</a> Chapter notes retain their original planning context; the task progress fields report subsequent work.</div></div>
     ${overviewLink}<article class="prose">${rendered.html}</article>
-  </main><aside class="toc" aria-label="On this page"><div class="nav-kicker">On this page</div><ul>${toc}</ul></aside></div>${searchDialog()}<footer class="site-footer">PlasmaLean · Plans are not proofs. Every implemented claim must identify its assumptions, declaration, and build result.</footer></body></html>`;
+  </main><aside class="toc" aria-label="On this page"><div class="nav-kicker">On this page</div><ul>${toc}</ul></aside></div>${searchDialog()}<footer class="site-footer">PlasmaLean · Plans are not proofs. Every implemented claim must identify its assumptions, declaration, and build result.<br>${FUNDING_CREDIT}</footer></body></html>`;
 }
 
 const results = [];
@@ -273,7 +274,7 @@ const handbookHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"
   <section><div class="section-head"><div class="eyebrow">How to read the program</div><h2>One design, several proof obligations.</h2><p>No single “stable” flag is enough. The stellarator contract asks one candidate, with common witnesses, for C1 current-free rotational transform, C2 omnigeneity for thermal ions and electrons, C3 finite-β MHD stability, C4 existence and C5 thermal performance; component and uncertainty contracts then compose around the same candidate. Non-axisymmetry is a consequence of C1, not a goal.</p></div><div class="principles"><div class="principle"><b>Explicit assumptions</b><p>Physical laws, empirical fits, validity ranges, boundaries, norms, and horizons remain visible in every claim.</p></div><div class="principle"><b>Small trusted core</b><p>External solvers propose candidates. Exact decoders and proved checkers establish only the claims their soundness theorems support.</p></div><div class="principle"><b>Evidence gates</b><p>Progress is reported by reviewable artifacts, from an honest kernel through a robust integrated candidate.</p></div></div></section>
   <section><div class="section-head"><div class="eyebrow">The handbook</div><h2>Detailed workstreams</h2><p>Each chapter preserves the complete planning note and gives every tracked task an explicit progress field.</p></div><div class="workstream-grid">${workstreams}</div></section>
   <section><div class="section-head"><div class="eyebrow">Start here</div><h2>The first coding sequence</h2><p>The initial sequence builds reusable, auditable results before attempting a full three-dimensional candidate.</p></div><div class="sequence">${sequence}</div></section>
-</main>${searchDialog()}<footer class="site-footer">PlasmaLean · A human-readable guide to the formalization plan. Planning status is kept separate from verified code.</footer></body></html>`;
+</main>${searchDialog()}<footer class="site-footer">PlasmaLean · A human-readable guide to the formalization plan. Planning status is kept separate from verified code.<br>${FUNDING_CREDIT}</footer></body></html>`;
 writeOutput(path.join(docsDir, 'handbook.html'), handbookHtml);
 
 const searchIndex = [];

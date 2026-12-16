@@ -451,4 +451,8 @@ above. The slides support keyboard navigation, a read-all view and printing.
 
 ## Contributions
 
-I, Siddhartha Gadgil, am the maintainer of this repository. I am on the faculty of the Indian Institute of Science, and also (currently) a chief scientist at [Emergence Research](https://east.emergence.ai/). Emergence has generously sponsored tokens for building the code in this site. I also have support from [Renaissance Philanthropy](https://east.emergence.ai/).
+I, Siddhartha Gadgil, am the maintainer of this repository. I am on the faculty of the Indian Institute of Science (IISc), and also (currently) a chief scientist at [Emergence Research](https://east.emergence.ai/). The AI tokens used to build the code and notes on this site came from three sources, which can be told apart by the commit authors:
+
+- **Emergence.** Commits by `sidd-gadgil` (author email at emergence.ai), 12 October – 3 November 2026, used tokens generously sponsored by Emergence.
+- **IISc and Renaissance Philanthropy.** Commits by `siddhartha-gadgil` (author email at gmail.com) used my IISc subscription to Claude Code, or Codex tokens funded by my [Renaissance Philanthropy](https://www.renaissancephilanthropy.org/) grant.
+- **Workstation runs.** Commits authored as `gadgil` come from a workstation at IISc bought with the Renaissance Philanthropy grant. Before 3 November 2026 these runs were computation only and used no AI tokens; later runs used the IISc and Renaissance Philanthropy sources above.

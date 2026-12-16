@@ -88,7 +88,7 @@ export function renderSlideshow(deck, progress) {
     <p class="keyboard-hint">← → / Space to move · Home / End to jump · No autoplay</p>
   </nav>
   <noscript><p class="no-script">All slides are shown below each other. Enable JavaScript for presentation controls, or use your browser's Print command to print the full deck.</p></noscript>
-  <footer class="deck-footer">${escapeHtml(deck.status)} <a href="roadmap.html#milestones-and-evidence-gates">What the milestones mean</a></footer>
+  <footer class="deck-footer">${escapeHtml(deck.status)} <a href="roadmap.html#milestones-and-evidence-gates">What the milestones mean</a><br>AI tokens: Emergence (commits by sidd-gadgil, 12 Oct &ndash; 3 Nov 2026); an IISc Claude Code subscription and Codex tokens funded by a Renaissance Philanthropy grant (commits by siddhartha-gadgil, and workstation runs after 3 Nov 2026 on an IISc workstation bought with that grant).</footer>
 </body></html>
 `;
 }
