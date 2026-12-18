@@ -140,6 +140,10 @@ public import PlasmaLean.Theory.Fields.PlanarOrbit
 public import PlasmaLean.Theory.Fields.QSWall
 public import PlasmaLean.Theory.Fields.QSWallSard
 public import PlasmaLean.Theory.Fields.RankConverse
+public import PlasmaLean.Theory.Fields.TorusFlow
+public import PlasmaLean.Theory.Fields.EmbeddedMagneticTorus
+public import PlasmaLean.Theory.Fields.ExteriorOrbitPeriod
+public import PlasmaLean.Theory.Fields.ExteriorFieldLines
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology
