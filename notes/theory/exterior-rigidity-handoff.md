@@ -12,7 +12,7 @@
 | Dependency requirement | the compiled statements named, read with their hypotheses, to match the manuscript's quantifiers |
 | Produces | the mapping of the manuscript's numbered results to Lean; a work plan for the new results (Theorem 1.2, Corollary 4.1, uniform Proposition 5.3, general formula of Proposition 5.2); the topological inputs located in TauCeti |
 | Difficulty | routine for assembly; hard for Theorem 1.2 (orbit closure and homology of the embedded torus) |
-| Status | items 1–4 and 6 compiled, item 5 partly (the homological classification `±μ`/`±λ` is open); branch `exterior-rigidity-handoff` |
+| Status | items 1–6 compiled, including the homological classification `±μ`/`±λ` of Theorem 1.2 and both branches of Corollary 4.1; branch `exterior-rigidity-handoff` |
 | Lean evidence | `Theory/Fields/ExteriorPaper`, `ExteriorTorusPaper` (on demand); `RankSharpGeneral`, `QSBallScaling`, `QSBallSharp`, `TorusFlow`, `EmbeddedMagneticTorus`, `ExteriorOrbitPeriod`, `ExteriorFieldLines`, `ExteriorWinding` (default build); see "Progress" |
 | Audit evidence | axiom audits (default and heavy) pass, standard axioms only; hidden-assumption check in "Progress" |
 | Last updated | 18 December 2026: created; items 1–4, 6 and part of 5 compiled |
@@ -38,8 +38,8 @@ the homology argument, and do not change the manuscript to fit existing Lean hyp
 | Prop 2.3 (`currents`) | Biot–Savart fields of compactly supported currents are exterior fields | `CurrentMeasure` route and `Potential.currents_density` (15 December) | cite both |
 | Prop 2.4 (`strong`) | strong QS ⇒ weak QS | `QSLinear.strong_to_weak` (keep `StrongNormalize`, `UsualStrong` apart) | cite |
 | §3, App. A | the multipole proof via a meridian-plane variation | Theorem 1.1 is proved by a different route (harmonic modes at a real pole) | keep; port Lemma 3.5 separately only if wanted |
-| Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | closure, common class `k ≠ 0` in parameter coordinates, uniqueness of lines, transform `k₁/k₂` or none: `MagTorus.closed_field_lines`, `closedWinding_of_rotation` (default); with the rotation from Thm 1.1 or 2.2: `VacuumField.exterior_torus_classification`, `VacuumField.rank_torus_closed` (on demand) | **open**: `k = ±μ` or `±λ` in the preferred basis; `V ⊂ D ⇒ ±λ` |
-| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | never-closing branch: `VacuumField.rank_dense_of_never_closes` (on demand) | **open**: the branch `p ≠ 0`, `q ≠ 0` (needs the preferred basis) |
+| Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | closure, common class `k ≠ 0` in parameter coordinates, uniqueness of lines, transform `k₁/k₂` or none: `MagTorus.closed_field_lines`, `closedWinding_of_rotation` (default); with the rotation from Thm 1.1 or 2.2: `VacuumField.exterior_torus_classification`, `VacuumField.rank_torus_closed` (on demand); the classification `±μ`/`±λ` and `V ⊂ D ⇒ ±λ`: `MagneticTorus.torus_classification` (default), `VacuumField.exterior_torus_lines_classified`, `VacuumField.rank_torus_lines_classified` (on demand) | the torus is the boundary of a smoothly embedded solid torus (`SolidTorusMap Ψ`) |
+| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | never-closing branch: `VacuumField.rank_dense_of_never_closes`; branch `p ≠ 0`, `q ≠ 0`: `VacuumField.rank_dense_of_mixed_class` (both on demand) | `(p, q)` are coordinates of the once-around class (first return) in TauCeti's preferred basis |
 | Thm 5.1 (`point`) | QA2R: `0.194678178521 < R(B)(x_*) < 0.194678178522` | `DommaschkQA2R.rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch`, `no_QA2R_usual_strong_patch` | cite |
 | Prop 5.2 (`quant`) | the sharp pointwise constant `μ_*`; general formula `min_{|v|=1} ‖Mv‖_∞ = 1 / max_σ |M⁻¹σ|` | `sharp_value`, `sharp_interval` (declared in `DommaschkQA2RRank`); adjugate bound `QSRank.abs_rankForm_mul_norm_le_max` | **new**: the general formula for every invertible 3 × 3 matrix; correct App. C.4 citations |
 | Prop 5.3 (`ball`) | uniform `δ ≥ c ρ²`, `ρ = min(r, 1/(2L))`, and an affine–quadratic pair attaining order `r²` | `VacuumField.ball_estimate` with a constant depending on `r` | **new**: weighted lemma, scaling, sharpness witness |
@@ -196,7 +196,7 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
   - `ClosedWinding D B F` packages the conclusion: `closedWinding_of_rotation`,
     `winding_of_rotation`.
 
-  **Not formalized:** that `k` is `±μ` (no transform) or `±λ` (transform `0`) in the preferred
+  **Not formalized at this stage** (done in the entry "item 5 completed" below): that `k` is `±μ` (no transform) or `±λ` (transform `0`) in the preferred
   basis `μ = ker(H₁T → H₁V)`, `λ = ker(H₁T → H₁E)`, and that `V ⊂ D` forces `±λ`. This needs:
   - `H₁(V) ≅ ℤ` and `H₁(E) ≅ ℤ`, and the basis property by Mayer–Vietoris with collars, for an
     embedded solid torus;
@@ -218,7 +218,40 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
     never returns. Then `S = {x ∈ D | R(B) x ≠ 0}` is open and `D ⊆ closure S`. There is no
     quasisymmetry hypothesis, and `R` may vanish on `T`.
 
-  The branch "closes with `p ≠ 0` and `q ≠ 0`" waits on the preferred basis.
+  The branch "closes with `p ≠ 0` and `q ≠ 0`" waits on the preferred basis (done below).
+- **18 December 2026, item 5 completed: Theorem 1.2 and Corollary 4.1** (default build except the
+  paper forms; standard axioms only). The torus is `T = Ψ(∂D̄ × ℝ/ℤ)` for a smoothly embedded solid
+  torus `Ψ` (`SolidTorusMap`: `C²`, 1-periodic, injective on `D̄ × [0,1)`, immersion), with
+  `torusParam Ψ (θ, φ) = Ψ(e^{2πiθ}, φ)`.
+  - `ExteriorPrimitive.primitive_class`: the common lattice class `k` is primitive.
+  - `ExteriorInnermost.exists_innermost`: a line of smallest maximal height closes into a Jordan
+    curve in its plane through the axis, whose filled hull meets `T` only on the curve.
+  - `ExteriorSolidTorus`: `Ψ` gives a TauCeti `IsSolidTorusNeighborhood` (open image by the
+    inverse function theorem) whose exterior frontier is `T`.
+  - `ExteriorTorusClass`: the class of a loop on `T` lifted with displacement `(k₁, k₂)` is
+    `torusCurveClass (k₁, k₂)`; `ker (H₁T → H₁V) = span μ`; `ker (H₁T → H₁E) ≤ span λ`, with
+    `λ = λ₀ − n μ` TauCeti's preferred longitude (`n` the framing number); `disc_cases`: the
+    Jordan disc of the innermost line (by TauCeti's Schoenflies) lies in `V` or in `E`.
+  - `ExteriorMeridian.primitive_add_int_meridian`: if `V ⊂ D`, the primitive `U` of `B♭` on the
+    parameter plane is invariant under `(1, 0)`, since `B♭` is exact on a neighbourhood of each
+    meridian disc. Since `U` grows at unit rate along the lines, a line of class `(±1, 0)` would
+    have period 0.
+  - **`MagneticTorus.torus_classification`**: integers `(k₁, k₂)` such that either
+    `(k₁, k₂) = (±1, 0)`, the class is `±μ` and generates `ker (H₁T → H₁V)`, or
+    `(k₁, k₂) = ±(−n, 1)`, the class is `±λ` and generates `ker (H₁T → H₁E)`; `V ⊂ D` forces
+    `k₂ ≠ 0`; every line is closed with lift displacement `(k₁, k₂)` and loop class
+    `torusCurveClass (k₁, k₂)`; no transform in the first case, transform `0` in the `(μ, λ)`
+    coordinates in the second. Packaged as `TorusLinesClassified`.
+  - `MagneticTorus.preferred_coord_eq_zero`: under a rotation symmetry, the once-around class of
+    a closed line has a zero coordinate in the preferred basis.
+  - Paper forms (`ExteriorTorusPaper`, on demand): `VacuumField.exterior_torus_lines_classified`
+    (rotation from Theorem 1.1), `VacuumField.rank_torus_lines_classified` (from Theorem 2.2),
+    `VacuumField.rank_dense_of_mixed_class` (Corollary 4.1, `p ≠ 0`, `q ≠ 0`).
+
+  Reading choices: `T` is given as the boundary of a smoothly embedded solid torus, which is how
+  the manuscript introduces `V`; a closed line's class is taken over its first return (a
+  multiple traversal changes `(p, q)` by a common factor and does not affect the hypothesis
+  `p ≠ 0 ∧ q ≠ 0`, but is not covered by the Lean statement).
 - **Hidden-assumption check** (as the brief asks):
   - No return time, orbit class, transform or global potential is assumed: the return comes from
     `exists_return`, the class from `orbit_class`, and `U`, `H` are constructed on the simply

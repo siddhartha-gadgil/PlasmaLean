@@ -870,3 +870,6 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_torus_classification
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_torus_closed
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_of_never_closes
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_torus_lines_classified
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_torus_lines_classified
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_of_mixed_class

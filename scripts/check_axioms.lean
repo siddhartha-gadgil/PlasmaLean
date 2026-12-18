@@ -1114,3 +1114,6 @@ run_cmd do
 #print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.disc_cases
 #print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.torus_classification
 #print axioms PlasmaLean.Fields.MagTorus.field_line_of_period
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.primitive_add_int_meridian
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.torusLinesClassified
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.preferred_coord_eq_zero
