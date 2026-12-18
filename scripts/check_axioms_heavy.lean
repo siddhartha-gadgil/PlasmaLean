@@ -226,6 +226,7 @@ import PlasmaLean.Design.DommaschkHeightBandActionExit
 import PlasmaLean.Theory.Fields.PoleJetCore
 import PlasmaLean.Theory.Fields.PoleJetModes
 import PlasmaLean.Theory.Fields.ExteriorRigidityFull
+import PlasmaLean.Theory.Fields.ExteriorPaper
 import PlasmaLean.Design.DommaschkQA2RRank
 import PlasmaLean.Design.DommaschkQA2RConstants
 
