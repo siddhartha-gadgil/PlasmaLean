@@ -246,3 +246,4 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
   - analytic propagation of shallow action equality (Q-37 (b));
   - a zero-offset Solov'ev current obstruction above 6.29 MA (Q-10, C1);
   - a Q-30 (b) bent-tube energy gap with a surface current of about 10 MA.
+- [Source assessment of the illustrated exterior-rigidity manuscript and its handoff brief](exterior-rigidity-handoff.md) (N-221). Maps the manuscript's numbered results to the compiled declarations and plans the new ones: closed field lines of class ±μ or ±λ on an embedded magnetic torus (Theorem 1.2), Corollary 4.1, a uniform ball bound (Proposition 5.3). The topology comes from TauCeti.

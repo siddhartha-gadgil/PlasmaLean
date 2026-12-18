@@ -1,0 +1,111 @@
+# Assessment: "Exterior rigidity" (illustrated manuscript) and its formalization handoff (18 December 2026)
+
+## Metadata
+
+| Field | Value |
+| --- | --- |
+| ID | `N-221` |
+| Title | Source assessment of the illustrated exterior-rigidity manuscript and its handoff brief; formalization plan |
+| Kind | source assessment |
+| Addresses | `Q-40`, `Q-25`; `G-10` |
+| Depends on | N-219 (`VacuumField.exterior_rigidity_of_exists_ne`, `VacuumField.rank_rigidity`, `VacuumField.exists_ball_weakQS_of_rank`, `VacuumField.rankForm_eq_zero_of_weakQS`, `VacuumField.ball_estimate`, `PoleJet.iota_eq_zero_of_rotation`, `VacuumField.exterior_iota_zero_about`, `VacuumField.rank_dense_about`, `QSRank.abs_rankForm_mul_norm_le_max`, `DommaschkQA2R.rank_interval`, `DommaschkQA2R.sharp_value`, `Potential.currents_density`, `QSLinear.strong_to_weak`); `ODEGlobal.exists_global`; `LoopSolidTorus.fieldLine_mem_halfPlane` |
+| Dependency requirement | the compiled statements named, read with their hypotheses, to match the manuscript's quantifiers |
+| Produces | the mapping of the manuscript's numbered results to Lean; a work plan for the new results (Theorem 1.2, Corollary 4.1, uniform Proposition 5.3, general formula of Proposition 5.2); the topological inputs located in TauCeti |
+| Difficulty | routine for assembly; hard for Theorem 1.2 (orbit closure and homology of the embedded torus) |
+| Status | assessment complete; formalization in progress on branch `exterior-rigidity-handoff` |
+| Lean evidence | existing declarations only (listed below); new modules to follow |
+| Audit evidence | not audited |
+| Last updated | 18 December 2026: created |
+
+## Provenance
+
+| Source | Supplied | SHA-256 |
+| --- | --- | --- |
+| `sources/ExteriorRigidity-illustrated.tex` — S. Gadgil and V. P. Pingali, *Exterior vacuum magnetic fields cannot be exactly quasisymmetric and twisted*, illustrated manuscript (22 pages), "final version modulo formalization details" | by the user, 18 December 2026 | `59e21c8be5f81cba463047b429be653a57785d8c7edff4ddc29b3be899b30548` |
+| `sources/PlasmaLean-handoff.pdf` — "Exterior rigidity in PlasmaLean: brief for Claude", implementation notes dated 17 December 2026 (9 pages); pins paper revision `d7512b7a` and inspected main `03428ccf` | by the user, 18 December 2026 | `09476ad90f222daae2562084f9f4f9d985511f2c1069e7d07a96fe7b337532a0` |
+
+The sources are private and are not committed. The brief instructs: work on a separate branch, keep
+the old theorem names and add new declarations for stronger statements, split the orbit proof from
+the homology argument, and do not change the manuscript to fit existing Lean hypotheses.
+
+## What the manuscript states and where it stands in Lean
+
+| Manuscript | Claim (in our words) | Lean now | Work |
+| --- | --- | --- | --- |
+| Thm 1.1 (`rigid`) | an exterior vacuum field weakly QS on an open `U` has a unit `a` and `c` with `[K, B] = 0`, `K · B = 0` on `D`, `K = a × (x − c)` | `VacuumField.exterior_rigidity_of_exists_ne` (`a ≠ 0`; on demand, `ExteriorRigidityFull`) | normalise `a` (both identities are linear in `a`) |
+| Prop 2.1 (`rankzero`) | weak QS on `U` ⇒ `R(B) = 0` on `D` (no decay) | `VacuumField.rankForm_eq_zero_of_weakQS` | cite |
+| Thm 2.2 (`rankrig`) | `R = 0` on one open set ⇒ rotation; and weak QS on a ball inside **every** open `W ⊆ D` | `VacuumField.rank_rigidity`; `exists_ball_weakQS_of_rank` | assemble the universal quantifier over `W` |
+| Prop 2.3 (`currents`) | Biot–Savart fields of compactly supported currents are exterior fields | `CurrentMeasure` route and `Potential.currents_density` (15 December) | cite both |
+| Prop 2.4 (`strong`) | strong QS ⇒ weak QS | `QSLinear.strong_to_weak` (keep `StrongNormalize`, `UsualStrong` apart) | cite |
+| §3, App. A | the multipole proof via a meridian-plane variation | Theorem 1.1 is proved by a different route (harmonic modes at a real pole) | keep; port Lemma 3.5 separately only if wanted |
+| Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | only the prescribed-angle version: `PoleJet.iota_eq_zero_of_rotation`, `exterior_iota_zero_about` (manuscript App. C.1) | **new** |
+| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | `rank_dense_about` (prescribed angle, `ι ≠ 0`) | **new**: `rank_dense_of_bad_orbit` |
+| Thm 5.1 (`point`) | QA2R: `0.194678178521 < R(B)(x_*) < 0.194678178522` | `DommaschkQA2R.rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch`, `no_QA2R_usual_strong_patch` | cite |
+| Prop 5.2 (`quant`) | the sharp pointwise constant `μ_*`; general formula `min_{|v|=1} ‖Mv‖_∞ = 1 / max_σ |M⁻¹σ|` | `sharp_value`, `sharp_interval` (declared in `DommaschkQA2RRank`); adjugate bound `QSRank.abs_rankForm_mul_norm_le_max` | **new**: the general formula for every invertible 3 × 3 matrix; correct App. C.4 citations |
+| Prop 5.3 (`ball`) | uniform `δ ≥ c ρ²`, `ρ = min(r, 1/(2L))`, and an affine–quadratic pair attaining order `r²` | `VacuumField.ball_estimate` with a constant depending on `r` | **new**: weighted lemma, scaling, sharpness witness |
+| App. B | identification of the QA2R field with Table 1 | `field_eq_paper`, `DommaschkQA2RAppendix` | cite |
+
+## The new mathematics and its inputs
+
+**Every line closes (brief p. 4).** The brief replaces the manuscript's Sard argument by three closed
+one-forms `β = B♭`, `γ = K♭/|K|²`, `η = (B × K)♭` near `T`, local primitives that straighten
+`X = B/|B|²` and `K` simultaneously, a translation formula along finite chains of charts, one return
+from a maximum of the height `a · (x − c)`, and propagation by connectedness to a common least
+period. This uses only vacuum, the two rotation identities and compactness; it needs flows, the
+inverse function theorem and `ODEGlobal.exists_global`.
+
+**Which way a closed line winds (brief p. 5).** The innermost orbit is found by minimising
+`m(x) = max_{0≤t≤A} a · (Φ_t(x) − c)`; its planar disc lies in one half-plane, misses `T` by the
+maximum principle for an affine function, and so lies in `V` or in `E`. This needs:
+
+- the Jordan disc of a smooth planar circle;
+- `H₁` of the torus, solid torus and exterior, the kernels `Zμ`, `Zλ` and the fact that they form a
+  basis (Mayer–Vietoris with collars);
+- primitivity of an essential simple closed curve on a torus;
+- the passage from "a closed one-form has positive period on `C`" to "`C` is nonzero in `H₁(T)`".
+
+Mathlib lacks most of this, but **TauCeti** (already a dependency, `v4.36.0`, rev `d91980bdc`)
+supplies:
+
+| Need | TauCeti |
+| --- | --- |
+| Jordan disc | generalized Schoenflies: `IsLocallyFlat.exists_homeomorph_filledHull_range_closedBall`, `isPathConnected_filledHull_sdiff_range`, `frontier_filledHull_sdiff_range` (`Topology/Schoenflies/NormedSpace`) |
+| smooth ⇒ locally flat | `Geometry/Manifold/LocallyFlat/Smooth` |
+| separation | Jordan–Brouwer, `natCard_connectedComponents_sphere_compl_range_eq_two` (`AlgebraicTopology/Singular/JordanBrouwer`) |
+| Mayer–Vietoris | `AlgebraicTopology/Singular/MayerVietoris/Basic` (exactness, naturality), `Excisive` |
+| `H₁(T) ≅ ℤ²` with `(p, q)`-curves | `circleProdFirstHomologyEquiv`, `circleProdFirstHomologyEquiv_torusCurve` (`AlgebraicTopology/Singular/Torus/FirstHomology`) |
+| collars | `IsCollar`, `IsCollar.isIso_singularHomologyMap` (`AlgebraicTopology/Singular/Collar`) |
+
+Still to be written here: `H₁(V) ≅ ℤ` by homotopy invariance, `H₁(E) ≅ ℤ` and the basis property by
+Mayer–Vietoris, primitivity of essential simple closed curves on a torus, and a period map from
+loops to integrals of closed one-forms. With TauCeti the manuscript's own homological definition of
+`μ`, `λ` can be used, so no substitute invariants are needed. The Schoenflies and torus-homology
+modules are not yet built locally; their first build runs alone (laptop budget), and they are
+imported only by the winding modules, so that the orbit-period proof and the ball estimates stay
+light.
+
+**Uniform ball bound (brief p. 6).** Extract from `QSRank.ball_estimate` the weighted lemma for a
+bump of mass one supported in `K ⋐ B_ρ(x₀)` with weight `≤ M₀`; rescale a fixed bump,
+`χ_ρ = ρ⁻³ χ((x − x₀)/ρ)`, so `M₀ = O(ρ⁻⁵)` and `vol K = O(ρ³)`. The sharpness witness is the
+explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v + A y`,
+`ψ = −F₀ · y − ½ y · DF₀ y`.
+
+## Checks made in this assessment
+
+- Every existing declaration named by the brief was found under the stated name (`rg`), on main at
+  `03428ccf`, the brief's inspected revision.
+- The statements of Theorems 1.1, 1.2, Corollary 4.1 and the definition (1.4) were read in the
+  manuscript and match the brief.
+- Not yet checked: the brief's claim that the alternative orbit argument needs no transversality
+  of the half-plane to `T` (with Schoenflies applied to the orbit itself, transversality is not
+  used in the winding step); the general formula of Proposition 5.2.
+
+## Plan (branch `exterior-rigidity-handoff`)
+
+1. Assembly: normalised Theorem 1.1; Theorem 2.2 with the quantifier over every open `W`.
+2. Proposition 5.2, the general formula for every invertible `3 × 3` matrix.
+3. Proposition 5.3: weighted lemma, scaling (`QSBallScaling`), sharpness (`QSBallSharp`).
+4. Theorem 1.2, orbit closure (`ExteriorOrbitPeriod`), independent of homology.
+5. Theorem 1.2, winding (`EmbeddedMagneticTorus`, `ExteriorWinding`) on TauCeti.
+6. Corollary 4.1 (`rank_dense_of_bad_orbit`), `exterior_torus_classification`, the build log, axiom
+   audit and the report the brief requests (types, axioms, revision, remaining gaps).
