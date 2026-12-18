@@ -38,6 +38,16 @@ def available_ram():
 
 
 def run_lean(args, env, stats, log):
+    if '-o' not in args and args[-1].endswith('.lean'):
+        # An axiom audit (`import ...` + `#print axioms ...`) as a module: it then loads only the
+        # exported closure, not the private parts of everything it imports (those were the 12–32 GB
+        # peaks of the receipts); the recorded axiom sets of exported theorems include everything
+        # their proofs use.
+        src = Path(args[-1])
+        text = src.read_text()
+        if text.startswith('import ') and all(l.startswith(('import ', '#print axioms ')) or not l.strip()
+                                              for l in text.splitlines()):
+            src.write_text('module\n' + text)
     start = time.monotonic()
     with log.open('w') as out:
         p = subprocess.run(['/usr/bin/time', '-f', '%M', '-o', str(stats), *args],
