@@ -126,3 +126,26 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
   - For the manuscript's Appendix C.4: `sharp_value` and `sharp_interval` are declared in
     `Design/DommaschkQA2RRank`; `rankWeight_interval` and `rank_div_weight_interval` in
     `Design/DommaschkQA2RConstants`.
+- **18 December 2026, item 3 compiled** (Proposition 5.3, default build, standard axioms only):
+  - `Theory/Fields/QSBallScaling`: `BallData.weighted_estimate` (the last step of `ball_estimate`
+    for any bump of mass one supported in `K ⊆ B̄_ρ(x₀)` with `ballWeight ≤ M₀` on `K`:
+    `1 − Lρ ≤ M₀ vol(K) δ`); the rescaled bump `chiR x₀ ρ = ρ⁻³ χ₀((· − x₀)/ρ)` with
+    `integral_chiR` and `norm_iteratedFDeriv_chiR_le` (`‖D^j χ_ρ‖ ≤ ρ^{-3-j} C`); `weight_le` (on a
+    compact set, `ballWeight B χ ≤ W (|χ| + ‖Dχ‖ + ‖D²χ‖)` with `W` independent of `χ`, from the
+    Leibniz bound `norm_iter_smul_le`); and **`uniform_ball_estimate`**: for `B` smooth near `x₀`
+    with `B(x₀) ≠ 0`, `R(B)(x₀) ≠ 0`, there are `c, r₀ > 0` such that for every `0 < r ≤ r₀`,
+    every `C¹` pair on `B_r(x₀)` with `|ξ(x₀)| = 1`, `ξ` `L`-Lipschitz, every common error bound
+    `δ` on `B_r(x₀)` and every `0 < ρ ≤ r` with `Lρ ≤ 1/2`, `δ ≥ c ρ²`.
+    `uniform_ball_estimate_min` takes `ρ = r` for `L = 0` and `ρ = min(r, 1/(2L))` otherwise
+    (the two cases are separate because `1/(2·0) = 0` in Lean); `VacuumField.uniform_ball_estimate`
+    is the vacuum form. The pair need only be `C¹` (the manuscript says smooth).
+  - `Theory/Fields/QSBallSharp`: **`sharp_pair`** and **`sharp_ball`**: if `B` is smooth near
+    `x₀`, `B(x₀) ≠ 0`, `(∇ · B)(x₀) = 0` and `∇q(x₀) ≠ 0`, the brief's affine generator
+    `ξ = v + A(x − x₀)` (`sharpA`) and quadratic `ψ` have `∇ · ξ = 0` and the other two errors
+    `≤ C r²` on `B_r(x₀)` for all small `r`, with `ξ` `‖A‖`-Lipschitz and `|ξ(x₀)| = 1`. Inputs:
+    `sharpA_apply_b` (`A b = J v`), `inner_g_sharpA` (`Aᵀ g = −H v`), `divOp_sharpA` (`tr A = 0`),
+    `curlOp_cross_affine` (`curl(B × ξ)(x₀) = (tr A) b − (tr J) v + J v − A b`), and a second-order
+    Taylor bound `taylor_two`. Only `(∇ · B)(x₀) = 0` is used, not `curl B = 0`. `v` is chosen
+    orthogonal to `g` and `Hb + Jᵀg` (`= ∇p(x₀)`), so `p` itself is not needed. As the brief notes,
+    the witness has a fixed Lipschitz constant `‖A‖`; it does not claim sharpness for every small
+    prescribed `L`.

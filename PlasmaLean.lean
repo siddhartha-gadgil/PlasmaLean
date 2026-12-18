@@ -135,6 +135,7 @@ public import PlasmaLean.Theory.Fields.LoopEllipticCurve
 public import PlasmaLean.Theory.Fields.LoopSolidTorus
 public import PlasmaLean.Theory.Fields.QSBallEstimate
 public import PlasmaLean.Theory.Fields.QSBallScaling
+public import PlasmaLean.Theory.Fields.QSBallSharp
 public import PlasmaLean.Theory.Fields.PlanarOrbit
 public import PlasmaLean.Theory.Fields.QSWall
 public import PlasmaLean.Theory.Fields.QSWallSard

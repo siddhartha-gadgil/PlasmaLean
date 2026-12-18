@@ -133,7 +133,8 @@ theorem chi0_hasCompactSupport : HasCompactSupport chi0 := bump0.hasCompactSuppo
 /-- A bound for the first three derivatives of `χ₀`. -/
 theorem exists_chi0_bound : ∃ C, 1 ≤ C ∧ ∀ j ≤ 2, ∀ z, ‖iteratedFDeriv ℝ j chi0 z‖ ≤ C := by
   have hb : ∀ j : ℕ, ∃ C, ∀ z, ‖iteratedFDeriv ℝ j chi0 z‖ ≤ C := fun j =>
-    (chi0_contDiff.continuous_iteratedFDeriv (by exact_mod_cast le_top)).bounded_above_of_compact_support
+    (chi0_contDiff.continuous_iteratedFDeriv
+      (by exact_mod_cast le_top)).bounded_above_of_compact_support
       (chi0_hasCompactSupport.iteratedFDeriv j)
   obtain ⟨C0, h0⟩ := hb 0
   obtain ⟨C1, h1⟩ := hb 1
