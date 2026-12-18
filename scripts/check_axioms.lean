@@ -1108,3 +1108,9 @@ run_cmd do
 #print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.isSolidTorusNeighborhood
 #print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.immersion_torusParam
 #print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.frontier_exterior
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.class_eq_torusCurveClass
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.ker_mapTV
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.ker_mapTE_le
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.disc_cases
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.torus_classification
+#print axioms PlasmaLean.Fields.MagTorus.field_line_of_period

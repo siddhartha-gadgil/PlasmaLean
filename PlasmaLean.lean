@@ -148,6 +148,8 @@ public import PlasmaLean.Theory.Fields.ExteriorWinding
 public import PlasmaLean.Theory.Fields.ExteriorPrimitive
 public import PlasmaLean.Theory.Fields.ExteriorInnermost
 public import PlasmaLean.Theory.Fields.ExteriorSolidTorus
+public import PlasmaLean.Theory.Fields.ExteriorTorusClass
+public import PlasmaLean.Theory.Fields.ExteriorTorusTheorem
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

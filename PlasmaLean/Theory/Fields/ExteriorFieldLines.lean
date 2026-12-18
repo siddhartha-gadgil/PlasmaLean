@@ -114,27 +114,19 @@ theorem reparam {γ : ℝ → Space} {Y : Space → Space} {w : ℝ → ℝ} {A 
 
 variable {D : Set Space} {B : Space → Space} {F : P → Space} {a c : Space}
 
-/-- **Theorem 1.2, first part: every field line is closed.** Let `T` be a magnetic torus,
-parametrized by `F`, in a vacuum region `D` carrying a rotation symmetry. Then there are a
-time `A > 0` and a nonzero lattice vector `k` with `flow A p = p + k` for every parameter `p`
-(all lines have the same class `k`). Through each point `F p` there is a field line `δ` of
-`B` lying on the torus that is periodic with exact period set `τ ℤ`, `τ > 0`, and every
-integral curve of `B` in `D` through `F p` equals `δ`. The line lifts to the parameter plane
-as `u ↦ p + L u` with `L (u + τ) = L u + k`: after one period it has gone once around the
-common class `k`. -/
-theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B a c) :
-    ∃ A > 0, ∃ k ∈ latt, k ≠ 0 ∧ (∀ p, flow (hT.pField hR.vac) A p = p + k) ∧
-      ∀ p, ∃ τ > 0, ∃ δ : ℝ → Space, δ 0 = F p ∧ (∀ u, HasDerivAt δ (B (δ u)) u) ∧
-        (∀ u, δ u ∈ range F) ∧ Function.Periodic δ τ ∧
-        (∀ u, δ u = δ 0 ↔ ∃ n : ℤ, u = n * τ) ∧
-        (∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = F (p + L u)) ∧
-          ∀ u, L (u + τ) = L u + k) ∧
-        ∀ γ : ℝ → Space, γ 0 = F p → (∀ u, HasDerivAt γ (B (γ u)) u ∧ γ u ∈ D) → γ = δ := by
+/-- **One closed line from the common period.** Given the common period `A` and the class `k`
+of the lines, the line through `F p` closes with period `τ`, advancing by `k` in the parameter
+plane. -/
+theorem field_line_of_period (hT : MagneticTorus D B F) (hR : RotationSymmetry D B a c) {A : ℝ}
+    (hA : 0 < A) (hfix : ∀ s p, p ∈ Fix (hT.pField hR.vac) s ↔ ∃ n : ℤ, s = n * A) {k : P}
+    (hk : k ∈ latt) (hkA : ∀ p, flow (hT.pField hR.vac) A p = p + k) (p : P) :
+    ∃ τ > 0, ∃ δ : ℝ → Space, δ 0 = F p ∧ (∀ u, HasDerivAt δ (B (δ u)) u) ∧
+      (∀ u, δ u ∈ range F) ∧ Function.Periodic δ τ ∧
+      (∀ u, δ u = δ 0 ↔ ∃ n : ℤ, u = n * τ) ∧
+      (∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = F (p + L u)) ∧
+        ∀ u, L (u + τ) = L u + k) ∧
+      ∀ γ : ℝ → Space, γ 0 = F p → (∀ u, HasDerivAt γ (B (γ u)) u ∧ γ u ∈ D) → γ = δ := by
   set hV := hT.pField hR.vac
-  obtain ⟨A, hA, hfix⟩ := hT.common_period_torus hR hV
-  have hall : ∀ p, p ∈ Fix hV A := fun p => (hfix A p).2 ⟨1, by simp⟩
-  obtain ⟨k, hk, hk0, hkA⟩ := hT.orbit_class hR hV hA hall
-  refine ⟨A, hA, k, hk, hk0, hkA, fun p => ?_⟩
   set γ : ℝ → Space := fun t => F (flow hV t p)
   set w : ℝ → ℝ := fun t => (‖B (γ t)‖ ^ 2)⁻¹
   have hγA : Function.Periodic γ A := fun t => by
@@ -172,5 +164,28 @@ theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B
   · intro g hg0 hg
     exact curve_unique hR.vac.isOpen (hR.vac.contDiffOn.of_le (by norm_num)) hg
       (fun u => ⟨hδ u, hT.mem _⟩) (t₀ := 0) (by rw [hg0, hδ0])
+
+
+/-- **Theorem 1.2, first part: every field line is closed.** Let `T` be a magnetic torus,
+parametrized by `F`, in a vacuum region `D` carrying a rotation symmetry. Then there are a
+time `A > 0` and a nonzero lattice vector `k` with `flow A p = p + k` for every parameter `p`
+(all lines have the same class `k`). Through each point `F p` there is a field line `δ` of
+`B` lying on the torus that is periodic with exact period set `τ ℤ`, `τ > 0`, and every
+integral curve of `B` in `D` through `F p` equals `δ`. The line lifts to the parameter plane
+as `u ↦ p + L u` with `L (u + τ) = L u + k`: after one period it has gone once around the
+common class `k`. -/
+theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B a c) :
+    ∃ A > 0, ∃ k ∈ latt, k ≠ 0 ∧ (∀ p, flow (hT.pField hR.vac) A p = p + k) ∧
+      ∀ p, ∃ τ > 0, ∃ δ : ℝ → Space, δ 0 = F p ∧ (∀ u, HasDerivAt δ (B (δ u)) u) ∧
+        (∀ u, δ u ∈ range F) ∧ Function.Periodic δ τ ∧
+        (∀ u, δ u = δ 0 ↔ ∃ n : ℤ, u = n * τ) ∧
+        (∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = F (p + L u)) ∧
+          ∀ u, L (u + τ) = L u + k) ∧
+        ∀ γ : ℝ → Space, γ 0 = F p → (∀ u, HasDerivAt γ (B (γ u)) u ∧ γ u ∈ D) → γ = δ := by
+  set hV := hT.pField hR.vac
+  obtain ⟨A, hA, hfix⟩ := hT.common_period_torus hR hV
+  have hall : ∀ p, p ∈ Fix hV A := fun p => (hfix A p).2 ⟨1, by simp⟩
+  obtain ⟨k, hk, hk0, hkA⟩ := hT.orbit_class hR hV hA hall
+  exact ⟨A, hA, k, hk, hk0, hkA, field_line_of_period hT hR hA hfix hk hkA⟩
 
 end PlasmaLean.Fields.MagTorus
