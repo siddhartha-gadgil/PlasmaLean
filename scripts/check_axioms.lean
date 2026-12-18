@@ -1103,3 +1103,8 @@ run_cmd do
 #print axioms PlasmaLean.Fields.MagTorus.meridian_no_transform
 #print axioms PlasmaLean.Fields.MagTorus.closedWinding_of_rotation
 #print axioms PlasmaLean.Fields.MagTorus.not_rotation_of_never_closes
+#print axioms PlasmaLean.Fields.TorusFlow.primitive_class
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.exists_innermost
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.isSolidTorusNeighborhood
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.immersion_torusParam
+#print axioms PlasmaLean.Fields.MagTorus.SolidTorusMap.frontier_exterior
