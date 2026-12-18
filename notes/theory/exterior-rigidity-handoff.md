@@ -39,7 +39,7 @@ the homology argument, and do not change the manuscript to fit existing Lean hyp
 | Prop 2.4 (`strong`) | strong QS ⇒ weak QS | `QSLinear.strong_to_weak` (keep `StrongNormalize`, `UsualStrong` apart) | cite |
 | §3, App. A | the multipole proof via a meridian-plane variation | Theorem 1.1 is proved by a different route (harmonic modes at a real pole) | keep; port Lemma 3.5 separately only if wanted |
 | Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | closure, common class `k ≠ 0` in parameter coordinates, uniqueness of lines, transform `k₁/k₂` or none: `MagTorus.closed_field_lines`, `closedWinding_of_rotation` (default); with the rotation from Thm 1.1 or 2.2: `VacuumField.exterior_torus_classification`, `VacuumField.rank_torus_closed` (on demand); the classification `±μ`/`±λ` and `V ⊂ D ⇒ ±λ`: `MagneticTorus.torus_classification` (default), `VacuumField.exterior_torus_lines_classified`, `VacuumField.rank_torus_lines_classified` (on demand) | the torus is the boundary of a smoothly embedded solid torus (`SolidTorusMap Ψ`) |
-| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | never-closing branch: `VacuumField.rank_dense_of_never_closes`; branch `p ≠ 0`, `q ≠ 0`: `VacuumField.rank_dense_of_mixed_class` (both on demand) | `(p, q)` are coordinates of the once-around class (first return) in TauCeti's preferred basis |
+| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | never-closing branch: `VacuumField.rank_dense_of_never_closes`; branch `p ≠ 0`, `q ≠ 0`: `VacuumField.rank_dense_of_mixed_class` (both on demand) | `(p, q)` are coordinates in TauCeti's preferred basis of the class traced up to any return time |
 | Thm 5.1 (`point`) | QA2R: `0.194678178521 < R(B)(x_*) < 0.194678178522` | `DommaschkQA2R.rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch`, `no_QA2R_usual_strong_patch` | cite |
 | Prop 5.2 (`quant`) | the sharp pointwise constant `μ_*`; general formula `min_{|v|=1} ‖Mv‖_∞ = 1 / max_σ |M⁻¹σ|` | `sharp_value`, `sharp_interval` (declared in `DommaschkQA2RRank`); adjugate bound `QSRank.abs_rankForm_mul_norm_le_max` | **new**: the general formula for every invertible 3 × 3 matrix; correct App. C.4 citations |
 | Prop 5.3 (`ball`) | uniform `δ ≥ c ρ²`, `ρ = min(r, 1/(2L))`, and an affine–quadratic pair attaining order `r²` | `VacuumField.ball_estimate` with a constant depending on `r` | **new**: weighted lemma, scaling, sharpness witness |
@@ -249,9 +249,22 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
     `VacuumField.rank_dense_of_mixed_class` (Corollary 4.1, `p ≠ 0`, `q ≠ 0`).
 
   Reading choices: `T` is given as the boundary of a smoothly embedded solid torus, which is how
-  the manuscript introduces `V`; a closed line's class is taken over its first return (a
-  multiple traversal changes `(p, q)` by a common factor and does not affect the hypothesis
-  `p ≠ 0 ∧ q ≠ 0`, but is not covered by the Lean statement).
+  the manuscript introduces `V`.
+- **18 December 2026, statements aligned with the manuscript.**
+  - `MagneticTorus.preferred_coord_eq_zero` and `VacuumField.rank_dense_of_mixed_class` now allow
+    any return time `τ`, so the line may be traversed several times. The class is then
+    `torusCurveClass (m k₁, m k₂)`, and TauCeti's `coord_shiftLongitude` gives its preferred
+    coordinates `(m (k₁ + n k₂), m k₂)`.
+  - `SolidTorusMap.magneticTorus`: the paper forms of Theorem 1.2 and Corollary 4.1 assume only
+    what the manuscript does: `T = ∂V ⊆ D`, `B ≠ 0` on `T` and `B` tangent to `T`. Tangency means
+    lying in the span of the two partial derivatives of the parametrization. The regularity,
+    periodicity, injectivity and immersion of `torusParam Ψ` follow from `SolidTorusMap Ψ`.
+  - Remaining difference in proof, not in statement: Theorem 1.1 is proved along the manuscript's
+    §3 outline (Kelvin expansion `exterior_expansion`; cone identity `cross_u_w`,
+    `leading_null_cone`; binary forms `fourteen`, `rootMultiplicity_eq`, `eq_zero_of_Nc`,
+    `leading_axisymmetric`; re-centring `translate_mpole`). Its last step uses the pole test
+    (`PoleJet.pole_zero_imp`) instead of Lemma 3.5 and the multiplicity count (orders) of the
+    manuscript's last appendix, which are not formalized.
 - **Hidden-assumption check** (as the brief asks):
   - No return time, orbit class, transform or global potential is assumed: the return comes from
     `exists_return`, the class from `orbit_class`, and `U`, `H` are constructed on the simply

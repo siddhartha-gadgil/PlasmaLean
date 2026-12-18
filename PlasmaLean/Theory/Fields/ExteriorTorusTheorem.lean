@@ -264,15 +264,14 @@ theorem MagneticTorus.torusLinesClassified (hΨ : SolidTorusMap Ψ)
   hT.torus_classification hΨ hR
 
 /-- **The obstruction behind Corollary 4.1.** Under a rotation symmetry, a field line on the
-magnetic torus that first returns to its start at time `τ > 0` represents a class whose
-coordinates `(p, q)` in Tau Ceti's preferred basis `(μ, λ)` of `H₁(T; ℤ)` have `p = 0` or
-`q = 0`. -/
+magnetic torus that returns to its start at a time `τ > 0` (once or several times around)
+traces a closed curve whose class has coordinates `(p, q)` in Tau Ceti's preferred basis
+`(μ, λ)` of `H₁(T; ℤ)` with `p = 0` or `q = 0`. -/
 theorem MagneticTorus.preferred_coord_eq_zero (hΨ : SolidTorusMap Ψ)
     (hT : MagneticTorus D B (torusParam Ψ)) (hR : RotationSymmetry D B a c) {x : P} {τ : ℝ}
     (hτ : 0 < τ) {δ : ℝ → Space} (hδ0 : δ 0 = torusParam Ψ x)
-    (hδ : ∀ u, HasDerivAt δ (B (δ u)) u ∧ δ u ∈ D) (hret : δ τ = δ 0)
-    (hfirst : ∀ u ∈ Ioo 0 τ, δ u ≠ δ 0) {y : Tset Ψ} (ℓ : Path y y)
-    (hℓ : ∀ t : I, (ℓ t : Space) = δ (τ * t)) :
+    (hδ : ∀ u, HasDerivAt δ (B (δ u)) u ∧ δ u ∈ D) (hret : δ τ = δ 0) {y : Tset Ψ}
+    (ℓ : Path y y) (hℓ : ∀ t : I, (ℓ t : Space) = δ (τ * t)) :
     ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
         isZero_H₂_space).coord
       (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ))).1 = 0 ∨
@@ -280,36 +279,57 @@ theorem MagneticTorus.preferred_coord_eq_zero (hΨ : SolidTorusMap Ψ)
         isZero_H₂_space).coord
       (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ))).2 = 0 := by
   obtain ⟨k₁, k₂, hcase, -, hlines⟩ := hT.torus_classification hΨ hR
-  obtain ⟨τ₀, hτ₀, δ₀, hδ₀0, -, -, hret₀, huniq, L, -, -, -, -, hcls, -⟩ := hlines x
+  obtain ⟨τ₀, hτ₀, δ₀, hδ₀0, -, -, hret₀, huniq, L, hL, hL0, hδL, hLτ, -, -, -⟩ := hlines x
   have hδe : δ = δ₀ := huniq δ hδ0 hδ
   subst hδe
-  -- the first return time is the period
+  -- the return time is a positive multiple of the period
   obtain ⟨n, hn⟩ := (hret₀ τ).1 hret
-  have hn1 : (1 : ℤ) ≤ n := by
+  have hn0 : 0 ≤ n := by
     by_contra h
     have : (n : ℝ) ≤ 0 := by exact_mod_cast (show n ≤ 0 by omega)
     nlinarith
-  have hττ : τ = τ₀ := by
-    rcases hn1.lt_or_eq with h | h
-    · exfalso
-      have h2 : (2 : ℝ) ≤ n := by exact_mod_cast h
-      exact hfirst τ₀ ⟨hτ₀, by nlinarith⟩ ((hret₀ τ₀).2 ⟨1, by simp⟩)
-    · rw [hn, ← h]; simp
-  subst hττ
-  have hc := hcls ℓ hℓ
+  obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn0
+  have hLm : ∀ (j : ℕ) (u : ℝ),
+      L (u + j * τ₀) = L u + (((j * k₁ : ℤ) : ℝ), ((j * k₂ : ℤ) : ℝ)) := by
+    intro j
+    induction j with
+    | zero => intro u; ext <;> simp
+    | succ j ih =>
+      intro u
+      rw [show u + ((j + 1 : ℕ) : ℝ) * τ₀ = u + j * τ₀ + τ₀ by push_cast; ring, hLτ, ih]
+      ext <;> simp <;> ring
+  set Γ : C(I, P) := ⟨fun t => x + L (τ * t), by fun_prop⟩
+  have hd : Γ 1 - Γ 0 = (((m * k₁ : ℤ) : ℝ), ((m * k₂ : ℤ) : ℝ)) := by
+    change x + L (τ * 1) - (x + L (τ * 0)) = _
+    rw [mul_one, mul_zero, hn, ← zero_add ((((m : ℤ) : ℝ)) * τ₀), Int.cast_natCast, hLm, hL0]
+    abel
+  have hc := hΨ.class_eq_torusCurveClass ℓ Γ hd fun t => by rw [hℓ t, hδL]; rfl
   rw [hc]
-  set P' := hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
-    isZero_H₂_space
-  rcases hcase with ⟨-, -, hmu, -⟩ | ⟨-, -, hlam, -⟩
+  change ((hΨ.isSolidTorusNeighborhood.framedBoundaryTorus.shiftLongitude _).coord _).1 = 0 ∨
+    ((hΨ.isSolidTorusNeighborhood.framedBoundaryTorus.shiftLongitude _).coord _).2 = 0
+  rw [FramedBoundaryTorus.coord_shiftLongitude, FramedBoundaryTorus.coord_torusCurveClass]
+  rcases hcase with ⟨-, hk2, -⟩ | ⟨-, hk1, -⟩
   · right
-    have h0 : P'.basis 0 = hΨ.isSolidTorusNeighborhood.framedBoundaryTorus.basis 0 :=
-      IsSolidTorusNeighborhood.preferredFramedBoundaryTorus_basis_zero _ _ _
-    rcases hmu with h | h
-    · rw [h, ← h0, FramedBoundaryTorus.coord_basis_zero]
-    · rw [h, ← h0, map_neg, FramedBoundaryTorus.coord_basis_zero]; rfl
+    simp [hk2]
   · left
-    rcases hlam with h | h
-    · rw [h, FramedBoundaryTorus.coord_basis_one]
-    · rw [h, map_neg, FramedBoundaryTorus.coord_basis_one]; rfl
+    simp only [SolidTorusMap.framing] at hk1
+    rw [hk1]
+    ring
+
+/-- **A magnetic torus from the hypotheses of Theorem 1.2.** If `T = ∂V` lies in `D`, `B` is
+nowhere zero on `T` and tangent to it (in the span of the two partial derivatives of the
+parametrization), then `torusParam Ψ` is a magnetic torus. -/
+theorem SolidTorusMap.magneticTorus (hΨ : SolidTorusMap Ψ) (hTD : Tset Ψ ⊆ D)
+    (hne : ∀ z ∈ Tset Ψ, B z ≠ 0)
+    (htan : ∀ p, ∃ α β : ℝ,
+      B (torusParam Ψ p) = α • e1 (torusParam Ψ) p + β • e2 (torusParam Ψ) p) :
+    MagneticTorus D B (torusParam Ψ) where
+  contDiff := hΨ.contDiff_torusParam
+  periodic := hΨ.periodic_torusParam
+  inj := hΨ.inj_torusParam
+  immersion := hΨ.immersion_torusParam
+  mem p := hTD (hΨ.torusParam_mem_frontier p)
+  tangent := htan
+  ne_zero p := hne _ (hΨ.torusParam_mem_frontier p)
 
 end PlasmaLean.Fields.MagTorus

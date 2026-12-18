@@ -28,8 +28,8 @@ symmetry on an open vacuum region. Here the rotation is supplied in the two ways
   with the rotation from Theorem 2.2;
 * `VacuumField.rank_dense_of_never_closes` — Corollary 4.1, the branch where one line on a
   magnetic torus never closes: then `S = {x ∈ D | R(B) x ≠ 0}` is open and dense in `D`;
-* `VacuumField.rank_dense_of_mixed_class` — Corollary 4.1, the branch where a line closes (first
-  return at time `τ`) in a class with coordinates `p ≠ 0`, `q ≠ 0` in the preferred basis
+* `VacuumField.rank_dense_of_mixed_class` — Corollary 4.1, the branch where a line closes (at
+  any return time `τ`) in a class with coordinates `p ≠ 0`, `q ≠ 0` in the preferred basis
   `(μ, λ)`.
 
 On-demand module (imports `ExteriorPaper`).
@@ -102,15 +102,19 @@ variable {Ψ : ℂ × ℝ → Space}
 
 /-- **Theorem 1.2, with the rotation from Theorem 1.1.** For an exterior field, weakly
 quasisymmetric on one nonempty open set, and a magnetic torus bounding a smoothly embedded solid
-torus `V`, all field lines are closed in one class, which is `±μ` or `±λ`; only `±λ` if
-`V ⊂ D`. -/
+torus `V`, with `T = ∂V ⊂ D` and `B` tangent to `T` and nowhere zero on it, all field lines
+are closed in one class, which is `±μ` or `±λ`; only `±λ` if `V ⊂ D`. -/
 theorem _root_.PlasmaLean.Vacuum.VacuumField.exterior_torus_lines_classified {U : Set Space}
     {ξ : Space → Space} {ψ : Space → ℝ} (hB : VacuumField D B)
     (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R) (hext : {x : Space | R < ‖x‖} ⊆ D)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ))
     (hUD : U ⊆ D) (hU : IsOpen U) {x₀ : Space} (hx₀ : x₀ ∈ U) (h : WeakQS B ξ ψ U)
     (hψ : ∀ x ∈ U, ContDiffAt ℝ 2 ψ x) (hΨ : SolidTorusMap Ψ)
-    (hT : MagneticTorus D B (torusParam Ψ)) : TorusLinesClassified hΨ D B := by
+    (hTD : Tset Ψ ⊆ D) (hne : ∀ z ∈ Tset Ψ, B z ≠ 0)
+    (htan : ∀ p, ∃ α β : ℝ,
+      B (torusParam Ψ p) = α • e1 (torusParam Ψ) p + β • e2 (torusParam Ψ) p) :
+    TorusLinesClassified hΨ D B := by
+  have hT := hΨ.magneticTorus hTD hne htan
   obtain ⟨c, a, ha, hrot⟩ := hB.exterior_rigidity_unit hD hR hext hdec
     ⟨torusParam Ψ 0, hT.mem 0, hT.ne_zero 0⟩ hUD hU hx₀ h hψ
   exact hT.torusLinesClassified hΨ (rotationSymmetry_of hB ha hrot)
@@ -121,23 +125,30 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_torus_lines_classified {U : Se
     (hext : {x : Space | R < ‖x‖} ⊆ D)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ)) (hU : IsOpen U) (hUD : U ⊆ D)
     {x₀ : Space} (hx₀ : x₀ ∈ U) (hU0 : ∀ x ∈ U, rankForm B x = 0) (hΨ : SolidTorusMap Ψ)
-    (hT : MagneticTorus D B (torusParam Ψ)) : TorusLinesClassified hΨ D B := by
+    (hTD : Tset Ψ ⊆ D) (hne : ∀ z ∈ Tset Ψ, B z ≠ 0)
+    (htan : ∀ p, ∃ α β : ℝ,
+      B (torusParam Ψ p) = α • e1 (torusParam Ψ) p + β • e2 (torusParam Ψ) p) :
+    TorusLinesClassified hΨ D B := by
+  have hT := hΨ.magneticTorus hTD hne htan
   obtain ⟨c, a, ha, hrot⟩ := hB.rank_rigidity_unit hD hR hext hdec
     ⟨torusParam Ψ 0, hT.mem 0, hT.ne_zero 0⟩ hU hUD hx₀ hU0
   exact hT.torusLinesClassified hΨ (rotationSymmetry_of hB ha hrot)
 
 /-- **Corollary 4.1, the branch of a line closing in a mixed class.** For an exterior field and
-a magnetic torus bounding a smoothly embedded solid torus, if a field line first returns to its
-start at time `τ > 0` and the closed curve it traces has coordinates `(p, q)` with `p ≠ 0` and
+a magnetic torus bounding a smoothly embedded solid torus, if a field line returns to its start
+at time `τ > 0` and the closed curve it traces up to `τ` has coordinates `(p, q)` with `p ≠ 0` and
 `q ≠ 0` in Tau Ceti's preferred basis `(μ, λ)` of `H₁(T; ℤ)`, then
 `S = {x ∈ D | R(B) x ≠ 0}` is open and dense in `D`. -/
 theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_of_mixed_class
     (hB : VacuumField D B) (hD : IsPreconnected D) {R C : ℝ} (hR : 0 < R)
     (hext : {x : Space | R < ‖x‖} ⊆ D)
     (hdec : ∀ x : Space, R < ‖x‖ → ‖B x‖ ≤ C * ‖x‖ ^ (-3 : ℝ)) (hΨ : SolidTorusMap Ψ)
-    (hT : MagneticTorus D B (torusParam Ψ)) {x : TorusFlow.P} {τ : ℝ} (hτ : 0 < τ)
+    (hTD : Tset Ψ ⊆ D) (hne : ∀ z ∈ Tset Ψ, B z ≠ 0)
+    (htan : ∀ p, ∃ α β : ℝ,
+      B (torusParam Ψ p) = α • e1 (torusParam Ψ) p + β • e2 (torusParam Ψ) p)
+    {x : TorusFlow.P} {τ : ℝ} (hτ : 0 < τ)
     {δ : ℝ → Space} (hδ0 : δ 0 = torusParam Ψ x) (hδ : ∀ u, HasDerivAt δ (B (δ u)) u ∧ δ u ∈ D)
-    (hret : δ τ = δ 0) (hfirst : ∀ u ∈ Ioo 0 τ, δ u ≠ δ 0) {y : Tset Ψ} (ℓ : Path y y)
+    (hret : δ τ = δ 0) {y : Tset Ψ} (ℓ : Path y y)
     (hℓ : ∀ t : unitInterval, (ℓ t : Space) = δ (τ * t))
     (hp : ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
         isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology (TopCat.of (Tset Ψ))
@@ -146,6 +157,7 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_of_mixed_class
         isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology (TopCat.of (Tset Ψ))
           (TauCeti.HurewiczOne.loopClass (X := TopCat.of (Tset Ψ)) ℓ))).2 ≠ 0) :
     IsOpen {x ∈ D | rankForm B x ≠ 0} ∧ D ⊆ closure {x ∈ D | rankForm B x ≠ 0} := by
+  have hT := hΨ.magneticTorus hTD hne htan
   have hcont : ContinuousOn (rankForm B) D :=
     (analyticOnNhd_rankForm hB.analyticOnNhd).continuousOn
   refine ⟨hcont.isOpen_inter_preimage hB.isOpen isOpen_compl_singleton, fun z hz => ?_⟩
@@ -158,8 +170,8 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_of_mixed_class
   obtain ⟨c, a, ha, hrot⟩ := hB.rank_rigidity_unit hD hR hext hdec
     ⟨torusParam Ψ 0, hT.mem 0, hT.ne_zero 0⟩ (ho.inter hB.isOpen) inter_subset_right
     ⟨hzo, hz⟩ hzero
-  rcases hT.preferred_coord_eq_zero hΨ (rotationSymmetry_of hB ha hrot) hτ hδ0 hδ hret hfirst ℓ
-    hℓ with h | h
+  rcases hT.preferred_coord_eq_zero hΨ (rotationSymmetry_of hB ha hrot) hτ hδ0 hδ hret ℓ hℓ with
+    h | h
   · exact hp h
   · exact hq h
 
