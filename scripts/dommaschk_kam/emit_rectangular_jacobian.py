@@ -7,7 +7,7 @@ from string import Template
 
 from bounce_mirror_pilot import Model, ORDER, R0M, SCALE, ZERO, angle_models
 from emit_sparse_jacobian import derivative_file, header, matrix_certificate
-from emit_sparse_taylor_slab import RECORD, field, model_literal, models
+from emit_sparse_taylor_slab import RECORD, field, model_literal, models, with_fast
 from screen_projected_jacobians import projected_jobs, projected_radii
 from screen_sparse_jacobians import field_jet, symmetric_models
 from screen_sparse_reference_defects import bounds
@@ -87,7 +87,7 @@ def emit_rectangle(index, section, start, step, radii, stem, forward_rate):
              'def trial : Inputs := ⟨'+',\n  '.join(map(model_literal,columns))+'⟩\n'+end}
     leaves = {}
     for tag,scalar,jet in zip(('D','R','Z'),('dD','dnR','dnZ'),field_jet(),strict=True):
-        files[stem+tag] = module([inputs],'Sparse field on a trial rectangle')+field(scalar,columns)+end
+        files[stem+tag] = with_fast(module([inputs],'Sparse field on a trial rectangle')+field(scalar,columns)+end)
         leaves[tag] = scalar+'0',scalar,sum(models(jet[0],columns),ZERO)
         for axis,letter in enumerate('UZ'):
             label = tag+letter

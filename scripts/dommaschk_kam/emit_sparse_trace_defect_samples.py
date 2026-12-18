@@ -5,7 +5,7 @@ from fractions import Fraction
 from bounce_mirror_pilot import Model, R0M, angle_models
 from bounce_phase_frame import FRAME_SCALE
 from emit_sparse_reference_defect import HEADER
-from emit_sparse_taylor_slab import DEST, RECORD, field, model_literal
+from emit_sparse_taylor_slab import DEST, RECORD, field, model_literal, with_fast
 from screen_sparse_reference_defects import enclosing_box, jobs, residual_models
 
 
@@ -40,7 +40,7 @@ def emit_selected(requests, *, label='', launch=Fraction(47,100)):
                                + 'def reference : Inputs := ⟨' + ',\n  '.join(map(model_literal, columns))
                                + '⟩\n' + finish)
         for which, suffix in [('dD','D'),('dnR','R'),('dnZ','Z')]:
-            yield name+suffix, prefix([name+'Inputs']) + field(which, columns, 'reference') + finish
+            yield name+suffix, with_fast(prefix([name+'Inputs']) + field(which, columns, 'reference') + finish)
         transformed, denominator = residual_models(section, sign, i, coords, begin, end)
         rb, zb, dl = enclosing_box(transformed, denominator, count)
         assert rb*rb + zb*zb <= (Fraction(budget)*dl)**2 and dl > 0

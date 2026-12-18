@@ -4,6 +4,7 @@ from fractions import Fraction
 import gzip
 import json
 from math import ceil
+import os
 from pathlib import Path
 
 from bounce_mirror_pilot import Model, ONE, ORDER, R0M, SCALE, ZERO, angle_models
@@ -15,10 +16,42 @@ RECORD = Path(__file__).with_name('results') / 'bounce_frame_q0_u470.json.gz'
 DEST = ROOT / 'PlasmaLean/Design'
 STEM = 'DommaschkBounceTaylorFirst'
 BLOCK = 12
+# 'fast': one kernel evaluation of `Fast.check` (exact integer mirror, shared monomial table) per
+# polynomial; 'legacy': one private `Blocks.chunk` theorem per chunk, four ℚ evaluations each, as
+# in every module generated before 2026-12 and in the committed library modules (so `--check`
+# against those needs BLOCKS_PROOF=legacy). The public `def`s and statements are the same.
+PROOF = os.environ.get('BLOCKS_PROOF', 'fast')
+FAST = 'public import PlasmaLean.Design.DommaschkBounceTaylorFast\n'
 
 
 def model_literal(model):
     return 'ofDyadic 80 [' + ', '.join(map(str, model.a)) + f'] ({model.e})'
+
+
+def chunk_proof(head, suffix, last):
+    """Legacy tactic proof of one chunk of `BLOCK` terms in front of the suffix model `suffix`."""
+    return [f'  apply Blocks.chunk {BLOCK} ({model_literal(head)}) {suffix}',
+            '  · constructor <;> apply eq_of_beq <;> kernel_fact',
+            '  · exact Blocks.nil' if last else f'  · exact {suffix}_checked',
+            '  · constructor <;> apply eq_of_beq <;> kernel_fact']
+
+
+def blocks_proof(name, count, proof):
+    """Proof of `Blocks F a name name0` from the suffix models `name0`, `name12`, …"""
+    if proof == 'legacy':
+        return f' {name}0_checked'
+    if proof != 'fast':
+        raise ValueError(f'unknown proof style {proof!r}')
+    rest = ', '.join(f'{name}{BLOCK * j}' for j in range(1, count))
+    return f'\n  Fast.blocks_of_check {BLOCK} [{rest}] (by kernel_fact)'
+
+
+def with_fast(text):
+    """Import the fast checker after the last import of a module whose proofs use it."""
+    if 'Fast.blocks_of_check' not in text or FAST in text:
+        return text
+    at = text.index('\n', text.rindex('\npublic import ') + 1) + 1
+    return text[:at] + FAST + text[at:]
 
 
 def weighted(model, q):
@@ -62,10 +95,14 @@ def models(terms, columns):
     return results
 
 
-def field(name, columns, input_name='trial', *, terms=None):
+def field(name, columns, input_name='trial', *, terms=None, proof=None):
+    """Suffix models and range of one polynomial. With the fast proof, the caller's module must
+    import `PlasmaLean.Design.DommaschkBounceTaylorFast` (`with_fast`)."""
     if terms is None:
         terms = coefficients(DATA.read_text(), name)
     blocks = models(terms, columns)
+    proof = proof or PROOF
+    final = blocks_proof(name, len(blocks), proof)
     lines = []
     tail = ZERO
     suffix = '(constant 0)'
@@ -77,20 +114,16 @@ def field(name, columns, input_name='trial', *, terms=None):
         lines.extend([
             f'/-- Taylor enclosure of the sparse suffix starting at term {start}. -/',
             f'def {tag} : Model := {model_literal(out)}',
-            f'private theorem {tag}_checked :',
-            f'    Blocks ⟨7,80⟩ {input_name} ({name}.drop {start}) {tag} := by',
-            f'  apply Blocks.chunk {BLOCK} ({model_literal(head)}) {suffix}',
-            '  · constructor <;> apply eq_of_beq <;> kernel_fact',
         ])
-        if j == len(blocks) - 1:
-            lines.append('  · exact Blocks.nil')
-        else:
-            lines.append(f'  · exact {suffix}_checked')
-        lines.extend(['  · constructor <;> apply eq_of_beq <;> kernel_fact', ''])
+        if proof == 'legacy':
+            lines.extend([f'private theorem {tag}_checked :',
+                          f'    Blocks ⟨7,80⟩ {input_name} ({name}.drop {start}) {tag} := by',
+                          *chunk_proof(head, suffix, j == len(blocks) - 1)])
+        lines.append('')
         tail, suffix = out, tag
     lines.extend([
         f'/-- Checked Taylor enclosure for every term of the original {name} polynomial. -/',
-        f'theorem {name}_checked : Blocks ⟨7,80⟩ {input_name} {name} {name}0 := {name}0_checked',
+        f'theorem {name}_checked : Blocks ⟨7,80⟩ {input_name} {name} {name}0 :=' + final,
         '',
     ])
     lo, hi = tail.bound()
@@ -195,7 +228,7 @@ end PlasmaLean.Design.DommaschkBounceTaylorFirst
         imports.append('public import PlasmaLean.Design.' + module)
         prefix = models_header.replace('public import PlasmaLean.Design.DommaschkBounceTaylor\n',
                                        'public import PlasmaLean.Design.' + STEM + 'Inputs\n')
-        files[module] = prefix + field(name, columns) + '\n' + finish
+        files[module] = with_fast(prefix + field(name, columns) + '\n' + finish)
     files[STEM] = models_header.replace('public import PlasmaLean.Design.DommaschkBounceTaylor\n',
                                        '\n'.join(imports) + '\n') + tail
     return files

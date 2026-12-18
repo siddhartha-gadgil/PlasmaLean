@@ -13,7 +13,7 @@ from bounce_mirror_pilot import HEIGHTS, Model, ZERO
 from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal, models
 from screen_physical_action_panels import packed_rows
 from screen_sparse_reference_defects import sparse_fields
-from shared_sparse_powers import add_shared_powers
+from shared_sparse_powers import add_shared_powers, stored_chunks
 from verify_backward_physical_prefix import union
 from verify_mirror_endpoint_signs import header
 from verify_pre_mirror_signs import DESIGN, compile_modules, digest, inputs, jacobian, save
@@ -54,8 +54,8 @@ def shared_field(a,i,coords,h,terms):
     table=compile_modules(a.cache/stored,[(stored,body,[])],[result[0]],
                           [POWERS,result[1]['key'],digest(DESIGN/'DommaschkStoredPowers.trace')],a,POWERS)
     leaf=name+'D'
-    src=header(name,[POWERS+'.'+stored])+field('comp',coords,terms=terms)+'\nend PlasmaLean.Design.'+name+'\n'
-    src=src.replace('apply Blocks.chunk ','apply DommaschkStoredPowers.checkedChunk storedPowers storedPowers_checked ')
+    src=header(name,[POWERS+'.'+stored])+field('comp',coords,terms=terms,proof='legacy')+'\nend PlasmaLean.Design.'+name+'\n'
+    src=stored_chunks(src)
     src=re.sub(r'  · exact (comp\d+_checked)',r'  · rw [List.drop_drop]\n    exact \1',src)
     src=src.replace('  · exact Blocks.nil','  · rw [List.drop_drop, List.drop_eq_nil_of_le (by kernel_fact)]\n    exact Blocks.nil')
     src+=f'''\nnamespace PlasmaLean.Design.{leaf}

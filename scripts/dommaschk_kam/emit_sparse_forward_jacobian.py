@@ -9,7 +9,7 @@ from pathlib import Path
 from bounce_mirror_pilot import Model, R0M, ZERO, angle_models
 from bounce_phase_frame import FRAME_SCALE
 from emit_sparse_jacobian import derivative, derivative_file, header, matrix_certificate
-from emit_sparse_taylor_slab import DATA, DEST, RECORD, coefficients, field, model_literal, models
+from emit_sparse_taylor_slab import DATA, DEST, RECORD, coefficients, field, model_literal, models, with_fast
 
 
 def emit(index, panels=False, shared=False):
@@ -44,7 +44,7 @@ def emit(index, panels=False, shared=False):
         p = coefficients(data,source)
         mod = stem+tag
         modules.append(mod)
-        files[mod] = head([inputs_module],'Exact field on the trial tube')+field(source,columns)+'\n'+finish
+        files[mod] = with_fast(head([inputs_module],'Exact field on the trial tube')+field(source,columns)+'\n'+finish)
         source_models[tag] = source+'0',source,sum(models(p,columns),ZERO)
         for axis, variable in enumerate('UZ'):
             name = 'grad'+tag+variable

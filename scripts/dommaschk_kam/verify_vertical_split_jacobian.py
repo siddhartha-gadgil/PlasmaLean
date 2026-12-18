@@ -18,7 +18,7 @@ from types import SimpleNamespace
 from bounce_mirror_pilot import Model, R0M, ZERO, angle_models
 from emit_rectangular_jacobian import CLOCK, panel_certificate, rectangular_data
 from emit_sparse_jacobian import derivative_file, header, matrix_certificate
-from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal, models
+from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal, models, with_fast
 from screen_sparse_jacobians import field_jet, split_coordinate, symmetric_models
 from shared_sparse_powers import add_shared_powers
 from verify_backward_physical_prefix import compile_modules
@@ -51,8 +51,8 @@ def branch(index, side):
             blocks = models(terms,cols)
             leaves[key] = symbol+'0',symbol,sum(blocks,ZERO)
             files[stem+key] = (derivative_file(scalar,symbol,axis-1,blocks,stem,inputs,'DommaschkJacobian')
-                               if suffix else head([inputs],'Sparse field on the vertical half')+
-                               field(scalar,cols)+end)
+                               if suffix else with_fast(head([inputs],'Sparse field on the vertical half')+
+                               field(scalar,cols)+end))
     rate = Fraction(step['log_norm_upper'])
     files[panel] = panel_certificate(panel,symmetric_models(0,1,index,start,step,r,z),rate)
     body = matrix_certificate(leaves,step,namespace=stem,start=start,dependencies=list(files),

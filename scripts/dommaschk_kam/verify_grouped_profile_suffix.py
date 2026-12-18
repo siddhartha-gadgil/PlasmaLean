@@ -10,7 +10,7 @@ import sys
 
 from bounce_mirror_pilot import Model, R0M
 from emit_sparse_jacobian import derivative_file, header
-from emit_sparse_taylor_slab import ROOT, field, model_literal, models
+from emit_sparse_taylor_slab import ROOT, field, model_literal, models, with_fast
 from screen_sparse_jacobians import field_jet
 from shared_sparse_powers import add_shared_powers
 from verify_backward_physical_prefix import compile_modules
@@ -56,7 +56,7 @@ def sparse_group_fields(name,tube,with_gradient,args):
     for symbol,tag,polys in zip(('dD','dnR','dnZ'),'DRZ',field_jet(),strict=True):
         mod = name+tag
         deps.append(mod)
-        mods[mod] = header([inp],'Physical polynomial on a group',name,'DommaschkJacobian')+field(symbol,cols)+end
+        mods[mod] = with_fast(header([inp],'Physical polynomial on a group',name,'DommaschkJacobian')+field(symbol,cols)+end)
         if with_gradient:
             for axis,letter in enumerate('UZ'):
                 mod = name+tag+letter

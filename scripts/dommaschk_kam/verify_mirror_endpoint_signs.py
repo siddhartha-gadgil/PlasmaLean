@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 
 from bounce_mirror_pilot import Model, ONE, R0M, SCALE, ZERO, angle_models
-from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal, models
+from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal, models, with_fast
 from screen_sparse_reference_defects import sparse_fields
 from verify_backward_physical_prefix import compile_modules, union
 from verify_physical_trace_slabs import DESIGN, digest, save
@@ -280,7 +280,7 @@ def main():
             pieces = []
             for label,p in zip(('D','R','Z'),('dD','dnR','dnZ'),strict=True):
                 name = stem+label
-                src = header(stem,[INPUTS+'.'+inp])+field(p,cols)+tail
+                src = with_fast(header(stem,[INPUTS+'.'+inp])+field(p,cols)+tail)
                 pieces.append(compile_modules(cache/name,[(name,src,[])],[base[0]],
                                                [base[1]['key'],FIELDS],a,FIELDS))
             print(f'checked {stem}: all three full sparse polynomials',flush=True)

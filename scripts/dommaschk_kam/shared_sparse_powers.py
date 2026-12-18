@@ -3,8 +3,21 @@ from bounce_mirror_pilot import ONE
 from emit_sparse_taylor_slab import DATA, coefficients, model_literal
 
 
+def stored_chunks(text, powers='storedPowers'):
+    """Read the powers of every legacy chunk proof off the checked table `powers`. The fast proof
+    (`Fast.check`, one shared monomial table per polynomial) supersedes this; it applies only to
+    modules emitted with `proof='legacy'`."""
+    if 'apply Blocks.chunk ' not in text or 'Fast.blocks_of_check' in text:
+        raise ValueError("stored powers rewrite legacy chunk proofs: emit with proof='legacy'")
+    return text.replace('apply Blocks.chunk ',
+                        f'apply DommaschkStoredPowers.checkedChunk {powers} {powers}_checked ')
+
+
 def add_shared_powers(modules, inputs_module, namespace, columns, value='trial'):
-    """Replace each original block constructor by the proved table-lookup constructor."""
+    """Replace each original block constructor by the proved table-lookup constructor. Modules
+    with the fast proof (`Fast.check` shares its own monomial table) are left as they are."""
+    if not any('apply Blocks.chunk ' in body for body in modules.values()):
+        return dict(modules)
     source = DATA.read_text()
     terms = sum([coefficients(source,p) for p in ('dD','dnR','dnZ')],[])
     values = []
@@ -53,8 +66,7 @@ def storedPowers : Powers := ⟨''' + ',\n  '.join(values) + '⟩\n\n'
         if 'apply Blocks.chunk ' in body:
             body = body.replace('public import PlasmaLean.Design.'+inputs_module+'\n',
                                 'public import PlasmaLean.Design.'+name+'\n')
-            body = body.replace('apply Blocks.chunk ',
-                                'apply DommaschkStoredPowers.checkedChunk storedPowers storedPowers_checked ')
+            body = stored_chunks(body)
         result[key] = body
         if key == inputs_module:
             result[name] = text
