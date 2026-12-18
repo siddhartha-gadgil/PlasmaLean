@@ -13,7 +13,7 @@
 | Produces | the mapping of the manuscript's numbered results to Lean; a work plan for the new results (Theorem 1.2, Corollary 4.1, uniform Proposition 5.3, general formula of Proposition 5.2); the topological inputs located in TauCeti |
 | Difficulty | routine for assembly; hard for Theorem 1.2 (orbit closure and homology of the embedded torus) |
 | Status | assessment complete; formalization in progress on branch `exterior-rigidity-handoff` |
-| Lean evidence | existing declarations only (listed below); new modules to follow |
+| Lean evidence | `Theory/Fields/ExteriorPaper` (on demand), `Theory/Fields/RankSharpGeneral` (default build); see "Progress" |
 | Audit evidence | not audited |
 | Last updated | 18 December 2026: created |
 
@@ -109,3 +109,20 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
 5. Theorem 1.2, winding (`EmbeddedMagneticTorus`, `ExteriorWinding`) on TauCeti.
 6. Corollary 4.1 (`rank_dense_of_bad_orbit`), `exterior_torus_classification`, the build log, axiom
    audit and the report the brief requests (types, axioms, revision, remaining gaps).
+
+## Progress
+
+- **18 December 2026, items 1–2 compiled** (standard axioms only):
+  - `Theory/Fields/ExteriorPaper` (on demand; in `scripts/check_axioms_heavy.lean`):
+    `VacuumField.exterior_rigidity_unit` (Theorem 1.1 with `‖a‖ = 1`),
+    `VacuumField.rankForm_eq_zero_of_open` (`R(B) = 0` on one nonempty open set continues to `D`),
+    `VacuumField.rank_rigidity_unit`, and `VacuumField.rank_theorem` (Theorem 2.2 as printed: the
+    rotation, and a weakly quasisymmetric ball with `C²` flux inside **every** nonempty open
+    `W ⊆ D`).
+  - `Theory/Fields/RankSharpGeneral` (default build): `RankJet.isLeast_muOf_general`, the general
+    formula of Proposition 5.2, `min_{|u|₂ = 1} max_k |r_k · u| = 1 / max_{σ ∈ {±1}³} |N σ|₂` for
+    every invertible `3 × 3` matrix, via `exists_vertex_ge` (a convex function on a cube is
+    maximised at a vertex). `RankSharp.isLeast_muOf` is the case where the maximum is at `𝟙`.
+  - For the manuscript's Appendix C.4: `sharp_value` and `sharp_interval` are declared in
+    `Design/DommaschkQA2RRank`; `rankWeight_interval` and `rank_div_weight_interval` in
+    `Design/DommaschkQA2RConstants`.

@@ -88,6 +88,7 @@ public import PlasmaLean.Theory.Fields.FormCalculus
 public import PlasmaLean.Theory.Fields.QSRankIdentity
 public import PlasmaLean.Theory.Fields.RankJet
 public import PlasmaLean.Theory.Fields.RankSharp
+public import PlasmaLean.Theory.Fields.RankSharpGeneral
 public import PlasmaLean.Theory.Fields.QSAxisObstruction
 public import PlasmaLean.Theory.Fields.QSContinuation
 public import PlasmaLean.Theory.Fields.PotentialTheory
