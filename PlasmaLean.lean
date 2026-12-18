@@ -144,6 +144,7 @@ public import PlasmaLean.Theory.Fields.TorusFlow
 public import PlasmaLean.Theory.Fields.EmbeddedMagneticTorus
 public import PlasmaLean.Theory.Fields.ExteriorOrbitPeriod
 public import PlasmaLean.Theory.Fields.ExteriorFieldLines
+public import PlasmaLean.Theory.Fields.ExteriorWinding
 public import PlasmaLean.Sanity.FormCalculus
 public import PlasmaLean.Theory.Fields.FormTopology
 public import PlasmaLean.Sanity.FormTopology

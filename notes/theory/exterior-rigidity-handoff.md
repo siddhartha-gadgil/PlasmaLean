@@ -12,10 +12,10 @@
 | Dependency requirement | the compiled statements named, read with their hypotheses, to match the manuscript's quantifiers |
 | Produces | the mapping of the manuscript's numbered results to Lean; a work plan for the new results (Theorem 1.2, Corollary 4.1, uniform Proposition 5.3, general formula of Proposition 5.2); the topological inputs located in TauCeti |
 | Difficulty | routine for assembly; hard for Theorem 1.2 (orbit closure and homology of the embedded torus) |
-| Status | assessment complete; formalization in progress on branch `exterior-rigidity-handoff` |
-| Lean evidence | `Theory/Fields/ExteriorPaper` (on demand), `Theory/Fields/RankSharpGeneral` (default build); see "Progress" |
-| Audit evidence | not audited |
-| Last updated | 18 December 2026: created |
+| Status | items 1–4 and 6 compiled, item 5 partly (the homological classification `±μ`/`±λ` is open); branch `exterior-rigidity-handoff` |
+| Lean evidence | `Theory/Fields/ExteriorPaper`, `ExteriorTorusPaper` (on demand); `RankSharpGeneral`, `QSBallScaling`, `QSBallSharp`, `TorusFlow`, `EmbeddedMagneticTorus`, `ExteriorOrbitPeriod`, `ExteriorFieldLines`, `ExteriorWinding` (default build); see "Progress" |
+| Audit evidence | axiom audits (default and heavy) pass, standard axioms only; hidden-assumption check in "Progress" |
+| Last updated | 18 December 2026: created; items 1–4, 6 and part of 5 compiled |
 
 ## Provenance
 
@@ -38,8 +38,8 @@ the homology argument, and do not change the manuscript to fit existing Lean hyp
 | Prop 2.3 (`currents`) | Biot–Savart fields of compactly supported currents are exterior fields | `CurrentMeasure` route and `Potential.currents_density` (15 December) | cite both |
 | Prop 2.4 (`strong`) | strong QS ⇒ weak QS | `QSLinear.strong_to_weak` (keep `StrongNormalize`, `UsualStrong` apart) | cite |
 | §3, App. A | the multipole proof via a meridian-plane variation | Theorem 1.1 is proved by a different route (harmonic modes at a real pole) | keep; port Lemma 3.5 separately only if wanted |
-| Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | only the prescribed-angle version: `PoleJet.iota_eq_zero_of_rotation`, `exterior_iota_zero_about` (manuscript App. C.1) | **new** |
-| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | `rank_dense_about` (prescribed angle, `ι ≠ 0`) | **new**: `rank_dense_of_bad_orbit` |
+| Def. (1.4), Thm 1.2 (`twist`) | on an embedded magnetic torus `T ⊂ D` without zeros, every line is closed, all lines share one class, which is `±μ` (no transform) or `±λ` (transform 0); `V ⊂ D` forces `±λ` | closure, common class `k ≠ 0` in parameter coordinates, uniqueness of lines, transform `k₁/k₂` or none: `MagTorus.closed_field_lines`, `closedWinding_of_rotation` (default); with the rotation from Thm 1.1 or 2.2: `VacuumField.exterior_torus_classification`, `VacuumField.rank_torus_closed` (on demand) | **open**: `k = ±μ` or `±λ` in the preferred basis; `V ⊂ D ⇒ ±λ` |
+| Cor 4.1 (`dense`) | one line that never closes or winds nontrivially both ways ⇒ `{R ≠ 0}` open and dense in `D` | never-closing branch: `VacuumField.rank_dense_of_never_closes` (on demand) | **open**: the branch `p ≠ 0`, `q ≠ 0` (needs the preferred basis) |
 | Thm 5.1 (`point`) | QA2R: `0.194678178521 < R(B)(x_*) < 0.194678178522` | `DommaschkQA2R.rank_interval`, `no_QA2R_patch`, `no_QA2R_strong_patch`, `no_QA2R_usual_strong_patch` | cite |
 | Prop 5.2 (`quant`) | the sharp pointwise constant `μ_*`; general formula `min_{|v|=1} ‖Mv‖_∞ = 1 / max_σ |M⁻¹σ|` | `sharp_value`, `sharp_interval` (declared in `DommaschkQA2RRank`); adjugate bound `QSRank.abs_rankForm_mul_norm_le_max` | **new**: the general formula for every invertible 3 × 3 matrix; correct App. C.4 citations |
 | Prop 5.3 (`ball`) | uniform `δ ≥ c ρ²`, `ρ = min(r, 1/(2L))`, and an affine–quadratic pair attaining order `r²` | `VacuumField.ball_estimate` with a constant depending on `r` | **new**: weighted lemma, scaling, sharpness witness |
@@ -96,9 +96,10 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
   `03428ccf`, the brief's inspected revision.
 - The statements of Theorems 1.1, 1.2, Corollary 4.1 and the definition (1.4) were read in the
   manuscript and match the brief.
-- Not yet checked: the brief's claim that the alternative orbit argument needs no transversality
-  of the half-plane to `T` (with Schoenflies applied to the orbit itself, transversality is not
-  used in the winding step); the general formula of Proposition 5.2.
+- The general formula of Proposition 5.2 is now compiled (item 2).
+- The orbit-closure argument as formalized (item 4) uses no transversality of the half-plane to
+  `T` and no Sard theorem; it works on the parameter plane of the torus (below). The winding step
+  was not formalized, so the brief's transversality remark for it remains unchecked.
 
 ## Plan (branch `exterior-rigidity-handoff`)
 
@@ -149,3 +150,83 @@ explicit linear map `A = A₁ − (tr A₁) n ⊗ n` of the brief, with `ξ = v 
     orthogonal to `g` and `Hb + Jᵀg` (`= ∇p(x₀)`), so `p` itself is not needed. As the brief notes,
     the witness has a fixed Lipschitz constant `‖A‖`; it does not claim sharpness for every small
     prescribed `L`.
+- **18 December 2026, item 4 compiled** (Theorem 1.2, closure; default build, standard axioms only).
+  The orbit proof is separate from the homology argument, and works on the parameter plane `ℝ²` of
+  the torus rather than with charts on `T`:
+  - `Theory/Fields/TorusFlow`: the flow of a `ℤ²`-periodic `C¹` field on `ℝ²` (Picard–Lindelöf,
+    global by periodicity), its group law, Lipschitz bound and continuity; primitives with unit or
+    zero derivative along the flow; the return sets `Fix s = {p | Φ_s p − p ∈ ℤ²}`; and
+    `common_period`: if every `Fix s` is open, `U` grows at unit rate and one point returns at a
+    nonzero time, then all points return exactly at the multiples of one `A > 0` (discrete
+    subgroups of `ℝ` are cyclic).
+  - `Theory/Fields/EmbeddedMagneticTorus`: `MagneticTorus D B F`, a doubly periodic `C²`
+    immersion `F : ℝ² → ℝ³`, injective mod `ℤ²`, with image in `D`, `B` tangent and nonzero on
+    it. The pull-back `wX` of `X = B/|B|²` is a periodic `C¹` field. Closed forms pull back to
+    exact forms on `ℝ²` (`exists_primitive_pullback`).
+  - `Theory/Fields/ExteriorOrbitPeriod`: `RotationSymmetry D B a c` (vacuum, `a ≠ 0`, `[K, B] = 0`,
+    `K · B = 0` on `D`). The steps are:
+    - the torus misses the axis (`rot_ne_zero`);
+    - each line stays in its plane through the axis (`plane_invariant`);
+    - `β = B♭` and `η = (B × K)♭` have global primitives `U`, `H` on the parameter plane; `U` grows
+      at unit rate along `X` and `H` is conserved;
+    - `η = 0` at a maximum of the height `⟪a, F⟫` and along its line (`etaT_flow_eq_zero`);
+    - `(U, angle in the plane)` are local coordinates where `η = 0`, and `(U, H)` where `η ≠ 0`
+      (`exists_injOn_angle`, `exists_injOn_UH`);
+    - one return, from a limit point of the integer-time visits (`exists_return`);
+    - open return sets (`isOpen_fix`);
+    - the common period (`common_period_torus`) and a common class `k ≠ 0` (`orbit_class`).
+  - `Theory/Fields/ExteriorFieldLines`:
+    - `curve_unique`: integral curves of a `C¹` field on an open set are unique;
+    - `reparam`: the change of time from `X` to `B`;
+    - **`closed_field_lines`**: there are `A > 0` and `k ∈ ℤ² \ {0}` with `Φ_A p = p + k` for all
+      `p`. Through each `F p` the `B`-line `δ` lies on the torus and returns exactly at the times
+      `τ ℤ`, `τ > 0`. Every integral curve of `B` in `D` through `F p` equals `δ`. Its parameter
+      lift `L` satisfies `L(u + τ) = L u + k`.
+- **18 December 2026, item 5 in part** (default build, standard axioms only).
+  `Theory/Fields/ExteriorWinding`:
+  - `HasTransform L ι` (`|Q| → ∞` and `P/Q → ι`).
+  - `hasTransform_iff_of_periodic`: a lift with `L(t + τ) = L t + (p, q)` has a transform iff
+    `q ≠ 0`, and then it is `p/q`.
+  - Regression tests:
+    - `meridian_no_transform` together with `meridian_ratio_tendsto_zero` (Lean's `t/0 = 0`
+      tends to `0`, so the `|Q| → ∞` clause is needed);
+    - `longitude_transform`;
+    - `hasTransform_shear` (shearing by `k` meridians shifts the transform by `k`, so the value
+      depends on the basis).
+  - `ClosedWinding D B F` packages the conclusion: `closedWinding_of_rotation`,
+    `winding_of_rotation`.
+
+  **Not formalized:** that `k` is `±μ` (no transform) or `±λ` (transform `0`) in the preferred
+  basis `μ = ker(H₁T → H₁V)`, `λ = ker(H₁T → H₁E)`, and that `V ⊂ D` forces `±λ`. This needs:
+  - `H₁(V) ≅ ℤ` and `H₁(E) ≅ ℤ`, and the basis property by Mayer–Vietoris with collars, for an
+    embedded solid torus;
+  - primitivity of embedded essential curves on `T²`;
+  - the innermost-orbit argument with the Jordan disc of the planar orbit;
+  - a period map from `H₁` to integrals of closed forms.
+
+  TauCeti supplies the general tools (Schoenflies, Mayer–Vietoris, `H₁` of `S¹ × S¹`, collars),
+  but assembling them for an embedded solid torus is a large singular-homology development.
+  Until it exists, the class is computed only in the given parametrization, where its two
+  coordinates can both be nonzero.
+- **18 December 2026, item 6** (`Theory/Fields/ExteriorTorusPaper`, on demand, standard axioms
+  only):
+  - `VacuumField.exterior_torus_classification` (Theorem 1.2's closure and winding, with the
+    rotation from Theorem 1.1);
+  - `VacuumField.rank_torus_closed` (the same from `R(B) = 0` on one open set, rotation from
+    Theorem 2.2);
+  - `VacuumField.rank_dense_of_never_closes`: Corollary 4.1 when one line on a magnetic torus
+    never returns. Then `S = {x ∈ D | R(B) x ≠ 0}` is open and `D ⊆ closure S`. There is no
+    quasisymmetry hypothesis, and `R` may vanish on `T`.
+
+  The branch "closes with `p ≠ 0` and `q ≠ 0`" waits on the preferred basis.
+- **Hidden-assumption check** (as the brief asks):
+  - No return time, orbit class, transform or global potential is assumed: the return comes from
+    `exists_return`, the class from `orbit_class`, and `U`, `H` are constructed on the simply
+    connected parameter plane.
+  - The torus hypotheses are `C²`, periodic, injective mod `ℤ²`, an immersion, in `D`, tangent to
+    `B` and with `B ≠ 0`. No flux label and no intersection with a QS region are assumed.
+  - The only uniform constants are bounds of continuous periodic functions.
+  - `HasTransform` requires `|Q| → ∞` explicitly.
+  - The rotation enters only through `RotationSymmetry`, so the Theorem 1.1 and Theorem 2.2 routes
+    stay separate.
+

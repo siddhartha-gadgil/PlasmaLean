@@ -119,12 +119,16 @@ parametrized by `F`, in a vacuum region `D` carrying a rotation symmetry. Then t
 time `A > 0` and a nonzero lattice vector `k` with `flow A p = p + k` for every parameter `p`
 (all lines have the same class `k`). Through each point `F p` there is a field line `δ` of
 `B` lying on the torus that is periodic with exact period set `τ ℤ`, `τ > 0`, and every
-integral curve of `B` in `D` through `F p` equals `δ`. -/
+integral curve of `B` in `D` through `F p` equals `δ`. The line lifts to the parameter plane
+as `u ↦ p + L u` with `L (u + τ) = L u + k`: after one period it has gone once around the
+common class `k`. -/
 theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B a c) :
     ∃ A > 0, ∃ k ∈ latt, k ≠ 0 ∧ (∀ p, flow (hT.pField hR.vac) A p = p + k) ∧
       ∀ p, ∃ τ > 0, ∃ δ : ℝ → Space, δ 0 = F p ∧ (∀ u, HasDerivAt δ (B (δ u)) u) ∧
         (∀ u, δ u ∈ range F) ∧ Function.Periodic δ τ ∧
         (∀ u, δ u = δ 0 ↔ ∃ n : ℤ, u = n * τ) ∧
+        (∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = F (p + L u)) ∧
+          ∀ u, L (u + τ) = L u + k) ∧
         ∀ γ : ℝ → Space, γ 0 = F p → (∀ u, HasDerivAt γ (B (γ u)) u ∧ γ u ∈ D) → γ = δ := by
   set hV := hT.pField hR.vac
   obtain ⟨A, hA, hfix⟩ := hT.common_period_torus hR hV
@@ -145,7 +149,8 @@ theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B
   obtain ⟨τ, hτ, θ, hθ0, hθs, hθn, hδ⟩ := reparam hA (by positivity)
     (hT.continuous_inv_normsq hR hV p) hwm hwA hγ'
   have hδ0 : γ (θ 0) = F p := by simp only [γ, hθ0, flow_zero]
-  refine ⟨τ, hτ, fun u => γ (θ u), hδ0, hδ, fun u => ⟨_, rfl⟩, fun u => ?_, fun u => ?_, ?_⟩
+  refine ⟨τ, hτ, fun u => γ (θ u), hδ0, hδ, fun u => ⟨_, rfl⟩, fun u => ?_, fun u => ?_,
+    ⟨fun u => flow hV (θ u) p - p, ?_, ?_, fun u => ?_, fun u => ?_⟩, ?_⟩
   · simp only [hθs, hγA (θ u)]
   · change γ (θ u) = γ (θ 0) ↔ _
     rw [hδ0]
@@ -159,6 +164,11 @@ theorem closed_field_lines (hT : MagneticTorus D B F) (hR : RotationSymmetry D B
       have := hT.periodic p _ hmem
       simp only [γ]
       rw [← this, add_sub_cancel]
+  · exact ((continuous_flow_time hV p).comp θ.continuous).sub continuous_const
+  · simp only [hθ0, flow_zero, sub_self]
+  · simp only [γ, add_sub_cancel]
+  · simp only [hθs, flow_add, hkA]
+    abel
   · intro g hg0 hg
     exact curve_unique hR.vac.isOpen (hR.vac.contDiffOn.of_le (by norm_num)) hg
       (fun u => ⟨hδ u, hT.mem _⟩) (t₀ := 0) (by rw [hg0, hδ0])

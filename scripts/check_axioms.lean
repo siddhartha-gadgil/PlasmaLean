@@ -1094,3 +1094,12 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_poleTest
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_rank_of_poleTest
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_about_of_poleTest
+#print axioms PlasmaLean.Fields.TorusFlow.common_period
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.exists_return
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.isOpen_fix
+#print axioms PlasmaLean.Fields.MagTorus.MagneticTorus.orbit_class
+#print axioms PlasmaLean.Fields.MagTorus.closed_field_lines
+#print axioms PlasmaLean.Fields.MagTorus.hasTransform_iff_of_periodic
+#print axioms PlasmaLean.Fields.MagTorus.meridian_no_transform
+#print axioms PlasmaLean.Fields.MagTorus.closedWinding_of_rotation
+#print axioms PlasmaLean.Fields.MagTorus.not_rotation_of_never_closes

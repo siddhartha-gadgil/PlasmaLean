@@ -227,6 +227,7 @@ import PlasmaLean.Theory.Fields.PoleJetCore
 import PlasmaLean.Theory.Fields.PoleJetModes
 import PlasmaLean.Theory.Fields.ExteriorRigidityFull
 import PlasmaLean.Theory.Fields.ExteriorPaper
+import PlasmaLean.Theory.Fields.ExteriorTorusPaper
 import PlasmaLean.Design.DommaschkQA2RRank
 import PlasmaLean.Design.DommaschkQA2RConstants
 
@@ -866,3 +867,6 @@ run_cmd do
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about
 #print axioms PlasmaLean.Vacuum.VacuumField.exterior_iota_zero_about_of_rank
 #print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_about
+#print axioms PlasmaLean.Vacuum.VacuumField.exterior_torus_classification
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_torus_closed
+#print axioms PlasmaLean.Vacuum.VacuumField.rank_dense_of_never_closes
