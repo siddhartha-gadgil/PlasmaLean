@@ -11,7 +11,7 @@ from bounce_mirror_pilot import Model, R0M, angle_models
 from emit_position_slabs import step
 from emit_rectangular_jacobian import CLOCK
 from emit_sparse_jacobian import derivative_file, header
-from emit_sparse_taylor_slab import ROOT, field, model_literal, models
+from emit_sparse_taylor_slab import ROOT, field, model_literal, models, with_fast
 from screen_sparse_jacobians import field_jet
 from shared_sparse_powers import add_shared_powers
 from verify_backward_physical_prefix import compile_modules
@@ -55,7 +55,7 @@ def jet_files(label,i,data):
     fields = []
     for symbol,tag,jet in zip(('dD','dnR','dnZ'),'DRZ',field_jet(),strict=True):
         n = ns+tag
-        files[n] = begin([inp],'Sparse QA2R field on the output tube')+field(symbol,cols)+end
+        files[n] = with_fast(begin([inp],'Sparse QA2R field on the output tube')+field(symbol,cols)+end)
         fields.append(n)
         for axis,d in enumerate('UZ'):
             n = ns+tag+d

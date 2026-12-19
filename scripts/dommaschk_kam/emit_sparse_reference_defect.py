@@ -7,7 +7,7 @@ from math import comb
 
 from bounce_mirror_pilot import Model, SCALE, ZERO
 from emit_sparse_taylor_slab import (DATA, DEST, RECORD, coefficients, field, inputs,
-                                     model_literal, models)
+                                     model_literal, models, with_fast)
 
 STEM = 'DommaschkReferenceFirst'
 HEADER = '''/-
@@ -63,8 +63,8 @@ def emit():
     values = {}
     for name, suffix in [('dD','D'),('dnR','R'),('dnZ','Z')]:
         text = field(name, columns, input_name='reference')
-        files[STEM+suffix] = (HEADER + 'public import PlasmaLean.Design.' + STEM + 'Inputs\n' +
-                              COMMON + text + '\n' + END)
+        files[STEM+suffix] = with_fast(HEADER + 'public import PlasmaLean.Design.' + STEM + 'Inputs\n' +
+                                       COMMON + text + '\n' + END)
         values[name] = sum(models(coefficients(DATA.read_text(), name), columns), ZERO)
     imports = ['public import PlasmaLean.Design.'+STEM+s+'\n' for s in ('D','R','Z')]
     out = HEADER + ''.join(imports) + 'public import PlasmaLean.Design.DommaschkTaylorResidual\n' + COMMON

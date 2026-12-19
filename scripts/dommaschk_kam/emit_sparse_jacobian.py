@@ -7,7 +7,9 @@ import json
 from operator import add
 from string import Template
 from bounce_mirror_pilot import ZERO
-from emit_sparse_taylor_slab import BLOCK, DATA, DEST, RECORD, coefficients, inputs, model_literal, models
+import emit_sparse_taylor_slab
+from emit_sparse_taylor_slab import (BLOCK, DATA, DEST, RECORD, blocks_proof, chunk_proof,
+                                     coefficients, inputs, model_literal, models, with_fast)
 
 
 PREFIX = 'DommaschkJacobian'
@@ -52,8 +54,10 @@ def derivative(terms, axis):
     return out
 
 
-def derivative_file(source, name, axis, blocks, namespace=PREFIX, inputs_module="DommaschkBounceTaylorFirstInputs", context="DommaschkBounceTaylorFirst"):
+def derivative_file(source, name, axis, blocks, namespace=PREFIX, inputs_module="DommaschkBounceTaylorFirstInputs", context="DommaschkBounceTaylorFirst", proof=None):
     variable = ['dU', 'dZ'][axis]
+    proof = proof or emit_sparse_taylor_slab.PROOF
+    final = blocks_proof(name, len(blocks), proof)
     out = header([inputs_module], 'First forward trial-tube spatial derivative' if namespace == PREFIX else 'Full trial-tube spatial derivative', namespace, context)
     out += f'abbrev {name} := {variable} {source}\n\n'
     total = ZERO
@@ -63,21 +67,16 @@ def derivative_file(source, name, axis, blocks, namespace=PREFIX, inputs_module=
         tag = f'{name}{start}'
         head = blocks[j]
         total = head + total
-        out += f'''def {tag} : Model := {model_literal(total)}
-
-private theorem {tag}_checked : Blocks {FORMAT} trial ({name}.drop {start}) {tag} := by
-  apply Blocks.chunk {BLOCK} ({model_literal(head)}) {suffix}
-  · constructor <;> apply eq_of_beq <;> kernel_fact
-  · exact {suffix + '_checked' if j < len(blocks)-1 else 'Blocks.nil'}
-  · constructor <;> apply eq_of_beq <;> kernel_fact
-
-'''
+        out += f'def {tag} : Model := {model_literal(total)}\n\n'
+        if proof == 'legacy':
+            out += (f'private theorem {tag}_checked : Blocks {FORMAT} trial ({name}.drop {start}) {tag} := by\n'
+                    + '\n'.join(chunk_proof(head, suffix, j == len(blocks) - 1)) + '\n\n')
         suffix = tag
     out += f'''/-- The derivative enclosure covers the full trial tube at every normalized time. -/
-theorem {name}_checked : Blocks {FORMAT} trial {name} {name}0 := {name}0_checked
+theorem {name}_checked : Blocks {FORMAT} trial {name} {name}0 :={final}
 
 '''
-    return out + f'end PlasmaLean.Design.{namespace}\n'
+    return with_fast(out + f'end PlasmaLean.Design.{namespace}\n')
 
 
 def matrix_certificate(source_models, step, *, namespace=PREFIX, start=None, dependencies=None,

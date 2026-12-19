@@ -10,7 +10,7 @@ import subprocess
 
 from bounce_mirror_pilot import HEIGHTS, Model, R0M, SCALE, angle_models
 from emit_sparse_taylor_slab import RECORD, ROOT, field, model_literal
-from shared_sparse_powers import add_shared_powers
+from shared_sparse_powers import add_shared_powers, stored_chunks
 from verify_backward_physical_prefix import compile_modules as compile_or_reuse, union
 from verify_mirror_endpoint_signs import gap_proof, header
 from verify_physical_trace_slabs import DESIGN, ALLOWED, artifact_hashes, digest, key_of, save
@@ -97,11 +97,10 @@ def own_fields(args,index,tag,cols):
         packages.append(reuse)
     for label,p in zip('DRZ',('dD','dnR','dnZ'),strict=True):
         leaf=stem+label
-        src=header(stem,[INPUTS+'.'+inp])+field(p,cols)+tail
+        src=header(stem,[INPUTS+'.'+inp])+field(p,cols,proof='legacy')+tail
         if index!=315:
             src=src.replace(INPUTS+'.'+inp,POWERS+'.'+stem+'Stored')
-            src=src.replace('apply Blocks.chunk ',
-                            'apply DommaschkStoredPowers.checkedChunk storedPowers storedPowers_checked ')
+            src=stored_chunks(src)
         packages.append(compile_modules(args.cache/leaf,[(leaf,src,[])],list({base[0],reuse[0]}),
                                         [FIELDS,reuse[1]['key']],args,FIELDS))
     return stem,[FIELDS+'.'+stem+s for s in 'DRZ'],packages

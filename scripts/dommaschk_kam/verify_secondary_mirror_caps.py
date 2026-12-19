@@ -9,7 +9,7 @@ import subprocess
 
 from bounce_mirror_pilot import HEIGHTS, SCALE
 from emit_position_slabs import step
-from emit_sparse_taylor_slab import ROOT, RECORD, field, model_literal
+from emit_sparse_taylor_slab import ROOT, RECORD, field, model_literal, with_fast
 from verify_backward_physical_prefix import compile_modules, union
 from verify_mirror_endpoint_signs import ARCHIVE, endpoint_data, gap_proof, header, point_proof
 from verify_physical_trace_slabs import DESIGN, digest, save
@@ -63,7 +63,7 @@ def snapshot(task, *, label, traces, keys, cache, args):
     fields = []
     for suffix,poly in zip('DRZ',('dD','dnR','dnZ'),strict=True):
         n = name+suffix
-        source = header(name,[INPUTS+'.'+inp])+field(poly,columns)+end
+        source = with_fast(header(name,[INPUTS+'.'+inp])+field(poly,columns)+end)
         fields.append(compile_modules(cache/n,[(n,source,[])],[base[0]],
                                       [base[1]['key'],FIELDS],args,FIELDS))
     imports = ['PlasmaLean.Design.DommaschkMirrorBracketSlab',

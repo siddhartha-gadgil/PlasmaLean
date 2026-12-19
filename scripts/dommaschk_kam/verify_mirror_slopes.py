@@ -12,6 +12,7 @@ from emit_sparse_forward_jacobian import emit
 from emit_sparse_jacobian import derivative, derivative_file
 from emit_sparse_taylor_slab import RECORD, ROOT, model_literal, models
 from screen_sparse_jacobians import field_jet
+from shared_sparse_powers import stored_chunks
 from verify_backward_physical_prefix import compile_modules
 from verify_physical_trace_slabs import DESIGN, JACOBIAN_PACKAGE, accepted, digest, upstream
 
@@ -56,7 +57,7 @@ set_option Elab.async false
         for j,letter in enumerate('CS'):
             symbol='angle'+tag+letter
             blocks=models(derivative(jet[0],j+2),columns)
-            original=derivative_file(scalar,symbol,j,blocks,ns,jac+'Inputs','DommaschkJacobian')
+            original=derivative_file(scalar,symbol,j,blocks,ns,jac+'Inputs','DommaschkJacobian',proof='legacy')
             marker='abbrev '+symbol+' := '
             _,found,body=original.partition(marker)
             if not found or not body.endswith(end):
@@ -65,8 +66,7 @@ set_option Elab.async false
             if not body.startswith(spatial+' '+scalar+'\n'):
                 raise ValueError('unexpected polynomial in derivative generator')
             body=body.removesuffix(end).replace(spatial+' '+scalar,'d'+letter+' '+scalar,1)
-            terms.append(marker+body.replace('apply Blocks.chunk ',
-                f'apply DommaschkStoredPowers.checkedChunk {jac}.storedPowers {jac}.storedPowers_checked '))
+            terms.append(marker+stored_chunks(body, f'{jac}.storedPowers'))
     return ns,head+''.join(terms)+end
 
 

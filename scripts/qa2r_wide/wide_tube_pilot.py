@@ -12,7 +12,12 @@ For every requested slab this script
 3. checks every emitted inequality again with ``fractions.Fraction`` (``validate``);
 4. writes Lean modules that prove, for that slab, the two-sided bound on the frame-reduced
    Jacobian on the whole trial ball (P1) and ``FieldBounds`` (P2), and for each group of
-   consecutive slabs the chain over ``PositionFrameWide.valid``;
+   consecutive slabs the chain over ``PositionFrameWide.valid``. With ``--layout merged`` (the
+   default) a slab is three modules, ``F###Tube`` (rectangle, eighteen polynomial enclosures,
+   directional bounds), ``TraceResidualWideForward###`` (reference line, nine enclosures,
+   residual, central bounds) and ``F###``, so Lean starts three times per slab instead of 34;
+   ``--layout split`` writes the 34 modules of the archived campaign, with the same
+   declarations;
 5. optionally compiles the modules with ``lean`` (at most ``--jobs`` processes) and records
    wall time, peak memory and the ``#print axioms`` output.
 
@@ -45,10 +50,13 @@ sys.path.insert(0, str(HERE))
 from bounce_mirror_pilot import Model, R0M, SCALE, ZERO, angle_models  # noqa: E402
 from bounce_phase_frame import FRAME_SCALE, affine_frame, shifted_jump  # noqa: E402
 from emit_sparse_jacobian import derivative, matrix_certificate  # noqa: E402
-from emit_sparse_taylor_slab import DATA, coefficients, field, model_literal, models  # noqa: E402
+from emit_sparse_taylor_slab import (DATA, coefficients, field, model_literal, models,  # noqa: E402
+                                     with_fast)
 from emit_sparse_trace_defect_samples import emit_selected  # noqa: E402
 from screen_sparse_reference_defects import enclosing_box, residual_models  # noqa: E402
 
+import assemble_chain  # noqa: E402
+import emit_sparse_taylor_slab  # noqa: E402
 import wide_trace  # noqa: E402
 
 PACKAGE = "WideTube"
@@ -461,7 +469,41 @@ open DommaschkBounceTaylor DommaschkJacobian
     if name != source:
         out += f"/-- The formal derivative enclosed in this module. -/\nabbrev {name} : SP := {lean}\n\n"
     out += field(name, columns, input_name, terms=terms)
-    return out + f"\nend PlasmaLean.Design.{namespace}\n"
+    return with_fast(out + f"\nend PlasmaLean.Design.{namespace}\n")
+
+
+def merge(files, name, parts):
+    """Replace the modules `parts` of `files` by one module `name`: one licence header, the
+    union of their imports, then their bodies in dependency order, each in its own `section`, so
+    its `open` and `set_option` lines stay scoped; the declarations keep their names. Imports of
+    a part elsewhere in `files` now import `name`."""
+    local = re.compile(rf"^public import {PACKAGE}\.(\w+)$", re.MULTILINE)
+    texts = {p: files.pop(p) for p in parts}
+    imports, bodies = [], []
+    while texts:
+        part = next(p for p, t in texts.items() if not set(local.findall(t)) & set(texts))
+        text = texts.pop(part)
+        assert text.startswith(LICENSE), part
+        head, body = text[len(LICENSE):].split("\n\n", 1)
+        for line in head.split("\n"):
+            assert line.startswith("public import "), (part, line)
+            if line.removeprefix(f"public import {PACKAGE}.") not in parts and line not in imports:
+                imports.append(line)
+        opened = "@[expose] public section\n"
+        assert body.count(opened) == 1 and "noncomputable section" not in body, part
+        bodies.append("section\n\n" + body.replace(opened, "") + "\nend\n")
+    files[name] = LICENSE + "\n".join(imports) + "\n\n@[expose] public section\n\n" + "\n".join(bodies)
+    for other, text in files.items():
+        if other != name and set(local.findall(text)) & set(parts):
+            seen, lines = set(), []
+            for line in text.split("\n"):
+                found = local.fullmatch(line)
+                if found and found[1] in parts:
+                    line = f"public import {PACKAGE}.{name}"
+                if not line.startswith("public import ") or line not in seen:
+                    seen.add(line)
+                    lines.append(line)
+            files[other] = "\n".join(lines)
 
 
 def frame_literal(frame):
@@ -931,9 +973,16 @@ def main():
                         help="assumed entrance radii of the groups that do not start at slab 0")
     parser.add_argument("--root", type=Path, default=ROOT / ".lake" / "qa2r-wide" / "pilot")
     parser.add_argument("--output", type=Path, default=HERE / "results" / "wide_tube_pilot.json")
+    parser.add_argument("--layout", choices=("split", "merged"), default="merged",
+                        help="34 modules per slab (archived campaign) or three")
+    parser.add_argument("--proof", choices=("fast", "legacy"), default=emit_sparse_taylor_slab.PROOF,
+                        help="polynomial certificates: one Fast.check, or a theorem per chunk (archived)")
+    parser.add_argument("--joined-above", type=int, default=16,
+                        help="groups longer than this get the chunked chain of assemble_chain.py")
     parser.add_argument("--compile", action="store_true")
     parser.add_argument("--jobs", type=int, default=8)
     args = parser.parse_args()
+    emit_sparse_taylor_slab.PROOF = args.proof
     if not 1 <= args.jobs <= 22:
         parser.error("at most 22 Lean processes (about 2.5 GB each)")
     trace = wide_trace.load(args.trace)["slabs"]
@@ -967,13 +1016,19 @@ def main():
             records.append(record)
         files[group] = rows_module(group, slabs, records, start, note)
         for k, (slab, record) in enumerate(zip(slabs, records)):
-            files.update(tube_modules(slab))
-            files.update(central_modules(slab))
-            files[slab.stem] = slab_module(slab, group, k, record)
+            tube, central = tube_modules(slab), central_modules(slab)
+            own = {**tube, **central, slab.stem: slab_module(slab, group, k, record)}
+            if args.layout == "merged":
+                merge(own, slab.stem + "Tube", list(tube))
+                merge(own, slab.res, list(central))
+            files.update(own)
             claims += [f"{slab.stem}.{t}" for t in
                        ("checked", "abs_quadratic", "neg_le_quadratic", "field_bounds",
                         "physical_step")]
-        name, text = chain_module(group, slabs)
+        if len(slabs) > args.joined_above:
+            name, text = assemble_chain.source(group, first, len(slabs), 8)
+        else:
+            name, text = chain_module(group, slabs)
         files[name] = text
         claims += [f"{name}.{t}" for t in ("steps", "field_bounds", "trajectory")]
         report["groups"].append(dict(

@@ -9,7 +9,7 @@ import subprocess
 
 from bounce_mirror_pilot import HEIGHTS, Model, R0M
 from emit_position_slabs import step
-from emit_sparse_taylor_slab import ROOT, field, model_literal
+from emit_sparse_taylor_slab import ROOT, field, model_literal, with_fast
 from screen_mirror_prefix_signs import gap_model
 from shared_sparse_powers import add_shared_powers
 from verify_backward_physical_prefix import compile_modules, union
@@ -93,7 +93,7 @@ def gap(name,tube,args):
     src += 'def trial : Inputs := ⟨'+', '.join(map(model_literal,cols))+'⟩\n'+end
     mods = {inp:src}
     for lab,poly in zip('DRZ',('dD','dnR','dnZ'),strict=True):
-        mods[name+lab] = header(name,['PlasmaLean.Design.'+inp])+field(poly,cols)+end
+        mods[name+lab] = with_fast(header(name,['PlasmaLean.Design.'+inp])+field(poly,cols)+end)
     mods = add_shared_powers(mods,inp,name,cols)
     files = []
     for n,decl in mods.items():
