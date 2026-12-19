@@ -1,0 +1,2208 @@
+% A self-contained source. Run latexmk -pdf on this file.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,enumitem,microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=242mm,centering,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{xcolor,xurl,tikz,needspace}
+\definecolor{inkblue}{RGB}{25,60,103}
+\usepackage[colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  bookmarksnumbered=true,pdfencoding=auto,psdextra,
+  pdfauthor={Siddhartha Gadgil and Vamsi Pritham Pingali},
+  pdftitle={Exterior vacuum magnetic fields cannot be exactly quasisymmetric and twisted}]{hyperref}
+\urlstyle{tt}
+\input glyphtounicode
+\pdfgentounicode=1
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pa}{\partial}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rot}{\mathcal K}
+\newcommand{\ph}{\varphi}
+\newcommand{\nom}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\Plink}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/exterior-rigidity-paper/#1}{\nom{#2}}}
+\newcommand{\Fld}[1]{\Plink{PlasmaLean/Theory/Fields/#1.lean}{#1}}
+\newcommand{\Dsg}[1]{\Plink{PlasmaLean/Design/#1.lean}{#1}}
+\newcommand{\Proj}{\mbox{\textsc{PlasmaLean}}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\jot}{4pt}
+\setlength{\parindent}{15pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Quasisymmetry and rotational transform]{Exterior vacuum magnetic fields cannot be\\ exactly quasisymmetric and twisted}
+\author{Siddhartha Gadgil}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India, and Emergence Research}
+\email{gadgil@iisc.ac.in}
+\author{Vamsi Pritham Pingali}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India}
+\email{vamsipingali@iisc.ac.in}
+\subjclass[2020]{Primary 78A30, Secondary 31B05, 82D10, 68V15}
+\keywords{Stellarators, quasisymmetry, vacuum magnetic fields, rotational transform, harmonic functions, formal verification}
+\thanks{OpenAI's ChatGPT and Anthropic's Claude played a substantial
+role in the discovery and proof of these results and in the preparation
+of this paper. We describe their contributions at the end.}
+\date{}
+\begin{document}
+\begin{abstract}
+One approach to nuclear fusion is to confine a hot plasma in a
+stellarator. Can external coils make the magnetic field lines wind
+both ways round a torus and at the same time give the field the
+symmetry used to control the drift of charged particles?
+
+Suppose the field of a compactly supported steady current is weakly
+quasisymmetric on a ball in the unbounded vacuum region. Let a solid
+torus have boundary in that region, with the field tangent and
+nowhere zero on the boundary. We prove that every field line on
+the boundary closes. The lines go either once
+round the tube or once the long way, with no net turn in the other
+direction. If the whole solid torus lies in the vacuum region,
+only the latter possibility occurs.
+
+The key is a rigidity theorem for exterior vacuum fields decaying
+as $O(|x|^{-3})$. A differential identity on a ball forces the
+field to be invariant under rotations about a line and perpendicular
+to the circles of rotation. The roots of a binary form determine
+the direction of the line. The next term of the expansion at
+infinity fixes its position. For a rational vacuum field which
+fails the decay hypothesis, the same identity rules out weak
+quasisymmetry on every open set. All the numbered results, including the exterior rigidity theorem,
+the theorem on field lines on a torus and the calculation for this
+example, also have proofs in Lean.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{intro}
+
+One of the difficulties in producing energy by nuclear fusion is
+to keep a very hot plasma away from the walls of its container.
+A charged particle spirals round a magnetic field line. Why not
+bend a tube into a circle and arrange that all the field lines
+are circles going the long way round it? Unfortunately the centre
+of the spiral, the \emph{guiding centre}, drifts. For one choice
+of field direction positive ions drift upwards and electrons
+downwards. Reversing the direction of travel along the line
+does not help!
+
+In 1951 Spitzer proposed bending the tube into a figure of eight
+\cite{pppl,spitzer}. The idea was to let the drift on one part
+of the journey compensate for that on another. This was the
+origin of the \emph{stellarator}. In a modern stellarator one
+shapes the external coils so that a field line winds round the
+tube as it goes the long way round. A tokamak obtains this
+winding with the help of a large current in the plasma
+\cite{helander,ipw}.
+
+The mean number of turns round the tube per circuit the long
+way is the \emph{rotational transform} $\iota$. Why do we want
+$\iota\ne0$? Picture a tube of circular cross-section. At the
+top an upward drift takes an ion towards the wall. At the bottom
+the very same drift takes it away from the wall. Our circular
+field lines stay at a fixed height. Now imagine a field line
+which starts at the top and makes half a turn round the tube
+in each circuit ($\iota=1/2$). After one circuit it is at the
+bottom. For an ion following this line the two changes in distance
+from the wall can cancel.
+
+There is a catch. On entering a region of stronger field a
+particle can turn back before it ever reaches the other side.
+Here an ideal tokamak has an advantage. By Noether's theorem,
+rotational symmetry gives a conserved momentum. For the
+guiding centre, one term in it measures the magnetic flux
+labelling the nested tori to which the field is tangent.
+The other is proportional to the velocity along the field.
+At a turning point the latter vanishes, so to this order
+successive turning points lie on the same torus. Can we retain this
+advantage without rotational symmetry?
+
+Boozer \cite{boozer81,boozer} observed that quite different
+fields can give the same drift orbits. In suitable coordinates
+one can ask that just the field \emph{strength} be independent
+of one angle. This is the idea of \emph{quasisymmetry}. It leads
+to an approximate conservation law for the guiding centre
+\cite{approx,jacobson}. N\"uhrenberg and Zille \cite{nz} found
+numerical examples of nearly quasisymmetric fields in 1988.
+We give the short calculation of the drift between turning
+points in Section~\ref{particles}.
+
+Can the coils which provide a nonzero rotational transform
+also give \emph{exact} quasisymmetry?
+Consider just the vacuum field of the coils, before introducing
+the plasma. Suppose the field is tangent and nowhere zero on
+the surface of our tube and one line closes after going round
+the tube once and the long way twice. We show that even
+a small ball of quasisymmetry, possibly far from the tube, is
+impossible. There is a proviso. We must be able to go from the
+ball and from the surface of the tube to infinity without passing
+through the currents. This is where the gaps between coils matter.
+
+\subsection{A symmetry on a ball}
+Let $D\subset\R^3$ be connected and open. By a \emph{vacuum field}
+we mean a $C^2$ vector field on $D$ satisfying
+$\dv B=\curl B=0$. We call it an \emph{exterior vacuum field} if
+$B\not\equiv0$, $D$ contains the complement of a closed ball and
+\[
+                         B(x)=O(|x|^{-3})\quad\text{at infinity}.
+\]
+The field of a compactly supported steady current has this decay
+(Proposition~\ref{currents}).
+
+We use the following local version of \emph{weak quasisymmetry}
+\cite{bkm,rhb}. On a nonempty open set $U\subset D$ we ask for a
+nowhere zero $C^1$ vector field $\xi$ and a $C^2$ function $\psi$
+such that
+\begin{equation}\label{weak}
+       \dv\xi=0,\qquad B\times\xi=-\nabla\psi,\qquad
+       \xi(|B|)=0 .
+\end{equation}
+Here $|B|$ is required to be differentiable on $U$.
+The flow of $\xi$ preserves volume and field strength. Wherever
+$\dd\psi\ne0$, the fields $B$ and $\xi$ span the tangent planes to
+the levels of $\psi$. We allow $\dd\psi$ to vanish, even identically.
+
+\begin{theorem}[Exterior rigidity]\label{rigid}
+If an exterior vacuum field is weakly quasisymmetric on $U$, there
+is a line $L=c+\R a$, $|a|=1$, such that the generator of rotations
+$K(x)=a\times(x-c)$ satisfies
+\begin{equation}\label{rotation}
+                  [K,B]=0,\qquad K\cdot B=0\qquad\text{on }D.
+\end{equation}
+\end{theorem}
+
+The first equation says that rotating a point rotates the field
+vector with it, for as long as the arc stays in $D$. In particular
+$D$ itself need have no symmetry. The second equation says that a
+field line off $L$ stays in a plane through $L$. One should keep
+both equations in mind. In cylindrical coordinates $(R,\ph,z)$
+the circular field $R^{-1}e_\ph$ satisfies the first about the
+$z$-axis and violates the second. Its domain misses the entire axis.
+
+\subsection{How to count the two turns}\label{requirements}
+A surface to which $B$ is tangent is called a \emph{magnetic
+surface}. Where do tori enter? A compact connected component
+of a regular level of $\psi$ in \eqref{weak} is a magnetic torus.
+Indeed $B,\xi$ form a tangent frame. The surface is therefore
+orientable and, by Poincar\'e--Hopf, has Euler characteristic
+zero. Hence it is a torus.
+The flow of $\nabla\psi/|\nabla\psi|^2$ then carries it to
+nearby levels since $\psi$ increases at unit speed.
+
+The existence of a first torus is a separate hypothesis.
+In fact no such compact component can lie in a ball contained
+in $D$. There $B=\nabla f$, and at a maximum of $f$ on the
+component we would have $0=\dd f(B)=|B|^2$, a contradiction.
+
+Conversely, a magnetic torus need not be a level of $\psi$.
+For the circular field above, $\xi=-e_z$ and $\psi=\log R$
+satisfy \eqref{weak}. The levels are cylinders, yet every torus
+of revolution about the $z$-axis is magnetic.
+
+We assume only that $B$ is tangent and nowhere zero on a torus
+$T$ of the following kind. It may even be disjoint from the
+domain of $\psi$. Let $T=\pa V$,
+where $V$ is the image of a smooth embedding of
+$\overline{\mathbb D}\times S^1$ in $\R^3$ and $\mathbb D$ is
+the unit disc. Write $E=\R^3\setminus\operatorname{int}V$.
+
+Suppose a line on $T$ comes back to its starting point.
+How many times did it go round the tube? It is tempting to
+read off the answer from the embedding. But we can turn each
+disc through the angle $\ph$ as we go round the $S^1$ factor
+with angle $\ph$. This changes the answer by one turn per
+circuit, without moving the tube at all.
+
+The embedding of $T$ \emph{as a subset of space} resolves this
+ambiguity. In Figure~\ref{winding}, $\mu$ bounds a disc inside
+the tube, and $\lambda$ bounds one outside it. For a knotted tube
+the latter may need a surface of higher genus. Thus take generators
+of the following two kernels, with integral coefficients,
+\begin{equation}\label{cycles}
+ \begin{aligned}
+ \Z\mu&=\ker\big(H_1(T)\longrightarrow H_1(V)\big),\\
+ \Z\lambda&=\ker\big(H_1(T)\longrightarrow H_1(E)\big).
+ \end{aligned}
+\end{equation}
+Mayer--Vietoris, using collars, identifies $H_1(T)$ with
+$H_1(V)\oplus H_1(E)$ since $H_2(\R^3)=H_1(\R^3)=0$.
+Thus $H_1(V)\simeq H_1(E)\simeq\Z$ and the two classes form
+a basis, unique up to signs \cite{perrella}. They are usually called the meridian and
+the preferred longitude. We fix their signs once and for all.
+
+\begin{figure}[!ht]
+\centering
+\begingroup
+\definecolor{deep}{HTML}{15334F}
+\definecolor{long}{HTML}{076A7B}
+\definecolor{merid}{HTML}{BC441F}
+\definecolor{flow}{HTML}{623F8D}
+\definecolor{pale}{HTML}{E3EFF3}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth,text=deep]
+\path[use as bounding box] (0,0) rectangle (15.52,4.92);
+\draw[deep!20,line width=.46pt] (7.38,.15)--(7.38,4.81);
+\begin{scope}[shift={(3.49,2.37)},scale=1.1]
+% Orthographic view of a round torus, R=1.86, r=.49.
+\pgfmathsetmacro{\ssin}{sin(34)}
+\pgfmathsetmacro{\ccos}{cos(34)}
+\def\outline#1{plot[domain=0:360,samples=121,variable=\t,smooth cycle]
+({1.86*cos(\t)+(#1)*.49*\ssin*cos(\t)/sqrt(1-(\ccos*cos(\t))^2)},
+ {1.86*\ssin*sin(\t)+(#1)*.49*sin(\t)/sqrt(1-(\ccos*cos(\t))^2)})}
+\def\topcircle{(0,{.49*\ccos}) ellipse[x radius=1.86cm,y radius={1.86*\ssin cm}]}
+\shade[even odd rule,top color=pale!55,middle color=pale,bottom color=long!58!deep!85,
+shading angle=12] \outline{1} \topcircle;
+\shade[even odd rule,top color=long!70!deep,middle color=long!32!pale,bottom color=pale!55,
+shading angle=12] \topcircle \outline{-1};
+\draw[deep!80,line width=.51pt] \outline{1};
+\draw[deep!80,line width=.51pt] \outline{-1};
+\draw[white,line width=2.5pt] \topcircle;
+\draw[long,line width=1.35pt] \topcircle;
+\draw[long,->,line width=1.65pt] plot[variable=\t,domain=68:94,samples=16]
+({1.86*cos(\t)},{1.86*\ssin*sin(\t)+.49*\ccos});
+\draw[long,->,line width=1.65pt] plot[variable=\t,domain=250:283,samples=16]
+({1.86*cos(\t)},{1.86*\ssin*sin(\t)+.49*\ccos});
+\pgfmathsetmacro{\cutangle}{-40}
+\pgfmathsetmacro{\vis}{atan(\ssin/(-\ccos*sin(\cutangle)))}
+\def\sectioncurve#1#2{plot[variable=\t,domain=#1:#2,samples=65,smooth]
+({(1.86+.49*cos(\t))*cos(\cutangle)},
+ {(1.86+.49*cos(\t))*\ssin*sin(\cutangle)+.49*\ccos*sin(\t)})}
+\draw[merid!90!deep,dash pattern=on 2pt off 1.55pt,line width=.8pt]
+\sectioncurve{\vis+90}{\vis+270};
+\draw[white,line width=2.6pt]\sectioncurve{\vis-90}{\vis+90};
+\draw[merid,line width=1.4pt]\sectioncurve{\vis-90}{\vis+90};
+\draw[merid,->,line width=1.7pt]\sectioncurve{5}{52};
+\draw[long,thin] (-1.315,1.141)--(-1.90,1.75)--(-2.06,1.75);
+\node[long,anchor=east,inner sep=1.5pt] at (-2.06,1.75) {$\lambda$};
+\draw[merid,thin] (1.701,-1.064)--(2.18,-1.63)--(2.35,-1.63);
+\node[merid,anchor=west,inner sep=1.5pt] at (2.35,-1.63) {$\mu$};
+\end{scope}
+\begin{scope}[shift={(8.64,1.05)}]
+\fill[flow!3] (0,0) rectangle (6,3);
+\draw[deep!35,thin] (0,3)--(6,3)--(6,0);
+\draw[deep!42,thin,dashed] (3,0)--(3,3);
+\draw[long,->,line width=.92pt] (0,0)--(6.58,0);
+\draw[merid,->,line width=.92pt] (0,0)--(0,3.55);
+\node[long] at (3,-.70) {Turns along $\lambda$};
+\node[merid,anchor=west] at (.12,3.46) {Turns along $\mu$};
+\node[below left,inner sep=3pt] at (0,0) {$0$};
+\node[below] at (3,0) {$1$};
+\node[below] at (6,0) {$2$};
+\node[left] at (0,3) {$1$};
+\draw[flow,line width=1.13pt] (0,0)--(6,3);
+\draw[flow,->,line width=1.45pt] (1,.5)--(1.87,.935);
+\draw[flow,->,line width=1.45pt] (4,2)--(4.87,2.435);
+\fill[flow] (0,0) circle (1.68pt) (6,3) circle (1.68pt);
+\node[flow] at (4.70,.85) {$\displaystyle\iota=\frac12$};
+\end{scope}
+\end{tikzpicture}%
+\endgroup
+\caption{A field line of class $\mu+2\lambda$ makes one
+turn round the tube and two the long way. The graph on the
+right shows its lift, with both angles measured in turns.
+The endpoints represent the same point of $T$.}\label{winding}
+\end{figure}
+
+Choose a parametrisation $F\colon(\R/\Z)^2\longrightarrow T$
+whose two coordinate circles give $\mu,\lambda$, respectively.
+We can always arrange this by an integral linear change of
+parameters. For a solution $\dot x=B(x)$ on $T$, lift
+$F^{-1}(x(t))$ to $(\theta(t),\ph(t))\in\R^2$. The two
+net turns up to time $t$ are
+\[
+       P(t)=\theta(t)-\theta(0),\qquad Q(t)=\ph(t)-\ph(0).
+\]
+They count the poloidal and toroidal turns, respectively. A change
+of parametrisation preserving the chosen basis adds a bounded
+amount to each count. Indeed, the difference of the two maps from
+$T$ to $(\R/\Z)^2$ induces zero on $H_1$, so it lifts to a map
+from the compact torus to $\R^2$.
+
+We say that the \emph{rotational transform} on $T$ is $\iota\in\R$
+if for every starting point
+\begin{equation}\label{turns}
+       |Q(t)|\longrightarrow\infty,\qquad
+       \frac{P(t)}{Q(t)}\longrightarrow\iota
+       \qquad(t\longrightarrow+\infty).
+\end{equation}
+Thus all lines must give the same limit. When the two mean winding
+rates exist and the second is nonzero, this is their ratio
+\cite{windings}. On a closed line of class $p\mu+q\lambda$ we
+get $p/q$ if $q\ne0$. When $q=0$ the denominator stays bounded
+and the transform is undefined. Merely knowing where the line
+returns after one toroidal turn loses any integral number of
+poloidal turns \cite{lopez,ws}.
+
+\begin{theorem}[Field lines on a torus]\label{twist}
+Under the hypotheses of Theorem~\ref{rigid}, suppose that $T\subset D$
+is a magnetic torus on which $B$ is nowhere zero. Every field line
+on $T$ is closed. Oriented by $B$ and traversed once, the lines
+all represent the same class. There are just two possibilities.
+\begin{enumerate}
+\item The class is $\pm\mu$. The rotational transform is undefined.
+\item The class is $\pm\lambda$. The rotational transform is zero.
+\end{enumerate}
+If $V\subset D$, only \textup{(ii)} is possible.
+\end{theorem}
+
+In particular, the line drawn in Figure~\ref{winding} cannot occur.
+The distinction between the two cases matters. On a round torus
+about $L$, perpendicularity to the circles of rotation would make
+every field line follow a small circle. It would make no progress
+at all the long way round. We do not assume that the solid torus
+bounded by a magnetic surface is free of current.
+
+If a field line starts close to $T$, will it stay close?
+For a general analytic divergence-free field on $\R^3$,
+Enciso, Luque and Peralta-Salas
+\cite[Definition~6.1 and Corollary~6.3]{elp} give a sufficient
+condition. Suppose we can choose an analytic parametrisation $F$
+as above in which $\dot\theta$ and $\dot\ph$ are constant on $T$,
+with $\dot\ph\ne0$. Then \eqref{turns} gives
+$\iota=\dot\theta/\dot\ph$. Their hypothesis on the winding
+is stronger than $\iota\ne0$. It excludes all rational values,
+including $1/2$ in Figure~\ref{winding}, and also irrational
+numbers too well approximated by rationals.
+
+With a further twist condition on how the field varies across
+$T$, they prove that there are magnetic tori arbitrarily close
+to $T$ on both sides. Choose one on each side. A field line
+starting between them stays there for all time. Indeed, it
+cannot cross either torus since the unique field line through
+each point of that torus lies on it. A charged particle can
+still drift across it.
+
+\subsection{Where the line of symmetry comes from}\label{guide}
+Neither $\xi$ nor $\psi$ need be defined near infinity. We
+eliminate them. Write $Bf=B\cdot\nabla f$ and set
+\begin{equation}\label{rank}
+ q=|B|^2,\quad p=Bq,\quad w=Bp,\qquad
+ \cR(B)\,\dd x_1\wedge\dd x_2\wedge\dd x_3
+                 =\dd q\wedge\dd p\wedge\dd w.
+\end{equation}
+The symmetry commutes with $B$. Hence it annihilates $q$ and
+its first two derivatives along a field line. Their differentials
+have a common kernel direction. It is the identity $\cR(B)=0$
+that travels to infinity by real analyticity.
+
+There the field is the gradient of a harmonic function. If its
+first term is a dipole, say $x_3/|x|^3$, we can already guess the
+direction of the axis. But the dipole may vanish. The first term
+then has the form $H(x)/|x|^{2\ell+1}$ for a homogeneous harmonic
+polynomial $H$ of degree $\ell>1$. In general such a polynomial
+has no axis of symmetry.
+
+Here is the useful accident. The denominators single out the
+complex conic $x_1^2+x_2^2+x_3^2=0$ in $\CP^2$. A harmonic
+polynomial is determined by its restriction to this conic. There
+are $2\ell$ zeros counted with multiplicity. The equation
+$\cR(B)=0$ and harmonicity give two ways of computing the order
+of $\nabla H\cdot\nabla H$ at a zero of $H$. Comparing them
+shows that each zero of $H$ has multiplicity $\ell$. The two
+points thus obtained determine the direction of the axis.
+
+What about its position? Even the translated dipole
+\[
+ \frac{x_3}{|x-ce_1|^3}
+       =\frac{x_3}{|x|^3}+\frac{3c x_1x_3}{|x|^5}
+           +O(|x|^{-4})
+\]
+has a second term which breaks the symmetry about the $z$-axis.
+We choose the origin so as to remove this freedom at the outset.
+If a later term breaks the symmetry, the first such term satisfies
+a linear equation. In a plane through the axis the only possible
+solutions are precisely the two derivatives obtained by translation.
+This is the main step of Section~\ref{multipoles}.
+
+Only now do we use the torus (Section~\ref{geometry}). A plane through
+the axis cuts the torus in closed field lines if the intersection
+is transverse. The disc bounded by an innermost curve tells us
+which of the two turns is missing. To pass from one such line to
+all lines we use two consequences of the vacuum equations.
+Nearby lines close by conservation of area with a weight in the
+plane. The circulation of the field fixes a common period after
+a change of speed.
+
+The explicit field in Section~\ref{example} has circulation $2\pi$
+on arbitrarily large circles. The decay hypothesis fails, yet
+\eqref{rank} still helps. At one rational point $\cR(B)$ is $3$
+modulo $11$. This rules out exact quasisymmetry in every ball.
+We also determine how fast the errors in \eqref{weak} can tend to
+zero as a ball about this point shrinks.
+
+\subsection{Relation with earlier work}
+In Boozer angles \cite{boozer81,boozer,rsb} the field lines on
+each torus are straight and $B^\flat$ restricts to a form with
+constant coefficients. Quasisymmetry asks that $|B|$ depend on
+the torus and on a single fixed integral linear combination of
+the two angles. See Landreman and Paul \cite{lp} and Wechsung
+et al.\ \cite{coils} for close numerical approximations.
+
+Garren and Boozer \cite{gb0,gb} found an overdetermined system
+at third order in an expansion about a closed magnetic axis.
+The conjecture associated with their work concerns exact
+quasisymmetry in a volume in magnetohydrostatic equilibrium.
+For constructions and obstructions near an axis or a surface see
+\cite{jsl,ls,ph,surface,dzw}. Other approaches vary the force
+balance equation \cite{cdg}, prescribe the symmetry \cite{admiss},
+or study the field strength along a line \cite{kdv}.
+
+In a recent preprint Zhang \cite[Definition~1.1, Theorem~1.3 and
+Corollary~1.7]{zhang} proves axisymmetry under global hypotheses
+on a solid torus and excludes vacuum equilibria satisfying those
+hypotheses. In particular the symmetry preserves the one-form
+dual to $B/|B|$, the flux levels are nested around a closed
+magnetic axis, and the pressure is constant on them. No extension
+to infinity is assumed there. Our hypothesis at infinity lets us
+work with \eqref{weak} on a ball, without an axis or a foliation
+given in advance. It also gives the orthogonality in
+\eqref{rotation}. Our proof is independent of that preprint.
+
+\subsection*{Acknowledgements}
+Both authors acknowledge partial support from the DST FIST
+program--2021 \mbox{[TPN-700661]}. The second-named author
+(Pingali) is also grateful to ANRF for support via a MATRICS
+grant \mbox{(ANRF/ARGM/2025/000313/MTR)}. The first-named author (Gadgil)
+thanks Emergence AI, a grant from Renaissance Philanthropy and the
+Indian Institute of Science for the AI tokens used in this work.
+
+\Needspace{12\baselineskip}
+\section{From a symmetry to an equation for the field}\label{setting}
+
+\begin{proposition}\label{rankzero}
+For a vacuum field on any connected open $D$, weak
+quasisymmetry on a nonempty open subset implies $\cR(B)=0$
+throughout $D$.
+\end{proposition}
+\begin{proof}
+Let $\omega$ be the volume form. Both $B$ and $\xi$ preserve it,
+and $\iota_\xi\iota_B\omega=-\dd\psi$. Hence
+\begin{equation}\label{commute}
+ \iota_{[\xi,B]}\omega
+   =\mathcal L_\xi(\iota_B\omega)
+   =\dd(\iota_\xi\iota_B\omega)=0 .
+\end{equation}
+As $\xi q=0$, we have $\xi p=B(\xi q)=0$ and $\xi w=B(\xi p)=0$.
+This proves the assertion on the open set, since $\xi$ never
+vanishes there. Each component of $B$ is harmonic, so the
+coefficient in \eqref{rank} is real analytic on $D$.
+\end{proof}
+
+The determinant is polynomial in $B$ and its derivatives through
+order three. In particular, we can use it even where $|B|$ fails
+to be differentiable. For exterior fields we shall prove the
+converse in the following precise sense.
+
+\begin{theorem}\label{rankrig}
+Suppose $B$ is an exterior vacuum field and $\cR(B)=0$ on a nonempty
+open $U\subset D$. Then \eqref{rotation} holds throughout $D$,
+and every nonempty open subset of $D$ contains a ball on which
+\eqref{weak} holds.
+\end{theorem}
+
+Combining the first conclusion with Proposition~\ref{rankzero}
+proves Theorem~\ref{rigid}. Before proving Theorem~\ref{rankrig}
+in Section~\ref{multipoles}, we clarify two of the hypotheses.
+
+\subsection{Which vacuum component?}
+\begin{proposition}\label{currents}
+Let $J\in C^1_c(\R^3,\R^3)$ satisfy $\dv J=0$. Its Biot--Savart
+field is a vacuum field off $\operatorname{supp}J$ and is
+$O(|x|^{-3})$ at infinity.
+\end{proposition}
+\begin{proof}
+In units with permeability one, put $G(x)=(4\pi|x|)^{-1}$,
+$A=G*J$ and $B=\curl A$. Then $\dv A=G*(\dv J)=0$ and
+$-\Delta A=J$, giving the vacuum equations off the support.
+The extra power of decay comes from
+$\int J_i=\int\dv(y_iJ)=0$. Indeed
+\[
+ B(x)=\int_{\R^3}\big(\nabla G(x-y)-\nabla G(x)\big)
+                                      \times J(y)\,\dd^3y .
+\]
+For $|x|>2|y|$ the difference is $O(|y|\,|x|^{-3})$ by
+homogeneity of $D^2G$. This applies to the whole support of $J$
+when $|x|$ is sufficiently large.
+\end{proof}
+
+Thus for any number of coils of positive thickness we take the
+unbounded component of the complement of their current support.
+If it contains a magnetic torus as in Theorem~\ref{twist}, the
+field there is automatically nontrivial. A path to infinity in the
+vacuum suffices. We never have to move a whole torus through a gap.
+
+\subsection{Two uses of the word strong}
+In the usual strong condition the generator also preserves
+$B^\flat=B\cdot\dd x$ \cite{bkm,rhb,jacobson}. In vacuum,
+$\mathcal L_u B^\flat=\dd(B\cdot u)$. With $u=-\xi$, the convention
+called \nom{StrongQS} in \Proj{} \cite{plasma} allows this inner
+product to vary between surfaces. Its equations are
+\begin{equation}\label{sq}
+ B\times u=\nabla\psi,\qquad \dv u=0,\qquad B\cdot u=C_s(\psi)
+\end{equation}
+with $u$ nowhere zero, $u,C_s$ of class $C^1$ and $\psi$ of
+class $C^2$. For instance $B=(0,0,1)$, $u=(0,-1,x_1)$ and
+$\psi=x_1$ satisfy \eqref{sq}, while
+$\mathcal L_u B^\flat=\dd x_1$.
+
+\begin{proposition}\label{strong}
+For a vacuum field, \eqref{sq} implies \eqref{weak} with
+$\xi=-u$ wherever $B\ne0$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{commute} gives $[u,B]=0$. Thus
+\[
+ u(|B|^2)=(\mathcal L_u B^\flat)(B)
+          =C_s'(\psi)B(\psi)=0 .\qedhere
+\]
+\end{proof}
+
+On an interval where $C_s$ has no zeros one may even divide
+$u$ by $C_s(\psi)$ and replace $\psi$ by $F(\psi)$ with
+$F'=1/C_s$. The new generator is divergence-free since $u\psi=0$,
+and its inner product with $B$ is one.
+
+\Needspace{13\baselineskip}
+\section{Finding the axis of rotation}\label{multipoles}
+
+Here we prove Theorem~\ref{rankrig}. By analyticity we have
+$\cR(B)=0$ on $D$. We shall use a potential only near infinity.
+A loop in the rest of $D$ may link a coil and have nonzero
+circulation.
+
+\subsection{The first term at infinity}
+The exterior of a ball is simply connected. Write $B=\nabla\Phi$
+there. Integration along rays and along arcs of length at most
+$\pi r$ on $|x|=r$ shows that $\Phi$ has a common limit at
+infinity. Subtract it. Then $\Phi=O(r^{-2})$.
+
+\begin{lemma}\label{kelvin}
+For some $\ell\ge1$ there is a convergent expansion
+\begin{equation}\label{series}
+ t^{-\ell-1}\Phi(x/t)=\sum_{j\ge0}t^j\Phi_j(x),\qquad
+ \Phi_j(x)=\frac{H_{\ell+j}(x)}{|x|^{2\ell+2j+1}},
+\end{equation}
+where $H_d$ is a homogeneous harmonic polynomial of degree $d$
+and $H_\ell\ne0$. For small positive $t$ it holds with all
+derivatives on compact subsets of $\R^3\setminus\{0\}$.
+Every coefficient of $\cR$ applied to the gradient of this
+series is zero.
+\end{lemma}
+\begin{proof}
+The Kelvin transform $|y|^{-1}\Phi(y/|y|^2)$ is harmonic off
+the origin and $O(|y|)$ there. Remove the singularity and take
+its Taylor series \cite[Chapters 2, 4 and 5]{abr}. Comparing
+degrees shows that each term is harmonic. Some term is nonzero,
+as otherwise $B$ would vanish on $D$. Inverting gives
+\eqref{series}, including convergence of derivatives.
+Dilating the argument and scaling the potential preserve the
+vanishing of \eqref{rank}. Its coefficient is a polynomial in
+derivatives of the potential, so we may compare powers of $t$.
+\end{proof}
+
+In particular $\cR(\nabla\Phi_0)=0$. We first extract the
+direction of the axis from just this equation.
+
+\subsection{Removing the denominators}\label{weights}
+Put
+\[
+ S=x_1^2+x_2^2+x_3^2,\qquad H=H_\ell,\qquad
+ m=2\ell+1,\qquad G=\nabla H\cdot\nabla H .
+\]
+Thus $\Phi_0=S^{-m/2}H$. We work over $\C$, extending the dot
+product bilinearly. The cone $\cN=\{S=0\}$ has no nonzero real
+points. Why is it useful?
+
+First, a homogeneous harmonic polynomial is determined by its
+restriction to $\cN$. Indeed a polynomial vanishing there is
+divisible by $S$ (divide in $x_3$ and evaluate the linear remainder
+at the two roots for generic $x_1,x_2$). If $H=S^aP$ with $a\ge1$
+maximal and $P$ homogeneous of degree $d$, then
+\[
+  0=\Delta H=S^{a-1}\big(2a(2d+2a+1)P+S\Delta P\big)
+\]
+contradicts maximality. Apply this to a difference.
+
+Second, we can compare the zeros of $H$ on the cone with those
+of $G$. Why should $G$ enter? The very first differentiation gives
+$S^{m+1}q=mH^2+SG$ for the field $\nabla\Phi_0$. Thus $G$
+is what remains after removing the leading term and dividing by $S$.
+
+\begin{lemma}\label{coneformula}
+At each $x\in\cN\setminus\{0\}$ and for every $v$ with $x\cdot v=0$,
+\begin{equation}\label{coneidentity}
+          \ell H(x)\,\dd G_x(v)=2(\ell-1)G(x)\,\dd H_x(v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let us work backwards. Euler's identity gives
+\[
+  (\dd H\wedge\dd G)_x(x,v)
+     =\ell H(x)\,\dd G_x(v)-2(\ell-1)G(x)\,\dd H_x(v).
+\]
+Thus \eqref{coneidentity} will follow if $\dd H\wedge\dd G$
+vanishes on pairs of vectors tangent to $S=0$. Equivalently,
+we want $\dd S\wedge\dd H\wedge\dd G=0$ at points of the
+punctured cone. Where $H\ne0$ we may use $H^2$ in place of $H$,
+and the formula for $q$ gives us precisely this square.
+
+By \eqref{rank} we have $\dd q\wedge\dd p\wedge\dd w=0$.
+The chain rule gives the same identity for any three functions
+$X,Y,Z$ of $q,p,w$. We need $X$ to agree with $S$ to first
+order along the cone. For $Y,Z$ it suffices to recover the
+\emph{values} of $H^2,G$ there, since wedging with $\dd S$
+will discard any multiples of $\dd S$ in their differentials.
+
+Differentiating twice more along $\nabla\Phi_0$ we obtain
+\begin{equation}\label{numtab}
+\begin{aligned}
+ S^{m+1}q       &=mH^2+SG,\\
+ S^{3m/2+2}p    &=m(3m+1)H^3+6mSHG+O(S^2),\\
+ S^{2m+3}w      &=m(3m+1)(5m+2)H^4+9m(5m+1)SH^2G+O(S^2).
+\end{aligned}
+\end{equation}
+For verification, the new numerator obtained from $S^{-a}P$,
+with $P$ homogeneous of degree $d$, is
+\[
+     (2a(m-\ell)-md)HP+S\nabla H\cdot\nabla P
+\]
+over $S^{a+m/2+1}$. Thus a multiple of $S^2$ in a numerator
+remains one at the next step.
+
+The powers of $H$ cancel in $q^3/p^2$, leaving a simple zero
+in $S$. In $qw/p^2$
+both powers cancel. Subtracting the constant term then exposes
+$SG/H^2$. Thus, near a point of the cone where $H\ne0$, put
+\[
+ X=\frac{(3m+1)^2}{m}\frac{q^3}{p^2},\qquad
+ Y=\frac{qX^{m+1}}m,\qquad
+ Z=\frac{Y}{cX}\left(\frac{3m+1}{5m+2}\frac{qw}{p^2}-1\right),
+\]
+where $c=(2-4m)/(m(3m+1)(5m+2))\ne0$. By \eqref{numtab}
+the expression in parentheses is $cSG/H^2+O(S^2)$.
+Hence these are rational functions, regular
+near the point in question, with
+\begin{equation}\label{regular}
+          X=S+O(S^2),\qquad Y=H^2+O(S),\qquad Z=G+O(S).
+\end{equation}
+Here $O(S^k)$ denotes $S^k$ times a regular function. All square
+roots have disappeared.
+
+By the chain rule $\dd X\wedge\dd Y\wedge\dd Z=0$ wherever
+the substitution is defined over $\R$, hence as a rational identity
+over $\C$. At $S=0$ the errors in $\dd Y,\dd Z$ are multiples
+of $\dd S$ and $\dd X=\dd S$. Consequently
+\begin{equation}\label{ambient}
+      0=2H\,\dd S\wedge\dd H\wedge\dd G\qquad\text{at }S=0.
+\end{equation}
+As $S$ has rank three the cone is irreducible. We may cancel
+$2H$ on a dense open subset and extend by continuity.
+
+This is an equality of \emph{ambient} forms at points of the
+cone. Its pullback would tell us nothing. Choose $u$ with
+$\dd S_x(u)=1$ and insert $(u,x,v)$ in the three-form. We get
+$(\dd H\wedge\dd G)_x(x,v)=0$, as desired.
+\end{proof}
+
+\subsection{The direction of the axis}\label{cone}
+The projectivisation of $\cN$ is a conic. We use the classical
+description of spherical harmonics by binary forms
+\cite{dennis,kw}. The point is to count the multiplicity of
+a root in two ways.
+
+\begin{lemma}\label{binary}
+There is a real unit vector $e$ such that $H|_{\cN}$ is a
+nonzero multiple of $(e\cdot x)^\ell|_{\cN}$. In particular $H$
+is invariant under rotations fixing $e$.
+\end{lemma}
+\begin{proof}
+Parametrise the conic by
+$[u:v]\mapsto[u^2-v^2:\ii(u^2+v^2):2uv]$.
+This is the quadratic Veronese embedding in different coordinates.
+The restriction of $H$ is a nonzero binary form of degree $2\ell$.
+Complex conjugation on the conic has no fixed points and preserves
+its zero divisor. In particular the multiplicity $\nu$ of any
+root satisfies $1\le\nu<2\ell$.
+
+Use the affine chart
+\[
+ N(t)=\tfrac12(1-t^2,\ii(1+t^2),2t),\qquad P=H\circ N.
+\]
+We may take the root under consideration to be finite, rotating
+the real coordinates if necessary. Indeed the real and imaginary
+parts of a nonzero null vector are orthogonal and have equal
+length.
+
+\Needspace{13\baselineskip}
+To compute $G\circ N$ we need the derivative of $H$ transverse
+to the cone. Here one must take a little care with the trace.
+The frame $N,N',N''$ is not orthonormal. Its only nonzero
+pairings, up to symmetry, are
+\[
+             N\cdot N''=-1,\qquad N'\cdot N'=1 .
+\]
+Thus the dual frame for the bilinear dot product is
+$-N'',N',-N$. Write $A=\nabla^2 H$ at $N(t)$.
+Contracting the Hessian with the frame and its dual gives
+\[
+ 0=\Delta H=A(N,-N'')+A(N',N')+A(N'',-N)
+           =A(N',N')-2A(N,N'').
+\]
+Differentiating Euler's identity in the direction $V$ gives
+$A(N,V)=(\ell-1)\dd H(V)$. Hence the chain rule gives
+\[
+ P''=A(N',N')+\dd H(N'')
+     =2A(N,N'')+\dd H(N'')=(2\ell-1)\dd H(N'').
+\]
+We now know all three derivatives. Using the same dual frame
+and $\dd H(N)=\ell P$, $\dd H(N')=P'$ yields
+\begin{equation}\label{binaryG}
+ G\circ N=\big(\dd H(N')\big)^2-2\dd H(N)\dd H(N'')
+         =(P')^2-\frac{2\ell}{2\ell-1}PP''.
+\end{equation}
+
+If $P$ starts with $a(t-t_0)^\nu$, the coefficient of
+$(t-t_0)^{2\nu-2}$ on the right is
+$a^2\nu(2\ell-\nu)/(2\ell-1)\ne0$. Thus $G\circ N$ has order
+$2\nu-2$. On the other hand, \eqref{coneidentity} along $N$ gives
+\[
+ \ell\,\frac{\dd(G\circ N)}{G\circ N}
+          =2(\ell-1)\frac{\dd P}{P}.
+\]
+Taking residues gives $\ell(2\nu-2)=2(\ell-1)\nu$, so $\nu=\ell$.
+
+There are exactly two roots, conjugate to one another. The two
+lines they represent span the complexification of a real plane.
+Take a real unit normal $e$ to this plane. The binary forms of
+$H$ and $(e\cdot x)^\ell$ have the same divisor and hence are
+proportional. For any rotation $g$ fixing $e$, the harmonic
+polynomial $H-H\circ g$ now vanishes on $\cN$. The observation
+at the start of Section~\ref{weights} finishes the proof.
+\end{proof}
+
+If the expansion stopped at $\Phi_0$, we would be done.
+Indeed $|x|$ is invariant under every rotation, so
+Lemma~\ref{binary} makes $\Phi_0$ invariant under rotations
+about $\R e$. Its gradient rotates with the point and is
+perpendicular to the circles of rotation. These are precisely
+the two identities \eqref{rotation} near infinity, and analyticity
+would give them on $D$. With higher terms present, even a
+translation of the dipole in Section~\ref{guide} shows why we
+have so far found only the \emph{direction} of the axis.
+
+\subsection{Choosing the origin before looking at the remaining terms}\label{origin}
+Take $e=e_3$ and write $R=(x_1^2+x_2^2)^{1/2}$, $z=x_3$.
+Set $f(R,z)=\Phi_0(R,0,z)$. To find the line parallel to $e_3$
+we only have to translate in the first two coordinates.
+There is a convenient way to do this without knowing anything
+about the symmetries of $\Phi_1$.
+
+\begin{lemma}\label{centre}
+There is a unique $c\perp e_3$ for which the expansion about $c$
+has
+\begin{equation}\label{normal}
+                \pa_{x_1}\Phi_1(e_3)=\pa_{x_2}\Phi_1(e_3)=0 .
+\end{equation}
+Its leading term is unchanged.
+\end{lemma}
+\begin{proof}
+Replacing $x$ by $x+tc$ in \eqref{series} replaces $\Phi_1$ by
+$\Phi_1+\pa_c\Phi_0$. The transverse Hessian of $\Phi_0$ at $e_3$
+is a scalar matrix by rotation invariance, and its scalar is
+\[
+ f_{RR}(0,1)=-\tfrac12 f_{zz}(0,1)
+            =-\tfrac12(\ell+1)(\ell+2)H(e_3)
+\]
+by harmonicity and homogeneity. This is nonzero. Indeed $H$ is a
+polynomial in $R^2,z$. If its lowest power of $R$ were $R^{2a}$
+with $a>0$, the transverse Laplacian would give an uncancelled
+term of degree $2a-2$ in $R$. This proves existence and uniqueness
+by solving two linear equations.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\subsection{The first term that could fail to be symmetric}\label{linear}
+With this origin, suppose $\Phi_j$ is the first term of
+\eqref{series} depending on the cylindrical angle $\ph$ in radians.
+What does the determinant tell us about $\Phi_j$?
+
+For a function $f$ in the $(R,z)$-plane let $V(f)$ be the column
+$(q,p,w)^t$ obtained by applying $f_R\pa_R+f_z\pa_z$ successively
+to $f$. Write
+\[
+    \dot V[g]=\left.\frac{\dd}{\dd s}\right|_{s=0}V(f+sg),
+             \qquad V=V(f).
+\]
+Translating $f$ translates $V(f)$, so $\dot V[f_R]=V_R$ and
+$\dot V[f_z]=V_z$. Each choice repeats a column in the
+determinant below. Are there other solutions?
+
+\begin{lemma}[Translations in a plane]\label{plane}
+Let $S=R^2+z^2$ and $f=S^{-m/2}H(R,0,z)$ as above.
+Suppose $g=S^{-m/2-j}E(R,z)$, where $j\ge1$ and $E$ is a
+nonzero homogeneous polynomial of degree $\ell+j$. If
+\begin{equation}\label{column}
+                   \det(V_R,V_z,\dot V[g])=0 ,
+\end{equation}
+then $j=1$ and $g$ is a linear combination of $f_R$ and $f_z$.
+\end{lemma}
+\begin{proof}
+We allow complex coefficients. At $(R,z)=(\ii,1)$ we have $S=0$ and
+$H(\ii,0,1)\ne0$ by Lemma~\ref{binary}. Let $b$ be the order of
+$E(R,1)$ at $\ii$, possibly zero. Comparing leading powers of
+$R-\ii z$ in \eqref{column} gives
+\begin{equation}\label{orders}
+       j(j-1)+2(m-1)b(j-1)+(m-1)^2b(b-1)=0 .
+\end{equation}
+Appendix~\ref{computation} gives the calculation. Only the leading
+monomials in $z+\ii R,z-\ii R$ enter it.
+
+All three summands are nonnegative integers. Hence $j=1$ and
+$b\le1$. In particular, a solution is determined by the two
+numbers $E(\ii,1)$ and $E_R(\ii,1)$, since a nonzero difference
+could not have a double zero. Thus the solution space has
+dimension at most two. Both $f_R$ and $f_z$ have the required
+denominator and numerator degree for $j=1$. They are independent,
+since $f_R(0,1)=0$, $f_z(0,1)\ne0$ and $f_{RR}(0,1)\ne0$
+by the proof of Lemma~\ref{centre}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{rankrig}]
+Consider the three columns of the differential of $(q,p,w)$
+in the directions $\pa_R,\pa_z,\pa_\ph$, for $R>0$, using the
+whole series \eqref{series}. The last column is zero through order
+$j-1$. In the coefficient of $t^j$ in the determinant we must
+therefore take the first two columns at order zero. What is the
+last column at order $j$?
+
+Any contribution involving only earlier terms disappears on
+differentiating in $\ph$. The term $\Phi_j$ can occur just once,
+with $\Phi_0$ in every other factor. Moreover, the angular part
+$R^{-2}A_\ph B_\ph$ of any gradient product vanishes to first
+order in a variation about two angle-independent functions.
+We can consequently compute this variation in the plane, with
+$\ph$ held fixed. Since its coefficients are independent of $\ph$,
+the last column at order $j$ is exactly
+\[
+                  \dot V[g],\qquad
+                  g(R,z)=\pa_\ph\Phi_j(R,\ph,z).
+\]
+This proves \eqref{column} for every angle. Fix one with $g\ne0$.
+Its numerator is homogeneous of degree $\ell+j$, so Lemma~\ref{plane} gives
+$j=1$ and $g=A f_R+C f_z$. But $g(0,1)=0$ since the point
+on the axis is independent of $\ph$, and $g_R(0,1)=0$ by
+\eqref{normal}. The first equality gives $C=0$ and the second
+$A=0$, a contradiction. This is why we chose the origin first.
+
+By convergence the potential is rotationally invariant near
+infinity about $L=c+\R e_3$ in the original coordinates. There
+$K\cdot B=K\Phi=0$. The identity extends throughout $D$ by
+analyticity. Since $DK$ is skew and $DB$ symmetric,
+\[
+       \nabla(K\cdot B)=(DK)^t B+(DB)^tK=[K,B].
+\]
+Finally take a small ball in the prescribed open set avoiding
+$L$ and the zeros of $B$. Such a ball exists by analyticity.
+The rotation field $K$ preserves volume and $|B|$, since its flow
+is isometric and commutes with $B$. Reading \eqref{commute}
+backwards, $\iota_K\iota_B\omega$ is closed on the ball. The
+Poincar\'e lemma supplies $\psi$ in \eqref{weak} with $\xi=K$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\section{What the plane of a field line tells us}\label{geometry}
+
+A plane cannot contain a field line dense on $T$. Why should
+it also rule out the closed line in Figure~\ref{winding}, which
+winds once round the tube in two circuits?
+
+\begin{proof}[Proof of Theorem~\ref{twist}]
+On the line $L$ of Theorem~\ref{rigid}, $[K,B]=0$ gives
+$a\times B=0$. A trajectory meeting $L$ stays on it by uniqueness.
+On $T$ it would move in one direction along $L$ at speed at least
+$\min_T|B|>0$, contradicting compactness. Thus $T$ misses $L$.
+By $K\cdot B=0$ each field line has constant angle about $L$.
+
+\smallskip
+\noindent\emph{One closed line suffices to determine the class.}
+The angle map $T\to S^1$ is nonconstant since $T$ cannot lie in a
+plane. Its image contains an arc. Take a regular value in this arc
+by Sard's theorem. The corresponding open half-plane with edge $L$
+cuts $T$ in finitely many circles. Each is a field line since
+$B$ is tangent and nowhere zero.
+
+Choose an innermost circle $C$. Its planar disc is contained in
+the half-plane and has interior disjoint from $T$. Hence the disc
+lies in $V$ or in $E$ (Figure~\ref{discs}). It need not lie in $D$.
+Since $\curl B=0$, the one-form $\beta=B^\flat|_T$ is closed.
+Orienting $C$ by the flow we have
+\begin{equation}\label{period}
+         \int_C\beta=\int_0^{\operatorname{period}(C)}
+                                      |B(x(t))|^2\,\dd t>0 .
+\end{equation}
+Thus $C$ is homologically nontrivial and, being simple, represents
+a primitive class. By \eqref{cycles} this class is $\pm\mu$ for
+a disc in $V$ and $\pm\lambda$ for one in $E$. If $V\subset D$,
+Stokes' theorem on a disc in $V$ would contradict \eqref{period}.
+Any other closed field line is disjoint from $C$ and has nonzero
+class by the same integral. Disjoint essential simple curves on a
+torus are parallel, and positivity in \eqref{period} fixes the sign.
+
+\begin{figure}[!ht]
+\centering
+\begingroup
+\definecolor{diskink}{HTML}{15334F}
+\definecolor{disklong}{HTML}{076A7B}
+\definecolor{diskmer}{HTML}{BC441F}
+\definecolor{diskfill}{HTML}{D5E8EF}
+\begin{tikzpicture}[font=\small,>=stealth,text=diskink,
+                    line join=round,line cap=round]
+\foreach \off in {0,7.78}{
+\begin{scope}[shift={(\off,0)}]
+\draw[very thin,diskink!24] (.42,-1.38) -- (7.16,-1.38)
+                            (.42,1.38) -- (7.16,1.38);
+\draw[diskink,line width=1.0pt] (.42,-1.52)--(.42,1.52);
+\node[left,inner sep=2pt] at (.42,.97) {$L$};
+\end{scope}}
+\begin{scope}[shift={(3.76,0)}]
+\node at (0,1.78) {\textup{(i)}\enspace The disc lies in $V$};
+\filldraw[fill=diskfill,draw=diskmer,line width=1.24pt]
+  (0,0) ellipse [x radius=1.80cm,y radius=1.01cm];
+\node at (0,0) {$V$};
+\node at (-2.55,-.77) {$E$};
+\draw[diskmer,line width=.55pt] (1.56,.505)--(2.08,.88)--(2.37,.88);
+\node[right,diskmer] at (2.37,.88) {$C$};
+\node at (0,-1.77) {$[C]\in\Z\mu,\quad q=0$};
+\end{scope}
+\begin{scope}[shift={(11.54,0)}]
+\node at (0,1.78) {\textup{(ii)}\enspace The disc lies in $E$};
+\filldraw[fill=diskfill,draw=diskink!78,line width=.6pt]
+  (0,0) ellipse [x radius=2.23cm,y radius=1.08cm];
+\filldraw[fill=white,draw=disklong,line width=1.24pt]
+  (0,0) ellipse [x radius=1.24cm,y radius=.56cm];
+\node at (0,0) {$E$};
+\node at (-1.69,0) {$V$};
+\node at (-2.55,-.77) {$E$};
+\draw[disklong,line width=.55pt] (1.074,.28)--(2.14,.93)--(2.38,.93);
+\node[right,disklong] at (2.38,.93) {$C$};
+\node at (0,-1.77) {$[C]\in\Z\lambda,\quad p=0$};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{Two possible sections by a half-plane with edge $L$.
+The shaded part belongs to the solid torus $V$. In each picture
+$C$ is an innermost curve of the section.}\label{discs}
+\end{figure}
+
+\smallskip
+\noindent\emph{Why does every line close?}
+Let $\mathcal P$ be the union of closed lines on $T$. Run the
+flow with velocity $B/|B|^2$ so that $\beta$ takes the value one
+on the velocity. All closed lines now have period $\int_C\beta$.
+Thus $\mathcal P$ is closed, being the fixed point set of this
+time map.
+
+It is also open. Near a closed line use cylindrical coordinates
+about $L$. By \eqref{rotation}, $B=B_R e_R+B_z e_z$ with
+coefficients locally independent of the angle. In the half-plane
+of the line we have
+\[
+            \pa_R(RB_R)+\pa_z(RB_z)=0 .
+\]
+Consequently the one-form
+$\alpha=R(B_R\,\dd z-B_z\,\dd R)$ is closed on a small planar
+annulus about the line. Its period is zero since it annihilates
+the tangent to the line. Thus $\alpha=\dd h$ there, with
+$\dd h\ne0$ after shrinking the annulus. Flow the circle for a
+short time by $\nabla h/|\nabla h|^2$ in the plane. This foliates
+a smaller annulus by level circles of $h$, all tangent to $B$.
+Small rotations of this annulus stay in $D$ by compactness and
+give closed lines by $[K,B]=0$. This fills a
+neighbourhood in space, hence also one in $T$.
+
+As $T$ is connected, $\mathcal P=T$. Counting turns over one
+period gives the assertions about $\iota$.
+\end{proof}
+
+Suppose we see just one field line on a torus going round
+as in Figure~\ref{winding}. What can we predict about a
+measurement of the field in a ball far away from the torus?
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{dense}
+Let $B$ be an exterior vacuum field and $T\subset D$ a magnetic
+torus on which $B$ is nowhere zero. Suppose that one field line
+on $T$ either never closes or closes with nonzero winding in
+\emph{both} directions. Then every open ball in $D$ contains a
+point at which
+\[
+          \cR(B)=\det\big(\nabla q,\nabla(Bq),\nabla(B(Bq))\big)
+                 \ne0,\qquad q=|B|^2 .
+\]
+In other words, the set of such points is open and dense in $D$.
+\end{corollary}
+\begin{proof}
+If the determinant vanished throughout some ball, the last
+assertion of Theorem~\ref{rankrig} would give a ball on which
+$B$ is weakly quasisymmetric. By Theorem~\ref{twist} our chosen
+line would then close and one of its two winding numbers would
+be zero. This contradicts either alternative. Openness follows
+from continuity.
+\end{proof}
+
+In particular the corollary applies whenever the rotational
+transform is defined and nonzero. Indeed, if the chosen line
+closes, its winding numbers $a,b$ satisfy $b\ne0$ and
+$a/b=\iota\ne0$ by \eqref{turns}. We do not assert that the determinant is
+nonzero at a prescribed point, even on the torus.
+
+In the next example we can compute the determinant directly.
+A single nonzero value will rule out quasisymmetry without
+our having to find a magnetic torus.
+
+\section{A vacuum field to which the exterior theorem does not apply}\label{example}
+
+\subsection{One point suffices}
+Consider the field called QA2R in \Proj{} \cite{plasma},
+\begin{equation}\label{qa}
+ B=\frac{(-y,x,0)}{x^2+y^2}+\sum_{k=0}^{41}a_k\nabla V_k
+          \qquad\text{on }D_*=\{x^2+y^2>0\}.
+\end{equation}
+The first term is locally $\nabla\ph$ in cylindrical coordinates.
+The $V_k$ are single-valued harmonic functions of Dommaschk type
+\cite{dom}. We give their normalisation and the 33 nonzero rational
+coefficients in Appendix~\ref{data}. In particular $B$ is rational
+and analytic on the connected set $D_*$.
+
+Integrate $B^\flat$ round a horizontal circle centred on the
+missing axis. The answer is $2\pi$ for every radius. Thus even
+the decay required in Theorem~\ref{rigid} fails. Proposition~\ref{rankzero}
+is still available.
+
+\begin{theorem}\label{point}
+At $x_*=(1,0,1/32)$ the field \eqref{qa} satisfies
+\[
+        0.194678178521<\cR(B)(x_*)<0.194678178522 .
+\]
+Consequently no nonempty open subset of $D_*$ admits a weak
+quasisymmetry, or a strong one in either convention of
+Section~\ref{setting}.
+\end{theorem}
+\begin{proof}
+We give the calculation so that the reader interested only in
+nonvanishing can do it with small integers. Write
+$u=\log R$, $v=\ph$, $s=z-1/32$ near $x_*$. At the origin the
+change from $(u,v,s)$ to $(x,y,z)$ has derivative the identity.
+Let $P=v+\sum a_kV_k$ be the potential and write
+$P=\sum_{i\ge0}u^iP_i(v,s)$. Since the metric is
+$\e^{2u}(\dd u^2+\dd v^2)+\dd s^2$, harmonicity gives
+\begin{equation}\label{rec}
+ (i+2)(i+1)P_{i+2}
+     =-\pa_v^2P_i-\sum_{h=0}^i\frac{2^h}{h!}\pa_s^2P_{i-h}.
+\end{equation}
+Thus only two polynomials need to be read from the data.
+For $P_0$ take $v$ and the rows labelled $D$ in Table~\ref{coeff}.
+For $P_1$ take the rows labelled $N$. By \eqref{cauchy} each such row contributes
+\[
+       a_k\,\operatorname{trig}_k(m_kv)\,
+                         \frac{(s+1/32)^{l_k}}{l_k!}.
+\]
+Keep total degrees at most $4$ and $3$,
+respectively. For instance, reducing modulo $11$, we get the
+following arrays of coefficients of $v^as^b$, with row $a$ and
+column $b$ starting at zero,
+\begin{equation}\label{residues}
+ P_0\ \longleftrightarrow\
+ \begin{pmatrix}
+ 8&4&10&5&2\\10&9&7&5&\\1&9&7&&\\1&6&&&\\4&&&&
+ \end{pmatrix},\qquad
+ P_1\ \longleftrightarrow\
+ \begin{pmatrix}
+ 1&9&2&4\\10&2&10&\\5&4&&\\8&&&
+ \end{pmatrix}.
+\end{equation}
+All divisions here and below are by units modulo $11$.
+Apply \eqref{rec} for $i=0,1,2$, retaining each $P_{i+2}$
+through degree $2-i$. Starting with this fourth order Taylor polynomial of $P$,
+apply
+\[
+       B(F)=\e^{-2u}(P_uF_u+P_vF_v)+P_sF_s
+\]
+three times, keeping degrees $3,2,1$ in $q,p,w$, respectively.
+These truncations suffice since each application differentiates
+once. The rows of linear coefficients give
+\begin{equation}\label{matrix}
+ M=\begin{pmatrix}\nabla q\\ \nabla p\\ \nabla w\end{pmatrix}_{x_*}
+ \equiv\begin{pmatrix}4&0&6\\2&1&2\\8&8&2\end{pmatrix}
+ \pmod {11},\qquad \det M\equiv3\pmod{11}.
+\end{equation}
+This already proves nonvanishing. With rational arithmetic the
+same operations give
+\[
+ M\simeq\begin{pmatrix}
+ -2.382410&-0.003227&0.142061\\
+  0.194897&-0.007106&-0.750839\\
+  1.521181&-0.061234&4.648349
+ \end{pmatrix},\qquad
+ \lfloor10^{12}\det M\rfloor=194678178521 .
+\]
+The two inequalities are obtained by cross multiplication before
+rounding. Exact entries and a check are included in
+\nom{anc/values.txt} and \nom{anc/check_all.py}.
+
+Apply Proposition~\ref{rankzero}. For \eqref{sq}, first shrink
+any proposed open set to a ball avoiding the zeros of $B$, possible
+by analyticity, and use Proposition~\ref{strong}.
+\end{proof}
+
+\subsection{What about the two tori with small errors?}
+The interest of this example is that the field strength is very
+nearly independent of the toroidal Boozer angle $\ph_B$ on two
+nested invariant tori. The calculations leading to
+\nom{dommaschk_Q16_vacuum} in \Dsg{DommaschkKamQ16} report the
+following bounds in the conventions of that project.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Torus & Transform & $\min |B|$ at least
+ & $\max\big|\pa_{\ph_B}|B|\big|$ at most & Spectral error at most\\
+\midrule
+Inner $C$ & $-(85+\sqrt5)/361$ & $1.04259$ & $0.021$ & $0.0063|\iota_C|$\\
+Outer $A$ & $-(19+\sqrt5)/89$  & $1.02656$ & $0.032$ & $0.0090|\iota_A|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is for every finite set of the specified
+off-axisymmetric half-lattice modes. The effective minor radii
+were estimated at about $0.02$ and $0.037$ in the units of
+Appendix~\ref{data}. We have not rebuilt these certificates.
+
+There is no contradiction. The estimates concern tangential
+variation on two surfaces. The three rows of \eqref{matrix}
+involve derivatives in all directions, and we have made no claim
+that $x_*$ lies on either surface. Even at $x_*$ one must take
+care in interpreting the size of the determinant.
+
+\subsection{A bound at a point}
+Let $M$ now denote the matrix in \eqref{matrix} at any point
+of a $C^3$ field. Write $r_0,r_1,r_2$ for its rows. For $v\in\R^3$
+put $\mu(v)=\|Mv\|_\infty$ and $N=\sum_{i<j}|r_i|\,|r_j|$.
+For the numerical comparisons we keep the scale of \eqref{qa}.
+
+\begin{proposition}\label{quant}
+We have $|\cR(B)|\,|v|\le N\mu(v)$. If $M$ is invertible, the
+best lower bound on $\mu$ for unit vectors is
+\[
+      \mu_*=\left(\max_{\sigma\in\{-1,1\}^3}
+                                      |M^{-1}\sigma|\right)^{-1}.
+\]
+For \eqref{qa} at $x_*$,
+\begin{equation}\label{sharp}
+                  0.012892288699<\mu_*<0.012892288700 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The columns $C_i$ of the adjugate are $r_{i+1}\times r_{i+2}$
+with indices modulo three. Take norms in
+$(\det M)v=\sum_i(r_i\cdot v)C_i$. For the sharp bound, maximise
+$|M^{-1}y|$ on the unit cube. By convexity a vertex suffices, and
+normalising $M^{-1}y$ there gives equality. At $x_*$ the three
+pairwise inner products of the $C_i$ are positive. Hence the signs
+may all be taken positive. Comparing $(\det M)^2$ with the squared
+endpoints times $|C_0+C_1+C_2|^2$ gives \eqref{sharp}.
+\end{proof}
+
+At the same point $N\simeq17.31970804$ and $|\det M|/N\simeq
+0.01124027$. Do either of these estimates force a large error in
+one of the original three equations? Denote the errors by
+\begin{equation}\label{residual}
+         d=\dv\xi,\qquad E=B\times\xi+\nabla\psi,\qquad
+         h=\xi(|B|).
+\end{equation}
+In fact all three can vanish at $x_*$. Take a constant unit vector
+$\xi$ perpendicular to $\nabla|B|(x_*)$ and the linear function
+$\psi(x)=-(B(x_*)\times\xi)\cdot x$. Here $B(x_*)\ne0$ since
+$\nabla q(x_*)\ne0$. The determinant detects a compatibility
+condition obtained by differentiating the equations. To bound
+the errors themselves we need some room to differentiate.
+
+\subsection{A sharp bound on a ball}\label{smallball}
+\begin{proposition}\label{ball}
+Let $B$ be a vacuum field near $x_0$, with $B(x_0)\ne0$ and
+$M(x_0)$ invertible. There are constants $c,r_0>0$ depending on
+$B$ near $x_0$ with the following property. On $U=B_r(x_0)$,
+$0<r\le r_0$, take smooth $\xi,\psi$ with $|\xi(x_0)|=1$ and
+$\operatorname{Lip}(\xi)\le L$. Then
+\begin{equation}\label{bound}
+ \max\{\|d\|_\infty,\|E\|_\infty,\|h\|_\infty\}
+              \ge c\min\{r,(2L)^{-1}\}^2 ,
+\end{equation}
+where the second entry is omitted if $L=0$.
+There is a fixed affine $\xi$ and a quadratic $\psi$ for which
+the left hand side is $O(r^2)$. Thus the power is sharp for all
+sufficiently large fixed $L$.
+\end{proposition}
+\begin{proof}
+Choose $r_0\le1$ so that $B$ and $\det M$ are nonzero on the
+closed ball. The calculation which gave \eqref{commute} now gives
+$[\xi,B]=\curl E-d\,B$. Writing $T=(T_0,T_1,T_2)^t=M\xi$,
+we obtain
+\[
+ \begin{aligned}
+ T_0&=2|B|h,\\
+ T_1&=B T_0+(\curl E)\cdot\nabla q-p\,d,\\
+ T_2&=B T_1+(\curl E)\cdot\nabla p-w\,d.
+ \end{aligned}
+\]
+Thus $\xi=M^{-1}T$ is a linear differential expression of order
+at most two in the errors, with smooth coefficients depending
+only on $B$. This is precisely where the power two enters.
+
+Set $\rho=\min\{r,(2L)^{-1}\}$ with the same convention, and
+$v=\xi(x_0)$. Take a smooth nonnegative bump $\chi$ of integral
+one supported in the unit ball and put
+$\chi_\rho(x)=\rho^{-3}\chi((x-x_0)/\rho)$. On its support
+$v\cdot\xi\ge1/2$. In $\int\chi_\rho v\cdot M^{-1}T$ transfer
+the derivatives of the errors to the smooth coefficients and
+the bump. Since $\|D^k\chi_\rho\|_1=\rho^{-k}\|D^k\chi\|_1$,
+\[
+        \tfrac12\le\int\chi_\rho v\cdot\xi
+        \le C\rho^{-2}\max\{\|d\|_\infty,\|E\|_\infty,\|h\|_\infty\}.
+\]
+
+For sharpness we kill the constant and linear terms of the
+errors. Evaluate all derivatives below at $x_0$. Choose a unit
+$v$ perpendicular to $\nabla q$ and $\nabla p$ and seek
+$\xi=v+A(x-x_0)$. To have $[\xi,B]=0$ and
+$\nabla(\xi q)=0$ at the centre we prescribe
+\[
+                 AB=(DB)v,\qquad A^t\nabla q=-D^2q\,v .
+\]
+These prescribe one column and one row in bases starting along
+$B$ in the source and $\nabla q$ in the target. The common entry
+agrees because $v\cdot\nabla p=0$. Adding a multiple of
+$n\otimes n$, with $n$ a unit vector perpendicular to $B$ and
+$\nabla q$, makes $\operatorname{tr}A=0$ without affecting either
+equation. Thus $d=0$ and $h=O(r^2)$. Also
+$\curl(B\times\xi)=0$ at the centre, so the affine Taylor
+polynomial of $B\times\xi$ has symmetric derivative. Its negative
+is the gradient of a quadratic $\psi$, giving $E=O(r^2)$.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\section{Why ask for both properties?}\label{scope}
+
+We return to the question with which we began. There are two
+different curves to follow. One is a solution of $\dot x=B(x)$.
+The other is the path of a charged particle. Even in a very
+strong magnetic field these curves can have quite different
+destinations.
+
+\subsection{What a magnetic surface confines}
+Let $\Omega$ be the interior of a smooth solid torus. Suppose we
+want a vacuum field in $\Omega$, smooth up to the boundary and
+tangent there. How much freedom do we have? Precisely one number,
+the circulation $\int_\gamma B^\flat$ on a generator of
+$H_1(\Omega,\Z)$ \cite{roussel}. Indeed, take a closed one-form of
+the desired period with dual vector field $A$. Set $B=A+\nabla f$,
+where
+\[
+            \Delta f=-\dv A,\qquad
+            \pa_\nu f=-A\cdot\nu\quad\text{on }\pa\Omega .
+\]
+The divergence theorem gives compatibility. Two such fields differ
+by the gradient of a single-valued harmonic function with zero
+normal derivative and hence coincide. Scaling a nonzero period
+only changes the speed and possibly the orientation along the
+same curves. To change the curves we must change the tube.
+
+Boundary tangency keeps an interior field line from crossing
+$\pa\Omega$. It gives no uniform separation from the edge.
+This matters because electrons move rapidly along the field,
+while their motion across it is largely a small gyration. Along
+a line connecting a hot and a cold region, electrons leaving
+the hot end carry more energy on average than those coming back.
+Such lines can conduct heat very efficiently \cite{fitz}.
+
+As we saw in Section~\ref{requirements}, two nested magnetic
+tori suffice to trap the field lines between them. To estimate
+how far a line in the hot core stays from the wall, suppose
+we have a smooth first integral $s$ with $B(s)=0$,
+$0\le s\le s_b$ and
+$s^{-1}(s_b)=\pa\Omega$. A line starting at $s\le s_c<s_b$
+then stays at least $(s_b-s_c)/\|\nabla s\|_\infty$ from the
+boundary. Integrate $\nabla s$ along the segment to a nearest
+boundary point. In the usual nested configuration the positive
+levels are regular connected tori, the zero level is a smooth
+circle, and the Hessian is positive on the normal planes to
+that circle. Thus $\sqrt{s}$ is comparable to distance from it
+nearby. If $B$ never vanishes, the circle is one closed field
+line, the \emph{magnetic axis} \cite{bdm,pps}. The line $L$ in
+Theorem~\ref{rigid} is instead the axis of a group of rotations.
+
+For example $s=(R-R_0)^2+z^2$ gives nested tori for
+$B=(C/R)e_\ph$, $C>0$, on $s\le a^2<R_0^2$. Every field
+line is a circle. Could one use this particularly simple field?
+
+\subsection{What happens to a particle}\label{particles}
+Write $\mathcal B=|B|$, $b=B/\mathcal B$, and let $m,e$ be the
+particle's mass and signed charge. In a static field, neglecting
+collisions and electric fields, the leading guiding-centre
+approximation gives
+\[
+        \mu=\frac{m v_\perp^2}{2\mathcal B},\qquad
+        \mathcal E=\tfrac12 m v_\parallel^2+\mu\mathcal B,\qquad
+        m\dot v_\parallel=-\mu\,b(\mathcal B).
+\]
+Here $v_\parallel$ is signed and $v_\perp$ is the perpendicular
+speed. The magnetic moment $\mu$ is an adiabatic invariant when
+the gyroradius $m v_\perp/(|e|\mathcal B)$ is small compared with
+the length scale of variation of the field. The first order drift
+of the centre of the gyration is \cite{littlejohn,jacobson}
+\begin{equation}\label{drift}
+          v_d=\frac{b\times(\mu\nabla\mathcal B+
+                    m v_\parallel^2\nabla_b b)}{e\mathcal B}.
+\end{equation}
+For the circles above, both $\nabla\log\mathcal B$ and
+$\nabla_b b$ equal $-e_R/R$. Thus the vertical drift is
+\[
+              \frac{m}{e\mathcal B R}
+                         \left(v_\parallel^2+\tfrac12v_\perp^2\right).
+\]
+Sending a particle the other way round the circle does no good.
+Positive ions drift up and electrons down. The resulting downward
+electric field can add an outward drift $E\times B/\mathcal B^2$
+for both signs of charge.
+
+Now let the line wind round the tube as in the introduction.
+The same vertical displacement can then carry a particle towards
+the edge on one part of its trip and towards the centre on another.
+
+But a particle can reach a point where $\mu\mathcal B=\mathcal E$
+and turn back. The drift in \eqref{drift} is even in $v_\parallel$,
+so it adds on the return trip. Here is where the symmetry helps.
+Suppose \eqref{weak} holds near the trip with $\psi=\psi(s)$
+and $\psi'(s)\ne0$. Along the unperturbed path
+$\dot X=v_\parallel b$, we claim that
+\begin{equation}\label{bounce}
+      e\,\psi'(s)\,v_d\cdot\nabla s
+         =-m\frac{\dd}{\dd t}\big(v_\parallel\,b\cdot\xi\big).
+\end{equation}
+\begin{proof}
+By \eqref{commute} and $\xi(\mathcal B)=0$, $[\xi,b]=0$.
+Therefore $b(b\cdot\xi)=(\nabla_b b)\cdot\xi$, since
+$b\cdot\nabla_b\xi=b\cdot\nabla_\xi b=0$. The right side of
+\eqref{bounce} is
+$\mu b(\mathcal B)(b\cdot\xi)-m v_\parallel^2(\nabla_b b)\cdot\xi$.
+Dotting \eqref{drift} with $e\nabla\psi=-eB\times\xi$ gives
+the same expression.
+\end{proof}
+Here are the two terms of the momentum mentioned in the
+introduction. The left hand side of \eqref{bounce} is the rate
+of change of $e\psi$ due to the drift. The other term is
+$m v_\parallel b\cdot\xi$, evaluated along the unperturbed
+motion. It vanishes at both turning points. Since $\psi'(s)$
+is constant and nonzero along that motion, integration between
+two consecutive simple turning points gives zero first order
+change in $s$. Equivalently the time average uses the weight
+$\dd\ell/|v_\parallel|$ in arclength, integrable at simple turns
+\cite{rhb,approx,hall,cary}. This argument needs symmetry along
+the trip and the transversality $\psi'(s)\ne0$. For the obstruction
+we allowed symmetry on any ball and even a constant $\psi$.
+
+\subsection{What remains possible}
+There are two places where extending a vacuum calculation to a
+device calls for care.
+
+First, the harmonic field constructed by the Neumann problem need
+not extend to a decaying vacuum field outside the tube. A surrounding
+current layer can separate the two vacuum regions \cite{gerner}.
+Also a condition on one magnetic surface alone does not supply
+the three-dimensional identity \eqref{rank}. The existence of
+nested surfaces \cite{seng} and the small symmetry errors achieved
+in \cite{lp,coils} are quite compatible with our results.
+Different measures of approximate symmetry control different
+quantities \cite{measures}. Minimising the drift of trapped
+particles directly, including by quasi-isodynamic designs
+\cite{cary,qi}, is another possibility.
+
+Second, after introducing the plasma the field changes. Even in
+static ideal magnetohydrodynamics with scalar pressure $P$ we need
+\[
+ B_{\rm tot}=B_{\rm coils}+B_{\rm plasma},\qquad
+ \mu_0J=\curl B_{\rm tot},\qquad J\times B_{\rm tot}=\nabla P,
+ \qquad \dv B_{\rm tot}=0 .
+\]
+Thus $B_{\rm tot}(P)=0$ but, where $\nabla P\ne0$, the field
+is no longer curl-free. A small \emph{net} toroidal current does
+not change that fact. A pressure gradient can itself drive a
+current which changes the winding \cite{bootstrap}. The exterior
+theorem constrains the applied field alone.
+
+This distinction is important for the design questions in
+\cite{contracts}. At the operating pressure one has to determine
+the equilibrium, the fate of its magnetic surfaces and islands
+\cite{hudson}, and the energy of perturbations including boundary
+motions \cite{bernstein}. For the particles one must estimate
+collisional transport \cite{nemov,w7x}, turbulent losses and the
+escape of fast helium nuclei before they give up their energy.
+A thermal energy balance counts only the deposited fraction,
+\[
+ \frac{\dd W_{\rm th}}{\dd t}
+   =P_{\alpha,{\rm dep}}+P_{{\rm aux},{\rm abs}}+P_{\rm other}
+                               -P_{\rm rad}-P_{\rm transport}.
+\]
+The density, temperature and energy confinement time all enter
+the gain calculation \cite{lawson}. Heat and helium ash also have
+to leave in a controlled fashion. Islands undesirable in the core
+can guide the exhaust to targets at the edge \cite{jakubowski,qi}.
+Finally the same coils must meet constraints on separation,
+curvature, forces and tolerances \cite{coils,wiedman,conlin,forces}.
+Our determinant yields no bound on any of these losses or on the
+accuracy attainable on a specified magnetic surface.
+
+\clearpage
+\appendix
+\section{The calculation for translations in a plane}\label{computation}
+
+\begin{proof}[Proof of \eqref{orders} in Lemma~\ref{plane}]
+Put $u=z+\ii R$, $v=z-\ii R$. At $(R,z)=(\ii,1)$ these are
+$0,2$, respectively. Since $S=uv$ and $E$ is homogeneous, $b$
+is the multiplicity of the factor $u$ in $E$. The leading
+monomials near $u=0$, $v=2$, are
+\[
+  f=A u^{-m/2}v^{-1/2}(1+O(u)),\qquad
+  g=C u^{-m/2-j+b}v^{-1/2-b}(1+O(u)),
+             \qquad AC\ne0 .
+\]
+One may choose local branches away from $uv=0$. All the quotients
+whose limits we take below are rational.
+
+Here is the whole differentiation rule. If $F$ and $G$ start with
+monomials with exponent pairs $(a,d)$ and $(a',d')$, respectively,
+then
+\begin{equation}\label{product}
+ \nabla F\cdot\nabla G=2(F_uG_v+F_vG_u)
+        =\frac{FG}{uv}\big(2(ad'+da')+O(u)\big).
+\end{equation}
+It follows that the exponent pairs for $q,p,w$ are
+\[
+ \begin{array}{c|rr}
+ &u&v\\ \hline
+ q&-m-1&-2\\
+ p&-3m/2-2&-7/2\\
+ w&-2m-3&-5
+ \end{array}
+\]
+The leading coefficients in the three successive products,
+relative to $FG/(uv)$, are $m,3m+1,5m+2$, all nonzero.
+
+Let a dot denote variation of $f$ in the direction $g$. For
+$F=q,p,w$ put $T_F=\lim_{u\to0}f\dot F/(gF)$ at $v=2$.
+In \eqref{column} use $u\pa_u,v\pa_v$ instead of
+$\pa_R,\pa_z$, divide each row by its function and multiply
+the last column by $f/g$. The first two columns tend to the
+two columns of the table. They are independent, and each has
+zero second difference. Hence
+\begin{equation}\label{second}
+                         T_q-2T_p+T_w=0.
+\end{equation}
+
+To evaluate the last column set $a=j+(m-1)b$. Replacing an
+undifferentiated monomial by its variation shifts the exponent
+pair by $(b-j,-b)$. In the product $\nabla f\cdot\nabla F$,
+the two contributions are obtained by shifting the pair of $f$
+and that of $F$, in turn. More explicitly, if the exponents of
+$F$ are $(h,k)$, the first shift increases the coefficient in
+\eqref{product} by $2((b-j)k-bh)$, and the second increases it
+by $a$. The latter product carries the additional factor $T_F$.
+Starting with $T_f=1$, this proves existence of the limits and
+gives
+\begin{equation}\label{numbers}
+\begin{aligned}
+ m(T_q-2)&=2a,\\
+ (3m+1)(T_p-T_q-1)&=a(2+T_q)+2j,\\
+ (5m+2)(T_w-T_p-1)&=a(3+T_p)+4j .
+\end{aligned}
+\end{equation}
+Here a zero leading coefficient is allowed in a variation.
+Terms with an extra power of $u$ remain one order higher in
+\eqref{product}. Substitution gives
+\[
+ T_q-2T_p+T_w=
+ \frac{2(m+a)}{m(3m+1)(5m+2)}
+                \big(a^2-(m+1)a+mj\big).
+\]
+The prefactor is positive. Expanding the last factor with
+$a=j+(m-1)b$ gives \eqref{orders} by \eqref{second}.
+\end{proof}
+
+\Needspace{25\baselineskip}
+\section{The data for the example}\label{data}
+In the units $R_0=B_0=1$, the functions in \eqref{qa} are
+\[
+    V_k=\operatorname{trig}_k(m_k\ph) F_k(R,z),\qquad
+    F_k=D_{m_k,l_k}\quad\text{or}\quad N_{m_k,l_k}.
+\]
+Both $D_{m,l}$ and $N_{m,l}$ are polynomials in $z$ of degree
+at most $l$ satisfying
+\begin{equation}\label{cauchy}
+ \begin{gathered}
+ F_{RR}+R^{-1}F_R-m^2R^{-2}F+F_{zz}=0,\qquad R>0,\\
+ (F,F_R)|_{R=1}=
+  \begin{cases}
+   (z^l/l!,0)&\text{for }D_{m,l},\\
+   (0,z^l/l!)&\text{for }N_{m,l}.
+  \end{cases}
+ \end{gathered}
+\end{equation}
+These data fix our convention for the functions of \cite{dom}. For instance,
+$D_{0,1}=z$ and $N_{2,0}=(R^2-R^{-2})/4$.
+
+To see existence and uniqueness, expand
+$F(\e^u,z)=\sum_{j=0}^l f_j(u)z^j/j!$. With $f_{l+1}=f_{l+2}=0$,
+solve from the top down,
+\[
+                  f_j''-m^2f_j=-\e^{2u} f_{j+2},
+                   \qquad j=l,l-1,\ldots,0.
+\]
+These initial value problems on the real line give finite sums
+of $cR^p(\log R)^i z^j$ with rational $c$ and integral $p$.
+For the nonzero rows of Table~\ref{coeff} no logarithms occur.
+Indeed the powers in the right hand side at successive steps
+are of the form $\pm m+2h$ with $1\le h\le\lfloor l/2\rfloor$.
+For $m>0$ each active row has $l<2m$, so none is resonant with
+$\pm m$. For $m=0$ only $D_{0,1}$ is active. In particular
+$p\equiv m\pmod2$, and
+$\e^{\ii m\ph}=(x+\ii y)^m R^{-m}$ proves rationality on $D_*$.
+
+In the data file the pairs $D,N$ occur first for $m=0$ and
+$l=1,3,5$ with constant angular factor, then for $m=2,4,6$,
+each with $l=0,\ldots,5$ and factor sine for even $l$, cosine
+for odd $l$. Table~\ref{coeff} omits the zero coefficients.
+
+\begin{table}[!htb]
+\setlength{\belowcaptionskip}{4pt}
+\centering
+\caption{The nonzero coefficients in \eqref{qa}. The index $k$ starts at zero.}\label{coeff}
+\footnotesize
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{.464\textwidth}[t]{@{\extracolsep{\fill}}rlr@{}}
+\toprule
+$k$&$V_k$&$a_k$\\
+\midrule
+0 & $D_{0,1}$ & $-239435599/10000000000$\\
+\addlinespace[3pt]
+6 & $\sin(2\ph)\,D_{2,0}$ & $199352111/10000000000$\\
+7 & $\sin(2\ph)\,N_{2,0}$ & $-565739373/10000000000$\\
+8 & $\cos(2\ph)\,D_{2,1}$ & $-64051279/1000000000$\\
+9 & $\cos(2\ph)\,N_{2,1}$ & $4410036771/10000000000$\\
+10 & $\sin(2\ph)\,D_{2,2}$ & $-3237846953/10000000000$\\
+11 & $\sin(2\ph)\,N_{2,2}$ & $-1286529877/156250000$\\
+12 & $\cos(2\ph)\,D_{2,3}$ & $-41372400157/10000000000$\\
+13 & $\cos(2\ph)\,N_{2,3}$ & $902402903183/10000000000$\\
+\addlinespace[3pt]
+18 & $\sin(4\ph)\,D_{4,0}$ & $-2219489/2000000000$\\
+19 & $\sin(4\ph)\,N_{4,0}$ & $6978069/2500000000$\\
+20 & $\cos(4\ph)\,D_{4,1}$ & $42177357/10000000000$\\
+21 & $\cos(4\ph)\,N_{4,1}$ & $-5538220603/10000000000$\\
+22 & $\sin(4\ph)\,D_{4,2}$ & $6330042051/10000000000$\\
+23 & $\sin(4\ph)\,N_{4,2}$ & $-8543801147/2500000000$\\
+24 & $\cos(4\ph)\,D_{4,3}$ & $-3052808923/1000000000$\\
+25 & $\cos(4\ph)\,N_{4,3}$ & $2041841420619/10000000000$\\
+\bottomrule
+\end{tabular*}\hfill
+\begin{tabular*}{.464\textwidth}[t]{@{\extracolsep{\fill}}rlr@{}}
+\toprule
+$k$&$V_k$&$a_k$\\
+\midrule
+26 & $\sin(4\ph)\,D_{4,4}$ & $-1199444635423/10000000000$\\
+27 & $\sin(4\ph)\,N_{4,4}$ & $12009612511883/5000000000$\\
+28 & $\cos(4\ph)\,D_{4,5}$ & $4065874797181/2000000000$\\
+29 & $\cos(4\ph)\,N_{4,5}$ & $7988650362879/1000000000$\\
+\addlinespace[6pt]
+30 & $\sin(6\ph)\,D_{6,0}$ & $202167/2000000000$\\
+31 & $\sin(6\ph)\,N_{6,0}$ & $8410341/2000000000$\\
+32 & $\cos(6\ph)\,D_{6,1}$ & $528099/125000000$\\
+33 & $\cos(6\ph)\,N_{6,1}$ & $81085791/1250000000$\\
+34 & $\sin(6\ph)\,D_{6,2}$ & $-350247441/5000000000$\\
+35 & $\sin(6\ph)\,N_{6,2}$ & $-37916263571/10000000000$\\
+36 & $\cos(6\ph)\,D_{6,3}$ & $-30981566187/10000000000$\\
+37 & $\cos(6\ph)\,N_{6,3}$ & $837574705663/10000000000$\\
+38 & $\sin(6\ph)\,D_{6,4}$ & $58965463131/10000000000$\\
+39 & $\sin(6\ph)\,N_{6,4}$ & $36480926017771/10000000000$\\
+40 & $\cos(6\ph)\,D_{6,5}$ & $4645856651629/5000000000$\\
+41 & $\cos(6\ph)\,N_{6,5}$ & $-319413875352841/10000000000$\\
+&&\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{The formal proofs and the arithmetic checks}\label{formal}
+
+The proofs on paper and in Lean differ in two significant ways.
+The calculation identifying translations takes place at a real
+pole in Lean. The formal proof of Theorem~\ref{twist} works in a
+parametrisation of the torus and does not use Sard's theorem.
+We describe the differences explicitly so that the scope of each
+assertion is clear.
+
+All links in this appendix refer to the tag
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/exterior-rigidity-paper}{\nom{exterior-rigidity-paper}}
+(commit \nom{a8cd1bb2}) of \Proj{} \cite{plasma}. The project uses Lean~4 \cite{lean},
+Mathlib \cite{mathlib} and TauCeti \cite{tau}, in particular for
+analyticity of harmonic functions. Module names below are links
+to the sources.
+
+\Needspace{19\baselineskip}
+\subsection{Field lines on an embedded torus}\label{formaltorus}
+Theorem~\ref{twist} is \nom{MagneticTorus.torus_classification}
+in \Fld{ExteriorTorusTheorem}. Under the hypotheses of
+Theorem~\ref{rigid} it is
+\nom{VacuumField.exterior_torus_lines_classified} in
+\Fld{ExteriorTorusPaper}, and
+\nom{VacuumField.rank_torus_lines_classified} derives the rotation
+from Theorem~\ref{rankrig} instead. The two alternatives of
+Corollary~\ref{dense} are \nom{VacuumField.rank_dense_of_never_closes}
+and \nom{VacuumField.rank_dense_of_mixed_class}. In the second the
+line may return after several circuits.
+
+The embedding of $\overline{\mathbb D}\times S^1$ is
+\nom{SolidTorusMap} in \Fld{ExteriorSolidTorus}, read through
+the covering $\C\times\R$. It is a $C^2$ map, $1$-periodic in
+the second variable, injective on $\overline{\mathbb D}\times\R$
+up to the period and an immersion there. Its restriction to the
+boundary parametrises $T$. TauCeti \cite{tau} supplies the
+homology of the solid torus, its exterior and $T$, and the
+classes $\mu,\lambda$ of \eqref{cycles}. Tangency of $B$ to $T$
+means that $B$ lies in the span of the two partial derivatives of
+this parametrisation (\nom{SolidTorusMap.magneticTorus}).
+
+The formal proof differs from Section~\ref{geometry} in three
+places.
+\begin{itemize}
+\item Every line closes by an argument on the parameter plane
+$\R^2$ of $T$. The forms $\beta$ and $(B\times K)^\flat$ pull back
+to exact forms there. A line through a maximum of the height
+$a\cdot(x-c)$ returns, the return sets are open, and all lines
+share one period (\Fld{TorusFlow}, \Fld{ExteriorOrbitPeriod},
+\nom{MagTorus.closed_field_lines} in \Fld{ExteriorFieldLines}).
+\item The innermost line is one minimising the largest height
+along it, \nom{MagneticTorus.exists_innermost} in
+\Fld{ExteriorInnermost}, rather than a circle of a regular
+section. Its disc comes from TauCeti's Schoenflies theorem and lies
+in $V$ or in $E$ (\nom{SolidTorusMap.disc_cases} in
+\Fld{ExteriorTorusClass}). Primitivity of the class is
+\nom{TorusFlow.primitive_class} in \Fld{ExteriorPrimitive}.
+\item When $V\subset D$, Stokes' theorem is replaced by the
+invariance of a primitive of $\beta$ under the meridian,
+\nom{SolidTorusMap.primitive_add_int_meridian} in
+\Fld{ExteriorMeridian}.
+\end{itemize}
+The rotational transform \eqref{turns} is \nom{HasTransform}, and
+\nom{hasTransform_iff_of_periodic} in \Fld{ExteriorWinding}
+evaluates it on a closed line.
+
+\subsection{A prescribed angle}\label{formalangle}
+The earlier theorem \nom{VacuumField.exterior_iota_zero_about} in
+\Fld{ExteriorRigidityFull} allows a noninjective parametrisation
+and requires a particular choice of angles.
+
+Choose a straight line and use cylindrical coordinates
+$(R,\ph,z)$ about it. This line is prescribed independently of
+the symmetry axis $L$. In this paragraph angles are in radians.
+Choose a continuous mark $m(\ph)$ in each half-plane, using the
+coordinate $R+\ii z$. Suppose a continuous map
+$F\colon(\R/2\pi\Z)^2\to D$ avoids the line and the marks, and
+\[
+ \ph(F(\theta,\ph))=\ph,\qquad
+ \arg(R+\ii z-m(\ph))\big|_{F(\theta,\ph)}
+               =\theta+h(\theta,\ph)\pmod{2\pi}
+\]
+for a continuous real function $h$ on the parameter torus.
+Assume that for each starting point the path
+$F(\theta+\iota t,\ph+t)$ is differentiable with velocity a
+multiple of $B$ for all $t\in\R$. The angle condition forces
+that velocity to be nonzero. Boundedness of $h$ gives the limiting
+slope $\iota$.
+
+\begin{proposition}\label{marked}
+Under \eqref{rotation} the slope in this description is zero.
+\end{proposition}
+\begin{proof}
+Take the prescribed line vertical. Every path visits every
+cylindrical angle, so it cannot lie in a vertical plane. Along
+the path $B(\ph)\ne0$ and the velocity equals $B/B(\ph)$.
+If it met $L$, uniqueness would keep it in $L$, which itself
+lies in a vertical plane. It therefore lies in a nonvertical plane through $L$.
+In particular $L$ is not vertical. After a horizontal rotation
+write $L$ as $y=y_0$, $z=b_0+b_1x$. The planes have equations
+\[
+                   z=b_0+b_1x+\lambda(y-y_0).
+\]
+No point of the image has $y=y_0$, since it would belong to $L$.
+By connectedness and a possible half-turn we have $y>y_0$.
+Thus $\lambda$ is continuous on the compact image and constant
+along each path.
+
+Choose a path maximising $\lambda$. It can never pass directly
+below a mark. Otherwise the degree-one angle map on that section
+would also give a point directly above the mark, with the same
+$x,y$ and larger $z$. This contradicts maximality. The angle of
+the chosen path about the marks therefore omits one direction,
+so its continuous real lift is bounded. Its slope must be zero.
+\end{proof}
+
+The conditions on $F$ and on the lift are \nom{FieldTorus} and
+\nom{PoloidalAngle} in
+\Plink{PlasmaLean/Theory/Contract/StellaratorContract.lean}{StellaratorContract}.
+They form \nom{IotaOnTorus}. See \nom{IotaOnTorus.tendsto} for
+the limit, \Fld{ExteriorLine} for a change of axis, and
+\nom{PoleJet.iota_eq_zero_of_rotation} in \Fld{ExteriorTorus}
+for the geometric argument. The corresponding density result is
+\nom{VacuumField.rank_dense_about}.
+
+\subsection{The exterior theorem}
+The field in
+\Plink{PlasmaLean/Kernel/Vacuum.lean}{VacuumField} is defined
+on ambient space, with the hypotheses imposed on $D$. On an open
+set one can extend the field arbitrarily outside it for this
+purpose. The nonempty preconnected domain is connected.
+Nontriviality is equivalent to being nonzero at points of
+arbitrarily large norm by analyticity
+(\nom{VacuumField.exists_far_ne_iff} in \Fld{ExteriorLine}).
+In \Fld{WeakQuasisymmetry}, \nom{WeakQS} asks for differentiability
+of the generator, flux and norm and nonvanishing of the generator.
+The extra $C^2$ assumption on the flux is made where needed.
+
+\begin{itemize}
+\item Proposition~\ref{currents} follows from
+\nom{vacuumField_biotSavart_density} and
+\nom{biotSavartMeasure_decay} in \Fld{CurrentMeasure}.
+The identity and continuation of Proposition~\ref{rankzero} are
+\nom{WeakQS.rankForm_eq_zero} in \Fld{QSRankIdentity} and
+\nom{VacuumField.rankForm_eq_zero_of_weakQS} in \Fld{QSContinuation}.
+For Proposition~\ref{strong}, normalisation and the usual strong
+condition see \Fld{StrongToWeak}, \Fld{StrongNormalize} and
+\Fld{UsualStrong}.
+\item Theorems~\ref{rigid} and~\ref{rankrig}, as stated, are
+\nom{VacuumField.exterior_rigidity_unit} and
+\nom{VacuumField.rank_theorem} in \Fld{ExteriorPaper}. They rest on
+\nom{VacuumField.exterior_rigidity_of_exists_ne},
+\nom{VacuumField.rank_rigidity} and
+\nom{VacuumField.exists_ball_weakQS_of_rank} in
+\Fld{ExteriorRigidityFull}. Expansion, change of origin and
+induction are in \Fld{ExteriorExpansion}, \Fld{ExteriorTranslate}
+and \Fld{ExteriorInduction}.
+\item The calculation on the conic uses
+\nom{NullCone.fourteen} and \nom{NullCone.odeW_eq_zero} in
+\Fld{BinaryForms}. The multiplicity and axis arguments are
+\nom{NullCone.rootMultiplicity_eq} and \nom{NullCone.exists_axis}
+in \Fld{LeadingAxis}. The proof with the regular functions
+in \eqref{regular} is independent of those calculations.
+\end{itemize}
+
+\subsection{How Lean recognises a translation}\label{formalproof}
+The Lean counterpart of Lemma~\ref{plane},
+\nom{Modes.modes}, treats a nonzero angular mode
+$\e^{\ii k\ph}$, $k\ge1$, of a harmonic numerator of degree
+$\ell+j$. The conclusion is $j=k=1$. After clearing denominators
+the proof tests two coefficients at a real pole. Up to nonzero
+factors the first is
+\[
+ (2\ell+2j+2-\ell k)
+ \big((2j-1-\ell(k-1))^2+\ell(\ell+2)(k-1)-1\big).
+\]
+The second factor is $4j(j-1)$ for $k=1$ and positive for $k\ge2$.
+When the first factor vanishes the next coefficient is nonzero.
+The polynomial identities are verified by interpolation with
+proved degree bounds \cite[Lemma~2.1]{alon}, allowing arbitrary
+$\ell,j,k$.
+
+The default build leaves the pole calculation as a hypothesis
+in \nom{Modes.modes_of_poleTest} and
+\nom{VacuumField.exterior_rigidity_of_poleTest}. The separate
+build of \Fld{ExteriorRigidityFull} discharges it using
+\Fld{PoleJetCore}. See also \Fld{ModesLemma}, \Fld{ExteriorLink}
+and \Fld{PoleModesCore}.
+
+\subsection{Checking the field and checking the number}
+The calculation in \Dsg{DommaschkQA2RRank} proves
+\nom{rank_interval}, \nom{no_QA2R_patch} and
+\nom{no_QA2R_strong_patch}, and the pointwise constants
+\nom{sharp_value} and \nom{sharp_interval}. The result for the
+usual strong condition, \nom{no_QA2R_usual_strong_patch}, and the
+remaining constants are in \Dsg{DommaschkQA2RConstants}. The
+adjugate estimate is \nom{QSRank.abs_rankForm_mul_norm_le_max} in
+\Fld{QSRankIdentity}. The general formula of
+Proposition~\ref{quant} is \nom{RankJet.isLeast_muOf_general} in
+\Fld{RankSharpGeneral}. Proposition~\ref{ball} is
+\nom{QSRank.uniform_ball_estimate_min} in \Fld{QSBallScaling},
+built on \nom{VacuumField.ball_estimate} in \Fld{QSBallEstimate}.
+The formal statement needs only a $C^1$ pair. Its sharpness is
+\nom{QSRank.sharp_ball} in \Fld{QSBallSharp}.
+
+The formal calculation uses $3+9+27+81=120$ ordered Cartesian
+values of the field and its derivatives through order three.
+The table produced by
+\Plink{scripts/dommaschk_qa/emit_rank_table.py}{emit_rank_table.py}
+is checked against the derivative expressions using \Fld{RankJet}
+in nine modules \nom{DommaschkQA2RRankCheck}$ij$, $0\le i,j\le2$.
+These, the constants module, \Fld{ExteriorPaper} and
+\Fld{ExteriorTorusPaper} require separate builds.
+
+To identify the field, \Dsg{DommaschkQA2RPaper} proves
+\nom{DommaschkQA2R.field_eq_paper} for the Cartesian field of
+\Dsg{DommaschkQA2R} on $D_*$. Its angular terms have integral
+frequencies. The rational vector in \eqref{qa} gives the gradient
+of the angle where a branch is defined, and makes sense across
+the cut. The 42 records of \Dsg{DommaschkQA2RPaperData} are
+compared with Appendix~\ref{data} in \Dsg{DommaschkQA2RAppendix}.
+There \nom{layout_eq}, \nom{radial_pde}, \nom{cauchy_value} and
+\nom{cauchy_deriv} check the layout, equation and initial values.
+The declaration \nom{recurrence_unique} proves uniqueness for
+the coefficient families $f_j$. Passing from a polynomial to
+this family is done on paper. See \nom{paperA_eq_table1} and
+\nom{table1_labels} for the coefficients and labels.
+
+\subsection{Reproduction and limits of the checks}
+The accompanying data originate in
+\Plink{scripts/dommaschk_qa/results/20261031T092522Z/candidate.json}{candidate.json}
+at revision \nom{89f957a1}. The file \nom{anc/qa2r_field.txt}
+records its digest. Transcribing external data, matching the printed
+table to them and passing from equality on the open domain to
+equality of derivatives are separate from the formal certificates.
+The two tori quoted in Section~\ref{example} have their own
+certificates.
+
+Run \nom{python3 -B anc/check_all.py} in the source directory
+to check both coefficient arrays, the table and four calculations of
+\eqref{matrix}. The option \nom{--symbolic} adds the symbolic
+checks in Section~\ref{multipoles} and Appendix~\ref{computation}
+and a check of the affine construction of Proposition~\ref{ball}.
+These scripts are independent of Lean.
+
+The project reports axiom checks with Lean 4.36.0 in
+\Plink{scripts/check_axioms.lean}{check_axioms.lean} and
+\Plink{scripts/check_axioms_heavy.lean}{check_axioms_heavy.lean},
+using only \nom{propext}, \nom{Classical.choice} and
+\nom{Quot.sound}. An axiom list alone cannot detect a build
+with \nom{debug.skipKernelTC} enabled. A source build with kernel
+checking enabled is the appropriate test. We have not separately
+audited the tactics or metaprograms. The physical discussion is
+outside the formalisation.
+
+\Needspace{12\baselineskip}
+\section*{How we arrived at the proof and the use of artificial intelligence}
+
+The second author (VP) was trying to construct a quasisymmetric
+vacuum field with nonzero rotational transform. His hope was
+that the coils could provide the winding without a large current
+in the plasma. A good deal of the argument which eventually ruled
+out this construction was proposed and worked out by OpenAI's
+ChatGPT (Astra 6.3 max) in discussions with him.
+
+Why did complex geometry enter a question about coils? Locally the
+field is the gradient of a harmonic function. Globally we have a
+harmonic one-form, and the boundary of a solid torus is itself a
+Riemann surface. VP suggested several times that one might try a
+connection on a line bundle, a complexification of the domain, or
+a K\"ahler metric on a suitable compactification of its product
+with $\R$. Part of the motivation was to avoid yet another
+expansion about a magnetic axis.
+
+VP had in mind writing the coil integrals as contour integrals.
+In December ChatGPT suggested studying periods in a family of
+algebraic curves. VP asked it to pursue this suggestion. A
+many-valued period led us to ask what would continue along every
+path. A polynomial identity involving just the field would do
+so. For localised currents there was a particularly convenient
+place to continue it, namely to infinity through the real vacuum.
+We had used points on the complex conic to manufacture harmonic
+functions. Now the same conic appeared in the denominators, and
+restricting a given harmonic polynomial to it determined an axis.
+We did end up making an expansion after all, at the other end of
+the problem!
+
+The passage to infinity, the multiplicity argument and the
+analysis of the first term breaking the symmetry were developed
+by ChatGPT in response to these discussions. The winding arguments
+and the computation for QA2R also arose in work with ChatGPT.
+The present revision with ChatGPT (OpenAI's GPT-6, using Codex)
+includes the regularisation in Section~\ref{weights}, the choice
+of origin in Section~\ref{origin} and the argument that all the
+lines in Theorem~\ref{twist} close.
+
+The first author (SG) developed the formalisation in \Proj{}
+with extensive use of Anthropic's Claude (Opus 5.5). Claude is
+credited as a coauthor in the commits adding
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/commit/9b557e6d07e96c84c33f4fff1961a2ed7b81ad83}{orthogonality to the exterior theorem}
+and proving
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/commit/da750e9b31463eb951c6da3f48b148904f299014}{the identification of the QA2R field}.
+The formalisation required substantial further mathematics.
+The calculation at a single real pole in
+Appendix~\ref{formalproof} is a particularly nice example.
+
+Claude wrote the initial draft, which we revised with ChatGPT.
+We found that the difficulty in revising AI-generated proofs
+was often one of proportion.
+Several lines might be devoted to a differentiation while the
+reason for differentiating in the first place was left to the
+reader. We take responsibility for the statements and arguments
+in this paper and for any errors that may remain.
+
+\microtypesetup{expansion=false}
+\renewcommand{\bibliofont}{\footnotesize\setlength{\baselineskip}{10.6pt}\raggedright}
+\begin{thebibliography}{99}
+\bibitem{alon}
+N.~Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/null2.pdf}{Combinatorial Nullstellensatz},
+Combin. Probab. Comput. \textbf{8} (1999), 7--29.
+\bibitem{abr}
+S.~Axler, P.~Bourdon and W.~Ramey,
+\href{https://doi.org/10.1007/978-1-4757-8137-3}{\emph{Harmonic Function Theory}}, 2nd ed., Graduate Texts in Mathematics
+137, Springer, New York, 2001.
+\bibitem{w7x}
+C.~D. Beidler et al.,
+\href{https://doi.org/10.1038/s41586-021-03687-w}{Demonstration of reduced neoclassical energy transport in Wendelstein 7-X},
+Nature \textbf{596} (2021), 221--226.
+\bibitem{bernstein}
+I.~B. Bernstein, E.~A. Frieman, M.~D. Kruskal and R.~M. Kulsrud,
+\href{https://doi.org/10.1098/rspa.1958.0023}{An energy principle for hydromagnetic stability problems},
+Proc. Roy. Soc. London Ser. A \textbf{244} (1958), 17--40.
+\bibitem{boozer81}
+A.~H. Boozer, \href{https://doi.org/10.1063/1.863297}{Plasma equilibrium with rational magnetic surfaces},
+Phys. Fluids \textbf{24} (1981), 1999.
+\bibitem{boozer}
+A.~H. Boozer, \href{https://doi.org/10.1063/1.864166}{Transport and isomorphic equilibria}, Phys. Fluids
+\textbf{26} (1983), 496--499.
+\bibitem{bdm}
+J.~W. Burby, N.~Duignan and J.~D. Meiss,
+\href{https://doi.org/10.1063/5.0049361}{Integrability, normal forms, and magnetic axis coordinates},
+J. Math. Phys. \textbf{62} (2021), 122901.
+\bibitem{bkm}
+J.~W. Burby, N.~Kallinikos and R.~S. MacKay,
+\href{https://doi.org/10.1063/1.5142487}{Some mathematics for quasi-symmetry},
+J. Math. Phys. \textbf{61} (2020), 093503.
+\bibitem{approx}
+J.~W. Burby, N.~Kallinikos and R.~S. MacKay,
+\href{https://doi.org/10.1088/1751-8121/abe58a}{Approximate symmetries of guiding-centre motion},
+J. Phys. A \textbf{54} (2021), 125202.
+\bibitem{admiss}
+J.~W. Burby, N.~Kallinikos, R.~S. MacKay, D.~Perrella and D.~Pfefferl\'e,
+\href{https://doi.org/10.1017/S0022377824001478}{Characterization of admissible quasisymmetries},
+J. Plasma Phys. \textbf{91} (2025), E33.
+\bibitem{cary}
+J.~R. Cary and S.~G. Shasharina,
+\href{https://doi.org/10.1103/PhysRevLett.78.674}{Helical plasma confinement devices with good confinement properties},
+Phys. Rev. Lett. \textbf{78} (1997), 674--677.
+\bibitem{conlin}
+R.~Conlin, P.~Kim, D.~W. Dudt, D.~Panici and E.~Kolemen,
+\href{https://doi.org/10.1017/S0022377824000655}{Stellarator optimization with constraints},
+J. Plasma Phys. \textbf{90} (2024), 905900501.
+\bibitem{cdg}
+P.~Constantin, T.~D. Drivas and D.~Ginsberg,
+\href{https://doi.org/10.1017/S0022377820001610}{On quasisymmetric plasma equilibria sustained by small force},
+J. Plasma Phys. \textbf{87} (2021), 905870111.
+\bibitem{dzw}
+X.~Dai, H.~Zhang and T.~Wu, Local nonlinear rigidity of quasi-axisymmetric
+magnetohydrostatic equilibria near a circular axis,
+\href{https://arxiv.org/abs/2612.03976}{arXiv:2612.03976} (2026).
+\bibitem{dennis}
+M.~R. Dennis, \href{https://doi.org/10.1088/0305-4470/37/40/011}{Canonical representation of spherical functions:
+Sylvester's theorem, Maxwell's multipoles and Majorana's sphere},
+J. Phys. A \textbf{37} (2004), 9487--9500.
+\bibitem{dom}
+W.~Dommaschk, \href{https://doi.org/10.1016/0010-4655(86)90109-8}{Representations for vacuum potentials in stellarators},
+Comput. Phys. Commun. \textbf{40} (1986), 203--218.
+\bibitem{elp}
+A.~Enciso, A.~Luque and D.~Peralta-Salas,
+\href{https://doi.org/10.4171/JEMS/1410}{MHD equilibria with nonconstant pressure in nondegenerate toroidal domains},
+J. Eur. Math. Soc. \textbf{27} (2025), 2251--2291.
+\bibitem{fitz}
+R.~Fitzpatrick, \href{https://farside.ph.utexas.edu/teaching/plasma1/Fusionhtml/node26.html}{Classical closure scheme}, University of Texas at Austin, online lecture notes.
+\bibitem{gb0}
+D.~A. Garren and A.~H. Boozer, \href{https://doi.org/10.1063/1.859915}{Magnetic field strength of toroidal plasma equilibria}, Phys. Fluids B \textbf{3} (1991), 2805--2821.
+\bibitem{gb}
+D.~A. Garren and A.~H. Boozer, \href{https://doi.org/10.1063/1.859916}{Existence of quasihelically symmetric stellarators}, Phys. Fluids B \textbf{3} (1991), 2822--2834.
+\bibitem{gerner}
+W.~Gerner, \href{https://doi.org/10.1137/23M1615693}{Properties of the Biot--Savart operator acting on surface currents},
+SIAM J. Math. Anal. \textbf{56} (2024), 6446--6482.
+\bibitem{windings}
+W.~Gerner, \href{https://arxiv.org/abs/2408.00492}{Asymptotic windings, surface helicity and their applications in plasma physics},
+arXiv:2408.00492 (2024).
+\bibitem{hall}
+L.~S. Hall and B.~McNamara,
+\href{https://doi.org/10.1063/1.861189}{Three-dimensional equilibrium of the anisotropic, finite-pressure guiding-center plasma: Theory of the magnetic plasma},
+Phys. Fluids \textbf{18} (1975), 552--565.
+\bibitem{helander}
+P.~Helander, \href{https://doi.org/10.1088/0034-4885/77/8/087001}{Theory of plasma confinement in non-axisymmetric magnetic fields}, Rep. Prog. Phys. \textbf{77} (2014), 087001.
+\bibitem{hudson}
+S.~R. Hudson, D.~A. Monticello and A.~H. Reiman,
+\href{https://doi.org/10.1063/1.1377614}{Reduction of islands in full-pressure stellarator equilibria},
+Phys. Plasmas \textbf{8} (2001), 3377.
+\bibitem{forces}
+S.~Hurwitz, M.~Landreman and A.~Kaptanoglu,
+\href{https://arxiv.org/abs/2410.09337}{Electromagnetic coil optimization for reduced Lorentz forces},
+arXiv:2410.09337 (2024).
+\bibitem{ipw}
+L.-M. Imbert-G\'erard, E.~J. Paul and A.~M. Wright,
+\href{https://doi.org/10.1137/1.9781611978223}{\emph{An Introduction to Stellarators: From Magnetic Fields to Symmetries and Optimization}},
+SIAM, Philadelphia, 2024.
+\bibitem{jacobson}
+T.~Jacobson, \href{https://doi.org/10.1017/S0022377825000133}{Guiding-centre Lagrangian and quasi-symmetry},
+J. Plasma Phys. \textbf{91} (2025), E46.
+\bibitem{jakubowski}
+M.~Jakubowski et al.,
+\href{https://doi.org/10.1088/1741-4326/ac1b68}{Overview of the results from divertor experiments with attached and detached plasmas at Wendelstein 7-X and their implications for steady-state operation},
+Nucl. Fusion \textbf{61} (2021), 106003.
+\bibitem{jsl}
+R.~Jorge, W.~Sengupta and M.~Landreman, \href{https://doi.org/10.1088/1741-4326/ab90ca}{Construction of quasisymmetric
+stellarators using a direct coordinate approach},
+Nucl. Fusion \textbf{60} (2020), 076021.
+\bibitem{kw}
+G.~Katz and J.~Weeks,
+\href{https://doi.org/10.1103/PhysRevD.70.063527}{Polynomial interpretation of multipole vectors},
+Phys. Rev. D \textbf{70} (2004), 063527.
+\bibitem{bootstrap}
+M.~Landreman, S.~Buller and M.~Drevlak,
+\href{https://doi.org/10.1063/5.0098166}{Optimization of quasi-symmetric stellarators with self-consistent bootstrap current and energetic particle confinement},
+Phys. Plasmas \textbf{29} (2022), 082501.
+\bibitem{lp}
+M.~Landreman and E.~Paul,
+\href{https://doi.org/10.1103/PhysRevLett.128.035001}{Magnetic fields with precise quasisymmetry
+for plasma confinement}, Phys. Rev. Lett. \textbf{128} (2022), 035001.
+\bibitem{ls}
+M.~Landreman and W.~Sengupta,
+\href{https://doi.org/10.1017/S0022377819000783}{Constructing stellarators with quasisymmetry to high order},
+J. Plasma Phys. \textbf{85} (2019), 815850601.
+\bibitem{littlejohn}
+R.~G. Littlejohn, \href{https://doi.org/10.1017/S002237780000060X}{Variational principles of guiding centre motion},
+J. Plasma Phys. \textbf{29} (1983), 111--125.
+\bibitem{lopez}
+O.~E. L\'opez,
+\href{https://arxiv.org/abs/2610.29921}{Exact nonsymmetric vacuum magnetic field with nested toroidal flux surfaces and nonzero rotational transform},
+arXiv:2610.29921 (2026).
+\bibitem{mathlib}
+The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+on Certified Programs and Proofs} (CPP 2020), 2020, 367--381.
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction --- CADE 28}, Lecture Notes
+in Computer Science 12699, Springer, 2021, 625--635.
+\bibitem{nemov}
+V.~V. Nemov, S.~V. Kasilov, W.~Kernbichler and M.~F. Heyn,
+\href{https://doi.org/10.1063/1.873749}{Evaluation of $1/\nu$ neoclassical transport in stellarators},
+Phys. Plasmas \textbf{6} (1999), 4622--4632.
+\bibitem{nz}
+J.~N\"uhrenberg and R.~Zille,
+\href{https://doi.org/10.1016/0375-9601(88)90080-1}{Quasi-helically symmetric toroidal stellarators},
+Phys. Lett. A \textbf{129} (1988), 113--117.
+\bibitem{perrella}
+D.~Perrella, \href{https://doi.org/10.1016/j.physd.2025.134762}{Closed orbits of MHD equilibria with orientation-reversing symmetry},
+Physica D \textbf{481} (2025), 134762.
+See also \href{https://arxiv.org/abs/2411.04504}{arXiv:2411.04504}, Proposition~1.1 and Lemma~2.3.
+\bibitem{pps}
+D.~Perrella, D.~Pfefferl\'e and L.~Stoyanov,
+\href{https://doi.org/10.1007/s42985-022-00182-3}{Rectifiability of divergence-free fields along invariant $2$-tori},
+Partial Differ. Equ. Appl. \textbf{3} (2022), 50.
+\bibitem{plasma}
+\Proj{} contributors, \href{https://github.com/siddhartha-gadgil/PlasmaLean}{\Proj{}},
+Lean and AI-assisted mathematics towards stellarator design, 2026, tag \nom{exterior-rigidity-paper} (commit \nom{a8cd1bb2}).
+\href{https://siddhartha-gadgil.github.io/PlasmaLean/}{Project documentation}
+and \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/exterior-rigidity-paper/notes/theory/period-rigidity-assessment.md}{notes on exterior rigidity}.
+\bibitem{contracts}
+\Proj{} contributors, \href{https://siddhartha-gadgil.github.io/PlasmaLean/model-contracts.html}{Model contracts},
+C1--C5, accessed 14 December 2026.
+\bibitem{ph}
+G.~G. Plunk and P.~Helander,
+\href{https://doi.org/10.1017/S0022377818000259}{Quasi-axisymmetric magnetic fields: weakly
+non-axisymmetric case in a vacuum}, J. Plasma Phys. \textbf{84}
+(2018), 905840205.
+\bibitem{pppl}
+Princeton Plasma Physics Laboratory,
+\href{https://www.pppl.gov/about/history}{History of the Laboratory},
+Project Matterhorn, 1951.
+\bibitem{rhb}
+E.~Rodr\'iguez, P.~Helander and A.~Bhattacharjee, \href{https://doi.org/10.1063/5.0008551}{Necessary and sufficient conditions for quasisymmetry}, Phys. Plasmas \textbf{27}
+(2020), 062501.
+\bibitem{measures}
+E.~Rodr\'iguez, E.~J. Paul and A.~Bhattacharjee,
+\href{https://doi.org/10.1017/S0022377821001331}{Measures of quasisymmetry for stellarators},
+J. Plasma Phys. \textbf{88} (2022), 905880109.
+\bibitem{rsb}
+E.~Rodr\'iguez, W.~Sengupta and A.~Bhattacharjee,
+\href{https://doi.org/10.1063/5.0060115}{Generalized Boozer coordinates: A natural coordinate system for quasisymmetry},
+Phys. Plasmas \textbf{28} (2021), 092510.
+\bibitem{roussel}
+R.~Roussel,
+\href{https://doi.org/10.1007/s12220-024-01849-6}{Shape differentiation for Poincar\'e maps of harmonic fields in toroidal domains},
+J. Geom. Anal. \textbf{35} (2025), 19.
+\bibitem{qi}
+E.~S\'anchez, J.~L. Velasco, I.~Calvo, J.~M. Garc\'ia-Rega\~na, C.~Salcuni and J.~A. Alonso,
+\href{https://doi.org/10.1088/1741-4326/ae54ad}{CIEMAT-QI4X: a reactor-relevant quasi-isodynamic stellarator configuration compatible with an island divertor},
+Nucl. Fusion \textbf{66} (2026), 056008.
+\bibitem{seng}
+W.~Sengupta, A.~Bhattacharjee, T.~J. Klotz, A.~O. Brown, J.~W. Burby,
+V.~N. Duarte, S.~Patil and S.~Buller,
+\href{https://arxiv.org/abs/2610.28466}{Exact nonsymmetric vacuum magnetic fields with nested toroidal surfaces},
+arXiv:2610.28466 (2026).
+\bibitem{kdv}
+W.~Sengupta, N.~Nikulsin, S.~Buller, R.~Madan, E.~J. Paul, R.~Nies,
+A.~A. Kaptanoglu, S.~R. Hudson and A.~Bhattacharjee,
+\href{https://doi.org/10.1063/5.0341763}{Periodic Korteweg--de Vries potentials generate quasisymmetric magnetic fields},
+Phys. Plasmas \textbf{33} (2026), 092510.
+\bibitem{surface}
+W.~Sengupta, E.~J. Paul, H.~Weitzner and A.~Bhattacharjee,
+\href{https://doi.org/10.1017/S0022377821000039}{Vacuum magnetic fields with exact quasisymmetry near a flux surface. Part 1. Solutions near an axisymmetric surface},
+J. Plasma Phys. \textbf{87} (2021), 905870205.
+\bibitem{spitzer}
+L.~Spitzer, Jr., \href{https://doi.org/10.1063/1.1705883}{The stellarator concept}, Phys. Fluids \textbf{1}
+(1958), 253--264.
+\bibitem{tau}
+TauCeti contributors, \href{https://github.com/TauCetiProject/TauCeti}{TauCeti},
+Lean library.
+\bibitem{coils}
+F.~Wechsung, M.~Landreman, A.~Giuliani, A.~Cerfon and G.~Stadler,
+\href{https://doi.org/10.1073/pnas.2202084119}{Precise stellarator quasi-symmetry can be achieved with
+electromagnetic coils}, Proc. Natl. Acad. Sci. USA \textbf{119}
+(2022), e2202084119.
+\bibitem{ws}
+H.~Weitzner and W.~Sengupta,
+\href{https://doi.org/10.1063/1.5139315}{Exact non-symmetric closed line vacuum magnetic fields in a topological torus},
+Phys. Plasmas \textbf{27} (2020), 022110.
+\bibitem{wiedman}
+A.~Wiedman, S.~Buller and M.~Landreman,
+\href{https://doi.org/10.1017/S0022377824000540}{Coil optimization for quasi-helically symmetric stellarator configurations},
+J. Plasma Phys. \textbf{90} (2024), 905900307.
+\bibitem{lawson}
+S.~E. Wurzel and S.~C. Hsu,
+\href{https://doi.org/10.1063/5.0083990}{Progress toward fusion energy breakeven and gain as measured against the Lawson criterion},
+Phys. Plasmas \textbf{29} (2022), 062103.
+\bibitem{zhang}
+G.~Zhang, Exactly quasisymmetric magnetohydrostatic equilibria are
+axisymmetric, \href{https://arxiv.org/abs/2612.23286}{arXiv:2612.23286} (2026).
+\end{thebibliography}
+\end{document}
