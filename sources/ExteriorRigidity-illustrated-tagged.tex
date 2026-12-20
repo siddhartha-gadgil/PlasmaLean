@@ -479,6 +479,11 @@ work with \eqref{weak} on a ball, without an axis or a foliation
 given in advance. It also gives the orthogonality in
 \eqref{rotation}. Our proof is independent of that preprint.
 
+Li \cite[Theorem~1.2]{li} obtains axisymmetry without an exterior
+decay assumption, but assumes strong quasisymmetry and a global flux
+function with a single nondegenerate magnetic axis on a solid torus;
+the equilibrium need not be vacuum.
+
 \subsection*{Acknowledgements}
 Both authors acknowledge partial support from the DST FIST
 program--2021 \mbox{[TPN-700661]}. The second-named author
@@ -1967,12 +1972,22 @@ The calculation at a single real pole in
 Appendix~\ref{formalproof} is a particularly nice example.
 
 Claude wrote the initial draft, which we revised with ChatGPT.
-We found that the difficulty in revising AI-generated proofs
-was often one of proportion.
-Several lines might be devoted to a differentiation while the
-reason for differentiating in the first place was left to the
-reader. We take responsibility for the statements and arguments
-in this paper and for any errors that may remain.
+The exposition of AI on its own is unfortunately terrible. It tends
+to use jargon and is verbose where it should be brief, but terse
+where an explanation is needed. We take responsibility for the
+statements and arguments in this paper and for any errors that may
+remain.
+
+\section*{Conflict of interest}
+The authors have no conflicts of interest to declare.
+
+\section*{Data availability}
+The Lean formalisation and the scripts and data used for the
+calculation in Section~\ref{example} are openly available in the
+\Proj{} repository \cite{plasma}, at the tag
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/exterior-rigidity-paper}{\nom{exterior-rigidity-paper}}.
+The coefficients of the field QA2R are listed in
+Appendix~\ref{data}.
 
 \microtypesetup{expansion=false}
 \renewcommand{\bibliofont}{\footnotesize\setlength{\baselineskip}{10.6pt}\raggedright}
@@ -2098,6 +2113,10 @@ for plasma confinement}, Phys. Rev. Lett. \textbf{128} (2022), 035001.
 M.~Landreman and W.~Sengupta,
 \href{https://doi.org/10.1017/S0022377819000783}{Constructing stellarators with quasisymmetry to high order},
 J. Plasma Phys. \textbf{85} (2019), 815850601.
+\bibitem{li}
+H.~Li, Quasisymmetry Rigidity Theorem: From strong quasisymmetry to
+axisymmetry in toroidal magnetohydrostatic equilibria,
+\href{https://arxiv.org/abs/2612.27180}{arXiv:2612.27180v1} (2026).
 \bibitem{littlejohn}
 R.~G. Littlejohn, \href{https://doi.org/10.1017/S002237780000060X}{Variational principles of guiding centre motion},
 J. Plasma Phys. \textbf{29} (1983), 111--125.
