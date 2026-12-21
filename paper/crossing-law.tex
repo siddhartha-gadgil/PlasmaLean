@@ -1,0 +1,40 @@
+\subsection{Passing through a discontinuous field}\label{crossinglaw}
+
+We let a tagged particle cross $\Sigma_1$ of Theorem~\ref{twostep} in either direction, keeping its position and velocity continuous. In the core $U_c$ and the edge $U_e$ use the generator of Section~\ref{landaubath} with the respective magnetic fields $Y_0,Y_1$ and collision operators $\mathcal L_{s,c},\mathcal L_{s,e}$ of the local baths. The test mass and charge stay the same. Kill the particle at its first contact with $\Sigma_2$. This law neglects any electric impulse at a sheet.
+
+\begin{lemma}\label{crossingwellposed}
+For a start uniform in either cell with independent Maxwellian velocity, the crossing law has a unique strong solution up to killing. Almost surely all contacts are transverse and there are only finitely many on any bounded time interval.
+\end{lemma}
+\begin{proof}
+Fix $s$ and a finite horizon $H$. First continue the edge dynamics across $\Sigma_2$ into a periodic box, extending the field as in Lemma~\ref{bathdomination}. We will stop the resulting paths at the end of the argument. To obtain a weak solution, interpolate smoothly in a shrinking collar of $\Sigma_1$ between extensions from the two sides. Use convex weights depending only on position to interpolate the fields, collision drifts $b_s$ and matrices $A_s$, taking the positive square root of twice the interpolated matrix for the noise.
+
+There is a useful bound uniform in the collar width. In each bath $A_s(v)v$ and its velocity derivatives are bounded since
+\[
+ (K*M_j)(v)v=\int_{\R^3} K(v-w)w M_j(w)\,\dd w
+\]
+by $K(z)z=0$. Move derivatives onto the Gaussian times $w$ as before. Thus $b_s$ and its velocity derivatives are bounded as well. For an additional truncation multiply the entire drift and noise by a smooth radial cutoff $\chi_R(v)=\chi(v/R)$, one on $|v|\le R$ and zero on $|v|\ge 2R$, $R\ge1$. Write $G$ for this regularized generator and $G^*$ for its formal adjoint in Lebesgue measure. The two transport terms still have zero divergence. Consequently
+\[
+ G^*1=-\operatorname{div}_v(\chi_R b_s)
+ +\sum_{i,j}\partial_{v_i}\partial_{v_j}(\chi_R^2 A_{s,ij})
+ \le C_s
+\]
+for the interpolated coefficients, independently of both regularizations. No spatial derivative of the interpolation occurs.
+
+For any nonnegative smooth test $f$ of bounded velocity support the regularized semigroup $P_t$ therefore satisfies
+\[
+ \frac{\dd}{\dd t}\int P_t f\,\dd x\,\dd v
+ =\int (P_t f)G^*1\,\dd x\,\dd v
+ \le C_s\int P_t f\,\dd x\,\dd v.
+\]
+The backward equation and integration by parts are justified exactly as for the truncated semigroups in Lemma~\ref{bathdomination}. Hence from initial density $p_0$ the one-time densities up to $H$ are bounded by $e^{C_sH}\|p_0\|_\infty$.
+
+Let $R$ tend to infinity while shrinking the collar. Uniform linear growth of the drifts and boundedness of the noise give a uniform fourth moment of the supremum of speed by the martingale maximal inequality and Gronwall's inequality. Fourth moments of path increments are bounded by $C_{s,H}|t-u|^2$ by the same martingale estimate. Thus the laws are tight on continuous paths. Any weak limit inherits the density bound at every time. It spends zero time on the sheet by Fubini's theorem. In a Skorokhod representation with uniform path convergence, the generators on compactly supported smooth tests converge along paths at almost every time, since away from the sheet and on bounded velocities the coefficients eventually coincide with the original ones. The generators on each such test are uniformly bounded. Passing to the limit in the martingale identities against bounded continuous functions of the past gives the desired martingale problem. In particular $X'=V$, and the velocity martingale has covariance rate $2A_s$. Integrating the locally bounded matrix $(2A_s)^{-1/2}$ against the martingale gives a Brownian motion by the quadratic variation criterion, yielding a weak solution.
+
+For either sheet let $r$ be signed distance near the sheet, smoothly continued to constants of opposite signs away from its collar. Then $Z(t)=r(X_t)$ is continuously differentiable. For each $N<\infty$ the density bound gives
+\[
+ \mathbb P\{|Z(t)|\le a,\ |V_t|\le N\}\le C_{s,H,N}a
+\]
+uniformly for small $a>0$. If $Z=Z'=0$ somewhere and the modulus of continuity of $Z'$ on distances at most $h$ is below $\epsilon$, then $|Z|\le\epsilon h$ at some time of a grid of mesh $h$. On paths of speed at most $N$ the grid bound is $C_{s,H,N}(H+h)\epsilon$ by summation. Send $h$ to zero, then $\epsilon$ to zero and $N$ to infinity. Almost surely every zero is simple, hence there are finitely many by compactness.
+
+Finally solve the smooth extended equation of the starting cell up to its first contact. At each transverse crossing the normal velocity determines the next cell for a positive time. Restart with its smooth extension up to the next contact, using the same Brownian increments. The next return time is a stopping time, obtained as the limit of first hits after delays decreasing to zero. On the weak solution space this recursion reproduces the solution by local pathwise uniqueness on each segment. Thus for the given joint law of initial data and Brownian motion the recursion almost surely succeeds throughout $[0,H]$. It supplies a strong solution, and any other solution driven by the same data must agree successively up to each crossing. Stopping at $\Sigma_2$ and taking integer horizons proves the lemma.
+\end{proof}

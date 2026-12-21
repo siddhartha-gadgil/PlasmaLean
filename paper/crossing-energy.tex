@@ -1,0 +1,63 @@
+\subsection{Signed heat including short returns}\label{crossingenergy}
+
+Let the birth cell be $U_i$, $i\in\{c,e\}$, and let $\mu_i$ denote uniform position there times the corresponding species Maxwellian. Work in base time. Denote first contact with $\partial U_i$ by $\sigma$ and first contact with the outer plasma face by $\sigma_w$. We stop there and charge the remaining energy to the wall. Write $\mu_{i,t}$ for the subprobability law at time $t$ on $\{t<\sigma_w\}$. Use fixed numerical units and put
+\[
+ E(v)=m|v|^2/2,\qquad
+ \|\nu\|_{1+E}=\int (1+E)\,\dd|\nu|.
+\]
+For $j=c,e$ put $e_j=\mathcal L_{s,j}E$, using the collision operator in cell $j$. Define
+\begin{align*}
+ B_{ij}(t)&=\mathbb E_i\int_0^{t\wedge\sigma_w}
+    \mathbf 1_{U_j}(X_u)e_j(V_u)\,\dd u,\\
+ D_{ij}(t)&=\int_{U_j\times\R^3} E(v)\,\dd\mu_{i,t},\qquad
+ W_i(t)=\mathbb E_i\big[\mathbf 1_{\{\sigma_w\le t\}}E(V_{\sigma_w})\big].
+\end{align*}
+Here $B_{ij}$ is the mean signed energy supplied by bath $j$ to one tag born in $i$. A positive value is a cost to the bath.
+
+\begin{theorem}\label{crossheat}
+For all sufficiently large $s$, uniformly for $0\le t\le H$,
+\begin{align*}
+ \sum_j D_{ij}(t)+W_i(t)&=\mu_i(E)+\sum_j B_{ij}(t),\\
+ |B_{ij}(t)|&\le C H\Lambda_s(1+H\Lambda_s)/s,\\
+ W_i(t)+\|\mu_{i,t}-\mu_i\|_{1+E}&\le C(1+H\Lambda_s)^2/s.
+\end{align*}
+The same last upper bound holds for the absolute value of the mean signed energy carried across the common sheet, with all crossings included.
+\end{theorem}
+\begin{proof}
+First, $|e_j(v)|\le C\Lambda_s$ uniformly in velocity. Indeed, writing $A=A_{s,j}$ and $T=T_j$,
+\[
+ e_j=m\operatorname{div}_v(A v)-\frac{m^2}{kT}v^t A v .
+\]
+For each bath species with density $M_b(w)$ the kernel obeys
+$K(v-w)v=K(v-w)w$. Thus $v^t K(v-w)v=w^t K(v-w)w$, and in the divergence term we differentiate the kernel acting on $w$. Since $\operatorname{div} K(z)=-2z/|z|^3$ away from zero, the absolute values before multiplying by the collision strength are bounded by constants times
+\[
+ \int_{\R^3}\left(\frac{|w|}{|v-w|^2}+\frac{|w|^2}{|v-w|}\right)
+ M_b(w)\,\dd w.
+\]
+There is no distributional boundary term at zero, since the kernel is $O(|z|^{-1})$ on shrinking spheres. The displayed integral is bounded by splitting at $|v-w|=1$. This also proves $v^t A v\le C\Lambda_s$, so the energy martingale has quadratic variation rate at most $C\Lambda_s$. The magnetic term does no work. It\^o's formula up to $t\wedge\sigma_w$ now gives the first identity and justifies taking expectations even when restricting the energy increments to a particular cell.
+
+For a comparison that does not require any invariant measure across the sheet, let $\nu_u$ denote the subprobability law before $\sigma$, with all paths discarded at that first contact. This law agrees with the stopped law for the single birth bath extended as in Lemma~\ref{bathdomination}. In particular $\nu_u\le\mu_i$. Both $\mu_i-\nu_u$ and $\mu_{i,u}-\nu_u$ are nonnegative with masses at most
+\[
+ p_H=\mathbb P_i(\sigma\le H)\le C(1+H\Lambda_s)/s
+\]
+by Theorem~\ref{collisionhit}. Since $\int e_i\,\dd\mu_i=0$ by the Maxwellian divergence formula and Gaussian decay, $\int\mathbf 1_{U_j} e_j\,\dd\mu_i=0$ for either $j$. Subtracting this zero in the time integral for $B_{ij}$ gives the bound $2Ct\Lambda_s p_H$. This step charges every interval spent in each bath, however short.
+
+Put $a_H=\mathbb E_i[\mathbf 1_{\{\sigma\le H\}} E(V_\sigma)]\le C(1+H\Lambda_s)/s$ by the same contact theorem. The stopped energy identity at $t\wedge\sigma$ gives
+\[
+ (\mu_i-\nu_t)(E)
+ =\mathbb E_i[\mathbf 1_{\{\sigma\le t\}} E(V_\sigma)]
+    -\int_0^t\nu_u(e_i)\,\dd u
+ \le a_H+Ct\Lambda_s p_H,
+\]
+where the last estimate again subtracts the equilibrium mean. Subtracting this stopped identity from the identity at $t\wedge\sigma_w$ also gives
+\[
+ (\mu_{i,t}-\nu_t)(E)+W_i(t)\le a_H+Ct\Lambda_s p_H
+\]
+because the extra drift is integrated only after first contact. Adding the two mass bounds and using the triangle inequality proves the asserted weighted estimate.
+
+Finally take the signed sum of crossing energies, positive on leaving the core and negative on entering. On each path this is the initial energy in the core plus the energy increments while in the core minus the final energy in the core. Indeed velocity is continuous and we can telescope over the finitely many core visits by Lemma~\ref{crossingwellposed}. A fixed observation time is almost surely off the common sheet by the density estimate in its proof. The stochastic integral restricted to those visits has mean zero by the quadratic variation bound. Thus the mean signed sum equals
+\[
+ \mathbf 1_{\{i=c\}}\mu_i(E)+B_{ic}(t)-D_{ic}(t).
+\]
+The weighted estimate and the bound for $B_{ic}$ give the claim. This argument controls net transfer even when the sum of unsigned crossing energies is large.
+\end{proof}

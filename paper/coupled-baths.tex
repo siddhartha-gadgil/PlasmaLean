@@ -1,0 +1,69 @@
+\section{Transport across the two-temperature interface}\label{coupledbaths}
+
+A particle leaving the core may turn round in the edge before losing much of its energy. Charging its entire energy at every crossing would then count a large loss even if almost all of it came back. Here we allow the particle to see both baths. We estimate the signed transfer, including excursions of arbitrarily short duration, without a bound on the mean number of crossings.
+
+\input{crossing-law}
+\input{crossing-energy}
+
+\begin{corollary}\label{maxcrossheat}
+Let $J(t)$ be the sum of energies at crossings of $\Sigma_1$ up to time $t$ or killing, counted positively on exit from the core and negatively on entry. Then
+\[
+ \mathbb E_i\sup_{0\le t\le H}|J(t)|
+ \le C(1+H\Lambda_s)^2/s .
+\]
+\end{corollary}
+\begin{proof}
+Write $A=\{\sigma\le H\}$. Off $A$ the sum vanishes. On $A$ start the energy accounting immediately after the first contact, separately counting any jump of $J$ there. The jump has absolute value at most $E(V_\sigma)$. At later times the signed sum of further jumps is the energy held in the core just after $\sigma$, plus all increments while in the core after $\sigma$, minus the energy still held there. Use the outgoing cell at a crossing and zero stock at killing. The stock at any time is bounded by the total particle energy stopped at killing.
+
+Let $M^1,M^c$ be the energy martingale increments after $\sigma$ up to killing, respectively unrestricted and restricted to times in the core. Both start at zero and vanish off $A$ up to $H$. Their quadratic variations at $H$ are at most $CH\Lambda_s\mathbf 1_A$ by the calculation in Theorem~\ref{crossheat}. Hence for either martingale
+\[
+ \mathbb E_i\sup_{t\le H}|M_t|
+ \le \mathbb P_i(A)^{1/2}
+       \big(4\mathbb E_i\langle M\rangle_H\big)^{1/2}
+ \le C\sqrt{H\Lambda_s}\,\mathbb P_i(A)
+\]
+by Cauchy--Schwarz and the martingale maximal inequality. The corresponding drift integrals are bounded by $CH\Lambda_s\mathbf 1_A$. Thus the expected supremum is bounded by a constant times
+\[
+ \mathbb E_i[\mathbf 1_A E(V_\sigma)]
+ +(1+H\Lambda_s)\mathbb P_i(A).
+\]
+Apply Theorem~\ref{collisionhit}. The absolute value here is taken after adding the signed contributions along one path, before averaging over paths.
+\end{proof}
+
+\subsection{A stationary heat law with replacement}
+
+We use the two baths to compute the kinetic term in the maintained heat model. This replaces the passage charge of Section~\ref{collisioncontact}. Keep the earlier conduction terms, radiation transfer, alpha model of Section~\ref{alphascatter} and winding assumptions. For each cell and species take a stationary stream of independent launches with the initial law $\mu_i$ at the prescribed temperature. If the base inventory is $I$, launch at rate $Is^4/(s^2H)$ per physical second with
+\[
+ H=\log s,\qquad s\ge \exp(1).
+\]
+Remove a tag at the earlier of outer contact and age $H$ in base time. At outer contact deliver its remaining energy to the wall. At age $H$ credit the fraction $a_j(s)\in[0,1]$ of its energy to its current cell $j$ and deliver the remainder to the wall. Assume the same peak factor for wall losses as before. In particular no recovery of energy at replacement is required. These are ensemble mean powers. A stationary stream can be realized by Poisson launches on the entire time line with independent marked paths. For operation on a prescribed interval it suffices to start the stream $s^2H$ earlier.
+
+\begin{theorem}\label{renewalheat}
+Under this transport law the conclusion of Theorem~\ref{winddrive} holds for every choice of recovery fractions. The mean signed transfer power across $\Sigma_1$ from the tags is $O(s(\log s)^3)$. Even charging for every launch and discarding all survivors at replacement, the additional power required in each heat equation is $o(s^2)$ in absolute value.
+\end{theorem}
+\begin{proof}
+For each stream the mean measure of live tags in base coordinates at any one time is
+\[
+ \frac{Is^4}{H}\int_0^H \mu_{i,t}\,\dd t .
+\]
+Indeed the physical age element is $s^2\dd t$. By Theorem~\ref{crossheat} the difference from $Is^4\mu_i$, divided by $Is^4$ for a positive inventory, has weighted total variation $O((\log s)^4/s)$. This controls integrated errors in particle number, current and second moments. For the signed crossing power, multiply the mean signed transfer over a lifetime by the physical launch rate and sum. More precisely, one may define the mean integrated transfer over a time window by summing each tag's change in $J$ over its part of the window. Extend $J$ by zero before launch and by its final value after removal. Corollary~\ref{maxcrossheat} allows Fubini integration over launch times. For a window of length $T$, integrating the difference of the two translates over physical launch time gives $T J(H)$ by cancellation of the common interval, or by subtracting the step function with the same final value. This gives the asserted power bound without interchanging the expectation with a series of unsigned crossings.
+
+Sum the following quantities over all streams, including the base inventory factor $I$ in each summand. Let $E_j$ be the initial energy assigned to cell $j$ (only launches there contribute), $B_j$ the sum of $I B_{ij}(H)$, $D_j$ the sum of $I D_{ij}(H)$ and $W$ the sum of $I W_i(H)$. Then
+\[
+ \sum_j D_j+W=\sum_j(E_j+B_j),\qquad
+ |B_j|+|D_j-E_j|\le C(\log s)^4/s.
+\]
+The extra loss power from cell $j$, including its launch energy and the signed collisional work it supplies throughout all lifetimes, is
+\[
+ P_j=\frac{s^2}{H}\big(E_j+B_j-a_jD_j\big).
+\]
+For the work term this follows by integrating the bounded drift $e_j$ against the stationary age measure. The sum of the two powers is exactly the additional wall load
+\[
+ \frac{s^2}{H}\left(W+\sum_j(1-a_j)D_j\right).
+\]
+Also $|P_j|\le(s^2/H)((1-a_j)E_j+C(\log s)^4/s)$. Both powers divided by $s^2$ tend to zero, uniformly in the recovery fractions. Add $P_j$ to the signed radiation loss of its cell in Section~\ref{dilation}. This retains the two vanishing normalized loss estimates. The same heat balance proof applies, including the summed wall budget, and the hot winding input still satisfies the bound in Theorem~\ref{winddrive}.
+\end{proof}
+
+Lean checks the finite telescoping identity in \lean{Renewal}{signed_sum}, the two-cell accounting and bound in \lean{Renewal}{conservation} and \lean{Renewal}{debit_bound}, and the limit and steady power comparison given the aggregate estimates in \lean{Renewal}{power_limit} and \lean{Renewal}{with_renewal}. The crossing process, its estimates and the stationary averaging argument are proofs on paper.
+
+The tags are a transport model for the prescribed populations. They add no second population to the force balance. The maintained Maxwellian baths supply the exact pressures there. The integrated approximation above does not imply pointwise agreement of the live distribution with those baths. In particular, we have prescribed the launch and removal law, ignored the work of handling particles beyond the stated kinetic charges, and have neither solved for the electric field nor established local quasineutrality of the tags.
