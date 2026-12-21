@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-22.md",
+ "report": "2026-12-21-progress-23.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Embedded C1 and two thermal bands on the same field",
-   "lead": "Both tori have zero enclosed current and absolute transform at least 1/3 with poloidal angles about the unit circle.",
-   "progress": "The inner torus stays below half the minimum outer radius. Its own minimum radius sets the thermal excursion scale.",
+   "title": "All-time magnetic confinement in two nested open regions",
+   "lead": "Every point in either region has a unique magnetic field line that stays there for all positive and negative times.",
+   "progress": "The inner closure lies inside the outer region. Both local thermal bands stay in the inner region for the specified finite time.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "440",
+     "value": "449",
      "label": "modules in the targeted audit"
     }
    ],

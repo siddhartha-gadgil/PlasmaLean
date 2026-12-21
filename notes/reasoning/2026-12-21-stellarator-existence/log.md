@@ -125,3 +125,11 @@ The targeted Lean 4.36.0 dependency closure covers 434 project modules. The incr
 The [joint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) also supplies both thermal band contracts for any positive integer number of reference periods at sufficiently large field amplitude. The launch windows are local and have existential width. Device-scale thermal coverage, finite-pressure stability, operating temperature and coils remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 440 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,455 project declarations using only standard Lean axioms. A separate build checked the 65 project modules leading to RegularTorusJordan after extracting the shared angle lemmas. The full library was not rebuilt.
+
+### 21 December 2026 — All-time magnetic confinement in two nested open regions
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularConfinedConstruction.lean) that every point in either of two nested open regions has a unique field line defined for all positive and negative times. The inner region has compact closure inside the outer region. The two embedded tori carry zero loop current and absolute transform at least 1/3.
+
+The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) follows the winding of the section around a moving point, excludes crossing by ODE uniqueness and extends solutions by compactness. Every partial guiding-centre solution from either selected thermal band stays in the inner region for the requested finite duration at sufficiently large amplitude. The construction remains a vacuum result. Finite-pressure stability and operating temperature remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 449 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,501 project declarations using only standard Lean axioms. The full library was not rebuilt.
