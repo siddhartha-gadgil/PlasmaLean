@@ -420,6 +420,35 @@ Since $e$ fixes the reference point it takes $D_1$ onto $D_2$. The exterior toru
 
 Thus \lean{ShellDomains}{shell_domains} and \lean{ShellThreshold}{central_threshold} give \lean{StressStackWeak}{StackDomains} for any third set containing $\Sigma_2$. The result \lean{ShellConstruction}{shell_return_construction} supplies \lean{ShellFamily}{ShellFamily} for both selected fields by \lean{ShellRealized}{ShellTraces}, retaining the physical periods above. For the intermediate field this provides a vacuum field across the entire shell tangent at both boundaries. The domain statement supplies no exterior field or pressure jump at $\Sigma_2$. In particular the zero period of $LW$ pertains to its own family.
 
+\paragraph{The potential on a displaced torus.}
+For $C=V,W$ put $b=b_1,0$ respectively. Write $K$ for the corresponding swept parametrization, and $\nu=k_0-\omega/(2\pi)$ for its winding. We use the unscaled field here. The positive azimuthal speed gives
+\[
+ DK_q(\nu,1)=a(q)C(Kq),\qquad a(q)>0
+\]
+by \lean{ShellClock}{SweptTorus.clock}. Pull back the closed form $C\cdot dX$ to the covering plane. Its primitive $F$ is analytic since locally
+\[
+ F(q+h)-F(q)=\int_0^1 C(K(q+th))\cdot DK_{q+th}h\,dt
+\]
+is an integral of an analytic family on a compact interval. This is \lean{ShellPotentialAnalytic}{analytic_primitive} applied in \lean{ShellPotential}{shell_potential}. Periodicity of the differential and the circulation formula give
+\[
+ F(x,\phi)=bx+c\phi+F_0(x,\phi)
+\]
+with $F_0$ doubly periodic. The surface gradient of $F$ is $C\circ K$. At a critical point of $F_0$,
+\[
+ b\nu+c=a(q)|C(Kq)|^2>0,
+\]
+since $K$ is an immersion. Thus the linear part has positive action along the straight flow even with nonzero meridional increment. See \lean{ShellMarked}{SweptTorus.marked} and \lean{ShellAction}{MarkedSeed.action}. For $b=0$ we recover the hypotheses of \leantext{ImmersedSeed} by \lean{ShellAction}{MarkedSeed.unmarked}.
+
+\paragraph{A trial exterior field at positive separation.}
+Fix the selected $L,V,W$. On each branch we may take the displacement from its own central sweep arbitrarily small in $C^1$ by \lean{ShellFine}{marked_family}. On the $V$ branch, given any $\xi>0$, we can choose distinct exterior steps arbitrarily close to the central step for which $K$ takes values in the vacuum collar of $W$ and, uniformly in $q$,
+\[
+ \left||LW(Kq)|^2-|LV(Kq)|^2-2\mu_0p_2\right|<\xi,\qquad
+ \operatorname{dist}\big(LW(Kq),\operatorname{im}DK_q\big)<\xi .
+\]
+Indeed both errors vanish on the central surface. Compactness and continuity control the first. To control the second, express $LW$ on the central torus in the tangent image of its central sweep, using equality of the tangent planes under relabelling (\lean{ShellTransfer}{transfer_tangent}). Near each parameter one fixed coefficient vector suffices up to a small error. A finite cover then gives the assertion under a sufficiently small $C^1$ change by \lean{ShellTangent}{tangent_move} and \lean{ShellDefect}{defect_move}.
+
+This gives \lean{ShellApprox}{ApproxFamily} in \lean{ShellTrial}{TrialTraces} and \lean{ShellTrialConstruction}{trial_return_construction}, with the exact physical period $2\pi L b_1$ of $LV$ throughout. The tolerance is chosen after fixing the fields and amplitude. No lower bound on separation survives this argument. Exact tangency and the exact second jump on a common displaced surface still require a further construction.
+
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
 \[
