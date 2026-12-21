@@ -296,7 +296,41 @@ Given the trial, frame and reality hypotheses above, take $e\ge0$ with residual 
 \[
  3\sigma<b,\qquad B_0e/p^4\le R,\qquad a+B_0e/p^5\le\delta .
 \]
-Then \lean{SixStep}{RotationSeries.step_six} gives a new trial of width $b-3\sigma$, with changes in position at most $B_0e/p^4$, new proximity bounds $d_0+B_0e/p^5$ and $a+B_0e/p^5$, and error allowance $A_6 e^2/p^8$. The last strip loss controls the derivative of the correction. The real proximity ensures intersection for the updated curve, which controls the omitted mean. Thus the three losses in the estimates for position, slope and quadratic error are of orders $\sigma^{-16}$, $\sigma^{-20}$ and $\sigma^{-32}$ respectively. The theorem is a single step. Iteration to convergence within the prepared neighbourhood and geometric displacement remain to be formalized here.
+Then \lean{SixStep}{RotationSeries.step_six} gives a new trial of width $b-3\sigma$, with changes in position at most $B_0e/p^4$, new proximity bounds $d_0+B_0e/p^5$ and $a+B_0e/p^5$, and error allowance $A_6 e^2/p^8$. The last strip loss controls the derivative of the correction. The real proximity ensures intersection for the updated curve, which controls the omitted mean. Thus the three losses in the estimates for position, slope and quadratic error are of orders $\sigma^{-16}$, $\sigma^{-20}$ and $\sigma^{-32}$ respectively.
+
+\paragraph{Persistence for a fixed normalized field.}
+For either selected field and every $\gamma_*>0$ there are $b_*>0$, $D>0$ and a neighbourhood of $\Omega_*$ such that every $\omega$ there with $\omega/(2\pi)$ retained at exponent six with constant $\gamma_*$ admits a holomorphic curve $Z_\omega$ on $|\operatorname{Im}z|<b_*$. It is real on the real line and satisfies
+\begin{align*}
+ Z_\omega(z+2\pi)&=Z_\omega(z)+(2\pi,0),&
+ P(Z_\omega(z))&=Z_\omega(z+\omega),\\
+ \max\{|Z_\omega(s)-X_0(s)|,\ |Z_\omega'(s)-X_0'(s)|\}
+ &\le D|\omega-\Omega_*| &&(s\in\mathbb R).
+\end{align*}
+In particular, for sufficiently close steps the angular derivative is positive since the central derivative is at least $1/4$. The curves are graphs and remain in the real band by compactness over a period. This is the persistence statement of \lean{SixLocal}{Persists}, applied by \lean{SixBranch}{PersistentBranch} and \lean{SixConstruction}{persistent_return_construction} to both returns.
+
+Here is the convergence argument. Put $b_*=w/2$, $\sigma=\min(w/12,1)$ and $p=\sigma^4/10000$. Start with the central curve and set
+\[
+ e=C_*|\omega-\Omega_*|,\qquad
+ D=\frac{2(|B_0C_*|+1)}{p^5},\qquad a=D|\omega-\Omega_*|.
+\]
+The central step itself requires no iteration. Otherwise by reducing the neighbourhood we have
+\[
+ e\le d,\quad a\le\min(d/2,R,\delta),\quad
+ A_6 e\le p^8/2^{34},\quad B_0e\le ap^5/2 .
+\]
+The initial trial fits on width $b_*+6\sigma\le w$ with proximity $d-a$ and zero real deviation. At stage $n$ take
+\[
+ \sigma_n=2^{-n}\sigma,\quad p_n=2^{-4n}p,\quad
+ b_n=b_*+6\sigma_n,\quad e_n=2^{-34n}e .
+\]
+Then $b_{n+1}=b_n-3\sigma_n$ and
+\[
+ A_6e_n^2/p_n^8\le e_{n+1},\qquad
+ B_0e_n/p_n^5\le a2^{-n-1}
+\]
+by \lean{SixSchedule}{six_schedule} and \lean{SixMotion}{six_motion}. Thus after $n$ steps the real deviation is at most $a(1-2^{-n})$ and the strip proximity is at most $d-a2^{-n}$. These bounds keep every trial in the range of the frame estimates and every corrected graph inside the intersection tolerance (\lean{SixRun}{run_six}).
+
+The summable increments give uniform convergence on the remaining strip and local convergence of the derivatives by Cauchy's formula. At each point the limit lies inside a return tube about some sufficiently late iterate, so continuity and vanishing residual give the exact invariance equation (\lean{SixLimit}{six_limit}, \lean{SixSolve}{solve_six}). The real derivative estimate passes to the limit. The estimate compares each solution to the central curve. A Lipschitz comparison between two varying steps and uniform control as the pressure scale decreases require further arguments. Ordering these curves relative to the centre and suspending them to distinct magnetic tori are separate geometric steps.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
