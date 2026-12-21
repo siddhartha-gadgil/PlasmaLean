@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-62.md",
+ "report": "2026-12-21-progress-63.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Trace rigidity and simultaneous selection of two windings",
-   "lead": "The two windings can be chosen together under analytic hypotheses.",
-   "progress": "Lean proves trace rigidity and exact period cancellation on both sides of a reference pair.",
+   "title": "Density one for zero-period pressure drops",
+   "lead": "A measurable set of pressure drops has density one at zero under the scalar period hypotheses.",
+   "progress": "Lean transfers derivative bounds from the seed and selects a retained zero-period winding for each such drop.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "753",
+     "value": "766",
      "label": "modules in the targeted audit"
     }
    ],

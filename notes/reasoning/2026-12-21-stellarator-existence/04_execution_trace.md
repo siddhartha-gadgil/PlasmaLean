@@ -453,3 +453,11 @@ The targeted Lean 4.36.0 dependency closure covers 735 project modules. The incr
 [The selection theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGapSelection.lean) gives exact period cancellation for nearby Diophantine pairs on both sides, starting from the pressure jump identities and analytic data. Constructing the total zero-period solution, the analytic family with the required estimates and the separated interfaces remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 753 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,706 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Density one for zero-period pressure drops
+
+[Lean selects a measurable family of pressure drops](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDropSelection.lean) with density one at zero. Each has a retained irrational winding with exactly zero poloidal period, given the scalar period hypotheses.
+
+[A finite difference argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDropDifference.lean) transfers the seed derivative estimate to the required band using a common higher derivative bound. The analytic family, order bounds and interpolation still require proofs in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 766 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,812 project declarations using only standard Lean axioms. The full library was not rebuilt.
