@@ -6,13 +6,14 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularRelabel
+public import PlasmaLean.Design.CircularRelabelPressure
 public import PlasmaLean.Design.CircularPhysicalAngle
 public import PlasmaLean.Theory.Contract.IrrationalEmbedding
 public import PlasmaLean.Design.CircularIrrationalShift
 public import PlasmaLean.Design.CircularTorusFlow
 public import PlasmaLean.Theory.Fields.FormFluxSurfaceEmbedded
 
-/-! # Arbitrarily small twice differentiably embedded irrational field tori -/
+/-! # Arbitrarily small irrational field tori with a pressure primitive -/
 
 @[expose] public section
 noncomputable section
@@ -30,7 +31,8 @@ open Forms Contract CircleEquation
 def IrrationalTorus (p : Poly) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
   Irrational ι ∧ (∀ L : ℝ, 0 < L → FieldTorus (L • target p) R z ι) ∧
     InjectiveModPeriods R z ∧ Topology.IsClosedEmbedding (torusEmb R z) ∧ EmbeddedTorus R z ∧
-    1/3 ≤ |ι| ∧ ∃ Θ, PoloidalAngle R z (fun _ => 1) (fun _ => 0) Θ
+    1/3 ≤ |ι| ∧ (∃ Θ, PoloidalAngle R z (fun _ => 1) (fun _ => 0) Θ) ∧
+    PressurePrimitive p (torusMap R z) ι
 
 def torusRadius (R z : ℝ → ℝ → ℝ) (x : ℝ × ℝ) :=
   Metric.infDist (torusMap R z x) PhaseData.mirrorAxis
@@ -41,7 +43,7 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
       ∀ x, torusRadius R z x ∈ Ioo 0 ε := by
   obtain ⟨U,hu,inj⟩ := F.turn_inj hh hp
   have good := (eventually_mem_set.mpr hu).and (F.solution.and
-    ((F.turn_shift hh hp).and ((F.turn_regular hh hp 2).and (F.small hh hp (ε/2) (by positivity)))))
+    ((F.turn_shift hh hp).and ((F.turn_regular hh hp 17).and (F.small hh hp (ε/2) (by positivity)))))
   obtain ⟨K,sub,reg,s,r,Z,hs,hf,margin,cz,pz,iz,⟨H,ch,ph,dir⟩,fr,action⟩ := rot _ good
   have front (x : ℝ) : Z x ∈ frontier K := fr.symm ▸ mem_range_self x
   have ok (x : ℝ) := sub (reg.compact.isClosed.frontier_subset (front x))
@@ -85,10 +87,11 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
   have irr : Irrational ι := hf.irrational_shift ht hs
   obtain ⟨k,Θ,angle⟩ := physical_angle (Y := Y) d.continuous per (F.suspend_period Z ι)
     nz ch ph (s := s) (fun t => by rw [at0]; exact dir t)
-  obtain ⟨irr',tor,ip,cl,emb⟩ := relabel_torus (Y := Y) hh irr k sm per
+  obtain ⟨irr',tor,ip,cl,emb⟩ := relabel_torus (Y := Y) hh irr k (sm.of_le (by norm_num)) per
     (F.suspend_period Z ι) pr ha inject d.deriv
   refine ⟨fun x t => R (k*t-x) t,fun x t => z (k*t-x) t,k-ι,
-    ⟨irr',tor,ip,cl,emb,margin k,Θ,angle⟩,?_⟩
+    ⟨irr',tor,ip,cl,emb,margin k,⟨Θ,angle⟩,
+      relabel_pressure hf ht hs k sm per (F.suspend_period Z ι) pr ha d.deriv⟩,?_⟩
   suffices bound : ∀ x t, torusRadius R z (x,t) ∈ Ioo 0 ε from
     fun x => bound (k*x.2-x.1) x.2
   intro x t

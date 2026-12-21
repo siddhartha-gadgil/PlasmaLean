@@ -133,3 +133,11 @@ The targeted Lean 4.36.0 dependency closure covers 440 project modules. The incr
 The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) follows the winding of the section around a moving point, excludes crossing by ODE uniqueness and extends solutions by compactness. Every partial guiding-centre solution from either selected thermal band stays in the inner region for the requested finite duration at sufficiently large amplitude. The construction remains a vacuum result. Finite-pressure stability and operating temperature remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 449 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,501 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — First-order pressure matching on both bounding tori
+
+[Lean constructs](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPressureTrace.lean) a periodic tangent correction on each of the two tori of the vacuum confinement theorem. Its dot product with the unit-amplitude field is one and its poloidal circulation vanishes. For amplitude L and desired squared-field change 2δ, the corrected trace overshoots by at most M(δ/L)² everywhere on the torus.
+
+The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses the magnetic travel time for one turn to solve a periodic difference equation. The potential gains a positive constant per toroidal circuit. Its surface gradient is single valued. Exact nonlinear pressure matching, extension to the adjacent volume and finite-pressure stability remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 457 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,536 project declarations using only standard Lean axioms. The full library was not rebuilt.

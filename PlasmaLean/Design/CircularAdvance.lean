@@ -74,7 +74,7 @@ def StepProblem (τ : ℝ) : Prop :=
 def SmoothCircleProblem (τ : ℝ) : Prop :=
   ∃ (n : ℕ) (ε : ℝ), 0 < ε ∧ ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ r, GoodFrequency τ s r →
     ∀ E : Plane → Plane, SmallError n ε 1 5 E →
-      CircleSolutionWith (fun H V => ContDiff ℝ 2 H ∧ ContDiff ℝ 2 V) τ s r E
+      CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
 
 theorem StepProblem.smooth_circle (step : StepProblem τ) : SmoothCircleProblem τ := by
   obtain ⟨δ,ε,K,hδ,hd,he,steps⟩ := step
@@ -96,7 +96,7 @@ theorem StepProblem.smooth_circle (step : StepProblem τ) : SmoothCircleProblem 
   have ini := Stage.initial (τ := τ) (s := s) ((div_le_iff₀ kp).mpr
     (by rw [mul_comm]; exact (div_le_iff₀ hδ).mp inv.le)) hf.1 sm
     ((min_le_right _ _).trans (min_le_right _ _))
-  apply stage_limit_c2 kg hd hf.1 (fun x hx => (sm₂.second x hx).1.continuousAt) ini
+  apply stage_limit_c17 kg hd hf.1 (fun x hx => (sm₂.second x hx).1.continuousAt) ini
   intro l hl Z d hZ
   have le : e ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
   obtain ⟨_,_,_,_,a⟩ := hstep r hf E sm' l

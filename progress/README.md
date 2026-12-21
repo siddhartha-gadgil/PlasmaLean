@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — First-order pressure matching on both bounding tori](2026-12-21-progress-24.md)
+
 [21 December 2026 — All-time magnetic confinement in two nested open regions](2026-12-21-progress-23.md)
 
 [21 December 2026 — Embedded C1 and two thermal bands on the same field](2026-12-21-progress-22.md)

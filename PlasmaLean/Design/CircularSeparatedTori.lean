@@ -43,8 +43,8 @@ theorem pair_c1 {R z S w : ℝ → ℝ → ℝ} {ι κ : ℝ}
     (hh : IsHarmonic p) (one : IrrationalTorus p R z ι) (two : IrrationalTorus p S w κ) :
     PairC1 p R z S w ι κ := by
   intro μ₀ L φ ψ hp hl
-  obtain ⟨_,f,_,_,e,b,Θ,a⟩ := one
-  obtain ⟨_,g,_,_,d,c,Φ,h⟩ := two
+  obtain ⟨_,f,_,_,e,b,⟨Θ,a⟩,_⟩ := one
+  obtain ⟨_,g,_,_,d,c,⟨Φ,h⟩,_⟩ := two
   apply embedded_current hh hp hl (by norm_num) (insert_nonempty _ _)
   · intro s hs
     rcases mem_insert_iff.mp hs with rfl|hs

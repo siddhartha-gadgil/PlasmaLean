@@ -39,7 +39,7 @@ theorem path_radius (h : IrrationalTorus p R z ι)
     ∃ q, Metric.infDist (γ t) mirrorAxis < torusRadius R z q := by
   obtain ⟨φ,u,cφ,cu,eq⟩ := path_angle cg dom
   have tor := h.2.1 1 one_pos
-  obtain ⟨Θ,angle⟩ := h.2.2.2.2.2.2
+  obtain ⟨Θ,angle⟩ := h.2.2.2.2.2.2.1
   let f : ℝ × ℝ → ℂ := fun q => ⟨R q.1 (φ q.2)-1,z q.1 (φ q.2)⟩
   let w : ℝ → ℂ := fun t => ⟨(u t).1,(u t).2⟩
   have c : Continuous (fun q : ℝ × ℝ => (q.1,φ q.2)) := by fun_prop

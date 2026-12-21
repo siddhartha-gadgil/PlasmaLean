@@ -59,7 +59,7 @@ def RotatingSections (F : Flow p (2*π)) (τ : ℝ) : Prop :=
   ∀ U ∈ 𝓝 (0:Plane), ∃ K ⊆ U, SectionRegion K ∧
     ∃ (s r : ℝ) (Z : ℝ → Plane), s ≠ 0 ∧ GoodFrequency τ s r ∧
       (∀ k : ℤ, 1/3 ≤ |(k:ℝ) - shift τ s r / (2*π)|) ∧
-      ContDiff ℝ 2 Z ∧ Function.Periodic Z (2*π) ∧
+      ContDiff ℝ 17 Z ∧ Function.Periodic Z (2*π) ∧
       (∀ x y, Z x = Z y → ∃ n : ℤ, x = y + n • (2*π)) ∧
       (∃ H : ℝ → ℝ, Continuous H ∧ (∀ t, H (t+2*π) = H t + 2*π) ∧
         ∀ t, 0 < s*((Z t).1*cos (H t) - (Z t).2*sin (H t))) ∧
@@ -99,21 +99,21 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
   let Z := fun t => e.symm (s • polarPoint A B (H t,r+V t))
   obtain ⟨_,pz,inj⟩ := polar_embedding hA hB ab hs cv per pv
     (fun t => lt_of_lt_of_le zero_lt_one (act t).1) tgt
-  have smooth : ContDiff ℝ 2 Z := by
+  have smooth : ContDiff ℝ 17 Z := by
     apply contDiff_iff_contDiffAt.mpr
     intro t
     have mem : Z t ∈ frontier K := by
       rw [fr]
       exact ⟨H t,by simp only [fx,Z]⟩
-    have reg : ContDiffAt ℝ 2 e.symm (e (Z t)) :=
+    have reg : ContDiffAt ℝ 17 e.symm (e (Z t)) :=
       (sub (hk.compact.isClosed.frontier_subset mem)).2.1
     unfold Z at reg
     rw [e.right_inv (tgt t)] at reg
-    have input : ContDiff ℝ 2 (fun x => (H x,r+V x)) :=
+    have input : ContDiff ℝ 17 (fun x => (H x,r+V x)) :=
       ch.prodMk (contDiff_const.add sv)
-    have pp : ContDiffAt ℝ 2 (polarPoint A B) (H t,r+V t) := polar_smooth A B (H t,r+V t) (zero_lt_one.trans_le (act t).1) 2
+    have pp : ContDiffAt ℝ 17 (polarPoint A B) (H t,r+V t) := polar_smooth A B (H t,r+V t) (zero_lt_one.trans_le (act t).1) 17
     have cp := pp.comp (f := fun x => (H x,r+V x)) t input.contDiffAt
-    have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 2)).smul cp
+    have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 17)).smul cp
     exact reg.comp t cs
   refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,?_,?_⟩
   · refine ⟨H,H.continuous,per,?_⟩

@@ -8,7 +8,7 @@ module
 public import PlasmaLean.Design.CircularInterpolation
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
-/-! # Two derivatives of a uniform limit of periodic graphs -/
+/-! # Seventeen derivatives of a uniform limit of periodic graphs -/
 
 public section
 namespace PlasmaLean.Circular.Construction.Flow.CircleEquation
@@ -68,27 +68,43 @@ theorem uniform_jet_limit (sm : ∀ n j : ℕ, ContDiff ℝ j (Y n))
   exact le_of_tendsto ((hf t).dist tendsto_const_nhds)
     ((eventually_ge_atTop k).mono fun m hm => (hk m hm n hn t).le)
 
+theorem uniform_c17 (sm : ∀ n j : ℕ, ContDiff ℝ j (Y n))
+    (per : ∀ n, Function.Periodic (Y n) (2*π))
+    (bd : ∀ n j : ℕ, j ≤ 20 → ∀ t, ‖iteratedDeriv j (Y n) t‖ ≤ 1/2)
+    (lim : TendstoUniformly Y y atTop) : ContDiff ℝ 17 y := by
+  have step (j : ℕ) (hj : j < 17)
+      (conv : TendstoUniformly (fun n => iteratedDeriv j (Y n)) (iteratedDeriv j y) atTop) :
+      ∃ f : ℝ → Plane, TendstoUniformly (fun n => iteratedDeriv (j+1) (Y n)) f atTop ∧
+        ∀ t, HasDerivAt (iteratedDeriv j y) (f t) t := by
+    obtain ⟨f,hf⟩ := uniform_jet_limit sm per bd lim (j+1) hj
+    refine ⟨f,hf,hasDerivAt_of_tendstoUniformly hf ?_ conv.tendsto_at⟩
+    filter_upwards with n t
+    rw [iteratedDeriv_succ]
+    exact ((sm n (j+1)).differentiable_iteratedDeriv' j t).hasDerivAt
+  have conv (j : ℕ) (hj : j ≤ 17) :
+      TendstoUniformly (fun n => iteratedDeriv j (Y n)) (iteratedDeriv j y) atTop := by
+    induction j with
+    | zero => simpa using lim
+    | succ j ih =>
+      obtain ⟨f,hf,df⟩ := step j hj (ih (by omega))
+      have eq : iteratedDeriv (j+1) y = f := by
+        rw [iteratedDeriv_succ]
+        exact funext fun t => (df t).deriv
+      rwa [eq]
+  suffices ContDiff ℝ (↑(17:ℕ)) y by simpa using this
+  apply contDiff_nat_iff_iteratedDeriv.mpr
+  constructor
+  · intro j hj
+    exact (conv j hj).continuous (Eventually.of_forall
+      (fun n => (sm n j).continuous_iteratedDeriv j le_rfl)).frequently
+  · intro j hj
+    obtain ⟨_,_,df⟩ := step j hj (conv j hj.le)
+    exact fun t => (df t).differentiableAt
+
 theorem uniform_c2 (sm : ∀ n j : ℕ, ContDiff ℝ j (Y n))
     (per : ∀ n, Function.Periodic (Y n) (2*π))
     (bd : ∀ n j : ℕ, j ≤ 20 → ∀ t, ‖iteratedDeriv j (Y n) t‖ ≤ 1/2)
     (lim : TendstoUniformly Y y atTop) : ContDiff ℝ 2 y := by
-  obtain ⟨f,hf⟩ := uniform_jet_limit sm per bd lim 1 (by norm_num)
-  obtain ⟨g,hg⟩ := uniform_jet_limit sm per bd lim 2 (by norm_num)
-  have cg := hg.continuous (Eventually.of_forall
-    (fun n => (sm n 2).continuous_iteratedDeriv 2 le_rfl)).frequently
-  simp only [iteratedDeriv_one] at hf
-  have df : ∀ t, HasDerivAt y (f t) t :=
-    hasDerivAt_of_tendstoUniformly hf (Eventually.of_forall
-      (fun n t => ((sm n 1).differentiable (by simp) t).hasDerivAt)) lim.tendsto_at
-  have dg : ∀ t, HasDerivAt f (g t) t := by
-    apply hasDerivAt_of_tendstoUniformly hg _ hf.tendsto_at
-    filter_upwards with n t
-    rw [show (2:ℕ) = 1+1 by rfl,iteratedDeriv_succ,iteratedDeriv_one]
-    have b : ContDiff ℝ (1+1) (Y n) := (sm n 2).of_le (by norm_num)
-    exact (b.deriv'.differentiable one_ne_zero t).hasDerivAt
-  rw [show (2 : WithTop ℕ∞) = 1+1 by norm_num,contDiff_succ_iff_deriv,
-    show deriv y = f from funext fun t => (df t).deriv,contDiff_one_iff_deriv,
-    show deriv f = g from funext fun t => (dg t).deriv]
-  exact ⟨fun t => (df t).differentiableAt,by simp,fun t => (dg t).differentiableAt,cg⟩
+  exact (uniform_c17 sm per bd lim).of_le (by norm_num)
 
 end PlasmaLean.Circular.Construction.Flow.CircleEquation
