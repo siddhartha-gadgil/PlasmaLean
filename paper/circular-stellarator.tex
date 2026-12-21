@@ -45,7 +45,7 @@ A magnetic surface keeps a field line from escaping. A charged particle can drif
 
 We construct a vacuum field from a harmonic polynomial and the gradient of an angle. Two nested tori carry irrational field lines with absolute rotational transform at least $1/3$. Their poloidal circulations vanish. In a collisionless guiding-centre model a common increase in field strength confines two local populations through any prescribed finite number of reference bounce periods.
 
-On either torus we then hold the interior field fixed and ask what change in the exterior field would balance a pressure jump. We choose a single tangent field which balances pressure at every point and integrates along every Lipschitz path to the increment of a Lipschitz potential. We prove a common first variation in mean square and identify a closed set where all maximal-period potentials have the same derivative. This set meets every toroidal section and becomes arbitrarily dense as the pressure jump decreases to zero. At small jumps each poloidal loop has at most countably many corners of the potential. The pressure result concerns data on a surface. Extending these data to a vacuum region remains open.
+On either torus we then hold the interior field fixed and ask what change in the exterior field would balance a pressure jump. We choose a single tangent field which balances pressure at every point and integrates along every Lipschitz path to the increment of a Lipschitz potential. We prove a common first variation in mean square and identify a closed set where all maximal-period potentials have the same derivative. This set meets every toroidal section and becomes arbitrarily dense as the pressure jump decreases to zero. We bound the sum of the jumps of the poloidal derivative on each loop. For small pressure jumps every corner of the potential is detected in this way. The pressure result concerns data on a surface. Extending these data to a vacuum region remains open.
 \end{abstract}
 \maketitle
 
@@ -480,18 +480,110 @@ Choose a member $U$ of a countable basis containing $q$ on which this comparison
 
 The Lean statements are \lean{GraphCover}{graph_cover} and \lean{CornerGraphs}{corner_graphs}. Only the covering graphs are asserted to extend over the whole line. The singular set could occupy just parts of them.
 
+\section{How large can the corners be?}\label{jumps}
+Countably many corners could still give an infinite sum of changes of slope. To estimate this sum we return to \eqref{second}. There we compared the values at $q+v$ and $q-v$ with the value at a single point. This incurs a cost of order $\|v\|^2/r$. Instead, starting at $q\pm v$, we take two short steps which reduce the separation by a fraction $r$. The cost of doing this is of order $r\|v\|^2$, apart from an error quadratic in $r$.
+
+Fix $t\ge0$ and put $A=A_t$. Choose positive constants $c,C,H$ so that
+\begin{align*}
+ c\|v\|&\le |A(q)v|\le C\|v\|,\qquad
+ \|A(q)-A(z)\|\le C\|q-z\|,\\
+ \|A(q+v)+A(q-v)-2A(q)\|&\le H\|v\|^2.
+\end{align*}
+Indeed $K$ is an immersion and the seed field never vanishes. Thus $A$ is periodic and at least $C^2$. The last estimate follows by applying the mean value inequality to $A(\,\cdot+v)-A$ and using a Lipschitz bound on $\dd A$, as in \lean{CostPair}{metric_second}.
+
+\begin{theorem}\label{semiconcave}
+Let $F$ be a dominated viscosity solution with increments \eqref{period}. It is semiconcave with the following bound. Put $M=H+2C+4C^2/c+1$. Then
+\begin{equation}\label{scbound}
+ S(q,v):=F(q+v)+F(q-v)-2F(q)\le M\|v\|^2,\qquad \|v\|\le1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take any $d$ with $\|d\|=1$. Put $U=A(q)d$ and $X_\pm=A(q\pm v)(d\pm v)$. Each $X_\pm$ is within $2C\|v\|$ of $U$. Adding the two errors gives
+\[
+ X_++X_--2U
+ =[A(q+v)+A(q-v)-2A(q)]d+[A(q+v)-A(q-v)]v,
+\]
+of length at most $(H+2C)\|v\|^2$. Since
+\[
+ |X|-|U|\le\frac{U\cdot(X-U)}{|U|}+\frac{|X-U|^2}{2|U|}
+\]
+by $(|X|-|U|)^2\ge0$, the linear terms combine to give
+\begin{equation}\label{pairedcost}
+ |X_+|+|X_-|\le 2|U|+(M-1)\|v\|^2.
+\end{equation}
+Here we used $|U|\ge c$ in the quadratic terms. This is \lean{CostPair}{cost_pair}.
+
+Now take $0<r<1$ with $2Cr\le c$. By \lean{ConeStep}{cone_step} choose $z=q-rd$ with $\|d\|=1$ and
+\[
+ F(q)-F(z)\ge r|U|-(C+2C^2/c)r^2.
+\]
+The two segments from $z\pm(1-r)v$ to $q\pm v$ have displacements $r(d\pm v)$ of norm at most $2r$. Freezing the cost at their respective endpoints in \eqref{dom} gives
+\[
+ F(q\pm v)-F(z\pm(1-r)v)\le r|X_\pm|+4Cr^2.
+\]
+Add, subtract twice the central increment and use \eqref{pairedcost}. With $E=8C+2(C+2C^2/c)$ this gives \lean{ContractStep}{contract_step},
+\[
+ S(q,v)\le S(z,(1-r)v)+r(M-1)\|v\|^2+Er^2.
+\]
+Maximize $S(q,v)-M\|v\|^2$ over $q$ and $\|v\|\le1$. The increments of $F$ cancel, so we can take $q$ in a closed period cell. At a maximizing pair the preceding inequality implies
+\[
+ 0\le -r\big(1+M(1-r)\big)\|v\|^2+Er^2.
+\]
+This holds for arbitrarily small $r$, forcing $v=0$. Thus the maximum is zero, proving \lean{QuadraticUpper}{quadratic_upper}.
+\end{proof}
+
+In particular, for either torus at fixed $t\ge0$ the same $M$ works for all these solutions, irrespective of their periods. This is \lean{PressureQuadratic}{IrrationalTorus.pressure_quadratic}.
+
+\begin{corollary}\label{jumpbound}
+Fix $u$ and write $e=(1,0)$. At each $x$ in a finite set $I\subset[a,a+2\pi)$ choose any two limiting differentials $P_x,Q_x$ of $F$ at $(x,u)$. Then
+\begin{equation}\label{totaljumps}
+ \sum_{x\in I}|P_x(e)-Q_x(e)|\le 2\pi M.
+\end{equation}
+In particular, on any one poloidal loop there are at most $2\pi M/\eta$ points where two such values differ by at least $\eta>0$.
+\end{corollary}
+
+\begin{proof}
+Let $P$ be a limiting differential at $q$ and write $R(v)=F(q+v)-F(q)-P(v)$. At $q+v/2$ with displacement $v/2$, \eqref{scbound} gives
+\[
+ R(v)\le 2R(v/2)+\tfrac14 M\|v\|^2,\qquad \|v\|\le1.
+\]
+The first-order upper support proved in Theorem~\ref{regular} uses just the metric bounds and the viscosity equation, so applies at our fixed $t$. Thus $\limsup_{n\to\infty}2^nR(2^{-n}v)\le0$. Iterating the inequality and summing the geometric series gives \lean{QuadraticSupport}{QuadraticUpper.support},
+\begin{equation}\label{quadraticsupport}
+ F(q+v)\le F(q)+P(v)+\tfrac12 M\|v\|^2,\qquad \|v\|\le1 .
+\end{equation}
+Suppose $x<y$ and let $p(x),p(y)$ denote any limiting differentials at $(x,u),(y,u)$ evaluated on $e$. Apply \eqref{quadraticsupport} in both directions and add. After division by $y-x$ this gives
+\[
+ p(y)-p(x)\le M(y-x)
+\]
+when $y-x\le1$. Subdivision proves \lean{QuadraticSupport}{QuadraticUpper.slope} for arbitrary $x<y$, since one can choose a limiting differential at each intermediate point.
+
+Order the points $x_1<\cdots<x_n$ of a nonempty $I$. At $x_i$ write $h_i$ and $\ell_i$ for the larger and smaller of the chosen values. Put $x_{n+1}=x_1+2\pi$ and $h_{n+1}=h_1$, using periodicity of the limiting differentials. Then
+\[
+ \sum_{i=1}^n(h_i-\ell_i)=\sum_{i=1}^n(h_{i+1}-\ell_i)
+ \le M\sum_{i=1}^n(x_{i+1}-x_i)=2\pi M.\qedhere
+\]
+\end{proof}
+
+Lean proves the finite sum estimate in \lean{LoopJumps}{QuadraticUpper.loop}. We record two elementary consequences of the argument. First, choose any periodic function $p$ which at each point takes one of the limiting poloidal slopes there. For successive points of a partition of $[a,a+2\pi]$ the inequality $\Delta p\le M\Delta x$ gives
+\[
+ |\Delta p|=2\max\{\Delta p,0\}-\Delta p\le 2M\Delta x-\Delta p.
+\]
+Summing shows that $p$ has total variation at most $4\pi M$.
+
+Second, \eqref{totaljumps} controls the one-sided derivatives on the loop itself. The function $f(x)=F(x,u)$ has the property that $f(x)-Mx^2/2$ is concave. Indeed \eqref{scbound} gives midpoint concavity on short intervals, and continuity gives concavity there and hence on the line. Thus $f$ has left and right derivatives everywhere. Every limiting value $p(x)$ lies between $f'_+(x)$ and $f'_-(x)$ by \eqref{quadraticsupport}. Both endpoints occur. As $y$ approaches $x$ from the right, both one-sided derivatives at $y$ tend to $f'_+(x)$ by concavity after subtraction of the quadratic. Taking a convergent subsequence of the bounded limiting differentials at $(y,u)$ gives a limiting differential at $(x,u)$ by a diagonal choice. The left side works in the same way. Consequently the sum of the downward jumps of the poloidal derivative, interpreted as the supremum of finite sums, is at most $2\pi M$. In the small jump regime of Theorem~\ref{cornergraphs} every corner contributes a strictly positive term.
+
 \InputIfFileExists{anchor-coverage.tex}{}{\InputIfFileExists{paper/anchor-coverage.tex}{}{}}
 \InputIfFileExists{anchor-density.tex}{}{\InputIfFileExists{paper/anchor-density.tex}{}{}}
 
 \section{What remains to be proved}
-The field in Theorem~\ref{pathpressure} need not be given by a classical differential at every point. The graph bound in Theorem~\ref{cornergraphs} and arbitrarily fine coverage by anchors as the jump tends to zero still allow corners at each fixed positive jump. The reverse equation in Theorem~\ref{regular} is for the negative of the very same potential. Constructing another solution with opposite periods leaves this issue open. Even a continuously differentiable potential would give only a continuous surface field. A vacuum extension requires additional compatibility and regularity. In particular a first derivative assigned point by point gives no thickness of an exterior region.
+The field in Theorem~\ref{pathpressure} need not be given by a classical differential at every point. Even the bound in Corollary~\ref{jumpbound} allows infinitely many small corners on a single loop. Arbitrarily fine coverage by anchors as the jump tends to zero still allows gaps at each fixed positive jump. The reverse equation in Theorem~\ref{regular} is for the negative of the very same potential. Constructing another solution with opposite periods leaves this issue open. Even a continuously differentiable potential would give only a continuous surface field. A vacuum extension requires additional compatibility and regularity. In particular a first derivative assigned point by point gives no thickness of an exterior region.
 
 A finite-pressure equilibrium and its stability, the currents producing a suitable field, and transport for a specified plasma remain separate questions. The compact invariant regions of Theorem~\ref{main} concern field lines. Theorem~\ref{particles} uses a collisionless reduced model, with no claim of an error estimate relative to Lorentz trajectories. Neither conclusion supplies a power balance.
 
 \section*{Formal proofs and provenance}
-This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the coverage, density, path integral and corner arguments. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. Lean checks the formal statements, not their physical interpretation or this exposition.
+This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the coverage, density, path integral, corner and semiconcavity arguments. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. Lean checks the formal statements, not their physical interpretation or this exposition.
 
-The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. Including the anchor, path and corner results, the targeted build at \texttt{b196a5e7} covered 551 modules and the axiom audit accepted 5,915 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
+The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. Including the anchor, path, corner and semiconcavity results, the targeted build at \texttt{41b16a88} covered 557 modules and the axiom audit accepted 5,933 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
 
 \begin{thebibliography}{9}
 \bibitem{ELP}
