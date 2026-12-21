@@ -371,7 +371,7 @@ Positive radius fixes the azimuth modulo $2\pi$ at a given spatial point. At tha
 
 The same uniqueness argument in \lean{SweepApart}{sweep_apart} shows that disjoint launch curves swept in the same field give disjoint spatial tori. The strict height inequality ensures that the new launch curve misses the original one even after projection by \lean{SweepSeparate}{separate_launch}.
 
-For each matching field $C$ its own straightened flow on $\Sigma_1$ covers the original torus from the central section. Indeed at fixed azimuth one can subtract the straightened advance from the desired final label to recover the launch label by \lean{SweepCover}{sweep_cover}. Thus \lean{SweepFlanks}{sweep_flanks} gives disjointness from $\Sigma_1$ for every sufficiently close, distinct retained step. The combined theorem \lean{SweepConstruction}{swept_return_construction} applies this conclusion separately to $V$ and $W$ via \lean{SweepBranch}{SweptBranch}. This argument compares trajectories of a single field throughout. It does not identify which side of the lifted graph gives the exterior of the spatial core or give separation between tori swept by different fields.
+For each matching field $C$ its own straightened flow on $\Sigma_1$ covers the original torus from the central section. Indeed at fixed azimuth one can subtract the straightened advance from the desired final label to recover the launch label by \lean{SweepCover}{sweep_cover}. Thus \lean{SweepFlanks}{sweep_flanks} gives disjointness from $\Sigma_1$ for every sufficiently close, distinct retained step. The combined theorem \lean{SweepConstruction}{swept_return_construction} applies this conclusion separately to $V$ and $W$ via \lean{SweepBranch}{SweptBranch}. This argument compares trajectories of a single field throughout. It gives no separation between tori swept by different fields.
 
 \paragraph{The meridional circulation after suspension.}
 For each field separately the marking gives the exact identity
@@ -387,6 +387,19 @@ Use \lean{SweepBase}{base_curve} to lift the original parametrized section to th
 
 Thus \lean{SweepConserved}{period_return_construction} gives \lean{SweepPeriods}{PeriodFlanks} for the matching fields. For $V$ the normalized period on its displaced tori is $2\pi b_1$. For $W$ the period on its own displaced tori is zero. This does not make $W$ tangent to the displaced torus of $V$. The exterior field for the second jump must still be constructed there.
 
+\paragraph{Which side is exterior?}
+Let $D_1$ be the original core bounded by $\Sigma_1$. There is a sign $\tau_0$ such that
+\[
+ (x,I)\in\mathcal A,\quad \tau_0(I-f(x))>0
+ \quad\Longrightarrow\quad
+ \Phi(x,I)\ \text{at azimuth zero lies outside }\overline{D_1}.
+\]
+Indeed choose a highest point of the compact section curve in physical height. The local inverse of the polar chart supplies a point of the band projecting vertically above it (\lean{SweepHigh}{high_chart}). The upward ray from this point misses the entire torus since positive radius fixes the section at azimuth zero. If its starting point were in the core, the whole ray would belong to the same component, contradicting boundedness (\lean{SweepRay}{exterior_ray}).
+
+Choose $\tau_0$ to select the side containing this point. The side is path connected by the coordinates $(x,I-f(x))$, and its projection misses $\Sigma_1$ by the graph description of the section. The complement of the torus is open, so its path components are open. The whole projected side therefore misses the closure of the core by \lean{SweepSide}{outside_core} and \lean{SweepExterior}{exterior_side}. A suspended torus through one of these launches is path connected and disjoint from $\Sigma_1$. The same argument puts it entirely outside $\overline{D_1}$ by \lean{SweepOutside}{sweep_outside}.
+
+The strict ordering above selects exterior launches when $\tau_0\sigma(\omega-\Omega_*)>0$, with $\sigma$ the twist sign. Such retained steps occur arbitrarily close to the centre by \lean{SweepOutside}{exterior_shifts}. For each of the two actual collar fields, \lean{SweepFamily}{OuterFamily} gives a positive divisor constant and distinct steps arbitrarily close to its own central step, retained after normalization at exponent six. The corresponding embedded tori lie in that field's collar and miss $\overline{D_1}$. Their physical meridional circulations at every azimuth are $2\pi L b_1$ for $LV$ and zero for $LW$ by \lean{SweepRealized}{OuterTraces} and \lean{SweepConstructionOuter}{exterior_return_construction}. The theorem does not assert that the entire region between the surfaces lies in the collar, or that the second field realizes the required jump on a torus of the first.
+
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
 \[
@@ -397,7 +410,7 @@ Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ t
 \]
 Both centres belong to $\mathcal D$. In a radius $h$ about either centre the complement of $\mathcal D_6$ has length $o(h)$. Here is the estimate in \lean{GapDensity}{gap_density}. Suppose the centre satisfies the lower bound $\gamma j^{-m}$ and the new bound is $(\gamma/2)j^{-n}$ with $n\ge m+2$. If a gap for index $j$ meets this neighbourhood then $jh\ge(\gamma/2)j^{-m}$. The count of nearby integers in \lean{GapLocal}{gap_local} bounds the length removed at that index by $8\gamma j^{-n}(h+1/j)$. Dividing by $h$ gives a summable majorant $O(j^{-2})$, while each fixed index eventually removes nothing. Here we take $(m,n)=(3,6)$. With $(m,n)=(1,3)$ and initial constant $2\gamma$, \lean{GapBand}{retained_band} gives the earlier choice of $\omega_1$ with $\lambda<|\omega_1-\iota|<2\lambda$ and $\iota(\omega_1-\iota)>0$.
 
-Use the suspended surfaces for the intermediate return with target step $2\pi(k_0-\nu)$ and $K_{\omega_1}$ the original surface in its intermediate labels. For fixed field the preceding argument applies sufficiently close to $\omega_1$. The following argument on paper also uses uniformity in the pressure scale. On one side of $\omega_1$ the new surfaces lie outside $\Sigma_1$, by strict twist and angular ordering. The straightening can be chosen Lipschitz in $\nu$ on a fixed complex strip with a bound independent of small $t$. The estimates justifying this and the corresponding dependence for the next pressure equation are given below.
+Use the suspended surfaces for the intermediate return with target step $2\pi(k_0-\nu)$ and $K_{\omega_1}$ the original surface in its intermediate labels. For fixed field the preceding argument applies sufficiently close to $\omega_1$. The following argument on paper also uses uniformity in the pressure scale. The exterior choice is the side with $\tau_0\sigma(\omega_1-\nu)>0$ by the marking formula. The straightening can be chosen Lipschitz in $\nu$ on a fixed complex strip with a bound independent of small $t$. The estimates justifying this and the corresponding dependence for the next pressure equation are given below.
 
 The restriction of the dual of $Y_1/L$ to $K_\nu$ has a primitive with poloidal increment $2\pi b_1$ independent of $\nu$, by the meridional identity just proved. Use it as the initial potential for the jump $t_2$ on $K_\nu$ in the straight labels of $Y_1$. Let $b(\nu,\eta)$ be the resulting poloidal increment divided by $2\pi$. At the central pair
 \[
