@@ -1,5 +1,5 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. For each selected graph Lean constructs a complex neighbourhood and proves convergence given analytic approximations with ninth-order defect. Constructing those approximations remains open in Lean. The direct argument on paper uses uniform bounds as the scale decreases.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. For each selected graph Lean constructs a complex neighbourhood, approximates the graph by Fourier sums, and proves convergence to an analytic circle. The proof works at fixed scale. The direct argument on paper uses uniform bounds as the scale decreases.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
@@ -108,7 +108,7 @@ Integration over one period gives $S(X(0)+v)=S(X(0))$ by \lean{GraphPeriod}{Inva
 
 \paragraph{Propagation of analyticity.}
 
-It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Below we give the formal convergence argument from analytic approximations. Only the approximation input remains to be verified for this route. We also give a direct analytic construction from the unperturbed circle.
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Below we give the formal construction by Fourier approximation and analytic iteration. We also give a direct analytic construction from the unperturbed circle.
 
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
@@ -358,14 +358,49 @@ For a trial $X$ at distance at most $d$, the entire ball of radius $d$ about $X(
 \]
 by \lean{TubeVariation}{patch_variation}. This proves \lean{TubeBounds}{Extension.bounds} for every such trial. These constants are uniform over the trials for this fixed return.
 
-\paragraph{Remaining approximation input.}
+\paragraph{Approximation at a prescribed tolerance.}
 Take $a=d/2$ and $\delta_*=d-a>0$. The theorem \lean{TubeApproximation}{Extension.threshold} needs only \lean{TubeApproximation}{Approximation} at this tolerance. For some fixed $C_1>0$ and arbitrarily small $\sigma>0$ one needs a degree-one lift $X$ real on the real line and holomorphic for $|\operatorname{Im}z|<7\sigma$, satisfying there
 \[
  \|X(z)-G(\operatorname{Re}z)\|,\quad
  \|X'(z)-G'(\operatorname{Re}z)\|\le\delta_*,
  \qquad \|P(X(z))-X(z+\Omega)\|\le C_1\sigma^9.
 \]
-The lift relation is required globally. The two graphs may use different tolerances and sequences of widths. This is the only remaining input to the fixed-section iteration for each graph.
+The lift relation is required globally. The two graphs may use different tolerances and sequences of widths. We prove these estimates for every positive tolerance.
+
+\paragraph{Truncation on a shrinking strip.}
+Let $f$ be a real $2\pi$-periodic $C^{17}$ function. By \lean{HighDecay}{weighted_expansion} we may write
+\[
+ f(t)=c+\sum_{k\ge1}\operatorname{Re}(a_k e^{ikt}),\qquad
+ \sum_{k\ge1} k^{15}|a_k|<\infty .
+\]
+Indeed seventeen integrations by parts give coefficients of order $k^{-17}$. Set $\sigma_n=(n+1)^{-1}$ and use the entire periodic function
+\[
+ F_n(z)=c+\frac12\sum_{k=1}^n
+          \left(a_k e^{ikz}+\overline{a_k}e^{-ikz}\right).
+\]
+On the real axis the tail is at most $\sigma_n^{12}\sum_{k\ge1} k^{12}|a_k|$ by \lean{SmoothMoment}{moment_tail}. Differentiating replaces $a_k$ by $ik a_k$ both in the polynomial and in the real series by \lean{SmoothMode}{harmonicTerm_deriv} and \lean{SmoothSeries}{series_deriv}. The new coefficients still have a summable twelfth moment.
+
+For $|\operatorname{Im}z|<32\sigma_n$ every retained exponential has modulus at most $e^{32}$. Thus the first two derivatives of $F_n$ are bounded independently of $n$ on that strip. Integration on the vertical segment from $\operatorname{Re}z$ to $z$ now bounds the changes in $F_n,F_n'$ by $O(\sigma_n)$, as in \lean{SmoothVertical}{partial_vertical}. Combining with the real tail bounds gives uniform convergence there to $f(\operatorname{Re}z)$ and $f'(\operatorname{Re}z)$ respectively by \lean{SmoothClose}{partial_close} and \lean{SmoothScalar}{scalar_fit}. Only the real value error needs the twelfth-order bound.
+
+Apply this construction to $H_0(t)-t$ and $I_0(t)$, adding $z$ back to the first component. The identity term contributes at most $32\sigma_n$ to the comparison with $G(\operatorname{Re}z)$ and nothing to the derivative error. The resulting entire $X_n$ has the required lift relation and reality. For all sufficiently large $n$, both errors on the wider strip are at most $\min\{\delta_*,D_1\}$ and the value error on the real line is at most $C\sigma_n^{12}$ by \lean{SmoothGraph}{graph_fit}.
+
+\paragraph{From real error to complex defect.}
+The residual $R_n=P(X_n)-X_n^+$ is holomorphic on this wider strip. The identity $P(G(t))=G(t+\Omega)$ and the derivative bound on the balls of radius $D_1$ give, with $t=\operatorname{Re}z$,
+\[
+ \|R_n(z)\|\le M\|X_n(z)-G(t)\|+
+                      \|X_n(z+\Omega)-G(t+\Omega)\|.
+\]
+Thus a fixed $C_1>0$ bounds $\|R_n\|$ on the strip and $C_1\sigma_n^{12}$ bounds it on the real axis. For $|\operatorname{Im}z|<7\sigma_n$ consider
+\[
+ w\longmapsto R_n\big(\operatorname{Re}z+4i(\operatorname{Im}z)w\big),
+ \qquad 0\le\operatorname{Re}w\le1 .
+\]
+Its argument stays within $28\sigma_n$ of the real axis. On the left boundary the argument is real. Hadamard's three-lines theorem at $w=1/4$ therefore gives
+\[
+ \|R_n(z)\|\le (C_1\sigma_n^{12})^{3/4}C_1^{1/4}
+              = C_1\sigma_n^9
+\]
+by \lean{SmoothStrip}{strip_interpolate}. Since $\sigma_n\downarrow0$, this proves \lean{SmoothResidual}{Extension.approx} and \lean{SmoothCircle}{Extension.approximation}. The fixed-scale iteration now gives \lean{SmoothCircle}{RotationSeries.analytic_circle} from the return data and preserved density alone. Both are available for the selected sections. Hence \lean{SmoothConstruction}{SectionWitness.has_competitor} supplies the analytic comparison curves used below.
 
 \paragraph{Iteration from the unperturbed circle.}
 Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
