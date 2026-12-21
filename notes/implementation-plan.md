@@ -4499,3 +4499,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,073 project modules. The in
 [The remaining approximation condition](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeApproximation.lean) asks for analytic lifts on arbitrarily narrow strips of width parameter 7σ. They must stay within the given tolerance in position and derivative and have defect at most Cσ⁹. Subsequent vacuum matching remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,091 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,661 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic tori and common pressure drops for one vacuum field
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSmoothConstruction.lean) gives two analytic tori for the same harmonic vacuum seed for every tolerance between zero and one. [JointDrops](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGermPair.lean) supplies a common measurable set of positive normalized drops of right density one at zero. For each such t, each surface carries a tangent analytic field X with squared norm equal to the seed squared norm plus 2t and an irrational winding in its retained patch.
+
+[Fourier truncation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSmoothScalar.lean) at n modes with σ = 1/(n+1) gives real error of order σ¹². The series and its derivative approximate the real graph uniformly on strips of width parameter 32σ. [Hadamard interpolation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSmoothStrip.lean) transfers the twelfth-order residual on the real axis and a uniform bound on the wider strip to a ninth-order bound on the strip of width parameter 7σ. [The analytic circle theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSmoothCircle.lean) now applies to both sections without any approximation hypothesis.
+
+Each trace uses the original vacuum field on its own surface. The theorem leaves open continuation and the compatibility of the two faces of an intervening vacuum annulus.
+
+The targeted Lean 4.36.0 dependency closure covers 1,103 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,731 project declarations using only standard Lean axioms. The full library was not rebuilt.

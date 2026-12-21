@@ -76,6 +76,7 @@ import PlasmaLean.Design.CircularFrameReference
 import PlasmaLean.Design.CircularIterationReduction
 import PlasmaLean.Design.CircularShearReduction
 import PlasmaLean.Design.CircularTubeReduction
+import PlasmaLean.Design.CircularSmoothConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -781,6 +782,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.return_extension
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.extension_exists
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.threshold
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.harmonicTerm_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.strip_interpolate
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.moment_tail
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.graph_fit
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.approx
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.series_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.partial_vertical
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.partial_close
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scalar_fit
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.approximation
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.analytic_circle
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.has_competitor
+#print axioms PlasmaLean.Circular.Construction.Flow.analytic_interface_construction
 #print axioms PlasmaLean.Circular.CoilControl.Newton.local_analytic_patch
 #print axioms PlasmaLean.Circular.Construction.Flow.approximation_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.signed_twist

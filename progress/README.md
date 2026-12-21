@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Analytic tori and common pressure drops for one vacuum field](2026-12-22-progress-12.md)
+
 [22 December 2026 — Uniform complex tubes for both selected graphs](2026-12-22-progress-11.md)
 
 [22 December 2026 — The real twist controls average shear](2026-12-22-progress-10.md)
