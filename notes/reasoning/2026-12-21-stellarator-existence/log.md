@@ -847,3 +847,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,337 project modules. The in
 The result concerns section curves for each fixed normalized magnetic field. Spatial suspension, estimates across parameters and pressure matching remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,344 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,679 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Embedded analytic field tori disjoint from the original surface
+
+[The combined construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepConstruction.lean) supplies embedded analytic field tori in the vacuum collar for each fixed admissible field on either branch. Every sufficiently close distinct retained shift gives an irrational field torus. Its straight-line winding is the section marking integer minus the shift divided by two pi.
+
+[Analyticity across the seam](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepLaunch.lean) follows from uniqueness of the magnetic trajectories and joint analyticity in the launch point and time. [The embedded torus theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepTorus.lean) proves injectivity modulo periods and verifies field tangency for every positive rescaling.
+
+[Separation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepFlanks.lean) uses disjointness on the physical launch section, positive cylindrical radius and uniqueness at each azimuth. [The original torus](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepCover.lean) is covered by the trajectories from its central section. This compares trajectories of one fixed field. Identifying the exterior side, controlling the periods and solving the new pressure jump on the moved surface remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,361 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,738 project declarations using only standard Lean axioms. The full library was not rebuilt.

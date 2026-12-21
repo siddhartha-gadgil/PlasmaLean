@@ -96,6 +96,7 @@ import PlasmaLean.Design.CircularPersistIntersection
 import PlasmaLean.Design.CircularSixStep
 import PlasmaLean.Design.CircularSixConstruction
 import PlasmaLean.Design.CircularSixOrdered
+import PlasmaLean.Design.CircularSweepConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1043,6 +1044,26 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.flanks
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.flanked_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.flanked_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Sweep.analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Sweep.deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.track_solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.track_injective
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.track_seam
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_joint
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.chart_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_field
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_relabel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Sweep.analytic_torus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_properties
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_torus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_apart
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.separate_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_flanks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweep_cover
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.swept_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
