@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exactness on both invariant graph collars](2026-12-22-progress-5.md)
+
 [22 December 2026 — A preserved analytic density for both lifted return maps](2026-12-22-progress-4.md)
 
 [22 December 2026 — One analytic germ per invariant graph](2026-12-22-progress-3.md)

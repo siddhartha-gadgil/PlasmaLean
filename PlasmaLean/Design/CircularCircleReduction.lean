@@ -28,7 +28,7 @@ theorem SectionWitness.reduce_circle {p : Poly} {F : Flow p (2*π)}
     {R z : ℝ → ℝ → ℝ} {ι : ℝ} (d : SectionWitness F R z ι) :
     ∃ (τ s r : ℝ) (E : Plane → Plane), CircleInput τ s r E ∧ d.Ω = shift τ s r ∧
       (AnalyticCircle τ s r E → d.Competitor) := by
-  obtain ⟨A,B,τ,s,r,l,ha,hb,ht,hs,hf,om,lo,hi,step,coord⟩ := d.polar
+  obtain ⟨A,B,τ,s,r,l,ha,hb,ht,hs,_,hf,om,lo,hi,step,coord⟩ := d.polar
   refine ⟨τ,s,r,l.E,⟨ht,hs,hf,l.sm,l.meets,l.error_analytic ha hb ht hs,l.finite r hf⟩,om,?_⟩
   exact fun sol => d.competitor_of_circle ⟨A,B,τ,s,r,l,hf,om,lo,hi,step,coord,sol⟩
 

@@ -35,7 +35,7 @@ structure SectionWitness (F : Flow p (2*π)) (R z : ℝ → ℝ → ℝ) (ι : �
   chart : TwistChart F.returnMap Ω
   lift : chart.Lift Z
   polar : ∃ (A B τ s r : ℝ) (l : SectionLift F A B τ s Z),
-    0 < A ∧ 0 < B ∧ τ ≠ 0 ∧ s ≠ 0 ∧ GoodFrequency τ s r ∧ Ω = shift τ s r ∧
+    0 < A ∧ 0 < B ∧ τ ≠ 0 ∧ s ≠ 0 ∧ s^2 * |τ| < 1/4 ∧ GoodFrequency τ s r ∧ Ω = shift τ s r ∧
     chart.lo = 1 ∧ chart.hi = 5 ∧ chart.R = twistStep τ s l.E ∧
     chart.C = fun q => l.e.symm (s • polarPoint A B q)
   radial : R = (fun x t => 1+(F.suspend Z (Ω/(2*π)) (k*t-x) t).1)

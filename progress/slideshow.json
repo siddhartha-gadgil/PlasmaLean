@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-4.md",
+ "report": "2026-12-22-progress-5.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A preserved analytic density for both lifted return maps",
-   "lead": "Both return maps preserve a positive analytic density where the action stays in the strip.",
-   "progress": "The frame equation holds along both graphs. Analytic regularity remains open.",
+   "title": "Exactness on both invariant graph collars",
+   "lead": "Both return maps are exact on collars containing their invariant graphs.",
+   "progress": "The potential is periodic because its increment vanishes on the graph. Analytic regularity remains open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,004",
+     "value": "1,011",
      "label": "modules in the targeted audit"
     }
    ],

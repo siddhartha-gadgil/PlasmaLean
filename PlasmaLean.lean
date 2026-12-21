@@ -1038,6 +1038,13 @@ public import PlasmaLean.Design.CircularDensitySign
 public import PlasmaLean.Design.CircularDensityFrame
 public import PlasmaLean.Design.CircularLiftDensity
 public import PlasmaLean.Design.CircularDensityGerm
+public import PlasmaLean.Design.CircularDensityPrimitive
+public import PlasmaLean.Design.CircularPullForm
+public import PlasmaLean.Design.CircularGraphPeriod
+public import PlasmaLean.Design.CircularPeriodicPotential
+public import PlasmaLean.Design.CircularGraphCollar
+public import PlasmaLean.Design.CircularCollarExact
+public import PlasmaLean.Design.CircularExactGerm
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

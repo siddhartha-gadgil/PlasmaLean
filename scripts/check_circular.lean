@@ -69,6 +69,7 @@ import PlasmaLean.Design.CircularPicardConstruction
 import PlasmaLean.Design.CircularCircleReduction
 import PlasmaLean.Design.CircularGraphGerm
 import PlasmaLean.Design.CircularDensityGerm
+import PlasmaLean.Design.CircularExactGerm
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -701,6 +702,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.weighted_frame
 #print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.reduce_density
 #print axioms PlasmaLean.Circular.Construction.Flow.density_germ_reduction
+#print axioms PlasmaLean.Circular.Construction.Flow.PreservedDensity.primitive
+#print axioms PlasmaLean.Circular.Construction.Flow.pullForm_closed
+#print axioms PlasmaLean.Circular.Construction.Flow.periodic_potential
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.period_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.collar
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.exact_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.exact_germ_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

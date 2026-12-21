@@ -591,3 +591,13 @@ Write $C$ for the section coordinates and $w$ for the magnetic section weight. T
 Both graphs lie in the interior and map to themselves. The [weighted frame equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDensityFrame.lean) follows there with nonzero integrated shear. A proof of exactness on a cylinder neighbourhood and the analytic regularity upgrade remain open, as does vacuum continuation.
 
 The targeted Lean 4.36.0 dependency closure covers 1,004 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,159 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exactness on both invariant graph collars
+
+[The two-interface reduction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularExactGerm.lean) proves exactness on the cylinder $5/4<I<19/4$ in each set of lifted coordinates. The [scale bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphCollar.lean) $s^2|\tau|<1/4$ keeps the image in $1<I<5$. Both invariant graphs lie in $3/2\le I\le9/2$.
+
+Integrating the density vertically from $I=3$ gives a [differentiable periodic function](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDensityPrimitive.lean) $B$. For $\beta=B\,dx$, we have $d\beta=-\rho\,dx\wedge dI$. The determinant law implies that $T^*\beta-\beta$ is [closed](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPullForm.lean). The [Poincaré lemma on the lifted collar](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarExact.lean) gives a potential. Its increment after one turn is [constant](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPeriodicPotential.lean) and [vanishes on the graph](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphPeriod.lean) by translation invariance of the period integral.
+
+The potential therefore descends to the cylinder. Analytic regularity of the graphs and vacuum continuation remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,011 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,191 project declarations using only standard Lean axioms. The full library was not rebuilt.

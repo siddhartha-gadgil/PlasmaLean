@@ -21,10 +21,10 @@ open PlasmaLean.Circular.CoilControl.Newton
 theorem SectionWitness.reduce_density {p : Poly} {F : Flow p (2*π)}
     {R z : ℝ → ℝ → ℝ} {ι : ℝ} (d : SectionWitness F R z ι) :
     ∃ (τ s r : ℝ) (E : Plane → Plane), CircleInput τ s r E ∧ Nonempty (PreservedDensity (twistStep τ s E)) ∧
-      d.Ω = shift τ s r ∧
+      s^2 * |τ| < 1/4 ∧ d.Ω = shift τ s r ∧
       (AnalyticCircle τ s r E → d.Competitor) := by
-  obtain ⟨A,B,τ,s,r,l,ha,hb,ht,hs,hf,om,lo,hi,step,coord⟩ := d.polar
-  refine ⟨τ,s,r,l.E,⟨ht,hs,hf,l.sm,l.meets,l.error_analytic ha hb ht hs,l.finite r hf⟩,l.density ha hb ht hs,om,?_⟩
+  obtain ⟨A,B,τ,s,r,l,ha,hb,ht,hs,tiny,hf,om,lo,hi,step,coord⟩ := d.polar
+  refine ⟨τ,s,r,l.E,⟨ht,hs,hf,l.sm,l.meets,l.error_analytic ha hb ht hs,l.finite r hf⟩,l.density ha hb ht hs,tiny,om,?_⟩
   exact fun sol => d.competitor_of_circle ⟨A,B,τ,s,r,l,hf,om,lo,hi,step,coord,sol⟩
 
 open PhaseData
@@ -43,6 +43,7 @@ theorem density_germ_reduction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       ∃ (τ s r σ t u : ℝ) (E G : Plane → Plane),
       CircleInput τ s r E ∧ CircleInput σ t u G ∧ d.Ω = shift τ s r ∧ e.Ω = shift σ t u ∧
       Nonempty (PreservedDensity (twistStep τ s E)) ∧ Nonempty (PreservedDensity (twistStep σ t G)) ∧
+      s^2 * |τ| < 1/4 ∧ t^2 * |σ| < 1/4 ∧
       ∃ (g : InvariantGraph τ s r E) (j : InvariantGraph σ t u G),
       g.Regular ∧ j.Regular ∧
       ((∃ x, AnalyticAt ℝ g.X x) → (∃ y, AnalyticAt ℝ j.X y) →
@@ -50,12 +51,12 @@ theorem density_germ_reduction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
         JointDrops p R z S w ι κ γ η) := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,F,d,e,ds,es,
     fl,ret,go⟩ := analytic_flow_construction ε he small
-  obtain ⟨τ,s,r,E,inner,da,di,ci⟩ := d.reduce_density
-  obtain ⟨σ,t,u,G,outer,db,eo,co⟩ := e.reduce_density
+  obtain ⟨τ,s,r,E,inner,da,sa,di,ci⟩ := d.reduce_density
+  obtain ⟨σ,t,u,G,outer,db,sb,eo,co⟩ := e.reduce_density
   obtain ⟨g⟩ := inner.graph
   obtain ⟨j⟩ := outer.graph
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,F,d,e,ds,es,
-    fl,ret,τ,s,r,σ,t,u,E,G,inner,outer,di,eo,da,db,g,j,g.regular inner,j.regular outer,?_⟩
+    fl,ret,τ,s,r,σ,t,u,E,G,inner,outer,di,eo,da,db,sa,sb,g,j,g.regular inner,j.regular outer,?_⟩
   rintro ⟨x,hx⟩ ⟨y,hy⟩
   have a := ci (g.analytic_circle (g.propagate inner hx))
   have b := co (j.analytic_circle (j.propagate outer hy))
