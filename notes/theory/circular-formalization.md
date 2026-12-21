@@ -14,6 +14,17 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
+## Analytic matching beyond the formalization
+
+The [paper](../../paper/circular-stellarator.pdf) now gives an analytic argument for fixed interior data and a set of normalized pressure drops of density one at zero. The two new sections are **outside the Lean audit**. The formal statements below about the limitations of individual theorems still apply.
+
+* [Seed upgrade](../../paper/analytic-seed.tex). In the analytic cubic chart the flux frame makes the normal mean error quadratic. The twist compensates the small divisor scale. The analytic graph has the same rotation as the constructed section, so strict twist identifies the two by angular ordering.
+* [Pressure matching](../../paper/analytic-pressure.tex). Temporarily allow both increments of the potential to vary. Solving the energy equation for the azimuthal momentum yields a strictly convex reduced Hamiltonian. Straightening the flow simultaneously with solving the potential equation permits two successive cohomological inversions on a common Diophantine set. Convexity orders the resulting poloidal periods by winding.
+* Interpolate only the scalar poloidal period across missing frequencies. Analyticity in the drop gives a finite order of vanishing at the seed winding unless its period is identically zero. In the finite-order case the inverse of the interpolated zero curve sends the excluded frequencies to a set of drops of density zero. Retaining actual frequencies gives analytic zero-current solutions. Their dense calibrated trajectories give maximality, uniqueness up to constants and full anchor coverage.
+* The harmonic Cauchy problem gives a vacuum collar with matched normal stresses. The return inherits strict twist at the boundary and admits exterior magnetic tori. An externally supported continuous current sheet can terminate the field there. This leaves stability of the plasma sheet, mechanical realization, discrete winding design and thermal performance open.
+
+For formalization, the seed upgrade, nonlinear analytic iteration, order and density argument, harmonic continuation and weak force balance require separate checks. The next stability question is the sign of the interface energy for the actual matched field, including the effect of the outer boundary.
+
 ## Distance from an anchor controls all limiting slopes
 
 Fix either torus and a normalized pressure drop $t\ge0$. Use the semiconcavity constant $D$ of the next section and an upper metric bound $C$. Set $M=\max(3D,4C)$. At a critical anchor $q$ every dominated period lift $G$ with the prescribed period has the same differential $J_q$. The [two-sided comparison](../../PlasmaLean/Design/CircularAnchorQuadratic.lean) gives

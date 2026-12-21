@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-36.md",
+ "report": "2026-12-21-progress-37.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Distance from anchors controls pressure derivatives",
-   "lead": "Every limiting differential approaches the common anchor derivative at a linear rate. A nonzero gap forces a ball free of anchors.",
-   "progress": "Small corners remain possible. Classical matching and exterior extension are open.",
-   "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
+   "eyebrow": "Q-20 · analytic construction on paper",
+   "title": "Analytic pressure matching on the circular tori",
+   "lead": "A set of normalized pressure drops of density one at zero admits an analytic match to an exterior vacuum annulus with zero net toroidal current.",
+   "progress": "The paper varies both potential increments, then returns to zero poloidal circulation.",
+   "boundary": "The new analytic steps await formalization. Stability, discrete coils and thermal performance remain open.",
    "metrics": [
     {
      "value": "3",

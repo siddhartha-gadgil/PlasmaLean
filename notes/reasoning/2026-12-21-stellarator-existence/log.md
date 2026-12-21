@@ -237,3 +237,11 @@ The targeted Lean 4.36.0 dependency closure covers 557 project modules. The incr
 [Two-sided quadratic estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAnchorQuadratic.lean) hold at anchors for every dominated period lift. Solving the reverse equation for the same potential would give a globally Lipschitz derivative. This leaves both reversibility and exterior extension open.
 
 The targeted Lean 4.36.0 dependency closure covers 560 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,941 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Analytic pressure matching on the circular tori
+
+[The paper](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/circular-stellarator.pdf) gives an analytic construction for a set of normalized pressure drops of density one at zero. It keeps the inside field fixed, obtains zero poloidal circulation and matches the normal stress to a vacuum annulus. A second sheet can terminate the field on an exterior magnetic torus if supported externally.
+
+[The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/analytic-pressure.tex) lets both potential increments vary before solving for zero poloidal current. Ordering the resulting graphs by winding and estimating the exceptional pressure drops avoids assuming that all windings are available. Taking the outer plasma interface and scaling the amplitude combines a prescribed pressure difference with the existing finite-time local particle bounds. Stability, device-scale transport, discrete coils and power balance remain open.
+
+These are manuscript results awaiting independent scientific review and Lean formalization. The previous audit of 5,941 declarations in 560 modules covers only the earlier formal results.
