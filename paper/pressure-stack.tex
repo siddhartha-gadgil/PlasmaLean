@@ -24,11 +24,33 @@ For a test function supported in $D_2$ together with the exterior field's domain
 The integral vanishes by compact support and the two core identities for tangent jumps. Apply the same argument to each stress row using the two displayed jumps. This proves \lean{StressStackWeak}{weak_stack} and \lean{StressStack}{stack_balance} under \lean{StressStackWeak}{StackDomains}. For the original nested pair with $Y_0=L\V$, \lean{StressStack}{nested_balance} supplies the core hypotheses. These balance results assume the shell and exterior fields and do not construct them or select their periods.
 
 \subsection{First put both jumps on the same torus}
-Choose the original outer torus for $\Sigma_1$. Write $Y_0,Y_1,Y_2$ for the physical fields from the inside out. In the construction of traces divide all three fields by $L$. Choose $t=\mu_0p_1/L^2$ tending to zero in the set of Theorem~\ref{analyticmatch}. Write $t_2=\mu_0 p_2/L^2$ and $t_1=t-t_2$. On $\Sigma_1$ solve the total jump with zero poloidal increment and winding $\eta_0$. Then $\eta_0=\iota+O(t)$ by \eqref{windorder} and analyticity in the pressure parameter at fixed winding. The trace differs from $Y_0/L$ by $O(t)$ on a fixed narrower analytic strip by the iteration of Section~\ref{analyticpressure}.
+Choose the original outer torus for $\Sigma_1$. Write $Y_0,Y_1,Y_2$ for the physical fields in order of decreasing pressure. We first require three traces on this one torus at the same amplitude. Put
+\[
+ k=\frac{p_1}{p_1-p_2},\qquad
+ t_1=\frac{\mu_0(p_1-p_2)}{L^2}=u^3,\qquad
+ t=kt_1,\qquad t_2=t-t_1,\qquad \lambda=u^2.
+\]
+Thus $\lambda$ is determined by the first jump. Constants below may depend on the fixed pressure ratio.
 
-Independently solve the first jump $t_1$ there with winding $\omega_1$ in $\mathcal D$, with $\omega_1-\iota$ of the sign of $\iota$ and magnitude between $\lambda=t^{2/3}$ and $2\lambda$. Denote the poloidal increment divided by $2\pi$ by $b_1$. By \eqref{separationwall}, $|b_1|$ is bounded above and below by positive constants times $\lambda$. The normalized intermediate field differs in direction from both the original and total-jump traces by angles bounded below by $c\lambda$. Indeed their slopes in the original angles differ by at least this order and the fixed embedding has uniformly injective differential. The physical toroidal current enclosed just outside $\Sigma_1$ has magnitude $2\pi L|b_1|/\mu_0=O(t^{1/6})$.
+For the total jump take the zero-period solution of Theorem~\ref{analyticmatch} with winding $\eta_0$. Then $|\eta_0-\iota|<Kt$. Indeed the period at the seed winding $\iota$ vanishes at drop zero and is $O(t)$ by differentiability. Divide by the positive lower slope in \eqref{windorder}. This gives \lean{CoincidentDrift}{PeriodFamily.zero_drift}, and \lean{CoincidentZero}{IrrationalTorus.controlled_zero} gives this estimate together with the vacuum collar on a set of total drops of density one.
 
-The separate choices in \lean{WindingConstruction}{current_construction} do not yet supply this family. For the first jump alone the theorem uses separation of order $t_1^{2/3}$, comparable to $\lambda$ for fixed pressures. Here the band is specified using the total drop $t$ and the direction and continuation estimates must hold uniformly as it decreases. These additional arguments are on paper.
+For the first jump use the nonzero circulation branch of Section~\ref{wallstability}. Write $u=v^2$ and $L=\sqrt{\mu_0(p_1-p_2)}/v^3$. We may take $v>0$ arbitrarily small with $kv^6$ in the density-one set, since its intersection with every sufficiently short interval $(0,h]$ is nonempty. Thus by \lean{CoincidentScale}{sixth_selection} and \lean{CoincidentScale}{joint_scale} we can at once exceed any amplitude threshold, meet the current tolerance and have $Kt<\lambda/2$. The intermediate winding $\omega_1$ then satisfies
+\[
+ \lambda<|\omega_1-\iota|<2\lambda,\qquad
+ \iota(\omega_1-\iota)>0,\qquad
+ \lambda/2<|\omega_1-\eta_0|<3\lambda .
+\]
+Both $\omega_1$ and $\eta_0$ belong to $\mathcal D$.
+
+Let $2\pi b_1$ be the intermediate poloidal increment before scaling. At every azimuth the three physical meridional circulations are $0,2\pi Lb_1,0$ in this order. Thus the two jumps are opposite and nonzero, of magnitude $O(t^{1/6})$ at fixed pressures. The two weak equilibria, for the pairs $(Y_0,Y_1)$ and $(Y_0,Y_2)$, give by subtraction
+\[
+ |Y_1|^2-|Y_0|^2=2\mu_0(p_1-p_2),\qquad
+ |Y_2|^2-|Y_1|^2=2\mu_0p_2 .
+\]
+This is \lean{CoincidentJump}{Stress.coincident} and \lean{CoincidentConstruction}{coincident_construction}. The latter allows any three strictly decreasing pressures by subtracting the last from all three. Both collar fields are defined at $\Sigma_1$. There is as yet no shell of positive thickness.
+
+\paragraph{From winding to pointwise direction.}
+The next estimates are on paper. The normalized total-jump trace differs from $Y_0/L$ by $O(t)$ on a fixed narrower analytic strip by Section~\ref{analyticpressure}. By \eqref{separationwall} the intermediate field differs in direction from both other traces by angles bounded below by $c\lambda$. Indeed the leading term in its slope change has magnitude bounded below by a positive multiple of $\lambda$, the remainder is $O(t+\lambda^2)=o(\lambda)$ and the fixed embedding has uniformly injective differential.
 
 Continue $Y_1/L$ harmonically across $\Sigma_1$. We use a common analytic collar as $t$ decreases. To see the uniformity, use finitely many fixed analytic normal charts on this first torus. The differences of the local potential data, after adjustment of constants, are $O(\lambda)$ on fixed complex neighbourhoods and the normal data are zero. Divide the differences by $\lambda$. The Cauchy--Kowalevski majorant for the fixed linear Laplace equation uses common bounds on the Taylor coefficients of the data and coefficients of the equation, supplied by Cauchy's inequalities on these neighbourhoods. It gives a common smaller neighbourhood and bound for the normalized differences. Thus the fields converge there to the original field. In particular the return has strict twist of the original sign on a common section annulus.
 
@@ -88,7 +110,7 @@ We need a zero of $b$ with both arguments in $\mathcal D_6$. On the retained box
 \[
  r(\nu,\eta)=A b(\nu,\eta)-(\eta-\nu).
 \]
-Write $t=u^3$, $\lambda=u^2$. Since $A$ stays bounded, $2AC(u+u^2)\le1$ for small $u>0$ by \lean{GapSlope}{period_small}. Thus $2AC(t+\lambda^2)\le\lambda$, so \eqref{periodslope} gives $\operatorname{Lip}(r)\le1/2$ in the maximum norm (\lean{GapSlope}{period_lip}). Extend this scalar function to the plane with the same Lipschitz constant. For each $\nu$ let $g(\nu)$ be the unique fixed point of $\eta\mapsto\nu-r(\nu,\eta)$. On the retained box $b(\nu,\eta)=0$ exactly when $\eta=g(\nu)$. In particular $g(\omega_1)=\eta_0$. For two arguments the increments satisfy
+Recall $t=ku^3$, $\lambda=u^2$. Since $A$ stays bounded, $2AC(ku+u^2)\le1$ for small $u>0$ by \lean{GapSlope}{period_small} with $C$ enlarged by the factor $k$. Thus $2AC(t+\lambda^2)\le\lambda$, so \eqref{periodslope} gives $\operatorname{Lip}(r)\le1/2$ in the maximum norm (\lean{GapSlope}{period_lip}). Extend this scalar function to the plane with the same Lipschitz constant. For each $\nu$ let $g(\nu)$ be the unique fixed point of $\eta\mapsto\nu-r(\nu,\eta)$. On the retained box $b(\nu,\eta)=0$ exactly when $\eta=g(\nu)$. In particular $g(\omega_1)=\eta_0$. For two arguments the increments satisfy
 \[
  |\Delta g-\Delta\nu|\le\tfrac12\max(|\Delta g|,|\Delta\nu|).
 \]
@@ -96,7 +118,7 @@ Thus $g$ increases with all difference quotients in $[1/2,2]$ by \lean{GapRoot}{
 
 Take an interval of length $h<\lambda/2$ on either side of $\omega_1$. The discarded $\nu$ have length $o(h)$. The image lies within $2h$ of $\eta_0$, where the discarded $\eta$ have length $o(h)$. Their preimage also has length $o(h)$ by the inverse Lipschitz bound (\lean{GapMatch}{simultaneous}). Thus on either side we find $\nu$ with both $\nu$ and $g(\nu)$ retained. At each such pair the extension agrees with the original remainder, so the period of the actual solution vanishes. Each selected $\nu$ has just one such zero in the box. The theorem \lean{GapPeriod}{PeriodLaw.separated} also supplies windings with divisor bound $(\gamma/4)j^{-10}$ approaching $g(\nu)$ from both sides, by applying the density estimate again with $(m,n)=(6,10)$.
 
-The theorem \lean{GapSelection}{select_stack} combines these choices at small scale. It uses the exponent-one bound at $\iota$, the exponent-three bound for the winding of the total jump, the trace comparisons with the prescribed squared-length increments and zero poloidal period for the total jump, and the period expansion with its weighted difference estimate. The analytic iterations producing the traces and proving that estimate are arguments on paper.
+The theorem \lean{GapSelection}{select_stack} combines these choices at small scale. It uses the exponent-one bound at $\iota$, the exponent-three bound for the winding of the total jump, the trace comparisons with the prescribed squared-length increments and zero poloidal period for the total jump, and the period expansion with its weighted difference estimate. The construction of the moving traces and the weighted difference estimate remain arguments on paper.
 
 Choose the side giving exterior surfaces $\Sigma_2$. At such a zero the period outside the second sheet is exactly zero. Since the intermediate and total-jump fields were independent at the central pair, the two traces on $\Sigma_2$ are independent for sufficiently small $h$ at each fixed $t$. This uses continuity of the actual solutions along the retained set.
 
