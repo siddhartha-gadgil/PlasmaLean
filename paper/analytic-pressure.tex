@@ -64,21 +64,44 @@ For $e=\|E\|_s+\|R\|_s$, the derivative $v_a$ and the two constants cost $C\sigm
 Choose $\sigma_n=2^{-n}\sigma_0$ with $8\sigma_0<s_0$. Then $z_n=2^{24}C\sigma_n^{-24}e_n$ satisfies $z_{n+1}\le z_n^2$. Taking the initial error sufficiently small makes the sum of the corrections through one derivative arbitrarily small, verifying inductively the neighbourhood conditions. These estimates hold on a common disc in $t$ for all $\omega\in\mathcal D$ sufficiently near $\iota$. Fourier inversion on smaller strips is continuous in this relative parameter by uniform summability. The limits are continuous in $\omega$, holomorphic in $t$ and real for real data. In particular $b(\omega,t)$ is uniformly bounded on that disc and $b(\iota,0)=0$. On the real torus $J$ stays positive, so the limit defines an analytic $F$ in the original labels.
 
 \subsection{How much pressure is lost in the gaps?}
-Fix real $t$. Consider solutions at $\omega_1<\omega_2$ in this family. The graphs $p_1=F_{i,x}(x,u)$ are disjoint. Indeed, differentiation of $F_{i,u}+H(x,u,F_{i,x},t)=0$ shows that each graph is invariant under
+Fix real $t$ and take $\omega_1<\omega_2$. How far apart must the poloidal periods be? Use the inverse labels $A_i$ of $X_i$, and suppress the common arguments $x,u,t$ of $H$. Put $p_i=F_{i,x}$, $J_i=A_{i,x}$ and $V_i=H_p(p_i)$. The equations are
 \[
- \dot x=H_p,\qquad \dot p_1=-H_x,\qquad \dot u=1.
+ F_{i,u}=-H(p_i),\qquad A_{i,u}+V_iJ_i=\omega_i.
 \]
-A common point would give an orbit with two different limiting speeds in the lifted $x$ coordinate. Thus $d=F_{2,x}-F_{1,x}$ has strict constant sign. Write $A_1$ for the inverse label of $X_1$, so $(A_1)_x$ is positive and uniformly bounded above and below. Along an orbit in the second graph,
+The functions $F_i-b_i x-c_i u$ and $A_i-x$ are periodic in both variables. We need only $C^1$ regularity of $F_i,A_i$ and uniform bounds
 \[
- \frac{\dd A_1}{\dd u}=\omega_1+
- (A_1)_x\big[H_p(x,u,F_{2,x},t)-H_p(x,u,F_{1,x},t)\big].
+ 0<\ell\le J_i\le L,\qquad 0<m\le H_{pp}\le M
 \]
-Its average speed is $\omega_2$ since $A_1-x$ is bounded. The bracket has the sign of $d$, so $d>0$. The invariant probability in $(x,u)$ for this orbit is the image of normalized area under $(a,u)\mapsto(X_2(a,u),u)$, by irrationality. Its density relative to normalized area is bounded above and below uniformly. The same holds for $H_{pp}$ between the graphs. As normalized area average of $d$ is $b(\omega_2,t)-b(\omega_1,t)$, there are fixed $0<l<L'$ with
-\begin{equation}\label{windorder}
- l(\omega_2-\omega_1)\le b(\omega_2,t)-b(\omega_1,t)\le L'(\omega_2-\omega_1).
-\end{equation}
+with the second bound on the segment joining $p_1,p_2$ at each point. These are the data of \lean{TiltGraph}{TiltGraph} and \lean{TiltGraph}{TiltGraph.Curvature}.
 
-The selection argument can now forget the field equations. In \lean{BridgeFamily}{PeriodFamily} we supply a scalar function $\mathcal B(\omega,z)$ for retained windings in a closed neighbourhood of $\iota$. For each such winding it is holomorphic on $|z|<\rho$ with a common bound $M$. Its real part at real pressure is $b(\omega,t)$, with $b(\iota,0)=0$, and satisfies \eqref{windorder} for all sufficiently small positive $t$. The seed and retained divisor constants in \lean{BridgeSelection}{select_period} are $2\gamma$ and $\gamma$ in our notation.
+Write $\Delta$ for the second value minus the first. For any real $s$ take an extremum of the periodic function
+\[
+ \Delta F-\Delta b\,A_1-\Delta c\,u-s\Delta A.
+\]
+At that point the derivatives in the directions $\partial_x$ and $\partial_u+V_1\partial_x$ give \lean{TiltTest}{TiltGraph.test},
+\begin{align*}
+ \Delta p&=\Delta b\,J_1+s\Delta J,\\
+ -Q&=\Delta b\,\omega_1+\Delta c+s(\Delta\omega-J_2\Delta V),
+ \qquad Q=H(p_2)-H(p_1)-V_1\Delta p .
+\end{align*}
+By \lean{TiltConvex}{tilt_convex},
+\[
+ \tfrac m2(\Delta p)^2\le Q\le\tfrac M2(\Delta p)^2,
+ \qquad |\Delta V|\le M|\Delta p|.
+\]
+At $s=0$ this bounds $-(\Delta b\,\omega_1+\Delta c)$ between $\tfrac12 m\ell^2(\Delta b)^2$ and $\tfrac12 ML^2(\Delta b)^2$. Interchange the graphs and repeat, possibly at a different extremum. Adding gives \lean{TiltSquare}{TiltGraph.quadratic},
+\[
+ m\ell^2(\Delta b)^2\le\Delta b\,\Delta\omega\le ML^2(\Delta b)^2.
+\]
+
+We still have to rule out $\Delta b=0$. In that case the first test gives $\Delta c=0$. Take $s=\Delta\omega/(2ML^2)>0$. At the new extremum $|\Delta p|\le sL$, so $J_2\Delta V\le ML^2s=\Delta\omega/2$. The second identity now gives $-Q>0$, contrary to convexity (\lean{TiltDistinct}{TiltGraph.distinct}). Thus $\Delta b>0$ and division gives \lean{TiltDistinct}{TiltGraph.slope},
+\begin{equation}\label{windorder}
+ l(\omega_2-\omega_1)\le b(\omega_2,t)-b(\omega_1,t)\le L'(\omega_2-\omega_1),
+ \qquad l=\frac{1}{ML^2},\quad L'=\frac{1}{m\ell^2}.
+\end{equation}
+This comparison works also for rational windings.
+
+The passage from graphs to \lean{BridgeFamily}{PeriodFamily} is \lean{TiltSelection}{GraphFamily.period}. We start with a scalar function $\mathcal B(\omega,z)$ for retained windings in a closed neighbourhood of $\iota$. For each such winding it is holomorphic on $|z|<\rho$ with a common bound $M_0$. Its real part at real pressure is $b(\omega,t)$, with $b(\iota,0)=0$, and satisfies \eqref{windorder} for all sufficiently small positive $t$. The seed and retained divisor constants in \lean{BridgeSelection}{select_period} are $2\gamma$ and $\gamma$ in our notation.
 
 There are retained points on both sides of $\iota$ by the gap estimate. Since the retained set is closed, each winding in a smaller interval about $\iota$ has nearest retained neighbours on the left and right, counting the winding itself when retained (\lean{BridgeInterval}{bridge_exists}). On each complementary interval interpolate the scalar period linearly between these neighbours. To see why \eqref{windorder} persists, observe that $b(\omega,t)-l\omega$ and $L'\omega-b(\omega,t)$ are nondecreasing on the retained set. Linear interpolation preserves this property and reproduces affine functions, proving \lean{BridgeSlope}{Bridge.order}. The weights are independent of pressure. Thus differentiation in $t$ commutes with interpolation by \lean{BridgeSlope}{Bridge.diff}, and at retained points the original values are unchanged by \lean{BridgeInterval}{Bridge.fixed}.
 
@@ -102,7 +125,7 @@ We give the version verified in Lean. The real seed period is analytic at zero b
  |b(\iota,t)|\le Kt^k,\qquad |\partial_t b(\iota,t)|\ge 2c h^{k-1}
  \quad(h/2<t\le h)
 \]
-for every sufficiently small $h>0$ by \lean{BridgeSeed}{seed_order}. On $|z|<\rho/2$ the Cauchy estimate of \lean{BridgeCauchy}{disc_deriv} bounds the $n$th complex pressure derivative by $n!M(2/\rho)^n$. Taking real parts and interpolating gives the same bound on the real pressure derivatives. For $n=k+1$ this supplies the last estimate needed for \lean{BridgeJet}{PeriodFamily.jet}. The index in \lean{DropJet}{DropJet} is $k-1$. We need no derivatives in the winding.
+for every sufficiently small $h>0$ by \lean{BridgeSeed}{seed_order}. On $|z|<\rho/2$ the Cauchy estimate of \lean{BridgeCauchy}{disc_deriv} bounds the $n$th complex pressure derivative by $n!M_0(2/\rho)^n$. Taking real parts and interpolating gives the same bound on the real pressure derivatives. For $n=k+1$ this supplies the last estimate needed for \lean{BridgeJet}{PeriodFamily.jet}. The index in \lean{DropJet}{DropJet} is $k-1$. We need no derivatives in the winding.
 
 For $r>0$ suppose $|f|\le H$ and $|f^{(n+1)}|\le M$ on $[x,x+nr]$. Then
 \[
@@ -114,7 +137,7 @@ By \eqref{windorder} the roots lie within $(K/l)h^k$ of $\iota$, as in \lean{Dro
 
 The mean value argument of \lean{DropSlope}{drop_slope} now gives the same inverse Lipschitz bound as above. The exponent-one bound $2\gamma/j$ at $\iota$ gives discarded winding length $o(h^k)$ by \lean{GapDensity}{gap_density}. Pulling this set back costs a factor $O(h^{1-k})$, leaving excluded pressure length $o(h)$ in the dyadic interval. Summing the geometric tail gives outer measure $o(h)$ for the drops in $(0,h]$ with no retained zero (\lean{DropZero}{DropLaw.density}). A measurable hull of the excluded set has the same measure on these intervals. Its complement among positive drops therefore supplies a measurable set of density one by \lean{DropMeasure}{drop_measure}.
 
-The theorem \lean{DropSelection}{select_drop} also covers the case when the seed period vanishes throughout a small positive interval. Applying it to the interpolant gives \lean{BridgeSelection}{select_period}. For every selected drop there is an irrational winding in the original retained set at which the original real period vanishes. Any conclusion supplied at such zeros for all sufficiently small drops holds at the selected pairs. Thus we only need the field equations at retained windings. The analytic iteration producing the bounded holomorphic family, the proof of \eqref{windorder} and the sharper power estimate above remain arguments on paper.
+The theorem \lean{DropSelection}{select_drop} also covers the case when the seed period vanishes throughout a small positive interval. Applying it to the interpolant gives \lean{BridgeSelection}{select_period}. For every selected drop there is an irrational winding in the original retained set at which the original real period vanishes. Any conclusion supplied at such zeros for all sufficiently small drops holds at the selected pairs. Thus we only need the field equations at retained windings. The theorem \lean{TiltSelection}{select_graph} starts directly with the bounded holomorphic periods and the real graphs above for all sufficiently small positive drops at retained windings. It derives \eqref{windorder} and applies the scalar selection theorem. The analytic iteration constructing this family and the sharper power estimate above remain arguments on paper.
 
 \subsection{Maximality and the vacuum on the other side}
 Along a lifted characteristic parametrized by $u$, the angular velocity maps under $\dd K$ to a positive multiple of $O$. Consequently $F$ gains exactly the length for the metric $A_t$. Every dominated lift $G$ of zero poloidal increment gains at most that length by subdivision. Thus $G-F$ is nonincreasing along this line. Since it is a bounded periodic part plus a linear function of $u$, the period of $G$ cannot exceed that of $F$. The latter is dominated by \eqref{balance}, so its period is maximal. At equal periods recurrence and density force the periodic difference to be constant. No local strict margin is possible along a characteristic, proving the anchor assertion.
