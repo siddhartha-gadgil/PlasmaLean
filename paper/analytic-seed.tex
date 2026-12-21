@@ -1,5 +1,5 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Construction of the analytic comparison curve and its transfer to the original chart remain on paper.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. The reduction to a translated analytic circle in the same chart is formalized. Uniform complex estimates as the scale decreases and existence of that circle remain arguments on paper.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
@@ -23,12 +23,22 @@ Adjoin time as a coordinate, replacing the transverse velocity $v(t,z)$ by $(1,v
 
 Fix a launch $z$. The set of interior times at which the flow is jointly analytic near $(t,z)$ is open and contains zero. It is relatively closed as well. At a limit time choose a nearby time $s$ in the set. By continuity along the trajectory, the analytic short step based near the limit point applies from $s$ to all times near the limit. Compose this step with the analytic dependence on launches at $s$. Uniqueness gives the prescribed flow for all nearby launches. This proves \lean{PicardPropagate}{Picard.propagate} and \lean{PicardJoint}{Picard.joint}, hence \lean{PicardFlow}{flow_analytic}. Taking the last step from an interior time to the fixed endpoint $2\pi$ gives \lean{PicardEndpoint}{Picard.endpoint} and \lean{PicardReturn}{return_analytic}. The separate result \lean{PicardComplex}{complex_return} extends the return holomorphically on a complex ball about each launch. Its radius may depend on the launch.
 
-\paragraph{An analytic comparison curve.}
-Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
+\paragraph{The normalized return in the chosen chart.}
+Write $\lambda=s^2$, let $e$ denote the normalizing chart and write $D(\alpha,I)=\sqrt I\,(A\cos\alpha,-B\sin\alpha)$ for the elliptical polar map. The section coordinates are $C=e^{-1}\circ(sD)$. For the physical return $P_{\rm sec}$ the retained lift $P$ satisfies
+\[
+ P_{\rm sec}\circ C=C\circ P,\qquad
+ P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+\lambda E(\alpha,I).
+\]
+The strengthened \lean{RotatingSections}{SectionLift} gives analytic $e^{-1}$ at the scaled polar points on $1\le I\le5$, regular launches there and analytic $e$ at their returns. It also records that every continuous periodic graph in this closed annulus meets its image.
+
+At every interior point $D\circ P=s^{-1}e\circ P_{\rm sec}\circ C$ is analytic, using \lean{PolarAnalytic}{polar_analytic}. To recover the continuous lift $P$, divide the two Cartesian components by $A,-B$ and rotate by minus the angular value at the point. The resulting coordinates $(d,n)$ satisfy $d>0$ nearby. The angular increment is $\arctan(n/d)$ and the returned action is $d^2+n^2$. This proves \lean{PolarUnwrap}{polar_unwrap}. Subtracting the leading terms and dividing by $\lambda$ gives \lean{AnalyticError}{analytic_error}. Thus \lean{StripAnalytic}{SectionLift.error_analytic} gives real analyticity of $E$ at each point of $\R\times(1,5)$.
+
+\paragraph{Uniform estimates for the comparison curve.}
+For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
-Indeed, substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$. Polar inversion near the rotated ellipse is analytic uniformly away from zero action. The lifts agree on overlaps by the choice of the unperturbed angle. The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities.
+The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. This uniform estimate and the construction that follows are on paper.
 
 After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
 \[
@@ -36,7 +46,7 @@ After dividing the positive section flux by a constant times $s^2$, its density 
 \]
 Also the flux enclosed by any nearby real graph equals that enclosed by its image, since the return preserves flux on the whole disk about the fixed point. Both facts will be used.
 
-Write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
+Fix the selected $r$ and put $\Omega=2\pi\omega+\lambda\tau r$. Write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
 \[
  R=P(X)-X^+,\qquad \|R\|_h=\lambda e,\qquad
  L=\left[X',\,\frac{(0,1)^{\mathsf T}}{\rho(X)X'_1}\right],
@@ -70,10 +80,15 @@ For a centred right side $g$ the zero-mean inverse of the difference has norm at
 \]
 The constants are independent of $s,r$ and the step. Take $\delta_n=\delta_0 2^{-n}$ with $6\delta_0<h_0$. Since initially $e=O(|s|)$, we may impose $e_n\le b\,2^{-10n}$ by induction, taking $C\delta_0^{-8} b\le 2^{-10}$ and $b$ small enough to keep the total $C^1$ change within the chosen neighbourhood. This proves convergence on a strip of positive width to an analytic invariant graph with rotation $\Omega$.
 
-\paragraph{Returning to the original chart.}
-Write $Z$ for the original $C^{17}$ parametrization and $Y$ for the new analytic graph expressed in physical section coordinates. Both are periodic and the physical return sends each value at $a$ to the value at $a+\Omega$. For \lean{RigidWitness}{SectionWitness.Competitor} the comparison curve $Y$ must have a continuous lift $(H,J)$ in the \emph{original} chart with $1\le J\le5$, $H$ strictly increasing and $H(a+2\pi)=H(a)+2\pi$. Analyticity is required of $Y$ in physical coordinates. The lift need only be continuous.
+\paragraph{Removing a translation and returning to the section.}
+The field $\mathrm{finite}$ of \lean{RotatingSections}{SectionLift} already supplies a $C^{17}$ translated solution for this same error and frequency. Upgrading its regularity would suffice, since a degree-one homeomorphism of the line is strictly increasing. The precise input to the formal comparison is weaker than the invariant graph just obtained. In \lean{TranslatedAnalytic}{AnalyticCircle} one may solve
+\[
+ P(H(a),r+V(a))=
+ \big(H(a+\Omega),r+V(a+\Omega)+s^2 c\big)
+\]
+for a real constant $c$, where $(H,r+V)$ is real analytic, $H$ is a strictly increasing degree-one homeomorphism of the line, $V$ is periodic and $|V|\le1$. The analytic construction above gives $c=0$ and these bounds since the corrections are small in $C^1$ and $2\le r\le4$. In general put $f=r+V\circ H^{-1}$. Its graph lies in $1\le I\le5$, and its image is the graph shifted vertically by $s^2c$. Intersection forces $s^2c=0$ by \lean{SmallTwist}{MeetsGraphs.no_translation}, proving \lean{TranslatedAnalytic}{AnalyticCircle.invariant}.
 
-For the chart used in the small-scale construction this transfer follows on paper. Denote the smooth normalizing map from the section by $e$ and its cubic Taylor polynomial by $e_3$. Then $e\circ e_3^{-1}(z)=z+O(|z|^4)$ with derivative $\mathrm{Id}+O(|z|^3)$. Substituting $z=s\,\zeta$ and dividing by $s$ gives a change of coordinates within $O(|s|^3)$ of the identity in $C^1$ on the scaled annulus. The same estimate holds in elliptical polar coordinates on a compact subannulus away from zero, using the angular lift near the identity. Since $2\le r\le4$ and the analytic curve in the polynomial chart is $C^1$ close to $(a,r)$, the transferred action is in $[1,5]$ and $H'>0$ for sufficiently small $|s|$. The degree is preserved by the near-identity lift. This argument uses the relation between the two chosen charts. An abstract \lean{RigidWitness}{SectionWitness} alone does not assert such a relation.
+The physical curve $Y(a)=C(H(a),r+V(a))$ is then analytic and periodic. The chart identity gives $P_{\rm sec}(Y(a))=Y(a+\Omega)$. Its increasing lift is already in the chart of the original $C^{17}$ parametrization $Z$. This proves \lean{RigidWitness}{SectionWitness.Competitor} by \lean{CircleTransfer}{SectionWitness.competitor_of_circle}. The formal implication uses the very error $E$ retained for that section.
 
 \paragraph{Two consecutive angles determine a point.}
 Let $(X,I)$ be the original lift of $Z$ and $T$ the original lifted return. For each lift the first coordinate of its image agrees with the next angle modulo $2\pi$. For example,
