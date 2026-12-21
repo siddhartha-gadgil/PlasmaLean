@@ -1,0 +1,58 @@
+\section{How large must the field be?}\label{radiationtest}
+So far we have increased the field to reduce the transport losses. We can also use the same calculation in reverse. The edge is very thin, and the assumed temperature drop across half of it drives a large outward heat flux. Already the proton contribution puts a severe lower bound on the required field.
+
+\begin{proposition}\label{radiationbound}
+Use numerical SI units with temperatures in keV. Take the geometry of Section~\ref{thermalbalance} sufficiently close to the circular axis, allowing also the sufficiently small coil perturbations of Section~\ref{finitecoils}. Keep the two temperatures, densities, composition, heat laws and auxiliary budget $A_c+A_e\le0.2R_c$. Write $X$ for the minimum field in tesla on the plasma side of $\Sigma_e$. Even allowing zero cyclotron loss, any steady state requires $X>8000$. If a fraction $f$ of the gross core cyclotron power in the model below is lost from the plasma, then necessarily $f<1.3\times10^{-9}$.
+\end{proposition}
+
+\begin{proof}
+Write $Y_i$ for the physical interior field. On the axis the unscaled strength and azimuthal component in the angular coordinate are both $2-\cos u$. Consequently
+\[
+ X\le 2L,\qquad \min_{\rm core}|Y_i|\ge L/2,\qquad
+ 0<\min_{\Sigma_e}Y_i^u,\qquad
+ \max_{\Sigma_e}Y_i^u\le8\min_{\Sigma_e}Y_i^u .
+\]
+Indeed one can use a point at $u=0$ for the first inequality. All four bounds hold with room to spare by continuity for sufficiently small original tori. Fix them first. On a moved surface use the inherited labels of Section~\ref{finitecoils}. The fields and the coordinate derivatives are as close to the originals as desired, so the same bounds hold.
+
+Let brackets denote normalized angular average. With $q=\rho Y_i^u$ the radial weight is $q/\langle q\rangle$ since the amplitude cancels. Substitution of $\rho=q/Y_i^u$ gives
+\[
+ M_{\Sigma_e}=\frac{\langle\rho q^2\rangle}
+ {\langle\rho\rangle\langle q\rangle^2}
+ \ge\frac{\min Y_i^u}{\max Y_i^u}
+       \frac{\langle q^3\rangle}{\langle q\rangle^3}\ge\frac18
+\]
+by convexity. The volume bound gives $a_*<0.25$ and the isoperimetric inequality gives $S_e\ge4V_c$.
+
+For edge protons put $v=\sqrt{2kT_e/m_p}$. Using the
+\href{https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf}{2022 CODATA values}
+we have $v(m_pv/e)^2>0.25$ (approximately $0.289$). Thus the proton gyro-Bohm term alone gives $\chi_{e{\rm H},\Sigma_e}\ge1/X^2$. Since $V_e\le10^{-5}V_c$, the prescribed wall transport satisfies
+\[
+ P_w\ge 3kn_e T_e\frac{S_e^2}{V_e}\frac{1}{8X^2}
+ \ge 9.6\times10^{10}\frac{V_c}{X^2}.
+\]
+Let $P_{\rm rad}\ge0$ be an additional net radiation loss. Summing the two heat equations at steady state cancels the internal exchange. Hence
+\[
+ P_w+P_{\rm rad}
+ =0.9P_\alpha+A_c+A_e-R_c-R_e
+ <0.077R_c<1309V_c .
+\]
+This proves the field bound.
+
+For a further test take the nonrelativistic Maxwellian limit of the
+\href{https://science.nrao.edu/opportunities/courses/era/lecture-summaries}{isotropic single-electron radiation law}.
+Specifically, take the gross power per unit volume in the core to be
+\[
+ 4\sigma_{\rm T}c n_c\frac{kT_c}{m_e c^2}
+              \frac{|Y_i|^2}{2\mu_0}.
+\]
+Here $\sigma_{\rm T}$ is the Thomson cross section and $c$ the speed of light. This uses $\langle v^2\rangle=3kT_c/m_e$ in the isotropic Larmor power. The coefficient multiplying $|Y_i|^2$ exceeds $56000$ in SI units, using $\sigma_{\rm T}>6.65\times10^{-29}$, $c>2.99\times10^8$, $m_ec^2<512$ keV and $\mu_0<1.26\times10^{-6}$. The core field is at least $X/4$. If $P_{\rm rad}$ includes a fraction $0\le f\le1$ of this gross emission, then $P_{\rm rad}\ge3500f X^2 V_c$. It follows that
+\[
+ 2\sqrt{9.6\times10^{10}\cdot3500 f}
+ \le \frac{9.6\times10^{10}}{X^2}+3500 f X^2<1309,
+\]
+giving the claimed bound.
+\end{proof}
+
+Lean checks the scalar inequalities in \lean{EdgeFloor}{proton_floor}, \lean{EdgeFloor}{edge_floor}, \lean{EdgeFloor}{emission_floor} and \lean{EdgeFloor}{radiation_test}. The geometric bounds, ranges of physical constants and loss laws enter as supplied hypotheses.
+
+In particular, complete escape in this optically thin model is inconsistent with the specified budget for every field strength. The calculation does not determine an escape fraction. That would require radiation transport, including reabsorption and reflection. The obstruction depends on the particular geometry, edge prescription and loss laws of this example.
