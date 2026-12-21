@@ -631,3 +631,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,032 project modules. The in
 The step requires an initial analytic approximation and uniform geometric bounds along the iteration. Neither their existence nor convergence to the analytic circles follows from this single step.
 
 The targeted Lean 4.36.0 dependency closure covers 1,051 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,496 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Convergence on a common analytic strip
+
+[The two-interface theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIterationReduction.lean) reduces analytic parametrization and joint pressure traces to [preparation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIterationPrepared.lean) of the two finite graphs. Preparation asks for uniform bounds near each graph and analytic approximations on arbitrarily narrow strips of width parameter 7σ with residual at most Cσ⁹ and room for the corrections in both position and slope.
+
+[The startup estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIterationStartup.lean) supplies the initial smallness inequalities. [Successive corrections](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIterationRun.lean) halve the excess strip width and reduce the allowed residual by a factor of 1,024 per step. [Convergence](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIterationConverge.lean) on the common strip of width parameter σ yields the exact analytic circle. The neighbourhood estimates, approximations and subsequent vacuum matching remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,063 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,563 project declarations using only standard Lean axioms. The full library was not rebuilt.

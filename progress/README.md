@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Convergence on a common analytic strip](2026-12-22-progress-9.md)
+
 [22 December 2026 — A quadratic step from bounds on the analytic return](2026-12-22-progress-8.md)
 
 [22 December 2026 — Graph intersection bounds the full corrected defect](2026-12-22-progress-7.md)
