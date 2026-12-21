@@ -19,11 +19,11 @@ open scoped Topology
 
 variable {p : Poly}
 
-private theorem toroidal_three (t : ℝ) : ContDiffAt ℝ 3 toroidal (circle t) := by
-  have hr : ContDiff ℝ 3 r2 := by unfold r2; fun_prop
+private theorem toroidal_regular (t : ℝ) (n : WithTop ℕ∞) : ContDiffAt ℝ n toroidal (circle t) := by
+  have hr : ContDiff ℝ n r2 := by unfold r2; fun_prop
   have hm : r2 (circle t) ≠ 0 := (show 0 < r2 (circle t) from circle_mem t).ne'
-  have hw : ContDiffAt ℝ 3 winv (circle t) := hr.contDiffAt.inv hm
-  have cx (i : Fin 3) : ContDiffAt ℝ 3 (fun x : Euclid3 => x i) (circle t) :=
+  have hw : ContDiffAt ℝ n winv (circle t) := hr.contDiffAt.inv hm
+  have cx (i : Fin 3) : ContDiffAt ℝ n (fun x : Euclid3 => x i) (circle t) :=
     (EuclideanSpace.proj i : Euclid3 →L[ℝ] ℝ).contDiff.contDiffAt
   apply (contDiffAt_piLp 2).mpr
   intro i
@@ -32,29 +32,39 @@ private theorem toroidal_three (t : ℝ) : ContDiffAt ℝ 3 toroidal (circle t) 
   · exact (cx 0).mul hw
   · exact contDiffAt_const
 
-/-- The speed in angular coordinates is three times differentiable near
-each axis point. -/
-theorem speed_three (_hh : IsHarmonic p) (hp : Seed.Fits p) (t : ℝ) :
-    ContDiffAt ℝ 3 (Function.uncurry (speed p)) (t,0) := by
+/-- The field pulled back to cylindrical coordinates is regular to all orders. -/
+theorem field_axis_regular (p : Poly) (t : ℝ) (n : WithTop ℕ∞) :
+    ContDiffAt ℝ n (field p) (t,0) := by
   let chart := fun w : ℝ × Plane => position w.1 w.2.1 w.2.2
-  have hc : ContDiffAt ℝ 3 chart (t,0) := by unfold chart position circle; fun_prop
-  have ht : ContDiffAt ℝ 3 (target p) (chart (t,0)) := by
+  have hc : ContDiffAt ℝ n chart (t,0) := by unfold chart position circle; fun_prop
+  have ht : ContDiffAt ℝ n (target p) (chart (t,0)) := by
     have eq : chart (t,0) = circle t := by simp [chart,position]
     rw [eq]
-    exact (contDiffAt_const.smul (toroidal_three t)).add (smooth_three p).contDiffAt
-  have hf : ContDiffAt ℝ 3 (field p) (t,0) := ht.comp (t,0) hc
+    exact (contDiffAt_const.smul (toroidal_regular t n)).add (field_regular p n).contDiffAt
+  exact ht.comp (t,0) hc
+
+/-- On the fitted axis the angular denominator stays nonzero, so the
+transverse field-line velocity inherits the field regularity. -/
+theorem speed_axis_regular (hp : Seed.Fits p) (t : ℝ) (n : WithTop ℕ∞) :
+    ContDiffAt ℝ n (Function.uncurry (speed p)) (t,0) := by
+  have hf := field_axis_regular p t n
   have co (i : Fin 3) := (contDiffAt_piLp 2).mp hf i
-  have c : ContDiffAt ℝ 3 (fun w : ℝ × Plane => cos w.1) (t,0) := by fun_prop
-  have s : ContDiffAt ℝ 3 (fun w : ℝ × Plane => sin w.1) (t,0) := by fun_prop
+  have c : ContDiffAt ℝ n (fun w : ℝ × Plane => cos w.1) (t,0) := by fun_prop
+  have s : ContDiffAt ℝ n (fun w : ℝ × Plane => sin w.1) (t,0) := by fun_prop
   have hr := (c.mul (co 0)).add (s.mul (co 1))
   have he := (s.neg.mul (co 0)).add (c.mul (co 1))
-  have hx : ContDiffAt ℝ 3 (fun w : ℝ × Plane => 1+w.2.1) (t,0) := by fun_prop
+  have hx : ContDiffAt ℝ n (fun w : ℝ × Plane => 1+w.2.1) (t,0) := by fun_prop
   have hn : angular t (field p (t,0)) ≠ 0 := by
     have ha : angular t (field p (t,0)) = 2-cos t := by
       simp [field,position,axis_field hp,angular,tangent,coordVec]
       linear_combination (2-cos t)*sin_sq_add_cos_sq t
     rw [ha]; linarith [cos_le_one t]
   exact ((hx.mul hr).div he hn).prodMk ((hx.mul (co 2)).div he hn)
+
+/-- Third-order regularity for the variational equation. -/
+theorem speed_three (_hh : IsHarmonic p) (hp : Seed.Fits p) (t : ℝ) :
+    ContDiffAt ℝ 3 (Function.uncurry (speed p)) (t,0) :=
+  speed_axis_regular hp t 3
 
 /-- Nonlinear source at third order, with variational coefficients
 normalized as Taylor coefficients. -/

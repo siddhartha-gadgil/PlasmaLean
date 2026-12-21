@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Finite-turn magnetic confinement](2026-12-21-progress-9.md)
+
 [21 December 2026 — Cubic magnetic normal form](2026-12-21-progress-8.md)
 
 [21 December 2026 — Mean angular coefficient](2026-12-21-progress-7.md)

@@ -1,3 +1,5 @@
+import PlasmaLean.Design.CircularAnnulus
+import PlasmaLean.Design.CircularFiniteTurns
 import PlasmaLean.Design.CircularNormalForm
 import PlasmaLean.Design.CircularMagneticTwist
 import PlasmaLean.Design.CircularPhase
@@ -104,3 +106,6 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.UniformTurn.radial_zero
 #print axioms Construction.magnetic_twist_construction
 #print axioms Construction.Flow.MagneticTwist.normal_form
+#print axioms Construction.Flow.return_smooth
+#print axioms Construction.Flow.MagneticTwist.annulus
+#print axioms Construction.Flow.MagneticTwist.finite_turns

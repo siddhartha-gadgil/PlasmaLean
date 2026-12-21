@@ -7,10 +7,10 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, smooth rescaled errors and finite-turn field-line confinement |
 | Difficulty | Research. Invariant magnetic curves, the bounce return and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -86,7 +86,7 @@ The denominator is positive for each fixed $α$ and sufficiently small nonzero $
 
 $$\frac1{2\pi}\int_0^{2\pi}\left(\lim_{e\to0}\frac{\Delta(α,e)}{e^2}\right)dα=2m,\qquad |2m|\ge300\pi/11.$$
 
-This averages directional limits in the stated normalization. No limit is exchanged with integration. The bound gives neither a numerical launch radius nor a pointwise sign for all directions. To apply an invariant-curve theorem one still needs a suitable normal form with remainder estimates and the geometric hypotheses on the section map. The prescribed bounce integral also needs an identification with the physical particle twist.
+This averages directional limits in the stated normalization. No limit is exchanged with integration. The bound gives neither a numerical launch radius nor a pointwise sign for all directions. The next results give a normal form and derivative estimates. An invariant-curve theorem still requires geometric hypotheses on the section map. The prescribed bounce integral also needs an identification with the physical particle twist.
 
 ## Magnetic twist in local coordinates
 
@@ -114,7 +114,32 @@ The physical density $d$ on the section is the azimuthal field component. The [c
 
 A nonzero radial coefficient would make $I\circ T$ [strictly increase or strictly decrease](../../PlasmaLean/Design/CircularRadialDrift.lean) throughout a punctured neighbourhood. The [change-of-variables argument](../../PlasmaLean/Theory/Circular/NoAttractor.lean) excludes both signs. It integrates the test function $\max(c-I(Tz),0)$ against $d(z)$ with $c>0$ small enough that the support in the chosen compact set and its image lies in their intersection. The integrals agree by the Jacobian identity. Strict drift would make them unequal.
 
-The proof uses flux in the original section. It does not establish that the polynomial chart takes that flux to standard area. The cubic estimate alone gives no derivative bound on the remainder, no invariant circles, and no particle confinement. Establishing the regularity and invariant-curve step for the magnetic map and the physical interpretation of the quartic bounce control remain separate tasks.
+The proof uses flux in the original section. It leaves open whether the polynomial chart carries that flux to standard area.
+
+### Uniform estimates after rescaling
+
+[Flow.return_smooth](../../PlasmaLean/Design/CircularSmoothReturn.lean) gives each prescribed finite order of differentiability at the origin. The [endpoint proof](../../PlasmaLean/Theory/Circular/SmoothEndpoint.lean) inducts on the derivative order by adjoining the linearized flow to the state. [Smooth division](../../PlasmaLean/Theory/Circular/SmoothDivision.lean) integrates a derivative along the scale coordinate. [Four applications](../../PlasmaLean/Theory/Circular/FourthFactor.lean) factor the cubic error at $sz$ as $s^4 U(s,z)$. The little-o bound forces the lower coefficients to vanish.
+
+Fix a compact set $S$ with $I>0$, for example $1\le I\le 4$. [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean) gives functions $U,P,Q$ such that, writing $Y=Lz+s^2\tau I(z)J(Lz)+s^3U(s,z)$,
+
+$$T R T^{-1}(sz)=sY,\qquad I(Y)=I(z)+s^3P(s,z),$$
+
+$$\operatorname{angle}(Lz,Y)=s^2\tau I(z)+s^3Q(s,z).$$
+
+The angle is relative to the linear return. A positive ellipse dot product selects its local clockwise branch. For each finite $n$ there are $\delta,C>0$ bounding all derivatives of $(U,P,Q)$ through order $n$, including order zero, on $[-\delta,\delta]\times S$. The scale derivative is included. Both constants may depend on $S$ and $n$.
+
+For comparison, [Dolgopyat, Proposition 3.1](https://www.math.umd.edu/~dolgop/FA.pdf#page=8) uses a small twist with a higher-order perturbation. Here the linear rotation is fixed as the scale shrinks. An invariant-curve argument must accommodate that rotation and verify its area or intersection hypotheses. The Lean proof uses no invariant-curve theorem.
+
+### How long field lines stay close to the axis
+
+[Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean) applies to the full-turn flows of the same selected polynomial. Write $r=\|z\|$ in the launch plane and $H$ for the quadratic energy in the polynomial chart. There are constants $l,L_*>0$ such that for every $K,\epsilon>0$, all sufficiently small launches satisfy
+
+$$|H(R^n z)-H(z)|\le\epsilon r^2,\qquad
+lr\le\|u(R^n z,t)\|\le L_* r$$
+
+whenever $nr^2\le K$ and $0\le t\le 2\pi$. Each arc starts at its section value, solves the angular field-line equation and retains positive cylindrical radius and density. The [iteration estimate](../../PlasmaLean/Theory/Circular/SlowDrift.lean) uses the one-step $o(r^4)$ drift and quadratic comparison to keep the iterates in the local chart. [Two-sided arc bounds](../../PlasmaLean/Design/CircularArcBounds.lean) control excursions between returns.
+
+The admissible launch radius depends on $K$ and $\epsilon$. The theorem gives no numerical radius, physical time in seconds or confinement bound for drifting particles.
 
 ## Prescribing the change in the actual action
 
@@ -177,10 +202,11 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 
 ## Reproduction and next proof obligations
 
-With dependencies installed, build the six roots individually and run the targeted audit.
+With dependencies installed, build the seven roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularNormalForm
+lake build PlasmaLean.Design.CircularAnnulus
+lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
@@ -189,6 +215,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 154 modules and 2,233 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the seven roots and their project dependency closure, 170 modules and 2,276 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

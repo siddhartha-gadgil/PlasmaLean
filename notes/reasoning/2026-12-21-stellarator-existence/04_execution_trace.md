@@ -19,3 +19,11 @@ The [construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/Pla
 ### 21 December 2026 — Cubic magnetic normal form
 
 Lean now verifies a [single vacuum field](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMagneticTwist.lean) with a strict local action maximum and nonzero magnetic twist. The [one-turn expansion in local coordinates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNormalForm.lean) has a purely tangential cubic term. Its phase coefficient has absolute value at least 300π/11 in the specified normalization. The same coefficient works in every direction. Magnetic flux conservation rules out the radial term. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains the remaining invariant-curve, particle and coil obligations.
+
+### 21 December 2026 — Finite-turn magnetic confinement
+
+For every fixed $K>0$, [Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularFiniteTurns.lean) that sufficiently small magnetic field-line launches of transverse size $r>0$ stay between fixed positive multiples of $r$ throughout each turn with index $n\le K/r^2$. The admissible radius can shrink with $K$. This gives no duration in seconds for thermal ions or electrons.
+
+The [rescaled return](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAnnulus.lean) has a quadratic phase correction and cubic errors in phase and ellipse energy. On each compact annulus Lean bounds the errors after division by the cube of the scale, including derivatives through any prescribed finite order. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains the remaining invariant-curve, particle and finite coil questions.
+
+The targeted Lean 4.36.0 build covered 170 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,276 project declarations using only standard Lean axioms. The full library was not rebuilt.
