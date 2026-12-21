@@ -232,7 +232,27 @@ Take the amplitude threshold large enough that both $|\omega_C-\iota|<1/4$. Then
 \]
 There is an $s$ with $\Lambda_C(s+\Delta_C)-\Lambda_C(s)=\Delta_C$, since the difference of the periodic part and its translate has zero mean. At this point the possible extra multiple of $2\pi$ vanishes. It is constant by continuity, proving the equality everywhere (\lean{RigidInteger}{lift_agrees}, \lean{PersistMarked}{marked}).
 
-The implication \lean{PersistMarking}{MarkedBranch} holds for every matching trace with positive speed bound, the stated winding proximity and the corresponding vacuum collar estimates. Both choices satisfy these conditions simultaneously by \lean{PersistExact}{marked_return_construction}. The normalized shift $k_0-\omega_C$ retains exactly the same Diophantine bound as $\omega_C$, since subtracting from an integer preserves the distance of every integer multiple to $\mathbb Z$ (\lean{PersistMarking}{retained_offset}). The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
+The implication \lean{PersistMarking}{MarkedBranch} holds for every matching trace with positive speed bound, the stated winding proximity and the corresponding vacuum collar estimates. Both choices satisfy these conditions simultaneously by \lean{PersistExact}{marked_return_construction}. The normalized shift $k_0-\omega_C$ retains exactly the same Diophantine bound as $\omega_C$, since subtracting from an integer preserves the distance of every integer multiple to $\mathbb Z$ (\lean{PersistMarking}{retained_offset}).
+
+\paragraph{Complex estimates at a fixed pressure field.}
+Fix either selected normalized field $C$. Put $\Omega_*=\Delta_C$ and write $X_0=(\Lambda_C,f\circ\Lambda_C)$. By \lean{PersistComplex}{prepared_return_construction}, each matching field under the preceding hypotheses has the data of \lean{PersistPreparedBranch}{PreparedBranch}. We describe the order of the estimates in \lean{PersistPrepared}{PreparedGraph} because it matters when varying the pressure.
+
+Extend the lifted return and the reciprocal of its area density to $P,q$ near the real band, respecting the lift periods. At real launch points the reciprocal is nonzero, and it extends at image points as well. Analytic continuation of the area identity gives
+\[
+ q(P(z))=\det DP(z)\,q(z)
+\]
+near the real launches (\lean{PersistHolPatch}{hol_patch}). Extend $X_0$ to $X$ on a complex strip. The identity theorem and compactness over one period give $P(X(z))=X(z+\Omega_*)$ throughout a smaller strip. For another real angular step $\omega$, the residual is just the difference of two translates of $X$. The derivative of $X$ is periodic and bounded on a narrower strip. Integration along a horizontal segment therefore gives a bound linear in $|\omega-\Omega_*|$ by \lean{PersistTrial}{start_trial}.
+
+More precisely, fix any $\gamma_*>0$ for the estimates of Section~\ref{analyticseedsection}. There are $M\ge1$, $0<d\le1/8$, $w>0$ and $C_*>0$ such that on $|\operatorname{Im}z|<w$,
+\[
+ \|P(X(z))-X(z+\omega)\|\le
+ \frac{\gamma_* C_*}{2M^4}|\omega-\Omega_*|.
+\]
+Here $X,X'$ differ by at most $d/2$ from $X_0,X_0'$ evaluated at $\operatorname{Re}z$. If $C_*|\omega-\Omega_*|\le d$, consider any real-on-real holomorphic trial $Y$ on a strip of positive width with the lift periods, the same two proximity estimates with $d$ in place of $d/2$, and residual bounded there by $\gamma_* e/(2M^4)$. For all such trials the bounds in \lean{FrameBands}{StepData} and the identities in \lean{FrameReality}{Reality} hold with common constants for this field and $\gamma_*$.
+
+Indeed a finite cover of one period gives a tube for the return derivatives and the frame estimates by \lean{PersistTubeBounds}{trial_bounds}. On the real axis the trial stays in the band and its first coordinate has derivative at least $1/4-d$. The positive reciprocal density and the signed twist give a lower bound $c/M^3$ for the signed shear by \lean{PersistShear}{signed_trial}. Thus the shear cannot cancel in the mean. With $K_*=\max(M^4/\gamma_*,\gamma_* M^3/c)$ its strip norm is at most $\gamma_*K_*$ and its mean has magnitude at least $\gamma_*/K_*$ by \lean{PersistShear}{shear}. This proves \lean{PersistPrepare}{prepare_graph}.
+
+The strip and constants may depend on the selected field. The theorem does not give a common strip as the pressure scale decreases. It prepares the estimates before imposing a divisor condition on the target step. Applying the small-divisor solve at nearby rotations, verifying the intersection argument for the corrected curves and carrying the iteration through to displaced tori remain to be formalized for these returns.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
