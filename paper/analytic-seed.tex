@@ -81,17 +81,34 @@ by \lean{AreaDet}{det_pullback} and the physical flux law. Since $U$ is connecte
 
 In particular $w=\rho_*\circ X$ is positive and continuous, and $X$ and $P\circ X$ both lie in $U$. Thus the weighted area identity holds along the graph. For each of the two selected sections \lean{DensityFrame}{InvariantGraph.weighted_frame} gives the normal column above and nonzero mean shear with this same weight.
 
-\paragraph{Exactness near the graph.}
-We give the additional argument on paper. On the quotient of $U$ by angular periods take the analytic one-form
+\paragraph{Exactness on a fixed collar.}
+For both selected sections we have $s^2|\tau|<1/4$ by \lean{DensityGerm}{density_germ_reduction}. Put
 \[
- \beta=-\left(\int_3^I\rho_*(\alpha,u)\,\dd u\right)\dd\alpha,\qquad
- \dd\beta=\rho_*\,\dd\alpha\wedge\dd I .
+ V_*=\R\times(5/4,19/4),\qquad v=(2\pi,0).
 \]
-By compactness and invariance the graph has an annular collar contained in this open annulus whose image under $P$ also stays in the annulus. On the collar $P^*\beta-\beta$ is closed by the area identity. Its period along the graph vanishes since $P\circ X$ traverses the same oriented curve with a translated parameter. The graph generates the first homology of the collar, so $P^*\beta-\beta=\dd S$ there for a single-valued function $S$, analytic by local integration.
+The graph lies in $V_*$ since its action is in $[3/2,9/2]$. As $|P_2(\alpha,I)-I|=s^2|E_2(\alpha,I)|<1/4$ on $V_*$, we have $P(V_*)\subset U$ by \lean{GraphCollar}{CircleInput.collar}. This gives room to evaluate the density at the image without requiring the collar itself to be invariant.
+
+With the sign convention of \lean{DensityPrimitive}{PreservedDensity.primitive}, take
+\[
+ B_*(\alpha,I)=\int_3^I\rho_*(\alpha,u)\,\dd u,\qquad
+ \beta=B_*\,\dd\alpha,\qquad
+ \dd\beta=\rho_*\,\dd I\wedge\dd\alpha .
+\]
+Here $B_*$ is periodic in $\alpha$ and differentiable on $U$ with $\partial_I B_*=\rho_*$. The two-form has the opposite sign to $\rho_*\,\dd\alpha\wedge\dd I$, which leaves the preservation equation unchanged. On $V_*$ the form
+\[
+ L=P^*\beta-\beta=(B_*\circ P)\,\dd P_1-B_*\,\dd\alpha
+\]
+is differentiable with symmetric derivative by \lean{PullForm}{pullForm_closed}. Indeed the second derivatives of $P_1$ cancel in the antisymmetric part, and the remaining coefficient vanishes by the density law. The Poincar\'e lemma on this convex open strip gives a differentiable $S$ with $\dd S=L$.
+
+To descend $S$ to the annulus, put $f(a)=B_*(X(a))H'(a)$. This is continuous and periodic, and
+\[
+ (S\circ X)'(a)=f(a+\Omega)-f(a).
+\]
+Integration over one period gives $S(X(0)+v)=S(X(0))$ by \lean{GraphPeriod}{InvariantGraph.period_zero}. Since $P(x+v)=P(x)+v$, the form $L$ is periodic. Thus $S(x+v)-S(x)$ has zero derivative on the collar and vanishes everywhere by \lean{PeriodicPotential}{periodic_potential}. This proves \lean{CollarExact}{InvariantGraph.exact_collar}. The formal conclusion specifies differentiability of $B_*$ on $U$ and the derivative and periodicity of $S$ on $V_*$. It makes no analytic regularity claim for these primitives.
 
 \paragraph{Propagation of analyticity.}
 
-It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. The exactness argument above and a regularity bootstrap remain outside the formal proof. Instead we give a direct analytic construction below.
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. The regularity bootstrap that would supply the first germ remains outside the formal proof. Instead we give a direct analytic construction below.
 
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
