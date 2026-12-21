@@ -4547,3 +4547,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,157 project modules. The in
 [The three-region theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStressStack.lean) proves weak magnetic and stress balance given a common vacuum field on a neighborhood of the closed middle shell, tangency and the two jump laws. The branches above start independently from the seed field. Constructing a second interface for the continued field and cancelling the current remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,165 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,125 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A prescribed pressure jump with arbitrarily small nonzero current
+
+[The first sheet](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCurrentConstruction.lean) is a weak equilibrium at the outer seed torus for any prescribed pressures \(P>Q\) and \(\mu>0\). Given a current tolerance \(\tau>0\) and amplitude threshold \(M\), the construction gives \(L>M\), \(L>0\), zero inner circulation and \(0<|2\pi L\beta/\mu|<\tau\) on the outer side. The weak equilibrium extends through the core and a vacuum collar.
+
+[The scaling proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCurrentScale.lean) takes \(u=v^2\), \(L=\sqrt{\mu(P-Q)}/v^3\). Then \(L^2u^3=\mu(P-Q)\) and \(|\beta|<Cv^4\), so the physical current tends to zero with \(v\). This first sheet still needs a compatible second interface for the continued field to cancel the current.
+
+The targeted Lean 4.36.0 dependency closure covers 1,167 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,130 project declarations using only standard Lean axioms. The full library was not rebuilt.
