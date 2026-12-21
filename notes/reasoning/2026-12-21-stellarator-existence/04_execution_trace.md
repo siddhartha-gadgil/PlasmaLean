@@ -865,3 +865,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,344 project modules. The in
 [Separation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepFlanks.lean) uses disjointness on the physical launch section, positive cylindrical radius and uniqueness at each azimuth. [The original torus](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepCover.lean) is covered by the trajectories from its central section. This compares trajectories of one fixed field. Identifying the exterior side, controlling the periods and solving the new pressure jump on the moved surface remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,361 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,738 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Poloidal circulation on the displaced surfaces
+
+[The two-branch construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepConserved.lean) preserves poloidal circulation between the original and displaced tori for each fixed vacuum field. [The equality](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepCirculation.lean) holds at any pair of toroidal angles.
+
+[The central lift](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepBase.lean) recovers the marked launch loop with its original phase. [A smooth deformation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepDeform.lean) interpolates lifted angles and signed distances in the vertical direction from the section graph. The entire deformation stays in the launch band. [The vacuum homotopy argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepLoop.lean) then preserves circulation. Both launch loops use the negative poloidal parameter, fixing the orientation in the comparison.
+
+The result controls one period for a single field at a time. Exterior orientation and the pressure jump on the displaced torus remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,368 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,758 project declarations using only standard Lean axioms. The full library was not rebuilt.
