@@ -46,7 +46,34 @@ In \lean{MeridianFilaments}{linked_filaments} the meridian is the explicit circl
 
 \paragraph{Giving the currents thickness.}
 
-There is no need to approximate again to give the coils thickness. Convolve each filament current measure with a smooth nonnegative radial mollifier of integral one supported in a sufficiently small ball. Choose its radius less than the circle radius, keeping the resulting tubes disjoint and outside $\overline U$. This preserves zero divergence and convolves the field with the same mollifier. The harmonic mean value property leaves every component of the field unchanged outside its tube. Inside a circular tube the current is azimuthal by reflection symmetry about each meridional plane with reversal of orientation. Thus we have smooth distributions of closed currents, without a filament singularity. The sheet on the plasma is unchanged by this operation.
+Can one give the coils positive thickness without disturbing the pressure balance? By \lean{WireClearance}{wire_clearance}, for all sufficiently small $r>0$ the closed $r$-neighbourhoods of the loops are pairwise disjoint and miss $K$. We modify the Biot--Savart kernel only at distances less than $r$.
+
+Choose a smooth nondecreasing function $\chi$ equal to zero up to $r^2/2$ and one from $r^2$ onwards. For $s>0$ put $f(s)=s^{-3/2}\chi(s)$ and extend $f$ by zero for $s\le0$. Write
+\[
+ P_r(y)=f(|y|^2)y,\qquad w(s)=3f(s)+2s f'(s),\qquad
+ \rho_r(y)=\frac{w(|y|^2)}{4\pi}.
+\]
+Here $w(s)=2\chi'(s)/\sqrt{s}$ for $s>0$, so $\rho_r$ is nonnegative by \lean{WireProfile}{wire_profile}. The normalization in \lean{WireMass}{wire_mass} and \lean{WireVolume}{wire_volume} follows from
+\[
+ \int_{\R^3}\rho_r(y)\,\dd y
+ =\int_0^r t^2 w(t^2)\,\dd t
+ =\big[t^3 f(t^2)\big]_0^r=1 .
+\]
+
+For a loop $\gamma$ carrying signed current $I$ write $y=x-\gamma(t)$. Define
+\[
+ B_r(x)=\frac{\mu_0 I}{4\pi}\int_0^{2\pi}\gamma'(t)\times P_r(y)\,\dd t,\qquad
+ J_r(x)=I\int_0^{2\pi}\rho_r(y)\gamma'(t)\,\dd t .
+\]
+Both fields are smooth by \lean{WireSmooth}{wireField_smooth} and \lean{WireSmooth}{wireCurrent_smooth}. The second formula convolves the filament current with $\rho_r$. Its divergence vanishes since $\gamma'(t)\cdot\nabla\rho_r(y)=-\partial_t\rho_r(y)$, by \lean{WireContinuity}{wire_conservation}. The derivative of $P_r$ is symmetric with trace $w(|y|^2)$. Thus $\gamma'(t)\times P_r(y)$ has zero divergence and its curl in $x$ is
+\[
+ \gamma'(t) w(|y|^2)+\partial_t P_r(y)
+\]
+by \lean{WireKernel}{curl_cross_wire}. Integrating over a period gives $\nabla\cdot B_r=0$ and $\nabla\times B_r=\mu_0 J_r$ everywhere (\lean{WireMaxwell}{wire_maxwell}).
+
+Outside the closed tube $J_r=0$ and $B_r$ equals the filament field pointwise, since the kernel is unchanged there (\lean{WireExterior}{wire_exterior}). Summing over the loops preserves the entire incident jet on $K$ by \lean{WireExterior}{wire_jet}. Thus \lean{WireRealization}{smooth_wires} gives smooth sources and \lean{WirePressure}{linked_wires} retains the exact zero of the pressure residual under the same hypotheses. The plasma sheet is unchanged.
+
+For a circular loop take $r$ smaller than its radius. Reflection in a meridional plane reverses the oriented circle and preserves the radial profile. At each point of the plane the current must therefore be perpendicular to it, hence azimuthal in the tube. This symmetry argument uses the circles chosen in the manuscript. The formal construction allows general smooth embedded loops. The prescribed current profile in Section~\ref{windings} requires a separate argument.
 
 \subsection{Keeping three magnetic surfaces}
 Use two selected section curves strictly inside the plasma, the original inner one and the core boundary of Section~\ref{thermalbalance}. Use also the nearer exterior curve chosen above. Take disjoint small neighbourhoods of the three swept surfaces away from the interface. The fields there converge analytically on smaller neighbourhoods. Indeed each component of the difference is harmonic with supremum tending to zero on a fixed real neighbourhood. Interior estimates from the ball Poisson formula give bounds $C^{k+1} k!$ times that supremum for derivatives of order $k$ on a smaller one. Hence we have convergence on fixed complex neighbourhoods. The same holds for the returns by analytic dependence over one turn, subdividing the turn into finitely many short times.
