@@ -7,7 +7,7 @@ module
 
 public import PlasmaLean.Design.CircularExactRotation
 public import PlasmaLean.Design.CircularPolarEmbedding
-public import PlasmaLean.Design.CircularSmoothChart
+public import PlasmaLean.Design.CircularSectionDirection
 
 /-! # Arbitrarily small magnetic section curves carrying a rigid rotation -/
 
@@ -22,19 +22,53 @@ open scoped Topology
 open CircleEquation
 variable {p : Poly} {g : Flow p (2*π)} {A B τ : ℝ}
 
+/-- The uncorrected slope stays away from every integer uniformly
+on the good-frequency interval. -/
+theorem transform_margin (τ : ℝ) :
+    ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ r, GoodFrequency τ s r →
+      ∀ k : ℤ, 1/3 ≤ |(k:ℝ) - shift τ s r / (2*π)| := by
+  have hp : 0 < omega := by unfold omega; positivity
+  have lo : 3/2 < omega := by nlinarith [omega_sq]
+  have hi : omega < 5/3 := by nlinarith [omega_sq]
+  have c : Continuous (fun s : ℝ => s^2 * (|τ| * 4)) := by fun_prop
+  have ev : ∀ᶠ s : ℝ in 𝓝 0, s^2 * (|τ| * 4) <
+      min (omega-3/2) (5/3-omega) * (2*π) :=
+    c.continuousAt.eventually (gt_mem_nhds (by
+      simpa using mul_pos (lt_min (sub_pos.mpr lo) (sub_pos.mpr hi)) two_pi_pos))
+  filter_upwards [ev.filter_mono nhdsWithin_le_nhds] with s hs r hf k
+  have bd : |s^2 * (τ*r)| ≤ s^2 * (|τ| * 4) := by
+    rw [abs_mul,abs_mul,abs_of_nonneg (sq_nonneg s),abs_of_nonneg (by linarith [hf.1.1] : 0 ≤ r)]
+    gcongr
+    exact hf.1.2
+  obtain ⟨a,b⟩ := abs_lt.mp (bd.trans_lt hs)
+  have low : 3/2 < shift τ s r / (2*π) := by
+    rw [lt_div_iff₀ two_pi_pos,shift]
+    linarith [mul_le_mul_of_nonneg_right (min_le_left (omega-3/2) (5/3-omega)) two_pi_pos.le]
+  have high : shift τ s r / (2*π) < 5/3 := by
+    rw [div_lt_iff₀ two_pi_pos,shift]
+    linarith [mul_le_mul_of_nonneg_right (min_le_right (omega-3/2) (5/3-omega)) two_pi_pos.le]
+  rcases le_or_gt k 1 with h|h
+  · have u : (k:ℝ) ≤ 1 := by exact_mod_cast h
+    linarith [neg_le_abs ((k:ℝ) - shift τ s r / (2*π))]
+  · have u : (2:ℝ) ≤ k := by exact_mod_cast (show 2 ≤ k by omega)
+    linarith [le_abs_self ((k:ℝ) - shift τ s r / (2*π))]
+
 /-- The invariant curves carry an explicit rotation with a divisor bound.
 The parametrization is one-to-one modulo its period. -/
 def RotatingSections (F : Flow p (2*π)) (τ : ℝ) : Prop :=
   ∀ U ∈ 𝓝 (0:Plane), ∃ K ⊆ U, SectionRegion K ∧
     ∃ (s r : ℝ) (Z : ℝ → Plane), s ≠ 0 ∧ GoodFrequency τ s r ∧
+      (∀ k : ℤ, 1/3 ≤ |(k:ℝ) - shift τ s r / (2*π)|) ∧
       ContDiff ℝ 2 Z ∧ Function.Periodic Z (2*π) ∧
       (∀ x y, Z x = Z y → ∃ n : ℤ, x = y + n • (2*π)) ∧
+      (∃ H : ℝ → ℝ, Continuous H ∧ (∀ t, H (t+2*π) = H t + 2*π) ∧
+        ∀ t, 0 < s*((Z t).1*cos (H t) - (Z t).2*sin (H t))) ∧
       frontier K = range Z ∧ ∀ t, F.returnMap (Z t) = Z (t+shift τ s r)
 
 theorem RotatingSections.invariant (h : g.RotatingSections τ) :
     ∀ U ∈ 𝓝 (0:Plane), ∃ K ⊆ U, SectionRegion K ∧ g.returnMap '' frontier K = frontier K := by
   intro U hu
-  obtain ⟨K,sub,hk,s,r,Z,_,_,_,_,_,fr,rot⟩ := h U hu
+  obtain ⟨K,sub,hk,s,r,Z,_,_,_,_,_,_,_,fr,rot⟩ := h U hu
   refine ⟨K,sub,hk,?_⟩
   rw [fr]
   apply Set.Subset.antisymm
@@ -49,14 +83,15 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
     (ht : τ ≠ 0) : g.RotatingSections τ := by
   intro U hu
   obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.smooth_circle
-  obtain ⟨e,E,src,h0,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
+  obtain ⟨e,E,src,h0,d,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
   have ab := axes_product hA hB ha hb hd
   have ce : Tendsto e (𝓝 (0:Plane)) (𝓝 0) := by
     simpa only [h0] using (e.continuousAt src).tendsto
-  have small := small_graphs hA hB ab e src h0 (inter_mem hu (ce inv))
-  obtain ⟨s,⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs⟩ :=
+  have dir := section_direction e h0 d hA hB
+  have small := small_graphs hA hB ab e src h0 (inter_mem hu (inter_mem (ce inv) dir))
+  obtain ⟨s,⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs,margin⟩ :=
     (((solve.and small).and (all n ε he)).and ((good_frequency ht).and
-      (eventually_mem_nhdsWithin))).exists
+      (eventually_mem_nhdsWithin.and (transform_margin τ)))).exists
   obtain ⟨H,V,f,⟨ch,sv⟩,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
   obtain ⟨K,sub,hk,fr⟩ := graphs f cf pf bd
   have act (t : ℝ) : r+V t ∈ Icc 1 5 := fx t ▸ bd (H t)
@@ -71,7 +106,7 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
       rw [fr]
       exact ⟨H t,by simp only [fx,Z]⟩
     have reg : ContDiffAt ℝ 2 e.symm (e (Z t)) :=
-      (sub (hk.compact.isClosed.frontier_subset mem)).2
+      (sub (hk.compact.isClosed.frontier_subset mem)).2.1
     unfold Z at reg
     rw [e.right_inv (tgt t)] at reg
     have input : ContDiff ℝ 2 (fun x => (H x,r+V x)) :=
@@ -80,7 +115,14 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
     have cp := pp.comp (f := fun x => (H x,r+V x)) t input.contDiffAt
     have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 2)).smul cp
     exact reg.comp t cs
-  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,smooth,pz,inj,?_,?_⟩
+  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,?_,?_⟩
+  · refine ⟨H,H.continuous,per,?_⟩
+    intro t
+    have mem : Z t ∈ frontier K := by
+      rw [fr]
+      exact ⟨H t,by simp only [fx,Z]⟩
+    exact (sub (hk.compact.isClosed.frontier_subset mem)).2.2 s (H t) (r+V t) hs
+      (zero_lt_one.trans_le (act t).1) (e.right_inv (tgt t))
   · rw [fr]
     apply Set.Subset.antisymm
     · rintro _ ⟨x,rfl⟩

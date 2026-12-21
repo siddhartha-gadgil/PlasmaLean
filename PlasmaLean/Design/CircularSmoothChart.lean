@@ -24,6 +24,7 @@ theorem MagneticTwist.small_twist_smooth {g : Flow p (2*π)} (h : g.MagneticTwis
     {l : ℝ} (hl : 0 < l) (u : ℝ) :
     ∃ (e : OpenPartialHomeomorph Plane Plane) (E : ℝ → Plane → Plane),
       (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
+      HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
       (∀ᶠ z in 𝓝 (0:Plane), ContDiffAt ℝ 2 (e.symm : Plane → Plane) z) ∧
       ∀ (n : ℕ) (ε : ℝ), 0 < ε → ∀ᶠ s : ℝ in 𝓝[≠] 0,
         SmallError n ε l u (E s) ∧
@@ -35,7 +36,7 @@ theorem MagneticTwist.small_twist_smooth {g : Flow p (2*π)} (h : g.MagneticTwis
   have ci : ContDiffAt ℝ 2 (e.symm : Plane → Plane) 0 :=
     e.contDiffAt_symm (f₀' := ContinuousLinearEquiv.refl ℝ Plane) tgt
       (by rw [iz]; exact d.hasFDerivAt) (ce 2).contDiffAt
-  refine ⟨e,fun s z => s • D (s,z),src,h0,ci.eventually (by norm_num),?_⟩
+  refine ⟨e,fun s z => s • D (s,z),src,h0,d,ci.eventually (by norm_num),?_⟩
   intro n ε he
   have sm := small_family (f := D) (S := Icc 0 (2*π) ×ˢ Icc l u) n
     (isCompact_Icc.prod isCompact_Icc) (fun x hx => cd n x hx.2) ε he

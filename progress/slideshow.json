@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-21.md",
- "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
+ "report": "2026-12-21-progress-22.md",
+ "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Two embedded magnetic tori with injective differentials",
-   "lead": "Both tori satisfy the full C² embedding predicate. Irrational rotation rules out vanishing poloidal tangents.",
+   "title": "Embedded C1 and two thermal bands on the same field",
+   "lead": "Both tori have zero enclosed current and absolute transform at least 1/3 with poloidal angles about the unit circle.",
    "progress": "The inner torus stays below half the minimum outer radius. Its own minimum radius sets the thermal excursion scale.",
-   "boundary": "Poloidal winding, current certificates, device scales and coils remain open.",
+   "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "434",
+     "value": "440",
      "label": "modules in the targeted audit"
     }
    ],
@@ -54,8 +54,8 @@
   {
    "id": "where-we-are",
    "eyebrow": "0 · where we are against the stellarator contract",
-   "title": "Both vacuum examples have embedded invariant tori with zero net toroidal current.",
-   "lead": "The two Dommaschk tori C and A are embedded and nested. The same pair has absolute rotational transform at least 0.2386 and the certified Q-16 quasi-axisymmetry bounds. On the rational stellarator, the exact KAM torus is embedded and has transform (75+√5)/562.",
+   "title": "Three vacuum constructions have embedded tori with zero net toroidal current.",
+   "lead": "The circular pair has absolute transform at least 1/3. The two Dommaschk tori C and A are embedded and nested. The same pair has absolute rotational transform at least 0.2386 and the certified Q-16 quasi-axisymmetry bounds. On the rational stellarator, the exact KAM torus is embedded and has transform (75+√5)/562.",
    "metrics": [
     {
      "value": "0.63% and 0.90%",
@@ -63,7 +63,7 @@
     },
     {
      "value": "C2 open",
-     "label": "On the Dommaschk QA2R field, a guiding centre born in a certified tube around one field line stays over the tube and its field-line label moves at most κt; at the illustrative 10 keV electron scale the horizon is about 3.5·10⁻⁶ s, about a sixth of a half bounce. BandContract is adopted as the band form of C2 with an acceptance rule applied at review. One formal instance exists (short horizon, envelope-size excursion, support by construction) and does not meet the rule."
+     "label": "On the Dommaschk QA2R field, a guiding centre born in a certified tube around one field line stays over the tube and its field-line label moves at most κt; at the illustrative 10 keV electron scale the horizon is about 3.5·10⁻⁶ s, about a sixth of a half bounce. BandContract is adopted as the band form of C2 with an acceptance rule applied at review. The QA2R instance has a short horizon, envelope-size excursion and support by construction and does not meet the rule."
     },
     {
      "value": "c/ε²",

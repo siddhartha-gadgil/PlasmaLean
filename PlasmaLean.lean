@@ -594,6 +594,7 @@ public import PlasmaLean.Design.CircularBirthConstruction
 public import PlasmaLean.Design.CircularThermalConstruction
 public import PlasmaLean.Design.CircularWidthConstruction
 public import PlasmaLean.Design.CircularTorusConstruction
+public import PlasmaLean.Design.CircularJointConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

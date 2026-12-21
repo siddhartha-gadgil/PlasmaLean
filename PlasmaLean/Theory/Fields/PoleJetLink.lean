@@ -564,7 +564,7 @@ theorem fst_dM (F : CQ) : fst (pderiv 0 F - CIq * pderiv 1 F) = dM (fst F) := by
   simp [PoleJet.dM, fst_CC, fst_pderiv]
 
 theorem snd_dM (F : CQ) : snd (pderiv 0 F - CIq * pderiv 1 F) = dM (snd F) := by
-  rw [sub_eq_add_neg, ← neg_mul, ← map_neg, ← Polynomial.C_neg, snd_add, snd_CC, snd_pderiv,
+  rw [sub_eq_add_neg, ← neg_mul CIq _, ← map_neg, ← Polynomial.C_neg, snd_add, snd_CC, snd_pderiv,
     snd_pderiv, PoleJet.dM]
   simp [sub_eq_add_neg]
 
@@ -661,7 +661,7 @@ theorem fst_wp : fst (X 0 + CIq * X 1) = X 0 + C Complex.I * X 1 := by simp [fst
 theorem fst_wm : fst (X 0 - CIq * X 1) = X 0 - C Complex.I * X 1 := by simp [fst_CC, fst_X]
 theorem snd_wp : snd (X 0 + CIq * X 1) = 0 := by simp [snd_add, snd_CC, snd_X]
 theorem snd_wm : snd (X 0 - CIq * X 1) = 0 := by
-  rw [sub_eq_add_neg, ← neg_mul, ← map_neg, ← Polynomial.C_neg, snd_add, snd_CC, snd_X, snd_X]
+  rw [sub_eq_add_neg, ← neg_mul CIq _, ← map_neg, ← Polynomial.C_neg, snd_add, snd_CC, snd_X, snd_X]
   simp
 
 theorem sv_xv : SV P A (xv oC) (fun i => X i) := by
@@ -891,7 +891,7 @@ theorem sv_vField {L j k : ℕ} {H0a ha Sa : CP} (h : Init L j k H0a ha Sa) :
     rw [snd_mul, snd_map, snd_add, snd_CC]; simp [snd_map]
   have hG' (a b : CP) : snd (MvPolynomial.map Polynomial.C Sa * (MvPolynomial.map Polynomial.C a -
       CIq * MvPolynomial.map Polynomial.C b)) = 0 := by
-    rw [sub_eq_add_neg, ← neg_mul, ← map_neg, ← Polynomial.C_neg, snd_mul, snd_map, snd_add, snd_CC]
+    rw [sub_eq_add_neg, ← neg_mul CIq _, ← map_neg, ← Polynomial.C_neg, snd_mul, snd_map, snd_add, snd_CC]
     simp [snd_map]
   have hF (i : Fin 3) : fst (hgradR (2 * (L + j) + 1)
       (C Polynomial.X * MvPolynomial.map Polynomial.C ha) i) = 0 := by

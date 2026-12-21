@@ -5,7 +5,8 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularSmoothSuspension
+public import PlasmaLean.Design.CircularRelabel
+public import PlasmaLean.Design.CircularPhysicalAngle
 public import PlasmaLean.Theory.Contract.IrrationalEmbedding
 public import PlasmaLean.Design.CircularIrrationalShift
 public import PlasmaLean.Design.CircularTorusFlow
@@ -28,7 +29,8 @@ open Forms Contract CircleEquation
 /-- The amplitude may change without changing the torus or its slope. -/
 def IrrationalTorus (p : Poly) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
   Irrational ι ∧ (∀ L : ℝ, 0 < L → FieldTorus (L • target p) R z ι) ∧
-    InjectiveModPeriods R z ∧ Topology.IsClosedEmbedding (torusEmb R z) ∧ EmbeddedTorus R z
+    InjectiveModPeriods R z ∧ Topology.IsClosedEmbedding (torusEmb R z) ∧ EmbeddedTorus R z ∧
+    1/3 ≤ |ι| ∧ ∃ Θ, PoloidalAngle R z (fun _ => 1) (fun _ => 0) Θ
 
 def torusRadius (R z : ℝ → ℝ → ℝ) (x : ℝ × ℝ) :=
   Metric.infDist (torusMap R z x) PhaseData.mirrorAxis
@@ -40,7 +42,7 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
   obtain ⟨U,hu,inj⟩ := F.turn_inj hh hp
   have good := (eventually_mem_set.mpr hu).and (F.solution.and
     ((F.turn_shift hh hp).and ((F.turn_regular hh hp 2).and (F.small hh hp (ε/2) (by positivity)))))
-  obtain ⟨K,sub,reg,s,r,Z,hs,hf,cz,pz,iz,fr,action⟩ := rot _ good
+  obtain ⟨K,sub,reg,s,r,Z,hs,hf,margin,cz,pz,iz,⟨H,ch,ph,dir⟩,fr,action⟩ := rot _ good
   have front (x : ℝ) : Z x ∈ frontier K := fr.symm ▸ mem_range_self x
   have ok (x : ℝ) := sub (reg.compact.isClosed.frontier_subset (front x))
   let ι := shift τ s r / (2*π)
@@ -66,42 +68,35 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
   have per (x φ : ℝ) : Y (x+2*π) φ = Y x φ := by
     unfold Y suspend
     rw [add_sub_right_comm,pz]
-  have tor (L : ℝ) (hl : 0 < L) : FieldTorus (L • target p) R z ι :=
-    field_torus hl d.continuous per (F.suspend_period Z ι) pr ha d.deriv
-  have tp := (tor 1 one_pos).periodicTorus
-  have inject : InjectiveModPeriods R z := by
-    apply (tp.injectiveModPeriods_iff_sections pr).mpr
-    intro x y t hr hz
-    have eq : Y y t = Y x t := Prod.ext (add_left_cancel hr).symm hz.symm
-    have lab := inj _ (turn_open t) (ok (y-turnAngle t*ι)).1 (ok (x-turnAngle t*ι)).1 eq
+  have inject (x y t : ℝ) (eq : Y x t = Y y t) : ∃ n : ℤ, x = y + n • (2*π) := by
+    have lab := inj _ (turn_open t) (ok (x-turnAngle t*ι)).1 (ok (y-turnAngle t*ι)).1 eq
     obtain ⟨n,hn⟩ := iz _ _ lab
-    rw [zsmul_eq_mul,mul_comm (n:ℝ)] at hn
     exact ⟨n,by linarith⟩
+  have nz (x t : ℝ) : Y x t ≠ 0 := by
+    intro zero
+    have e := inj _ (turn_open t) (ok (x-turnAngle t*ι)).1 (mem_of_mem_nhds hu)
+      (zero.trans (F.zero _ (Ioo_subset_Icc_self (turn_open t))).symm)
+    exact (front _).2 (e.symm ▸ mem_interior_iff_mem_nhds.mpr reg.around)
+  have at0 (x : ℝ) : Y x 0 = Z x := by
+    change F.suspend Z ι x 0 = _
+    rw [d.chart x _ ⟨neg_neg_of_pos two_pi_pos,two_pi_pos⟩,zero_mul,sub_zero]
+    exact (ok x).2.1.1
   have sm := d.smooth_suspend cz (fun x => (ok x).2.2.2.1)
   have irr : Irrational ι := hf.irrational_shift ht hs
-  have emb : EmbeddedTorus R z := by
-    apply (tor 1 one_pos).embedded_of_injective_irrational inject irr
-      (contDiff_const.add sm.fst) sm.snd
-    intro x φ
-    have vac : VacuumField domain (target p) := PolynomialField.toroidal_vacuum 2 p hh
-    have mem : cylPoint (R x φ) φ (z x φ) ∈ domain := by
-      unfold R z
-      rw [cyl_position]
-      exact position_mem _ _ _ (pr x φ)
-    rw [one_smul]
-    exact (vac.contDiffOn.contDiffAt (vac.isOpen.mem_nhds mem)).of_le (by norm_num)
-  refine ⟨R,z,ι,⟨irr,tor,inject,tp.isClosedEmbedding_torusEmb inject,emb⟩,?_⟩
-  rintro ⟨x,t⟩
+  obtain ⟨k,Θ,angle⟩ := physical_angle (Y := Y) d.continuous per (F.suspend_period Z ι)
+    nz ch ph (s := s) (fun t => by rw [at0]; exact dir t)
+  obtain ⟨irr',tor,ip,cl,emb⟩ := relabel_torus (Y := Y) hh irr k sm per
+    (F.suspend_period Z ι) pr ha inject d.deriv
+  refine ⟨fun x t => R (k*t-x) t,fun x t => z (k*t-x) t,k-ι,
+    ⟨irr',tor,ip,cl,emb,margin k,Θ,angle⟩,?_⟩
+  suffices bound : ∀ x t, torusRadius R z (x,t) ∈ Ioo 0 ε from
+    fun x => bound (k*x.2-x.1) x.2
+  intro x t
   change Metric.infDist (cylPoint (1+(Y x t).1) t (Y x t).2) PhaseData.mirrorAxis ∈ _
   rw [cyl_position]
   have mem := Ioo_subset_Icc_self (turn_open t)
   constructor
-  · apply lt_of_lt_of_le _ (PhaseData.plane_le_radius t (Y x t) (pr x t))
-    apply norm_pos_iff.mpr
-    intro zero
-    have e := inj _ (turn_open t) (ok (x-turnAngle t*ι)).1 (mem_of_mem_nhds hu)
-      (zero.trans (F.zero _ mem).symm)
-    exact (front _).2 (e.symm ▸ mem_interior_iff_mem_nhds.mpr reg.around)
+  · exact (norm_pos_iff.mpr (nz x t)).trans_le (PhaseData.plane_le_radius t (Y x t) (pr x t))
   · rw [PhaseData.axis_distance t (Y x t) (pr x t)]
     have small : ‖Y x t‖ < ε/2 := (ok (x-turnAngle t*ι)).2.2.2.2 _ mem
     rw [Prod.norm_def,max_lt_iff,Real.norm_eq_abs,Real.norm_eq_abs] at small

@@ -9,6 +9,7 @@ import PlasmaLean.Design.CircularBirthConstruction
 import PlasmaLean.Design.CircularThermalConstruction
 import PlasmaLean.Design.CircularWidthConstruction
 import PlasmaLean.Design.CircularTorusConstruction
+import PlasmaLean.Design.CircularJointConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -196,6 +197,13 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.small_torus
 #print axioms Construction.Flow.separated_tori
 #print axioms Construction.separated_torus_construction
+#print axioms Construction.Flow.section_direction
+#print axioms Construction.Flow.transform_margin
+#print axioms Construction.Flow.physical_angle
+#print axioms Construction.Flow.relabel_torus
+#print axioms Construction.embedded_current
+#print axioms Construction.Flow.pair_c1
+#print axioms Construction.Flow.joint_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

@@ -81,7 +81,7 @@ axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, name
   an irrational transform and a poloidal angle of winding one. The rational example keeps
   zero current and transform (75 + √5)/562. On the Dommaschk pair `dommaschk_Q16_embedded`
   certifies embeddedness on the same surfaces that carry the current, transform, ray-order
-  and defect bounds. The [circular vacuum construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) proves `EmbeddedTorus` on two radially separated irrational field tori. Its poloidal winding and current certificates remain open. The underlying `FieldTorus` and `NestedTori` predicates still need a
+  and defect bounds. The [circular vacuum construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) proves `EmbeddedCurrentFreeTransform` on two radially separated tori with a common unit-circle reference, zero loop current at every toroidal angle and absolute transform at least 1/3. The underlying `FieldTorus` and `NestedTori` predicates still need a
   separate embedding argument in other applications. [N-52](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/irrational-return-embedding.md)
 - C2, two admissible forms (user decision, 23 November 2026): the chart form below, or the
   **band form**: for stated species, energy and pitch ranges and a stated birth band of phase

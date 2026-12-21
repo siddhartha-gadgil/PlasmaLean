@@ -117,3 +117,11 @@ The targeted Lean 4.36.0 dependency closure covers 426 project modules. The incr
 The [proof notes](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) distinguish this embedding result from the winding and current requirements that remain open for C1. Both local thermal contracts still apply to the same geometry at sufficiently large amplitude.
 
 The targeted Lean 4.36.0 dependency closure covers 434 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,430 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Embedded C1 and two thermal bands on the same field
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularJointConstruction.lean) two separated embedded tori with zero net current and absolute rotational transform at least 1/3. The poloidal angles use the same unit-circle reference. The two current loops can be taken at arbitrary toroidal angles.
+
+The [joint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) also supplies both thermal band contracts for any positive integer number of reference periods at sufficiently large field amplitude. The launch windows are local and have existential width. Device-scale thermal coverage, finite-pressure stability, operating temperature and coils remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 440 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,455 project declarations using only standard Lean axioms. A separate build checked the 65 project modules leading to RegularTorusJordan after extracting the shared angle lemmas. The full library was not rebuilt.
