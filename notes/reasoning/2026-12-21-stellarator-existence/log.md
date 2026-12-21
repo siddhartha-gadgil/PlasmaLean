@@ -669,3 +669,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,091 project modules. The in
 Each trace uses the original vacuum field on its own surface. The theorem leaves open continuation and the compatibility of the two faces of an intervening vacuum annulus.
 
 The targeted Lean 4.36.0 dependency closure covers 1,103 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,731 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Local vacuum extension at every point of both pressure interfaces
+
+[The local vacuum theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchyConstruction.lean) gives a vacuum germ at every point of both tori for every selected drop. Its restriction to the nearby surface agrees with the full analytic trace. [The immersion theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchyImmersion.lean) applies more generally to an analytic surface with a locally exact tangential one-form.
+
+In graph coordinates two curl equations and the divergence equation determine the derivative across the surface. [The Cauchy series](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchySolve.lean) converges by shrinking the tangential domain in equal steps for each coefficient. A geometric bound permits termwise differentiation. [The real equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchyReal.lean) follows by extending the analytic data and coefficients and taking real parts.
+
+[The third curl component](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchyVacuum.lean) vanishes on the graph by symmetry of second derivatives and stays constant along vertical segments. This proves all vacuum equations locally. Gluing around a torus and matching across an annulus remain separate steps.
+
+The targeted Lean 4.36.0 dependency closure covers 1,132 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,897 project declarations using only standard Lean axioms. The full library was not rebuilt.

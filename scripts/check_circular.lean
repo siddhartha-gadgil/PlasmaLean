@@ -77,6 +77,7 @@ import PlasmaLean.Design.CircularIterationReduction
 import PlasmaLean.Design.CircularShearReduction
 import PlasmaLean.Design.CircularTubeReduction
 import PlasmaLean.Design.CircularSmoothConstruction
+import PlasmaLean.Design.CircularCauchyConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -793,6 +794,33 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scalar_fit
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.approximation
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.analytic_circle
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.iterate_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.ball_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.Data.inner_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.Data.major
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.term_step
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.sum_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.Data.solve
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.Data.smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.data_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.lift_scalar
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.lift_matrix
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.lift_symbol
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.evolution
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.cartesian
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.matrices_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.propagate_curl
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.vertical_constant
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.dual_closed
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.equations
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.vacuum_near
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.graph_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.projected_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.rotate_vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.choose_axes
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.immersed_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.trace_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.local_vacuum_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.has_competitor
 #print axioms PlasmaLean.Circular.Construction.Flow.analytic_interface_construction
 #print axioms PlasmaLean.Circular.CoilControl.Newton.local_analytic_patch

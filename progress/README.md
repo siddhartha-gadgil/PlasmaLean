@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Local vacuum extension at every point of both pressure interfaces](2026-12-22-progress-13.md)
+
 [22 December 2026 — Analytic tori and common pressure drops for one vacuum field](2026-12-22-progress-12.md)
 
 [22 December 2026 — Uniform complex tubes for both selected graphs](2026-12-22-progress-11.md)
