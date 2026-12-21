@@ -718,6 +718,13 @@ public import PlasmaLean.Design.CircularWireMaxwell
 public import PlasmaLean.Design.CircularWireContinuity
 public import PlasmaLean.Design.CircularWireRealization
 public import PlasmaLean.Design.CircularWirePressure
+public import PlasmaLean.Design.CircularWireFrame
+public import PlasmaLean.Design.CircularWireCircles
+public import PlasmaLean.Design.CircularWireSelection
+public import PlasmaLean.Design.CircularWireRadial
+public import PlasmaLean.Design.CircularWirePlane
+public import PlasmaLean.Design.CircularWireAzimuth
+public import PlasmaLean.Design.CircularWireRound
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

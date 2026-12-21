@@ -405,3 +405,11 @@ The targeted Lean 4.36.0 dependency closure covers 667 project modules. The incr
 [The pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWirePressure.lean) keeps the same shape and current coefficients for every such radius. It assumes the pressure derivative, Fredholm property, layer representation and trace and pairing identities. Current density limits and the specific thermoelectric profile remain separate questions.
 
 The targeted Lean 4.36.0 dependency closure covers 679 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,017 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Circular windings with azimuthal currents
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWireSelection.lean) that the conditional pressure correction can select disjoint circles for arbitrary input dipole frames. The [smoothed currents](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWireRound.lean) flow in the azimuthal direction at every point for all sufficiently small positive thicknesses.
+
+The pressure derivative, Fredholm property, layer representation and trace and pairing identities remain hypotheses. The specific inverse-radius current profile for thermoelectric conductors is a separate problem.
+
+The targeted Lean 4.36.0 dependency closure covers 686 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,051 project declarations using only standard Lean axioms. The full library was not rebuilt.
