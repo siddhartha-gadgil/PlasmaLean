@@ -1442,6 +1442,15 @@ public import PlasmaLean.Design.CircularShellDefect
 public import PlasmaLean.Design.CircularShellApprox
 public import PlasmaLean.Design.CircularShellTrial
 public import PlasmaLean.Design.CircularShellTrialConstruction
+public import PlasmaLean.Design.CircularShellFluxLift
+public import PlasmaLean.Design.CircularShellFluxEqual
+public import PlasmaLean.Design.CircularShellFlux
+public import PlasmaLean.Design.CircularShellProject
+public import PlasmaLean.Design.CircularShellCorrected
+public import PlasmaLean.Design.CircularShellTwoFaces
+public import PlasmaLean.Design.CircularShellSolenoidal
+public import PlasmaLean.Design.CircularShellBalance
+public import PlasmaLean.Design.CircularShellBalanceConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

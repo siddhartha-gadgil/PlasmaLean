@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-36.md",
+ "report": "2026-12-22-progress-37.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Arbitrarily small errors at a distinct second interface",
-   "lead": "Lean constructs a straight magnetic potential on the displaced tori of both families.",
-   "progress": "At fixed scale both errors can be made arbitrarily small by shrinking the shell. Exact matching remains open.",
+   "title": "Exact magnetic balance across two distinct interfaces",
+   "lead": "The new vacuum collar gives exact tangency and zero exterior meridional circulation.",
+   "progress": "Only the outer pressure jump remains for weak force balance of this stack.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,409",
+     "value": "1,418",
      "label": "modules in the targeted audit"
     }
    ],
