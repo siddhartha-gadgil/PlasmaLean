@@ -35,3 +35,11 @@ The targeted Lean 4.36.0 build covered 197 project modules with warnings treated
 The [quadratic error estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNewtonEstimate.lean) and [Fourier cutoff bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCutBound.lean) describe how the defect changes. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains what remains to bound the corrections over infinitely many steps. The nonlinear existence proof, particle trapping and common finite coil field remain open in Lean.
 
 The targeted Lean 4.36.0 build covered 231 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,710 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Convergence of smoothed magnetic circle corrections
+
+[Lean proves convergence](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAdvance.lean) if every admissible graph admits a correction with uniform bounds. The proof chooses the Fourier cutoff, starts with a flat circle and controls the error and graph derivatives at every subsequent step.
+
+The [axis stability criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStageReduction.lean) combines this result with magnetic intersection. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) specifies the outstanding estimates. A first correction is known. Uniform bounds for later corrections, particle trapping and a common finite coil field remain open.
+
+The targeted Lean 4.36.0 build covered 244 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,868 project declarations using only standard Lean axioms. The full library was not rebuilt.

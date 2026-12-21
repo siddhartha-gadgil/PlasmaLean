@@ -10,7 +10,7 @@
 | Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, finite-turn field-line confinement, a periodic small-twist lift with intersection, frequency selection and a first correction of the nonlinear circle equation |
 | Difficulty | Research. The nonlinear circle equation remains open in Lean. The bounce return and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean), [StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean), [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -196,7 +196,7 @@ $$\bar P b+dt=\bar B,\qquad -\overline{Cz}b+\bar C t=-\overline{D+Cw}.$$
 
 The determinant is $\overline{C(\bar P+dz)}$. Because $P>0$, [an extremum argument](../../PlasmaLean/Design/CircularPositiveResponse.lean) shows $\bar P+dz>0$ pointwise. Thus [a fixed nonzero sign of the shear](../../PlasmaLean/Design/CircularMeanSign.lean) suffices for invertibility, including $\mu=1$. This avoids division by $1-\mu$. The base circle $X(t)=(t,r)$ satisfies the required sign and regularity hypotheses by [base_factors](../../PlasmaLean/Design/CircularFrameFactors.lean) and [base_data](../../PlasmaLean/Design/CircularBaseData.lean).
 
-### Smoothing and the remaining convergence problem
+### Smoothing and convergence
 
 For a unit-mass convolution $S$, put $Lv=(\tau v_2,0)+DE_s(X)v$. [The smoothed update](../../PlasmaLean/Design/CircularSmoothing.lean) replaces $v$ by $Sv$ and has defect
 
@@ -208,7 +208,21 @@ Specifically, suppose the tail constants for $R,v,Lv$ are $\lambda A_0,B_0,C_0$,
 
 $$\frac{A_0+(|\tau|+\epsilon)B_0+C_0}{(N+1)^m}+(1+2N)J+\epsilon\|Sv\|^2.$$
 
-[Iteration.solution](../../PlasmaLean/Design/CircularIteration.lean) proves convergence for exact frame updates with a summable budget of at most $1/2$ covering increments, angular Lipschitz changes and scaled defect derivatives. This theorem concerns the unsmoothed recurrence. For smoothed updates the separate [circle_limit](../../PlasmaLean/Design/CircularCircleLimit.lean) applies once the increment, injectivity and vanishing error bounds are supplied. No theorem yet constructs a complete sequence with these estimates. To close this gap one needs derivative bounds for the successive corrections and a choice of cutoffs controlling the changing tail constants. Existence of a correction at each admissible graph alone gives no such bounds.
+[Iteration.solution](../../PlasmaLean/Design/CircularIteration.lean) proves convergence for exact frame updates with a summable budget of at most $1/2$ covering increments, angular Lipschitz changes and scaled defect derivatives. This theorem concerns the unsmoothed recurrence. For smoothed updates the separate [circle_limit](../../PlasmaLean/Design/CircularCircleLimit.lean) applies once the increment, injectivity and vanishing error bounds are supplied. The new smoothed iteration constructs the sequence from a uniform estimate on a single correction.
+
+### A single-step criterion for stability
+
+Use $X(t)=(t,r)+Y(t)$ and $D_sY=(Y^+-Y)/s^2$. [Stage.rescaled](../../PlasmaLean/Design/CircularStageReduction.lean) gives
+
+$$\|R/s^2\|_\infty=\|(\tau Y_2,0)+E_s(X)-D_sY-ce_2\|_\infty\le k^{-64}.$$
+
+[Stage](../../PlasmaLean/Design/CircularStage.lean) tracks this difference separately so that taking derivatives need never introduce an uncontrolled $s^{-2}$. At size $k$ the bounds for $Y$ through order 20 and for $|c|$ are $\delta-1/k$. At every order $j$ the bounds for $Y$ and $D_sY$ are respectively $k^{\max(j-12,0)}$ and $k^{j+2}$.
+
+[Estimates.advance](../../PlasmaLean/Design/CircularAdvance.lean) projects the vector correction to frequencies at most $N=\lfloor k^{3/2}\rfloor$ and takes the next size to be $N+1$. The [required input](../../PlasmaLean/Design/CircularStageResidual.lean) is a frame solution with $\|v\|_\infty,|b|\le k^{-52}$ and $\|\xi R'\|_\infty\le s^2 k^{-104}$. The three periodic functions $R/s^2,v,Lv$ must also have 258 continuous derivatives with derivative of order 258 bounded by $k^{276}$. Here $Lv=(\tau v_2,0)+DE_s(X)v$. The cutoff controls the high derivatives of the new graph and the discarded tails simultaneously. The new defect is bounded by $s^2/(N+1)^{64}$.
+
+[StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean) starts with $Y=c=0$ after shrinking the allowed perturbation. Sizes at least double and the increments are bounded by $1/k^2$. The [limit proof](../../PlasmaLean/Design/CircularStageLimit.lean) produces a translated circle. Magnetic intersection eliminates the translation, giving [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean) under the seed and twist hypotheses.
+
+The open hypothesis is StepProblem. For fixed nonzero twist one needs positive $\delta,\epsilon$ and a threshold $K$ working uniformly for all sufficiently small nonzero scales, good frequencies, permitted $C^{300}$ errors and stages of size $k\ge K$. [low_residual](../../PlasmaLean/Design/CircularLowResidual.lean) gives a useful intermediate estimate. If the periodic scaled defect has derivatives through order 220 bounded by $k^{j+3}$, its stage supremum bound implies bounds of $k^{-53}$ through order six for large $k$. Applying this requires estimates for the composition with $X$ and then control of the frame solver.
 
 ### How long field lines stay close to the axis
 
@@ -285,7 +299,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the eight roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularFirstStep
+lake build PlasmaLean.Design.CircularStageReduction
 lake build PlasmaLean.Design.CircularCutBound
 lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
@@ -296,6 +310,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the eight roots and their project dependency closure, 231 modules and 2,710 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the eight roots and their project dependency closure, 244 modules and 2,868 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the strict maximum now supplies the local action geometry at one threshold. The Lean proof of the magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

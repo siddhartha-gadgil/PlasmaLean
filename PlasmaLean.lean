@@ -584,6 +584,7 @@ public import PlasmaLean.Design.CircularAnnulus
 public import PlasmaLean.Design.CircularConjugacy
 public import PlasmaLean.Design.CircularFirstStep
 public import PlasmaLean.Design.CircularCutBound
+public import PlasmaLean.Design.CircularStageReduction
 public import PlasmaLean.Design.CircularFiniteTurns
 public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation

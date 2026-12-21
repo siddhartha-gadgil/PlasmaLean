@@ -21,7 +21,7 @@ namespace PlasmaLean.Circular.Construction.Flow.CircleEquation
 open Set Real MeasureTheory Filter
 open scoped Topology Interval
 
-private theorem translated_deriv {f : ℝ → Plane} (cf : Continuous f)
+theorem translated_deriv {f : ℝ → Plane} (cf : Continuous f)
     {k : ℝ → ℝ} (dk : Differentiable ℝ k) (ck : Continuous (deriv k)) (x : ℝ) :
     HasDerivAt (fun z => ∫ t in (0:ℝ)..2*π, k (t-z) • f t)
       (∫ t in (0:ℝ)..2*π, -deriv k (t-x) • f t) x := by

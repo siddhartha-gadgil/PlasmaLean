@@ -150,7 +150,17 @@ private theorem lift {w : ℝ → ℝ} {b Ω : ℝ}
     exact sub_eq_iff_eq_add'.mp (he x)
   exact ⟨a,fun x => by rw [ev]; exact (du x).add_const _⟩
 
-private theorem forcing_periodic {Ω : ℝ} (h : Centered s Ω μ m f v) (hs : s ≠ 0) :
+/-- Solving the differentiated equation determines the derivative of
+the original solution up to an additive constant. -/
+theorem Centered.lift_deriv {w : ℝ → ℝ} {b : ℝ}
+    (h : Centered s (shift τ s r) μ m f v)
+    (hw : Centered s (shift τ s r) μ b (deriv f) w)
+    (hf : GoodFrequency τ s r) (ht : τ ≠ 0) (hs : s ≠ 0)
+    (hμ : 1/4 ≤ μ) (df : Differentiable ℝ f) :
+    ∃ a : ℝ, ∀ x, HasDerivAt v (w x - a) x :=
+  lift h hw (irr hf ht hs) (by linarith) df
+
+theorem Centered.forcing_periodic {Ω : ℝ} (h : Centered s Ω μ m f v) (hs : s ≠ 0) :
     Function.Periodic f (2*π) := by
   intro x
   have eq := h.2.2 (x+2*π)
@@ -173,12 +183,12 @@ theorem Centered.regular_order (h : Centered s (shift τ s r) μ m f v)
       cd.of_le (by exact_mod_cast (show 3 ≤ k+3 by omega))
     have pd : Function.Periodic (deriv f) (2*π) := by
       intro x
-      rw [← deriv_comp_add_const,show (fun t => f (t+2*π)) = f from funext (forcing_periodic h hs)]
+      rw [← deriv_comp_add_const,show (fun t => f (t+2*π)) = f from funext (h.forcing_periodic hs)]
     obtain ⟨b,data⟩ := smooth_fourier τ cd3 pd
     obtain ⟨w,cw,pw,ew⟩ := data.solve hf ht hs hμ
     have hw : Centered s (shift τ s r) μ b (deriv f) w := ⟨cw,pw,ew⟩
     have sw := ih hw cd
-    obtain ⟨a,da⟩ := lift h hw (irr hf ht hs) (by linarith) (cf.differentiable (by simp))
+    obtain ⟨a,da⟩ := h.lift_deriv hw hf ht hs hμ (cf.differentiable (by simp))
     rw [Nat.cast_succ,contDiff_succ_iff_deriv]
     refine ⟨fun x => (da x).differentiableAt,by simp,?_⟩
     rw [show deriv v = fun x => w x - a from funext fun x => (da x).deriv]

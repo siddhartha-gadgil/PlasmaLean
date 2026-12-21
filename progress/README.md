@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Convergence of smoothed magnetic circle corrections](2026-12-21-progress-12.md)
+
 [21 December 2026 — Correcting the magnetic circle](2026-12-21-progress-11.md)
 
 [21 December 2026 — Magnetic intersection and the linear circle equation](2026-12-21-progress-10.md)
