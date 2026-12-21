@@ -49,9 +49,6 @@ Let $2\pi b_1$ be the intermediate poloidal increment before scaling. At every a
 \]
 This is \lean{CoincidentJump}{Stress.coincident} and \lean{CoincidentConstruction}{coincident_construction}. The latter allows any three strictly decreasing pressures by subtracting the last from all three. Both collar fields are defined at $\Sigma_1$. There is as yet no shell of positive thickness.
 
-\paragraph{From winding to pointwise direction.}
-The next estimates are on paper. The normalized total-jump trace differs from $Y_0/L$ by $O(t)$ on a fixed narrower analytic strip by Section~\ref{analyticpressure}. By \eqref{separationwall} the intermediate field differs in direction from both other traces by angles bounded below by $c\lambda$. Indeed the leading term in its slope change has magnitude bounded below by a positive multiple of $\lambda$, the remainder is $O(t+\lambda^2)=o(\lambda)$ and the fixed embedding has uniformly injective differential.
-
 \paragraph{A common vacuum collar.}
 Here is the uniform continuation statement proved in \lean{UniformWinding}{Cauchy.uniform_winding}. Let $K$ parametrize a fixed embedded seed torus and $B$ be the seed vacuum field near it, with analytic immersion and seed potential data as above. For winding traces $X_i$ on $K$ with normalized pressure drops $t_i$ and arbitrary nonzero real scales $s_i$, put
 \[
@@ -93,7 +90,30 @@ Consequently \lean{ScaledCollar}{uniform_branch} supplies the intermediate field
  \max\{|Y_1/L-\V|,\|D(Y_1/L)-D\V\|\}\le Nu^2
  \quad\text{on the metric $\delta$-neighbourhood of $\Sigma_1$.}
 \]
-Both $\delta,N>0$ are fixed before choosing permeability, pressures, tolerance or amplitude threshold. The final field $Y_2$ still has an individual collar. On paper, the uniform convergence through one derivative gives strict twist of the original sign for the intermediate return on a common section annulus, by continuous dependence of the return and its variational equation.
+Both $\delta,N>0$ are fixed before choosing permeability, pressures, tolerance or amplitude threshold.
+
+For the total jump write $|\eta_0-\iota|<Ht$. Repeat the scaled construction with $a=Jt$, where $J=2H/e+2/d$. Then $Ht\le ae/2$ and $t<ad$. Period uniqueness preserves the zero increment. Dividing the trace difference by $t$ now gives the data for uniform continuation. Thus \lean{AngleTotal}{uniform_total} supplies the normalized total field $W=Y_2/L$ on a fixed collar with $C^1$ error at most $Et$ relative to $B=\V$ for a density-one set of total drops. Use this set in the common scale selection above. Taking the smaller collar gives one neighbourhood for both fields.
+
+\paragraph{From a period to pointwise separation.}
+Write $V=Y_1/L$ and $Z=(V-B)/u^2$. We give an argument independent of the expansion \eqref{separationwall}. In the original angular coordinates $z=(x,y)$ with immersion $K$, put $f=(F_1-F_0)/u^2$, using the trace potentials of $V,B$. Then
+\[
+ df=Z(K)\cdot dK,\qquad
+ Z\cdot B=u-\tfrac12 u^2|Z|^2
+\]
+on the torus by the first pressure jump (\lean{AngleEnergy}{angle_energy}). Since $DK(\iota,1)$ is a bounded scalar multiple of $B(K)$, we have $|df(\iota,1)|\le \alpha$ with $\alpha=O(u)$. Meanwhile $G=f_x$ has a common Lipschitz bound $D$ by the $C^1$ estimate on $Z$ and periodic smoothness of $K$ (\lean{AngleLipschitz}{angle_lipschitz}). The function $G$ is periodic even though $f$ may have increments on both cycles.
+
+We claim that $G=b_1/u^2+o(1)$ uniformly. The mean value theorem on a horizontal period gives a point where $G=b_1/u^2$. Fix $h>0$. By irrationality and compactness every forward orbit of $v=(\iota,1)$ approaches this point modulo periods within $h$ in time at most $T=T(h)$. For $0\le s\le T$ compare the horizontal secants of $f$ of length $h$ based at $z$ and $z+sv$. Each endpoint value changes by at most $\alpha T$, and the derivative at each base differs from the secant by at most $Dh$. Hence
+\[
+ |G(z+sv)-G(z)|\le 2\alpha T/h+2Dh .
+\]
+At a time of approach the remaining error is at most $Dh$. Choose $h$ small first and then $u$ small. This proves the claim by \lean{AngleAverage}{angle_average} and \lean{AnglePointwise}{angle_pointwise}.
+
+Write $K_x=Q+d_0B$ with $Q\perp B$ and both $Q,d_0$ bounded (\lean{AngleFrame}{transverse_frame}). Since $|b_1|>cu^2$ and $Z\cdot B=O(u)$, we have $|Z\cdot Q|\ge c/2$ for small $u$. Testing $V-\ell B$ against $Q$ gives a lower bound $2gu^2$ on its norm for every real $\ell$ and a fixed $g>0$ (\lean{AngleControl}{IrrationalTorus.angle_control}). For $|\ell|\le2$ replacing $B$ by $W$ costs at most $2Et=o(u^2)$ for fixed pressures. For $|\ell|>2$ use $|W|\ge|V|$ and the bound at $\ell=0$ (\lean{AngleSeparation}{line_perturb}). Thus
+\[
+ |V-\ell B|\ge gu^2,\qquad |V-\ell W|\ge gu^2
+ \qquad(\ell\in\mathbb R).
+\]
+The theorem \lean{AngleConstruction}{separated_trace_construction} combines both inequalities with the two collar estimates, pressure jumps and cancelling circulations. The constants and radii precede the choice of pressures. The three traces are still on one torus. On paper, the uniform convergence through one derivative gives strict twist of the original sign for the intermediate return on a common section annulus, by continuous dependence of the return and its variational equation.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow

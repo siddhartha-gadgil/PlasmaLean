@@ -45,7 +45,7 @@ Then $L^2u^3=\mu_0(P-Q)$. The scaled jump in squared field strength is exactly $
 Thus small enough $v$ gives $L>M$ and $|I|<\tau$ simultaneously by \lean{CurrentScale}{current_scale}. The conclusion of \lean{CurrentConstruction}{small_current_construction} is existence at an arbitrarily large amplitude. Its \lean{CurrentScale}{CurrentSheet} records the weak equilibrium and both periods for this single interface. It does not supply a return sheet or a conducting wall.
 
 \paragraph{Direction and current.}
-Put $t=\mu_0p_i/L^2$ and $\delta=\omega-\iota$. Then $L|b|$ lies between positive constant multiples of $t^{1/6}$ for fixed $p_i$. The preceding argument controls a period. For wall stability we also need a pointwise direction estimate, which we derive on paper. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
+Put $t=\mu_0p_i/L^2$ and $\delta=\omega-\iota$. Then $L|b|$ lies between positive constant multiples of $t^{1/6}$ for fixed $p_i$. The preceding argument controls a period. Section~\ref{pressurestack} proves the pointwise separation needed here by averaging along the irrational seed flow (\lean{AngleControl}{IrrationalTorus.angle_control}). We give a stronger first-order expansion on paper. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
 \begin{equation}\label{separationwall}
  F_x-F_{0,x}=\delta/A+O(t+\delta^2),\qquad
  H_p(x,u,F_x,t)-\iota=H_{pp,0}\delta/A+O(t+\delta^2).
