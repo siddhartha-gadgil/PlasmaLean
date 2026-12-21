@@ -115,13 +115,13 @@ For the small-scale family the normalizing chart is analytic at zero with analyt
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
-The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. The uniform estimate and the nonlinear iteration below are arguments on paper. We specify the linear equations verified in Lean as we use them.
+The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. The uniform estimate and the passage through infinitely many steps below are arguments on paper. Lean checks the linear solve and a conditional quadratic step.
 
 For the estimates we choose a different constant normalization. After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
 \[
  \rho(P)\det DP=\rho.
 \]
-Also the flux enclosed by any nearby real graph equals that enclosed by its image, since the return preserves flux on the whole disk about the fixed point. Both facts will be used.
+Also the flux enclosed by any nearby real graph equals that enclosed by its image, since the return preserves flux on the whole disk about the fixed point. We use these facts first to estimate the omitted mean by integration. We then give an alternative estimate by intersection, which is the one formalized for the quadratic step.
 
 For the selected $r$ and $\Omega$ write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
 \[
@@ -203,8 +203,45 @@ Put $C_N=96+(1+96K)K$ and $C_T=1+KC_N$. Substitution and $\delta\le1$ give $N\le
 \]
 Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. Verifying these hypotheses throughout the analytic iteration remains outside the formal proof.
 
+\paragraph{Controlling the omitted mean by intersection.}
+Here is a way to avoid the signed flux integral in the correction step. We give the precise hypotheses, since we now use intersection on the \emph{updated} graph. Put
+\[
+ w=h-2\delta,\quad Y=X+L(\xi,\eta)^{\mathsf T},\quad
+ R_Y=P(Y)-Y^+,\quad N=L(0,1)^{\mathsf T}.
+\]
+Write $D$ for the linearization along $X$, intended to be $DP(X)$. On the strip of width $w$ assume the defect decomposition $P(X)-X^+=L^+ f$ and the two column estimates
+\[
+ \|D\big(L(1,0)^{\mathsf T}\big)-L^+(1,0)^{\mathsf T}\|,
+ \quad\|DN-L^+(T,1)^{\mathsf T}\|
+ \ \le C\gamma_s e_*/\delta
+\]
+of \lean{CorrectionError}{FrameStep}. Suppose also that
+\[
+ \|P(Y)-P(X)-D(Y-X)\|_w\le J\gamma_s e_*^2/\delta^8 .
+\]
+Substitution of the triangular equations gives
+\[
+ \|R_Y-\langle f_2\rangle N^+\|_w\le
+ \big((48C_T+C_N)C+J\big)\gamma_s e_*^2/\delta^8=:\varepsilon_1
+\]
+by \lean{CorrectionIdentity}{corrected_defect} and \lean{CorrectionError}{FrameStep.remainder}. The two column errors are multiplied by $\xi$ and $\eta$ respectively, and we used $\delta\le1$.
+
+Assume $N_1(t)=0$ for real $t$ and $\|N(z)\|\le W\|N(t)\|$ for every such $t$ and $|\operatorname{Im}z|<w$ (\lean{CorrectionEstimate}{Vertical}). The condition \lean{CorrectionEstimate}{GraphTrace} concerns only the real trace of the updated residual. It asks for a real map $Q$ meeting every continuous periodic graph in $1\le I\le5$ and a parametrization $(H,I)$ with
+\[
+ R_Y(t)=Q(H(t),I(t))-(H(t+\Omega),I(t+\Omega)).
+\]
+Here $H$ is a degree-one homeomorphism of the line, $I$ is continuous and periodic with values in $[1,5]$, and $|I(u)-I(v)|\le\ell|H(u)-H(v)|$.
+The theorem \lean{CorrectionTrace}{RotationSeries.graph_trace} supplies this condition when $P$ agrees with $Q$ on the real closed strip $1\le I\le5$ and $Y(t)=(H(t),I(t))$ for real $t$. In addition to the graph intersection property, degree, periodicity and action bounds, assume $H,I$ differentiable with $H'\ge a>0$ and $|I'|\le M_1$. Then $H$ is increasing and onto by its degree, and the mean value theorem gives $\ell=M_1/a$.
+
+At an intersection $Q(H(t),I(t))=(H(u),I(u))$ given by \lean{CorrectionHit}{graph_hit}, the angular error is at most $\varepsilon_1$ since $N^+$ is vertical there. The action difference is therefore at most $\ell\varepsilon_1$, so $\|\langle f_2\rangle N^+(t)\|\le(1+\ell)\varepsilon_1$. The ratio bound carries this estimate to the whole strip by \lean{CorrectionMean}{absorb_mean}. Thus \lean{CorrectionEstimate}{FrameStep.estimate} and \lean{CorrectionQuadratic}{RotationSeries.quadratic} give
+\[
+ \|R_Y\|_w\le (1+W(1+\ell))\big((48C_T+C_N)C+J\big)
+                  \gamma_s e_*^2/\delta^8 .
+\]
+This controls the product with the normal column directly, without dividing by its size. The theorem constructs the two corrections under the scaled hypotheses and frame bounds. The residual conclusion then requires the graph trace and Taylor bound for that update. Uniform verification of these conditions, including the complex domains of composition, and passage to the limit remain outside the formal proof.
+
 \paragraph{Iteration.}
-The defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
+Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
 \[
  e_{\rm new}\le C\delta^{-8}e^2,\qquad
  \|X_{\rm new}-X\|_{C^1}\le C\delta^{-5} e .
