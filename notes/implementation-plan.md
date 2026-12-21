@@ -4261,3 +4261,11 @@ The targeted Lean 4.36.0 dependency closure covers 686 project modules. The incr
 This conclusion assumes the pressure derivative, Fredholm property, layer representation and trace and pairing identities. Cartesian change of variables and application to the full two-interface system remain open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 702 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,163 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Cartesian winding currents and a global magnetic field bound
+
+[The Cartesian pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCartesianPressure.lean) now uses the full volume integral of a bounded, weakly conserved winding current. [Change of variables](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCartesianTransfer.lean) preserves the incident field outside the tubes and all its derivatives on the observation set. The [field bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCartesianEstimate.lean) applies even inside the conductor.
+
+The bounds can depend on the chosen configuration. The pressure derivative, Fredholm property, layer representation and trace and pairing identities are still assumptions. Application to both interfaces remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 714 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,244 project declarations using only standard Lean axioms. The full library was not rebuilt.

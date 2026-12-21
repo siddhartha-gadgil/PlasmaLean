@@ -47,6 +47,7 @@ import PlasmaLean.Design.CircularMeridianNested
 import PlasmaLean.Design.CircularWirePressure
 import PlasmaLean.Design.CircularWireRound
 import PlasmaLean.Design.CircularBundlePressure
+import PlasmaLean.Design.CircularCartesianPressure
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -475,6 +476,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.bundle_solution
 #print axioms PlasmaLean.Circular.CoilControl.winding_jets
 #print axioms PlasmaLean.Circular.CoilControl.winding_pressure
+#print axioms PlasmaLean.Circular.CoilControl.split3_preserving
+#print axioms PlasmaLean.Circular.CoilControl.Mount.cartesian_det
+#print axioms PlasmaLean.Circular.CoilControl.Mount.transfer
+#print axioms PlasmaLean.Circular.CoilControl.Mount.cartesian_weak
+#print axioms PlasmaLean.Circular.CoilControl.Mount.cartesian_field
+#print axioms PlasmaLean.Circular.CoilControl.total_jet
+#print axioms PlasmaLean.Circular.CoilControl.total_bounded
+#print axioms PlasmaLean.Circular.CoilControl.inverse_square
+#print axioms PlasmaLean.Circular.CoilControl.field_bound
+#print axioms PlasmaLean.Circular.CoilControl.bounded_winding
+#print axioms PlasmaLean.Circular.CoilControl.cartesian_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
