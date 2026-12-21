@@ -27,6 +27,7 @@ theorem confined_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     ∃ (p : Poly) (θ a b ι κ : ℝ) (U v V u : ℝ → ℝ → ℝ),
       IsHarmonic p ∧ Seed.Fits p ∧ 0 < a ∧
       IrrationalTorus p U v ι ∧ IrrationalTorus p V u κ ∧
+      NoRescaling p U v ∧ NoRescaling p V u ∧
       IsLeast (range (torusRadius U v)) a ∧ IsLeast (range (torusRadius V u)) b ∧
       (∀ x, torusRadius U v x < b/2) ∧ (∀ x, torusRadius V u x < ε) ∧
       Disjoint (range (torusMap U v)) (range (torusMap V u)) ∧
@@ -51,9 +52,9 @@ theorem confined_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
                 BounceCap (windowSpec p θ L m₂ q₂ T₂ r t R' d' e₀ e₁) (L • target p) P w ∧
                 WidthBound (windowSpec p θ L m₁ q₁ T₁ r t R' d' e₀ e₁) (L • target p) w ∧
                 WidthBound (windowSpec p θ L m₂ q₂ T₂ r t R' d' e₀ e₁) (L • target p) w := by
-  obtain ⟨p,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,i,o,am,bm,lo,hi,disj,pair⟩ := joint_construction ε he
+  obtain ⟨p,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,i,o,ni,no,am,bm,lo,hi,disj,pair⟩ := joint_construction ε he
   have cores (L : ℝ) (hl : 0 < L) := nested_cores hh i o ap am bm lo hi small hl
-  refine ⟨p,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,i,o,am,bm,lo,hi,disj,cores,?_⟩
+  refine ⟨p,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,i,o,ni,no,am,bm,lo,hi,disj,cores,?_⟩
   intro m₁ m₂ α β M h₁ h₂ hα hβ hM r w
   have le : w ≤ a := (mul_le_of_le_one_left (mul_pos hα.1 ap).le hβ.2.le).trans
     (mul_le_of_le_one_left ap.le hα.2.le)

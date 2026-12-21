@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-24.md",
+ "report": "2026-12-21-progress-25.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "First-order pressure matching on both bounding tori",
-   "lead": "A periodic tangent correction has unit dot product with the magnetic field and zero poloidal circulation.",
-   "progress": "The squared-field error is uniformly quadratic in the correction scale. Exact finite pressure balance remains open.",
+   "title": "Exact two-sided pressure balance and a core obstruction",
+   "lead": "Opposite corrections give exact pressure balance and zero loop current on both sides of the interface.",
+   "progress": "A core extension with the prescribed mean is obstructed under weak no-flux and potential assumptions.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "457",
+     "value": "465",
      "label": "modules in the targeted audit"
     }
    ],

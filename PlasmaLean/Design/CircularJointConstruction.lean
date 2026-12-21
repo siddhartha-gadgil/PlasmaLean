@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularTorusConstruction
+public import PlasmaLean.Design.CircularPressureObstruction
 
 /-! # Embedded current-free transform and finite thermal confinement together -/
 
@@ -27,6 +28,7 @@ theorem joint_construction (ε : ℝ) (he : 0 < ε) :
     ∃ (p : Poly) (θ a b ι κ : ℝ) (U v V u : ℝ → ℝ → ℝ),
       IsHarmonic p ∧ Seed.Fits p ∧ 0 < a ∧
       IrrationalTorus p U v ι ∧ IrrationalTorus p V u κ ∧
+      NoRescaling p U v ∧ NoRescaling p V u ∧
       IsLeast (range (torusRadius U v)) a ∧ IsLeast (range (torusRadius V u)) b ∧
       (∀ x, torusRadius U v x < b/2) ∧ (∀ x, torusRadius V u x < ε) ∧
       Disjoint (range (torusMap U v)) (range (torusMap V u)) ∧
@@ -51,8 +53,14 @@ theorem joint_construction (ε : ℝ) (he : 0 < ε) :
   obtain ⟨θ,_,_,_,_,_,_,_,_,_,_,_,_,sel⟩ := separated_torus_construction
   obtain ⟨_,_,hh,hp,_,_,_,⟨F⟩,all⟩ := sel 0
   obtain ⟨_,_,_,_,bounds⟩ := all F
-  obtain ⟨a,ap,⟨U,v,V,u,ι,κ,b,inner,outer,c1,am,bm,lo,hi,disj⟩,pair⟩ := bounds ε he
-  refine ⟨_,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,inner,outer,am,bm,lo,hi,disj,?_⟩
+  obtain ⟨η,ep,gap⟩ := mirror_gap hh hp
+  obtain ⟨a,ap,⟨U,v,V,u,ι,κ,b,inner,outer,c1,am,bm,lo,hi,disj⟩,pair⟩ := bounds (min ε η) (lt_min he ep)
+  have small := (lt_min_iff.mp (hi (0,0))).2
+  have below : b < η := lt_of_le_of_lt (bm.2 (mem_range_self (0,0))) small
+  have ni := no_rescaling (gap inner (fun x => (lo x).trans (by linarith)))
+  have no := no_rescaling (gap outer (fun x => (lt_min_iff.mp (hi x)).2))
+  refine ⟨_,θ,a,b,ι,κ,U,v,V,u,hh,hp,ap,inner,outer,ni,no,am,bm,lo,
+    fun x => (lt_min_iff.mp (hi x)).1,disj,?_⟩
   intro m₁ m₂ α β M h₁ h₂ hα hβ hM r w
   obtain ⟨R,d,rp,dp,cap,win⟩ := pair m₁ m₂ α β M h₁ h₂ hα hβ hM
   refine ⟨R,d,rp,dp,cap,?_⟩

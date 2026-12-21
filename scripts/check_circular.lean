@@ -12,6 +12,9 @@ import PlasmaLean.Design.CircularTorusConstruction
 import PlasmaLean.Design.CircularJointConstruction
 import PlasmaLean.Design.CircularConfinedConstruction
 import PlasmaLean.Design.CircularPressureTrace
+import PlasmaLean.Design.CircularBalancedTraces
+import PlasmaLean.Design.CircularPressureObstruction
+import PlasmaLean.Design.CircularCoreObstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -214,6 +217,13 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.confined_construction
 #print axioms Construction.Flow.pressure_primitive
 #print axioms Construction.Flow.IrrationalTorus.pressure_trace
+#print axioms Construction.Flow.vacuum_jet
+#print axioms Construction.Flow.IrrationalTorus.trace_family
+#print axioms Construction.Flow.IrrationalTorus.balanced_traces
+#print axioms Construction.Flow.mirror_gap
+#print axioms Construction.Flow.no_rescaling
+#print axioms Construction.Flow.no_flux_rigidity
+#print axioms Construction.Flow.NoRescaling.core_obstruction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

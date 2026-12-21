@@ -149,3 +149,11 @@ The targeted Lean 4.36.0 dependency closure covers 449 project modules. The incr
 The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses the magnetic travel time for one turn to solve a periodic difference equation. The potential gains a positive constant per toroidal circuit. Its surface gradient is single valued. Exact nonlinear pressure matching, extension to the adjacent volume and finite-pressure stability remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 457 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,536 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Exact two-sided pressure balance and a core obstruction
+
+[Lean proves exact pressure balance](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularBalancedTraces.lean) on each selected torus when both traces may change. Opposite tangent corrections preserve the mean and cancel the quadratic error. Both traces have zero loop current. At every point their tangent derivatives can be completed to a derivative with zero curl and divergence.
+
+[The obstruction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoreObstruction.lean) limits this construction. Under weak zero-flux conditions, if an inner extension differs from a constant multiple of the original field by a single-valued gradient on the core, it equals that multiple. The prescribed mean would then force both traces to be constant rescalings, impossible for a nonzero jump on the selected tori. [Proof details](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) distinguish surface data from a finite-pressure volume equilibrium. The fixed-inner-field nonlinear problem remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 465 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,560 project declarations using only standard Lean axioms. The full library was not rebuilt.

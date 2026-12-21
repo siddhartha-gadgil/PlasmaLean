@@ -597,6 +597,7 @@ public import PlasmaLean.Design.CircularTorusConstruction
 public import PlasmaLean.Design.CircularJointConstruction
 public import PlasmaLean.Design.CircularConfinedConstruction
 public import PlasmaLean.Design.CircularPressureTrace
+public import PlasmaLean.Design.CircularCoreObstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
