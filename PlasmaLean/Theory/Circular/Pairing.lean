@@ -101,10 +101,19 @@ local notation "x₂" => X 3 (5/2) omega 0 1
 local notation "y₁" => Y 3 (5/2) omega 1 0
 local notation "y₂" => Y 3 (5/2) omega 0 1
 
-/-- Variation of constants provides a global solution for each continuous
-source in the rotating linearized equation. -/
-theorem driven_exists {P Q : ℝ → ℝ} (hP : Continuous P) (hQ : Continuous Q) :
-    ∃ X₀ Y₀ : ℝ → ℝ, X₀ 0 = 0 ∧ Y₀ 0 = 0 ∧ ∀ t, Driven X₀ Y₀ P Q t := by
+/-- First component of the zero-launch variation-of-constants solution. -/
+def drivenX (P Q : ℝ → ℝ) (t : ℝ) :=
+  x₁ t * (∫ z in 0..t, y₂ z * P z - x₂ z * Q z) +
+  x₂ t * (∫ z in 0..t, x₁ z * Q z - y₁ z * P z)
+
+/-- Second component of the zero-launch variation-of-constants solution. -/
+def drivenY (P Q : ℝ → ℝ) (t : ℝ) :=
+  y₁ t * (∫ z in 0..t, y₂ z * P z - x₂ z * Q z) +
+  y₂ t * (∫ z in 0..t, x₁ z * Q z - y₁ z * P z)
+
+/-- The explicit solution solves the driven equation globally. -/
+theorem driven_formula {P Q : ℝ → ℝ} (hP : Continuous P) (hQ : Continuous Q) :
+    drivenX P Q 0 = 0 ∧ drivenY P Q 0 = 0 ∧ ∀ t, Driven (drivenX P Q) (drivenY P Q) P Q t := by
   let f := fun t => y₂ t * P t - x₂ t * Q t
   let g := fun t => x₁ t * Q t - y₁ t * P t
   let F := fun t => ∫ z in 0..t, f z
@@ -114,8 +123,8 @@ theorem driven_exists {P Q : ℝ → ℝ} (hP : Continuous P) (hQ : Continuous Q
     fun_prop
   have cf : Continuous f := ((cy 0 1).mul hP).sub ((continuous_X ..).mul hQ)
   have cg : Continuous g := ((continuous_X ..).mul hQ).sub ((cy 1 0).mul hP)
-  refine ⟨fun t => x₁ t * F t + x₂ t * G t, fun t => y₁ t * F t + y₂ t * G t,
-    by simp [F,G], by simp [F,G], ?_⟩
+  unfold drivenX drivenY
+  refine ⟨by simp,by simp,?_⟩
   intro t
   have dF : HasDerivAt F (f t) t :=
     intervalIntegral.integral_hasDerivAt_right (cf.intervalIntegrable ..)
@@ -135,6 +144,12 @@ theorem driven_exists {P Q : ℝ → ℝ} (hP : Continuous P) (hQ : Continuous Q
     unfold f g
     linear_combination -Q t * det
 
+
+/-- Variation of constants provides a global solution for each continuous
+source in the rotating linearized equation. -/
+theorem driven_exists {P Q : ℝ → ℝ} (hP : Continuous P) (hQ : Continuous Q) :
+    ∃ X₀ Y₀ : ℝ → ℝ, X₀ 0 = 0 ∧ Y₀ 0 = 0 ∧ ∀ t, Driven X₀ Y₀ P Q t := by
+  exact ⟨_,_,driven_formula hP hQ⟩
 
 /-- Every cubic program admits a zero-launch forced solution realizing
 its quadratic form in any chosen direction at the cancellation angle. -/

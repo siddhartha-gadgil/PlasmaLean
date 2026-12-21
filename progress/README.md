@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Mean angular coefficient](2026-12-21-progress-7.md)
+
 [21 December 2026 — Magnetic return control](2026-12-21-progress-6.md)
 
 [21 December 2026 — strict local maximum of the one-pass action](2026-12-21-progress-5.md)

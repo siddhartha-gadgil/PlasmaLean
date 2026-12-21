@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-6.md",
+ "report": "2026-12-21-progress-7.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "The quartic control changes the magnetic return.",
-   "lead": "Every field in the family retains the strict action maximum at one mirror threshold.",
-   "progress": "The averaged cubic difference is linear in amplitude and independent of the quintic correction.",
-   "boundary": "The individual twist, invariant curves and finite coils remain open.",
+   "title": "One field has a nonzero mean angular coefficient.",
+   "lead": "The same field retains the strict action maximum and two nearby simple mirrors.",
+   "progress": "In normalized ellipse coordinates the absolute mean of the directional phase coefficients is at least 300π/11.",
+   "boundary": "The full normal forms, invariant curves and finite coil realization remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "117",
+     "value": "130",
      "label": "modules in the targeted rebuild"
     }
    ],

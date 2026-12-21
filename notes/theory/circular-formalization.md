@@ -10,7 +10,7 @@
 | Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
 | Difficulty | Research. The absolute magnetic normal form and bounce return remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -64,7 +64,29 @@ For $\omega=\sqrt{11}/2$ and $E(α)=(2\sqrt\omega\cos α,-\sin α/\sqrt\omega)$,
 
 $$\frac1{8\pi}\int_0^{2\pi}D(E(α))\,dα=k\,2\pi\frac{6(5/2)^2}{\omega^2}.$$
 
-[Flow.no_coboundary](../../PlasmaLean/Design/CircularMagneticObstruction.lean) excludes any continuous $H$ on the plane making the vector limit equal to $H(Lz)-LH(z)$ for every $z$ when $k\ne0$. Indeed $L$ preserves area and shifts the ellipse parameter by $2\pi\omega$. The paired difference would integrate to zero by periodicity. This rules out absorbing the difference by that cubic equation. Identifying an individual field's Birkhoff coefficient still requires the common lower-order normalization and control of the remainder.
+[Flow.no_coboundary](../../PlasmaLean/Design/CircularMagneticObstruction.lean) excludes any continuous $H$ on the plane making the vector limit equal to $H(Lz)-LH(z)$ for every $z$ when $k\ne0$. Indeed $L$ preserves area and shifts the ellipse parameter by $2\pi\omega$. The paired difference would integrate to zero by periodicity. This rules out absorbing the difference by that cubic equation. The next step handles the quadratic normalization for individual fields.
+
+## A nonzero angular coefficient for one field
+
+[Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean) chooses one amplitude $k\in\{0,1\}$ before the last program is specified. For every requested value of the quartic bounce integral there is a finite quintic program realizing that value. The resulting field has a strict local maximum of the actual one-pass action and two nearby simple mirrors at the common threshold. Its magnetic return has the same nonzero mean angular coefficient for all those choices. The program for selecting $k$ is existential.
+
+Write $R$ for the full-turn return, $L$ for its linearization and $T(z)=z+Q(z)+H(z)$ for a coordinate correction. Here $Q$ is quadratic and $H$ continuous and homogeneous of degree three. [Normalizes](../../PlasmaLean/Design/CircularStraightening.lean) means that for every fixed launch direction $z$,
+
+$$\lim_{e\to0}e^{-3}\big(T(R(ez))-L(T(ez))\big)=C(z).$$
+
+* [Third-order expansion](../../PlasmaLean/Design/CircularThirdExpansion.lean) supplies the coefficients of a single return. A [local cubic estimate](../../PlasmaLean/Theory/Circular/ThirdTaylor.lean) gives the [residual of the trial trajectory](../../PlasmaLean/Theory/Circular/ThirdTrial.lean). The [trajectory comparison](../../PlasmaLean/Theory/Circular/ThirdOrbit.lean) uses this residual on the full turn. The [driven solutions](../../PlasmaLean/Design/CircularThirdDriven.lean) depend continuously on launch direction.
+* [Quadratic centralizer](../../PlasmaLean/Design/CircularQuadraticCentralizer.lean) and [quadratic inverse](../../PlasmaLean/Design/CircularQuadraticInverse.lean) prove uniqueness and existence of the cancelling $Q$. The [normalization](../../PlasmaLean/Design/CircularNormalize.lean) with $H=0$ gives a continuous $C$. Thus the universal statement over normalizations has a witness.
+* [Normalized slope](../../PlasmaLean/Design/CircularNonlinear.lean) compares any two such normalizations with continuous residuals, even for different amplitudes and quintic programs. With $E$ the preceding ellipse, put $m=(8\pi)^{-1}\int_0^{2\pi}[LE(α),C(E(α))]dα$. The difference $m_k-m_l$ equals $(k-l)300\pi/11$. The choices zero and one therefore give at least one $|m|\ge150\pi/11$.
+
+[The signed phase theorem](../../PlasmaLean/Design/CircularPhase.lean) compares $x=L(T(eE(α)))$ to $y=T(R(eE(α)))$. The angle is measured clockwise after rescaling the ellipse to a circle. Its local formula is
+
+$$\Delta(α,e)=\arctan\frac{[x,y]}{(B/A)x_1y_1+(A/B)x_2y_2}.$$
+
+The denominator is positive for each fixed $α$ and sufficiently small nonzero $e$. After division by $e^2$ it tends to $AB=2$. The signed phase satisfies
+
+$$\frac1{2\pi}\int_0^{2\pi}\left(\lim_{e\to0}\frac{\Delta(α,e)}{e^2}\right)dα=2m,\qquad |2m|\ge300\pi/11.$$
+
+This averages directional limits in the stated normalization. No limit is exchanged with integration. The bound gives neither a numerical launch radius nor a pointwise sign for all directions. To apply an invariant-curve theorem one still needs a suitable normal form with remainder estimates and the geometric hypotheses on the section map. The prescribed bounce integral also needs an identification with the physical particle twist.
 
 ## Prescribing the change in the actual action
 
@@ -130,7 +152,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the five roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularMagneticObstruction
+lake build PlasmaLean.Design.CircularPhase
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
@@ -139,6 +161,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 117 modules and 1,935 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 130 modules and 2,051 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic normal form, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

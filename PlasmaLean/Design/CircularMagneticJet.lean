@@ -44,11 +44,14 @@ def pairing (x y : ℝ) (z : Plane) :=
 def change (g : Flow p (2*π)) (f : Flow q (2*π)) (x y e : ℝ) :=
   pairing x y ((e^3)⁻¹ • (f.ray x y e (2*π) - g.ray x y e (2*π)))
 
-theorem magnetic_change (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
+/-- The cubic displacement exists as a vector, and its pairing with the
+linearized orbit is the explicit magnetic average. -/
+theorem cubic_response_pairing (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
     (k : ℝ) (b : Program) (f : Flow (p + Control.tail k b) (2*π)) (x y : ℝ) :
-    Tendsto (g.change f x y) (𝓝[≠] 0)
-      (𝓝 (4*k*∫ t in (0:ℝ)..2*π, realFourth (Rotation.u 3 (5/2) omega x y t)
-        (Rotation.v 3 (5/2) omega x y t))) := by
+    ∃ w : Plane, Tendsto (fun e => (e^3)⁻¹ • (f.ray x y e (2*π) - g.ray x y e (2*π)))
+      (𝓝[≠] 0) (𝓝 w) ∧ pairing x y w =
+      4*k*∫ t in (0:ℝ)..2*π, realFourth (Rotation.u 3 (5/2) omega x y t)
+        (Rotation.v 3 (5/2) omega x y t) := by
   let V := fun t => offset (displacement x y t) t
   let B := third (Control.tail k b) V
   have cv : Continuous V := offset_cont hh hp x y
@@ -75,18 +78,31 @@ theorem magnetic_change (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits 
       rw [field_sum]
       simp only [position_offset]
       exact he t ht) h hu hw
+  refine ⟨physicalDriven U W (2*π),rt,?_⟩
+  unfold pairing physicalDriven
+  norm_num [Real.cos_two_pi]
+  rw [magnetic_pairing x y h cp cq hu hw, ← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_congr
+  intro t _
+  dsimp only [P,Q]
+  rw [(Prod.mk.inj (eq t).2).1,(Prod.mk.inj (eq t).2).2]
+  exact quartic_wedge k x y t
+
+/-- The full cubic displacement, before taking the magnetic pairing. -/
+theorem cubic_response (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    (k : ℝ) (b : Program) (f : Flow (p + Control.tail k b) (2*π)) (x y : ℝ) :
+    ∃ w : Plane, Tendsto (fun e => (e^3)⁻¹ • (f.ray x y e (2*π) - g.ray x y e (2*π)))
+      (𝓝[≠] 0) (𝓝 w) := by
+  obtain ⟨w,lim,_⟩ := g.cubic_response_pairing hh hp k b f x y
+  exact ⟨w,lim⟩
+
+theorem magnetic_change (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    (k : ℝ) (b : Program) (f : Flow (p + Control.tail k b) (2*π)) (x y : ℝ) :
+    Tendsto (g.change f x y) (𝓝[≠] 0)
+      (𝓝 (4*k*∫ t in (0:ℝ)..2*π, realFourth (Rotation.u 3 (5/2) omega x y t)
+        (Rotation.v 3 (5/2) omega x y t))) := by
+  obtain ⟨w,rt,val⟩ := g.cubic_response_pairing hh hp k b f x y
   have ct : Continuous (pairing x y) := by unfold pairing; fun_prop
-  have val : pairing x y (physicalDriven U W (2*π)) =
-      4*k*∫ t in (0:ℝ)..2*π, realFourth (Rotation.u 3 (5/2) omega x y t)
-        (Rotation.v 3 (5/2) omega x y t) := by
-    unfold pairing physicalDriven
-    norm_num [Real.cos_two_pi]
-    rw [magnetic_pairing x y h cp cq hu hw, ← intervalIntegral.integral_const_mul]
-    apply intervalIntegral.integral_congr
-    intro t _
-    dsimp only [P,Q]
-    rw [(Prod.mk.inj (eq t).2).1,(Prod.mk.inj (eq t).2).2]
-    exact quartic_wedge k x y t
   rw [← val]
   exact (ct.tendsto _).comp rt
 

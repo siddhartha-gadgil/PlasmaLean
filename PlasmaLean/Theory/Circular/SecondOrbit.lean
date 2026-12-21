@@ -19,11 +19,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 private theorem taylor {f : E → F} {z x : E} {d δ : ℝ}
-    (smooth : ∀ y ∈ Metric.ball z δ, ContDiffAt ℝ 2 f y) (hf : f z = 0)
+    (smooth : ∀ y ∈ Metric.ball z δ, ContDiffAt ℝ 2 f y)
     (h : ∀ y ∈ Metric.ball z δ,
       ‖fderiv ℝ (fderiv ℝ f) y - fderiv ℝ (fderiv ℝ f) z‖ ≤ d)
     (hd0 : 0 ≤ d) (hx : ‖x‖ < δ) :
-    ‖f (z+x) - fderiv ℝ f z x - (1/2:ℝ) • fderiv ℝ (fderiv ℝ f) z x x‖ ≤ d * ‖x‖^2 := by
+    ‖f (z+x) - f z - fderiv ℝ f z x - (1/2:ℝ) • fderiv ℝ (fderiv ℝ f) z x x‖ ≤ d * ‖x‖^2 := by
   let D := fderiv ℝ (fderiv ℝ f) z
   let path := fun t : ℝ => z+t • x
   let rem := fun t : ℝ => f (path t) - t • fderiv ℝ f z x - ((1/2:ℝ)*t*t) • D x x
@@ -62,7 +62,7 @@ private theorem taylor {f : E → F} {z x : E} {d δ : ℝ}
   have ht := (convex_Icc (0:ℝ) 1).norm_image_sub_le_of_norm_hasDerivWithin_le
     (fun t h => (der t h).hasDerivWithinAt) bound (left_mem_Icc.mpr zero_le_one)
     (right_mem_Icc.mpr zero_le_one)
-  simpa [rem,D,path,hf] using ht
+  simpa [rem,D,path,sub_add_eq_sub_sub,sub_sub,sub_eq_add_neg,add_assoc,add_left_comm,add_comm] using ht
 
 omit [NormedSpace ℝ E] in
 private theorem near {G : Type*} [NormedAddCommGroup G]
@@ -71,11 +71,11 @@ private theorem near {G : Type*} [NormedAddCommGroup G]
     ∀ᶠ q in 𝓝 p, ‖a q - b q‖ ≤ η :=
   (ha.sub hb).norm.eventually (ge_mem_nhds (by simpa [he] using hη))
 
-theorem local_bound {f : E → F} {S : Set E} (compact : IsCompact S)
-    (smooth : ∀ z ∈ S, ContDiffAt ℝ 2 f z) (zero : ∀ z ∈ S, f z = 0)
+theorem local_bound_general {f : E → F} {S : Set E} (compact : IsCompact S)
+    (smooth : ∀ z ∈ S, ContDiffAt ℝ 2 f z)
     {η : ℝ} (hη : 0 < η) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ z ∈ S, ∀ x : E, ‖x‖ < δ →
-      ‖f (z+x) - fderiv ℝ f z x - (1/2:ℝ) • fderiv ℝ (fderiv ℝ f) z x x‖ ≤ η * ‖x‖^2 := by
+      ‖f (z+x) - f z - fderiv ℝ f z x - (1/2:ℝ) • fderiv ℝ (fderiv ℝ f) z x x‖ ≤ η * ‖x‖^2 := by
   let D := fderiv ℝ (fderiv ℝ f)
   let U := {p : E × E | ContDiffAt ℝ 2 f (p.1+p.2) ∧ ‖D (p.1+p.2) - D p.1‖ ≤ η}
   have hu : S ×ˢ {(0:E)} ⊆ interior U := by
@@ -107,7 +107,16 @@ theorem local_bound {f : E → F} {S : Set E} (compact : IsCompact S)
     have hh : y-z ∈ Metric.ball (0:E) δ := by simpa [Metric.mem_ball,dist_eq_norm] using hy
     have hm := interior_subset (h3 (show (z,y-z) ∈ u ×ˢ v from ⟨h1 hz,hd hh⟩))
     simpa [U] using hm
-  exact taylor (fun y hy => (hp y hy).1) (zero z hz) (fun y hy => (hp y hy).2) hη.le hx
+  exact taylor (fun y hy => (hp y hy).1) (fun y hy => (hp y hy).2) hη.le hx
+
+theorem local_bound {f : E → F} {S : Set E} (compact : IsCompact S)
+    (smooth : ∀ z ∈ S, ContDiffAt ℝ 2 f z) (zero : ∀ z ∈ S, f z = 0)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ z ∈ S, ∀ x : E, ‖x‖ < δ →
+      ‖f (z+x) - fderiv ℝ f z x - (1/2:ℝ) • fderiv ℝ (fderiv ℝ f) z x x‖ ≤ η * ‖x‖^2 := by
+  obtain ⟨δ,hδ,h⟩ := local_bound_general compact smooth hη
+  refine ⟨δ,hδ,fun z hz x hx => ?_⟩
+  simpa only [zero z hz,sub_zero] using h z hz x hx
 
 /-- Local C² Taylor expansion along the scaled linear trajectory. -/
 theorem ray_second {f : E → F} {S : Set ℝ} {c R : ℝ → E} (compact : IsCompact S)

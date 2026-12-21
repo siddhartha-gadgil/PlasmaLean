@@ -37,7 +37,7 @@ theorem Flow.return_moment (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fi
 /-- The same seed with a fixed cubic control works for every pair of higher
 controls. The radius of the action maximum may depend on those controls. -/
 theorem magnetic_family :
-    ∃ θ ∈ Ioo 0 π, ∃ s ∈ Ioo (-θ) θ, ∃ A B : ℝ, 0 < A ∧ 0 < B ∧
+    ∃ θ ∈ Ioo 0 π, ∃ s ∈ Ioo (-θ) θ, Function.Surjective (quartic θ s) ∧ ∃ A B : ℝ, 0 < A ∧ 0 < B ∧
     ∃ p : Poly, IsHarmonic p ∧ Seed.Fits p ∧ ∃ g : Flow p (2*π),
     ∀ (k : ℝ) (b : Program), let q := p + Control.tail k b
     IsHarmonic q ∧ Seed.Fits q ∧ VacuumField domain (target q) ∧
@@ -54,7 +54,11 @@ theorem magnetic_family :
   have ph := harmonic_add hh (addition_jets 2 a 0).1
   have pp := preserve hp (high_addition 2 le_rfl a)
   obtain ⟨G⟩ := flow_exists ph pp (show 0 ≤ 2*π by positivity)
-  refine ⟨θ,ht,s,hs,A,B,hA,hB,_,ph,pp,G,?_⟩
+  have onto : Function.Surjective (quartic θ s) := by
+    intro y
+    obtain ⟨_,_,c,_,_,_,hc⟩ := sel D (fun _ => 0) (fun _ _ => 1-y)
+    exact ⟨c,by linarith⟩
+  refine ⟨θ,ht,s,hs,onto,A,B,hA,hB,_,ph,pp,G,?_⟩
   intro k b
   obtain ⟨ih,iq,hv⟩ := field_and_seed hh hp a k b
   obtain ⟨f⟩ := flow_exists ih iq pi_pos.le

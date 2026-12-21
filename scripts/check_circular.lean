@@ -1,3 +1,4 @@
+import PlasmaLean.Design.CircularPhase
 import PlasmaLean.Design.CircularMagneticObstruction
 import PlasmaLean.Design.CircularMagneticFamily
 import PlasmaLean.Design.CircularBarrier
@@ -89,3 +90,8 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.return_moment
 #print axioms Construction.magnetic_family
 #print axioms Construction.Flow.no_coboundary
+#print axioms Construction.Flow.third_expansion
+#print axioms Construction.Flow.normalized_slope
+#print axioms Construction.angular_construction
+#print axioms Construction.Flow.Normalizes.phase
+#print axioms Construction.Flow.HasAngularMean.phase_bound
