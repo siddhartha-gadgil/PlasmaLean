@@ -371,7 +371,21 @@ Positive radius fixes the azimuth modulo $2\pi$ at a given spatial point. At tha
 
 The same uniqueness argument in \lean{SweepApart}{sweep_apart} shows that disjoint launch curves swept in the same field give disjoint spatial tori. The strict height inequality ensures that the new launch curve misses the original one even after projection by \lean{SweepSeparate}{separate_launch}.
 
-For each matching field $C$ its own straightened flow on $\Sigma_1$ covers the original torus from the central section. Indeed at fixed azimuth one can subtract the straightened advance from the desired final label to recover the launch label by \lean{SweepCover}{sweep_cover}. Thus \lean{SweepFlanks}{sweep_flanks} gives disjointness from $\Sigma_1$ for every sufficiently close, distinct retained step. The combined theorem \lean{SweepConstruction}{swept_return_construction} applies this conclusion separately to $V$ and $W$ via \lean{SweepBranch}{SweptBranch}. This argument compares trajectories of a single field throughout. It does not identify which side of the lifted graph gives the exterior of the spatial core or give separation between tori swept by different fields. Controlling periods on the moved surface and matching a new exterior field there are further requirements.
+For each matching field $C$ its own straightened flow on $\Sigma_1$ covers the original torus from the central section. Indeed at fixed azimuth one can subtract the straightened advance from the desired final label to recover the launch label by \lean{SweepCover}{sweep_cover}. Thus \lean{SweepFlanks}{sweep_flanks} gives disjointness from $\Sigma_1$ for every sufficiently close, distinct retained step. The combined theorem \lean{SweepConstruction}{swept_return_construction} applies this conclusion separately to $V$ and $W$ via \lean{SweepBranch}{SweptBranch}. This argument compares trajectories of a single field throughout. It does not identify which side of the lifted graph gives the exterior of the spatial core or give separation between tori swept by different fields.
+
+\paragraph{The meridional circulation after suspension.}
+For each field separately the marking gives the exact identity
+\[
+ \int_0^{2\pi} C(K_\nu(x,\phi))\cdot\partial_x K_\nu(x,\phi)\,\dd x
+ =
+ \int_0^{2\pi} C(K(x,\psi))\cdot\partial_x K(x,\psi)\,\dd x
+ \qquad(\phi,\psi\in\mathbb R)
+\]
+by \lean{SweepCirculation}{sweep_period}. Indeed the pullback of $C^\flat$ to either torus is closed, so each integral is independent of azimuth by \lean{SweepCirculation}{period_const}. At azimuth zero the physical meridian traverses the section curve with parameter $-x$ on \emph{both} tori, by \lean{SweepPeriod}{central_zero} and \lean{SweepPeriod}{swept_zero}. This common sign matters for the current.
+
+Use \lean{SweepBase}{base_curve} to lift the original parametrized section to the polar band. In coordinates $(x,I-f(x))$ interpolate its lift and the new lift with weights $1-w,w$, where $w=(1-\cos\pi s)/2$ for $0\le s\le1$. Both angular coordinates have degree one, so the interpolation has degree one. The second coordinate stays in $(-r,r)$ by convexity (\lean{SweepDeform}{deform_graph}). Projecting the interpolated curves gives a homotopy of loops inside the vacuum collar since all launches in the band belong to it. Integrating the closed form along these loops gives equal endpoint integrals by \lean{SweepLoop}{loop_deform}.
+
+Thus \lean{SweepConserved}{period_return_construction} gives \lean{SweepPeriods}{PeriodFlanks} for the matching fields. For $V$ the normalized period on its displaced tori is $2\pi b_1$. For $W$ the period on its own displaced tori is zero. This does not make $W$ tangent to the displaced torus of $V$. The exterior field for the second jump must still be constructed there.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
@@ -385,7 +399,7 @@ Both centres belong to $\mathcal D$. In a radius $h$ about either centre the com
 
 Use the suspended surfaces for the intermediate return with target step $2\pi(k_0-\nu)$ and $K_{\omega_1}$ the original surface in its intermediate labels. For fixed field the preceding argument applies sufficiently close to $\omega_1$. The following argument on paper also uses uniformity in the pressure scale. On one side of $\omega_1$ the new surfaces lie outside $\Sigma_1$, by strict twist and angular ordering. The straightening can be chosen Lipschitz in $\nu$ on a fixed complex strip with a bound independent of small $t$. The estimates justifying this and the corresponding dependence for the next pressure equation are given below.
 
-The restriction of the dual of $Y_1/L$ to $K_\nu$ has a primitive with poloidal increment $2\pi b_1$ independent of $\nu$, by closedness in the collar and the common marking of the two cycles. Use it as the initial potential for the jump $t_2$ on $K_\nu$ in the straight labels of $Y_1$. Let $b(\nu,\eta)$ be the resulting poloidal increment divided by $2\pi$. At the central pair
+The restriction of the dual of $Y_1/L$ to $K_\nu$ has a primitive with poloidal increment $2\pi b_1$ independent of $\nu$, by the meridional identity just proved. Use it as the initial potential for the jump $t_2$ on $K_\nu$ in the straight labels of $Y_1$. Let $b(\nu,\eta)$ be the resulting poloidal increment divided by $2\pi$. At the central pair
 \[
  b(\omega_1,\eta_0)=0.
 \]
