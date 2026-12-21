@@ -1,0 +1,426 @@
+% AI-assisted working manuscript. Build with latexmk -pdf circular-stellarator.tex.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,enumitem,microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=242mm,centering,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{xcolor,xurl,tikz}
+\definecolor{inkblue}{RGB}{25,60,103}
+\definecolor{copper}{RGB}{156,65,18}
+\usepackage[colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,bookmarksnumbered=true]{hyperref}
+\input glyphtounicode
+\pdfgentounicode=1
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/Circular#1.lean}{\nolinkurl{#2}}}
+\newcommand{\thlean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/#1.lean}{\nolinkurl{#2}}}
+\newcommand{\axis}{\mathcal C}
+\newcommand{\V}{\mathcal B}
+\newcommand{\grad}{\nabla_K}
+\newcommand{\ang}{\varphi}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Magnetic tori, trapped particles and pressure]{Magnetic tori, trapped particles and pressure\\ near a circular magnetic axis}
+\author{PlasmaLean working manuscript}
+\date{21 December 2026}
+\thanks{AI-generated research draft for review. Links in the text point to formal proofs. Authorship and scientific review are pending.}
+\keywords{Vacuum magnetic fields, stellarators, invariant curves, guiding centres, Hamilton--Jacobi equation, formal verification}
+\begin{document}
+\begin{abstract}
+A magnetic surface keeps a field line from escaping. A charged particle can drift across it. Can one arrange that the field lines wind both ways round a torus and that particles of either sign stay inside for a prescribed time?
+
+We construct a vacuum field from a harmonic polynomial and the gradient of an angle. Two nested tori carry irrational field lines with absolute rotational transform at least $1/3$. Their poloidal circulations vanish. In a collisionless guiding-centre model a common increase in field strength confines two local populations through any prescribed finite number of reference bounce periods.
+
+On either torus we then hold the interior field fixed and ask what change in the exterior field would balance a pressure jump. We obtain a Lipschitz potential, prove a common first variation in mean square and identify a closed set where all maximal-period potentials have the same derivative. This set meets every toroidal section and becomes arbitrarily dense as the pressure jump decreases to zero. The pressure result concerns data on a surface. Extending these data to a vacuum region remains open.
+\end{abstract}
+\maketitle
+
+\section{Three questions about the same torus}
+A field line on a magnetic torus can pass arbitrarily close to every point of it without ever crossing it. A particle travelling back and forth along a short piece of this line sees a quite different geometry. It spends much of its time near the two points where its parallel velocity vanishes. Even a small drift can accumulate over many such journeys.
+
+One approach to this difficulty asks for a symmetry of the magnetic field strength. There are strong restrictions on exact symmetry in the exterior vacuum of a compact current distribution \cite{GP}. Here we ask directly how long a specified family of orbits stays inside. We also change the global field problem. Our field is defined off an infinite straight line and need not decay at infinity. Producing it by a finite system of coils would be another problem.
+
+Write $\axis=\{(\cos u,\sin u,0):u\in\R\}$, let $\rho$ denote distance to $\axis$, and let $\ang$ be cylindrical azimuth. On the complement of the vertical axis put
+\begin{equation}\label{field}
+ \V=2\nabla\ang+\nabla p,\qquad
+ \nabla\ang=\frac{(-y,x,0)}{x^2+y^2},\qquad \Delta p=0.
+\end{equation}
+The function $p$ will be a real Cartesian polynomial. Lengths are in units of the major radius. Both the divergence and curl of \eqref{field} vanish. The period $4\pi$ around the missing line survives every choice of $p$.
+
+\begin{theorem}\label{main}
+For every $0<\varepsilon<1$ one can choose $p$ and two disjoint embedded $C^{17}$ tori with the following properties.
+\begin{enumerate}
+\item On $\axis$ the field points along increasing azimuth and has strength $2-\cos\ang$. Write $a,b$ for the minima of $\rho$ on the two tori. Then $0<a$, the first torus lies in $\{a\le\rho<b/2\}$ and the second in $\{b\le\rho<\varepsilon\}$.
+\item On each torus there are angular coordinates $q=(x,u)\in\T^2$, $\T=\R/2\pi\Z$, with $u=\ang$, such that the field lines have irrational slope $\dd x/\dd u=\iota$ and $|\iota|\ge1/3$. The physical poloidal angle of the displacement from $\axis$ has degree one in $x$ and zero in $u$. Every poloidal loop at fixed $u$ has zero circulation.
+\item For each torus take the path component of its complement containing $\axis$. These are open regions with compact closures. The outer region contains the closure of the inner one. For every $L>0$ the trajectories of $L\V$ starting in either region exist uniquely for all time and stay there.
+\end{enumerate}
+The choices can be made so that the two-species assertion of Theorem~\ref{particles} holds. The pressure results below apply separately to either selected torus.
+\end{theorem}
+
+The degree convention matters. Adding an integral multiple of $u$ to a poloidal coordinate changes the apparent transform by an integer. Theorem~\ref{main} uses a common geometric reference circle for the two measurements. It supplies two barriers and leaves room for complicated dynamics between them.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.89,>=stealth]
+
+\foreach \r in {.49,1.36,2.25}\draw[gray,dashed] (0,0) circle (\r);
+\draw[inkblue,very thick,fill=inkblue!6,fill opacity=.65] plot[smooth cycle,samples=90,domain=0:356] (\x:{1.84+.18*cos(3*\x)+.085*sin(2*\x)});
+\draw[inkblue,very thick,fill=white] plot[smooth cycle,samples=90,domain=0:356] (\x:{.60+.07*cos(2*\x)+.025*sin(3*\x)});
+\draw[gray,dashed] (0,0) circle (.49);
+\fill[copper!25] (0,0) circle (.35);
+\fill (0,0) circle (.05);
+\draw[->] (0,0)--(35:2.6) node[right] {$\rho$};
+\node[below] at (0,-2.35) {A meridional section};
+\begin{scope}[shift={(4.25,-1.6)},x=1.04cm,y=1.3cm]
+\draw[->] (-.15,0)--(6.65,0) node[right] {$u$};
+\draw[->] (0,-.1)--(0,3.1) node[above] {$|\V|$};
+\fill[copper!13] plot[domain=1.94:4.34,samples=100] (\x,{1.7+.95*cos(57.2958*\x)}) --cycle;
+\draw[inkblue,very thick] plot[domain=0:6.283,samples=100] (\x,{1.7+.95*cos(57.2958*\x)});
+\draw[copper,dashed] (0,1.355)--(6.28,1.355) node[right] {$h$};
+\foreach \x/\l in {1.94/{-\theta},3.14/0,4.34/\theta}{
+\draw (\x,.05)--(\x,-.05) node[below] {$\l$};}
+\draw[<->,copper,thick] (2.23,1.21)--(4.05,1.21);
+\node at (3.14,-.8) {A longitudinal well};
+\end{scope}
+\end{tikzpicture}
+\caption{Two uses of the circular axis. On the left the launch tube (ochre) lies inside both swept boundaries. On the right an axial particle reflects where $2-\cos u=h$. The section shapes and turning angle are schematic.}
+\end{figure}
+
+We use two further pieces of the construction. First, a nonzero twist makes invariant curves available on arbitrarily small scales. Secondly, control of the rotation numbers lets us solve a signed equation along the field on each curve after it has been swept out to a torus. The latter equation will determine the linear response to pressure. It will also tell us how closely the points where all maximal lifts agree to first order must approach any prescribed point of the torus (Theorem~\ref{thm:anchor-net}). We give the mathematical argument, treating the longer, linked Lean estimates as lemmas.
+
+\section{Making the magnetic surfaces}
+\subsection{A mirror and a rotating quadrupole}
+In the plane $z=0$ put $r=\sqrt{x^2+y^2}-1$ and $h(u)=2-\cos u$. Prescribe
+\begin{align*}
+ p|_{z=0}&=-\sin u+
+ \left(-\tfrac14\sin u-\tfrac54 h(u)\sin(6u)\right)r^2+O(r^3),\\
+ \partial_zp|_{z=0}&=\tfrac52 h(u)\cos(6u)\,r+O(r^2).
+\end{align*}
+Arbitrary finite jets of this kind, with trigonometric polynomial coefficients, can be fitted by planar polynomials. For frequency $j\ge0$ multiply the real or imaginary part of $(x+iy)^j$ by a polynomial in $x^2+y^2-1$. In the radial variable the factors are $(1+r)^j$ and powers of $2r+r^2$, giving a triangular system with nonzero diagonal. For planar data $f,g$ the extension
+\[
+ p=\sum_{j\ge0}(-\Delta_{xy})^j
+ \left(\frac{z^{2j}}{(2j)!}f+\frac{z^{2j+1}}{(2j+1)!}g\right)
+\]
+terminates. Thus the construction takes place among actual harmonic polynomials. The prescribed first derivatives give $h(u)$ on the circle.
+
+The transverse linear equation is particularly simple after removing the scalar change of area. Indeed, linearizing the field-line equation in azimuth gives the transverse Hessian divided by $h$. Its scalar part is $-h'/2h$, by Laplace's equation. Multiplying the variation by $\sqrt h$ leaves the matrix
+\[
+ \tfrac52\begin{pmatrix}-\sin6u&\cos6u\\\cos6u&\sin6u\end{pmatrix}.
+\]
+In coordinates rotating through $3u$ this becomes the constant matrix with off-diagonal entries $5/2+3$ and $5/2-3$ and zero diagonal. Its eigenvalues are $\pm i\omega$, $\omega=\sqrt{11}/2$. In particular no nonzero vector is fixed by any positive iterate of the linear return.
+
+\subsection{What the higher coefficients do}
+For a field line launched with displacement $v$ in the section $u=0$, let $\gamma_v$ be its azimuthal parametrization. The single-pass action at level $h(\theta)$ is
+\[
+ J(v)=\int_{-\pi}^{\pi}|\gamma'_v(u)|
+       \sqrt{\big(h(\theta)-|\V(\gamma_v(u))|\big)_+}\,\dd u .
+\]
+At zero displacement the two roots are $\pm\theta$. The choice $0<\theta<\pi$ makes both simple. We use the following construction result.
+
+\begin{lemma}\label{control}
+The remaining polynomial data and a level $\theta$ can be chosen so that $J$ has a strict local maximum at zero. For the same field, in a smooth local chart tangent to the identity the one-turn map has the form
+\[
+ z\longmapsto Mz+\tau I(z)\mathcal J Mz+o(|z|^3),\qquad |\tau|\ge300\pi/11 ,
+\]
+where $M$ is the linear return,
+$I(z)=(B_0z_1^2/A_0+A_0z_2^2/B_0)/2$ and
+$\mathcal J z=(A_0z_2/B_0,-B_0z_1/A_0)$. Here $A_0,B_0>0$, $A_0B_0=2$ and $A_0/B_0=(5/2+3)/\omega$.
+\end{lemma}
+\begin{proof}[Proof using the polynomial control estimates]
+The cancellation and interpolation calculation in \lean{Target}{the target construction} chooses $\theta$ so that the linear action response vanishes in every transverse direction. The cubic data can then prescribe the change in the quadratic term of $J$ in a transported frame, by \lean{Quadratic}{prescribe_change}. At moving simple roots one must control the moving integral as well as the variation of the integrand. The proof factors the two end zeros and transfers the interval between the roots to a fixed one. The quadratic expansion remains valid for convergent varying launch directions. Prescribe the change which makes the resulting coefficient $-z_1^2-z_2^2$ in that frame. A sequence contradicting strict maximality would have a subsequence of normalized directions converging to a unit vector, contradicting this expansion \cite{PL}.
+
+For the magnetic return, the quadratic terms can be cancelled because the irrational linear rotation has no quadratic resonance. In circular coordinates the resonant cubic monomial is $z^2\bar z$. Preservation of flux excludes its radial component. Indeed, a nonzero radial coefficient would move every point on the boundary of a sufficiently small disk strictly to the same side, contradicting preservation of its positive weighted area. The calculation of the remaining phase in \lean{Nonlinear}{the normalized return} gives a change of $300\pi/11$ in the mean coefficient when the quartic control increases from zero to one. In the normalization of the lemma the twist is twice this mean. At least one of the two choices therefore works. This control leaves the quadratic action term fixed. The simultaneous choice and the full-plane remainder are given by \lean{MagneticTwist}{magnetic_twist_construction}.
+\end{proof}
+
+\subsection{Why small twist suffices}
+Put the action equal to $s^2 I$, $1\le I\le5$. The rescaled angular and action map has the form
+\[
+ P_s(\alpha,I)=(\alpha+2\pi\omega+s^2\tau I,I)+s^2 E_s(\alpha,I).
+\]
+The estimates on the smooth Taylor remainder give $E_s\to0$ through each required finite derivative order. Take $r\in[2,4]$ such that $\Omega=2\pi\omega+s^2\tau r$ satisfies
+\[
+ j|e^{ij\Omega}-1|\ge s^2|\tau|/(4\pi)\quad(j=1,2,\ldots).
+\]
+For example, in the available interval of rotation numbers of length $\ell$, choose $(m+\sqrt2)/N$ with $N=\lceil1/\ell\rceil$ and an appropriate integer $m$. The lower bound follows from the nonzero integer norm of an approximation to $\sqrt2$ and the chord bound \lean{GoodFrequency}{good_frequency}.
+
+\begin{lemma}[Small twist]\label{twist}
+For all sufficiently small nonzero $s$ there is a $C^{17}$ embedded rotating section curve. Its angular parametrization is a degree-one lift and its rotation is $\Omega$.
+\end{lemma}
+\begin{proof}
+We recall the estimates of \lean{CircleTheorem}{circle_theorem} that make the small-divisor argument uniform in $s$. Set $\lambda=s^2$, write $X^+(\alpha)=X(\alpha+\Omega)$ and allow a translation $\lambda c$ in action. The defect is
+$R=P_s(X)-X^+-\lambda c e_2$.
+Correct in the moving frame by $v=X'\xi+e_2 h$. Differentiating the defect gives $DP_s(X)X'=(X')^++R'$. Dropping $R'\xi$ from the linear system leaves a triangular difference equation. A positive gauge, obtained by solving for the centred logarithm of the normal coefficient, changes its diagonal multiplier to a constant $\mu\ge1/4$.
+
+For $v^+-\mu v=\lambda(f-\bar f)$ the nonconstant Fourier modes divide by $e^{ij\Omega}-\mu$. The squared modulus is $(1-\mu)^2+\mu|e^{ij\Omega}-1|^2$. Hence three derivatives of the forcing suffice to bound the solution uniformly. Two successive inversions occur. The two scalar means are solved together, with determinant of modulus at least $|\tau|/4$ by \lean{BoundedMeans}{the mean estimates}. This includes $\mu=1$.
+
+The defect after the unsmoothed correction is exactly
+$\xi R'+\lambda(E_s(X+v)-E_s(X)-DE_s(X)v)$.
+For clarity we record the smoothing step. At stage size $k$ the scaled defect has norm at most $k^{-64}$. The estimates in \lean{VectorSizes}{the frame reconstruction} and \lean{StageResidual}{the residual bound} give corrections of size at most $k^{-52}$ and $\|\xi R'\|_\infty\le\lambda k^{-104}$. Project the vector correction to Fourier modes through $N=\lfloor k^{3/2}\rfloor$. The order-258 bounds $k^{276}$ for the scaled residual, correction and linear perturbation of the correction give tails of order $k^{276}(N+1)^{-256}$. The shift commutes with projection. The resulting commutator with the variable coefficient still carries the factor $\lambda$. These bounds close the next stage at size $N+1$ by \lean{Advance}{Estimates.advance}. The increments are summable, and the uniform bounds through order 20 give convergence through order 17 by Fourier interpolation. The angular map remains invertible. Finally the return preserves section flux. A translated graph with nonzero vertical offset would be disjoint from its image and enclose strictly more or strictly less flux. Thus $c=0$.
+\end{proof}
+
+
+\subsection{Closing the seam and measuring the winding}
+\begin{proof}[Proof of the magnetic assertions in Theorem~\ref{main}]
+Write $Z$ for the section curve and $\Phi_u$ for the angular field-line flow from zero. In the original labels the displacement in the meridian plane is
+\[
+ Y(x,u)=\Phi_u\big(Z(x-\Omega u/(2\pi))\big).
+\]
+The shift in the argument cancels the return at $2\pi$. Uniqueness identifies the two local charts across the seam, with their derivatives. Flow injectivity separates points in each section. If the poloidal derivative vanished at one point, differentiating the return relation would propagate the zero along an irrational orbit. Continuity would force the entire section derivative to vanish. This contradicts injectivity. Positive cylindrical radius gives an independent azimuthal tangent.
+
+The initial ellipse runs clockwise. Its winding survives the near-identity chart and the degree-one change of parameter. The two increments of the argument of $Y$ are therefore $-2\pi$ and $2\pi k$ for some integer $k$. Substitute $ku-x$ for the old label. The new windings are $(1,0)$ and $\iota=k-\Omega/(2\pi)$. Since $3/2<\omega<5/3$, for small scales every integer is at least $1/3$ away from $\Omega/(2\pi)$. In each meridian the angle term in \eqref{field} vanishes on tangent vectors and $\dd p$ integrates to zero.
+
+Choose the outer torus first. Its minimum distance $b$ is positive by compactness. Choose the inner one within $b/2$. To see that the inner component cannot reach distance $b/2$, consider the winding of each section boundary about a point of a proposed escape path in the same meridian. This winding is locally constant until the path hits the boundary. It starts at one and is zero outside the enclosing disk. The same argument confines the outer component. The tubes below the respective minimum radii belong to the components by radial contraction to $\axis$. This proves the nesting, including the inner closure. The closures are compact and avoid the singular line. Tangency and local uniqueness prevent crossing in either time direction. Continuation in the compact set gives the global assertion. See \lean{IrrationalTorus}{IrrationalTorus}, \lean{PhysicalAngle}{physical winding} and \lean{NestedCores}{nested_cores}.
+\end{proof}
+
+\section{How long does a particle stay inside?}
+Take the collisionless guiding-centre model of Littlejohn \cite{L} at zero electric field. With $B_L=L\V$, $b_L=B_L/|B_L|$, mass $m$, charge $Q$, parallel velocity $v$ and constant magnetic moment $\mu$, write
+\[
+ B^*=B_L+(mv/Q)\operatorname{curl} b_L,\qquad B^*_\parallel=b_L\cdot B^* .
+\]
+The equations used here are
+\[
+ \dot X=\frac{v B^*+(\mu/Q)b_L\times\nabla|B_L|}{B^*_\parallel},
+ \qquad \dot v=-\frac{\mu B^*\cdot\nabla|B_L|}{mB^*_\parallel}.
+\]
+In vacuum $b_L\cdot\operatorname{curl} b_L=0$ wherever $B_L\ne0$. Thus the denominator is $|B_L|$. Set $E=mv^2/2+\mu|B_L(X)|$, $\kappa=1/h(\theta)$ and $X_\theta=(\cos\theta,\sin\theta,0)$.
+
+\begin{theorem}\label{particles}
+Fix the geometry of Theorem~\ref{main}. Choose two positive masses, $\alpha,\beta\in(0,1)$ and a positive energy ceiling $M$. Put $r=\alpha a$ and $w=\beta r$. There are $R_0>0$ and $0<d_0<\kappa$ with the following property. Choose $0<R\le R_0$, $0<d\le d_0$ and $0<e_0<e_1\le M$. Use for each species the birth window
+\begin{equation}\label{window}
+ |X-X_\theta|\le R,\qquad e_0\le E\le e_1,\qquad
+ \left|L\mu/E-\kappa\right|\le d.
+\end{equation}
+There is a common upper bound $P>0$ on the longitudinal reference periods. For any two nonzero charges, positive temperatures $T$ in energy units and positive integer $N$, the following hold for both species for every sufficiently large $L$.
+\begin{enumerate}
+\item The window has positive finite mass for $|B_L(X)|e^{-E/T}\,\dd X\,\dd v\,\dd\mu$. Each birth has two regular reference mirrors.
+\item A guiding-centre orbit exists through $NP$. Every solution from that birth, including a partial one up to that time, stays inside the inner region with $\rho<w$. The diameter of its attained radii on any nonempty subset of the time interval is at most $w$, even when all partial solutions are included.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We explain how the bounds in \lean{ConfinedConstruction}{confined_construction} are obtained. At fixed energy use the launch point in the section as a two-dimensional label $z$. Factoring the parallel kinetic energy between two simple mirrors gives a positive smooth factor times the two distances to the endpoints. Replacing the azimuth by the midpoint plus the half-width times a cosine removes the two square roots. Using the signed sine for the velocity joins the two legs without dividing by $v$. The resulting phase clock is bounded above and below by positive constants on a smaller compact family \lean{EnergyClock}{including the mirrors}.
+
+In the unit mass and moment coordinates let $\eta$ be inverse charge. At $\eta=0$ the launch label returns to itself. The first variation $Y$ of its return is tangent to the level sets of the bounce action. One way to see the cancellation is to pull back the parallel one-form $v b_L\cdot\dd X$ to the phase and label coordinates. In the exterior derivative, its mixed component integrates over a full phase to a label derivative of the action, since the phase derivative of the periodic label component integrates to zero. The transverse magnetic flux form applied to $Y$ therefore gives a scalar multiple of $\dd_z J$. Evaluation on $Y$ gives zero by skew symmetry. The proof of \lean{ReducedDrift}{the reduced drift estimate} performs the calculation before division by the phase clock.
+
+Consequently the loss of action per complete return is bounded by $C\eta^2$ on a compact launch disk. The negative quadratic term in Lemma~\ref{control} gives a positive action gap between a smaller launch set and an enclosing annulus. This persists on shrinking the energy interval about the reference level. The return moves labels by $O(|\eta|)$, so a first exit cannot jump across the whole annulus. Summing losses keeps the orbit inside for $n\eta^2$ sufficiently small. Continuity of the partial arcs controls the distances between returns. The positive lower clock bound converts the count to elapsed time. Initial partial arcs allow births on either leg of the bounce. The verification in \lean{ContractOrbit}{the Cartesian equations} also supplies local uniqueness, hence control of partial solutions.
+
+Finally replace $(B_L,\mu,Q)$ by $(\V,L\mu,LQ)$ in the equations. This leaves the trajectories unchanged. For $\nu=L\mu$ put $c=\sqrt{\nu/m}$. A unit mass and moment trajectory at inverse charge $mc/(LQ)$ gives $(X(ct),c\,v(ct))$ in the rescaled model. By \eqref{window}, $c$ lies between strictly positive finite bounds independent of $L$. The pitch controls the unit-system energy $E/\nu$, and the speed bounds give a common upper reference period. The inverse-square time estimate now exceeds $NP$ for large $L$. The moment Jacobian $\dd\mu=\dd\nu/L$ cancels the amplitude in the density. Compactness bounds the mass above, and a nonempty open subset of the window with positive density gives a strict lower bound. The \lean{WidthConstruction}{radial estimate} puts all reached radii in $[0,w)$, which proves both the diameter bound and inclusion in the inner component.
+\end{proof}
+
+Two qualifications affect the interpretation. A reference bounce follows a field line with transverse drift suppressed. A drifting orbit need never close. Also the order of the last two quantifiers is $\forall N\,\exists L_0(N)$. The result gives neither an operating field strength nor a fraction of a plasma with independently prescribed spatial and velocity distributions.
+
+\section{Pressure on one of the tori}\label{pressure}
+Let $K:\R^2\to\R^3$ be either angular parametrization, extended periodically, and henceforth write $B=\V\circ K$. Put $D=(\iota,1)$. There is a positive periodic clock $w$ with $\dd K(D)=wB$. For a scalar $F$ on the cover define $\grad F$ as the tangent vector determined by
+\[
+ \grad F\cdot \dd K(v)=\dd F(v).
+\]
+Call a tangent field a closed trace of period $m$ if it has this form with
+\begin{equation}\label{period}
+ F(x+2\pi,u)=F(x,u),\qquad F(x,u+2\pi)=F(x,u)+m .
+\end{equation}
+The seed potential $2u+p\circ K$ has period $4\pi$. With permeability $\mu_0>0$ let
+\[
+ t=\frac{\mu_0(p_i-p_o)}{L^2}.
+\]
+If the inside field remains $LB$, a tangential outside field $LO$ balances total pressure precisely when
+\begin{equation}\label{balance}
+ |O|^2=|B|^2+2t .
+\end{equation}
+This is a Hamilton--Jacobi problem on a prescribed surface. The construction of equilibria in toroidal domains in \cite{ELP} also involves solving a volume problem. Our boundary conditions alone do not supply such a solution.
+
+\subsection{Why changing just the amplitude fails}
+We can choose the surfaces so small that the strengths at azimuths $0$ and $\pi$ differ, since the limiting values on the axis are $1$ and $3$. For constants $a_1,a_2$ a pressure jump between $a_1 B$ and $a_2 B$ would make $(a_2^2-a_1^2)|B|^2$ constant. Thus the jump vanishes. The hypothesis is built into \lean{PressureObstruction}{NoRescaling} for both selected surfaces.
+
+\begin{lemma}\label{signed}
+For $0\le n\le13$ and periodic $g\in C^{n+4}$ there exists a closed trace $X\in C^n$ with $B\cdot X=g$. Its period $m$ satisfies $2\pi m=\int_{(-\pi,\pi]^2}wg$.
+\end{lemma}
+\begin{proof}
+In straight coordinates integrate $wg$ along $D$. Writing $J_g(x,u)=\int_0^u(wg)(x+s\iota,s)\,\dd s$, the initial values $V$ must satisfy
+\[
+ V(x+2\pi\iota)-V(x)=J_g(x,2\pi)-m .
+\]
+The mean determines $m$. For the other modes use the divisor estimate of Lemma~\ref{twist}, unchanged by sign and integral relabelling. Division costs at most one power of the frequency. Three derivatives suffice for absolute convergence through the desired order of the primitive. The particular clock used here has the needed regularity from the angular field equation and $K\in C^{17}$, since it is the reciprocal of the angular velocity. The formula $F(x,u)=V(x-u\iota)+J_g(x-u\iota,u)$ gives \eqref{period} and $\dd F(D)=wg$. Inverting the surface Gram matrix gives $X=\grad F$, costing one more derivative. See \lean{SolveTrace}{solve_trace}.
+\end{proof}
+
+\begin{proposition}\label{quartic}
+With the inside field fixed there are closed traces $U(t)$ polynomial of degree at most four in $t$ with
+\[
+ |U(t)|^2=|B|^2+2t+O(|t|^5)
+\]
+uniformly on the torus. If both sides may change, there are $C^{13}$ closed traces giving exact balance for all sufficiently small $|t|$.
+\end{proposition}
+\begin{proof}
+Put $U=B+tX+t^2Y+t^3Z+t^4W$. Apply Lemma~\ref{signed} successively using the following right sides.
+\[
+\begin{array}{c|cccc}
+ & X&Y&Z&W\\ \hline
+ B\cdot{} &1&-|X|^2/2&-X\cdot Y&-X\cdot Z-|Y|^2/2\\
+ \text{regularity}& C^{13}&C^9&C^5&C^1
+\end{array}
+\]
+These cancel the coefficients through degree four. Compactness bounds the rest. For varying sides take $B-tX/2$ and $B+tX/2$. Their squared norms differ by $2t$, and their periods stay positive near zero. Both fields are nonzero there. For either trace $Y_0$ the symmetry of the tangential block of its derivative follows by differentiating $Y_0\cdot\dd K=\dd F$. Complete this block to a symmetric matrix by reflection in the two mixed entries and fix the last diagonal entry by zero trace. This yields a compatible vacuum first derivative pointwise \lean{VacuumJet}{on the surface}.
+\end{proof}
+
+In physical units the residual pressure in the fixed-interior construction is $O(|\mu_0(p_i-p_o)|^5/(\mu_0 L^8))$. Changing both traces loses the identification of the inside trace with our confined vacuum field.
+
+
+\section{Choosing the period before solving the equation}
+For $t\ge0$ put $A_t(q)=\sqrt{|B(q)|^2+2t}\,\dd K_q$. Use the maximum norm on the angular plane and Euclidean length in space. A potential is \emph{dominated} if
+\begin{equation}\label{dom}
+ F(y)-F(x)\le \sup_{z\in[x,y]}|A_t(z)(y-x)|
+\end{equation}
+on every segment. Subdivision gives the corresponding integral bound. A differentiable function is dominated precisely when $\dd F(v)\le |A_t v|$ everywhere. Write $m_*(t)$ for the supremum of the periods of dominated potentials satisfying \eqref{period}.
+
+\begin{theorem}\label{pressureperiod}
+The supremum is attained. For $t>0$ it exceeds $4\pi$. There is a Lipschitz potential $F$ with this maximal period such that, at every point $q$,
+\begin{enumerate}
+\item if a differentiable test $G$ touches $F$ from above, $|\grad G|^2\le |B|^2+2t$ at $q$,
+\item if it touches from below, equality holds.
+\end{enumerate}
+In particular $O=\grad F$ satisfies \eqref{balance} at every differentiability point, hence almost everywhere. Every classical solution with positive period has period $m_*(t)$. As $t\downarrow0$,
+\[
+ m_*(t)=4\pi+at+bt^2+ct^3+dt^4+O(t^5),
+\]
+where $a,b,c,d$ are the periods of $X,Y,Z,W$ in Proposition~\ref{quartic} and $a>0>b$.
+\end{theorem}
+A test through $q$ is required to agree there and lie on the specified side in some neighbourhood. Differentiability is required at $q$. The two inequalities in the usual viscosity definition are respectively $\le$ and $\ge$. Domination also gives $\le$ at a lower contact by comparing forward increments, explaining the equality above.
+
+\begin{proof}
+The seed potential is admissible. When $t>0$ we can multiply it by a constant slightly larger than one by compactness. The periodic metric gives a common Lipschitz bound, hence an upper bound on all periods. Normalize a maximizing sequence at the origin and pass to a locally uniform limit. All inequalities and increments pass to this limit.
+
+Call a maximizing potential a maximal lift. An \emph{anchor} is a point where no maximal lift has a positive local margin, that is, where no maximal lift satisfies \eqref{dom} locally with the right side replaced by
+$|A_t(x)(y-x)|-\delta\|y-x\|$ for some $\delta>0$. Write $S_t$ for the set of anchors. The complement is open. If the complement covered the torus, average finitely many maximal lifts with margin neighbourhoods covering a closed cell. The average saves a fixed positive multiple of $\|y-x\|$ locally in \eqref{dom}. It would therefore remain dominated on adding a sufficiently small positive multiple of $u$. Local domination implies global domination by subdivision, contradicting maximality.
+
+Fix an anchor $q_0$ and any maximal lift. Prescribe its values on $q_0+(2\pi\Z)^2$. Take the supremum of all dominated functions bounded by the prescribed values there. This is finite by \eqref{dom}, still dominated and equal to the given lift on the lattice. Translating by a period and subtracting the appropriate increment preserves the admissible family. Thus the envelope $F$ has the desired increments.
+
+Suppose a lower test has $|\grad G|<\sqrt{|B|^2+2t}$ at $q$. Its affine tangent has a strict cost margin by injectivity of $\dd K$ and compactness of the unit sphere. In a small ball subtract a small multiple of $\|x-q\|$ from the tangent, then raise it by a smaller constant times the radius. Differentiability of the test ensures the resulting function is below $F$ on the boundary, while it exceeds $F$ at the centre. The triangle inequality and continuity of $A_t$ preserve a positive margin on the ball. Taking the maximum with $F$ inside and keeping $F$ outside preserves domination, by cutting segments at the sphere. Off the lattice this contradicts the envelope property. On the lattice repeat the change on disjoint translates. The new function has the same increments and has margin near the centre, contradicting the anchor property. This proves the lower test assertion. For an upper test use the backward increment in \eqref{dom}. These are the arguments of \lean{CriticalViscosity}{critical_viscosity} and \lean{ViscosityPressure}{pressure_tests}.
+
+For comparison, a closed trace $Y_0=\grad H$ of positive period $\ell$ with $|Y_0|^2\ge|B|^2+2t$ gives $m_*(t)\le\ell$. Indeed, at a minimum of the periodic difference $F-(m_*/\ell)H$ the scaled trace satisfies the lower test equality. Conversely a trace with the opposite norm inequality is dominated. This gives uniqueness of the positive classical period. The quartic trace stays bounded away from zero for small $t$. Multiplication by $1\pm C t^5$ for sufficiently large $C$ gives the two comparison inequalities, proving the expansion. Finally Lemma~\ref{signed} gives $2\pi a=\int w$ and $2\pi b=-\int w|X|^2/2$.
+\end{proof}
+
+Every level of the maximizing potential will meet $S_t$. Even the restriction of its derivative to a single poloidal loop requires care. The restricted potential is Lipschitz on each loop, so its one-dimensional derivative integrates to zero. Identifying this derivative with the two-dimensional differential evaluated on the loop tangent uses Fubini and gives zero circulation of the surface representative for almost every $u$.
+
+\section{How the trace responds to a small jump}
+\begin{theorem}\label{response}
+Let $Q=(-\pi,\pi]^2$. For each $t>0$ choose a tangent trace $O_t$ given almost everywhere by a Lipschitz potential of period $m_*(t)$ and satisfying \eqref{balance} almost everywhere. Then
+\[
+ \int_Q\left|\frac{O_t-B}{t}-X\right|^2\dd q\longrightarrow0 .
+\]
+For each $\epsilon>0$ the angular area where the unit directions of $O_t$ and $B$ differ by at least $\epsilon$ is $o(t^2)$.
+\end{theorem}
+\begin{proof}
+All integrals in this proof are over $Q$. For a trace $O$ of period $m$, integration along the two coordinates gives $\int w B\cdot O=2\pi m$. Thus
+\[
+ E(t)=\int w|O_t-B|^2=4\pi(4\pi+at-m_*(t)),\qquad
+ E(t)/t^2\longrightarrow -4\pi b=\int w|X|^2 .
+\]
+How do we recover the direction from this scalar identity? Write $X=\dd K(V)$ and solve
+$\dd H(D)=w(V_1-\iota V_2)$ with zero poloidal increment as in Lemma~\ref{signed}. Let $\beta=wV_2+H_x$. For $O=\grad F$,
+\[
+ \int w(X-\beta B)\cdot O
+   =\int (H_u F_x-H_x F_u)=0.
+\]
+Indeed, integrate by parts moving the derivatives of $F$ onto $H$. The mixed derivatives cancel and the only possible period term is a multiple of the poloidal increment of $H$, which vanishes. The calculation is valid for Lipschitz $F$ by absolute continuity on slices. Apply the identity to $O_t-B$ and to $X$. Using $B\cdot(O_t-B)=t-|O_t-B|^2/2$ gives
+\[
+ 0\le\int w|O_t-B-tX|^2
+ \le (1+t\|\beta\|_\infty)E(t)-t^2\int w|X|^2 .
+\]
+Divide by $t^2$ and use $\inf w>0$. The direction assertion follows since $B$ is bounded away from zero, $X$ is bounded and the squared remainder has integral $o(t^2)$. See \lean{TransverseTest}{the transverse test} and \lean{AngularResponse}{angular_response}.
+\end{proof}
+
+\begin{theorem}\label{uniform}
+For the viscosity lifts of Theorem~\ref{pressureperiod}, $|\grad F-B|$ tends to zero uniformly over their differentiability points as $t\downarrow0$. For sufficiently small $t>0$ there is a bi-Lipschitz homeomorphism $H$ of the angular cover commuting with the two period translations, with $H(q)-q$ parallel to $D$, such that
+\[
+ F(q)=\frac{m_*(t)}{2\pi}H(q)_2 .
+\]
+\end{theorem}
+\begin{proof}
+We give the scale argument because convergence in mean square alone allows large errors on small sets. Write $A=A_t$. On $0\le t\le1$ there are uniform constants $c,C>0$ with $c\|v\|\le |A(q)v|\le C\|v\|$ and $A$ is uniformly Lipschitz in $q$. For small $r$ every centre $q$ has a point $y$ at distance $r$ with
+\begin{equation}\label{cone}
+ F(q)-F(y)\ge |A(q)(q-y)|-C_1r^2 .
+\end{equation}
+Indeed minimize $F(z)+(1-Kr)\sqrt{|A(q)(z-q)|^2+\delta^2}$ on the closed ball. Taking $K$ large compared with the metric variation divided by $c$ makes an interior minimum impossible by the lower test inequality. Take $\delta$ of order $r^2$. The same comparison works on a ball about a centre displaced by at most $r$, with a larger constant.
+
+At a differentiability point let $W$ be the unit direction of $\grad F(q)$. Then $\dd F_q(v)=W\cdot A(q)v$. Start with \eqref{cone} at arbitrarily small scale, where differentiability forces the displacement direction in the frozen metric to approach $W$. Append a descending step of the current scale and double the scale. In \lean{IncomingDirection}{incoming_direction} the displacement at scale $s$ has length at most $s$, frozen length at least $cs/2$, and deficit at most $C_2s^2$. Indeed the two deficits add, and domination bounds the cost of the whole displacement from above with quadratic error. Thus the triangle inequality for the two frozen displacements has deficit $O(s^2)$. Polarization and the length lower bounds give a change of direction $O(\sqrt s)$. Summing the geometric series gives a displacement at scale $r$ with direction within $O(\sqrt r)$ of $W$.
+
+Let $F_0=2u+p\circ K$. For fixed $r$ and sufficiently small $t$, uniformly for $\|q-y\|\le r$,
+\[
+ F(q)-F(y)\le F_0(q)-F_0(y)+r^2 .
+\]
+To see this, follow $D$ forward from $y$ to within a chosen tolerance of a lattice translate of $q$. Irrationality and compactness give a uniform finite time for this tolerance. The toroidal translate is nonnegative for $r<1$ and small tolerance. Its period cost favours the inequality since $m_*(t)\ge4\pi$. Along the segment the excess cost over $\dd F_0(D)$ is at most $t\sup w$. First fix the tolerance, using the common Lipschitz bound, then shrink $t$. Comparing the descending displacement with the Taylor expansion of $F_0$ and using $A_t-A_0=O(t)$ shows its direction is also within $O(\sqrt r)$ of $B/|B|$ for $t\le r$. Now shrink $r$. Equation~\eqref{balance} gives the vector assertion.
+
+It follows that $\dd F(D)=wB\cdot\grad F$ is bounded below by a fixed $d>0$ at differentiability points. Fubini and absolute continuity give $F(q+sD)-F(q)\ge ds$ for $s\ge0$ along almost every translated line, and continuity gives the same bound on every line. Set $k=m_*/(2\pi)$ and $H(q)=q+(F(q)/k-q_2)D$. The inverse sends $y$ to $y+sD$ where $F(y+sD)=ky_2$. Existence, uniqueness and Lipschitz dependence of $s$ follow from the lower slope bound. The two periods give equivariance. This is \lean{PressureChart}{pressure_chart}.
+\end{proof}
+
+\section{What happens at a corner?}
+\begin{theorem}\label{regular}
+For $0\le t\le1$ the viscosity potential $F$ is differentiable at a point if and only if it admits a differentiable lower test there. Its gradient is continuous relative to its differentiability set. It belongs to $C^1$ if and only if $-F$ also solves the viscosity equation for $A_t$.
+
+At every point of $S_t$, all maximal lifts are differentiable and have the same derivative. Their common surface field is continuous on $S_t$ and satisfies \eqref{balance} there.
+\end{theorem}
+\begin{proof}
+At a common comparison point $y$ from \eqref{cone} bound the two increments to $q\pm v$ by domination. With $a=A(q)(q-y)$ and $b=A(q)v$, use
+\[
+ (|a+b|+|a-b|-2|a|)|a|\le |b|^2 .
+\]
+This follows by squaring and adding the two norm differences from $|a|$. Since $|a|\ge cr$, we get
+\begin{equation}\label{second}
+ F(q+v)+F(q-v)-2F(q)\le C_3(r^2+\|v\|^2/r),\qquad \|v\|\le r .
+\end{equation}
+Taking $r$ a large multiple of $\|v\|$ and then shrinking $\|v\|$ makes this upper bound arbitrarily small relative to $\|v\|$. At a lower contact the test bounds both increments from below. Thus each agrees to first order with the differential of the test. The converse uses $F$ itself.
+
+There is a uniform one-sided tangent estimate at differentiability points. Apply \eqref{second} at $q+v/2$ with increment $v/2$ and iterate, halving $v$ and multiplying $r$ by $2/3$. After multiplication by two at each step the two errors have ratios $8/9$ and $3/4$. Passing to the derivative at $q$ gives
+\[
+ F(q+v)-F(q)-\dd F_q(v)\le 9 C_3(r^2+\|v\|^2/r).
+\]
+Consequently the right side may be made $\epsilon\|v\|$ at all differentiability points simultaneously. Any limiting derivative along such points approaching $q$ supplies an upper support to first order there. In detail, if the limit is $P$, the maximum of $F(y)$ and $F(q)+P(y-q)$ is differentiable at $q$ with derivative $P$. Such limits exist by the Lipschitz bound and density of differentiability points. At a differentiability point the only possible limit is $\dd F_q$, proving relative continuity, also for the surface gradient by inversion of the Gram matrix.
+
+Apply this upper-test construction to $-F$ if it too is a viscosity solution. It supplies lower tests for $F$ everywhere, hence $F\in C^1$. Conversely a differentiable solution satisfies the norm equation, invariant under negation, and any differentiable test at contact has the same derivative. This proves \lean{Reversible}{reverse_iff}.
+
+Finally let $q$ be an anchor and $U$ any maximal lift. Reversal preserves the anchor condition with period negated. Indeed exchanging the two endpoints replaces $A(x)$ by $A(y)$, and continuity absorbs this change into half a putative positive margin. Repeat the envelope construction through $U(q)$ and through $-U(q)$ for the opposite period. This use of the construction needs only an anchor and an admissible lift. It gives a viscosity majorant of $U$ and a viscosity majorant of $-U$ touching at $q$. The latter supplies a differentiable lower test for $U$, hence for the former majorant. The two bounds squeeze $U$ to first order. Shift two maximal lifts by constants to agree at $q$ and take their maximum. It too is a maximal lift and therefore differentiable at $q$. Its differences from the original lifts have local minima there, so the derivatives coincide. Apply this to the chosen viscosity solution to obtain continuity and the pressure equation on $S_t$ \lean{PressureRegularity}{as claimed}.
+\end{proof}
+
+\InputIfFileExists{anchor-coverage.tex}{}{\InputIfFileExists{paper/anchor-coverage.tex}{}{}}
+\InputIfFileExists{anchor-density.tex}{}{\InputIfFileExists{paper/anchor-density.tex}{}{}}
+
+\section{What remains to be proved}
+Arbitrarily fine coverage by regular points as the pressure jump tends to zero does not exclude a corner for each fixed positive jump. The reverse equation in Theorem~\ref{regular} is for the negative of the very same potential. Constructing another solution with opposite periods leaves this issue open. Even a continuously differentiable potential would give only a continuous surface field. A vacuum extension requires additional compatibility and regularity. In particular a first derivative assigned point by point gives no thickness of an exterior region.
+
+A finite-pressure equilibrium and its stability, the currents producing a suitable field, and transport for a specified plasma remain separate questions. The compact invariant regions of Theorem~\ref{main} concern field lines. Theorem~\ref{particles} uses a collisionless reduced model, with no claim of an error estimate relative to Lorentz trajectories. Neither conclusion supplies a power balance.
+
+\section*{Formal proofs and provenance}
+This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the coverage and density arguments. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. Lean checks the formal statements, not their physical interpretation or this exposition.
+
+The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. With the two coverage results included, the targeted build at \texttt{7d7f9a0a} covered 541 modules and the axiom audit accepted 5,866 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
+
+\begin{thebibliography}{9}
+\bibitem{ELP}
+A.~Enciso, A.~Luque and D.~Peralta-Salas,
+\href{https://doi.org/10.4171/JEMS/1410}{MHD equilibria with nonconstant pressure in nondegenerate toroidal domains},
+J. Eur. Math. Soc. \textbf{27} (2025), 2251--2291.
+\bibitem{GP}
+S.~Gadgil and V.~P.~Pingali,
+\href{https://hexagonmath.org/2612.04185v1}{Exterior vacuum magnetic fields cannot be exactly quasisymmetric and twisted},
+Hexagon 2612.04185v1 (2026). Source released under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{L}
+R.~G. Littlejohn,
+\href{https://doi.org/10.1017/S002237780000060X}{Variational principles of guiding centre motion},
+J. Plasma Phys. \textbf{29} (1983), 111--125.
+\bibitem{PL}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean}{PlasmaLean}, Lean source, mathematical notes and verification scripts.
+\end{thebibliography}
+\end{document}
