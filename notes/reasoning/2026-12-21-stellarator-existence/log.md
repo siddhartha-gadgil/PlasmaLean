@@ -269,3 +269,11 @@ The [free-boundary argument](https://github.com/siddhartha-gadgil/PlasmaLean/blo
 [Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularEdgeFloor.lean) a limitation of the two-volume thermal example. The prescribed thin edge and transport scaling require more than 8,000 tesla at the outer face. With the same auxiliary cap a net loss fraction of even 1.3 parts per billion of the stated core cyclotron power is too large. This excludes the optically thin loss model for this example. Geometry and radiation inputs are assumptions in the scalar check.
 
 The targeted Lean 4.36.0 dependency closure covers 564 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,072 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Cancelling the current across two pressure steps
+
+The [two-step manuscript proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/pressure-stack.tex) gives two pressure sheets with opposite small toroidal currents, zero total current outside the plasma and finite external coils. The [ideal energy estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/stack-energy.tex) controls both interface displacements for a sufficiently close fixed conducting wall. The gaps are chosen successively and have no engineering lower bound.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularEdgeRatio.lean) a necessary power condition under the supplied drift-based diffusivity model. Even when the edge volume fraction and pressure are varied, less than 2.7 percent of gross core cyclotron emission may be lost. This constrains the heat model and leaves actual transport open.
+
+The targeted Lean 4.36.0 dependency closure covers 565 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,074 project declarations using only standard Lean axioms. The full library was not rebuilt.

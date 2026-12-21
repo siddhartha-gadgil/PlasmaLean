@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-40.md",
+ "report": "2026-12-21-progress-41.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · coils and operating limits",
-   "title": "Finite coils and a lower bound on the required field",
-   "lead": "The thermal example needs more than 8,000 tesla. The power budget excludes optically thin cyclotron losses.",
-   "progress": "The paper restores exact pressure balance for finite coils by varying the interface and external currents.",
-   "boundary": "The coil proof awaits formalization. Current density, support and clearance remain unbounded by the construction.",
+   "eyebrow": "G-4 · stepped pressure",
+   "title": "Cancelling the current across two pressure steps",
+   "lead": "Two small opposite sheet currents give zero total toroidal plasma current. The ideal energy estimate controls both interfaces with a close wall.",
+   "progress": "The paper selects the second surface and the exterior winding together. Finite coils preserve both pressure differences.",
+   "boundary": "The current is nonzero between the sheets. The heat model still excludes complete radiation escape.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "564",
+     "value": "565",
      "label": "modules in the targeted audit"
     }
    ],

@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Cancelling the current across two pressure steps](2026-12-21-progress-41.md)
+
 [21 December 2026 — Finite coils and a lower bound on the required field](2026-12-21-progress-40.md)
 
 [21 December 2026 — Checking the two-volume heat balance](2026-12-21-progress-39.md)
