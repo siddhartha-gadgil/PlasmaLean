@@ -15,6 +15,27 @@ $h(x)=d\cdot\nabla_y G(x,y)$ is a limit of fields of circular filaments. In fact
 \]
 away from the disk, by Stokes' theorem applied componentwise to the Biot--Savart integral. Divide by $-\mu_0\pi\epsilon^2$ and shrink the disk. Convergence on $\overline U$ holds through any fixed number of derivatives by separation. We allow signed currents.
 
+Here is a direct verification of the limit in the norm needed for the shape equation. Put $K=\overline U$ and write $P(z)=z/|z|^3$ for $z\ne0$. Choose orthonormal $u,v$ with $u\times v=d$. Write
+\[
+ q(t)=u\cos t+v\sin t,\qquad c_r(t)=y+r q(t).
+\]
+For small $r>0$ the loop is simple and misses $K$, by \lean{CoilShrink}{small_rings}. The Biot--Savart field of unit current is $B_r(x)=r A(r,x)$, where
+\[
+ A(r,x)=\frac{\mu_0}{4\pi}\int_0^{2\pi}q'(t)\times P(x-y-rq(t))\,\dd t
+\]
+by \lean{CoilCircle}{ring_field}. The integrand is smooth near $\{0\}\times K\times[0,2\pi]$. We can differentiate under the integral by \lean{CoilParam}{param_smooth} and \lean{CoilParam}{param_deriv}. The integral of $q'$ over a period is zero, so $A(0,x)=0$. For $M=DP(x-y)$ the angular integrals in \lean{CoilMoment}{ring_moment} give
+\[
+ \partial_r A(0,x)=\frac{\mu_0}{4}\big(u\times Mv-v\times Mu\big)
+                   =-\frac{\mu_0}{4}M d.
+\]
+The last equality uses symmetry and zero trace of $M$ and is checked for this kernel in \lean{CoilDipole}{dipole_formula}. This computes the sign and the factor in \lean{CoilShrink}{dipole_value}, since $\nabla_x h=Md/(4\pi)$.
+
+Why does this calculation give convergence of the derivatives as well? The quotient $A(r,x)/r$ extends smoothly across $r=0$ with the displayed value by \lean{CoilQuotient}{divided_smooth} and \lean{CoilRing}{divided_regular}. Write $j^n_K B$ for the list of derivatives of orders $0$ through $n$ on $K$, with the maximum of their uniform operator norms. Joint smoothness and compactness give continuity of this list in the parameter by \lean{CoilJet}{jet_continuous}. Hence \lean{CoilShrink}{ring_limit} gives
+\[
+ r^{-2} j^n_K B_r \longrightarrow -\mu_0\pi\,j^n_K\nabla_x h .
+\]
+We can take $n=s+2$. The formal calculation also permits arbitrary independent $u,v$, with $d=u\times v$.
+
 At fixed shape the response to $\nabla h$ is the tangential gradient of
 \[
  h|_\Sigma+N_o\partial_n h ,
