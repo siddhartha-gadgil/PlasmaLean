@@ -47,3 +47,7 @@ An independent [interval calculation](../scripts/check_circular_action.py) also 
 - [Closed-coil realization](theory/closed-coil-realization.md)
 
 **Assessment.** The combined construction deserves priority for rigorous independent scrutiny. Its most important unresolved question is whether the theoretically positive confinement region can be made physically substantial.
+
+## Independent review of the combined construction
+
+The [independent review](theory/circular-island-independent-review.md) found no fatal obstruction to local existence under the stated model assumptions. It supplies two clarifications needed for the argument. The invariant-curve theorem requires consistent angular units and an intersection property. The passage from quartic twist at the critical point to twist on a surrounding annulus requires derivative control. The review includes both arguments and leaves physical sizes and thresholds open.
