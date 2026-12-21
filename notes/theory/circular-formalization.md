@@ -7,10 +7,10 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, finite-turn field-line confinement, a periodic small-twist lift with intersection, frequency selection and the linear circle equation |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, finite-turn field-line confinement, a periodic small-twist lift with intersection, frequency selection and a first correction of the nonlinear circle equation |
 | Difficulty | Research. The nonlinear circle equation remains open in Lean. The bounce return and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -161,7 +161,54 @@ In the interval $[a,b]$ of possible rotation numbers $\Omega/(2\pi)$, take $N=\l
 $$\Delta U=s^2(\tau V+a),\qquad \Delta V=s^2(b-c),\qquad
 (a,b)=D_s(H(t),r+V(t)).$$
 
-[CircleEquation.solve_series](../../PlasmaLean/Design/CircularLinearSeries.lean) solves the linear problem for supplied Fourier data $a,b$ with the stated weighted absolute summability. The means fix $c=b_0$ and $V_0=-a_0/\tau$. Each nonconstant mode costs at most $4\pi q/|\tau|$ per inversion, with two inversions in the angular correction. Taking real parts supplies both sine and cosine. The loss of two frequency powers prevents a direct contraction estimate in a fixed norm from these bounds alone. The nonlinear composition, convergence and invertibility estimates remain open. MagneticTwist.stable_of_circle takes the nonlinear assertion as an explicit hypothesis. No invariant-curve axiom was added.
+[CircleEquation.solve_series](../../PlasmaLean/Design/CircularLinearSeries.lean) solves the linear problem for supplied Fourier data $a,b$ with the stated weighted absolute summability. The means fix $c=b_0$ and $V_0=-a_0/\tau$. Each nonconstant mode costs at most $4\pi q/|\tau|$ per inversion, with two inversions in the angular correction. Taking real parts supplies both sine and cosine. The loss of two frequency powers prevents a direct contraction estimate in a fixed norm from these bounds alone. The next results address the nonlinear error and the passage to a limit. Uniform estimates along the iteration remain open. MagneticTwist.stable_of_circle takes the nonlinear assertion as an explicit hypothesis. No invariant-curve axiom was added.
+
+### Correcting an approximate circle
+
+[MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean) proves that the actual magnetic return admits a first correction at every sufficiently small nonzero scale. It uses ten derivatives of the periodic error. There is no assumption of a Fourier representation or a pre-existing invariant graph in this result.
+
+Write $\lambda=s^2$ and use a superscript $+$ for translation by $\Omega$. For an approximate lifted embedding $X$ and translation parameter $c$, write
+
+$$R=F_s(X)-X^+-\lambda c e_2,\qquad W=X',\qquad v=W\xi+e_2 h.$$
+
+The shifted tangent has slope $p=W_2^+/W_1^+$. Put $k=(\tau,0)+DE_s(X)e_2$ where $E_s$ denotes the small periodic error inside the twist factor. [FrameStep](../../PlasmaLean/Design/CircularNewtonFrame.lean) solves for two periodic functions and a scalar $b$ by imposing
+
+$$W_1^+(\xi^+-\xi)=R_1+\lambda k_1 h,\qquad
+h^+-A h=R_2-pR_1-\lambda b,\qquad A=1+\lambda(k_2-p k_1).$$
+
+The resulting defect at $(X+v,c+b)$ is exactly
+
+$$\xi R'+\lambda(E_s(X+v)-E_s(X)-DE_s(X)v).$$
+
+[FrameStep.quadratic](../../PlasmaLean/Design/CircularNewtonEstimate.lean) bounds its norm by $2\lambda a^2$ if $|\xi|,\|v\|\le a$, $\|R'\|\le\lambda a$, both actions are in $[1,5]$ and the second derivative bound is at most one. A bound on the old defect alone does not control its derivative.
+
+### Solving for the correction
+
+[Periodic Fourier inversion](../../PlasmaLean/Design/CircularQuantitative.lean) solves $v^+-\mu v=\lambda(f-\bar f)$ for $\mu\ge1/4$ with $\|v\|_\infty\le K(\tau)\|f^{(3)}\|_\infty$. The constant is uniform in scale, rotation satisfying the divisor bound and multiplier. [Regularity transfer](../../PlasmaLean/Design/CircularCenteredRegular.lean) gives $k$ derivatives for a continuous solution when the forcing has $k+3$. The proof integrates the solutions of differentiated equations. It uses periodicity and density of irrational shifts to handle the constant ambiguity.
+
+[The frame solver](../../PlasmaLean/Design/CircularCorrection.lean) first solves for a positive function $g$ with $A g=\mu g^+$ by centering $\log A/\lambda$ and exponentiating. Substituting $h=g\eta$ gives
+
+$$\eta^+-\mu\eta=\lambda(B-Pb),\qquad \xi^+-\xi=\lambda(D+C\eta),$$
+
+where $P=1/g^+$, $B=(R_2-pR_1)/(\lambda g^+)$, $C=k_1g/W_1^+$ and $D=R_1/(\lambda W_1^+)$. Solve the centered normal equations for $B,P$ to get $w,z$ and set $\eta=w-bz+t$. With $d=(1-\mu)/\lambda$ the two means require
+
+$$\bar P b+dt=\bar B,\qquad -\overline{Cz}b+\bar C t=-\overline{D+Cw}.$$
+
+The determinant is $\overline{C(\bar P+dz)}$. Because $P>0$, [an extremum argument](../../PlasmaLean/Design/CircularPositiveResponse.lean) shows $\bar P+dz>0$ pointwise. Thus [a fixed nonzero sign of the shear](../../PlasmaLean/Design/CircularMeanSign.lean) suffices for invertibility, including $\mu=1$. This avoids division by $1-\mu$. The base circle $X(t)=(t,r)$ satisfies the required sign and regularity hypotheses by [base_factors](../../PlasmaLean/Design/CircularFrameFactors.lean) and [base_data](../../PlasmaLean/Design/CircularBaseData.lean).
+
+### Smoothing and the remaining convergence problem
+
+For a unit-mass convolution $S$, put $Lv=(\tau v_2,0)+DE_s(X)v$. [The smoothed update](../../PlasmaLean/Design/CircularSmoothing.lean) replaces $v$ by $Sv$ and has defect
+
+$$(1-S)R+S(\xi R')+\lambda\big(L(Sv)-S(Lv)+E_s(X+Sv)-E_s(X)-DE_s(X)Sv\big).$$
+
+Here convolution commutes with the rigid shift. Consequently the failure of $L$ to commute with smoothing carries the factor $\lambda$. [The Dirichlet kernel](../../PlasmaLean/Design/CircularDirichletModes.lean) retains precisely the modes through $N$. [Spectral approximation](../../PlasmaLean/Design/CircularCutBound.lean) gives a uniform tail bound $M/(N+1)^m$ for periodic functions with $m+2$ continuous derivatives. The constant depends on the function.
+
+Specifically, suppose the tail constants for $R,v,Lv$ are $\lambda A_0,B_0,C_0$, and $\|\xi R'\|_\infty\le\lambda J$. With $\epsilon$ bounding the first and second derivatives of $E_s$, the new defect divided by $\lambda$ is at most
+
+$$\frac{A_0+(|\tau|+\epsilon)B_0+C_0}{(N+1)^m}+(1+2N)J+\epsilon\|Sv\|^2.$$
+
+[Iteration.solution](../../PlasmaLean/Design/CircularIteration.lean) proves convergence for exact frame updates with a summable budget of at most $1/2$ covering increments, angular Lipschitz changes and scaled defect derivatives. This theorem concerns the unsmoothed recurrence. For smoothed updates the separate [circle_limit](../../PlasmaLean/Design/CircularCircleLimit.lean) applies once the increment, injectivity and vanishing error bounds are supplied. No theorem yet constructs a complete sequence with these estimates. To close this gap one needs derivative bounds for the successive corrections and a choice of cutoffs controlling the changing tail constants. Existence of a correction at each admissible graph alone gives no such bounds.
 
 ### How long field lines stay close to the axis
 
@@ -235,10 +282,11 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 
 ## Reproduction and next proof obligations
 
-With dependencies installed, build the seven roots individually and run the targeted audit.
+With dependencies installed, build the eight roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularConjugacy
+lake build PlasmaLean.Design.CircularFirstStep
+lake build PlasmaLean.Design.CircularCutBound
 lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
@@ -248,6 +296,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the seven roots and their project dependency closure, 197 modules and 2,414 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the eight roots and their project dependency closure, 231 modules and 2,710 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the strict maximum now supplies the local action geometry at one threshold. The Lean proof of the magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

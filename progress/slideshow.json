@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-10.md",
+ "report": "2026-12-21-progress-11.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Magnetic flux forces boundary intersection.",
-   "lead": "Every continuous action graph on a sufficiently small annulus meets its magnetic return.",
-   "progress": "Lean verifies the angle and action lift, selects a rotation frequency and solves the linear circle equation for weighted Fourier data.",
-   "boundary": "The nonlinear equation in Lean, particle trapping and finite coil realization remain open.",
+   "title": "A first correction to a magnetic circle",
+   "lead": "At every sufficiently small nonzero scale, Lean solves the first correction equations for the magnetic return.",
+   "progress": "Lean bounds the error of a correction before and after Fourier smoothing.",
+   "boundary": "The full iteration, particle trapping and finite coil realization remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "197",
+     "value": "231",
      "label": "modules in the targeted rebuild"
     }
    ],

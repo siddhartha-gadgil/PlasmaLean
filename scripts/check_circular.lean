@@ -1,3 +1,5 @@
+import PlasmaLean.Design.CircularCutBound
+import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
 import PlasmaLean.Design.CircularFiniteTurns
@@ -115,4 +117,13 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.good_frequency
 #print axioms Construction.Flow.CircleEquation.solve_series
 #print axioms Construction.Flow.MagneticTwist.stable_of_circle
+#print axioms Construction.Flow.CircleEquation.quantitative_solver
+#print axioms Construction.Flow.CircleEquation.Centered.regular_order
+#print axioms Construction.Flow.CircleEquation.correct_frame
+#print axioms Construction.Flow.CircleEquation.FrameStep.quadratic
+#print axioms Construction.Flow.CircleEquation.Iteration.solution
+#print axioms Construction.Flow.MagneticTwist.correctable
+#print axioms Construction.Flow.CircleEquation.FrameStep.smoothed
+#print axioms Construction.Flow.CircleEquation.spectral_rate
+#print axioms Construction.Flow.CircleEquation.FrameStep.cut_bound
 #print axioms Construction.Flow.MagneticTwist.finite_turns
