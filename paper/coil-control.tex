@@ -1,0 +1,56 @@
+\subsection{Which boundary errors can coils correct?}\label{coilcontrol}
+
+We describe the base incident field $H_0$ and the variations of $H$ needed in the shape equation. The winding of the exterior field on $\Sigma$ is irrational. We shall use this once, to keep the plasma pressure fixed while removing the last possible obstruction.
+
+\paragraph{Separating the two sources.}
+Temporarily terminate the exterior field on a magnetic torus from Corollary~\ref{outerbarrier} lying farther out than the wall chosen for the energy estimate. Take the larger solid torus $U$ to contain the nearer wall in its interior, with $\overline U$ strictly inside the temporary sheet. All these choices are in the original vacuum collar near their boundaries. The two sheet currents on $\Sigma$ and the temporary torus produce the original piecewise field by the free-space Biot--Savart law. Indeed their sum is the distributional curl divided by $\mu_0$, so the difference from their Biot--Savart field is distributionally harmonic on all of space and decays at infinity. For a compact solenoidal current this curl and divergence assertion follows by taking the curl of its Newtonian vector potential times $\mu_0$.
+
+Take $H_0$ to be the field of the temporary sheet alone. It is vacuum past $\overline U$. On the exterior of the plasma the field of the plasma sheet alone is curl free, divergence free and decaying. Its circulation on a meridian is the exterior circulation since $H_0$ extends through the plasma. After subtracting $W$ with this same period the remainder is the gradient of a single-valued decaying harmonic function. Indeed the meridian generates the first homology of the exterior of this solid torus, and the fields decay at least quadratically. Tangency fixes that gradient by the exterior Neumann problem. This identifies $H_0$ in the shape equation.
+
+\paragraph{Small loops and scalar potentials.}
+Put $G(x,y)=1/(4\pi|x-y|)$. For $y$ outside $\overline U$ and a unit direction $d$, the gradient in $x$ of
+$h(x)=d\cdot\nabla_y G(x,y)$ is a limit of fields of circular filaments. In fact the unit-current loop bounding the disk of radius $\epsilon$ at $y$ with oriented normal $d$ produces
+\[
+ -\mu_0 \int_{\rm disk}\nabla_x\big(d\cdot\nabla_{y'}G(x,y')\big)\,\dd S(y')
+\]
+away from the disk, by Stokes' theorem applied componentwise to the Biot--Savart integral. Divide by $-\mu_0\pi\epsilon^2$ and shrink the disk. Convergence on $\overline U$ holds through any fixed number of derivatives by separation. We allow signed currents.
+
+At fixed shape the response to $\nabla h$ is the tangential gradient of
+\[
+ h|_\Sigma+N_o\partial_n h ,
+\]
+since the exterior Neumann operator uses the outward normal $-n$ of the vacuum. These potentials for all such dipoles span a dense subspace modulo constants on $\Sigma$ in every fixed integer Sobolev order. Here is a duality argument. Let $q$ be an annihilating distribution of mean zero. For $y$ exterior to $\overline\Omega$ put
+\[
+ U_q(y)=\langle q,G(\cdot,y)\rangle_\Sigma+
+        \langle N_o q,\partial_{n_x}G(\cdot,y)\rangle_\Sigma .
+\]
+By symmetry of $N_o$ the hypothesis gives $\nabla_y U_q=0$ outside $\overline U$. Decay and harmonic continuation give $U_q=0$ everywhere outside $\overline\Omega$.
+
+To pass to the boundary, define the distribution $T$ by
+\[
+ T(\phi)=\langle q,\phi|_\Sigma\rangle_\Sigma+
+          \langle N_o q,\partial_n\phi\rangle_\Sigma .
+\]
+Its Newtonian potential agrees with $U_q$ off $\Sigma$ and is supported in $\overline\Omega$. For any smooth boundary value $v$, extend its interior harmonic solution smoothly to a compactly supported function $\phi$ on space. Then $-\Delta\phi$ vanishes to every order on $\overline\Omega$, so pairing it with the Newtonian potential gives zero. Indeed one may cut off $-\Delta\phi$ in a shrinking neighbourhood of $\overline\Omega$ with convergence in every finite derivative order by Taylor's formula. Consequently $T(\phi)=0$. With $\Lambda_i$ the interior Dirichlet-to-Neumann operator this reads
+\[
+ q+\Lambda_i N_o q=0.
+\]
+The operator on the left is elliptic of order zero with principal symbol $2$, since the two boundary operators have symbols $|\zeta|$ and $1/|\zeta|$ in the induced metric. Hence $q$ is smooth. Pairing with $N_o q$ gives a sum of two nonnegative Dirichlet integrals, one exterior with Neumann datum $q$ and one interior with trace $N_o q$. Thus $q=0$, proving density.
+
+\paragraph{The remaining period.}
+Suppose a smooth cokernel element $g$ of $\mathcal L$ annihilates the pressure variations from all these loops. Passing to the dipoles and then using density gives
+\[
+ \int_\Sigma g\,\dd v(Y_o)\,\dd S=0
+\]
+for every smooth $v$, since the pressure derivative at fixed shape pairs the field response with $-Y_o/\mu_0$. In the straight exterior angles $z=(a,u)$ write $\dd S=J(z)\,\dd z$ and $Y_o=\lambda(z)(\omega,1)$, $\lambda>0$. Thus $(\omega\partial_a+\partial_u)(J\lambda g)=0$. Irrationality makes $J\lambda g$ constant.
+
+Use one more circular filament, a meridian outside $\overline U$ linking the circular axis once. It exists in the meridian plane since the tori are in a small tube of the axis. Scale its current to give circulation $2\pi$ along a longitude by Amp\`ere's law. Its field has zero meridian period on $\Sigma$ and the exterior Neumann correction is exact. Thus the tangential dual of its response is $\dd u+\dd v$ for a periodic $v$. Pairing with $gY_o$ gives $(2\pi)^2$ times the constant above. If this too vanishes then $g=0$. It follows by finite dimensionality that a finite list of actual loop fields $H_1,\ldots,H_d$ suffices to span the cokernel, where $d=\dim\ker\mathcal L$. They may be made pairwise disjoint by arbitrarily small translations, since the bad relative translations of two circles form a set of measure zero and full rank is open.
+
+\paragraph{Approximating the base incident field.}
+Use a second external meridian to match the longitude period of $H_0$. The difference is $\nabla h$ on a neighbourhood of $\overline U$ for a single-valued harmonic $h$. Choose a smooth torus $S$ enclosing $\overline U$ in that neighbourhood and let $h^+$ be the decaying exterior harmonic solution with the same normal derivative as $h$, both taken along the normal out of $S$. Adding the two Green formulas gives
+\[
+ h(x)=\int_S (h^+-h)(y)\,\partial_{n_y}G(x,y)\,\dd S(y),\qquad x\in U.
+\]
+The normal derivative terms cancel. Approximate by Riemann sums with distinct nodes away from the finitely many existing circles, then realize the dipoles by small loops as above. This gives incident fields $H^{(j)}\to H_0$ in $C^{s+2}(\overline U)$, each produced by finitely many mutually disjoint circular coils also disjoint from the control coils. There is no uniform bound here on the individual currents or on the number of filaments.
+
+Finally $W$ is only a device for specifying an exterior period. After solving the shape equation with a finite incident field, the actual field equals the Biot--Savart field of the external filaments and the new plasma sheet. Its distributional divergence is zero and its curl has just these sources, by normal continuity and the tangential jump. The same decay and uniqueness argument as above applies. No internal filament or temporary outer sheet occurs in this representation.

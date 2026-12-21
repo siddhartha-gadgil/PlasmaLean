@@ -1,0 +1,56 @@
+\subsection{Moving the pressure surface}\label{coilshape}
+
+Fix one of the equilibria of Theorem~\ref{stablewall} before placing the conducting wall. Write $\Omega$ for the plasma, $\Sigma=\partial\Omega$, and $n$ for the normal out of $\Omega$. For this calculation the exterior correction is solved all the way to infinity. The wall will play no part in the linearization.
+
+Write $\Sigma_f$ for the graph $x+f(x)n(x)$. In the plasma take the fixed field $Y_i$ extended across $\Sigma$ and add an exact gradient to restore tangency on $\Sigma_f$. This fixes the interior longitude period. Outside, start with $H+W$. Here $H$ is an incident vacuum field on a fixed larger solid torus $U$ containing $\overline\Omega$ in its interior. The field $W$ of a fixed current loop along the core inside the plasma sets the exterior meridian period. It is smooth in the exterior and across $\Sigma$. Add the gradient of the decaying exterior harmonic function which restores tangency on $\Sigma_f$. Only the trace of $H+W$ at $\Sigma_f$ is needed to determine this correction. In particular $H$ need not have been continued to infinity. Suppose for now that the incident field $H_0$ at $f=0$ recovers $Y_o$ in an exterior collar. Denote the resulting fields by $Y_i(f)$ and $Y_o(f,H)$ and put
+\[
+ \mathcal F(f,H,p)(x)=
+ \left[p+\frac{|Y_i(f)|^2-|Y_o(f,H)|^2}{2\mu_0}\right](x+f(x)n(x)).
+\]
+
+\begin{lemma}\label{shapeoperator}
+For any fixed integer $s\ge8$, $\mathcal F$ is continuously differentiable near $(0,H_0,p_i)$ into $H^{s-1}(\Sigma)$, with $f\in H^s(\Sigma)$, $p\in\R$ and $H$ in the closed subspace of $C^{s+2}(\overline U)$ consisting of vacuum fields. The shape derivative $\mathcal L=\partial_f\mathcal F(0,H_0,p_i)$ is elliptic of order one and self-adjoint in $L^2(\Sigma,\dd S)$ with domain $H^1$. Its kernel is finite dimensional and smooth. The range from $H^s$ is the annihilator of this kernel in $H^{s-1}$ under the surface integral pairing.
+\end{lemma}
+
+\begin{proof}
+We detail the boundary regularity since a loss of another derivative would obstruct the use of the implicit function theorem. Extend $fn$ by a bounded Sobolev trace right inverse to a vector field of class $H^{s+1/2}$ supported in a fixed collar in $U$. Adding the identity gives a diffeomorphism $\Phi$ for small $f$. Set
+\[
+ A=(\det D\Phi)(D\Phi)^{-1}(D\Phi)^{-T}.
+\]
+Then $A-I$ depends smoothly on $f$ in $H^{s-1/2}$, a multiplication algebra. In either reference domain the pulled back correction potential $u$ solves
+\[
+ \int \nabla u\cdot\nabla v
+   =\int (I-A)\nabla u\cdot\nabla v+\int_\Sigma g v\,\dd S,\qquad
+ g=-\nu\cdot(\det D\Phi)(D\Phi)^{-1}(B\circ\Phi).
+\]
+Here $\nu=n$ inside and $\nu=-n$ outside, and $B$ is the corresponding starting field. The boundary expression uses only tangential derivatives of $\Phi$ in its area vector. It is $C^1$ in the data with values in $H^{s-1}(\Sigma)$ by Sobolev multiplication and composition. The inner datum has zero integral by solenoidality.
+
+For the fixed Laplacian the solution gradient for right side $\int G\cdot\nabla v+\int_\Sigma g v\,\dd S$ has $L^2$ norm and local $H^{s-1/2}$ norm up to the boundary bounded by
+\[
+ C\big(\|G\|_{H^{s-1/2}}+\|g\|_{H^{s-1}(\Sigma)}\big)
+\]
+for $G$ supported in the fixed collar. Indeed the energy estimate uses functions modulo constants inside and the completion in gradient norm of smooth compactly supported functions up to the boundary outside. In the exterior the gradient controls local $L^2$ by integration along rays outside a large sphere and the Poincar\'e inequality on the intervening bounded domain. The usual smooth-boundary Neumann regularity estimate applies to source $-\operatorname{div}G$ and Neumann datum $g+\nu\cdot G$. Outside, localize on a larger bounded region, using interior harmonic estimates in the cutoff annulus. This gives the displayed orders, also by interpolation between the adjacent integer orders for the gradient. The exterior solution tends to zero at infinity in this normalization.
+
+Taking $G=(I-A)\nabla u$ now gives an operator of small norm on gradients with the indicated energy and collar norms. The Neumann series gives $C^1$ dependence there. The field pulled back in Cartesian components is $B\circ\Phi+(D\Phi)^{-T}\nabla u$. Taking its trace costs half a derivative, giving precisely $H^{s-1}$. This proves the mapping assertion. The same argument gives convergence of the fields through any prescribed finite number of derivatives on fixed compact subsets on their respective sides by taking $s$ large enough.
+
+For the derivative first take a smooth height $f$. The Eulerian field changes are gradients of single-valued harmonic functions $u_i',u_o'$ since the starting fields are fixed. Equivalently, from the derivative of each pulled back potential subtract the derivative due to motion of the point. Differentiating tangency and using $\operatorname{div}Y_j=0$ gives
+\[
+ \partial_n u_j'=Y_j\cdot\nabla_\Sigma f-f n\cdot\partial_n Y_j
+                 =\operatorname{div}_\Sigma(fY_j)=:D_j f,\qquad j=i,o.
+\]
+Let $N_i,N_o$ take Neumann data to Dirichlet values, each with its own outward normal. Use zero boundary mean for the interior potential and decay outside. Thus the traces of the changes of potential are $N_iD_i f$ and $-N_oD_o f$, respectively, up to an irrelevant interior constant. It follows that
+\[
+ \mu_0\mathcal L f=
+ -D_i^*N_iD_i f-D_o^*N_oD_o f
+ +\tfrac12\partial_n\big(|Y_i|^2-|Y_o|^2\big) f ,
+\]
+where $D_j^*=-Y_j\cdot\nabla_\Sigma$ and each normal derivative is taken on its own side. Both Neumann maps are symmetric by Green's identity.
+
+On a smooth boundary the Neumann maps have order $-1$ with principal symbol $1/|\zeta|$ in the surface metric, by inversion of the
+\href{https://arxiv.org/abs/2102.06594}{Dirichlet-to-Neumann symbol}.
+The constant projection inside is smoothing. The symbol is local also outside, since cutting off the boundary parametrix away from the boundary leaves a smooth error there by harmonic regularity. Thus at a nonzero cotangent vector $\zeta$ the symbol of $\mu_0\mathcal L$ is
+\[
+ -\frac{\zeta(Y_i)^2+\zeta(Y_o)^2}{|\zeta|}.
+\]
+It is strictly negative by independence of the two traces. Elliptic regularity gives $H^1$ for the maximal $L^2$ domain, hence self-adjointness by symmetry and density of smooth functions. The elliptic Fredholm theorem on the compact surface gives the kernel and range assertions.
+\end{proof}
