@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Arbitrarily small errors at a distinct second interface](2026-12-22-progress-36.md)
+
 [22 December 2026 — Closed shell containment for both realized fields](2026-12-22-progress-35.md)
 
 [22 December 2026 — Exterior analytic tori for the two realized pressure fields](2026-12-22-progress-34.md)
