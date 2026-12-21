@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-7.md",
+ "report": "2026-12-22-progress-8.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Graph intersection bounds the full corrected defect",
-   "lead": "An intersection with the updated graph controls the discarded normal mean.",
-   "progress": "The quadratic estimate requires frame, Taylor and graph bounds. The full iteration remains open.",
+   "title": "A quadratic step from bounds on the analytic return",
+   "lead": "The moving frame and Taylor bounds now follow from quantified return map hypotheses.",
+   "progress": "A small correction retains the real graph. Uniform hypotheses for the iteration remain open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,032",
+     "value": "1,051",
      "label": "modules in the targeted audit"
     }
    ],
