@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-46.md",
+ "report": "2026-12-21-progress-47.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · ambipolarity",
-   "title": "Balancing thermal charge transport with two voltages",
-   "lead": "A pair of smooth voltage layers cancels the mean thermal charge current through each face.",
-   "progress": "Lean selects both voltages together with the heat budgets given the sign and power estimates.",
-   "boundary": "The model omits electric stress, local charge balance and the fast alpha current.",
+   "eyebrow": "G-8 · fusion products",
+   "title": "Balancing thermal and fast alpha currents",
+   "lead": "Both mean charge currents vanish after including fast alphas and thermal particles.",
+   "progress": "Lean checks the combined selection and budgets with a handling allowance of up to 175 keV per fusion.",
+   "boundary": "The model assumes local ash removal and omits electric and fast particle stresses.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "572",
+     "value": "573",
      "label": "modules in the targeted audit"
     }
    ],

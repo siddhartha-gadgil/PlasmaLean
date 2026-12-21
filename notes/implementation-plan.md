@@ -4152,3 +4152,11 @@ Two smooth [voltage layers](https://github.com/siddhartha-gadgil/PlasmaLean/blob
 [Lean selects the same voltages for both currents and the heat budgets](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAmbipolar.lean) from the continuity, sign and uniform power hypotheses. The stochastic estimates are on paper. Local neutrality, electric stress and fast alpha charge transport remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 572 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,173 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Balancing thermal and fast alpha currents
+
+The [combined construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/alpha-current.tex) balances the sum of thermal and fast alpha currents through each face. The [alpha law](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/alpha-voltage-law.tex) includes acceleration by the two voltages, angular scattering and drag with a fixed removal age.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAlphaCurrent.lean) simultaneous selection and heat balances given the sign and power estimates. The core can be charged up to 175 keV per fusion for handling. Physical supply costs, local neutrality, electric stress and the mechanical effect of fast particles remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 573 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,193 project declarations using only standard Lean axioms. The full library was not rebuilt.

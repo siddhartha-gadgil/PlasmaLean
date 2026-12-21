@@ -34,6 +34,7 @@ import PlasmaLean.Design.CircularWinding
 import PlasmaLean.Design.CircularPassage
 import PlasmaLean.Design.CircularRenewal
 import PlasmaLean.Design.CircularAmbipolar
+import PlasmaLean.Design.CircularAlphaCurrent
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -352,6 +353,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Ambipolar.simultaneous
 #print axioms PlasmaLean.Circular.Ambipolar.restricted
 #print axioms PlasmaLean.Circular.Ambipolar.joint
+#print axioms PlasmaLean.Circular.AlphaCurrent.total_signs
+#print axioms PlasmaLean.Circular.AlphaCurrent.ports
+#print axioms PlasmaLean.Circular.AlphaCurrent.residual
+#print axioms PlasmaLean.Circular.AlphaCurrent.heat_error
+#print axioms PlasmaLean.Circular.AlphaCurrent.power_shift
+#print axioms PlasmaLean.Circular.AlphaCurrent.combined
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

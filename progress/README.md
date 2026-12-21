@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Balancing thermal and fast alpha currents](2026-12-21-progress-47.md)
+
 [21 December 2026 — Balancing thermal charge transport with two voltages](2026-12-21-progress-46.md)
 
 [21 December 2026 — Heat exchange across the pressure sheet](2026-12-21-progress-45.md)
