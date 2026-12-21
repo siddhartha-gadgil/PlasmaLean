@@ -810,6 +810,13 @@ public import PlasmaLean.Design.CircularBridgeCauchy
 public import PlasmaLean.Design.CircularBridgeFamily
 public import PlasmaLean.Design.CircularBridgeJet
 public import PlasmaLean.Design.CircularBridgeSelection
+public import PlasmaLean.Design.CircularTiltGraph
+public import PlasmaLean.Design.CircularTiltCritical
+public import PlasmaLean.Design.CircularTiltConvex
+public import PlasmaLean.Design.CircularTiltTest
+public import PlasmaLean.Design.CircularTiltSquare
+public import PlasmaLean.Design.CircularTiltDistinct
+public import PlasmaLean.Design.CircularTiltSelection
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

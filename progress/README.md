@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Ordering the poloidal periods by extrema](2026-12-21-progress-65.md)
+
 [21 December 2026 — Pressure selection from a bounded holomorphic family](2026-12-21-progress-64.md)
 
 [21 December 2026 — Density one for zero-period pressure drops](2026-12-21-progress-63.md)

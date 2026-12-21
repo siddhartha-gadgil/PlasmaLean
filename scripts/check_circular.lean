@@ -52,6 +52,7 @@ import PlasmaLean.Design.CircularStackPressure
 import PlasmaLean.Design.CircularGapSelection
 import PlasmaLean.Design.CircularDropSelection
 import PlasmaLean.Design.CircularBridgeSelection
+import PlasmaLean.Design.CircularTiltSelection
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -529,6 +530,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.disc_deriv
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.jet
 #print axioms PlasmaLean.Circular.CoilControl.select_period
+#print axioms PlasmaLean.Circular.CoilControl.tilt_critical
+#print axioms PlasmaLean.Circular.CoilControl.tilt_convex
+#print axioms PlasmaLean.Circular.CoilControl.TiltGraph.test
+#print axioms PlasmaLean.Circular.CoilControl.TiltGraph.quadratic
+#print axioms PlasmaLean.Circular.CoilControl.TiltGraph.distinct
+#print axioms PlasmaLean.Circular.CoilControl.TiltGraph.slope
+#print axioms PlasmaLean.Circular.CoilControl.GraphFamily.period
+#print axioms PlasmaLean.Circular.CoilControl.select_graph
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

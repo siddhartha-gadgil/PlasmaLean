@@ -469,3 +469,11 @@ The targeted Lean 4.36.0 dependency closure covers 766 project modules. The incr
 The hypotheses include a common bounded holomorphic period family and two-sided order bounds on the retained frequencies. The physical field construction is still required.
 
 The targeted Lean 4.36.0 dependency closure covers 776 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,918 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Ordering the poloidal periods by extrema
+
+[The extremum proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTiltDistinct.lean) gives explicit two-sided period slopes for Hamilton–Jacobi graphs from convexity and bounds on the inverse angular label. A second test excludes equal periods for unequal windings. No flow averaging is needed.
+
+[The graph selection theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTiltSelection.lean) now derives measurable density-one pressure selection with these bounds. The bounded holomorphic period family and the straightened real graphs remain inputs.
+
+The targeted Lean 4.36.0 dependency closure covers 783 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,002 project declarations using only standard Lean axioms. The full library was not rebuilt.
