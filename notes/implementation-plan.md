@@ -4120,3 +4120,11 @@ The [manuscript](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularScaledLosses.lean) the cutoff implication and eventual positive auxiliary inputs within the power and cooling limits given the model estimates. The transfer and slowing arguments are on paper. There is no useful size bound. Absolute current between the sheets grows even though total toroidal plasma current remains zero.
 
 The targeted Lean 4.36.0 dependency closure covers 567 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,097 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Driving the finite coils with two thermoelectric legs
+
+The [winding argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/windings.tex) selects finite-width circular conductors before solving the two pressure jumps. Opposite Seebeck coefficients in two legs allow a steady current with no external electrical leads. At large size the ideal [clamped conductors](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/winding-support.tex) have small stress and small temperature differences.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWinding.lean) the angular equations and junction balances. Under the heat model assumptions, fusion power eventually exceeds 23 times the plasma auxiliary and hot junction inputs combined. The estimate omits the plant electrical budget. Ideal thermal contacts, rigid supports and arbitrarily large size remain assumptions.
+
+The targeted Lean 4.36.0 dependency closure covers 568 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,123 project declarations using only standard Lean axioms. The full library was not rebuilt.

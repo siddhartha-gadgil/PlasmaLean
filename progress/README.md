@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Driving the finite coils with two thermoelectric legs](2026-12-21-progress-43.md)
+
 [21 December 2026 — A steady two-pressure heat balance under dilation](2026-12-21-progress-42.md)
 
 [21 December 2026 — Cancelling the current across two pressure steps](2026-12-21-progress-41.md)

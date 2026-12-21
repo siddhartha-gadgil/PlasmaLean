@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-42.md",
+ "report": "2026-12-21-progress-43.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · heat balance",
-   "title": "A steady two-pressure heat balance under dilation",
-   "lead": "Increasing size at lower density makes net radiation losses small under a thermal absorption model.",
-   "progress": "Lean checks the steady heat budgets and cooling margins assuming the scaled loss estimates.",
-   "boundary": "The required size is unknown. The paper assumes maintained composition, mixing and a slowing law.",
+   "eyebrow": "G-8 · winding drive",
+   "title": "Driving the finite coils with two thermoelectric legs",
+   "lead": "Two junctions held at different temperatures drive each closed circular winding.",
+   "progress": "Lean checks the winding equations and thermal power comparison. The manuscript bounds stress in clamped conductors.",
+   "boundary": "The model supplies ideal contacts and rigid supports. The required device size and electrical budget remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "567",
+     "value": "568",
      "label": "modules in the targeted audit"
     }
    ],
