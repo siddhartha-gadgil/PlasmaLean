@@ -578,6 +578,8 @@ public import PlasmaLean.Design.CircularMaximum
 public import PlasmaLean.Design.CircularMagneticFamily
 public import PlasmaLean.Design.CircularMagneticObstruction
 public import PlasmaLean.Design.CircularPhase
+public import PlasmaLean.Design.CircularMagneticTwist
+public import PlasmaLean.Design.CircularNormalForm
 public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation
 public import PlasmaLean.Theory.Circular.MirrorTail

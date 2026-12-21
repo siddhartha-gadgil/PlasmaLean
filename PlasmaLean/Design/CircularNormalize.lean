@@ -22,7 +22,7 @@ private theorem expansion {Q : Plane → Plane} (hq : QuadraticMap Q) (e : ℝ) 
   simp only [Prod.fst_add,Prod.snd_add,Prod.smul_fst,Prod.smul_snd,smul_eq_mul]
   module
 
-private theorem residual {Q : Plane → Plane} (hq : QuadraticMap Q)
+theorem quadratic_residual {Q : Plane → Plane} (hq : QuadraticMap Q)
     (z w : Plane) (heq : monodromy (Q z) - Q (monodromy z) = w)
     (e : ℝ) (he : e ≠ 0) (u r : Plane)
     (hr : r = (e^3)⁻¹ • (u - e • monodromy z - e^2 • w)) :
@@ -43,19 +43,15 @@ private theorem residual {Q : Plane → Plane} (hq : QuadraticMap Q)
 
 /-- The quadratic homological solution removes the entire second-order
 term. The cubic residual acquires the polarized cross term of Q. -/
-theorem normalize {p : Poly} (g : Flow p (2*π)) {W V : Plane → Plane}
-    (hw : QuadraticMap W) (cv : Continuous V)
+theorem normalize_formula {p : Poly} (g : Flow p (2*π)) {W V : Plane → Plane}
+    (hw : QuadraticMap W)
     (h : ∀ z : Plane, Tendsto (fun e =>
       (e^3)⁻¹ • (g.turn z e - e • monodromy z - e^2 • W z)) (𝓝[≠] 0) (𝓝 (V z))) :
-    ∃ Q C, g.Normalizes Q 0 C ∧ Continuous C := by
+    ∃ Q, g.Normalizes Q 0
+      (fun z => V z + (Q (monodromy z + W z) - Q (monodromy z) - Q (W z))) := by
   obtain ⟨Q,hq,heq⟩ := quadratic_inverse hw
   have cq := quadratic_cont hq
-  have cw := quadratic_cont hw
-  have cm : Continuous monodromy := by
-    unfold monodromy X Y Rotation.u Rotation.v
-    fun_prop
-  let C := fun z => V z + (Q (monodromy z + W z) - Q (monodromy z) - Q (W z))
-  refine ⟨Q,C,⟨hq,continuous_zero,by simp,?_⟩,by unfold C; fun_prop⟩
+  refine ⟨Q,hq,continuous_zero,by simp,?_⟩
   intro z
   have hi : Tendsto (fun e : ℝ => e) (𝓝[≠] 0) (𝓝 0) := nhdsWithin_le_nhds
   have d := (hi.smul (h z)).const_add (W z)
@@ -68,6 +64,19 @@ theorem normalize {p : Poly} (g : Flow p (2*π)) {W V : Plane → Plane}
   apply t.congr'
   filter_upwards [self_mem_nhdsWithin] with e he
   simp only [Pi.zero_apply,add_zero]
-  exact (residual hq z (W z) (heq z) e he (g.turn z e) _ rfl).symm
+  exact (quadratic_residual hq z (W z) (heq z) e he (g.turn z e) _ rfl).symm
+
+theorem normalize {p : Poly} (g : Flow p (2*π)) {W V : Plane → Plane}
+    (hw : QuadraticMap W) (cv : Continuous V)
+    (h : ∀ z : Plane, Tendsto (fun e =>
+      (e^3)⁻¹ • (g.turn z e - e • monodromy z - e^2 • W z)) (𝓝[≠] 0) (𝓝 (V z))) :
+    ∃ Q C, g.Normalizes Q 0 C ∧ Continuous C := by
+  obtain ⟨Q,hq⟩ := g.normalize_formula hw h
+  have cq := quadratic_cont hq.1
+  have cw := quadratic_cont hw
+  have cm : Continuous monodromy := by
+    unfold monodromy X Y Rotation.u Rotation.v
+    fun_prop
+  exact ⟨Q,_,hq,by fun_prop⟩
 
 end PlasmaLean.Circular.Construction.Flow

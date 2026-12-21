@@ -9,3 +9,5 @@ The clean build through maximum_action passed for 106 modules. Adding CircularBa
 The targeted Lean 4.36.0 build covered 117 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 1,935 project declarations. The full library was not rebuilt.
 
 The targeted Lean 4.36.0 build covered 130 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,051 project declarations. The full library was not rebuilt.
+
+The targeted Lean 4.36.0 build covered 154 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,233 project declarations. The full library was not rebuilt.

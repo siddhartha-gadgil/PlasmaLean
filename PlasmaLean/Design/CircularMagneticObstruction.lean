@@ -18,7 +18,7 @@ open scoped Topology
 def monodromy (z : Plane) : Plane :=
   (X 3 (5/2) omega z.1 z.2 (2*π),Y 3 (5/2) omega z.1 z.2 (2*π))
 
-private theorem area (x y : ℝ) (z : Plane) :
+theorem monodromy_area (x y : ℝ) (z : Plane) :
     pairing x y (monodromy z) = y*z.1-x*z.2 := by
   have e (a b : ℝ) :
       monodromy (a,b) = a • monodromy (1,0) + b • monodromy (0,1) := by
@@ -75,7 +75,7 @@ theorem moment_identity {p q : Poly} (g : Flow p (2*π)) (f : Flow q (2*π))
         (𝓝 (pairing (E α).1 (E α).2 (H (monodromy (E α)) - monodromy (H (E α)) + C (E α)))) :=
       (ct.tendsto _).comp (h (E α))
     rw [t.limUnder_eq,show monodromy (E α) = E (α+omega*(2*π)) from ellipse_shift A B α ha hb]
-    have d := area (E α).1 (E α).2 (H (E α))
+    have d := monodromy_area (E α).1 (E α).2 (H (E α))
     have v : monodromy (E α) = E (α+omega*(2*π)) := ellipse_shift A B α ha hb
     unfold G W
     rw [← v]

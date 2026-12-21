@@ -17,18 +17,16 @@ namespace PlasmaLean.Circular.Construction.Flow
 open PolynomialField Vacuum Design.RationalStellarator Real Rotation
 open Set Harmonic Axis Filter Topology
 
-/-- Every fitting harmonic potential has a quadratic correction and a
-continuous cubic coefficient for the return on each launch ray. -/
-theorem third_expansion {p : Poly} (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p) :
-    ∃ W V : Plane → Plane, QuadraticMap W ∧ Continuous V ∧ ∀ z : Plane,
-      Tendsto (fun e => (e^3)⁻¹ • (g.turn z e - e • monodromy z - e^2 • W z))
-        (𝓝[≠] 0) (𝓝 (V z)) := by
-  obtain ⟨W,V,hw,qw,_,hv,cv⟩ := third_solution hh hp
-  refine ⟨fun z => W z (2*π),fun z => V z (2*π),?_,cv _,?_⟩
-  · intro z
-    dsimp only
-    rw [show W z (2*π) = _ from qw (2*π) z]
-    module
+/-- Any solutions of the second and third variational equations give the
+Taylor coefficients of the return along the chosen launch ray. -/
+theorem third_expansion_with {p : Poly} (g : Flow p (2*π)) (hh : IsHarmonic p)
+    (hp : Seed.Fits p) {W V : Plane → ℝ → Plane}
+    (hw : ∀ z, W z 0 = 0 ∧ ∀ t, HasDerivAt (W z)
+      (fderiv ℝ (Function.uncurry (speed p)) (t,0) (0,W z t) + forcing p z.1 z.2 t) t)
+    (hv : ∀ z, V z 0 = 0 ∧ ∀ t, HasDerivAt (V z)
+      (fderiv ℝ (Function.uncurry (speed p)) (t,0) (0,V z t) + thirdForcing p W z t) t) :
+    ∀ z : Plane, Tendsto (fun e => (e^3)⁻¹ • (g.turn z e - e • monodromy z - e^2 • W z (2*π)))
+      (𝓝[≠] 0) (𝓝 (V z (2*π))) := by
   intro z
   let D := displacement z.1 z.2
   have hd := first_solution hh hp z.1 z.2
@@ -62,5 +60,20 @@ theorem third_expansion {p : Poly} (g : Flow p (2*π)) (hh : IsHarmonic p) (hp :
   filter_upwards [est] with e he
   rw [dist_eq_norm,← eq]
   exact he (2*π) ⟨neg_le_self (by positivity),le_rfl⟩
+
+/-- Every fitting harmonic potential has a quadratic correction and a
+continuous cubic coefficient for the return on each launch ray. -/
+theorem third_expansion {p : Poly} (g : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p) :
+    ∃ W V : Plane → Plane, QuadraticMap W ∧ Continuous V ∧ ∀ z : Plane,
+      Tendsto (fun e => (e^3)⁻¹ • (g.turn z e - e • monodromy z - e^2 • W z))
+        (𝓝[≠] 0) (𝓝 (V z)) := by
+  obtain ⟨W,V,hw,qw,_,hv,cv⟩ := third_solution hh hp
+  refine ⟨fun z => W z (2*π),fun z => V z (2*π),?_,cv _,?_⟩
+  · intro z
+    dsimp only
+    rw [show W z (2*π) = _ from qw (2*π) z]
+    module
+  exact g.third_expansion_with hh hp hw hv
+
 
 end PlasmaLean.Circular.Construction.Flow

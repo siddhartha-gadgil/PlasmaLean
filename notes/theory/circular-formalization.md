@@ -7,10 +7,10 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
-| Difficulty | Research. The absolute magnetic normal form and bounce return remain open. |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
+| Difficulty | Research. Invariant magnetic curves, the bounce return and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -88,6 +88,34 @@ $$\frac1{2\pi}\int_0^{2\pi}\left(\lim_{e\to0}\frac{\Delta(α,e)}{e^2}\right)dα=
 
 This averages directional limits in the stated normalization. No limit is exchanged with integration. The bound gives neither a numerical launch radius nor a pointwise sign for all directions. To apply an invariant-curve theorem one still needs a suitable normal form with remainder estimates and the geometric hypotheses on the section map. The prescribed bounce integral also needs an identification with the physical particle twist.
 
+## Magnetic twist in local coordinates
+
+[Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean) strengthens the preceding mean result. It chooses $θ,s,A,B,τ,p,k$ before the desired scalar bounce response $y$. For each $y$ a quintic program $b$ gives one harmonic field with both a strict action maximum at threshold $2-\cos θ$ and a nonzero magnetic twist. The field and its local chart may depend on $y$. The amplitude $k$ is zero or one.
+
+Write $R$ for its one-turn map and $L$ for the linear return. Put
+
+$$I(x)=\frac12\left(\frac BA x_1^2+\frac AB x_2^2\right),\qquad J(x)=\left(\frac AB x_2,-\frac BA x_1\right).$$
+
+The ellipse $E(α)$ has $I=1$ and $J$ points along increasing $α$. [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean) gives a smooth coordinate change $T$ tangent to the identity and locally invertible at zero. In the new coordinates,
+
+$$T R T^{-1}(x)=Lx+τ I(x) J(Lx)+o(\|x\|^3),\qquad |τ|\ge 300\pi/11.$$
+
+The remainder is a limit in the full plane. For the original launch $e E(α)$, the [phase and radial estimates](../../PlasmaLean/Design/CircularUniformTurn.lean) hold uniformly in $α$. The signed phase of $T R(e E(α))$ relative to $L T(e E(α))$ is $τe^2+o(e^2)$. The change in $I$ between these two outputs is $o(e^4)$.
+
+### Why the angular coefficient is constant
+
+1. [Cubic interpolation](../../PlasmaLean/Design/CircularCubicExpansion.lean) constructs a homogeneous polynomial from four driven solutions. [Compact launch estimates](../../PlasmaLean/Design/CircularUniformCubic.lean) and [joint limits](../../PlasmaLean/Design/CircularJoint.lean) allow the direction to vary as the amplitude tends to zero.
+2. On the finite-dimensional space of cubics use $\mathcal A H=H\circ L-L\circ H$. If $G=\mathcal A H$ commutes with $L$, the scalar product of $H(Lz)$ and $G(z)$ in the invariant metric increases by $\|G(z)\|^2$ at each turn. Its maximum on a compact joint level set [forces this increment to vanish](../../PlasmaLean/Design/CircularSemisimple.lean). Consequently $\mathcal A$ is injective and hence surjective on its own range. This [splits off the commuting residual](../../PlasmaLean/Design/CircularCubicOperator.lean) after a cubic coordinate change.
+3. Irrational rotation makes both [scalar components of that residual](../../PlasmaLean/Design/CircularElliptic.lean) constant along the ellipse. The signed phase coefficient therefore equals its mean $2m$. The [chart](../../PlasmaLean/Design/CircularChart.lean) is a local homeomorphism by the inverse function theorem.
+
+### Why the radial coefficient vanishes
+
+The physical density $d$ on the section is the azimuthal field component. The [cylindrical divergence equation](../../PlasmaLean/Design/CircularFlux.lean), [transport identity](../../PlasmaLean/Design/CircularFluxTransport.lean), [off-axis variational equation](../../PlasmaLean/Design/CircularVariation.lean) and [determinant calculation](../../PlasmaLean/Theory/Circular/Liouville.lean) give [the exact equality](../../PlasmaLean/Design/CircularJacobian.lean) $d(Rz)\det DR(z)=d(z)$ for every sufficiently small launch. The [reverse turn](../../PlasmaLean/Design/CircularReturnInjective.lean) supplies a local right inverse, and ODE uniqueness gives local injectivity.
+
+A nonzero radial coefficient would make $I\circ T$ [strictly increase or strictly decrease](../../PlasmaLean/Design/CircularRadialDrift.lean) throughout a punctured neighbourhood. The [change-of-variables argument](../../PlasmaLean/Theory/Circular/NoAttractor.lean) excludes both signs. It integrates the test function $\max(c-I(Tz),0)$ against $d(z)$ with $c>0$ small enough that the support in the chosen compact set and its image lies in their intersection. The integrals agree by the Jacobian identity. Strict drift would make them unequal.
+
+The proof uses flux in the original section. It does not establish that the polynomial chart takes that flux to standard area. The cubic estimate alone gives no derivative bound on the remainder, no invariant circles, and no particle confinement. Establishing the regularity and invariant-curve step for the magnetic map and the physical interpretation of the quartic bounce control remain separate tasks.
+
 ## Prescribing the change in the actual action
 
 [Construction.prescribe_change and Flow.quadratic_change](../../PlasmaLean/Design/CircularQuadratic.lean) give a common pair of angles $θ,s$. For any fitting harmonic seed $p$ and any quadratic form $D$, a finite correction gives a harmonic field $q$ with the same axis. Let $u$ denote a direction in the physical frame at $s$ and let $v$ be its [transport to angle zero](../../PlasmaLean/Theory/Circular/Launch.lean). This linear correspondence is bijective. For each fixed $u$ the exact one-pass actions satisfy
@@ -149,10 +177,10 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 
 ## Reproduction and next proof obligations
 
-With dependencies installed, build the five roots individually and run the targeted audit.
+With dependencies installed, build the six roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularPhase
+lake build PlasmaLean.Design.CircularNormalForm
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
@@ -161,6 +189,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 130 modules and 2,051 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 154 modules and 2,233 project declarations. The entire PlasmaLean library was not rebuilt.
 
-For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic normal form, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
+For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

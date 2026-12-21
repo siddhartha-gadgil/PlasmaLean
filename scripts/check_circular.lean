@@ -1,3 +1,5 @@
+import PlasmaLean.Design.CircularNormalForm
+import PlasmaLean.Design.CircularMagneticTwist
 import PlasmaLean.Design.CircularPhase
 import PlasmaLean.Design.CircularMagneticObstruction
 import PlasmaLean.Design.CircularMagneticFamily
@@ -95,3 +97,10 @@ open PlasmaLean.Circular
 #print axioms Construction.angular_construction
 #print axioms Construction.Flow.Normalizes.phase
 #print axioms Construction.Flow.HasAngularMean.phase_bound
+#print axioms Construction.Flow.resonant
+#print axioms Construction.Flow.uniform_cubic
+#print axioms Construction.Flow.weighted_det
+#print axioms Construction.Flow.no_drift
+#print axioms Construction.Flow.UniformTurn.radial_zero
+#print axioms Construction.magnetic_twist_construction
+#print axioms Construction.Flow.MagneticTwist.normal_form
