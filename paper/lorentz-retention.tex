@@ -70,7 +70,38 @@ Then $F_i=r$. A vector in the kernel of $DF(x)$ is parallel to $v$, and its imag
 
 Use finitely many such neighbourhoods to cover the zero set. On the rest of the compact cell, if nonempty, $r$ has a positive minimum. Thus for all sufficiently small $h>0$ the whole strip is covered. Take the maximum of the distance constants and sum the volume bounds in \lean{UniformStrip}{uniform_strip}. Shrinking the neighbourhoods first keeps $\V$ nonzero throughout the strip, as in \lean{RegularStrip}{regular_strip}. The gradient is $C^1$ there by \lean{RegularNormal}{normal_c1}.
 
-Multiply $r$ by a positive constant large enough that the distance bound becomes $\operatorname{dist}_\infty(y,\{r=0\})\le r(y)$. This changes the strip constants and preserves every first contact. Thus \lean{RegularFraction}{regular_fraction} gives both estimates from the boundary hypotheses alone once the compact cell, field and open nonempty launch region are given. For our tori one may use signed distance, positive inside the region, and the field continued from the plasma side. This application and the specialization to a speed sphere remain on paper.
+Multiply $r$ by a positive constant large enough that the distance bound becomes $\operatorname{dist}_\infty(y,\{r=0\})\le r(y)$. This changes the strip constants and preserves every first contact. Thus \lean{RegularFraction}{regular_fraction} gives both estimates from the boundary hypotheses alone once the compact cell, field and open nonempty launch region are given. For the analytic surfaces of Theorem~\ref{lorentzloss} we may take signed distance near the boundary and continue the field from the plasma side.
+
+\subsection{The two regions in the vacuum construction}
+For the nested tori of \lean{ConfinedConstruction}{confined_construction} we can carry out the application in Lean. There is a small point here. We defined the interior by paths from the axis. To choose signs for local equations we must know which side of each patch belongs to this interior.
+
+Write $S$ for one torus and $D$ for the component of its complement containing the axis. We know that $D$ is open and nonempty with compact closure. Its frontier lies in $S$, since the path components of the open complement are open. At a parameter $p$ of the immersion $X$ choose $v$ outside the image of $DX(p)$. The map
+\[
+ (q,t)\longmapsto X(q)+tv
+\]
+has a $C^2$ local inverse. Since the quotient torus is embedded, shrinking the neighbourhood makes $t=0$ describe all of $S$ there. This gives \lean{Flatten}{flatten} and \lean{CoreCharts}{core_charts}.
+
+In a small coordinate ball centred on the surface each open half is connected, so it either lies in $D$ or misses $\overline D$. Consequently $S\cap\overline D$ is relatively open in $S$. Indeed, if the centre lies in $\overline D$, a whole half belongs to $D$, and its closure contains the equatorial disc. This trace is closed and nonempty, hence is all of $S$ by connectedness. The same argument applies to the nonempty exterior $\R^3\setminus\overline D$, whose frontier also lies in $S$. Thus exactly one half belongs to $D$ at each point, by \lean{BothSides}{both_sides} and \lean{BothSides}{oriented_side}. Taking $t$ or $-t$ accordingly gives a local defining function with nonzero differential by \lean{OrientedChart}{oriented_patch}.
+
+Why do the differentials survive gluing? At a boundary point $x$ let $f,g$ be two such equations, positive inside. If $Df(x)v>0$, then $x+hv$ lies inside for small $h>0$, so $Dg(x)v\ge0$. This holds on the open half-space of such $v$. A nonzero linear functional nonnegative there is strictly positive there, as in \lean{Inward}{inward}. Choose nonnegative smooth weights supported in the patches, finitely many by compactness, with at least one positive at each surface point. In the weighted sum of the local equations the derivatives of the weights contribute zero on the surface, and the remaining terms have strictly positive sum in the common direction. Complete the sum by adding a nonnegative smooth function positive precisely on $D$ and subtracting one positive precisely on the exterior. These two functions have zero derivative wherever they vanish. This gives the global $C^2$ equation of \lean{GlueBoundary}{glue}.
+
+The image under $DX$ of $(\iota,1)$ is a multiple of $\V$ and is nonzero by immersion. Differentiating the equation along this direction proves tangency, and $\V$ cannot vanish there (\lean{CoreCharts}{torus_tangent}). This gives \lean{CoreCell}{core_cell}. Let $r_c,r_e$ be the equations for the inner and outer tori. The shell has equation
+\[
+ r=-r_c r_e.
+\]
+On either torus the other factor is nonzero by strict nesting, so regularity and tangency persist by \lean{ShellFunction}{shell}. The shell is nonempty since the exterior side of the inner torus meets the interior of the outer one (\lean{CoreCell}{nested_cells}).
+
+Apply \lean{EuclidCell}{euclid_fraction} in Cartesian coordinates. For births in either open region the event in \lean{ThermalExit}{thermal_exit} is that the position belongs to its complement at some time in $[0,H]$. By continuity this counts first contact, including a touch followed by return. Both closed regions lie inside the compact outer cell, where the vacuum field extends smoothly to a neighbourhood. Thus \lean{NestedExit}{nested_exit} gives the bound $K(1+H)/L$ separately for the core and shell, for both Maxwellian fractions.
+
+In \lean{NestedExit}{maxwellian_construction} we choose the vacuum field and the two tori before specifying $Q/m\ne0$ and $\beta>0$. For each region and each such choice there is one $K$ valid for every $L>0$ and $H\ge0$. The same construction retains the two local guiding-centre bands and the estimates for any prescribed number of reference bounce periods.
+
+How long can we follow several populations at once? Take a finite list of regions, charge-to-mass ratios and inverse temperatures, and prescribe $\delta>0$. If $T(L)\ge0$ and $T(L)/L\to0$, then
+\[
+ \max_i K_i\left(\frac1L+\frac{T(L)}L\right)\longrightarrow0.
+\]
+Thus for all sufficiently large $L$ both fractions are below $\delta$ for every population and every $0\le H\le T(L)$, by \lean{ThermalExit}{simultaneous_exit}. A single multiplier suffices. This includes every fixed finite horizon. Such an estimate gives no bound on the field strength required in a device.
+
+The specialization to a speed sphere and the application to the separate finite-coil pressure equilibrium remain outside this Lean argument.
 
 \subsection{A layer outside which every pitch is safe}
 For the straightened Diophantine surfaces above one can also locate the exceptional births. Given a speed bound $S$ and $0<\epsilon<1$, for all sufficiently large $L$ and $0\le H\le L^{1-\epsilon}$, no trajectory with speed at most $S$ and initial distance greater than $C_{S,\epsilon}(1+H)/L$ from $\partial U$ reaches it by time $H$. This statement is uniform in the velocity direction.
