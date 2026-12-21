@@ -17,8 +17,8 @@ namespace PlasmaLean.Circular.CoilControl.Newton
 open Metric
 open scoped NNReal ENNReal
 
-theorem local_patch {h : Label} {x : ℝ × ℝ} (ha : AnalyticAt ℝ h x) :
-    ∃ r : ℝ, 0 < r ∧ ∃ F, Patch h x r F := by
+theorem local_analytic_patch {h : Label} {x : ℝ × ℝ} (ha : AnalyticAt ℝ h x) :
+    ∃ r : ℝ, 0 < r ∧ ∃ F, Patch h x r F ∧ AnalyticAt ℂ F (embedPoint x) := by
   obtain ⟨p,R,hp⟩ := ha
   obtain ⟨r,hr,lt⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
   have pr := ENNReal.coe_pos.mp hr
@@ -41,7 +41,7 @@ theorem local_patch {h : Label} {x : ℝ × ℝ} (ha : AnalyticAt ℝ h x) :
     exact q.hasSum (eball_subset_eball rad hy)
   have trans := zero.comp_sub (embedPoint x)
   rw [zero_add] at trans
-  refine ⟨((r/2 : ℝ≥0) : ℝ), by positivity, fun z => q.sum (z-embedPoint x),⟨?_,?_⟩⟩
+  refine ⟨((r/2 : ℝ≥0) : ℝ), by positivity, fun z => q.sum (z-embedPoint x),⟨?_,?_⟩,trans.analyticAt⟩
   · intro z hz
     exact (trans.analyticAt_of_mem (by rw [eball_coe]; exact hz)).differentiableAt
   · intro y hy
@@ -54,5 +54,10 @@ theorem local_patch {h : Label} {x : ℝ × ℝ} (ha : AnalyticAt ℝ h x) :
     rw [add_sub_cancel] at sum
     rw [← embed_sub]
     simpa only [FormalMultilinearSeries.sum,q,liftJet_diag,Complex.ofRealCLM_apply] using sum.tsum_eq
+
+theorem local_patch {h : Label} {x : ℝ × ℝ} (ha : AnalyticAt ℝ h x) :
+    ∃ r : ℝ, 0 < r ∧ ∃ F, Patch h x r F := by
+  obtain ⟨r,hr,F,p,_⟩ := local_analytic_patch ha
+  exact ⟨r,hr,F,p⟩
 
 end PlasmaLean.Circular.CoilControl.Newton

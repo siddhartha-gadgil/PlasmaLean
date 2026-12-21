@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-10.md",
+ "report": "2026-12-22-progress-11.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "The real twist controls average shear",
-   "lead": "The vertical derivative keeps a fixed sign throughout the real action collar.",
-   "progress": "One shear constant works for every nearby trial. Tube bounds and accurate starting curves remain open.",
+   "title": "Uniform complex tubes for both selected graphs",
+   "lead": "The real density law continues into a complex neighbourhood of each graph.",
+   "progress": "The analytic iteration now needs only a ninth-order approximation of each finite graph.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,073",
+     "value": "1,091",
      "label": "modules in the targeted audit"
     }
    ],

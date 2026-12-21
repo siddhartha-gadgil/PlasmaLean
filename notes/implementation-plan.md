@@ -4489,3 +4489,13 @@ For a nearby real graph the angular derivative is positive. The vertical derivat
 [The remaining inputs](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShearLocal.lean) include complex extensions with uniform geometric tube bounds and approximations with ninth-order residual. Vacuum matching remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,073 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,594 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Uniform complex tubes for both selected graphs
+
+[The reduction for both pressure interfaces](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeReduction.lean) supplies periodic complex extensions and positive approximation tolerances for the two selected graphs. [Power series and uniqueness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeScalar.lean) give the extensions locally at each real point of analyticity. [The determinant identity](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeLaw.lean) follows by continuing the real density law.
+
+[One radius and one set of bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeBounds.lean) work along the entire graph by compactness modulo its period. The exact graph equation puts the return and shifted trial curve in a common ball where the derivative of the reciprocal density controls its variation.
+
+[The remaining approximation condition](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTubeApproximation.lean) asks for analytic lifts on arbitrarily narrow strips of width parameter 7σ. They must stay within the given tolerance in position and derivative and have defect at most Cσ⁹. Subsequent vacuum matching remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,091 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,661 project declarations using only standard Lean axioms. The full library was not rebuilt.

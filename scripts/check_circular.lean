@@ -75,6 +75,7 @@ import PlasmaLean.Design.CircularCorrectionTrace
 import PlasmaLean.Design.CircularFrameReference
 import PlasmaLean.Design.CircularIterationReduction
 import PlasmaLean.Design.CircularShearReduction
+import PlasmaLean.Design.CircularTubeReduction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -764,6 +765,24 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Tube.mean
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.uniform_shear
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.LocalData.prepared
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Trial.tangent_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.periodic_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.local_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Patch.periodic
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.cover_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.patch_variation
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.cover
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_identity
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_det
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.det_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.complex_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scalar_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.return_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.extension_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Extension.threshold
+#print axioms PlasmaLean.Circular.CoilControl.Newton.local_analytic_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.approximation_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.signed_twist
 #print axioms PlasmaLean.Circular.Construction.Flow.tube_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.prepared_reduction
