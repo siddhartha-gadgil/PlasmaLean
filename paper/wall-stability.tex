@@ -12,7 +12,28 @@ There is also a potential energy bound for finite graph deformations as specifie
 \end{theorem}
 
 \subsection{Separating the two fields}
-Put $t=\mu_0p_i/L^2$. Choose $\omega=\iota+\delta\in\mathcal D$ with $\delta$ of the sign of $\iota$ and $t^{2/3}\le|\delta|\le2t^{2/3}$. Such a choice exists for every sufficiently small $t$ by the excluded length estimate of Section~\ref{analyticpressure}. Keep the solution with both periods free. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
+\paragraph{The branch with nonzero circulation.}
+For each of the two original tori, \lean{WindingConstruction}{current_construction} gives \lean{WindingConstruction}{CurrentBranch}. Write $\iota$ for its seed winding. There are constants $c,C>0$ such that for every sufficiently small $u>0$, with $t=u^3$, one can choose an irrational retained winding $\omega$ of exponent three and a poloidal increment $2\pi b$ with
+\[
+ u^2<|\omega-\iota|<2u^2,\qquad \iota(\omega-\iota)>0,
+ \qquad cu^2<|b|<Cu^2,\qquad \iota b>0.
+\]
+In particular this choice is available for every sufficiently small positive drop. The zero-period selection in Theorem~\ref{analyticmatch} uses a set of density one.
+
+Indeed \lean{WindingFamily}{Seed.winding_family} and \lean{WindingMetric}{ImmersedSeed.windings} keep both potential increments in the pressure iteration, before imposing a zero poloidal increment. Denote the poloidal increment divided by $2\pi$ by $b(\omega,t)$. At the seed winding $b(\iota,0)=0$, and analyticity in the drop gives $b(\iota,u^3)=O(u^3)$. The retained band of \lean{GapBand}{retained_band} supplies the stated choice of $\omega$. If $l_0,L_0$ are the positive lower and upper slopes in the winding comparison, then
+\[
+ l_0u^2<|b(\omega,u^3)-b(\iota,u^3)|<2L_0u^2.
+\]
+The difference has the sign of $\omega-\iota$. For small $u$, $|b(\iota,u^3)|<l_0u^2/2$, proving the claim with $c=l_0/2$, $C=2L_0+l_0/2$ by \lean{WindingBand}{PeriodFamily.separated}.
+
+The analytic trace $O$ has $|O|^2=|\V|^2+2t$, an analytic straightening label and an azimuthal speed bounded below by a positive constant independent of $u$. Its potential increases by $2\pi b$ on a poloidal turn, so at each fixed azimuth $v$,
+\[
+ \int_0^{2\pi} L O(s,v)\cdot K_s(s,v)\,\dd s=2\pi L b
+\]
+by \lean{WindingTrace}{WindingTrace.period}. The local extension and gluing argument uses only the differential of the potential. Thus \lean{WindingCollar}{WindingTrace.collar} gives a unique analytic vacuum extension on a metric thickening of positive radius for each chosen trace. The radius may depend on $u$. The constructions on the two tori are independent.
+
+\paragraph{Direction and current.}
+Put $t=\mu_0p_i/L^2$ and $\delta=\omega-\iota$. Then $L|b|$ lies between positive constant multiples of $t^{1/6}$ for fixed $p_i$. The preceding argument controls a period. For wall stability we also need a pointwise direction estimate, which we derive on paper. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
 \begin{equation}\label{separationwall}
  F_x-F_{0,x}=\delta/A+O(t+\delta^2),\qquad
  H_p(x,u,F_x,t)-\iota=H_{pp,0}\delta/A+O(t+\delta^2).

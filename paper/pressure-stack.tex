@@ -8,10 +8,27 @@ Fix $p_1>p_2>0$ and a positive current tolerance. For arbitrarily large $L$ ther
 One can realize the equilibrium with finitely many external coils of positive thickness and a sufficiently close fixed perfectly conducting wall. The ideal second variation with frozen material fluxes and fixed vacuum cut fluxes is nonnegative and controls both normal displacements in $H^{1/2}$. Two interior magnetic tori with the windings of the original construction persist. No positive lower bound on either gap is asserted.
 \end{theorem}
 
+\subsection{Weak balance given the shell field}
+The formal balance calculation identifies what must be matched. Let $D_1\subset D_2$ be the two cores. Suppose vacuum fields $Y_0,Y_1,Y_2$ are given on open neighbourhoods of $\overline D_1$, $\overline D_2\setminus D_1$ and the outer interface respectively, with the adjacent fields defined and tangent at each interface. For pressures $p_1,p_2,p_3$ in the three regions assume
+\[
+ |Y_1|^2-|Y_0|^2=2\mu_0(p_1-p_2)\quad\text{on }\Sigma_1,\qquad
+ |Y_2|^2-|Y_1|^2=2\mu_0(p_2-p_3)\quad\text{on }\Sigma_2 .
+\]
+The same $Y_1$ must realize both identities.
+
+For a test function supported in $D_2$ together with the exterior field's domain, localize its products with the three fields to $A,B,C$ as in Section~\ref{analyticpressure}. The tested divergence integrand is
+\[
+ \operatorname{div}C+{\bf1}_{D_2}\operatorname{div}(B-C)
+                         +{\bf1}_{D_1}\operatorname{div}(A-B).
+\]
+The integral vanishes by compact support and the two core identities for tangent jumps. Apply the same argument to each stress row using the two displayed jumps. This proves \lean{StressStackWeak}{weak_stack} and \lean{StressStack}{stack_balance} under \lean{StressStackWeak}{StackDomains}. For the original nested pair with $Y_0=L\V$, \lean{StressStack}{nested_balance} supplies the core hypotheses. These balance results assume the shell and exterior fields and do not construct them or select their periods.
+
 \subsection{First put both jumps on the same torus}
 Choose the original outer torus for $\Sigma_1$. Write $Y_0,Y_1,Y_2$ for the physical fields from the inside out. In the construction of traces divide all three fields by $L$. Choose $t=\mu_0p_1/L^2$ tending to zero in the set of Theorem~\ref{analyticmatch}. Write $t_2=\mu_0 p_2/L^2$ and $t_1=t-t_2$. On $\Sigma_1$ solve the total jump with zero poloidal increment and winding $\eta_0$. Then $\eta_0=\iota+O(t)$ by \eqref{windorder} and analyticity in the pressure parameter at fixed winding. The trace differs from $Y_0/L$ by $O(t)$ on a fixed narrower analytic strip by the iteration of Section~\ref{analyticpressure}.
 
 Independently solve the first jump $t_1$ there with winding $\omega_1$ in $\mathcal D$, with $\omega_1-\iota$ of the sign of $\iota$ and magnitude between $\lambda=t^{2/3}$ and $2\lambda$. Denote the poloidal increment divided by $2\pi$ by $b_1$. By \eqref{separationwall}, $|b_1|$ is bounded above and below by positive constants times $\lambda$. The normalized intermediate field differs in direction from both the original and total-jump traces by angles bounded below by $c\lambda$. Indeed their slopes in the original angles differ by at least this order and the fixed embedding has uniformly injective differential. The physical toroidal current enclosed just outside $\Sigma_1$ has magnitude $2\pi L|b_1|/\mu_0=O(t^{1/6})$.
+
+The separate choices in \lean{WindingConstruction}{current_construction} do not yet supply this family. For the first jump alone the theorem uses separation of order $t_1^{2/3}$, comparable to $\lambda$ for fixed pressures. Here the band is specified using the total drop $t$ and the direction and continuation estimates must hold uniformly as it decreases. These additional arguments are on paper.
 
 Continue $Y_1/L$ harmonically across $\Sigma_1$. We use a common analytic collar as $t$ decreases. To see the uniformity, use finitely many fixed analytic normal charts on this first torus. The differences of the local potential data, after adjustment of constants, are $O(\lambda)$ on fixed complex neighbourhoods and the normal data are zero. Divide the differences by $\lambda$. The Cauchy--Kowalevski majorant for the fixed linear Laplace equation uses common bounds on the Taylor coefficients of the data and coefficients of the equation, supplied by Cauchy's inequalities on these neighbourhoods. It gives a common smaller neighbourhood and bound for the normalized differences. Thus the fields converge there to the original field. In particular the return has strict twist of the original sign on a common section annulus.
 
