@@ -1,11 +1,14 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. This upgrade is a paper proof.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves the comparison of parametrizations and the analytic suspension. We supply two ingredients on paper, analytic dependence of the flow and construction of an analytic comparison curve.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
 \end{lemma}
 \begin{proof}
-The return is analytic by analytic dependence for the field-line equation, whose azimuthal denominator stays positive near the circular orbit. Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
+The angular field-line velocity is analytic where the cylindrical radius and the azimuthal component are positive by \lean{RigidSpeed}{speed_analytic}. At the axis the latter is $2-\cos t$ (\lean{RigidSpeed}{speed_analytic_axis}). The set \lean{RigidArcs}{LaunchDomain} is the interior of the set of initial points for which the prescribed flow starts at that point, solves the equation on $[-2\pi,2\pi]$ and encounters only points of analyticity of the velocity. It contains a neighbourhood of zero by \lean{RigidArcs}{launch_domain}. The hypothesis \lean{RigidArcs}{FlowAnalytic} is joint real analyticity in time and initial point at each such launch and each time in $(-2\pi,2\pi)$. On paper this follows by composing local analytic ODE solutions along a finite subdivision of each compact trajectory segment. Uniqueness identifies the composition with the prescribed flow on nearby launches. The same local continuation at the last endpoint gives analytic dependence of the return at $2\pi$ on the launch point.
+
+\paragraph{An analytic comparison curve.}
+ Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
@@ -51,7 +54,30 @@ For a centred right side $g$ the zero-mean inverse of the difference has norm at
 \]
 The constants are independent of $s,r$ and the step. Take $\delta_n=\delta_0 2^{-n}$ with $6\delta_0<h_0$. Since initially $e=O(|s|)$, we may impose $e_n\le b\,2^{-10n}$ by induction, taking $C\delta_0^{-8} b\le 2^{-10}$ and $b$ small enough to keep the total $C^1$ change within the chosen neighbourhood. This proves convergence on a strip of positive width to an analytic invariant graph with rotation $\Omega$.
 
-Finally the original section curve in \leantext{RotatingSections}{the finite regularity construction} has $1\le I\le5$ in the old chart. Passing to the polynomial chart changes its scaled coordinates by $O(|s|^3)$, so it lies in the same twist annulus and still has a degree-one angular lift. Its rotation for our lift is $\Omega$ since the one-step angular displacement is uniformly close to $2\pi\omega$, and the rotation modulo $2\pi$ is prescribed. If disjoint from the analytic graph it lies strictly on one side. Use the inverse of the analytic graph's increasing angular parametrization to relabel angle throughout the annulus. At each angle the map on the graph advances this label by $\Omega$. By strict monotonicity of $P_1$ in $I$ the original curve advances it by strictly more everywhere or strictly less everywhere, with a uniform gap by compactness. Iteration contradicts its rotation. Thus the curves meet. Translating one parameter to agree at a meeting point gives equality along the orbit and hence everywhere by irrationality. Analyticity now follows for the original parametrization. The analytic flow and the linear relabelling preserve it across the seam by the return identity.
+\paragraph{Returning to the original chart.}
+Write $Z$ for the original $C^{17}$ parametrization and $Y$ for the new analytic graph expressed in physical section coordinates. Both are periodic and the physical return sends each value at $a$ to the value at $a+\Omega$. For \lean{RigidWitness}{SectionWitness.Competitor} the comparison curve $Y$ must have a continuous lift $(H,J)$ in the \emph{original} chart with $1\le J\le5$, $H$ strictly increasing and $H(a+2\pi)=H(a)+2\pi$. Analyticity is required of $Y$ in physical coordinates. The lift need only be continuous.
+
+For the chart used in the small-scale construction this transfer follows on paper. Denote the smooth normalizing map from the section by $e$ and its cubic Taylor polynomial by $e_3$. Then $e\circ e_3^{-1}(z)=z+O(|z|^4)$ with derivative $\mathrm{Id}+O(|z|^3)$. Substituting $z=s\,\zeta$ and dividing by $s$ gives a change of coordinates within $O(|s|^3)$ of the identity in $C^1$ on the scaled annulus. The same estimate holds in elliptical polar coordinates on a compact subannulus away from zero, using the angular lift near the identity. Since $2\le r\le4$ and the analytic curve in the polynomial chart is $C^1$ close to $(a,r)$, the transferred action is in $[1,5]$ and $H'>0$ for sufficiently small $|s|$. The degree is preserved by the near-identity lift. This argument uses the relation between the two chosen charts. An abstract \lean{RigidWitness}{SectionWitness} alone does not assert such a relation.
+
+\paragraph{Two consecutive angles determine a point.}
+Let $(X,I)$ be the original lift of $Z$ and $T$ the original lifted return. For each lift the first coordinate of its image agrees with the next angle modulo $2\pi$. For example,
+\[
+ T_1(X(a),I(a))-X(a+\Omega)\in2\pi\Z .
+\]
+This difference is continuous, hence constant. The increment of the periodic function $X(a)-a$ under translation by $\Omega$ is nonpositive at a maximum and nonnegative at a minimum. Thus somewhere $X(a+\Omega)=X(a)+\Omega$. At that point the estimate $|T_1(x,I)-x-\Omega|<2\pi$ forces the integer to be zero. This proves exact equality for each lift by \lean{RigidInteger}{lift_agrees}. The near-shift estimate and the nonvanishing of $\partial_I T_1$ for $1<I<5$ are checked in \lean{RigidNear}{twist_near} and \lean{RigidDerivative}{twist_derivative}.
+
+The increasing degree-one lift $H$ has a continuous inverse. Apply the same maximum and minimum argument to $H^{-1}(X(a))-a$. For some $a$ and $b=H^{-1}(X(a))$ we obtain
+\[
+ X(a)=H(b),\qquad X(a+\Omega)=H(b+\Omega)
+\]
+by \lean{RigidPhase}{phase_coincides}. Thus $T_1$ takes the same value at the two actions $I(a),J(b)$ with the same initial angle. Distinct actions would give a zero of $\partial_I T_1$ by Rolle's theorem (\lean{RigidChart}{TwistChart.separate}). Consequently $Z(a)=Y(b)$. Iterating gives equality along a dense forward orbit, since $\Omega/(2\pi)$ is irrational. Continuity and periodicity imply $Z(t)=Y(t+b-a)$ everywhere by \lean{RigidOrbit}{orbit_equal} and \lean{RigidComparison}{Comparison.translated}. Hence $Z$ itself is analytic.
+
+\paragraph{The seam.}
+Near any azimuth choose a representative $t$ strictly between $-2\pi$ and $2\pi$ and vary it affinely with azimuth. The return identity identifies the suspension locally with
+\[
+ (x,t)\longmapsto \Phi_t\big(Z(x-t\Omega/(2\pi))\big),
+\]
+including at a seam of the chosen representatives. Joint analytic dependence therefore suffices. The integer shear and reversal $x\mapsto kt-x$ and the cylindrical embedding are analytic. These steps are \lean{RigidSweep}{TurnData.analytic_suspend}, \lean{RigidSweep}{TurnData.analytic_torus} and \lean{RigidArcs}{SectionWitness.upgrade}.
 \end{proof}
 
 \begin{corollary}\label{analyticfixedtwist}
