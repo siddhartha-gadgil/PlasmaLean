@@ -447,7 +447,26 @@ Fix the selected $L,V,W$. On each branch we may take the displacement from its o
 \]
 Indeed both errors vanish on the central surface. Compactness and continuity control the first. To control the second, express $LW$ on the central torus in the tangent image of its central sweep, using equality of the tangent planes under relabelling (\lean{ShellTransfer}{transfer_tangent}). Near each parameter one fixed coefficient vector suffices up to a small error. A finite cover then gives the assertion under a sufficiently small $C^1$ change by \lean{ShellTangent}{tangent_move} and \lean{ShellDefect}{defect_move}.
 
-This gives \lean{ShellApprox}{ApproxFamily} in \lean{ShellTrial}{TrialTraces} and \lean{ShellTrialConstruction}{trial_return_construction}, with the exact physical period $2\pi L b_1$ of $LV$ throughout. The tolerance is chosen after fixing the fields and amplitude. No lower bound on separation survives this argument. Exact tangency and the exact second jump on a common displaced surface still require a further construction.
+This gives \lean{ShellApprox}{ApproxFamily} in \lean{ShellTrial}{TrialTraces} and \lean{ShellTrialConstruction}{trial_return_construction}, with the exact physical period $2\pi L b_1$ of $LV$ throughout. The tolerance is chosen after fixing the fields and amplitude. No lower bound on separation survives this argument.
+\paragraph{Exact tangency and weak solenoidality across both sheets.}
+We can correct the trial field on the displaced surface of $V$ without losing control of the second jump. First observe that $LW$ has zero meridional period there even though it need not be tangent. On $\Sigma_1$ subtract the toroidal term from its potential. The remainder descends to the torus by the zero meridional period. Along the meridian of the central sweep the azimuth is constant, so the integral of the original form still vanishes in these labels by \lean{ShellFluxEqual}{flux_equal}. Join this loop by a straight homotopy to the corresponding displaced loop. For sufficiently small displacement the homotopy stays in the vacuum collar of $W$. Closedness gives zero circulation on the displaced loop and hence at every azimuth (\lean{ShellFlux}{flux_move}).
+
+Take the analytic primitive of $K^*(LW\cdot dX)$ on the covering plane. Its surface gradient $T$ is periodic and equals the orthogonal projection of $LW\circ K$ onto the tangent plane. Thus
+\[
+ T(q)\cdot DK_q v=LW(Kq)\cdot DK_q v,\qquad
+ |T(q)|^2=|LW(Kq)|^2-|T(q)-LW(Kq)|^2
+\]
+by \lean{ShellProject}{project_regular} and \lean{ShellProject}{project_error}. The first identity preserves the zero meridional period and supplies the compatibility for analytic vacuum continuation. By \lean{ShellCorrected}{corrected_collar} we obtain a vacuum field $Y_2$ on a new collar $U$ of $\Sigma_2$ with $Y_2\circ K=T$. Given $\xi>0$, start with both trial errors below $\min(\xi/2,1)$. The projection distance is then below this threshold and its square is below $\xi/2$. Hence, on $\Sigma_2$,
+\[
+ |Y_2-LW|<\xi,\qquad
+ \left||Y_2|^2-|LV|^2-2\mu_0p_2\right|<\xi .
+\]
+
+Use $Y_0=L\V$, $Y_1=LV$ and $Y_2$ in the three regions. The first pressure jump is exact, and both vector jumps are tangent. The divergence calculation above gives
+\[
+ \int B\cdot\nabla\psi=0\qquad(\psi\in C^1_c(D_2\cup U))
+\]
+for this piecewise field $B$. The two meridional period jumps are exactly opposite. This is \lean{ShellTwoFaces}{TwoFaces} together with the period in \lean{ShellSolenoidal}{SolenoidalFamily}, realized by \lean{ShellBalance}{BalancedTraces} in \lean{ShellBalanceConstruction}{solenoidal_return_construction}. At fixed $L,V,W$ we may require any positive tolerance and find retained steps arbitrarily close to the central one. The new $Y_2$ and its collar depend on the surface. There is no uniform lower bound supplied for the collar radius or the separation, and no straightening of $Y_2$ here. The stress argument would give weak equilibrium if the second residual vanished identically. Smallness alone leaves that condition open.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
