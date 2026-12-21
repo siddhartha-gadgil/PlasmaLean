@@ -1205,6 +1205,16 @@ public import PlasmaLean.Design.CircularCoincidentZero
 public import PlasmaLean.Design.CircularCoincidentScale
 public import PlasmaLean.Design.CircularCoincidentJump
 public import PlasmaLean.Design.CircularCoincidentConstruction
+public import PlasmaLean.Design.CircularUniformCauchy
+public import PlasmaLean.Design.CircularUniformCauchyReal
+public import PlasmaLean.Design.CircularUniformCauchyMap
+public import PlasmaLean.Design.CircularUniformCauchyVacuum
+public import PlasmaLean.Design.CircularUniformCauchyGraph
+public import PlasmaLean.Design.CircularUniformCollarDefs
+public import PlasmaLean.Design.CircularUniformCollar
+public import PlasmaLean.Design.CircularUniformImmersion
+public import PlasmaLean.Design.CircularUniformDeviation
+public import PlasmaLean.Design.CircularUniformWinding
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

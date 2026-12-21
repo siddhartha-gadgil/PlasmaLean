@@ -83,6 +83,7 @@ import PlasmaLean.Design.CircularStressConstruction
 import PlasmaLean.Design.CircularWindingConstruction
 import PlasmaLean.Design.CircularCurrentConstruction
 import PlasmaLean.Design.CircularCoincidentConstruction
+import PlasmaLean.Design.CircularUniformWinding
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -857,6 +858,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.sixth_selection
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.joint_scale
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.coincident
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.Data.bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_evolution
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.UniformData.precomp
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.UniformData.rotate
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_immersed
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_torus_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_deviation
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.uniform_winding
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
