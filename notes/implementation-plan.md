@@ -4357,3 +4357,11 @@ The targeted Lean 4.36.0 dependency closure covers 882 project modules. The incr
 The hypotheses still include a balanced seed, fixed complex bounds and compatibility with a real Hamiltonian. Constructing the physical input and extending the graph to a vacuum collar remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 895 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,331 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Analytic pressure graphs on the positive azimuthal branch
+
+[Metric selection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMetricSelection.lean) now derives the real domain and curvature estimates for a periodic inverse metric. The selected [analytic potential](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMetricTrace.lean) satisfies the metric pressure equation and its field has positive azimuthal speed and a straightening coordinate.
+
+The proof assumes a uniform seed speed margin, bounded momentum, continuity estimates and a matching balanced complex seed with tube estimates on a sufficiently small neighbourhood. The geometric construction of these inputs and the vacuum extension remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 906 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,486 project declarations using only standard Lean axioms. The full library was not rebuilt.

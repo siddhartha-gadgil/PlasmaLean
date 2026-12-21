@@ -19,13 +19,15 @@ open Metric
 namespace Setup
 variable {q : Plan} {H V : ℝ → Ham} {R m M : ℝ} {u : Setup q}
 
-theorem LocalFamily.analytic_select (h : u.LocalFamily R m M H V)
+theorem LocalFamily.analytic_select_on (h : u.LocalFamily R m M H V)
+    (P : ℝ → Set Phase → Prop)
+    (real : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M, P t U.S ∧ u.Compatible t U)
     (ana : ∀ {s A : ℝ} {f : Angular}, 0 < s → 0 ≤ A → StripFunction s A f →
       AnalyticOnNhd ℂ f (strip s)) :
     ∃ T : Set ℝ, MeasurableSet T ∧ T ⊆ Ioi 0 ∧
       Tendsto (fun h => (volume (T ∩ Ioc 0 h)).toReal / h) (𝓝[>] 0) (𝓝 1) ∧
       ∀ t ∈ T, ∃ x ∈ patch u.a (2*q.γ) R, Irrational x ∧
-        ∃ U : Domain (H t) (V t) m M, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
+        ∃ U : Domain (H t) (V t) m M, P t U.S ∧ ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
           (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
   choose w hw using h.prepare
   have seq (x) (hx : x ∈ patch u.a (2*q.γ) R) : ∃ G, u.Sequence (w x hx) G := by
@@ -45,14 +47,14 @@ theorem LocalFamily.analytic_select (h : u.LocalFamily R m M H V)
     rw [((good u.a mem).st n).fixed rfl]
     exact (h.period _ (mem_ball_self q.disc)).symm
   have realize : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M,
-      ∀ x ∈ patch u.a (2*q.γ) R, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x (F x t).re,
+      P t U.S ∧ ∀ x ∈ patch u.a (2*q.γ) R, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x (F x t).re,
         (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
-    filter_upwards [h.real,(eventually_lt_nhds q.disc).filter_mono nhdsWithin_le_nhds,
+    filter_upwards [real,(eventually_lt_nhds q.disc).filter_mono nhdsWithin_le_nhds,
       self_mem_nhdsWithin] with t real small pos
-    obtain ⟨U,comp⟩ := real
+    obtain ⟨U,hP,comp⟩ := real
     have ht : (t:ℂ) ∈ ball (0:ℂ) q.ρ := by
       simpa [mem_ball,abs_of_pos (show 0 < t from pos)] using small
-    refine ⟨U,fun x hx => (good x hx).analytic_graph ana (h.label t ht) ht comp ?_⟩
+    refine ⟨U,hP,fun x hx => (good x hx).analytic_graph ana (h.label t ht) ht comp ?_⟩
     exact Complex.continuous_re.continuousAt.tendsto.comp ((hol x hx).2.2 _ ht)
   let family : GraphFamily u.a (2*q.γ) R F := {
     radius := h.radius
@@ -72,16 +74,16 @@ theorem LocalFamily.analytic_select (h : u.LocalFamily R m M H V)
     pM := h.pM
     graphs := by
       filter_upwards [realize] with t ht
-      obtain ⟨U,ex⟩ := ht
+      obtain ⟨U,_,ex⟩ := ht
       choose graphs inside using ex
       refine ⟨H t,V t,graphs,?_⟩
       intro x hx y hy _
       have seg (z) := U.segment z _ _ ((inside x hx).1 z) ((inside y hy).1 z)
       exact ⟨fun z v hv => U.diff z v (seg z v hv),fun z v hv => U.curv z v (seg z v hv)⟩ }
-  let P := fun t x => ∃ U : Domain (H t) (V t) m M,
+  let target := fun t x => ∃ U : Domain (H t) (V t) m M, P t U.S ∧
     ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
       (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ
-  apply (select_graph (P := P) hp (by linarith [q.hg]) h.seed family ?_).imp
+  apply (select_graph (P := target) hp (by linarith [q.hg]) h.seed family ?_).imp
   · rintro T ⟨meas,sub,lim,ok⟩
     refine ⟨meas,sub,lim,?_⟩
     intro t ht
@@ -89,10 +91,21 @@ theorem LocalFamily.analytic_select (h : u.LocalFamily R m M H V)
     exact ⟨x,hx,irr,res⟩
   · filter_upwards [realize] with t ht
     intro x hx eq
-    obtain ⟨U,ex⟩ := ht
+    obtain ⟨U,hP,ex⟩ := ht
     have g := ex x hx
     rw [eq] at g
-    exact ⟨U,g⟩
+    exact ⟨U,hP,g⟩
+
+theorem LocalFamily.analytic_select (h : u.LocalFamily R m M H V)
+    (ana : ∀ {s A : ℝ} {f : Angular}, 0 < s → 0 ≤ A → StripFunction s A f →
+      AnalyticOnNhd ℂ f (strip s)) :
+    ∃ T : Set ℝ, MeasurableSet T ∧ T ⊆ Ioi 0 ∧
+      Tendsto (fun h => (volume (T ∩ Ioc 0 h)).toReal / h) (𝓝[>] 0) (𝓝 1) ∧
+      ∀ t ∈ T, ∃ x ∈ patch u.a (2*q.γ) R, Irrational x ∧
+        ∃ U : Domain (H t) (V t) m M, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
+          (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
+  simpa only [true_and] using h.analytic_select_on (fun _ _ => True)
+    (by simpa only [true_and] using h.real) ana
 
 end Setup
 

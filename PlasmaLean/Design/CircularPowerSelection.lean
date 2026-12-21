@@ -20,16 +20,17 @@ open Metric JetData
 namespace Setup
 variable {q : Plan} {u : Setup q} {ω : ℝ} {n : ℕ} {g : Lift}
 
-theorem analytic_tube_selection {H V : ℝ → Ham} {m M R : ℝ} (pm : 0 < m) (pM : 0 < M)
+theorem analytic_tube_selection_on (P : ℝ → Set Phase → Prop)
+    {H V : ℝ → Ham} {m M R : ℝ} (pm : 0 < m) (pM : 0 < M)
     (pe : 0 < q.e) (pr : 0 < R) (ha : u.a ∈ retained (2*q.γ) 1)
     (period : ∀ t ∈ ball (0:ℂ) q.ρ, (u.seed t).b = 0)
     (label : ∀ t : ℝ, (t:ℂ) ∈ ball (0:ℂ) q.ρ → slice (u.seed t).X = Prod.fst)
     (localData : ∀ x ∈ patch u.a (2*q.γ) R, Allowed q x ∧ u.Tube x)
-    (real : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M, u.Compatible t U) :
+    (real : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M, P t U.S ∧ u.Compatible t U) :
     ∃ T : Set ℝ, MeasurableSet T ∧ T ⊆ Ioi 0 ∧
       Tendsto (fun h => (volume (T ∩ Ioc 0 h)).toReal / h) (𝓝[>] 0) (𝓝 1) ∧
       ∀ t ∈ T, ∃ x ∈ patch u.a (2*q.γ) R, Irrational x ∧
-        ∃ U : Domain (H t) (V t) m M, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
+        ∃ U : Domain (H t) (V t) m M, P t U.S ∧ ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
           (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
   obtain ⟨δ,pd,half,small⟩ := small_window q pe
   have le := half.trans (half_le_self q.disc.le)
@@ -40,7 +41,7 @@ theorem analytic_tube_selection {H V : ℝ → Ham} {m M R : ℝ} (pm : 0 < m) (
     exact inter_subset_inter_right _ (Icc_subset_Icc (by linarith) (by linarith))
   have p : v.LocalFamily r m M H V := by
     refine ⟨lt_min pr (half_pos pe),pm,pM,ha,fun t ht => period t (ball_subset_ball le ht),
-      fun t ht => label t (ball_subset_ball le ht),?_,?_,real⟩
+      fun t ht => label t (ball_subset_ball le ht),?_,?_,?_⟩
     · intro x hx t ht z hz
       have mem : ‖t‖ < δ := by simpa [mem_ball,Plan.narrow] using ht
       have bd := (localData x (inc hx)).2.initial_bound (mem.trans_le half) hz
@@ -53,17 +54,50 @@ theorem analytic_tube_selection {H V : ℝ → Ham} {m M R : ℝ} (pm : 0 < m) (
     · intro x hx
       obtain ⟨w,h⟩ := localData x (inc hx)
       exact ⟨⟨w.hw,w.rate,w.cost⟩,(h.narrow δ pd le).prepared _⟩
-  obtain ⟨T,mt,pt,lim,ok⟩ := p.analytic_select strip_analytic
+    · filter_upwards [real] with t ht
+      obtain ⟨U,_,comp⟩ := ht
+      exact ⟨U,comp⟩
+  obtain ⟨T,mt,pt,lim,ok⟩ := p.analytic_select_on P real strip_analytic
   refine ⟨T,mt,pt,lim,?_⟩
   intro t ht
   obtain ⟨x,hx,irr,ex⟩ := ok t ht
   exact ⟨x,inc hx,irr,ex⟩
+
+theorem analytic_tube_selection {H V : ℝ → Ham} {m M R : ℝ} (pm : 0 < m) (pM : 0 < M)
+    (pe : 0 < q.e) (pr : 0 < R) (ha : u.a ∈ retained (2*q.γ) 1)
+    (period : ∀ t ∈ ball (0:ℂ) q.ρ, (u.seed t).b = 0)
+    (label : ∀ t : ℝ, (t:ℂ) ∈ ball (0:ℂ) q.ρ → slice (u.seed t).X = Prod.fst)
+    (localData : ∀ x ∈ patch u.a (2*q.γ) R, Allowed q x ∧ u.Tube x)
+    (real : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M, u.Compatible t U) :
+    ∃ T : Set ℝ, MeasurableSet T ∧ T ⊆ Ioi 0 ∧
+      Tendsto (fun h => (volume (T ∩ Ioc 0 h)).toReal / h) (𝓝[>] 0) (𝓝 1) ∧
+      ∀ t ∈ T, ∃ x ∈ patch u.a (2*q.γ) R, Irrational x ∧
+        ∃ U : Domain (H t) (V t) m M, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
+          (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
+  simpa only [true_and] using analytic_tube_selection_on (u := u) (H := H) (V := V)
+    (fun _ _ => True) pm pM pe pr ha period label localData (by simpa only [true_and] using real)
 
 end Setup
 
 
 namespace Seed
 variable {d : Settings} (u : Seed d)
+
+theorem analytic_selection_on (P : ℝ → Set Phase → Prop)
+    {H V : ℝ → Ham} {m M : ℝ} (pm : 0 < m) (pM : 0 < M)
+    (h : u.setup.Tube u.a)
+    (compat : ∀ᶠ t : ℝ in 𝓝[>] 0, ∃ U : Domain (H t) (V t) m M, P t U.S ∧ u.setup.Compatible t U) :
+    ∃ T : Set ℝ, MeasurableSet T ∧ T ⊆ Ioi 0 ∧
+      Tendsto (fun h => (volume (T ∩ Ioc 0 h)).toReal / h) (𝓝[>] 0) (𝓝 1) ∧
+      ∀ t ∈ T, ∃ x ∈ patch u.a (2*d.γ) 1, Irrational x ∧
+        ∃ U : Domain (H t) (V t) m M, P t U.S ∧ ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
+          (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
+  refine Setup.analytic_tube_selection_on (u := u.wider) (R := 1) P pm pM (d.enlarge.choose u.a).pos
+    one_pos u.retained_seed u.period u.label ?_ compat
+  intro x hx
+  refine ⟨(d.enlarge.choose u.a).ok x hx,u.move h ?_⟩
+  have mem : x ∈ Icc (u.a-1) (u.a+1) := hx.2
+  exact abs_le.mpr (by constructor <;> linarith [mem.1,mem.2])
 
 theorem analytic_selection {H V : ℝ → Ham} {m M : ℝ} (pm : 0 < m) (pM : 0 < M)
     (h : u.setup.Tube u.a)
@@ -73,12 +107,8 @@ theorem analytic_selection {H V : ℝ → Ham} {m M : ℝ} (pm : 0 < m) (pM : 0 
       ∀ t ∈ T, ∃ x ∈ patch u.a (2*d.γ) 1, Irrational x ∧
         ∃ U : Domain (H t) (V t) m M, ∃ g : TiltGraph (H t) (V t) (1/2) 2 x 0,
           (∀ z, (z,g.mom z) ∈ U.S) ∧ AnalyticOnNhd ℝ g.F univ ∧ AnalyticOnNhd ℝ g.A univ := by
-  refine Setup.analytic_tube_selection (u := u.wider) (R := 1) pm pM (d.enlarge.choose u.a).pos
-    one_pos u.retained_seed u.period u.label ?_ compat
-  intro x hx
-  refine ⟨(d.enlarge.choose u.a).ok x hx,u.move h ?_⟩
-  have mem : x ∈ Icc (u.a-1) (u.a+1) := hx.2
-  exact abs_le.mpr (by constructor <;> linarith [mem.1,mem.2])
+  simpa only [true_and] using u.analytic_selection_on (H := H) (V := V) (fun _ _ => True)
+    pm pM h (by simpa only [true_and] using compat)
 
 end Seed
 

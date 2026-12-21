@@ -929,6 +929,17 @@ public import PlasmaLean.Design.CircularPowerInverse
 public import PlasmaLean.Design.CircularPowerGraph
 public import PlasmaLean.Design.CircularPowerFamily
 public import PlasmaLean.Design.CircularPowerSelection
+public import PlasmaLean.Design.CircularMetricBranch
+public import PlasmaLean.Design.CircularMetricDeriv
+public import PlasmaLean.Design.CircularMetricFibre
+public import PlasmaLean.Design.CircularMetricDomain
+public import PlasmaLean.Design.CircularMetricEnergy
+public import PlasmaLean.Design.CircularMetricUniform
+public import PlasmaLean.Design.CircularMetricMargin
+public import PlasmaLean.Design.CircularMetricComplex
+public import PlasmaLean.Design.CircularMetricTrace
+public import PlasmaLean.Design.CircularMetricCompat
+public import PlasmaLean.Design.CircularMetricSelection
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
