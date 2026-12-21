@@ -19,13 +19,13 @@ open scoped Topology
 variable {p : Poly} (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p) {t : ℝ}
 
 include hh hp in
-theorem joint_smooth (ht : t ∈ Ioo (-π) π) (n : ℕ) :
+theorem joint_smooth_on {T : ℝ} (g : Flow p T) (ht : t ∈ Ioo (-T) T) (n : ℕ) :
     ContDiffAt ℝ n (fun x : ℝ × Plane => g.u x.2 x.1) (t,0) := by
   let X := fun (y : ℝ × Plane) (u : ℝ) => (y.1, g.u y.2 (u*(t+y.1)))
   let F := fun (u : ℝ) (y : ℝ × Plane) =>
     ((0:ℝ), (t+y.1) • speed p (u*(t+y.1)) y.2)
-  have mem : ∀ᶠ y : ℝ × Plane in 𝓝 0, ∀ u ∈ Icc (-1:ℝ) 1, u*(t+y.1) ∈ Icc (-π) π := by
-    have ht' : ∀ᶠ y : ℝ × Plane in 𝓝 0, t+y.1 ∈ Ioo (-π) π :=
+  have mem : ∀ᶠ y : ℝ × Plane in 𝓝 0, ∀ u ∈ Icc (-1:ℝ) 1, u*(t+y.1) ∈ Icc (-T) T := by
+    have ht' : ∀ᶠ y : ℝ × Plane in 𝓝 0, t+y.1 ∈ Ioo (-T) T :=
       (show ContinuousAt (fun y : ℝ × Plane => t+y.1) 0 by fun_prop).eventually
         (isOpen_Ioo.mem_nhds (by simpa using ht))
     filter_upwards [ht'] with y hy u hu
@@ -55,6 +55,11 @@ theorem joint_smooth (ht : t ∈ Ioo (-π) π) (n : ℕ) :
   have ct : ContDiffAt ℝ n tr (t,0) := by unfold tr; fun_prop
   have ce : ContDiffAt ℝ n (fun y => X y 1) (tr (t,0)) := by simpa [tr] using! endpt
   simpa [Function.comp_def,tr,X] using (ce.comp _ ct).snd
+
+include hh hp in
+theorem joint_smooth (ht : t ∈ Ioo (-π) π) (n : ℕ) :
+    ContDiffAt ℝ n (fun x : ℝ × Plane => g.u x.2 x.1) (t,0) :=
+  g.joint_smooth_on hh hp ht n
 
 include hh hp in
 theorem strength_smooth (ht : t ∈ Ioo (-π) π) (n : ℕ) :

@@ -4,6 +4,8 @@ import PlasmaLean.Design.CircularMovingCorrections
 import PlasmaLean.Design.CircularStableConstruction
 import PlasmaLean.Design.CircularEnergyBand
 import PlasmaLean.Design.CircularReducedDrift
+import PlasmaLean.Design.CircularGuidingPulse
+import PlasmaLean.Design.CircularBirthConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -159,4 +161,14 @@ open PlasmaLean.Circular
 #print axioms phase_confinement
 #print axioms Construction.Flow.PhaseData.confined
 #print axioms Construction.reduced_drift_construction
+#print axioms Construction.Flow.PhaseData.clock_bound
+#print axioms Construction.Flow.PhaseData.line_flux
+#print axioms Construction.Flow.PhaseData.guiding_equation
+#print axioms Construction.Flow.PhaseData.time_horizon
+#print axioms Construction.Flow.PhaseData.physical_pulse
+#print axioms Construction.guiding_pulse_construction
+#print axioms Construction.Flow.PhaseData.contract_velocity
+#print axioms Construction.Flow.PhaseData.TubeOrbit.all
+#print axioms Construction.Flow.PhaseData.birth_pulse
+#print axioms Construction.birth_pulse_construction
 #print axioms Construction.Flow.MagneticTwist.finite_turns

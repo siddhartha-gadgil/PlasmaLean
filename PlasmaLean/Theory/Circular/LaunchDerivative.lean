@@ -54,7 +54,7 @@ theorem first_bound {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 variable {T r K : ℝ} {F : ℝ → E → E} {X : E → ℝ → E} {z : E}
 
-theorem launch_derivative (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
+theorem launch_derivative_at (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
     (lip : ∀ t ∈ Icc (-T) T, ∀ u ∈ closedBall (0:E) r,
       ∀ v ∈ closedBall (0:E) r, ‖F t u - F t v‖ ≤ K * ‖u-v‖)
     (hs : ∀ᶠ y in 𝓝 z, X y 0 = y ∧ ∀ t ∈ Icc (-T) T,
@@ -63,8 +63,8 @@ theorem launch_derivative (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
     {J : ℝ → E →L[ℝ] E} (h0 : J 0 = ContinuousLinearMap.id ℝ E)
     (dJ : ∀ t ∈ Icc (-T) T, ∀ x, HasDerivAt (fun s => J s x)
       (fderiv ℝ (Function.uncurry F) (t,X z t) (0,J t x)) t)
-    (cj : ContinuousOn J (Icc (-T) T)) :
-    HasFDerivAt (fun y => X y T) (J T) z := by
+    (cj : ContinuousOn J (Icc (-T) T)) (s : ℝ) (hs₀ : s ∈ Icc (-T) T) :
+    HasFDerivAt (fun y => X y s) (J s) z := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
   intro c hc
   let M := gronwallBound 0 K 1 T
@@ -114,8 +114,7 @@ theorem launch_derivative (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
     rw [← sub_sub] at l
     exact (norm_sub_le_norm_sub_add_norm_sub _ (F t (X z t + J t x) - F t (X z t)) _).trans
       (add_le_add (by simpa [sub_sub_sub_cancel_right] using l) b')
-  have hh := two_sided hK (mul_nonneg hη.le (norm_nonneg x)) du init bound T
-    ⟨neg_le_self hT,le_rfl⟩
+  have hh := two_sided hK (mul_nonneg hη.le (norm_nonneg x)) du init bound s hs₀
   apply hh.trans
   have hl : gronwallBound 0 K (η * ‖x‖) T = η * M * ‖x‖ := by
     unfold M
@@ -126,5 +125,18 @@ theorem launch_derivative (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   have eq : η * (M+1) = c := div_mul_cancel₀ c (by positivity)
   linarith
+
+theorem launch_derivative (hT : 0 ≤ T) (hr : 0 < r) (hK : 0 ≤ K)
+    (lip : ∀ t ∈ Icc (-T) T, ∀ u ∈ closedBall (0:E) r,
+      ∀ v ∈ closedBall (0:E) r, ‖F t u - F t v‖ ≤ K * ‖u-v‖)
+    (hs : ∀ᶠ y in 𝓝 z, X y 0 = y ∧ ∀ t ∈ Icc (-T) T,
+      HasDerivAt (X y) (F t (X y t)) t ∧ ‖X y t‖ < r/2)
+    (smooth : ∀ t ∈ Icc (-T) T, ContDiffAt ℝ 1 (Function.uncurry F) (t,X z t))
+    {J : ℝ → E →L[ℝ] E} (h0 : J 0 = ContinuousLinearMap.id ℝ E)
+    (dJ : ∀ t ∈ Icc (-T) T, ∀ x, HasDerivAt (fun s => J s x)
+      (fderiv ℝ (Function.uncurry F) (t,X z t) (0,J t x)) t)
+    (cj : ContinuousOn J (Icc (-T) T)) :
+    HasFDerivAt (fun y => X y T) (J T) z :=
+  launch_derivative_at hT hr hK lip hs smooth h0 dJ cj T ⟨neg_le_self hT,le_rfl⟩
 
 end PlasmaLean.Circular.FlowVariation

@@ -22,10 +22,10 @@ variable {p : Poly}
 def generator (p : Poly) (u : ℝ → Plane) (t : ℝ) : Plane →L[ℝ] Plane :=
   (fderiv ℝ (Function.uncurry (speed p)) (t,u t)).comp (ContinuousLinearMap.inr ℝ ℝ Plane)
 
-theorem variation {T : ℝ} (g : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p) (hT : 0 ≤ T) :
+theorem variation_at {T : ℝ} (g : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p) (hT : 0 ≤ T) :
     ∀ᶠ z in 𝓝 (0:Plane), ∃ J : ℝ → Plane →L[ℝ] Plane,
       J 0 = ContinuousLinearMap.id ℝ Plane ∧
-      HasFDerivAt (fun y => g.u y T) (J T) z ∧
+      (∀ s ∈ Icc (-T) T, HasFDerivAt (fun y => g.u y s) (J s) z) ∧
       ∀ t ∈ Icc (-T) T, ContDiffAt ℝ 1 (Function.uncurry (speed p)) (t,g.u z t) ∧
         HasDerivAt J ((generator p (g.u z) t).comp (J t)) t := by
   obtain ⟨r,K,hr,reg⟩ := velocity_tube hh hp T
@@ -47,10 +47,21 @@ theorem variation {T : ℝ} (g : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p
     exact (a.clm_comp (continuousAt_const (y := ContinuousLinearMap.inr ℝ ℝ Plane))).continuousWithinAt
   obtain ⟨J,hj,dj⟩ := FlowVariation.fundamental hT ca
   refine ⟨J,hj,?_,fun t ht => ⟨sm t ht,dj t ht⟩⟩
-  apply FlowVariation.launch_derivative (F := speed p) (X := g.u) hT hr K.coe_nonneg
+  intro s hs
+  apply FlowVariation.launch_derivative_at (F := speed p) (X := g.u) hT hr K.coe_nonneg
     (fun t ht _ hu _ hv => (reg t ht).1.norm_sub_le hu hv) gz sm hj
-    _ (fun t ht => (dj t ht).continuousAt.continuousWithinAt)
+    _ (fun t ht => (dj t ht).continuousAt.continuousWithinAt) s hs
   intro t ht x
   simpa [generator] using (dj t ht).clm_apply (hasDerivAt_const t x)
+
+theorem variation {T : ℝ} (g : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p) (hT : 0 ≤ T) :
+    ∀ᶠ z in 𝓝 (0:Plane), ∃ J : ℝ → Plane →L[ℝ] Plane,
+      J 0 = ContinuousLinearMap.id ℝ Plane ∧
+      HasFDerivAt (fun y => g.u y T) (J T) z ∧
+      ∀ t ∈ Icc (-T) T, ContDiffAt ℝ 1 (Function.uncurry (speed p)) (t,g.u z t) ∧
+        HasDerivAt J ((generator p (g.u z) t).comp (J t)) t := by
+  filter_upwards [g.variation_at hh hp hT] with z hz
+  obtain ⟨J,hj,hf,hd⟩ := hz
+  exact ⟨J,hj,hf T ⟨neg_le_self hT,le_rfl⟩,hd⟩
 
 end PlasmaLean.Circular.Construction.Flow
