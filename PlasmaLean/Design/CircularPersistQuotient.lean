@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PlasmaLean contributors
+-/
+module
+
+public import PlasmaLean.Design.CircularRotationQuotient
+
+/-! # Sixth-power Fourier quotient decay and the rotation equation -/
+
+@[expose] public section
+noncomputable section
+namespace PlasmaLean.Circular.Construction.Flow.RotationSeries
+open CircleEquation Real
+
+theorem quotient_decay_six {Ω γ A b : ℝ} {a : ℤ → ℂ} (pg : 0 < γ)
+    (lb : ∀ k : ℤ, k ≠ 0 → γ ≤ |(k:ℝ)|^6 * ‖divisor Ω k‖)
+    (ha : 0 ≤ A) (h : ∀ k : ℤ, ‖a k‖ ≤ A * Real.exp (-(b*|(k:ℝ)|))) (k : ℤ) :
+    ‖a k / divisor Ω k‖ ≤
+    (A / γ) * |(k:ℝ)|^6 * Real.exp (-(b*|(k:ℝ)|)) := by
+  by_cases hk : k = 0
+  · simp [hk,divisor]
+  have lb := lb k hk
+  have pos := pos_of_mul_pos_right (pg.trans_le lb) (by positivity)
+  rw [norm_div,div_le_iff₀ pos]
+  refine (h k).trans ?_
+  calc
+    _ = A / γ * Real.exp (-(b*|(k:ℝ)|)) * γ := by
+      field_simp
+    _ ≤ _ := by
+      convert mul_le_mul_of_nonneg_left lb
+        (show 0 ≤ A / γ * Real.exp (-(b*|(k:ℝ)|)) by positivity) using 1
+      ring
+
+theorem quotient_eq_six {Ω γ : ℝ} {a : ℤ → ℂ} (pg : 0 < γ)
+    (lb : ∀ k : ℤ, k ≠ 0 → γ ≤ |(k:ℝ)|^6 * ‖divisor Ω k‖)
+    (az : a 0 = 0) (k : ℤ) (z : ℂ) :
+    (a k / divisor Ω k) * Complex.exp (Complex.I*k*(z+Ω)) -
+    (a k / divisor Ω k) * Complex.exp (Complex.I*k*z) =
+    a k * Complex.exp (Complex.I*k*z) := by
+  by_cases hk : k = 0
+  · simp [hk,az]
+  have lb := lb k hk
+  have pos := pos_of_mul_pos_right (pg.trans_le lb) (by positivity)
+  rw [mul_add,Complex.exp_add,← mul_sub,← mul_sub_one,← divisor,
+    mul_left_comm,div_mul_cancel₀ _ (norm_pos_iff.mp pos),mul_comm]
+
+end PlasmaLean.Circular.Construction.Flow.RotationSeries

@@ -825,3 +825,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,299 project modules. The in
 [The trace estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistData.lean) controls angular monotonicity before and after return and converts one intersection into the graph bound for the correction step. This leaves the iteration for the required frequencies, separation of a displaced graph, suspension and pressure matching open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,317 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,599 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — One quadratic correction for rotations of exponent six
+
+[The correction theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixStep.lean) uses the local intersection property to remove the mean obstruction after updating a trial. It assumes the trial, analytic frame, reality and size bounds stated there. The rotation divided by two pi must satisfy the retained inequalities of exponent six.
+
+[Fourier division](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixInverse.lean) costs seven inverse powers of the strip loss for the solution and eight for its derivative. [Two successive solves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixPair.lean) give the normal and tangential corrections. With strip loss $3\sigma$ and $D=\sigma^4/10000$, the new normalized error is bounded by a fixed coefficient times $e^2/D^8$. The position and tangent estimates cost at most a constant times $e/D^5$.
+
+Iteration requires a schedule controlling both losses and a limit inside the magnetic chart. Displacement, suspension and pressure matching remain separate steps.
+
+The targeted Lean 4.36.0 dependency closure covers 1,328 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,637 project declarations using only standard Lean axioms. The full library was not rebuilt.

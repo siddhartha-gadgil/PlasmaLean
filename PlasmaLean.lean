@@ -1350,6 +1350,17 @@ public import PlasmaLean.Design.CircularPersistGraphHit
 public import PlasmaLean.Design.CircularPersistData
 public import PlasmaLean.Design.CircularPersistIntersectBranch
 public import PlasmaLean.Design.CircularPersistIntersection
+public import PlasmaLean.Design.CircularPersistDivisor
+public import PlasmaLean.Design.CircularPersistQuotient
+public import PlasmaLean.Design.CircularPersistRecover
+public import PlasmaLean.Design.CircularSixInverse
+public import PlasmaLean.Design.CircularSixPair
+public import PlasmaLean.Design.CircularSixBudget
+public import PlasmaLean.Design.CircularSixScaled
+public import PlasmaLean.Design.CircularSixQuadratic
+public import PlasmaLean.Design.CircularSixAdvance
+public import PlasmaLean.Design.CircularSixClose
+public import PlasmaLean.Design.CircularSixStep
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
