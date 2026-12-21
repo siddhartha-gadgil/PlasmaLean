@@ -1,0 +1,95 @@
+\section{Every toroidal section contains a critical anchor}
+\label{sec:anchor-coverage}
+
+Could the points where all maximal lifts agree to first order lie
+in a small disc?  In fact the critical anchors meet every section
+$u=\mathrm{constant}$, even after a Lipschitz change of the toroidal
+angle.  The reason is that a missed section would give us room to
+increase the toroidal increment.
+
+Fix $t$ and write $A=A_t$ and $m=m_*(t)$.  We work on the angular
+cover, writing $S_t$ also for the inverse image of the anchor set.
+For $p,q\in\R^2$ put
+\[
+ C(p,q)=\sup_{z\in[p,q]}|A(z)(q-p)|.
+\]
+Thus domination of $H$ means $H(q)-H(p)\le C(p,q)$.  A maximal
+lift has increments $(0,m)$ and is dominated.  At a point outside
+$S_t$, some maximal lift $H$ satisfies
+\begin{equation}\label{eq:anchor-margin}
+ H(q)-H(p)+\delta\|q-p\|\le |A(p)(q-p)|
+\end{equation}
+for some $\delta>0$ and all $p,q$ in a neighbourhood of that point.
+This description makes $S_t$ closed and invariant under both period
+translations.
+
+\begin{lemma}\label{lem:anchor-trial}
+Let $E\subset\R^2$ be closed and invariant under both period
+translations.  Suppose a Lipschitz function $J$ with increments
+$(0,\ell)$, $\ell>m$, is locally dominated at every point outside
+$E$.  Then $E$ contains a critical anchor.
+\end{lemma}
+
+\begin{proof}
+Local domination everywhere implies domination.  Indeed, subdivide
+$[p,q]$ into pieces lying in neighbourhoods of domination.  The
+cost of each piece is at most its fraction of the length times
+$C(p,q)$, so the inequalities add up.  This disposes of the case
+$E=\varnothing$.
+
+Suppose $E$ misses $S_t$.  Cover the part of $E$ in a closed
+period cell by finitely many neighbourhoods as in
+\eqref{eq:anchor-margin}, with maximal lifts $H_1,\ldots,H_N$.
+Use the least of the finitely many margins for $\delta$.
+Translations give a cover of $E$ with the same lifts, since their
+increments are constant.  Let $L$ be a Lipschitz constant for $J$
+and put
+\[
+ b=\frac{\delta}{1+L},\qquad
+ W=\frac{H_1+\cdots+H_N+bJ}{N+b}.
+\]
+Near each point of $E$ one of the lifts saves at least
+$\delta\|q-p\|$ from the bound $C(p,q)$.  This covers the entire
+increase of $bJ$ since $bL\le\delta$.  Thus $W$ is locally
+dominated there, and off $E$ each term in the average is locally
+dominated.  The toroidal increment of $W$ is
+$(Nm+b\ell)/(N+b)>m$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:anchor-phase}
+For every Lipschitz function $G\colon\R^2\to\R$ with increments
+$(0,2\pi)$ we have $G(S_t)=\R$.  In particular for each $u\in\R$
+there is an $x\in\R$ with $(x,u)\in S_t$.
+\end{theorem}
+
+\begin{proof}
+Fix $v\in\R$.  The periodic function $\cos(G-v)$ attains its
+maximum on the nonempty closed set of anchors in a period cell.
+If this maximum is less than one, take $a$ strictly between it
+and one.  The set
+\[
+ E=\{q:\cos(G(q)-v)\ge a\}
+\]
+misses every anchor.  We can put an arbitrarily large increment
+across this set.  Indeed, let
+\[
+ P(s)=c\int_0^s\max\{0,\cos r-a\}\,\dd r,
+ \qquad J(q)=P(G(q)-v).
+\]
+The integrand is positive near zero, so choose $c>0$ with
+$P(2\pi)>m$.  Periodicity of the integrand gives $J$ increments
+$(0,P(2\pi))$.  It is Lipschitz and locally constant off $E$,
+contradicting Lemma~\ref{lem:anchor-trial}.
+
+Consequently $G(x,u)=v+2\pi n$ at some anchor, for some
+$n\in\Z$.  Translating this anchor to $(x,u-2\pi n)$ gives the
+value $v$.  Taking $G(x,u)=u$ proves the last assertion.
+\end{proof}
+
+Taking $G=2\pi F/m$ when $m>0$ shows that every level of the
+maximal viscosity lift contains an anchor.  These intersection
+statements alone give no lower bound on the area of the anchor set.
+
+The formal proofs are \lean{AnchorTrial}{anchor_trial},
+\lean{PhaseRamp}{anchor_phase_surjective} and
+\lean{PhaseRamp}{anchor_section}.
