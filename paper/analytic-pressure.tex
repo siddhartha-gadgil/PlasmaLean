@@ -9,10 +9,22 @@ For either fixed torus there is a measurable set $T$ of positive normalized pres
 such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
 \end{theorem}
 
-This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. From the real surface equations and periodic complex extensions specified below, Lean constructs the analytic neighbourhood and the iteration and selects real analytic graphs with zero poloidal period. Identifying the geometric data, constructing their extensions for the embedded tori and passing to analytic vacuum fields are arguments on paper.
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the periodic complex extensions, the analytic neighbourhood and the iteration from real analytic immersion data. The conclusion is an analytic vector field along the immersion. Its continuation into an exterior vacuum collar is an argument on paper.
+
+\paragraph{Real geometric inputs.}
+Write $B$ for the seed field evaluated along $K$. The hypotheses of \lean{GermImmersion}{ImmersedSeed} are a doubly $2\pi$-periodic real analytic immersion $K:\R^2\to\R^3$, a real analytic $F_0$ with $F_0-c_0u$ doubly periodic for some real $c_0$, and the identities
+\[
+ \dd K_z(\iota,1)=w(z)B(z),\qquad w(z)>0,\qquad
+ \langle B(z),\dd K_z h\rangle=\dd F_{0,z} h
+\]
+for all $z,h$. The first identity gives tangency and nonvanishing. The second identifies $B$ with the surface gradient of $F_0$. In fact for any potential $F$ the surface gradient in these coordinates is
+\[
+ \dd K\,g^{-1}(\dd F)^T,\qquad g=(\dd K)^T\dd K.
+\]
+Immersion gives a positive Gram determinant. Thus the inverse metric and the gradient are real analytic, and the gradient is periodic when the potential has constant increments. This is checked in \lean{GermGram}{induced_analytic}, \lean{GermPeriodic}{gradient_analytic} and \lean{GermGeometry}{ImmersedSeed.realSurface}. The winding bound enters separately below.
 
 \subsection{Using azimuth as time}
-Write $g=(\dd K)^T\dd K$ and $F_0=2u+p\circ K$. Allow $F$ to gain $2\pi b$ in $x$ and $2\pi c$ in $u$. The two momenta satisfy
+For the circular construction take $F_0=2u+p\circ K$. Given real analyticity of $K$, \lean{GermTorus}{IrrationalTorus.immersed} verifies the immersion hypotheses. The polynomial potential is analytic and the pullback of the toroidal term pairs with $\dd K h$ to give $2h_2$. Thus $F_0$ has the required differential and $c_0=2$. Allow $F$ to gain $2\pi b$ in $x$ and $2\pi c$ in $u$. The two momenta satisfy
 \[
  \mathcal H(x,u,p_1,p_2,t)=\tfrac12(p_1,p_2)g^{-1}(p_1,p_2)^T-\tfrac12|B|^2-t=0 .
 \]
@@ -181,8 +193,16 @@ For the quadratic branch Lean obtains all these estimates from \lean{SlitSurface
  \alpha p_0^2+2\beta p_0q_0+\chi q_0^2=e,\quad
  w_0=\beta p_0+\chi q_0>0,\quad \alpha p_0+\beta q_0=\iota w_0 .
 \]
-For our surface these follow from the metric and the seed direction. The periodic extensions are obtained on paper by complexifying the analytic seed on a compact period cell and continuing by translations. One may set periodic functions to zero outside an invariant neighbourhood, doing this for the periodic part of the lift before restoring its linear terms.
+These equations follow from the real geometric inputs above by \lean{GermImmersion}{ImmersedSeed.flow} and \lean{GermVector}{induced_energy}.
 
+\paragraph{Extending real analytic functions.}
+Here is how Lean constructs the complex data. At a real centre, write the degree $n$ term of a real analytic scalar function using its real $n$-linear coefficient $P_n$. Expand each argument in the two coordinate vectors and allow complex coefficients. The resulting complex multilinear map agrees on real inputs and has norm at most $2^n\|P_n\|$ in the maximum norm, by summing over the $2^n$ choices of coordinate vectors (\lean{GermJet}{liftJet_norm}). Thus for any radius strictly inside the original radius of convergence we obtain a holomorphic extension on the ball of half that radius by \lean{GermLocal}{local_patch}.
+
+To compare two such patches at $z=a+ib$ in their intersection, with $a,b$ real, restrict to the complex line $\lambda\mapsto a+\lambda b$. Both balls have real centres, so they contain $a$. The inverse image of their intersection is open and convex and contains $0,i$. On a real interval about zero the two functions agree. The identity theorem gives agreement at $i$ by \lean{GermUnique}{ball_unique}. Taking the common value wherever such a patch exists and zero elsewhere preserves every real translation period, since translating a patch in either direction gives a patch for the same function (\lean{GermGlue}{complexify_period}).
+
+Apply \lean{GermExtension}{periodic_complexification} to each inverse metric coefficient, to $e$ and to $F_0-c_0u$. For the last function compactness of a period cell and translation give a uniform strip of holomorphy. Boundedness on a smaller strip and the Fourier argument below give two continuous complex derivatives there (\lean{GermStrip}{periodic_strip}). Restoring $c_0u$ gives the required lift by \lean{GermLift}{analytic_lift}. Together these steps give \lean{GermReal}{RealSurface.extend}.
+
+\paragraph{Uniform complex bounds.}
 Use the principal complex square root. Near each real seed point $\chi,J$ are nonzero and the discriminant lies in $\mathbb C\setminus(-\infty,0]$. Here the branch formulas are jointly holomorphic in $(t,z,q)$ by \lean{SlitRoot}{ComplexMetric.sqrt_deriv} and \lean{SlitJoint}{ComplexMetric.Good.joint}, with $Q=d(e+2t)/(w_t^3J^2)$ by \lean{SlitDeriv}{ComplexMetric.Good.deriv}. Since $J=1$ at the seed, $Q$ is positive there. For $N=n+1$ take the interior of the region where the coefficient functions are complex differentiable at the evaluated angles, the nonvanishing and slit conditions hold, and
 \[
  \max(|J|,|P|,|Q|,|E|,|R|)<N,\qquad \Re Q>1/N
@@ -274,6 +294,22 @@ In particular \lean{MetricSelection}{MetricData.selection} first supplies $R_0>0
  w_t\ge\delta/2,\qquad \dd A(v,w_t)=\omega w_t .
 \]
 The last identity is $A_u+VA_x=\omega$ multiplied by $w_t$ (\lean{MetricTrace}{MetricData.trace}). Combining this with the neighbourhood construction gives \lean{SlitSelection}{Surface.selection}. Given the surface data above and $\operatorname{dist}(j\iota,\Z)\ge2\gamma/j$ for $j\ge1$, $0<\gamma\le1$, this theorem supplies a common positive speed bound and the analytic graphs. No neighbourhood radius or Newton estimate is an input.
+
+\paragraph{The field along the immersion.}
+Applying the construction to the induced metric gives \lean{GermSelection}{ImmersedSeed.selection}. With the real geometric inputs and winding bound above there is a common $r_*>0$ and a measurable set of positive drops of density one at zero. For each selected $t$ we obtain a retained irrational $\omega$, real analytic $F,A$ and a periodic real analytic tangent field $O$ along $K$. The functions $F-cu$ and $A-x$ are doubly periodic for some real $c$, and $1/2\le A_x\le2$. Taking $O=\dd K\,g^{-1}(\dd F)^T$ gives
+\[
+ \langle O,\dd K h\rangle=\dd F h,\qquad |O|^2=|B|^2+2t .
+\]
+At each point there are $v,w_t$ with
+\[
+ w_t\ge r_*,\qquad \dd K(v,w_t)=O,\qquad \dd A(v,w_t)=\omega w_t .
+\]
+These are the conclusions of \lean{GermTrace}{AnalyticTrace}, proved by \lean{GermTrace}{ImmersedSeed.realize}. For a general immersion the equations hold on the angular cover. An embedding identifies the periodic field with a field on the image torus.
+
+For the circular tori \lean{GermSmall}{IrrationalTorus.pressure_drops} applies this theorem given analyticity of $K$ and the winding bound. Under the rotating section and field hypotheses of the small torus construction, \lean{GermSmall}{small_diophantine_torus} supplies arbitrarily small tori with this bound. For each such torus the remaining hypothesis for the analytic pressure trace is precisely real analyticity of its parametrization, the content of Lemma~\ref{analyticseed} on paper.
+
+\paragraph{A common drop for the two tori.}
+For every $0<\epsilon<1$, \lean{GermConstruction}{diophantine_construction} gives one circular vacuum field with two such Diophantine tori. The same choice has strictly nested cores for every positive field multiplier (\lean{NestedCores}{NestedCores}) and the two-species guiding-centre width estimates at sufficiently large multipliers for any fixed finite horizon (\lean{WidthPair}{WidthPair}). Given real analyticity of both parametrizations, intersect the two measurable sets of drops. The omitted length in $(0,h]$ is bounded by the sum of the two omitted lengths, hence is $o(h)$. Thus \lean{GermPair}{joint_drops} gives \lean{GermPair}{JointDrops}. Each selected normalized drop $t$ gives analytic traces on both tori relative to the same seed field. The two selected windings and lower speed bounds may differ. The traces are separate surface data. Matching a single vacuum field throughout the intervening annulus requires a further argument.
 
 For the dependence on parameters used below, the displayed estimates also give locally uniform convergence on the common strip and pressure disc. Fourier inversion on smaller strips is continuous in the relative winding parameter by uniform summability. Thus the limiting lifts are continuous in $\omega$ and holomorphic in $t$ at fixed angles. This parameter argument for the lifts remains on paper.
 
