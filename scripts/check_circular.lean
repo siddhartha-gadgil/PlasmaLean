@@ -49,6 +49,7 @@ import PlasmaLean.Design.CircularWireRound
 import PlasmaLean.Design.CircularBundlePressure
 import PlasmaLean.Design.CircularCartesianPressure
 import PlasmaLean.Design.CircularStackPressure
+import PlasmaLean.Design.CircularGapSelection
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -501,6 +502,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.MiddleTrace.kill
 #print axioms PlasmaLean.Circular.CoilControl.StackData.pairing
 #print axioms PlasmaLean.Circular.CoilControl.stack_pressure
+#print axioms PlasmaLean.Circular.CoilControl.root_graph
+#print axioms PlasmaLean.Circular.CoilControl.gap_density
+#print axioms PlasmaLean.Circular.CoilControl.simultaneous
+#print axioms PlasmaLean.Circular.CoilControl.period_small
+#print axioms PlasmaLean.Circular.CoilControl.retained_band
+#print axioms PlasmaLean.Circular.CoilControl.TraceComparison.order
+#print axioms PlasmaLean.Circular.CoilControl.JumpData.central
+#print axioms PlasmaLean.Circular.CoilControl.PeriodLaw.separated
+#print axioms PlasmaLean.Circular.CoilControl.select_stack
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

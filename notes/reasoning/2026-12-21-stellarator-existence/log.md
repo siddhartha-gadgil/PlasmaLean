@@ -437,3 +437,11 @@ The targeted Lean 4.36.0 dependency closure covers 714 project modules. The incr
 [The conditional pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStackPressure.lean) gives two simultaneous residual zeros with bounded inverse-radius windings. The physical base equilibrium, symmetric Fredholm operator of index zero, trace and pairing identities and layer representation remain inputs. Stability is a separate problem.
 
 The targeted Lean 4.36.0 dependency closure covers 735 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,569 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Trace rigidity and simultaneous selection of two windings
+
+[The trace comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGapRigidity.lean) proves equality of equally long traces with equal straightened winding under the marked potential hypotheses. It also orders the poloidal periods for distinct windings.
+
+[The selection theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGapSelection.lean) gives exact period cancellation for nearby Diophantine pairs on both sides, starting from the pressure jump identities and analytic data. Constructing the total zero-period solution, the analytic family with the required estimates and the separated interfaces remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 753 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,706 project declarations using only standard Lean axioms. The full library was not rebuilt.
