@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-30.md",
+ "report": "2026-12-22-progress-31.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Analytic invariant curves at nearby retained rotations",
-   "lead": "Both pressure branches admit invariant curves at all sufficiently close retained shifts.",
-   "progress": "Position and slope change at most linearly from the central curve. The constants can depend on the field.",
+   "title": "Ordered invariant curves on both sides of the section graph",
+   "lead": "Nearby invariant curves approach the central section graph from both sides.",
+   "progress": "The sign of the twist determines the side for each rotation shift. Spatial suspension remains open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,337",
+     "value": "1,344",
      "label": "modules in the targeted audit"
     }
    ],

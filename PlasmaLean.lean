@@ -1370,6 +1370,13 @@ public import PlasmaLean.Design.CircularSixSolve
 public import PlasmaLean.Design.CircularSixLocal
 public import PlasmaLean.Design.CircularSixBranch
 public import PlasmaLean.Design.CircularSixConstruction
+public import PlasmaLean.Design.CircularSixDisjoint
+public import PlasmaLean.Design.CircularSixOrder
+public import PlasmaLean.Design.CircularSixSides
+public import PlasmaLean.Design.CircularSixLift
+public import PlasmaLean.Design.CircularSixFlanks
+public import PlasmaLean.Design.CircularSixFlanked
+public import PlasmaLean.Design.CircularSixOrdered
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

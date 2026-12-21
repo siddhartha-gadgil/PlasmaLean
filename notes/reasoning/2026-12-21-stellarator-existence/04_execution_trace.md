@@ -845,3 +845,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,328 project modules. The in
 The estimate compares each solution with the central curve. Pairwise dependence on parameters, the side of displacement, suspension to a spatial torus and pressure matching remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,337 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,661 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Ordered invariant curves on both sides of the section graph
+
+[The two pressure branches](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixOrdered.lean) now have [strictly ordered nearby lifts](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixFlanks.lean) for central rotations satisfying the exponent-three condition. [Retained shifts](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixSides.lean) of exponent six approach the central shift from both directions. Each curve is analytic with angular derivative at least one eighth.
+
+[Distinct shifts cannot share a point](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixDisjoint.lean) because the angular discrepancy on a shared orbit would grow linearly while the two corrections to the identity stay bounded. [Strict twist](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixOrder.lean) determines the sign of the vertical gap from the sign of the rotation change and the twist orientation.
+
+The result concerns section curves for each fixed normalized magnetic field. Spatial suspension, estimates across parameters and pressure matching remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,344 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,679 project declarations using only standard Lean axioms. The full library was not rebuilt.
