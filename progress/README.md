@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Heat exchange across the pressure sheet](2026-12-21-progress-45.md)
+
 [21 December 2026 — Thermal confinement with velocity diffusion](2026-12-21-progress-44.md)
 
 [21 December 2026 — Driving the finite coils with two thermoelectric legs](2026-12-21-progress-43.md)

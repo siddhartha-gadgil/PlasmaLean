@@ -4136,3 +4136,11 @@ The [collisional calculation](https://github.com/siddhartha-gadgil/PlasmaLean/bl
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPassage.lean) the conversion from stopped sums to a stationary rate and the power comparison with extra losses from completed passages. The kinetic estimates are on paper. Separate fixed baths leave open the heat exchanged by repeated shallow returns and the self-consistent electric field.
 
 The targeted Lean 4.36.0 dependency closure covers 569 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,137 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Heat exchange across the pressure sheet
+
+The [coupled diffusion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/crossing-law.tex) follows thermal particles through both prescribed baths. The [energy calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/crossing-energy.tex) includes every return across the shared sheet. The [stationary model](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/coupled-baths.tex) bounds the net transfer and retains the thermal power comparison even if all remaining kinetic energy is discarded at replacement.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRenewal.lean) finite telescoping, conservation and the steady power comparison under the aggregate bounds. The stochastic estimates are on paper. The bath pressures are maintained externally in the model. Self-consistent electric fields and local charge balance remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 570 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,146 project declarations using only standard Lean axioms. The full library was not rebuilt.
