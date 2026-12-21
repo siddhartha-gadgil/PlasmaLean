@@ -1,0 +1,61 @@
+\section{Increasing size instead of field strength}\label{dilation}
+
+The preceding tests give necessary conditions on the net radiation loss. We had no mechanism making the net loss small. Consider now a larger device at lower density. It can be optically thick to its own cyclotron radiation even though the local emission per unit volume decreases. We give a conditional result, including the transfer equation and the particle slowing law used in it.
+
+\begin{theorem}\label{scaledstate}
+Fix a positive tolerance for the ratio of the magnitude of the current between the sheets to the current scale given by the interior longitude circulation divided by $\mu_0$. There is a family of dilations of a single finite-coil equilibrium of Theorem~\ref{twostep} satisfying this tolerance. The total toroidal plasma current is zero. The two interior irrational tori and the ideal energy estimate with a fixed conducting wall in each device persist.
+
+Under the laws below, for every sufficiently large scale the same equilibrium has a steady two-cell heat balance including net cyclotron exchange, with a $10$ keV core and a $0.1$ keV edge. Both auxiliary powers are positive, with sum below $0.2$ times core bremsstrahlung. The heat loads and cooling temperature meet the bounds of Theorem~\ref{thermaljoint}. On bounded energy windows the dimensional drift averaged over a simple trapped bounce tends uniformly to zero on the interior tori. For thermal populations in either cell the fraction making first contact in the collisionless model tends to zero even over any fixed multiple of the dilated transit time.
+\end{theorem}
+
+\subsection{The common change of scale}
+Choose a base configuration with the core pressure of Section~\ref{thermalbalance}, edge pressure ratio $0<r=p_2/p_1<1$ and $0<V_e<10^{-5}V_c$. The second surface can be chosen this close before taking the finite-coil approximation. Arrange $V_c+V_e<1$ and denote the base wall area by $S$. Then $S\ge4V_c$ in numerical SI units. The base core and edge data are those of Section~\ref{edgeratio}. The angular weights on the faces are fixed using the inherited labels. Both sides of a face use the same radial coordinate for the conductance, with their own field and species for the diffusivity. All coefficients below can depend on this configuration, which we fix once. In particular $L$ is now fixed.
+
+For $s\ge1$ make the changes
+\[
+ x_s=s^2 x,\qquad Y_{j,s}(x_s)=Y_j(x)/s,\qquad
+ p_{j,s}=p_j/s^2,\qquad n_{j,s}=n_j/s^2
+\]
+with the last two changes applied to each plasma region. Temperatures and composition are unchanged, so thermal and mechanical pressures remain identical. Both normal tractions scale by $s^{-2}$. Current densities in the coil tubes scale by $s^{-3}$, sheet densities by $s^{-1}$ and integrated currents by $s$. The two toroidal sheet currents still cancel. The intermediate absolute current grows with $s$. Its ratio to $4\pi sL/\mu_0$ is $|b_1|/2$, which can be made as small as desired in selecting the base geometry. This is a relative requirement, with no uniform absolute ampere bound in the annulus. On the two designated core tori the enclosed currents are exactly zero.
+
+The field-line curves simply dilate. The sign of the second variation is unchanged. Indeed a displacement dilated by $s^2$ has unchanged dimensionless strain, and magnetic variations scale by $1/s$ by flux transport. The vacuum minimization transforms the same way by the bijection of fixed-flux competitors with cut fluxes multiplied by $s^3$. Volume integrals of energy and the quadratic interface terms all acquire the common factor $s^4$. The wall is a fixed conductor for the ideal perturbations of each member separately. We idealize its response at cyclotron frequencies separately as absorption.
+
+Under dilation $\nabla|Y_{j,s}|$ scales by $s^{-3}$ and $|Y_{j,s}|^2$ by $s^{-2}$. Thus the perpendicular drift bound of Section~\ref{thermalbalance} scales by $1/s$ at fixed particle energy. Equivalently, the local radial coordinate dilates with length, leaving its gradient and the metric weights unchanged. The decorrelation rate falls as $s^{-2}$, the thermal gyroradius grows as $s$ and both the major radius $R_*$ and the minor radius $a_*$ as $s^2$. Both diffusivities in the prescribed heat model are unchanged. Each conductivity $K_{j,\Sigma}$ scales by $s^{-2}$, each face area by $s^4$ and each conduction length by $s^2$. Hence the two transport powers $U=P_{ce}$ and $Z=P_w$ are constant in $s$. In contrast, bremsstrahlung, gross alpha heating and total fusion power scale by $s^2$ from density squared times volume.
+
+\subsection{First contact and alpha deposition}
+In base variables $x=x_s/s^2$, $\tau=t_{\rm phys}/s^2$, the physical velocity $v$ is unchanged and the magnetic coefficient in \eqref{lorentzfull} is multiplied by $s$ relative to the fixed base field. Theorem~\ref{lorentzloss} gives $O(1/s)$ first-contact fractions for number and energy over bounded $\tau$, also in the shell with its own field. Indeed the proof uses only smoothness in each closed cell, tangency and nonvanishing at its boundary. The constants for the two regions may be very different.
+
+For the alpha heating use a simplified continuous drag model. The drag form is motivated by the electron slowing term in
+\href{https://www-thphys.physics.ox.ac.uk/research/plasma/CowleyLectures/CowleyUCLA222c.pdf}{Cowley's lectures on fusion alphas}.
+Prescribe a positive base rate $\kappa$ per second proportional to core density at fixed temperature and use physical drag acceleration $-\kappa v/s^2$. In base variables the equations for alphas of mass $m$ and charge $Q$ in the core are
+\[
+ x'=v,\qquad v'=(Q/m)s\,v\times Y_0(x)-\kappa v .
+\]
+Births are uniform and isotropic at $3.5$ MeV. Deposit the energy lost to drag in the core until first contact or $\tau_*=\log(20)/(2\kappa)$, whichever comes first. Charge all residual energy to the wall. We assume stationary injection from at least $s^2\tau_*$ before the operating interval, with replenishment and removal as in the heat model.
+
+The speed is $v_0 e^{-\kappa\tau}$, where $v_0$ denotes the birth speed. In position and unit velocity direction the time-dependent flow still preserves the product of volume and spherical area. The spatial velocity is independent of position and the angular velocity generates rotations. In the corrected distance proof of Theorem~\ref{lorentzloss} the new term in the derivative is $-\kappa$ times the correction. Use a strip of width proportional to $v_0/s$. The derivative in this strip is bounded by $C(v_0^2+\kappa v_0)/s$, so the same traversal integral bounds the fraction reaching the core boundary before $\tau_*$ by $C'/s$. Each survivor deposits $19/20$ of its birth energy. Thus the steady fraction $d(s)$ of alpha power deposited satisfies
+\[
+ (19/20)(1-C'/s)\le d(s)\le19/20 .
+\]
+In particular $0.9\le d(s)\le1$ eventually. The drag and the removal rule are supplied laws. We do not infer a slowing rate from the collisionless estimate alone.
+
+\input{ray-balance}
+
+\subsection{The two signed heat balances}
+Write $R_c,R_e,P_\alpha,P_{\rm fus}$ for base powers, so $0<R_e/R_c=1000r^2 V_e/V_c<0.01$. Keep the reactivity interval of Section~\ref{thermalbalance}. For each member take constant auxiliary inputs
+\begin{align*}
+ A_c&=s^2(R_c-d(s)P_\alpha)+U+P_{{\rm rad},c}(s),\\
+ A_e&=s^2 R_e+Z-U+P_{{\rm rad},e}(s).
+\end{align*}
+These give exact steady heat balance in each cell. The signed terms include energy transferred from one cell to the other by cyclotron radiation. By Lemma~\ref{rayloss}, for sufficiently large $s$,
+\[
+ |U+P_{{\rm rad},c}(s)|<0.01s^2 R_c,\qquad
+ |Z-U+P_{{\rm rad},e}(s)|<s^2 R_e/2 .
+\]
+The second inequality uses a fixed positive base edge volume, however small. Since $0.858 R_c<d(s)P_\alpha<(0.877/0.9)R_c$, we obtain $A_c,A_e>0$ and $A_c+A_e<0.2s^2R_c$. Thus the prescribed temperatures are steady for any selected operating interval, including one of length proportional to $s^2$, starting from the maintained state.
+
+Summing the two budgets and including unabsorbed alpha energy and neutrons gives the total wall power $s^2P_{\rm fus}+A_c+A_e$. With the four-times-mean assumption this gives a peak of order $s^{-2}$. One can also get this order directly for the isotropic spectral example in Section~\ref{raybalance}. At a wall point the upstream chord in any direction has length at most the diameter of $D_s$, of order $s^2$. Integrating the nonnegative unattenuated source over frequency gives $P_s/(4\pi)=O(s^{-4})$ uniformly. Integration over the chord and the incident hemisphere bounds the pointwise load by $O(s^{-2})$. The argument also applies to isotropic freely streaming bremsstrahlung and neutron energy with bounded base source density. Assume redistribution over the wall with bounded peak-to-mean ratio for the residual alpha energy and the transport loss. These contributions are again $O(s^{-2})$. With either prescription the cooling law then meets the stated limits. This proves Theorem~\ref{scaledstate}.
+
+The Lean proofs \lean{Dilation}{scale_powers} and \lean{Dilation}{scale_pressures} check the thermal scaling and the two pressures. The estimate \lean{ScaledLosses}{net_power_limit} converts a supplied cutoff inequality into the required limit. Given both signed limits, eventual deposition between $0.9$ and one, the geometric inequalities and the reactivity interval, \lean{ScaledLosses}{scaled_steady} checks the balances, positive inputs, auxiliary cap and cooling bounds under the four-times-mean prescription.
+
+The dimensional change is essential. The field floor in Section~\ref{radiationtest} used a volume below one cubic metre and a correspondingly short conduction length. The scaled volumes grow as $s^6$, and the radiation calculation now includes absorption. We have no useful upper bound on the size needed. The model retains maintained composition and cell mixing, neglects energetic particle pressure and the cost of sustaining the currents, and treats radiation, slow heat exchange and ideal MHD on separate assumptions. The result does not prove accessibility from a cold start or positive net electric power.

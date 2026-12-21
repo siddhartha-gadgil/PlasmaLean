@@ -1,0 +1,55 @@
+\subsection{How much cyclotron radiation escapes?}\label{raybalance}
+
+The gross cyclotron power grows like $s^2$ under this dilation. We now estimate how much is lost after absorption, allowing photons emitted in one cell to heat the other. For the thermal emission and absorption mechanism and the role of harmonics see
+\href{https://scipub.euro-fusion.org/wp-content/uploads/2014/11/EFDR00002.pdf}{Tribaldos, Section 1}.
+We specify the following scalar transfer model.
+
+Let $D_s$ be the region inside the wall and $U_{c,s},U_{e,s}$ the core and edge. At frequency $\nu>0$ along direction $\theta\in\mathbb S^2$, the specific intensity satisfies
+\[
+ \theta\cdot\nabla I_s=j_s-\kappa_s I_s,\qquad
+ 0\le j_s\le C\nu^2\kappa_s .
+\]
+Take measurable nonnegative emission and absorption coefficients, bounded in position for each frequency and direction and zero in the vacuum gap. The sheets transmit the rays. The wall absorbs them and sends no cyclotron radiation back. The inequality is the Rayleigh--Jeans upper bound for a thermal source function at bounded temperature. Use the gross power density $P_s(x)$ of Section~\ref{radiationtest} in each cell, so $P_s(s^2 y)=s^{-4}P_1(y)$, and assume
+\[
+ \int_{\mathbb S^2}\int_0^\infty j_s(x,\theta,\nu)\,\dd\nu\,\dd\theta=P_s(x),
+ \qquad
+ \int_{D_s}\int_{\mathbb S^2}\int_{K/s}^\infty j_s\,\dd\nu\,\dd\theta\,\dd V
+ \le s^2\tau(K),\qquad \tau(K)\longrightarrow0
+\]
+as $K\to\infty$. Here $\dd\theta$ is solid angle. The tail condition concerns the emitted spectrum before absorption.
+
+For example let $\nu_B=e|B|/(2\pi m_e)$ in the local physical field. Take a bounded nonnegative profile $\varphi$ on the positive half-line of integral one, such as a mixture of broadened lines about positive integer harmonics, and set
+\[
+ j_s=\frac{P_s}{4\pi\nu_B}\,\varphi(\nu/\nu_B),
+ \qquad
+ \kappa_s=j_s/\mathcal B_\nu(T),\qquad
+ \mathcal B_\nu(T)=\frac{2h_{\rm P}\nu^3}{c^2(\exp(h_{\rm P}\nu/(kT))-1)} .
+\]
+Here $h_{\rm P}$ is Planck's constant, and $kT$ is the temperature in joules. Kirchhoff's prescription gives the stated bound since $\exp u-1\ge u$. As $s\nu_B$ is bounded above by a fixed $b>0$, one can take $\tau(K)=(\int_{D_1}P_1\,\dd V)\int_{K/b}^\infty\varphi(u)\,\dd u$. No particular line shape is needed for the estimate.
+
+\begin{lemma}\label{rayloss}
+The signed net loss from each cell satisfies
+\[
+ P_{{\rm rad},j}(s)=
+ \int_{U_{j,s}}\int_{\mathbb S^2}\int_0^\infty
+ (j_s-\kappa_s I_s)\,\dd\nu\,\dd\theta\,\dd V=o(s^2),
+ \qquad j=c,e .
+\]
+Their sum is nonnegative and equals the cyclotron power absorbed by the wall.
+\end{lemma}
+\begin{proof}
+For fixed $\theta$ cut the domain into intervals on lines parallel to $\theta$. For almost every transverse offset all boundary intersections are transverse and finite, by Sard's theorem applied to projection of the compact smooth faces. On each connected interval inside the wall, measure length $l$ from its entrance. The unique ray solution is
+\[
+ I_s(l)=\int_0^l j_s(v)\exp\left(-\int_v^l\kappa_s(w)\,\dd w\right)\dd v
+ \quad\text{and hence}\quad 0\le I_s(l)\le C\nu^2 .
+\]
+An interval can contain several plasma segments. Integrating the equation along the whole interval gives emission minus absorption equal to the outgoing intensity. Thus in any frequency band the total absorption is at most the total emission. Both integrals are finite after integrating in direction, offset and frequency, so all signed cell integrals exist. In particular for $\nu>K/s$ each cell's emission and absorption separately lie between zero and $s^2\tau(K)$.
+
+Below the cutoff integrate over just the segments of one cell. The signed integral is the sum of the endpoint differences of intensity. Each endpoint contributes at most $C\nu^2$ in absolute value. Counting endpoints with multiplicity and integrating in transverse offset gives $\int_{\partial U_{j,s}}|\theta\cdot n|\,\dd S$ by the area formula. This handles nonconvex cells without any uniform bound on the number of crossings. Their areas scale as $s^4$, so
+\[
+ |P_{{\rm rad},j}(s)|\le C' s^4(K/s)^3+s^2\tau(K).
+\]
+Divide by $s^2$, first let $s\to\infty$ and then $K\to\infty$. Summing over the two cells leaves only the outgoing wall flux by the whole-interval identity.
+\end{proof}
+
+This estimate explains how the escape fraction can tend to zero even when the gross emission is comparable to the heating power. It uses stationary absorption and emission along straight rays. It supplies no justification of the spectral law for a particular plasma, or of neglecting refraction, polarization, scattering and wall reflection. The lemma bounds integrated power. A pointwise wall estimate for the isotropic example follows below.
