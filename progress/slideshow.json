@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-67.md",
+ "report": "2026-12-21-progress-68.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Analytic inversion of angular transport on the torus",
-   "lead": "Lean constructs the centered primitive for a bounded periodic holomorphic forcing of mean zero.",
-   "progress": "Fourier reconstruction and complex differentiation give explicit bounds on the narrower strip.",
+   "title": "A quadratic Newton step for the pressure equations",
+   "lead": "Lean verifies both angular corrections and bounds all three updated errors.",
+   "progress": "The nonlinear estimate has strip loss of order 24 and assumes regular data and uniform local bounds.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "816",
+     "value": "838",
      "label": "modules in the targeted audit"
     }
    ],

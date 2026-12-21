@@ -4325,3 +4325,11 @@ The targeted Lean 4.36.0 dependency closure covers 796 project modules. The incr
 [Fourier reconstruction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularModeExpand.lean) follows from the function hypotheses. The analytic estimates for the nonlinear pressure iteration remain to be derived.
 
 The targeted Lean 4.36.0 dependency closure covers 816 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,413 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — A quadratic Newton step for the pressure equations
+
+[Lean verifies the nonlinear step](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTransportNext.lean) with the predicted strip loss of order 24. The two corrections preserve reality and holomorphic pressure dependence. The new bounds cover energy, winding and winding divided by the angular Jacobian.
+
+The proof requires consistent analytic data, nondegeneracy, smallness and common local bounds. Propagating these hypotheses from the physical seed through the iteration remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 838 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,719 project declarations using only standard Lean axioms. The full library was not rebuilt.
