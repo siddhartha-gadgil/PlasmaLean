@@ -15,41 +15,41 @@ namespace PlasmaLean.Circular.Axis
 open Vacuum PolynomialField Real Polynomial Harmonic FourierJet
 open Control (addition addition_jets Program)
 
-private def path (t r : ℝ) := (1+r) • circle t
-private theorem pathD (t r : ℝ) : HasDerivAt (path t) (circle t) r := by
+def radialPath (t r : ℝ) := (1+r) • circle t
+theorem radialPathD (t r : ℝ) : HasDerivAt (radialPath t) (circle t) r := by
   simpa only [one_smul] using! ((hasDerivAt_id' r).const_add (1:ℝ)).smul_const (circle t)
 
-private theorem projD {f : ℝ → Euclid3} {v : Euclid3} {t r : ℝ} (h : HasDerivAt f v r) :
+theorem radialVerticalD {f : ℝ → Euclid3} {v : Euclid3} {t r : ℝ} (h : HasDerivAt f v r) :
     HasDerivAt (fun x => radial t (f x)) (radial t v) r ∧
     HasDerivAt (fun x => f x 2) (v 2) r := by
   have hc (i : Fin 3) := (EuclideanSpace.proj i : Euclid3 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt r h
   exact ⟨((hc 0).const_mul (cos t)).fun_add ((hc 1).const_mul (sin t)),hc 2⟩
 
-private def radialPoly (p : Poly) (t : ℝ) := derivative (ray t (eval 0 p))
-private def verticalPoly (p : Poly) (t : ℝ) := ray t (eval 0 (derivative p))
+def radialPoly (p : Poly) (t : ℝ) := derivative (ray t (eval 0 p))
+def verticalPoly (p : Poly) (t : ℝ) := ray t (eval 0 (derivative p))
 
 private theorem path_values (p : Poly) (t r : ℝ) :
-    radial t (field p (path t r)) = eval r (radialPoly p t) ∧
-    field p (path t r) 2 = eval r (verticalPoly p t) := by
+    radial t (field p (radialPath t r)) = eval r (radialPoly p t) ∧
+    field p (radialPath t r) 2 = eval r (verticalPoly p t) := by
   constructor
   · have hv := (((potential_smooth p).differentiable (by simp) _).hasFDerivAt).comp_hasDerivAt
-      r (pathD t r)
-    have he : value p ∘ path t = fun x => eval x (ray t (eval 0 p)) := funext (ray_value p t)
+      r (radialPathD t r)
+    have he : value p ∘ radialPath t = fun x => eval x (ray t (eval 0 p)) := funext (ray_value p t)
     rw [he] at hv
     have ht := hv.unique ((ray t (eval 0 p)).hasDerivAt r)
     rw [circle, map_add, map_smul, map_smul, PolynomialField.gradient, PolynomialField.gradient, smul_eq_mul, smul_eq_mul] at ht
     exact ht
-  · change value (D (Fin.last 2) p) (path t r) = _
+  · change value (D (Fin.last 2) p) (radialPath t r) = _
     rw [Dz]
     exact ray_value _ t r
 
-private theorem path_jac (p : Poly) (t r : ℝ) :
-    radial t (fderiv ℝ (field p) (path t r) (circle t)) =
+theorem radialPath_jac (p : Poly) (t r : ℝ) :
+    radial t (fderiv ℝ (field p) (radialPath t r) (circle t)) =
       eval r (derivative (radialPoly p t)) ∧
-    fderiv ℝ (field p) (path t r) (circle t) 2 =
+    fderiv ℝ (field p) (radialPath t r) (circle t) 2 =
       eval r (derivative (verticalPoly p t)) := by
-  have hv := projD (t := t) (((smooth p).differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt
-    r (pathD t r))
+  have hv := radialVerticalD (t := t) (((smooth p).differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt
+    r (radialPathD t r))
   exact ⟨hv.1.unique (((radialPoly p t).hasDerivAt r).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun x => by exact (path_values p t x).1)) ,
     hv.2.unique (((verticalPoly p t).hasDerivAt r).congr_of_eventuallyEq
@@ -63,14 +63,14 @@ theorem second_radial (p : Poly) (t : ℝ) :
     V 2 = 2 * (ray t (eval 0 (derivative p))).coeff 2 := by
   have h : ContDiff ℝ 1 (fderiv ℝ (field p)) := (smooth p).fderiv_right (by norm_num)
   have hs := ((h.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt
-    0 (pathD t 0)).clm_apply (hasDerivAt_const (0:ℝ) (circle t))
+    0 (radialPathD t 0)).clm_apply (hasDerivAt_const (0:ℝ) (circle t))
   rw [map_zero, add_zero] at hs
-  obtain ⟨hv, hw⟩ := projD (t := t) hs
+  obtain ⟨hv, hw⟩ := radialVerticalD (t := t) hs
   have h1 := hv.unique (((derivative (radialPoly p t)).hasDerivAt 0).congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun x => by exact (path_jac p t x).1))
+    (Filter.Eventually.of_forall fun x => by exact (radialPath_jac p t x).1))
   have h2 := hw.unique (((derivative (verticalPoly p t)).hasDerivAt 0).congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun x => by exact (path_jac p t x).2))
-  have he : path t 0 = circle t := by simp [path]
+    (Filter.Eventually.of_forall fun x => by exact (radialPath_jac p t x).2))
+  have he : radialPath t 0 = circle t := by simp [radialPath]
   rw [he,radialPoly,← coeff_zero_eq_eval_zero,coeff_derivative,coeff_derivative,
     coeff_derivative] at h1
   rw [he,verticalPoly,← coeff_zero_eq_eval_zero,coeff_derivative,coeff_derivative] at h2
@@ -117,7 +117,7 @@ private theorem vanish {p : Poly} (hh : Construction.Higher p) (t : ℝ) :
     rw [Dz, circle_value]
     exact (hh t).2 0 (by norm_num)
 
-private theorem derivative_vanish (t : ℝ) (A : Euclid3 →L[ℝ] Euclid3)
+theorem derivative_vanish (t : ℝ) (A : Euclid3 →L[ℝ] Euclid3)
     (div : divOp A = 0) (curl : curlOp A = 0) (tan : A (tangent t) = 0)
     (hr : radial t (A (circle t)) = 0) (hz : A (circle t) 2 = 0) : A = 0 := by
   have h := (curlOp_eq_zero_iff A).mp curl
@@ -160,8 +160,8 @@ field and its first derivative on the axis. -/
 theorem higher_zero {p : Poly} (hh : IsHarmonic p) (hp : Construction.Higher p) (t : ℝ) :
     field p (circle t) = 0 ∧ fderiv ℝ (field p) (circle t) = 0 := by
   have hv := vacuum p hh
-  have he : path t 0 = circle t := by simp [path]
-  obtain ⟨hr,hz⟩ := path_jac p t 0
+  have he : radialPath t 0 = circle t := by simp [radialPath]
+  obtain ⟨hr,hz⟩ := radialPath_jac p t 0
   rw [he, radialPoly, ← coeff_zero_eq_eval_zero, coeff_derivative, coeff_derivative,
     (hp t).1 _ le_rfl, zero_mul, zero_mul] at hr
   rw [he, verticalPoly, ← coeff_zero_eq_eval_zero, coeff_derivative,

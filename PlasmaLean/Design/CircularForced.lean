@@ -20,6 +20,29 @@ open scoped Topology
 
 variable {p q : Poly} {θ x y : ℝ} {j : ℕ}
 
+/-- Transfer a velocity input on the reference ray to a uniform orbit difference. -/
+theorem ray_difference {T : ℝ} (g : Flow p T) (f : Flow q T)
+    (hh : IsHarmonic p) (hp : Seed.Fits p) (ih : IsHarmonic q) (iq : Seed.Fits q)
+    (hj : 0 < j) {P Q W Z : ℝ → ℝ}
+    (d : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
+      ‖(e^j)⁻¹ • (speed q t (g.ray x y e t) - speed p t (g.ray x y e t)) -
+        physicalDriven P Q t‖ < δ)
+    (h : ∀ t, Driven W Z P Q t) (hw : W 0 = 0) (hz : Z 0 = 0) :
+    ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
+      ‖(e^j)⁻¹ • (f.ray x y e t - g.ray x y e t) - physicalDriven W Z t‖ < δ := by
+  obtain ⟨r,K,hr,reg⟩ := velocity_tube ih iq T
+  have init : physicalDriven W Z 0 = 0 := by simp [physicalDriven,hw,hz]
+  have lim : Tendsto (fun e : ℝ => e • (x,y)) (𝓝[≠] 0) (𝓝 (0 : Plane)) := by
+    have c : Continuous (fun e : ℝ => e • (x,y)) := by fun_prop
+    simpa only [zero_smul] using (c.tendsto 0).mono_left
+      (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ))
+  exact SecondFlow.forced_difference (f := speed q) (g := speed p)
+    (X := f.ray x y) (Y := g.ray x y) j hj hr K.coe_nonneg f.smooth
+    (fun t ht _ hu _ hv => (reg t ht).1.norm_sub_le hu hv)
+    ((lim.eventually f.solution).and (lim.eventually g.solution) |>.mono fun e he =>
+      ⟨he.1.1.trans he.2.1.symm,fun t ht => ⟨(he.1.2 t ht).1,(he.2.2 t ht).1⟩⟩)
+    (g.small_pair f hh hp ih iq x y) init (fun t _ => physical_driven ih iq t (h t)) d
+
 theorem from_direct (g : Flow p π) (f : Flow q π)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (ih : IsHarmonic q) (iq : Seed.Fits q)
     (ht : θ ∈ Ioo 0 π) (hj : 0 < j) {P Q W Z : ℝ → ℝ}
@@ -27,20 +50,9 @@ theorem from_direct (g : Flow p π) (f : Flow q π)
     (h : ∀ t, Driven W Z P Q t) (hw : W 0 = 0) (hz : Z 0 = 0) :
     Tendsto (fun e => (f.action θ x y e - g.action θ x y e) / e^j) (𝓝[≠] 0)
       (𝓝 (∫ t in -θ..θ, weight 2 θ t * W t)) := by
-  obtain ⟨r,K,hr,reg⟩ := velocity_tube ih iq π
-  have init : physicalDriven W Z 0 = 0 := by simp [physicalDriven,hw,hz]
   have cv : ContinuousOn (physicalDriven W Z) (Icc (-π) π) :=
     fun t _ => (physical_driven ih iq t (h t)).continuousAt.continuousWithinAt
-  have lim : Tendsto (fun e : ℝ => e • (x,y)) (𝓝[≠] 0) (𝓝 (0 : Plane)) := by
-    have c : Continuous (fun e : ℝ => e • (x,y)) := by fun_prop
-    simpa only [zero_smul] using (c.tendsto 0).mono_left
-      (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ))
-  have diff := SecondFlow.forced_difference (f := speed q) (g := speed p)
-    (X := f.ray x y) (Y := g.ray x y) j hj hr K.coe_nonneg f.smooth
-    (fun t ht _ hu _ hv => (reg t ht).1.norm_sub_le hu hv)
-    ((lim.eventually f.solution).and (lim.eventually g.solution) |>.mono fun e he =>
-      ⟨he.1.1.trans he.2.1.symm,fun t ht => ⟨(he.1.2 t ht).1,(he.2.2 t ht).1⟩⟩)
-    (g.small_pair f hh hp ih iq x y) init (fun t _ => physical_driven ih iq t (h t)) d.force
+  have diff := g.ray_difference f hh hp ih iq hj d.force h hw hz
   obtain ⟨a,b⟩ := g.transfer f hh hp ih iq d cv diff θ
   exact g.action_leading f hh hp ih iq ht hj
     (fun t _ => (h t).1.continuousAt.continuousWithinAt) a b

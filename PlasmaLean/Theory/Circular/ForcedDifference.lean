@@ -17,12 +17,12 @@ open Set Filter Real
 open scoped Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem small_gronwall (K : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∃ c : ℝ, 0 < c ∧ gronwallBound 0 K (c+c) π < η := by
-  have hc := gronwallBound_continuous_ε 0 K π
-  have he : Continuous (fun c : ℝ => gronwallBound 0 K (c+c) π) :=
+private theorem small_gronwall (T K : ℝ) {η : ℝ} (hη : 0 < η) :
+    ∃ c : ℝ, 0 < c ∧ gronwallBound 0 K (c+c) T < η := by
+  have hc := gronwallBound_continuous_ε 0 K T
+  have he : Continuous (fun c : ℝ => gronwallBound 0 K (c+c) T) :=
     hc.comp (continuous_id.add continuous_id)
-  have h : ∀ᶠ c : ℝ in 𝓝[>] 0, gronwallBound 0 K (c+c) π < η :=
+  have h : ∀ᶠ c : ℝ in 𝓝[>] 0, gronwallBound 0 K (c+c) T < η :=
     (he.continuousAt.continuousWithinAt (x := 0)).tendsto.eventually
       (gt_mem_nhds (by simpa [gronwallBound_ε0_δ0] using hη))
   exact ((eventually_mem_nhdsWithin).and h).exists
@@ -62,24 +62,24 @@ private theorem scaled_bound {x y v a b c d u p : E} {K q h : ℝ}
 with leading source P, the orbit difference has the same expansion with
 coefficient V solving the forced linearized equation. Only positive
 orders are needed, with either sign of the launch parameter allowed. -/
-theorem forced_difference {f g : ℝ → E → E} {X Y : ℝ → ℝ → E} {V P : ℝ → E} {K r : ℝ}
+theorem forced_difference {f g : ℝ → E → E} {X Y : ℝ → ℝ → E} {V P : ℝ → E} {K r T : ℝ}
     (j : ℕ) (hj : 0 < j) (hr : 0 < r) (hK : 0 ≤ K)
-    (smooth : ∀ t ∈ Icc (-π) π, ContDiffAt ℝ 1 (Function.uncurry f) (t,0))
-    (lip : ∀ t ∈ Icc (-π) π, ∀ u ∈ Metric.closedBall (0:E) r,
+    (smooth : ∀ t ∈ Icc (-T) T, ContDiffAt ℝ 1 (Function.uncurry f) (t,0))
+    (lip : ∀ t ∈ Icc (-T) T, ∀ u ∈ Metric.closedBall (0:E) r,
       ∀ v ∈ Metric.closedBall (0:E) r, ‖f t u - f t v‖ ≤ K * ‖u-v‖)
-    (hs : ∀ᶠ e in 𝓝[≠] (0:ℝ), X e 0 = Y e 0 ∧ ∀ t ∈ Icc (-π) π,
+    (hs : ∀ᶠ e in 𝓝[≠] (0:ℝ), X e 0 = Y e 0 ∧ ∀ t ∈ Icc (-T) T,
       HasDerivAt (X e) (f t (X e t)) t ∧ HasDerivAt (Y e) (g t (Y e t)) t)
-    (small : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π,
+    (small : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
       ‖X e t‖ < δ ∧ ‖Y e t‖ < δ)
     (h0 : V 0 = 0)
-    (hv : ∀ t ∈ Icc (-π) π, HasDerivAt V
+    (hv : ∀ t ∈ Icc (-T) T, HasDerivAt V
       (fderiv ℝ (Function.uncurry f) (t,0) (0,V t) + P t) t)
-    (hp : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π,
+    (hp : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
       ‖(e^j)⁻¹ • (f t (Y e t) - g t (Y e t)) - P t‖ < δ)
     (η : ℝ) (hη : 0 < η) :
-    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π, ‖(e^j)⁻¹ • (X e t - Y e t) - V t‖ < η := by
-  obtain ⟨c,hc,hcη⟩ := small_gronwall K hη
-  have cv : ContinuousOn V (Icc (-π) π) := fun t ht => (hv t ht).continuousAt.continuousWithinAt
+    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T, ‖(e^j)⁻¹ • (X e t - Y e t) - V t‖ < η := by
+  obtain ⟨c,hc,hcη⟩ := small_gronwall T K hη
+  have cv : ContinuousOn V (Icc (-T) T) := fun t ht => (hv t ht).continuousAt.continuousWithinAt
   let Z := fun (e t : ℝ) => Y e t + e^j • V t
   have sm := perturbed_small (Y := Y) j hj isCompact_Icc cv
     (fun δ hδ => (small δ hδ).mono fun e he t ht => (he t ht).2)
@@ -94,10 +94,10 @@ theorem forced_difference {f g : ℝ → E → E} {X Y : ℝ → ℝ → E} {V P
   let W := fun z => (e^j)⁻¹ • (X e z - Y e z) - V z
   let dW := fun z => (e^j)⁻¹ • (f z (X e z) - g z (Y e z)) -
     (fderiv ℝ (Function.uncurry f) (z,0) (0,V z) + P z)
-  have hw : ∀ z ∈ Icc (-π) π, HasDerivAt W (dW z) z := by
+  have hw : ∀ z ∈ Icc (-T) T, HasDerivAt W (dW z) z := by
     intro z hz
     exact (((hs'.2 z hz).1.sub (hs'.2 z hz).2).const_smul _).sub (hv z hz)
-  have hb : ∀ z ∈ Icc (-π) π, ‖dW z‖ ≤ K * ‖W z‖ + (c+c) := by
+  have hb : ∀ z ∈ Icc (-T) T, ‖dW z‖ ≤ K * ‖W z‖ + (c+c) := by
     intro z hz
     have h1 : X e z ∈ Metric.closedBall (0:E) r := by simpa using (hxy z hz).1.le
     have h2 : Z e z ∈ Metric.closedBall (0:E) r := by simpa [Z] using (hzy z hz).1.le

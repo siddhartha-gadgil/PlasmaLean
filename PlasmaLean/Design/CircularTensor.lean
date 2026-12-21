@@ -16,7 +16,28 @@ namespace PlasmaLean.Circular.Axis
 open PolynomialField Vacuum Design.RationalStellarator Real Harmonic
 
 
-private theorem derivative_constraints {p : Poly} (hh : IsHarmonic p) (x v : Euclid3) :
+/-- Differentiate the divergence and curl constraints along a curve of Jacobians. -/
+theorem differentiate_constraints {J : ℝ → Euclid3 →L[ℝ] Euclid3} {L : Euclid3 →L[ℝ] Euclid3}
+    (h : HasDerivAt J L 0) (vac : ∀ s, divOp (J s) = 0 ∧ curlOp (J s) = 0) :
+    divOp L = 0 ∧ curlOp L = 0 := by
+  have entry (i j : Fin 3) :
+      HasDerivAt (fun s => J s (coordVec j) i) (L (coordVec j) i) 0 := by
+    exact (EuclideanSpace.proj i : Euclid3 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt 0
+      ((ContinuousLinearMap.apply ℝ Euclid3 (coordVec j) :
+        (Euclid3 →L[ℝ] Euclid3) →L[ℝ] Euclid3).hasFDerivAt.comp_hasDerivAt 0 h)
+  constructor
+  · rw [divOp_apply]
+    apply (((entry 0 0).add (entry 1 1)).add (entry 2 2)).unique
+    apply (hasDerivAt_const (0:ℝ) (0:ℝ)).congr_of_eventuallyEq
+    exact Filter.Eventually.of_forall (fun s =>
+      (divOp_apply (J s)).symm.trans ((vac s).1))
+  · apply (curlOp_eq_zero_iff _).mpr
+    intro i j
+    exact (entry i j).unique ((entry j i).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall (fun s =>
+        (curlOp_eq_zero_iff (J s)).mp ((vac s).2) i j)))
+
+theorem derivative_constraints {p : Poly} (hh : IsHarmonic p) (x v : Euclid3) :
     let L := fderiv ℝ (fderiv ℝ (field p)) x v
     divOp L = 0 ∧ curlOp L = 0 := by
   let J := fderiv ℝ (field p)
@@ -29,25 +50,11 @@ private theorem derivative_constraints {p : Poly} (hh : IsHarmonic p) (x v : Euc
     have hx : u 0 = x := by simp [u]
     simpa only [hx,Function.comp_def] using
       ((hJ.differentiable one_ne_zero (u 0)).hasFDerivAt.comp_hasDerivAt 0 hu)
-  have entry (i j : Fin 3) :
-      HasDerivAt (fun s => J (u s) (coordVec j) i) (L (coordVec j) i) 0 := by
-    exact (EuclideanSpace.proj i : Euclid3 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt 0
-      ((ContinuousLinearMap.apply ℝ Euclid3 (coordVec j) :
-        (Euclid3 →L[ℝ] Euclid3) →L[ℝ] Euclid3).hasFDerivAt.comp_hasDerivAt 0 h)
   have vac := PolynomialField.vacuum p hh
-  constructor
-  · rw [divOp_apply]
-    apply (((entry 0 0).add (entry 1 1)).add (entry 2 2)).unique
-    apply (hasDerivAt_const (0:ℝ) (0:ℝ)).congr_of_eventuallyEq
-    exact Filter.Eventually.of_forall (fun s =>
-      (divOp_apply (J (u s))).symm.trans (vac.div_eq_zero _ trivial))
-  · apply (curlOp_eq_zero_iff _).mpr
-    intro i j
-    exact (entry i j).unique ((entry j i).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall (fun s =>
-        (curlOp_eq_zero_iff (J (u s))).mp (vac.curl_eq_zero _ trivial) i j)))
+  exact differentiate_constraints h (fun s =>
+    ⟨vac.div_eq_zero (u s) trivial,vac.curl_eq_zero (u s) trivial⟩)
 
-private theorem slots (t : ℝ) (L : Euclid3 →L[ℝ] Euclid3)
+theorem slots (t : ℝ) (L : Euclid3 →L[ℝ] Euclid3)
     (hd : divOp L = 0) (hc : curlOp L = 0) (ht : L (tangent t) = 0) :
     L (coordVec 2) 2 = -radial t (L (circle t)) ∧
     radial t (L (coordVec 2)) = L (circle t) 2 ∧

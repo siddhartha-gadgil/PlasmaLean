@@ -40,8 +40,8 @@ private theorem norm_offset (z : Plane) (t : ℝ) :
 
 /-- The rescaled physical offset converges uniformly for all angles
 of the prescribed compact arc. -/
-theorem offset_limit {p : Poly} (g : Flow p π) (x y : ℝ) (δ : ℝ) (hd : 0 < δ) :
-    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π,
+theorem offset_limit {p : Poly} {T : ℝ} (g : Flow p T) (x y : ℝ) (δ : ℝ) (hd : 0 < δ) :
+    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
       ‖e⁻¹ • offset (g.ray x y e t) t - offset (displacement x y t) t‖ < δ := by
   filter_upwards [(g.estimate x y (δ/4) (by positivity)).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with e h he t ht

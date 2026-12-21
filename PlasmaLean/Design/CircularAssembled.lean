@@ -31,7 +31,7 @@ theorem total_harmonic (a : Program) (k : ℝ) (b : Program) : IsHarmonic (total
     (Construction.harmonic_add (addition_jets 2 a 0).1 (fourth_jets k 0).1)
     (addition_jets 4 b 0).1
 
-private theorem higher_add {p q : Poly} (hp : Construction.Higher p)
+theorem higher_add {p q : Poly} (hp : Construction.Higher p)
     (hq : Construction.Higher q) : Construction.Higher (p+q) := by
   intro t
   constructor

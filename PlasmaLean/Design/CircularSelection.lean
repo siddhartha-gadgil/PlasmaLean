@@ -63,7 +63,7 @@ theorem same_axis {q : Poly} (g : Flow p π) (f : Flow q π)
 
 end Flow
 
-private theorem pullback {Q : Plane → ℝ} (hq : Polar.Quad Q) (s : ℝ) :
+theorem pullback {Q : Plane → ℝ} (hq : Polar.Quad Q) (s : ℝ) :
     ∃ B : Control.Quad, ∀ x y, Q (Control.launch s x y) = form B x y := by
   let R := fun x y => Q (Control.launch s x y)
   refine ⟨(R 1 0,(R 1 1-R 1 0-R 0 1)/2,R 0 1),?_⟩

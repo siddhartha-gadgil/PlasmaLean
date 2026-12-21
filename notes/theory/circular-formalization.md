@@ -8,7 +8,7 @@
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
 | Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
-| Difficulty | Research. Relating the control integrals to the two physical return maps remains open. |
+| Difficulty | Research. The absolute magnetic normal form and bounce return remain open. |
 | Status | Verified components. Q-41 remains open. |
 | Lean evidence | [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
@@ -49,6 +49,23 @@ $$\tfrac12\|z\|^2 \le J(z)=A(0)-A(Tz) \le 3\|z\|^2 \qquad (\|z\|<r).$$
 
 For any map $F$ with step size at most $r/2$ and $J(Fz)-J(z)\le δ$ whenever $\|z\|<r/2$, launches within $r/8$ stay strictly within $r/2$ through $N$ returns if $δ\ge0$ and $Nδ\le r^2/16$. The proof includes the possible first exit. This concerns the section only. Physical bounds for the guiding-centre map, excursions between returns, a clock, an energy interval and a thermal population remain to be supplied.
 
+## Magnetic return and the coordinate obstruction
+
+[Construction.magnetic_family](../../PlasmaLean/Design/CircularMagneticFamily.lean) fixes one seed with one cubic correction $p$ and a common mirror threshold. For every real $k$ and every quintic program $b$, the potential $q=p+\mathrm{tail}(k,b)$ retains the strict local maximum and nearby mirrors. The neighbourhood may shrink with the controls.
+
+Let $R_p,R_q$ be the actual full-turn maps in transverse displacement coordinates and $L$ the linear return. Write $[v,w]=v_2w_1-v_1w_2$. [Flow.magnetic_change](../../PlasmaLean/Design/CircularMagneticJet.lean) gives the two-sided limit
+
+$$D(z)=\lim_{e\to0}\left[Lz,\frac{R_q(ez)-R_p(ez)}{e^3}\right]
+=4k\int_0^{2\pi}\operatorname{Re}\big((u(t)+i v(t))^4\big)\,dt,$$
+
+where the real part applies to the fourth power of the rotating solution launched at $z$. The [third derivative calculation](../../PlasmaLean/Design/CircularThirdTensor.lean) uses the differentiated vacuum equations. The [forcing identity](../../PlasmaLean/Design/CircularQuarticForce.lean) eliminates the quintic control. A [uniform Taylor estimate](../../PlasmaLean/Theory/Circular/CubicLimit.lean) along the reference ray and [full-turn comparison](../../PlasmaLean/Design/CircularFullTurn.lean) justify the limit before any averaging.
+
+For $\omega=\sqrt{11}/2$ and $E(α)=(2\sqrt\omega\cos α,-\sin α/\sqrt\omega)$, [Flow.return_moment](../../PlasmaLean/Design/CircularMagneticFamily.lean) and the [ellipse average](../../PlasmaLean/Theory/Circular/MagneticAverage.lean) give
+
+$$\frac1{8\pi}\int_0^{2\pi}D(E(α))\,dα=k\,2\pi\frac{6(5/2)^2}{\omega^2}.$$
+
+[Flow.no_coboundary](../../PlasmaLean/Design/CircularMagneticObstruction.lean) excludes any continuous $H$ on the plane making the vector limit equal to $H(Lz)-LH(z)$ for every $z$ when $k\ne0$. Indeed $L$ preserves area and shifts the ellipse parameter by $2\pi\omega$. The paired difference would integrate to zero by periodicity. This rules out absorbing the difference by that cubic equation. Identifying an individual field's Birkhoff coefficient still requires the common lower-order normalization and control of the remainder.
+
 ## Prescribing the change in the actual action
 
 [Construction.prescribe_change and Flow.quadratic_change](../../PlasmaLean/Design/CircularQuadratic.lean) give a common pair of angles $θ,s$. For any fitting harmonic seed $p$ and any quadratic form $D$, a finite correction gives a harmonic field $q$ with the same axis. Let $u$ denote a direction in the physical frame at $s$ and let $v$ be its [transport to angle zero](../../PlasmaLean/Theory/Circular/Launch.lean). This linear correspondence is bijective. For each fixed $u$ the exact one-pass actions satisfy
@@ -64,7 +81,7 @@ The proof has four steps.
 3. The [forced difference theorem](../../PlasmaLean/Theory/Circular/ForcedDifference.lean) identifies the normalized displacement of the two nonlinear solutions. The [moving derivative estimate](../../PlasmaLean/Theory/Circular/MovingDerivative.lean) transfers it to strength and arclength.
 4. [Profiles.compare](../../PlasmaLean/Theory/Circular/ActionComparison.lean) integrates the normalized difference. It separates the compact interior, the two shrinking mirror intervals and the forbidden exterior. The [adjoint pairing](../../PlasmaLean/Design/CircularForced.lean) gives precisely the finite control form.
 
-This is a relative result. A negative change need not make the corrected action decrease away from the axis if the seed action increases faster. The absolute expansion and the argument with varying directions above address this issue. The magnetic and bounce twist equations continue to be integral-model constraints.
+This is a relative result. A negative change need not make the corrected action decrease away from the axis if the seed action increases faster. The absolute expansion and the argument with varying directions above address this issue. The magnetic difference is now measured on the actual return. The bounce twist equation remains a model constraint.
 
 ## Nonlinear trajectories and the mirror integral
 
@@ -113,6 +130,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the five roots individually and run the targeted audit.
 
 ```sh
+lake build PlasmaLean.Design.CircularMagneticObstruction
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
@@ -121,6 +139,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the five roots and their project dependency closure, 107 modules and 1,829 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the six roots and their project dependency closure, 117 modules and 1,935 project declarations. The entire PlasmaLean library was not rebuilt.
 
-For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic normal form, the bounce area expansion, construction of the exact return maps, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
+For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic normal form, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

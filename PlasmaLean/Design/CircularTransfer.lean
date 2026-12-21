@@ -37,10 +37,10 @@ theorem Leading.chain {A B C : ℝ → ℝ → ℝ} {V : ℝ → ℝ}
   rw [sub_zero] at h
   exact (abs_add_le _ _).trans_lt (by linarith [he t ht])
 
-theorem small_pair (g : Flow p π) (f : Flow q π)
+theorem small_pair {T : ℝ} (g : Flow p T) (f : Flow q T)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (ih : IsHarmonic q) (iq : Seed.Fits q)
     (x y δ : ℝ) (hd : 0 < δ) :
-    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π,
+    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T,
       ‖f.ray x y e t‖ < δ ∧ ‖g.ray x y e t‖ < δ := by
   filter_upwards [f.ray_small ih iq x y δ hd,g.ray_small hh hp x y δ hd] with e hf hg t ht
   exact ⟨hf t ht,hg t ht⟩

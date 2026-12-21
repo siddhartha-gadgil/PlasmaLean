@@ -7,3 +7,7 @@ The moving-mirror tail estimate and two-trajectory Grönwall comparison were add
 The two-field comparison now reaches actual actions for the entire assembled polynomial. The launch change of frame is bijective. See [the proof map](../../theory/circular-formalization.md) for the tensor, forced trajectory and moving-mirror steps.
 
 The absolute seed expansion is quadratic by polarization. The corrected action has coefficient −(x²+y²) in the transported launch frame. A converging family of directions has the same limiting coefficient as its limit direction. Compactness gives a strict local maximum and two-sided quadratic bounds. The finite-return bound is conditional on the map estimates described in the proof map.
+
+### 21 December 2026 — Magnetic return difference
+
+The [family theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMagneticFamily.lean) preserves a strict action maximum for every quartic amplitude and quintic program. The normalized ellipse average of the paired cubic change of the full-turn map equals the quartic amplitude times the predicted slope. A [coordinate obstruction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMagneticObstruction.lean) excludes continuous solutions of the cubic coboundary equation for nonzero amplitude. The individual twist, invariant curves and finite coil realization remain open.

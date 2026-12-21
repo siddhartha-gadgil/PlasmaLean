@@ -1,3 +1,5 @@
+import PlasmaLean.Design.CircularMagneticObstruction
+import PlasmaLean.Design.CircularMagneticFamily
 import PlasmaLean.Design.CircularBarrier
 import PlasmaLean.Design.CircularMaximum
 import PlasmaLean.Design.CircularSelection
@@ -82,3 +84,8 @@ open PlasmaLean.Circular
 #print axioms Construction.maximum_action
 #print axioms Construction.action_barrier
 #print axioms Construction.Flow.budget
+
+#print axioms Construction.Flow.magnetic_change
+#print axioms Construction.Flow.return_moment
+#print axioms Construction.magnetic_family
+#print axioms Construction.Flow.no_coboundary

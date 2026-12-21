@@ -75,13 +75,13 @@ theorem differentials (hh : IsHarmonic p) (hp : Seed.Fits p) (t : ℝ) :
   exact ⟨(path hm).unique hvar.1,(path ha).unique hvar.2⟩
 
 /-- Small launches stay uniformly near the axis over the complete mirror bracket. -/
-theorem ray_small (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
+theorem ray_small {T : ℝ} (g : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p)
     (x y δ : ℝ) (hδ : 0 < δ) :
-    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-π) π, ‖g.ray x y e t‖ < δ := by
+    ∀ᶠ e in 𝓝[≠] (0:ℝ), ∀ t ∈ Icc (-T) T, ‖g.ray x y e t‖ < δ := by
   apply Filter.Eventually.filter_mono nhdsWithin_le_nhds
   have cr : Continuous (displacement x y) := continuous_iff_continuousAt.mpr
     (fun t => (linearized hh hp x y t).continuousAt)
-  filter_upwards [FlowVariation.small_ray (isCompact_Icc (a := -π) (b := π)) cr
+  filter_upwards [FlowVariation.small_ray (isCompact_Icc (a := -T) (b := T)) cr
     (half_pos hδ),g.estimate x y 1 one_pos, ball_mem_nhds (0:ℝ) (half_pos hδ)]
     with e h1 h2 h3 t ht
   have h₁ : ‖e • displacement x y t‖ ≤ δ/2 := by simpa using h1 t ht
