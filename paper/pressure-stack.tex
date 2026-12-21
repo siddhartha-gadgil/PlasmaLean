@@ -143,7 +143,24 @@ The formal construction supplies this stability property together with the choic
  N\left(\frac{\mu_0(p_1-p_2)}{L^2}\right)^{2/3}<h,\qquad
  E\frac{\mu_0p_1}{L^2}<h .
 \]
-Both returns then satisfy the displayed estimates on the same $\mathcal K$. This deduction uses the order of the quantifiers. There is no rate for the return error or common complex strip in the formal statement. On paper, restrict to a smaller compact section annulus where the seed twist in the chosen coordinates has a strict sign. The $C^1$ estimate preserves this sign for sufficiently small $\xi$.
+Both returns then satisfy the displayed estimates on the same $\mathcal K$. This deduction uses the order of the quantifiers. There is no rate for the return error or common complex strip in the formal statement.
+
+\paragraph{Signed twist for both returns.}
+Write $\Phi$ for the lifted polar chart, $R$ for the lifted seed return and $q=(x,I)$ for its coordinates. The theorem \lean{PersistTwisting}{twisting_return_construction} gives a fixed open set $S$ in the lifted strip with $\Gamma\subset\Phi(S)$, a sign $\sigma\in\{-1,1\}$ and $c>0$. For each of the normalized fields $C=V,W$ the return has a lift $R_C$ real analytic on $S$ with
+\[
+ \Phi(R_C(q))=P_C(\Phi(q)),\qquad
+ \sigma\partial_I R_C^1(q)>c,\qquad \sigma\partial_I R^1(q)>c
+ \quad(q\in S).
+\]
+The lift has degree one, $R_C(q+(2\pi,0))=R_C(q)+(2\pi,0)$.
+
+Indeed a compact lifted graph segment projects onto the entire curve $\Gamma$, and both that segment and its seed image are interior to the strip (\lean{PersistGraph}{compact_graph}). The chart is nonsingular there and the seed angular derivative in the action direction has a strict signed lower bound by \lean{PersistSign}{signed_chart}. Take a local inverse $\Psi$ of $\Phi$ at the image, choosing the branch that recovers $R$. The angular derivative for the nearby return is the first component of
+\[
+ D\Psi(P_C(\Phi(q)))\, DP_C(\Phi(q))\, D\Phi(q)(0,1).
+\]
+Joint dependence on field and launch preserves the strict bound locally by \lean{PersistTransfer}{transfer} and \lean{PersistLocal}{local_transfer}. Require also that the lifted value lie in the strip within distance one of $R(q)$. Two such values for the same image would be less than two apart. Their angular coordinates differ by a multiple of $2\pi$, so they coincide, and the radial coordinates then agree by \lean{PersistUnique}{chart_unique}. This glues the analytic branches. The choice respects translation by $(2\pi,0)$, using $R$ as the default wherever no such branch exists (\lean{PersistGlue}{glue}, \lean{PersistGlue}{lifted_degree}). Compactness gives a single open set and field tolerance by \lean{PersistTwist}{uniform_twist}.
+
+In fact \lean{PersistApply}{BranchTwist} applies to every vacuum field satisfying the respective collar bounds $Nu^2$ or $Et$. The construction raises the amplitude threshold by \lean{PersistScale}{pressure_small} and restricts either field to the smaller collar by \lean{PersistApply}{apply_twist}. Thus the two actual fields meet the hypotheses simultaneously. The return identities and analyticity are asserted on $S$. This leaves the global annulus geometry and the construction of displaced invariant tori to the argument below.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
