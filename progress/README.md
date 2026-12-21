@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Realizing the incident field with Biot–Savart filaments](2026-12-21-progress-55.md)
+
 [21 December 2026 — Correcting the pressure equation with finite sources](2026-12-21-progress-54.md)
 
 [21 December 2026 — Maxwellian confinement in the constructed core and shell](2026-12-21-progress-53.md)

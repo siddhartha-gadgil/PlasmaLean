@@ -42,6 +42,7 @@ import PlasmaLean.Design.CircularFraction
 import PlasmaLean.Design.CircularRegularFraction
 import PlasmaLean.Design.CircularNestedExit
 import PlasmaLean.Design.CircularCoilPassage
+import PlasmaLean.Design.CircularCoilFilaments
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -419,6 +420,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.dipole_approx
 #print axioms PlasmaLean.Circular.CoilControl.detect
 #print axioms PlasmaLean.Circular.CoilControl.sheet_to_sources
+#print axioms PlasmaLean.Circular.CoilControl.param_deriv
+#print axioms PlasmaLean.Circular.CoilControl.divided_smooth
+#print axioms PlasmaLean.Circular.CoilControl.ring_field
+#print axioms PlasmaLean.Circular.CoilControl.ring_moment
+#print axioms PlasmaLean.Circular.CoilControl.dipole_formula
+#print axioms PlasmaLean.Circular.CoilControl.angular_derivative
+#print axioms PlasmaLean.Circular.CoilControl.jet_continuous
+#print axioms PlasmaLean.Circular.CoilControl.ring_limit
+#print axioms PlasmaLean.Circular.CoilControl.dipole_in_span
+#print axioms PlasmaLean.Circular.CoilControl.restricted_physical_solution
+#print axioms PlasmaLean.Circular.CoilControl.filament_vacuum
+#print axioms PlasmaLean.Circular.CoilControl.sheet_to_filaments
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

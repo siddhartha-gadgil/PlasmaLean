@@ -381,3 +381,11 @@ The [conditional theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/m
 The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) distinguishes the proved reduction from the moving-boundary estimates and the physical identification of the source fields. Those steps remain open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 634 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,647 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Realizing the incident field with Biot–Savart filaments
+
+The [filament theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoilFilaments.lean) now uses the actual Biot–Savart law. Lean proves [dipole approximation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoilShrink.lean) with uniform convergence of all derivatives through any prescribed finite order on a compact observation set. Under the pressure and layer hypotheses the corrected field is a finite sum from disjoint smooth regular loops, vacuum everywhere off the wires.
+
+The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) records the remaining assumptions, including the moving-boundary estimates, the Neumann and pressure identities and the layer representation. The proof gives no engineering bound on current or wire thickness.
+
+The targeted Lean 4.36.0 dependency closure covers 652 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,867 project declarations using only standard Lean axioms. The full library was not rebuilt.
