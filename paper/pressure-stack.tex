@@ -160,7 +160,34 @@ Indeed a compact lifted graph segment projects onto the entire curve $\Gamma$, a
 \]
 Joint dependence on field and launch preserves the strict bound locally by \lean{PersistTransfer}{transfer} and \lean{PersistLocal}{local_transfer}. Require also that the lifted value lie in the strip within distance one of $R(q)$. Two such values for the same image would be less than two apart. Their angular coordinates differ by a multiple of $2\pi$, so they coincide, and the radial coordinates then agree by \lean{PersistUnique}{chart_unique}. This glues the analytic branches. The choice respects translation by $(2\pi,0)$, using $R$ as the default wherever no such branch exists (\lean{PersistGlue}{glue}, \lean{PersistGlue}{lifted_degree}). Compactness gives a single open set and field tolerance by \lean{PersistTwist}{uniform_twist}.
 
-In fact \lean{PersistApply}{BranchTwist} applies to every vacuum field satisfying the respective collar bounds $Nu^2$ or $Et$. The construction raises the amplitude threshold by \lean{PersistScale}{pressure_small} and restricts either field to the smaller collar by \lean{PersistApply}{apply_twist}. Thus the two actual fields meet the hypotheses simultaneously. The return identities and analyticity are asserted on $S$. This leaves the global annulus geometry and the construction of displaced invariant tori to the argument below.
+In fact \lean{PersistApply}{BranchTwist} applies to every vacuum field satisfying the respective collar bounds $Nu^2$ or $Et$. The construction raises the amplitude threshold by \lean{PersistScale}{pressure_small} and restricts either field to the smaller collar by \lean{PersistApply}{apply_twist}. Thus the two actual fields meet the hypotheses simultaneously.
+\paragraph{A periodic annulus and its magnetic area.}
+In fact both returns act on the same full open band
+\[
+ \mathcal A=\{(x,I):|I-f(x)|<r\},\qquad
+ \{\Phi(x,f(x)):x\in\mathbb R\}=\Gamma,
+\]
+where $f$ is continuous and $2\pi$-periodic and $r>0$. These data are fixed before the pressures are chosen. To obtain $f$, invert the increasing angular coordinate of the seed graph and express its height in this coordinate (\lean{PersistHeight}{section_height}). Every point of its lift lies in some translate of $S$ by an integer multiple of $(2\pi,0)$, since two points in the strip projecting to the same section point differ by such a translation. Their open union contains a neighbourhood of a compact period of the graph. Translate that neighbourhood to get a common vertical radius $r$ by \lean{PersistBand}{annular_cover}. Degree one transports the lift identities and twist inequality to all of $\mathcal A$ by \lean{PersistAnnular}{on_band}.
+
+For $C=V,W$ let $m_C(\phi,z)$ be the component of $C$ in the unit azimuthal direction at the physical point with azimuth $\phi$ and section coordinates $z$. Along a trajectory $z(\phi)$ with velocity $f_C$, divergence freedom gives
+\[
+ \frac{d}{d\phi}m_C(\phi,z(\phi))
+ =-m_C(\phi,z(\phi))\operatorname{tr}D_z f_C(\phi,z(\phi)).
+\]
+Thus $m_C(\phi,z(\phi))\det J(\phi)$ is constant for the variational matrix $J$ with $J(0)=1$ by \lean{PersistTransport}{density_deriv} and \lean{PersistVariation}{variation}. At $2\pi$ this gives
+$m_C(0,P_C z)\det DP_C(z)=m_C(0,z)$ by \lean{PersistConserve}{weighted_return}.
+Pull back by the chart and put
+\[
+ \rho_C(q)=\det D\Phi(0,3)\,m_C(0,\Phi(q))\det D\Phi(q).
+\]
+The first factor fixes the sign since the chart determinant is nonzero throughout the connected strip. The density is periodic, positive and real analytic on $\mathcal A\cup R_C(\mathcal A)$ by \lean{PersistArea}{area_regular}. The chain rule gives
+\[
+ \rho_C(R_C q)\det DR_C(q)=\rho_C(q),\qquad
+ \det DR_C(q)>0 \qquad(q\in\mathcal A)
+\]
+by \lean{PersistLaw}{area_law}.
+
+If lifted endpoints agree, uniqueness of the backward flow gives identical physical launches. Their lifts differ by a deck translation, which must vanish by degree one (\lean{PersistEmbedding}{inject_lift}). Local analytic inverses therefore agree on the open image by \lean{PersistPreserve}{preserves}. The combined theorem \lean{PersistAnnulus}{annular_return_construction} gives analytic twist maps onto their respective images. It neither requires the band to map into itself nor proves a global intersection property for these returns. The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
