@@ -9,7 +9,7 @@ For either fixed torus there is a measurable set $T$ of positive normalized pres
 such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
 \end{theorem}
 
-This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the periodic complex extensions, the analytic neighbourhood and the iteration from real analytic immersion data. Lean also extends the resulting vector field to a vacuum field near each point of the immersion. We give the gluing argument for an embedded torus on paper.
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the periodic complex extensions, the analytic neighbourhood and the iteration from real analytic immersion data. Lean also extends the resulting vector field to a vacuum field near each point of the immersion. For each selected embedded torus Lean glues these fields and proves uniqueness on a two-sided neighbourhood.
 
 \paragraph{Real geometric inputs.}
 Write $B$ for the seed field evaluated along $K$. The hypotheses of \lean{GermImmersion}{ImmersedSeed} are a doubly $2\pi$-periodic real analytic immersion $K:\R^2\to\R^3$, a real analytic $F_0$ with $F_0-c_0u$ doubly periodic for some real $c_0$, and the identities
@@ -433,10 +433,33 @@ Indeed $X_2+bX_3=F_y$ and $X_1+aX_3=F_x$ by the potential identity. This is \lea
 $\partial_z W=\partial_x\partial_y B_3-\partial_y\partial_x B_3=0$
 by \lean{CauchyCurl}{propagate_curl}. Shrinking the neighbourhood so that the vertical segments to the graph stay inside it gives $W=0$ by \lean{CauchyVertical}{vertical_constant}. This proves \lean{CauchyExtension}{graph_extension}. Returning to the original axes gives \lean{CauchyImmersion}{immersed_extension} and hence \lean{CauchyImmersion}{trace_extension}.
 
-For the same seed, tori and common set of normalized drops as above, \lean{CauchyConstruction}{local_vacuum_construction} gives \lean{CauchyConstruction}{LocalDrops}. For each selected drop each torus has one analytic trace with a vacuum extension near every parameter point. The formal conclusion for the ambient field is $C^2$ regularity, zero divergence and zero curl on an open set. It does not yet identify the extensions on overlaps.
+For the same seed, tori and common set of normalized drops as above, \lean{CauchyConstruction}{local_vacuum_construction} gives \lean{CauchyConstruction}{LocalDrops}. For each selected drop each torus has one analytic trace with a vacuum extension near every parameter point. The formal conclusion for the ambient field is $C^2$ regularity, zero divergence and zero curl on an open set. At this stage the open set and field may depend on the parameter point.
+
+\paragraph{Uniqueness from a surface patch.}
+Suppose two vacuum fields in a connected open set agree on an immersed surface patch there. Their difference $V$ vanishes on the patch, so $DV$ annihilates the tangent plane at each point of the patch. This matrix is symmetric and trace free by the curl and divergence equations. In an orthonormal frame adapted to the plane the first two columns vanish. Symmetry kills the first two rows and the trace condition kills the remaining entry. Thus $DV$ vanishes on the patch as well. Vacuum fields are analytic by \lean{StackAnalytic}{vacuum_analytic}, and every constant directional derivative is again a vacuum field. Iteration gives vanishing of every derivative by \lean{CollarUnique}{patch_flat}. Analytic uniqueness on the connected open set now proves equality throughout it by \lean{CollarUnique}{vacuum_agree}.
 
 \paragraph{Gluing on an embedded torus.}
-We give this argument on paper. Every component of the local vacuum field is harmonic by the divergence and curl equations, hence analytic. Two fields giving the same trace near a surface point have identical transverse Taylor coefficients there by the evolution equation, so their germs agree. For an embedded compact torus take finitely many surface patches whose closures lie inside the corresponding trace charts. On each pairwise intersection of closures the two germs agree at every point. By compactness they agree along all sufficiently short normal segments based on that intersection. Taking the minimum over the finite cover and restricting to a tubular neighbourhood gives one two-sided vacuum collar for the chosen trace $O$. This construction is separate for each torus. Use $LB$ outside, with $B$ the glued extension of $O$, and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
+Fix one selected torus $\Sigma=K(\R^2)$ and its periodic trace $O$. We first pass from agreement near a lift $x$ to agreement at \emph{all} points of $\Sigma$ in a small ambient ball about $K(x)$. The projection of a parameter neighbourhood to the quotient torus is open, and the induced torus map is an embedding. Thus every surface point sufficiently close to $K(x)$ has a representative in the parameter neighbourhood. Any other representative differs by integral periods, which preserve $O$. By \lean{CollarDescent}{descent} we can therefore choose, for each $x$, a ball $U_x$ of radius $r_x>0$ about $K(x)$ and a vacuum field $B_x$ there with
+\[
+ B_x(K(y))=O(y)\qquad\text{whenever }K(y)\in U_x .
+\]
+
+Use the balls with the same centres and half the radii. If two of them meet, then
+\[
+ |K(x)-K(y)|<(r_x+r_y)/2\le\max\{r_x,r_y\}.
+\]
+The centre of the smaller ball belongs to both original balls. Thus the original intersection contains a surface patch, and it is convex. The preceding uniqueness argument gives agreement on the whole original intersection, hence on the overlap of the smaller balls by \lean{CollarBalls}{half_agree}. This is why the half-radius restriction suffices even if the smaller overlap misses the surface.
+
+By \lean{CollarGlue}{glue} the local fields define one vacuum field on the union of the smaller balls. This open union contains the compact torus, so it contains a metric thickening
+\[
+ U_\delta(\Sigma)=\{p:\operatorname{dist}(p,\Sigma)<\delta\},\qquad\delta>0
+\]
+by \lean{CollarTorus}{torus_collar}. For uniqueness there, every point of the thickening lies in a ball of radius $\delta$ centred on $\Sigma$ and contained in the thickening. Apply surface patch uniqueness on that ball. Thus \lean{CollarEquality}{collar_unique} gives equality throughout the thickening for any two vacuum fields realizing the same trace.
+
+The combined result \lean{CollarConstruction}{vacuum_collar_construction} gives \lean{CollarConstruction}{CollarDrops} for the same field, analytic tori and common set of normalized drops. Each chosen trace has a unique real analytic vacuum extension on such a neighbourhood. The radius may depend on the torus and on the drop. The two fields are obtained separately, with no assertion of agreement throughout the intervening annulus.
+
+\paragraph{Stress balance.}
+Use $LB$ outside, with $B$ the glued extension of $O$, and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
 \[
  (p_{\rm gas}+|Y|^2/(2\mu_0))\,{\rm Id}-Y\otimes Y/\mu_0
 \]
