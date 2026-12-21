@@ -330,7 +330,26 @@ Then $b_{n+1}=b_n-3\sigma_n$ and
 \]
 by \lean{SixSchedule}{six_schedule} and \lean{SixMotion}{six_motion}. Thus after $n$ steps the real deviation is at most $a(1-2^{-n})$ and the strip proximity is at most $d-a2^{-n}$. These bounds keep every trial in the range of the frame estimates and every corrected graph inside the intersection tolerance (\lean{SixRun}{run_six}).
 
-The summable increments give uniform convergence on the remaining strip and local convergence of the derivatives by Cauchy's formula. At each point the limit lies inside a return tube about some sufficiently late iterate, so continuity and vanishing residual give the exact invariance equation (\lean{SixLimit}{six_limit}, \lean{SixSolve}{solve_six}). The real derivative estimate passes to the limit. The estimate compares each solution to the central curve. A Lipschitz comparison between two varying steps and uniform control as the pressure scale decreases require further arguments.
+The summable increments give uniform convergence on the remaining strip and local convergence of the derivatives by Cauchy's formula. At each point the limit lies inside a return tube about some sufficiently late iterate, so continuity and vanishing residual give the exact invariance equation (\lean{SixLimit}{six_limit}, \lean{SixSolve}{solve_six}). The real derivative estimate passes to the limit. The estimate compares each solution to the central curve. The stronger \lean{SixUniform}{persists_uniform} gives the same linear bound for the displacement on the complex strip.
+
+\paragraph{Comparing two nearby rotations.}
+Keep the prepared return, its twist band, the intersection data and $\gamma_*$ fixed. There are $b,D_1,\delta>0$ and a single family of holomorphic lifts $\widehat Z_\omega$ for all $|\omega-\Omega_*|<\delta$ with $\omega/(2\pi)$ retained as above, such that
+\[
+ (\widehat Z_\omega(0))_1=0,\qquad
+ \sup_{|\operatorname{Im}z|<b}
+ |\widehat Z_\nu(z)-\widehat Z_\omega(z)|\le D_1|\nu-\omega|.
+\]
+The variable $\nu$ here denotes another return step. The phase adjustment matters since the conjugacy equation alone allows an arbitrary real translation of each solution.
+
+First allow the lifts to depend on the pair. Set $b=w/3$. Solve for $\omega$ on width $2b$, leaving room in the bound for proximity to the central graph. For the resulting lift $Y$ the residual at $\nu$ is
+\[
+ P(Y(z))-Y(z+\nu)=Y(z+\omega)-Y(z+\nu).
+\]
+The trial derivative bound $A$ makes its norm at most $A|\nu-\omega|$ by integration along a horizontal segment (\lean{SixRetarget}{Trial.retarget}). Restart the same iteration on this trial. The initial real deviation now counts against the intersection tolerance. With a fixed strip loss $b$, the allowed additional motion can be chosen as $D_0|\nu-\omega|$ by \lean{SixUniform}{solve_six_restart} and \lean{SixRestart}{restart}. Thus we obtain lifts within this distance on width $b$, with a common derivative bound there (\lean{SixClosePair}{close_pair}).
+
+For a given retained step any two such nearby lifts agree up to translation. Indeed \lean{RigidPhase}{phase_coincides} matches their angular coordinates both initially and after one step. Strict twist forces equality of the two initial heights. Their translated difference is periodic and vanishes on the forward orbit, hence vanishes everywhere by irrationality (\lean{SixUnique}{LiftCurve.unique_shift}). The identity theorem extends equality to the strip by \lean{SixTranslate}{translate_unique}. Thus for any chosen representatives we have the pair estimate after some relative shift by \lean{SixCompare}{compare_pair}.
+
+Finally translate each lift once so that its angular coordinate vanishes at zero. This is possible by degree one and unique since the angular derivative is at least $1/8$. If two representatives agree within $d$ after a relative shift, the remaining phase discrepancy is at most $8d$. Correcting it on the strip costs at most $8Ad$ by \lean{SixPin}{pin}. This proves the stated bound with $D_1=(8A+1)D_0$ by \lean{SixLipschitz}{strip_lipschitz}. By \lean{SixDependence}{lipschitz_branch} and \lean{SixDependenceConstruction}{lipschitz_return_construction} this applies separately to both selected pressure returns. The strip and constants are chosen after the field and divisor constant. Uniformity as the pressure scale decreases and parameter estimates for the second pressure equation are separate issues.
 
 \paragraph{Accumulation on both sides in the section.}
 Here $\Omega_* /(2\pi)$ is retained at exponent three with constant $\eta\in(0,1]$. By \lean{SixSides}{six_sides}, steps $\omega$ retained after normalization at exponent six with a common positive constant accumulate at $\Omega_*$ from above and below. The proof uses $\eta/2$ and the gap estimate below. For all sufficiently close such steps distinct from $\Omega_*$ the real analytic lift $Z_\omega=(X_\omega,I_\omega)$ has $X_\omega'\ge1/8$, by reducing the neighbourhood in the preceding estimate (\lean{SixLift}{lift_curve}). It lies in $\mathcal A$ and satisfies
