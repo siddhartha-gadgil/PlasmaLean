@@ -835,3 +835,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,317 project modules. The in
 Iteration requires a schedule controlling both losses and a limit inside the magnetic chart. Displacement, suspension and pressure matching remain separate steps.
 
 The targeted Lean 4.36.0 dependency closure covers 1,328 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,637 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic invariant curves at nearby retained rotations
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixConstruction.lean) gives local persistence for both normalized pressure returns. For each fixed admissible field and positive arithmetic constant, [the precise statement](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixLocal.lean) covers every sufficiently close shift whose ratio to two pi obeys the retained inequalities of exponent six. It supplies a common complex strip and a real position and tangent bound proportional to the change from the central shift.
+
+[The iteration](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixRun.lean) halves the strip losses at each step and reduces the error allowance by a factor of $2^{34}$. The proof tracks the complex neighbourhood and the real displacement separately. [The limit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSixLimit.lean) solves the return equation exactly. A late iterate has a tube containing each limiting point, so the return is continuous there.
+
+The estimate compares each solution with the central curve. Pairwise dependence on parameters, the side of displacement, suspension to a spatial torus and pressure matching remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,337 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,661 project declarations using only standard Lean axioms. The full library was not rebuilt.

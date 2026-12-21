@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Analytic invariant curves at nearby retained rotations](2026-12-22-progress-30.md)
+
 [22 December 2026 — One quadratic correction for rotations of exponent six](2026-12-22-progress-29.md)
 
 [22 December 2026 — Intersection of nearby trial curves with their magnetic returns](2026-12-22-progress-28.md)

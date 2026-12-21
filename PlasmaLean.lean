@@ -1361,6 +1361,15 @@ public import PlasmaLean.Design.CircularSixQuadratic
 public import PlasmaLean.Design.CircularSixAdvance
 public import PlasmaLean.Design.CircularSixClose
 public import PlasmaLean.Design.CircularSixStep
+public import PlasmaLean.Design.CircularSixSchedule
+public import PlasmaLean.Design.CircularSixMotion
+public import PlasmaLean.Design.CircularSixStart
+public import PlasmaLean.Design.CircularSixLimit
+public import PlasmaLean.Design.CircularSixRun
+public import PlasmaLean.Design.CircularSixSolve
+public import PlasmaLean.Design.CircularSixLocal
+public import PlasmaLean.Design.CircularSixBranch
+public import PlasmaLean.Design.CircularSixConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
