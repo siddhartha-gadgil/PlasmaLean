@@ -345,7 +345,33 @@ $Z_\omega(a+n\omega)=X_0(b+n\Omega_*)$ for all nonnegative integers $n$. Both fi
 
 To find that sign choose $a,b$ with $X_\omega(a)=H(b)$ and $X_\omega(a+\omega)=H(b+\omega)$. Such phases exist since $H^{-1}\circ X_\omega$ differs from the identity by a periodic function whose difference under translation by $\omega$ has a zero (\lean{RigidPhase}{phase_coincides}). At the common launch angle the difference of the two returned angles is $H(b+\omega)-H(b+\Omega_*)$, of sign $\operatorname{sgn}(\omega-\Omega_*)$. Apply strict signed twist along the vertical segment in the band to get the assertion by \lean{SixOrder}{six_order}.
 
-This proves \lean{SixFlanks}{Flanks} and gives the simultaneous result \lean{SixOrdered}{flanked_return_construction} via \lean{SixFlanked}{FlankedBranch}. Both returns have invariant graphs approaching the central graph from either side in the lifted section. The sign is expressed in angular step coordinates. In terms of physical winding the difference reverses sign by the marking formula. Passing from these curves to embedded magnetic tori in space and identifying the exterior side remain separate steps.
+This proves \lean{SixFlanks}{Flanks} and gives the simultaneous result \lean{SixOrdered}{flanked_return_construction} via \lean{SixFlanked}{FlankedBranch}. Both returns have invariant graphs approaching the central graph from either side in the lifted section. The sign is expressed in angular step coordinates. In terms of physical winding the difference reverses sign by the marking formula.
+
+\paragraph{Suspension in the vacuum collar.}
+For a retained step $\omega$ put $\alpha=\omega/(2\pi)$, $\nu=k_0-\alpha$ and $Z=\Phi\circ Z_\omega$. Thus $Z$ is the launch curve in physical section coordinates. Write $U_C(z,\phi)$ for the trajectory in these coordinates starting at $z$ and using azimuth as time. Set
+\[
+ S(s,\phi)=U_C(Z(s-\alpha\bar\phi),\bar\phi),\qquad
+ \bar\phi=\phi\bmod 2\pi\in[0,2\pi).
+\]
+The return identity and uniqueness of trajectories give
+\[
+ U_C(Z(s+\omega),t)=U_C(Z(s),t+2\pi)\qquad(-2\pi<t<0)
+\]
+by \lean{SweepSeam}{track_seam}. Thus near zero we may replace $\bar\phi$ by $\phi$ in the definition of $S$. Joint analyticity in launch and time gives analyticity across the seam by \lean{SweepJoint}{sweep_joint}, \lean{SweepLaunch}{sweep_launch} and \lean{SweepChart}{Sweep.analytic}. The perpendicular coordinates $S$ are periodic in both variables. Define
+\[
+ (R_\nu(x,\phi)-1,z_\nu(x,\phi))=S(k_0\phi-x,\phi)
+\]
+and let $K_\nu$ be the resulting cylindrical parametrization. Along $(\dot x,\dot\phi)=(\nu,1)$ the first argument of $S$ advances at rate $\alpha$, cancelling the shift of the launch label. Thus
+\[
+ DK_\nu(\nu,1)=\frac{R_\nu}{C_\phi(K_\nu)}\,C(K_\nu)
+\]
+where $C_\phi$ is the component along the unit azimuthal direction (\lean{SweepField}{sweep_field}). It is positive along the whole sweep, and the radius stays positive since it satisfies $R'=R\,C_R/C_\phi$ along each trajectory (\lean{SweepPositive}{sweep_positive}).
+
+Positive radius fixes the azimuth modulo $2\pi$ at a given spatial point. At that azimuth equality of two swept points forces equality of their launches by \lean{SweepPath}{track_injective}. The polar chart and strictly increasing degree-one angle then give equality of their labels modulo periods. This proves injectivity on the quotient torus. Irrationality of $\nu$ gives the immersion by the earlier rank argument (\lean{SweepRelabel}{sweep_relabel}). Hence \lean{SweepTorus}{sweep_torus} gives an embedded analytic torus entirely inside the collar, a field torus also for every positive multiple of $C$.
+
+The same uniqueness argument in \lean{SweepApart}{sweep_apart} shows that disjoint launch curves swept in the same field give disjoint spatial tori. The strict height inequality ensures that the new launch curve misses the original one even after projection by \lean{SweepSeparate}{separate_launch}.
+
+For each matching field $C$ its own straightened flow on $\Sigma_1$ covers the original torus from the central section. Indeed at fixed azimuth one can subtract the straightened advance from the desired final label to recover the launch label by \lean{SweepCover}{sweep_cover}. Thus \lean{SweepFlanks}{sweep_flanks} gives disjointness from $\Sigma_1$ for every sufficiently close, distinct retained step. The combined theorem \lean{SweepConstruction}{swept_return_construction} applies this conclusion separately to $V$ and $W$ via \lean{SweepBranch}{SweptBranch}. This argument compares trajectories of a single field throughout. It does not identify which side of the lifted graph gives the exterior of the spatial core or give separation between tori swept by different fields. Controlling periods on the moved surface and matching a new exterior field there are further requirements.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
@@ -357,7 +383,7 @@ Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ t
 \]
 Both centres belong to $\mathcal D$. In a radius $h$ about either centre the complement of $\mathcal D_6$ has length $o(h)$. Here is the estimate in \lean{GapDensity}{gap_density}. Suppose the centre satisfies the lower bound $\gamma j^{-m}$ and the new bound is $(\gamma/2)j^{-n}$ with $n\ge m+2$. If a gap for index $j$ meets this neighbourhood then $jh\ge(\gamma/2)j^{-m}$. The count of nearby integers in \lean{GapLocal}{gap_local} bounds the length removed at that index by $8\gamma j^{-n}(h+1/j)$. Dividing by $h$ gives a summable majorant $O(j^{-2})$, while each fixed index eventually removes nothing. Here we take $(m,n)=(3,6)$. With $(m,n)=(1,3)$ and initial constant $2\gamma$, \lean{GapBand}{retained_band} gives the earlier choice of $\omega_1$ with $\lambda<|\omega_1-\iota|<2\lambda$ and $\iota(\omega_1-\iota)>0$.
 
-Apply the analytic section iteration to the intermediate return with target $\nu$, using the signed integral change of angular labels from Section~\ref{analyticseedsection}. This gives surfaces $K_\nu$ straightened to $(\nu,1)$, with $K_{\omega_1}$ the original surface in its intermediate labels. On one side of $\omega_1$ the new surfaces lie outside $\Sigma_1$, by strict twist and angular ordering. The straightening can be chosen Lipschitz in $\nu$ on a fixed complex strip with a bound independent of small $t$. The estimates justifying this and the corresponding dependence for the next pressure equation are given below.
+Use the suspended surfaces for the intermediate return with target step $2\pi(k_0-\nu)$ and $K_{\omega_1}$ the original surface in its intermediate labels. For fixed field the preceding argument applies sufficiently close to $\omega_1$. The following argument on paper also uses uniformity in the pressure scale. On one side of $\omega_1$ the new surfaces lie outside $\Sigma_1$, by strict twist and angular ordering. The straightening can be chosen Lipschitz in $\nu$ on a fixed complex strip with a bound independent of small $t$. The estimates justifying this and the corresponding dependence for the next pressure equation are given below.
 
 The restriction of the dual of $Y_1/L$ to $K_\nu$ has a primitive with poloidal increment $2\pi b_1$ independent of $\nu$, by closedness in the collar and the common marking of the two cycles. Use it as the initial potential for the jump $t_2$ on $K_\nu$ in the straight labels of $Y_1$. Let $b(\nu,\eta)$ be the resulting poloidal increment divided by $2\pi$. At the central pair
 \[
