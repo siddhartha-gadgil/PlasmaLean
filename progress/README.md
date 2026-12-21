@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Every poloidal section has at most countably many pressure corners](2026-12-21-progress-34.md)
+
 [21 December 2026 — One pressure field gives the correct integral on every path](2026-12-21-progress-33.md)
 
 [21 December 2026 — Critical anchors meet every toroidal section](2026-12-21-progress-32.md)

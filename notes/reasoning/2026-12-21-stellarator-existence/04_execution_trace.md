@@ -221,3 +221,11 @@ The targeted Lean 4.36.0 dependency closure covers 541 project modules. The incr
 [At a corner](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) the construction chooses a limit of nearby gradients. The choice may be nonunique. The field is continuous at every differentiability point and converges uniformly everywhere to the seed at small normalized jumps. Classical regularity at corners and exterior extension remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 546 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,889 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Every poloidal section has at most countably many pressure corners
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCornerGraphs.lean) that for each positive slope tolerance and all sufficiently small positive normalized jumps, possible corners of the selected pressure potential lie in countably many Lipschitz graphs within that tolerance of the seed winding. Restricting to a poloidal section detects every corner on that section.
+
+[The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses the equal length of the limiting surface fields to identify the possible directions of a singularity. Whether any singularities occur at a fixed small jump remains open, as does exterior extension.
+
+The targeted Lean 4.36.0 dependency closure covers 551 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,915 project declarations using only standard Lean axioms. The full library was not rebuilt.

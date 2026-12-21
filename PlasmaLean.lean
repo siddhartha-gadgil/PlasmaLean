@@ -606,6 +606,7 @@ public import PlasmaLean.Design.CircularPressureChart
 public import PlasmaLean.Design.CircularPressureRegularity
 public import PlasmaLean.Design.CircularAnchorDensity
 public import PlasmaLean.Design.CircularPathPressure
+public import PlasmaLean.Design.CircularCornerGraphs
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
