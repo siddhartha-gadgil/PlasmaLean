@@ -15,7 +15,13 @@ $\delta_s=s^{-2}+\|\theta_s(s^2\,\cdot)\|_{C^\alpha(\overline W)}\to0$.
 For the constitutive law below, a clamped static solution exists for all sufficiently large $s$, with strain, Cauchy stress and surface reaction per unit area bounded by $O(\delta_s)$ and displacement by $O(s^2\delta_s)$. In particular the impressed drive above gives bounded absolute displacement. A continuous temperature profile with piecewise $C^1$ norms of order $1/s$ on fixed smooth sectors in base coordinates gives stress $O(1/s)$ and displacement $O(s)$.
 \end{proposition}
 \begin{proof}
-Let $B$ be the total base field including the winding itself. The force per spatial volume at $s^2x$ is $s^{-4}f(x)$ with $f=J_1\times B$. This $f$ is bounded on $W$. Indeed the plasma sheets and other windings are separated from $\overline W$, and the self-field is bounded by a constant times $\|J_1\|_\infty\int_W |x-z|^{-2}\,\dd z$, uniformly finite. No derivative through the current jump is required.
+What happens to the field integral at points of a winding? Let $J$ be the total external current density at base scale. It is integrable by \lean{CartesianTotal}{total_integrable} and satisfies $|J|\le C_0$ everywhere by \lean{CartesianBound}{total_bounded}, since the current of each coil is continuous in its parameters on a compact cylinder. The Biot--Savart integrand without its constant factor is bounded in norm by $|J(z)|/|x-z|^2$ away from $z=x$ (\lean{CartesianEstimate}{kernel_bound}). In the unit ball about $x$ the integral of $|x-z|^{-2}$ is $4\pi$ by radial integration (\lean{CartesianSingular}{inverse_square}). Outside the ball we use integrability of $J$. Thus the integral converges absolutely at every observation point, and \lean{CartesianEstimate}{field_bound} gives
+\[
+ |B_{\rm ext}(x)|\le\frac{\mu_0}{4\pi}\big(4\pi C_0+\|J\|_{L^1}\big).
+\]
+Here $B_{\rm ext}$ is the field of all the windings, including the one containing the observation point.
+
+Let $B$ be the total base field including the winding itself. The force per spatial volume at $s^2x$ is $s^{-4}f(x)$ with $f=J_1\times B$. This $f$ is bounded on $W$. Indeed the plasma sheets are separated from $\overline W$ and the estimate above applies to the winding fields. We need only boundedness here and make no claim of formalized continuity across the conductor boundary.
 
 Write the inverse deformation, giving the material point at $y$, as $s^2(x-w(x))$, with $w=0$ on $\partial W$. The forward deformation gradient there is $F=(I-Dw)^{-1}$. Use a compressible elastic law with isotropic thermal expansion. For $A=e^{-\beta\theta}F$, $d=\det A$, take
 \[
