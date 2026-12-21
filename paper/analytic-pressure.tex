@@ -9,7 +9,7 @@ For either fixed torus there is a measurable set $T$ of positive normalized pres
 such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
 \end{theorem}
 
-This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the iteration from bounds on a fixed neighbourhood of the balanced seed and selects zero-period $C^1$ graphs. The analytic upgrade of the seed, verification of the local hypotheses for our Hamiltonian and passage to analytic vacuum fields are arguments on paper.
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the iteration from bounds on a fixed neighbourhood of the balanced seed and selects real analytic graphs with zero poloidal period. The analytic upgrade of the seed, verification of the local hypotheses for our Hamiltonian and passage to analytic vacuum fields are arguments on paper.
 
 \subsection{Using azimuth as time}
 Write $g=(\dd K)^T\dd K$ and $F_0=2u+p\circ K$. Allow $F$ to gain $2\pi b$ in $x$ and $2\pi c$ in $u$. The two momenta satisfy
@@ -193,7 +193,30 @@ We have $|E_n|,|R_n|\le e_n$. For all sufficiently small real $t>0$ assume compa
 
 The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. The sequences and estimates just constructed give \lean{LiftSelection}{Setup.LocalFamily.scheme}. Applying the selection argument below on the restricted disc and winding interval gives \lean{PrepareSelection}{Setup.tube_selection}. In particular \lean{PrepareExistence}{Seed.select} requires only the balanced seed, the fixed bounds at its winding and real compatibility. It yields a measurable set of positive drops of density one at zero. Each admits a straightened $C^1$ graph in the real domain with $b=0$ and irrational winding in the retained set.
 
-For the analytic conclusion on paper, the same summable estimates give locally uniform convergence of the lifts on the common strip of width $s_0/2$ and pressure disc. Fourier inversion on smaller strips is continuous in the relative winding parameter by uniform summability. The limits are continuous in $\omega$, holomorphic in the angles and $t$ and real for real data. On the real torus $J$ stays positive, so analytic inversion gives an analytic $F$ in the original labels.
+\paragraph{Analyticity in the angles.}
+The estimates carry more information than convergence on the real torus. For fixed $t$ on the smaller disc take $z=(a,u)\in S_{s_0/2}$. Each coordinate derivative of the change in $X_n,W_n$ has norm at most $d_n/2$. Thus the change in each differential has operator norm at most $d_n$. Moreover
+\[
+ |\Delta X_n(z)|\le d_n/2,\qquad
+ |\Delta W_n(z)|\le\big[L^2+1+|a|+(1+|\omega|)|u|\big]d_n
+\]
+by \lean{PowerSteps}{Setup.Sequence.steps}. Pointwise convergence of the values and uniform convergence of the differentials give complex differentiability of the limits (\lean{PowerLimit}{strip_limit}). The increments remain constant because each is the limit of the difference between the values at a period vector and at zero.
+
+For either limit $g$ subtract
+\[
+ \frac{a}{2\pi}\big[g(2\pi,0)-g(0,0)\big]+
+ \frac{u}{2\pi}\big[g(0,2\pi)-g(0,0)\big].
+\]
+The remainder $f$ is periodic. Extend it by zero off the strip. By compactness of a fundamental rectangle on the closed strip of half the width it has a bound $A_0$ there (\lean{PowerCompact}{bounded_periodic}).
+
+We record the power series argument used in Lean. Write $h=s_0/4$. At $z\in S_h$ choose $0<\delta\le1$ so $z\in S_{h-2\delta}$. Use the Fourier coefficient bound at width $h-\delta$. The degree $n$ multilinear term in the expansion at $z$ from mode $k$ has norm at most
+\[
+ A_0 e^{-\delta N}N^n/n!,\qquad N=|k_1|+|k_2|.
+\]
+Indeed this term is the value of the Fourier mode with its coefficient at $z$ times the $n$-fold product of the phase differential divided by $n!$ (\lean{PowerWave}{waveJet_norm}). The estimate in Lemma~\ref{angularinverse} bounds the sum of these norms by $36\cdot2^n A_0/\delta^{n+2}$ (\lean{PowerMajor}{Decay.pieces}). For an increment of norm less than $\delta/4$ absolute convergence allows summation first in $n$, recovering the translated Fourier series by \lean{PowerSum}{Decay.diagonal}. This proves \lean{PowerAnalytic}{strip_analytic}.
+
+Adding back the linear terms and restricting scalars gives real analytic labels $X,W$ by \lean{PowerSlice}{analytic_slice} and \lean{PowerPeriodic}{Setup.Sequence.analytic}. Differentiating the two inverse identities shows that the differentials are inverses. The analytic inverse function theorem then gives a real analytic $A$ (\lean{PowerInverse}{analytic_label_inverse}), and composition gives a real analytic $F$ by \lean{PowerGraph}{Setup.Sequence.analytic_graph}. With the same hypotheses as \lean{PrepareExistence}{Seed.select}, \lean{PowerSelection}{Seed.analytic_selection} therefore gives the density-one conclusion with both $F$ and $A$ real analytic on all of $\R^2$.
+
+For the dependence on parameters used below, the displayed estimates also give locally uniform convergence on the common strip and pressure disc. Fourier inversion on smaller strips is continuous in the relative winding parameter by uniform summability. Thus the limiting lifts are continuous in $\omega$ and holomorphic in $t$ at fixed angles. This parameter argument for the lifts remains on paper.
 
 \subsection{How much pressure is lost in the gaps?}
 Fix real $t$ and take $\omega_1<\omega_2$. How far apart must the poloidal periods be? Use the inverse labels $A_i$ of $X_i$, and suppress the common arguments $x,u,t$ of $H$. Put $p_i=F_{i,x}$, $J_i=A_{i,x}$ and $V_i=H_p(p_i)$. The equations are
