@@ -261,3 +261,11 @@ These are manuscript results awaiting independent scientific review and Lean for
 [Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSteadyHeat.lean) the steady heat equations and the power and cooling margins given the stated inputs, including inverse-square losses and the supplied reactivity. The model permits unbounded field strength and omits synchrotron radiation. First contact, deposition, actual transport and device feasibility remain outside the audit.
 
 The targeted Lean 4.36.0 dependency closure covers 563 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,068 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Finite coils and a lower bound on the required field
+
+The [free-boundary argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/finite-coils.tex) gives finitely many external coils for exact pressure balance on a nearby interface. Shape variation and independent current controls remove the force error. The proof on paper retains the plasma sheet and supplies no engineering bounds on currents or clearances.
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularEdgeFloor.lean) a limitation of the two-volume thermal example. The prescribed thin edge and transport scaling require more than 8,000 tesla at the outer face. With the same auxiliary cap a net loss fraction of even 1.3 parts per billion of the stated core cyclotron power is too large. This excludes the optically thin loss model for this example. Geometry and radiation inputs are assumptions in the scalar check.
+
+The targeted Lean 4.36.0 dependency closure covers 564 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,072 project declarations using only standard Lean axioms. The full library was not rebuilt.

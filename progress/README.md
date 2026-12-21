@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Finite coils and a lower bound on the required field](2026-12-21-progress-40.md)
+
 [21 December 2026 — Checking the two-volume heat balance](2026-12-21-progress-39.md)
 
 [21 December 2026 — Ideal MHD energy at a small allowed current](2026-12-21-progress-38.md)

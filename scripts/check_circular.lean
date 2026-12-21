@@ -27,6 +27,7 @@ import PlasmaLean.Design.CircularCornerGraphs
 import PlasmaLean.Design.CircularPressureQuadratic
 import PlasmaLean.Design.CircularPressureDifferential
 import PlasmaLean.Design.CircularSteadyHeat
+import PlasmaLean.Design.CircularEdgeFloor
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -315,6 +316,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Heat.radiation
 #print axioms PlasmaLean.Circular.Heat.steady_of_losses
 #print axioms PlasmaLean.Circular.Heat.steady_large_field
+#print axioms PlasmaLean.Circular.Heat.proton_floor
+#print axioms PlasmaLean.Circular.Heat.edge_floor
+#print axioms PlasmaLean.Circular.Heat.emission_floor
+#print axioms PlasmaLean.Circular.Heat.radiation_test
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

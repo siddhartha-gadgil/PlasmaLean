@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-39.md",
+ "report": "2026-12-21-progress-40.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · conditional thermal model",
-   "title": "Checking the two-volume heat balance",
-   "lead": "The core and edge temperatures give exactly the equilibrium pressure. Lean verifies steady power margins for the assumed loss scaling.",
-   "progress": "A separate paper argument bounds collisionless first contact for full Lorentz orbits of all pitches.",
-   "boundary": "The large fields, missing synchrotron losses and assumed cooling preclude a device claim.",
+   "eyebrow": "G-8 · coils and operating limits",
+   "title": "Finite coils and a lower bound on the required field",
+   "lead": "The thermal example needs more than 8,000 tesla. The power budget excludes optically thin cyclotron losses.",
+   "progress": "The paper restores exact pressure balance for finite coils by varying the interface and external currents.",
+   "boundary": "The coil proof awaits formalization. Current density, support and clearance remain unbounded by the construction.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "563",
+     "value": "564",
      "label": "modules in the targeted audit"
     }
    ],
