@@ -101,13 +101,16 @@ It follows by finite dimensionality that a finite list of actual loop fields $H_
 \paragraph{Approximating the base incident field.}
 Take $I=c^{-1}\int_Q H_0\cdot\dd x$. We can use the same meridian $\Gamma$ for this current and for a control by adding the two currents. Keep $\Gamma$ fixed when separating the other circles.
 
-There is a useful special case in which Lean constructs the potential of $H_0-I B_\Gamma$. Suppose $H_0$ is vacuum throughout the round tube
+A solid torus containing $\overline U$ may have quite different cross sections at different angles. To construct the potential in Lean it suffices to have the following parametrization. Let $D_\delta$ be the open disk of radius $\delta>0$ about the origin in $\R^2$. Take a $C^2$ map $\Phi:\R\times\R^2\to\R^3$, periodic of period $2\pi$ in $u$, with $\Phi(u,0)=Q(u)$. On $\R\times D_\delta$ require that $\dd\Phi$ be nonsingular and that
 \[
- \{((1+x)\cos u,(1+x)\sin u,y): x^2+y^2<\delta^2\},\qquad 0<\delta\le1.
+ \Phi(u,\xi)=\Phi(u',\xi')\quad\Longrightarrow\quad
+ \xi=\xi',\qquad u'-u\in2\pi\mathbb Z .
 \]
-On the product of the real line with the open disk the lifted closed form has a primitive. Its increment under $u\mapsto u+2\pi$ is constant and vanishes on the axis by the choice of $I$. The primitive therefore descends to physical space by \lean{MeridianDescent}{subtract_primitive}.
+These are the hypotheses of \lean{MeridianDescent}{SolidChart}. Suppose the image of this open cylinder lies in the vacuum region of $H_0$ and misses $\Gamma$.
 
-For the layer formula we need a potential on a neighbourhood of $\overline U$. Such a neighbourhood need not contain a full round tube large enough to cover $\overline U$. Instead choose a slightly larger solid torus inside the temporary sheet. The axis generates its first homology, so the same vanishing period makes the path integral single-valued there. This gives $H_0-I B_\Gamma=\nabla h$ with $h$ harmonic by zero divergence. Choose a smooth torus $S$ enclosing $\overline U$ in that neighbourhood and let $h^+$ be the decaying exterior harmonic solution with the same normal derivative as $h$, both taken along the normal out of $S$. Adding the two Green formulas gives
+Pull back $(H_0-I B_\Gamma)\cdot\dd x$ to the cylinder. The form is closed and the cylinder convex, so it has a primitive. Its increment under $u\mapsto u+2\pi$ is constant and vanishes on the axis by the choice of $I$ (\lean{MeridianPrimitive}{chart_primitive}). The fibre condition makes the primitive single-valued on the image. Composing with a local inverse of $\Phi$ gives its derivative there by \lean{MeridianLift}{chart_lift} and \lean{MeridianDescent}{chart_descent}. Thus \lean{MeridianDescent}{chart_subtract} gives $H_0-I B_\Gamma=\nabla h$ on the image. The round tube $\Phi(u,x,y)=((1+x)\cos u,(1+x)\sin u,y)$ with $\delta\le1$ is the example in \lean{MeridianDescent}{subtract_primitive}.
+
+For the layer formula the image must contain $\overline U$. Existence of such a chart here remains to be checked in Lean. On paper we can argue directly on a slightly larger solid torus inside the temporary sheet. The axis generates its first homology since the angular projection has degree one on the axis. The vanishing period therefore makes the path integral single-valued throughout this neighbourhood of $\overline U$. The potential $h$ is harmonic by zero divergence. Choose a smooth torus $S$ enclosing $\overline U$ in that neighbourhood and let $h^+$ be the decaying exterior harmonic solution with the same normal derivative as $h$, both taken along the normal out of $S$. Adding the two Green formulas gives
 \[
  h(x)=\int_S (h^+-h)(y)\,\partial_{n_y}G(x,y)\,\dd S(y),\qquad x\in U.
 \]
