@@ -63,9 +63,35 @@ Write $D_a=DP(X(a))$, $N=(0,1)^{\mathsf T}/(wH')$ and use a superscript $+$ for 
 \[
  D_a N=T(X')^++N^+
 \]
-by \lean{GraphFrame}{InvariantGraph.frame}. The first component fixes the tangent coefficient and the weighted area fixes the normal coefficient. Constructing a preserved symplectic density remains a separate step.
+by \lean{GraphFrame}{InvariantGraph.frame}. The first component fixes the tangent coefficient and the weighted area fixes the normal coefficient.
+\paragraph{A preserved density on each selected strip.}
+Put $U=\R\times(1,5)$ and let $b$ denote the physical section flux density. For $x\in U$ and $y=C(x)$, \lean{RotatingSections}{RegularLaunch} supplies analytic $e$ at $y$ and its return, $b(y)>0$ and
+\[
+ b(P_{\rm sec}(y))\det DP_{\rm sec}(y)=b(y).
+\]
+Consider the signed pullback $d(x)=b(C(x))\det DC(x)$. The Jacobian of the elliptical polar map is $AB/2$ by \lean{PolarDet}{polar_det}. Differentiating $e\circ C=sD$ gives
+\[
+ \det De(C(x))\det DC(x)=s^2 AB/2\ne0,
+\]
+so $d$ never vanishes by \lean{SectionDet}{SectionLift.coord_det}. It is periodic in the angle since $C$ is, and real analytic on $U$ by \lean{WeightAnalytic}{weight_analytic} and \lean{AreaDet}{analytic_det}. Where $x,P(x)\in U$, differentiating the conjugacy and taking determinants gives
+\[
+ d(P(x))\det DP(x)=d(x)
+\]
+by \lean{AreaDet}{det_pullback} and the physical flux law. Since $U$ is connected, $\rho_*(x)=d(0,3)d(x)$ is positive and satisfies the same identity. This proves \lean{DensitySign}{normalize_density} and \lean{LiftDensity}{SectionLift.density}. No invariance of the entire open strip is needed.
 
-It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Neither the exact symplectic hypotheses nor this bootstrap have been formalized for these graphs. Instead we give a direct analytic construction below.
+In particular $w=\rho_*\circ X$ is positive and continuous, and $X$ and $P\circ X$ both lie in $U$. Thus the weighted area identity holds along the graph. For each of the two selected sections \lean{DensityFrame}{InvariantGraph.weighted_frame} gives the normal column above and nonzero mean shear with this same weight.
+
+\paragraph{Exactness near the graph.}
+We give the additional argument on paper. On the quotient of $U$ by angular periods take the analytic one-form
+\[
+ \beta=-\left(\int_3^I\rho_*(\alpha,u)\,\dd u\right)\dd\alpha,\qquad
+ \dd\beta=\rho_*\,\dd\alpha\wedge\dd I .
+\]
+By compactness and invariance the graph has an annular collar contained in this open annulus whose image under $P$ also stays in the annulus. On the collar $P^*\beta-\beta$ is closed by the area identity. Its period along the graph vanishes since $P\circ X$ traverses the same oriented curve with a translated parameter. The graph generates the first homology of the collar, so $P^*\beta-\beta=\dd S$ there for a single-valued function $S$, analytic by local integration.
+
+\paragraph{Propagation of analyticity.}
+
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. The exactness argument above and a regularity bootstrap remain outside the formal proof. Instead we give a direct analytic construction below.
 
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
@@ -74,7 +100,7 @@ For the small-scale family the normalizing chart is analytic at zero with analyt
 \]
 The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. This uniform estimate and the construction that follows are on paper.
 
-After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
+For the estimates we choose a different constant normalization. After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
 \[
  \rho(P)\det DP=\rho.
 \]
