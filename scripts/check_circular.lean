@@ -196,4 +196,10 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.small_torus
 #print axioms Construction.Flow.separated_tori
 #print axioms Construction.separated_torus_construction
+#print axioms Construction.Flow.CircleEquation.uniform_c2
+#print axioms Construction.Flow.CircleEquation.stage_limit_c2
+#print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
+#print axioms Construction.Flow.MagneticTwist.small_twist_smooth
+#print axioms Construction.Flow.TurnData.smooth_suspend
+#print axioms PlasmaLean.Contract.FieldTorus.embedded_of_injective_irrational
 #print axioms Construction.Flow.MagneticTwist.finite_turns

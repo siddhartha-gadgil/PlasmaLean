@@ -109,3 +109,11 @@ The targeted Lean 4.36.0 dependency closure covers 407 project modules. The incr
 The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) joins successive field-line turns and verifies the field equation across the seam. Smooth embedding, the physical poloidal winding convention and the full C1 certificate remain open for this family. The thermal results still require sufficiently large field strength and small launch windows.
 
 The targeted Lean 4.36.0 dependency closure covers 426 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,238 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Two embedded magnetic tori with injective differentials
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularIrrationalTorus.lean) the full EmbeddedTorus predicate on both surfaces of the separated circular construction. Uniform derivative estimates pass through the circle iteration, inverse coordinate change and angular seam. A vanishing poloidal tangent would propagate under irrational rotation and contradict section injectivity.
+
+The [proof notes](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) distinguish this embedding result from the winding and current requirements that remain open for C1. Both local thermal contracts still apply to the same geometry at sufficiently large amplitude.
+
+The targeted Lean 4.36.0 dependency closure covers 434 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,430 project declarations using only standard Lean axioms. The full library was not rebuilt.

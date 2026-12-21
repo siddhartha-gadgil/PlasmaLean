@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-20.md",
+ "report": "2026-12-21-progress-21.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Two disjoint irrational field tori and two thermal bands",
-   "lead": "Two topologically embedded tori carry irrational field-line slopes at every positive field amplitude.",
+   "title": "Two embedded magnetic tori with injective differentials",
+   "lead": "Both tori satisfy the full C² embedding predicate. Irrational rotation rules out vanishing poloidal tangents.",
    "progress": "The inner torus stays below half the minimum outer radius. Its own minimum radius sets the thermal excursion scale.",
-   "boundary": "Smooth embedding, poloidal winding, device scales and coils remain open.",
+   "boundary": "Poloidal winding, current certificates, device scales and coils remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "426",
+     "value": "434",
      "label": "modules in the targeted audit"
     }
    ],

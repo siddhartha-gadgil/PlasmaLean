@@ -5,12 +5,13 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularSuspension
+public import PlasmaLean.Design.CircularSmoothSuspension
+public import PlasmaLean.Theory.Contract.IrrationalEmbedding
 public import PlasmaLean.Design.CircularIrrationalShift
 public import PlasmaLean.Design.CircularTorusFlow
 public import PlasmaLean.Theory.Fields.FormFluxSurfaceEmbedded
 
-/-! # Arbitrarily small topologically embedded irrational field tori -/
+/-! # Arbitrarily small twice differentiably embedded irrational field tori -/
 
 @[expose] public section
 noncomputable section
@@ -27,7 +28,7 @@ open Forms Contract CircleEquation
 /-- The amplitude may change without changing the torus or its slope. -/
 def IrrationalTorus (p : Poly) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
   Irrational ι ∧ (∀ L : ℝ, 0 < L → FieldTorus (L • target p) R z ι) ∧
-    InjectiveModPeriods R z ∧ Topology.IsClosedEmbedding (torusEmb R z)
+    InjectiveModPeriods R z ∧ Topology.IsClosedEmbedding (torusEmb R z) ∧ EmbeddedTorus R z
 
 def torusRadius (R z : ℝ → ℝ → ℝ) (x : ℝ × ℝ) :=
   Metric.infDist (torusMap R z x) PhaseData.mirrorAxis
@@ -38,7 +39,7 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
       ∀ x, torusRadius R z x ∈ Ioo 0 ε := by
   obtain ⟨U,hu,inj⟩ := F.turn_inj hh hp
   have good := (eventually_mem_set.mpr hu).and (F.solution.and
-    ((F.turn_shift hh hp).and ((F.turn_regular hh hp 1).and (F.small hh hp (ε/2) (by positivity)))))
+    ((F.turn_shift hh hp).and ((F.turn_regular hh hp 2).and (F.small hh hp (ε/2) (by positivity)))))
   obtain ⟨K,sub,reg,s,r,Z,hs,hf,cz,pz,iz,fr,action⟩ := rot _ good
   have front (x : ℝ) : Z x ∈ frontier K := fr.symm ▸ mem_range_self x
   have ok (x : ℝ) := sub (reg.compact.isClosed.frontier_subset (front x))
@@ -47,7 +48,7 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
   let R := fun x φ => 1+(Y x φ).1
   let z := fun x φ => (Y x φ).2
   have d : TurnData F Z ι := by
-    refine ⟨cz,?_,fun x => (ok x).2.2.1,fun x => (ok x).2.2.2.1,
+    refine ⟨cz.continuous,?_,fun x => (ok x).2.2.1,fun x t ht => ((ok x).2.2.2.1 t ht).of_le (by norm_num),
       fun x t h => ((ok x).2.1.2 t (Ioo_subset_Icc_self h)).1⟩
     intro x
     rw [action,show 2*π*ι = shift τ s r from mul_div_cancel₀ _ two_pi_pos.ne']
@@ -76,7 +77,20 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
     obtain ⟨n,hn⟩ := iz _ _ lab
     rw [zsmul_eq_mul,mul_comm (n:ℝ)] at hn
     exact ⟨n,by linarith⟩
-  refine ⟨R,z,ι,⟨hf.irrational_shift ht hs,tor,inject,tp.isClosedEmbedding_torusEmb inject⟩,?_⟩
+  have sm := d.smooth_suspend cz (fun x => (ok x).2.2.2.1)
+  have irr : Irrational ι := hf.irrational_shift ht hs
+  have emb : EmbeddedTorus R z := by
+    apply (tor 1 one_pos).embedded_of_injective_irrational inject irr
+      (contDiff_const.add sm.fst) sm.snd
+    intro x φ
+    have vac : VacuumField domain (target p) := PolynomialField.toroidal_vacuum 2 p hh
+    have mem : cylPoint (R x φ) φ (z x φ) ∈ domain := by
+      unfold R z
+      rw [cyl_position]
+      exact position_mem _ _ _ (pr x φ)
+    rw [one_smul]
+    exact (vac.contDiffOn.contDiffAt (vac.isOpen.mem_nhds mem)).of_le (by norm_num)
+  refine ⟨R,z,ι,⟨irr,tor,inject,tp.isClosedEmbedding_torusEmb inject,emb⟩,?_⟩
   rintro ⟨x,t⟩
   change Metric.infDist (cylPoint (1+(Y x t).1) t (Y x t).2) PhaseData.mirrorAxis ∈ _
   rw [cyl_position]

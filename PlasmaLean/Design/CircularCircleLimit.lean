@@ -14,11 +14,20 @@ noncomputable section
 namespace PlasmaLean.Circular.Construction.Flow
 open Set Real Filter Topology CircleEquation
 
+def CircleSolutionWith (P : (ℝ → ℝ) → (ℝ → ℝ) → Prop) (τ s r : ℝ) (E : Plane → Plane) : Prop :=
+  ∃ (H : ℝ ≃ₜ ℝ) (V : ℝ → ℝ) (c : ℝ), P H V ∧ Continuous V ∧
+    (∀ t, H (t+2*π) = H t + 2*π) ∧ Function.Periodic V (2*π) ∧
+    (∀ t, |V t| ≤ 1) ∧ ∀ t,
+      let x := (H t,r + V t)
+      (H (t + shift τ s r) - (t + shift τ s r)) - (H t - t) =
+        s^2 * (τ * V t + (E x).1) ∧
+      V (t + shift τ s r) - V t = s^2 * ((E x).2 - c)
+
 private theorem limit_periodic {U : ℕ → ℝ → ℝ} {a : ℕ → ℝ}
     (cu : ∀ n, Continuous (U n)) (pu : ∀ n, Function.Periodic (U n) (2*π))
     (sa : Summable a) (diff : ∀ n t, |U (n+1) t - U n t| ≤ a n) :
     ∃ u : ℝ → ℝ, Continuous u ∧ Function.Periodic u (2*π) ∧
-      ∀ t, Tendsto (fun n => U n t) atTop (𝓝 (u t)) := by
+      TendstoUniformly U u atTop ∧ ∀ t, Tendsto (fun n => U n t) atTop (𝓝 (u t)) := by
   have bound (t : ℝ) (n : ℕ) : dist (U n t) (U n.succ t) ≤ a n := by
     rw [dist_comm,Real.dist_eq]
     exact diff n t
@@ -32,7 +41,7 @@ private theorem limit_periodic {U : ℕ → ℝ → ℝ} {a : ℕ → ℝ}
     rw [dist_comm]
     apply (dist_le_tsum_of_dist_le_of_tendsto a (bound t) sa (hu t) n).trans_lt
     simpa only [add_comm n] using hn
-  refine ⟨u,un.continuous (Eventually.of_forall cu).frequently,?_,hu⟩
+  refine ⟨u,un.continuous (Eventually.of_forall cu).frequently,?_,un,hu⟩
   intro t
   exact tendsto_nhds_unique (hu (t+2*π)) ((hu t).congr' (Eventually.of_forall
     fun n => (pu n t).symm))
@@ -40,7 +49,7 @@ private theorem limit_periodic {U : ℕ → ℝ → ℝ} {a : ℕ → ℝ}
 /-- Summable uniform increments and vanishing pointwise residuals yield
 a translated invariant circle. The half-Lipschitz bound on the angular
 correction keeps the limiting degree-one lift strictly increasing. -/
-theorem circle_limit {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ → ℝ} {c a : ℕ → ℝ}
+theorem circle_limit_with {P : (ℝ → ℝ) → (ℝ → ℝ) → Prop} {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ → ℝ} {c a : ℕ → ℝ}
     (hr : r ∈ Icc 2 4) (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
     (cu : ∀ n, Continuous (U n)) (cv : ∀ n, Continuous (V n))
     (pu : ∀ n, Function.Periodic (U n) (2*π)) (pv : ∀ n, Function.Periodic (V n) (2*π))
@@ -50,10 +59,12 @@ theorem circle_limit {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ →
     (res : ∀ t, Tendsto (fun n => U n (t+shift τ s r) - U n t -
       s^2*(τ * V n t + (E (t+U n t,r+V n t)).1)) atTop (𝓝 0) ∧
       Tendsto (fun n => V n (t+shift τ s r) - V n t -
-        s^2*((E (t+U n t,r+V n t)).2 - c n)) atTop (𝓝 0)) :
-    CircleSolution τ s r E := by
-  obtain ⟨u,uc,up,hu⟩ := limit_periodic cu pu sa (fun n t => (diff n t).1)
-  obtain ⟨v,vc,vp,hv⟩ := limit_periodic cv pv sa (fun n t => (diff n t).2.1)
+        s^2*((E (t+U n t,r+V n t)).2 - c n)) atTop (𝓝 0))
+    (preserve : ∀ u v, TendstoUniformly U u atTop → TendstoUniformly V v atTop →
+      P (fun t => t+u t) v) :
+    CircleSolutionWith P τ s r E := by
+  obtain ⟨u,uc,up,un,hu⟩ := limit_periodic cu pu sa (fun n t => (diff n t).1)
+  obtain ⟨v,vc,vp,vn,hv⟩ := limit_periodic cv pv sa (fun n t => (diff n t).2.1)
   obtain ⟨b,hb⟩ := cauchySeq_tendsto_of_complete (cauchySeq_of_dist_le_of_summable
     (f := c) a (fun n => by rw [dist_comm,Real.dist_eq]; exact (diff n 0).2.2) sa)
   have vb (t : ℝ) : |v t| ≤ 1 :=
@@ -72,7 +83,7 @@ theorem circle_limit {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ →
     linarith [(abs_le.mp le).2]
   have onto := degree_one (by positivity : 0 < 2*π) (continuous_id.add uc) per
   let H := (mono.orderIsoOfSurjective h onto).toHomeomorph
-  refine ⟨H,v,b,vc,per,vp,vb,?_⟩
+  refine ⟨H,v,b,preserve u v un vn,vc,per,vp,vb,?_⟩
   intro t
   have mem : r + v t ∈ Icc 1 5 := by
     constructor <;> linarith [hr.1,hr.2,(abs_le.mp (vb t)).1,(abs_le.mp (vb t)).2]
@@ -86,5 +97,22 @@ theorem circle_limit {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ →
   change (h (t + shift τ s r) - (t + shift τ s r)) - (h t - t) =
     s^2 * (τ * v t + (E (h t,r+v t)).1)
   simpa only [h,add_sub_cancel_left] using sub_eq_zero.mp one
+
+theorem circle_limit {τ s r : ℝ} {E : Plane → Plane} {U V : ℕ → ℝ → ℝ} {c a : ℕ → ℝ}
+    (hr : r ∈ Icc 2 4) (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
+    (cu : ∀ n, Continuous (U n)) (cv : ∀ n, Continuous (V n))
+    (pu : ∀ n, Function.Periodic (U n) (2*π)) (pv : ∀ n, Function.Periodic (V n) (2*π))
+    (bv : ∀ n t, |V n t| ≤ 1) (lu : ∀ n t u, |U n t - U n u| ≤ |t-u|/2)
+    (sa : Summable a) (diff : ∀ n t, |U (n+1) t-U n t| ≤ a n ∧
+      |V (n+1) t-V n t| ≤ a n ∧ |c (n+1)-c n| ≤ a n)
+    (res : ∀ t, Tendsto (fun n => U n (t+shift τ s r) - U n t -
+      s^2*(τ * V n t + (E (t+U n t,r+V n t)).1)) atTop (𝓝 0) ∧
+      Tendsto (fun n => V n (t+shift τ s r) - V n t -
+        s^2*((E (t+U n t,r+V n t)).2 - c n)) atTop (𝓝 0)) :
+    CircleSolution τ s r E := by
+  obtain ⟨H,v,b,_,vc,per,vp,vb,eq⟩ :=
+    circle_limit_with (P := fun _ _ => True) hr ce cu cv pu pv bv lu sa diff res
+      (fun _ _ _ _ => trivial)
+  exact ⟨H,v,b,vc,per,vp,vb,eq⟩
 
 end PlasmaLean.Circular.Construction.Flow

@@ -7,6 +7,7 @@ module
 
 public import PlasmaLean.Design.CircularExactRotation
 public import PlasmaLean.Design.CircularPolarEmbedding
+public import PlasmaLean.Design.CircularSmoothChart
 
 /-! # Arbitrarily small magnetic section curves carrying a rigid rotation -/
 
@@ -26,7 +27,7 @@ The parametrization is one-to-one modulo its period. -/
 def RotatingSections (F : Flow p (2*π)) (τ : ℝ) : Prop :=
   ∀ U ∈ 𝓝 (0:Plane), ∃ K ⊆ U, SectionRegion K ∧
     ∃ (s r : ℝ) (Z : ℝ → Plane), s ≠ 0 ∧ GoodFrequency τ s r ∧
-      Continuous Z ∧ Function.Periodic Z (2*π) ∧
+      ContDiff ℝ 2 Z ∧ Function.Periodic Z (2*π) ∧
       (∀ x y, Z x = Z y → ∃ n : ℤ, x = y + n • (2*π)) ∧
       frontier K = range Z ∧ ∀ t, F.returnMap (Z t) = Z (t+shift τ s r)
 
@@ -47,21 +48,39 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
     (ha : (5/2+3)*B/omega=A) (hb : (3-5/2)*A/omega=B) (hd : A^2-B^2=4*(5/2)/omega)
     (ht : τ ≠ 0) : g.RotatingSections τ := by
   intro U hu
-  obtain ⟨n,ε,he,solve⟩ := circle_theorem ht
-  obtain ⟨e,E,src,h0,all⟩ := h.small_twist hh hp hA hB ha hb hd zero_lt_one 5
+  obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.smooth_circle
+  obtain ⟨e,E,src,h0,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
   have ab := axes_product hA hB ha hb hd
-  have small := small_graphs hA hB ab e src h0 hu
+  have ce : Tendsto e (𝓝 (0:Plane)) (𝓝 0) := by
+    simpa only [h0] using (e.continuousAt src).tendsto
+  have small := small_graphs hA hB ab e src h0 (inter_mem hu (ce inv))
   obtain ⟨s,⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs⟩ :=
     (((solve.and small).and (all n ε he)).and ((good_frequency ht).and
       (eventually_mem_nhdsWithin))).exists
-  obtain ⟨H,V,f,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
+  obtain ⟨H,V,f,⟨ch,sv⟩,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
   obtain ⟨K,sub,hk,fr⟩ := graphs f cf pf bd
   have act (t : ℝ) : r+V t ∈ Icc 1 5 := fx t ▸ bd (H t)
   have tgt (t : ℝ) := (rep (H t,r+V t) (act t)).1
   let Z := fun t => e.symm (s • polarPoint A B (H t,r+V t))
-  obtain ⟨cz,pz,inj⟩ := polar_embedding hA hB ab hs cv per pv
+  obtain ⟨_,pz,inj⟩ := polar_embedding hA hB ab hs cv per pv
     (fun t => lt_of_lt_of_le zero_lt_one (act t).1) tgt
-  refine ⟨K,sub,hk,s,r,Z,hs,hf,cz,pz,inj,?_,?_⟩
+  have smooth : ContDiff ℝ 2 Z := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro t
+    have mem : Z t ∈ frontier K := by
+      rw [fr]
+      exact ⟨H t,by simp only [fx,Z]⟩
+    have reg : ContDiffAt ℝ 2 e.symm (e (Z t)) :=
+      (sub (hk.compact.isClosed.frontier_subset mem)).2
+    unfold Z at reg
+    rw [e.right_inv (tgt t)] at reg
+    have input : ContDiff ℝ 2 (fun x => (H x,r+V x)) :=
+      ch.prodMk (contDiff_const.add sv)
+    have pp : ContDiffAt ℝ 2 (polarPoint A B) (H t,r+V t) := polar_smooth A B (H t,r+V t) (zero_lt_one.trans_le (act t).1) 2
+    have cp := pp.comp (f := fun x => (H x,r+V x)) t input.contDiffAt
+    have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 2)).smul cp
+    exact reg.comp t cs
+  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,smooth,pz,inj,?_,?_⟩
   · rw [fr]
     apply Set.Subset.antisymm
     · rintro _ ⟨x,rfl⟩

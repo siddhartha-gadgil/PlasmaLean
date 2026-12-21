@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularStage
+public import PlasmaLean.Design.CircularUniformC2
 
 /-! # Closing the circle equation from a repeatable stage estimate -/
 
@@ -31,13 +32,13 @@ private theorem Stage.lip {Y : ℝ → Plane} {c : ℝ} (h : Stage τ s r δ E k
 /-- Successive stages give a genuine translated invariant circle. The
 summable majorant follows from linear growth of the cut sizes, which is
 already implied by their doubling. -/
-theorem stage_limit (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
+theorem stage_limit_c2 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
     (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
     (start : Stage τ s r δ E k 0 0)
     (advance : ∀ l : ℕ, k ≤ l → ∀ Y c, Stage τ s r δ E l Y c →
       ∃ Z b, Stage τ s r δ E (Schedule.nextSize l) Z b ∧
         ∀ t, ‖Z t-Y t‖ ≤ 1/(l:ℝ)^2 ∧ |b-c| ≤ 1/(l:ℝ)^2) :
-    CircleSolution τ s r E := by
+    CircleSolutionWith (fun H V => ContDiff ℝ 2 H ∧ ContDiff ℝ 2 V) τ s r E := by
   let State := {p : ℕ × (ℝ → Plane) × ℝ // k ≤ p.1 ∧ Stage τ s r δ E p.1 p.2.1 p.2.2}
   have step (p : State) : ∃ q : State, q.val.1 = nextSize p.val.1 ∧
       ∀ t, ‖q.val.2.1 t - p.val.2.1 t‖ ≤ 1/(p.val.1:ℝ)^2 ∧
@@ -73,11 +74,11 @@ theorem stage_limit (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
   have bound (n : ℕ) : 1/(l n:ℝ)^2 ≤ a n :=
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) (size n) 2)
   have con (n : ℕ) : Continuous (Y n) := ((h n).smooth 0).continuous
-  refine circle_limit (U := U) (V := V) (c := c) hr ce
+  refine circle_limit_with (U := U) (V := V) (c := c) hr ce
     (fun n => (con n).fst) (fun n => (con n).snd)
     (fun n t => congrArg Prod.fst ((h n).period t))
     (fun n t => congrArg Prod.snd ((h n).period t))
-    ?_ (fun n => (h n).lip hd) sa ?_ ?_
+    ?_ (fun n => (h n).lip hd) sa ?_ ?_ ?_
   · intro n t
     have b := (norm_snd_le _).trans ((h n).size t)
     rw [Real.norm_eq_abs] at b
@@ -109,5 +110,26 @@ theorem stage_limit (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
         rw [show (t,r) + Y n t = (t + (Y n t).1,r + (Y n t).2) from rfl]
         ring
       · simp
+  · intro u v hu hv
+    have lim : TendstoUniformly Y (fun t => (u t,v t)) atTop := by
+      apply Metric.tendstoUniformly_iff.mpr
+      intro ε he
+      filter_upwards [Metric.tendstoUniformly_iff.mp hu ε he,
+        Metric.tendstoUniformly_iff.mp hv ε he] with n hn hm t
+      rw [Prod.dist_eq,max_lt_iff]
+      exact ⟨hn t,hm t⟩
+    have sm := uniform_c2 (fun n => (h n).smooth) (fun n => (h n).period)
+      (fun n j hj t => ((h n).low j hj t).trans ((sub_le_self _ (by positivity)).trans hd)) lim
+    exact ⟨contDiff_id.add sm.fst,sm.snd⟩
+
+theorem stage_limit (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
+    (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
+    (start : Stage τ s r δ E k 0 0)
+    (advance : ∀ l : ℕ, k ≤ l → ∀ Y c, Stage τ s r δ E l Y c →
+      ∃ Z b, Stage τ s r δ E (Schedule.nextSize l) Z b ∧
+        ∀ t, ‖Z t-Y t‖ ≤ 1/(l:ℝ)^2 ∧ |b-c| ≤ 1/(l:ℝ)^2) :
+    CircleSolution τ s r E := by
+  obtain ⟨H,V,b,_,cv,per,pv,vb,eq⟩ := stage_limit_c2 hk hd hr ce start advance
+  exact ⟨H,V,b,cv,per,pv,vb,eq⟩
 
 end PlasmaLean.Circular.Construction.Flow.CircleEquation

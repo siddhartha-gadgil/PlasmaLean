@@ -20,14 +20,15 @@ open scoped Topology
 open CircleEquation
 variable {τ s r : ℝ} {E : Plane → Plane}
 
-theorem CircleSolution.rotation (sol : CircleSolution τ s r E) (hf : GoodFrequency τ s r)
+theorem CircleSolutionWith.rotation {P : (ℝ → ℝ) → (ℝ → ℝ) → Prop}
+    (sol : CircleSolutionWith P τ s r E) (hf : GoodFrequency τ s r)
     (hit : MeetsGraphs 1 5 (twistStep τ s E)) :
-    ∃ (H : ℝ ≃ₜ ℝ) (V f : ℝ → ℝ), Continuous V ∧
+    ∃ (H : ℝ ≃ₜ ℝ) (V f : ℝ → ℝ), P H V ∧ Continuous V ∧
       (∀ t, H (t+2*π) = H t + 2*π) ∧ Function.Periodic V (2*π) ∧
       Continuous f ∧ Function.Periodic f (2*π) ∧ (∀ α, f α ∈ Icc 1 5) ∧
       (∀ t, f (H t) = r+V t) ∧ ∀ t, twistStep τ s E (H t,r+V t) =
         (H (t+shift τ s r),r+V (t+shift τ s r)) := by
-  obtain ⟨H,V,c,cv,per,pv,b,eq⟩ := sol
+  obtain ⟨H,V,c,prop,cv,per,pv,b,eq⟩ := sol
   let f := fun x => r+V (H.symm x)
   have fx (t : ℝ) : f (H t) = r+V t := by simp [f]
   have cf : Continuous f := by unfold f; fun_prop
@@ -49,8 +50,21 @@ theorem CircleSolution.rotation (sol : CircleSolution τ s r E) (hf : GoodFreque
     rw [fx,ang,fx]
     simp only [twistStep]
     linarith [(eq t).2]
-  refine ⟨H,V,f,cv,per,pv,cf,pf,bd,fx,fun t => Prod.ext (ang t) ?_⟩
+  refine ⟨H,V,f,prop,cv,per,pv,cf,pf,bd,fx,fun t => Prod.ext (ang t) ?_⟩
   simp only [twistStep]
   linarith [(eq t).2]
+
+theorem CircleSolution.rotation (sol : CircleSolution τ s r E) (hf : GoodFrequency τ s r)
+    (hit : MeetsGraphs 1 5 (twistStep τ s E)) :
+    ∃ (H : ℝ ≃ₜ ℝ) (V f : ℝ → ℝ), Continuous V ∧
+      (∀ t, H (t+2*π) = H t + 2*π) ∧ Function.Periodic V (2*π) ∧
+      Continuous f ∧ Function.Periodic f (2*π) ∧ (∀ α, f α ∈ Icc 1 5) ∧
+      (∀ t, f (H t) = r+V t) ∧ ∀ t, twistStep τ s E (H t,r+V t) =
+        (H (t+shift τ s r),r+V (t+shift τ s r)) := by
+  obtain ⟨H,V,c,cv,per,pv,b,eq⟩ := sol
+  have aux : CircleSolutionWith (fun _ _ => True) τ s r E :=
+    ⟨H,V,c,trivial,cv,per,pv,b,eq⟩
+  obtain ⟨G,U,f,_,rest⟩ := aux.rotation hf hit
+  exact ⟨G,U,f,rest⟩
 
 end PlasmaLean.Circular.Construction.Flow
