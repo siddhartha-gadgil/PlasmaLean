@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Checking the two-volume heat balance](2026-12-21-progress-39.md)
+
 [21 December 2026 — Ideal MHD energy at a small allowed current](2026-12-21-progress-38.md)
 
 [21 December 2026 — Analytic pressure matching on the circular tori](2026-12-21-progress-37.md)

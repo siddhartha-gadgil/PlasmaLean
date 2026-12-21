@@ -609,6 +609,7 @@ public import PlasmaLean.Design.CircularPathPressure
 public import PlasmaLean.Design.CircularCornerGraphs
 public import PlasmaLean.Design.CircularPressureQuadratic
 public import PlasmaLean.Design.CircularPressureDifferential
+public import PlasmaLean.Design.CircularSteadyHeat
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

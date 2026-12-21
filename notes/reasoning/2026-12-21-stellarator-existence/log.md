@@ -253,3 +253,11 @@ These are manuscript results awaiting independent scientific review and Lean for
 [A sufficiently close fixed perfectly conducting wall](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/wall-stability.tex) gives nonnegative ideal MHD second variation for smooth displacements at fixed cut fluxes. The [potential energy comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/wall-energy.tex) also controls small finite graph displacements of bounded slope. The estimate leaves stability at exactly zero net current, practical wall clearance, dynamical control of the graph, discrete coils and thermal performance open.
 
 These are manuscript results awaiting independent scientific review and Lean formalization. The previous audit of 5,941 declarations in 560 modules covers only the earlier formal results.
+
+### 21 December 2026 — Checking the two-volume heat balance
+
+[The paper](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/circular-stellarator.pdf) adds a full Lorentz first-contact estimate for spatially uniform collisionless populations of all pitches. A separate bound on thermal bounce drift enters an assumed heat model. A core and a thin edge at different temperatures have exactly the same pressure as the small-current equilibrium.
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSteadyHeat.lean) the steady heat equations and the power and cooling margins given the stated inputs, including inverse-square losses and the supplied reactivity. The model permits unbounded field strength and omits synchrotron radiation. First contact, deposition, actual transport and device feasibility remain outside the audit.
+
+The targeted Lean 4.36.0 dependency closure covers 563 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,068 project declarations using only standard Lean axioms. The full library was not rebuilt.
