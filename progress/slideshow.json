@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-47.md",
+ "report": "2026-12-21-progress-48.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · fusion products",
-   "title": "Balancing thermal and fast alpha currents",
-   "lead": "Both mean charge currents vanish after including fast alphas and thermal particles.",
-   "progress": "Lean checks the combined selection and budgets with a handling allowance of up to 175 keV per fusion.",
-   "boundary": "The model assumes local ash removal and omits electric and fast particle stresses.",
+   "eyebrow": "C3 · linear stability",
+   "title": "Linear ideal MHD evolution with two pressure sheets",
+   "lead": "The fixed-wall evolution controls velocity, magnetic and pressure perturbations and both interface motions.",
+   "progress": "Lean checks the forced energy inequality and the bounds on observables. The paper constructs the evolution.",
+   "boundary": "Tangential displacement can grow. Surface control does not give pointwise clearance or nonlinear stability.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "573",
+     "value": "574",
      "label": "modules in the targeted audit"
     }
    ],

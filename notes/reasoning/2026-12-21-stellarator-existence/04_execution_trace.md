@@ -333,3 +333,11 @@ The [combined construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAlphaCurrent.lean) simultaneous selection and heat balances given the sign and power estimates. The core can be charged up to 175 keV per fusion for handling. Physical supply costs, local neutrality, electric stress and the mechanical effect of fast particles remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 573 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,193 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Linear ideal MHD evolution with two pressure sheets
+
+The [linear dynamics proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/linear-dynamics.tex) gives a unique global evolution with fixed conducting wall. It controls velocity, magnetic and pressure variations and the normal displacement of each interface. The [form domain](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/linear-domain.tex) allows tangential slip. The [pressure conditions](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/linear-traction.tex) hold weakly after testing in time.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLinearEnergy.lean) the forced estimate and observable bounds under the form and approximation hypotheses. The operator construction is on paper. Tangential displacement can grow linearly. Nonlinear stability and pointwise clearance remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 574 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,198 project declarations using only standard Lean axioms. The full library was not rebuilt.
