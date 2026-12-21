@@ -9,19 +9,48 @@ For either fixed torus there is a measurable set $T$ of positive normalized pres
 such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
 \end{theorem}
 
-This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the iteration from bounds on a fixed neighbourhood of the balanced seed and selects real analytic graphs with zero poloidal period. The analytic upgrade of the seed, verification of the local hypotheses for our Hamiltonian and passage to analytic vacuum fields are arguments on paper.
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the iteration from bounds on a fixed neighbourhood of the balanced seed and selects real analytic graphs with zero poloidal period. The analytic upgrade of the seed, verification of the complex bounds on our tori and passage to analytic vacuum fields are arguments on paper.
 
 \subsection{Using azimuth as time}
 Write $g=(\dd K)^T\dd K$ and $F_0=2u+p\circ K$. Allow $F$ to gain $2\pi b$ in $x$ and $2\pi c$ in $u$. The two momenta satisfy
 \[
  \mathcal H(x,u,p_1,p_2,t)=\tfrac12(p_1,p_2)g^{-1}(p_1,p_2)^T-\tfrac12|B|^2-t=0 .
 \]
-At $\dd F_0$ and $t=0$ the momentum derivative is $(\iota,1)/w$. Solve for $p_2=-H(x,u,p_1,t)$ near this compact graph using $\mathcal H_{p_2}>0$. The analytic branch is periodic. Using $p$ for $p_1$ in subscripts of $H$ gives
+At $\dd F_0$ and $t=0$ the momentum derivative is $(\iota,1)/w$. Solve for $p_2=-H(x,u,p_1,t)$ on the branch with $\mathcal H_{p_2}>0$. Put
 \[
- H_p=\mathcal H_{p_1}/\mathcal H_{p_2},\qquad
- H_{pp}=(1,-H_p)g^{-1}(1,-H_p)^T/\mathcal H_{p_2}>0 .
+ g^{-1}=\begin{pmatrix}\alpha&\beta\\\beta&\chi\end{pmatrix},\quad
+ d=\alpha\chi-\beta^2,\quad e=|B|^2,\quad
+ D_t(z,p)=\chi(e+2t)-d p^2,\quad z=(x,u).
 \]
-Thus the field direction is $(H_p,1)$ and the seed has $H_p=\iota$.
+Here $p=p_1$. Completing the square gives $(\beta p+\chi p_2)^2=D_t(z,p)$. Thus positive azimuthal speed determines the branch uniquely by \lean{MetricEnergy}{MetricData.branch_of_energy}. Writing $w_t=\sqrt{D_t(z,p)}$, we obtain
+\[
+ H=\frac{\beta p-w_t}{\chi},\qquad
+ V=H_p=\frac{\beta+d p/w_t}{\chi},\qquad
+ H_{pp}=\frac{d(e+2t)}{w_t^3}.
+\]
+These derivatives are checked in \lean{MetricDeriv}{MetricData.derivatives}. The field direction is $(V,1)$ since $\alpha p+\beta p_2=w_t V$ by \lean{MetricEnergy}{MetricData.energy_branch}. In particular $V=\iota$ at the seed.
+
+\paragraph{Uniform curvature.}
+Assume the coefficients are continuous and $\chi,d,e>0$. Periodicity ensures every triple $(\chi,d,e)$ occurs in $[0,2\pi]^2$, the condition in \lean{MetricUniform}{MetricData.Regular}. On this square put
+\[
+ B_0^2=\max\chi(e+2),\qquad l_0=\min d e,\qquad L_0=\max d(e+2).
+\]
+For $0\le t\le1$ and $\eta>0$, the set $U_t=\{(z,p):D_t(z,p)\ge\eta^2\}$ is closed with interval fibres. On $U_t$ we have $\eta\le w_t\le B_0$, so
+\[
+ 0<l_0/B_0^3\le H_{pp}\le L_0/\eta^3 .
+\]
+These are the real domain estimates of \lean{MetricUniform}{MetricData.uniform}, \lean{MetricFibre}{MetricData.Bounds.range} and \lean{MetricDomain}{MetricData.Bounds.domain}.
+
+\paragraph{Distance from the branch point.}
+Write $(p_0,q_0)=\dd F_0$. Take $|p_0|\le B_1$ and $\beta p_0+\chi q_0\ge\delta>0$. The seed energy identity gives $D_0(z,p_0)\ge\delta^2$. Assume $D_0$ uniformly continuous for $|p|\le B_1+1$, as follows here from periodicity. Choose $\epsilon>0$ giving oscillation less than $\delta^2/2$ at distance less than $\epsilon$ in the maximum norm. Choose
+\[
+ 0<R_0<\min\left(\tfrac12,\epsilon,\frac{\min(1,\epsilon)}{2(1+B_1)}\right).
+\]
+For complex $X,J,Y$ with $|\Re X-x|,|J-1|,|Y-p_0(z)|\le R_0$, we have
+\[
+ \left|\Re(Y/J)-p_0(z)\right|\le2(1+B_1)R_0 .
+\]
+Consequently $((\Re X,u),\Re(Y/J))\in U_t$ with $\eta=\delta/2$ for every $t\ge0$, since $D_t$ increases with $t$. This is \lean{MetricMargin}{MetricData.margin}. In the iteration $Y=W_a$ and $J=X_a$. The radius $R_0$ is chosen from the real data before choosing a neighbourhood of the complex seed.
 
 \subsection{A family with both periods free}
 Use real windings $\omega$ near $\iota$ in the closed set
@@ -146,7 +175,7 @@ Require $|J|,|P|\le L$, $|Q|\le M$ and, whenever $a,u$ are real,
 \]
 This last inequality includes complex pressures and complex states in the tube. Finally $E,R$ at winding $\iota$ must be holomorphic in the state and bounded by $B$ on the open ball of radius $r$ about \emph{each} state in the tube.
 
-For the branch constructed above these conditions follow on paper by compactness. At the real seed $J=1$ and $H_{pp}$ has positive minimum. Choose the strip, disc and $r$ small enough that the closed state neighbourhood of radius $3r/2$ stays inside the analytic branch, with $J$ separated from zero and $\Re Q$ still positive. The bounds follow on a compact period cell. Extend $H,V$ periodically, assigning zero outside a larger periodic open neighbourhood of the required arguments. This preserves the identities and all derivatives where used. One can extend the periodic parts of the seed lifts in the same fashion.
+For the branch constructed above these conditions follow on paper by compactness. At the real seed $J=1$ and $H_{pp}$ has positive minimum. Choose the strip, disc and $r$ small enough that the closed state neighbourhood of radius $3r/2$ stays inside the analytic branch, with $J$ separated from zero and $\Re Q$ still positive. The bounds follow on a compact period cell. Use periodic complex extensions of the metric coefficients and $e$, assigning zero outside a larger periodic open neighbourhood of the required arguments. Define $H,V$ by the displayed branch formulas using the principal complex square root. On the neighbourhood where derivatives are used, the discriminant stays in the right half-plane by the strict seed margin and compactness. One can extend the periodic parts of the seed lifts in the same fashion.
 
 \paragraph{Choosing the initial error.}
 For $|\omega-\iota|\le1$ the change in $R$ is $-(\omega-\iota)J$. The common bound on both residuals becomes $B'=B+L+r$ by \lean{PrepareMove}{winding_move}. Choose positive $C_*,D_*$ bounding $2[3K+16B'(DK/r)^2]$ and $2DK$ respectively throughout this interval, using $|\omega|\le|\iota|+1$. For $0<\sigma_0\le1$, $8\sigma_0<s_0$, set
@@ -215,6 +244,16 @@ We record the power series argument used in Lean. Write $h=s_0/4$. At $z\in S_h$
 Indeed this term is the value of the Fourier mode with its coefficient at $z$ times the $n$-fold product of the phase differential divided by $n!$ (\lean{PowerWave}{waveJet_norm}). The estimate in Lemma~\ref{angularinverse} bounds the sum of these norms by $36\cdot2^n A_0/\delta^{n+2}$ (\lean{PowerMajor}{Decay.pieces}). For an increment of norm less than $\delta/4$ absolute convergence allows summation first in $n$, recovering the translated Fourier series by \lean{PowerSum}{Decay.diagonal}. This proves \lean{PowerAnalytic}{strip_analytic}.
 
 Adding back the linear terms and restricting scalars gives real analytic labels $X,W$ by \lean{PowerSlice}{analytic_slice} and \lean{PowerPeriodic}{Setup.Sequence.analytic}. Differentiating the two inverse identities shows that the differentials are inverses. The analytic inverse function theorem then gives a real analytic $A$ (\lean{PowerInverse}{analytic_label_inverse}), and composition gives a real analytic $F$ by \lean{PowerGraph}{Setup.Sequence.analytic_graph}. With the same hypotheses as \lean{PrepareExistence}{Seed.select}, \lean{PowerSelection}{Seed.analytic_selection} therefore gives the density-one conclusion with both $F$ and $A$ real analytic on all of $\R^2$.
+
+\paragraph{Returning to the inverse metric.}
+For the quadratic branch the real compatibility hypothesis follows from the margin estimate. Require $r/2\le R_0$. In \lean{MetricCompat}{MetricData.Matches} the complex coefficients restrict to the real coefficients, the complex $H,V$ are precisely the branch formulas, and the seed has $W_a=p_0$ at real angles for every real pressure on the disc. On real arguments in $U_t$ the principal square root restricts to the positive root by \lean{MetricComplex}{ComplexMetric.restrict}. Thus \lean{MetricCompat}{MetricData.compatible} gives compatibility on this domain. The strengthened selection theorem \lean{PowerSelection}{Seed.analytic_selection_on} preserves any stipulated property of the common domain, here equality with $U_t$.
+
+In particular \lean{MetricSelection}{MetricData.selection} first supplies $R_0>0$ from the real hypotheses above. For any matching balanced seed satisfying the radius restriction and the complex bounds of \lean{PrepareField}{Setup.Tube}, it then selects real analytic $F,A$ with zero poloidal increment for $F$ and retained irrational winding $\omega$ for a measurable set of drops of density one at zero. Put $(p,q)=(F_x,F_u)$ and $(v,w_t)^T=g^{-1}(p,q)^T$. The conclusion includes
+\[
+ (p,q)g^{-1}(p,q)^T=e+2t,\qquad
+ w_t\ge\delta/2,\qquad \dd A(v,w_t)=\omega w_t .
+\]
+The last identity is $A_u+VA_x=\omega$ multiplied by $w_t$ (\lean{MetricTrace}{MetricData.trace}). Instantiating the real data and constructing the matching complex seed and tube for our embedded tori remain arguments on paper.
 
 For the dependence on parameters used below, the displayed estimates also give locally uniform convergence on the common strip and pressure disc. Fourier inversion on smaller strips is continuous in the relative winding parameter by uniform summability. Thus the limiting lifts are continuous in $\omega$ and holomorphic in $t$ at fixed angles. This parameter argument for the lifts remains on paper.
 
