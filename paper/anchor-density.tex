@@ -1,0 +1,93 @@
+\section{How large a patch can miss all the anchors?}
+\label{sec:anchor-density}
+
+A single curve winding round the torus could meet every section
+in Theorem~\ref{thm:anchor-phase}.  We now use the equation along
+the seed field to test for anchors in a prescribed open patch.
+The idea is to put the first variation of the squared field strength
+inside the patch, allowing the field itself to change everywhere.
+
+\begin{theorem}\label{thm:anchor-net}
+Fix either of the two tori and take the interior field at unit
+amplitude.  Given $\varepsilon>0$, there is a $t_\varepsilon>0$
+such that for $0<t<t_\varepsilon$ and every $q\in\R^2$ there
+is a $y\in S_t$ with $\|y-q\|_\infty<\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Let $g$ be a nonnegative, doubly periodic $C^5$ function which
+is positive somewhere.  We first show that $S_t$ meets $\{g>0\}$
+for all sufficiently small positive $t$.
+
+Apply Lemma~\ref{signed} with $n=1$ to $g$.
+It gives a periodic tangent field $X$ and a $C^2$ potential $H$
+with increments $(0,\ell)$ satisfying
+\[
+ \dd H_q(v)=\langle X(q),\dd K_q(v)\rangle,
+ \qquad \langle X,B\rangle=g.
+\]
+In particular $\ell>0$.  Indeed, writing $\dd K_q(D)=w(q)B(q)$
+with $D=(\iota,1)$ and $w>0$, we have
+$\iota H_x+H_u=wg$.  Integration over a period cell gives
+\[
+ 2\pi\ell=\int_{[0,2\pi]^2}wg\,\dd x\,\dd u>0.
+\]
+The formal proof of positivity uses recurrence of the irrational
+flow instead.  If $\ell\le0$, the periodic function
+$H-\ell u/(2\pi)$ is nondecreasing along every forward orbit
+and strictly increasing somewhere.  A forward orbit starting at
+such a point returns arbitrarily close to it, a contradiction.
+
+Apply the same construction to the constant function $1$ to get
+a field $Y$ of toroidal increment $a>0$.  Since $B$ has increment
+$4\pi$, the field $B+tY$ has increment $4\pi+ta$ and
+\[
+ |B+tY|^2=|B|^2+2t+t^2|Y|^2.
+\]
+It follows that $m_*(t)\le 4\pi+ta$.  To see this directly, write
+$P$ for the potential of $B+tY$ and put $c=m_*(t)/(4\pi+ta)$.
+At a minimum of the periodic function $F-cP$, a translate of $cP$
+touches the maximal viscosity lift $F$ from below.  The pressure
+law for lower tests gives $c^2|B+tY|^2=|B|^2+2t$ there, so $c\le1$.
+
+Set $k=(a+1)/\ell$ and choose $M>0$ with $|X|^2\le M$.
+The potential of $B+tkX$ has toroidal increment
+$4\pi+t(a+1)>m_*(t)$.  Outside the closed periodic set
+$E=\{q:2kg(q)\ge1\}$ we have, for $0<t<1/(k^2M)$,
+\[
+ |B+tkX|^2=|B|^2+2tk g+t^2k^2|X|^2<|B|^2+2t.
+\]
+The potential is Lipschitz since its derivative is periodic.
+On any ball disjoint from $E$, integration along segments and
+Cauchy--Schwarz give local domination for $A_t$.  Hence
+Lemma~\ref{lem:anchor-trial} puts an anchor in $E\subset\{g>0\}$.
+
+For $q=(x_0,u_0)$ and $0<r\le\pi$, take
+\[
+ g(x,u)=\rho(\cos(x-x_0)-\cos r)\,
+        \rho(\cos(u-u_0)-\cos r),\qquad
+ \rho(s)=
+ \begin{cases}
+ e^{-1/s}&s>0,\\
+ 0&s\le0.
+ \end{cases}
+\]
+This function is smooth and positive at $q$.  Each point where
+it is positive has a period translate within sup distance $r$ of
+$q$.  The same translation preserves the anchor set.
+
+Finally, cover a closed period cell by finitely many open sup
+balls of radius $r=\min(\pi,\varepsilon/2)$.  Take the least of
+the positive thresholds just obtained for their centres.  Each
+ball then contains an anchor, so every point in the cell is within
+distance $2r$ of an anchor.  Translating the cell proves the claim.
+\end{proof}
+
+Thus the largest possible radius of an anchor-free ball tends
+to zero.  The bound $1/(k^2M)$ depends on the chosen patch through
+both the period and the size of its trace solution.  It leaves
+open whether there are small holes at a fixed positive jump.
+
+The Lean proofs are \lean{PositiveSource}{positive_trace},
+\lean{TraceTrial}{anchor_test}, \lean{AnchorSource}{anchor_source},
+\lean{AnchorDensity}{anchor_patch} and \lean{AnchorDensity}{anchor_net}.
