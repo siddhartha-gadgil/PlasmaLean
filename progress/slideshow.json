@@ -2636,6 +2636,74 @@
    ]
   },
   {
+   "id": "third-reflection",
+   "eyebrow": "Research · 21 December 2026",
+   "title": "The first two derivatives can agree and the third can fail",
+   "lead": "On a torus the normal pressure supply has a geometric constraint. The first change in magnetic force also tests the velocity covariance.",
+   "metrics": [
+    {
+     "value": "3",
+     "label": "Time derivative at which the two-band preparation fails"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the corrected cold layer pass third reflection?",
+     "text": "The two-band layer fails third reflection on every smooth closed torus with the specified initial derivatives. A cubic normal stress correction removes this one integrated obstruction.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the corrected layer generate a compatible magnetic force?",
+     "text": "For sufficiently weak shaping the two-band launch fails third-order magnetic force balance at every dilation and every constant pressure-flux split between species. A cubic mixed covariance changes this boundary response.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each manuscript identifies the physical inputs and the steps proved in Lean.",
+   "boundary": "The tests use classical reflection at ignition. Changing the second time trace at the material requires a new calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "third-material-rank",
+   "eyebrow": "Research · 21 December 2026",
+   "title": "A local angular correction faces a global test",
+   "lead": "Two angular scales can cancel one scalar defect at a selected point. Two measured harmonics of the actual wall separate the remaining terms.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Gross incidence cap imposing a strict sign on the pressure-weighted angular moment"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a narrow grazing correction survive the third derivative?",
+     "text": "A single narrow grazing correction fails at a strictly convex point even with free higher normal derivatives. A second angular scale can remove that scalar defect at one point.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can several angular corrections work everywhere on the shaped wall?",
+     "text": "For sufficiently weak shaping in the fixed degree-five family, no position-independent zonal retuning with the specified second time trace can meet third reflection, scalar force balance and the heat cap. Arbitrary cubic changes preserving that trace are covered.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each manuscript identifies the physical inputs and the steps proved in Lean.",
+   "boundary": "The tests use classical reflection at ignition. Changing the second time trace at the material requires a new calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "shaped-wall-scattering-curvature",
    "eyebrow": "Research · 11 December 2026",
    "title": "Which angular distributions can reach the wall?",

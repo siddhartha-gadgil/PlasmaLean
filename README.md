@@ -39,6 +39,14 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**Can several angular corrections work everywhere on the shaped wall? (21 December, N-454).** For sufficiently weak shaping in the fixed degree-five family, no position-independent zonal retuning with the specified second time trace can meet third reflection, scalar force balance and the heat cap. Arbitrary cubic changes preserving that trace are covered. [Proof and scope](notes/theory/shaped-wall-third-wall-rank.md)
+
+**Can a narrow grazing correction survive the third derivative? (21 December, N-453).** A single narrow grazing correction fails at a strictly convex point even with free higher normal derivatives. A second angular scale can remove that scalar defect at one point. [Proof and scope](notes/theory/shaped-wall-third-angular-obstruction.md)
+
+**Does the corrected layer generate a compatible magnetic force? (21 December, N-452).** For sufficiently weak shaping the two-band launch fails third-order magnetic force balance at every dilation and every constant pressure-flux split between species. A cubic mixed covariance changes this boundary response. [Proof and scope](notes/theory/shaped-wall-third-magnetic-response.md)
+
+**Can the corrected cold layer pass third reflection? (21 December, N-451).** The two-band layer fails third reflection on every smooth closed torus with the specified initial derivatives. A cubic normal stress correction removes this one integrated obstruction. [Proof and scope](notes/theory/shaped-wall-third-reflection.md)
+
 **What angular resolution can distinguish a pressure-bearing cold edge? (11 December, N-450).** At the measured D/e density and 600 W/m² cap the energy-transport angular marginal cannot have degree at most 79730000. Every degree-one-million approximation misses it by over 0.88 in total variation. A second bound prices the angular sharpness of a curvature repair. [Proof and scope](notes/theory/shaped-wall-material-angular-resolution.md)
 
 **Does any finite window of the original pulse admit a common equilibrium? (11 December, N-449).** The specified dilute preparation fails at ignition at every dilation. On the protected pulse, every normalized time exposure has a joint error floor above 832.4 kPa. At RMS guide strength up to 5.2 T, an equilibrium fit preserving pressure and cut traction moves the time-mean field by over 204.1 mT RMS. [Proof and scope](notes/theory/shaped-wall-fixed-pulse-verdict.md)

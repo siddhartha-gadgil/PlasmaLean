@@ -360,6 +360,18 @@
     "text": "transporting pressure into a cold material layer particle flight supplies the full pressure curve in a planar collar. on the curved material, reflection also fixes part of the gas-side pressure gradient. each research note identifies its physical hypotheses and the reductions checked in lean."
   },
   {
+    "title": "The first two derivatives can agree and the third can fail",
+    "section": "Progress slideshow",
+    "url": "slides.html#third-reflection",
+    "text": "the first two derivatives can agree and the third can fail on a torus the normal pressure supply has a geometric constraint. the first change in magnetic force also tests the velocity covariance. each manuscript identifies the physical inputs and the steps proved in lean."
+  },
+  {
+    "title": "A local angular correction faces a global test",
+    "section": "Progress slideshow",
+    "url": "slides.html#third-material-rank",
+    "text": "a local angular correction faces a global test two angular scales can cancel one scalar defect at a selected point. two measured harmonics of the actual wall separate the remaining terms. each manuscript identifies the physical inputs and the steps proved in lean."
+  },
+  {
     "title": "Which angular distributions can reach the wall?",
     "section": "Progress slideshow",
     "url": "slides.html#shaped-wall-scattering-curvature",
@@ -5626,6 +5638,30 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#11-december-2026-how-accurately-must-the-cold-materials-angular-distribution-be-resolved-n-450",
     "text": "11 december 2026 — how accurately must the cold material's angular distribution be resolved? (n-450) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — The two-band cold layer fails third reflection on a closed torus (N-451)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-the-two-band-cold-layer-fails-third-reflection-on-a-closed-torus-n-451",
+    "text": "21 december 2026 — the two-band cold layer fails third reflection on a closed torus (n-451) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — The third magnetic derivative excludes the two-band launch (N-452)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-the-third-magnetic-derivative-excludes-the-two-band-launch-n-452",
+    "text": "21 december 2026 — the third magnetic derivative excludes the two-band launch (n-452) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — Third reflection excludes a single narrow grazing correction (N-453)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-third-reflection-excludes-a-single-narrow-grazing-correction-n-453",
+    "text": "21 december 2026 — third reflection excludes a single narrow grazing correction (n-453) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — Two harmonics exclude arbitrary grazing retuning of the prescribed cold layer (N-454)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-two-harmonics-exclude-arbitrary-grazing-retuning-of-the-prescribed-cold-layer-n-454",
+    "text": "21 december 2026 — two harmonics exclude arbitrary grazing retuning of the prescribed cold layer (n-454) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

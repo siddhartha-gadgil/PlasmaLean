@@ -294,6 +294,10 @@ public import PlasmaLean.Design.GrazingNotch
 public import PlasmaLean.Design.AngularCurvatureRigidity
 public import PlasmaLean.Design.FixedPulseVerdict
 public import PlasmaLean.Design.MaterialAngularResolution
+public import PlasmaLean.Design.ThirdReflection
+public import PlasmaLean.Design.ThirdMagneticResponse
+public import PlasmaLean.Design.ThirdAngularObstruction
+public import PlasmaLean.Design.ThirdWallRank
 public import PlasmaLean.Theory.Stability.AbstractEnergy
 public import PlasmaLean.Theory.Stability.BlockBounds
 public import PlasmaLean.Theory.Stability.YoungBounds

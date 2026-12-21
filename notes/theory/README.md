@@ -704,3 +704,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [The specified dilute shaped-wall pulse fails on every observation window](shaped-wall-fixed-pulse-verdict.md) (N-449). The specified dilute preparation fails at ignition at every dilation. On the protected pulse, every normalized time exposure has a joint error floor above 832.4 kPa. At RMS guide strength up to 5.2 T, an equilibrium fit preserving pressure and cut traction moves the time-mean field by over 204.1 mT RMS.
 
 - [How accurately must the cold material's angular distribution be resolved?](shaped-wall-material-angular-resolution.md) (N-450). At the measured D/e density and 600 W/m² cap the energy-transport angular marginal cannot have degree at most 79730000. Every degree-one-million approximation misses it by over 0.88 in total variation. A second bound prices the angular sharpness of a curvature repair.
+
+- [The two-band cold layer fails third reflection on a closed torus](shaped-wall-third-reflection.md) (N-451). The two-band layer fails third reflection on every smooth closed torus with the specified initial derivatives. A cubic normal stress correction removes this one integrated obstruction.
+
+- [The third magnetic derivative excludes the two-band launch](shaped-wall-third-magnetic-response.md) (N-452). For sufficiently weak shaping the two-band launch fails third-order magnetic force balance at every dilation and every constant pressure-flux split between species. A cubic mixed covariance changes this boundary response.
+
+- [Third reflection excludes a single narrow grazing correction](shaped-wall-third-angular-obstruction.md) (N-453). A single narrow grazing correction fails at a strictly convex point even with free higher normal derivatives. A second angular scale can remove that scalar defect at one point.
+
+- [Two harmonics exclude arbitrary grazing retuning of the prescribed cold layer](shaped-wall-third-wall-rank.md) (N-454). For sufficiently weak shaping in the fixed degree-five family, no position-independent zonal retuning with the specified second time trace can meet third reflection, scalar force balance and the heat cap. Arbitrary cubic changes preserving that trace are covered.
