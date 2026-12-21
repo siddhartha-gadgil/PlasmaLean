@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Uniform vacuum control for the constructed intermediate field](2026-12-22-progress-20.md)
+
 [22 December 2026 — A common vacuum collar from uniform analytic data](2026-12-22-progress-19.md)
 
 [22 December 2026 — Exact current cancellation on a common torus](2026-12-22-progress-18.md)
