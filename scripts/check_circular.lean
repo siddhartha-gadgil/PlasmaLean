@@ -1,3 +1,6 @@
+import PlasmaLean.Design.CircularBarrier
+import PlasmaLean.Design.CircularMaximum
+import PlasmaLean.Design.CircularSelection
 import PlasmaLean.Design.CircularQuadratic
 import PlasmaLean.Theory.Circular.MirrorTail
 import PlasmaLean.Theory.Circular.SecondFlow
@@ -67,3 +70,15 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.assembled_direct
 #print axioms Construction.Flow.quadratic_change
 #print axioms Construction.prescribe_change
+#print axioms SecondFlow.second_orbit
+#print axioms Align.factor
+#print axioms Clipped.absolute_action
+#print axioms Construction.Flow.absolute_limit
+#print axioms Construction.Flow.quadratic_seed
+#print axioms Construction.negative_action
+#print axioms Construction.Flow.stable
+#print axioms Construction.Flow.peak
+#print axioms Construction.Flow.launch_mirrors
+#print axioms Construction.maximum_action
+#print axioms Construction.action_barrier
+#print axioms Construction.Flow.budget

@@ -21,10 +21,10 @@ collar must one control the sign of the derivative.
 namespace PlasmaLean.Circular
 open Real Set Filter Topology
 
-private theorem half {S : ℝ → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
-    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc 0 π,
+private theorem half {ι : Type*} {l : Filter ι} {S : ι → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
+    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in l, ∀ t ∈ Icc 0 π,
       |S e t - (2-cos t)| < δ ∧ ∃ d, HasDerivAt (S e) d t ∧ |d - sin t| < δ) :
-    ∀ᶠ e in 𝓝 (0:ℝ), ∃ b ∈ Ioo 0 π, S e b = 2-cos θ ∧
+    ∀ᶠ e in l, ∃ b ∈ Ioo 0 π, S e b = 2-cos θ ∧
       0 < deriv (S e) b ∧
       (∀ t ∈ Icc 0 π, S e t < 2-cos θ ↔ t < b) ∧
       (∀ t ∈ Icc 0 π, 2-cos θ < S e t ↔ b < t) := by
@@ -80,10 +80,10 @@ private theorem half {S : ℝ → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
 
 /-- The two roots are simple and the profile is strictly above the threshold
 outside the closed well. -/
-theorem simple_well_persistence {S : ℝ → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
-    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc (-π) π,
+theorem simple_well_persistence {ι : Type*} {l : Filter ι} {S : ι → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
+    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in l, ∀ t ∈ Icc (-π) π,
       |S e t - (2-cos t)| < δ ∧ ∃ d, HasDerivAt (S e) d t ∧ |d - sin t| < δ) :
-    ∀ᶠ e in 𝓝 (0:ℝ), ∃ a b : ℝ, -π < a ∧ a < 0 ∧ 0 < b ∧ b < π ∧
+    ∀ᶠ e in l, ∃ a b : ℝ, -π < a ∧ a < 0 ∧ 0 < b ∧ b < π ∧
       S e a = 2-cos θ ∧ S e b = 2-cos θ ∧ deriv (S e) a < 0 ∧ 0 < deriv (S e) b ∧
       (∀ t ∈ Icc (-π) π, S e t < 2-cos θ ↔ t ∈ Ioo a b) ∧
       (∀ t ∈ Icc (-π) π, 2-cos θ < S e t ↔ t ∉ Icc a b) := by
@@ -125,10 +125,10 @@ theorem simple_well_persistence {S : ℝ → ℝ → ℝ} {θ : ℝ} (ht : θ �
     constructor <;> intro ht' <;> linarith
 
 /-- The strict sublevel is one connected interval between the continued mirrors. -/
-theorem well_persistence {S : ℝ → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
-    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc (-π) π,
+theorem well_persistence {ι : Type*} {l : Filter ι} {S : ι → ℝ → ℝ} {θ : ℝ} (ht : θ ∈ Ioo 0 π)
+    (hc : ∀ δ : ℝ, 0 < δ → ∀ᶠ e in l, ∀ t ∈ Icc (-π) π,
       |S e t - (2-cos t)| < δ ∧ ∃ d, HasDerivAt (S e) d t ∧ |d - sin t| < δ) :
-    ∀ᶠ e in 𝓝 (0:ℝ), ∃ a b : ℝ, -π < a ∧ a < 0 ∧ 0 < b ∧ b < π ∧
+    ∀ᶠ e in l, ∃ a b : ℝ, -π < a ∧ a < 0 ∧ 0 < b ∧ b < π ∧
       S e a = 2-cos θ ∧ S e b = 2-cos θ ∧
       ∀ t ∈ Icc (-π) π, S e t < 2-cos θ ↔ t ∈ Ioo a b := by
   filter_upwards [simple_well_persistence ht hc] with e h

@@ -5,3 +5,5 @@ The [flow](../../../PlasmaLean/Design/CircularFlow.lean) solves the nonlinear eq
 The moving-mirror tail estimate and two-trajectory Grönwall comparison were added to the dependency audit. The targeted build now covers 59 modules and the audit passes for 1,460 project declarations. Deriving the polynomial residual and comparing the action in the interior remain open.
 
 The two-field comparison now reaches actual actions for the entire assembled polynomial. The launch change of frame is bijective. See [the proof map](../../theory/circular-formalization.md) for the tensor, forced trajectory and moving-mirror steps.
+
+The absolute seed expansion is quadratic by polarization. The corrected action has coefficient −(x²+y²) in the transported launch frame. A converging family of directions has the same limiting coefficient as its limit direction. Compactness gives a strict local maximum and two-sided quadratic bounds. The finite-return bound is conditional on the map estimates described in the proof map.

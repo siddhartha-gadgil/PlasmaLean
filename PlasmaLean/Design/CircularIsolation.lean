@@ -20,22 +20,13 @@ open PolynomialField Real Set Harmonic Axis Filter Topology Metric
 
 variable {p : Poly} {T : ℝ}
 
-/-- At each prescribed finite time, all small launches of any such flow stay
-inside the Lipschitz tube in forward time. -/
-private theorem tube {r : ℝ} {K : NNReal} (hT : 0 ≤ T)
-    (flow : Flow p T) (hp : Seed.Fits p) (hr : 0 < r)
-    (lip : ∀ t ∈ Icc 0 T, LipschitzOnWith K (speed p t) (closedBall 0 r)) :
-    ∀ᶠ z in 𝓝 (0:Plane), ∀ t ∈ Icc 0 T, flow.u z t ∈ closedBall (0:Plane) r := by
-  have hsmall : ∀ᶠ z in 𝓝 (0:Plane), ‖z‖ * exp (K*T) < r :=
-    (continuousAt_id.norm.mul continuousAt_const).eventually (gt_mem_nhds (by simpa using hr))
-  have hsub : Icc 0 T ⊆ Icc (-T) T := Icc_subset_Icc_left (by linarith)
-  filter_upwards [flow.solution,hsmall,ball_mem_nhds (0:Plane) hr] with z hz hsz hball
-  let u := flow.u z
-  have hd (t : ℝ) (ht : t ∈ Icc 0 T) :
-      HasDerivAt u (speed p t (u t)) t := (hz.2 t (hsub ht)).1
+private theorem forward_tube {r : ℝ} {K : NNReal}
+    (u du : ℝ → Plane) (hinit : ‖u 0‖ < r) (hsz : ‖u 0‖ * exp (K*T) < r)
+    (hd : ∀ t ∈ Icc 0 T, HasDerivAt u (du t) t)
+    (hl : ∀ t ∈ Icc 0 T, u t ∈ closedBall (0:Plane) r → ‖du t‖ ≤ K * ‖u t‖) :
+    ∀ t ∈ Icc 0 T, u t ∈ closedBall (0:Plane) r := by
   have hc : ContinuousOn (fun t => ‖u t‖) (Icc 0 T) :=
     fun t ht => (hd t ht).continuousAt.norm.continuousWithinAt
-  have hinit : ‖u 0‖ < r := by simpa [u,hz.1] using hball
   intro t ht
   rw [mem_closedBall, dist_zero_right]
   by_contra! hout
@@ -59,15 +50,54 @@ private theorem tube {r : ℝ} {K : NNReal} (hT : 0 ≤ T)
     have he : s = a := hs.2.antisymm (hab.trans hbs)
     exact (lt_irrefl r) (by simpa only [he,hhit] using h)
   have hbound := TubeFlow.pair_bound (u := u) (v := fun _ => (0:Plane))
-    (du := fun t => speed p t (u t)) (dv := fun _ => 0) (K := K)
+    (du := du) (dv := fun _ => 0) (K := K)
     ha.1.1 (fun t ht => hd t (loc ht)) (fun t _ => hasDerivAt_const t _) (by
       intro t ht
-      have hh := (lip t (loc ht)).norm_sub_le (inside t ht) (mem_closedBall_self hr.le)
-      rwa [show speed p t 0 = 0 from velocity_zero hp t] at hh)
-  rw [sub_zero,sub_zero,hhit,show u 0 = z from hz.1] at hbound
+      simpa using hl t (loc ht) (inside t ht))
+  rw [sub_zero,sub_zero,hhit] at hbound
   exact hsz.not_ge (hbound.trans (mul_le_mul_of_nonneg_left
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ha.1.2 K.coe_nonneg)) (norm_nonneg _)))
 
+/-- Small launches stay uniformly close to the axis in both time directions. -/
+theorem Flow.small (flow : Flow p T) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ z in 𝓝 (0:Plane), ∀ t ∈ Icc (-T) T, ‖flow.u z t‖ < δ := by
+  obtain ⟨r,K,hr,hreg⟩ := velocity_tube hh hp T
+  let d := min r (δ/2)
+  have h : 0 < d := lt_min hr (half_pos hδ)
+  have hsmall : ∀ᶠ z in 𝓝 (0:Plane), ‖z‖ * exp (K*T) < d :=
+    (continuousAt_id.norm.mul continuousAt_const).eventually (gt_mem_nhds (by simpa using h))
+  filter_upwards [flow.solution,hsmall,ball_mem_nhds (0:Plane) h] with z hz hsz hball
+  let u := flow.u z
+  let du := fun t => speed p t (u t)
+  have h0 : u 0 = z := hz.1
+  have hi : ‖u 0‖ < d := by simpa [h0] using hball
+  rw [← h0] at hsz
+  have hd (t : ℝ) (ht : t ∈ Icc (-T) T) : HasDerivAt u (du t) t := (hz.2 t ht).1
+  have hl (t : ℝ) (ht : t ∈ Icc (-T) T) (hm : u t ∈ closedBall (0:Plane) d) :
+      ‖du t‖ ≤ K * ‖u t‖ := by
+    have b := (hreg t ht).1.norm_sub_le
+      (closedBall_subset_closedBall (min_le_left r (δ/2)) hm) (mem_closedBall_self hr.le)
+    change ‖du t - speed p t 0‖ ≤ _ at b
+    rw [show speed p t 0 = 0 from velocity_zero hp t,sub_zero,sub_zero] at b
+    exact b
+  intro t ht
+  suffices u t ∈ closedBall (0:Plane) d by
+    rw [mem_closedBall,dist_zero_right] at this
+    exact this.trans_lt ((min_le_right _ _).trans_lt (half_lt_self hδ))
+  rcases le_total 0 t with ht0|ht0
+  · have sub : Icc 0 T ⊆ Icc (-T) T := Icc_subset_Icc_left (by linarith [ht.2])
+    exact forward_tube (K := K) u du hi hsz (fun s hs => hd s (sub hs))
+      (fun s hs => hl s (sub hs)) t ⟨ht0,ht.2⟩
+  · have sub (s : ℝ) (hs : s ∈ Icc 0 T) : -s ∈ Icc (-T) T := by
+      constructor <;> linarith [hs.1,hs.2]
+    have a := forward_tube (K := K) (T := T) (fun s => u (-s)) (fun s => -du (-s))
+      (by simpa using hi) (by simpa using hsz)
+      (fun s hs => by simpa [Function.comp_def] using
+        (hd (-s) (sub s hs)).scomp s (hasDerivAt_id' s).neg)
+      (fun s hs hm => by simpa using hl (-s) (sub s hs) hm)
+      (-t) ⟨by linarith,by linarith [ht.1]⟩
+    simpa using a
 
 /-- The forward endpoint map is Lipschitz on a small launch neighbourhood. -/
 theorem Flow.endpoint_lipschitz (flow : Flow p T)
@@ -76,7 +106,9 @@ theorem Flow.endpoint_lipschitz (flow : Flow p T)
       ‖flow.u z.1 T - flow.u z.2 T‖ ≤ L * ‖z.1 - z.2‖ := by
   obtain ⟨r,K,hr,hreg⟩ := velocity_tube hh hp T
   have hsub : Icc 0 T ⊆ Icc (-T) T := Icc_subset_Icc_left (by linarith)
-  have hmem := tube (K := K) hT flow hp hr (fun t ht => (hreg t (hsub ht)).1)
+  have hmem : ∀ᶠ z in 𝓝 (0:Plane), ∀ t ∈ Icc 0 T, flow.u z t ∈ closedBall (0:Plane) r := by
+    filter_upwards [flow.small hh hp r hr] with z hz t ht
+    simpa only [mem_closedBall,dist_zero_right] using (hz t (hsub ht)).le
   refine ⟨⟨exp (K*T), (exp_pos _).le⟩,?_⟩
   have good := flow.solution.and hmem
   have hf : Tendsto (@Prod.fst Plane Plane) (𝓝 (0,0)) (𝓝 0) := continuousAt_fst

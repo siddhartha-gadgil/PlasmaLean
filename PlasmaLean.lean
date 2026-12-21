@@ -573,6 +573,9 @@ public import PlasmaLean.TaskHandlers
 public import PlasmaLean.Design.CircularTarget
 public import PlasmaLean.Design.CircularAction
 public import PlasmaLean.Design.CircularQuadratic
+public import PlasmaLean.Design.CircularSelection
+public import PlasmaLean.Design.CircularMaximum
+public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation
 public import PlasmaLean.Theory.Circular.MirrorTail
 public import PlasmaLean.Theory.Circular.SecondFlow

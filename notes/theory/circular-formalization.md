@@ -7,10 +7,10 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, stationary one-pass action and conditional confinement theorems |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, a strict local action maximum with a two-sided quadratic bound and conditional confinement theorems |
 | Difficulty | Research. Relating the control integrals to the two physical return maps remains open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -27,6 +27,28 @@ The order of choices matters.
 
 The last two coefficients are **defined through the control integrals and supplied baselines**. Proving selection for all baselines avoids assuming their numerical values. It does not prove that these formulas are the increments of the Birkhoff coefficients of the physical maps. That identification is the central missing implication. The theorem does not quantify over a family of arbitrary energy windows. It implements one interior cancellation for the explicit low-frequency parameters.
 
+## Strict maximum on a common launch disk
+
+[Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean) proves that one selected harmonic vacuum field has a strict local maximum of its actual one-pass action on the plane of launches at angle zero. The threshold is fixed at $2-\cos θ$. One positive radius works simultaneously for all directions, the nonlinear field-line equation, positivity of the radius and angular denominator, and the two simple mirrors. The theorem retains both integral twist constraints. It gives no explicit numerical radius.
+
+In coordinates $z=(x,y)$ at the interior reference angle, let $T$ be the bijective linear change to launch coordinates. Then for each direction
+
+$$\lim_{e\to 0}\frac{A(eTz)-A(0)}{e^2}=-(x^2+y^2).$$
+
+The limit persists when the direction varies with $e$ and tends to $z$. The coefficient is the second-order Taylor coefficient. No assumption of a continuous Hessian on a neighbourhood is required. The proof of the strict maximum uses compactness of the unit sphere to handle sequences of varying directions.
+
+1. [SecondFlow.second_orbit](../../PlasmaLean/Theory/Circular/SecondOrbit.lean) and [Flow.observable_expands](../../PlasmaLean/Design/CircularExpansion.lean) give the uniform angular expansion along a ray. The second displacement solves a driven linear equation with quadratic forcing.
+2. [Align.factor and transport](../../PlasmaLean/Theory/Circular/Align.lean) use a cubic change of angle $t\mapsto t+e d(t)$ fixing $\pm π$. At both old mirrors the first variation of the gap becomes zero. On the whole window it now factors as $(\cos t-\cos θ) R(t)$ with continuous $R$.
+3. [Clipped.absolute_action](../../PlasmaLean/Theory/Circular/AbsoluteAction.lean) compares the transformed profiles to an auxiliary gap $(\cos t-\cos θ)(1+eR(t))$ and a length density $1+eU(t)$. The auxiliary action expands by exact rationalization. Stationarity removes its linear coefficient. The comparison with the true action uses the two moving-mirror estimates below.
+4. [Flow.quadratic_seed and Construction.negative_action](../../PlasmaLean/Design/CircularSelection.lean) reconstruct a single quadratic form from three directions. The earlier relative theorem lets the cubic program cancel that form and impose the negative coefficient above. The higher programs leave this coefficient unchanged.
+5. [Flow.stable](../../PlasmaLean/Design/CircularVarying.lean) handles any converging path of directions. [Flow.peak](../../PlasmaLean/Design/CircularPeak.lean) rules out a sequence of counterexamples approaching the axis.
+
+[Construction.action_barrier and Flow.budget](../../PlasmaLean/Design/CircularBarrier.lean) give a quantitative consequence. In the transported frame, using the product norm $\|z\|=\max(|x|,|y|)$, some $r>0$ satisfies
+
+$$\tfrac12\|z\|^2 \le J(z)=A(0)-A(Tz) \le 3\|z\|^2 \qquad (\|z\|<r).$$
+
+For any map $F$ with step size at most $r/2$ and $J(Fz)-J(z)\le δ$ whenever $\|z\|<r/2$, launches within $r/8$ stay strictly within $r/2$ through $N$ returns if $δ\ge0$ and $Nδ\le r^2/16$. The proof includes the possible first exit. This concerns the section only. Physical bounds for the guiding-centre map, excursions between returns, a clock, an energy interval and a thermal population remain to be supplied.
+
 ## Prescribing the change in the actual action
 
 [Construction.prescribe_change and Flow.quadratic_change](../../PlasmaLean/Design/CircularQuadratic.lean) give a common pair of angles $θ,s$. For any fitting harmonic seed $p$ and any quadratic form $D$, a finite correction gives a harmonic field $q$ with the same axis. Let $u$ denote a direction in the physical frame at $s$ and let $v$ be its [transport to angle zero](../../PlasmaLean/Theory/Circular/Launch.lean). This linear correspondence is bijective. For each fixed $u$ the exact one-pass actions satisfy
@@ -42,7 +64,7 @@ The proof has four steps.
 3. The [forced difference theorem](../../PlasmaLean/Theory/Circular/ForcedDifference.lean) identifies the normalized displacement of the two nonlinear solutions. The [moving derivative estimate](../../PlasmaLean/Theory/Circular/MovingDerivative.lean) transfers it to strength and arclength.
 4. [Profiles.compare](../../PlasmaLean/Theory/Circular/ActionComparison.lean) integrates the normalized difference. It separates the compact interior, the two shrinking mirror intervals and the forbidden exterior. The [adjoint pairing](../../PlasmaLean/Design/CircularForced.lean) gives precisely the finite control form.
 
-This is a relative result. A negative change need not make the corrected action decrease away from the axis if the seed action increases faster. The seed's absolute expansion and control of the remainder uniformly in launch direction are still needed for a local maximum. The magnetic and bounce twist equations continue to be integral-model constraints.
+This is a relative result. A negative change need not make the corrected action decrease away from the axis if the seed action increases faster. The absolute expansion and the argument with varying directions above address this issue. The magnetic and bounce twist equations continue to be integral-model constraints.
 
 ## Nonlinear trajectories and the mirror integral
 
@@ -73,7 +95,7 @@ Thus for $η$ bounded by a constant times $|e|^j$, the normalized collar contrib
 | Actual one-pass action, simple mirrors and cancellation | [Flow.mirrors and action_deriv](../../PlasmaLean/Design/CircularAction.lean), [Clipped.action_deriv](../../PlasmaLean/Theory/Circular/Clipped.lean) | Stationarity alone does not imply a maximum. |
 | Finite controls, with no distributional pulse in the output | [Control.pulse, quadratic_onto and fourth_onto](../../PlasmaLean/Theory/Circular/Control.lean), [Control.nearby](../../PlasmaLean/Theory/Circular/Transport.lean), [Control.select_programs](../../PlasmaLean/Theory/Circular/Selection.lean) | Only the quadratic correction has been identified with the corresponding action change. |
 | A control is realized by its intended Cauchy coefficients | [Control.addition_jets and fourth_jets](../../PlasmaLean/Theory/Circular/Program.lean), [Control.quadratic_eq and quartic_eq](../../PlasmaLean/Theory/Circular/Response.lean) | Cauchy data fix the harmonic polynomial. The complete higher transverse Taylor comparison remains open. |
-| The cubic program actually drives the stated linear equation | [Rotation.adjoint_pos](../../PlasmaLean/Theory/Circular/Adjoint.lean), [Rotation.driven_adjoint](../../PlasmaLean/Theory/Circular/Fubini.lean), [Control.quadratic_realized](../../PlasmaLean/Theory/Circular/Pairing.lean) | The driven solution starts at zero displacement. It measures a difference between two flows and leaves the absolute quadratic seed term open. |
+| The cubic program actually drives the stated linear equation | [Rotation.adjoint_pos](../../PlasmaLean/Theory/Circular/Adjoint.lean), [Rotation.driven_adjoint](../../PlasmaLean/Theory/Circular/Fubini.lean), [Control.quadratic_realized](../../PlasmaLean/Theory/Circular/Pairing.lean) | The driven solution starts at zero displacement. It measures the difference between two flows. The absolute term uses the separate seed expansion above. |
 | Fourth angular moment and the twist test from the review | [Control.moment_frame and magnetic_moment](../../PlasmaLean/Theory/Circular/Moment.lean), [Twist.exists_twist_band](../../PlasmaLean/Theory/Circular/Twist.lean) | The area formula with a twice continuously differentiable remainder must still be derived from a geometric normal form. |
 
 The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After normalization their averages converge to the point response on a proper arc. A finite-dimensional subspace is closed, so the point response is in the span of **finite** integral responses. The program datatype then extracts a finite expression using addition and scaling. Two nonconformally related frames supply all quadratic directions. The same second frame has nonzero complex fourth moment. The proof of the zero uses a regularizing substitution, endpoint sign estimates and the intermediate value theorem. No external quadrature oracle occurs in either argument.
@@ -91,7 +113,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the five roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularQuadratic
+lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
 lake build PlasmaLean.Theory.Circular.Pulse
@@ -99,6 +121,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the five roots and their project dependency closure, 82 modules and 1,627 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the five roots and their project dependency closure, 107 modules and 1,829 project declarations. The entire PlasmaLean library was not rebuilt.
 
-For Q-41 the next proof should establish a second-order expansion of the seed action. The magnetic normal form, the bounce area expansion, construction of the exact return maps, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
+For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic normal form, the bounce area expansion, construction of the exact return maps, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

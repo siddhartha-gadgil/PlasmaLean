@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularObservable
+public import PlasmaLean.Design.CircularIsolation
 
 /-! # Uniform value and angular derivative control for the nonlinear well -/
 
@@ -41,28 +42,12 @@ private theorem rate_zero (hh : IsHarmonic p) (hp : Seed.Fits p) (t : ℝ) :
   rw [show speed p (t, (0:Plane)).1 (t, (0:Plane)).2 = 0 from velocity_zero hp t]
   exact h.unique (h'.congr_of_eventuallyEq (Eventually.of_forall (fun s => mag_zero hp s)))
 
-private theorem ray_mem (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
-    (x y : ℝ) {r : ℝ} (hr : 0 < r) :
-    ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc (-π) π, g.ray x y e t ∈ closedBall (0:Plane) r := by
-  have cr : Continuous (displacement x y) := continuous_iff_continuousAt.mpr
-    (fun t => (linearized hh hp x y t).continuousAt)
-  filter_upwards [FlowVariation.small_ray (isCompact_Icc (a := -π) (b := π)) cr
-    (half_pos hr),g.estimate x y 1 one_pos, closedBall_mem_nhds (0:ℝ) (half_pos hr)]
-    with e h1 h2 h3 t ht
-  rw [mem_closedBall, dist_zero_right]
-  apply (norm_le_norm_sub_add _ (e • displacement x y t)).trans
-  have h₁ : ‖e • displacement x y t‖ ≤ r/2 := by simpa using h1 t ht
-  have h₃ : ‖e‖ ≤ r/2 := by simpa only [mem_closedBall,dist_zero_right] using h3
-  unfold ray
-  linarith [h2 t ht]
-
-/-- Every sufficiently small launch along the prescribed direction sees
-a strength profile uniformly C¹-close to the on-axis cosine well. -/
-theorem near_axis (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
-    (x y δ : ℝ) (hδ : 0 < δ) :
-    ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc (-π) π,
-      |g.strength x y e t - (2-cos t)| < δ ∧
-      ∃ d, HasDerivAt (g.strength x y e) d t ∧ |d - sin t| < δ := by
+/-- Uniform over all sufficiently small initial offsets. -/
+theorem near_launch (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ z in 𝓝 (0:Plane), ∀ t ∈ Icc (-π) π,
+      |‖field p (t,g.u z t)‖ - (2-cos t)| < δ ∧
+      ∃ d, HasDerivAt (fun s => ‖field p (s,g.u z s)‖) d t ∧ |d - sin t| < δ := by
   let W := {w : ℝ × Plane | DifferentiableAt ℝ (mag p) w ∧
     |mag p w - (2-cos w.1)| < δ ∧ |rate p w - sin w.1| < δ}
   have sub : Icc (-π) π ×ˢ ({0} : Set Plane) ⊆ interior W := by
@@ -85,13 +70,23 @@ theorem near_axis (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
   obtain ⟨U,V,_,ho,hU,hV,hUV⟩ :=
     generalized_tube_lemma isCompact_Icc isCompact_singleton isOpen_interior sub
   obtain ⟨r,hr,hball⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (ho.mem_nhds (hV (mem_singleton _)))
+  filter_upwards [g.solution,g.small hh hp r hr] with e hs he t ht
+  have mem : g.u e t ∈ closedBall (0:Plane) r := by simpa using (he t ht).le
+  have h : (t,g.u e t) ∈ W := interior_subset (hUV ⟨hU ht,hball mem⟩)
+  have hd : HasDerivAt (g.u e) (speed p t (g.u e t)) t := (hs.2 t ht).1
+  exact ⟨h.2.1,rate p (t,g.u e t),h.1.hasFDerivAt.comp_hasDerivAt
+    (f := fun s => (s,g.u e s)) t ((hasDerivAt_id' t).prodMk hd),h.2.2⟩
+
+/-- Every sufficiently small launch along the prescribed direction sees
+a strength profile uniformly C¹-close to the on-axis cosine well. -/
+theorem near_axis (g : Flow p π) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    (x y δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ e in 𝓝 (0:ℝ), ∀ t ∈ Icc (-π) π,
+      |g.strength x y e t - (2-cos t)| < δ ∧
+      ∃ d, HasDerivAt (g.strength x y e) d t ∧ |d - sin t| < δ := by
   have lim : Tendsto (fun e : ℝ => e • (x,y)) (𝓝 0) (𝓝 (0 : Plane)) := by
     have c : Continuous (fun e : ℝ => e • (x,y)) := by fun_prop
     simpa only [zero_smul] using c.tendsto 0
-  filter_upwards [lim.eventually g.solution, g.ray_mem hh hp x y hr] with e hs he t ht
-  have h : (t,g.ray x y e t) ∈ W := interior_subset (hUV ⟨hU ht,hball (he t ht)⟩)
-  have hd : HasDerivAt (g.ray x y e) (speed p t (g.ray x y e t)) t := (hs.2 t ht).1
-  exact ⟨h.2.1,rate p (t,g.ray x y e t),h.1.hasFDerivAt.comp_hasDerivAt
-    (f := fun s => (s,g.ray x y e s)) t ((hasDerivAt_id' t).prodMk hd),h.2.2⟩
+  exact lim.eventually (g.near_launch hh hp δ hδ)
 
 end PlasmaLean.Circular.Construction.Flow

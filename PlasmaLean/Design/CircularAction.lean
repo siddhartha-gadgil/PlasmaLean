@@ -27,7 +27,7 @@ variable {p : Poly} (g : Flow p π) {θ : ℝ}
 def action (θ x y e : ℝ) :=
   ∫ t in -π..π, g.length x y e t * √(2-cos θ-g.strength x y e t)
 
-private theorem restrict_window {a b : ℝ} (ha : -π ≤ a) (hb : b ≤ π) (hab : a ≤ b)
+theorem restrict_window {a b : ℝ} (ha : -π ≤ a) (hb : b ≤ π) (hab : a ≤ b)
     {F : ℝ → ℝ} (h : ∀ t ∈ Icc (-π) π, t ∉ Ioo a b → F t = 0) :
     (∫ t in -π..π, F t) = ∫ t in a..b, F t := by
   rw [intervalIntegral.integral_of_le (by linarith [pi_pos] : -π ≤ π),
