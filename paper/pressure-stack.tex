@@ -271,7 +271,32 @@ For $Z$ sufficiently close to $X_0$ through one derivative, both angular derivat
 
 For the correction theorem this gives \lean{PersistData}{IntersectionData}. There are $\delta>0$ and a common slope bound for every degree-one trial analytic at each real parameter, real on the real axis and within $\delta$ of $X_0$ in value and first derivative there. Taking $\delta\le1/8$ gives angular derivative at least $1/8$, hence slope bound $8(1+\sup|I'|)$. For any complex return agreeing with $T$ on real points this gives \lean{CorrectionEstimate}{GraphTrace} at every target step. To see why one actual intersection suffices, use the auxiliary map equal to $T$ on the trial graph and the identity elsewhere. It has the same residual there and meets every other graph at a point off the trial graph (\lean{PersistTrace}{hit_trace}). This makes no global intersection claim for $T$.
 
-The theorem \lean{PersistIntersection}{intersecting_return_construction} combines these data with the complex estimates for the same central parametrization on each branch by \lean{PersistIntersectBranch}{IntersectingBranch}. Applying the divisor estimates and iterating within the required neighbourhood to produce displaced invariant curves remain to be formalized for these returns.
+The theorem \lean{PersistIntersection}{intersecting_return_construction} combines these data with the complex estimates for the same central parametrization on each branch by \lean{PersistIntersectBranch}{IntersectingBranch}.
+
+\paragraph{One correction at exponent six.}
+Let $\omega$ be the target angular step and suppose $\omega/(2\pi)$ is retained at exponent six with constant $\gamma_*>0$. Then $|e^{ik\omega}-1|\ge\gamma_*|k|^{-6}$ for $k\ne0$ by \lean{PersistDivisor}{lower_six}. For periodic holomorphic $F$ of zero mean and norm at most $A$ on a strip of width $b$, divide the nonconstant Fourier coefficients by these divisors. On losing $0<\sigma\le1$, $\sigma<b$, the zero-mean solution of $v(z+\omega)-v(z)=F(z)$ satisfies
+\[
+ \|v\|_{b-\sigma}\le\frac{35389440 A}{\gamma_*\sigma^7},
+ \qquad
+ \|v'\|_{b-\sigma}\le\frac{990904320 A}{\gamma_*\sigma^8}.
+\]
+Indeed shifting contours by half the margin leaves sums with weights $|k|^6$ and $|k|^7$ and decay $e^{-|k|\sigma/2}$. The solution preserves reality by \lean{SixInverse}{cohomology_six}.
+
+To use the frame estimates of Section~\ref{analyticseedsection}, set $p=\sigma^4/10000$. The two numerical factors including the powers of $\sigma$ are at most $48/p^2$ and $384/p^3$ by \lean{SixBudget}{budget_bounds}. The normal and tangential solves lose $\sigma$ each by \lean{SixScaled}{scaled_six}. With shear constant $K_*$ as above put
+\[
+ C_N=96+(1+96K_*)K_*,\qquad C_T=1+K_* C_N,\qquad
+ B_0=2M^2(48C_T+C_N).
+\]
+Let $L_*$ be the slope bound supplied with the real intersection tolerance $\delta$, and let $\gamma_*J$ bound the second derivative of $P$ on balls of radius $R$. Put
+\[
+ A_6=2M^4(1+M^4(1+L_*))
+ \bigl[3M^4(48C_T+C_N)+JB_0^2\bigr].
+\]
+Given the trial, frame and reality hypotheses above, take $e\ge0$ with residual at most $\gamma_*e/(2M^4)$. Let $d_0$ bound the strip proximity in value and derivative and $a$ the corresponding real proximity. Assume
+\[
+ 3\sigma<b,\qquad B_0e/p^4\le R,\qquad a+B_0e/p^5\le\delta .
+\]
+Then \lean{SixStep}{RotationSeries.step_six} gives a new trial of width $b-3\sigma$, with changes in position at most $B_0e/p^4$, new proximity bounds $d_0+B_0e/p^5$ and $a+B_0e/p^5$, and error allowance $A_6 e^2/p^8$. The last strip loss controls the derivative of the correction. The real proximity ensures intersection for the updated curve, which controls the omitted mean. Thus the three losses in the estimates for position, slope and quadratic error are of orders $\sigma^{-16}$, $\sigma^{-20}$ and $\sigma^{-32}$ respectively. The theorem is a single step. Iteration to convergence within the prepared neighbourhood and geometric displacement remain to be formalized here.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
