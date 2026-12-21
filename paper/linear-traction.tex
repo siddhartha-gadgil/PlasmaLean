@@ -1,0 +1,38 @@
+\subsection{The two linearized pressure conditions}\label{lineartraction}
+
+We identify the equations encoded by the form. This also gives a meaning to the interface conditions when the separate pressure and magnetic perturbations have only volume $L^2$ regularity. Write $Q_i=Q_i(\xi)$ and set
+\[
+ \delta p_i=-\gamma p_{i+1}\operatorname{div}\xi_i\quad(i=0,1),
+ \qquad \delta p_2=0,\qquad
+ P_i'=\delta p_i+\mu_0^{-1}Y_i\cdot Q_i .
+\]
+For smooth solutions the bulk equations are
+\begin{equation}\label{linearmomentum}
+ \rho_i(\partial_t^2\xi_i-g_i)
+ =-\nabla\delta p_i+\mu_0^{-1}(\nabla\times Q_i)\times Y_i,
+ \qquad i=0,1.
+\end{equation}
+The right hand side is zero in the vacuum by the curl equation there. On each $\Sigma_j$ the condition is
+\begin{equation}\label{linearpressure}
+ P'_{j-1}-\mu_0^{-1} f_j\,\mathrm{II}_j(Y_{j-1},Y_{j-1})
+ =
+ P'_j-\mu_0^{-1} f_j\,\mathrm{II}_j(Y_j,Y_j).
+\end{equation}
+Indeed the equilibrium normal derivative of total pressure on either side is $-\mathrm{II}_j(Y_i,Y_i)/\mu_0$, using the same normal pointing outwards from $\Omega_{j-1}$. Thus \eqref{linearpressure} compares total pressures evaluated on the moving sheet. The matching of normal displacements is built into $\mathcal V$. The normal field condition on each side, $Q_i\cdot n_j=\operatorname{div}_{\Sigma_j}(f_jY_i)$ with this same normal $n_j$, follows from \eqref{stackflux} applied to exact forms. At the fixed wall the corresponding normal variation is zero.
+
+To see the equivalence, take $\eta\in\mathcal D$ with normal displacements $h_j$, and extend it into the vacuum by any $H^1$ field $\eta_2$ with normal component $h_2$ along $n_2$ and zero trace at the wall. When paired with $Q_2$, the vacuum variation of this test can be replaced by $\nabla\times(\eta_2\times Y_2)$ by the orthogonal projection defining that variation. Use the tensor and vector
+\[
+ T_i=\mu_0^{-1} Q_i\otimes Y_i-P_i'I,\qquad
+ b_i=\mu_0^{-1}(Q_i\cdot\nabla)Y_i .
+\]
+Here tensor divergence acts on rows. Expansion of the curl in the test variation and symmetry of $DY_i$ give
+\[
+ a(\xi,\eta)=
+ \sum_{i=0}^2\int_{\Omega_i}(T_i:D\eta_i-b_i\cdot\eta_i)\,\dd V
+ +\sum_{j=1}^2\int_{\Sigma_j}
+ \frac{\mathrm{II}_j(Y_{j-1},Y_{j-1})-\mathrm{II}_j(Y_j,Y_j)}{\mu_0}
+ f_j h_j\,\dd S .
+\]
+Now $\operatorname{div}T_i+b_i$ is the right hand side of \eqref{linearmomentum} since $\operatorname{div}Y_i=0$ and $\nabla\times Y_i=0$. For smooth fields $T_i n_j=-P_i'n_j$ by tangency. Integrating by parts in the weak equation gives \eqref{linearmomentum} by interior tests and then \eqref{linearpressure} by independent choices of $h_1,h_2$. The boundary contribution from the two volumes is $(P'_j-P'_{j-1})h_j$. Conversely these equations, with the prescribed frozen variations and vacuum response, give the weak equation by reversing the calculation.
+
+For finite energy solutions, the interior equations hold in distributions by the same tests. Pair in time with any compactly supported smooth function. Then the resulting tensors have $L^2$ row divergences by \eqref{linearmomentum}, moving both time derivatives onto the test function. Hence each has an $H^{-1/2}$ normal trace, defined by the Green formula. This trace has zero tangential component. In fact one can test the bulk equation with a smooth vector field tangent at the boundary after first cutting it off within distance $\varepsilon$ of the boundary. The cutoff derivative multiplies $T_i\nabla r$ for boundary distance $r$. Its pairing with the vector field is $O(r)(|Q_i|+|P'_i|)$ before the cutoff derivative, by tangency of both $Y_i$ and the test field. Thus the error tends to zero by the $L^2$ bound on the shrinking strip. The scalar trace of $P_i'$ in \eqref{linearpressure} is interpreted as $-n_j\cdot T_i n_j$ after time testing, reversing the outward normal trace where necessary. Green's formula now gives exactly \eqref{linearpressure} in this sense. Conversely these time-tested conditions give the weak equation first on $\mathcal D$ and then on $\mathcal V$ by density.

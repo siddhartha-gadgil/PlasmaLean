@@ -1,0 +1,110 @@
+\section{Linear evolution of the two pressure sheets}\label{lineardynamics}
+
+A nonnegative second variation by itself leaves two questions. Does the linearized problem have a unique evolution, and which motions can grow in time? We answer these questions in a finite energy space. The two normal displacements are controlled although the full displacement need not remain bounded. For background on the force operator and the distinction between evolution and normal modes see
+\href{https://pos.sissa.it/031/017/pdf}{Goedbloed, \emph{Magnetohydrodynamic Spectral Theory of Laboratory and Astrophysical Plasmas}}.
+
+Fix a finite-coil equilibrium of Theorem~\ref{twostep} with the gap estimates of Lemma~\ref{stackgap}. Take the surfaces at least $C^4$ in the finite regularity construction. Use the conducting wall and fixed fluxes there. Take positive constant mass densities $\rho_i$ in the two plasma regions, for example those of the prescribed thermal mixtures. We study the ideal adiabatic displacement law separately from the slow heat and particle models. The equilibrium flow is zero. In particular we use the same omission of fast particle and electric stresses as in Section~\ref{alphacurrent}.
+
+\begin{theorem}\label{linearevolution}
+For arbitrary finite energy initial displacement and square integrable initial velocity there is a unique global weak displacement evolution in the class specified below. Its unforced energy is constant. The velocity, magnetic field variations in all three regions, plasma pressure variations and the two normal displacements are bounded uniformly in time, in volume $L^2$ for the first three quantities and surface $H^{1/2}$ for the last. An applied acceleration integrable in time in the mass norm adds at most its integrated norm to the square root of twice the energy. The same observable estimates hold for independent initial field, pressure and surface data satisfying the linear flux and vacuum constraints below.
+\end{theorem}
+
+\subsection{The vacuum response and the energy space}
+
+Let $\mathcal H$ be the real Hilbert space of pairs of square integrable plasma vector fields with mass inner product
+\[
+ (v,w)_{\mathcal H}=\sum_{i=0}^1\int_{\Omega_i}\rho_i v_i\cdot w_i\,\dd V .
+\]
+Let $\mathcal D$ consist of $C^2$ displacement pairs up to the respective boundaries with a common normal component $f_1$ on $\Sigma_1$. The outer normal component on $\Sigma_2$ is $f_2$. Interior tests alone give density in $\mathcal H$. The induced plasma variations are
+\[
+ Q_i(\xi)=\nabla\times(\xi_i\times Y_i),\qquad
+ \delta p_i(\xi)=-\gamma p_{i+1}\operatorname{div}\xi_i,\qquad i=0,1 .
+\]
+
+For the vacuum let $P$ denote orthogonal projection in $L^2(\Omega_2)$ onto the closure of the vector fields dual to closed $C^1$ forms. Lift $f_2 n_2$ to a field $w\in H^1(\Omega_2)$ with zero wall trace by a bounded trace lifting. Put
+\[
+ Q_2=P\nabla\times(w\times Y_2).
+\]
+Integration by parts gives \eqref{stackflux} before projection, so projection leaves the prescribed pairings unchanged. It gives the unique least-norm field satisfying them, independently of the lift. It is curl free in distributions, and exact tests impose divergence and the prescribed normal field. In particular
+$\|Q_2\|_2\le C\|f_2\|_{H^{1/2}}$ for the fixed geometry. This is the vacuum derivative used in the second variation. Indeed the derivative of the pulled back vacuum dual form is closed, and the change from the Eulerian derivative is the Lie derivative of a closed form, hence exact. More explicitly, pull back the minimizing dual form by a smooth deformation. The minimization preceding \eqref{wallflux} puts this pullback in the range of $P$ for every parameter, with an $L^2$ derivative. The Lie derivative term is $\dd(Y_2\cdot w)$ for a smooth lift. Subtracting it leaves the Eulerian derivative in the same closed subspace, where its pairings determine it.
+
+Collect the variations $z=(Q,\delta p,f)$ in a space $\mathcal Z$. Require the three $Q_i$ and two $\delta p_i$ in $L^2$, the $f_j$ in $H^{1/2}$, the identities \eqref{stackflux} and the vacuum response just defined. These are closed linear constraints in the product space. Put
+\[
+ k_j=\mu_0^{-1}\big(\mathrm{II}_j(Y_{j-1},Y_{j-1})-
+                          \mathrm{II}_j(Y_j,Y_j)\big)
+\]
+and use the quadratic expression
+\[
+ \|z\|_{\mathcal Z}^2=M+C_p+\sum_{j=1}^2\int_{\Sigma_j} k_j f_j^2\,\dd S,\qquad
+ M=\mu_0^{-1}\sum_{i=0}^2\|Q_i\|_2^2,\quad
+ C_p=\sum_{i=0}^1\frac{\|\delta p_i\|_2^2}{\gamma p_{i+1}} .
+\]
+By Lemma~\ref{stackgap}, in the units used here we have
+\[
+ D=\sum_j\|f_j\|_2^2\le\epsilon M,\quad
+ \epsilon\max_j\|k_j\|_\infty\le1/2,\quad
+ \sum_j\|f_j\|_{H^{1/2}}^2\le L M
+\]
+for some finite $L$. Thus $\|z\|_{\mathcal Z}^2\ge M/2+C_p$, and polarization gives a Hilbert norm equivalent to the product norm. It is important here that the gap estimate was proved for all fields satisfying the flux identities.
+
+Write $\mathcal T\xi$ for the induced data in $\mathcal Z$. On $\mathcal D$ set
+$a(\xi,\eta)=(\mathcal T\xi,\mathcal T\eta)_{\mathcal Z}$, so that $a(\xi,\xi)=2\delta W$ by Section~\ref{stackenergy}. The operator $\mathcal T$ is closable. Indeed if $\xi^n\to0$ in $\mathcal H$ and $\mathcal T\xi^n\to z$, the plasma variations vanish in distributions and hence in the limit. Since both pressures are positive the divergences converge to zero in $L^2$. The normal traces converge to zero in $H^{-1/2}$ by Green's formula and trace lifting, so their $H^{1/2}$ limits vanish. The vacuum variation then vanishes by continuity. Use $\mathcal T$ for the closure and $\mathcal V$ for its domain with graph norm. The form $a$ extends by the same formula.
+
+\input{linear-domain}
+
+\subsection{A unitary evolution for the physical variations}
+
+On $\mathcal H\oplus\mathcal Z$ define
+\[
+ \mathcal A(v,z)=(-\mathcal T^*z,\mathcal T v),\qquad
+ D(\mathcal A)=\mathcal V\oplus D(\mathcal T^*).
+\]
+This operator is skew-adjoint. Testing its adjoint on the two factors separately gives exactly the displayed domain, since $\mathcal T$ is closed and densely defined and $\mathcal T^{**}=\mathcal T$. The signs are reversed. Consequently it generates a strongly continuous group $U(t)$ of isometries. One may complexify and use spectral calculus for the self-adjoint operator $i\mathcal A$, taking $\exp(-it(i\mathcal A))$. Uniqueness preserves the real subspace.
+
+For $g\in L^1_{\rm loc}([0,\infty);\mathcal H)$ define
+\begin{equation}\label{linearduhamel}
+ (v(t),z(t))=U(t)(v_0,z_0)+\int_0^t U(t-r)(g(r),0)\,\dd r .
+\end{equation}
+This is the unique continuous state satisfying the initial data and, distributionally in time,
+\[
+ \frac{\dd}{\dd t}(v,\eta)_{\mathcal H}
+   +(z,\mathcal T\eta)_{\mathcal Z}=(g,\eta)_{\mathcal H},\qquad
+ \frac{\dd}{\dd t}(z,y)_{\mathcal Z}=(v,\mathcal T^* y)_{\mathcal H}
+\]
+for $\eta\in\mathcal V$ and $y\in D(\mathcal T^*)$. Indeed the spectral projections of $i\mathcal A$ onto $[-n,n]$ preserve the domain, commute with the generator and tend strongly to the identity. On each such subspace the equations reduce to a bounded operator differential equation, where integration gives \eqref{linearduhamel} after projection. Conversely the projected formulas satisfy the projected equations and pass to the stated identities by strong convergence. This proof requires no discrete eigenfunction expansion.
+
+For displacement data take $z_0=\mathcal T\xi_0$ and $\xi(t)=\xi_0+\int_0^t v(r)\,\dd r$. The second weak equation gives
+\[
+ (\xi(t)-\xi_0,\mathcal T^*y)_{\mathcal H}
+   =(z(t)-z_0,y)_{\mathcal Z}.
+\]
+The double adjoint identity proves $\xi(t)\in\mathcal V$ and $\mathcal T\xi(t)=z(t)$. Thus $\xi\in C([0,\infty);\mathcal V)\cap C^1([0,\infty);\mathcal H)$ and
+\[
+ \frac{\dd^2}{\dd t^2}(\xi,\eta)_{\mathcal H}
+       +a(\xi,\eta)=(g,\eta)_{\mathcal H}.
+\]
+Any solution in this class gives the two weak equations by the adjoint identity, proving uniqueness. More generally arbitrary $z_0\in\mathcal Z$ gives the same displacement relation for increments, with $z(t)-z_0$ induced by the integrated velocity. No assumption that the initial variations themselves arise from a displacement is needed.
+
+Set $N(t)^2=\|v(t)\|_{\mathcal H}^2+\|z(t)\|_{\mathcal Z}^2$. Isometry and the integral formula give
+\begin{align*}
+ N(t)&\le N(0)+\int_0^t\|g(r)\|_{\mathcal H}\,\dd r ,\\
+ \|v(t)\|_{\mathcal H}^2+M(t)/2+C_p(t)&\le N(t)^2,\qquad
+ \sum_j\|f_j(t)\|_{H^{1/2}}^2\le 2L N(t)^2 .
+\end{align*}
+For zero forcing $N(t)=N(0)$. These estimates also hold for differences by linearity, giving continuous dependence. On a bounded interval the full displacement is controlled as well by integrating the velocity. Uniform control of its mass norm for all time would be false. For example take $v_0=Y_0$ in the core, zero in the annulus, and $z_0=0$. Then $\mathcal T v_0=0$ so $v(t)=v_0$ and $\xi(t)=tv_0$ from zero displacement. Both interfaces stay fixed. This proves Theorem~\ref{linearevolution}.
+
+\input{linear-traction}
+
+\subsection{Scaling and verification}
+
+The dilation of Section~\ref{dilation} conjugates the evolution to that of the base device. At $x_s=s^2x$, $t_s=s^2t$, use
+\[
+ \xi_s=s^2\xi,\quad v_s=v,\quad Q_{i,s}=Q_i/s,\quad
+ \delta p_{i,s}=\delta p_i/s^2,\quad f_{j,s}=s^2 f_j,\quad
+ g_s=g/s^2 .
+\]
+With $\rho_{i,s}=\rho_i/s^2$ each squared state norm acquires the factor $s^4$. In the surface term $k_{j,s}=k_j/s^4$ by curvature and field scaling. The vacuum response transforms by uniqueness of the least-norm variation, since the flux constraints transform by pullback and the squared magnetic norm scales by the same positive factor for every competitor. The displacement graph is carried onto the scaled graph by these formulas. In particular the state map carries $\mathcal T v$ to $s^2\mathcal T_s v_s$ in the variation component. Substitution in both weak equations now gives the claimed time change. Equivalently $N_s(t_s)=s^2N(t)$ and $\int_0^{t_s}\|g_s\|_{\mathcal H_s}\,\dd r_s=s^2\int_0^t\|g\|_{\mathcal H}\,\dd r$. The same bounds therefore apply after pulling back to base units, including the surface norm of $f_{j,s}/s^2$ in the base metric.
+
+For a direct check of the forced estimate, work on the symmetric spectral intervals $[-n,n]$ with continuous forcing projected to the same intervals. These projections preserve the two summands since conjugation by $(v,z)\mapsto(v,-z)$ sends $i\mathcal A$ to its negative. Write $v'=g-k$, $z'=r$, with $(v,k)_{\mathcal H}=(z,r)_{\mathcal Z}$ by adjointness. Differentiating $\sqrt{N^2+\epsilon}$ gives an upper bound $\|g\|_{\mathcal H}$ for its derivative even through zero energy. Integrate and let $\epsilon$ decrease to zero. Approximate any integrable forcing on a compact interval in $L^1$ by continuous forcings and project onto growing spectral intervals. The integral formula gives state convergence at both endpoints and convergence of the integrated forcing norms. Lean checks the regularized estimate in \lean{LinearEnergy}{forced}, its passage to limits in \lean{LinearEnergy}{forced_limit} and the observable bounds from the two surface inequalities in \lean{LinearEnergy}{observables}. The construction of the spaces and generator, the spectral argument and the identification with ideal MHD are proofs on paper.
+
+The conclusion concerns linear evolution with fixed wall and prescribed vacuum fluxes. Surface $H^{1/2}$ control in two dimensions does not bound the largest pointwise displacement. The estimate alone cannot prevent nonlinear contact of the interfaces, or ensure stability under resistive evolution or a moving wall.

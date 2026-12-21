@@ -1,0 +1,31 @@
+\subsection{Which displacements have finite energy?}\label{lineardomain}
+
+\begin{proposition}\label{graphdomain}
+The form domain $\mathcal V$ consists precisely of the pairs $\xi\in\mathcal H$ with
+\[
+ \operatorname{div}\xi_i\in L^2(\Omega_i),\qquad
+ Q_i=\nabla\times(\xi_i\times Y_i)\in L^2(\Omega_i),\qquad i=0,1,
+\]
+in distributions, whose normal traces in the indicated orientations belong to $H^{1/2}$ on the two interfaces and agree across $\Sigma_1$. There is no tangential matching condition.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from the form estimates and continuity of the normal trace from $H(\operatorname{div})$ to $H^{-1/2}$. For sufficiency we approximate by admissible $C^2$ pairs in the displayed graph norms and in $H^{1/2}$ for the normal traces. This gives convergence in the form norm by the formula for $a$ and continuity of the vacuum response.
+
+First lift the boundary data $f_j n_j$ into each adjacent plasma region by the bounded $H^1$ trace lifting, with $n_j$ the chosen normal to $\Sigma_j$. These lifts can be approximated in $H^1$ by $C^2$ pairs with matching normal traces. Indeed approximate the $f_j$ in $H^{1/2}$ by $C^2$ functions and lift the approximating data by the same operator. Each resulting lift differs from a $C^2$ collar extension of its data by an $H^1_0$ field, which can be approximated by compactly supported smooth fields. The $H^1$ convergence suffices for both first order operators. Subtracting the original lifts leaves separate approximation problems with zero normal trace.
+
+In each region we can replace the curl condition by $(Y_i\cdot\nabla)\xi_i\in L^2$ since
+\[
+ Q_i=(Y_i\cdot\nabla)\xi_i-(\xi_i\cdot\nabla)Y_i-Y_i\operatorname{div}\xi_i .
+\]
+Localize by a partition of unity. In a boundary chart flatten the face to $y_3=0$ with the region in $y_3>0$. Write $u,b$ for the contravariant components of the localized displacement and of $Y_i$. Then $\operatorname{div}_y u$ and $b\cdot\nabla_y u$ belong to $L^2$. Indeed the volume density adds only a bounded zeroth order term to divergence, and differentiating the change of frame does the same for transport. The zero normal trace gives $u_3=0$ in the flat normal trace sense by change of variables in Green's formula. Also $b_3=0$ on the face.
+
+Reflect the first two components of both fields evenly and the third oddly. The extended $b$ is Lipschitz. The divergence of the reflected $u$ is still in $L^2$ since the normal traces vanish. The reflected transport derivative is in $L^2$ as well. To see that no interface distribution appears, test away from $|y_3|<h$ with a cutoff equal to one for $|y_3|\ge 2h$ and derivative bounded by $C/h$. The derivative of this cutoff along $b$ is uniformly bounded since $|b_3|\le C|y_3|$. Its error tends to zero by local integrability of $u$.
+
+Convolve the reflected displacement with a smooth radial approximate identity $\rho_\epsilon$. This preserves the parity and hence zero normal trace, and commutes with flat divergence. For transport, the commutator acting on each component has the expression
+\[
+ \int (b(y)-b(z))\cdot\nabla\rho_\epsilon(y-z)\,u(z)\,\dd z
+ +\int \rho_\epsilon(y-z)\operatorname{div} b(z)\,u(z)\,\dd z .
+\]
+Its $L^2$ operator norm is uniformly bounded by Young's inequality since $\||y|\nabla\rho_\epsilon\|_1$ is constant. It tends to zero on smooth compactly supported functions by direct convergence of both differentiated expressions, hence on $L^2$ by density. Here the localization is supported away from the other chart edges and $b$ can be cut off beyond that support. The same convolution argument works in interior charts. Returning to physical coordinates and adding the approximants gives the claimed density.
+\end{proof}
