@@ -109,3 +109,11 @@ The targeted Lean 4.36.0 dependency closure covers 401 project modules. The incr
 The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) covers both species and every partial solution through any finite number of reference periods at sufficiently large field amplitude. The launch windows may shrink with tighter requirements. The physical edge, effective widths and field strengths, broader coverage and coils remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 407 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 4,576 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Two disjoint irrational field tori and two thermal bands
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTorusConstruction.lean) two topologically embedded field tori with irrational slopes for the circular vacuum family. Every point of the inner torus is closer to the axis than half the minimum radius of the outer one. The minimum radius of the inner torus sets the scale for the two-species thermal bounds.
+
+The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) joins successive field-line turns and verifies the field equation across the seam. Smooth embedding, the physical poloidal winding convention and the full C1 certificate remain open for this family. The thermal results still require sufficiently large field strength and small launch windows.
+
+The targeted Lean 4.36.0 dependency closure covers 426 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,238 project declarations using only standard Lean axioms. The full library was not rebuilt.

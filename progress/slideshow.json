@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-19.md",
+ "report": "2026-12-21-progress-20.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Orbit widths relative to a magnetic boundary",
-   "lead": "For both species the radial spread of every orbit is bounded by a prescribed fraction of the excursion allowance.",
-   "progress": "Choose the allowance as a fraction of the inner radius of a swept magnetic boundary. Tighter bounds can shrink the launch windows.",
-   "boundary": "Device scales, plasma-wide coverage and finite coils remain open.",
+   "title": "Two disjoint irrational field tori and two thermal bands",
+   "lead": "Two topologically embedded tori carry irrational field-line slopes at every positive field amplitude.",
+   "progress": "The inner torus stays below half the minimum outer radius. Its own minimum radius sets the thermal excursion scale.",
+   "boundary": "Smooth embedding, poloidal winding, device scales and coils remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "407",
+     "value": "426",
      "label": "modules in the targeted audit"
     }
    ],
