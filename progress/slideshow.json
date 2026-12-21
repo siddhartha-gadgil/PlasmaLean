@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-72.md",
+ "report": "2026-12-21-progress-73.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Analytic pressure graphs on the positive azimuthal branch",
-   "lead": "The selected analytic potential solves the metric energy equation.",
-   "progress": "Lean constructs the real branch domain and retains a positive azimuthal speed through selection.",
+   "title": "Pressure selection from surface equations and periodic analytic extensions",
+   "lead": "The real surface equations imply balance throughout a complex strip.",
+   "progress": "Compactness and periodicity give all complex bounds for the pressure iteration.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "906",
+     "value": "928",
      "label": "modules in the targeted audit"
     }
    ],

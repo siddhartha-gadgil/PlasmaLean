@@ -4365,3 +4365,11 @@ The targeted Lean 4.36.0 dependency closure covers 895 project modules. The incr
 The proof assumes a uniform seed speed margin, bounded momentum, continuity estimates and a matching balanced complex seed with tube estimates on a sufficiently small neighbourhood. The geometric construction of these inputs and the vacuum extension remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 906 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,486 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Pressure selection from surface equations and periodic analytic extensions
+
+[Surface selection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSlitSelection.lean) constructs the balanced seed, the complex neighbourhood estimates and the real domain from [surface data](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSlitSurface.lean) with a Diophantine winding. The estimates are uniform over all angles by compactness and periodicity.
+
+The real seed equations and periodic analytic extensions still need to be supplied for the physical torus. The vacuum extension remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 928 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,617 project declarations using only standard Lean axioms. The full library was not rebuilt.
