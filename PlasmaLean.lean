@@ -581,6 +581,7 @@ public import PlasmaLean.Design.CircularPhase
 public import PlasmaLean.Design.CircularMagneticTwist
 public import PlasmaLean.Design.CircularNormalForm
 public import PlasmaLean.Design.CircularAnnulus
+public import PlasmaLean.Design.CircularConjugacy
 public import PlasmaLean.Design.CircularFiniteTurns
 public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation

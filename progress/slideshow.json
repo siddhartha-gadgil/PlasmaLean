@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-9.md",
+ "report": "2026-12-21-progress-10.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Field lines stay near the axis over many turns.",
-   "lead": "For any fixed K, sufficiently small launches of size r stay within fixed multiples of r through turns indexed by n ≤ K/r².",
-   "progress": "Lean bounds the rescaled radial and angular errors through any prescribed finite derivative order on compact annuli.",
-   "boundary": "Magnetic invariant curves, particle trapping and finite coil realization remain open.",
+   "title": "Magnetic flux forces boundary intersection.",
+   "lead": "Every continuous action graph on a sufficiently small annulus meets its magnetic return.",
+   "progress": "Lean verifies the angle and action lift, selects a rotation frequency and solves the linear circle equation for weighted Fourier data.",
+   "boundary": "The nonlinear equation in Lean, particle trapping and finite coil realization remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "170",
+     "value": "197",
      "label": "modules in the targeted rebuild"
     }
    ],

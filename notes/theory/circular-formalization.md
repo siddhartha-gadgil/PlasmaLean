@@ -7,10 +7,10 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, smooth rescaled errors and finite-turn field-line confinement |
-| Difficulty | Research. Invariant magnetic curves, the bounce return and finite winding realization remain open. |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, a strict local action maximum with a two-sided quadratic bound, finite-turn field-line confinement, a periodic small-twist lift with intersection, frequency selection and the linear circle equation |
+| Difficulty | Research. The nonlinear circle equation remains open in Lean. The bounce return and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
@@ -128,7 +128,40 @@ $$\operatorname{angle}(Lz,Y)=s^2\tau I(z)+s^3Q(s,z).$$
 
 The angle is relative to the linear return. A positive ellipse dot product selects its local clockwise branch. For each finite $n$ there are $\delta,C>0$ bounding all derivatives of $(U,P,Q)$ through order $n$, including order zero, on $[-\delta,\delta]\times S$. The scale derivative is included. Both constants may depend on $S$ and $n$.
 
-For comparison, [Dolgopyat, Proposition 3.1](https://www.math.umd.edu/~dolgop/FA.pdf#page=8) uses a small twist with a higher-order perturbation. Here the linear rotation is fixed as the scale shrinks. An invariant-curve argument must accommodate that rotation and verify its area or intersection hypotheses. The Lean proof uses no invariant-curve theorem.
+### Why the boundary must meet its return
+
+[Flow.intersection](../../PlasmaLean/Design/CircularIntersection.lean) gives a single neighbourhood that works for **all** compact connected regions containing a neighbourhood of zero and having connected boundary. A [local inverse](../../PlasmaLean/Design/CircularLocalReturn.lean) follows from smoothness and determinant one at zero. The boundary of the image is the image of the boundary. Disjoint boundaries would imply that [one region lies in the interior of the other](../../PlasmaLean/Theory/Circular/Boundary.lean). The open gap would have strictly positive flux, contradicting [equality of the weighted integrals](../../PlasmaLean/Theory/Circular/FluxVolume.lean).
+
+[Flow.MagneticTwist.annulus_intersection](../../PlasmaLean/Design/CircularAnnulusIntersection.lean) transports intersection to the same rescaled return as the derivative bounds. The interior of a tested region may leave the annulus. Its maximum norm is controlled by its boundary, so the entire region still fits inside the coordinate chart after scaling. No standard-area hypothesis on that chart enters the argument.
+
+### A periodic lift with an arbitrarily small perturbation
+
+Write $X(\alpha,I)=\sqrt I\,E(\alpha)$ where $E$ is the invariant ellipse. The axes satisfy $AB=2$. For any fixed strip $0<l\le I\le u$, [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean) gives a periodic error $D_s$ and the lift
+
+$$F_s(\alpha,I)=(\alpha+2\pi\omega+s^2(\tau I+D_{s,1}(\alpha,I)),\ I+s^2D_{s,2}(\alpha,I)).$$
+
+[Exact reconstruction](../../PlasmaLean/Design/CircularTwistLift.lean) gives $T R T^{-1}(sX(x))=sX(F_s(x))$ for every angular representative. The output action is positive. For every finite $n$ the $C^n$ norm of $D_s$ on a fundamental rectangle tends to zero. [Every continuous periodic graph](../../PlasmaLean/Design/CircularPolarGraph.lean) in the strip is the boundary of a section region in the plane. Its lifted image therefore meets the graph.
+
+**Mathematical argument using an external theorem.** [Ortega, Appendix, Theorem 9 and Remark 1](https://d-nb.info/1328166988/34#page=19) treats a fixed rotation, a small twist parameter and a small $C^4$ perturbation inside that parameter. Use the strip $[1,5]$, parameter $s^2$ and twist function $|\tau| I$. For negative $\tau$ conjugate by $(\alpha,I)\mapsto(-\alpha,I)$, reversing the constant rotation and the angular error. Choose the fixed theorem bound large enough for the twist function, its derivatives and $1/|\tau|$. Then shrink $|s|$ for the perturbation bound. Component partial derivatives are bounded by the multilinear operator norms on coordinate vectors.
+
+The theorem asks for intersection of essential Jordan curves. Under $X$, an essential simple loop surrounds zero by its nonzero winding. By the Jordan curve theorem the closure of the bounded component is compact and connected with precisely that loop as boundary. This is one of the regions covered by the annulus intersection proof. Hence the external theorem gives invariant curves on arbitrarily small scales. Choosing $5s_{j+1}^2<s_j^2$ separates successive action intervals. Pullback through the chart gives nested magnetic section curves. This argument uses external mathematics for the Jordan curve and small-twist steps. It does not prove the general translated-graph assertion for perturbations without intersection.
+
+### What remains in the Lean circle equation
+
+[TranslatedGraph](../../PlasmaLean/Design/CircularTranslatedGraph.lean) allows the image of a periodic graph to have a constant action offset. Intersection forces this offset to vanish. The angular lift on the graph is continuous and commutes with translation by $2\pi$, hence is [onto](../../PlasmaLean/Theory/Circular/DegreeOne.lean). This gives equality of the image with the original graph. [Invariant boundaries](../../PlasmaLean/Design/CircularInvariantCurves.lean) then give [all-turn stability](../../PlasmaLean/Design/CircularFieldStability.lean) by trapping the interior component containing zero and controlling the intervening arcs.
+
+[Flow.good_frequency](../../PlasmaLean/Design/CircularGoodFrequency.lean) chooses $r\in[2,4]$ for every sufficiently small nonzero scale. For $\Omega=2\pi\omega+s^2\tau r$ it proves
+
+$$q|e^{iq\Omega}-1|\ge s^2|\tau|/(4\pi)\qquad(q=1,2,\ldots).$$
+
+In the interval $[a,b]$ of possible rotation numbers $\Omega/(2\pi)$, take $N=\lceil 1/(b-a)\rceil$ and $m=\lceil Na-\sqrt2\rceil$. Then $(m+\sqrt2)/N$ lies in that interval. [The integer estimate](../../PlasmaLean/Theory/Circular/SmallTwistFrequency.lean) and [the chord inequality](../../PlasmaLean/Theory/Circular/SmallDivisor.lean) give the bound.
+
+[CircleProblem](../../PlasmaLean/Design/CircularConjugacy.lean) asks for an invertible lift $H(t)=t+U(t)$, action $r+V(t)$ with $|V|\le1$, and constant $c$. With $\Delta W=W(t+\Omega)-W(t)$, the equations are
+
+$$\Delta U=s^2(\tau V+a),\qquad \Delta V=s^2(b-c),\qquad
+(a,b)=D_s(H(t),r+V(t)).$$
+
+[CircleEquation.solve_series](../../PlasmaLean/Design/CircularLinearSeries.lean) solves the linear problem for supplied Fourier data $a,b$ with the stated weighted absolute summability. The means fix $c=b_0$ and $V_0=-a_0/\tau$. Each nonconstant mode costs at most $4\pi q/|\tau|$ per inversion, with two inversions in the angular correction. Taking real parts supplies both sine and cosine. The loss of two frequency powers prevents a direct contraction estimate in a fixed norm from these bounds alone. The nonlinear composition, convergence and invertibility estimates remain open. MagneticTwist.stable_of_circle takes the nonlinear assertion as an explicit hypothesis. No invariant-curve axiom was added.
 
 ### How long field lines stay close to the axis
 
@@ -205,7 +238,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the seven roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularAnnulus
+lake build PlasmaLean.Design.CircularConjugacy
 lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
 lake build PlasmaLean.Design.CircularIsolation
@@ -215,6 +248,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the seven roots and their project dependency closure, 170 modules and 2,276 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the seven roots and their project dependency closure, 197 modules and 2,414 project declarations. The entire PlasmaLean library was not rebuilt.
 
-For Q-41 the strict maximum now supplies the local action geometry at one threshold. The magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
+For Q-41 the strict maximum now supplies the local action geometry at one threshold. The Lean proof of the magnetic invariant-curve theorem, the bounce area expansion, construction of the guiding-centre return, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
