@@ -45,7 +45,7 @@ A magnetic surface keeps a field line from escaping. A charged particle can drif
 
 We construct a vacuum field from a harmonic polynomial and the gradient of an angle. Two nested tori carry irrational field lines with absolute rotational transform at least $1/3$. Their poloidal circulations vanish. In a collisionless guiding-centre model a common increase in field strength confines two local populations through any prescribed finite number of reference bounce periods.
 
-On either torus we then hold the interior field fixed and ask what change in the exterior field would balance a pressure jump. We obtain a Lipschitz potential, prove a common first variation in mean square and identify a closed set where all maximal-period potentials have the same derivative. This set meets every toroidal section and becomes arbitrarily dense as the pressure jump decreases to zero. The pressure result concerns data on a surface. Extending these data to a vacuum region remains open.
+On either torus we then hold the interior field fixed and ask what change in the exterior field would balance a pressure jump. We choose a single tangent field which balances pressure at every point and integrates along every Lipschitz path to the increment of a Lipschitz potential. We prove a common first variation in mean square and identify a closed set where all maximal-period potentials have the same derivative. This set meets every toroidal section and becomes arbitrarily dense as the pressure jump decreases to zero. The pressure result concerns data on a surface. Extending these data to a vacuum region remains open.
 \end{abstract}
 \maketitle
 
@@ -312,7 +312,7 @@ Suppose a lower test has $|\grad G|<\sqrt{|B|^2+2t}$ at $q$. Its affine tangent 
 For comparison, a closed trace $Y_0=\grad H$ of positive period $\ell$ with $|Y_0|^2\ge|B|^2+2t$ gives $m_*(t)\le\ell$. Indeed, at a minimum of the periodic difference $F-(m_*/\ell)H$ the scaled trace satisfies the lower test equality. Conversely a trace with the opposite norm inequality is dominated. This gives uniqueness of the positive classical period. The quartic trace stays bounded away from zero for small $t$. Multiplication by $1\pm C t^5$ for sufficiently large $C$ gives the two comparison inequalities, proving the expansion. Finally Lemma~\ref{signed} gives $2\pi a=\int w$ and $2\pi b=-\int w|X|^2/2$.
 \end{proof}
 
-Every level of the maximizing potential will meet $S_t$. Even the restriction of its derivative to a single poloidal loop requires care. The restricted potential is Lipschitz on each loop, so its one-dimensional derivative integrates to zero. Identifying this derivative with the two-dimensional differential evaluated on the loop tangent uses Fubini and gives zero circulation of the surface representative for almost every $u$.
+Every level of the maximizing potential will meet $S_t$. Even the restriction of its derivative to a single poloidal loop requires care. The restricted potential is Lipschitz on each loop, so its one-dimensional derivative integrates to zero. Identifying this derivative with the two-dimensional differential evaluated on the loop tangent uses Fubini and gives zero circulation of the surface representative for almost every $u$. In Section~\ref{paths} we choose a representative for which every loop has the required circulation.
 
 \section{How the trace responds to a small jump}
 \begin{theorem}\label{response}
@@ -394,18 +394,61 @@ Apply this upper-test construction to $-F$ if it too is a viscosity solution. It
 Finally let $q$ be an anchor and $U$ any maximal lift. Reversal preserves the anchor condition with period negated. Indeed exchanging the two endpoints replaces $A(x)$ by $A(y)$, and continuity absorbs this change into half a putative positive margin. Repeat the envelope construction through $U(q)$ and through $-U(q)$ for the opposite period. This use of the construction needs only an anchor and an admissible lift. It gives a viscosity majorant of $U$ and a viscosity majorant of $-U$ touching at $q$. The latter supplies a differentiable lower test for $U$, hence for the former majorant. The two bounds squeeze $U$ to first order. Shift two maximal lifts by constants to agree at $q$ and take their maximum. It too is a maximal lift and therefore differentiable at $q$. Its differences from the original lifts have local minima there, so the derivatives coincide. Apply this to the chosen viscosity solution to obtain continuity and the pressure equation on $S_t$ \lean{PressureRegularity}{as claimed}.
 \end{proof}
 
+\section{One field for every path}\label{paths}
+A set of angular area zero may contain an entire poloidal loop. Thus the almost everywhere identity $O=\grad F$ leaves room to change the circulation on that loop. Can we choose the missing values once, before specifying the loop?
+
+\begin{theorem}\label{pathpressure}
+Fix either torus and let $t>0$. There is a maximal viscosity lift $F$ as in Theorem~\ref{pressureperiod} and a doubly periodic tangent field $O$ on the angular cover satisfying
+\[
+ |O(q)|^2=|B(q)|^2+2t\qquad\text{for every }q.
+\]
+At every differentiability point of $F$, the field $O$ is continuous and equals $\grad F$. For every Lipschitz path $\gamma\colon\R\to\R^2$ and $a,b\in\R$ the integrand below is integrable between the endpoints and
+\begin{equation}\label{pathintegral}
+ \int_a^b O(\gamma(s))\cdot (K\circ\gamma)'(s)\,\dd s
+ =F(\gamma(b))-F(\gamma(a)).
+\end{equation}
+In particular the current enclosed by each poloidal loop is zero.
+
+Given $\varepsilon>0$, for every sufficiently small positive $t$ the choices can be made so that
+\[
+ |O(q)-B(q)|<\varepsilon,\qquad O(q)\cdot B(q)>0
+ \qquad\text{for every }q.
+\]
+\end{theorem}
+
+\begin{proof}
+For any fixed $t$ we can use the upper tangent estimate from the proof of Theorem~\ref{regular}. Indeed on $0\le t\le T$ the lower metric bound follows from the one at zero, and the upper and Lipschitz bounds follow from compactness and the positive minimum of $|B|$. Taking $T=t$ suffices here.
+
+At each $q$ choose a limit $P_q$ of differentials $\dd F_{q_j}$ at differentiability points $q_j\to q$. The set of possible limits is the same at period translates by \eqref{period}. Choose the same member on each such orbit \lean{Reachable}{reachable_periodic}. Define $O(q)$ to be the tangent vector satisfying
+\[
+ O(q)\cdot\dd K_q(v)=P_q(v).
+\]
+The inverse Gram matrix varies continuously, so $\grad F(q_j)\to O(q)$. Passing to the limit proves the pressure identity even at a corner \lean{SelectedGradient}{selected_gradient}. At a differentiability point $q$ the limiting differential is unique. In fact $O$ is continuous there even along sequences of corners. Given $y_j\to q$, choose differentiability points within $1/j$ of $y_j$ at which the gradient is within $1/j$ of $O(y_j)$. Relative continuity then gives $O(y_j)\to\grad F(q)$.
+
+Now fix $\gamma$. At almost every $s$ both $\gamma$ and $F\circ\gamma$ are differentiable. At any such $s$ put $q=\gamma(s)$ and choose a differentiable upper test $G$ at $q$ with differential $P_q$ as in the proof of Theorem~\ref{regular}. The difference $(F-G)\circ\gamma$ has a local maximum at $s$. Hence
+\[
+ (F\circ\gamma)'(s)=P_q(\gamma'(s))
+   =O(q)\cdot(K\circ\gamma)'(s).
+\]
+This argument also works if $\gamma$ runs along a set of corners. The exceptional parameters may depend on the path. The field was chosen independently of it. Absolute continuity of $F\circ\gamma$ gives integrability and \eqref{pathintegral} by \lean{PathPrimitive}{selected_path}. Taking $\gamma(s)=(s,u)$ and the interval $[-\pi,\pi]$ gives zero circulation by \eqref{period}.
+
+Finally use Theorem~\ref{uniform} with tolerance $\tfrac12\min(\varepsilon,\min |B|)$. The resulting non-strict inequality passes to every limiting gradient. This gives the strict distance bound and positive inner product by Cauchy--Schwarz.
+\end{proof}
+
+In physical units take any amplitude $L>0$ and any pressure drop $p_i-p_o>0$, with $t=\mu_0(p_i-p_o)/L^2$. The selected outside trace $LO$ and inside trace $LB$ balance total pressure everywhere. Periodicity and embeddedness give a single value at each point of the physical torus. The formal statements are \lean{PathPressure}{path_pressure} and \lean{PathPressure}{uniform_path_pressure}. A corner may still admit several limiting vectors. The path integral determines their component along a differentiable path wherever the restricted potential is differentiable.
+
 \InputIfFileExists{anchor-coverage.tex}{}{\InputIfFileExists{paper/anchor-coverage.tex}{}{}}
 \InputIfFileExists{anchor-density.tex}{}{\InputIfFileExists{paper/anchor-density.tex}{}{}}
 
 \section{What remains to be proved}
-Arbitrarily fine coverage by regular points as the pressure jump tends to zero does not exclude a corner for each fixed positive jump. The reverse equation in Theorem~\ref{regular} is for the negative of the very same potential. Constructing another solution with opposite periods leaves this issue open. Even a continuously differentiable potential would give only a continuous surface field. A vacuum extension requires additional compatibility and regularity. In particular a first derivative assigned point by point gives no thickness of an exterior region.
+The field in Theorem~\ref{pathpressure} need not be given by a classical differential at every point. Arbitrarily fine coverage by regular points as the pressure jump tends to zero does not exclude a corner for each fixed positive jump. The reverse equation in Theorem~\ref{regular} is for the negative of the very same potential. Constructing another solution with opposite periods leaves this issue open. Even a continuously differentiable potential would give only a continuous surface field. A vacuum extension requires additional compatibility and regularity. In particular a first derivative assigned point by point gives no thickness of an exterior region.
 
 A finite-pressure equilibrium and its stability, the currents producing a suitable field, and transport for a specified plasma remain separate questions. The compact invariant regions of Theorem~\ref{main} concern field lines. Theorem~\ref{particles} uses a collisionless reduced model, with no claim of an error estimate relative to Lorentz trajectories. Neither conclusion supplies a power balance.
 
 \section*{Formal proofs and provenance}
-This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the coverage and density arguments. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. Lean checks the formal statements, not their physical interpretation or this exposition.
+This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the coverage, density and path integral arguments. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. Lean checks the formal statements, not their physical interpretation or this exposition.
 
-The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. With the two coverage results included, the targeted build at \texttt{7d7f9a0a} covered 541 modules and the axiom audit accepted 5,866 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
+The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. Including the anchor and path results, the targeted build at \texttt{07ed1c26} covered 546 modules and the axiom audit accepted 5,889 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
 
 \begin{thebibliography}{9}
 \bibitem{ELP}
