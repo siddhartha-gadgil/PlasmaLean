@@ -207,7 +207,32 @@ In lifted polar coordinates, the return takes the central graph onto itself by t
 \[
  R_C(x,f(x))=(H_C(x),f(H_C(x))),\qquad H_C(x+2\pi)=H_C(x)+2\pi.
 \]
-Indeed the image lies on the graph by physical invariance, uniqueness modulo deck translations and periodicity of $f$ (\lean{PersistInvariant}{graph_invariant}). Its first coordinate is continuous and injective. Degree one makes it increasing and onto, giving the order isomorphism of \lean{PersistOrder}{order_lift}. These two conclusions form \lean{PersistCentral}{Central} for every matching trace under the collar bounds. The rotation formula uses the orientation of the straightened trace label. Identifying a real translation number in the polar coordinate would also require comparing the two orientations and fixing an integer lift. Neither choice is part of this statement. The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
+Indeed the image lies on the graph by physical invariance, uniqueness modulo deck translations and periodicity of $f$ (\lean{PersistInvariant}{graph_invariant}). Its first coordinate is continuous and injective. Degree one makes it increasing and onto, giving the order isomorphism of \lean{PersistOrder}{order_lift}. These two conclusions form \lean{PersistCentral}{Central} for every matching trace under the collar bounds.
+
+\paragraph{The sign and the integer of the angular shift.}
+Let $\Omega$ be the seed step in the polar lift, so that $\Omega=2\pi(k_0-\iota)$ for the integer $k_0$ in the seed marking. For either field put
+\[
+ \Delta_C=2\pi(k_0-\omega_C).
+\]
+There is an increasing analytic bijection $\Lambda_C$ of the line with analytic inverse, $\Lambda_C(s+2\pi)=\Lambda_C(s)+2\pi$ and $1/4\le\Lambda_C'\le3$, such that
+\[
+ H_C(\Lambda_C(s))=\Lambda_C(s+\Delta_C).
+\]
+This equality holds on the line. The sign comes from reversing the trace label when passing to the polar parametrization.
+
+To prove it write the lifted seed graph as $J(s)=(h(s),f(h(s)))$ with $R(J(s))=J(s+\Omega)$. Its projection is the analytic seed section parametrization shifted by a constant phase $\alpha$, since the two agree at one point after this shift and hence along a dense orbit. Inverting $\Phi$ locally gives analyticity of $J$ by \lean{PersistPhase}{phased}. Since $1/2\le h'\le3/2$, the graph height $f$ is analytic by \lean{PersistProfile}{profile}. Put
+\[
+ \ell_C(s)=-G_C(-s,0)-\alpha,\qquad \Lambda_C=h\circ\ell_C .
+\]
+The seed marking at azimuth zero gives $\Phi(J(\ell_C(s)))=Z_C(-s)$. The inverse label bounds give $1/2\le\ell_C'\le2$ by \lean{PersistReverse}{reverse_label}, proving the stated bounds and invertibility by \lean{PersistCompose}{compose_angle}. The physical rotation now gives the claimed step modulo $2\pi$ by \lean{PersistReversed}{reversed_step}.
+
+Take the amplitude threshold large enough that both $|\omega_C-\iota|<1/4$. Then $|\Delta_C-\Omega|<\pi/2$. Also $|h(s+\Omega)-h(s)-\Omega|\le\pi$ by periodicity and the derivative bounds (\lean{PersistDistortion}{distortion}). The lift was chosen within one of the seed lift, so by \lean{PersistBound}{lift_bound},
+\[
+ |H_C(\Lambda_C(s))-\Lambda_C(s)-\Delta_C|<1+\pi+\pi/2<2\pi .
+\]
+There is an $s$ with $\Lambda_C(s+\Delta_C)-\Lambda_C(s)=\Delta_C$, since the difference of the periodic part and its translate has zero mean. At this point the possible extra multiple of $2\pi$ vanishes. It is constant by continuity, proving the equality everywhere (\lean{RigidInteger}{lift_agrees}, \lean{PersistMarked}{marked}).
+
+The implication \lean{PersistMarking}{MarkedBranch} holds for every matching trace with positive speed bound, the stated winding proximity and the corresponding vacuum collar estimates. Both choices satisfy these conditions simultaneously by \lean{PersistExact}{marked_return_construction}. The normalized shift $k_0-\omega_C$ retains exactly the same Diophantine bound as $\omega_C$, since subtracting from an integer preserves the distance of every integer multiple to $\mathbb Z$ (\lean{PersistMarking}{retained_offset}). The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
