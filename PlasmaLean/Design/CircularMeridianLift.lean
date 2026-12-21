@@ -58,21 +58,25 @@ theorem tube_inj (q : ℝ × (ℝ × ℝ)) (hq : 0 < 1 + q.2.1) :
   · change v.2.1 = 0
     linear_combination cos q.1 * a + sin q.1 * b - v.2.1 * sin_sq_add_cos_sq q.1
 
-theorem tube_lift (q : ℝ × (ℝ × ℝ)) (hq : 0 < 1 + q.2.1) :
-    ∃ g : Space → ℝ × (ℝ × ℝ), g (tubeChart q) = q ∧
-      DifferentiableAt ℝ g (tubeChart q) ∧ ∀ᶠ x in 𝓝 (tubeChart q), tubeChart (g x) = x := by
-  have hi := tube_inj q hq
+theorem chart_lift {Φ : ℝ × ℝ × ℝ → Space} (sm : ContDiff ℝ 2 Φ) (q : ℝ × (ℝ × ℝ)) (hi : Function.Injective (fderiv ℝ Φ q)) :
+    ∃ g : Space → ℝ × (ℝ × ℝ), g (Φ q) = q ∧
+      DifferentiableAt ℝ g (Φ q) ∧ ∀ᶠ x in 𝓝 (Φ q), Φ (g x) = x := by
   have de : Module.finrank ℝ (ℝ × (ℝ × ℝ)) = Module.finrank ℝ Space := by
     simp [Module.finrank_prod]
-  let L := (LinearEquiv.ofBijective (fderiv ℝ tubeChart q).toLinearMap
+  let L := (LinearEquiv.ofBijective (fderiv ℝ Φ q).toLinearMap
     ⟨hi,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank de).mp hi⟩).toContinuousLinearEquiv
-  have h : HasFDerivAt tubeChart (L : (ℝ × (ℝ × ℝ)) →L[ℝ] Space) q :=
-    (tube_smooth.differentiable (by norm_num) q).hasFDerivAt
-  have cf := tube_smooth.contDiffAt (x := q)
+  have h : HasFDerivAt Φ (L : (ℝ × (ℝ × ℝ)) →L[ℝ] Space) q :=
+    (sm.differentiable (by norm_num) q).hasFDerivAt
+  have cf := sm.contDiffAt (x := q)
   have strict := cf.hasStrictFDerivAt h (by norm_num)
-  let d := strict.toOpenPartialHomeomorph tubeChart
+  let d := strict.toOpenPartialHomeomorph Φ
   have mem : q ∈ d.source := strict.mem_toOpenPartialHomeomorph_source
   exact ⟨d.symm,d.left_inv mem,(cf.to_localInverse h (by norm_num)).differentiableAt (by norm_num),
     d.eventually_right_inverse (d.map_source mem)⟩
+
+theorem tube_lift (q : ℝ × (ℝ × ℝ)) (hq : 0 < 1 + q.2.1) :
+    ∃ g : Space → ℝ × (ℝ × ℝ), g (tubeChart q) = q ∧
+      DifferentiableAt ℝ g (tubeChart q) ∧ ∀ᶠ x in 𝓝 (tubeChart q), tubeChart (g x) = x := by
+  exact chart_lift tube_smooth q (tube_inj q hq)
 
 end PlasmaLean.Circular.CoilControl

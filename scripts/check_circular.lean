@@ -442,6 +442,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.link_control_neg
 #print axioms PlasmaLean.Circular.CoilControl.physical_primitive
 #print axioms PlasmaLean.Circular.CoilControl.subtract_primitive
+#print axioms PlasmaLean.Circular.CoilControl.chart_subtract
 #print axioms PlasmaLean.Circular.CoilControl.normalize_link
 #print axioms PlasmaLean.Circular.CoilControl.linked_filaments
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction

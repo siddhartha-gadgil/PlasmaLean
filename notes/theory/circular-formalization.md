@@ -20,7 +20,9 @@
 
 For a point of angle $\theta$ on the unit circle put $a=(1-\cos\theta)(1+\cos t)$. The squared distance to the filament is $1+2a$. The circulation integrand up to a positive constant is $(a-1)/(1+2a)^{3/2}$. Replacing the denominator by $3^{3/2}$ bounds it above on both sides of $a=1$. This is strict near $t=\pi$ and the comparison integral is zero. Thus the [unit period](../../PlasmaLean/Design/CircularMeridianAxis.lean) is strictly negative. [Straight-line homotopies](../../PlasmaLean/Design/CircularMeridianPeriods.lean) inside the unit tube give both periods on the surfaces.
 
-[Subtraction of the matching current](../../PlasmaLean/Design/CircularMeridianDescent.lean) gives a single-valued potential when the field is vacuum on a whole round tube of radius at most one. The [pressure theorem](../../PlasmaLean/Design/CircularMeridianFilaments.lean) uses the physical coil pullback and an exact correction. The [normalization](../../PlasmaLean/Design/CircularMeridianPairing.lean) now follows from the computed periods. Invariance of the original tori after adding the auxiliary field does not follow.
+[Subtraction of the matching current](../../PlasmaLean/Design/CircularMeridianDescent.lean) gives a single-valued potential when the field is vacuum on a whole round tube of radius at most one. More generally, `chart_subtract` applies to the image of a periodic $C^2$ map from the angular cover times an open disk. It assumes a global $C^2$ extension, the standard central circle, injective derivative on the parameter tube, and fibers given by angular translates. The image must lie in the vacuum region away from the filament. A [pullback primitive](../../PlasmaLean/Design/CircularMeridianPrimitive.lean) has constant change under a full turn. Its change vanishes on the axis, hence everywhere. The [inverse function theorem](../../PlasmaLean/Design/CircularMeridianLift.lean) then gives the derivative of the descended function. Constructing such a chart covering the compact region in the layer argument remains open in Lean.
+
+The [pressure theorem](../../PlasmaLean/Design/CircularMeridianFilaments.lean) uses the physical coil pullback and an exact correction. The [normalization](../../PlasmaLean/Design/CircularMeridianPairing.lean) now follows from the computed periods. Invariance of the original tori after adding the auxiliary field does not follow.
 
 ## Realizing the incident field with Biot–Savart loops
 
@@ -1035,6 +1037,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, the pinned external dependencies and the previous targeted build. It rebuilt the affected dependencies and the new modules with warnings as errors. The thirty-nine roots cover 667 modules and 6,944 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, the pinned external dependencies and the previous targeted build. It rebuilt the affected dependencies and the new modules with warnings as errors. The thirty-nine roots cover 667 modules and 6,960 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the local action geometry and longitudinal bounces hold on an open energy band. The magnetic invariant-curve proof is complete for the target. The bounce area expansion, all-time particle trapping and reconstruction using winding currents are distinct remaining obligations. Until these implications are discharged the results do not certify a stable plasma island, a plasma-wide thermal fraction or engineering feasibility.

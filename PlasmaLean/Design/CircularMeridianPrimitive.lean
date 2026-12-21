@@ -41,12 +41,10 @@ theorem tube_convex (δ : ℝ) : Convex ℝ (tubeParams δ) := by
   rw [← add_mul,e,one_mul] at h
   linarith [sq p.2.1 q.2.1,sq p.2.2 q.2.2]
 
-private theorem primitive {U : Set Space} {B : Space → Space}
-    (vac : VacuumField U B) {δ : ℝ} (hU : ∀ p ∈ tubeParams δ, tubePoint p ∈ U) :
+private theorem primitive {K : ℝ × ℝ × ℝ → Space} (hK : ContDiff ℝ 2 K) {U : Set Space} {B : Space → Space}
+    (vac : VacuumField U B) {δ : ℝ} (hU : ∀ p ∈ tubeParams δ, K p ∈ U) :
     ∃ g : ℝ × ℝ × ℝ → ℝ, ∀ p ∈ tubeParams δ,
-      HasFDerivAt g ((innerSL ℝ (B (tubePoint p))).comp (fderiv ℝ tubePoint p)) p := by
-  let K := tubePoint
-  have hK : ContDiff ℝ 2 K := by unfold K tubePoint Axis.position Axis.circle; fun_prop
+      HasFDerivAt g ((innerSL ℝ (B (K p))).comp (fderiv ℝ K p)) p := by
   have hUo := vac.isOpen
   let W := fun p => (innerSL ℝ (B (K p))).comp (fderiv ℝ K p)
   have hB : ContDiffOn ℝ 1 B U := vac.contDiffOn.of_le (by norm_num)
@@ -90,25 +88,25 @@ private theorem primitive {U : Set Space} {B : Space → Space}
   exact (tube_convex δ).exists_forall_hasFDerivAt_of_fderiv_symmetric (tube_open δ)
     (fun p hp => (d p hp).differentiableWithinAt) sym
 
-theorem tube_primitive {Ω : Set Space} {B : Space → Space} {δ : ℝ}
+theorem chart_primitive {Φ : ℝ × ℝ × ℝ → Space} (sm : ContDiff ℝ 2 Φ)
+    (period : ∀ p, Φ (p + (2*π,0,0)) = Φ p)
+    (axeq : ∀ t, Φ (t,0,0) = Axis.circle t) {Ω : Set Space} {B : Space → Space} {δ : ℝ}
     (vac : VacuumField Ω B) (pos : 0 < δ)
-    (mem : ∀ φ x y, x^2 + y^2 < δ^2 → Axis.position φ x y ∈ Ω)
+    (mem : ∀ φ x y, x^2 + y^2 < δ^2 → Φ (φ,x,y) ∈ Ω)
     (zero : axisPeriod B = 0) :
     ∃ g : ℝ × ℝ × ℝ → ℝ, (∀ p ∈ tubeParams δ,
-      HasFDerivAt g ((innerSL ℝ (B (tubePoint p))).comp (fderiv ℝ tubePoint p)) p) ∧
+      HasFDerivAt g ((innerSL ℝ (B (Φ p))).comp (fderiv ℝ Φ p)) p) ∧
       ∀ φ x y, x^2 + y^2 < δ^2 → g (φ+2*π,x,y) = g (φ,x,y) := by
-  obtain ⟨g,d⟩ := primitive (δ := δ) vac (fun p hp => mem _ _ _ hp)
+  obtain ⟨g,d⟩ := primitive sm (δ := δ) vac (fun p hp => mem _ _ _ hp)
   refine ⟨g,d,?_⟩
   let v : ℝ × ℝ × ℝ := (2*π,0,0)
-  let W := fun p => (innerSL ℝ (B (tubePoint p))).comp (fderiv ℝ tubePoint p)
-  have sm : ContDiff ℝ 2 tubePoint := by unfold tubePoint Axis.position Axis.circle; fun_prop
-  have per (p) : tubePoint (p + v) = tubePoint p := by
-    simp [tubePoint,Axis.position,Axis.circle,v]
+  let W := fun p => (innerSL ℝ (B (Φ p))).comp (fderiv ℝ Φ p)
+  have per (p) : Φ (p + v) = Φ p := period p
   have eq (p) : W (p+v) = W p := by
     have fk := ((sm.differentiable (by norm_num) (p+v)).hasFDerivAt).comp p
       ((hasFDerivAt_id p).add_const v)
-    rw [show tubePoint ∘ (fun x => id x + v) = tubePoint from funext per] at fk
-    have e : fderiv ℝ tubePoint p = fderiv ℝ tubePoint (p+v) := fk.fderiv
+    rw [show Φ ∘ (fun x => id x + v) = Φ from funext per] at fk
+    have e : fderiv ℝ Φ p = fderiv ℝ Φ (p+v) := fk.fderiv
     unfold W
     rw [per,← e]
   have dd (p) (hp : p ∈ tubeParams δ) :
@@ -118,14 +116,12 @@ theorem tube_primitive {Ω : Set Space} {B : Space → Space} {δ : ℝ}
     rw [eq] at h
     simpa only [W,sub_self, Pi.sub_def] using h.sub (d _ hp)
   have ax (t : ℝ) : (t,0,0) ∈ tubeParams δ := by simp [tubeParams,sq_pos_of_pos pos]
-  have axeq (t : ℝ) : tubePoint (t,0,0) = Axis.circle t := by
-    simp [tubePoint,Axis.position]
   have hd (t) : HasDerivAt (fun u : ℝ => g (u,0,0))
       (inner ℝ (B (Axis.circle t)) (Axis.tangent t)) t := by
     have l : HasDerivAt (fun u : ℝ => (u,(0:ℝ),(0:ℝ))) (1,0,0) t :=
       (hasDerivAt_id' t).prodMk (hasDerivAt_const t ((0:ℝ),(0:ℝ)))
     have a := ((sm.differentiable (by norm_num) (t,0,0)).hasFDerivAt).comp_hasDerivAt t l
-    rw [show tubePoint ∘ (fun u : ℝ => (u,0,0)) = Axis.circle from funext axeq] at a
+    rw [show Φ ∘ (fun u : ℝ => (u,0,0)) = Axis.circle from funext axeq] at a
     have k := (d _ (ax t)).comp_hasDerivAt t l
     rw [ContinuousLinearMap.comp_apply,a.unique (Axis.circle_deriv t),axeq] at k
     exact k
@@ -146,5 +142,17 @@ theorem tube_primitive {Ω : Set Space} {B : Space → Space} {δ : ℝ}
     (show (φ,x,y) ∈ tubeParams δ from h) (ax 0)
   apply sub_eq_zero.mp
   simpa only [v,Prod.mk_add_mk,add_zero,zero_add,z] using step
+
+theorem tube_primitive {Ω : Set Space} {B : Space → Space} {δ : ℝ}
+    (vac : VacuumField Ω B) (pos : 0 < δ)
+    (mem : ∀ φ x y, x^2 + y^2 < δ^2 → Axis.position φ x y ∈ Ω)
+    (zero : axisPeriod B = 0) :
+    ∃ g : ℝ × ℝ × ℝ → ℝ, (∀ p ∈ tubeParams δ,
+      HasFDerivAt g ((innerSL ℝ (B (tubePoint p))).comp (fderiv ℝ tubePoint p)) p) ∧
+      ∀ φ x y, x^2 + y^2 < δ^2 → g (φ+2*π,x,y) = g (φ,x,y) := by
+  exact chart_primitive (Φ := tubePoint)
+    (by unfold tubePoint Axis.position Axis.circle; fun_prop)
+    (by intro p; simp [tubePoint,Axis.position,Axis.circle])
+    (by intro t; simp [tubePoint,Axis.position]) vac pos mem zero
 
 end PlasmaLean.Circular.CoilControl
