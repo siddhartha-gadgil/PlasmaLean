@@ -421,3 +421,11 @@ The targeted Lean 4.36.0 dependency closure covers 679 project modules. The incr
 The pressure derivative, Fredholm property, layer representation and trace and pairing identities remain hypotheses. The specific inverse-radius current profile for thermoelectric conductors is a separate problem.
 
 The targeted Lean 4.36.0 dependency closure covers 686 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,051 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Inverse-radius windings in the pressure equation
+
+[The winding construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularBundlePressure.lean) uses the prescribed inverse-radius current. In conductor coordinates Lean checks the [cut current, weak conservation and field integral](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularBundleCurrent.lean), the Jacobian factor, and the convergence of all fixed finite jets. For every sufficiently small positive cross-section radius the shape and current coefficients can be retuned to keep the residual exactly zero.
+
+This conclusion assumes the pressure derivative, Fredholm property, layer representation and trace and pairing identities. Cartesian change of variables and application to the full two-interface system remain open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 702 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,163 project declarations using only standard Lean axioms. The full library was not rebuilt.

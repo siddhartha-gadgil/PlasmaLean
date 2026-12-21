@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Inverse-radius windings in the pressure equation](2026-12-21-progress-59.md)
+
 [21 December 2026 — Circular windings with azimuthal currents](2026-12-21-progress-58.md)
 
 [21 December 2026 — Smooth finite-width currents with exactly the same exterior field](2026-12-21-progress-57.md)
