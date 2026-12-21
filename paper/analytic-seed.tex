@@ -1,5 +1,5 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. Uniform complex estimates as the scale decreases and existence of that circle remain arguments on paper.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. Lean further proves convergence from suitable analytic approximations and fixed neighbourhood estimates. Establishing these hypotheses on the selected graphs remains open in Lean. The direct argument on paper uses uniform bounds as the scale decreases.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
@@ -108,14 +108,14 @@ Integration over one period gives $S(X(0)+v)=S(X(0))$ by \lean{GraphPeriod}{Inva
 
 \paragraph{Propagation of analyticity.}
 
-It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. The regularity bootstrap that would supply the first germ remains outside the formal proof. Instead we give a direct analytic construction below.
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Below we give the formal convergence argument from analytic approximations. Producing the approximations and the neighbourhood estimates remains outside that proof. We also give a direct analytic construction from the unperturbed circle.
 
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
-The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. The uniform estimate and the passage through infinitely many steps below are arguments on paper. Lean checks the linear solve and a conditional quadratic step.
+The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. The uniform estimate as $s$ decreases is an argument on paper. Lean checks a different convergence argument at fixed $s$, starting near the finite regularity graph.
 
 For the estimates we choose a different constant normalization. After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
 \[
@@ -201,7 +201,7 @@ Put $C_N=96+(1+96K)K$ and $C_T=1+KC_N$. Substitution and $\delta\le1$ give $N\le
  \|\xi'\|_{h-2\delta}&\le 384 C_T e_*/\delta^5.
 \end{aligned}
 \]
-Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. Verifying these hypotheses throughout the analytic iteration remains outside the formal proof.
+Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. The fixed neighbourhood hypotheses used below to make these bounds uniform remain to be verified for the selected returns.
 
 \paragraph{Controlling the omitted mean by intersection.}
 Here is a way to avoid the signed flux integral in the correction step. We give the precise hypotheses, since we now use intersection on the \emph{updated} graph. Put
@@ -275,9 +275,44 @@ Consequently \lean{FrameImprove}{StepData.improve} gives
  e_*'=2M^4(1+M^4(1+\ell))
  \big(3M^4(48C_T+C_N)+J_0B_0^2\big)\frac{e_*^2}{\delta^8}.
 \]
-This step starts with a nearby analytic curve. Preparing such a curve with sufficiently small defect, proving the complex geometry and shear estimates uniformly for successive curves, and establishing convergence remain outside the formal proof.
 
-\paragraph{Iteration.}
+\paragraph{Iteration at a fixed rotation.}
+We describe the formal convergence argument. Write $G=(H_0,I_0)$ for the selected real graph and $C_0$ for the coefficient of $e_*^2/\delta^8$ in the last display. For width $v$, distance $D_0$ and error parameter $E_0$, a \lean{IterationTrial}{Trial} is holomorphic on $|\operatorname{Im}z|<v$, real on the real line and satisfies the lift periods with $P,q$. Throughout this strip it satisfies
+\[
+ \|X(z)-G(\operatorname{Re}z)\|,\quad
+ \|X'(z)-G'(\operatorname{Re}z)\|\le D_0,\qquad
+ \|P(X(z))-X(z+\Omega)\|\le\gamma_s E_0/(2M^4).
+\]
+The comparison with $G$ uses only real arguments, even for the derivative.
+
+Take $0<a\le d\le1/4$ with $a\le r_0$. Suppose the same geometry, tube, shear and reality hypotheses of the step hold for every trial at distance at most $d$ on every width between $b$ and $b+6\sigma$, where $b>0$ and $0<\sigma\le1$. This is the uniform hypothesis in \lean{IterationTrial}{Scheme}. Start with a trial of width $b+6\sigma$, distance $d-a$ and error parameter $e_0\ge0$ satisfying
+\[
+ C_0 e_0\le\sigma^8/1024,\qquad B_0 e_0\le a\sigma^5/2.
+\]
+For $n\ge0$ put
+\[
+ \delta_n=\sigma 2^{-n},\quad h_n=b+6\delta_n,\quad
+ e_n=e_0\,2^{-10n},\quad d_n=d-a2^{-n}.
+\]
+Then $h_{n+1}=h_n-3\delta_n$. Direct substitution gives
+\[
+ C_0 e_n^2/\delta_n^8\le e_{n+1},\qquad
+ B_0 e_n/\delta_n^5\le a2^{-n-1}=d_{n+1}-d_n
+\]
+by \lean{IterationSchedule}{schedule_error} and \lean{IterationSchedule}{schedule_radius}. The second bound pays for the change of both the curve and its derivative on the next strip. In particular the displacement fits inside the tube. Thus \lean{IterationStep}{Scheme.step} produces the next trial, and \lean{IterationRun}{Scheme.run} constructs the sequence.
+
+The increments are summable uniformly on the common strip of width $b$. By \lean{IterationLimit}{strip_limit} we obtain a holomorphic limit with convergence of derivatives at interior points. The lift period, reality and real $C^1$ distance bound $1/4$ pass to the limit. On the real line, agreement of $P$ with the selected return gives vanishing limiting defect by \lean{IterationDefect}{Trial.real_defect}. Continuity of that return at the limiting real points suffices to pass to the equation by \lean{IterationPassage}{circle_of_sequence}. The angular derivative remains at least $1/4$, and the action differs from $r$ by at most $3/4$. This gives an analytic circle with zero translation by \lean{IterationGraph}{analytic_circle_of_limit} and \lean{IterationConverge}{Scheme.converge}.
+
+\paragraph{Starting on a shrinking strip.}
+At fixed $s$ take $b=\sigma$. Suppose there are approximations for arbitrarily small $\sigma>0$ on the strip of width $7\sigma$, with the same holomorphy, reality and periods, distance and derivative errors at most $d-a$, and defect at most $C_1\sigma^9$ for a fixed $C_1>0$. Take
+\[
+ e_0=\frac{2M^4 C_1}{\gamma_s}\sigma^9 .
+\]
+The two initial smallness inequalities hold for all sufficiently small $\sigma$ by \lean{IterationStartup}{startup}, since $9>8$ and $9>5$. This explains the ninth power in the preparation hypothesis.
+
+In \lean{IterationPrepared}{Prepared}, the maps $P,q$, reference bounds and constants are fixed for the selected rotation. The return agrees with the chosen real map for $1\le I\le5$. The uniform step hypothesis applies to every trial with distance bound $d$ and any nonnegative error parameter, on every width $0<v\le v_0$ for some $v_0>0$. Thus we may choose one of the approximations with $7\sigma\le v_0$ satisfying the two inequalities above. This proves \lean{IterationPrepared}{Prepared.circle}. The strips may depend on the selected graph. Neither an analytic germ nor a sequence of corrections is assumed. Establishing the uniform estimates and constructing approximations with the specified complex defect for these particular graphs remain open in Lean.
+
+\paragraph{Iteration from the unperturbed circle.}
 Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
 \[
  e_{\rm new}\le C\delta^{-8}e^2,\qquad
