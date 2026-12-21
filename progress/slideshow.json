@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-52.md",
+ "report": "2026-12-21-progress-53.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "C2 · thermal confinement",
-   "title": "Deriving the strip estimate from a regular boundary",
+   "title": "Maxwellian confinement in the constructed core and shell",
    "lead": "The same bound K(1+H)/L controls the fractions of particle number and energy reaching the boundary.",
    "progress": "The proof includes phase volume preservation, time in a boundary strip and summation over speed intervals.",
-   "boundary": "Lean derives the collar bounds. The proposed tori still need regular defining functions.",
+   "boundary": "The same geometry gives the two-species guiding-centre windows. The finite-coil equilibrium remains open in Lean.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "607",
+     "value": "618",
      "label": "modules in the targeted audit"
     }
    ],

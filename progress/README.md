@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Maxwellian confinement in the constructed core and shell](2026-12-21-progress-53.md)
+
 [21 December 2026 — Deriving the strip estimate from a regular boundary](2026-12-21-progress-52.md)
 
 [21 December 2026 — Bounding both Maxwellian contact fractions in Lean](2026-12-21-progress-51.md)

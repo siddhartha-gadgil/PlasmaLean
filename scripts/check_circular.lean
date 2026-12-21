@@ -40,6 +40,7 @@ import PlasmaLean.Design.CircularMaxwellian
 import PlasmaLean.Design.CircularCellContact
 import PlasmaLean.Design.CircularFraction
 import PlasmaLean.Design.CircularRegularFraction
+import PlasmaLean.Design.CircularNestedExit
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -393,6 +394,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Lorentz.uniform_strip
 #print axioms PlasmaLean.Circular.Lorentz.regular_strip
 #print axioms PlasmaLean.Circular.Liouville.regular_fraction
+#print axioms PlasmaLean.Forms.EmbeddedTorus.flatten
+#print axioms PlasmaLean.Circular.Boundary.inward
+#print axioms PlasmaLean.Circular.Lorentz.both_sides
+#print axioms PlasmaLean.Circular.Boundary.oriented_patch
+#print axioms PlasmaLean.Circular.Boundary.glue
+#print axioms PlasmaLean.Circular.Construction.Flow.PhaseData.core_cell
+#print axioms PlasmaLean.Circular.Construction.Flow.PhaseData.nested_cells
+#print axioms PlasmaLean.Circular.Liouville.thermal_exit
+#print axioms PlasmaLean.Circular.Liouville.simultaneous_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.nested_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.maxwellian_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

@@ -365,3 +365,11 @@ The [regular-cell theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/
 Application to the constructed tori requires defining functions with these properties. The [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) records the remaining gaps.
 
 The targeted Lean 4.36.0 dependency closure covers 607 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,528 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Maxwellian confinement in the constructed core and shell
+
+The [construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNestedExit.lean) now gives Maxwellian first-exit bounds in both the core and the shell of the same nested vacuum tori as the two-species guiding-centre estimates. Lean constructs the [defining functions](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoreCell.lean) from the embeddings. The [finite-family theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularThermalExit.lean) allows any positive loss tolerance and observation times growing sublinearly with the field multiplier.
+
+This is collisionless vacuum confinement. The [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) separates this result from the finite-coil pressure equilibrium, collisional transport and stability problems.
+
+The targeted Lean 4.36.0 dependency closure covers 618 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,579 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -648,6 +648,17 @@ public import PlasmaLean.Design.CircularUniformStrip
 public import PlasmaLean.Design.CircularRegularNormal
 public import PlasmaLean.Design.CircularRegularStrip
 public import PlasmaLean.Design.CircularRegularFraction
+public import PlasmaLean.Design.CircularInward
+public import PlasmaLean.Design.CircularFlatten
+public import PlasmaLean.Design.CircularCoreCharts
+public import PlasmaLean.Design.CircularBothSides
+public import PlasmaLean.Design.CircularOrientedChart
+public import PlasmaLean.Design.CircularGlueBoundary
+public import PlasmaLean.Design.CircularShellFunction
+public import PlasmaLean.Design.CircularEuclidCell
+public import PlasmaLean.Design.CircularCoreCell
+public import PlasmaLean.Design.CircularThermalExit
+public import PlasmaLean.Design.CircularNestedExit
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
