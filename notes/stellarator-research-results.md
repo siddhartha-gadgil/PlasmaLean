@@ -31,7 +31,13 @@ This leads to an informal existence argument for a positive-volume trapped popul
 
 An independent [interval calculation](../scripts/check_circular_action.py) also brackets a first-order cancellation in a concrete low-frequency example.
 
-## Verification status
+## Lean formalization update
+
+[Proof map and remaining obligations](theory/circular-formalization.md) · [Main theorem](../PlasmaLean/Design/CircularTarget.lean)
+
+The circular vacuum field, periodic axis, nonresonant linearized equation and integral control selection compile in Lean. Physical return-map twist and confinement remain open. The first-response cancellation now has a proof independent of the numerical bracket.
+
+## Verification status at the original research commit
 
 - **Lean** — The new [action-error and finite-bounce inequalities](../PlasmaLean/Theory/Kinetic/RobustMirrorFaces.lean) compile. The targeted axiom audit passed.
 - **Mathematics** — The combined existence argument remains informal and requires further verification.

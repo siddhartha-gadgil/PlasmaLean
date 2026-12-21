@@ -38,7 +38,7 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
-**Circular vacuum axis (21 December, Q-41).** [Three research directions](notes/theory/circular-island.md) lead to an informal construction of a local trapped-particle island near a twisted magnetic axis. The field-error and finite-bounce inequalities compile in Lean. A practical coil set, a thermal fraction and the joint confinement theorem remain uncertified.
+**[Circular vacuum axis in Lean](notes/theory/circular-formalization.md) (21 December, Q-41).** The circular vacuum field, periodic axis, nonresonant linearized equation and integral control selection compile in Lean. Physical return-map twist and confinement remain open.
 
 **Helical mirrors and nested magnetic surfaces (9 December, N-218).** An informal construction gives a coil-generated Euclidean vacuum field with nested magnetic tori and a localized population of repeatedly bouncing guiding centres. Two helices give a whole-device Maxwellian lower bound c ε⁵, and a third improves the exponent to three. Effective thermal percentages, finite-pressure stability and engineering limits remain open. Standalone Lean proofs cover scalar field jets, clock estimates and auxiliary evolutionary examples. [Research brief](notes/reasoning/2026-12-09-conceptual-stellarator-design/05_research_brief.md)
 

@@ -1,0 +1,46 @@
+import PlasmaLean.Design.CircularTarget
+import PlasmaLean.Design.CircularMeridians
+import PlasmaLean.Theory.Circular.Pulse
+import PlasmaLean.Theory.Circular.Twist
+import Lean.Util.CollectAxioms
+
+/-! Audit all declarations from the circular construction and imported project modules, including definitions and generated
+lemmas. The only allowed logical axioms are Lean's standard classical foundations.
+This fails on sorryAx, native_decide trust, or any added project/model axiom. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut checked : Nat := 0
+  for (name, _) in env.constants.toList do
+    let owned := match env.getModuleIdxFor? name with
+      | some idx => (`PlasmaLean).isPrefixOf env.allImportedModuleNames[idx.toNat]!
+      | none => false
+    if owned then
+      let axioms ← collectAxioms name
+      for ax in axioms do
+        unless allowed.contains ax do
+          throwError "Unexpected axiom {ax} in {name}"
+      checked := checked + 1
+  if checked == 0 then
+    throwError "No project declarations found: audit did not run"
+  logInfo m!"Axiom audit passed for {checked} PlasmaLean declarations."
+open PlasmaLean.Circular
+#print axioms Construction.circular_target
+#print axioms Construction.stationary
+#print axioms Rotation.exists_low_frequency_zero
+#print axioms Rotation.driven_adjoint
+#print axioms Control.select_programs
+#print axioms Control.quadratic_eq
+#print axioms Control.quartic_eq
+#print axioms Bounce.all_times
+#print axioms Coil.finite_tolerance
+#print axioms Construction.negative_response
+#print axioms Construction.linearized
+#print axioms Control.quadratic_realized
+#print axioms Twist.exists_twist_band
+#print axioms Pulse.returns
+#print axioms Pulse.example_horizon
+#print axioms Coil.filament_bound
+#print axioms Coil.roundLayer
+#print axioms Coil.layer_spacing

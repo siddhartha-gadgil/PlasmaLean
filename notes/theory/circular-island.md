@@ -10,7 +10,7 @@
 | Produces | A common vacuum target for two different return maps and a way to tune both twists |
 | Difficulty | Research. Sizes of islands, energy bands, current and thresholds remain ineffective. |
 | Status | Informal argument for review, no device certificate |
-| Lean evidence | Only the separate error test in §7 has been checked in Lean |
+| Lean evidence | [N-circular-formal](circular-formalization.md) verifies the field, linearization and response selection. Nonlinear identification remains open. |
 | Audit evidence | No independent formal audit of the construction |
 | Last updated | 21 December 2026 |
 

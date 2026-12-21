@@ -1,53 +1,53 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress.md",
+ "report": "2026-12-21-progress-2.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "Q-41 · three research directions",
-   "title": "Can one field support a magnetic axis and a trapped-particle island?",
-   "lead": "A local vacuum construction tunes the two twists independently. A separate argument approximates the target with closed coils on two winding surfaces.",
-   "progress": "Lean checks sharp height shifts and finite-bounce budgets. An integer interval calculation brackets a first-order cancellation at turning angles between 1.5 and 2.5 radians.",
-   "boundary": "The geometric construction and invariant-curve argument are informal. Coil clearances, current, the physical time scale and thermal weight need quantitative checks.",
+   "eyebrow": "Q-41 · circular construction in Lean",
+   "title": "One vacuum field realizes a circular axis and a nonresonant linearization.",
+   "lead": "A regular turning angle cancels both first-response integrals. The proof uses endpoint signs and continuity.",
+   "progress": "Lean checks the explicit vacuum field, its variational equation and finite controls for the action integrals. A separate estimate bounds error for closed wires.",
+   "boundary": "The nonlinear return-map coefficients, invariant curves and a winding sheet fit for this field remain open.",
    "metrics": [
     {
-     "value": "1.5–2.5 rad",
-     "label": "turning-angle bracket"
+     "value": "3",
+     "label": "quadrupole rotations"
     },
     {
-     "value": "2",
-     "label": "winding surfaces"
+     "value": "2 − cos φ",
+     "label": "field strength on the axis"
     },
     {
-     "value": "2",
-     "label": "distinct return maps"
+     "value": "41",
+     "label": "modules in the targeted rebuild"
     }
    ],
    "cards": [
     {
-     "title": "Rigidity",
-     "text": "Relative winding obstructs exact quasisymmetry for exterior fields.",
-     "status": "Informal",
-     "kind": "partial"
+     "title": "Axis",
+     "text": "The direction field has a periodic unit-speed orbit.",
+     "kind": "checked",
+     "status": "Verified"
+    },
+    {
+     "title": "Controls",
+     "text": "Finite trigonometric programs set the quadratic and quartic responses.",
+     "kind": "checked",
+     "status": "Verified"
     },
     {
      "title": "Confinement",
-     "text": "Local control of the bounce action replaces a helical family that fails force balance.",
-     "status": "Informal",
-     "kind": "partial"
-    },
-    {
-     "title": "Coils",
-     "text": "Opposite currents regularize the contours on two winding surfaces.",
-     "status": "Informal",
-     "kind": "partial"
+     "text": "The action and map budgets still need physical bounds.",
+     "kind": "partial",
+     "status": "Conditional"
     }
    ],
    "evidence": [
     {
-     "label": "Research results and limits",
-     "href": "progress.html#circular-vacuum-axis-and-particle-confinement"
+     "label": "Checked claims and assumptions",
+     "href": "progress.html#what-the-construction-proves"
     }
    ]
   },

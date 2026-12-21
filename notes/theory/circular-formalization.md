@@ -1,0 +1,68 @@
+# The circular vacuum construction in Lean
+
+| Field | Value |
+|---|---|
+| ID | N-circular-formal |
+| Kind | Formalization and dependency audit |
+| Addresses | Q-41, Q-39, G-1, G-10 |
+| Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
+| Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
+| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, finite programs for the response integrals, conditional action and confinement theorems |
+| Difficulty | Research. Relating the control integrals to the two physical return maps remains open. |
+| Status | Verified components. Q-41 remains open. |
+| Lean evidence | [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
+| Last updated | 21 December 2026 |
+
+## Main theorem and its boundary
+
+The namespace prefix below is `PlasmaLean.Circular`. The [main theorem](../../PlasmaLean/Design/CircularTarget.lean) uses the concrete low-frequency example with angular potential $2\phi$, axial strength $2-\cos\phi$, three quadrupole rotations and amplitude $5/2$. It uses dimensionless coordinates and unit major radius. The theorem is existential. It gives no list of numerical coefficients or unique cancellation angle.
+
+The order of choices matters.
+
+1. Select a regular turning angle $0<\theta<\pi$ where both integrated linear responses vanish. In fact the response vanishes in **every** transverse direction. Select the reference frame at an interior angle $s$.
+2. Allow arbitrary baseline functions of the complete partial polynomials at the three stages. The first returns a triple of quadratic coefficients. The next two return scalar coefficients.
+3. Select a harmonic seed, finite cubic program, magnetic amplitude zero or one, and finite quintic program. Their sum is one harmonic Cartesian polynomial $P$. The field $2\nabla\phi+\nabla P$ satisfies the kernel's vacuum equations off the vertical axis, and the unit circle is a periodic orbit of its unit direction. Its strength and the field-line velocity linearization are proved for this same $P$.
+4. On the linearized equation, a nonzero displacement cannot return to itself after any positive integer number of turns. In the response model the corrected quadratic coefficients are $(-1,0,-1)$, the magnetic coefficient is nonzero and the corrected quartic average is one.
+
+The last two coefficients are **defined through the control integrals and supplied baselines**. Proving selection for all baselines avoids assuming their numerical values. It does not prove that these formulas are the increments of the Birkhoff coefficients of the physical maps. That identification is the central missing implication. The theorem does not quantify over a family of arbitrary energy windows. It implements one interior cancellation for the explicit low-frequency parameters.
+
+## Proof map
+
+| Statement | Lean evidence | Remaining boundary |
+|---|---|---|
+| Cauchy data have a unique finite harmonic extension | [Harmonic.harmonic and unique](../../PlasmaLean/Theory/Circular/Harmonic.lean), [FourierJet.harmonic_fourier](../../PlasmaLean/Theory/Circular/FourierJet.lean) | Algebraic existence does not control coefficient size. |
+| The Fourier seed and corrections give the specified field | [Seed.seed](../../PlasmaLean/Theory/Circular/Seed.lean), [PolynomialField.vacuum](../../PlasmaLean/Theory/Circular/PolynomialField.lean), [Construction.field_and_seed](../../PlasmaLean/Design/CircularConstruction.lean) | The polynomial target need not decay at infinity. |
+| Actual axial strength, Hessian and linearized field-line velocity | [Axis.axis_field, orbit, dRR, dRZ, dZR, dZZ](../../PlasmaLean/Design/CircularAxis.lean), [Axis.velocity_deriv](../../PlasmaLean/Design/CircularVelocity.lean), [Linear.physical and aperiodic](../../PlasmaLean/Theory/Circular/Linear.lean) | No invariant magnetic torus follows from linear nonresonance alone. |
+| Integral cancellation, with simple turning points | [Rotation.positive_near_floor and negative_near_peak](../../PlasmaLean/Theory/Circular/Rotation.lean), [Rotation.exists_low_frequency_zero](../../PlasmaLean/Theory/Circular/Continuity.lean) | Independent of the numerical bracket. No uniqueness or explicit width. |
+| First derivative of the moving-endpoint action | [Variation.Factored.variation](../../PlasmaLean/Theory/Circular/Variation.lean), [Axis.cylindrical_variations](../../PlasmaLean/Design/CircularStrength.lean), [Construction.stationary](../../PlasmaLean/Design/CircularTarget.lean) | Requires a differentiable family with the proved linear displacement, interior regularity and the stated square-root factorization. Existence of that nonlinear family from the ODE is not yet proved. |
+| Finite controls, with no distributional pulse in the output | [Control.pulse, quadratic_onto and fourth_onto](../../PlasmaLean/Theory/Circular/Control.lean), [Control.nearby](../../PlasmaLean/Theory/Circular/Transport.lean), [Control.select_programs](../../PlasmaLean/Theory/Circular/Selection.lean) | The source formulas still need derivation from the higher variations. |
+| A control is realized by its intended Cauchy coefficients | [Control.addition_jets and fourth_jets](../../PlasmaLean/Theory/Circular/Program.lean), [Control.quadratic_eq and quartic_eq](../../PlasmaLean/Theory/Circular/Response.lean) | Cauchy data fix the harmonic polynomial. The complete higher transverse Taylor comparison remains open. |
+| The cubic program actually drives the stated linear equation | [Rotation.adjoint_pos](../../PlasmaLean/Theory/Circular/Adjoint.lean), [Rotation.driven_adjoint](../../PlasmaLean/Theory/Circular/Fubini.lean), [Control.quadratic_realized](../../PlasmaLean/Theory/Circular/Pairing.lean) | The driven solution starts at zero displacement. Its identification as the second variation of the field-line flow remains open. |
+| Fourth angular moment and the twist test from the review | [Control.moment_frame and magnetic_moment](../../PlasmaLean/Theory/Circular/Moment.lean), [Twist.exists_twist_band](../../PlasmaLean/Theory/Circular/Twist.lean) | The area formula with a twice continuously differentiable remainder must still be derived from a geometric normal form. |
+
+The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After normalization their averages converge to the point response on a proper arc. A finite-dimensional subspace is closed, so the point response is in the span of **finite** integral responses. The program datatype then extracts a finite expression using addition and scaling. Two nonconformally related frames supply all quadratic directions. The same second frame has nonzero complex fourth moment. The proof of the zero uses a regularizing substitution, endpoint sign estimates and the intermediate value theorem. No external quadrature oracle occurs in either argument.
+
+## Finite time, invariant curves and coils
+
+[Pulse.returns](../../PlasmaLean/Theory/Circular/Pulse.lean) gives a shorter route to a finite-time result. For a return displacement $h$, suppose a linear observable increment $p$ annihilates the leading drift $Y$. Assume $\|p\|\le D$, $\|h\|\le V\epsilon$, $\|h-\epsilon Y\|\le K\epsilon^2$ and observable Taylor error at most $L\|h\|^2$. Up to the first possible exit, the change per return is at most $(LV^2+DK)\epsilon^2$. With a guarded image chart, the starting action gap must exceed $N$ times this bound. The proof includes the step that might cross the boundary. The 7000-step sanity example is explicit Euler rotation in the plane with outward drift. It is not a stellarator test.
+
+[Bounce.scaled_island and all_times](../../PlasmaLean/Theory/Circular/Bounce.lean) separately show how a supplied invariant set for an iterate, comparison error and between-return estimates imply trapping. They do not construct the invariant set. Neither a high-derivative iteration estimate nor Moser's invariant-curve theorem is invoked as an axiom.
+
+[Coil.roundLayer and layer_spacing](../../PlasmaLean/Design/CircularMeridians.lean) give actual closed meridians and separation between different radii. [Coil.filament_bound](../../PlasmaLean/Theory/Circular/Filaments.lean) controls the field error for the project's Biot–Savart integral with a supplied sheet fit and geometric bounds. [Coil.finite_tolerance](../../PlasmaLean/Theory/Circular/Coil.lean) is an abstract uniform midpoint estimate. Its rate is first order in inverse filament count. The round test layers alone do not generate the nonaxisymmetric target. Existence of suitable winding currents, accuracy in derivative norms, return-map persistence and practical current and gap constraints remain open.
+
+## Reproduction and next proof obligations
+
+With dependencies installed, build the four roots individually and run the targeted audit.
+
+```sh
+lake build PlasmaLean.Design.CircularTarget
+lake build PlasmaLean.Design.CircularMeridians
+lake build PlasmaLean.Theory.Circular.Pulse
+lake build PlasmaLean.Theory.Circular.Twist
+lake env lean scripts/check_circular.lean
+```
+
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the four roots and their project dependency closure. The entire PlasmaLean library was not rebuilt.
+
+For Q-41 the next proof should start with the nonlinear field-line flow and simple-root continuation, then derive the controlled higher variations in that family. The magnetic normal form, the bounce area expansion, construction of the exact return maps, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
