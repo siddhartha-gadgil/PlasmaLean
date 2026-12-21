@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Bounding the total size of poloidal derivative jumps](2026-12-21-progress-35.md)
+
 [21 December 2026 — Every poloidal section has at most countably many pressure corners](2026-12-21-progress-34.md)
 
 [21 December 2026 — One pressure field gives the correct integral on every path](2026-12-21-progress-33.md)

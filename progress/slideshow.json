@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-34.md",
+ "report": "2026-12-21-progress-35.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Every poloidal section has at most countably many pressure corners",
-   "lead": "At small jumps a countable family of Lipschitz graphs near the seed slope covers the possible corners. Each corner is detectable on its poloidal section.",
+   "title": "Bounding the total size of poloidal derivative jumps",
+   "lead": "For each fixed pressure drop the total gap between limiting poloidal slopes is bounded on every section. The bound follows from a quadratic estimate on the pressure potential.",
    "progress": "Small corners remain possible. Classical matching and exterior extension are open.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "551",
+     "value": "557",
      "label": "modules in the targeted audit"
     }
    ],

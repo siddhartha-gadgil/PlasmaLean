@@ -24,6 +24,7 @@ import PlasmaLean.Design.CircularPressureRegularity
 import PlasmaLean.Design.CircularAnchorDensity
 import PlasmaLean.Design.CircularPathPressure
 import PlasmaLean.Design.CircularCornerGraphs
+import PlasmaLean.Design.CircularPressureQuadratic
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -292,6 +293,14 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.separate_duals
 #print axioms Construction.Flow.transverse_diff
 #print axioms Construction.Flow.IrrationalTorus.corner_graphs
+#print axioms Construction.Flow.metric_second
+#print axioms Construction.Flow.cost_pair
+#print axioms Construction.Flow.contract_step
+#print axioms Construction.Flow.quadratic_upper
+#print axioms Construction.Flow.QuadraticUpper.support
+#print axioms Construction.Flow.QuadraticUpper.slope
+#print axioms Construction.Flow.QuadraticUpper.loop
+#print axioms Construction.Flow.IrrationalTorus.pressure_quadratic
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

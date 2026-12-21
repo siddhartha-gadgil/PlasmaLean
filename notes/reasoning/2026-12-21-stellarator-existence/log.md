@@ -221,3 +221,11 @@ The targeted Lean 4.36.0 dependency closure covers 546 project modules. The incr
 [The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses the equal length of the limiting surface fields to identify the possible directions of a singularity. Whether any singularities occur at a fixed small jump remains open, as does exterior extension.
 
 The targeted Lean 4.36.0 dependency closure covers 551 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,915 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Bounding the total size of poloidal derivative jumps
+
+For each fixed nonnegative normalized pressure drop, [Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPressureQuadratic.lean) a quadratic upper bound on the symmetric second difference of every viscosity period lift on either torus. The same constant B works on every section.
+
+[The sum of absolute gaps](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLoopJumps.lean) between any two limiting poloidal slopes at each point of a finite subset of one period is at most 2πB. This bounds the number of large jumps. Whether corners occur and whether a classical exterior field exists remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 557 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,933 project declarations using only standard Lean axioms. The full library was not rebuilt.
