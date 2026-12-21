@@ -16,7 +16,7 @@ namespace PlasmaLean.Circular.CoilControl.Newton
 
 open Real
 
-private theorem extract_one {c : ℤ → ℂ} (sc : Summable c) (j : ℤ) :
+theorem extract_one {c : ℤ → ℂ} (sc : Summable c) (j : ℤ) :
     coeff1 (fun x => ∑' i, c i * Complex.exp (Complex.I * i * x)) j = c j := by
   let : Fact (0 < 2*π) := ⟨by positivity⟩
   have h := congrFun (fourierCoeff_tsum_fourier_smul (T := 2*π) sc.norm) j

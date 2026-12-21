@@ -16,7 +16,7 @@ namespace PlasmaLean.Circular.CoilControl.Newton
 open Complex MeasureTheory
 open scoped ComplexConjugate
 
-private theorem coeff_conj {f g : ℝ → ℂ} (h : ∀ x, conj (f x) = g x) (j : ℤ) :
+theorem coeff_conj {f g : ℝ → ℂ} (h : ∀ x, conj (f x) = g x) (j : ℤ) :
     conj (coeff1 f j) = coeff1 g (-j) := by
   have hp : (0 : ℝ) ≤ 2 * Real.pi := by positivity
   unfold coeff1

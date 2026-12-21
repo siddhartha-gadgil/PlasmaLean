@@ -70,6 +70,7 @@ import PlasmaLean.Design.CircularCircleReduction
 import PlasmaLean.Design.CircularGraphGerm
 import PlasmaLean.Design.CircularDensityGerm
 import PlasmaLean.Design.CircularExactGerm
+import PlasmaLean.Design.CircularRotationScaled
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -709,6 +710,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.collar
 #print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.exact_collar
 #print axioms PlasmaLean.Circular.Construction.Flow.exact_germ_reduction
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.lower
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.majorant
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.quotient_decay
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Envelope.diff
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Band.recover
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.solve_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.cohomology
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.adjust
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.triangular
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scales
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scaled
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

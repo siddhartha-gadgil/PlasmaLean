@@ -609,3 +609,13 @@ Integrating the density vertically from $I=3$ gives a [differentiable periodic f
 The potential therefore descends to the cylinder. Analytic regularity of the graphs and vacuum continuation remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,011 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,191 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic corrections for the discrete rotation equation
+
+For the selected shift $\Omega$ put $\gamma=s^2|\tau|/(4\pi)$. The [signed divisor estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotationDivisor.lean) and [summable majorants](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotationMajor.lean) give a [zero-mean inverse](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotationInverse.lean) of $v(z+\Omega)-v(z)=f(z)$ for centred periodic data. For a strip loss $\sigma$ the respective bounds on $v$ and its derivative are $48\|f\|/(\gamma\sigma^2)$ and $384\|f\|/(\gamma\sigma^3)$.
+
+[The triangular system](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotationPair.lean) first removes the mean of the normal forcing, then chooses the free normal constant so that the tangential equation is solvable. [The scaled estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotationScaled.lean) assumes forcing bounded by $\gamma e$, shear bounded by $\gamma K$ and absolute mean shear at least $\gamma/K$. The normal and tangential corrections cost two and four powers of the inverse strip loss, respectively. Their derivatives cost one additional power.
+
+The nonlinear defect estimate and convergence to analytic graphs still require proof. The linear solve alone gives no estimate on the omitted normal mean.
+
+The targeted Lean 4.36.0 dependency closure covers 1,025 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,274 project declarations using only standard Lean axioms. The full library was not rebuilt.

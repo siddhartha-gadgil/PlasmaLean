@@ -14,7 +14,7 @@ noncomputable section
 namespace PlasmaLean.Circular.CoilControl.Newton
 open Set Filter Topology
 
-private theorem line_identity {f g : ℂ → ℂ} {s : ℝ}
+theorem line_identity {f g : ℂ → ℂ} {s : ℝ}
     (hf : ∀ z : ℂ, |z.im| < s → DifferentiableAt ℂ f z)
     (hg : ∀ z : ℂ, |z.im| < s → DifferentiableAt ℂ g z)
     (real : ∀ x : ℝ, f x = g x) {z : ℂ} (hz : |z.im| < s) : f z = g z := by
