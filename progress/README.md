@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Analytic inversion of angular transport on the torus](2026-12-21-progress-67.md)
+
 [21 December 2026 — Convergence of the pressure iteration and exact limiting graphs](2026-12-21-progress-66.md)
 
 [21 December 2026 — Ordering the poloidal periods by extrema](2026-12-21-progress-65.md)

@@ -485,3 +485,11 @@ The targeted Lean 4.36.0 dependency closure covers 783 project modules. The incr
 [First variations](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNewtonVariation.lean) and centering are verified separately. Constructing the sequences and deriving the analytic bounds remain open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 796 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,293 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Analytic inversion of angular transport on the torus
+
+[Lean constructs the zero-mean solution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularModeCohomology.lean) of the angular transport equation for bounded periodic holomorphic data with zero mean at a retained frequency. The proof gives explicit strip estimates for the solution and its derivative and preserves real values.
+
+[Fourier reconstruction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularModeExpand.lean) follows from the function hypotheses. The analytic estimates for the nonlinear pressure iteration remain to be derived.
+
+The targeted Lean 4.36.0 dependency closure covers 816 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,413 project declarations using only standard Lean axioms. The full library was not rebuilt.
