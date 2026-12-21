@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — All maximal pressure potentials agree to first order at critical anchors](2026-12-21-progress-31.md)
+
 [21 December 2026 — The pressure potential gives a global angular coordinate](2026-12-21-progress-30.md)
 
 [21 December 2026 — Viscosity pressure matching and uniform field control](2026-12-21-progress-29.md)

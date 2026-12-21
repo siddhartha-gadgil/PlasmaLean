@@ -189,3 +189,11 @@ The targeted Lean 4.36.0 dependency closure covers 522 project modules. The incr
 [The argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) transfers an almost-everywhere derivative bound to every line and constructs the inverse by matching levels. This gives global control of potential levels. Classical smoothness and exterior extension remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 526 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,811 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — All maximal pressure potentials agree to first order at critical anchors
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPressureRegularity.lean) that at unit amplitude and normalized pressure jumps between zero and one, every maximal-period dominated potential has the same derivative on a nonempty closed set of critical anchors. The resulting surface field is continuous there and satisfies exact pressure balance.
+
+[The selected viscosity solution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) has a continuous surface gradient on its differentiability set. It is continuously differentiable everywhere exactly when its negative also solves the viscosity equation. Establishing this reverse equation and extending the field into the exterior remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 535 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,846 project declarations using only standard Lean axioms. The full library was not rebuilt.

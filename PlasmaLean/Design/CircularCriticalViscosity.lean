@@ -75,11 +75,10 @@ private theorem critical_lower (ca : Continuous A)
   rw [ite_eq_left (Metric.mem_closedBall_self rp.le)] at le
   exact up.not_ge ((le_max_right _ _).trans le)
 
-theorem critical_viscosity (ca : Continuous A)
+theorem anchor_envelope (ca : Continuous A)
     (px : ∀ x t, A (x+2*π,t) = A (x,t)) (pt : ∀ x t, A (x,t+2*π) = A (x,t))
-    (best : IsGreatest {l | Allowed A l} m) :
-    ∃ F, PeriodLift A m F ∧ ViscosityEikonal A F := by
-  obtain ⟨p,hp⟩ := critical_anchor px pt best
+    (p : ℝ × ℝ) (hp : CriticalAnchor A m p) (h : PeriodLift A m H) :
+    ∃ F, PeriodLift A m F ∧ ViscosityEikonal A F ∧ F p = H p ∧ ∀ x, H x ≤ F x := by
   let D := {q : ℝ × ℝ | q-p ∈ angleGrid}
   have cl : IsClosed D := grid_closed.preimage (continuous_id.sub continuous_const)
   have crit : ∀ q ∈ D, CriticalAnchor A m q := by
@@ -92,7 +91,7 @@ theorem critical_viscosity (ca : Continuous A)
     rw [e,hu.grid_slack px pt]
     exact hp U hu d dp
   obtain ⟨M,b⟩ := bounded_metric ca px pt
-  obtain ⟨H,dom,hx,ht⟩ := best.1
+  obtain ⟨dom,hx,ht⟩ := h
   have dp : p ∈ D := by simp [D,angleGrid]
   obtain ⟨F,env⟩ := dom.greatest ⟨p,dp⟩ b
   have per : PeriodLift A m F := by
@@ -105,8 +104,18 @@ theorem critical_viscosity (ca : Continuous A)
         (by rintro ⟨x,t⟩; simp [Prod.mk_add_mk,D,angleGrid,add_sub_right_comm t])
         (by rintro ⟨x,t⟩; simp [Prod.mk_add_mk,ht])
       exact fun x t => by simpa [Prod.mk_add_mk] using eq (x,t)
-  refine ⟨F,per,(env.1.local_lipschitz ca).continuous,?_⟩
+  have le := env.2.2 H dom (fun _ _ => le_rfl)
+  refine ⟨F,per,⟨(env.1.local_lipschitz ca).continuous,?_⟩,(env.2.1 p dp).antisymm (le p),le⟩
   intro q G dg touch
   exact ⟨dominated_upper ca env.1 dg touch,critical_lower ca px pt per cl crit env dg touch⟩
+
+theorem critical_viscosity (ca : Continuous A)
+    (px : ∀ x t, A (x+2*π,t) = A (x,t)) (pt : ∀ x t, A (x,t+2*π) = A (x,t))
+    (best : IsGreatest {l | Allowed A l} m) :
+    ∃ F, PeriodLift A m F ∧ ViscosityEikonal A F := by
+  obtain ⟨p,hp⟩ := critical_anchor px pt best
+  obtain ⟨H,h⟩ := best.1
+  obtain ⟨F,per,sol,_,_⟩ := anchor_envelope ca px pt p hp h
+  exact ⟨F,per,sol⟩
 
 end PlasmaLean.Circular.Construction.Flow
