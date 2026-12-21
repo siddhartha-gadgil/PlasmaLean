@@ -458,12 +458,40 @@ by \lean{CollarTorus}{torus_collar}. For uniqueness there, every point of the th
 
 The combined result \lean{CollarConstruction}{vacuum_collar_construction} gives \lean{CollarConstruction}{CollarDrops} for the same field, analytic tori and common set of normalized drops. Each chosen trace has a unique real analytic vacuum extension on such a neighbourhood. The radius may depend on the torus and on the drop. The two fields are obtained separately, with no assertion of agreement throughout the intervening annulus.
 
-\paragraph{Stress balance.}
-Use $LB$ outside, with $B$ the glued extension of $O$, and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
+\paragraph{Divergence on the core.}
+Let $D$ be the core bounded by the selected torus $\Sigma$. We first prove
 \[
- (p_{\rm gas}+|Y|^2/(2\mu_0))\,{\rm Id}-Y\otimes Y/\mu_0
+ \int_D\operatorname{div}W\,\dd x=0
 \]
-has zero divergence. Its normal tractions agree by \eqref{balance}, so integration by parts gives zero distributional divergence across the interface as well. The tangential jump allows a sheet current, with zero net toroidal current by the two vanishing poloidal circulations. This proves Theorem~\ref{analyticmatch}.
+for every compactly supported $C^1$ vector field $W$ tangent to $\Sigma$. The formal proof uses the flow $\Phi_t$ of $W$. The restriction of $W$ to $\Sigma$ lifts to a periodic $C^1$ field on the angular plane, bounded by compactness. The lifted flow and uniqueness of the ambient flow give $\Phi_t(\Sigma)=\Sigma$. Since the ambient flow is bijective, a trajectory starting off the torus stays off it. Its path therefore stays in the same component of the complement. Applying this also to preimages gives $\Phi_t(D)=D$ by \lean{StressInvariant}{core_image}.
+
+The variational equation and \lean{StressJacobi}{determinant} give
+\[
+ \det D\Phi_t(x)=\exp\left(\int_0^t
+      \operatorname{div} W(\Phi_s(x))\,\dd s\right).
+\]
+By change of variables, its integral over $D$ is $|D|$ for $t\ge0$. The time derivative of the exponential is bounded on $[-1,1]\times\overline D$ by continuity and compactness. Differentiate under the integral at zero and use the constant right-hand value. This proves \lean{StressRate}{rate_zero} and \lean{StressIntegral}{core_div}.
+
+\paragraph{A tangential jump.}
+Let $U$ be the exterior field's two-sided collar. Suppose $F$ is divergence free and $C^1$ near $\overline D\cup\Sigma$, $G$ has the same properties on $U$, and $F-G$ is tangent along $\Sigma$. Write $Z=F$ on $D$ and $Z=G$ elsewhere in $D\cup U$. For a $C^1$ test $\psi$ compactly supported in $D\cup U$, localize $\psi F$ and $\psi G$ to compactly supported $C^1$ fields $A,C$ on all of space. In \lean{StressTest}{localize} the cutoffs are one near the intersections of $\operatorname{supp}\psi$ with $\overline D\cup\Sigma$ and $D^c\cup\Sigma$, respectively, and supported in the corresponding domains of definition. Hence $A-C$ is tangent to $\Sigma$ and
+\[
+ \dd\psi(Z)=\operatorname{div} C+
+       {\bf1}_D\operatorname{div}(A-C).
+\]
+Here the left side is extended by zero off the test domain. Both terms are integrable. The first integrates to zero by compact support and the second by the core identity. This proves \lean{StressWeak}{weak_jump}.
+
+\paragraph{Stress balance.}
+Use $L\V$ inside and $LB$ outside, with $B$ the glued extension of $O$. Write $Y$ for the piecewise field and $p_{\rm gas}$ for the piecewise pressure. Both fields are tangent on the interface, so $Y$ has zero weak divergence. For each constant vector $v$ consider the stress row
+\[
+ W_v=\left(p_{\rm gas}+\frac{|Y|^2}{2\mu_0}\right)v
+                -\frac{v\cdot Y}{\mu_0}Y .
+\]
+It has zero divergence in each phase by the vacuum equations and constant pressure (\lean{StressTensor}{row_div}). The coefficient of $v$ is continuous across $\Sigma$ since $|O|^2=|\V|^2+2t$ there and $L^2t=\mu_0(p_i-p_o)$. The remaining terms are tangent, so the row jump is tangent by \lean{StressJump}{row_jump}. The same test argument applies to each row. Thus for every such $\psi$ and $v$,
+\[
+ \int\dd\psi(Y)\,\dd x=0,\qquad
+ \int\dd\psi(W_v)\,\dd x=0 .
+\]
+This gives \lean{StressBalance}{Equilibrium} on $D\cup U$ by \lean{StressSheet}{sheet_balance}. For each fixed toroidal angle, integrating the potential derivative over a poloidal turn gives zero on both sides by \lean{StressPeriod}{seed_period} and \lean{StressPeriod}{trace_period}. These are the two circulation assertions of \lean{StressRealized}{Realized}. In particular the tangential jump allows a sheet current with zero net toroidal current. This proves Theorem~\ref{analyticmatch}.
 
 
 \subsection{Closing the vacuum region}
