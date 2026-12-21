@@ -29,10 +29,16 @@ variable {R z : ℝ → ℝ → ℝ} {ι : ℝ}
 def QuarticPeriod (m : ℝ → ℝ) : Prop :=
   ∃ a b c d : ℝ, 0 < a ∧ b < 0 ∧ ∀ t : ℝ, m t = 4*π+t*a+t^2*b+t^3*c+t^4*d
 
-theorem IrrationalTorus.quartic_pressure (h : IrrationalTorus p R z ι) (hh : IsHarmonic p) :
+def PressureJet (K B : ℝ × ℝ → Space) (m : ℝ → ℝ) : Prop :=
+  ∃ (X Y : ℝ × ℝ → Space) (a b c d : ℝ),
+    TraceForm K X 13 a ∧ TraceForm K Y 9 b ∧
+    (∀ q, ⟪X q,B q⟫ = 1 ∧ ⟪Y q,B q⟫ = -‖X q‖^2 / 2) ∧
+    ∀ t : ℝ, m t = 4*π+t*a+t^2*b+t^3*c+t^4*d
+
+theorem IrrationalTorus.quartic_pressure_jet (h : IrrationalTorus p R z ι) (hh : IsHarmonic p) :
     let K := torusMap R z
     ∃ (C : ℝ) (U : ℝ → ℝ × ℝ → Space) (m : ℝ → ℝ), 0 < C ∧
-      U 0 = target p ∘ K ∧ m 0 = 4*π ∧ QuarticPeriod m ∧
+      U 0 = target p ∘ K ∧ m 0 = 4*π ∧ QuarticPeriod m ∧ PressureJet K (target p ∘ K) m ∧
       (∀ t, TraceForm K (U t) 1 (m t)) ∧
       ∀ᶠ t : ℝ in 𝓝 0, 0 < m t ∧ ∀ q, U t q ≠ 0 ∧
         |‖U t q‖^2 - ‖target p (K q)‖^2 - 2*t| ≤ C*|t|^5 := by
@@ -48,7 +54,7 @@ theorem IrrationalTorus.quartic_pressure (h : IrrationalTorus p R z ι) (hh : Is
   let m := fun t : ℝ => 4*π+t*a+t^2*b+t^3*c+t^4*d
   have init : m 0 = 4*π := by simp [m]
   have cm : Continuous m := by unfold m; fun_prop
-  refine ⟨10*M,U,m,by positivity,by ext; simp [U],init,?_,?_,?_⟩
+  refine ⟨10*M,U,m,by positivity,by ext; simp [U],init,?_,?_,?_,?_⟩
   · refine ⟨a,b,c,d,?_,?_,fun _ => rfl⟩
     · obtain ⟨q,e⟩ := (hx.of_le (by norm_num : 1 ≤ 13)).contact (h.seed_form hh)
         (by positivity)
@@ -67,6 +73,7 @@ theorem IrrationalTorus.quartic_pressure (h : IrrationalTorus p R z ι) (hh : Is
       have pos : 0 ≤ b/(4*π)*‖target p (K q)‖^2 := by positivity
       change b/(4*π)*‖target p (K q)‖^2 = _ at dot
       linarith [sq_pos_of_ne_zero (norm_ne_zero_iff.mpr nz)]
+  · exact ⟨X,Y,a,b,c,d,hx,hy,fun q => ⟨(eq q).1,(eq q).2.1⟩,fun _ => rfl⟩
   · intro t
     exact ((((h.seed_form hh).add ((hx.of_le (by norm_num : 1 ≤ 13)).smul t)).add
       ((hy.of_le (by norm_num : 1 ≤ 9)).smul (t^2))).add
@@ -96,5 +103,15 @@ theorem IrrationalTorus.quartic_pressure (h : IrrationalTorus p R z ι) (hh : Is
   rw [zero,norm_zero] at err
   change 10*M*|t|^5-2*t < 1/A at st
   linarith [(abs_le.mp err).1]
+
+theorem IrrationalTorus.quartic_pressure (h : IrrationalTorus p R z ι) (hh : IsHarmonic p) :
+    let K := torusMap R z
+    ∃ (C : ℝ) (U : ℝ → ℝ × ℝ → Space) (m : ℝ → ℝ), 0 < C ∧
+      U 0 = target p ∘ K ∧ m 0 = 4*π ∧ QuarticPeriod m ∧
+      (∀ t, TraceForm K (U t) 1 (m t)) ∧
+      ∀ᶠ t : ℝ in 𝓝 0, 0 < m t ∧ ∀ q, U t q ≠ 0 ∧
+        |‖U t q‖^2 - ‖target p (K q)‖^2 - 2*t| ≤ C*|t|^5 := by
+  obtain ⟨C,U,m,cp,init,m0,poly,_,form,small⟩ := h.quartic_pressure_jet hh
+  exact ⟨C,U,m,cp,init,m0,poly,form,small⟩
 
 end PlasmaLean.Circular.Construction.Flow

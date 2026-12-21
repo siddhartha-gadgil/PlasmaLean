@@ -37,11 +37,11 @@ theorem IrrationalTorus.seed_period_obstruction (h : IrrationalTorus p R z ι)
     fx ft law
   exact (h.critical_trace hh ht).1.ne (x.critical h.2.2.2.2.1 b ht)
 
-theorem IrrationalTorus.critical_expansion (h : IrrationalTorus p R z ι)
+theorem IrrationalTorus.critical_expansion_jet (h : IrrationalTorus p R z ι)
     (hh : IsHarmonic p) :
     let K := torusMap R z
     let B := target p ∘ K
-    ∃ (C : ℝ) (m : ℝ → ℝ), 0 < C ∧ QuarticPeriod m ∧
+    ∃ (C : ℝ) (m : ℝ → ℝ), 0 < C ∧ QuarticPeriod m ∧ PressureJet K B m ∧
       ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < m t ∧
         |criticalPeriod (pressureMetric K B t) / m t - 1| ≤ C*t^5 := by
   intro K B
@@ -55,8 +55,8 @@ theorem IrrationalTorus.critical_expansion (h : IrrationalTorus p R z ι)
     have sq := pow_le_pow_left₀ zero_le_one b 2
     rw [mul_pow,one_pow] at sq
     exact sq.trans (mul_le_mul_of_nonneg_right (ba q) (sq_nonneg _))
-  obtain ⟨D,U,m,pd,_,_,poly,form,small⟩ := h.quartic_pressure hh
-  refine ⟨A*D,m,by positivity,poly,?_⟩
+  obtain ⟨D,U,m,pd,_,_,poly,jet,form,small⟩ := h.quartic_pressure_jet hh
+  refine ⟨A*D,m,by positivity,poly,jet,?_⟩
   have near : ∀ᶠ t : ℝ in 𝓝 0, A*(D*t^5) < 1/2 := by
     have c : Continuous (fun t : ℝ => A*(D*t^5)) := by fun_prop
     exact c.continuousAt.eventually (gt_mem_nhds (by norm_num : A*(D*(0:ℝ)^5) < 1/2))
@@ -82,5 +82,15 @@ theorem IrrationalTorus.critical_expansion (h : IrrationalTorus p R z ι)
   · rw [sub_le_iff_le_add,div_le_iff₀ data.1]
     unfold e at hi
     linarith
+
+theorem IrrationalTorus.critical_expansion (h : IrrationalTorus p R z ι)
+    (hh : IsHarmonic p) :
+    let K := torusMap R z
+    let B := target p ∘ K
+    ∃ (C : ℝ) (m : ℝ → ℝ), 0 < C ∧ QuarticPeriod m ∧
+      ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < m t ∧
+        |criticalPeriod (pressureMetric K B t) / m t - 1| ≤ C*t^5 := by
+  obtain ⟨C,m,cp,poly,_,approx⟩ := h.critical_expansion_jet hh
+  exact ⟨C,m,cp,poly,approx⟩
 
 end PlasmaLean.Circular.Construction.Flow

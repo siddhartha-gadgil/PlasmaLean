@@ -600,6 +600,7 @@ public import PlasmaLean.Design.CircularPressureTrace
 public import PlasmaLean.Design.CircularCoreObstruction
 public import PlasmaLean.Design.CircularPressureLaw
 public import PlasmaLean.Design.CircularPressureAE
+public import PlasmaLean.Design.CircularAngularResponse
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

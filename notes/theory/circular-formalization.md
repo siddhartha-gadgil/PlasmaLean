@@ -7,12 +7,59 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Exact almost-everywhere pressure balance with fixed interior, maximal toroidal period with fifth-order enclosure, exact pressure balance with two free traces, a conditional obstruction to filling the core, fifth-order pressure error with the inner field fixed, unique two-sided global field lines throughout nested open regions, embedded C1 with zero net toroidal current and absolute rotational transform at least 1/3 on two radially separated $C^2$ embedded irrational field tori, two local thermal bands for any finite horizon at sufficiently large field amplitude, positive-volume births confined for inverse-square Littlejohn time, Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, an open energy band with moving nondegenerate action maxima and periodic longitudinal bounces, nested invariant section boundaries, rotation on arbitrarily small section curves and field-line stability through all forward turns |
+| Produces | Strong first variation of the maximal-period field and a bound on large direction changes, exact almost-everywhere pressure balance with fixed interior, maximal toroidal period with fifth-order enclosure, exact pressure balance with two free traces, a conditional obstruction to filling the core, fifth-order pressure error with the inner field fixed, unique two-sided global field lines throughout nested open regions, embedded C1 with zero net toroidal current and absolute rotational transform at least 1/3 on two radially separated $C^2$ embedded irrational field tori, two local thermal bands for any finite horizon at sufficiently large field amplitude, positive-volume births confined for inverse-square Littlejohn time, Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, an open energy band with moving nondegenerate action maxima and periodic longitudinal bounces, nested invariant section boundaries, rotation on arbitrarily small section curves and field-line stability through all forward turns |
 | Difficulty | Research. The small-twist circle theorem is proved in Lean. Particle twist, device-scale thermal coverage and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [pressure_ae](../../PlasmaLean/Design/CircularPressureAE.lean), [critical_expansion](../../PlasmaLean/Design/CircularCriticalExpansion.lean), [exterior_pressure](../../PlasmaLean/Design/CircularExteriorPressure.lean), [period_constraint](../../PlasmaLean/Design/CircularPressureLaw.lean), [balanced_traces](../../PlasmaLean/Design/CircularBalancedTraces.lean), [core_obstruction](../../PlasmaLean/Design/CircularCoreObstruction.lean), [IrrationalTorus.pressure_trace](../../PlasmaLean/Design/CircularPressureTrace.lean), [confined_construction](../../PlasmaLean/Design/CircularConfinedConstruction.lean), [joint_construction](../../PlasmaLean/Design/CircularJointConstruction.lean), [separated_torus_construction](../../PlasmaLean/Design/CircularTorusConstruction.lean), [radial_width_construction](../../PlasmaLean/Design/CircularWidthConstruction.lean), [thermal_band_construction](../../PlasmaLean/Design/CircularThermalConstruction.lean), [birth_pulse_construction](../../PlasmaLean/Design/CircularBirthConstruction.lean), [reduced_drift_construction](../../PlasmaLean/Design/CircularReducedDrift.lean), [energy_band_construction](../../PlasmaLean/Design/CircularEnergyBand.lean), [PeakBand](../../PlasmaLean/Design/CircularPeakBand.lean), [stable_axis_construction](../../PlasmaLean/Design/CircularStableConstruction.lean), [circle_theorem](../../PlasmaLean/Design/CircularCircleTheorem.lean), [MagneticTwist.moving_corrections](../../PlasmaLean/Design/CircularMovingCorrections.lean), [residual_bounds](../../PlasmaLean/Design/CircularResidualBounds.lean), [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean), [StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean), [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [angular_response](../../PlasmaLean/Design/CircularAngularResponse.lean), [strong_response](../../PlasmaLean/Design/CircularStrongResponse.lean), [pressure_ae](../../PlasmaLean/Design/CircularPressureAE.lean), [critical_expansion](../../PlasmaLean/Design/CircularCriticalExpansion.lean), [exterior_pressure](../../PlasmaLean/Design/CircularExteriorPressure.lean), [period_constraint](../../PlasmaLean/Design/CircularPressureLaw.lean), [balanced_traces](../../PlasmaLean/Design/CircularBalancedTraces.lean), [core_obstruction](../../PlasmaLean/Design/CircularCoreObstruction.lean), [IrrationalTorus.pressure_trace](../../PlasmaLean/Design/CircularPressureTrace.lean), [confined_construction](../../PlasmaLean/Design/CircularConfinedConstruction.lean), [joint_construction](../../PlasmaLean/Design/CircularJointConstruction.lean), [separated_torus_construction](../../PlasmaLean/Design/CircularTorusConstruction.lean), [radial_width_construction](../../PlasmaLean/Design/CircularWidthConstruction.lean), [thermal_band_construction](../../PlasmaLean/Design/CircularThermalConstruction.lean), [birth_pulse_construction](../../PlasmaLean/Design/CircularBirthConstruction.lean), [reduced_drift_construction](../../PlasmaLean/Design/CircularReducedDrift.lean), [energy_band_construction](../../PlasmaLean/Design/CircularEnergyBand.lean), [PeakBand](../../PlasmaLean/Design/CircularPeakBand.lean), [stable_axis_construction](../../PlasmaLean/Design/CircularStableConstruction.lean), [circle_theorem](../../PlasmaLean/Design/CircularCircleTheorem.lean), [MagneticTwist.moving_corrections](../../PlasmaLean/Design/CircularMovingCorrections.lean), [residual_bounds](../../PlasmaLean/Design/CircularResidualBounds.lean), [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean), [StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean), [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
+
+## First variation of the exterior field in mean square
+
+Fix either bounding torus and take the interior field $B$ at unit amplitude. Let $t>0$ be half the prescribed change in squared field strength. For every $t$ the [existence theorem](../../PlasmaLean/Design/CircularStrongResponse.lean) supplies an exterior trace $O_t$ at the maximal toroidal period, with exact pressure matching almost everywhere. The [angular response theorem](../../PlasmaLean/Design/CircularAngularResponse.lean) gives a single $C^{13}$ closed tangent field $X$ with $B\cdot X=1$ such that **every selection** of these traces satisfies
+
+$$
+\lim_{t\downarrow 0}\int_Q
+\left\|\frac{O_t-B}{t}-X\right\|^2\,dq=0,
+\qquad Q=(-\pi,\pi]^2 .
+$$
+
+No continuity of the selection in $t$ is assumed. For each fixed $\varepsilon>0$ one also has
+
+$$
+\left|\left\{q\in Q:
+\left\|\widehat{O_t}(q)-\widehat B(q)\right\|\geq\varepsilon
+\right\}\right|=o(t^2).
+$$
+
+Here hats denote normalization to unit length, with the zero vector sent to zero. The measure is angular Lebesgue area. These estimates constrain the vector direction as well as the magnitude. They allow large deviations on small sets and give no uniform derivative bound for $O_t$.
+
+### Weighted energy and the transverse term
+
+Write $D=(\iota,1)$ and $dK(D)=wB$. The [clock](../../PlasmaLean/Design/CircularTraceLift.lean) $w$ is bounded below by a positive constant. If the potential of a trace $O$ has poloidal and toroidal increments $(0,m)$, [integration on the angular cell](../../PlasmaLean/Design/CircularCellIntegral.lean) gives $\int_Q w O\cdot B=2\pi m$. With $m_*(t)$ the maximal period and $4\pi+at+bt^2+ct^3+dt^4$ its quartic approximation, [the energy identity](../../PlasmaLean/Design/CircularTraceEnergy.lean) is
+
+$$
+E(t)=\int_Q w\|O_t-B\|^2=4\pi(4\pi+at-m_*(t)),\qquad
+\int_Q w\|X\|^2=-4\pi b .
+$$
+
+The first two signed equations give $\int_Q w=2\pi a$ and the second identity. The fifth-order period estimate thus determines the limit of $E(t)/t^2$. To obtain convergence to the vector $X$ we also need the mixed term.
+
+Write $X=dK(V)$ using [tangent coordinates](../../PlasmaLean/Design/CircularTangentCoordinates.lean). Solve $dH(D)=w(V_1-\iota V_2)$ with zero poloidal increment. Put $\beta=w V_2+\partial_1 H$. For a trace $O$ with Lipschitz potential $F$, [the transverse test](../../PlasmaLean/Design/CircularTransverseTest.lean) gives
+
+$$
+\int_Q w (X-\beta B)\cdot O =
+\int_Q (\partial_2 H\,\partial_1 F-\partial_1 H\,\partial_2 F)=0.
+$$
+
+The [integration by parts](../../PlasmaLean/Design/CircularCellWedge.lean) uses symmetry of the second derivatives of $H$ and the zero poloidal increments. Testing $O_t$, $B$ and $X$ and using pressure balance gives, for $M\geq\sup|\beta|$,
+
+$$
+0\leq\int_Q w\|O_t-B-tX\|^2
+\leq (1+tM)E(t)-t^2\int_Q w\|X\|^2 .
+$$
+
+After division by $t^2$ the [upper bound](../../PlasmaLean/Design/CircularResponseBound.lean) tends to zero. Removing the clock weight and applying the measure bound to the remainder gives the two conclusions above. The regularity and volume-extension questions remain open.
 
 ## Exact one-sided pressure balance almost everywhere
 
@@ -645,7 +692,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 
 ## Reproduction and next proof obligations
 
-With dependencies installed, build the twelve roots individually and run the targeted audit.
+With dependencies installed, build the thirteen roots individually and run the targeted audit.
 
 ```sh
 lake build PlasmaLean.Design.CircularConfinedConstruction
@@ -653,6 +700,7 @@ lake build PlasmaLean.Design.CircularPressureTrace
 lake build PlasmaLean.Design.CircularCoreObstruction
 lake build PlasmaLean.Design.CircularPressureLaw
 lake build PlasmaLean.Design.CircularPressureAE
+lake build PlasmaLean.Design.CircularAngularResponse
 lake build PlasmaLean.Design.CircularCutBound
 lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
@@ -663,6 +711,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, the pinned external dependencies and the previous targeted build. It rebuilt the affected dependencies and the new modules with warnings as errors. The twelve roots cover 490 modules and 5,655 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, the pinned external dependencies and the previous targeted build. It rebuilt the affected dependencies and the new modules with warnings as errors. The thirteen roots cover 500 modules and 5,727 project declarations. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the local action geometry and longitudinal bounces hold on an open energy band. The magnetic invariant-curve proof is complete for the target. The bounce area expansion, all-time particle trapping and reconstruction using winding currents are distinct remaining obligations. Until these implications are discharged the results do not certify a stable plasma island, a plasma-wide thermal fraction or engineering feasibility.

@@ -20,7 +20,7 @@ open scoped Topology
 open Fields
 open scoped RealInnerProductSpace
 
-private theorem surface_gram_pos {L : ℝ × ℝ →L[ℝ] Space} (hi : Function.Injective L) :
+theorem surface_gram_pos {L : ℝ × ℝ →L[ℝ] Space} (hi : Function.Injective L) :
     0 < ⟪L (1,0), L (1,0)⟫ * ⟪L (0,1), L (0,1)⟫ - ⟪L (1,0), L (0,1)⟫^2 := by
   let A := L (1,0)
   let B := L (0,1)

@@ -173,3 +173,11 @@ The targeted Lean 4.36.0 dependency closure covers 473 project modules. The incr
 [The maximal toroidal period](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCriticalExpansion.lean) is attained, exceeds the original period and agrees with the quartic prediction to fifth order at small positive jumps. Every classical solution in this class must use the maximal period. At the original period almost-everywhere solutions exist but a twice continuously differentiable potential is impossible. [Proof notes](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explain why classical matching at the maximal period and extension into a volume remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 490 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,655 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — The exterior field has a common first variation in mean square
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAngularResponse.lean) that all selections of maximal-period exterior traces on either bounding torus have the same first-order response in angular mean square. For any fixed positive threshold, the angular area where the normalized field direction changes by at least that threshold is little-o of the squared normalized pressure jump.
+
+[The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) combines an exact energy identity with a signed return equation and integration by parts for Lipschitz potentials. Large deviations can still occur on narrow sets. Uniform regularity and extension to an exterior volume remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 500 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,727 project declarations using only standard Lean axioms. The full library was not rebuilt.

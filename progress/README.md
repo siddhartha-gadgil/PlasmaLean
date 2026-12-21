@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — The exterior field has a common first variation in mean square](2026-12-21-progress-28.md)
+
 [21 December 2026 — Exact pressure balance almost everywhere with the interior fixed](2026-12-21-progress-27.md)
 
 [21 December 2026 — Fifth-order pressure error with the interior field fixed](2026-12-21-progress-26.md)

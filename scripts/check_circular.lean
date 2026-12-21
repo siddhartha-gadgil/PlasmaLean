@@ -17,6 +17,7 @@ import PlasmaLean.Design.CircularPressureObstruction
 import PlasmaLean.Design.CircularCoreObstruction
 import PlasmaLean.Design.CircularPressureLaw
 import PlasmaLean.Design.CircularPressureAE
+import PlasmaLean.Design.CircularAngularResponse
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -239,6 +240,12 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.IrrationalTorus.critical_expansion
 #print axioms Construction.Flow.IrrationalTorus.seed_period_obstruction
 #print axioms Construction.Flow.IrrationalTorus.pressure_ae
+#print axioms Construction.Flow.cell_wedge
+#print axioms Construction.Flow.ClosedLift.energy
+#print axioms Construction.Flow.IrrationalTorus.transverse_test
+#print axioms Construction.Flow.IrrationalTorus.critical_field
+#print axioms Construction.Flow.IrrationalTorus.strong_response
+#print axioms Construction.Flow.IrrationalTorus.angular_response
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
