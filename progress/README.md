@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Smooth finite-width currents with exactly the same exterior field](2026-12-21-progress-57.md)
+
 [21 December 2026 — Computing the circulation of an external coil on both vacuum tori](2026-12-21-progress-56.md)
 
 [21 December 2026 — Realizing the incident field with Biot–Savart filaments](2026-12-21-progress-55.md)

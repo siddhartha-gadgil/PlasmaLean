@@ -397,3 +397,11 @@ The targeted Lean 4.36.0 dependency closure covers 652 project modules. The incr
 The [pressure correction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMeridianFilaments.lean) now uses the computed periods. The moving-boundary estimates, layer representation and trace and pressure identities remain hypotheses. Adding the test field need not preserve the original tori.
 
 The targeted Lean 4.36.0 dependency closure covers 667 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,960 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Smooth finite-width currents with exactly the same exterior field
+
+[Smooth replacement](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWireRealization.lean) is now verified for disjoint admissible loops. For all sufficiently small positive radii Lean constructs smooth currents supported in disjoint closed neighbourhoods, proves current conservation and Maxwell’s equations everywhere, and preserves the field exactly outside those neighbourhoods.
+
+[The pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWirePressure.lean) keeps the same shape and current coefficients for every such radius. It assumes the pressure derivative, Fredholm property, layer representation and trace and pairing identities. Current density limits and the specific thermoelectric profile remain separate questions.
+
+The targeted Lean 4.36.0 dependency closure covers 679 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,017 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -44,6 +44,7 @@ import PlasmaLean.Design.CircularNestedExit
 import PlasmaLean.Design.CircularCoilPassage
 import PlasmaLean.Design.CircularCoilFilaments
 import PlasmaLean.Design.CircularMeridianNested
+import PlasmaLean.Design.CircularWirePressure
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -445,6 +446,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.chart_subtract
 #print axioms PlasmaLean.Circular.CoilControl.normalize_link
 #print axioms PlasmaLean.Circular.CoilControl.linked_filaments
+#print axioms PlasmaLean.Circular.CoilControl.wire_profile
+#print axioms PlasmaLean.Circular.CoilControl.wire_volume
+#print axioms PlasmaLean.Circular.CoilControl.wire_maxwell
+#print axioms PlasmaLean.Circular.CoilControl.wire_conservation
+#print axioms PlasmaLean.Circular.CoilControl.wire_exterior
+#print axioms PlasmaLean.Circular.CoilControl.wire_jet
+#print axioms PlasmaLean.Circular.CoilControl.smooth_wires
+#print axioms PlasmaLean.Circular.CoilControl.linked_wires
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
