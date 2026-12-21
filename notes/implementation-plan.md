@@ -4144,3 +4144,11 @@ The [coupled diffusion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/mai
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRenewal.lean) finite telescoping, conservation and the steady power comparison under the aggregate bounds. The stochastic estimates are on paper. The bath pressures are maintained externally in the model. Self-consistent electric fields and local charge balance remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 570 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,146 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Balancing thermal charge transport with two voltages
+
+Two smooth [voltage layers](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/ambipolar.tex) give zero mean thermal charge current through both pressure sheets in the prescribed transport model. A [short flight estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/downhill.tex) gives the signs needed on the boundary of the voltage rectangle. The heat comparison includes work on the thermal tags.
+
+[Lean selects the same voltages for both currents and the heat budgets](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAmbipolar.lean) from the continuity, sign and uniform power hypotheses. The stochastic estimates are on paper. Local neutrality, electric stress and fast alpha charge transport remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 572 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,173 project declarations using only standard Lean axioms. The full library was not rebuilt.

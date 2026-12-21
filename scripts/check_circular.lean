@@ -33,6 +33,7 @@ import PlasmaLean.Design.CircularScaledLosses
 import PlasmaLean.Design.CircularWinding
 import PlasmaLean.Design.CircularPassage
 import PlasmaLean.Design.CircularRenewal
+import PlasmaLean.Design.CircularAmbipolar
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -348,6 +349,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Renewal.debit_bound
 #print axioms PlasmaLean.Circular.Renewal.power_limit
 #print axioms PlasmaLean.Circular.Renewal.with_renewal
+#print axioms PlasmaLean.Circular.Ambipolar.simultaneous
+#print axioms PlasmaLean.Circular.Ambipolar.restricted
+#print axioms PlasmaLean.Circular.Ambipolar.joint
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

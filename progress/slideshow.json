@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-45.md",
+ "report": "2026-12-21-progress-46.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · thermal exchange",
-   "title": "Heat exchange across the pressure sheet",
-   "lead": "Thermal particles now change collision baths whenever they cross the pressure sheet.",
-   "progress": "The paper bounds signed transfer including all returns. Lean checks the heat budgets given the aggregate estimates.",
-   "boundary": "The model uses prescribed baths and replacement. Local charge balance and the electric field remain open.",
+   "eyebrow": "G-8 · ambipolarity",
+   "title": "Balancing thermal charge transport with two voltages",
+   "lead": "A pair of smooth voltage layers cancels the mean thermal charge current through each face.",
+   "progress": "Lean selects both voltages together with the heat budgets given the sign and power estimates.",
+   "boundary": "The model omits electric stress, local charge balance and the fast alpha current.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "570",
+     "value": "572",
      "label": "modules in the targeted audit"
     }
    ],
