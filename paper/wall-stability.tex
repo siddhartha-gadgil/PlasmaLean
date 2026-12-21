@@ -1,0 +1,98 @@
+\section{A close conducting wall and a small allowed current}\label{wallstability}
+
+At zero poloidal circulation the two fields can point along the same line. We now use the freedom in the winding a second time. A small change of winding turns the exterior field across the interior field everywhere. This gives two independent tangential derivatives of the normal displacement. A thin vacuum layer then controls the low frequencies, including a mean which would be missed by using single-valued test potentials alone. The role of noncollinearity in local well-posedness is familiar from \cite{ST}. The question here is the sign of the energy.
+
+\begin{theorem}\label{stablewall}
+Fix the outer plasma interface of Corollary~\ref{oneamplitude}, a pressure difference $p_i>0$ against vacuum, a positive upper bound $I_{\max}$ on the magnitude of the net toroidal plasma current, and the particle data there. For every sufficiently large $L$ there is a choice of the vacuum field outside the same plasma such that
+\begin{enumerate}
+\item the normal stress balances, the net toroidal plasma current has magnitude strictly between zero and $I_{\max}$, and the interior field and particle estimates are unchanged,
+\item with a sufficiently close passive fixed perfectly conducting wall on an exterior magnetic torus and fixed vacuum cut fluxes, the static ideal MHD potential energy has nonnegative second variation for all smooth displacements. It controls the squared $H^{1/2}$ norm of the normal displacement.
+\end{enumerate}
+There is also a potential energy bound for finite graph deformations as specified below. The permitted wall distance can depend on $L$ and the chosen field. This theorem makes no stability assertion at exactly zero net current.
+\end{theorem}
+
+\subsection{Separating the two fields}
+Put $t=\mu_0p_i/L^2$. Choose $\omega=\iota+\delta\in\mathcal D$ with $\delta$ of the sign of $\iota$ and $t^{2/3}\le|\delta|\le2t^{2/3}$. Such a choice exists for every sufficiently small $t$ by the excluded length estimate of Section~\ref{analyticpressure}. Keep the solution with both periods free. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
+\begin{equation}\label{separationwall}
+ F_x-F_{0,x}=\delta/A+O(t+\delta^2),\qquad
+ H_p(x,u,F_x,t)-\iota=H_{pp,0}\delta/A+O(t+\delta^2).
+\end{equation}
+Indeed the initial $E$ is $O(t)$ and $R=-\delta+O(t)$. On a fixed smaller strip the first $v$ is $O(t)$ through one derivative, giving $\beta=\delta/A+O(t+|\delta|t)$. All subsequent corrections together are $O((t+|\delta|)^2)$ through one derivative by the quadratic estimate. In subtracting $F_0(X,u)$ from $W$ the linear term $F_{0,x}\Delta X$ cancels. Taking the $a$ derivative and dividing by $X_a=1+O(t+|\delta|)$ gives the first formula. The second follows by Taylor expansion.
+
+Thus the traces are independent everywhere, and their windings have magnitude at least $1/3$. The interior poloidal circulation vanishes. Just outside the sheet the circulation divided by $\mu_0$ gives the net toroidal plasma current, including the sheet, up to orientation. Its magnitude is
+\[
+ 2\pi L |b|/\mu_0,\qquad b=\delta/A+O(t+\delta^2).
+\]
+This is nonzero and $O(t^{1/6})$ at fixed $p_i$. The harmonic continuation, traction calculation and exterior invariant curves of Section~\ref{analyticpressure} apply unchanged. The local potentials can now differ by constants on both types of cycle. The exterior twist argument only used convergence to the seed and the common divisor bound. Fix one such solution before bringing the wall close.
+
+\input{wall-energy}
+
+\subsection{Controlling the shape from the two fluxes}
+Use coordinates $(z,r)$ in a fixed tube about $\Sigma$. Here $z=(a,u)$ are the straight exterior angles on $\Sigma$, continued constantly along the normal of signed distance $r$. Let $\rho(z,r)$ be the volume density relative to $\dd z\,\dd r$. The wall lies in $0<r\le h$, with $h$ as small as desired. Consider the finite deformations in \eqref{finitecomparison} with $|f|\le h$, $|\partial_z f|\le1$ and graph strictly inside the wall. The fields are tangent to the deformed interface and the vacuum field is tangent to the wall. Put
+\[
+ E_B=\sum_{j=i,o}\|Z_j\|_{L^2(\Omega'_j)}^2,\qquad
+ A_j(z,r)=\rho(z,r)(Y_j^a,Y_j^u)(z,r),\qquad
+ I_j(z)=\int_0^{f(z)} A_j(z,r)\,\dd r .
+\]
+Constants in this argument are independent of the wall and the deformation. They may depend on the fixed pair of fields. We claim
+\begin{equation}\label{thinwall}
+ \|f\|_{L^2}^2\le C h^{1/9} E_B,\qquad
+ \|f\|_{H^{1/2}}^2\le C E_B .
+\end{equation}
+Surface norms may be taken in the flat $z$ coordinates by equivalence on the fixed smooth torus.
+
+First, solenoidality and $Y_j^r(z,0)=0$ give
+\[
+ \operatorname{div}_z I_j=A_j(z,f)\cdot\partial_z f-(\rho Y_j^r)(z,f).
+\]
+This is exactly the flux density of $Z_j$ on the graph in the direction of increasing $r$, measured per $\dd z$. Consequently
+\begin{equation}\label{fluxhalf}
+ \|\operatorname{div}_z I_j\|_{H^{-1/2}}\le C E_B^{1/2}.
+\end{equation}
+For a test function $\psi$ on the graph, extend it in the fixed tube with gradient norm in $L^2$ at most $C\|\psi\|_{H^{1/2}}$. For example, extend its Fourier terms by factors $\exp(-\sqrt{1+|k|^2}\,|r|)$, translate $r$ to $r-f(z)$ and use a fixed cutoff. Integration in $r$ gives the stated estimate before translation, and the bounded slope keeps the estimate uniform. Test the divergence equation for $Z_j$ on its own domain with this extension. The vacuum has zero normal flux on the wall, so restriction to a thin annulus costs no trace constant there. This also proves the formula for weak normal traces by the divergence identity.
+
+The matrix with rows $A_i(z,f)$ and $A_o(z,f)$ has uniformly bounded Lipschitz inverse for small $h$ by \eqref{separationwall} and the slope bound. Lipschitz multipliers act boundedly on $H^{-1/2}$ by duality from $H^{1/2}$, where the assertion follows from the difference quotient norm. Since $|(\rho Y_j^r)(z,f)|\le C|f|$, inverting the two equations and using \eqref{fluxhalf} gives
+\[
+ \|f\|_{H^{1/2}}^2\le C(E_B+\|f\|_{L^2}^2).
+\]
+Indeed the two derivatives in $H^{-1/2}$ control the nonconstant modes in $H^{1/2}$.
+
+For low frequencies use only the thin vacuum region. Extend a test function $\psi(z)$ constantly in $r$. The divergence identity and the fixed pairing with $\dd u$ give, respectively,
+\[
+ \int I_o\cdot\partial_z\psi\,\dd z
+   =\int_{\Omega'_o}\dd\psi(Z_o)\,\dd V,\qquad
+ \int I_o^u\,\dd z=\int_{\Omega'_o}\dd u(Z_o)\,\dd V .
+\]
+The second equality follows by subtracting the integral of $\dd u(Y_o)$ on the deformed annulus from that on the original annulus. In particular
+\[
+ \|\operatorname{div}_z I_o\|_{H^{-1}}+
+ |\langle I_o^u\rangle|\le C h^{1/2}E_B^{1/2},
+\]
+since the entire new vacuum region lies between $-h$ and $h$. At $r=0$ write $A_o(z,0)=q(z)(\omega,1)$ with $q>0$. Then
+\[
+ I_o=m(\omega,1)+R,\qquad m=q f,\qquad |R|\le C h |f| .
+\]
+It follows that
+\[
+ \|D_\omega m\|_{H^{-1}}^2+|\langle m\rangle|^2
+ \le C(h E_B+h^2\|f\|_{L^2}^2).
+\]
+For $0<|k|\le N$ the divisor $|k_1\omega+k_2|$ is at least $cN^{-3}$. Including the weight of $H^{-1}$, the squared $L^2$ norm through frequency $N$ is therefore bounded by $C N^8$ times the last right hand side. The tail is at most $C N^{-1}\|m\|_{H^{1/2}}^2$. Multiplication by $q$ and its inverse is bounded on both spaces. Combining the bounds gives
+\[
+ \|f\|_{L^2}^2\le C\big[(N^8h+N^{-1})E_B+
+                        (N^8 h^2+N^{-1})\|f\|_{L^2}^2\big].
+\]
+Take $N=\lceil h^{-1/9}\rceil$ and absorb the last term for small $h$. This proves both estimates in \eqref{thinwall}.
+
+\subsection{What the energy controls}
+After decreasing $h$ again, \eqref{finitecomparison} gives
+\[
+ \Delta\mathcal E\ge E_B/(4\mu_0)+\int_{\Omega_i} U(J)\,\dd V .
+\]
+In particular the excess controls the squared $H^{1/2}$ norm of the height. Along any smooth variation at a fixed such wall the graph bounds hold for all sufficiently small variation parameters. Divide by the square of the parameter and pass to zero, using smooth dependence in the reference domains. With $f$ now the initial normal velocity this yields
+\[
+ \delta W\ge \frac{1}{4\mu_0}\sum_{j=i,o}\|Q_j\|_{L^2}^2
+       +\frac{\gamma p_i}{2}\|\operatorname{div}\xi\|_{L^2}^2,\qquad
+ \|f\|_{H^{1/2}}^2\le C\sum_{j=i,o}\|Q_j\|_{L^2}^2 .
+\]
+This proves Theorem~\ref{stablewall}. The quadratic form allows neutral interior displacements. The finite comparison is conditional on the graph and slope bounds. Energy alone has not been shown to preserve those bounds under evolution.

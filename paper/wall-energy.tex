@@ -1,0 +1,66 @@
+\subsection{The energy with the vacuum fluxes held fixed}
+We use the static ideal MHD energy principle of
+\href{https://doi.org/10.1098/rspa.1958.0023}{Bernstein, Frieman, Kruskal and Kulsrud}.
+We derive the quadratic form here to keep track of its surface sign and the two vacuum flux constraints.
+
+Let $\Omega_i$ be the plasma, $\Omega_o$ the region between its boundary $\Sigma$ and a fixed perfectly conducting wall. Write $n$ for the normal pointing out of the plasma. The physical equilibrium fields $Y_i,Y_o$ are divergence free, curl free and tangent to their respective boundaries. Each has a curl-free extension across $\Sigma$ by the construction. Put $p_i>0$, $p_o=0$, both constant, with $p_j+|Y_j|^2/(2\mu_0)$ continuous across $\Sigma$.
+
+Consider a smooth deformation $\Phi_s$ starting at the identity, fixed near the wall, with initial velocity $\xi$ in the plasma and $f=\xi\cdot n$ on $\Sigma$. Write $J_s=\det D\Phi_s$ and $\Omega_j(s)=\Phi_s(\Omega_j)$. The plasma field $B_i(s)$ obeys
+\[
+ B_i(s)\circ\Phi_s= D\Phi_s\,Y_i/J_s .
+\]
+The vacuum field $B_o(s)$ minimizes magnetic energy among solenoidal tangent fields of fixed flux through both independent transported cuts of the annulus. There is no work by external power supplies. With adiabatic exponent $\gamma>1$, the potential energy is
+\[
+ \mathcal E(s)=\sum_{j=i,o}\int_{\Omega_j(s)}\frac{|B_j(s)|^2}{2\mu_0}\,\dd V
+       +\frac{p_i}{\gamma-1}\int_{\Omega_i}J_s^{1-\gamma}\,\dd V .
+\]
+
+For any smooth closed one-form $\alpha$ on a neighbourhood of the corresponding domain, $\int_{\Omega_j(s)}\alpha(B_j(s))\,\dd V$ is constant. Indeed the pulled back form differs from $\alpha$ by an exact form by the homotopy formula, and exact forms pair to zero with solenoidal tangent fields. The pulled back flux field $J_s(D\Phi_s)^{-1}(B_j(s)\circ\Phi_s)$ is unchanged in the plasma. In the vacuum its pairings with the two generating closed forms are fixed by the cut fluxes. To see this, take the two angular differentials in product coordinates on $\T^2\times[0,1]$. Integration in the corresponding angle gives $2\pi$ times the flux across a constant-angle cut, independent of its position by the divergence theorem. These forms generate modulo exact forms by integration on the cover.
+
+For clarity, the vacuum minimization may be made on this fixed reference annulus. The pulled back fields range over $Y_o$ plus the closed subspace of $L^2$ annihilating all smooth closed forms. Testing exact forms imposes divergence and tangency weakly. The matrix in the squared norm is $(D\Phi_s)^TD\Phi_s/J_s$, uniformly positive and smooth in $s$. At zero $Y_o$ is already the minimizer since its dual form is closed. The normal equation on the subspace has operator equal to the identity at zero and smoothly invertible nearby by the Neumann series. This gives smooth dependence in $L^2$. Variations by compactly supported curls give the vacuum curl equation.
+
+Write $Q_j$ for the Eulerian changes of field, equivalently the derivatives at zero of $(B_j(s)-Y_j)\circ\Phi_s$ using the fixed extensions. In particular $Q_i=\nabla\times(\xi\times Y_i)$. Differentiating the constant pairings gives
+\begin{equation}\label{wallflux}
+ \int_{\Omega_i}\alpha(Q_i)\,\dd V=-\int_\Sigma f\,\alpha(Y_i)\,\dd S,\qquad
+ \int_{\Omega_o}\alpha(Q_o)\,\dd V=\int_\Sigma f\,\alpha(Y_o)\,\dd S .
+\end{equation}
+Each identity uses only the form on its own side. They apply to $\dd\psi$ and to the azimuthal differential $\dd u$, even though $u$ is multivalued.
+
+Now use the fixed closed forms dual to $Y_j$ in the constant pairings. Up to an additive constant, the magnetic energy is
+\[
+ \sum_{j=i,o}\int_{\Omega_j(s)}
+     \frac{|B_j(s)-Y_j|^2-|Y_j|^2}{2\mu_0}\,\dd V .
+\]
+Similarly, add $p_iJ_s$ to the internal energy integrand in reference coordinates and subtract $p_i$ per unit deformed plasma volume. The modified integrand has zero first derivative and second derivative $\gamma p_i$ at $J_s=1$. The only moving-domain terms left to differentiate are thus the integrals of the fixed functions $-p_j-|Y_j|^2/(2\mu_0)$. Their first variation vanishes by total pressure balance. For the second variation use the normal graph of height $sf+O(s^2)$ over $\Sigma$. The difference of the integrands vanishes at height zero, so only its normal derivative times $f^2$ contributes. With $\mathrm{II}(v,v)=v\cdot\nabla_v n$, tangency and zero curl give
+\[
+ \partial_n(|Y_j|^2/2)=n\cdot\nabla_{Y_j}Y_j=-\mathrm{II}(Y_j,Y_j).
+\]
+Since $J'_0=\operatorname{div}\xi$, this proves
+\begin{equation}\label{wallvariation}
+\begin{split}
+ 2\delta W=\mathcal E''(0)
+ &=\frac1{\mu_0}\sum_{j=i,o}\int_{\Omega_j}|Q_j|^2\,\dd V
+   +\gamma p_i\int_{\Omega_i}|\operatorname{div}\xi|^2\,\dd V\\
+ &\quad+\frac1{\mu_0}\int_\Sigma
+   \big(\mathrm{II}(Y_i,Y_i)-\mathrm{II}(Y_o,Y_o)\big) f^2\,\dd S .
+\end{split}
+\end{equation}
+The last coefficient need have no particular sign. Its bound depends on the two interface traces and the surface, independently of the location of the wall.
+
+The same subtraction works at finite displacement. We take deformations isotopic to the identity through domains in the respective extension regions, with the ideal material law in the plasma. Let the new interface be the normal graph of height $f$ in a fixed tubular neighbourhood where the extensions are defined, and denote the new domains by $\Omega'_j$. Put $Z_j=B_j-Y_j$ on those domains, with $B_j$ now the deformed fields, and write $J$ for the plasma volume Jacobian. For the vacuum use the same transported cut fluxes under a deformation in the collar. For any closed form common to the swept domains, including $\dd u$, the vacuum identity reads
+\[
+ \int_{\Omega'_o}\alpha(Z_o)\,\dd V
+   =\int_\Sigma\int_0^{f(x)}\alpha(Y_o)(x+r n(x))\,a(x,r)\,\dd r\,\dd S(x),
+\]
+where $a(x,r)$ is the normal coordinate volume factor with $a(x,0)=1$. The plasma identity has the opposite sign and uses $Y_i$. For $P_j=p_j+|Y_j|^2/(2\mu_0)$ and $U(J)=p_i(J^{1-\gamma}-1)/(\gamma-1)+p_i(J-1)$ we obtain
+\begin{equation}\label{finitecomparison}
+\begin{split}
+ \Delta\mathcal E
+ &=\sum_{j=i,o}\int_{\Omega'_j}\frac{|Z_j|^2}{2\mu_0}\,\dd V
+     +\int_{\Omega_i}U(J)\,\dd V\\
+ &\quad+\int_\Sigma\int_0^{f(x)} (P_o-P_i)(x+r n(x))\,a(x,r)\,\dd r\,\dd S(x)\\
+ &\ge\sum_{j=i,o}\int_{\Omega'_j}\frac{|Z_j|^2}{2\mu_0}\,\dd V
+     +\int_{\Omega_i}U(J)\,\dd V-C\int_\Sigma f^2\,\dd S .
+\end{split}
+\end{equation}
+Here $U\ge0$ by convexity and $U'(1)=U(1)=0$. The bound follows from $P_o=P_i$ on $\Sigma$ and a uniform normal derivative bound in the collar. It holds also for negative heights by oriented integration.

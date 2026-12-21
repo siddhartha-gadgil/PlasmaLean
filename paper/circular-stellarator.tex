@@ -46,11 +46,12 @@ A magnetic surface keeps a field line from escaping. A charged particle can drif
 
 We construct a vacuum field from a harmonic polynomial and the gradient of an angle. Two nested tori carry irrational field lines with absolute rotational transform at least $1/3$. Their poloidal circulations vanish. In a collisionless guiding-centre model a common increase in field strength confines two local populations through any prescribed finite number of reference bounce periods.
 
-On either torus we hold the interior field fixed. For every positive pressure jump we find a tangent field which balances pressure pointwise and integrates on every Lipschitz path to the increment of a potential. We bound the total size of the jumps of its poloidal derivative. For a set of normalized pressure jumps of density one at zero the potential of maximal period is unique up to constants and analytic. Its gradient extends to a vacuum collar outside the torus. The resulting field with a surface current balances a piecewise constant pressure in the sense of distributions. A second, externally supported current sheet on a nearby exterior magnetic torus can cut the field off completely. The analytic construction is a separate argument beyond the Lean formalization.
+On either torus we hold the interior field fixed. For every positive pressure jump we find a tangent field which balances pressure pointwise and integrates on every Lipschitz path to the increment of a potential. We bound the total size of the jumps of its poloidal derivative. For a set of normalized pressure jumps of density one at zero the potential of maximal period is unique up to constants and analytic. Its gradient extends to a vacuum collar outside the torus. The resulting field with a surface current balances a piecewise constant pressure in the sense of distributions. A second, externally supported current sheet on a nearby exterior magnetic torus can cut the field off completely.
+In a separate family, for each prescribed positive pressure difference and every sufficiently large field amplitude, we obtain nonzero net toroidal plasma current tending to zero as the amplitude increases. With a sufficiently close perfectly conducting wall and fixed fluxes, the ideal magnetohydrodynamic second variation is nonnegative and controls normal displacement of the interface. A potential energy bound persists for small finite displacements given by normal graphs with bounded slope. The analytic construction and the energy argument go beyond the Lean formalization.
 \end{abstract}
 \maketitle
 
-\section{Three questions about the same torus}
+\section{Four questions about the same torus}
 A field line on a magnetic torus can pass arbitrarily close to every point of it without ever crossing it. A particle travelling back and forth along a short piece of this line sees a quite different geometry. It spends much of its time near the two points where its parallel velocity vanishes. Even a small drift can accumulate over many such journeys.
 
 One approach to this difficulty asks for a symmetry of the magnetic field strength. There are strong restrictions on exact symmetry in the exterior vacuum of a compact current distribution \cite{GP}. Here we ask directly how long a specified family of orbits stays inside. We also change the global field problem. Our initial field is defined off an infinite straight line and need not decay at infinity. In Corollary~\ref{outerbarrier} we retain only its interior part and use two current sheets to obtain a field of compact support. Producing it by a finite system of coils would be another problem.
@@ -75,6 +76,8 @@ The choices can be made so that the two-species assertion of Theorem~\ref{partic
 The degree convention matters. Adding an integral multiple of $u$ to a poloidal coordinate changes the apparent transform by an integer. Theorem~\ref{main} uses a common geometric reference circle for the two measurements. It supplies two barriers and leaves room for complicated dynamics between them.
 
 If we now raise the pressure inside one of the tori, can we keep this field there? We give two answers. For every jump we find values of the field on the outside face of the torus (Theorem~\ref{pathpressure}). To continue the field into space we need more regularity. Our second argument lets the winding of the outside field vary, while requiring that its circulation round a poloidal loop still vanish. For a set of normalized jumps of density one at zero this gives an analytic field on a collar (Theorem~\ref{analyticmatch}). We explain at the end how to choose the scale $L$ to realize any prescribed positive pressure difference together with the particle estimate.
+
+What happens if we displace the pressure interface? A displacement bends the field on each side. If the fields point in different tangent directions at every point, bending sees variations of the displacement in both directions. We can arrange this by allowing a small poloidal circulation outside. We then bring a fixed perfectly conducting wall close enough to the plasma to control the energy of the longer waves as well (Theorem~\ref{stablewall}). The permitted gap may depend on the circulation. We also compare energies before taking a second variation, to see what survives for finite displacements.
 
 \begin{figure}[ht]
 \centering
@@ -632,15 +635,19 @@ Choose admissible $t>0$ tending to zero for the outer torus. Then
 tends to infinity and eventually exceeds the common threshold for the two species. Scaling both fields by $L$ gives the required difference by \eqref{balance}. The alteration outside the outer torus leaves the field unchanged on a neighbourhood of the closure of the inner region. All the particle trajectories in the estimate stay in this region.
 \end{proof}
 
+\input{wall-stability}
+
 \section{What remains to be proved}
-The admissible sets of normalized jumps for the two tori have an intersection of density one at zero, by adding the measures of the exceptional sets. This gives a choice of either interface at the same jump. In each case we start afresh with the prescribed interior field. Matching two successive jumps would require controlling the field in the intervening volume.
+For zero net toroidal current the admissible sets of normalized jumps for the two tori have an intersection of density one at zero, by adding the measures of the exceptional sets. This gives a choice of either interface at the same jump. In each case we start afresh with the prescribed interior field. Matching two successive jumps would require controlling the field in the intervening volume.
 
 At a prescribed field strength the argument leaves open whether every sufficiently small positive jump has an analytic solution. The estimates for arbitrary jumps still allow corners. Even a Lipschitz differential would leave the analytic continuation argument to be justified.
 
-Corollary~\ref{outerbarrier} gives a continuous distribution of current on the outer wall. We have no lower bound on its distance from the plasma, no design for its mechanical support and no realization by a finite collection of coils. Stability of the equilibrium with its current sheet is open. Theorem~\ref{particles} concerns local populations in a collisionless reduced model, with no error estimate relative to Lorentz trajectories. The temperatures used to weight those populations do not determine the prescribed pressure profile. Confinement of a specified plasma and its power balance remain separate problems.
+Corollary~\ref{outerbarrier} gives a continuous distribution of current on the outer wall. We have no lower bound on its distance from the plasma, no design for its mechanical support and no realization by a finite collection of coils. The energy bound of Theorem~\ref{stablewall} leaves open stability at exactly zero net toroidal current and with a distant or resistive wall. The finite displacement estimate gives no guarantee that an evolving interface remains a graph with the required slope bound.
+
+Theorem~\ref{particles} concerns local populations in a collisionless reduced model, with no error estimate relative to Lorentz trajectories. The temperatures used to weight those populations do not determine the prescribed pressure profile. Confinement of a specified plasma and its power balance remain separate problems.
 
 \section*{Formal proofs and provenance}
-This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the estimates on the surface and the analytic construction. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. The arguments in Sections~\ref{analyticseedsection} and~\ref{analyticpressure}, including Theorem~\ref{analyticmatch} and Corollary~\ref{oneamplitude}, are proofs in this manuscript only. The Lean audit covers the linked formal statements.
+This working draft was written by OpenAI Codex from the PlasmaLean sources, with separate agents contributing the estimates on the surface, the analytic construction and the wall calculation. Its organization and typographic conventions follow the article of Gadgil and Pingali \cite{GP}. The draft has not undergone author or peer review. The proofs in the text explain the argument and cite machine-checked estimates where their derivations are lengthy. The arguments in Sections~\ref{analyticseedsection}, \ref{analyticpressure} and~\ref{wallstability}, including Theorems~\ref{analyticmatch} and~\ref{stablewall} and Corollary~\ref{oneamplitude}, are proofs in this manuscript only. The Lean audit covers the linked formal statements.
 
 The main entry points are \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \leantext{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. Including the anchor, path, corner, semiconcavity and differential estimates, the targeted build at \texttt{5b9df1bc} covered 560 modules and the axiom audit accepted 5,941 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
 
@@ -663,5 +670,9 @@ R.~G. Littlejohn,
 J. Plasma Phys. \textbf{29} (1983), 111--125.
 \bibitem{PL}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean}{PlasmaLean}, Lean source, mathematical notes and verification scripts.
+\bibitem{ST}
+P.~Secchi and Y.~Trakhinin,
+\href{https://arxiv.org/abs/1301.5238}{Well-posedness of the plasma-vacuum interface problem},
+arXiv:1301.5238 (2013).
 \end{thebibliography}
 \end{document}
