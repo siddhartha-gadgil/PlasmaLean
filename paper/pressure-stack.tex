@@ -113,7 +113,37 @@ Write $K_x=Q+d_0B$ with $Q\perp B$ and both $Q,d_0$ bounded (\lean{AngleFrame}{t
  |V-\ell B|\ge gu^2,\qquad |V-\ell W|\ge gu^2
  \qquad(\ell\in\mathbb R).
 \]
-The theorem \lean{AngleConstruction}{separated_trace_construction} combines both inequalities with the two collar estimates, pressure jumps and cancelling circulations. The constants and radii precede the choice of pressures. The three traces are still on one torus. On paper, the uniform convergence through one derivative gives strict twist of the original sign for the intermediate return on a common section annulus, by continuous dependence of the return and its variational equation.
+The theorem \lean{AngleConstruction}{separated_trace_construction} combines both inequalities with the two collar estimates, pressure jumps and cancelling circulations. The constants and radii precede the choice of pressures. The three traces are still on one torus.
+
+\paragraph{One launch neighbourhood for both returns.}
+Let $\mathcal U$ be the open metric collar of $\Sigma_1$ with the smaller of the two radii just obtained. Write $\Gamma$ for the full section curve of this outer seed torus at azimuth zero. There is a fixed $\rho>0$ such that the compact set
+\[
+ \mathcal K=\{a:\operatorname{dist}(a,\Gamma)\le\rho\}
+\]
+lies in the seed launch domain and has the following property. For every $\xi>0$ there is an $h>0$ such that any vacuum field $C$ on $\mathcal U$ satisfying
+\[
+ |C-B|<h,\qquad \|DC-DB\|<h \quad\text{throughout }\mathcal U
+\]
+has trajectories from every $a\in\mathcal K$ staying in $\mathcal U$ with positive angular speed for azimuths in $[-2\pi,2\pi]$. Its return $P_C$ at $2\pi$ is real analytic at each such $a$, and
+\[
+ |P_C(a)-P_B(a)|<\xi,\qquad \|DP_C(a)-DP_B(a)\|<\xi .
+\]
+This is \lean{PersistUniform}{Persist.Stable} in \lean{PersistConstruction}{stable_return_construction}.
+
+To see the joint dependence on field and launch, fix a seed orbit $y$ and write a nearby orbit as $y+q$. In the section coordinates let $f_C$ be the velocity with azimuth as time. Then
+\[
+ q'=f_C(\phi,y+q)-f_B(\phi,y).
+\]
+Positivity of the angular speed gives a tube about the compact orbit on which the velocity and its spatial derivative converge uniformly as $C$ approaches $B$ in $C^1$. At $q=0$ the right side tends to zero. A uniform Lipschitz bound and the integral inequality for $|q|$ keep $q$ small for a full turn in both directions when $q(0)$ is small (\lean{PersistNear}{near_speed}, \lean{PersistTrack}{NearZero.track}). The derivative in the initial point solves the variational equation with coefficient $D_q f_C(\phi,y+q)$. This coefficient converges uniformly to the seed coefficient, so the fundamental matrices with initial value the identity converge as well (\lean{PersistLimit}{NearZero.returns}, \lean{PersistDepend}{dependence}). Applying this argument to the constant family identifies the limiting derivative. Analyticity of each endpoint follows from the analytic vacuum flow (\lean{PersistAnalytic}{endpoint_analytic}, \lean{PersistJoint}{joint}).
+
+The seed trajectories from $\Gamma$ stay on $\Sigma_1$ by \lean{PersistOrbit}{orbit}. Joint dependence first with the field fixed gives an open neighbourhood of $\Gamma$ in which the seed trajectories stay in the collar. Compactness gives $\rho$ and then one field tolerance for all of $\mathcal K$ by \lean{PersistSection}{section_stable} and \lean{PersistUniform}{stable}.
+
+The formal construction supplies this stability property together with the choices of traces at arbitrarily large amplitude. To apply it to $V$ and $W$, fix $\xi$, take the resulting $h$ and increase the amplitude threshold until
+\[
+ N\left(\frac{\mu_0(p_1-p_2)}{L^2}\right)^{2/3}<h,\qquad
+ E\frac{\mu_0p_1}{L^2}<h .
+\]
+Both returns then satisfy the displayed estimates on the same $\mathcal K$. This deduction uses the order of the quantifiers. There is no rate for the return error or common complex strip in the formal statement. On paper, restrict to a smaller compact section annulus where the seed twist in the chosen coordinates has a strict sign. The $C^1$ estimate preserves this sign for sufficiently small $\xi$.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
