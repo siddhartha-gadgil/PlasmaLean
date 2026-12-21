@@ -25,7 +25,7 @@ variable {p : Poly} {F : Flow p (2*π)} {A B τ s : ℝ} {Z : ℝ → Plane}
 theorem RegularLaunch.inside {e : OpenPartialHomeomorph Plane Plane} {y : Plane}
     (h : F.RegularLaunch e y) : y ∈ F.LaunchDomain := by
   apply mem_interior_iff_mem_nhds.mpr
-  filter_upwards [h.2] with z hz
+  filter_upwards [h.2.2.2.2] with z hz
   refine ⟨hz.1,?_⟩
   intro t ht
   obtain ⟨der,rad,ang⟩ := hz.2 t ht

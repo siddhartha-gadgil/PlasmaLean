@@ -4421,3 +4421,13 @@ The targeted Lean 4.36.0 dependency closure covers 988 project modules. The incr
 Theorem 50 of [González-Enríquez and de la Llave](https://empslocal.ex.ac.uk/people/staff/mag208/publications/GdlL07.pdf) motivates looking for a regularity upgrade at fixed scale. The arithmetic and slope estimates alone do not establish its geometric and analytic hypotheses. Existence of the germs and vacuum continuation remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 996 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,112 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A preserved analytic density for both lifted return maps
+
+[The joint construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDensityGerm.lean) now provides positive analytic densities periodic in angle on $1<I<5$. Each satisfies $\rho(Tx)\det DT(x)=\rho(x)$ whenever both points belong to the strip.
+
+Write $C$ for the section coordinates and $w$ for the magnetic section weight. The [signed density](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLiftDensity.lean) is $D=(w\circ C)\det DC$. The [polar Jacobian](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPolarDet.lean) is $AB/2$ and [the chart Jacobian](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSectionDet.lean) never vanishes. Differentiating the local conjugacy transfers the magnetic flux identity. [Connectedness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDensitySign.lean) makes $D(0,3)D(x)$ positive everywhere on the strip.
+
+Both graphs lie in the interior and map to themselves. The [weighted frame equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDensityFrame.lean) follows there with nonzero integrated shear. A proof of exactness on a cylinder neighbourhood and the analytic regularity upgrade remain open, as does vacuum continuation.
+
+The targeted Lean 4.36.0 dependency closure covers 1,004 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,159 project declarations using only standard Lean axioms. The full library was not rebuilt.

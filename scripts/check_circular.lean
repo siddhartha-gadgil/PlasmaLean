@@ -68,6 +68,7 @@ import PlasmaLean.Design.CircularRigidConstruction
 import PlasmaLean.Design.CircularPicardConstruction
 import PlasmaLean.Design.CircularCircleReduction
 import PlasmaLean.Design.CircularGraphGerm
+import PlasmaLean.Design.CircularDensityGerm
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -689,6 +690,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.regular
 #print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.frame
 #print axioms PlasmaLean.Circular.Construction.Flow.graph_germ_reduction
+#print axioms PlasmaLean.Circular.Construction.Flow.polar_det
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionLift.coord_det
+#print axioms PlasmaLean.Circular.Construction.Flow.weight_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.analytic_det
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.area_det
+#print axioms PlasmaLean.Circular.Construction.Flow.det_pullback
+#print axioms PlasmaLean.Circular.Construction.Flow.normalize_density
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionLift.density
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.weighted_frame
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.reduce_density
+#print axioms PlasmaLean.Circular.Construction.Flow.density_germ_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

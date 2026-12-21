@@ -89,6 +89,8 @@ def RotatingSectionsWith (F : Flow p (2*π)) (τ : ℝ) (Q : ℝ → ℝ → (�
 
 def RegularLaunch (F : Flow p (2*π)) (e : OpenPartialHomeomorph Plane Plane) (y : Plane) :=
   AnalyticAt ℝ (e : Plane → Plane) (F.returnMap y) ∧
+  AnalyticAt ℝ (e : Plane → Plane) y ∧ 0 < weight p y ∧
+  weight p (F.returnMap y) * (fderiv ℝ F.returnMap y).det = weight p y ∧
   ∀ᶠ z in 𝓝 y, F.u z 0 = z ∧ ∀ t ∈ Icc (-(2*π)) (2*π),
     HasDerivAt (F.u z) (speed p t (F.u z t)) t ∧ 0 < 1+(F.u z t).1 ∧
     1/2 < angular t (target p (position t (F.u z t).1 (F.u z t).2))
@@ -126,8 +128,14 @@ theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
   have rt : Tendsto g.returnMap (𝓝 0) (𝓝 0) := by
     have fix : g.returnMap 0 = 0 := g.zero _ ⟨neg_le_self (by positivity),le_rfl⟩
     simpa only [fix] using (g.return_smooth hh hp 1).continuousAt.tendsto
-  have extra : ∀ᶠ y in 𝓝 0, RegularLaunch g e y :=
-    (rt.eventually ae.eventually_analyticAt).and g.solution.eventually_nhds
+  have extra : ∀ᶠ y in 𝓝 0, RegularLaunch g e y := by
+      have rad : {z : Plane | 0 < 1+z.1} ∈ 𝓝 0 :=
+        (isOpen_lt continuous_const (continuous_const.add continuous_fst)).mem_nhds (by simp)
+      have pos : ∀ᶠ y in 𝓝 (0:Plane), 0 < weight p y :=
+        ((weight_cont hh).continuousAt rad).eventually (lt_mem_nhds (by rw [weight_axis hp]; norm_num))
+      filter_upwards [rt.eventually ae.eventually_analyticAt,ae.eventually_analyticAt,
+        pos,g.weighted_det hh hp,g.solution.eventually_nhds] with y ar ay py det sol
+      exact ⟨ar,ay,py,det.2,sol⟩
   have small := small_graphs hA hB ab e src h0 (inter_mem hu (inter_mem (ce inv) (inter_mem dir extra)))
   obtain ⟨s,⟨⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs,margin⟩,mem,bdE,_⟩ :=
     ((((solve.and small).and (all n ε he)).and ((good_frequency ht).and

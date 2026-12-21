@@ -1030,6 +1030,14 @@ public import PlasmaLean.Design.CircularGraphPropagation
 public import PlasmaLean.Design.CircularGraphShear
 public import PlasmaLean.Design.CircularGraphFrame
 public import PlasmaLean.Design.CircularGraphGerm
+public import PlasmaLean.Design.CircularPolarDet
+public import PlasmaLean.Design.CircularSectionDet
+public import PlasmaLean.Design.CircularWeightAnalytic
+public import PlasmaLean.Design.CircularAreaDet
+public import PlasmaLean.Design.CircularDensitySign
+public import PlasmaLean.Design.CircularDensityFrame
+public import PlasmaLean.Design.CircularLiftDensity
+public import PlasmaLean.Design.CircularDensityGerm
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
