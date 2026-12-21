@@ -53,7 +53,13 @@ We therefore solve in order
  \qquad \kappa=-\langle E\rangle-\omega\beta,\\
  D_\omega\xi&=R/J+H_{pp}(v_a+\beta)/J^2 .
 \end{align*}
-Strict convexity keeps the denominator away from zero near the seed. Both differential equations have centred right sides.
+For the denominator, if the real seed coefficient has lower bound $d>0$ and $H_{pp}/J^2$ differs from it by at most $d/2$, then the real part of the mean is at least $d/2$ (\lean{NewtonCenter}{mean_lower}). The two right sides are centred by \lean{NewtonCenter}{centered}.
+
+Lean checks the pointwise first variation in \lean{NewtonVariation}{JetData.error_derivatives}. The identity $W_{ua}=P_uJ+PJ_u$ follows by differentiating $W_a=PJ$ and commuting the mixed derivatives (\lean{NewtonVariation}{mixed_derivative}). Substitution of the two correction equations gives \lean{NewtonVariation}{JetData.linear_residual},
+\[
+ E+\delta E=E_a\xi+R(v_a+\beta)/J,\qquad R+\delta R=R_a\xi .
+\]
+We still need solutions of the correction equations and bounds for the nonlinear error.
 
 Use supremum norms on $|\Im a|,|\Im u|<s$ and measure lifts by the periodic part and the linear coefficients. Losing width $\sigma<1$, inversion of $D_\omega$ on zero mean functions costs $C\sigma^{-5}$ by dividing the nonconstant Fourier modes by $i(j\omega+l)$ and summing $(1+|j|)^3 e^{-\sigma(|j|+|l|)}$. Constants may depend on the fixed seed and $\gamma$. Work in a small fixed neighbourhood of the seed through one derivative, starting on a narrow strip and a small complex disc in $t$. All evaluations then lie inside the analytic domain with room to spare, $J$ stays close to one and the mean denominator stays nonzero.
 
@@ -62,6 +68,27 @@ For $e=\|E\|_s+\|R\|_s$, the derivative $v_a$ and the two constants cost $C\sigm
  e_{\rm new}\le C\sigma^{-24}e^2 .
 \]
 Choose $\sigma_n=2^{-n}\sigma_0$ with $8\sigma_0<s_0$. Then $z_n=2^{24}C\sigma_n^{-24}e_n$ satisfies $z_{n+1}\le z_n^2$. Taking the initial error sufficiently small makes the sum of the corrections through one derivative arbitrarily small, verifying inductively the neighbourhood conditions. These estimates hold on a common disc in $t$ for all $\omega\in\mathcal D$ sufficiently near $\iota$. Fourier inversion on smaller strips is continuous in this relative parameter by uniform summability. The limits are continuous in $\omega$, holomorphic in $t$ and real for real data. In particular $b(\omega,t)$ is uniformly bounded on that disc and $b(\iota,0)=0$. On the real torus $J$ stays positive, so the limit defines an analytic $F$ in the original labels.
+
+\paragraph{From approximate labels to a graph.}
+We specify which part of this iteration is checked in Lean. The convergence proof starts from sequences of corrections with the following common bounds (\lean{NewtonBudget}{Budget}). For $A>0$, $B\ge1$ and $D\ge0$ suppose
+\[
+ 0\le e_{n+1}\le A B^n e_n^2,\qquad
+ 0\le AB e_0\le\tfrac12,\qquad 2D e_0\le\tfrac12 .
+\]
+We may take $B=2^{24}$ in the strip estimates above. The quantities $AB^{n+1}e_n$ decrease at least by squaring. In particular $B^{n+1}e_{n+1}\le B^ne_n/2$, giving
+\[
+ \sum_{n\ge0} B^ne_n\le 2e_0,\qquad
+ \sum_{n\ge0} d_n\le\tfrac12,\qquad d_n=D B^ne_n
+\]
+by \lean{NewtonDecay}{newton_decay} and \lean{NewtonBudget}{Budget.total}.
+
+For each retained winding suppose the poloidal coefficients $b_n$ are holomorphic on a common pressure disc, $b_0=0$ and $|b_{n+1}-b_n|\le d_n$ there. At the seed winding require $b_n(\iota,0)=0$ at every step. Uniform convergence gives a holomorphic limit bounded by $1/2$ by \lean{NewtonDisc}{Disc.limit}. It vanishes at the seed at zero pressure.
+
+For all sufficiently small real $t>0$ and each retained winding take real $C^1$ labels $X_n,W_n$ with $X_0=a$ and with $X_n-a$ and $W_n-(\Re b_n)a-c_n u$ periodic. Suppose the successive differences of their derivatives have norm at most $d_n$ everywhere, and those of their values at $z=(a,u)$ have norm at most $C_z d_n$. The latter allowance accommodates the linear terms in the lifts. The derivatives converge uniformly and the values pointwise. The limits $X,W$ are $C^1$ by \lean{NewtonLimit}{label_limit}. Their period identities follow by taking limits, since $2\pi c_n=W_n(0,2\pi)-W_n(0,0)$.
+
+Require $|E_n|,|R_n|\le e_n$ and all states $(X_n,u,W_{n,a}/X_{n,a})$ to lie in a common closed domain at that $t$, with interval fibres in momentum. On it assume $H,H_p$ continuous and $0<m\le H_{pp}\le M$ (\lean{NewtonDomain}{Domain}). Since $\|\dd X-\dd a\|\le1/2$, the limiting quotient is defined. Closedness and continuity give $E=R=0$ by \lean{NewtonResidual}{Orbit.residual}.
+
+The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. Constructing the sequences with the required bounds and proving analyticity of the limiting angular labels use the strip argument on paper.
 
 \subsection{How much pressure is lost in the gaps?}
 Fix real $t$ and take $\omega_1<\omega_2$. How far apart must the poloidal periods be? Use the inverse labels $A_i$ of $X_i$, and suppress the common arguments $x,u,t$ of $H$. Put $p_i=F_{i,x}$, $J_i=A_{i,x}$ and $V_i=H_p(p_i)$. The equations are
@@ -137,7 +164,7 @@ By \eqref{windorder} the roots lie within $(K/l)h^k$ of $\iota$, as in \lean{Dro
 
 The mean value argument of \lean{DropSlope}{drop_slope} now gives the same inverse Lipschitz bound as above. The exponent-one bound $2\gamma/j$ at $\iota$ gives discarded winding length $o(h^k)$ by \lean{GapDensity}{gap_density}. Pulling this set back costs a factor $O(h^{1-k})$, leaving excluded pressure length $o(h)$ in the dyadic interval. Summing the geometric tail gives outer measure $o(h)$ for the drops in $(0,h]$ with no retained zero (\lean{DropZero}{DropLaw.density}). A measurable hull of the excluded set has the same measure on these intervals. Its complement among positive drops therefore supplies a measurable set of density one by \lean{DropMeasure}{drop_measure}.
 
-The theorem \lean{DropSelection}{select_drop} also covers the case when the seed period vanishes throughout a small positive interval. Applying it to the interpolant gives \lean{BridgeSelection}{select_period}. For every selected drop there is an irrational winding in the original retained set at which the original real period vanishes. Any conclusion supplied at such zeros for all sufficiently small drops holds at the selected pairs. Thus we only need the field equations at retained windings. The theorem \lean{TiltSelection}{select_graph} starts directly with the bounded holomorphic periods and the real graphs above for all sufficiently small positive drops at retained windings. It derives \eqref{windorder} and applies the scalar selection theorem. The analytic iteration constructing this family and the sharper power estimate above remain arguments on paper.
+The theorem \lean{DropSelection}{select_drop} also covers the case when the seed period vanishes throughout a small positive interval. Applying it to the interpolant gives \lean{BridgeSelection}{select_period}. For every selected drop there is an irrational winding in the original retained set at which the original real period vanishes. Any conclusion supplied at such zeros for all sufficiently small drops holds at the selected pairs. Thus we only need the field equations at retained windings. The theorem \lean{TiltSelection}{select_graph} starts directly with the bounded holomorphic periods and the real graphs above for all sufficiently small positive drops at retained windings. It derives \eqref{windorder} and applies the scalar selection theorem. The theorem \lean{NewtonSelection}{Scheme.select} applies this result to the approximate labels and period sequences described above. For each drop in the resulting measurable set of density one it gives a retained irrational winding and a straightened $C^1$ graph with zero poloidal increment. The sharper power estimate above remains an argument on paper.
 
 \subsection{Maximality and the vacuum on the other side}
 Along a lifted characteristic parametrized by $u$, the angular velocity maps under $\dd K$ to a positive multiple of $O$. Consequently $F$ gains exactly the length for the metric $A_t$. Every dominated lift $G$ of zero poloidal increment gains at most that length by subdivision. Thus $G-F$ is nonincreasing along this line. Since it is a bounded periodic part plus a linear function of $u$, the period of $G$ cannot exceed that of $F$. The latter is dominated by \eqref{balance}, so its period is maximal. At equal periods recurrence and density force the periodic difference to be constant. No local strict margin is possible along a characteristic, proving the anchor assertion.
