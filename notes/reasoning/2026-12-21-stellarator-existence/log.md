@@ -807,3 +807,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,283 project modules. The in
 These are hypotheses for a correction step. The graph intersection argument, correction estimates for the required frequencies, convergence to a displaced graph and the pressure matching on the displaced torus remain to be verified.
 
 The targeted Lean 4.36.0 dependency closure covers 1,299 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,552 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Intersection of nearby trial curves with their magnetic returns
+
+[The two-branch result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistIntersection.lean) supplies an intersection estimate for each fixed normalized magnetic return. The radius and slope bound work for every real analytic trial in the specified neighbourhood and every target shift. They can depend on the field.
+
+[Action preservation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistHomotopy.lean) uses a vertical primitive of magnetic area based at the invariant graph. Integrating along a homotopy from that graph to the trial cancels the two periodic edges. The determinant law identifies the two area integrals, and both base actions vanish. [Equal actions force intersection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistMeet.lean) because two disjoint increasing graphs would be strictly ordered in the primitive coordinate.
+
+[The trace estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistData.lean) controls angular monotonicity before and after return and converts one intersection into the graph bound for the correction step. This leaves the iteration for the required frequencies, separation of a displaced graph, suspension and pressure matching open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,317 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,599 project declarations using only standard Lean axioms. The full library was not rebuilt.

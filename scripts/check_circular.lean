@@ -92,6 +92,7 @@ import PlasmaLean.Design.CircularPersistAnnulus
 import PlasmaLean.Design.CircularPersistDynamics
 import PlasmaLean.Design.CircularPersistExact
 import PlasmaLean.Design.CircularPersistComplex
+import PlasmaLean.Design.CircularPersistIntersection
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -991,6 +992,24 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.prepare_graph
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.prepare_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.prepared_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.primitive_regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.rectangle
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.coeff_curl
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.action_diff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.action_preserved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.integral_hit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.substitution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.meet_of_action
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.safe_band
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.cone
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.trace_close
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hit_trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.trace_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.stay_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.graph_hit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.intersection_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.intersect_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.intersecting_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
