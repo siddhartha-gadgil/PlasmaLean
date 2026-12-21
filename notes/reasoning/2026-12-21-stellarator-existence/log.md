@@ -679,3 +679,13 @@ In graph coordinates two curl equations and the divergence equation determine th
 [The third curl component](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCauchyVacuum.lean) vanishes on the graph by symmetry of second derivatives and stays constant along vertical segments. This proves all vacuum equations locally. Gluing around a torus and matching across an annulus remain separate steps.
 
 The targeted Lean 4.36.0 dependency closure covers 1,132 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,897 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Unique analytic vacuum fields around both tori
+
+[The collar theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarConstruction.lean) extends each analytic trace to a vacuum field on a positive metric thickening of its entire embedded torus. The field is analytic there and unique among vacuum fields on that neighbourhood with the same trace. Both surfaces use the same set of normalized drops of density one at zero.
+
+[Descent through the torus quotient](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarDescent.lean) ensures agreement with every representative of each nearby surface point. [Local uniqueness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarUnique.lean) propagates equality from a surface patch to a connected intersection. When [two half-radius balls overlap](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarBalls.lean), one centre lies inside both original balls. The two local fields therefore agree on the overlap. [Compactness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCollarTorus.lean) supplies a positive radius after gluing.
+
+The two continuations use separate traces against the original seed. Their radii may depend on the drop. A single field satisfying both faces of a plasma annulus requires additional matching.
+
+The targeted Lean 4.36.0 dependency closure covers 1,139 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,910 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -1166,6 +1166,13 @@ public import PlasmaLean.Design.CircularCauchyRotation
 public import PlasmaLean.Design.CircularCauchyAxes
 public import PlasmaLean.Design.CircularCauchyImmersion
 public import PlasmaLean.Design.CircularCauchyConstruction
+public import PlasmaLean.Design.CircularCollarUnique
+public import PlasmaLean.Design.CircularCollarDescent
+public import PlasmaLean.Design.CircularCollarGlue
+public import PlasmaLean.Design.CircularCollarBalls
+public import PlasmaLean.Design.CircularCollarTorus
+public import PlasmaLean.Design.CircularCollarEquality
+public import PlasmaLean.Design.CircularCollarConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

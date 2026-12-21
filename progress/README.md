@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Unique analytic vacuum fields around both tori](2026-12-22-progress-14.md)
+
 [22 December 2026 — Local vacuum extension at every point of both pressure interfaces](2026-12-22-progress-13.md)
 
 [22 December 2026 — Analytic tori and common pressure drops for one vacuum field](2026-12-22-progress-12.md)

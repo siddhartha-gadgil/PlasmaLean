@@ -78,6 +78,7 @@ import PlasmaLean.Design.CircularShearReduction
 import PlasmaLean.Design.CircularTubeReduction
 import PlasmaLean.Design.CircularSmoothConstruction
 import PlasmaLean.Design.CircularCauchyConstruction
+import PlasmaLean.Design.CircularCollarConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -820,6 +821,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.choose_axes
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.immersed_extension
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.trace_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.vacuum_agree
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.descent
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.glue
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.half_agree
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.torus_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.collar_unique
+#print axioms PlasmaLean.Circular.Construction.Flow.LocalTrace.collar
+#print axioms PlasmaLean.Circular.Construction.Flow.vacuum_collar_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.local_vacuum_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.has_competitor
 #print axioms PlasmaLean.Circular.Construction.Flow.analytic_interface_construction
