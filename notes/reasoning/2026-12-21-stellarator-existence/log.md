@@ -429,3 +429,11 @@ The targeted Lean 4.36.0 dependency closure covers 702 project modules. The incr
 The bounds can depend on the chosen configuration. The pressure derivative, Fredholm property, layer representation and trace and pairing identities are still assumptions. Application to both interfaces remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 714 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,244 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — One-sided vacuum uniqueness and simultaneous pressure correction
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStackContinuation.lean) one-sided Cauchy uniqueness at an immersed face with a twice continuously differentiable extension. This propagates vanishing of the middle vacuum variation from the outer face through the annulus. The middle longitude control then removes the remaining inner obstruction.
+
+[The conditional pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStackPressure.lean) gives two simultaneous residual zeros with bounded inverse-radius windings. The physical base equilibrium, symmetric Fredholm operator of index zero, trace and pairing identities and layer representation remain inputs. Stability is a separate problem.
+
+The targeted Lean 4.36.0 dependency closure covers 735 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,569 project declarations using only standard Lean axioms. The full library was not rebuilt.

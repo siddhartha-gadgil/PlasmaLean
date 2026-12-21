@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — One-sided vacuum uniqueness and simultaneous pressure correction](2026-12-21-progress-61.md)
+
 [21 December 2026 — Cartesian winding currents and a global magnetic field bound](2026-12-21-progress-60.md)
 
 [21 December 2026 — Inverse-radius windings in the pressure equation](2026-12-21-progress-59.md)

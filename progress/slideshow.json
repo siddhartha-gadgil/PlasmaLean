@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-60.md",
+ "report": "2026-12-21-progress-61.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Cartesian winding currents and a global magnetic field bound",
-   "lead": "The Cartesian Biot–Savart field is bounded even inside the conductors.",
-   "progress": "Lean checks change of variables, weak current conservation and agreement of exterior field derivatives.",
+   "title": "One-sided vacuum uniqueness and simultaneous pressure correction",
+   "lead": "Two pressure equations can be corrected together under analytic hypotheses.",
+   "progress": "Lean proves annular vacuum uniqueness and shows how a longitude control detects the inner obstruction.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "714",
+     "value": "735",
      "label": "modules in the targeted audit"
     }
    ],
