@@ -71,6 +71,7 @@ import PlasmaLean.Design.CircularGraphGerm
 import PlasmaLean.Design.CircularDensityGerm
 import PlasmaLean.Design.CircularExactGerm
 import PlasmaLean.Design.CircularRotationScaled
+import PlasmaLean.Design.CircularCorrectionTrace
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -721,6 +722,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.triangular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scales
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.graph_hit
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.normal_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.absorb_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.corrected_defect
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.FrameStep.remainder
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.FrameStep.estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.quadratic
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.graph_trace
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

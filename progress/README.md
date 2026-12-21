@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Graph intersection bounds the full corrected defect](2026-12-22-progress-7.md)
+
 [22 December 2026 — Analytic corrections for the discrete rotation equation](2026-12-22-progress-6.md)
 
 [22 December 2026 — Exactness on both invariant graph collars](2026-12-22-progress-5.md)

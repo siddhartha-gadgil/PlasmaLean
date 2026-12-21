@@ -619,3 +619,13 @@ For the selected shift $\Omega$ put $\gamma=s^2|\tau|/(4\pi)$. The [signed divis
 The nonlinear defect estimate and convergence to analytic graphs still require proof. The linear solve alone gives no estimate on the omitted normal mean.
 
 The targeted Lean 4.36.0 dependency closure covers 1,025 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,274 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Graph intersection bounds the full corrected defect
+
+[One quadratic correction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionQuadratic.lean) gives a normalized error at most $C_*e^2/\sigma^8$ under explicit assumptions. The argument estimates the normal mean after updating the graph.
+
+[Cancellation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionIdentity.lean) leaves a defect $R=mN+E$, where $m$ is the discarded normal mean and $N$ the vertical frame column. Suppose $\|E\|\le\varepsilon$. At a [graph intersection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionHit.lean), the angular mismatch has size at most $\varepsilon$. If the graph slope is bounded by $L$, the action mismatch there is at most $L\varepsilon$. Consequently $\|mN\|$ there is at most $(1+L)\varepsilon$. If the normal column on the strip is bounded by $W$ times its norm at any real point, the [full error](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionMean.lean) is bounded by $(1+W(1+L))\varepsilon$.
+
+[The real graph criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionTrace.lean) uses agreement of the return maps, periodicity, action bounds and derivative inequalities. [The step estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCorrectionEstimate.lean) requires control of the two frame columns and Taylor remainder. Establishing these hypotheses at every step and proving convergence to analytic graphs remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,032 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,312 project declarations using only standard Lean axioms. The full library was not rebuilt.

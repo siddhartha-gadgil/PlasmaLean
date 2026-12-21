@@ -1059,6 +1059,13 @@ public import PlasmaLean.Design.CircularRotationAdjust
 public import PlasmaLean.Design.CircularRotationPair
 public import PlasmaLean.Design.CircularRotationScale
 public import PlasmaLean.Design.CircularRotationScaled
+public import PlasmaLean.Design.CircularCorrectionHit
+public import PlasmaLean.Design.CircularCorrectionMean
+public import PlasmaLean.Design.CircularCorrectionIdentity
+public import PlasmaLean.Design.CircularCorrectionError
+public import PlasmaLean.Design.CircularCorrectionEstimate
+public import PlasmaLean.Design.CircularCorrectionQuadratic
+public import PlasmaLean.Design.CircularCorrectionTrace
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
