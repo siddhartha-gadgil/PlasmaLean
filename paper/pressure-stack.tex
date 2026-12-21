@@ -69,7 +69,31 @@ Indeed the tangential primitive for $Z_i$ is the difference of the two trace pot
 \]
 for the solution and its first two derivatives on the ball of radius $\rho/32$ by \lean{UniformCauchy}{Data.bounds}. Real restriction, propagation of the remaining curl equation and return to the immersion work on a common neighbourhood by \lean{UniformCauchyReal}{uniform_evolution}, \lean{UniformCauchyVacuum}{uniform_vacuum}, \lean{UniformCauchyGraph}{uniform_graph} and \lean{UniformImmersion}{uniform_immersed}. Periodicity gives descent for all indices at once. Glue on half-radius balls as before and take a finite subcover to bound the continued deviations $W_i$ and their first derivatives on one thickening (\lean{UniformCollar}{uniform_torus_collar}). Shrink it inside the domain of $B$ and set $V_i=B+s_iW_i$.
 
-For the intermediate fields the intended $X_i$ is the trace of $Y_1/L$, $B=\V$, $t_i=t_1=u^3$ and $s_i=\lambda=u^2$. Verifying the complex data hypothesis for these selected traces remains on paper. Indeed the pressure iteration starts with errors of size $O(t_1+\lambda)$ on a common strip. The correction estimates give the same order through one derivative on a narrower strip. There the perturbed angular label is within $O(\lambda)$ of the identity through one derivative, so its inverse exists on a fixed smaller strip by contraction. Substitution in the analytic metric formula for the trace gives $X_i-B\circ K=O(\lambda)$ there, as all denominators stay separated from zero. This supplies the required bound after division by $\lambda$. Thus the continued fields converge through one derivative to the seed on a common collar. In particular the return has strict twist of the original sign on a common section annulus.
+\paragraph{Uniform data for the intermediate trace.}
+Take $B=\V$, $t_i=t_1=u^3$ and $s_i=\lambda=u^2$. We now verify the hypothesis for a choice of the trace $X_i$ of $Y_1/L$. It is important here to bound the difference from the seed on a fixed complex neighbourhood even as the winding approaches the seed winding.
+
+Fix a Newton schedule with initial error allowance $e>0$. For $0<a\le1$ replace the error allowances $e_n$ by $a^{2^n}e_n$, keeping all strip widths fixed. The quadratic recurrence is unchanged since the multiplier squares at each step. The cost of the $n$th correction has precisely the same multiplier, so the sum is at most $a$ times the original budget (\lean{ScaledBudget}{Budget.scaled_total}). By \lean{ScaledWindow}{LinearWindow.initial} and \lean{ScaledIteration}{scaled_iteration}, the new schedule works whenever
+\[
+ |\omega_1-\iota|\le ae/2,\qquad |t_1|<a d
+\]
+for a fixed $d>0$. The two terms contribute at most $ae/2$ each to the initial defect by the seed winding equation and the pressure Cauchy estimate. Set $a=4u^2/e$. The first condition follows from the winding band and the second from $u^3<4du^2/e$ for small $u$.
+
+This second iteration need only reproduce the chosen period. For two graphs in the same curvature domain at the same winding, the lower bound in the winding comparison gives $m l^2(\Delta b)^2\le0$. Thus their poloidal increments agree by \lean{ScaledUnique}{TiltGraph.period_eq}. We can therefore keep the signed bounds for $b_1$ while choosing the graph from the rescaled iteration. By \lean{ScaledLimit}{Sequence.scaled_limit}, \lean{ScaledGraph}{controlled_graph} and \lean{ScaledFamily}{Surface.scaled_band}, the limiting labels $X,W$ on a fixed strip satisfy
+\begin{align*}
+ |X(z)-z_1|+\|DX(z)-D\operatorname{pr}_1\|
+   +\|DW(z)-DW_0(z)\|&\le C u^2,\\
+ |W(z)-W_0(z)|&\le C(1+|z_1|+|z_2|)u^2 .
+\end{align*}
+Here $W_0$ is the seed potential. The linear growth allows changes in both periods.
+
+On half the strip the inverse $A$ in the first coordinate is holomorphic with $|A(z)-z_1|\le Cu^2$ by \lean{ScaledInverse}{scaled_inverse}. Hence the potential $W(A(z),z_2)$ in the original coordinates differs from $W_0(z)$ by $O(u^2)$ on fixed smaller balls about each real point, by \lean{ScaledPotential}{Controlled.potential} and \lean{ScaledNormalized}{PotentialControl.uniform}. Differentiate the normalized differences by Cauchy's estimate and apply the fixed analytic surface gradient to recover the vector data (\lean{ScaledGradient}{uniform_gradient}, \lean{ScaledDeviation}{uniform_trace_gradient}). This proves the required local bounds for $Z_i$.
+
+Consequently \lean{ScaledCollar}{uniform_branch} supplies the intermediate field for every sufficiently small $u>0$ on a common collar. Combining with the density-one selection for the total jump, \lean{ScaledConstruction}{uniform_current_construction} gives the simultaneous circulation and pressure identities above with
+\[
+ \max\{|Y_1/L-\V|,\|D(Y_1/L)-D\V\|\}\le Nu^2
+ \quad\text{on the metric $\delta$-neighbourhood of $\Sigma_1$.}
+\]
+Both $\delta,N>0$ are fixed before choosing permeability, pressures, tolerance or amplitude threshold. The final field $Y_2$ still has an individual collar. On paper, the uniform convergence through one derivative gives strict twist of the original sign for the intermediate return on a common section annulus, by continuous dependence of the return and its variational equation.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow

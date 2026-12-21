@@ -30,7 +30,7 @@ The analytic trace $O$ has $|O|^2=|\V|^2+2t$, an analytic straightening label an
 \[
  \int_0^{2\pi} L O(s,v)\cdot K_s(s,v)\,\dd s=2\pi L b
 \]
-by \lean{WindingTrace}{WindingTrace.period}. The local extension and gluing argument uses only the differential of the potential. Thus \lean{WindingCollar}{WindingTrace.collar} gives a unique analytic vacuum extension on a metric thickening of positive radius for each chosen trace. The radius may depend on $u$. The constructions on the two tori are independent.
+by \lean{WindingTrace}{WindingTrace.period}. The local extension and gluing argument uses only the differential of the potential. Thus \lean{WindingCollar}{WindingTrace.collar} gives a unique analytic vacuum extension on a metric thickening of positive radius for each chosen trace. This argument alone gives a radius depending on $u$. Section~\ref{pressurestack} gives a choice with a common radius for all small $u>0$ by \lean{ScaledCollar}{uniform_branch}. The constructions on the two tori are independent.
 
 \paragraph{A weak equilibrium at prescribed pressure jump.}
 On the outer seed torus fix $P>Q$, $\mu_0>0$, a current tolerance $\tau>0$ and any amplitude threshold $M$. Put
