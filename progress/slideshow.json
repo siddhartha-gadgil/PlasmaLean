@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-3.md",
+ "report": "2026-12-21-progress-4.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "The circular field has a stationary one-pass action.",
-   "lead": "One turning angle cancels the first derivative in every launch direction.",
-   "progress": "Lean verifies the nonlinear trajectories, two simple mirrors and the exact action derivative. Each fixed return count has an isolated axial fixed point.",
-   "boundary": "The nonlinear return-map coefficients, invariant curves and a winding sheet fit for this field remain open.",
+   "title": "A harmonic correction prescribes the quadratic change of the action.",
+   "lead": "The normalized difference between two actual one-pass actions tends to any chosen quadratic form.",
+   "progress": "Lean checks the full comparison from the harmonic polynomial through the two nonlinear trajectories and moving mirrors.",
+   "boundary": "The absolute seed term, a local maximum, both physical twists and coil realization remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "59",
+     "value": "82",
      "label": "modules in the targeted rebuild"
     }
    ],

@@ -1,3 +1,4 @@
+import PlasmaLean.Design.CircularQuadratic
 import PlasmaLean.Theory.Circular.MirrorTail
 import PlasmaLean.Theory.Circular.SecondFlow
 import PlasmaLean.Design.CircularAction
@@ -59,3 +60,10 @@ open PlasmaLean.Circular
 #print axioms simple_gap_bound
 #print axioms shifted_root_bound
 #print axioms Clipped.mirror_tail
+#print axioms Clipped.Profiles.compare
+#print axioms FlowVariation.quadratic_limit
+#print axioms Axis.transverse_quadratic
+#print axioms SecondFlow.forced_difference
+#print axioms Construction.Flow.assembled_direct
+#print axioms Construction.Flow.quadratic_change
+#print axioms Construction.prescribe_change

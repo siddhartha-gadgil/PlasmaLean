@@ -572,6 +572,7 @@ public import PlasmaLean.Elaborate
 public import PlasmaLean.TaskHandlers
 public import PlasmaLean.Design.CircularTarget
 public import PlasmaLean.Design.CircularAction
+public import PlasmaLean.Design.CircularQuadratic
 public import PlasmaLean.Design.CircularIsolation
 public import PlasmaLean.Theory.Circular.MirrorTail
 public import PlasmaLean.Theory.Circular.SecondFlow

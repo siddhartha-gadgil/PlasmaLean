@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — prescribing the quadratic change of the action](2026-12-21-progress-4.md)
+
 [21 December 2026 — nonlinear field lines and stationary action](2026-12-21-progress-3.md)
 
 [21 December 2026 — circular vacuum field and response selection in Lean](2026-12-21-progress-2.md)
