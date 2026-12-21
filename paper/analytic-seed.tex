@@ -1,14 +1,30 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves the comparison of parametrizations and the analytic suspension. We supply two ingredients on paper, analytic dependence of the flow and construction of an analytic comparison curve.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Construction of the analytic comparison curve and its transfer to the original chart remain on paper.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
 \end{lemma}
 \begin{proof}
-The angular field-line velocity is analytic where the cylindrical radius and the azimuthal component are positive by \lean{RigidSpeed}{speed_analytic}. At the axis the latter is $2-\cos t$ (\lean{RigidSpeed}{speed_analytic_axis}). The set \lean{RigidArcs}{LaunchDomain} is the interior of the set of initial points for which the prescribed flow starts at that point, solves the equation on $[-2\pi,2\pi]$ and encounters only points of analyticity of the velocity. It contains a neighbourhood of zero by \lean{RigidArcs}{launch_domain}. The hypothesis \lean{RigidArcs}{FlowAnalytic} is joint real analyticity in time and initial point at each such launch and each time in $(-2\pi,2\pi)$. On paper this follows by composing local analytic ODE solutions along a finite subdivision of each compact trajectory segment. Uniqueness identifies the composition with the prescribed flow on nearby launches. The same local continuation at the last endpoint gives analytic dependence of the return at $2\pi$ on the launch point.
+The angular field-line velocity is analytic where the cylindrical radius and the azimuthal component are positive by \lean{RigidSpeed}{speed_analytic}. At the axis the latter is $2-\cos t$ (\lean{RigidSpeed}{speed_analytic_axis}). The set \lean{RigidArcs}{LaunchDomain} is the interior of the set of initial points for which the prescribed flow starts at that point, solves the equation on $[-2\pi,2\pi]$ and encounters only points of analyticity of the velocity. It contains a neighbourhood of zero by \lean{RigidArcs}{launch_domain}. We show that the flow is jointly real analytic in time and initial point on $(-2\pi,2\pi)$ times this open set, and that the return at $2\pi$ is real analytic there as a function of the initial point.
+
+\paragraph{An analytic solution for a short time.}
+Let $V$ be an autonomous vector field on a real Banach space $E$, analytic at $x$. On $C([0,1],E)$ with the supremum norm let $\bar x$ denote the constant path at $x$. The map $u\mapsto V\circ u$ is analytic near $\bar x$. Indeed, each multilinear coefficient of the power series acts pointwise on paths with operator norm bounded by its original norm. The new series thus converges on every smaller ball, and evaluation at each time gives the original series by \lean{PicardSeries}{Picard.superpose}. Integration $Jf(a)=\int_0^a f(b)\,\dd b$ is bounded linear with norm at most one (\lean{PicardIntegral}{Picard.integration}). Put $S(u)=J(V\circ u)$. The analytic map
+\[
+ (\tau,u)\longmapsto(\tau,u-\tau S(u))
+\]
+has derivative $(h,v)\mapsto(h,v-hS(\bar x))$ at $(0,\bar x)$, with inverse $(h,v)\mapsto(h,v+hS(\bar x))$. Analytic inversion by \lean{PicardInverse}{Picard.implicit_step} at data $(\tau,\bar y)$ gives a path
+\[
+ u(a)=y+\tau\int_0^a V(u(b))\,\dd b .
+\]
+Thus $u(1)$ is analytic in $(\tau,y)$ near $(0,x)$, and $u'=\tau V(u)$ on the unit interval by \lean{PicardSolution}{Picard.solution}.
+
+\paragraph{Continuation along the given trajectory.}
+Adjoin time as a coordinate, replacing the transverse velocity $v(t,z)$ by $(1,v(t,z))$. For a step from $s$ to $t$ put $\tau=t-s$. The prescribed trajectory, parametrized by $s+a(t-s)$, agrees at the endpoint with the preceding solution. Indeed local Lipschitz uniqueness extends agreement forward in $a$ from each point of equality, and continuity gives agreement at limits (\lean{PicardUnique}{Picard.unique}, \lean{PicardMatch}{Picard.track_match}). This also handles negative time steps.
+
+Fix a launch $z$. The set of interior times at which the flow is jointly analytic near $(t,z)$ is open and contains zero. It is relatively closed as well. At a limit time choose a nearby time $s$ in the set. By continuity along the trajectory, the analytic short step based near the limit point applies from $s$ to all times near the limit. Compose this step with the analytic dependence on launches at $s$. Uniqueness gives the prescribed flow for all nearby launches. This proves \lean{PicardPropagate}{Picard.propagate} and \lean{PicardJoint}{Picard.joint}, hence \lean{PicardFlow}{flow_analytic}. Taking the last step from an interior time to the fixed endpoint $2\pi$ gives \lean{PicardEndpoint}{Picard.endpoint} and \lean{PicardReturn}{return_analytic}. The separate result \lean{PicardComplex}{complex_return} extends the return holomorphically on a complex ball about each launch. Its radius may depend on the launch.
 
 \paragraph{An analytic comparison curve.}
- Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
+Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
