@@ -1,5 +1,6 @@
 import PlasmaLean.Design.CircularCutBound
 import PlasmaLean.Design.CircularStageReduction
+import PlasmaLean.Design.CircularMovingCorrections
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -132,4 +133,8 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.CircleEquation.StepProblem.circle
 #print axioms Construction.Flow.CircleEquation.Stage.rescaled
 #print axioms Construction.Flow.MagneticTwist.stable_of_step
+#print axioms Construction.Flow.CircleEquation.residual_bounds
+#print axioms Construction.Flow.CircleEquation.CorrectionProblem.circle
+#print axioms Construction.Flow.CircleEquation.Stage.correctable
+#print axioms Construction.Flow.MagneticTwist.moving_corrections
 #print axioms Construction.Flow.MagneticTwist.finite_turns

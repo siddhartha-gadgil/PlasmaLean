@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Periodic corrections on every admissible magnetic circle](2026-12-21-progress-13.md)
+
 [21 December 2026 — Convergence of smoothed magnetic circle corrections](2026-12-21-progress-12.md)
 
 [21 December 2026 — Correcting the magnetic circle](2026-12-21-progress-11.md)

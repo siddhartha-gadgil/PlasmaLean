@@ -43,3 +43,11 @@ The targeted Lean 4.36.0 build covered 231 project modules with warnings treated
 The [axis stability criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStageReduction.lean) combines this result with magnetic intersection. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) specifies the outstanding estimates. A first correction is known. Uniform bounds for later corrections, particle trapping and a common finite coil field remain open.
 
 The targeted Lean 4.36.0 build covered 244 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,868 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Periodic corrections on every admissible magnetic circle
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCorrections.lean) that each admissible graph for the magnetic return has a periodic correction. The proof also supplies a starting circle for arbitrarily large initial cutoffs at sufficiently small scales.
+
+The [scaled residual estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularResidualBounds.lean) hold through derivative order 300, with stronger smallness through order six. The [remaining hypothesis](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStepBounds.lean) requires uniform bounds on the size of a chosen correction and high derivatives of the correction and its linear image. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) describes the steps. Convergence for the actual field, particle trapping and common finite coils remain open.
+
+The targeted Lean 4.36.0 build covered 254 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 2,932 project declarations using only standard Lean axioms. The full library was not rebuilt.

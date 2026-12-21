@@ -48,7 +48,7 @@ theorem base_column {r ε : ℝ} {E : Plane → Plane} (sm : SmallError 10 ε 1 
     have h1 : ‖up‖ = 1 := by simp [up,Prod.norm_def]
     simpa only [h1,mul_one] using (fderiv ℝ E (t,r)).le_of_opNorm_le hb.le up
 
-private theorem scaled_log {s u : ℝ} (hs : |s| ≤ 1) (hu : |u| ≤ 1/4) :
+theorem scaled_log {s u : ℝ} (hs : |s| ≤ 1) (hu : |u| ≤ 1/4) :
     0 < 1+s^2*u ∧ |Real.log (1+s^2*u) / s^2| ≤ 1/2 := by
   have hsq : s^2 ≤ 1 := by nlinarith [abs_le.mp hs]
   have lo := mul_le_mul_of_nonneg_left (abs_le.mp hu).1 (sq_nonneg s)

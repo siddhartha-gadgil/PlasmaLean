@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-12.md",
+ "report": "2026-12-21-progress-13.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "A convergence criterion for magnetic circles",
-   "lead": "Lean proves convergence if each admissible graph has a correction satisfying uniform bounds.",
-   "progress": "The proof chooses the Fourier cutoff and controls the error through infinitely many steps.",
+   "title": "Corrections on moving magnetic circles",
+   "lead": "Lean solves the periodic correction equations for every admissible graph of the magnetic return.",
+   "progress": "The scaled error has uniform derivative bounds through order 300 and is small through order six.",
    "boundary": "Uniform correction bounds, particle trapping and finite coil realization remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "244",
+     "value": "254",
      "label": "modules in the targeted rebuild"
     }
    ],
