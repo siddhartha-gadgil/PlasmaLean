@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — One pressure field gives the correct integral on every path](2026-12-21-progress-33.md)
+
 [21 December 2026 — Critical anchors meet every toroidal section](2026-12-21-progress-32.md)
 
 [21 December 2026 — All maximal pressure potentials agree to first order at critical anchors](2026-12-21-progress-31.md)

@@ -205,3 +205,11 @@ The targeted Lean 4.36.0 dependency closure covers 535 project modules. The incr
 [For every angular resolution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAnchorDensity.lean) a single pressure threshold works for the entire torus. At every smaller positive jump, each point is within that resolution of an anchor. The threshold depends on the resolution. Holes at fixed positive jump, classical regularity and exterior extension remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 541 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,866 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — One pressure field gives the correct integral on every path
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPathPressure.lean) pointwise pressure balance for one tangent representative on either torus at every positive pressure drop. Its integral on every Lipschitz path on the angular cover is the potential difference. The current vanishes on every poloidal section.
+
+[At a corner](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) the construction chooses a limit of nearby gradients. The choice may be nonunique. The field is continuous at every differentiability point and converges uniformly everywhere to the seed at small normalized jumps. Classical regularity at corners and exterior extension remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 546 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,889 project declarations using only standard Lean axioms. The full library was not rebuilt.

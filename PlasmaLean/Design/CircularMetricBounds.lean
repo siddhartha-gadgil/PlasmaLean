@@ -114,10 +114,10 @@ private theorem weight_dist (x y s : ℝ) (hs : 0 ≤ s) :
   rw [abs_le]
   exact ⟨by rw [neg_le,neg_sub,abs_sub_comm]; exact b y x,b x y⟩
 
-theorem pressure_metric_bounds {R z : ℝ → ℝ → ℝ} {B : ℝ × ℝ → Space} {m : ℝ}
+theorem pressure_metric_bounds_on (T : ℝ) (pT : 0 ≤ T) {R z : ℝ → ℝ → ℝ} {B : ℝ × ℝ → Space} {m : ℝ}
     (emb : EmbeddedTorus R z) (b : TraceForm (torusMap R z) B 1 m) (nz : ∀ q, B q ≠ 0) :
     let K := torusMap R z
-    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t ∈ Set.Icc (0:ℝ) 1,
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t ∈ Set.Icc (0:ℝ) T,
       let A := pressureMetric K B t
       (∀ q v, c*‖v‖ ≤ ‖A q v‖ ∧ ‖A q v‖ ≤ C*‖v‖) ∧
       ∀ x y, ‖A x - A y‖ ≤ C*‖x-y‖ := by
@@ -139,16 +139,16 @@ theorem pressure_metric_bounds {R z : ℝ → ℝ → ℝ} {B : ℝ × ℝ → S
     simpa [pressureMetric,Real.sqrt_sq (norm_nonneg _)] using
       smul_ne_zero (norm_ne_zero_iff.mpr (nz q)) nd
   obtain ⟨c,pc,lc⟩ := metric_lower ca px pt na
-  let C := (M+2)*N+M*N
+  let C := (M+T+2)*N+M*N
   refine ⟨c,C,pc,by unfold C; positivity,?_⟩
   intro t ht A
   let w := fun x => √(‖B x‖^2+2*t)
   have h0 := ht.1
   have low (x) : ‖B x‖ ≤ w x :=
     (Real.le_sqrt (norm_nonneg _) (by positivity)).mpr (by linarith)
-  have top (x) : ‖w x‖ ≤ M+2 := by
+  have top (x) : ‖w x‖ ≤ M+T+2 := by
     rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
-    exact (Real.sqrt_le_iff).mpr ⟨by positivity, by nlinarith [bm x,ht.2,norm_nonneg (B x)]⟩
+    exact (Real.sqrt_le_iff).mpr ⟨by positivity, by nlinarith [bm x,ht.2,norm_nonneg (B x),mul_nonneg pm.le pT]⟩
   have lip (x y) : ‖w x - w y‖ ≤ M * ‖x-y‖ := by
     rw [Real.norm_eq_abs]
     exact (weight_dist _ _ _ (by positivity)).trans
@@ -179,9 +179,18 @@ theorem pressure_metric_bounds {R z : ℝ → ℝ → ℝ} {B : ℝ × ℝ → S
   apply (norm_add_le _ _).trans
   rw [norm_smul,norm_smul]
   calc
-    _ ≤ (M+2)*(N*‖x-y‖) + (M*‖x-y‖)*N :=
+    _ ≤ (M+T+2)*(N*‖x-y‖) + (M*‖x-y‖)*N :=
       add_le_add (mul_le_mul (top x) (ln x y) (norm_nonneg _) (by positivity))
         (mul_le_mul (lip x y) (bn y) (norm_nonneg _) (by positivity))
     _ = C*‖x-y‖ := by unfold C; ring
+
+theorem pressure_metric_bounds {R z : ℝ → ℝ → ℝ} {B : ℝ × ℝ → Space} {m : ℝ}
+    (emb : EmbeddedTorus R z) (b : TraceForm (torusMap R z) B 1 m) (nz : ∀ q, B q ≠ 0) :
+    let K := torusMap R z
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t ∈ Set.Icc (0:ℝ) 1,
+      let A := pressureMetric K B t
+      (∀ q v, c*‖v‖ ≤ ‖A q v‖ ∧ ‖A q v‖ ≤ C*‖v‖) ∧
+      ∀ x y, ‖A x - A y‖ ≤ C*‖x-y‖ := by
+  exact pressure_metric_bounds_on 1 zero_le_one emb b nz
 
 end PlasmaLean.Circular.Construction.Flow

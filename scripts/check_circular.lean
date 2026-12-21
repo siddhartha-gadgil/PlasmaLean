@@ -22,6 +22,7 @@ import PlasmaLean.Design.CircularUniformPressure
 import PlasmaLean.Design.CircularPressureChart
 import PlasmaLean.Design.CircularPressureRegularity
 import PlasmaLean.Design.CircularAnchorDensity
+import PlasmaLean.Design.CircularPathPressure
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -275,6 +276,14 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.IrrationalTorus.anchor_source
 #print axioms Construction.Flow.IrrationalTorus.anchor_patch
 #print axioms Construction.Flow.IrrationalTorus.anchor_net
+#print axioms Construction.Flow.reachable_periodic
+#print axioms Construction.Flow.Reachable.balance
+#print axioms Construction.Flow.Reachable.along
+#print axioms Construction.Flow.selected_path
+#print axioms Construction.Flow.PathPrimitive.current
+#print axioms Construction.Flow.TraceForm.select
+#print axioms Construction.Flow.IrrationalTorus.path_pressure
+#print axioms Construction.Flow.IrrationalTorus.uniform_path_pressure
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
