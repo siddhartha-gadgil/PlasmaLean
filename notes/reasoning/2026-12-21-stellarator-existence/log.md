@@ -93,3 +93,11 @@ The targeted Lean 4.36.0 dependency closure covers 368 project modules. The incr
 The [window](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses a spatial ball, energy interval and normalized pitch interval. Every birth in it qualifies and stays within the allowed radial excursion. Its thermal mass is positive and finite. The widths and field threshold are existential. Whole-plasma coverage, comparison with orbit width and minor radius, and finite coils remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 401 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 4,553 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Orbit widths relative to a magnetic boundary
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWidthConstruction.lean) that a swept return-invariant magnetic boundary has a positive inner radius. Choose an excursion allowance equal to any fraction of that radius. Within sufficiently small local thermal windows the full radial spread of each drifting orbit is bounded by any prescribed fraction of the allowance.
+
+The [proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) covers both species and every partial solution through any finite number of reference periods at sufficiently large field amplitude. The launch windows may shrink with tighter requirements. The physical edge, effective widths and field strengths, broader coverage and coils remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 407 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 4,576 project declarations using only standard Lean axioms. The full library was not rebuilt.

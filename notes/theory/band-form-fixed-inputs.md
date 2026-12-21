@@ -104,7 +104,7 @@ The definition will be revisited (for example a horizon floor tied to the bounce
 
 **QA2R instance.** `DommaschkWideTubeRows000Band.band_contract` (N-216, stage 5) is a `BandContract` for the QA2R field. It fails items 1 to 3: the horizon is about a tenth of a half bounce, the excursion 1/8 is the envelope size, and the support is the interior of the reference population of good births. It is a formal instance and a regression target, not C2 progress in the sense above.
 
-**Circular vacuum family.** [N-circular-formal](circular-formalization.md) proves two simultaneous contracts with elementary support for any finite multiple of a common upper bound on reference bounce periods. The amplitude threshold depends on the requested time. The admissible widths are existential, and comparison with the drifting orbit width and device minor radius remains open.
+**Circular vacuum family.** [N-circular-formal](circular-formalization.md) proves two simultaneous contracts with elementary support for any finite multiple of a common upper bound on reference bounce periods. The amplitude threshold depends on the requested time. The full radial spread of every drifting orbit is bounded by a prescribed fraction of the allowance, itself a prescribed fraction of the inner radius of a swept magnetic boundary. The admissible launch widths are existential. A specified device scale and an independently selected population remain open.
 
 ## What is not done
 

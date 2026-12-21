@@ -7,6 +7,7 @@ import PlasmaLean.Design.CircularReducedDrift
 import PlasmaLean.Design.CircularGuidingPulse
 import PlasmaLean.Design.CircularBirthConstruction
 import PlasmaLean.Design.CircularThermalConstruction
+import PlasmaLean.Design.CircularWidthConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -180,4 +181,10 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.PhaseData.period_window
 #print axioms Construction.Flow.PhaseData.thermal_pair
 #print axioms Construction.thermal_band_construction
+#print axioms Construction.Flow.swept_boundary
+#print axioms Construction.Flow.PhaseData.axis_distance
+#print axioms Construction.Flow.PhaseData.magnetic_radius
+#print axioms Construction.Flow.PhaseData.width_of_tube
+#print axioms Construction.Flow.PhaseData.width_pair
+#print axioms Construction.radial_width_construction
 #print axioms Construction.Flow.MagneticTwist.finite_turns

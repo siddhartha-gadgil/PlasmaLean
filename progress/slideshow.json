@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-18.md",
+ "report": "2026-12-21-progress-19.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Two local thermal bands in one vacuum field",
-   "lead": "Both species satisfy the confinement contract throughout the selected spatial, energy and pitch window.",
-   "progress": "Choose any finite number of reference bounce periods. All sufficiently large field amplitudes work for that duration.",
+   "title": "Orbit widths relative to a magnetic boundary",
+   "lead": "For both species the radial spread of every orbit is bounded by a prescribed fraction of the excursion allowance.",
+   "progress": "Choose the allowance as a fraction of the inner radius of a swept magnetic boundary. Tighter bounds can shrink the launch windows.",
    "boundary": "Device scales, plasma-wide coverage and finite coils remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "401",
+     "value": "407",
      "label": "modules in the targeted audit"
     }
    ],
