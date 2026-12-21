@@ -757,3 +757,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,212 project modules. The in
 The theorem gives a field tolerance and separately retains the two pressure branch bounds. For fixed pressures the bounds tend to zero with increasing field scale. No quantitative return rate or common complex strip follows here. Transferring twist and constructing a distinct second interface remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,232 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,358 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Strict twist for both normalized pressure branches
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistTwisting.lean) fixes an open set in the lifted section chart whose image covers the entire outer seed section curve. It chooses a sign and a strictly positive lower bound for the signed angular derivative with respect to the action. For any prescribed pressure drops and arbitrarily large minimum amplitude, the selected scale makes both normalized vacuum returns satisfy this same bound there. [BranchTwist](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistApply.lean) applies to every vacuum field satisfying the respective collar estimates in SeparatedTraces.
+
+[The lifted section](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistGraph.lean) lies strictly inside the action strip before and after return. Local analytic inverses transfer the angular derivative by the chain rule and joint dependence on field and launch. [Uniqueness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistGlue.lean) within one radian of the seed lift gives a single degree-one lift analytic on the chosen open set. Compactness makes the field tolerance uniform.
+
+These estimates concern real coordinates. A fixed complex domain with uniform analytic bounds, a displaced invariant torus and period matching on that torus still require proofs.
+
+The targeted Lean 4.36.0 dependency closure covers 1,245 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,392 project declarations using only standard Lean axioms. The full library was not rebuilt.
