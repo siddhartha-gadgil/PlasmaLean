@@ -397,3 +397,11 @@ The [filament theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main
 The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) records the remaining assumptions, including the moving-boundary estimates, the Neumann and pressure identities and the layer representation. The proof gives no engineering bound on current or wire thickness.
 
 The targeted Lean 4.36.0 dependency closure covers 652 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,867 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Computing the circulation of an external coil on both vacuum tori
+
+[Lean verifies](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMeridianNested.lean) that one external loop avoids the closed outer core and realizes any common toroidal period with zero poloidal period on the two fixed tori. The proof computes the sign by integral comparison and transports the periods by homotopy. On an entire round tube a matching current can be [subtracted](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMeridianDescent.lean) to leave an exact field.
+
+The [pressure correction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMeridianFilaments.lean) now uses the computed periods. The moving-boundary estimates, layer representation and trace and pressure identities remain hypotheses. Adding the test field need not preserve the original tori.
+
+The targeted Lean 4.36.0 dependency closure covers 667 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,944 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-55.md",
+ "report": "2026-12-21-progress-56.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Realizing the incident field with Biot–Savart filaments",
-   "lead": "The incident field is a finite sum of Biot–Savart fields from disjoint smooth loops.",
-   "progress": "Lean proves convergence of shrinking loops to dipoles in every finite jet norm and verifies vacuum off the wires.",
+   "title": "Computing the circulation of an external coil on both vacuum tori",
+   "lead": "One external loop realizes any common toroidal period with zero poloidal period on the fixed tori.",
+   "progress": "Lean transports the periods by homotopy and uses them in the pressure correction.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "652",
+     "value": "667",
      "label": "modules in the targeted audit"
     }
    ],

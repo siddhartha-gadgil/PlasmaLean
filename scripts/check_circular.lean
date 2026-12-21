@@ -43,6 +43,7 @@ import PlasmaLean.Design.CircularRegularFraction
 import PlasmaLean.Design.CircularNestedExit
 import PlasmaLean.Design.CircularCoilPassage
 import PlasmaLean.Design.CircularCoilFilaments
+import PlasmaLean.Design.CircularMeridianNested
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -432,6 +433,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.restricted_physical_solution
 #print axioms PlasmaLean.Circular.CoilControl.filament_vacuum
 #print axioms PlasmaLean.Circular.CoilControl.sheet_to_filaments
+#print axioms PlasmaLean.Circular.CoilControl.negative_mean
+#print axioms PlasmaLean.Circular.CoilControl.link_axis_neg
+#print axioms PlasmaLean.Circular.CoilControl.link_scaled
+#print axioms PlasmaLean.Circular.CoilControl.periodic_homotopy
+#print axioms PlasmaLean.Circular.CoilControl.link_periods
+#print axioms PlasmaLean.Circular.CoilControl.link_potential
+#print axioms PlasmaLean.Circular.CoilControl.link_control_neg
+#print axioms PlasmaLean.Circular.CoilControl.physical_primitive
+#print axioms PlasmaLean.Circular.CoilControl.subtract_primitive
+#print axioms PlasmaLean.Circular.CoilControl.normalize_link
+#print axioms PlasmaLean.Circular.CoilControl.linked_filaments
+#print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
