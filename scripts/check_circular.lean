@@ -3,6 +3,7 @@ import PlasmaLean.Design.CircularStageReduction
 import PlasmaLean.Design.CircularMovingCorrections
 import PlasmaLean.Design.CircularStableConstruction
 import PlasmaLean.Design.CircularEnergyBand
+import PlasmaLean.Design.CircularReducedDrift
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -152,4 +153,10 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.energyAction_smooth
 #print axioms Construction.Flow.peak_band
 #print axioms Construction.energy_band_construction
+#print axioms drift_flow
+#print axioms drift_variation
+#print axioms phase_characteristic
+#print axioms phase_confinement
+#print axioms Construction.Flow.PhaseData.confined
+#print axioms Construction.reduced_drift_construction
 #print axioms Construction.Flow.MagneticTwist.finite_turns

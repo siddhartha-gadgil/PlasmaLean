@@ -7,12 +7,45 @@
 | Addresses | Q-41, Q-39, G-1, G-10 |
 | Depends on | [N-circular-island](circular-island.md), [independent review](circular-island-independent-review.md), [N-fast-rotation-action](fast-rotation-action.md), [N-bounce-map-log](bounce-map-log.md), [N-closed-coil-realization](closed-coil-realization.md) for the proposed mathematics |
 | Dependency requirement | Lean 4.36.0 and the pinned library dependencies. No informal lemma is promoted to an axiom. |
-| Produces | Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, an open energy band with moving nondegenerate action maxima and periodic longitudinal bounces, nested invariant section boundaries, rotation on arbitrarily small section curves and field-line stability through all forward turns |
-| Difficulty | Research. The small-twist circle theorem is proved in Lean. The nonzero-drift return and finite winding realization remain open. |
+| Produces | Reduced phase trajectories confined through an inverse-square number of cycles, Euclidean vacuum field, circular axis, nonresonant variational equation, a cubic magnetic normal form with nonzero twist, an open energy band with moving nondegenerate action maxima and periodic longitudinal bounces, nested invariant section boundaries, rotation on arbitrarily small section curves and field-line stability through all forward turns |
+| Difficulty | Research. The small-twist circle theorem is proved in Lean. The physical pullback and clock, particle twist and finite winding realization remain open. |
 | Status | Verified components. Q-41 remains open. |
-| Lean evidence | [energy_band_construction](../../PlasmaLean/Design/CircularEnergyBand.lean), [PeakBand](../../PlasmaLean/Design/CircularPeakBand.lean), [stable_axis_construction](../../PlasmaLean/Design/CircularStableConstruction.lean), [circle_theorem](../../PlasmaLean/Design/CircularCircleTheorem.lean), [MagneticTwist.moving_corrections](../../PlasmaLean/Design/CircularMovingCorrections.lean), [residual_bounds](../../PlasmaLean/Design/CircularResidualBounds.lean), [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean), [StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean), [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
+| Lean evidence | [reduced_drift_construction](../../PlasmaLean/Design/CircularReducedDrift.lean), [energy_band_construction](../../PlasmaLean/Design/CircularEnergyBand.lean), [PeakBand](../../PlasmaLean/Design/CircularPeakBand.lean), [stable_axis_construction](../../PlasmaLean/Design/CircularStableConstruction.lean), [circle_theorem](../../PlasmaLean/Design/CircularCircleTheorem.lean), [MagneticTwist.moving_corrections](../../PlasmaLean/Design/CircularMovingCorrections.lean), [residual_bounds](../../PlasmaLean/Design/CircularResidualBounds.lean), [MagneticTwist.stable_of_step](../../PlasmaLean/Design/CircularStageReduction.lean), [StepProblem.circle](../../PlasmaLean/Design/CircularAdvance.lean), [Flow.MagneticTwist.correctable](../../PlasmaLean/Design/CircularFirstStep.lean), [CircleEquation.FrameStep.cut_bound](../../PlasmaLean/Design/CircularCutBound.lean), [Flow.MagneticTwist.small_twist](../../PlasmaLean/Design/CircularSmallTwist.lean), [Flow.MagneticTwist.stable_of_circle](../../PlasmaLean/Design/CircularConjugacy.lean) (conditional), [Flow.MagneticTwist.finite_turns](../../PlasmaLean/Design/CircularFiniteTurns.lean), [Flow.MagneticTwist.annulus](../../PlasmaLean/Design/CircularAnnulus.lean), [Construction.magnetic_twist_construction](../../PlasmaLean/Design/CircularMagneticTwist.lean), [Flow.MagneticTwist.normal_form](../../PlasmaLean/Design/CircularNormalForm.lean), [Construction.angular_construction](../../PlasmaLean/Design/CircularAngular.lean), [Flow.HasAngularMean.phase_bound](../../PlasmaLean/Design/CircularPhase.lean), [Construction.maximum_action](../../PlasmaLean/Design/CircularMaximum.lean), [Construction.action_barrier](../../PlasmaLean/Design/CircularBarrier.lean), [Construction.prescribe_change](../../PlasmaLean/Design/CircularQuadratic.lean), [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  [Construction.circular_target, stationary and negative_response](../../PlasmaLean/Design/CircularTarget.lean) |
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
+
+## A constructed return with drift
+
+[Construction.reduced_drift_construction](../../PlasmaLean/Design/CircularReducedDrift.lean) supplies an actual solution family for the following reduced equation on the energy shell of the same field. It does not assume either primitive identity below. Energy $b$ is fixed on an arc. Write $z=(z_1,z_2)$ for radius offset and height at the launch section and $u$ for phase. Fix mass and magnetic moment at one. The [mirror data](../../PlasmaLean/Design/CircularPhaseData.lean) give turning angles $l,r$ and a positive divided gap $G$. Set
+
+$$t=(l+r)/2-(r-l)\cos(u)/2,\quad
+v=(r-l)\sin(u)\sqrt{2G(t,b,z)}/2.$$
+
+At phase $u$ the position is $X(t,z)$ on the field line and $w$ denotes arclength per unit angle. Write $\widehat B$ for the unit magnetic direction. The [phase coefficient](../../PlasmaLean/Design/CircularPhaseDensity.lean) and [label one-form](../../PlasmaLean/Design/CircularPhaseForm.lean) are
+
+$$A=vw\,t_u,\qquad Q[h]=v(w\,d_z t[h]+\widehat B\cdot d_z X[h]),$$
+
+where the last derivative holds $t$ fixed. The launch density $\rho$ is minus the azimuthal field component because the ordered radial and vertical basis has negative azimuthal normal. We define the fixed-energy skew form as
+
+$$\rho\,dz_1\wedge dz_2+\epsilon\,d(A\,du+Q).$$
+
+With $P=d_z A-\partial_u Q$ its phase-normalized characteristic has label equation
+
+$$z'=\epsilon\,\frac{(P_2,-P_1)}
+{\rho+\epsilon(\partial_1Q_2-\partial_2Q_1)}.$$
+
+[PhaseCharacteristic](../../PlasmaLean/Theory/Circular/PhaseCharacteristic.lean) proves the kernel equation against every test vector and excludes a pole uniformly over the full cycle. The local shell theorem also verifies $v^2/2=b-|B|$ and $-\pi<t<\pi$. These remain valid at the mirrors, where $v=0$.
+
+[DriftFlow](../../PlasmaLean/Theory/Circular/DriftFlow.lean) constructs solutions, joint continuity and a twice differentiable endpoint map. [DriftVariation](../../PlasmaLean/Theory/Circular/DriftVariation.lean) integrates the differential equation and passes to the limit at zero scale uniformly over phase. The labels freeze in this limit. Since $\int_0^{2\pi}A\,du=2\sqrt2 J$ and $Q$ agrees at the endpoints, [integration of the force](../../PlasmaLean/Theory/Circular/PhaseForce.lean) gives
+
+$$\left.\partial_\epsilon F_\epsilon\right|_0=
+\frac{2\sqrt2}{\rho}(\partial_2 J,-\partial_1 J).$$
+
+This is tangent to the action level set. The negative Hessian makes the differential nonzero off the moving maximum. [DriftNontrivial](../../PlasmaLean/Theory/Circular/DriftNontrivial.lean) then excludes an identity return at each fixed nearby off-center launch for every sufficiently small nonzero scale. The scale bound here may depend on the launch.
+
+The [arc estimate](../../PlasmaLean/Theory/Circular/DriftHorizon.lean) is uniform. For every prescribed neighbourhood of $(0,a,0)$ in scale, energy and label, some $T>0$ and one smaller launch neighbourhood work for every cycle $n$ with $n\epsilon^2\le T$ and every phase $0\le u\le 2\pi$. Intersecting the prescribed neighbourhood with the regular shell neighbourhood keeps every arc in the valid chart. The proof combines a quadratic barrier, a second-order action error per cycle and uniform smallness of single arcs.
+
+**Physical boundary.** The skew form is specified in phase coordinates. Its equality with the pullback of the physical guiding-centre two-form needs the field-line position derivative and magnetic flux transport along partial arcs. A positive physical clock still needs proof, including at the mirrors. One route is to include the energy coefficient $R=vw\,t_b$ and evaluate the extended skew form in the energy direction. The candidate clock is $A_b-R_u+(\partial_b Q-d_z R)[z']$. At zero scale one expects $w/\sqrt{2G}$ by differentiating the energy identity. Agreement through both mirrors and a uniform positive lower bound would turn the cycle estimate into a duration estimate. The construction supplies no quantitative thermal fraction or physical duration yet.
 
 ## An open band of energies
 
@@ -23,7 +56,7 @@
 * With mass and magnetic moment normalized to one, longitudinal motion on each fixed field line has a nonconstant periodic orbit crossing both mirrors in time. This holds on a product of an open energy interval and an open launch disk. These neighbourhoods and the preceding ones can be intersected.
 * For a smooth candidate return satisfying the two primitive identities below, a launch neighbourhood stays confined at section returns for $n\epsilon^2\le T$ with $T>0$. This last implication requires hypotheses on the return.
 
-The first three claims concern the actual polynomial target at zero transverse drift. No numerical band width, nonzero-drift return, lower bound on physical confinement time, thermal fraction or coil system is supplied.
+The first three claims concern the actual polynomial target at zero transverse drift. This earlier theorem supplies no numerical band width, nonzero-drift return, lower bound on physical confinement time, thermal fraction or coil system.
 
 ### Removing both moving square roots
 
@@ -52,7 +85,7 @@ $$d_z S_\epsilon=F_\epsilon^*L-L,\qquad
 
 Commuting mixed derivatives in Lean gives $\kappa\,d_zJ(v)=DL[Y](v)-DL[v](Y)$. Choosing $v=Y$ yields tangency. [Taylor expansion in the drift parameter](../../PlasmaLean/Theory/Circular/StepVariation.lean) then bounds each action loss by $C\epsilon^2$. [PeakFamily.horizon](../../PlasmaLean/Theory/Circular/ActionPulse.lean) uses a larger disk to include the step at a possible first exit. For every prescribed neighbourhood of $(a,0)$ one $T>0$ and one neighbourhood of $(0,a,0)$ work simultaneously for both signs of drift, nearby energies, nearby launches and all $n$ with $n\epsilon^2\le T$.
 
-The next step is to build the nonzero-drift Littlejohn return, prove these primitive identities from the trajectories, and control elapsed time and excursions between returns. This would give a finite-time route without requiring a bounce twist. The all-time route still requires a separate twist analysis.
+The direct phase argument above provides tangency and controls excursions for the reduced model. The primitive argument remains an independent sufficient criterion. The all-time route still requires a separate twist analysis.
 
 ## The field-line stability theorem
 
@@ -376,7 +409,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 With dependencies installed, build the eight roots individually and run the targeted audit.
 
 ```sh
-lake build PlasmaLean.Design.CircularEnergyBand
+lake build PlasmaLean.Design.CircularReducedDrift
 lake build PlasmaLean.Design.CircularCutBound
 lake build PlasmaLean.Design.CircularFiniteTurns
 lake build PlasmaLean.Design.CircularBarrier
@@ -387,6 +420,6 @@ lake build PlasmaLean.Theory.Circular.Twist
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the eight roots and their project dependency closure, 310 modules and 3,248 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, the pinned external dependencies and the previous targeted build. It rebuilt the changed flow module and its downstream dependencies plus the new modules with warnings as errors. The eight roots cover 321 modules and 3,356 project declarations. The entire PlasmaLean library was not rebuilt.
 
-For Q-41 the local action geometry and longitudinal bounces hold on an open energy band. The magnetic invariant-curve proof is complete for the target. The bounce area expansion, construction of the guiding-centre return and reconstruction using winding currents are distinct remaining obligations. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
+For Q-41 the local action geometry and longitudinal bounces hold on an open energy band. The magnetic invariant-curve proof is complete for the target. The bounce area expansion, identification of the reduced return with physical guiding-centre dynamics and reconstruction using winding currents are distinct remaining obligations. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.

@@ -77,3 +77,11 @@ The targeted Lean 4.36.0 build covered 284 project modules with warnings treated
 For smooth return maps satisfying [two action identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/PrimitiveTangent.lean), Lean proves [confinement at returns](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/ActionPulse.lean) for $n\epsilon^2\le T$ with $T>0$. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains how the moving mirror singularities cancel and what remains to prove for drifting particles. The nonzero-drift return, physical duration, finite coils and plasma performance remain open.
 
 The targeted Lean 4.36.0 build covered 310 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 3,248 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Confinement throughout reduced drift cycles
+
+[Lean constructs](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularReducedDrift.lean) the nonzero-drift return of an explicit reduced phase equation for the same stable vacuum field. At each fixed nearby launch away from the moving action maximum, the return changes the launch label for all sufficiently small nonzero drift scales.
+
+The [confinement estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/DriftHorizon.lean) covers every phase of every cycle with $n\epsilon^2\le T$ for some $T>0$. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) gives the signed flux convention, the first variation and the precise scope. Identifying the physical guiding-centre two-form and proving a positive clock remain open. No time in seconds, thermal confinement fraction or finite coil system follows yet.
+
+The targeted Lean 4.36.0 dependency closure covers 321 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 3,356 project declarations using only standard Lean axioms. The full library was not rebuilt.

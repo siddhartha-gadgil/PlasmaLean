@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-15.md",
+ "report": "2026-12-21-progress-16.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "An open energy band of mirror bounces",
-   "lead": "The stable magnetic field supports periodic longitudinal bounces at zero drift across an interval of energies and a disk of launches.",
-   "progress": "Lean proves that the action maximum moves with energy and gives a uniform quadratic barrier.",
-   "boundary": "The return estimate for drifting particles requires two action identities. Finite coil realization remains open.",
+   "title": "Confinement throughout reduced drift cycles",
+   "lead": "Lean constructs nontrivial returns in the reduced phase equation of the stable vacuum field.",
+   "progress": "The first drift is tangent to action levels. The quadratic barrier controls every phase of each cycle in the inverse-square horizon.",
+   "boundary": "Physical time, guiding-centre identification and finite coils remain open.",
    "metrics": [
     {
      "value": "3",
@@ -20,8 +20,8 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "310",
-     "label": "modules in the targeted rebuild"
+     "value": "321",
+     "label": "modules in the targeted audit"
     }
    ],
    "cards": [
@@ -39,9 +39,9 @@
     },
     {
      "title": "Confinement",
-     "text": "Confinement at returns requires a smooth bounce map with the prescribed action identities.",
+     "text": "The reduced equation has a verified cycle estimate. Physical duration remains open.",
      "kind": "partial",
-     "status": "Conditional"
+     "status": "Reduced model"
     }
    ],
    "evidence": [

@@ -67,12 +67,14 @@ variable [CompleteSpace E] {T : ℝ} {K : NNReal} {f : ℝ → E → E}
 /-- Existence on an arbitrary fixed interval around zero, with the solution
 remaining in the specified ball. The hypotheses have a unit time buffer
 to obtain unrestricted derivatives even at the interval endpoints. -/
-theorem small_trajectories (hT : 0 ≤ T) (hr : 0 < r)
+theorem small_family (hT : 0 ≤ T) (hr : 0 < r)
     (h0 : ∀ t ∈ Icc (-T-1) (T+1), f t 0 = 0)
     (hc : ∀ x ∈ closedBall (0:E) r, ContinuousOn (fun t => f t x) (Icc (-T-1) (T+1)))
     (hl : ∀ t ∈ Icc (-T-1) (T+1), LipschitzOnWith K (f t) (closedBall (0:E) r)) :
-    ∀ᶠ z in 𝓝 (0:E), ∃ u : ℝ → E, u 0 = z ∧
-      ∀ t ∈ Icc (-T) T, ‖u t‖ ≤ r ∧ HasDerivAt u (f t (u t)) t := by
+    ∃ (α : E → ℝ → E) (C : NNReal), ∀ᶠ z in 𝓝 (0:E), α z 0 = z ∧
+      ∀ t ∈ Icc (-T) T, ‖α z t‖ ≤ C * ‖z‖ ∧ ‖α z t‖ ≤ r ∧
+        HasDerivAt (α z) (f t (α z t)) t ∧
+        LipschitzOnWith C (fun y => α y t) (closedBall 0 1) := by
   let g (t : ℝ) (x : E) := f t (clamp r x)
   let J := Icc (-T-1) (T+1)
   have hg (t : ℝ) (ht : t ∈ J) : LipschitzWith (K * 2) (g t) := by
@@ -113,9 +115,10 @@ theorem small_trajectories (hT : 0 ≤ T) (hr : 0 < r)
       exact hasDerivAt_const _ _
   have hsmall : ∀ᶠ z : E in 𝓝 0, (C:ℝ) * ‖z‖ < r :=
     (continuousAt_const.mul continuousAt_id.norm).eventually (gt_mem_nhds (by simpa using hr))
+  refine ⟨α,C,?_⟩
   filter_upwards [hsmall,closedBall_mem_nhds (0:E) (by simp : 0 < ((1:NNReal):ℝ))]
     with z hsz hz'
-  refine ⟨α z, (hα z hz').1, ?_⟩
+  refine ⟨(hα z hz').1, ?_⟩
   intro t ht
   have ht' : t ∈ Ioo (-T-1) (T+1) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have htj := Ioo_subset_Icc_self ht'
@@ -125,7 +128,20 @@ theorem small_trajectories (hT : 0 ≤ T) (hr : 0 < r)
   have hd := ((hα z hz').2 t htj).hasDerivAt (Icc_mem_nhds ht'.1 ht'.2)
   unfold g at hd
   rw [clamp_eq hr hnr] at hd
-  exact ⟨hnr,hd⟩
+  exact ⟨hb,hnr,hd,by simpa using hC t htj⟩
+
+/-- Existence on an arbitrary fixed interval around zero, with the solution
+remaining in the specified ball. The hypotheses have a unit time buffer
+to obtain unrestricted derivatives even at the interval endpoints. -/
+theorem small_trajectories (hT : 0 ≤ T) (hr : 0 < r)
+    (h0 : ∀ t ∈ Icc (-T-1) (T+1), f t 0 = 0)
+    (hc : ∀ x ∈ closedBall (0:E) r, ContinuousOn (fun t => f t x) (Icc (-T-1) (T+1)))
+    (hl : ∀ t ∈ Icc (-T-1) (T+1), LipschitzOnWith K (f t) (closedBall (0:E) r)) :
+    ∀ᶠ z in 𝓝 (0:E), ∃ u : ℝ → E, u 0 = z ∧
+      ∀ t ∈ Icc (-T) T, ‖u t‖ ≤ r ∧ HasDerivAt u (f t (u t)) t := by
+  obtain ⟨α,C,h⟩ := small_family hT hr h0 hc hl
+  filter_upwards [h] with z hz
+  exact ⟨α z,hz.1,fun t ht => ⟨(hz.2 t ht).2.1,(hz.2 t ht).2.2.1⟩⟩
 
 omit [CompleteSpace E] in
 /-- Initial-data comparison at a positive time. It suffices to have the
