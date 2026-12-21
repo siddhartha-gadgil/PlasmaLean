@@ -9,7 +9,7 @@ For either fixed torus there is a measurable set $T$ of positive normalized pres
 such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
 \end{theorem}
 
-This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the periodic complex extensions, the analytic neighbourhood and the iteration from real analytic immersion data. The conclusion is an analytic vector field along the immersion. Its continuation into an exterior vacuum collar is an argument on paper.
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. Lean constructs the periodic complex extensions, the analytic neighbourhood and the iteration from real analytic immersion data. Lean also extends the resulting vector field to a vacuum field near each point of the immersion. We give the gluing argument for an embedded torus on paper.
 
 \paragraph{Real geometric inputs.}
 Write $B$ for the seed field evaluated along $K$. The hypotheses of \lean{GermImmersion}{ImmersedSeed} are a doubly $2\pi$-periodic real analytic immersion $K:\R^2\to\R^3$, a real analytic $F_0$ with $F_0-c_0u$ doubly periodic for some real $c_0$, and the identities
@@ -398,7 +398,45 @@ The theorem \lean{DropSelection}{select_drop} also covers the case when the seed
 \subsection{Maximality and the vacuum on the other side}
 Along a lifted characteristic parametrized by $u$, the angular velocity maps under $\dd K$ to a positive multiple of $O$. Consequently $F$ gains exactly the length for the metric $A_t$. Every dominated lift $G$ of zero poloidal increment gains at most that length by subdivision. Thus $G-F$ is nonincreasing along this line. Since it is a bounded periodic part plus a linear function of $u$, the period of $G$ cannot exceed that of $F$. The latter is dominated by \eqref{balance}, so its period is maximal. At equal periods recurrence and density force the periodic difference to be constant. No local strict margin is possible along a characteristic, proving the anchor assertion.
 
-In analytic normal coordinates off the torus solve $\Delta\phi=0$ with Cauchy data $\phi=F$ and $\partial_n\phi=0$ in each lifted chart. The normal second derivative has coefficient one. Cauchy--Kowalevski gives an analytic solution, and uniqueness makes the local solutions agree up to the additive period constants on overlaps. Thus $\nabla\phi$ descends to a uniform collar by compactness. Its boundary value is $O$. Use $L\nabla\phi$ outside and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
+\paragraph{The local vacuum problem.}
+Let $K$ be a real analytic immersion, $X$ an analytic vector field along it and $F$ a local analytic potential with
+\[
+ X\cdot\dd K=\dd F .
+\]
+We construct a vacuum field on an open neighbourhood of $K(y)$ taking the prescribed values along the local sheet through $y$. The neighbourhood and field may depend on $y$. This is \lean{CauchySurface}{Cauchy.Extends}. By \lean{CauchyAxes}{choose_axes} and \lean{CauchyInverse}{plane_inverse}, an orthogonal change of axes and a local analytic reparametrization put the surface in the form $(x,y,h(x,y))$. The potential identity is unchanged under this operation.
+
+Write $u=z-h(x,y)$, $a=h_x$, $b=h_y$ and seek $B(x,y,z)=Y(x,y,u)$ with $Y(x,y,0)=X(x,y)$. Then the Cartesian derivatives are $\partial_x-a\partial_u$, $\partial_y-b\partial_u$ and $\partial_u$ in these coordinates. Put $Z=Y_u$. The two curl equations involving $z$ and the divergence equation give
+\[
+ Z_1=Y_{3,x}-aZ_3,\qquad Z_2=Y_{3,y}-bZ_3,\qquad
+ (1+a^2+b^2)Z_3=aY_{3,x}+bY_{3,y}-Y_{1,x}-Y_{2,y}.
+\]
+Thus $Y_u=\mathcal L Y$ where $\mathcal L Y=A(x,y)D_{x,y}Y$ is linear in the horizontal derivative, with analytic coefficients independent of $u$. The calculation is \lean{CauchySystem}{matrices_eq} and \lean{CauchyEquations}{equations}.
+
+\paragraph{Convergence of the transverse series.}
+Complexify the coefficients and data locally by \lean{CauchyMatrix}{lift_vector} and \lean{CauchySymbol}{lift_symbol}. On a complex ball of radius $2r$ about the projected point, take a common bound $M\ge1$ for the operator norm of $A$ and the norm of $X$. Consider
+\[
+ Y_{\mathbb C}=\sum_{n\ge0}\frac{u^n}{n!}\mathcal L^n X .
+\]
+For $n\ge1$, shrink the horizontal radius by $r/n$ at each of the $n$ differentiations. Cauchy's estimate costs at most $2n/r$ per differentiation. Thus on the ball of radius $r$,
+\[
+ \|\mathcal L^nX\|\le M(2M/r)^n n^n
+\]
+by \lean{CauchyEstimate}{Data.inner_bound}. Since $n^n/n!\le e^n$, each summand has norm at most $M2^{-n}$ on the product ball of radius $r_*=\min\{r,r/(4Me)\}$ by \lean{CauchyMajor}{Data.major}. Cauchy estimates on smaller balls justify differentiation of the sum. Differentiation in $u$ shifts the index by one, giving the evolution equation on the ball of radius $r_*/2$ by \lean{CauchySolve}{Data.solve}. Twice continuous differentiability on the ball of radius $r_*/8$ is supplied by \lean{CauchySmooth}{Data.smooth}. Restriction to real arguments followed by taking real parts preserves the equation since its coefficients there are real. This gives the prescribed initial values and a $C^2$ solution by \lean{CauchyReal}{evolution}.
+
+\paragraph{The remaining curl component.}
+Let $W=\partial_x B_2-\partial_y B_1$ in Cartesian coordinates. On the graph the transverse equations give
+\[
+ W= X_{2,x}+bX_{3,x}-X_{1,y}-aX_{3,y}
+   =\partial_x(X_2+bX_3)-\partial_y(X_1+aX_3)=0 .
+\]
+Indeed $X_2+bX_3=F_y$ and $X_1+aX_3=F_x$ by the potential identity. This is \lean{CauchyDual}{dual_closed}. In the neighbourhood the transverse equations imply
+$\partial_z W=\partial_x\partial_y B_3-\partial_y\partial_x B_3=0$
+by \lean{CauchyCurl}{propagate_curl}. Shrinking the neighbourhood so that the vertical segments to the graph stay inside it gives $W=0$ by \lean{CauchyVertical}{vertical_constant}. This proves \lean{CauchyExtension}{graph_extension}. Returning to the original axes gives \lean{CauchyImmersion}{immersed_extension} and hence \lean{CauchyImmersion}{trace_extension}.
+
+For the same seed, tori and common set of normalized drops as above, \lean{CauchyConstruction}{local_vacuum_construction} gives \lean{CauchyConstruction}{LocalDrops}. For each selected drop each torus has one analytic trace with a vacuum extension near every parameter point. The formal conclusion for the ambient field is $C^2$ regularity, zero divergence and zero curl on an open set. It does not yet identify the extensions on overlaps.
+
+\paragraph{Gluing on an embedded torus.}
+We give this argument on paper. Every component of the local vacuum field is harmonic by the divergence and curl equations, hence analytic. Two fields giving the same trace near a surface point have identical transverse Taylor coefficients there by the evolution equation, so their germs agree. For an embedded compact torus take finitely many surface patches whose closures lie inside the corresponding trace charts. On each pairwise intersection of closures the two germs agree at every point. By compactness they agree along all sufficiently short normal segments based on that intersection. Taking the minimum over the finite cover and restricting to a tubular neighbourhood gives one two-sided vacuum collar for the chosen trace $O$. This construction is separate for each torus. Use $LB$ outside, with $B$ the glued extension of $O$, and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
 \[
  (p_{\rm gas}+|Y|^2/(2\mu_0))\,{\rm Id}-Y\otimes Y/\mu_0
 \]
