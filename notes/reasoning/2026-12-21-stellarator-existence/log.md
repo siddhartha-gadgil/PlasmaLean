@@ -173,3 +173,11 @@ The targeted Lean 4.36.0 dependency closure covers 490 project modules. The incr
 [The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) combines an exact energy identity with a signed return equation and integration by parts for Lipschitz potentials. Large deviations can still occur on narrow sets. Uniform regularity and extension to an exterior volume remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 500 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,727 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Viscosity pressure matching and uniform field control
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularViscosityPressure.lean) the pressure equation in the viscosity sense everywhere on either bounding torus for any positive pressure drop. At unit amplitude, [the surface field](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularUniformPressure.lean) approaches the seed uniformly wherever the potential is differentiable as the drop tends to zero. For sufficiently small drops their inner product is strictly positive there.
+
+[The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) selects an anchor where no maximizing potential has local slack, then combines cone comparison with irrational winding. Small corners are still possible. Classical regularity and extension into the exterior remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 522 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,800 project declarations using only standard Lean axioms. The full library was not rebuilt.

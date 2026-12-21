@@ -17,7 +17,7 @@ variable {A : (ℝ × ℝ) → (ℝ × ℝ →L[ℝ] Space)} {F : ℝ × ℝ →
 
 private theorem strict_margin (D : ℝ × ℝ →L[ℝ] ℝ)
     (strict : ∀ v : ℝ × ℝ, v ≠ 0 → D v < ‖A q v‖) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ v, D v + 3*δ*‖v‖ ≤ ‖A q v‖ := by
+    ∃ δ : ℝ, 0 < δ ∧ ∀ v, D v + 4*δ*‖v‖ ≤ ‖A q v‖ := by
   let S := sphere (0 : ℝ × ℝ) 1
   have ne : S.Nonempty := ⟨(1,0),by simp [S,Prod.norm_def]⟩
   let gap := fun v => ‖A q v‖ - D v
@@ -25,7 +25,7 @@ private theorem strict_margin (D : ℝ × ℝ →L[ℝ] ℝ)
   obtain ⟨w,hw,low⟩ := (isCompact_sphere _ _).exists_isMinOn ne c.continuousOn
   have nw : ‖w‖ = 1 := by simpa [S,mem_sphere] using hw
   have pos : 0 < gap w := sub_pos.mpr (strict w (norm_ne_zero_iff.mp (by rw [nw]; norm_num)))
-  refine ⟨gap w / 3,by positivity,?_⟩
+  refine ⟨gap w / 4,by positivity,?_⟩
   intro v
   by_cases hv : v = 0
   · simp [hv]
@@ -42,12 +42,12 @@ private theorem strict_margin (D : ℝ × ℝ →L[ℝ] ℝ)
   change ‖v‖ * gap w ≤ ‖A q v‖ - D v at l
   linarith
 
-theorem strict_tent (ca : Continuous A) (df : DifferentiableAt ℝ F q)
+theorem strict_tent_margin (ca : Continuous A) (df : DifferentiableAt ℝ F q)
     (strict : ∀ v : ℝ × ℝ, v ≠ 0 → fderiv ℝ F q v < ‖A q v‖) {ε : ℝ} (ep : 0 < ε) :
-    ∃ (r : ℝ) (G : ℝ × ℝ → ℝ), 0 < r ∧ r < ε ∧ F q < G q ∧
+    ∃ (r δ : ℝ) (G : ℝ × ℝ → ℝ), 0 < r ∧ r < ε ∧ 0 < δ ∧ F q < G q ∧ Continuous G ∧
       (∀ x ∈ Metric.sphere q r, G x ≤ F x) ∧
       ∀ x ∈ Metric.closedBall q r, ∀ y ∈ Metric.closedBall q r,
-        ∀ z ∈ Metric.closedBall q r, G y - G x ≤ ‖A z (y-x)‖ := by
+        ∀ z ∈ Metric.closedBall q r, G y - G x + δ * ‖y-x‖ ≤ ‖A z (y-x)‖ := by
   let D := fderiv ℝ F q
   obtain ⟨δ,p,margin⟩ := strict_margin D strict
   have near : ∀ᶠ z in 𝓝 q, ‖A q - A z‖ < δ :=
@@ -59,8 +59,9 @@ theorem strict_tent (ca : Continuous A) (df : DifferentiableAt ℝ F q)
   have pr : 0 < r := lt_min pa (half_pos ep)
   have sub : closedBall q r ⊆ closedBall q a := closedBall_subset_closedBall (min_le_left _ _)
   let G := fun x => F q + D (x-q) + δ*r - 2*δ*‖x-q‖
-  refine ⟨r,G,pr,(min_le_right _ _).trans_lt (half_lt_self ep),?_,?_,?_⟩
+  refine ⟨r,δ,G,pr,(min_le_right _ _).trans_lt (half_lt_self ep),p,?_,?_,?_,?_⟩
   · simpa [G] using mul_pos p pr
+  · unfold G; fun_prop
   · intro x hx
     have b : ‖F x - F q - D (x-q)‖ ≤ δ*‖x-q‖ :=
       (all (sub (sphere_subset_closedBall hx))).2
@@ -81,5 +82,16 @@ theorem strict_tent (ca : Continuous A) (df : DifferentiableAt ℝ F q)
   unfold G
   simp only [map_sub D] at h ⊢
   linarith [mul_le_mul_of_nonneg_left tri p.le]
+
+theorem strict_tent (ca : Continuous A) (df : DifferentiableAt ℝ F q)
+    (strict : ∀ v : ℝ × ℝ, v ≠ 0 → fderiv ℝ F q v < ‖A q v‖) {ε : ℝ} (ep : 0 < ε) :
+    ∃ (r : ℝ) (G : ℝ × ℝ → ℝ), 0 < r ∧ r < ε ∧ F q < G q ∧
+      (∀ x ∈ Metric.sphere q r, G x ≤ F x) ∧
+      ∀ x ∈ Metric.closedBall q r, ∀ y ∈ Metric.closedBall q r,
+        ∀ z ∈ Metric.closedBall q r, G y - G x ≤ ‖A z (y-x)‖ := by
+  obtain ⟨r,δ,G,pr,lt,p,up,_,edge,bd⟩ := strict_tent_margin ca df strict ep
+  refine ⟨r,G,pr,lt,up,edge,?_⟩
+  intro x hx y hy z hz
+  exact (le_add_of_nonneg_right (mul_nonneg p.le (norm_nonneg _))).trans (bd x hx y hy z hz)
 
 end PlasmaLean.Circular.Construction.Flow
