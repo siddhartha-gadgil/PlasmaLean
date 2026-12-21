@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Constructing the global Lorentz flow in Lean](2026-12-21-progress-50.md)
+
 [21 December 2026 — Formalizing first contact for Maxwellian particles](2026-12-21-progress-49.md)
 
 [21 December 2026 — Linear ideal MHD evolution with two pressure sheets](2026-12-21-progress-48.md)

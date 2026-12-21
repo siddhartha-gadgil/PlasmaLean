@@ -349,3 +349,11 @@ The [Lean theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/Pla
 The [manuscript audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) separates this result from construction of the global differentiable flow, verification of the collar hypotheses for the stellarator and the fixed-speed sphere specialization. The full existence theorem remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 584 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,287 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Constructing the global Lorentz flow in Lean
+
+The [compact-cell theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCellContact.lean) constructs a bijective flow for every positive field scale. The [variational equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWholeVariation.lean) now follows from the differential equation. The same flow works for all finite time horizons and both Maxwellian weights.
+
+The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) identifies the remaining geometric inputs. These include a regular collar and a bound on its strip volumes for each stellarator cell. The full existence theorem remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 597 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,510 project declarations using only standard Lean axioms. The full library was not rebuilt.

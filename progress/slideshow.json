@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-49.md",
+ "report": "2026-12-21-progress-50.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "C2 · thermal confinement",
-   "title": "Formalizing first contact for Maxwellian particles",
+   "title": "Constructing the global Lorentz flow in Lean",
    "lead": "Lean now covers the collisionless contact estimate for Maxwellian particles at all speeds.",
    "progress": "The proof includes phase volume preservation, time in a boundary strip and summation over speed intervals.",
-   "boundary": "The global flow and geometric bounds still need to be instantiated on the stellarator.",
+   "boundary": "Lean constructs the flow. Collar geometry and strip volumes still need verification on the stellarator.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "584",
+     "value": "597",
      "label": "modules in the targeted audit"
     }
    ],

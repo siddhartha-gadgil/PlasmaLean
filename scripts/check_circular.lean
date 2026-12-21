@@ -37,6 +37,7 @@ import PlasmaLean.Design.CircularAmbipolar
 import PlasmaLean.Design.CircularAlphaCurrent
 import PlasmaLean.Design.CircularLinearEnergy
 import PlasmaLean.Design.CircularMaxwellian
+import PlasmaLean.Design.CircularCellContact
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -377,6 +378,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Liouville.summable_envelope
 #print axioms PlasmaLean.Circular.ThermalTail.averaged
 #print axioms PlasmaLean.Circular.Liouville.maxwellian
+#print axioms PlasmaLean.Circular.GlobalODE.lorentz_flow
+#print axioms PlasmaLean.Circular.JointFlow.joint
+#print axioms PlasmaLean.Circular.FlowVariation.launch
+#print axioms PlasmaLean.Circular.Liouville.jac_variation
+#print axioms PlasmaLean.Circular.Liouville.ambient_contact
+#print axioms PlasmaLean.Circular.Liouville.cell_contact
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

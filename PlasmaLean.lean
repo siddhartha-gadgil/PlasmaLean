@@ -629,6 +629,15 @@ public import PlasmaLean.Design.CircularGaussianBox
 public import PlasmaLean.Design.CircularGaussianMoment
 public import PlasmaLean.Design.CircularThermalTail
 public import PlasmaLean.Design.CircularMaxwellian
+public import PlasmaLean.Design.CircularGlobalODE
+public import PlasmaLean.Design.CircularAutonomousJoint
+public import PlasmaLean.Design.CircularFlowDerivative
+public import PlasmaLean.Design.CircularWholeVariation
+public import PlasmaLean.Design.CircularFieldExtension
+public import PlasmaLean.Design.CircularCompactCollar
+public import PlasmaLean.Design.CircularLinearTangent
+public import PlasmaLean.Design.CircularAmbientContact
+public import PlasmaLean.Design.CircularCellContact
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
