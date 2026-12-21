@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Real analytic graphs at density-one pressure drops](2026-12-21-progress-71.md)
+
 [21 December 2026 — Pressure selection from a balanced seed and fixed neighborhood estimates](2026-12-21-progress-70.md)
 
 [21 December 2026 — Constructing the pressure iteration from local estimates](2026-12-21-progress-69.md)

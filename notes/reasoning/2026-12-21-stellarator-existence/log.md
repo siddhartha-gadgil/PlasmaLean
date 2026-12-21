@@ -509,3 +509,11 @@ The targeted Lean 4.36.0 dependency closure covers 859 project modules. The incr
 It gives a straightened graph of class C¹ at zero poloidal period for a density-one set of pressure drops. The physical seed, complex neighborhood bounds and real compatibility remain inputs.
 
 The targeted Lean 4.36.0 dependency closure covers 882 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,258 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Real analytic graphs at density-one pressure drops
+
+[The strengthened seed theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPowerSelection.lean) proves real analyticity of both graph functions in the angular variables at each selected pressure. [Absolute convergence of the Fourier and Taylor sums](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPowerSum.lean) and [analytic inversion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPowerInverse.lean) connect the complex limit to the straightened coordinates.
+
+The hypotheses still include a balanced seed, fixed complex bounds and compatibility with a real Hamiltonian. Constructing the physical input and extending the graph to a vacuum collar remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 895 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,331 project declarations using only standard Lean axioms. The full library was not rebuilt.

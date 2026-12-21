@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-70.md",
+ "report": "2026-12-21-progress-71.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Pressure selection from a balanced seed and fixed neighborhood estimates",
-   "lead": "Bounds at the seed winding suffice for the local Newton data.",
-   "progress": "Lean selects the schedule and proves the initial error is small on a narrower parameter range.",
+   "title": "Real analytic graphs at density-one pressure drops",
+   "lead": "Both graph functions are real analytic in the angles.",
+   "progress": "Lean proves convergence on a complex strip, expands the periodic remainder and inverts the analytic coordinate.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "882",
+     "value": "895",
      "label": "modules in the targeted audit"
     }
    ],
