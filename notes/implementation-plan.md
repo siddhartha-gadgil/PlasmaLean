@@ -4341,3 +4341,11 @@ The targeted Lean 4.36.0 dependency closure covers 838 project modules. The incr
 [Density-one selection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLiftSelection.lean) follows with the seed and real compatibility hypotheses. Deriving the local input data from the physical Hamiltonian remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 859 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,036 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Pressure selection from a balanced seed and fixed neighborhood estimates
+
+[The seed theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPrepareExistence.lean) constructs the schedule, verifies the initial tolerance by shrinking the pressure and winding ranges, and [derives all local Newton data](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPrepareData.lean) from pointwise assumptions at the seed winding.
+
+It gives a straightened graph of class C¹ at zero poloidal period for a density-one set of pressure drops. The physical seed, complex neighborhood bounds and real compatibility remain inputs.
+
+The targeted Lean 4.36.0 dependency closure covers 882 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,258 project declarations using only standard Lean axioms. The full library was not rebuilt.

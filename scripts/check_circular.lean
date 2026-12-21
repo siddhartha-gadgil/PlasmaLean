@@ -59,6 +59,7 @@ import PlasmaLean.Design.CircularNewtonSelection
 import PlasmaLean.Design.CircularModeCohomology
 import PlasmaLean.Design.CircularTransportNext
 import PlasmaLean.Design.CircularLiftSelection
+import PlasmaLean.Design.CircularPrepareExistence
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -592,6 +593,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.corrections
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.orbit
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.LocalFamily.select
+#print axioms PlasmaLean.Circular.CoilControl.Newton.strip_deriv_pressure
+#print axioms PlasmaLean.Circular.CoilControl.Newton.OnDisc.jetHol
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Labels.Smooth.errors
+#print axioms PlasmaLean.Circular.CoilControl.Newton.mean_coercive
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Tube.prepared
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Tube.initial_bound
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Settings.tune
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Seed.move
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Seed.select
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
