@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Closed shell containment for both realized fields](2026-12-22-progress-35.md)
+
 [22 December 2026 — Exterior analytic tori for the two realized pressure fields](2026-12-22-progress-34.md)
 
 [22 December 2026 — Poloidal circulation on the displaced surfaces](2026-12-22-progress-33.md)

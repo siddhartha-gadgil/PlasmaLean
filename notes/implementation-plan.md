@@ -4717,3 +4717,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,368 project modules. The in
 [Physical circulation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepFamily.lean) equals $L(2\pi\beta)$ on the intermediate family and zero on the total-jump family. These are separate families. The new pressure jump must still be solved on the displaced intermediate surface.
 
 The targeted Lean 4.36.0 dependency closure covers 1,376 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,777 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Closed shell containment for both realized fields
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellConstruction.lean) now supplies exterior tori with nested cores and [the geometric conditions for the three-region balance theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellThreshold.lean). The closure of the original core lies inside the displaced core. The closure of the displaced core minus the original open core lies entirely in the collar where the selected field is vacuum.
+
+[The swept parametrizations](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellClose.lean) approach the central parametrization in position and first derivative for each fixed field. [The central image](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellOriginal.lean) agrees with the original surface. A compactness argument converts small changes in parameter coordinates to small Lipschitz displacements in physical space.
+
+[An ambient homeomorphism](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellAmbient.lean) realizes that displacement while fixing the axis base point and every point outside the collar. [Transport of the path components](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularShellHomeo.lean) gives the required containment. The second jump with a new exterior field on the moved surface remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,397 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,849 project declarations using only standard Lean axioms. The full library was not rebuilt.
