@@ -31,7 +31,7 @@ def CircleSolution (τ s r : ℝ) (E : Plane → Plane) : Prop :=
         s^2 * (τ * V t + (E x).1) ∧
       V (t + shift τ s r) - V t = s^2 * ((E x).2 - c)
 
-/-- The unresolved nonlinear estimate. All parameters in the divisor
+/-- The nonlinear estimate proved in CircularCircleTheorem. All parameters in the divisor
 bound and both error components are explicit. -/
 def CircleProblem (τ : ℝ) : Prop :=
   ∃ (n : ℕ) (ε : ℝ), 0 < ε ∧ ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ r, GoodFrequency τ s r →
@@ -66,8 +66,8 @@ theorem CircleProblem.translated (h : CircleProblem τ) (ht : τ ≠ 0) : Transl
     simp only [twistStep]
     linarith
 
-/-- No unconditional stability claim. This implication isolates the
-remaining analytic existence theorem from all magnetic input. -/
+/-- This implication separates the
+analytic existence theorem from the magnetic input. -/
 theorem MagneticTwist.stable_of_circle {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (hA : 0 < A) (hB : 0 < B)
     (ha : (5/2+3)*B/omega=A) (hb : (3-5/2)*A/omega=B) (hd : A^2-B^2=4*(5/2)/omega)

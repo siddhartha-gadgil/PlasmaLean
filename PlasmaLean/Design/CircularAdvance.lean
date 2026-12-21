@@ -63,7 +63,7 @@ theorem Estimates.advance (a : Estimates τ s r c E k Y W ξ h b)
   exact ⟨(size t).trans (one_div_le_one_div_of_le pos (pow_le_pow_right₀ one (by norm_num))),
     a.offset.trans (one_div_le_one_div_of_le pos (pow_le_pow_right₀ one (by norm_num)))⟩
 
-/-- The remaining analytic assertion concerns one periodic graph at one
+/-- The single-step assertion concerns one periodic graph at one
 cutoff. No limit or invariant set enters its statement. -/
 def StepProblem (τ : ℝ) : Prop :=
   ∃ (δ ε : ℝ) (K : ℕ), 0 < δ ∧ δ ≤ 1/2 ∧ 0 < ε ∧

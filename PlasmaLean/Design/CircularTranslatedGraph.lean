@@ -19,7 +19,7 @@ open scoped Topology
 
 variable {p : Poly} {A B τ s l u : ℝ}
 
-/-- The remaining small-divisor problem. A constant vertical translation
+/-- The translated graph problem. A constant vertical translation
 is allowed. There is no intersection assumption on the input perturbation. -/
 def TranslatedGraph (τ : ℝ) : Prop :=
   ∃ (n : ℕ) (ε : ℝ), 0 < ε ∧ ∀ᶠ s : ℝ in 𝓝[≠] 0,

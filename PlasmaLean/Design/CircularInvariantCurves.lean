@@ -18,7 +18,7 @@ open scoped Topology
 
 variable {p : Poly} {A B τ : ℝ}
 
-private theorem small_graphs (hA : 0 < A) (hB : 0 < B) (hab : A*B = 2)
+theorem small_graphs (hA : 0 < A) (hB : 0 < B) (hab : A*B = 2)
     (e : OpenPartialHomeomorph Plane Plane) (src : (0:Plane) ∈ e.source) (h0 : e 0 = 0)
     {U : Set Plane} (hu : U ∈ 𝓝 0) :
     ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ f : ℝ → ℝ, Continuous f → Function.Periodic f (2*π) →
