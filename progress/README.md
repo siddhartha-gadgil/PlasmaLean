@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Two local thermal bands in one vacuum field](2026-12-21-progress-18.md)
+
 [21 December 2026 — An open set of confined Littlejohn births](2026-12-21-progress-17.md)
 
 [21 December 2026 — Confinement throughout reduced drift cycles](2026-12-21-progress-16.md)

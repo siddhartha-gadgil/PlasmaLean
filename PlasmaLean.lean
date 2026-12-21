@@ -591,6 +591,7 @@ public import PlasmaLean.Design.CircularEnergyBand
 public import PlasmaLean.Design.CircularReducedDrift
 public import PlasmaLean.Design.CircularGuidingPulse
 public import PlasmaLean.Design.CircularBirthConstruction
+public import PlasmaLean.Design.CircularThermalConstruction
 public import PlasmaLean.Design.CircularFiniteTurns
 public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation

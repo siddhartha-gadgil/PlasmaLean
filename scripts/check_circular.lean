@@ -6,6 +6,7 @@ import PlasmaLean.Design.CircularEnergyBand
 import PlasmaLean.Design.CircularReducedDrift
 import PlasmaLean.Design.CircularGuidingPulse
 import PlasmaLean.Design.CircularBirthConstruction
+import PlasmaLean.Design.CircularThermalConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -171,4 +172,12 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.PhaseData.TubeOrbit.all
 #print axioms Construction.Flow.PhaseData.birth_pulse
 #print axioms Construction.birth_pulse_construction
+#print axioms mirror_arclength
+#print axioms thermalMeasure_rescale
+#print axioms Construction.Flow.PhaseData.mirror_birth
+#print axioms Construction.Flow.PhaseData.prescribed_band
+#print axioms Construction.Flow.PhaseData.window_law
+#print axioms Construction.Flow.PhaseData.period_window
+#print axioms Construction.Flow.PhaseData.thermal_pair
+#print axioms Construction.thermal_band_construction
 #print axioms Construction.Flow.MagneticTwist.finite_turns

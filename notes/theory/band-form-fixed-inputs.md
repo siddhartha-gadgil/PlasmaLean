@@ -102,11 +102,13 @@ The Lean definition is not strengthened for now. It leaves three things to the s
 
 The definition will be revisited (for example a horizon floor tied to the bounce time, or an elementary-support condition) once the horizon work of N-216 shows what a realistic instance looks like.
 
-**Current instance.** `DommaschkWideTubeRows000Band.band_contract` (N-216, stage 5) is a `BandContract` for the QA2R field. It fails items 1 to 3: the horizon is about a tenth of a half bounce, the excursion 1/8 is the envelope size, and the support is the interior of the reference population of good births. It is a formal instance and a regression target, not C2 progress in the sense above.
+**QA2R instance.** `DommaschkWideTubeRows000Band.band_contract` (N-216, stage 5) is a `BandContract` for the QA2R field. It fails items 1 to 3: the horizon is about a tenth of a half bounce, the excursion 1/8 is the envelope size, and the support is the interior of the reference population of good births. It is a formal instance and a regression target, not C2 progress in the sense above.
+
+**Circular vacuum family.** [N-circular-formal](circular-formalization.md) proves two simultaneous contracts with elementary support for any finite multiple of a common upper bound on reference bounce periods. The amplitude threshold depends on the requested time. The admissible widths are existential, and comparison with the drifting orbit width and device minor radius remains open.
 
 ## What is not done
 
-- **No accepted instance.** One formal instance exists (above). No admissible specification meeting the acceptance rule is shown to be met by any field. This is the open content of C2 in band form (it sharpens AV-M7). For the Dommaschk QA2R field it needs a horizon of at least a bounce, which the direct drift bound of N-216 cannot give; beyond one bounce it needs the averaged estimate of N-210.
+- **No accepted instance.** No admissible specification meeting the acceptance rule is shown to be met by any field. This is the open content of C2 in band form (it sharpens AV-M7). For the Dommaschk QA2R field it needs a horizon of at least a bounce, which the direct drift bound of N-216 cannot give; beyond one bounce it needs the averaged estimate of N-210.
 - `GuidingCentreBand` and the theorems that produce it are unchanged and remain true. Results
   that conclude `GuidingCentreBand` with an existential horizon (N-125 and its uses) are lemmas,
   not band-form instances.

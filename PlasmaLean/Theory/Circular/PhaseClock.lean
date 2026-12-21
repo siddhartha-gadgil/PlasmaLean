@@ -18,9 +18,9 @@ open Filter Set Real
 open scoped Topology
 
 
-theorem periodic_clock {D : ℝ → ℝ} (cd : Continuous D) (pd : Function.Periodic D (2*π))
+theorem periodic_clock_integral {D : ℝ → ℝ} (cd : Continuous D) (pd : Function.Periodic D (2*π))
     (pos : ∀ x, 0 < D x) :
-    ∃ (T : ℝ) (u : ℝ → ℝ), 0 < T ∧ u 0 = 0 ∧ StrictMono u ∧
+    ∃ (T : ℝ) (u : ℝ → ℝ), T = (∫ y in 0..2*π, D y) ∧ 0 < T ∧ u 0 = 0 ∧ StrictMono u ∧
       (∀ t, u (t+T) = u t+2*π) ∧ ∀ t, HasDerivAt u (D (u t))⁻¹ t := by
   let F := fun x => ∫ y in (0:ℝ)..x, D y
   have df (x : ℝ) : HasDerivAt F (D x) x :=
@@ -60,12 +60,19 @@ theorem periodic_clock {D : ℝ → ℝ} (cd : Continuous D) (pd : Function.Peri
     exact ⟨x,hx⟩
   let e := mf.orderIsoOfSurjective F surj
   have inv (x : ℝ) : F (e.symm x) = x := e.apply_symm_apply x
-  refine ⟨T,e.symm,pt,mf.injective ((inv 0).trans f0.symm),e.symm.strictMono,?_,?_⟩
+  refine ⟨T,e.symm,rfl,pt,mf.injective ((inv 0).trans f0.symm),e.symm.strictMono,?_,?_⟩
   · intro t
     apply mf.injective
     rw [inv,shift,inv]
   · intro t
     exact HasDerivAt.of_local_left_inverse e.symm.continuous.continuousAt (df _)
       (pos _).ne' (Eventually.of_forall inv)
+
+theorem periodic_clock {D : ℝ → ℝ} (cd : Continuous D) (pd : Function.Periodic D (2*π))
+    (pos : ∀ x, 0 < D x) :
+    ∃ (T : ℝ) (u : ℝ → ℝ), 0 < T ∧ u 0 = 0 ∧ StrictMono u ∧
+      (∀ t, u (t+T) = u t+2*π) ∧ ∀ t, HasDerivAt u (D (u t))⁻¹ t := by
+  obtain ⟨T,u,_,rest⟩ := periodic_clock_integral cd pd pos
+  exact ⟨T,u,rest⟩
 
 end PlasmaLean.Circular

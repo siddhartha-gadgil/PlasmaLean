@@ -85,3 +85,11 @@ The targeted Lean 4.36.0 dependency closure covers 321 project modules. The incr
 A [Littlejohn orbit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularContractOrbit.lean) exists through normalized time $C/\epsilon^2$ with $C>0$. Every partial solution remains inside the tube through that horizon. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains the coordinate change, the positive clock at both mirrors and the exact scaling in moment. No numerical duration for a specified species, thermal coverage fraction, all-time island or finite coil system has been certified.
 
 The targeted Lean 4.36.0 dependency closure covers 368 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 4,306 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Two local thermal bands in one vacuum field
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularThermalConstruction.lean) simultaneous confinement for two species in a local window around a mirror of the stable circular field. Choose any finite number of reference bounce periods and fixed nonzero charges. All sufficiently large amplitudes work for that horizon.
+
+The [window](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) uses a spatial ball, energy interval and normalized pitch interval. Every birth in it qualifies and stays within the allowed radial excursion. Its thermal mass is positive and finite. The widths and field threshold are existential. Whole-plasma coverage, comparison with orbit width and minor radius, and finite coils remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 401 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 4,553 project declarations using only standard Lean axioms. The full library was not rebuilt.

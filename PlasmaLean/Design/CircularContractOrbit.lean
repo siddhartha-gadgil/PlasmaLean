@@ -79,10 +79,10 @@ theorem Survives.orbit {r C ε : ℝ} {y : State}
 
 /-- Every partial solution from that birth follows the reference solution,
 even when no regularity assumptions are supplied for the alternative. -/
-theorem TubeOrbit.all {m q r T : ℝ} {b : GCBirth}
+theorem TubeOrbit.all_regular {m q r T : ℝ} {b : GCBirth}
     (h : TubeOrbit p m q r T b) (hh : IsHarmonic p) {t : ℝ} (ht : t ∈ Icc 0 T)
     {y : ℝ → State} (other : GCBirthOrbitOn (target p) m q b y t) :
-    target p (y t).1 ≠ 0 ∧ 0 < BstarPar m q (target p) (y t).2 (y t).1 ∧
+    (y t).1 ∈ domain ∧ target p (y t).1 ≠ 0 ∧ 0 < BstarPar m q (target p) (y t).2 (y t).1 ∧
       ∃ s ∈ Ioo (-π) π, dist (y t).1 (circle s) < r := by
   obtain ⟨γ,hγ,reg⟩ := h
   have vac : VacuumField domain (target p) := PolynomialField.toroidal_vacuum 2 p hh
@@ -95,6 +95,14 @@ theorem TubeOrbit.all {m q r T : ℝ} {b : GCBirth}
         (show γ s ∈ Kinetic.VacuumLittlejohnLocal.regular (target p) domain ×ˢ univ from ⟨val s (sub hs),mem_univ _⟩)))
     (other.1.trans hγ.1.symm)
   rw [eq (right_mem_Icc.mpr ht.1),vacuum_parallel vac (val t ht)]
-  exact ⟨(val t ht).2,norm_pos_iff.mpr (val t ht).2,(reg t ht).2.2⟩
+  exact ⟨(val t ht).1,(val t ht).2,norm_pos_iff.mpr (val t ht).2,(reg t ht).2.2⟩
+
+/-- Nonvanishing and tube control for every partial solution. -/
+theorem TubeOrbit.all {m q r T : ℝ} {b : GCBirth}
+    (h : TubeOrbit p m q r T b) (hh : IsHarmonic p) {t : ℝ} (ht : t ∈ Icc 0 T)
+    {y : ℝ → State} (other : GCBirthOrbitOn (target p) m q b y t) :
+    target p (y t).1 ≠ 0 ∧ 0 < BstarPar m q (target p) (y t).2 (y t).1 ∧
+      ∃ s ∈ Ioo (-π) π, dist (y t).1 (circle s) < r :=
+  (h.all_regular hh ht other).2
 
 end PlasmaLean.Circular.Construction.Flow.PhaseData
