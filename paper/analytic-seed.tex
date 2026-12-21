@@ -1,5 +1,5 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. The reduction to a translated analytic circle in the same chart is formalized. Uniform complex estimates as the scale decreases and existence of that circle remain arguments on paper.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. Uniform complex estimates as the scale decreases and existence of that circle remain arguments on paper.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
@@ -33,6 +33,40 @@ The strengthened \lean{RotatingSections}{SectionLift} gives analytic $e^{-1}$ at
 
 At every interior point $D\circ P=s^{-1}e\circ P_{\rm sec}\circ C$ is analytic, using \lean{PolarAnalytic}{polar_analytic}. To recover the continuous lift $P$, divide the two Cartesian components by $A,-B$ and rotate by minus the angular value at the point. The resulting coordinates $(d,n)$ satisfy $d>0$ nearby. The angular increment is $\arctan(n/d)$ and the returned action is $d^2+n^2$. This proves \lean{PolarUnwrap}{polar_unwrap}. Subtracting the leading terms and dividing by $\lambda$ gives \lean{AnalyticError}{analytic_error}. Thus \lean{StripAnalytic}{SectionLift.error_analytic} gives real analyticity of $E$ at each point of $\R\times(1,5)$.
 
+\paragraph{A reduction at fixed scale.}
+One can approach the analytic step starting with the finite regularity solution. In \lean{StageLimit}{stage_limit_graph} and \lean{Advance}{StepProblem.graph_circle} the estimates survive passage to the limit in the form
+\[
+ H,V\in C^{17},\qquad
+ |(H(a)-a)-(H(b)-b)|\le\tfrac12|a-b|,\qquad |V|\le\tfrac12.
+\]
+These are the bounds in \lean{Advance}{GraphBounds} retained by \lean{RotatingSections}{SectionLift}. The graph intersection argument below removes the constant action translation already at this regularity. Thus \lean{InteriorGraph}{CircleInput.graph} gives a lift $X=(H,r+V)$ with
+\[
+ P(X(a))=X(a+\Omega),\qquad
+ \tfrac32\le X_2\le\tfrac92,\qquad \tfrac12\le H'\le\tfrac32,
+ \qquad \Omega=2\pi\omega+s^2\tau r.
+\]
+Indeed $2\le r\le4$, and the derivative bounds follow by difference quotients.
+
+For this fixed graph, \lean{GoodDivisors}{good_divisors} gives $\gamma>0$ with
+\[
+ |k|^2\left|k\frac{\Omega}{2\pi}-m\right|\ge\gamma
+ \quad(k,m\in\Z,\ k\ne0).
+\]
+For any positive continuous weight $w$ on the line, \lean{GraphShear}{InvariantGraph.mean_shear} gives
+\[
+ T(a)=\frac{\partial_I P_1(X(a))}{w(a)H'(a)H'(a+\Omega)},\qquad
+ \int_0^{2\pi}T(a)\,\dd a\ne0 .
+\]
+Indeed $\partial_I P_1=s^2(\tau+\partial_I E_1)$ has the strict sign of $\tau$ by the derivative bound on $E$ and periodicity. The denominator is positive.
+
+Write $D_a=DP(X(a))$, $N=(0,1)^{\mathsf T}/(wH')$ and use a superscript $+$ for the shift by $\Omega$. Differentiation gives $D_a X'=(X')^+$ by \lean{GraphFrame}{InvariantGraph.tangent}. If $w^+\det(D_a u,D_a v)=w\det(u,v)$ for every $u,v$ at each $a$, then
+\[
+ D_a N=T(X')^++N^+
+\]
+by \lean{GraphFrame}{InvariantGraph.frame}. The first component fixes the tangent coefficient and the weighted area fixes the normal coefficient. Constructing a preserved symplectic density remains a separate step.
+
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Neither the exact symplectic hypotheses nor this bootstrap have been formalized for these graphs. Instead we give a direct analytic construction below.
+
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
 \[
@@ -46,7 +80,7 @@ After dividing the positive section flux by a constant times $s^2$, its density 
 \]
 Also the flux enclosed by any nearby real graph equals that enclosed by its image, since the return preserves flux on the whole disk about the fixed point. Both facts will be used.
 
-Fix the selected $r$ and put $\Omega=2\pi\omega+\lambda\tau r$. Write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
+For the selected $r$ and $\Omega$ write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
 \[
  R=P(X)-X^+,\qquad \|R\|_h=\lambda e,\qquad
  L=\left[X',\,\frac{(0,1)^{\mathsf T}}{\rho(X)X'_1}\right],
