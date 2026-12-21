@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Pairwise Lipschitz control of invariant curves on a common complex strip](2026-12-22-progress-38.md)
+
 [22 December 2026 — Exact magnetic balance across two distinct interfaces](2026-12-22-progress-37.md)
 
 [22 December 2026 — Arbitrarily small errors at a distinct second interface](2026-12-22-progress-36.md)

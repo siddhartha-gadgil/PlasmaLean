@@ -102,6 +102,7 @@ import PlasmaLean.Design.CircularSweepConstructionOuter
 import PlasmaLean.Design.CircularShellConstruction
 import PlasmaLean.Design.CircularShellTrialConstruction
 import PlasmaLean.Design.CircularShellBalanceConstruction
+import PlasmaLean.Design.CircularSixDependenceConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1137,6 +1138,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.solenoidal_family
 #print axioms PlasmaLean.Circular.Construction.Flow.balanced_traces
 #print axioms PlasmaLean.Circular.Construction.Flow.solenoidal_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.solve_six_restart
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.persists_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.strip_midpoint
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LiftCurve.unique_shift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.translate_unique
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Trial.retarget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.restart
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.close_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.compare_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.pin
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.strip_lipschitz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.lipschitz_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.lipschitz_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

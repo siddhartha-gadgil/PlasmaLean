@@ -5,9 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularSixRun
-public import PlasmaLean.Design.CircularSixLimit
-public import PlasmaLean.Design.CircularSixStart
+public import PlasmaLean.Design.CircularSixUniform
 
 /-! # Convergence with quantitative real position and slope control -/
 
@@ -36,25 +34,11 @@ theorem solve_six {T : Plane → Plane} {H I : ℝ → ℝ}
       radiusCost M K * e ≤ a*(budget σ)^5/2 →
       ∃ Z : ℂ → Angles, Trial P Z q H I Ω γ M b d 0 ∧ CloseGraph Z H I a ∧
         ∀ z : ℂ, |z.im| < b → P (Z z) = Z (z+Ω) := by
-  obtain ⟨δ,L,pδ,pl,run⟩ := run_six hit
+  obtain ⟨δ,L,pδ,pl,solve⟩ := solve_six_uniform hit
   refine ⟨δ,L,pδ,pl,?_⟩
   intro P q X Ω γ M K J R b d a e σ agree hf pg start re uniform hm pe ps unit pb pa ar ad err mv
-  obtain ⟨Y,T,near,steps⟩ := run agree hf pg start (start.close_zero (by positivity) re)
-    uniform pe ps unit pb pa ar ad err mv
-  have cont (n : ℕ) (z : ℂ) (hz : |z.im| < b) :
-      ∀ x ∈ Metric.closedBall (Y n z) R, ContinuousAt P x := by
-    have lt : b < width b σ n := by unfold width; linarith [cut_pos ps n]
-    obtain ⟨h,_⟩ := uniform _ _ _ (pb.trans lt)
-      ((T n).weaken (sub_le_self _ (cut_pos pa n).le))
-    exact fun x hx => (h.tube z (hz.trans lt) x hx).1.continuousAt
-  obtain ⟨Z,trial,lim⟩ := six_limit pb ps pa pg hm T steps (pa.trans_le ar) cont
-  refine ⟨Z,trial,⟨?_,?_⟩,fun z hz => (lim z hz).1⟩
-  · intro t
-    exact le_of_tendsto (((lim t (by simp [pb])).2.1).sub_const _).norm
-      (Eventually.of_forall fun n => ((near n).1 t).trans (sub_le_self _ (cut_pos pa n).le))
-  · intro t
-    exact le_of_tendsto (((lim t (by simp [pb])).2.2).sub_const _).norm
-      (Eventually.of_forall fun n => ((near n).2 t).trans (sub_le_self _ (cut_pos pa n).le))
+  obtain ⟨Z,trial,near,rot⟩ := solve agree hf pg start re uniform hm pe ps unit pb pa ar ad err mv
+  exact ⟨Z,trial,near,fun z hz => (rot z hz).1⟩
 
 end RotationSeries
 
