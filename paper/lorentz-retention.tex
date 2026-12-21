@@ -1,0 +1,48 @@
+\section{How many full particle trajectories reach a surface?}\label{lorentzretention}
+
+The energy and pitch restrictions of Theorem~\ref{particles} allow a detailed analysis of particular mirror orbits. We now ask a different question about all pitch angles. Start a particle inside a region and stop it at the first contact with its boundary. For this question we can work directly with the Lorentz equation.
+
+Let $\Sigma_c,\Sigma_e$ be nested analytic magnetic tori of the interior field $\V$, with $\Sigma_e$ the plasma boundary. Use the interior trace at $\Sigma_e$. Let $U$ be either the core inside $\Sigma_c$ or the shell between the two tori. Keep this geometry fixed. In both regions use
+\begin{equation}\label{lorentzfull}
+ \dot x=v,\qquad m\dot v=Q L\, v\times\V(x),\qquad m>0,\quad Q\ne0.
+\end{equation}
+There is no electric field or scattering. Fix units for speed and time and take $L$ to be the numerical field multiplier.
+
+\begin{theorem}\label{lorentzloss}
+For uniform births in $U$ with independent isotropic velocities of speed $s$, the fraction reaching $\partial U$ by time $H\ge0$ is at most
+\[
+ \min\{1,C(s+Hs^2)/L\}.
+\]
+Here $C$ depends only on the species, geometry and unscaled field. In particular the result applies at $ms^2/2=3.5$ MeV for alpha particles. For a Maxwellian at any fixed positive temperature both the number fraction and the initial kinetic energy fraction reaching the boundary are $O((1+H)/L)$.
+\end{theorem}
+\begin{proof}
+Use inward distance $r$ to the boundary in a collar. The field is nonvanishing there and $|\V\cdot\nabla r|\le C r$ by tangency. Set
+\[
+ g=r+\frac{m}{QL}\nabla r\cdot\frac{v\times\V}{|\V|^2}.
+\]
+Speed is constant. The derivative acting on $v$ in the correction cancels the perpendicular part of $\dot r$ by the vector triple product. Thus
+\[
+ |g-r|\le C_0s/L,\qquad
+ \dot g=\frac{(v\cdot\V)(\nabla r\cdot\V)}{|\V|^2}+O(s^2/L).
+\]
+The remainder comes from spatial derivatives of the coefficients. Put $\eta=C_0s/L$ with $C_0>0$. We may assume $s>0$ and $5\eta$ smaller than the collar width, since stationary births stay put and otherwise a larger constant suffices.
+
+Only $O(\eta)$ of the births start within $5\eta$ of the boundary. Every other trajectory reaching the boundary must traverse $3\eta\ge g\ge2\eta$ after entering the collar. There $r\le4\eta$ and $|\dot g|\le Cs^2/L$. Up to time $H$ or first contact, whichever comes first, the integral of $|\dot g|$ in this strip is therefore at least $\eta$ for each such escape.
+
+At each time the surviving distribution is bounded by the initial constant density relative to spatial volume times spherical area at speed $s$. Indeed the spatial velocity has zero spatial divergence, and for fixed position the acceleration generates a rotation of the velocity sphere. The flow preserves this product measure, and stopping removes trajectories. Smoothness on the compact closure gives continuation until contact. The strip has normalized measure $O(\eta)$ since it projects into $r\le4\eta$. Integrating the preceding traversal cost over births gives at most $C H\eta s^2/L$, proving the claim after division by $\eta$. For a random speed take expectations, weighting also by $s^2/\mathbb E[s^2]$ for the energy fraction. Maxwellians have the required fourth moment.
+\end{proof}
+
+\subsection{A layer outside which every pitch is safe}
+For the straightened Diophantine surfaces above one can also locate the exceptional births. Given a speed bound $S$ and $0<\epsilon<1$, for all sufficiently large $L$ and $0\le H\le L^{1-\epsilon}$, no trajectory with speed at most $S$ and initial distance greater than $C_{S,\epsilon}(1+H)/L$ from $\partial U$ reaches it by time $H$. This statement is uniform in the velocity direction.
+
+To see this, construct an inward defining coordinate $r$ with $\V\cdot\nabla r=O(r^N)$ for any fixed integer $N\ge2$. Use straight angles $z$ on one boundary component and initial inward distance $y$. Write $J(z,y)$ for the volume density and $\V^z(z,0)=D/w(z)$ as in Section~\ref{pressure}, with the winding of this component. Start with $r=yJ(z,0)/w(z)$. In these coordinates the new volume density at zero is $w$, so the tangential flux density there is the constant $D$. The divergence equation and tangency give $\partial_r\V^r(z,0)=0$.
+
+Suppose $\V^r=r^k F(z)+O(r^{k+1})$ with $k\ge2$. The flux through each small constant-$r$ surface is zero by the divergence theorem between it and the original torus. Taking the leading coefficient gives $\int wF\,\dd z=0$. Solve $D\cdot\partial_z a=-wF$ by Fourier division. The Diophantine bound loses only a polynomial factor, so analytic coefficients still give an analytic solution on a smaller strip. Replacing $r$ by $r+r^k a(z)$ cancels the order $k$ term and leaves the boundary density unchanged. Finitely many repetitions suffice.
+
+Use this $r$ in the formula for $g$. Now $|g-r|\le C/L$ and $|\dot g|\le C(r^N+1/L)$ for speeds up to $S$. Set $d=M(1+H)/L$ and take $M>4C$. For large $L$ this is within the coordinate collar. From the last crossing of $r=d$ to first contact one would have
+\[
+ d-2C/L\le CH(d^N+1/L).
+\]
+But $Hd^{N-1}=O(L^{1-N\epsilon})$ tends to zero upon choosing $N>1/\epsilon$. This gives a contradiction. The coordinate and inward distance are comparable, proving the assertion.
+
+These are first-contact estimates. They allow redistribution within each region and give no transport law in the presence of collisions. In particular the alpha estimate alone does not establish a thermalization time.
