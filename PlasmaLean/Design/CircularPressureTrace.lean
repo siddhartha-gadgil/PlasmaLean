@@ -44,7 +44,7 @@ theorem IrrationalTorus.pressure_trace {R z : ℝ → ℝ → ℝ} {ι : ℝ}
           let B := L • target p (K q)
           ‖B + (δ/L) • X q‖^2 - ‖B‖^2 - 2*δ ∈ Icc 0 ((δ/L)^2*M) := by
   intro K
-  obtain ⟨_,tor,_,_,emb,_,_,ck,m,F,pm,cf,fx,ft,d⟩ := h
+  obtain ⟨_,tor,_,_,emb,_,_,ck,_,m,F,pm,cf,fx,ft,d⟩ := h
   have tp := (tor 1 one_pos).periodicTorus
   have kx (x t : ℝ) : K (x+2*π,t) = K (x,t) := by
     simpa [K,Prod.mk_add_mk] using tp.torusMap_add_θ (x,t)

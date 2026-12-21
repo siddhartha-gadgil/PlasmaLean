@@ -16,12 +16,12 @@ open PolynomialField Vacuum Design.RationalStellarator Real Rotation
 open Set Harmonic Axis Filter MeasureTheory Control
 open scoped Topology ENat
 
-theorem clock_lift {f : ℝ × ℝ → ℝ} {ι m : ℝ} {V : ℝ → ℝ}
-    (cf : ContDiff ℝ 17 f)
+theorem clock_lift_order (n : ℕ) {f : ℝ × ℝ → ℝ} {ι m : ℝ} {V : ℝ → ℝ}
+    (cf : ContDiff ℝ n f)
     (px : ∀ x t, f (x+2*π,t) = f (x,t)) (pt : ∀ x t, f (x,t+2*π) = f (x,t))
-    (cv : ContDiff ℝ 11 V) (pv : Function.Periodic V (2*π))
+    (cv : ContDiff ℝ n V) (pv : Function.Periodic V (2*π))
     (eq : ∀ x, V (x+2*π*ι)-V x = (∫ u in (0:ℝ)..2*π, f (x+u*ι,u))-m) :
-    ∃ F : ℝ × ℝ → ℝ, ContDiff ℝ 11 F ∧ (∀ x t, F (x+2*π,t) = F (x,t)) ∧
+    ∃ F : ℝ × ℝ → ℝ, ContDiff ℝ n F ∧ (∀ x t, F (x+2*π,t) = F (x,t)) ∧
       (∀ x t, F (x,t+2*π) = F (x,t)+m) ∧
       ∀ x t, HasDerivAt (fun u => F (x+u*ι,t+u)) (f (x,t)) 0 := by
   let h := fun x u : ℝ => f (x+u*ι,u)
@@ -40,8 +40,8 @@ theorem clock_lift {f : ℝ × ℝ → ℝ} {ι m : ℝ} {V : ℝ → ℝ}
     rw [e,intervalIntegral.integral_add_adjacent_intervals
       ((ch x).intervalIntegrable ..) ((ch x).intervalIntegrable ..)]
   refine ⟨F,?_,?_,?_,?_⟩
-  · have c : ContDiff ℝ 11 (fun y : ℝ × ℝ => y.1-y.2*ι) := by fun_prop
-    have j : ContDiff ℝ 11 (Function.uncurry J) := (clock_primitive cf ι).of_le (by norm_num)
+  · have c : ContDiff ℝ n (fun y : ℝ × ℝ => y.1-y.2*ι) := by fun_prop
+    have j : ContDiff ℝ n (Function.uncurry J) := clock_primitive_order cf ι
     exact (cv.comp c).add (j.comp (c.prodMk contDiff_snd))
   · intro x t
     have add (u : ℝ) : h (x-t*ι+2*π) u = h (x-t*ι) u := by
@@ -70,5 +70,15 @@ theorem clock_lift {f : ℝ × ℝ → ℝ} {ι m : ℝ} {V : ℝ → ℝ}
   have ha : h a t = f (x,t) := by simp [h,a]
   simp only [F,e]
   simpa only [ha,mul_one,Function.comp_def] using da
+
+theorem clock_lift {f : ℝ × ℝ → ℝ} {ι m : ℝ} {V : ℝ → ℝ}
+    (cf : ContDiff ℝ 17 f)
+    (px : ∀ x t, f (x+2*π,t) = f (x,t)) (pt : ∀ x t, f (x,t+2*π) = f (x,t))
+    (cv : ContDiff ℝ 11 V) (pv : Function.Periodic V (2*π))
+    (eq : ∀ x, V (x+2*π*ι)-V x = (∫ u in (0:ℝ)..2*π, f (x+u*ι,u))-m) :
+    ∃ F : ℝ × ℝ → ℝ, ContDiff ℝ 11 F ∧ (∀ x t, F (x+2*π,t) = F (x,t)) ∧
+      (∀ x t, F (x,t+2*π) = F (x,t)+m) ∧
+      ∀ x t, HasDerivAt (fun u => F (x+u*ι,t+u)) (f (x,t)) 0 :=
+  clock_lift_order 11 (cf.of_le (by norm_num)) px pt cv pv eq
 
 end PlasmaLean.Circular.Construction.Flow

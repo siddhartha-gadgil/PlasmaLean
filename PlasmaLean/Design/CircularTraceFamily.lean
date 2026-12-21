@@ -47,7 +47,7 @@ theorem IrrationalTorus.trace_family (h : IrrationalTorus p R z ι) (hh : IsHarm
   intro K
   obtain ⟨G,cg,gx,gt,dg⟩ := h.trace_potential
   obtain ⟨F,X,m,M,cf,cx,pm,bm,fx,ft,px,pt,d⟩ := h.pressure_trace
-  obtain ⟨_,tor,_,_,emb,_,_,ck,_,_,_,_,_,_,dk⟩ := h
+  obtain ⟨_,tor,_,_,emb,_,_,ck,_,_,_,_,_,_,_,dk⟩ := h
   have t := tor 1 one_pos
   have kx (x t' : ℝ) : K (x+2*π,t') = K (x,t') := by
     simpa [K,Prod.mk_add_mk] using t.periodicTorus.torusMap_add_θ (x,t')

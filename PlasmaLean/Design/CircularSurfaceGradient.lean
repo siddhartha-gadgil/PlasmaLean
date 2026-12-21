@@ -86,9 +86,9 @@ theorem surfaceGrad_spec (hi : Function.Injective (fderiv ℝ K q)) :
     rw [div_eq_iff hn]
     ring
 
-theorem surfaceGrad_smooth (ck : ContDiff ℝ 2 K) (cf : ContDiff ℝ 2 F)
-    (hi : ∀ q, Function.Injective (fderiv ℝ K q)) : ContDiff ℝ 1 (surfaceGrad K F) := by
-  have le : (1 : WithTop ℕ∞) + 1 ≤ 2 := by norm_num
+theorem surfaceGrad_order (n : ℕ) (ck : ContDiff ℝ (↑(n+1 : ℕ)) K) (cf : ContDiff ℝ (↑(n+1 : ℕ)) F)
+    (hi : ∀ q, Function.Injective (fderiv ℝ K q)) : ContDiff ℝ (↑n) (surfaceGrad K F) := by
+  have le : (n : WithTop ℕ∞) + 1 ≤ ↑(n+1 : ℕ) := by simp
   have A := (ck.fderiv_right le).clm_apply (contDiff_const (c := ((1,0) : ℝ × ℝ)))
   have B := (ck.fderiv_right le).clm_apply (contDiff_const (c := ((0,1) : ℝ × ℝ)))
   have u := (cf.fderiv_right le).clm_apply (contDiff_const (c := ((1,0) : ℝ × ℝ)))
@@ -100,5 +100,9 @@ theorem surfaceGrad_smooth (ck : ContDiff ℝ 2 K) (cf : ContDiff ℝ 2 F)
   have hn := fun q => (surface_gram_pos (hi q)).ne'
   exact ((((c.mul u).sub (b.mul v)).div den hn).smul A).add
     ((((a.mul v).sub (b.mul u)).div den hn).smul B)
+
+theorem surfaceGrad_smooth (ck : ContDiff ℝ 2 K) (cf : ContDiff ℝ 2 F)
+    (hi : ∀ q, Function.Injective (fderiv ℝ K q)) : ContDiff ℝ 1 (surfaceGrad K F) := by
+  simpa using surfaceGrad_order 1 ck cf hi
 
 end PlasmaLean.Circular.Construction.Flow
