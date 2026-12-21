@@ -330,7 +330,22 @@ Then $b_{n+1}=b_n-3\sigma_n$ and
 \]
 by \lean{SixSchedule}{six_schedule} and \lean{SixMotion}{six_motion}. Thus after $n$ steps the real deviation is at most $a(1-2^{-n})$ and the strip proximity is at most $d-a2^{-n}$. These bounds keep every trial in the range of the frame estimates and every corrected graph inside the intersection tolerance (\lean{SixRun}{run_six}).
 
-The summable increments give uniform convergence on the remaining strip and local convergence of the derivatives by Cauchy's formula. At each point the limit lies inside a return tube about some sufficiently late iterate, so continuity and vanishing residual give the exact invariance equation (\lean{SixLimit}{six_limit}, \lean{SixSolve}{solve_six}). The real derivative estimate passes to the limit. The estimate compares each solution to the central curve. A Lipschitz comparison between two varying steps and uniform control as the pressure scale decreases require further arguments. Ordering these curves relative to the centre and suspending them to distinct magnetic tori are separate geometric steps.
+The summable increments give uniform convergence on the remaining strip and local convergence of the derivatives by Cauchy's formula. At each point the limit lies inside a return tube about some sufficiently late iterate, so continuity and vanishing residual give the exact invariance equation (\lean{SixLimit}{six_limit}, \lean{SixSolve}{solve_six}). The real derivative estimate passes to the limit. The estimate compares each solution to the central curve. A Lipschitz comparison between two varying steps and uniform control as the pressure scale decreases require further arguments.
+
+\paragraph{Accumulation on both sides in the section.}
+Here $\Omega_* /(2\pi)$ is retained at exponent three with constant $\eta\in(0,1]$. By \lean{SixSides}{six_sides}, steps $\omega$ retained after normalization at exponent six with a common positive constant accumulate at $\Omega_*$ from above and below. The proof uses $\eta/2$ and the gap estimate below. For all sufficiently close such steps distinct from $\Omega_*$ the real analytic lift $Z_\omega=(X_\omega,I_\omega)$ has $X_\omega'\ge1/8$, by reducing the neighbourhood in the preceding estimate (\lean{SixLift}{lift_curve}). It lies in $\mathcal A$ and satisfies
+\[
+  \sigma(\omega-\Omega_*)\bigl(I_\omega(s)-f(X_\omega(s))\bigr)>0
+  \qquad\text{for every }s,
+\]
+where $\sigma$ here is the sign of the twist.
+
+Indeed suppose $Z_\omega(a)=X_0(b)$. Then
+$Z_\omega(a+n\omega)=X_0(b+n\Omega_*)$ for all nonnegative integers $n$. Both first coordinates differ from the identity by bounded periodic functions, so $n|\omega-\Omega_*|$ would remain bounded. Thus the graphs are disjoint by \lean{SixDisjoint}{disjoint_lifts}, and continuity makes the sign of the height difference constant.
+
+To find that sign choose $a,b$ with $X_\omega(a)=H(b)$ and $X_\omega(a+\omega)=H(b+\omega)$. Such phases exist since $H^{-1}\circ X_\omega$ differs from the identity by a periodic function whose difference under translation by $\omega$ has a zero (\lean{RigidPhase}{phase_coincides}). At the common launch angle the difference of the two returned angles is $H(b+\omega)-H(b+\Omega_*)$, of sign $\operatorname{sgn}(\omega-\Omega_*)$. Apply strict signed twist along the vertical segment in the band to get the assertion by \lean{SixOrder}{six_order}.
+
+This proves \lean{SixFlanks}{Flanks} and gives the simultaneous result \lean{SixOrdered}{flanked_return_construction} via \lean{SixFlanked}{FlankedBranch}. Both returns have invariant graphs approaching the central graph from either side in the lifted section. The sign is expressed in angular step coordinates. In terms of physical winding the difference reverses sign by the marking formula. Passing from these curves to embedded magnetic tori in space and identifying the exterior side remain separate steps.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
