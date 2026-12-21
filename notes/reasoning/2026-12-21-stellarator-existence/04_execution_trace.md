@@ -805,3 +805,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,273 project modules. The in
 [The exact conjugacy](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistMarked.lean) holds on the central graph. The estimates do not yet construct a nearby invariant graph at a different winding or show period matching on a displaced torus.
 
 The targeted Lean 4.36.0 dependency closure covers 1,283 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,504 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Complex estimates for nearby rotations of each selected field
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistComplex.lean) gives [complex trial data](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistPrepared.lean) for each matching normalized field on either pressure branch. The analytic lift, the reciprocal magnetic density and the parametrization extend near the central graph. The exact return identity holds on a complex strip. Changing the target angular shift introduces an error bounded by a constant times the absolute change, on that same strip.
+
+[Uniform estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistPrepare.lean) cover nearby trial curves satisfying the stated derivative, position and residual bounds. They include the complex weighted Jacobian law, derivative bounds for the return and density, and a positive lower bound on the norm of the mean shear. Each strip and its constants may depend on the chosen field. The theorem fixes them before varying the target shift.
+
+These are hypotheses for a correction step. The graph intersection argument, correction estimates for the required frequencies, convergence to a displaced graph and the pressure matching on the displaced torus remain to be verified.
+
+The targeted Lean 4.36.0 dependency closure covers 1,299 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,552 project declarations using only standard Lean axioms. The full library was not rebuilt.

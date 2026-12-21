@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-26.md",
+ "report": "2026-12-22-progress-27.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Exact angular shifts for the two analytic graph parametrizations",
-   "lead": "Both lifted returns have the exact signed angular step determined by the seed marking.",
-   "progress": "The analytic angular coordinates have derivatives between one quarter and three. Displacement remains open.",
+   "title": "Complex estimates for nearby rotations of each selected field",
+   "lead": "Each selected return now has a complex strip valid for nearby target rotations.",
+   "progress": "The initial error is linear in the rotation change. The iteration and a distinct second torus remain open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,283",
+     "value": "1,299",
      "label": "modules in the targeted audit"
     }
    ],

@@ -91,6 +91,7 @@ import PlasmaLean.Design.CircularPersistTwisting
 import PlasmaLean.Design.CircularPersistAnnulus
 import PlasmaLean.Design.CircularPersistDynamics
 import PlasmaLean.Design.CircularPersistExact
+import PlasmaLean.Design.CircularPersistComplex
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -974,6 +975,22 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.retained_offset
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.mark_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.marked_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_curve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_slope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_shift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_return
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.residual_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.hol_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.start_trial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.tangent_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.trial_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.stay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.shear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.prepare_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.prepare_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.prepared_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
