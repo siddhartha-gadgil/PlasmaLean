@@ -277,3 +277,11 @@ The [two-step manuscript proof](https://github.com/siddhartha-gadgil/PlasmaLean/
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularEdgeRatio.lean) a necessary power condition under the supplied drift-based diffusivity model. Even when the edge volume fraction and pressure are varied, less than 2.7 percent of gross core cyclotron emission may be lost. This constrains the heat model and leaves actual transport open.
 
 The targeted Lean 4.36.0 dependency closure covers 565 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,074 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — A steady two-pressure heat balance under dilation
+
+The [manuscript](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/dilation.tex) dilates one two-interface equilibrium at fixed temperatures. The prescribed conduction powers stay constant while fusion power grows in proportion to the length scale. Under the [radiation assumptions](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/ray-balance.tex) absorption makes the signed net cyclotron loss in each cell a vanishing fraction of fusion power.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularScaledLosses.lean) the cutoff implication and eventual positive auxiliary inputs within the power and cooling limits given the model estimates. The transfer and slowing arguments are on paper. There is no useful size bound. Absolute current between the sheets grows even though total toroidal plasma current remains zero.
+
+The targeted Lean 4.36.0 dependency closure covers 567 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,097 project declarations using only standard Lean axioms. The full library was not rebuilt.
