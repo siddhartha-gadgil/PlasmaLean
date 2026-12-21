@@ -1097,6 +1097,16 @@ public import PlasmaLean.Design.CircularIterationConverge
 public import PlasmaLean.Design.CircularIterationStartup
 public import PlasmaLean.Design.CircularIterationPrepared
 public import PlasmaLean.Design.CircularIterationReduction
+public import PlasmaLean.Design.CircularShearMean
+public import PlasmaLean.Design.CircularShearVertical
+public import PlasmaLean.Design.CircularShearTwist
+public import PlasmaLean.Design.CircularShearNorm
+public import PlasmaLean.Design.CircularShearSign
+public import PlasmaLean.Design.CircularShearReal
+public import PlasmaLean.Design.CircularShearTube
+public import PlasmaLean.Design.CircularShearUniform
+public import PlasmaLean.Design.CircularShearLocal
+public import PlasmaLean.Design.CircularShearReduction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

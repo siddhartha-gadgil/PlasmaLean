@@ -74,6 +74,7 @@ import PlasmaLean.Design.CircularRotationScaled
 import PlasmaLean.Design.CircularCorrectionTrace
 import PlasmaLean.Design.CircularFrameReference
 import PlasmaLean.Design.CircularIterationReduction
+import PlasmaLean.Design.CircularShearReduction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -754,6 +755,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Scheme.converge
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.startup
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Prepared.circle
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.shear_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_vertical
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_tangent
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Geometry.shear_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Geometry.shear_signed
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Trial.signed
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.Tube.mean
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.uniform_shear
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.LocalData.prepared
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.signed_twist
+#print axioms PlasmaLean.Circular.Construction.Flow.tube_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.prepared_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
