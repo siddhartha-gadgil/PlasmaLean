@@ -453,3 +453,11 @@ The targeted Lean 4.36.0 dependency closure covers 753 project modules. The incr
 [A finite difference argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularDropDifference.lean) transfers the seed derivative estimate to the required band using a common higher derivative bound. The analytic family, order bounds and interpolation still require proofs in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 766 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,812 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Pressure selection from a bounded holomorphic family
+
+[The selection theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularBridgeSelection.lean) starts on retained windings and returns zero real poloidal period there for a measurable density-one family of pressure drops. Lean now constructs the interpolation and proves the seed dichotomy and the uniform derivative bounds.
+
+The hypotheses include a common bounded holomorphic period family and two-sided order bounds on the retained frequencies. The physical field construction is still required.
+
+The targeted Lean 4.36.0 dependency closure covers 776 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 7,918 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -800,6 +800,16 @@ public import PlasmaLean.Design.CircularDropDifference
 public import PlasmaLean.Design.CircularDropTiny
 public import PlasmaLean.Design.CircularDropJet
 public import PlasmaLean.Design.CircularDropSelection
+public import PlasmaLean.Design.CircularBridgeClosed
+public import PlasmaLean.Design.CircularBridgeOrder
+public import PlasmaLean.Design.CircularBridgeBounds
+public import PlasmaLean.Design.CircularBridgeInterval
+public import PlasmaLean.Design.CircularBridgeSlope
+public import PlasmaLean.Design.CircularBridgeSeed
+public import PlasmaLean.Design.CircularBridgeCauchy
+public import PlasmaLean.Design.CircularBridgeFamily
+public import PlasmaLean.Design.CircularBridgeJet
+public import PlasmaLean.Design.CircularBridgeSelection
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

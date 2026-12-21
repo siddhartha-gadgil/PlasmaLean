@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Pressure selection from a bounded holomorphic family](2026-12-21-progress-64.md)
+
 [21 December 2026 — Density one for zero-period pressure drops](2026-12-21-progress-63.md)
 
 [21 December 2026 — Trace rigidity and simultaneous selection of two windings](2026-12-21-progress-62.md)
