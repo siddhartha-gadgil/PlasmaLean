@@ -4389,3 +4389,13 @@ The targeted Lean 4.36.0 dependency closure covers 952 project modules. The incr
 The differential equation is analytic along the selected trajectories. Analytic dependence of solutions, the comparison curves and the vacuum continuation still require proof.
 
 The targeted Lean 4.36.0 dependency closure covers 968 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,985 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic magnetic flow and the full return map
+
+[The revised construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardConstruction.lean) proves analytic dependence on launch and time. Add the clock to the state and solve $g(t)=y+h\int_0^t V(g(u))\,du$ on continuous paths. The [power series](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardSeries.lean) acts pointwise with no increase in coefficient norms. [Integration](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardIntegral.lean) is bounded linear. At $h=0$ the path derivative of the residual is the identity, so [analytic inversion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardInverse.lean) gives a [local analytic step](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardSolution.lean).
+
+[Uniqueness](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardMatch.lean) identifies this step with the prescribed trajectory for either sign of the increment. [Propagation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardJoint.lean) covers the interior. A [final short step](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardEndpoint.lean) reaches the endpoint. The [return map extends holomorphically](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPicardComplex.lean) near each launch in the open domain.
+
+The common pressure result still requires analytic comparison curves for both sections. Vacuum continuation remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 981 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,021 project declarations using only standard Lean axioms. The full library was not rebuilt.
