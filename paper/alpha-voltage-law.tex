@@ -1,0 +1,34 @@
+\subsection{Fast alphas in the voltage layers}\label{alphavoltagelaw}
+
+Let $m,Q$ be the alpha mass and positive charge. Start uniformly in the core with independent isotropic velocity. Take a fixed bounded probability density of birth speed supported in $[v_-,v_+]$ with $0<v_-<v_+<\infty$, of mean kinetic energy $3.5$ MeV. The speed spread gives a bounded phase density and can be arbitrarily narrow. Write $E(v)=m|v|^2/2$ and $Y=Y_0,Y_1$ in the core and edge respectively. Use exactly the potential $\Phi$ of Section~\ref{ambipolar}. In base variables take
+\begin{align*}
+ \dd X&=V\,\dd\tau,\\
+ \dd V&=\left(\frac Qm(sV\times Y(X)-\nabla\Phi(X))-\kappa_s V\right)\dd\tau
+ +\sqrt{2\nu_s}\sum_{i=1}^3(e_i\times V)\circ\dd W^i .
+\end{align*}
+Here $W^i$ are independent standard Brownian motions independent of birth data, and $\circ$ denotes Stratonovich integration. The rates $\kappa_s\ge\kappa_0>0$ and $0\le\nu_s\le C(1+\log s)$ are constant along each path in both cells. Stop at $T_\alpha=\min(\tau_*,\sigma_w)$ with $\tau_*=\log(20)/(2\kappa_s)$ and $\sigma_w$ the first contact with $\Sigma_2$. Let $\zeta_\alpha$ be first access to distance at most $\delta=s^{-3/2}$ from $\Sigma_1$ in the core, including zero for births there and taking infinity if there is no access before removal.
+
+\begin{proposition}\label{alphavoltageorbit}
+There is a unique strong solution up to removal. Almost surely there are finitely many contacts, all transverse. The terminal probabilities of core, edge and outer absorption are continuous in $(u,b)$. Up to removal,
+\[
+ E(V_t)+Q\Phi(X_t)+\int_0^t 2\kappa_s E(V_\tau)\,\dd\tau
+ =E(V_0)+Q\Phi(X_0).
+\]
+Uniformly on the voltage rectangle, $\mathbb P(\zeta_\alpha\le\tau_*)=O((1+\log s)/s)$.
+\end{proposition}
+\begin{proof}
+The energy formula follows by the Stratonovich chain rule since all rotation terms are perpendicular to velocity. We give the details of existence because the angular noise is degenerate. Extend the edge field past $\Sigma_2$ to a periodic box and the potential by its constant exterior value. First run until $\tau_*$ without killing. Write $V=O_\tau w$ with $O_0=I$ and $O_\tau$ the rotation driven by the three noise terms alone. For any continuous rotation path, the transformed equation is an ordinary differential equation with
+\[
+ X'=O_\tau w,\qquad
+ w'=\frac Qm O_\tau^t\big(s(O_\tau w)\times Y(X)-\nabla\Phi(X)\big)-\kappa_s w .
+\]
+Its phase divergence off the sheet is $-3\kappa_s$. Interpolate the field smoothly across a shrinking collar of $\Sigma_1$, as in Lemma~\ref{crossingwellposed}. This leaves both the energy identity and the divergence unchanged. For fixed $s$ the speed is bounded uniformly in the interpolation, voltages and rotation path by the energy identity. The smooth spatial flows have Jacobian $\exp(-3\kappa_s t)$, so their one-time phase densities under the birth law are bounded by $20^{3/2}$ times the original supremum.
+
+Fix the rotation path and voltages. The paths $(X,w)$ are uniformly bounded and equicontinuous by the equation. Their laws therefore have a subsequential weak limit on continuous paths. Each marginal retains the density bound. In particular the limit spends zero time on the sheet almost surely by integration in time. It solves the integral equation because for any uniformly converging sequence approaching such a path, the interpolated right sides converge almost everywhere in time and are bounded. Here one can use the almost sure representation of weak convergence on the compact path set. As in Lemma~\ref{crossingwellposed}, the bounded density and speed give probability $O(a)$ of being within $a$ of either sheet at any fixed time. The same time grid argument for signed distance, whose derivative is continuous since $X'=O_\tau w$, excludes all tangencies. Compactness then gives finitely many contacts.
+
+Consequently for almost every birth point there is a transverse solution on the full interval, by disintegrating the limiting law at time zero. It is uniquely determined by that point and the rotation path. Solve successively in smooth extensions from each side, choosing the outgoing side by the normal velocity at contact. This recursion uses only the rotation up to the current time and is measurable by continuous dependence on each smooth segment and measurability of hitting times. Thus for Brownian rotations it gives the strong solution by independence of the birth point. Stop it at $\Sigma_2$. At any fixed voltage pair the unrestricted endpoint at age $\tau_*$ almost surely misses both faces by the density bound. For such transverse paths, the sequence of crossings persists under small voltage changes by continuous dependence in each extended equation, including uniform convergence of $X'$ and hence stability of simple zeros. Terminal indicators thus converge almost surely under the same birth and rotation data, proving continuity of their means.
+
+Before $\zeta_\alpha$ the speed is $|V_0|e^{-\kappa_s\tau}$ and the spherical equation is exactly that of Proposition~\ref{alphahit}. Condition on the birth speed. In its cutoff proof enlarge the interval on which $\chi$ equals one by one unit, since $s\delta\le1$. Stopping on first access now gives the same bound, uniformly for the compact speed interval. The result follows from $\tau_*\le\log(20)/(2\kappa_0)$ and the rate bound.
+\end{proof}
+
+The deterministic removal age retains the old energy fraction only on paths avoiding the layers. The law assumes common slowing and scattering rates across the pressure jump and neglects diffusion in speed from collisions. The phase density argument uses a speed spread and makes no assertion for an exactly monoenergetic birth law.

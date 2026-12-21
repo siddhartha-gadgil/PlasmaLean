@@ -1,0 +1,55 @@
+\section{Including the charge of fusion products}\label{alphacurrent}
+
+Each fusion consumes one deuteron and one triton and produces a doubly charged alpha and an uncharged neutron. There is no creation of electric charge at the reaction point. Nevertheless an alpha can carry charge through a pressure sheet before it slows down. The same voltages must now act on the thermal particles and the fusion products.
+
+\begin{theorem}\label{alphabalance}
+With the alpha law below, for every sufficiently large $s$ there is a pair of voltages in the rectangle of Section~\ref{ambipolar} for which the combined stationary mean charge current of thermal tags and fast alphas vanishes through each pressure sheet. At these voltages both steady heat balances, the cooling bounds and the power comparison of Theorem~\ref{winddrive} hold, even allowing an additional core heat cost of up to $175$ keV per fusion delivered to the wall under the same peak assumption.
+\end{theorem}
+
+\input{alpha-voltage-law}
+
+\subsection{The combined charge currents}
+
+Write $\bar E$ for the mean alpha birth energy in joules and $\mathcal R_\alpha=P_\alpha/\bar E$ for the base number of fusions per second. At scale $s$ the physical birth rate is $s^2\mathcal R_\alpha$. Use stationary injection as before. An alpha absorbed at $\Sigma_2$ contributes to the charge leaving through that face. At the age cutoff we remove the ash where it is, counting no subsequent transport of its charge through a face. Send its remaining kinetic energy to the wall in either case.
+
+Let $\pi_1$ be the probability that an alpha ends outside the core, including absorption, and $\pi_2$ the probability of absorption. The partial signed crossing counts are bounded by one and telescope to these terminal indicators. Thus with $F,G$ as in Section~\ref{ambipolar} the two physical currents are $s^2/H$ times
+\[
+ F+H\mathcal R_\alpha Q\pi_1,\qquad
+ G+H\mathcal R_\alpha Q\pi_2,\qquad H=\log s .
+\]
+The factor $H$ occurs because fusion births are independent of the thermal replacement clock. Both added terms are continuous and nonnegative, so the positive signs on the left and bottom sides persist.
+
+On the right side $u=L$ an alpha born on the core plateau must spend potential energy $QL/2$ to reach the first sheet. This exceeds the maximum launch energy for sufficiently large $s$. By Proposition~\ref{alphavoltageorbit} mechanical energy cannot increase. Thus only births in the layer can contribute and $\pi_1=O(s^{-3/2})$. On the top side $b=3L$, the increase to $\Sigma_2$ from the core plateau is at least $2QL$, giving the same bound for $\pi_2$. The adverse terms are therefore $o(1/s)$, whereas the thermal signs there have margins at least $c/s$ by Section~\ref{ambipolar}. The connected crossing argument gives a simultaneous zero for the combined currents. The thermal currents need no longer vanish separately.
+
+There is a useful check on the replacement law. Let $A=s^2\mathcal R_\alpha Q$, and write $C,D,W$ for the signed terminal charge rates of both populations removed in the core, in the edge and by absorption respectively. Thermal launches are neutral in each cell. Summing terminal indicators gives
+\[
+ C+D+W=A,\qquad I_1=A-C,\qquad I_2=W ,
+\]
+where $I_1,I_2$ are the two outward currents. At the selected voltages $(C,D,W)=(A,0,0)$. Replacing the consumed fuel ions supplies exactly the charge $A$ in the core. This closes the charge ledger in the mean for each compartment. The thermal tags sample transport. The separate fuel supply must replace ions at the fusion rate, regardless of the tag launch rate.
+
+\subsection{Where the alpha energy goes}
+
+For $j=c,e$, let $X_j$ be the base birth rate times the mean electrical work on an alpha in cell $j$, computed by $Q(\psi_j(X_0)-\psi_j(X_{T_\alpha}))$ with the functions of Section~\ref{ambipolar}. Let $D_j^\alpha$ be the same rate times the mean drag energy released there, integrating $2\kappa_s E(V)$ over the times in that cell. Finally let $R$ be that rate times the mean residual kinetic energy at removal. These quantities depend on the voltages and on $s$. Multiplication by $s^2$ gives physical powers. Proposition~\ref{alphavoltageorbit} gives
+\[
+ P_\alpha+X_c+X_e=D_c^\alpha+D_e^\alpha+R .
+\]
+On a path avoiding the voltage layers, the work vanishes and exactly $19/20$ of the birth energy heats the core. On every other path the absolute work in each cell, total drag energy and residual energy are bounded by $C(1+H^2)$ by the potential range and mechanical energy identity. Subtract the reference deposit of $19/20$ of that path's own birth energy before taking expectations. The layer access bound yields, uniformly in the voltage rectangle,
+\[
+ \Delta_c=X_c-D_c^\alpha+0.95P_\alpha,\qquad
+ \Delta_e=X_e-D_e^\alpha,\qquad
+ |\Delta_c|+|\Delta_e|\le CH^3/s .
+\]
+
+For an additional handling cost $d_f\in[0,175]$ in keV per fusion, put $h=d_f/3500$. Use the reference heating fraction $0.95-h$ in the steady power calculation and replace each thermal work total $B_j$ of Section~\ref{coupledbaths} by
+\[
+ B_j+H\Delta_j .
+\]
+This adds exactly $s^2\Delta_j$ to the loss power of that cell. The reference fraction lies in $[0.9,0.95]$, and the correction to $B_j$ is $O(H^4/s)$ as required by the renewal estimate. In particular the core receives its actual drag heat less electrical work and the handling debit, and the edge receives its own drag heat less electrical work. In the summed wall balance the reference residual and the two corrections give
+\[
+ (1-(0.95-h))P_\alpha+\Delta_c+\Delta_e=R+hP_\alpha .
+\]
+Thus the total power identity counts exactly the kinetic energy sent to the wall and the extra handling heat. Use the same wall redistribution and peak assumptions as before. All estimates hold at the simultaneous zero, proving Theorem~\ref{alphabalance}.
+
+The Lean proof \lean{AlphaCurrent}{combined} applies the two-voltage theorem with the combined signs and corrected work totals. It assumes the thermal face margins dominate the adverse alpha terms and takes the uniform error estimates as inputs. The proofs \lean{AlphaCurrent}{ports} and \lean{AlphaCurrent}{residual} check the charge and wall identities. The stochastic estimates and the interpretation of the rates are on paper.
+
+One can still bound the integrated stress of the fast population. At any age up to $\tau_*$ the mean kinetic energy on surviving paths is bounded by $\bar E+C(1+H^2)\mathbb P(\zeta_\alpha\le\tau_*)=O(1)$. Integrating over physical age gives an integral of the trace of the kinetic momentum flux tensor at most $Cs^4\tau_*$. Relative to the integral of the thermal pressure this is $O(\tau_*)$, tending to zero if $\kappa_s\to\infty$. This is no pointwise estimate. The exact mechanical balance still omits this stress and the electric force. The handling allowance is a budget under the stated laws. The physical costs and routing of fuel and ash, local charge neutrality and the generation of the potential remain open.
