@@ -14,6 +14,19 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 21 December 2026 |
 
+## Ideal MHD energy with a nearby wall
+
+The [wall argument](../../paper/wall-stability.tex) and [energy calculation](../../paper/wall-energy.tex) are manuscript proofs outside the Lean audit. Keep the outer plasma surface and both interior magnetic tori. For pressure $p_i>0$ against vacuum and any imposed current limit $I_{\max}>0$, take every sufficiently large $L$ and put $t=\mu_0p_i/L^2$. Choose a Diophantine winding offset of magnitude between $t^{2/3}$ and $2t^{2/3}$ with the sign of the interior winding. The first correction of the analytic iteration gives a uniform change of direction at the interface and a nonzero net toroidal sheet current of order $t^{1/6}$ in physical units at fixed pressure. Thus the actual current falls below the prescribed tolerance. The exactly zero-current construction below is a different choice of exterior data.
+
+Fix the fields before selecting a passive perfectly conducting wall on one of the arbitrarily close exterior tori. Freeze the plasma field into the material, take adiabatic exponent greater than one and minimize vacuum magnetic energy at fixed fluxes on both independent cuts. For a smooth displaced graph of height $f$ and slope at most one, with the wall and graph in the tube of radius $h$, write $E_B$ for the sum of squared magnetic field differences in the displaced domains, using the analytic extensions of the reference fields. Then
+$$
+\|f\|_2^2\le C h^{1/9} E_B,\qquad
+\|f\|_{H^{1/2}}^2\le C E_B.
+$$
+The two independent fields control both tangential derivatives via normal fluxes. The vacuum thickness and the Diophantine bound control the low frequencies. The closed azimuthal form detects the constant mode. Conservation of flux paired against the two reference fields gives the potential energy difference as magnetic and compression costs plus a surface error of order $\|f\|_2^2$. Absorbing it proves nonnegative ideal second variation for all smooth displacements, with control of the normal displacement.
+
+There is no uniform wall clearance in the zero-current limit. Neutral interior motions remain possible. No result on preservation of the graph class by evolution, resistive stability or kinetic stability is claimed.
+
 ## Analytic matching beyond the formalization
 
 The [paper](../../paper/circular-stellarator.pdf) now gives an analytic argument for fixed interior data and a set of normalized pressure drops of density one at zero. The two new sections are **outside the Lean audit**. The formal statements below about the limitations of individual theorems still apply.
@@ -21,9 +34,9 @@ The [paper](../../paper/circular-stellarator.pdf) now gives an analytic argument
 * [Seed upgrade](../../paper/analytic-seed.tex). In the analytic cubic chart the flux frame makes the normal mean error quadratic. The twist compensates the small divisor scale. The analytic graph has the same rotation as the constructed section, so strict twist identifies the two by angular ordering.
 * [Pressure matching](../../paper/analytic-pressure.tex). Temporarily allow both increments of the potential to vary. Solving the energy equation for the azimuthal momentum yields a strictly convex reduced Hamiltonian. Straightening the flow simultaneously with solving the potential equation permits two successive cohomological inversions on a common Diophantine set. Convexity orders the resulting poloidal periods by winding.
 * Interpolate only the scalar poloidal period across missing frequencies. Analyticity in the drop gives a finite order of vanishing at the seed winding unless its period is identically zero. In the finite-order case the inverse of the interpolated zero curve sends the excluded frequencies to a set of drops of density zero. Retaining actual frequencies gives analytic zero-current solutions. Their dense calibrated trajectories give maximality, uniqueness up to constants and full anchor coverage.
-* The harmonic Cauchy problem gives a vacuum collar with matched normal stresses. The return inherits strict twist at the boundary and admits exterior magnetic tori. An externally supported continuous current sheet can terminate the field there. This leaves stability of the plasma sheet, mechanical realization, discrete winding design and thermal performance open.
+* The harmonic Cauchy problem gives a vacuum collar with matched normal stresses. The return inherits strict twist at the boundary and admits exterior magnetic tori. An externally supported continuous current sheet can terminate the field there. For this zero-current branch the remaining questions include stability of the plasma sheet, mechanical realization, discrete winding design and thermal performance open.
 
-For formalization, the seed upgrade, nonlinear analytic iteration, order and density argument, harmonic continuation and weak force balance require separate checks. The next stability question is the sign of the interface energy for the actual matched field, including the effect of the outer boundary.
+For formalization, the seed upgrade, nonlinear analytic iteration, order and density argument, harmonic continuation and weak force balance require separate checks. The exactly zero-current case lacks the transversality used in the wall estimate above.
 
 ## Distance from an anchor controls all limiting slopes
 

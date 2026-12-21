@@ -253,3 +253,11 @@ The targeted Lean 4.36.0 dependency closure covers 560 project modules. The incr
 [The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/analytic-pressure.tex) lets both potential increments vary before solving for zero poloidal current. Ordering the resulting graphs by winding and estimating the exceptional pressure drops avoids assuming that all windings are available. Taking the outer plasma interface and scaling the amplitude combines a prescribed pressure difference with the existing finite-time local particle bounds. Stability, device-scale transport, discrete coils and power balance remain open.
 
 These are manuscript results awaiting independent scientific review and Lean formalization. The previous audit of 5,941 declarations in 560 modules covers only the earlier formal results.
+
+### 21 December 2026 — Ideal MHD energy at a small allowed current
+
+[The paper](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/circular-stellarator.pdf) now gives a separate family for any positive pressure difference against vacuum and any positive net toroidal current tolerance. At every sufficiently large amplitude, the exterior winding can be chosen to make the fields independent at every interface point. The net toroidal plasma current is nonzero and tends to zero with increasing amplitude. The original particle bounds still apply.
+
+[A sufficiently close fixed perfectly conducting wall](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/wall-stability.tex) gives nonnegative ideal MHD second variation for smooth displacements at fixed cut fluxes. The [potential energy comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/wall-energy.tex) also controls small finite graph displacements of bounded slope. The estimate leaves stability at exactly zero net current, practical wall clearance, dynamical control of the graph, discrete coils and thermal performance open.
+
+These are manuscript results awaiting independent scientific review and Lean formalization. The previous audit of 5,941 declarations in 560 modules covers only the earlier formal results.

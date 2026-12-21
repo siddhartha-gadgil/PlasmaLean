@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-37.md",
+ "report": "2026-12-21-progress-38.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "Q-20 · analytic construction on paper",
-   "title": "Analytic pressure matching on the circular tori",
-   "lead": "A set of normalized pressure drops of density one at zero admits an analytic match to an exterior vacuum annulus with zero net toroidal current.",
-   "progress": "The paper varies both potential increments, then returns to zero poloidal circulation.",
-   "boundary": "The new analytic steps await formalization. Stability, discrete coils and thermal performance remain open.",
+   "eyebrow": "G-4 · ideal MHD calculation on paper",
+   "title": "Ideal MHD energy at a small allowed current",
+   "lead": "With arbitrarily small nonzero net current and a close fixed perfectly conducting wall, the second variation controls normal displacement.",
+   "progress": "Independent tangent fields control the high frequencies. Fixed vacuum fluxes and the thin gap control the remaining modes.",
+   "boundary": "The new steps await formalization. Stability at zero net current, practical wall clearance and thermal performance remain open.",
    "metrics": [
     {
      "value": "3",
