@@ -109,13 +109,17 @@ theorem MagneticTwist.normal_form (h : g.MagneticTwist A B τ)
     ∃ e : OpenPartialHomeomorph Plane Plane, (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       (fun x => e (g.returnMap (e.symm x)) - monodromy x -
         (τ * energy A B x) • tangentMap A B (monodromy x)) =o[𝓝 (0:Plane)] (fun x => ‖x‖^3) := by
   obtain ⟨Q,H,D,n,ch,cd,_,_,val,e,he,src,tgt⟩ := h
   have h0 : e 0 = 0 := by rw [he,chart_zero n.1 ch]
   have hs := chart_strict n.1 ch
   rw [← he] at hs
-  refine ⟨e,src,h0,fun k => by rw [he]; exact chart_smooth n.1 ch _,hs,?_⟩
+  have ae : AnalyticAt ℝ (e : Plane → Plane) 0 := by
+    rw [he]
+    exact (chart_smooth n.1 ch ⊤).contDiffAt.analyticAt
+  refine ⟨e,src,h0,fun k => by rw [he]; exact chart_smooth n.1 ch _,hs,ae,?_⟩
   have i := hs.to_local_left_inverse (g := (e.symm : Plane → Plane))
     (by filter_upwards [e.open_source.mem_nhds src] with z hz; exact e.left_inv hz)
   rw [h0] at i

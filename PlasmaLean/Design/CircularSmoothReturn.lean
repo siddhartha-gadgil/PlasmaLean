@@ -36,10 +36,11 @@ theorem MagneticTwist.smooth_error {g : Flow p (2*π)} (h : g.MagneticTwist A B 
     ∃ e : OpenPartialHomeomorph Plane Plane, (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       (∀ n : ℕ, ContDiffAt ℝ n (g.cubicError e A B τ) 0) ∧
       g.cubicError e A B τ =o[𝓝 (0:Plane)] (fun x => ‖x‖^3) := by
-  obtain ⟨e,src,h0,ce,d,r⟩ := h.normal_form hh hp hA hB ha hb hd
-  refine ⟨e,src,h0,ce,d,?_,r⟩
+  obtain ⟨e,src,h0,ce,d,ae,r⟩ := h.normal_form hh hp hA hB ha hb hd
+  refine ⟨e,src,h0,ce,d,ae,?_,r⟩
   intro n
   have tgt : (0:Plane) ∈ e.target := h0 ▸ e.map_source src
   have iz : e.symm 0 = 0 := by simpa only [h0] using e.left_inv src

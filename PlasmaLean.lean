@@ -1015,6 +1015,13 @@ public import PlasmaLean.Design.CircularPicardFlow
 public import PlasmaLean.Design.CircularPicardReturn
 public import PlasmaLean.Design.CircularPicardComplex
 public import PlasmaLean.Design.CircularPicardConstruction
+public import PlasmaLean.Design.CircularPolarAnalytic
+public import PlasmaLean.Design.CircularPolarUnwrap
+public import PlasmaLean.Design.CircularAnalyticError
+public import PlasmaLean.Design.CircularTranslatedAnalytic
+public import PlasmaLean.Design.CircularStripAnalytic
+public import PlasmaLean.Design.CircularCircleTransfer
+public import PlasmaLean.Design.CircularCircleReduction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

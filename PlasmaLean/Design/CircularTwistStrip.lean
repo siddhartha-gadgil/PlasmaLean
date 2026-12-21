@@ -41,12 +41,13 @@ theorem MagneticTwist.strip_smooth {g : Flow p (2*π)} (h : g.MagneticTwist A B 
       (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       (∀ s : ℝ, ∀ x : Plane, D (s,(x.1+2*π,x.2)) = D (s,x)) ∧
       (∀ n : ℕ, ∀ x : Plane, x.2 ∈ Icc l u → ContDiffAt ℝ n D (0,x)) ∧
       ∀ᶠ s : ℝ in 𝓝[≠] 0,
         let T := twistStep τ s (fun z => s • D (s,z))
         g.Represents e A B s l u T ∧ MeetsGraphs l u T := by
-  obtain ⟨e,R,P,Q,src,h0,ce,d,all⟩ := h.annulus_intersection hh hp hA hB ha hb hd
+  obtain ⟨e,R,P,Q,src,h0,ce,d,ae,all⟩ := h.annulus_intersection hh hp hA hB ha hb hd
   have hab := axes_product hA hB ha hb hd
   let S := polarPoint A B '' (Icc 0 (2*π) ×ˢ Icc l u)
   have cs : IsCompact S := (isCompact_Icc.prod isCompact_Icc).image_of_continuousOn
@@ -58,7 +59,7 @@ theorem MagneticTwist.strip_smooth {g : Flow p (2*π)} (h : g.MagneticTwist A B 
   have mem (x : Plane) (hx : x.2 ∈ Icc l u) : polarPoint A B x ∈ S := by
     obtain ⟨β,hβ,eq⟩ := polar_range A B x.1 x.2
     exact ⟨(β,x.2),⟨hβ,hx⟩,eq.symm⟩
-  refine ⟨e,liftError A B P Q,src,h0,ce,d,lift_period A B P Q,?_,?_⟩
+  refine ⟨e,liftError A B P Q,src,h0,ce,d,ae,lift_period A B P Q,?_,?_⟩
   · intro n x hx
     obtain ⟨δ,_,hp,_,_,est⟩ := all S cs pos n
     exact lift_smooth x (hl.trans_le hx.1)
@@ -100,7 +101,7 @@ theorem MagneticTwist.strip {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
       ∀ᶠ s : ℝ in 𝓝[≠] 0,
         let T := twistStep τ s (fun z => s • D (s,z))
         g.Represents e A B s l u T ∧ MeetsGraphs l u T := by
-  obtain ⟨e,D,src,h0,_,_,rest⟩ := h.strip_smooth hh hp hA hB ha hb hd hl u
+  obtain ⟨e,D,src,h0,_,_,_,rest⟩ := h.strip_smooth hh hp hA hB ha hb hd hl u
   exact ⟨e,D,src,h0,rest⟩
 
 end PlasmaLean.Circular.Construction.Flow

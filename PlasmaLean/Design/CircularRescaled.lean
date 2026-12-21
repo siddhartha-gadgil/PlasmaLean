@@ -27,11 +27,12 @@ theorem MagneticTwist.rescaled {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
       (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       (∀ z, ∀ n : ℕ, ContDiffAt ℝ n R (0,z)) ∧
       ∀ z : Plane, ∀ᶠ w in 𝓝 ((0:ℝ),z), w.1 • w.2 ∈ e.target ∧
         g.returnMap (e.symm (w.1 • w.2)) ∈ e.source ∧
         e (g.returnMap (e.symm (w.1 • w.2))) = w.1 • scaledImage A B τ R w := by
-  obtain ⟨e,src,h0,ce,d,cs,r⟩ := h.smooth_error hh hp hA hB ha hb hd
+  obtain ⟨e,src,h0,ce,d,ae,cs,r⟩ := h.smooth_error hh hp hA hB ha hb hd
   let m : ℝ × Plane → Plane := fun w => w.1 • w.2
   have mz : ∀ z : Plane, m (0,z) = 0 := fun z => zero_smul ℝ z
   have cm : ∀ n : ℕ, ContDiff ℝ n m := by intro n; unfold m; fun_prop
@@ -40,7 +41,7 @@ theorem MagneticTwist.rescaled {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
     apply ContDiffAt.comp _ _ (cm n).contDiffAt
     rw [mz]; exact cs n
   obtain ⟨R,hr,eq⟩ := fourth_factor c (rescale_limit r)
-  refine ⟨e,R,src,h0,ce,d,hr,?_⟩
+  refine ⟨e,R,src,h0,ce,d,ae,hr,?_⟩
   intro z
   have tgt : m (0,z) ∈ e.target := by rw [mz,← h0]; exact e.map_source src
   have iz : e.symm (m (0,z)) = 0 := by rw [mz]; simpa only [h0] using e.left_inv src

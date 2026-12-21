@@ -28,6 +28,7 @@ theorem MagneticTwist.annulus_intersection {g : Flow p (2*π)} (h : g.MagneticTw
       (P Q : ℝ × Plane → ℝ), (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       ∀ (S : Set Plane), IsCompact S → (∀ z ∈ S, 0 < energy A B z) →
       ∀ n : ℕ, ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧
       (∀ s ∈ Icc (-δ) δ, s ≠ 0 → ∀ K : Set Plane, SectionRegion K → frontier K ⊆ S →
@@ -41,8 +42,8 @@ theorem MagneticTwist.annulus_intersection {g : Flow p (2*π)} (h : g.MagneticTw
           energy A B Y = energy A B w.2 + w.1^3 * P w ∧
           angle A B (monodromy w.2) Y = w.1^2 * (τ * energy A B w.2) + w.1^3 * Q w) ∧
         ContDiffAt ℝ n F w ∧ ∀ j : ℕ, j ≤ n → ‖iteratedFDeriv ℝ j F w‖ ≤ C := by
-  obtain ⟨e,R,P,Q,src,h0,ce,d,all⟩ := h.annulus hh hp hA hB ha hb hd
-  refine ⟨e,R,P,Q,src,h0,ce,d,?_⟩
+  obtain ⟨e,R,P,Q,src,h0,ce,d,ae,all⟩ := h.annulus hh hp hA hB ha hb hd
+  refine ⟨e,R,P,Q,src,h0,ce,d,ae,?_⟩
   intro S hs pos n
   obtain ⟨δ,C,hd',hc,est⟩ := all S hs pos n
   obtain ⟨N,b⟩ := hs.exists_bound_of_continuousOn (f := fun z : Plane => z) continuous_id.continuousOn

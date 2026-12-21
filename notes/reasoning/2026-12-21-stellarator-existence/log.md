@@ -559,3 +559,13 @@ The targeted Lean 4.36.0 dependency closure covers 968 project modules. The incr
 The common pressure result still requires analytic comparison curves for both sections. Vacuum continuation remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 981 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,021 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic twist errors and transfer of translated circles
+
+[The two-section reduction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCircleReduction.lean) produces the exact twist errors and rotation labels used for both tori. Each equation has a translated $C^{17}$ solution. The [chart construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRotatingSections.lean) applies the graph estimate to constant actions to cover the entire closed real strip. The inverse chart is analytic there at the scaled polar points. The [normalized error](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStripAnalytic.lean) is real analytic for $1<I<5$ by [local recovery of the angle and action](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPolarUnwrap.lean).
+
+For any analytic solution with strictly increasing angular lift and the stated action bound, [graph intersection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTranslatedAnalytic.lean) eliminates the action translation. [Transfer in the retained chart](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCircleTransfer.lean) gives an analytic physical comparison curve. Two such solutions imply analytic parametrizations of both original tori and common pressure drops.
+
+The finite solutions have yet to be upgraded or replaced by analytic ones. Pointwise real analyticity alone gives no uniform complex estimates as the scale tends to zero. Vacuum continuation remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 988 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,046 project declarations using only standard Lean axioms. The full library was not rebuilt.

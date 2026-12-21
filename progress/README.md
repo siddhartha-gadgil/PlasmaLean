@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Analytic twist errors and transfer of translated circles](2026-12-22-progress-2.md)
+
 [22 December 2026 — Analytic magnetic flow and the full return map](2026-12-22-progress-1.md)
 
 [21 December 2026 — Rigidity of the rotating sections and analytic suspension](2026-12-21-progress-75.md)

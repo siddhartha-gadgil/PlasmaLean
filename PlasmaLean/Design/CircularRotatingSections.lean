@@ -87,11 +87,20 @@ def RotatingSectionsWith (F : Flow p (2*π)) (τ : ℝ) (Q : ℝ → ℝ → (�
         ∀ t, 0 < s*((Z t).1*cos (H t) - (Z t).2*sin (H t))) ∧
       Q s r Z ∧ frontier K = range Z ∧ ∀ t, F.returnMap (Z t) = Z (t+shift τ s r)
 
+def RegularLaunch (F : Flow p (2*π)) (e : OpenPartialHomeomorph Plane Plane) (y : Plane) :=
+  AnalyticAt ℝ (e : Plane → Plane) (F.returnMap y) ∧
+  ∀ᶠ z in 𝓝 y, F.u z 0 = z ∧ ∀ t ∈ Icc (-(2*π)) (2*π),
+    HasDerivAt (F.u z) (speed p t (F.u z t)) t ∧ 0 < 1+(F.u z t).1 ∧
+    1/2 < angular t (target p (position t (F.u z t).1 (F.u z t).2))
+
 structure SectionLift (F : Flow p (2*π)) (A B τ s : ℝ) (Z : ℝ → Plane) where
   e : OpenPartialHomeomorph Plane Plane
   E : Plane → Plane
   sm : SmallError 2 |τ| 1 5 E
   rep : F.Represents e A B s 1 5 (twistStep τ s E)
+  meets : MeetsGraphs 1 5 (twistStep τ s E)
+  inverse : ∀ x : Plane, x.2 ∈ Icc 1 5 → AnalyticAt ℝ (e.symm : Plane → Plane) (s • polarPoint A B x)
+  regular : ∀ x : Plane, x.2 ∈ Icc 1 5 → RegularLaunch F e (e.symm (s • polarPoint A B x))
   X : ℝ → ℝ
   I : ℝ → ℝ
   cx : Continuous X
@@ -99,6 +108,8 @@ structure SectionLift (F : Flow p (2*π)) (A B τ s : ℝ) (Z : ℝ → Plane) w
   degree : ∀ t, X (t+2*π) = X t+2*π
   inside : ∀ t, I t ∈ Icc 1 5
   chart : ∀ t, Z t = e.symm (s • polarPoint A B (X t,I t))
+  finite : ∀ r, GoodFrequency τ s r →
+    CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
 
 theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (hA : 0 < A) (hB : 0 < B)
@@ -107,12 +118,17 @@ theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     g.RotatingSectionsWith τ (fun s _ Z => s ∈ S ∧ Nonempty (SectionLift g A B τ s Z)) := by
   intro U hu
   obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.smooth_circle
-  obtain ⟨e,E,src,h0,d,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
+  obtain ⟨e,E,src,h0,d,ae,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
   have ab := axes_product hA hB ha hb hd
   have ce : Tendsto e (𝓝 (0:Plane)) (𝓝 0) := by
     simpa only [h0] using (e.continuousAt src).tendsto
   have dir := section_direction e h0 d hA hB
-  have small := small_graphs hA hB ab e src h0 (inter_mem hu (inter_mem (ce inv) dir))
+  have rt : Tendsto g.returnMap (𝓝 0) (𝓝 0) := by
+    have fix : g.returnMap 0 = 0 := g.zero _ ⟨neg_le_self (by positivity),le_rfl⟩
+    simpa only [fix] using (g.return_smooth hh hp 1).continuousAt.tendsto
+  have extra : ∀ᶠ y in 𝓝 0, RegularLaunch g e y :=
+    (rt.eventually ae.eventually_analyticAt).and g.solution.eventually_nhds
+  have small := small_graphs hA hB ab e src h0 (inter_mem hu (inter_mem (ce inv) (inter_mem dir extra)))
   obtain ⟨s,⟨⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs,margin⟩,mem,bdE,_⟩ :=
     ((((solve.and small).and (all n ε he)).and ((good_frequency ht).and
       (eventually_mem_nhdsWithin.and (transform_margin τ)))).and
@@ -124,30 +140,37 @@ theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
   let Z := fun t => e.symm (s • polarPoint A B (H t,r+V t))
   obtain ⟨_,pz,inj⟩ := polar_embedding hA hB ab hs cv per pv
     (fun t => lt_of_lt_of_le zero_lt_one (act t).1) tgt
+  have whole (x : Plane) (hx : x.2 ∈ Icc 1 5) :
+      AnalyticAt ℝ (e.symm : Plane → Plane) (s • polarPoint A B x) ∧
+      RegularLaunch g e (e.symm (s • polarPoint A B x)) := by
+    obtain ⟨L,ls,hl,fl⟩ := graphs (fun _ => x.2) continuous_const
+      (fun _ => rfl) (fun _ => hx)
+    have atL : e.symm (s • polarPoint A B x) ∈ frontier L := by
+      rw [fl]
+      exact ⟨x.1,rfl⟩
+    have reg : AnalyticAt ℝ (e.symm : Plane → Plane) (e (e.symm (s • polarPoint A B x))) :=
+      (ls (hl.compact.isClosed.frontier_subset atL)).2.1
+    rw [e.right_inv (rep x hx).1] at reg
+    exact ⟨reg,(ls (hl.compact.isClosed.frontier_subset atL)).2.2.2⟩
   have smooth : ContDiff ℝ 17 Z := by
     apply contDiff_iff_contDiffAt.mpr
     intro t
-    have mem : Z t ∈ frontier K := by
-      rw [fr]
-      exact ⟨H t,by simp only [fx,Z]⟩
-    have reg : ContDiffAt ℝ 17 e.symm (e (Z t)) :=
-      (sub (hk.compact.isClosed.frontier_subset mem)).2.1
-    unfold Z at reg
-    rw [e.right_inv (tgt t)] at reg
+    have reg : ContDiffAt ℝ 17 e.symm (s • polarPoint A B (H t,r+V t)) :=
+      (whole _ (act t)).1.contDiffAt
     have input : ContDiff ℝ 17 (fun x => (H x,r+V x)) :=
       ch.prodMk (contDiff_const.add sv)
     have pp : ContDiffAt ℝ 17 (polarPoint A B) (H t,r+V t) := polar_smooth A B (H t,r+V t) (zero_lt_one.trans_le (act t).1) 17
     have cp := pp.comp (f := fun x => (H x,r+V x)) t input.contDiffAt
     have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 17)).smul cp
     exact reg.comp t cs
-  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,⟨mem,⟨⟨e,E s,bdE,rep,H,fun t => r+V t,H.continuous,
-      continuous_const.add cv,per,act,fun _ => rfl⟩⟩⟩,?_,?_⟩
+  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,⟨mem,⟨⟨e,E s,bdE,rep,hit,fun x hx => (whole x hx).1,fun x hx => (whole x hx).2,H,fun t => r+V t,H.continuous,
+      continuous_const.add cv,per,act,fun _ => rfl,fun u hu => solver u hu _ sm⟩⟩⟩,?_,?_⟩
   · refine ⟨H,H.continuous,per,?_⟩
     intro t
     have mem : Z t ∈ frontier K := by
       rw [fr]
       exact ⟨H t,by simp only [fx,Z]⟩
-    exact (sub (hk.compact.isClosed.frontier_subset mem)).2.2 s (H t) (r+V t) hs
+    exact (sub (hk.compact.isClosed.frontier_subset mem)).2.2.1 s (H t) (r+V t) hs
       (zero_lt_one.trans_le (act t).1) (e.right_inv (tgt t))
   · rw [fr]
     apply Set.Subset.antisymm

@@ -66,6 +66,7 @@ import PlasmaLean.Design.CircularSlitSelection
 import PlasmaLean.Design.CircularGermConstruction
 import PlasmaLean.Design.CircularRigidConstruction
 import PlasmaLean.Design.CircularPicardConstruction
+import PlasmaLean.Design.CircularCircleReduction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -669,6 +670,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.return_analytic
 #print axioms PlasmaLean.Circular.Construction.Flow.complex_return
 #print axioms PlasmaLean.Circular.Construction.Flow.analytic_flow_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.polar_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.polar_unwrap
+#print axioms PlasmaLean.Circular.Construction.Flow.analytic_error
+#print axioms PlasmaLean.Circular.Construction.Flow.AnalyticCircle.invariant
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionLift.error_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.competitor_of_circle
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.reduce_circle
+#print axioms PlasmaLean.Circular.Construction.Flow.analytic_circle_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

@@ -29,6 +29,7 @@ theorem MagneticTwist.annulus {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
       (P Q : ℝ × Plane → ℝ), (0:Plane) ∈ e.source ∧ e 0 = 0 ∧
       (∀ n : ℕ, ContDiff ℝ n (e : Plane → Plane)) ∧
       HasStrictFDerivAt (e : Plane → Plane) (ContinuousLinearMap.id ℝ Plane) 0 ∧
+      AnalyticAt ℝ (e : Plane → Plane) 0 ∧
       ∀ (S : Set Plane), IsCompact S → (∀ z ∈ S, 0 < energy A B z) →
       ∀ n : ℕ, ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧ ∀ w ∈ Icc (-δ) δ ×ˢ S,
         let Y := scaledImage A B τ R w
@@ -39,10 +40,10 @@ theorem MagneticTwist.annulus {g : Flow p (2*π)} (h : g.MagneticTwist A B τ)
           energy A B Y = energy A B w.2 + w.1^3 * P w ∧
           angle A B (monodromy w.2) Y = w.1^2 * (τ * energy A B w.2) + w.1^3 * Q w) ∧
         ContDiffAt ℝ n F w ∧ ∀ j : ℕ, j ≤ n → ‖iteratedFDeriv ℝ j F w‖ ≤ C := by
-  obtain ⟨e,R,src,h0,ce,d,hr,eq⟩ := h.rescaled hh hp hA hB ha hb hd
+  obtain ⟨e,R,src,h0,ce,d,ae,hr,eq⟩ := h.rescaled hh hp hA hB ha hb hd
   obtain ⟨P,cp,ep⟩ := rescaled_energy A B τ ha hb R hr
   obtain ⟨Q,hq⟩ := rescaled_phase A B τ hA hB R hr
-  refine ⟨e,R,P,Q,src,h0,ce,d,?_⟩
+  refine ⟨e,R,P,Q,src,h0,ce,d,ae,?_⟩
   intro S hs pos n
   have px (z) (hz : z ∈ S) : 0 < energy A B (monodromy z) := by
     unfold energy; rw [ellipse_invariant A B ha hb]; exact pos z hz

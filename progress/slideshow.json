@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-1.md",
+ "report": "2026-12-22-progress-2.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Analytic magnetic flow and the full return map",
-   "lead": "Lean proves analytic dependence on launch and time in the open interval.",
-   "progress": "The full return has a local holomorphic extension. The two analytic comparison curves remain open.",
+   "title": "Analytic twist errors and transfer of translated circles",
+   "lead": "Both twist equations have analytic errors at interior actions and C¹⁷ solutions.",
+   "progress": "Lean transfers analytic solutions to the original tori. Proving that such solutions exist remains open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "981",
+     "value": "988",
      "label": "modules in the targeted audit"
     }
    ],
