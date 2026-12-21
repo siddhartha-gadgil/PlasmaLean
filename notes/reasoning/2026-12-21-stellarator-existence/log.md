@@ -229,3 +229,11 @@ For each fixed nonnegative normalized pressure drop, [Lean proves](https://githu
 [The sum of absolute gaps](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLoopJumps.lean) between any two limiting poloidal slopes at each point of a finite subset of one period is at most 2πB. This bounds the number of large jumps. Whether corners occur and whether a classical exterior field exists remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 557 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,933 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Distance from anchors controls pressure derivatives
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPressureDifferential.lean) that every limiting differential of a viscosity period lift differs from the common derivative at any critical anchor by at most a constant times the distance to that anchor. A gap of size g between limiting differentials forces a ball of radius g/(2M) free of anchors.
+
+[Two-sided quadratic estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAnchorQuadratic.lean) hold at anchors for every dominated period lift. Solving the reverse equation for the same potential would give a globally Lipschitz derivative. This leaves both reversibility and exterior extension open.
+
+The targeted Lean 4.36.0 dependency closure covers 560 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,941 project declarations using only standard Lean axioms. The full library was not rebuilt.

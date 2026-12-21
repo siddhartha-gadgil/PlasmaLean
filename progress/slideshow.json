@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-35.md",
+ "report": "2026-12-21-progress-36.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Bounding the total size of poloidal derivative jumps",
-   "lead": "For each fixed pressure drop the total gap between limiting poloidal slopes is bounded on every section. The bound follows from a quadratic estimate on the pressure potential.",
+   "title": "Distance from anchors controls pressure derivatives",
+   "lead": "Every limiting differential approaches the common anchor derivative at a linear rate. A nonzero gap forces a ball free of anchors.",
    "progress": "Small corners remain possible. Classical matching and exterior extension are open.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "557",
+     "value": "560",
      "label": "modules in the targeted audit"
     }
    ],
