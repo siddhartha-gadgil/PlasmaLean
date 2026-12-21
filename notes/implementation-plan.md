@@ -4381,3 +4381,11 @@ The targeted Lean 4.36.0 dependency closure covers 928 project modules. The incr
 The analytic regularity of the constructed parametrizations and passage from traces to vacuum collars remain open. The finite-time thermal estimates are for the scaled seed field.
 
 The targeted Lean 4.36.0 dependency closure covers 952 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,812 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Rigidity of the rotating sections and analytic suspension
+
+[The common construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRigidConstruction.lean) retains both section charts. When an analytic comparison curve with increasing angle exists at the same rotation, [two successive angle matches](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRigidPhase.lean), twist and density identify the original section with it up to translation. [Suspension](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRigidSweep.lean) transfers this regularity across the angular seam under joint analytic dependence of the flow.
+
+The differential equation is analytic along the selected trajectories. Analytic dependence of solutions, the comparison curves and the vacuum continuation still require proof.
+
+The targeted Lean 4.36.0 dependency closure covers 968 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,985 project declarations using only standard Lean axioms. The full library was not rebuilt.

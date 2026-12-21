@@ -77,10 +77,34 @@ theorem RotatingSections.invariant (h : g.RotatingSections τ) :
   · rintro _ ⟨t,rfl⟩
     exact ⟨_,⟨t-shift τ s r,rfl⟩,by rw [rot,sub_add_cancel]⟩
 
-theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
+def RotatingSectionsWith (F : Flow p (2*π)) (τ : ℝ) (Q : ℝ → ℝ → (ℝ → Plane) → Prop) : Prop :=
+  ∀ U ∈ 𝓝 (0:Plane), ∃ K ⊆ U, SectionRegion K ∧
+    ∃ (s r : ℝ) (Z : ℝ → Plane), s ≠ 0 ∧ GoodFrequency τ s r ∧
+      (∀ k : ℤ, 1/3 ≤ |(k:ℝ) - shift τ s r / (2*π)|) ∧
+      ContDiff ℝ 17 Z ∧ Function.Periodic Z (2*π) ∧
+      (∀ x y, Z x = Z y → ∃ n : ℤ, x = y + n • (2*π)) ∧
+      (∃ H : ℝ → ℝ, Continuous H ∧ (∀ t, H (t+2*π) = H t + 2*π) ∧
+        ∀ t, 0 < s*((Z t).1*cos (H t) - (Z t).2*sin (H t))) ∧
+      Q s r Z ∧ frontier K = range Z ∧ ∀ t, F.returnMap (Z t) = Z (t+shift τ s r)
+
+structure SectionLift (F : Flow p (2*π)) (A B τ s : ℝ) (Z : ℝ → Plane) where
+  e : OpenPartialHomeomorph Plane Plane
+  E : Plane → Plane
+  sm : SmallError 2 |τ| 1 5 E
+  rep : F.Represents e A B s 1 5 (twistStep τ s E)
+  X : ℝ → ℝ
+  I : ℝ → ℝ
+  cx : Continuous X
+  ci : Continuous I
+  degree : ∀ t, X (t+2*π) = X t+2*π
+  inside : ∀ t, I t ∈ Icc 1 5
+  chart : ∀ t, Z t = e.symm (s • polarPoint A B (X t,I t))
+
+theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (hA : 0 < A) (hB : 0 < B)
     (ha : (5/2+3)*B/omega=A) (hb : (3-5/2)*A/omega=B) (hd : A^2-B^2=4*(5/2)/omega)
-    (ht : τ ≠ 0) : g.RotatingSections τ := by
+    (ht : τ ≠ 0) {S : Set ℝ} (hS : S ∈ 𝓝[≠] 0) :
+    g.RotatingSectionsWith τ (fun s _ Z => s ∈ S ∧ Nonempty (SectionLift g A B τ s Z)) := by
   intro U hu
   obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.smooth_circle
   obtain ⟨e,E,src,h0,d,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
@@ -89,9 +113,10 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
     simpa only [h0] using (e.continuousAt src).tendsto
   have dir := section_direction e h0 d hA hB
   have small := small_graphs hA hB ab e src h0 (inter_mem hu (inter_mem (ce inv) dir))
-  obtain ⟨s,⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs,margin⟩ :=
-    (((solve.and small).and (all n ε he)).and ((good_frequency ht).and
-      (eventually_mem_nhdsWithin.and (transform_margin τ)))).exists
+  obtain ⟨s,⟨⟨⟨solver,graphs⟩,sm,rep,hit⟩,⟨r,hf⟩,hs,margin⟩,mem,bdE,_⟩ :=
+    ((((solve.and small).and (all n ε he)).and ((good_frequency ht).and
+      (eventually_mem_nhdsWithin.and (transform_margin τ)))).and
+      ((eventually_mem_set.mpr hS).and (all 2 |τ| (abs_pos.mpr ht)))).exists
   obtain ⟨H,V,f,⟨ch,sv⟩,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
   obtain ⟨K,sub,hk,fr⟩ := graphs f cf pf bd
   have act (t : ℝ) : r+V t ∈ Icc 1 5 := fx t ▸ bd (H t)
@@ -115,7 +140,8 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
     have cp := pp.comp (f := fun x => (H x,r+V x)) t input.contDiffAt
     have cs := (contDiffAt_const (c := s) (x := t) (𝕜 := ℝ) (n := 17)).smul cp
     exact reg.comp t cs
-  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,?_,?_⟩
+  refine ⟨K,sub.trans inter_subset_left,hk,s,r,Z,hs,hf,margin r hf,smooth,pz,inj,?_,⟨mem,⟨⟨e,E s,bdE,rep,H,fun t => r+V t,H.continuous,
+      continuous_const.add cv,per,act,fun _ => rfl⟩⟩⟩,?_,?_⟩
   · refine ⟨H,H.continuous,per,?_⟩
     intro t
     have mem : Z t ∈ frontier K := by
@@ -134,5 +160,14 @@ theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
   obtain ⟨_,source,_,ret⟩ := rep (H t,r+V t) (act t)
   rw [rot t] at ret
   exact (e.left_inv source).symm.trans (congrArg e.symm ret)
+
+theorem MagneticTwist.rotating_sections (h : g.MagneticTwist A B τ)
+    (hh : IsHarmonic p) (hp : Seed.Fits p) (hA : 0 < A) (hB : 0 < B)
+    (ha : (5/2+3)*B/omega=A) (hb : (3-5/2)*A/omega=B) (hd : A^2-B^2=4*(5/2)/omega)
+    (ht : τ ≠ 0) : g.RotatingSections τ := by
+  intro U hu
+  obtain ⟨K,sub,hk,s,r,Z,hs,hf,m,c,per,inj,dir,_,fr,act⟩ :=
+    h.lifted_sections hh hp hA hB ha hb hd ht (S := univ) univ_mem U hu
+  exact ⟨K,sub,hk,s,r,Z,hs,hf,m,c,per,inj,dir,fr,act⟩
 
 end PlasmaLean.Circular.Construction.Flow

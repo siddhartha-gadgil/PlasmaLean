@@ -64,6 +64,7 @@ import PlasmaLean.Design.CircularPowerSelection
 import PlasmaLean.Design.CircularMetricSelection
 import PlasmaLean.Design.CircularSlitSelection
 import PlasmaLean.Design.CircularGermConstruction
+import PlasmaLean.Design.CircularRigidConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -643,6 +644,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.immersed
 #print axioms PlasmaLean.Circular.Construction.Flow.small_diophantine_torus
 #print axioms PlasmaLean.Circular.Construction.Flow.diophantine_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.MagneticTwist.lifted_sections
+#print axioms PlasmaLean.Circular.Construction.Flow.small_torus_with
+#print axioms PlasmaLean.Circular.Construction.Flow.phase_coincides
+#print axioms PlasmaLean.Circular.Construction.Flow.orbit_equal
+#print axioms PlasmaLean.Circular.Construction.Flow.Comparison.upgrade
+#print axioms PlasmaLean.Circular.Construction.Flow.lift_agrees
+#print axioms PlasmaLean.Circular.Construction.Flow.twist_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.TwistChart.compare
+#print axioms PlasmaLean.Circular.Construction.Flow.TurnData.analytic_torus
+#print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.analytic_section
+#print axioms PlasmaLean.Circular.Construction.Flow.MagneticTwist.small_section
+#print axioms PlasmaLean.Circular.Construction.Flow.launch_domain
+#print axioms PlasmaLean.Circular.Construction.Flow.section_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

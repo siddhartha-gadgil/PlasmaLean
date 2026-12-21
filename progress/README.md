@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Rigidity of the rotating sections and analytic suspension](2026-12-21-progress-75.md)
+
 [21 December 2026 — Two Diophantine interfaces and common pressure drops](2026-12-21-progress-74.md)
 
 [21 December 2026 — Pressure selection from surface equations and periodic analytic extensions](2026-12-21-progress-73.md)

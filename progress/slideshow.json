@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-74.md",
+ "report": "2026-12-21-progress-75.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Two Diophantine interfaces and common pressure drops",
-   "lead": "The common field has two Diophantine tori with nested cores.",
-   "progress": "Analytic parametrizations would give exact tangent fields on both surfaces for a common set of drops.",
+   "title": "Rigidity of the rotating sections and analytic suspension",
+   "lead": "Two successive angular matches determine the action by twist.",
+   "progress": "The section inherits analyticity from a comparison curve. Analytic flow dependence then gives analytic tori.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "952",
+     "value": "968",
      "label": "modules in the targeted audit"
     }
    ],
