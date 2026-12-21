@@ -85,6 +85,7 @@ import PlasmaLean.Design.CircularCurrentConstruction
 import PlasmaLean.Design.CircularCoincidentConstruction
 import PlasmaLean.Design.CircularUniformWinding
 import PlasmaLean.Design.CircularScaledConstruction
+import PlasmaLean.Design.CircularAngleConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -885,6 +886,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.uniform_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.uniform_branch_of_analytic
 #print axioms PlasmaLean.Circular.Construction.Flow.uniform_current_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.angle_average
+#print axioms PlasmaLean.Circular.Construction.Flow.angle_lipschitz
+#print axioms PlasmaLean.Circular.Construction.Flow.transverse_frame
+#print axioms PlasmaLean.Circular.Construction.Flow.angle_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.angle_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.angle_pointwise
+#print axioms PlasmaLean.Circular.Construction.Flow.line_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.line_perturb
+#print axioms PlasmaLean.Circular.Construction.Flow.transverse_test
+#print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.angle_control
+#print axioms PlasmaLean.Circular.Construction.Flow.uniform_total
+#print axioms PlasmaLean.Circular.Construction.Flow.separated_trace_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

@@ -1236,6 +1236,15 @@ public import PlasmaLean.Design.CircularScaledGradient
 public import PlasmaLean.Design.CircularScaledDeviation
 public import PlasmaLean.Design.CircularScaledCollar
 public import PlasmaLean.Design.CircularScaledConstruction
+public import PlasmaLean.Design.CircularAngleAverage
+public import PlasmaLean.Design.CircularAngleLipschitz
+public import PlasmaLean.Design.CircularAngleFrame
+public import PlasmaLean.Design.CircularAngleEnergy
+public import PlasmaLean.Design.CircularAnglePointwise
+public import PlasmaLean.Design.CircularAngleSeparation
+public import PlasmaLean.Design.CircularAngleControl
+public import PlasmaLean.Design.CircularAngleTotal
+public import PlasmaLean.Design.CircularAngleConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
