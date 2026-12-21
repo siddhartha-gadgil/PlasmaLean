@@ -12,6 +12,12 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [rigidity-coil-gap.md](rigidity-coil-gap.md) | Q-41 | A finite winding test for a uniform rank gap | Informal |
+| [selective-well-construction.md](selective-well-construction.md) | Q-41 | Selective wells and a normal-current obstruction | Informal |
+| [closed-coil-realization.md](closed-coil-realization.md) | Q-41 | Two regular sheets and exponential closed-coil approximation | Informal |
+| [fast-rotation-action.md](fast-rotation-action.md) | Q-41 | First-order action cancellation on a circular axis | Informal |
+| [bounce-map-log.md](bounce-map-log.md) | Q-41 | Exact mirror section and long-time action bounds | Informal |
+| [circular-island.md](circular-island.md) | Q-41 | Joint magnetic and particle twist in a vacuum tube | Informal construction, RobustMirrorFaces bounds checked separately |
 | [toroidal-min-b-obstruction.md](toroidal-min-b-obstruction.md) | T1, T8 (§1.1) | Subharmonic ⇒ no interior *max*, with min-B counterexamples (B = (x,y,−2z), Ioffe–Pritchard). Curvature identity ∇⊥B = Bκ (vacuum, or ∇p = 0) ⇒ a min of \|B\| forces κ = 0 ⇒ no min-B around a closed axis. Max-J needs κ = 0 at B_min (Helander 2014 §3.7). QS cannot be max-J (Rodríguez–Helander–Goodman 2024). Exact omnigenity ⇒ QS/nonanalytic (Cary–Shasharina 1997) | identity and corollaries: **proved informally** (Helander 2014 Eq. 24, §3.3); D–F: **published / formal asymptotic**; G: **conjectured**; Hall–McNamara: **lead** |
 | [relative-entropy-dissipation.md](relative-entropy-dissipation.md) | T3 (§1.5) | Exact identity dH/dt = −𝓕 + cross + reaction + boundary. The BKM-note version is **refuted** for non-constant T* (exact counterexample). Dissipation holds for constant T*, or for steady Dirichlet-matched T* with Q(T*) ≥ 0 and Q non-increasing in T. It fails on the thermally unstable branch | **proved informally**, sympy-checked; note's claim **refuted** |
 | [flux-surface-holonomy.md](flux-surface-holonomy.md) | T10 (§1.2) | The flat bundle's holonomy encodes the fluxes (with one gauge-ambiguous period), not ι. ι is the ratio of the periods of β = ι_Bσ. Riemann bilinear ⇒ V′⟨B²⟩ = μ₀Φ_t′(G+ιI) (known). Hodge period inequalities ∫\|B\|²/\|∇Φ_t\|² ≥ \|ι−τ\|²/Im τ, ∫\|B\|² ≥ μ₀²\|G−τI\|²/Im τ | holonomy↔ι: **refuted** (not useful); periods+τ: **proved informally**, verdict **useful later** |

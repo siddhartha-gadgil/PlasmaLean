@@ -475,6 +475,7 @@ public import PlasmaLean.Theory.Kinetic.MultiWellTwo
 public import PlasmaLean.Theory.Kinetic.MirrorProfileStability
 public import PlasmaLean.Theory.Kinetic.MirrorActionCollar
 public import PlasmaLean.Theory.Kinetic.MirrorActionDensity
+public import PlasmaLean.Theory.Kinetic.RobustMirrorFaces
 public import PlasmaLean.Theory.Kinetic.CylindricalActionSensitivity
 public import PlasmaLean.Theory.Kinetic.MirrorSublevelPanels
 public import PlasmaLean.Certificates.SublevelActionGrid

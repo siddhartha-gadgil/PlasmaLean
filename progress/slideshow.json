@@ -1,8 +1,56 @@
 {
- "updated": "2026-12-12",
- "report": "2026-11-23-annular-confinement.md",
+ "updated": "2026-12-21",
+ "report": "2026-12-21-progress.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
+  {
+   "id": "circular-island",
+   "eyebrow": "Q-41 · three research directions",
+   "title": "Can one field support a magnetic axis and a trapped-particle island?",
+   "lead": "A local vacuum construction tunes the two twists independently. A separate argument approximates the target with closed coils on two winding surfaces.",
+   "progress": "Lean checks sharp height shifts and finite-bounce budgets. An integer interval calculation brackets a first-order cancellation at turning angles between 1.5 and 2.5 radians.",
+   "boundary": "The geometric construction and invariant-curve argument are informal. Coil clearances, current, the physical time scale and thermal weight need quantitative checks.",
+   "metrics": [
+    {
+     "value": "1.5–2.5 rad",
+     "label": "turning-angle bracket"
+    },
+    {
+     "value": "2",
+     "label": "winding surfaces"
+    },
+    {
+     "value": "2",
+     "label": "distinct return maps"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Rigidity",
+     "text": "Relative winding obstructs exact quasisymmetry for exterior fields.",
+     "status": "Informal",
+     "kind": "partial"
+    },
+    {
+     "title": "Confinement",
+     "text": "Local control of the bounce action replaces a helical family that fails force balance.",
+     "status": "Informal",
+     "kind": "partial"
+    },
+    {
+     "title": "Coils",
+     "text": "Opposite currents regularize the contours on two winding surfaces.",
+     "status": "Informal",
+     "kind": "partial"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Research results and limits",
+     "href": "progress.html#circular-vacuum-axis-and-particle-confinement"
+    }
+   ]
+  },
   {
    "id": "where-we-are",
    "eyebrow": "0 · where we are against the stellarator contract",

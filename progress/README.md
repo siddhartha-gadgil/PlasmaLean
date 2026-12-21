@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — a circular vacuum axis, a particle island and two winding surfaces](2026-12-21-progress.md)
+
 [9 December 2026 — a helical mirror with twisted magnetic surfaces, thermal scaling and bounce counts](2026-11-23-annular-confinement.md#helical-mirror-and-twist-9-december-2026).
 
 [23 November 2026 — embedded invariant tori on both vacuum examples, annular averaged flux, orbit existence and finite-time confinement; continued to 28 November 2026 with the refresh audit, the band form of C2 and a guiding-centre orbit theorem on a certified QA2R tube](2026-11-23-annular-confinement.md).
