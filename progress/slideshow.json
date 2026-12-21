@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-68.md",
+ "report": "2026-12-21-progress-69.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A quadratic Newton step for the pressure equations",
-   "lead": "Lean verifies both angular corrections and bounds all three updated errors.",
-   "progress": "The nonlinear estimate has strip loss of order 24 and assumes regular data and uniform local bounds.",
+   "title": "Constructing the pressure iteration from local estimates",
+   "lead": "Lean constructs the full sequence under a local preparation hypothesis.",
+   "progress": "The proof preserves a common strip, controls the Jacobian and derives density-one pressure selection.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "838",
+     "value": "859",
      "label": "modules in the targeted audit"
     }
    ],

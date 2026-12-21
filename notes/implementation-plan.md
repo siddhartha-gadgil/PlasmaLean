@@ -4333,3 +4333,11 @@ The targeted Lean 4.36.0 dependency closure covers 816 project modules. The incr
 The proof requires consistent analytic data, nondegeneracy, smallness and common local bounds. Propagating these hypotheses from the physical seed through the iteration remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 838 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,719 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Constructing the pressure iteration from local estimates
+
+[Lean constructs the iterates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLiftIteration.lean) from a local preparation hypothesis. It verifies the five corrected entries, preserves the strip and state margins and fixes the balanced zero-pressure seed.
+
+[Density-one selection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLiftSelection.lean) follows with the seed and real compatibility hypotheses. Deriving the local input data from the physical Hamiltonian remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 859 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,036 project declarations using only standard Lean axioms. The full library was not rebuilt.

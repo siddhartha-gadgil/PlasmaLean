@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Constructing the pressure iteration from local estimates](2026-12-21-progress-69.md)
+
 [21 December 2026 — A quadratic Newton step for the pressure equations](2026-12-21-progress-68.md)
 
 [21 December 2026 — Analytic inversion of angular transport on the torus](2026-12-21-progress-67.md)
