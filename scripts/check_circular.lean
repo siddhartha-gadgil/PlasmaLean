@@ -1,3 +1,5 @@
+import PlasmaLean.Theory.Circular.MirrorTail
+import PlasmaLean.Theory.Circular.SecondFlow
 import PlasmaLean.Design.CircularAction
 import PlasmaLean.Design.CircularIsolation
 import PlasmaLean.Design.CircularTarget
@@ -52,3 +54,8 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.mirrors
 #print axioms Construction.stationary_well
 #print axioms Construction.selected_stationary
+#print axioms SecondFlow.uniform
+#print axioms SecondFlow.quotient
+#print axioms simple_gap_bound
+#print axioms shifted_root_bound
+#print axioms Clipped.mirror_tail

@@ -3825,4 +3825,4 @@ See the [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/no
 
 ### 21 December 2026 — Q-41 nonlinear flow and stationary mirror action
 
-The same selected field now has verified nonlinear trajectories, isolated returns for each fixed period, and one accessible interval with simple mirrors. The first derivative of its one-pass action vanishes along every launch direction. A clean direct Lean build checked 55 modules and the audit accepted 1,444 project declarations. The action Hessian, both twists, confinement and finite coil realization remain open.
+The same selected field now has verified nonlinear trajectories, isolated returns for each fixed period, and one accessible interval with simple mirrors. The first derivative of its one-pass action vanishes along every launch direction. Including the comparison estimates for moving mirrors and equal launches, the direct Lean build checked 59 modules and the audit accepted 1,460 project declarations. The action Hessian, both twists, confinement and finite coil realization remain open.

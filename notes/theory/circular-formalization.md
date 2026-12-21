@@ -33,6 +33,16 @@ The last two coefficients are **defined through the control integrals and suppli
 
 The proof extends the integral to the full window by taking the square root of a negative argument to be zero. For an unperturbed gap $b≠0$ and perturbed gap $a$, the absolute difference of the clipped square roots is at most $|a-b|/√{|b|}$. The two singularities in the bound are integrable because the unperturbed mirrors are simple. This proves the first derivative without assuming the factorization in the earlier moving-endpoint theorem. Differentiating that bound again would introduce a nonintegrable singularity.
 
+## Comparing two nearby trajectories
+
+[SecondFlow.uniform and quotient](../../PlasmaLean/Theory/Circular/SecondFlow.lean) compare two trajectories launched at the same point. At any order $j$, a uniform residual of order $o(|e|^j)$ along the trial displacement $e^j R$ gives a uniform error of that order in the actual difference. The residual for the polynomial controls still needs to be derived.
+
+[GapBound](../../PlasmaLean/Theory/Circular/GapBound.lean) bounds the absolute reference gap below by $C|t-a|$ close to a moving mirror $a$. On a radius $δ$ interval containing $a$, [ShiftedRoot](../../PlasmaLean/Theory/Circular/ShiftedRoot.lean) bounds the integral of the inverse square root of distance to $a$ by $4√δ$. If the two arclength densities and gaps differ by at most $η$, and the reference length density and comparison square root are bounded by $M$, [Clipped.mirror_tail](../../PlasmaLean/Theory/Circular/MirrorTail.lean) bounds the integral of the absolute difference of action densities by
+
+$$Mη(2δ+4√δ/√C).$$
+
+Thus for $η$ bounded by a constant times $|e|^j$, the normalized collar contribution can be made arbitrarily small. This estimate does not require coincident mirrors.
+
 ## Proof map
 
 | Statement | Lean evidence | [Construction.selected_stationary](../../PlasmaLean/Design/CircularAction.lean),  Remaining boundary |
@@ -61,7 +71,7 @@ The proof of exact finite control uses the envelopes $(1+\cos(t-s))^n$. After no
 
 ## Reproduction and next proof obligations
 
-With dependencies installed, build the five roots individually and run the targeted audit.
+With dependencies installed, build the seven roots individually and run the targeted audit.
 
 ```sh
 lake build PlasmaLean.Design.CircularAction
@@ -69,9 +79,11 @@ lake build PlasmaLean.Design.CircularIsolation
 lake build PlasmaLean.Design.CircularMeridians
 lake build PlasmaLean.Theory.Circular.Pulse
 lake build PlasmaLean.Theory.Circular.Twist
+lake build PlasmaLean.Theory.Circular.MirrorTail
+lake build PlasmaLean.Theory.Circular.SecondFlow
 lake env lean scripts/check_circular.lean
 ```
 
-The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the five roots and their project dependency closure, 55 modules and 1,444 project declarations. The entire PlasmaLean library was not rebuilt.
+The recorded check used direct Lean invocations in dependency order, an empty project output tree and the pinned external dependencies. It covered the seven roots and their project dependency closure, 59 modules and 1,460 project declarations after the four comparison modules were added. The entire PlasmaLean library was not rebuilt.
 
 For Q-41 the next proof should derive the controlled higher variations on the nonlinear flow. The magnetic normal form, the bounce area expansion, construction of the exact return maps, and the sheet reconstruction are distinct obligations. A finite-time application can use the one-step bounds before a full invariant-curve theorem is available. Until these implications are discharged the results do not certify a stable plasma island, a thermal population fraction or engineering feasibility.
