@@ -52,7 +52,24 @@ This is \lean{CoincidentJump}{Stress.coincident} and \lean{CoincidentConstructio
 \paragraph{From winding to pointwise direction.}
 The next estimates are on paper. The normalized total-jump trace differs from $Y_0/L$ by $O(t)$ on a fixed narrower analytic strip by Section~\ref{analyticpressure}. By \eqref{separationwall} the intermediate field differs in direction from both other traces by angles bounded below by $c\lambda$. Indeed the leading term in its slope change has magnitude bounded below by a positive multiple of $\lambda$, the remainder is $O(t+\lambda^2)=o(\lambda)$ and the fixed embedding has uniformly injective differential.
 
-Continue $Y_1/L$ harmonically across $\Sigma_1$. We use a common analytic collar as $t$ decreases. To see the uniformity, use finitely many fixed analytic normal charts on this first torus. The differences of the local potential data, after adjustment of constants, are $O(\lambda)$ on fixed complex neighbourhoods and the normal data are zero. Divide the differences by $\lambda$. The Cauchy--Kowalevski majorant for the fixed linear Laplace equation uses common bounds on the Taylor coefficients of the data and coefficients of the equation, supplied by Cauchy's inequalities on these neighbourhoods. It gives a common smaller neighbourhood and bound for the normalized differences. Thus the fields converge there to the original field. In particular the return has strict twist of the original sign on a common section annulus.
+\paragraph{A common vacuum collar.}
+Here is the uniform continuation statement proved in \lean{UniformWinding}{Cauchy.uniform_winding}. Let $K$ parametrize a fixed embedded seed torus and $B$ be the seed vacuum field near it, with analytic immersion and seed potential data as above. For winding traces $X_i$ on $K$ with normalized pressure drops $t_i$ and arbitrary nonzero real scales $s_i$, put
+\[
+ Z_i=\frac{X_i-B\circ K}{s_i}.
+\]
+Assume \lean{UniformCauchyReal}{UniformData} at every real parameter point. On a complex ball about that point there must be holomorphic vector functions, bounded uniformly in $i$, whose componentwise real parts on a common real neighbourhood give $Z_i$. The ball and bound may depend on the point. There is no regularity assumption on the index. Then there are $\delta,D>0$ and vacuum fields $V_i$ on the whole metric $\delta$-neighbourhood of the torus such that
+\[
+ V_i\circ K=X_i,\qquad
+ \max\{|V_i-B|,\|DV_i-DB\|\}\le D|s_i|.
+\]
+
+Indeed the tangential primitive for $Z_i$ is the difference of the two trace potentials divided by $s_i$ (\lean{UniformDeviation}{uniform_deviation}). Only the vector data need uniform bounds. The fixed rotations and changes to graph coordinates preserve the hypothesis by \lean{UniformCauchyMap}{UniformData.precomp} and \lean{UniformCauchyMap}{UniformData.rotate}. For a common coefficient and data bound $M$ in the transverse evolution, let $\rho$ be the radius from the geometric series estimate. Summing and applying Cauchy estimates twice gives bounds
+\[
+ 2M,\qquad 64M/\rho,\qquad 4096M/\rho^2
+\]
+for the solution and its first two derivatives on the ball of radius $\rho/32$ by \lean{UniformCauchy}{Data.bounds}. Real restriction, propagation of the remaining curl equation and return to the immersion work on a common neighbourhood by \lean{UniformCauchyReal}{uniform_evolution}, \lean{UniformCauchyVacuum}{uniform_vacuum}, \lean{UniformCauchyGraph}{uniform_graph} and \lean{UniformImmersion}{uniform_immersed}. Periodicity gives descent for all indices at once. Glue on half-radius balls as before and take a finite subcover to bound the continued deviations $W_i$ and their first derivatives on one thickening (\lean{UniformCollar}{uniform_torus_collar}). Shrink it inside the domain of $B$ and set $V_i=B+s_iW_i$.
+
+For the intermediate fields the intended $X_i$ is the trace of $Y_1/L$, $B=\V$, $t_i=t_1=u^3$ and $s_i=\lambda=u^2$. Verifying the complex data hypothesis for these selected traces remains on paper. Indeed the pressure iteration starts with errors of size $O(t_1+\lambda)$ on a common strip. The correction estimates give the same order through one derivative on a narrower strip. There the perturbed angular label is within $O(\lambda)$ of the identity through one derivative, so its inverse exists on a fixed smaller strip by contraction. Substitution in the analytic metric formula for the trace gives $X_i-B\circ K=O(\lambda)$ there, as all denominators stay separated from zero. This supplies the required bound after division by $\lambda$. Thus the continued fields converge through one derivative to the seed on a common collar. In particular the return has strict twist of the original sign on a common section annulus.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
