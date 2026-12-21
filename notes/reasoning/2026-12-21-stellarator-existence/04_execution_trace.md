@@ -707,3 +707,11 @@ A compactly supported vector field tangent to the torus [preserves its core](htt
 [Positive dilation and intersection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStressPair.lean) preserve right density one at zero and permit a common amplitude. Each construction still uses the original seed inside its own interface. A two-sheet equilibrium needs the field continued across the first sheet to serve as the inside field at the second.
 
 The targeted Lean 4.36.0 dependency closure covers 1,157 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,043 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Nonzero circulation and three-region force balance
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWindingConstruction.lean) gives a branch on each of two analytic seed tori. For every sufficiently small \(u>0\), the normalized pressure drop is \(u^3\). The winding moves by between \(u^2\) and \(2u^2\) in the direction of the original winding. The poloidal period coefficient \(b\) has that same sign and satisfies \(cu^2<|b|<Cu^2\) for fixed positive constants. Scaling the field by \(L\) gives circulation \(2\pi Lb\). Each trace has a unique vacuum continuation on a collar whose thickness may depend on \(u\).
+
+[The three-region theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStressStack.lean) proves weak magnetic and stress balance given a common vacuum field on a neighborhood of the closed middle shell, tangency and the two jump laws. The branches above start independently from the seed field. Constructing a second interface for the continued field and cancelling the current remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,165 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,125 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-15.md",
+ "report": "2026-12-22-progress-16.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Weak force balance for prescribed pressure jumps",
-   "lead": "Each pressure sheet separately satisfies magnetic and stress balance across the interface.",
-   "progress": "The same amplitude works for two prescribed jumps. A shared plasma annulus still needs matching.",
+   "title": "Nonzero circulation and three-region force balance",
+   "lead": "A small pressure drop admits an analytic vacuum collar with controlled nonzero circulation.",
+   "progress": "Three-region force balance now follows if one vacuum field matches both sides of the shell.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,157",
+     "value": "1,165",
      "label": "modules in the targeted audit"
     }
    ],

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Nonzero circulation and three-region force balance](2026-12-22-progress-16.md)
+
 [22 December 2026 — Weak force balance for prescribed pressure jumps](2026-12-22-progress-15.md)
 
 [22 December 2026 — Unique analytic vacuum fields around both tori](2026-12-22-progress-14.md)

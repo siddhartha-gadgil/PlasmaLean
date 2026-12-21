@@ -80,6 +80,7 @@ import PlasmaLean.Design.CircularSmoothConstruction
 import PlasmaLean.Design.CircularCauchyConstruction
 import PlasmaLean.Design.CircularCollarConstruction
 import PlasmaLean.Design.CircularStressConstruction
+import PlasmaLean.Design.CircularWindingConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -846,6 +847,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.choose_scale
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.paired_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.weak_stack
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.stack_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.nested_balance
+#print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.separated
+#print axioms PlasmaLean.Circular.CoilControl.Newton.ImmersedSeed.windings
+#print axioms PlasmaLean.Circular.CoilControl.Newton.WindingTrace.period
+#print axioms PlasmaLean.Circular.CoilControl.Newton.WindingTrace.collar
+#print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.current_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.current_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.sheet_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.LocalTrace.collar
 #print axioms PlasmaLean.Circular.Construction.Flow.vacuum_collar_construction

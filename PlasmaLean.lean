@@ -1190,6 +1190,14 @@ public import PlasmaLean.Design.CircularStressScale
 public import PlasmaLean.Design.CircularStressDilation
 public import PlasmaLean.Design.CircularStressPair
 public import PlasmaLean.Design.CircularStressConstruction
+public import PlasmaLean.Design.CircularStressStackWeak
+public import PlasmaLean.Design.CircularStressStack
+public import PlasmaLean.Design.CircularWindingFamily
+public import PlasmaLean.Design.CircularWindingTrace
+public import PlasmaLean.Design.CircularWindingMetric
+public import PlasmaLean.Design.CircularWindingBand
+public import PlasmaLean.Design.CircularWindingCollar
+public import PlasmaLean.Design.CircularWindingConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
