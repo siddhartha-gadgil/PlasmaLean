@@ -4128,3 +4128,11 @@ The [winding argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWinding.lean) the angular equations and junction balances. Under the heat model assumptions, fusion power eventually exceeds 23 times the plasma auxiliary and hot junction inputs combined. The estimate omits the plant electrical budget. Ideal thermal contacts, rigid supports and arbitrarily large size remain assumptions.
 
 The targeted Lean 4.36.0 dependency closure covers 568 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,123 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Thermal confinement with velocity diffusion
+
+The [collisional calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/collision-contact.tex) controls first contact for all pitches and Maxwellian speeds in a [fixed thermal bath](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/landau-bath.tex). The number and energy fractions vanish for physical times growing more slowly than $s^3/(1+\log s)$. The [alpha calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/alpha-scatter.tex) allows angular scattering during prescribed slowing.
+
+[Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPassage.lean) the conversion from stopped sums to a stationary rate and the power comparison with extra losses from completed passages. The kinetic estimates are on paper. Separate fixed baths leave open the heat exchanged by repeated shallow returns and the self-consistent electric field.
+
+The targeted Lean 4.36.0 dependency closure covers 569 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,137 project declarations using only standard Lean axioms. The full library was not rebuilt.

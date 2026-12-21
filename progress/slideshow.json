@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-43.md",
+ "report": "2026-12-21-progress-44.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "G-8 · winding drive",
-   "title": "Driving the finite coils with two thermoelectric legs",
-   "lead": "Two junctions held at different temperatures drive each closed circular winding.",
-   "progress": "Lean checks the winding equations and thermal power comparison. The manuscript bounds stress in clamped conductors.",
-   "boundary": "The model supplies ideal contacts and rigid supports. The required device size and electrical budget remain open.",
+   "eyebrow": "G-8 · collisional confinement",
+   "title": "Thermal confinement with velocity diffusion",
+   "lead": "The model now includes energy diffusion and scattering of thermal test particles.",
+   "progress": "The manuscript bounds contact energy. Lean checks the power margins given the rate of passages from the interior.",
+   "boundary": "The model uses separate Maxwellian baths. Heat exchange from shallow returns remains open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "568",
+     "value": "569",
      "label": "modules in the targeted audit"
     }
    ],

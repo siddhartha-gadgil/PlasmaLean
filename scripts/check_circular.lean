@@ -31,6 +31,7 @@ import PlasmaLean.Design.CircularEdgeFloor
 import PlasmaLean.Design.CircularEdgeRatio
 import PlasmaLean.Design.CircularScaledLosses
 import PlasmaLean.Design.CircularWinding
+import PlasmaLean.Design.CircularPassage
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -337,6 +338,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Winding.supply
 #print axioms PlasmaLean.Circular.Winding.supply_limit
 #print axioms PlasmaLean.Circular.Winding.with_windings
+#print axioms PlasmaLean.Circular.Passage.rate_zero
+#print axioms PlasmaLean.Circular.Passage.stationary_bound
+#print axioms PlasmaLean.Circular.Passage.watts_limit
+#print axioms PlasmaLean.Circular.Passage.with_passages
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
