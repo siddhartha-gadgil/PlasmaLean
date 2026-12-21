@@ -88,6 +88,7 @@ import PlasmaLean.Design.CircularScaledConstruction
 import PlasmaLean.Design.CircularAngleConstruction
 import PlasmaLean.Design.CircularPersistConstruction
 import PlasmaLean.Design.CircularPersistTwisting
+import PlasmaLean.Design.CircularPersistAnnulus
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -931,6 +932,21 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.pressure_small
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.apply_twist
 #print axioms PlasmaLean.Circular.Construction.Flow.twisting_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.lifted_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.density_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.variation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.area_regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.weighted_return
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.area_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.back_injective
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.chart_deck
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.inject_lift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.preserves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.section_height
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.twists_translate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.annular_cover
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.on_band
+#print axioms PlasmaLean.Circular.Construction.Flow.annular_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

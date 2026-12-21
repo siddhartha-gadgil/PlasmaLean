@@ -4607,3 +4607,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,232 project modules. The in
 These estimates concern real coordinates. A fixed complex domain with uniform analytic bounds, a displaced invariant torus and period matching on that torus still require proofs.
 
 The targeted Lean 4.36.0 dependency closure covers 1,245 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,392 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Invariant magnetic area on a fixed periodic band
+
+[The simultaneous construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistAnnulus.lean) supplies a continuous periodic graph whose section image is the whole outer seed curve. A single radius chosen before the pressure drops gives the open band |I − f(x)| < r. Both normalized branches have analytic, degree-one, strictly twisting lifts on this band. Each lift is injective with positive Jacobian and has an analytic inverse on its open image.
+
+[The physical flux identity](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistConserve.lean) follows from the variational equation and cylindrical divergence along each orbit. In lifted coordinates the density is the azimuthal component times the chart determinant, multiplied by the determinant at one reference point to fix the sign. [The area theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistPreserve.lean) proves positivity and analyticity on the band and its image, periodicity and the exact weighted Jacobian identity.
+
+The theorem does not require the image to equal the band. Its width measures action in a section chart. The pressure sheets still coincide in physical space. Establishing a displaced invariant torus with the required periods remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,261 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,444 project declarations using only standard Lean axioms. The full library was not rebuilt.

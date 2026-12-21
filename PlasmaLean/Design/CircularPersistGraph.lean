@@ -19,10 +19,11 @@ open Harmonic Control Forms Contract CircleEquation
 
 variable {p : Poly} {F : Flow p (2*π)} {R z : ℝ → ℝ → ℝ} {ι : ℝ}
 
-theorem compact_graph (d : SectionWitness F R z ι) :
-    ∃ K : Set Plane, IsCompact K ∧ d.chart.C '' K = range d.Z ∧
-      ∀ q ∈ K, q.2 ∈ Ioo d.chart.lo d.chart.hi ∧
-        (d.chart.R q).2 ∈ Ioo d.chart.lo d.chart.hi := by
+theorem lifted_graph (d : SectionWitness F R z ι) :
+    ∃ (τ s r : ℝ) (E : Plane → Plane) (g : InvariantGraph τ s r E),
+      (∀ t, (g.X t).2 ∈ Ioo d.chart.lo d.chart.hi) ∧
+      (∀ t, d.chart.R (g.X t) = g.X (t+d.Ω)) ∧
+      Function.Periodic (d.chart.C ∘ g.X) (2*π) ∧ range (d.chart.C ∘ g.X) = range d.Z := by
   obtain ⟨A,B,τ,s,r,l,ha,hb,ht,hs,_,hf,om,lo,hi,step,coord⟩ := d.polar
   have input : CircleInput τ s r l.E :=
     ⟨ht,hs,hf,l.sm,l.meets,l.error_analytic ha hb ht hs,l.finite r hf⟩
@@ -58,15 +59,22 @@ theorem compact_graph (d : SectionWitness F R z ι) :
     rw [d.lift.chart,e,d.chart.separate _ (d.lift.inside a) (Ioo_subset_Icc_self (ins b)) e'']
     rfl
   have same := orbit_equal d.irr d.turn.cont cy d.per py ret iy hit
+  refine ⟨τ,s,r,l.E,g,ins,eq,py,?_⟩
+  change range Y = range d.Z
+  apply Subset.antisymm
+  · rintro _ ⟨x,rfl⟩
+    exact ⟨a+(x-b),by simpa using same (x-b)⟩
+  · rintro _ ⟨x,rfl⟩
+    exact ⟨b+(x-a),by simpa using (same (x-a)).symm⟩
+
+theorem compact_graph (d : SectionWitness F R z ι) :
+    ∃ K : Set Plane, IsCompact K ∧ d.chart.C '' K = range d.Z ∧
+      ∀ q ∈ K, q.2 ∈ Ioo d.chart.lo d.chart.hi ∧
+        (d.chart.R q).2 ∈ Ioo d.chart.lo d.chart.hi := by
+  obtain ⟨τ,s,r,E,g,ins,eq,py,im⟩ := lifted_graph d
   refine ⟨g.X '' Icc 0 (0+2*π),isCompact_Icc.image g.smooth.continuous,?_,?_⟩
   · rw [Set.image_image]
-    change Y '' Icc 0 (0+2*π) = range d.Z
-    rw [py.image_Icc two_pi_pos 0]
-    apply Subset.antisymm
-    · rintro _ ⟨x,rfl⟩
-      exact ⟨a+(x-b),by simpa using same (x-b)⟩
-    · rintro _ ⟨x,rfl⟩
-      exact ⟨b+(x-a),by simpa using (same (x-a)).symm⟩
+    exact (py.image_Icc two_pi_pos 0).trans im
   · rintro _ ⟨t,_,rfl⟩
     rw [eq]
     exact ⟨ins t,ins _⟩

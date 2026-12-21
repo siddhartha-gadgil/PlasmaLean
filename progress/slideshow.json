@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-23.md",
+ "report": "2026-12-22-progress-24.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Strict twist for both normalized pressure branches",
-   "lead": "Both normalized returns keep the seed twist sign on one open set covering the outer section curve.",
-   "progress": "The proof gives analytic degree-one lifts. A distinct second invariant surface remains open.",
+   "title": "Invariant magnetic area on a fixed periodic band",
+   "lead": "Both normalized returns preserve magnetic area on a fixed band around the section curve.",
+   "progress": "The band has positive action width. Physical separation of the pressure sheets remains open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,245",
+     "value": "1,261",
      "label": "modules in the targeted audit"
     }
    ],
