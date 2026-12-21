@@ -587,6 +587,7 @@ public import PlasmaLean.Design.CircularCutBound
 public import PlasmaLean.Design.CircularStageReduction
 public import PlasmaLean.Design.CircularMovingCorrections
 public import PlasmaLean.Design.CircularStableConstruction
+public import PlasmaLean.Design.CircularEnergyBand
 public import PlasmaLean.Design.CircularFiniteTurns
 public import PlasmaLean.Design.CircularBarrier
 public import PlasmaLean.Design.CircularIsolation

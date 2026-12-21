@@ -2,6 +2,7 @@ import PlasmaLean.Design.CircularCutBound
 import PlasmaLean.Design.CircularStageReduction
 import PlasmaLean.Design.CircularMovingCorrections
 import PlasmaLean.Design.CircularStableConstruction
+import PlasmaLean.Design.CircularEnergyBand
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -144,4 +145,11 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.CircleEquation.circle_theorem
 #print axioms Construction.Flow.MagneticTwist.rotating_sections
 #print axioms Construction.stable_axis_construction
+#print axioms well_integral_smooth
+#print axioms periodic_bounce
+#print axioms ReturnPrimitive.drift
+#print axioms PeakFamily.horizon
+#print axioms Construction.Flow.energyAction_smooth
+#print axioms Construction.Flow.peak_band
+#print axioms Construction.energy_band_construction
 #print axioms Construction.Flow.MagneticTwist.finite_turns

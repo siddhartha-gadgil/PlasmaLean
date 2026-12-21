@@ -69,3 +69,11 @@ The [small-twist circle theorem](https://github.com/siddhartha-gadgil/PlasmaLean
 The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) distinguishes magnetic field lines from drifting particles. The result gives no numerical confinement radius. A stable particle island, its persistence for a finite coil field and the broader plasma performance requirements remain open.
 
 The targeted Lean 4.36.0 build covered 284 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 3,114 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — A band of energies with periodic longitudinal bounces
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularEnergyBand.lean) that a single harmonic vacuum field has a stable magnetic axis and an open interval of energies with periodic longitudinal bounces at zero drift. Energy and launch position can vary independently. The action maximum moves with energy and has a [uniform quadratic bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPeakBand.lean).
+
+For smooth return maps satisfying [two action identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/PrimitiveTangent.lean), Lean proves [confinement at returns](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Circular/ActionPulse.lean) for $n\epsilon^2\le T$ with $T>0$. The [proof map](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) explains how the moving mirror singularities cancel and what remains to prove for drifting particles. The nonzero-drift return, physical duration, finite coils and plasma performance remain open.
+
+The targeted Lean 4.36.0 build covered 310 project modules with warnings treated as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 3,248 project declarations using only standard Lean axioms. The full library was not rebuilt.

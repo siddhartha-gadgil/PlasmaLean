@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-14.md",
+ "report": "2026-12-21-progress-15.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "A stable circular magnetic axis",
-   "lead": "Field lines launched sufficiently near the axis stay close throughout every forward turn.",
-   "progress": "Lean proves a small-twist circle theorem, rotating section curves and nested invariant boundaries.",
-   "boundary": "The launch radius is existential. Particle trapping and finite coil realization remain open.",
+   "title": "An open energy band of mirror bounces",
+   "lead": "The stable magnetic field supports periodic longitudinal bounces at zero drift across an interval of energies and a disk of launches.",
+   "progress": "Lean proves that the action maximum moves with energy and gives a uniform quadratic barrier.",
+   "boundary": "The return estimate for drifting particles requires two action identities. Finite coil realization remains open.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "284",
+     "value": "310",
      "label": "modules in the targeted rebuild"
     }
    ],
@@ -39,7 +39,7 @@
     },
     {
      "title": "Confinement",
-     "text": "Drifting particle trajectories still require separate estimates.",
+     "text": "Confinement at returns requires a smooth bounce map with the prescribed action identities.",
      "kind": "partial",
      "status": "Conditional"
     }
