@@ -1401,6 +1401,14 @@ public import PlasmaLean.Design.CircularSweepLoop
 public import PlasmaLean.Design.CircularSweepCirculation
 public import PlasmaLean.Design.CircularSweepPeriods
 public import PlasmaLean.Design.CircularSweepConserved
+public import PlasmaLean.Design.CircularSweepHigh
+public import PlasmaLean.Design.CircularSweepRay
+public import PlasmaLean.Design.CircularSweepSide
+public import PlasmaLean.Design.CircularSweepExterior
+public import PlasmaLean.Design.CircularSweepOutside
+public import PlasmaLean.Design.CircularSweepFamily
+public import PlasmaLean.Design.CircularSweepRealized
+public import PlasmaLean.Design.CircularSweepConstructionOuter
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

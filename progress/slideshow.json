@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-33.md",
+ "report": "2026-12-22-progress-34.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Poloidal circulation on the displaced surfaces",
-   "lead": "The displaced torus has exactly the original poloidal circulation in the same field.",
-   "progress": "The proof tracks the orientation of both loops. A new pressure jump still requires matching two fields.",
+   "title": "Exterior analytic tori for the two realized pressure fields",
+   "lead": "Each selected vacuum continuation admits tori outside the closure of the original core.",
+   "progress": "The physical periods are nonzero on the intermediate branch and zero on the total-jump branch.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,368",
+     "value": "1,376",
      "label": "modules in the targeted audit"
     }
    ],

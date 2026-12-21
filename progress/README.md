@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exterior analytic tori for the two realized pressure fields](2026-12-22-progress-34.md)
+
 [22 December 2026 — Poloidal circulation on the displaced surfaces](2026-12-22-progress-33.md)
 
 [22 December 2026 — Embedded analytic field tori disjoint from the original surface](2026-12-22-progress-32.md)

@@ -875,3 +875,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,361 project modules. The in
 The result controls one period for a single field at a time. Exterior orientation and the pressure jump on the displaced torus remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,368 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,758 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exterior analytic tori for the two realized pressure fields
+
+[The combined theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepConstructionOuter.lean) applies the exterior construction to [the same two fields](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepRealized.lean) realizing the pressure traces. For each field there are arbitrarily close distinct retained shifts whose embedded analytic field tori avoid the entire closure of the central core.
+
+[The sign test](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepExterior.lean) starts at a highest point of the original section. A local inverse gives a point of the launch band strictly above that height. The upward ray misses the torus and cannot lie in the bounded core. Path connectedness propagates this conclusion along the selected side of the band and [around each displaced torus](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepOutside.lean).
+
+[Physical circulation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularSweepFamily.lean) equals $L(2\pi\beta)$ on the intermediate family and zero on the total-jump family. These are separate families. The new pressure jump must still be solved on the displaced intermediate surface.
+
+The targeted Lean 4.36.0 dependency closure covers 1,376 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,777 project declarations using only standard Lean axioms. The full library was not rebuilt.
