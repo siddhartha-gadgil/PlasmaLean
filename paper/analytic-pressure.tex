@@ -1,0 +1,121 @@
+\section{Returning to zero poloidal current}\label{analyticpressure}
+The preceding estimates apply at every small pressure drop. We now allow ourselves to choose the drop. The difficulty with continuing a solution along the seed winding is that the winding itself may change. We first let the poloidal circulation change as well. Convexity orders these circulations by winding. In this order we can locate the zero even though the allowed windings form a Cantor set.
+
+\begin{theorem}\label{analyticmatch}
+For either fixed torus there is a measurable set $T$ of positive normalized pressure drops with
+\[
+ \lim_{h\downarrow0}|T\cap(0,h)|/h=1
+\]
+such that for $t\in T$ there is a real analytic solution of \eqref{period}, \eqref{balance} with $O=\grad F$ and $m=m_*(t)$. Its field lines admit analytic straightening with Diophantine winding. Every dominated potential with zero poloidal increment and that toroidal period differs from $F$ by a constant. Every point is an anchor. The outside field extends to a vacuum collar, giving distributional force balance with the original interior and constant pressure on each side.
+\end{theorem}
+
+This argument is related to isoenergetic KAM theory \cite{HL} and the interface construction of \cite{ELP}. We give the iteration since the freedom in the periods and uniformity in the winding matter here. This section and the analytic upgrade of the seed are proofs on paper.
+
+\subsection{Using azimuth as time}
+Write $g=(\dd K)^T\dd K$ and $F_0=2u+p\circ K$. Allow $F$ to gain $2\pi b$ in $x$ and $2\pi c$ in $u$. The two momenta satisfy
+\[
+ \mathcal H(x,u,p_1,p_2,t)=\tfrac12(p_1,p_2)g^{-1}(p_1,p_2)^T-\tfrac12|B|^2-t=0 .
+\]
+At $\dd F_0$ and $t=0$ the momentum derivative is $(\iota,1)/w$. Solve for $p_2=-H(x,u,p_1,t)$ near this compact graph using $\mathcal H_{p_2}>0$. The analytic branch is periodic. Using $p$ for $p_1$ in subscripts of $H$ gives
+\[
+ H_p=\mathcal H_{p_1}/\mathcal H_{p_2},\qquad
+ H_{pp}=(1,-H_p)g^{-1}(1,-H_p)^T/\mathcal H_{p_2}>0 .
+\]
+Thus the field direction is $(H_p,1)$ and the seed has $H_p=\iota$.
+
+\subsection{A family with both periods free}
+Use real windings $\omega$ near $\iota$ in the closed set
+\[
+ \mathcal D=\{\omega:\operatorname{dist}(j\omega,\Z)\ge\gamma j^{-3}
+                                  \text{ for } j=1,2,\ldots\}.
+\]
+By Lemma~\ref{twist}, $\operatorname{dist}(j\iota,\Z)\ge\gamma_0/j$ for some $\gamma_0>0$. Take $0<2\gamma<\gamma_0$. In an interval of radius $h$ about $\iota$, indices $j\le N=\lfloor\sqrt{\gamma_0/(2h)}\rfloor$ exclude nothing. For $j>N$ at most $2jh+3$ intervals of length $2\gamma/j^4$ are removed for that index. The excluded length is $O(h/N^2+N^{-3})=O(h^{3/2})$.
+
+Put $D_\omega=\partial_u+\omega\partial_a$. Seek $x=X(a,u)$ and $W(a,u)=F(X(a,u),u)$ with $X-a$ and $W-ba-cu$ periodic. Put $J=X_a$, $P=W_a/J$. The errors are
+\[
+ E=W_u-PX_u+H(X,u,P,t),\qquad R=H_p(X,u,P,t)-D_\omega X .
+\]
+At $X=a$, $W=F_0(a,u)$ they are $O(|t|+|\omega-\iota|)$ on a fixed complex strip. The first equation gives the potential, the second straightens the trajectories. We solve them without inverting $X$ during the iteration.
+
+Denote torus average by brackets. For periodic zero mean $v,\xi$ and scalars $\beta,\kappa$ set
+\[
+ \Delta X=J\xi,\qquad \Delta W=PJ\xi+v+\beta a+\kappa u .
+\]
+The first variation of $P$ is $P_a\xi+(v_a+\beta)/J$. Differentiation gives
+\begin{align*}
+ \delta E&=E_a\xi+D_\omega v+\kappa+\omega\beta+R(v_a+\beta)/J,\\
+ \delta R&=R_a\xi+H_{pp}(v_a+\beta)/J-JD_\omega\xi .
+\end{align*}
+We therefore solve in order
+\begin{align*}
+ D_\omega v&=-E+\langle E\rangle,\\
+ \beta&=-\frac{\langle R/J+H_{pp}v_a/J^2\rangle}{\langle H_{pp}/J^2\rangle},
+ \qquad \kappa=-\langle E\rangle-\omega\beta,\\
+ D_\omega\xi&=R/J+H_{pp}(v_a+\beta)/J^2 .
+\end{align*}
+Strict convexity keeps the denominator away from zero near the seed. Both differential equations have centred right sides.
+
+Use supremum norms on $|\Im a|,|\Im u|<s$ and measure lifts by the periodic part and the linear coefficients. Losing width $\sigma<1$, inversion of $D_\omega$ on zero mean functions costs $C\sigma^{-5}$ by dividing the nonconstant Fourier modes by $i(j\omega+l)$ and summing $(1+|j|)^3 e^{-\sigma(|j|+|l|)}$. Constants may depend on the fixed seed and $\gamma$. Work in a small fixed neighbourhood of the seed through one derivative, starting on a narrow strip and a small complex disc in $t$. All evaluations then lie inside the analytic domain with room to spare, $J$ stays close to one and the mean denominator stays nonzero.
+
+For $e=\|E\|_s+\|R\|_s$, the derivative $v_a$ and the two constants cost $C\sigma^{-6}e$ on $s-2\sigma$, and $\xi$ costs $C\sigma^{-11}e$ on $s-3\sigma$. Cauchy's inequality bounds the corrections through one derivative by $C\sigma^{-12}e$ on $s-4\sigma$. The uncancelled linear terms contain $E_a,R_a$ or $R$. The remaining Taylor error is quadratic in the changes of the values and first derivatives, since the errors are analytic functions of these data on a fixed neighbourhood. Thus
+\[
+ e_{\rm new}\le C\sigma^{-24}e^2 .
+\]
+Choose $\sigma_n=2^{-n}\sigma_0$ with $8\sigma_0<s_0$. Then $z_n=2^{24}C\sigma_n^{-24}e_n$ satisfies $z_{n+1}\le z_n^2$. Taking the initial error sufficiently small makes the sum of the corrections through one derivative arbitrarily small, verifying inductively the neighbourhood conditions. These estimates hold on a common disc in $t$ for all $\omega\in\mathcal D$ sufficiently near $\iota$. Fourier inversion on smaller strips is continuous in this relative parameter by uniform summability. The limits are continuous in $\omega$, holomorphic in $t$ and real for real data. In particular $b(\omega,t)$ is uniformly bounded on that disc and $b(\iota,0)=0$. On the real torus $J$ stays positive, so the limit defines an analytic $F$ in the original labels.
+
+\subsection{How much pressure is lost in the gaps?}
+Fix real $t$. Consider solutions at $\omega_1<\omega_2$ in this family. The graphs $p_1=F_{i,x}(x,u)$ are disjoint. Indeed, differentiation of $F_{i,u}+H(x,u,F_{i,x},t)=0$ shows that each graph is invariant under
+\[
+ \dot x=H_p,\qquad \dot p_1=-H_x,\qquad \dot u=1.
+\]
+A common point would give an orbit with two different limiting speeds in the lifted $x$ coordinate. Thus $d=F_{2,x}-F_{1,x}$ has strict constant sign. Write $A_1$ for the inverse label of $X_1$, so $(A_1)_x$ is positive and uniformly bounded above and below. Along an orbit in the second graph,
+\[
+ \frac{\dd A_1}{\dd u}=\omega_1+
+ (A_1)_x\big[H_p(x,u,F_{2,x},t)-H_p(x,u,F_{1,x},t)\big].
+\]
+Its average speed is $\omega_2$ since $A_1-x$ is bounded. The bracket has the sign of $d$, so $d>0$. The invariant probability in $(x,u)$ for this orbit is the image of normalized area under $(a,u)\mapsto(X_2(a,u),u)$, by irrationality. Its density relative to normalized area is bounded above and below uniformly. The same holds for $H_{pp}$ between the graphs. As normalized area average of $d$ is $b(\omega_2,t)-b(\omega_1,t)$, there are fixed $0<l<L'$ with
+\begin{equation}\label{windorder}
+ l(\omega_2-\omega_1)\le b(\omega_2,t)-b(\omega_1,t)\le L'(\omega_2-\omega_1).
+\end{equation}
+
+Restrict to a small closed interval about $\iota$ with endpoints in $\mathcal D$. On each complementary interval interpolate $b$ linearly in $\omega$ between the two endpoint functions of $t$. We interpolate only the scalar period. This preserves \eqref{windorder} for real $t$ and the common holomorphic bound in $t$. By continuity, for all sufficiently small real $t$ there is a unique, continuously varying root $\omega(t)$ of the interpolated function. If $b(\iota,t)$ vanishes identically, this root always belongs to $\mathcal D$.
+
+Otherwise write $b(\iota,t)=A t^k+O(t^{k+1})$ with $k\ge1$ and $A\ne0$. For $h/2\le t\le h$ the root is within $C h^k$ of $\iota$ by \eqref{windorder}. Uniformly throughout this frequency interval,
+\[
+ \partial_t b(\omega,t)= k A t^{k-1}+o(h^{k-1}).
+\]
+Indeed the difference from $b(\iota,\cdot)$ is $O(h^k)$ on a fixed real interval and has bounded derivatives of every fixed order on a smaller one by the common complex bound. For a function with these properties estimate its derivative by differentiating the degree $k$ interpolant at $t,t+r,\ldots,t+kr$. The weights are fixed multiples of $1/r$, and Taylor expansion through degree $k$ bounds the error by $O(r^k)$. Taking $r=h^{k/(k+1)}$ gives $O(h^{k^2/(k+1)})=o(h^{k-1})$.
+
+For $t_1,t_2$ in this dyadic interval, hold $\omega(t_1)$ fixed and integrate the derivative estimate, then use \eqref{windorder} at $t_2$. This gives
+\[
+ c_0 h^{k-1}|t_2-t_1|\le L'|\omega(t_2)-\omega(t_1)|
+\]
+for some $c_0>0$. The inverse on the image thus multiplies lengths by at most $C h^{1-k}$. The excluded windings there have length $O(h^{3k/2})$. Hence the drops whose root lies in a gap have measure $O(h^{1+k/2})$ on this interval. Summing over successively halved intervals proves the density assertion for $T=\{t>0:\omega(t)\in\mathcal D\}$ restricted to sufficiently small $t$. At these roots the actual potential has zero poloidal increment.
+
+\subsection{Maximality and the vacuum on the other side}
+Along a lifted characteristic parametrized by $u$, the angular velocity maps under $\dd K$ to a positive multiple of $O$. Consequently $F$ gains exactly the length for the metric $A_t$. Every dominated lift $G$ of zero poloidal increment gains at most that length by subdivision. Thus $G-F$ is nonincreasing along this line. Since it is a bounded periodic part plus a linear function of $u$, the period of $G$ cannot exceed that of $F$. The latter is dominated by \eqref{balance}, so its period is maximal. At equal periods recurrence and density force the periodic difference to be constant. No local strict margin is possible along a characteristic, proving the anchor assertion.
+
+In analytic normal coordinates off the torus solve $\Delta\phi=0$ with Cauchy data $\phi=F$ and $\partial_n\phi=0$ in each lifted chart. The normal second derivative has coefficient one. Cauchy--Kowalevski gives an analytic solution, and uniqueness makes the local solutions agree up to the additive period constants on overlaps. Thus $\nabla\phi$ descends to a uniform collar by compactness. Its boundary value is $O$. Use $L\nabla\phi$ outside and $L\V$ inside. Denote the resulting field by $Y$ and the piecewise pressure by $p_{\rm gas}$. The distributional divergence of $Y$ vanishes since its normal component is zero on both sides. In each open region the stress
+\[
+ (p_{\rm gas}+|Y|^2/(2\mu_0))\,{\rm Id}-Y\otimes Y/\mu_0
+\]
+has zero divergence. Its normal tractions agree by \eqref{balance}, so integration by parts gives zero distributional divergence across the interface as well. The tangential jump allows a sheet current, with zero net toroidal current by the two vanishing poloidal circulations. This proves Theorem~\ref{analyticmatch}.
+
+
+\subsection{Closing the vacuum region}
+\begin{corollary}\label{outerbarrier}
+For all sufficiently small $t\in T$ there are analytic magnetic tori arbitrarily close to the interface on the outside. One may terminate the field at one of them by an externally supported surface current, with zero field beyond it.
+\end{corollary}
+\begin{proof}
+Use the exterior analytic field on its two-sided collar, without the amplitude factor. Its azimuthal velocity on the interface stays positive. Its return on a neighbourhood of the section circle is defined by compactness and continuous dependence for one turn, shrinking the neighbourhood separately for each $t$. On the circle this return and its derivative approach the seed return and its derivative as $t\downarrow0$ in $T$. Indeed the iteration gives convergence of the traces through one derivative since $\omega(t)\to\iota$. The two tangent derivatives determine the entire ambient first derivative of a vacuum field at the boundary. Its matrix in an orthonormal frame is symmetric and trace free, which determines the missing normal column. Thus the coefficients of the variational equation along the boundary trajectories converge uniformly, proving the assertion.
+
+In the polynomial chart of Lemma~\ref{analyticseed} the seed return has $\partial_I P_1$ of strict constant sign throughout the small annulus. Fix the scale before taking $t$ small. The exterior return has the same twist sign on the section circle. Use a new angular label on this circle in which the return is translation by $\Omega_*$, and extend the change of angle independently of $I$. Such a label is analytic with positive derivative by the straightening just constructed and the seed parametrization, reversing the straight angle if necessary. Subtract the height of the circle from $I$ to make it the graph of zero. These changes preserve the twist sign. By the integral relabelling of the meridian, $\Omega_*/(2\pi)$ is $\omega(t)$ up to sign and an integer.
+
+The return preserves positive section flux. It preserves signed area between the zero graph and each nearby graph since the zero graph is invariant. Equivalently a primitive of the section area form vanishing on the zero graph has closed pullback difference of zero period, by restriction to that graph. This gives the signed strip identity of Lemma~\ref{analyticseed} even for graphs crossing zero.
+
+We detail the change of divisors in Corollary~\ref{analyticfixedtwist}. Write $\nu=\Omega_*/(2\pi)$. We have $\operatorname{dist}(j\nu,\Z)\ge\gamma j^{-3}$. For $|\nu'-\nu|\le h$, indices $j\le N=\lfloor(\gamma/(2h))^{1/4}\rfloor$ still give at least $(\gamma/2)j^{-3}$. Imposing $(\gamma/2)j^{-6}$ for the remaining indices excludes length at most $C(h/N^5+N^{-6})=o(h)$. Thus one can take $\nu'$ approaching $\nu$ from either side with a common divisor bound of exponent six. The proof of the corollary with shift $2\pi\nu'$ now costs $C\delta^{-7}$ per inversion, $C\delta^{-15}e$ for a correction through one derivative and $C\delta^{-28}e^2$ for the new error. Use $e_n\le b\,2^{-30n}$ there. The initial error is $2\pi|\nu'-\nu|$, so the resulting analytic graphs tend to zero.
+
+They cannot meet the zero graph by the distinct rotations. The sign of the twist determines on which side they lie, by comparing the lifted angular increments with $\Omega_*$ at each point. Hence graphs occur arbitrarily close on the outside. Sweeping them for one turn gives the required exterior tori in the collar.
+
+Choose one as outer boundary. If $n$ is its outward normal and $Y$ the field just inside it, setting the exterior field to zero adds the surface current $-n\times Y/\mu_0$ by the distributional curl formula. There is no magnetic charge since $Y$ is tangent. The poloidal circulation still vanishes by Stokes' theorem in the vacuum annulus. This last sheet needs mechanical support for the magnetic traction. Force balance across the plasma interface does not supply that support.
+\end{proof}

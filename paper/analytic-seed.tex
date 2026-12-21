@@ -1,0 +1,62 @@
+\section{Analyticity of the seed surfaces}\label{analyticseedsection}
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. This upgrade is a paper proof.
+
+\begin{lemma}\label{analyticseed}
+For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
+\end{lemma}
+\begin{proof}
+The return is analytic by analytic dependence for the field-line equation, whose azimuthal denominator stays positive near the circular orbit. Replace the smooth normalizing chart of Lemma~\ref{control} by its Taylor polynomial through degree three. This is an analytic local diffeomorphism and preserves the displayed return jet. Use the same elliptical polar coordinates and write $\lambda=s^2$. On a fixed complex neighbourhood of the real cylinder $1/2\le I\le 6$ we have the lifted map
+\[
+ P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
+\]
+Indeed, substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$. Polar inversion near the rotated ellipse is analytic uniformly away from zero action. The lifts agree on overlaps by the choice of the unperturbed angle. The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities.
+
+After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
+\[
+ \rho(P)\det DP=\rho.
+\]
+Also the flux enclosed by any nearby real graph equals that enclosed by its image, since the return preserves flux on the whole disk about the fixed point. Both facts will be used.
+
+Write $X_0(a)=(a,r)$ and $X^+(a)=X(a+\Omega)$. Use supremum norms on $|\operatorname{Im}a|<h$, starting at a fixed small $h_0>0$. All curves are real on the real line and differ from $X_0$ by periodic functions. Keep $X$ close to $X_0$ through one derivative and write
+\[
+ R=P(X)-X^+,\qquad \|R\|_h=\lambda e,\qquad
+ L=\left[X',\,\frac{(0,1)^{\mathsf T}}{\rho(X)X'_1}\right],
+ \qquad f=(L^+)^{-1}R .
+\]
+The frames and their inverses are uniformly bounded. Put
+$A=(L^+)^{-1}DP(X)L$. On the strip narrowed by $0<\delta<\min(1,h/4)$,
+\[
+ A=\begin{pmatrix}1&T\\0&1\end{pmatrix}
+       +O(\lambda e/\delta),\qquad
+ T=A_{12}=\frac{\partial_I P_1(X)}
+                 {\rho(X)X'_1(X'_1)^+}.
+\]
+Indeed the first column differs from $(1,0)^{\mathsf T}$ by $(L^+)^{-1}R'$, and $\det A=\rho(X^+)/\rho(P(X))=1+O(\lambda e)$. Here and below we take $\lambda e/\delta$ sufficiently small. In particular $T=O(\lambda)$ and $|\langle T\rangle|\ge c\lambda$ for a fixed $c>0$, by the sign and size of the twist on the real curve. Brackets denote angular average.
+
+The normal mean satisfies $|\langle f_2\rangle|\le C\lambda^2e^2/\delta$. To see this, join $X^+$ to $P(X)$ by $Y_b=X^++bR$, $0\le b\le1$. These are graphs on the real circle by the derivative estimate. The signed change in enclosed flux is zero, so
+\[
+ 0=\int_0^1\int_0^{2\pi}\rho(Y_b)\det(Y_b',R)\,\dd a\,\dd b .
+\]
+At $b=0$ the integrand equals $f_2$. The asserted bound follows by estimating the change in the integrand using $R$ and $R'$.
+
+Correct $X$ by $L(\xi,\eta)^{\mathsf T}$. Solve
+\[
+ \eta^+-\eta=f_2-\langle f_2\rangle,\qquad
+ \xi^+-\xi=f_1+T\eta .
+\]
+For a centred right side $g$ the zero-mean inverse of the difference has norm at most $C\lambda^{-1}\delta^{-2}\|g\|_h$ on the strip of width $h-\delta$. This follows by summing $|j|e^{-|j|\delta}$ and using the divisor bound of Lemma~\ref{twist}. Choose the constant in $\eta$ to cancel the mean in the second equation, and take $\xi$ centred. Since $\|T\|/|\langle T\rangle|$ is bounded, $\eta=O(e\delta^{-2})$ on the first reduced strip and $\xi=O(e\delta^{-4})$ on the next. The defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
+\[
+ e_{\rm new}\le C\delta^{-8}e^2,\qquad
+ \|X_{\rm new}-X\|_{C^1}\le C\delta^{-5} e .
+\]
+The constants are independent of $s,r$ and the step. Take $\delta_n=\delta_0 2^{-n}$ with $6\delta_0<h_0$. Since initially $e=O(|s|)$, we may impose $e_n\le b\,2^{-10n}$ by induction, taking $C\delta_0^{-8} b\le 2^{-10}$ and $b$ small enough to keep the total $C^1$ change within the chosen neighbourhood. This proves convergence on a strip of positive width to an analytic invariant graph with rotation $\Omega$.
+
+Finally the original section curve in \leantext{RotatingSections}{the finite regularity construction} has $1\le I\le5$ in the old chart. Passing to the polynomial chart changes its scaled coordinates by $O(|s|^3)$, so it lies in the same twist annulus and still has a degree-one angular lift. Its rotation for our lift is $\Omega$ since the one-step angular displacement is uniformly close to $2\pi\omega$, and the rotation modulo $2\pi$ is prescribed. If disjoint from the analytic graph it lies strictly on one side. Use the inverse of the analytic graph's increasing angular parametrization to relabel angle throughout the annulus. At each angle the map on the graph advances this label by $\Omega$. By strict monotonicity of $P_1$ in $I$ the original curve advances it by strictly more everywhere or strictly less everywhere, with a uniform gap by compactness. Iteration contradicts its rotation. Thus the curves meet. Translating one parameter to agree at a meeting point gives equality along the orbit and hence everywhere by irrationality. Analyticity now follows for the original parametrization. The analytic flow and the linear relabelling preserve it across the seam by the return identity.
+\end{proof}
+
+\begin{corollary}\label{analyticfixedtwist}
+Consider an analytic lifted return map preserving a positive analytic area density and preserving enclosed area for nearby graphs, in the sense of the signed strip integral above. Suppose it has an invariant circle $X_0(a)=(a,r)$ of rotation $\Omega$ with $|e^{ij\Omega}-1|\ge\gamma/|j|$ for $j\ne0$, $\gamma>0$, and $\partial_I P_1$ has strict constant sign there. Then sufficiently small analytic perturbations with the same area properties have nearby analytic invariant graphs for every sufficiently close rotation obeying this same bound. Smallness is measured on a fixed complex neighbourhood, with densities uniformly bounded there and uniformly positive on the real annulus.
+\end{corollary}
+\begin{proof}
+Use the iteration above with $\lambda=1$ in the estimates, taking $P$ to be the perturbed map and the shift to be the requested rotation. The initial defect tends to zero with the perturbation and the change in shift. The mean twist is bounded away from zero by the sign hypothesis, and all derivative bounds required in the iteration hold on a smaller neighbourhood. The same convergence argument applies.
+\end{proof}
