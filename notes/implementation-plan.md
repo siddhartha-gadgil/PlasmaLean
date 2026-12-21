@@ -4184,3 +4184,11 @@ The [compact-cell theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/
 The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) identifies the remaining geometric inputs. These include a regular collar and a bound on its strip volumes for each stellarator cell. The full existence theorem remains open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 597 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,510 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Bounding both Maxwellian contact fractions in Lean
+
+The [fraction theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularFraction.lean) gives the same upper bound K(1+H)/L for the fractions of initial number and energy reaching the boundary by time H. For nonempty open launch regions the [initial integrals are positive](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPositiveLaunch.lean) and [finite](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularFiniteLaunch.lean). Fix the cell and inverse temperature. Then K is independent of the horizon H and field multiplier L.
+
+The proof assumes regular collar data and a linear strip volume bound. Their verification for the proposed tori and the singular fixed-speed distribution remain open in Lean. See the [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md).
+
+The targeted Lean 4.36.0 dependency closure covers 600 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,515 project declarations using only standard Lean axioms. The full library was not rebuilt.
