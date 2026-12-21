@@ -59,9 +59,41 @@ Lean checks the pointwise first variation in \lean{NewtonVariation}{JetData.erro
 \[
  E+\delta E=E_a\xi+R(v_a+\beta)/J,\qquad R+\delta R=R_a\xi .
 \]
-We still need solutions of the correction equations and bounds for the nonlinear error.
 
-Use supremum norms on $|\Im a|,|\Im u|<s$ and measure lifts by the periodic part and the linear coefficients. Losing width $\sigma<1$, inversion of $D_\omega$ on zero mean functions costs $C\sigma^{-5}$ by dividing the nonconstant Fourier modes by $i(j\omega+l)$ and summing $(1+|j|)^3 e^{-\sigma(|j|+|l|)}$. Constants may depend on the fixed seed and $\gamma$. Work in a small fixed neighbourhood of the seed through one derivative, starting on a narrow strip and a small complex disc in $t$. All evaluations then lie inside the analytic domain with room to spare, $J$ stays close to one and the mean denominator stays nonzero.
+\paragraph{Solving the two transport equations.}
+Write $S_s=\{(a,u):|\Im a|,|\Im u|<s\}$ and use the supremum norm there. We measure lifts by the periodic part and the linear coefficients. Each of the two equations requires the following estimate.
+
+\begin{lemma}\label{angularinverse}
+Let $f$ be $2\pi$-periodic in both angles, holomorphic on $S_s$, with zero mean on the real torus and $\|f\|_s\le A$. Let $\omega\in\mathcal D$, $0<\gamma\le1$, $0<\sigma\le1$ and $\sigma<s$. There is a periodic holomorphic solution of $D_\omega v=f$ on $S_{s-\sigma}$ with zero mean and
+\[
+ \|v\|_{s-\sigma}\le \frac{55296 A}{\gamma\sigma^5},\qquad
+ \|\dd v\|_{s-\sigma}\le \frac{884736 A}{\gamma\sigma^6}.
+\]
+The derivative norm uses the maximum norm on the two angles. If $f$ is real on real angles then so is $v$.
+\end{lemma}
+
+\begin{proof}
+For $k=(j,l)\in\Z^2$ put $N=|j|+|l|$ and let $\widehat f_k$ be the normalized coefficient of $e^{i(ja+lu)}$. Put $r=s-\sigma/2$. Moving a contour through imaginary distance $r$ in the direction giving decay of the Fourier factor costs nothing, since the vertical sides cancel by periodicity (\lean{ModeContour}{strip_shift}, \lean{ModeShift}{coeff_bound}). After integrating in one variable the coefficient is holomorphic in the other by \lean{ModeParameter}{coeff_diff}. Repeating the shift gives $|\widehat f_k|\le A e^{-rN}$ by \lean{ModeExpand}{StripFunction.decay}.
+
+For $k\ne0$ we have $|j\omega+l|N^3\ge\gamma$, including $j=0$ by $\gamma\le1$ (\lean{ModeDivisor}{mode_divisor}). Set
+\[
+ \widehat v_0=0,\qquad \widehat v_k=\frac{\widehat f_k}{i(j\omega+l)}\quad(k\ne0).
+\]
+On $S_{s-\sigma}$ the terms of the series for $v$ and its derivative are bounded by $(A/\gamma)N^n e^{-\delta N}$ with $n=3,4$ respectively and $\delta=\sigma/2$. Indeed the phase differential has norm at most $N$. For $0<q\le1$ the geometric sum over both indices gives
+\[
+ \sum_k e^{-qN}=\left(\frac{e^q+1}{e^q-1}\right)^2\le\frac9{q^2}.
+\]
+Use $q=\delta/2$ and $N^n e^{-qN}\le n!/q^n$. Thus \lean{ModeSum}{mode_sum} and \lean{ModeMajor}{major_sum} give
+\[
+ \sum_k N^n e^{-\delta N}\le 36\cdot 2^n n!\,\delta^{-n-2},
+\]
+yielding the stated constants.
+
+The summable bounds justify termwise differentiation by \lean{ModeSeries}{Decay.diff}. Applying $D_\omega$ recovers the Fourier series of $f$ by \lean{ModeInverse}{inverse_series}. It equals $f$ on real angles by one-variable Fourier reconstruction twice (\lean{ModeDouble}{recover_two}). The identity theorem in each variable gives equality throughout the smaller strip (\lean{ModeIdentity}{strip_identity}, \lean{ModeExpand}{StripFunction.expand}). The mean is $\widehat v_0$ by \lean{ModeMean}{series_mean}. For real data the coefficients of opposite modes are conjugate, giving \lean{ModeReal}{inverse_real}. This proves \lean{ModeCohomology}{cohomology}.
+\end{proof}
+
+\paragraph{The nonlinear estimate.}
+Constants may depend on the fixed seed and $\gamma$. Work in a small fixed neighbourhood of the seed through one derivative, starting on a narrow strip and a small complex disc in $t$. All evaluations then lie inside the analytic domain with room to spare, $J$ stays close to one and the mean denominator stays nonzero.
 
 For $e=\|E\|_s+\|R\|_s$, the derivative $v_a$ and the two constants cost $C\sigma^{-6}e$ on $s-2\sigma$, and $\xi$ costs $C\sigma^{-11}e$ on $s-3\sigma$. Cauchy's inequality bounds the corrections through one derivative by $C\sigma^{-12}e$ on $s-4\sigma$. The uncancelled linear terms contain $E_a,R_a$ or $R$. The remaining Taylor error is quadratic in the changes of the values and first derivatives, since the errors are analytic functions of these data on a fixed neighbourhood. Thus
 \[
@@ -88,7 +120,7 @@ For all sufficiently small real $t>0$ and each retained winding take real $C^1$ 
 
 Require $|E_n|,|R_n|\le e_n$ and all states $(X_n,u,W_{n,a}/X_{n,a})$ to lie in a common closed domain at that $t$, with interval fibres in momentum. On it assume $H,H_p$ continuous and $0<m\le H_{pp}\le M$ (\lean{NewtonDomain}{Domain}). Since $\|\dd X-\dd a\|\le1/2$, the limiting quotient is defined. Closedness and continuity give $E=R=0$ by \lean{NewtonResidual}{Orbit.residual}.
 
-The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. Constructing the sequences with the required bounds and proving analyticity of the limiting angular labels use the strip argument on paper.
+The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. Lemma~\ref{angularinverse} supplies the linear solves. Constructing the sequences, controlling the nonlinear error on successive strips and proving analyticity of the limiting angular labels still use the argument on paper.
 
 \subsection{How much pressure is lost in the gaps?}
 Fix real $t$ and take $\omega_1<\omega_2$. How far apart must the poloidal periods be? Use the inverse labels $A_i$ of $X_i$, and suppress the common arguments $x,u,t$ of $H$. Put $p_i=F_{i,x}$, $J_i=A_{i,x}$ and $V_i=H_p(p_i)$. The equations are
