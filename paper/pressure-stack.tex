@@ -187,7 +187,27 @@ The first factor fixes the sign since the chart determinant is nonzero throughou
 \]
 by \lean{PersistLaw}{area_law}.
 
-If lifted endpoints agree, uniqueness of the backward flow gives identical physical launches. Their lifts differ by a deck translation, which must vanish by degree one (\lean{PersistEmbedding}{inject_lift}). Local analytic inverses therefore agree on the open image by \lean{PersistPreserve}{preserves}. The combined theorem \lean{PersistAnnulus}{annular_return_construction} gives analytic twist maps onto their respective images. It neither requires the band to map into itself nor proves a global intersection property for these returns. The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
+If lifted endpoints agree, uniqueness of the backward flow gives identical physical launches. Their lifts differ by a deck translation, which must vanish by degree one (\lean{PersistEmbedding}{inject_lift}). Local analytic inverses therefore agree on the open image by \lean{PersistPreserve}{preserves}. The combined theorem \lean{PersistAnnulus}{annular_return_construction} gives analytic twist maps onto their respective images. It neither requires the band to map into itself nor proves a global intersection property for these returns.
+
+\paragraph{Two rotations on the same curve.}
+The conclusion of \lean{PersistDynamics}{central_return_construction} concerns the dynamics on $\Gamma$ itself. For $C=V,W$ write $\omega_C=\omega_1,\eta_0$ respectively. There are regular real analytic parametrizations $Z_C$ of $\Gamma$, periodic and injective modulo $2\pi$, such that
+\[
+ P_C(Z_C(s))=Z_C(s+2\pi\omega_C).
+\]
+Thus each physical return on this curve is conjugate to its prescribed irrational rotation. The two parametrizations may differ.
+
+Indeed let $A_C$ be the straightening label of the corresponding trace. At each azimuth $\phi$, the function $x\mapsto A_C(x,\phi)$ has positive derivative and degree one. Its inverse $G_C(s,\phi)$ is analytic in both variables by \lean{PersistLabels}{labels}. Set
+\[
+ K_C(s,\phi)=K(G_C(s,\phi),\phi).
+\]
+Differentiating the inverse identity and using the trace equation gives
+$DK_C(\omega_C,1)=C(K_C)/w$ with positive azimuthal speed $w$ by \lean{PersistStraight}{straight}. Thus $\phi\mapsto K_C(s+\omega_C\phi,\phi)$ follows the field in azimuthal time by \lean{PersistMotion}{winding_path}. Its initial section coordinates give $Z_C(s)$. The immersion and invertible change of label give $Z_C'(s)\ne0$ by \lean{PersistRegular}{section_regular}. The embedding gives injectivity modulo periods, and returning to azimuth $2\pi$ proves the formula by \lean{PersistRotation}{rotates}.
+
+In lifted polar coordinates, the return takes the central graph onto itself by the rule
+\[
+ R_C(x,f(x))=(H_C(x),f(H_C(x))),\qquad H_C(x+2\pi)=H_C(x)+2\pi.
+\]
+Indeed the image lies on the graph by physical invariance, uniqueness modulo deck translations and periodicity of $f$ (\lean{PersistInvariant}{graph_invariant}). Its first coordinate is continuous and injective. Degree one makes it increasing and onto, giving the order isomorphism of \lean{PersistOrder}{order_lift}. These two conclusions form \lean{PersistCentral}{Central} for every matching trace under the collar bounds. The rotation formula uses the orientation of the straightened trace label. Identifying a real translation number in the polar coordinate would also require comparing the two orientations and fixing an integer lift. Neither choice is part of this statement. The analytic iteration for nearby invariant curves and their displacement remains to be formalized.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
