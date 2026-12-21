@@ -1,5 +1,5 @@
 \section{Analyticity of the seed surfaces}\label{analyticseedsection}
-We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. Lean further proves convergence from suitable analytic approximations and fixed neighbourhood estimates. Establishing these hypotheses on the selected graphs remains open in Lean. The direct argument on paper uses uniform bounds as the scale decreases.
+We need a little more than the finite regularity in Lemma~\ref{twist}. We give the analytic argument separately, since the uniform estimates as the twist goes to zero are important here. Lean proves analytic dependence of the flow, comparison of parametrizations and analytic suspension. Lean also constructs an exact interior invariant graph of class $C^{17}$ and reduces its analyticity to one analytic germ. For each selected graph Lean constructs a complex neighbourhood and proves convergence given analytic approximations with ninth-order defect. Constructing those approximations remains open in Lean. The direct argument on paper uses uniform bounds as the scale decreases.
 
 \begin{lemma}\label{analyticseed}
 For all sufficiently small nonzero scales in Lemma~\ref{twist}, the rotating section parametrizations constructed there are real analytic. So are their swept torus parametrizations in straight field-line coordinates.
@@ -108,7 +108,7 @@ Integration over one period gives $S(X(0)+v)=S(X(0))$ by \lean{GraphPeriod}{Inva
 
 \paragraph{Propagation of analyticity.}
 
-It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Below we give the formal convergence argument from analytic approximations. Producing the approximations and the neighbourhood estimates remains outside that proof. We also give a direct analytic construction from the unperturbed circle.
+It suffices to obtain real analyticity of $X$ at a single parameter value. An analytic germ gives an open interval of analyticity. Since $P$ is analytic at every point of the graph, the equation $X(a+\Omega)=P(X(a))$ propagates analyticity to each forward translate of this interval. Modulo $2\pi$ these translates cover the circle by irrationality. Lifting back adds an integer multiple of $(2\pi,0)$ to $X$, preserving analyticity. This is \lean{GraphPropagation}{InvariantGraph.propagate}. A possible source of such a germ is suggested by the regularity bootstrap for exact symplectic maps in \cite[Theorem~50]{GdL}, where analytic smoothing is combined with local uniqueness. We do not invoke that theorem here. Below we give the formal convergence argument from analytic approximations. Only the approximation input remains to be verified for this route. We also give a direct analytic construction from the unperturbed circle.
 
 \paragraph{Uniform estimates for the comparison curve.}
 For the small-scale family the normalizing chart is analytic at zero with analytic local inverse by \lean{SmoothChart}{MagneticTwist.small_twist_smooth}. We use this chart throughout. We now need a fixed complex neighbourhood and bounds independent of the scale, beyond the preceding pointwise result. In normalized Cartesian coordinates the analytic return near zero has the prescribed jet through degree three. Substituting $s$ times the ellipse and dividing by $s$ turns the fourth-order remainder into $O(|s|^3)$ uniformly on a fixed complex neighbourhood of $1/2\le I\le6$ modulo the angular period. Indeed the scaled points stay in a fixed ball of holomorphy at the origin for all sufficiently small $|s|$. Polar inversion near the unperturbed image is analytic uniformly away from zero action, by compactness. The local lifts agree on overlaps by choosing the angle near $\alpha+2\pi\omega$. On the retained annulus the real lift also has this choice for small $|s|$ by the bound on $E$. The return jet gives
@@ -201,7 +201,7 @@ Put $C_N=96+(1+96K)K$ and $C_T=1+KC_N$. Substitution and $\delta\le1$ give $N\le
  \|\xi'\|_{h-2\delta}&\le 384 C_T e_*/\delta^5.
 \end{aligned}
 \]
-Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. The fixed neighbourhood hypotheses used below to make these bounds uniform remain to be verified for the selected returns.
+Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. Below we derive neighbourhood bounds at each selected scale, with constants that may depend on that scale.
 
 \paragraph{Controlling the omitted mean by intersection.}
 Here is a way to avoid the signed flux integral in the correction step. We give the precise hypotheses, since we now use intersection on the \emph{updated} graph. Put
@@ -313,7 +313,7 @@ The two initial smallness inequalities hold for all sufficiently small $\sigma$ 
 In \lean{IterationPrepared}{Prepared}, the maps $P,q$, reference bounds and constants are fixed for the selected rotation. The return agrees with the chosen real map for $1\le I\le5$. The uniform step hypothesis applies to every trial with distance bound $d$ and any nonnegative error parameter, on every width $0<v\le v_0$ for some $v_0>0$. Thus we may choose one of the approximations with $7\sigma\le v_0$ satisfying the two inequalities above. This proves \lean{IterationPrepared}{Prepared.circle}. The strips may depend on the selected graph. Neither an analytic germ nor a sequence of corrections is assumed. The next argument reduces the required uniform estimates to geometric bounds.
 
 \paragraph{Uniform shear at a fixed section.}
-The shear bounds can be deduced for all trial curves at once. In \lean{ShearLocal}{LocalData} retain the approximations and constants above except for $N_0$ and $K$. Assume $P$ agrees with the selected real return $Q$ for $1\le I\le5$, and $q$ is real and positive for real points with $1<I<5$. For each trial of width $0<v\le v_0$, distance bound $d$ and any nonnegative error parameter, require only \lean{ShearTube}{Tube}. This consists of \lean{FrameGeometry}{Geometry}, differentiability of $q$ at the points of the trial, and the preceding differentiability and second derivative bounds for $P$ on balls of radius $r_0$. In particular the complex transport and variation estimates are still hypotheses.
+The shear bounds can be deduced for all trial curves at once. In \lean{ShearLocal}{LocalData} retain the approximations and constants above except for $N_0$ and $K$. Assume $P$ agrees with the selected real return $Q$ for $1\le I\le5$, and $q$ is real and positive for real points with $1<I<5$. For each trial of width $0<v\le v_0$, distance bound $d$ and any nonnegative error parameter, require only \lean{ShearTube}{Tube}. This consists of \lean{FrameGeometry}{Geometry}, differentiability of $q$ at the points of the trial, and the preceding differentiability and second derivative bounds for $P$ on balls of radius $r_0$. We next derive the complex transport and variation estimates needed for this hypothesis.
 
 Let $S_0=[0,2\pi]\times[1,5]$. Compactness, periodicity and the strict bound on $DE$ give
 \[
@@ -332,7 +332,40 @@ by \lean{ShearSign}{Geometry.shear_signed}. Averaging preserves the lower bound,
 \[
  K=\max\{M^4/\gamma_s,\ \gamma_s M^3/c\}
 \]
-works for every trial by \lean{ShearUniform}{uniform_shear}. It may depend on the selected scale $s$. Together with \lean{FrameReference}{reference_exists}, this proves \lean{ShearLocal}{LocalData.prepared}. It remains to construct the uniform complex tubes and the ninth-order approximations for the two selected sections.
+works for every trial by \lean{ShearUniform}{uniform_shear}. It may depend on the selected scale $s$. Together with \lean{FrameReference}{reference_exists}, this proves \lean{ShearLocal}{LocalData.prepared}.
+\paragraph{Complex neighbourhoods of the two graphs.}
+Fix one selected return $Q$ and its invariant graph $G$. The real functions $E_1,E_2$ and $1/\rho_*$ are periodic in the angle and analytic on $U$. Apply \lean{TubeScalar}{scalar_extension} to each. The construction uses the prescribed values on the real plane and the compatible complex analytic germs elsewhere near $U$. Substitution into the twist formula gives \lean{TubeReturn}{return_extension}. Thus we have $P$ extending $Q$ and $q$ extending $1/\rho_*$. The lift identities hold globally, while holomorphy is local near real points of $U$.
+
+At any $x\in U$ with $Q(x)\in U$, consider the analytic germ
+\[
+ z\longmapsto \det DP(z)\,q(z)-q(P(z)).
+\]
+At nearby real points the complex determinant equals the real determinant under the scalar inclusion by \lean{TubeDet}{real_det}. Hence the germ vanishes there by the real density law. Local uniqueness from the real plane, \lean{TubeIdentity}{real_identity}, makes the germ zero by \lean{TubeLaw}{complex_transport}. Both $G(t)$ and $Q(G(t))=G(t+\Omega)$ are in $U$. This gives \lean{TubeExists}{extension_exists} without assuming analyticity of $G$.
+
+On sufficiently small balls about each $G(t)$, the identity holds, $q$ is nonzero and
+\[
+ DP,\qquad D^2P,\qquad q,\qquad 1/q,\qquad Dq
+\]
+are bounded by continuity. Cover one compact period and translate. By \lean{TubeExtension}{Extension.cover} there is a common radius $D_1>0$ and a common bound on the closed complex balls of that radius. Enlarge the bound to $M\ge1$ to include the tangent of every trial at distance at most $1/4$ and its reciprocal angular derivative. Indeed $H'_0\ge1/2$ and the derivative comparison on the full strip gives $|X'_1|\ge1/4$ by \lean{TubeTangent}{Trial.tangent_bounds}.
+
+Choose
+\[
+ d=\min\{1/4,D_1/2,D_1/M\},\qquad r_0=d,\qquad J_0=M/\gamma_s.
+\]
+For a trial $X$ at distance at most $d$, the entire ball of radius $d$ about $X(z)$ lies in the ball of radius $D_1$ about $G(\operatorname{Re}z)$. For variation of $q$, use instead the ball about $G(\operatorname{Re}z+\Omega)$. It contains both $X(z+\Omega)$ and $P(X(z))$, the latter because the change under $P$ is bounded by $Md$ from its value at $G(\operatorname{Re}z)$. Integrating the derivative bound along the segment gives
+\[
+ |q(P(X(z)))-q(X(z+\Omega))|\le M\|P(X(z))-X(z+\Omega)\|
+\]
+by \lean{TubeVariation}{patch_variation}. This proves \lean{TubeBounds}{Extension.bounds} for every such trial. These constants are uniform over the trials for this fixed return.
+
+\paragraph{Remaining approximation input.}
+Take $a=d/2$ and $\delta_*=d-a>0$. The theorem \lean{TubeApproximation}{Extension.threshold} needs only \lean{TubeApproximation}{Approximation} at this tolerance. For some fixed $C_1>0$ and arbitrarily small $\sigma>0$ one needs a degree-one lift $X$ real on the real line and holomorphic for $|\operatorname{Im}z|<7\sigma$, satisfying there
+\[
+ \|X(z)-G(\operatorname{Re}z)\|,\quad
+ \|X'(z)-G'(\operatorname{Re}z)\|\le\delta_*,
+ \qquad \|P(X(z))-X(z+\Omega)\|\le C_1\sigma^9.
+\]
+The lift relation is required globally. The two graphs may use different tolerances and sequences of widths. This is the only remaining input to the fixed-section iteration for each graph.
 
 \paragraph{Iteration from the unperturbed circle.}
 Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
