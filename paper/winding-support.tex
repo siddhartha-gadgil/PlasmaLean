@@ -1,0 +1,44 @@
+\subsection{Cooling and clamping the windings}\label{windingsupport}
+
+We check that a static elastic deformation can be allowed without moving the spatial current distribution. Take a smooth solid torus $W$ occupied by one winding at base scale. Write $y=s^2x$ in $W_s=s^2W$. Assume constant spatial transport coefficients independent of strain, equal magnetic permeability throughout space, a rigid clamp on all of $\partial W_s$, and a common elastic material even across electrical junctions. The only body force here is magnetic.
+
+First consider a distributed impressed electromotive force with constant conductivity $\sigma>0$. In cylindrical coordinates about the winding axis prescribe the nonelectrostatic force per unit charge $C e_\phi/(\sigma s R)$, where $R$ is the physical cylindrical radius. This gives the desired $J_s=C e_\phi/(sR)$ with constant electric potential. The work rate per unit volume is $|J_s|^2/\sigma$. For thermal conductivity $k>0$ and a boundary held at the reference temperature, the steady temperature excess $\theta_s$ solves
+\[
+ -k\Delta_y\theta_s=|J_s|^2/\sigma,\qquad
+ \theta_s|_{\partial W_s}=0 .
+\]
+Thus $\theta_s(s^2x)=s^{-2}\theta_1(x)$ by uniqueness, with $\theta_1$ smooth up to the boundary. The peak conductive flux is $O(s^{-4})$ and total heat removal is constant. This option assumes an ideal distributed drive.
+
+\begin{proposition}\label{clampestimate}
+Let $0<\alpha<1$. Allow any steady temperature excess with
+$\delta_s=s^{-2}+\|\theta_s(s^2\,\cdot)\|_{C^\alpha(\overline W)}\to0$.
+For the constitutive law below, a clamped static solution exists for all sufficiently large $s$, with strain, Cauchy stress and surface reaction per unit area bounded by $O(\delta_s)$ and displacement by $O(s^2\delta_s)$. In particular the impressed drive above gives bounded absolute displacement. A continuous temperature profile with piecewise $C^1$ norms of order $1/s$ on fixed smooth sectors in base coordinates gives stress $O(1/s)$ and displacement $O(s)$.
+\end{proposition}
+\begin{proof}
+Let $B$ be the total base field including the winding itself. The force per spatial volume at $s^2x$ is $s^{-4}f(x)$ with $f=J_1\times B$. This $f$ is bounded on $W$. Indeed the plasma sheets and other windings are separated from $\overline W$, and the self-field is bounded by a constant times $\|J_1\|_\infty\int_W |x-z|^{-2}\,\dd z$, uniformly finite. No derivative through the current jump is required.
+
+Write the inverse deformation, giving the material point at $y$, as $s^2(x-w(x))$, with $w=0$ on $\partial W$. The forward deformation gradient there is $F=(I-Dw)^{-1}$. Use a compressible elastic law with isotropic thermal expansion. For $A=e^{-\beta\theta}F$, $d=\det A$, take
+\[
+ S(F,\theta)=d^{-1}\big(\mu(AA^t-I)+\lambda\log(d)I\big),
+ \qquad \mu,\lambda>0,\quad\beta\ge0 .
+\]
+The spatial balance becomes
+\[
+ -\operatorname{div}_x S((I-Dw)^{-1},\theta_s(s^2x))=s^{-2}f .
+\]
+The stress linearized in $Dw$ at zero displacement and temperature is
+$Lw=\mu(Dw+Dw^t)+\lambda\operatorname{div}(w)I$.
+
+For clarity, the zero Dirichlet solver $P(g,H)$ for
+$-\operatorname{div}Lw=g+\operatorname{div}H$ maps $L^\infty\times C^\alpha$ boundedly into $C^{1,\alpha}$. Coercivity gives the weak solution. To see the boundary estimate one may apply
+\href{https://arxiv.org/abs/1307.5013}{Dong and Zhang, Theorem 2.1}
+with $m=1$ to $\eta(t)w$ on a unit time interval, where $\eta$ vanishes initially and equals one near the end. The Lam\'e symbol is bounded below by $\mu|\xi|^2 I$. For smooth data this gives the claimed estimate with an extra multiple of $\|w\|_\infty$ from $\eta'w$, absorbed by interpolation against the energy bound on $\|w\|_2$. Smooth approximation with uniformly bounded data norms and compactness give the estimate for the stated data.
+
+Now solve
+\[
+ w=P\big(s^{-2}f,S((I-Dw)^{-1},\theta_s(s^2\,\cdot))-Lw\big).
+\]
+The right side is smooth near zero in $C^{1,\alpha}$ with parameters in $L^\infty\times C^\alpha$, and its derivative in $w$ vanishes there. The implicit function theorem gives $\|w\|_{C^{1,\alpha}}=O(\delta_s)$. The zero extension of $w$ is globally Lipschitz with constant less than one for large $s$, so $x\mapsto x-w(x)$ is bijective by contraction and fixes the complement of $W$. Hence the conductor occupies exactly the prescribed spatial set. The estimates follow by substitution, including the boundary traction $Sn$.
+\end{proof}
+
+These estimates are local to the conductors. Small traction per unit area permits large integrated forces on parts of the clamp. We have supplied rigid supports and thermal boundary conditions and have omitted gravity, irradiation, fatigue and costs of the supporting and cooling systems.

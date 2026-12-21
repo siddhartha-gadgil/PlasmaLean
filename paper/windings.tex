@@ -1,0 +1,60 @@
+\section{Driving the external windings}\label{windings}
+
+A passive resistive loop cannot carry the required steady current by an electrostatic field alone. Indeed the integral of $J\cdot\nabla\Phi$ vanishes by current conservation and insulation, whereas positive resistivity would give strictly negative integral for a nonzero current with $-\nabla\Phi=\rho J$. We show how a temperature difference can supply the missing electromotive force in the very same geometry used for pressure balance.
+
+\begin{theorem}\label{winddrive}
+In Theorem~\ref{scaledstate} one can choose a fixed finite number of disjoint circular windings, each with two constant-property thermoelectric legs and ideal thermal contacts. The dilation gives exact steady currents without electrical leads. For any fixed positive tolerances, the peak conductor current density, magnetic field on the conductors, temperature excess above the cold bath, junction heat flux density and clamped conductor stress are below the tolerances for all sufficiently large $s$. The minimum separation of distinct conductors and their clearance from the wall tend to infinity. With $Q(s)$ the sum of the hot junction heat inputs in watts, the fusion power exceeds
+\[
+ 23\big(A_c+A_e+Q(s)\big)
+\]
+eventually. This compares thermal powers under the assumptions below.
+\end{theorem}
+
+\subsection{Choosing the spatial current before solving for the sheets}
+Use cylindrical coordinates $(R,\phi,z)$ about each coil's own axis. Revolve a small round meridional disk $D$, disjoint from the axis, about that axis. For a current $I$ put
+\[
+ M=\int_D R^{-1}\,\dd R\,\dd z,\qquad
+ C=I/M,\qquad J=C e_\phi/R .
+\]
+Extend $J$ by zero. Its distributional divergence vanishes, and the current through a meridional cut is $I$. This density jumps at the conductor boundary. We explain why we can use it in place of the smooth convolution in Section~\ref{finitecoils}.
+
+For unit current, Biot--Savart integration gives the average of the fields of unit circular filaments with probability weight $\dd R\,\dd z/(RM)$. On $\overline U$ this converges with every fixed number of derivatives to the central filament field as the disk shrinks, by separation and differentiation under the integral. Linking periods are unchanged since the circles are isotopic away from $\overline U$. Include the finite list of external control fields as additional incident-field parameters in the implicit function theorem used to prove Theorem~\ref{twostep}. At the original point the derivative in the shapes and selected scalar controls is unchanged. For the $j$th finite filament approximation choose all disk radii, including those of the control coils, sufficiently small for disjointness, separation from $\overline U$ and an error below $1/j$ in the incident field norm for the combined approximation and each unit control. This choice may depend on the entire finite list. The implicit function theorem again supplies the two exact pressure jumps and the prescribed meridian periods. Keep one sufficiently accurate realization, omit zero currents and orient each winding so that $C>0$.
+
+The dilation sends $M$ to $s^2M$ and $I$ to $sI$. In the following $R$ denotes the actual cylindrical radius in the dilated winding, so $J_s=c e_\phi/R$ with $c=C/s$. Hence $\|J_s\|_\infty=O(s^{-3})$, the field on the conductors is $O(s^{-1})$ by Biot--Savart scaling and boundedness proved below, and all positive clearances scale by $s^2$.
+
+\subsection{Two legs and two thermal contacts}
+Use the constant-property thermoelectric model with Joule, Peltier and conduction terms (compare the generator balances in
+\href{https://htp.engin.umich.edu/wp-content/uploads/sites/119/2019/04/Phonoelectricity.pdf}{\emph{From thermoelectricity to phonoelectricity}}). In each leg assume
+\[
+ E=-\nabla\Phi=\rho J_s+\mathcal S\nabla T,\quad
+ q=\mathcal S T J_s-k\nabla T,\quad \operatorname{div}q=E\cdot J_s .
+\]
+Here $\rho,k>0$ are fixed resistivity and thermal conductivity. The long sides insulate both heat and charge. The faces at $\phi=0,\pi$ transmit charge and are maintained at constant temperatures by ideal heat reservoirs, with no contact resistance. We neglect Hall effects, side losses and effects of the magnetic field or strain on transport coefficients.
+
+Write $L=\pi$ locally. On either leg let $x$ be angular distance from the cold face towards the hot face, $0\le x\le L$, and $h=1$ for increasing $\phi$, $h=-1$ for decreasing $\phi$. Take $\mathcal S=-ha$ with $a>0$. For a fixed cold temperature $T_0>0$ put
+\[
+ b=\rho c/a,\qquad d=\rho c^2/(2k),\quad
+ T=T_0+bx+dx(L-x),\quad \Phi=ahdx(L-x).
+\]
+Both potentials vanish at both contacts and the temperatures match there. The current along increasing $x$ is $hc/R$. Direct differentiation gives
+\[
+ -\Phi'=\rho hc-haT',\qquad
+ Rq_x=-acT-kT',\qquad (Rq_x)'=-hc\Phi'.
+\]
+Since arc length is $R\,\dd x$, the last identity is precisely local energy balance. The electric potential is single-valued and its azimuthal derivative is continuous across the contacts. One may extend its boundary values harmonically in the exterior with zero potential on the conducting wall and at infinity, taking zero inside the wall. This permits surface charges. We use magnetostatic forces only.
+
+For large $s$, $dL\le b$, so both legs stay between $T_0$ and $T_0+bL$. The hot face supplies heat and the cold face removes heat. Both rates per unit face area are
+\[
+ -2q_x(L)=-2q_x(0)=\frac{2acT_0+2kb+L\rho c^2}{R}.
+\]
+The equality includes Joule heating. The circuit exports no electrical work. Peak junction flux is $O(s^{-3})$, and the integral at each contact is
+\[
+ sM(2aCT_0+2k\rho C/a)+ML\rho C^2 .
+\]
+Consequently $Q(s)=O(s)$ for the fixed list. Even if the hot input is charged in full, eventually it is below $0.008s^2 R_c$. By Section~\ref{dilation}, the auxiliary inputs sum to less than $0.2s^2R_c$ and fusion power exceeds $4.79s^2R_c$. Since $23(0.2+0.008)<4.79$, this proves the power comparison. No conversion from thermal to electric power is assumed.
+
+Lean verifies the angular equations in \lean{Winding}{leg}, the contact and temperature identities in \lean{Winding}{junctions} and \lean{Winding}{between_baths}, the integrated supply scaling in \lean{Winding}{supply_limit} and the power comparison given subleading supply in \lean{Winding}{with_windings}. Spatial realization, contact design assumptions and elasticity lie outside this check.
+
+\input{winding-support}
+
+For the two legs, take the temperature excess relative to $T_0$. The explicit piecewise polynomial has the required $O(1/s)$ bound in base coordinates. We choose the reference material junctions by pulling back the desired spatial faces under the inverse deformation, possible since the elastic law is common to the legs. Proposition~\ref{clampestimate} proves the remaining stress assertion of Theorem~\ref{winddrive}. In particular the use of prescribed spatial junctions does not give a tolerance to manufacturing errors. The ideal reservoirs and clamps, the plasma sheets and their maintenance remain separate assumptions.
