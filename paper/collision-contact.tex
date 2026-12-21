@@ -1,0 +1,77 @@
+\section{Collisions and transport from the interior}\label{collisioncontact}
+
+Collisions can change both pitch and speed during the time needed to cross the device. We now retain the full Lorentz motion and add velocity diffusion. Two questions are relevant. What fraction of a thermal population touches a magnetic surface in a given time? In a maintained population, how often does a particle travel from a fixed depth to the surface? A gyrating particle can cross the surface many times without ever returning to that depth.
+
+\input{landau-bath}
+
+\subsection{A velocity-dependent boundary strip}
+
+\begin{theorem}\label{collisionhit}
+Use the field of either cell of Theorem~\ref{scaledstate} and the process of Section~\ref{landaubath} for any thermal species there. For an independent uniform and Maxwellian start as in Lemma~\ref{bathdomination}, for all $H\ge0$ and all sufficiently large $s$,
+\[
+ \mathbb E\left[\mathbf{1}_{\{\sigma\le H\}}
+ (1+|V_0|^2+|V_\sigma|^2)\right]
+ \le C\,\frac{1+H\Lambda_s}{s}.
+\]
+Here the stopped velocity is used only on contact. In particular the number and energy fractions tend to zero over physical times $o(s^3/(1+\log s))$.
+\end{theorem}
+\begin{proof}
+Use fixed numerical units and write $w=(1+|v|^2)^{1/2}$. Let $r$ be inward distance in a fixed thin collar along all boundary components. There $Y$ is smooth and nonvanishing, and $|\nabla r\cdot Y|\le Cr$. Consider
+\[
+ D=\frac{sr+\ell}{w},\qquad
+ \ell=\frac m q\,\nabla r\cdot\frac{v\times Y}{|Y|^2}.
+\]
+Fix $K>0$ with $|\ell|\le Kw$. Let $\chi$ be a smooth cutoff between zero and one, equal to one on $(-\infty,K]$ and zero on $[K+1,\infty)$. Multiply $\chi(D)$ by a smooth spatial cutoff $\eta(r)$ equal to one near zero and zero before the inner end of the collar. Extend $F=\eta\chi(D)$ by zero to the rest of the cell. The second cutoff is needed for unbounded velocities. On the boundary $F=1$, and all contributions from $F$ and its derivatives are supported in the collar with $r\le (2K+1)w/s$.
+
+Write $\mathcal T_s=\mathcal G_s-\mathcal L_s$. The speed factor is constant under $\mathcal T_s$. The same cancellation as in Theorem~\ref{lorentzloss} gives
+\[
+ \mathcal T_s D =
+ \frac{s(v\cdot Y)(\nabla r\cdot Y)}{w |Y|^2}
+ +\frac{v\cdot\nabla_x\ell}{w}.
+\]
+On the indicated strip this is bounded by $Cw$. The first two velocity derivatives of $D$ there are bounded respectively by $C/w$ and $C/w^2$, by linearity of $\ell$ in $v$ and $sr\le Cw$. Consequently, for $p=0,2$ and $F_p=w^pF$,
+\[
+ |\mathcal G_s F_p|\le C\Lambda_s w^{p+1}
+ \mathbf{1}_{\{r\le(2K+1)w/s\}}
+\]
+with the indicator restricted to the collar. Indeed the derivative of $\eta$ costs at most $Cw$ along the motion, and the collision coefficients satisfy the bounds in Section~\ref{landaubath}. At fixed $v$ the spatial volume of this strip is at most $Cw/s$ by the bounded collar Jacobian. Gaussian moments therefore give
+\begin{equation}\label{stripmass}
+ \int_U\int_{\R^3} w^2\big(F_p+\Lambda_s^{-1}|\mathcal G_s F_p|\big)
+ M(v)\,\dd v\,\dd x\le C/s .
+\end{equation}
+
+Apply It\^o's formula until the first of contact, time $H$ or speed reaching an upper cutoff. For $p=2$ take ordinary expectations and for $p=0$ weight by $1+|V_0|^2$. Lemma~\ref{bathdomination} and \eqref{stripmass} bound the initial term by $C/s$ and the integral of the absolute generator by $CH\Lambda_s/s$. The terminal functions are nonnegative and take the required weights at contact. Letting the speed cutoff increase proves the assertion by nonexplosion and Fatou's lemma.
+\end{proof}
+
+\subsection{A stationary passage rate}
+
+Take a closed interior set $D_0=\{x\in U:\operatorname{dist}(x,\partial U)\ge\delta\}$ with nonempty interior for a fixed $\delta>0$ in base coordinates. Choose the preceding collar thinner than $\delta$. Use the two-sided stationary process of Lemma~\ref{bathdomination} on a box of volume $V_{\rm box}$. Count the right endpoint of each connected time interval in $U$ during which $D_0$ was visited, provided the endpoint is finite. Weight that endpoint by $1$ for particle number or $m|v|^2/2$ for energy, using the velocity at the endpoint. Normalize expected counts by $V_{\rm box}/|U|$ so the mean population of the cell is one.
+
+\begin{proposition}\label{passagerate}
+For either weight, the normalized expected total in $(0,H]$ is $H r_s$ with
+\[
+ 0\le r_s\le C\Lambda_s/s .
+\]
+The rate can also be restricted to any selected boundary component. It is independent of the choice of periodic extension.
+\end{proposition}
+\begin{proof}
+At time zero mark the particle active if it is in the cell and has already visited $D_0$ in its current interval there. Otherwise activate at the next visit to $D_0$. Stop an active segment at the first subsequent contact, and repeat. The initial mark is measurable from the past and future segments use stopping times. There are almost surely finitely many completions on a compact time interval by continuity and the positive separation. The stationary process has the forward Markov law conditional on the past at zero.
+
+Apply the stopped formula to $F_2$ on the first $n$ active segments intersecting $[0,H]$, cutting off also at time $H$. Every start after zero has $F_2=0$. The possible initial term is bounded in expectation by $C/(s V_{\rm box})$ by \eqref{stripmass}. Since the active segments are disjoint, their absolute generator integrals are bounded by the integral over the entire time interval in $U$. By stationarity its expectation is at most $CH\Lambda_s/(s V_{\rm box})$. As before one may first stop at a speed cutoff. The terminal values dominate the desired weights up to a fixed factor. Monotone convergence of the counts gives the normalized bound $C(1+H\Lambda_s)/s$. Stationarity and additivity give linearity in $H$ by monotonicity. Divide by $H$ and send it to infinity.
+
+For independence, take a finite list of rational times before $H$, including possibly negative times. From each such time in the cell look forward only to its first contact. Record that endpoint if it belongs to $(0,H]$ and $D_0$ was visited between the listed time and contact. Count distinct recorded endpoints once each. By inclusion and exclusion the expected weighted count is determined by the expected weight of an endpoint recorded in common by each nonempty sublist. Such a coincidence requires that all the times of the sublist lie in the same interval in the cell. It can be tested from the earliest time in the sublist up to first contact, requiring a visit to $D_0$ from the latest time onwards. This uses only the stopped law from the cell and the stationary measure there, whose box factor cancels. Increase the lists to cover all rational times before $H$. Every qualifying interval contains a rational before its visit, so monotone convergence proves independence.
+\end{proof}
+
+\input{alpha-scatter}
+
+\subsection{Charging the energy of passages to the heat budget}
+
+We can now add a kinetic loss term to the steady model. For each cell and species with base inventory $I$, take the energy rate of Proposition~\ref{passagerate}. Charge the kinetic energy of each completed passage to the originating cell and deliver it to the wall, with the same peak factor as in Theorem~\ref{scaledstate}. This is an additional loss prescription for the maintained cells. It keeps the two earlier transport terms and may count some transport twice. In physical units the power is
+\[
+ \frac{Is^4}{s^2}r_s=O(s(1+\log s))=o(s^2),
+\]
+since physical inventory grows by $s^4$ and physical time per unit base time by $s^2$. Summing over the finite species lists gives two extra powers $P_{{\rm pass},j}$. Add each to $P_{{\rm rad},j}$ in the formulas for the corresponding auxiliary power. Both new signed totals divided by $s^2$ still tend to zero. With the deposition bound from Section~\ref{alphascatter}, the same proof gives exact steady balances, positive auxiliary powers, cooling bounds and the factor of $23$ in Theorem~\ref{winddrive}. Indeed the extra wall loss is already included in the increased auxiliary inputs when summing the balances.
+
+The rate implication from finite stopped sums is checked in \lean{Passage}{stationary_bound}. The limit and power conversion are checked in \lean{Passage}{rate_zero} and \lean{Passage}{watts_limit}, and the combined balance under these bounds in \lean{Passage}{with_passages}. The stochastic model and its estimates are arguments on paper.
+
+This prescription uses separate equilibrium baths at the two temperatures. It measures completed passages from the interior, leaving the energy exchanged by short returns near the interface unspecified by the kinetic calculation. In particular it does not bound every heat flux of a coupled two-temperature plasma. It gives no self-consistent electrostatic field or ambipolarity condition, and maintains the bulk pressure by the same mixing and inventory assumptions as before.

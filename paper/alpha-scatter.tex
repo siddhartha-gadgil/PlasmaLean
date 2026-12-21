@@ -1,0 +1,40 @@
+\subsection{Angular diffusion during alpha slowing}\label{alphascatter}
+
+For fusion alphas we can allow random changes of direction throughout the slowing interval. We keep the uniform isotropic births and the energy accounting of Section~\ref{dilation}. In base time $\tau$ let $u(\tau)$ decrease from the birth speed $v_0$ to $v_0/\sqrt{20}$ on $[0,\tau_*]$ according to any prescribed $C^1$ law. The duration and profile may depend on $s$. Write $v=u n$ with $n\in\mathbb S^2$. Take a smooth nonnegative angular diffusion rate $\nu_s(u)$ on this speed interval. The generator at age $\tau$ is
+\[
+ \mathcal A_\tau=u n\cdot\nabla_x+
+ (Q/m)s(n\times Y_0(x))\cdot\nabla_n+
+ \nu_s(u)\Delta_{\mathbb S^2},
+\]
+where $\Delta_{\mathbb S^2}$ is the divergence of the spherical gradient. This scattering conserves kinetic energy at each fixed speed.
+
+\begin{proposition}\label{alphahit}
+If $\sigma$ is the first contact time with the core boundary, then for all sufficiently large $s$,
+\[
+ \mathbb P(\sigma\le\tau_*)\le
+ \frac{C}{s}\left(1+\tau_*+\int_0^{\tau_*}\nu_s(u(\tau))\,\dd\tau\right).
+\]
+The constant is independent of the slowing profile and angular diffusion rate.
+\end{proposition}
+\begin{proof}
+Extend the core field smoothly to a periodic box, using a finite order extension of class $C^2$ if needed. The unrestricted transition preserves volume times spherical area, even though the speed changes. Indeed realize the angular diffusion by Stratonovich rotations with vector fields $\sqrt{2\nu_s(u)}\,e_i\times n$ driven by three independent Brownian motions, where $e_i$ are the Cartesian unit vectors. The sum of squares of the three unscaled rotation fields is $\Delta_{\mathbb S^2}$, as seen by applying them to radially constant extensions. Writing $n=O_\tau w$ with $O_\tau$ the rotation driven by these noises alone removes the stochastic terms. For each rotation path the position velocity $uO_\tau w$ is independent of position and the remaining velocity of $w$ generates a rotation at each position. The resulting time-dependent ordinary flow preserves product measure by zero divergence. Thus the surviving law is bounded by $\dd x\,\dd n/(4\pi V_c)$ at each age, by starting with the same density on the whole box and discarding trajectories.
+
+In the inward distance collar set
+\[
+ D=sr+\frac{m}{Q}\nabla r\cdot\frac{u n\times Y_0}{|Y_0|^2}.
+\]
+Choose $K>0$ bounding $|D-sr|$ uniformly. Take a smooth $0\le\chi\le1$ equal to one below $K$ and zero above $K+1$. The function $F=\chi(D)$ equals one on the boundary and extends by zero into the deep interior. For large $s$ it is supported inside the core in $r\le(2K+1)/s$. There the deterministic transport part of $\mathcal A_\tau D$ is bounded by $C(s r u+u^2)$ by the cancellation in Theorem~\ref{lorentzloss}. The time derivative of $D$ is bounded by $C|u'|$, and its first two spherical derivatives are uniformly bounded. Hence
+\[
+ |(\partial_\tau+\mathcal A_\tau)F|
+ \le C(1+|u'|+\nu_s(u))\,\mathbf 1_{\{r\le(2K+1)/s\}}.
+\]
+Apply It\^o's formula up to $\sigma\wedge\tau_*$. The expectation at stopping dominates the contact probability. The initial expectation is $O(1/s)$, and the surviving law gives mass $O(1/s)$ to the strip at every age. Integration gives the claim since $\int_0^{\tau_*}|u'|\,\dd\tau\le v_0$.
+\end{proof}
+
+For instance let $u'=-\kappa_s u$ with $\kappa_s\ge\kappa_0>0$ in base time, so $\tau_*=\log(20)/(2\kappa_s)$. For $\sup\nu_s=O(1+\log s)$ the bound tends to zero, and it is $O(1/s)$ if $\sup\nu_s=O(\kappa_s)$. With stationary injection over at least the preceding $s^2\tau_*$ in physical time,
+\[
+ \frac{19}{20}\big(1-\mathbb P(\sigma\le\tau_*)\big)\le d(s)\le\frac{19}{20}.
+\]
+Thus the same steady power comparison holds with this scattering model.
+
+There is also a bound on the population awaiting removal. For a uniform birth rate $b_0/s^4$ per physical volume per second, the surviving density at each age is bounded by the unrestricted uniform density. Integration over physical age gives number density at most $b_0\tau_*/s^2$ and kinetic momentum flux tensor of operator norm at most $m v_0^2 b_0\tau_*/s^2$. Compared with the thermal pressure $p_1/s^2$, this last bound tends to zero if $\kappa_s\to\infty$, for example for logarithmically enhanced drag. It gives no such conclusion for fixed $\kappa_s$. We still omit this stress in exact force balance. The speed law, absence of energy diffusion and removal at the cutoff remain assumptions.

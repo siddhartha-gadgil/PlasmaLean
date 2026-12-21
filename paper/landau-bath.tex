@@ -1,0 +1,48 @@
+\subsection{A tagged particle in a Maxwellian bath}\label{landaubath}
+
+Work in the base variables $x,\tau$ of Section~\ref{dilation} and in one cell $U$ at a time, using its own magnetic field $Y$. For the tagged species of mass $m$ and charge $q$, let $M(v)$ be the probability density proportional to $\exp(-m|v|^2/(2kT))$. The bath species have Maxwellian densities $M_j$ normalized in the same way with their own masses $m_j$ and the same temperature. Take
+\[
+ K(z)=|z|^{-1}\left(I-\frac{z\otimes z}{|z|^2}\right),\qquad
+ A_s(v)=\sum_j \gamma_j(s)(K*M_j)(v).
+\]
+Take $0<\gamma_j(s)\le C\Lambda_s$ with $\Lambda_s=1+\log s$. These are supplied collision strengths for a finite bath in base time. The density factor $s^{-2}$ in the physical encounter rate cancels the time conversion $s^2$, allowing also logarithmic growth of the Coulomb logarithm. Use the backward generator
+\[
+ \mathcal G_s=v\cdot\nabla_x+s(q/m)(v\times Y)\cdot\nabla_v+\mathcal L_s,
+ \qquad
+ \mathcal L_s f=M^{-1}\operatorname{div}_v(M A_s\nabla_v f).
+\]
+This is the fixed bath form of the multispecies Landau operator (compare
+\href{https://arxiv.org/abs/2512.17082}{Junn\'e, Winter and Yolda\c{s}, (1.1)--(1.2)} at $\gamma=-3$).
+Indeed in the forward collision flux for a density $p(v)$ the two gradients give
+$M_j(w)(\nabla_v p+mw p/(kT))$ after absorbing constants into the rate. Inside $K(v-w)$ we can replace $w$ by $v$, giving $M A_s\nabla_v(p/M)$ after summation and integration. The bath is held fixed even after particles reach the boundary.
+
+All derivatives of $A_s$, including order zero, are bounded by constants times $\Lambda_s$. Move the derivatives onto the Gaussian and split the kernel at unit radius, using local integrability and boundedness outside the unit ball. Each matrix is positive definite since for any nonzero vector its quadratic form in $K(v-w)$ is positive off a line. Thus the positive square root is smooth locally, and the It\^o velocity diffusion matrix is $\sqrt{2A_s}$. Its collision drift is
+\[
+ b_s=\operatorname{div}_v A_s-\frac{m}{kT}A_s v,\qquad
+ |b_s(v)|\le C\Lambda_s(1+|v|).
+\]
+
+\begin{lemma}\label{bathdomination}
+For a uniform start in $U$ with independent velocity density $M$, let $\sigma$ be the first boundary contact of the diffusion $(X_\tau,V_\tau)$ with generator $\mathcal G_s$. For every nonnegative measurable $F$ and every $\tau\ge0$,
+\[
+ \mathbb E\!\left[\mathbf{1}_{\{\tau<\sigma\}} F(X_\tau,V_\tau)\right]
+ \le \frac1{|U|}\int_U\int_{\R^3} F(x,v)M(v)\,\dd v\,\dd x .
+\]
+The same inequality holds with an extra factor $1+|V_0|^2$ inside the expectation and $C(1+|v|^2)$ inside the integral, uniformly in time and scale.
+\end{lemma}
+
+\begin{proof}
+Extend the field from the closed cell into a periodic box containing it, taking a bounded $C^3$ extension by matching normal derivatives in a collar and cutting off. No magnetic equation is needed outside the cell. The forward and transport-reversed processes (negate both transport terms, leaving $\mathcal L_s$ unchanged) have unique global strong solutions by local Lipschitz continuity and at most linear growth for fixed $s$.
+
+On the whole box with all velocities put $\dd\mu=\dd x\,M(v)\dd v$. The two semigroups are adjoint in this measure. To justify this, multiply both transport terms by a smooth radial velocity cutoff $\chi$ equal to one up to radius $R$ and zero beyond $2R$. Replace $A_s$ by $\chi^2 A_s$ inside the divergence, using $\chi\sqrt{2A_s}$ for the noise. Integration by parts gives adjoint generators since the velocity rotation preserves radius and has zero divergence. The truncated coefficients and their derivatives through order three are bounded. Hence the semigroups map smooth compactly supported tests to $C^2$ functions of bounded velocity support (differentiate the stochastic flow twice in mean square, using the bounded derivatives in the variational equations). For tests $f,g$, differentiate the integral of $(P_t f)(P^-_{\tau-t}g)$ against $\mu$ using the backward equations. Adjointness makes the derivative zero. Let $R$ tend to infinity. The paths agree with the untruncated ones until leaving the velocity ball, so nonexplosion and bounded convergence give the asserted identity, extended to nonnegative tests by measure uniqueness. In particular both preserve $\mu$. With this measure normalized to a probability we obtain a stationary process on the entire time line. Indeed the laws on continuous paths over $[-n,n]$ started from that probability at $-n$ are consistent by invariance and the Markov property, so the extension theorem gives a law on locally continuous paths. Restricting the initial measure to the cell, dividing by $|U|$ and discarding paths that touch its boundary proves the first assertion.
+
+For the second assertion we bound the reversed expectation of $1+|V_\tau|^2$ started at $(x,v)$. In either process the speed has the same autonomous law as for $\mathcal L_s$ alone. Indeed an adapted orthogonal frame following the magnetic rotation removes that drift by the ordinary product rule. In this frame the transformed Brownian motion is Brownian by orthogonality, and $A_s$ and $b_s$ are rotation equivariant by isotropy of the bath. The collision equation is unique in law, and its speed law depends only on the starting radius. This continuous strong Markov speed process preserves the Maxwell speed distribution. It is stochastically increasing in its starting radius, since two independent copies started in order can be run to their first meeting and then continued together by the strong Markov property.
+
+Write $r=|v|$. Starting the speed from the Maxwell law conditioned to be at least $r$ thus gives an upper bound for its second moment at time $\tau$. Under stationary evolution the conditional moment given initial speed at least $r$ is at most the conditional moment given final speed at least $r$. Indeed the two events have the same probability and the latter selects the largest final squared speeds. The resulting bound is
+\[
+ \frac{\int_r^\infty u^4 e^{-m u^2/(2kT)}\,\dd u}
+      {\int_r^\infty u^2 e^{-m u^2/(2kT)}\,\dd u}
+ \le r^2+3kT/m
+\]
+by integration by parts in both integrals. Adjointness applied to the initial weight, again dropping the initial restriction and the killing for the upper bound, proves the claim.
+\end{proof}
