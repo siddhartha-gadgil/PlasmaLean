@@ -1,0 +1,70 @@
+\section{Choosing voltages for ambipolar thermal transport}\label{ambipolar}
+
+A small loss of both ions and electrons need not give zero electric current. We now choose two voltage differences so that the mean signed charge transport by the thermal tags vanishes exactly through each pressure sheet. The voltages act on the same paths whose heat cost enters the two balances.
+
+\begin{theorem}\label{voltagetheorem}
+For all sufficiently large $s$, the transport law below admits a smooth electrostatic potential for which both stationary mean thermal charge currents are zero. The peak physical electric field tends to zero. With the stated accounting for electrical work, both steady heat equations and the power comparison of Theorem~\ref{winddrive} hold at these same voltages.
+\end{theorem}
+
+\subsection{The potential and replacement law}
+
+Keep the geometry, species, launch distributions and Maxwellian baths of Section~\ref{coupledbaths}. Put $H=\log s$, $\delta=s^{-3/2}$ and let $K>0$ be a sufficiently large fixed constant. Vary the voltages over
+\[
+ |u|\le L,\qquad |b|\le 3L,\qquad L=KH^2 .
+\]
+Use potentials $\Phi=0,u,u+b$ on the core, edge and exterior plateaux, respectively. In base coordinates, use outward signed distance $r$ at each face. Interpolate from $0$ to $u$ over $[-\delta,\delta]$ at $\Sigma_1$, taking the value $u/2$ at the face. Interpolate from $u$ to $u+b$ over $[-\delta,0]$ at $\Sigma_2$. Use fixed smooth monotone profiles rescaled to these intervals, flat at the endpoints. The physical field is $-s^{-2}\nabla_x\Phi$ and has supremum $O(H^2/\sqrt{s})$. The additional acceleration in the base velocity equation is $-(q/m)\nabla_x\Phi$.
+
+Use an independent replacement age $T$ in base time. With probability $1/2$ it is uniform on $[3\epsilon/s,4\epsilon/s]$ and otherwise it is $2H-7\epsilon/(2s)$ for a small fixed $\epsilon>0$. Thus $\mathbb E T=H$. The short branch will allow a lower bound on outward transport before magnetic turning. It occupies only $O(1/(sH))$ of the nominal inventory at stationarity. The stream of launches still has physical rate $Is^2/H$ for base inventory $I$. Stop at the earlier of $T$ and outer contact. As in Section~\ref{crossingenergy}, reaching the wall in this transport law means absorption at $\Sigma_2$ with the remaining energy charged to the wall. This choice of replacement ages is part of the model.
+
+For fixed $s$ the argument of Lemma~\ref{crossingwellposed} still works, uniformly on the compact voltage rectangle. The new acceleration is smooth, bounded for fixed $s$, and independent of velocity. Its contribution to the adjoint acting on one after the velocity cutoff is bounded by a constant times $\|\nabla\Phi\|_\infty/R$ for cutoff radius $R$. Thus the same density and tightness arguments apply. Moreover the unstopped extended path law on $[0,2H]$ depends weakly continuously on the two voltages. Indeed for a converging sequence use those same bounds to extract a weak limit. It spends zero time on the sheet, so the martingale identities pass to the limit as before. Uniqueness identifies the limit. At the replacement age there is zero probability of being exactly on a face by the one-time density bound and independence. Transversality ensures that an earlier outer hit persists under small uniform path perturbations, while paths with no hit before or at replacement stay a positive distance from that face. Thus the terminal cell probabilities, counting outer absorption as a third outcome, are continuous.
+
+\subsection{Currents and barriers}
+
+Write $C_0$ and $C_T$ for the indicators of being in the core initially and at termination, and $W_T$ for the indicator of absorption. Absorbed particles have $C_T=0$. Define
+\[
+ F(u,b)=\sum Iq\,\mathbb E(C_0-C_T),\qquad
+ G(u,b)=\sum Iq\,\mathbb E W_T .
+\]
+The sums run over all thermal streams. The two outward currents in amperes are $s^2 F/H$ and $s^2 G/H$. Indeed the signed count through the shared face telescopes even with repeated crossings. The window calculation of Section~\ref{coupledbaths} applies since each partial signed count is bounded by one. This argument uses no unsigned crossing rate.
+
+For total energy $\mathcal E=E(V)+q\Phi(X)$ up to absorption, the two electrostatic terms in its differential cancel. Hence the absolute drift and the quadratic variation rate of its martingale part are at most $C\Lambda_s$ by Theorem~\ref{crossheat}, independently of both voltages. Over $[0,2H]$ the integrated bounds are at most $C_1 H^2$ for large $s$. For any fixed $d>0$ and large enough $K$,
+\[
+ \mathbb P\left\{E(V_0)+\sup_{t\le 2H}
+ (\mathcal E_t-\mathcal E_0)\ge dKH^2\right\}
+ \le C_2\exp(-c_2 H^2).
+\]
+Here and below the energy is stopped at absorption. Use the Gaussian launch tail for the first third of the threshold, choose $dK>3C_1$ for the drift and apply the exponential martingale inequality to the remaining third. The latter follows by stopping $\exp(\lambda M_t-\lambda^2\langle M\rangle_t/2)$ at the first crossing of the threshold and optimizing $\lambda>0$.
+
+On the side $u=L$, a positive contribution to $F$ requires either an ion from the core ending outside it or an electron from the edge ending in the core. Except for starts in a voltage layer, each must first reach $\Sigma_1$ against a potential energy increase of at least $|q|L/2$. The split of the transition about the face is important here. The same estimate holds for negative contributions at $u=-L$. At $b=3L$ a positive contribution to $G$ requires an ion to reach the wall against at least $2|q|L$ from either plateau. At $b=-3L$ the corresponding statement holds for electrons. Choose $d$ to be half the smallest absolute thermal charge. The launch layers have probability $O(\delta)$ by uniform position, so all these adverse contributions are $o(1/s)$ uniformly on the respective sides.
+
+\input{downhill}
+
+On $u=L$ an electron launched in the core supplies a negative contribution of magnitude at least $c/s$ by Lemma~\ref{downhill}. A core ion supplies the opposite sign at $u=-L$. Edge electrons and ions give the corresponding contributions on $b=3L$ and $b=-3L$. All these streams have fixed positive base inventories. Thus $F$ is positive on the left and negative on the right, and $G$ positive below and negative above. The rectangle crossing theorem applied to $-G$ gives a connected subset of its zero set reaching both vertical sides. On this subset $F$ takes both signs and hence vanishes somewhere. This is the two-dimensional Poincar\'e--Miranda argument. No monotonicity in the other voltage is needed.
+
+\subsection{Uniform heat estimates over the voltage rectangle}
+
+Stop first at the time $\zeta$ of reaching distance at most $\delta$ from the birth cell boundary, taking $\zeta=0$ for starts there. Before this time the motion is that of the unmodified birth bath. Theorem~\ref{collisionhit} gives
+\[
+ \mathbb E_i[\mathbf 1_{\{\zeta\le2H\}}(1+E(V_\zeta))]
+ \le C H^2/s.
+\]
+Indeed in its proof enlarge the constant interval where the cutoff equals one by one unit, since $s\delta/w\le1$ in the notation there. The volume estimate and all generator bounds are unchanged up to constants. The pre-$\zeta$ law is again dominated by $\mu_i$.
+
+For a precise convention on electrical power, debit each bath for the signed work of the electric acceleration on the tags while in that cell. This assumes ideal reversible supply of that work. It need not vanish merely because the face currents vanish. To compute the work, set
+\[
+ \psi_c=(\Phi-u/2)\mathbf 1_{U_c},\qquad
+ \psi_e=\Phi-u/2-\psi_c .
+\]
+Both functions are continuous at the shared sheet. Up to any stopped time $t$, the work from cell $j$ is $q(\psi_j(X_0)-\psi_j(X_t))$ by the ordinary chain rule between contacts. It is zero before $\zeta$ and bounded absolutely by $CH^2$ thereafter. Thus its expected absolute value is $O(H^4/s)$.
+
+Use the definitions of Section~\ref{crossingenergy} with the new dynamics, adding the expected electrical work to $B_{ij}$. The kinetic energy identity remains exact. For $t\le2H$ the two measures obtained by subtracting the pre-$\zeta$ law from the birth and live laws are positive, of mass at most $CH^2/s$. Subtracting the equilibrium mean of $e_j$ as before bounds the expected signed collision work by $CH^4/s$. For the energy of the missing birth measure the stopped identity at $\zeta$ is unchanged. For the energy of the live measure after $\zeta$ plus the wall energy, add at most $CH^4/s$ for electrical work to that previous estimate. Consequently
+\[
+ |B_{ij}(t)|+W_i(t)+\|\mu_{i,t}-\mu_i\|_{1+E}\le CH^4/s .
+\]
+This estimate uses only first access to the layers, so it also covers particles that enter a layer and turn back without crossing a sheet.
+
+Average over $T$. In the stationary age formula replace $\int_0^H$ by $\mathbb E_T\int_0^T$, still dividing by $H$. For each stream, stationary mean work per second equals the physical launch rate times expected work over its lifetime. This follows by integrating over launch time, with finite absolute work integral in expectation for fixed $s$ by bounded electric acceleration and the speed moment bound. Use the resulting aggregate $B_j,D_j,W$ in the two balances of Theorem~\ref{renewalheat}. They satisfy the same conservation identity and error bounds, uniformly over the voltage rectangle. The powers $P_j$ are again $o(s^2)$ even with no recovery at replacement. In particular those bounds hold for any simultaneous zero selected above. This proves Theorem~\ref{voltagetheorem}.
+
+The Lean proof \lean{Ambipolar}{simultaneous} uses the connected level crossing theorem in the library. Given continuity, the four face inequalities and the uniform heat estimates, \lean{Ambipolar}{joint} selects voltages and auxiliary powers together for every sufficiently large scale. The stochastic derivation of the hypotheses is on paper.
+
+This is integrated ambipolarity for the thermal transport law. It does not impose pointwise neutrality, solve Poisson's equation or count fast alpha, sheet or external supply currents. The voltage acts here only on the thermal tags. We retain the separate alpha law and magnetic force balance. In particular, the electric stress can be large relative to the dilated plasma pressure even when the dimensional electric field is small. We have no construction of voltage controls or their mechanical support.

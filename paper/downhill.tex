@@ -1,0 +1,33 @@
+\subsection{A lower bound in the downhill direction}\label{downhillbound}
+
+\begin{lemma}\label{downhill}
+Choose either face, with voltage increment $\Delta=u$ at $\Sigma_1$ or $\Delta=b$ at $\Sigma_2$. For a tag launched in the cell just inside that face, suppose $q\Delta\le0$. For sufficiently small fixed $\epsilon>0$, the probability of ending on the edge plateau for $\Sigma_1$, or of reaching the wall before replacement for $\Sigma_2$, is at least $c/s$ for all sufficiently large $s$. The constant is positive and uniform over the voltage rectangle.
+\end{lemma}
+\begin{proof}
+Use signed distance $r$ increasing outwards on a fixed collar disjoint from the other face. Take the initial event
+\[
+ -2\epsilon/s\le r(X_0)\le -\epsilon/s,\quad
+ 1\le \nabla r(X_0)\cdot V_0\le 2,\quad |V_0|\le3 .
+\]
+It has probability at least $c_0\epsilon/s$ by the collar Jacobian and isotropy of the Maxwellian. This strip is inside the voltage plateau since $s^{-3/2}=o(\epsilon/s)$ for fixed $\epsilon$.
+
+Condition on the initial event and first run the tag without replacement until $4\epsilon/s$, stopping also on leaving the collar or reaching the wall. For total energy $E(V)+q\Phi(X)$ the electrostatic terms cancel. The absolute drift and quadratic variation rate are bounded by $C\Lambda_s$ as in Theorem~\ref{crossheat}. For $P=\nabla r(X)\cdot V$, the drift is
+\[
+ V^t D^2r\,V+
+ \nabla r\cdot\big(s(q/m)V\times Y+b_s\big)+f,\qquad
+ f=-(q/m)\nabla r\cdot\nabla\Phi .
+\]
+Here $Y,b_s$ are the local field and collision drift. By monotonicity and the distance profile, $f\ge0$ throughout the collar and the electric acceleration is $f\nabla r$. The martingales in $P$ and in each component of $V$ have quadratic variation rates at most $C\Lambda_s$ by the bound on $A_s$.
+
+Take $0<\epsilon\le1$. With conditional probability at least $1-C\Lambda_s\epsilon/s$ all these martingale increments, including that of total energy, stay below $1/8$ in absolute value by the maximal inequality. On this event total energy changes by at most one for large $s$. Since the potential oscillation is $O(H^2)$, we have $|V|\le C(1+H)$, so the displacement is too small to leave the fixed collar.
+
+To control magnetic turning we need a bound relative to the accumulated outward impulse $L_t=\int_0^t f\,\dd\tau$. The velocity equation and $\Lambda_s\le Cs$ give
+\[
+ 1+|V_t|\le C+L_t+Cs\int_0^t(1+|V_\tau|)\,\dd\tau.
+\]
+By Gronwall's inequality and monotonicity of $L_t$, $\sup_{\tau\le t}(1+|V_\tau|)\le C'(1+L_t)$ with $C'$ independent of $\epsilon$ and $s$. Consequently the magnetic and collision drifts in $P$ have absolute integral at most $C''\epsilon(1+L_t)$. The curvature term costs at most $C\epsilon(1+H)^2/s$ by the energy estimate. Choose $\epsilon$ so that $C''\epsilon\le1/16$ for all the finitely many species and faces. For large $s$,
+\[
+ P_t\ge 1-1/8+L_t-(1+L_t)/16-1/16\ge 3/4
+\]
+throughout the stopped interval. At the outer face the tag is killed by $3\epsilon/s$. At the inner face it has reached $r\ge\epsilon/(4s)>s^{-3/2}$ by that time and remains on the edge plateau until $4\epsilon/s$. The short replacement branch has independent probability $1/2$ and is supported on $[3\epsilon/s,4\epsilon/s]$, proving the lower bound.
+\end{proof}
