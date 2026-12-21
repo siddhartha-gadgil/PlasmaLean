@@ -92,13 +92,50 @@ yielding the stated constants.
 The summable bounds justify termwise differentiation by \lean{ModeSeries}{Decay.diff}. Applying $D_\omega$ recovers the Fourier series of $f$ by \lean{ModeInverse}{inverse_series}. It equals $f$ on real angles by one-variable Fourier reconstruction twice (\lean{ModeDouble}{recover_two}). The identity theorem in each variable gives equality throughout the smaller strip (\lean{ModeIdentity}{strip_identity}, \lean{ModeExpand}{StripFunction.expand}). The mean is $\widehat v_0$ by \lean{ModeMean}{series_mean}. For real data the coefficients of opposite modes are conjugate, giving \lean{ModeReal}{inverse_real}. This proves \lean{ModeCohomology}{cohomology}.
 \end{proof}
 
-\paragraph{The nonlinear estimate.}
-Constants may depend on the fixed seed and $\gamma$. Work in a small fixed neighbourhood of the seed through one derivative, starting on a narrow strip and a small complex disc in $t$. All evaluations then lie inside the analytic domain with room to spare, $J$ stays close to one and the mean denominator stays nonzero.
-
-For $e=\|E\|_s+\|R\|_s$, the derivative $v_a$ and the two constants cost $C\sigma^{-6}e$ on $s-2\sigma$, and $\xi$ costs $C\sigma^{-11}e$ on $s-3\sigma$. Cauchy's inequality bounds the corrections through one derivative by $C\sigma^{-12}e$ on $s-4\sigma$. The uncancelled linear terms contain $E_a,R_a$ or $R$. The remaining Taylor error is quadratic in the changes of the values and first derivatives, since the errors are analytic functions of these data on a fixed neighbourhood. Thus
+\paragraph{One nonlinear step.}
+Fix $\omega\in\mathcal D$ and take $0<\sigma\le1$ with $2\sigma<s$. Put $T=R/J$, $Q=H_{pp}/J^2$. Suppose $E,R,T,Q,J,P$ are holomorphic and periodic on $S_s$, $J$ never vanishes there and
 \[
- e_{\rm new}\le C\sigma^{-24}e^2 .
+ \max(\|E\|_s,\|R\|_s,\|T\|_s)\le e,\quad
+ \|Q\|_s\le M,\quad |\langle Q\rangle|\ge m>0,\quad
+ \max(\|J\|_s,\|P\|_s)\le L.
 \]
+In \lean{TransportRegular}{Regular} the derivative data for $E,R,J,P$ must agree with their indicated angular derivatives and the mixed derivative identity above must hold.
+
+Apply Lemma~\ref{angularinverse} first to $-E+\langle E\rangle$ and then to $T+Q(v_a+\beta)$. This gives $v$ on $S_{s-\sigma}$ and $\xi$ on $S_{s-2\sigma}$ by \lean{TransportFirst}{Sources.Valid.energy} and \lean{TransportSecond}{Sources.Valid.winding}. The derivative $v_a$ is holomorphic on the first strip by differentiating the Fourier series on smaller strips (\lean{TransportDerivative}{strip_partial}). Real $E,T,Q$ on real angles give real corrections there by \lean{TransportReal}{Sources.Valid.reality}. If these three functions depend holomorphically on pressure at each angle and their bounds and the mean denominator bound hold uniformly on a pressure disc, then $v,\xi$, their angular derivatives and $\beta,\kappa$ depend holomorphically on pressure. This follows by integration for the coefficients and locally uniform summation for the series (\lean{TransportFamily}{Family.v_deriv}, \lean{TransportFamily}{Family.beta}, \lean{TransportFamily}{Family.kappa}, \lean{TransportFamily}{Family.xi_deriv}).
+
+To track constants put
+\[
+ C_1=\frac{1769472}{\gamma},\quad C_r=1+MC_1,\quad
+ C_\beta=C_r/m,\quad C_2=C_r+MC_\beta,\quad
+ K=C_1+C_\beta+\frac{884736 C_2}{\gamma}.
+\]
+The first source is bounded by $2e$, so $\|\dd v\|_{s-\sigma}\le C_1 e/\sigma^6$. Hence $|\beta|\le C_\beta e/\sigma^6$ and the second source is bounded by $C_2e/\sigma^6$. Thus $\|\xi\|_{s-2\sigma}\le K e/\sigma^{11}$, while both angular derivatives of $\xi$ are bounded by $K e/\sigma^{12}$. Also $|\kappa|\le e+|\omega|\,|\beta|$ (\lean{TransportStep}{step_bound}). Using $|E_a|,|R_a|\le e/\sigma$ in the cancellation identities of \lean{TransportCancel}{Matches.cancel} gives
+\[
+ \max(|E+\delta E|,|R+\delta R|)\le 3K e^2/\sigma^{12}
+\]
+on $S_{s-2\sigma}$ by \lean{TransportBound}{Matches.linear_bound}.
+
+At each angle fix $u,t$ and use the five variables
+\[
+ q=(X,X_u,J,W_u,W_a),\qquad
+ \Delta q=(\Delta X,\Delta X_u,\Delta J,\Delta W_u,\Delta W_a).
+\]
+Cauchy's bounds on $J,P$ and differentiation of the correction formulas give
+\[
+ \|\Delta q\|_\infty\le D K e/\sigma^{12},\qquad
+ D=3L^2+2L+2+|\omega|
+\]
+by \lean{TransportDelta}{Regular.displacement}. Regard $E,R$ as functions of $q$, using $P=W_a/J$. Assume the values and first derivatives of $H,H_p$ agree with the supplied data, and both residual maps are holomorphic and bounded by $B$ on the open ball of radius $r>0$ about $q$ in the maximum norm. Suppose $\delta=DK e/(r\sigma^{12})\le1/2$.
+
+For either residual let $g(z)$ be its value at $q+z\Delta q$. The derivative at zero is the first variation above by \lean{TransportPath}{JetData.path_derivatives}. If $\delta>0$ this function is bounded by $B$ on $|z|<1/\delta$. Discs of radius $2/(5\delta)$ about $[0,1]$ lie inside it, so Cauchy's second derivative estimate and Taylor's formula give $|g(1)-g(0)-g'(0)|\le16B\delta^2$ (\lean{TransportTaylor}{disc_remainder}). The case $\delta=0$ is immediate. Combining the estimates gives \lean{TransportQuadratic}{Regular.quadratic} at the updated state $q+\Delta q$,
+\[
+ \max(|E_{\rm new}|,|R_{\rm new}|)\le
+ \left[3K+16B(DK/r)^2\right]\frac{e^2}{\sigma^{24}} .
+\]
+
+\paragraph{Repeating the step.}
+The next error bound must also control $R_{\rm new}/J_{\rm new}$. If $|J-1|\le1/4$ and $r\le1/2$, then $|\Delta J|\le r/2\le1/4$ and $|J_{\rm new}|\ge1/2$. Thus twice the displayed bound controls all three residuals by \lean{TransportNext}{Regular.next_error}. To keep the stronger neighbourhood condition $|J-1|\le1/4$ at every stage we use the sum of all displacements. Work in a small fixed neighbourhood of the seed through one derivative on a narrow strip and a small pressure disc. The analytic domain then allows common $r,B$, the mean denominator remains separated from zero and the constants can be chosen uniformly for the windings under consideration. Absorb the factor two into $C$, giving $e_{\rm new}\le C\sigma^{-24}e^2$.
+
 Choose $\sigma_n=2^{-n}\sigma_0$ with $8\sigma_0<s_0$. Then $z_n=2^{24}C\sigma_n^{-24}e_n$ satisfies $z_{n+1}\le z_n^2$. Taking the initial error sufficiently small makes the sum of the corrections through one derivative arbitrarily small, verifying inductively the neighbourhood conditions. These estimates hold on a common disc in $t$ for all $\omega\in\mathcal D$ sufficiently near $\iota$. Fourier inversion on smaller strips is continuous in this relative parameter by uniform summability. The limits are continuous in $\omega$, holomorphic in $t$ and real for real data. In particular $b(\omega,t)$ is uniformly bounded on that disc and $b(\iota,0)=0$. On the real torus $J$ stays positive, so the limit defines an analytic $F$ in the original labels.
 
 \paragraph{From approximate labels to a graph.}
@@ -120,7 +157,7 @@ For all sufficiently small real $t>0$ and each retained winding take real $C^1$ 
 
 Require $|E_n|,|R_n|\le e_n$ and all states $(X_n,u,W_{n,a}/X_{n,a})$ to lie in a common closed domain at that $t$, with interval fibres in momentum. On it assume $H,H_p$ continuous and $0<m\le H_{pp}\le M$ (\lean{NewtonDomain}{Domain}). Since $\|\dd X-\dd a\|\le1/2$, the limiting quotient is defined. Closedness and continuity give $E=R=0$ by \lean{NewtonResidual}{Orbit.residual}.
 
-The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. Lemma~\ref{angularinverse} supplies the linear solves. Constructing the sequences, controlling the nonlinear error on successive strips and proving analyticity of the limiting angular labels still use the argument on paper.
+The map $(a,u)\mapsto(X(a,u),u)$ differs from the identity by a map with Lipschitz constant at most $1/2$ in the maximum norm. It has a global inverse $(x,u)\mapsto(A(x,u),u)$, of class $C^1$ since the derivative is invertible everywhere (\lean{NewtonInverse}{label_inverse}). Thus $F(x,u)=W(A(x,u),u)$ solves the original equation and $A$ straightens its characteristics. We have $1/2\le A_x\le2$. This is \lean{NewtonConvert}{Orbit.graph}. The combined statement \lean{NewtonScheme}{Scheme.realize} gives the graphs and the limiting period from these hypotheses. Lean checks the nonlinear estimate at one step and the convergence implication from a sequence of estimates. Constructing these sequences from the seed, maintaining the domain and derivative hypotheses at every step and proving analyticity of the limiting angular labels still use the argument on paper.
 
 \subsection{How much pressure is lost in the gaps?}
 Fix real $t$ and take $\omega_1<\omega_2$. How far apart must the poloidal periods be? Use the inverse labels $A_i$ of $X_i$, and suppress the common arguments $x,u,t$ of $H$. Put $p_i=F_{i,x}$, $J_i=A_{i,x}$ and $V_i=H_p(p_i)$. The equations are
