@@ -4627,3 +4627,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,261 project modules. The in
 The two parametrizations may differ. The lift integer and the orientation relating the physical winding label to the chart angle need separate accounting. Neither the central graph nor the common section band supplies a distinct second pressure interface.
 
 The targeted Lean 4.36.0 dependency closure covers 1,273 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,478 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exact angular shifts for the two analytic graph parametrizations
+
+[The simultaneous construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistExact.lean) selects both physical windings within a quarter turn of the outer seed winding. In the seed chart each angular translation is exactly 2π(k − x) for its physical winding x and the original integer k. The normalized translation satisfies the same Diophantine bound as x. The periodic graph height is analytic.
+
+[The orientation calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistReversed.lean) uses the meridional slice at azimuth zero. Its section parameter is the negative of the poloidal label. Reversing the inverse winding label and composing with the phased seed graph gives an increasing analytic degree-one coordinate L with analytic inverse and 1/4 ≤ L′ ≤ 3. [The lift bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistBound.lean) adds the seed distortion of at most π, the perturbation of less than one radian and a shift difference of less than π/2. This puts the error strictly inside one turn, allowing the integer ambiguity to be removed.
+
+[The exact conjugacy](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistMarked.lean) holds on the central graph. The estimates do not yet construct a nearby invariant graph at a different winding or show period matching on a displaced torus.
+
+The targeted Lean 4.36.0 dependency closure covers 1,283 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,504 project declarations using only standard Lean axioms. The full library was not rebuilt.

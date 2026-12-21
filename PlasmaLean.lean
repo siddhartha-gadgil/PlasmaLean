@@ -1306,6 +1306,16 @@ public import PlasmaLean.Design.CircularPersistRotation
 public import PlasmaLean.Design.CircularPersistOrder
 public import PlasmaLean.Design.CircularPersistCentral
 public import PlasmaLean.Design.CircularPersistDynamics
+public import PlasmaLean.Design.CircularPersistReverse
+public import PlasmaLean.Design.CircularPersistReversed
+public import PlasmaLean.Design.CircularPersistPhase
+public import PlasmaLean.Design.CircularPersistDistortion
+public import PlasmaLean.Design.CircularPersistProfile
+public import PlasmaLean.Design.CircularPersistCompose
+public import PlasmaLean.Design.CircularPersistBound
+public import PlasmaLean.Design.CircularPersistMarked
+public import PlasmaLean.Design.CircularPersistMarking
+public import PlasmaLean.Design.CircularPersistExact
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
