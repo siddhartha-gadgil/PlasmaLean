@@ -469,3 +469,11 @@ The targeted Lean 4.36.0 dependency closure covers 776 project modules. The incr
 [The graph selection theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTiltSelection.lean) now derives measurable density-one pressure selection with these bounds. The bounded holomorphic period family and the straightened real graphs remain inputs.
 
 The targeted Lean 4.36.0 dependency closure covers 783 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,002 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Convergence of the pressure iteration and exact limiting graphs
+
+[The convergence theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNewtonSelection.lean) produces an exact straightened graph at zero poloidal period for a measurable density-one set of pressure drops. It starts with approximate graphs and holomorphic period approximants satisfying uniform estimates. It proves convergence, inverse label existence and the limiting equations.
+
+[First variations](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularNewtonVariation.lean) and centering are verified separately. Constructing the sequences and deriving the analytic bounds remain open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 796 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 8,293 project declarations using only standard Lean axioms. The full library was not rebuilt.
