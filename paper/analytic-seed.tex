@@ -115,7 +115,7 @@ For the small-scale family the normalizing chart is analytic at zero with analyt
 \[
  P(\alpha,I)=(\alpha+2\pi\omega+\lambda\tau I,I)+O(|s|^3).
 \]
-The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. This uniform estimate and the construction that follows are on paper.
+The estimate holds through two derivatives on a smaller fixed neighbourhood by Cauchy's inequalities. The uniform estimate and the nonlinear iteration below are arguments on paper. We specify the linear equations verified in Lean as we use them.
 
 For the estimates we choose a different constant normalization. After dividing the positive section flux by a constant times $s^2$, its density in these coordinates is $\rho=1+O(|s|)$, analytic with uniformly bounded derivatives. This follows from the constant absolute Jacobian of the unscaled elliptical polar chart and the nonzero flux density at the origin. Thus
 \[
@@ -145,12 +145,66 @@ The normal mean satisfies $|\langle f_2\rangle|\le C\lambda^2e^2/\delta$. To see
 \]
 At $b=0$ the integrand equals $f_2$. The asserted bound follows by estimating the change in the integrand using $R$ and $R'$.
 
+\paragraph{Inverting the rotation difference.}
+We need the stronger divisor bound at the selected rotation from Lemma~\ref{twist}. For both signs of $k$,
+\[
+ |k|\,|e^{ik\Omega}-1|\ge\gamma_s,\qquad
+ \gamma_s=\lambda|\tau|/(4\pi),\qquad k\in\Z\setminus\{0\},
+\]
+by \lean{RotationDivisor}{RotationSeries.lower}. Let $g$ be $2\pi$-periodic, holomorphic and bounded by $M$ on $|\operatorname{Im}z|<h$, with $\widehat g_0=0$. Lean uses functions defined and periodic on the whole plane, with analyticity and bounds required only on the strip. A periodic function on the strip can be extended by zero elsewhere. For $0<\delta\le1$ and $\delta<h$ the series
+\[
+ v(z)=\sum_{k\ne0}\frac{\widehat g_k}{e^{ik\Omega}-1}\,e^{ikz}
+\]
+gives a periodic holomorphic solution of $v^+-v=g$ of zero mean on the reduced strip. It is real on the real axis if $g$ is, and satisfies
+\[
+ \|v\|_{h-\delta}\le \frac{48M}{\gamma_s\delta^2},
+ \qquad \|v'\|_{h-\delta}\le\frac{384M}{\gamma_s\delta^3}
+\]
+by \lean{RotationInverse}{RotationSeries.cohomology}.
+
+Indeed shift the coefficient integral by $h-\delta/2$ towards the half-plane in which its exponential decays. After division the coefficients are bounded by $(M/\gamma_s)|k|e^{-(h-\delta/2)|k|}$ by \lean{RotationQuotient}{quotient_decay}. For $n=1,2$, \lean{RotationMajor}{majorant} bounds the sum of $|k|^n e^{-\delta |k|/2}$ by $6\cdot 2^n n!(2/\delta)^{n+1}$. This gives both estimates and justifies differentiation by \lean{RotationSeries}{Envelope.diff}. Fourier recovery on the real circle and the identity theorem give the equation on the strip by \lean{RotationRecover}{solve_eq}. Pairing opposite modes and extracting the constant coefficient give \lean{RotationReal}{real_solution} and \lean{RotationReal}{mean_solution}.
+
+\paragraph{The triangular equations.}
 Correct $X$ by $L(\xi,\eta)^{\mathsf T}$. Solve
 \[
  \eta^+-\eta=f_2-\langle f_2\rangle,\qquad
  \xi^+-\xi=f_1+T\eta .
 \]
-For a centred right side $g$ the zero-mean inverse of the difference has norm at most $C\lambda^{-1}\delta^{-2}\|g\|_h$ on the strip of width $h-\delta$. This follows by summing $|j|e^{-|j|\delta}$ and using the divisor bound of Lemma~\ref{twist}. Choose the constant in $\eta$ to cancel the mean in the second equation, and take $\xi$ centred. Since $\|T\|/|\langle T\rangle|$ is bounded, $\eta=O(e\delta^{-2})$ on the first reduced strip and $\xi=O(e\delta^{-4})$ on the next. The defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
+Suppose $f_1,f_2,T$ are periodic and holomorphic on the strip of width $h$, real on the real line, with $\|f_j\|_h\le A_0$, $\|T\|_h\le M$ and $m=|\langle T\rangle|>0$. Take $0<\delta\le1$ with $2\delta<h$. For the first equation take the centred solution $v$ and put
+\[
+ \eta=v+c,\qquad c=-\frac{\langle f_1+Tv\rangle}{\langle T\rangle}.
+\]
+The constant is real and makes the second right side centred by \lean{RotationAdjust}{RotationSeries.adjust}. We may therefore take the centred solution $\xi$. Set
+\[
+ V_0=\frac{96A_0}{\gamma_s\delta^2},\qquad
+ N=V_0+\frac{A_0+MV_0}{m},\qquad F_0=A_0+MN .
+\]
+The theorem \lean{RotationPair}{RotationSeries.triangular} gives periodic holomorphic solutions real on the real line. The first equation holds on the strip of width $h-\delta$ and the second on that of width $h-2\delta$, with
+\[
+\begin{aligned}
+ \|\eta\|_{h-\delta}&\le N,&
+ \|\eta'\|_{h-\delta}&\le\frac{768A_0}{\gamma_s\delta^3},\\
+ \|\xi\|_{h-2\delta}&\le\frac{48F_0}{\gamma_s\delta^2},&
+ \|\xi'\|_{h-2\delta}&\le\frac{384F_0}{\gamma_s\delta^3}.
+\end{aligned}
+\]
+To see why this suffices uniformly in $s$, suppose that for $e_*\ge0$ and $K>0$ we have
+\[
+ A_0=\gamma_s e_*,\qquad M=\gamma_s K,\qquad m\ge\gamma_s/K.
+\]
+Put $C_N=96+(1+96K)K$ and $C_T=1+KC_N$. Substitution and $\delta\le1$ give $N\le C_N e_*/\delta^2$ and $F_0/\gamma_s\le C_T e_*/\delta^2$ by \lean{RotationScale}{RotationSeries.scales}. Thus \lean{RotationScaled}{RotationSeries.scaled} yields
+\[
+\begin{aligned}
+ \|\eta\|_{h-\delta}&\le C_N e_*/\delta^2,&
+ \|\eta'\|_{h-\delta}&\le 768 e_*/\delta^3,\\
+ \|\xi\|_{h-2\delta}&\le 48 C_T e_*/\delta^4,&
+ \|\xi'\|_{h-2\delta}&\le 384 C_T e_*/\delta^5.
+\end{aligned}
+\]
+Here $e_*$ bounds the forcing divided by $\gamma_s$, whereas $e$ measures the defect divided by $\lambda$. The bounds on the frames and shear in the paper argument allow $e_*=Ce$ and fixed $K$, since $\gamma_s/\lambda=|\tau|/(4\pi)$ is fixed. Verifying these hypotheses throughout the analytic iteration remains outside the formal proof.
+
+\paragraph{Iteration.}
+The defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
 \[
  e_{\rm new}\le C\delta^{-8}e^2,\qquad
  \|X_{\rm new}-X\|_{C^1}\le C\delta^{-5} e .
