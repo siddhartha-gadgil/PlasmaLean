@@ -1,3 +1,5 @@
+import PlasmaLean.Design.CircularAction
+import PlasmaLean.Design.CircularIsolation
 import PlasmaLean.Design.CircularTarget
 import PlasmaLean.Design.CircularMeridians
 import PlasmaLean.Theory.Circular.Pulse
@@ -44,3 +46,9 @@ open PlasmaLean.Circular
 #print axioms Coil.filament_bound
 #print axioms Coil.roundLayer
 #print axioms Coil.layer_spacing
+#print axioms Construction.flow_exists
+#print axioms Construction.Flow.isolated
+#print axioms Construction.Flow.action_deriv
+#print axioms Construction.Flow.mirrors
+#print axioms Construction.stationary_well
+#print axioms Construction.selected_stationary

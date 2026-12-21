@@ -571,6 +571,8 @@ public import PlasmaLean.ResponseExt
 public import PlasmaLean.Elaborate
 public import PlasmaLean.TaskHandlers
 public import PlasmaLean.Design.CircularTarget
+public import PlasmaLean.Design.CircularAction
+public import PlasmaLean.Design.CircularIsolation
 public import PlasmaLean.Design.CircularMeridians
 public import PlasmaLean.Theory.Circular.Pulse
 public import PlasmaLean.Theory.Circular.Twist

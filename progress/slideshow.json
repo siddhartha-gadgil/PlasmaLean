@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-2.md",
+ "report": "2026-12-21-progress-3.md",
  "status": "Embedded C1 is proved on both vacuum examples. C2 is open: BandContract is adopted as its band form with an acceptance rule applied at review, and the one formal QA2R instance does not meet the rule. Operating temperature on the candidate remains open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "One vacuum field realizes a circular axis and a nonresonant linearization.",
-   "lead": "A regular turning angle cancels both first-response integrals. The proof uses endpoint signs and continuity.",
-   "progress": "Lean checks the explicit vacuum field, its variational equation and finite controls for the action integrals. A separate estimate bounds error for closed wires.",
+   "title": "The circular field has a stationary one-pass action.",
+   "lead": "One turning angle cancels the first derivative in every launch direction.",
+   "progress": "Lean verifies the nonlinear trajectories, two simple mirrors and the exact action derivative. Each fixed return count has an isolated axial fixed point.",
    "boundary": "The nonlinear return-map coefficients, invariant curves and a winding sheet fit for this field remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "41",
+     "value": "55",
      "label": "modules in the targeted rebuild"
     }
    ],
