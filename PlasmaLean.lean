@@ -619,6 +619,16 @@ public import PlasmaLean.Design.CircularRenewal
 public import PlasmaLean.Design.CircularAmbipolar
 public import PlasmaLean.Design.CircularAlphaCurrent
 public import PlasmaLean.Design.CircularLinearEnergy
+public import PlasmaLean.Design.CircularLorentzDerivative
+public import PlasmaLean.Design.CircularTraversal
+public import PlasmaLean.Design.CircularOccupation
+public import PlasmaLean.Design.CircularFirstContact
+public import PlasmaLean.Design.CircularLiouville
+public import PlasmaLean.Design.CircularPhaseContact
+public import PlasmaLean.Design.CircularGaussianBox
+public import PlasmaLean.Design.CircularGaussianMoment
+public import PlasmaLean.Design.CircularThermalTail
+public import PlasmaLean.Design.CircularMaxwellian
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

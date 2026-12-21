@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-48.md",
+ "report": "2026-12-21-progress-49.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "C3 · linear stability",
-   "title": "Linear ideal MHD evolution with two pressure sheets",
-   "lead": "The fixed-wall evolution controls velocity, magnetic and pressure perturbations and both interface motions.",
-   "progress": "Lean checks the forced energy inequality and the bounds on observables. The paper constructs the evolution.",
-   "boundary": "Tangential displacement can grow. Surface control does not give pointwise clearance or nonlinear stability.",
+   "eyebrow": "C2 · thermal confinement",
+   "title": "Formalizing first contact for Maxwellian particles",
+   "lead": "Lean now covers the collisionless contact estimate for Maxwellian particles at all speeds.",
+   "progress": "The proof includes phase volume preservation, time in a boundary strip and summation over speed intervals.",
+   "boundary": "The global flow and geometric bounds still need to be instantiated on the stellarator.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "574",
+     "value": "584",
      "label": "modules in the targeted audit"
     }
    ],

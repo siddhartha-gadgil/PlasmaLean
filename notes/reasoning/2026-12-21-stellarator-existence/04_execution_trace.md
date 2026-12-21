@@ -341,3 +341,11 @@ The [linear dynamics proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob
 [Lean checks](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLinearEnergy.lean) the forced estimate and observable bounds under the form and approximation hypotheses. The operator construction is on paper. Tangential displacement can grow linearly. Nonlinear stability and pointwise clearance remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 574 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,198 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Formalizing first contact for Maxwellian particles
+
+The [Lean theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMaxwellian.lean) bounds the number and energy integrals of Maxwellian launches reaching a magnetic surface. The proof includes [weighted phase-volume preservation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularLiouville.lean), a [residence-time estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularTraversal.lean) and summation over unbounded speeds.
+
+The [manuscript audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) separates this result from construction of the global differentiable flow, verification of the collar hypotheses for the stellarator and the fixed-speed sphere specialization. The full existence theorem remains open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 584 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,287 project declarations using only standard Lean axioms. The full library was not rebuilt.
