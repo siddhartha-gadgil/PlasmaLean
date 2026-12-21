@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-51.md",
+ "report": "2026-12-21-progress-52.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "C2 · thermal confinement",
-   "title": "Bounding both Maxwellian contact fractions in Lean",
+   "title": "Deriving the strip estimate from a regular boundary",
    "lead": "The same bound K(1+H)/L controls the fractions of particle number and energy reaching the boundary.",
    "progress": "The proof includes phase volume preservation, time in a boundary strip and summation over speed intervals.",
-   "boundary": "Lean constructs the flow. Collar geometry and strip volumes still need verification on the stellarator.",
+   "boundary": "Lean derives the collar bounds. The proposed tori still need regular defining functions.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "600",
+     "value": "607",
      "label": "modules in the targeted audit"
     }
    ],

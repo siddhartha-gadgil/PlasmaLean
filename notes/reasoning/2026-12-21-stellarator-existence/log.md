@@ -357,3 +357,11 @@ The [fraction theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main
 The proof assumes regular collar data and a linear strip volume bound. Their verification for the proposed tori and the singular fixed-speed distribution remain open in Lean. See the [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md).
 
 The targeted Lean 4.36.0 dependency closure covers 600 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,515 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Deriving the strip estimate from a regular boundary
+
+The [regular-cell theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRegularFraction.lean) proves the Maxwellian fraction bound from a continuous defining function regular and twice continuously differentiable at its zeros. The magnetic field must be continuously differentiable near the compact cell, tangent and nonzero at the zeros. The proof derives a uniform [distance and strip volume estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularRegularStrip.lean) by projecting in local coordinates and extracting a finite cover.
+
+Application to the constructed tori requires defining functions with these properties. The [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) records the remaining gaps.
+
+The targeted Lean 4.36.0 dependency closure covers 607 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,528 project declarations using only standard Lean axioms. The full library was not rebuilt.

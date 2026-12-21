@@ -641,6 +641,13 @@ public import PlasmaLean.Design.CircularCellContact
 public import PlasmaLean.Design.CircularFiniteLaunch
 public import PlasmaLean.Design.CircularPositiveLaunch
 public import PlasmaLean.Design.CircularFraction
+public import PlasmaLean.Design.CircularLocalChart
+public import PlasmaLean.Design.CircularSlab
+public import PlasmaLean.Design.CircularStripPatch
+public import PlasmaLean.Design.CircularUniformStrip
+public import PlasmaLean.Design.CircularRegularNormal
+public import PlasmaLean.Design.CircularRegularStrip
+public import PlasmaLean.Design.CircularRegularFraction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

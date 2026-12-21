@@ -39,6 +39,7 @@ import PlasmaLean.Design.CircularLinearEnergy
 import PlasmaLean.Design.CircularMaxwellian
 import PlasmaLean.Design.CircularCellContact
 import PlasmaLean.Design.CircularFraction
+import PlasmaLean.Design.CircularRegularFraction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -386,6 +387,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Liouville.ambient_contact
 #print axioms PlasmaLean.Circular.Liouville.cell_contact
 #print axioms PlasmaLean.Circular.Liouville.cell_fraction
+#print axioms PlasmaLean.Circular.Lorentz.regular_chart
+#print axioms PlasmaLean.Circular.Lorentz.slab_bound
+#print axioms PlasmaLean.Circular.Lorentz.strip_patch
+#print axioms PlasmaLean.Circular.Lorentz.uniform_strip
+#print axioms PlasmaLean.Circular.Lorentz.regular_strip
+#print axioms PlasmaLean.Circular.Liouville.regular_fraction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
