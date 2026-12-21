@@ -238,7 +238,44 @@ At an intersection $Q(H(t),I(t))=(H(u),I(u))$ given by \lean{CorrectionHit}{grap
  \|R_Y\|_w\le (1+W(1+\ell))\big((48C_T+C_N)C+J\big)
                   \gamma_s e_*^2/\delta^8 .
 \]
-This controls the product with the normal column directly, without dividing by its size. The theorem constructs the two corrections under the scaled hypotheses and frame bounds. The residual conclusion then requires the graph trace and Taylor bound for that update. Uniform verification of these conditions, including the complex domains of composition, and passage to the limit remain outside the formal proof.
+This controls the product with the normal column directly, without dividing by its size. The theorem constructs the two corrections under the scaled hypotheses and frame bounds. The residual conclusion then requires the graph trace and Taylor bound for that update. We next explain how Lean obtains these two conditions from bounds on the input curve and return.
+
+\paragraph{A step near the finite regularity graph.}
+In this argument $q$ denotes the reciprocal of the area density, so the normal column is $N=(0,q(X)/X'_1)^{\mathsf T}$. Use the maximum norm on pairs. The hypotheses in \lean{FrameGeometry}{Geometry} on the strip of width $h$ include holomorphy of $X$, differentiability of $P$ at $X$, and a common bound $M\ge1$ for
+\[
+ X',\quad q(X),\quad 1/X'_1,\quad 1/q(X),\quad D=DP(X),
+\]
+where $X'_1$ and $q(X)$ are nonzero. The transport and variation assumptions are
+\[
+ \det(D)\,q(X)=q(P(X)),\qquad
+ |q(P(X))-q(X^+)|\le M\|P(X)-X^+\| .
+\]
+Then $\|L\|\le2M^2$, $\|f\|\le2M^4\|R\|$ and the vertical ratio is bounded by $M^4$, since $M^{-2}\le\|N\|\le M^2$.
+
+For $\|R\|_h\le D_0$, Cauchy's estimate bounds the first column error $DX'-(X')^+$ by $D_0/\delta$. For the second, put $u=DX'$, $v=(X')^+$ and $n=DN$. Subtracting $(n_1/v_1)v$ from $n$ leaves a vertical vector. Its second component differs from $N_2^+$ by
+\[
+ \frac{\det(u,n)-q(X^+)-\det(u-v,n)}{v_1}.
+\]
+Here $\det(u,n)=\det(D)q(X)$, so transport and variation control the first difference. The final determinant is bounded by $2\|u-v\|\|n\|$. This proves the common bound $3M^4D_0/\delta$ on the strip of width $h-2\delta$ by \lean{FrameArea}{column_identity} and \lean{FrameColumns}{Geometry.frame}.
+
+In \lean{FrameBands}{StepData} assume also the global lift periods for $X,P$ and periodicity of $q$, differentiability of $q$ along $X$, and
+\[
+ \|T\|_h\le\gamma_s K,\qquad |\langle T\rangle|\ge\gamma_s/K,\qquad
+ \|R\|_h\le\gamma_s e_* /(2M^4).
+\]
+On each closed complex ball of radius $r_0>0$ about $X(z)$ require $P$ and $DP$ differentiable with $\|D^2P\|\le\gamma_s J_0$. Here $K>0$ and $J_0,e_*\ge0$. The condition \lean{FrameReality}{Reality} says that $X,X',P(X),q(X)$ and $D(0,1)^{\mathsf T}$ are real for real arguments. Thus $f,T$ have the reality, periodicity and strip bounds used in the triangular solve by \lean{FrameBands}{StepData.bands} and \lean{FrameReality}{Reality.forcing_real}.
+
+Put $B_0=2M^2(48C_T+C_N)$ and $\Delta=B_0 e_*/\delta^4$. If $\Delta\le r_0$, the updated $Y$ is holomorphic on the strip of width $h-2\delta$, has the same degree and reality, and satisfies $\|Y-X\|_{h-2\delta}\le\Delta$ by \lean{FrameAdvance}{StepData.advance}. The segment of the correction stays in the ball. The Taylor bound follows by \lean{FrameMove}{StepData.taylor} with $J=J_0B_0^2$. In the column bound one can take $C=3M^4$.
+
+For the real trace use the selected $C^{17}$ graph $(H_0,I_0)$ as reference. There is a finite $N_0$ bounding $|I_0'|$ by periodicity. With $H'_0\ge1/2$ and $3/2\le I_0\le9/2$, this gives \lean{FrameReference}{reference_exists} for any complex return agreeing with the selected real one on $1\le I\le5$. Suppose $X$ and its derivative on the real line differ from this reference and its derivative by at most $d$. If $3\delta<h$, Cauchy's estimate gives $\|Y'-X'\|_{h-3\delta}\le\Delta/\delta$. Hence the new distance is at most $d+\Delta/\delta$ by \lean{FrameClose}{Correction.close}. When this is at most $1/4$, the updated real graph stays in the annulus, its angular derivative is at least $1/4$ and its action derivative is bounded by $N_0+1/4$. Thus \lean{FrameTrace}{near_trace} gives the required trace with $\ell=4N_0+1$.
+
+Consequently \lean{FrameImprove}{StepData.improve} gives
+\[
+ \|R_Y\|_{h-3\delta}\le\frac{\gamma_s e_*'}{2M^4},\qquad
+ e_*'=2M^4(1+M^4(1+\ell))
+ \big(3M^4(48C_T+C_N)+J_0B_0^2\big)\frac{e_*^2}{\delta^8}.
+\]
+This step starts with a nearby analytic curve. Preparing such a curve with sufficiently small defect, proving the complex geometry and shear estimates uniformly for successive curves, and establishing convergence remain outside the formal proof.
 
 \paragraph{Iteration.}
 Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
