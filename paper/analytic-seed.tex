@@ -310,7 +310,29 @@ At fixed $s$ take $b=\sigma$. Suppose there are approximations for arbitrarily s
 \]
 The two initial smallness inequalities hold for all sufficiently small $\sigma$ by \lean{IterationStartup}{startup}, since $9>8$ and $9>5$. This explains the ninth power in the preparation hypothesis.
 
-In \lean{IterationPrepared}{Prepared}, the maps $P,q$, reference bounds and constants are fixed for the selected rotation. The return agrees with the chosen real map for $1\le I\le5$. The uniform step hypothesis applies to every trial with distance bound $d$ and any nonnegative error parameter, on every width $0<v\le v_0$ for some $v_0>0$. Thus we may choose one of the approximations with $7\sigma\le v_0$ satisfying the two inequalities above. This proves \lean{IterationPrepared}{Prepared.circle}. The strips may depend on the selected graph. Neither an analytic germ nor a sequence of corrections is assumed. Establishing the uniform estimates and constructing approximations with the specified complex defect for these particular graphs remain open in Lean.
+In \lean{IterationPrepared}{Prepared}, the maps $P,q$, reference bounds and constants are fixed for the selected rotation. The return agrees with the chosen real map for $1\le I\le5$. The uniform step hypothesis applies to every trial with distance bound $d$ and any nonnegative error parameter, on every width $0<v\le v_0$ for some $v_0>0$. Thus we may choose one of the approximations with $7\sigma\le v_0$ satisfying the two inequalities above. This proves \lean{IterationPrepared}{Prepared.circle}. The strips may depend on the selected graph. Neither an analytic germ nor a sequence of corrections is assumed. The next argument reduces the required uniform estimates to geometric bounds.
+
+\paragraph{Uniform shear at a fixed section.}
+The shear bounds can be deduced for all trial curves at once. In \lean{ShearLocal}{LocalData} retain the approximations and constants above except for $N_0$ and $K$. Assume $P$ agrees with the selected real return $Q$ for $1\le I\le5$, and $q$ is real and positive for real points with $1<I<5$. For each trial of width $0<v\le v_0$, distance bound $d$ and any nonnegative error parameter, require only \lean{ShearTube}{Tube}. This consists of \lean{FrameGeometry}{Geometry}, differentiability of $q$ at the points of the trial, and the preceding differentiability and second derivative bounds for $P$ on balls of radius $r_0$. In particular the complex transport and variation estimates are still hypotheses.
+
+Let $S_0=[0,2\pi]\times[1,5]$. Compactness, periodicity and the strict bound on $DE$ give
+\[
+ \operatorname{sign}(\tau)\,\partial_I Q_1
+ \ \ge\ c:=s^2\left(|\tau|-\max_{S_0}\|DE\|\right)>0
+\]
+on the closed real strip by \lean{ShearTwist}{CircleInput.signed_twist}. On the real line each trial lies in the open strip and has $X'_1\ge1/4$. Differentiating the real trace of the curve and the agreement of $P$ and $Q$ along real vertical lines gives the real tangent and vertical derivative by \lean{ShearVertical}{real_tangent} and \lean{ShearVertical}{real_vertical}. This yields \lean{FrameReality}{Reality} by \lean{ShearReal}{Trial.signed}.
+
+Now $q(X)\ge1/M$ on the real line, and the two real angular derivatives in the denominator are positive and at most $M$. Hence
+\[
+ T=\frac{q(X)\,\partial_I P_1(X)}{X'_1(X'_1)^+},
+ \qquad \operatorname{sign}(\tau)\,T(t)\ge c/M^3
+ \quad(t\in\R)
+\]
+by \lean{ShearSign}{Geometry.shear_signed}. Averaging preserves the lower bound, while the complex norm estimate gives $\|T\|_v\le M^4$ by \lean{ShearTube}{Tube.mean} and \lean{ShearNorm}{Geometry.shear_bound}. Thus the single choice
+\[
+ K=\max\{M^4/\gamma_s,\ \gamma_s M^3/c\}
+\]
+works for every trial by \lean{ShearUniform}{uniform_shear}. It may depend on the selected scale $s$. Together with \lean{FrameReference}{reference_exists}, this proves \lean{ShearLocal}{LocalData.prepared}. It remains to construct the uniform complex tubes and the ninth-order approximations for the two selected sections.
 
 \paragraph{Iteration from the unperturbed circle.}
 Returning to the integral estimate, the defect after correction consists of the omitted mean, the frame error acting on the solution, and the Taylor remainder with $\|D^2P\|=O(\lambda)$. Consequently on the strip of width $h-3\delta$,
