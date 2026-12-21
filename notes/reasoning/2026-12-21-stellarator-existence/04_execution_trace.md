@@ -381,3 +381,11 @@ The [construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/Pla
 This is collisionless vacuum confinement. The [claim table](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) separates this result from the finite-coil pressure equilibrium, collisional transport and stability problems.
 
 The targeted Lean 4.36.0 dependency closure covers 618 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,579 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Correcting the pressure equation with finite sources
+
+The [conditional theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoilPassage.lean) reduces replacement of a sheet to analytic hypotheses on the pressure equation and the source fields. It selects finitely many controls, [separates the curves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoilTranslation.lean) and gives exact solutions under subsequent small changes of the individual fields.
+
+The [paper audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/paper/README.md) distinguishes the proved reduction from the moving-boundary estimates and the physical identification of the source fields. Those steps remain open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 634 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 6,647 project declarations using only standard Lean axioms. The full library was not rebuilt.

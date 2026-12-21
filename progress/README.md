@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Correcting the pressure equation with finite sources](2026-12-21-progress-54.md)
+
 [21 December 2026 — Maxwellian confinement in the constructed core and shell](2026-12-21-progress-53.md)
 
 [21 December 2026 — Deriving the strip estimate from a regular boundary](2026-12-21-progress-52.md)

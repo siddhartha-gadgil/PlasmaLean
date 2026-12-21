@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-53.md",
+ "report": "2026-12-21-progress-54.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
-   "eyebrow": "C2 · thermal confinement",
-   "title": "Maxwellian confinement in the constructed core and shell",
-   "lead": "The same bound K(1+H)/L controls the fractions of particle number and energy reaching the boundary.",
-   "progress": "The proof includes phase volume preservation, time in a boundary strip and summation over speed intervals.",
-   "boundary": "The same geometry gives the two-species guiding-centre windows. The finite-coil equilibrium remains open in Lean.",
+   "eyebrow": "Finite coils",
+   "title": "Correcting the pressure equation with finite sources",
+   "lead": "Lean proves exact correction with finitely many disjoint source curves under analytic hypotheses.",
+   "progress": "The proof selects controls, separates curves by translations and adjusts the shape and currents together.",
+   "boundary": "The physical application still requires the pressure derivative, Neumann estimates and Biot–Savart identities.",
    "metrics": [
     {
      "value": "3",
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "618",
+     "value": "634",
      "label": "modules in the targeted audit"
     }
    ],

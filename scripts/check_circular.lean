@@ -41,6 +41,7 @@ import PlasmaLean.Design.CircularCellContact
 import PlasmaLean.Design.CircularFraction
 import PlasmaLean.Design.CircularRegularFraction
 import PlasmaLean.Design.CircularNestedExit
+import PlasmaLean.Design.CircularCoilPassage
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -405,6 +406,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Liouville.simultaneous_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.nested_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.maxwellian_construction
+#print axioms PlasmaLean.Circular.CoilControl.select_controls
+#print axioms PlasmaLean.Circular.CoilControl.block_bijective
+#print axioms PlasmaLean.Circular.CoilControl.implicit_moving
+#print axioms PlasmaLean.Circular.CoilControl.correct_fredholm
+#print axioms PlasmaLean.Circular.CoilControl.separate_loops
+#print axioms PlasmaLean.Circular.CoilControl.finite_solution
+#print axioms PlasmaLean.Circular.CoilControl.weak_invariant
+#print axioms PlasmaLean.Circular.CoilControl.meridian_kills
+#print axioms PlasmaLean.Circular.CoilControl.dipole_density
+#print axioms PlasmaLean.Circular.CoilControl.layer_approx
+#print axioms PlasmaLean.Circular.CoilControl.dipole_approx
+#print axioms PlasmaLean.Circular.CoilControl.detect
+#print axioms PlasmaLean.Circular.CoilControl.sheet_to_sources
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle
