@@ -508,6 +508,8 @@ public import PlasmaLean.Theory.Fields.LipschitzLabel
 public import PlasmaLean.Theory.Fields.PiecewiseTube
 public import PlasmaLean.Theory.Kinetic.CylindricalDrift
 public import PlasmaLean.Theory.Kinetic.LabelDrift
+public import PlasmaLean.Theory.Kinetic.PeriodAveraging
+public import PlasmaLean.Theory.Kinetic.VacuumParallel
 public import PlasmaLean.Theory.Kinetic.ElectricBand
 public import PlasmaLean.Theory.Kinetic.VacuumLittlejohnLocal
 public import PlasmaLean.Theory.Kinetic.VacuumLittlejohnWindow

@@ -19,7 +19,7 @@
 | Status | Stages 1 and 2a done. Stage 3 forward: **all 332 slabs compiled** at radius 3·10⁻⁴ and joined into one chain from slab 0 (direct `lean` compile, then rebuilt under `lake` from the repository archive at commit `880c2fe` and audited on 28 November 2026: 11,290 modules, 605,245 declarations, standard axioms only; `generated/qa2r_wide/replay-report.json`). Stage 2b: compiled on 28 November 2026 up to the two-sided tube structure for QA2R on toroidal angles (−3.5, 3.5) (`DommaschkWideTubeRows000Tube.tube`, `isOpen_region`), Stage 4: done on 28 November 2026 (`DommaschkWideTubeRows000Orbit.stays_in_tube`: a QA2R guiding centre born in the tube stays there and its label moves at most κt, for about 1.5·10⁻⁶ s at the illustrative electron scale). Stage 5: a formal `BandContract` instance was proved on 28 November 2026 with recorded caveats (support defined through the reference, envelope-size excursion, horizon about 10⁻⁶ s). |
 | Lean evidence | Stage 2a: `PlasmaLean/Theory/Fields/BackwardDistance.lean` (default build): `LowerOneSidedOn`, `lowerOneSidedOn_of_jacobian`, `norm_sub_le_exp_mul_of_lower`, `norm_sub_le_exp_sum_mul_of_lower` (chain over slabs), sharpness example `norm_exp_smul_sub_zero_eq`. Standard axioms only. Stage 3, field-independent parts (on demand, in `scripts/check_axioms_heavy.lean`): `PositionFrameWideChain.Steps.trajectory` (a chain over `PositionFrameWide.valid`, no small-radius limits) and `DommaschkJacobianLower.spatial_log_norm_lower_of_bounds`, `spatial_log_norm_abs_of_bounds` (lower and two-sided bounds from the same trace and disk data). Mean-value step (default build): `FrameJacobianVariation.abs_quad_sub_le`, `abs_quad_le_of_center`, `directional_bound_of_basis`. Field-specific second derivatives (on demand): `DommaschkJacobianSecond.secondEntry`, `entry_derivative`, `velocityHessian`, `jacobian_derivative`, `abs_quad_le_of_center`, `abs_quad_le_of_central_bounds` (forward clock only). |
 | Audit evidence | Not audited. Numerics: `scripts/dommaschk_kam/screen_wide_tube.py`, `scripts/dommaschk_kam/results/wide_tube_20261127.json`. |
-| Last updated | 28 November 2026 |
+| Last updated | 29 November 2026 (direct method stopped by user decision; successor N-222) |
 
 ## Target (default choice, to be confirmed)
 
@@ -174,7 +174,7 @@ New side conditions of `stays_in_tube` and `exists_orbit_stays_in_tube`: κ ≥ 
 - *Cost.* 16 boxes per slab multiply the dominant cost (second-derivative enclosures) by about 16: of the order of 2,700 CPU-hours, about five days on this machine, before the extra field certificates.
 - *Ceiling.* Even at that cost the direct method reaches at most about one half bounce, and its bound grows linearly in time, so it cannot give many bounces. The banana excursion itself is bounded (25 ε), which only an averaged estimate with a corrector can use (N-206 `stays_inside_of_correction`, N-210).
 
-**Decision pending (user).** Whether to spend that compute on a half-bounce statement by the direct method, or to turn to the averaged estimate.
+**Decision (user, 29 November 2026).** The direct method stops here. The orbit theorem of stage 4 stays as the single-tube result, no wider tube is compiled, and the work turns to the averaged estimate ([N-222](bounce-action-averaging.md)).
 
 ## Stage 5: a formal band-form instance, 28 November 2026 (compiled Lean, standard axioms)
 
