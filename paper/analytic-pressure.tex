@@ -92,6 +92,21 @@ For $t_1,t_2$ in this dyadic interval, hold $\omega(t_1)$ fixed and integrate th
 \]
 for some $c_0>0$. The inverse on the image thus multiplies lengths by at most $C h^{1-k}$. The excluded windings there have length $O(h^{3k/2})$. Hence the drops whose root lies in a gap have measure $O(h^{1+k/2})$ on this interval. Summing over successively halved intervals proves the density assertion for $T=\{t>0:\omega(t)\in\mathcal D\}$ restricted to sufficiently small $t$. At these roots the actual potential has zero poloidal increment.
 
+\paragraph{A finite difference proof of density one.}
+We give the version verified in Lean. It uses only scalar bounds on the interpolated period. Suppose \eqref{windorder} holds on a fixed interval about $\iota$ for all small positive $t$. Suppose also that $|b(\iota,t)|\le Kt^k$, that $|\partial_t b(\iota,t)|\ge 2c h^{k-1}$ for $h/2<t\le h$ and that the pressure derivatives through order $k+1$ exist with a uniform bound at the highest order. Here $k\ge1$, $K,c>0$ and $h$ is sufficiently small. The index in \lean{DropJet}{DropJet} is $k-1$. We need no derivatives in the winding.
+
+For $r>0$ suppose $|f|\le H$ and $|f^{(n+1)}|\le M$ on $[x,x+nr]$. Then
+\[
+ |f'(x)|\le C_n H/r+M r^n.
+\]
+For $n=0$ take $C_0=1$. To pass from $n$ to $n+1$, use the longer interval $[x,x+(n+1)r]$ and choose $0<d<r$ by the mean value theorem so that $|f'(x+d)|\le2H/r$. On the shorter interval the function $f(\cdot+d)-f$ has absolute value at most $2H$ and its derivative of order $n+1$ is bounded by $Mr$. The induction hypothesis bounds $|f'(x+d)-f'(x)|$, giving $C_{n+1}=2+2C_n$ as in \lean{DropDifference}{finite_difference}.
+
+By \eqref{windorder} the roots lie within $(K/l)h^k$ of $\iota$, as in \lean{DropLaw}{DropLaw.roots}. For $\omega$ in this range take $f=b(\omega,\cdot)-b(\iota,\cdot)$. We have $H=L'(K/l)h^k$ throughout a fixed pressure interval. Use $n=k$ and $r=Bh$ with $B$ fixed and large. The first term is at most $\varepsilon h^{k-1}/2$ by the choice of $B$. The second is at most as large for sufficiently small $h$ (\lean{DropTiny}{tiny_first}). In particular $|\partial_t b(\omega,t)|\ge c h^{k-1}$ on the dyadic interval by \lean{DropJet}{DropJet.law}.
+
+The mean value argument of \lean{DropSlope}{drop_slope} now gives the same inverse Lipschitz bound as above. The exponent-one bound $2\gamma/j$ at $\iota$ gives discarded winding length $o(h^k)$ by \lean{GapDensity}{gap_density}. Pulling this set back costs a factor $O(h^{1-k})$, leaving excluded pressure length $o(h)$ in the dyadic interval. Summing the geometric tail gives outer measure $o(h)$ for the drops in $(0,h]$ with no retained zero (\lean{DropZero}{DropLaw.density}). A measurable hull of the excluded set has the same measure on these intervals. Its complement among positive drops therefore supplies a measurable set of density one by \lean{DropMeasure}{drop_measure}.
+
+The theorem \lean{DropSelection}{select_drop} also covers $b(\iota,t)=0$ throughout a small positive interval. For every selected drop it gives an irrational retained winding with zero period and any additional property supplied at such zeros for all sufficiently small drops. The analytic iteration, the verification of the scalar hypotheses for its period and the sharper power estimate above remain arguments on paper.
+
 \subsection{Maximality and the vacuum on the other side}
 Along a lifted characteristic parametrized by $u$, the angular velocity maps under $\dd K$ to a positive multiple of $O$. Consequently $F$ gains exactly the length for the metric $A_t$. Every dominated lift $G$ of zero poloidal increment gains at most that length by subdivision. Thus $G-F$ is nonincreasing along this line. Since it is a bounded periodic part plus a linear function of $u$, the period of $G$ cannot exceed that of $F$. The latter is dominated by \eqref{balance}, so its period is maximal. At equal periods recurrence and density force the periodic difference to be constant. No local strict margin is possible along a characteristic, proving the anchor assertion.
 
