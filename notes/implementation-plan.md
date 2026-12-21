@@ -4555,3 +4555,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,165 project modules. The in
 [The scaling proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCurrentScale.lean) takes \(u=v^2\), \(L=\sqrt{\mu(P-Q)}/v^3\). Then \(L^2u^3=\mu(P-Q)\) and \(|\beta|<Cv^4\), so the physical current tends to zero with \(v\). This first sheet still needs a compatible second interface for the continued field to cancel the current.
 
 The targeted Lean 4.36.0 dependency closure covers 1,167 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,130 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exact current cancellation on a common torus
+
+[The coincident construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoincidentConstruction.lean) realizes the two pressure laws for \(P>Q>H\) at an arbitrarily large common amplitude. On the outer seed torus the two meridional circulation jumps are exactly opposite at every azimuth, each nonzero and below any prescribed positive tolerance after division by \(\mu\). Both intermediate and total traces have analytic vacuum extensions.
+
+Write \(u^3=\mu(P-Q)/L^2\) and \(t=\mu(P-H)/L^2\). The total winding moves by less than \(Kt\) from the seed, and the two trace windings differ by between \(u^2/2\) and \(3u^2\). The [two laws](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularCoincidentJump.lean) hold on one torus. Separate weak equilibria share the seed field. A positive-width shell and pointwise angle separation still require proof.
+
+The targeted Lean 4.36.0 dependency closure covers 1,172 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,146 project declarations using only standard Lean axioms. The full library was not rebuilt.

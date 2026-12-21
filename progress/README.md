@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exact current cancellation on a common torus](2026-12-22-progress-18.md)
+
 [22 December 2026 — A prescribed pressure jump with arbitrarily small nonzero current](2026-12-22-progress-17.md)
 
 [22 December 2026 — Nonzero circulation and three-region force balance](2026-12-22-progress-16.md)

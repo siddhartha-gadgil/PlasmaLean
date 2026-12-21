@@ -82,6 +82,7 @@ import PlasmaLean.Design.CircularCollarConstruction
 import PlasmaLean.Design.CircularStressConstruction
 import PlasmaLean.Design.CircularWindingConstruction
 import PlasmaLean.Design.CircularCurrentConstruction
+import PlasmaLean.Design.CircularCoincidentConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -853,6 +854,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.nested_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.winding_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Stress.current_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.sixth_selection
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.joint_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.coincident
+#print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
+#print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.small_current_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.ImmersedSeed.windings

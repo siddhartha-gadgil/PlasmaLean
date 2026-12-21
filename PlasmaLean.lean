@@ -1200,6 +1200,11 @@ public import PlasmaLean.Design.CircularWindingCollar
 public import PlasmaLean.Design.CircularWindingConstruction
 public import PlasmaLean.Design.CircularCurrentScale
 public import PlasmaLean.Design.CircularCurrentConstruction
+public import PlasmaLean.Design.CircularCoincidentDrift
+public import PlasmaLean.Design.CircularCoincidentZero
+public import PlasmaLean.Design.CircularCoincidentScale
+public import PlasmaLean.Design.CircularCoincidentJump
+public import PlasmaLean.Design.CircularCoincidentConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
