@@ -252,7 +252,26 @@ Here $X,X'$ differ by at most $d/2$ from $X_0,X_0'$ evaluated at $\operatorname{
 
 Indeed a finite cover of one period gives a tube for the return derivatives and the frame estimates by \lean{PersistTubeBounds}{trial_bounds}. On the real axis the trial stays in the band and its first coordinate has derivative at least $1/4-d$. The positive reciprocal density and the signed twist give a lower bound $c/M^3$ for the signed shear by \lean{PersistShear}{signed_trial}. Thus the shear cannot cancel in the mean. With $K_*=\max(M^4/\gamma_*,\gamma_* M^3/c)$ its strip norm is at most $\gamma_*K_*$ and its mean has magnitude at least $\gamma_*/K_*$ by \lean{PersistShear}{shear}. This proves \lean{PersistPrepare}{prepare_graph}.
 
-The strip and constants may depend on the selected field. The theorem does not give a common strip as the pressure scale decreases. It prepares the estimates before imposing a divisor condition on the target step. Applying the small-divisor solve at nearby rotations, verifying the intersection argument for the corrected curves and carrying the iteration through to displaced tori remain to be formalized for these returns.
+The strip and constants may depend on the selected field. The theorem does not give a common strip as the pressure scale decreases. It prepares the estimates before imposing a divisor condition on the target step.
+
+\paragraph{Intersection for nearby graphs.}
+Fix one of the lifted returns $T=R_C$ with density $\rho=\rho_C$ and central parametrization $X_0=(H,I)$ as above. We need the intersection of each nearby trial graph with its own image to control the constant omitted by the triangular solve. The required action has an elementary primitive
+\[
+ A(x,y)=\int_{f(x)}^y\rho(x,v)\,\dd v,\qquad
+ \mathcal J(Z)=\int_0^{2\pi} A(Z(s))\,Z_1'(s)\,\dd s .
+\]
+The primitive is periodic in $x$ and strictly increasing in $y$. Since $T$ preserves the central graph, compactness over a period gives a smaller band carried into the original band. For a $C^2$ degree-one lift $Z$ in this smaller band join the graph to the centre by
+\[
+ U(s,a)=\bigl(Z_1(s), f(Z_1(s))+a[Z_2(s)-f(Z_1(s))]\bigr),
+ \qquad 0\le a\le1 .
+\]
+The entire homotopy and its image lie in the original band. On differentiating $\mathcal J(U(\cdot,a))$ in $a$ and integrating by parts, the endpoint terms cancel by periodicity. The remaining integral is that of $\rho(U)\det(\partial_s U,\partial_a U)$. Replacing $U$ by $T\circ U$ leaves it unchanged by the area identity. Both actions vanish at $a=0$, so $\mathcal J(Z)=\mathcal J(T\circ Z)$ by \lean{PersistAction}{action_diff} and \lean{PersistHomotopy}{action_preserved}.
+
+For $Z$ sufficiently close to $X_0$ through one derivative, both angular derivatives are positive. Indeed the central image is a translate of $X_0$ in its parameter and $H'\ge1/4$. Using the angle as variable for both integrals, disjoint graphs would be strictly ordered, contradicting the equality of actions. Thus $T(Z(s))=Z(v)$ for some $s,v$ by \lean{PersistMeet}{meet_of_action} and \lean{PersistGraphHit}{graph_hit}.
+
+For the correction theorem this gives \lean{PersistData}{IntersectionData}. There are $\delta>0$ and a common slope bound for every degree-one trial analytic at each real parameter, real on the real axis and within $\delta$ of $X_0$ in value and first derivative there. Taking $\delta\le1/8$ gives angular derivative at least $1/8$, hence slope bound $8(1+\sup|I'|)$. For any complex return agreeing with $T$ on real points this gives \lean{CorrectionEstimate}{GraphTrace} at every target step. To see why one actual intersection suffices, use the auxiliary map equal to $T$ on the trial graph and the identity elsewhere. It has the same residual there and meets every other graph at a point off the trial graph (\lean{PersistTrace}{hit_trace}). This makes no global intersection claim for $T$.
+
+The theorem \lean{PersistIntersection}{intersecting_return_construction} combines these data with the complex estimates for the same central parametrization on each branch by \lean{PersistIntersectBranch}{IntersectingBranch}. Applying the divisor estimates and iterating within the required neighbourhood to produce displaced invariant curves remain to be formalized for these returns.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
