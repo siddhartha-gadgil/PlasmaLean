@@ -6,6 +6,8 @@ code is organized into a *kernel*, which has the basic models, *sanity checks* f
 proving which increases confidence in the correctness of the kernel, and a library with verified
 functions.
 
+**Working paper** · [Magnetic tori, trapped particles and pressure near a circular magnetic axis](paper/circular-stellarator.pdf) · [LaTeX sources and build instructions](paper/)
+
 **The aim: the stellarator contract** (adopted 30 October 2026). Tokamaks confine plasma with a large
 toroidal plasma current, which brings current-driven instabilities, disruptions and the need for
 current drive; that is why stellarators exist. So the goal is not merely a "non-axisymmetric" or
