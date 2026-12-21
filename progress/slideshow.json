@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-26.md",
+ "report": "2026-12-21-progress-27.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "Fifth-order pressure error with the interior field fixed",
-   "lead": "Four successive corrections preserve zero loop current. At fixed pressure jump the error falls as the inverse eighth power of field amplitude.",
-   "progress": "A contact point constrains the toroidal period of any exact solution. Exact one-sided balance and volume extension remain open.",
+   "title": "Exact pressure balance almost everywhere with the interior fixed",
+   "lead": "For any positive pressure drop a Lipschitz potential gives exact balance almost everywhere. Loop current vanishes on almost every poloidal section.",
+   "progress": "Classical matching requires the maximal toroidal period. Its value is enclosed to fifth order. Regularity and exterior extension remain open.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "473",
+     "value": "490",
      "label": "modules in the targeted audit"
     }
    ],

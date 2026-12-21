@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Exact pressure balance almost everywhere with the interior fixed](2026-12-21-progress-27.md)
+
 [21 December 2026 — Fifth-order pressure error with the interior field fixed](2026-12-21-progress-26.md)
 
 [21 December 2026 — Exact two-sided pressure balance and a core obstruction](2026-12-21-progress-25.md)
