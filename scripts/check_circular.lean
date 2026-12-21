@@ -19,6 +19,7 @@ import PlasmaLean.Design.CircularPressureLaw
 import PlasmaLean.Design.CircularPressureAE
 import PlasmaLean.Design.CircularAngularResponse
 import PlasmaLean.Design.CircularUniformPressure
+import PlasmaLean.Design.CircularPressureChart
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -254,6 +255,9 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.direction_stability
 #print axioms Construction.Flow.IrrationalTorus.uniform_direction
 #print axioms Construction.Flow.IrrationalTorus.uniform_pressure
+#print axioms Construction.Flow.rise_along
+#print axioms Construction.Flow.RisesAlong.chart
+#print axioms Construction.Flow.IrrationalTorus.pressure_chart
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
 #print axioms Construction.Flow.CircleEquation.StepProblem.smooth_circle

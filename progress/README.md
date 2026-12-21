@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — The pressure potential gives a global angular coordinate](2026-12-21-progress-30.md)
+
 [21 December 2026 — Viscosity pressure matching and uniform field control](2026-12-21-progress-29.md)
 
 [21 December 2026 — The exterior field has a common first variation in mean square](2026-12-21-progress-28.md)

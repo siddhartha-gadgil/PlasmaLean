@@ -181,3 +181,11 @@ The targeted Lean 4.36.0 dependency closure covers 500 project modules. The incr
 [The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) selects an anchor where no maximizing potential has local slack, then combines cone comparison with irrational winding. Small corners are still possible. Classical regularity and extension into the exterior remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 522 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,800 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — The pressure potential gives a global angular coordinate
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPressureChart.lean) that for sufficiently small positive pressure jumps the selected potential increases at a uniform positive rate along every seed line, including lines through possible corners. After normalization by its period it is the second coordinate of a bi-Lipschitz change of angles respecting both periods.
+
+[The argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) transfers an almost-everywhere derivative bound to every line and constructs the inverse by matching levels. This gives global control of potential levels. Classical smoothness and exterior extension remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 526 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,811 project declarations using only standard Lean axioms. The full library was not rebuilt.
