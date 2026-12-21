@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Prescribed irrational rotations on the central graph](2026-12-22-progress-25.md)
+
 [22 December 2026 — Invariant magnetic area on a fixed periodic band](2026-12-22-progress-24.md)
 
 [22 December 2026 — Strict twist for both normalized pressure branches](2026-12-22-progress-23.md)

@@ -785,3 +785,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,245 project modules. The in
 The theorem does not require the image to equal the band. Its width measures action in a section chart. The pressure sheets still coincide in physical space. Establishing a displaced invariant torus with the required periods remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,261 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,444 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Prescribed irrational rotations on the central graph
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistDynamics.lean) connects the actual returns to the two prescribed irrational winding labels. For each normalized field satisfying its collar bounds and trace identity, [CentralBranch](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistCentral.lean) gives a regular analytic parametrization of the full outer section curve, injective modulo one turn. The physical return adds 2π times the prescribed winding to this parameter.
+
+[Inverting the winding label](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistLabels.lean) gives a global analytic change of coordinates on the torus. The straight lines in these coordinates [solve the field-line equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPersistMotion.lean), so the conjugacy follows from uniqueness over the full turn. In the section chart each lifted map sends the central graph onto itself by an increasing degree-one homeomorphism.
+
+The two parametrizations may differ. The lift integer and the orientation relating the physical winding label to the chart angle need separate accounting. Neither the central graph nor the common section band supplies a distinct second pressure interface.
+
+The targeted Lean 4.36.0 dependency closure covers 1,273 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 11,478 project declarations using only standard Lean axioms. The full library was not rebuilt.
