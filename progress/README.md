@@ -1,5 +1,7 @@
 # Progress
 
+[21 December 2026 — Two Diophantine interfaces and common pressure drops](2026-12-21-progress-74.md)
+
 [21 December 2026 — Pressure selection from surface equations and periodic analytic extensions](2026-12-21-progress-73.md)
 
 [21 December 2026 — Analytic pressure graphs on the positive azimuthal branch](2026-12-21-progress-72.md)

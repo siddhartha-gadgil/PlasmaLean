@@ -37,10 +37,11 @@ def IrrationalTorus (p : Poly) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
 def torusRadius (R z : ℝ → ℝ → ℝ) (x : ℝ × ℝ) :=
   Metric.infDist (torusMap R z x) PhaseData.mirrorAxis
 
-theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
+theorem small_torus_shift (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
     {τ : ℝ} (ht : τ ≠ 0) (rot : F.RotatingSections τ) {ε : ℝ} (he : 0 < ε) :
     ∃ (R z : ℝ → ℝ → ℝ) (ι : ℝ), IrrationalTorus p R z ι ∧
-      ∀ x, torusRadius R z x ∈ Ioo 0 ε := by
+      (∃ (s r : ℝ) (k : ℤ), s ≠ 0 ∧ GoodFrequency τ s r ∧
+        ι = k - shift τ s r / (2*π)) ∧ ∀ x, torusRadius R z x ∈ Ioo 0 ε := by
   obtain ⟨U,hu,inj⟩ := F.turn_inj hh hp
   have good := (eventually_mem_set.mpr hu).and (F.solution.and
     ((F.turn_shift hh hp).and ((F.turn_regular hh hp 17).and (F.small hh hp (ε/2) (by positivity)))))
@@ -91,7 +92,7 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
     (F.suspend_period Z ι) pr ha inject d.deriv
   refine ⟨fun x t => R (k*t-x) t,fun x t => z (k*t-x) t,k-ι,
     ⟨irr',tor,ip,cl,emb,margin k,⟨Θ,angle⟩,
-      relabel_pressure hf ht hs k sm per (F.suspend_period Z ι) pr ha d.deriv⟩,?_⟩
+      relabel_pressure hf ht hs k sm per (F.suspend_period Z ι) pr ha d.deriv⟩,⟨s,r,k,hs,hf,rfl⟩,?_⟩
   suffices bound : ∀ x t, torusRadius R z (x,t) ∈ Ioo 0 ε from
     fun x => bound (k*x.2-x.1) x.2
   intro x t
@@ -106,5 +107,12 @@ theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
     apply (Real.sqrt_lt (by positivity) he.le).mpr
     nlinarith [sq_lt_sq.mpr (small.1.trans_le (le_abs_self _)),
       sq_lt_sq.mpr (small.2.trans_le (le_abs_self _))]
+
+theorem small_torus (F : Flow p (2*π)) (hh : IsHarmonic p) (hp : Seed.Fits p)
+    {τ : ℝ} (ht : τ ≠ 0) (rot : F.RotatingSections τ) {ε : ℝ} (he : 0 < ε) :
+    ∃ (R z : ℝ → ℝ → ℝ) (ι : ℝ), IrrationalTorus p R z ι ∧
+      ∀ x, torusRadius R z x ∈ Ioo 0 ε := by
+  obtain ⟨R,z,ι,tor,_,rad⟩ := small_torus_shift F hh hp ht rot he
+  exact ⟨R,z,ι,tor,rad⟩
 
 end PlasmaLean.Circular.Construction.Flow

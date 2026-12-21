@@ -541,3 +541,11 @@ The targeted Lean 4.36.0 dependency closure covers 906 project modules. The incr
 The real seed equations and periodic analytic extensions still need to be supplied for the physical torus. The vacuum extension remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 928 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,617 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Two Diophantine interfaces and common pressure drops
+
+[One circular field](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGermConstruction.lean) now carries two Diophantine interfaces with nested cores and two-species width estimates. If the two angular parametrizations are real analytic, their [analytic tangent fields](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGermTrace.lean) realize a common density-one set of normalized pressure drops. Lean constructs the complex extensions and all iteration bounds.
+
+The analytic regularity of the constructed parametrizations and passage from traces to vacuum collars remain open. The finite-time thermal estimates are for the scaled seed field.
+
+The targeted Lean 4.36.0 dependency closure covers 952 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 9,812 project declarations using only standard Lean axioms. The full library was not rebuilt.

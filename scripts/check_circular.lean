@@ -63,6 +63,7 @@ import PlasmaLean.Design.CircularPrepareExistence
 import PlasmaLean.Design.CircularPowerSelection
 import PlasmaLean.Design.CircularMetricSelection
 import PlasmaLean.Design.CircularSlitSelection
+import PlasmaLean.Design.CircularGermConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -630,6 +631,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Surface.controls
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Surface.prepare
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Surface.selection
+#print axioms PlasmaLean.Circular.CoilControl.Newton.liftJet_diag
+#print axioms PlasmaLean.Circular.CoilControl.Newton.local_patch
+#print axioms PlasmaLean.Circular.CoilControl.Newton.ball_unique
+#print axioms PlasmaLean.Circular.CoilControl.Newton.periodic_complexification
+#print axioms PlasmaLean.Circular.CoilControl.Newton.RealSurface.extend
+#print axioms PlasmaLean.Circular.CoilControl.Newton.ImmersedSeed.selection
+#print axioms PlasmaLean.Circular.CoilControl.Newton.density_inter
+#print axioms PlasmaLean.Circular.Construction.Flow.small_torus_shift
+#print axioms PlasmaLean.Circular.Construction.Flow.GoodFrequency.retained_shift
+#print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.immersed
+#print axioms PlasmaLean.Circular.Construction.Flow.small_diophantine_torus
+#print axioms PlasmaLean.Circular.Construction.Flow.diophantine_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2
