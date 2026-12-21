@@ -79,6 +79,7 @@ import PlasmaLean.Design.CircularTubeReduction
 import PlasmaLean.Design.CircularSmoothConstruction
 import PlasmaLean.Design.CircularCauchyConstruction
 import PlasmaLean.Design.CircularCollarConstruction
+import PlasmaLean.Design.CircularStressConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -827,6 +828,25 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.half_agree
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.torus_collar
 #print axioms PlasmaLean.Circular.Construction.Flow.Cauchy.collar_unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.determinant
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.factor_unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.rate_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.core_image
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.core_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.localize
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.weak_jump
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.row_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.row_jump
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.field_tangent
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.seed_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.trace_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.sheet_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.choose_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.dilate
+#print axioms PlasmaLean.Circular.Construction.Flow.Stress.paired_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.sheet_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.LocalTrace.collar
 #print axioms PlasmaLean.Circular.Construction.Flow.vacuum_collar_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.local_vacuum_construction
