@@ -57,7 +57,7 @@ theorem IrrationalTorus.in_domain {P : Poly} {R z : ℝ → ℝ → ℝ} {ι : �
   rw [e]
   exact position_mem _ _ _ (by linarith [(h.2.1 1 one_pos).R_pos s u])
 
-theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
+theorem section_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     ∃ (p : Poly) (θ a b ι κ γ η : ℝ) (R z S w : ℝ → ℝ → ℝ),
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
@@ -66,6 +66,7 @@ theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      (∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ), (∀ x, d.Z x ∈ F.LaunchDomain)) ∧
       ∃ K δ N ε' E g : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧
         ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
         ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
@@ -75,8 +76,10 @@ theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
             ∃ r d β : ℝ, 0 < r ∧ 0 < d ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               SeparatedTraces p S w L μ P Q H (u^3) t x y r d β δ N u ε' E g := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',_,_⟩ :=
-    current_construction ε he small
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,F,d₁,d₂,ds,es,fl,_,_⟩ :=
+    analytic_flow_construction ε he small
+  have ar := d₁.upgrade ds fl d₁.has_competitor
+  have as' := d₂.upgrade es fl d₂.has_competitor
   obtain ⟨r,c,C,δ,N,pr,pc,_,pδ,pN,branch⟩ := o.uniform_branch_of_analytic vac as' in2
   obtain ⟨seed⟩ := o.immersed as'
   have irr := CoilControl.retained_irrational (by linarith [in2.1] : 0 < 2*η) in2.2.2
@@ -84,7 +87,7 @@ theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨d,K,ε',E,pd,pk,pε,pE,T,_,lim,total⟩ := uniform_total o.2.2.2.2.1 vac o.in_domain
     seed in2.1 in2.2.1 in2.2.2
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g/2,pk,pδ,pN,pε,pE,half_pos pg,?_⟩
+    ⟨F,d₂,es⟩,K,δ,N,ε',E,g/2,pk,pδ,pN,pε,pE,half_pos pg,?_⟩
   intro μ P Q H τ M pm pq qh pt
   let k := (P-H)/(P-Q)
   have big : 1 < k := (one_lt_div (sub_pos.mpr pq)).mpr (by linarith)
@@ -141,5 +144,27 @@ theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     rw [zero u,last u]
     simp only [Pi.smul_apply,val,A.period]
     simp [ne]
+
+theorem separated_trace_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
+    ∃ (p : Poly) (θ a b ι κ γ η : ℝ) (R z S w : ℝ → ℝ → ℝ),
+      IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
+      IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
+      (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
+      WidthPair p θ a ∧
+      (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
+      (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
+      AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      ∃ K δ N ε' E g : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧
+        ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
+        ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
+          L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
+          ∃ x ∈ CoilControl.retained η 3, ∃ y ∈ CoilControl.retained η 3,
+            Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
+            0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
+            ∃ r d β : ℝ, 0 < r ∧ 0 < d ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+              SeparatedTraces p S w L μ P Q H (u^3) t x y r d β δ N u ε' E g := by
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',_,out⟩ :=
+    section_trace_construction ε he small
+  exact ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',out⟩
 
 end PlasmaLean.Circular.Construction.Flow
