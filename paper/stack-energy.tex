@@ -1,0 +1,55 @@
+\subsection{Can the two interfaces move together?}\label{stackenergy}
+
+There is a difficulty with applying the wall argument twice. The second pressure surface can move, so it cannot be used as a fixed conductor in the estimate at the first surface. We first fix the gap between the two surfaces and then let the outer wall approach the second one.
+
+Write $\Omega_0,\Omega_1,\Omega_2$ for the core, the plasma annulus and the vacuum up to the wall. Their physical fields are $Y_0,Y_1,Y_2$, and their pressures are $p_1>p_2>0$ and zero, respectively. The normal on $\Sigma_j$ points from $\Omega_{j-1}$ into $\Omega_j$, for $j=1,2$. Write $f_j$ for the normal displacement there, common to the two sides. Keep the plasma fluxes frozen in each region and the two vacuum cut fluxes fixed as in Section~\ref{wallstability}. By the argument for \eqref{wallflux}, the Eulerian variations $Q_i$ satisfy
+\begin{equation}\label{stackflux}
+ \int_{\Omega_i}\alpha(Q_i)\,\dd V
+ =\sum_{\substack{j=1,2\\\Sigma_j\subset\partial\Omega_i}}
+ \sigma_{ij}\int_{\Sigma_j} f_j\,\alpha(Y_i)\,\dd S,\qquad
+ \sigma_{ij}=\begin{cases}+1&i=j,\\-1&i=j-1.\end{cases}
+\end{equation}
+We use all $C^1$ closed one-forms up to the boundary, independently on each region. This regularity suffices for the pairing argument and allows transport by $C^2$ diffeomorphisms. The wall is fixed. We prove an estimate for all $L^2$ data satisfying \eqref{stackflux}, even when they are not induced by a displacement. Set
+\[
+ E=\sum_{i=0}^2\|Q_i\|_{L^2(\Omega_i)}^2,\qquad
+ D=\sum_{j=1}^2\|f_j\|_{L^2(\Sigma_j)}^2.
+\]
+
+\begin{lemma}\label{stackgap}
+Suppose the fields on opposite sides of each interface are linearly independent at every point and the outer trace on each admits straight angles with irrational winding. Fix $\Sigma_1$ and the fields $Y_0,Y_1$ up to and across it on their respective sides, with $Y_1$ defined in a fixed outer collar. For any $\epsilon>0$, take $\Sigma_2$ sufficiently close to $\Sigma_1$, then fix $\Sigma_2,Y_2$ and take the conducting wall sufficiently close to $\Sigma_2$. With these choices,
+\[
+ D\le\epsilon E,\qquad
+ \sum_{j=1}^2\|f_j\|_{H^{1/2}(\Sigma_j)}^2\le C E .
+\]
+These estimates also hold for sufficiently small smooth perturbations of the chosen configuration, allowing a larger $C$. The perturbations need not preserve the straight angles.
+\end{lemma}
+
+\begin{proof}
+We use two compactness observations. First, for each fixed interface the two equations on its sides give
+\begin{equation}\label{stackhalf}
+ \|f_j\|_{H^{1/2}}^2\le C_j\big(E+\|f_j\|_{L^2}^2\big).
+\end{equation}
+Indeed take $\alpha=\dd\psi$ in \eqref{stackflux} with support in a fixed tubular neighbourhood of that interface missing the other moving surface. The extension used in \eqref{fluxhalf}, with zero graph height, bounds $\operatorname{div}_{\Sigma_j}(f_jY_i)$ in $H^{-1/2}$ by $C E^{1/2}$ for each adjacent field. Restriction of the extension to the vacuum costs nothing even when the wall approaches. Inverting the two tangential directions and treating the derivatives of the coefficients as terms of order zero gives \eqref{stackhalf} as before. For fixed interfaces the constants are uniform in the wall position. Thus bounded $E+D$ gives subsequential strong $L^2$ convergence of the displacements by compact Sobolev embedding.
+
+Second, suppose that the region outside the last interface shrinks to that interface while the interface and its outer field are fixed. For bounded $E$ the integral on the left of \eqref{stackflux} there tends to zero for every fixed smooth closed form on the collar by Cauchy--Schwarz. In straight angles $(a,u)$ let the outer field times surface density be $q(\omega,1)$ with $q>0$. For a limiting displacement $f$ the exact forms give $D_\omega(q f)=0$ in distributions. Irrationality kills every nonconstant Fourier mode. The form $\dd u$ kills the mean, so $f=0$.
+
+Apply these observations first to the problem with only $\Sigma_1$ moving and $\Sigma_2$ serving as fixed wall. In this problem we use just the first two regions and omit $f_2$ from the identities. The tube for \eqref{stackhalf} now has no second moving surface to avoid. For all sufficiently small first gaps,
+\[
+ \|f_1\|_{L^2}^2\le(\epsilon/8)
+      \big(\|Q_0\|_{L^2}^2+\|Q_1\|_{L^2}^2\big).
+\]
+Otherwise normalize the left side to one along a sequence of gaps tending to zero. Compactness gives a limit of norm one, whereas the shrinking annulus forces that limit to vanish.
+
+Fix such a first gap. If $D\le(\epsilon/2)E$ fails for arbitrarily close outer walls, normalize $D=1$ along a sequence of such walls approaching $\Sigma_2$. Now \eqref{stackhalf} applies at both interfaces, with constants possibly depending on the first gap. The second observation gives $f_2\to0$ along a subsequence, while $f_1$ tends strongly to a limit of norm one. The variations $Q_0,Q_1$ have weak limits on the two fixed regions. Passing to the limit in their identities gives exactly the first problem with fixed outer face, since the $f_2$ term disappears. By weak lower semicontinuity the limiting magnetic cost is at most $2/\epsilon$. The first-gap estimate gives $1\le1/4$, a contradiction.
+
+Finally fix both gaps. For a sequence of configurations converging through two derivatives, identify the regions by diffeomorphisms tending to the identity through two derivatives and suppose $D=1$, $E<1/\epsilon$. The bounds in \eqref{stackhalf} are uniform by independence and positive separation. Pull back the displacements as scalars and the variations as fluxes, using the Jacobian times the inverse differential. Test with transported closed forms. Strong convergence on the surfaces and weak convergence of the fluxes give \eqref{stackflux} in the limiting domains, with $D=1$ and $E\le1/\epsilon$. This contradicts the bound with constant $\epsilon/2$. The second estimate follows from \eqref{stackhalf}.
+\end{proof}
+
+For the energy, repeat the subtraction in \eqref{wallvariation} in each region. The pressure is constant in each plasma component, and the two tractions cancel separately at each moving surface. Thus for smooth ideal variations with plasma displacements $\xi_0,\xi_1$,
+\[
+ 2\mu_0\delta W=E+
+ \mu_0\gamma\sum_{i=0}^1 p_{i+1}\|\operatorname{div}\xi_i\|_{L^2(\Omega_i)}^2
+ +\sum_{j=1}^2\int_{\Sigma_j}
+ \big(\mathrm{II}_j(Y_{j-1},Y_{j-1})-\mathrm{II}_j(Y_j,Y_j)\big) f_j^2\,\dd S .
+\]
+The second fundamental forms use the indicated outward normals. Let $K$ bound the absolute values of the two surface coefficients. Such a bound can be taken before choosing the first gap when the second surface and its two traces stay bounded in $C^2$ and $C^0$, respectively, in regular charts converging to the first surface. Increase it to allow small perturbations. Taking $\epsilon$ with $K\epsilon<1/2$ gives $2\mu_0\delta W\ge E/2$, retaining also the compression terms. The form controls both normal displacements in $H^{1/2}$. There is no claim of a gap uniform in the layer widths, or of positivity on neutral interior motions.
