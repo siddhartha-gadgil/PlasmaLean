@@ -32,6 +32,18 @@ The analytic trace $O$ has $|O|^2=|\V|^2+2t$, an analytic straightening label an
 \]
 by \lean{WindingTrace}{WindingTrace.period}. The local extension and gluing argument uses only the differential of the potential. Thus \lean{WindingCollar}{WindingTrace.collar} gives a unique analytic vacuum extension on a metric thickening of positive radius for each chosen trace. The radius may depend on $u$. The constructions on the two tori are independent.
 
+\paragraph{A weak equilibrium at prescribed pressure jump.}
+On the outer seed torus fix $P>Q$, $\mu_0>0$, a current tolerance $\tau>0$ and any amplitude threshold $M$. Put
+\[
+ D=\sqrt{\mu_0(P-Q)},\qquad u=v^2,\qquad L=D/v^3,\qquad v>0.
+\]
+Then $L^2u^3=\mu_0(P-Q)$. The scaled jump in squared field strength is exactly $2\mu_0(P-Q)$. Both fields are tangent, so \lean{CurrentScale}{winding_balance} gives weak magnetic and stress balance with pressure $P$ inside the core and $Q$ in the exterior collar. The interior period is zero. The exterior period gives, up to orientation,
+\[
+ 0<|I|=\frac{2\pi L|b|}{\mu_0}
+ <\frac{2\pi DC}{\mu_0}v.
+\]
+Thus small enough $v$ gives $L>M$ and $|I|<\tau$ simultaneously by \lean{CurrentScale}{current_scale}. The conclusion of \lean{CurrentConstruction}{small_current_construction} is existence at an arbitrarily large amplitude. Its \lean{CurrentScale}{CurrentSheet} records the weak equilibrium and both periods for this single interface. It does not supply a return sheet or a conducting wall.
+
 \paragraph{Direction and current.}
 Put $t=\mu_0p_i/L^2$ and $\delta=\omega-\iota$. Then $L|b|$ lies between positive constant multiples of $t^{1/6}$ for fixed $p_i$. The preceding argument controls a period. For wall stability we also need a pointwise direction estimate, which we derive on paper. Write $H_{pp,0}$ for the seed value at $(x,u,F_{0,x},0)$ and $A=\langle H_{pp,0}\rangle>0$. Uniformly in the original labels we have
 \begin{equation}\label{separationwall}
