@@ -205,3 +205,11 @@ The targeted Lean 4.36.0 dependency closure covers 526 project modules. The incr
 [The selected viscosity solution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) has a continuous surface gradient on its differentiability set. It is continuously differentiable everywhere exactly when its negative also solves the viscosity equation. Establishing this reverse equation and extending the field into the exterior remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 535 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,846 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 21 December 2026 — Critical anchors meet every toroidal section
+
+[Lean proves](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularPhaseRamp.lean) that every Lipschitz phase with one toroidal turn and zero poloidal increment takes every value on the critical anchor set. All maximal-period lifts give the same field at these anchors.
+
+[For every angular resolution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularAnchorDensity.lean) a single pressure threshold works for the entire torus. At every smaller positive jump, each point is within that resolution of an anchor. The threshold depends on the resolution. Holes at fixed positive jump, classical regularity and exterior extension remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 541 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 5,866 project declarations using only standard Lean axioms. The full library was not rebuilt.

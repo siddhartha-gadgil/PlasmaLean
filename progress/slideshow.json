@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-21",
- "report": "2026-12-21-progress-31.md",
+ "report": "2026-12-21-progress-32.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular family has two local thermal contracts. Device-scale C2 and operating temperature remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Q-41 · circular construction in Lean",
-   "title": "All maximal pressure potentials agree to first order at critical anchors",
-   "lead": "On a nonempty closed set all maximal lifts give the same continuous field with exact pressure balance. Global continuous differentiability is equivalent to reversibility.",
+   "title": "Critical anchors meet every toroidal section",
+   "lead": "Anchors occur on every toroidal section. For each angular resolution every point has an anchor that close at sufficiently small pressure jumps.",
    "progress": "Small corners remain possible. Classical matching and exterior extension are open.",
    "boundary": "Device scales, broader thermal coverage, finite pressure and coils remain open.",
    "metrics": [
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "535",
+     "value": "541",
      "label": "modules in the targeted audit"
     }
    ],
