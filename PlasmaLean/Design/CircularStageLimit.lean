@@ -32,13 +32,14 @@ private theorem Stage.lip {Y : ℝ → Plane} {c : ℝ} (h : Stage τ s r δ E k
 /-- Successive stages give a genuine translated invariant circle. The
 summable majorant follows from linear growth of the cut sizes, which is
 already implied by their doubling. -/
-theorem stage_limit_c17 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
+theorem stage_limit_graph (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
     (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
     (start : Stage τ s r δ E k 0 0)
     (advance : ∀ l : ℕ, k ≤ l → ∀ Y c, Stage τ s r δ E l Y c →
       ∃ Z b, Stage τ s r δ E (Schedule.nextSize l) Z b ∧
         ∀ t, ‖Z t-Y t‖ ≤ 1/(l:ℝ)^2 ∧ |b-c| ≤ 1/(l:ℝ)^2) :
-    CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E := by
+    CircleSolutionWith (fun H V => (ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) ∧
+      (∀ x y, |(H x - x) - (H y - y)| ≤ |x-y|/2) ∧ (∀ x, |V x| ≤ 1/2)) τ s r E := by
   let State := {p : ℕ × (ℝ → Plane) × ℝ // k ≤ p.1 ∧ Stage τ s r δ E p.1 p.2.1 p.2.2}
   have step (p : State) : ∃ q : State, q.val.1 = nextSize p.val.1 ∧
       ∀ t, ‖q.val.2.1 t - p.val.2.1 t‖ ≤ 1/(p.val.1:ℝ)^2 ∧
@@ -74,15 +75,16 @@ theorem stage_limit_c17 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
   have bound (n : ℕ) : 1/(l n:ℝ)^2 ≤ a n :=
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) (size n) 2)
   have con (n : ℕ) : Continuous (Y n) := ((h n).smooth 0).continuous
+  have vertical (n : ℕ) (t : ℝ) : |V n t| ≤ 1/2 := by
+    have b := (norm_snd_le _).trans ((h n).size t)
+    rw [Real.norm_eq_abs] at b
+    exact b.trans ((sub_le_self _ (by positivity)).trans hd)
   refine circle_limit_with (U := U) (V := V) (c := c) hr ce
     (fun n => (con n).fst) (fun n => (con n).snd)
     (fun n t => congrArg Prod.fst ((h n).period t))
     (fun n t => congrArg Prod.snd ((h n).period t))
     ?_ (fun n => (h n).lip hd) sa ?_ ?_ ?_
-  · intro n t
-    have b := (norm_snd_le _).trans ((h n).size t)
-    rw [Real.norm_eq_abs] at b
-    exact b.trans ((sub_le_self _ (by positivity)).trans (hd.trans (by norm_num)))
+  · exact fun n t => (vertical n t).trans (by norm_num)
   · intro n t
     have b : ‖Y (n+1) t - Y n t‖ ≤ a n := ((hn (seq n)).2 t).1.trans (bound n)
     rw [Prod.norm_def,max_le_iff,Prod.fst_sub,Prod.snd_sub,Real.norm_eq_abs,Real.norm_eq_abs] at b
@@ -120,7 +122,23 @@ theorem stage_limit_c17 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
       exact ⟨hn t,hm t⟩
     have sm := uniform_c17 (fun n => (h n).smooth) (fun n => (h n).period)
       (fun n j hj t => ((h n).low j hj t).trans ((sub_le_self _ (by positivity)).trans hd)) lim
-    exact ⟨contDiff_id.add sm.fst,sm.snd⟩
+    refine ⟨⟨contDiff_id.add sm.fst,sm.snd⟩,?_,?_⟩
+    · intro x y
+      simp only [add_sub_cancel_left]
+      exact le_of_tendsto ((hu.tendsto_at x).sub (hu.tendsto_at y)).abs
+        (Eventually.of_forall fun n => (h n).lip hd x y)
+    · exact fun t => le_of_tendsto (hv.tendsto_at t).abs
+        (Eventually.of_forall fun n => vertical n t)
+
+theorem stage_limit_c17 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
+    (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)
+    (start : Stage τ s r δ E k 0 0)
+    (advance : ∀ l : ℕ, k ≤ l → ∀ Y c, Stage τ s r δ E l Y c →
+      ∃ Z b, Stage τ s r δ E (Schedule.nextSize l) Z b ∧
+        ∀ t, ‖Z t-Y t‖ ≤ 1/(l:ℝ)^2 ∧ |b-c| ≤ 1/(l:ℝ)^2) :
+    CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E := by
+  obtain ⟨H,V,b,⟨smooth,_⟩,rest⟩ := stage_limit_graph hk hd hr ce start advance
+  exact ⟨H,V,b,smooth,rest⟩
 
 theorem stage_limit_c2 (hk : 2^64 ≤ k) (hd : δ ≤ 1/2) (hr : r ∈ Icc 2 4)
     (ce : ∀ x : Plane, x.2 ∈ Icc 1 5 → ContinuousAt E x)

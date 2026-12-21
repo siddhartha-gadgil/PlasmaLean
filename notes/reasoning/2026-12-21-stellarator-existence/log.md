@@ -569,3 +569,15 @@ For any analytic solution with strictly increasing angular lift and the stated a
 The finite solutions have yet to be upgraded or replaced by analytic ones. Pointwise real analyticity alone gives no uniform complex estimates as the scale tends to zero. Vacuum continuation remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 988 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,046 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — One analytic germ per invariant graph
+
+[The graph reduction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphGerm.lean) gives exact invariant graphs for both sections. The [stage limit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStageLimit.lean) retains the half-Lipschitz angular correction and half-unit action displacement. Thus $1/2\le H'\le3/2$ and $3/2\le I\le9/2$. [The divisor estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGoodDivisors.lean) holds at exponent two for all nonzero signed modes.
+
+[The shear integral](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphShear.lean) is nonzero for every positive continuous weight. [The graph frame](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphFrame.lean) has the claimed triangular derivative provided the linearized return preserves the corresponding weighted area along the graph. This preservation in the lifted coordinates still needs proof.
+
+[Propagation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularGraphPropagation.lean) carries one analytic germ forward by the analytic return. For any target parameter, the backward irrational orbit meets that open set of germs modulo a period. The resulting global analyticity gives both analytic interfaces and the common pressure conclusion if one germ exists on each graph.
+
+Theorem 50 of [González-Enríquez and de la Llave](https://empslocal.ex.ac.uk/people/staff/mag208/publications/GdlL07.pdf) motivates looking for a regularity upgrade at fixed scale. The arithmetic and slope estimates alone do not establish its geometric and analytic hypotheses. Existence of the germs and vacuum continuation remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 996 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 10,112 project declarations using only standard Lean axioms. The full library was not rebuilt.

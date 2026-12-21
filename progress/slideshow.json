@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-2.md",
+ "report": "2026-12-22-progress-3.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Analytic twist errors and transfer of translated circles",
-   "lead": "Both twist equations have analytic errors at interior actions and C¹⁷ solutions.",
-   "progress": "Lean transfers analytic solutions to the original tori. Proving that such solutions exist remains open.",
+   "title": "One analytic germ per invariant graph",
+   "lead": "Both invariant graphs have angular derivative between 1/2 and 3/2.",
+   "progress": "Analyticity at one point propagates around each graph. Existence of those two germs remains open.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "988",
+     "value": "996",
      "label": "modules in the targeted audit"
     }
    ],

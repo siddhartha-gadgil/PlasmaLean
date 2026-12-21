@@ -67,6 +67,7 @@ import PlasmaLean.Design.CircularGermConstruction
 import PlasmaLean.Design.CircularRigidConstruction
 import PlasmaLean.Design.CircularPicardConstruction
 import PlasmaLean.Design.CircularCircleReduction
+import PlasmaLean.Design.CircularGraphGerm
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -678,6 +679,16 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.competitor_of_circle
 #print axioms PlasmaLean.Circular.Construction.Flow.SectionWitness.reduce_circle
 #print axioms PlasmaLean.Circular.Construction.Flow.analytic_circle_reduction
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleEquation.stage_limit_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleEquation.StepProblem.graph_circle
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleEquation.slope_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.good_divisors
+#print axioms PlasmaLean.Circular.Construction.Flow.mean_twist_ne_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.CircleInput.graph
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.propagate
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.regular
+#print axioms PlasmaLean.Circular.Construction.Flow.InvariantGraph.frame
+#print axioms PlasmaLean.Circular.Construction.Flow.graph_germ_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.linked_construction
 #print axioms Construction.Flow.CircleEquation.uniform_c2
 #print axioms Construction.Flow.CircleEquation.stage_limit_c2

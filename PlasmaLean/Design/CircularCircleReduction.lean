@@ -22,7 +22,7 @@ open PlasmaLean.Circular.CoilControl.Newton
 def CircleInput (τ s r : ℝ) (E : Plane → Plane) :=
   τ ≠ 0 ∧ s ≠ 0 ∧ GoodFrequency τ s r ∧ SmallError 2 |τ| 1 5 E ∧
   MeetsGraphs 1 5 (twistStep τ s E) ∧ AnalyticOnNhd ℝ E (univ ×ˢ Ioo (1:ℝ) 5) ∧
-  CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
+  CircleSolutionWith GraphBounds τ s r E
 
 theorem SectionWitness.reduce_circle {p : Poly} {F : Flow p (2*π)}
     {R z : ℝ → ℝ → ℝ} {ι : ℝ} (d : SectionWitness F R z ι) :

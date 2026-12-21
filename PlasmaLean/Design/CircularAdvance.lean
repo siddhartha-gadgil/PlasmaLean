@@ -71,12 +71,16 @@ def StepProblem (τ : ℝ) : Prop :=
       ∀ E : Plane → Plane, SmallError 300 ε 1 5 E →
       ∀ k ≥ K, ∀ Y c, Stage τ s r δ E k Y c → ∃ W ξ h b, Estimates τ s r c E k Y W ξ h b
 
-def SmoothCircleProblem (τ : ℝ) : Prop :=
+def GraphBounds (H V : ℝ → ℝ) : Prop :=
+  (ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) ∧
+  (∀ x y, |(H x - x) - (H y - y)| ≤ |x-y|/2) ∧ (∀ x, |V x| ≤ 1/2)
+
+def GraphCircleProblem (τ : ℝ) : Prop :=
   ∃ (n : ℕ) (ε : ℝ), 0 < ε ∧ ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ r, GoodFrequency τ s r →
     ∀ E : Plane → Plane, SmallError n ε 1 5 E →
-      CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
+      CircleSolutionWith GraphBounds τ s r E
 
-theorem StepProblem.smooth_circle (step : StepProblem τ) : SmoothCircleProblem τ := by
+theorem StepProblem.graph_circle (step : StepProblem τ) : GraphCircleProblem τ := by
   obtain ⟨δ,ε,K,hδ,hd,he,steps⟩ := step
   obtain ⟨k,hk⟩ := exists_nat_gt (max (max (K:ℝ) (2^64)) (max (1/δ) (max (|τ|+1) tailConstant)))
   simp only [max_lt_iff] at hk
@@ -96,13 +100,25 @@ theorem StepProblem.smooth_circle (step : StepProblem τ) : SmoothCircleProblem 
   have ini := Stage.initial (τ := τ) (s := s) ((div_le_iff₀ kp).mpr
     (by rw [mul_comm]; exact (div_le_iff₀ hδ).mp inv.le)) hf.1 sm
     ((min_le_right _ _).trans (min_le_right _ _))
-  apply stage_limit_c17 kg hd hf.1 (fun x hx => (sm₂.second x hx).1.continuousAt) ini
+  apply stage_limit_graph kg hd hf.1 (fun x hx => (sm₂.second x hx).1.continuousAt) ini
   intro l hl Z d hZ
   have le : e ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
   obtain ⟨_,_,_,_,a⟩ := hstep r hf E sm' l
     ((show K ≤ k by exact_mod_cast big.le).trans hl) Z d hZ
   have hkl : (k:ℝ) ≤ l := by exact_mod_cast hl
   exact a.advance hZ (kg.trans hl) hd hf.1 hs sm₂ ⟨ep.le,le⟩ (by linarith) (tail.le.trans hkl)
+
+def SmoothCircleProblem (τ : ℝ) : Prop :=
+  ∃ (n : ℕ) (ε : ℝ), 0 < ε ∧ ∀ᶠ s : ℝ in 𝓝[≠] 0, ∀ r, GoodFrequency τ s r →
+    ∀ E : Plane → Plane, SmallError n ε 1 5 E →
+      CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
+
+theorem StepProblem.smooth_circle (step : StepProblem τ) : SmoothCircleProblem τ := by
+  obtain ⟨n,ε,he,solve⟩ := step.graph_circle
+  refine ⟨n,ε,he,?_⟩
+  filter_upwards [solve] with s sol r hf E sm
+  obtain ⟨H,V,b,h,rest⟩ := sol r hf E sm
+  exact ⟨H,V,b,h.1,rest⟩
 
 theorem StepProblem.circle (step : StepProblem τ) : CircleProblem τ := by
   obtain ⟨n,ε,he,solve⟩ := step.smooth_circle

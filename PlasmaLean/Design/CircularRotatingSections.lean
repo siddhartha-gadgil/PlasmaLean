@@ -109,7 +109,7 @@ structure SectionLift (F : Flow p (2*π)) (A B τ s : ℝ) (Z : ℝ → Plane) w
   inside : ∀ t, I t ∈ Icc 1 5
   chart : ∀ t, Z t = e.symm (s • polarPoint A B (X t,I t))
   finite : ∀ r, GoodFrequency τ s r →
-    CircleSolutionWith (fun H V => ContDiff ℝ 17 H ∧ ContDiff ℝ 17 V) τ s r E
+    CircleSolutionWith GraphBounds τ s r E
 
 theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     (hh : IsHarmonic p) (hp : Seed.Fits p) (hA : 0 < A) (hB : 0 < B)
@@ -117,7 +117,7 @@ theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     (ht : τ ≠ 0) {S : Set ℝ} (hS : S ∈ 𝓝[≠] 0) :
     g.RotatingSectionsWith τ (fun s _ Z => s ∈ S ∧ Nonempty (SectionLift g A B τ s Z)) := by
   intro U hu
-  obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.smooth_circle
+  obtain ⟨n,ε,he,solve⟩ := (correction_problem ht).step.graph_circle
   obtain ⟨e,E,src,h0,d,ae,inv,all⟩ := h.small_twist_smooth hh hp hA hB ha hb hd zero_lt_one 5
   have ab := axes_product hA hB ha hb hd
   have ce : Tendsto e (𝓝 (0:Plane)) (𝓝 0) := by
@@ -133,7 +133,7 @@ theorem MagneticTwist.lifted_sections (h : g.MagneticTwist A B τ)
     ((((solve.and small).and (all n ε he)).and ((good_frequency ht).and
       (eventually_mem_nhdsWithin.and (transform_margin τ)))).and
       ((eventually_mem_set.mpr hS).and (all 2 |τ| (abs_pos.mpr ht)))).exists
-  obtain ⟨H,V,f,⟨ch,sv⟩,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
+  obtain ⟨H,V,f,⟨⟨ch,sv⟩,_⟩,cv,per,pv,cf,pf,bd,fx,rot⟩ := (solver r hf _ sm).rotation hf hit
   obtain ⟨K,sub,hk,fr⟩ := graphs f cf pf bd
   have act (t : ℝ) : r+V t ∈ Icc 1 5 := fx t ▸ bd (H t)
   have tgt (t : ℝ) := (rep (H t,r+V t) (act t)).1

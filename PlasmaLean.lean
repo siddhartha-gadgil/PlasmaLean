@@ -1022,6 +1022,14 @@ public import PlasmaLean.Design.CircularTranslatedAnalytic
 public import PlasmaLean.Design.CircularStripAnalytic
 public import PlasmaLean.Design.CircularCircleTransfer
 public import PlasmaLean.Design.CircularCircleReduction
+public import PlasmaLean.Design.CircularPositiveSlope
+public import PlasmaLean.Design.CircularGoodDivisors
+public import PlasmaLean.Design.CircularMeanTwist
+public import PlasmaLean.Design.CircularInteriorGraph
+public import PlasmaLean.Design.CircularGraphPropagation
+public import PlasmaLean.Design.CircularGraphShear
+public import PlasmaLean.Design.CircularGraphFrame
+public import PlasmaLean.Design.CircularGraphGerm
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
