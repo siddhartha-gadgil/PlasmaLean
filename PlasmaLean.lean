@@ -1692,6 +1692,16 @@ public import PlasmaLean.Design.CircularWallResponse
 public import PlasmaLean.Design.CircularWallTranslatedPair
 public import PlasmaLean.Design.CircularWallTranslatedFrame
 public import PlasmaLean.Design.CircularWallTranslatedStep
+public import PlasmaLean.Design.CircularWallTranslationCost
+public import PlasmaLean.Design.CircularWallTranslationSlopes
+public import PlasmaLean.Design.CircularWallCanonicalData
+public import PlasmaLean.Design.CircularWallCanonicalStep
+public import PlasmaLean.Design.CircularWallSchedule
+public import PlasmaLean.Design.CircularWallAddTranslation
+public import PlasmaLean.Design.CircularWallTrial
+public import PlasmaLean.Design.CircularWallRun
+public import PlasmaLean.Design.CircularWallTrialLimit
+public import PlasmaLean.Design.CircularWallSolve
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

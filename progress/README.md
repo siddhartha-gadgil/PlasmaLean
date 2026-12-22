@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Convergence of the translated return iteration](2026-12-22-progress-68.md)
+
 [22 December 2026 — One translated correction with a fixed launch point](2026-12-22-progress-67.md)
 
 [22 December 2026 — Exterior graph selection without a twist assumption](2026-12-22-progress-66.md)
