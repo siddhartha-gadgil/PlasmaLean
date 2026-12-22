@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Signed curvature on both moving interfaces](2026-12-22-progress-56.md)
+
 [22 December 2026 — Energy control from volume and boundary pairings](2026-12-22-progress-55.md)
 
 [22 December 2026 — The energy criterion for continuous densities](2026-12-22-progress-54.md)

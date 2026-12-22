@@ -1055,3 +1055,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,551 project modules. The in
 Deriving these identities and coefficient costs from the physical domains, bounding the signed curvature term and proving the second variation formula remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,557 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,529 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Signed curvature on both moving interfaces
+
+[Both equilibrium faces](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallCurvedEndpoints.lean) now have a positive area density, a choice of periodic unit normal and the two tangential velocities on the same surface. The normal may be chosen with either sign. In the convention of the paper, use the negative of the outward normal in the normal component of the second derivative.
+
+[The energy estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallCurvedEnergy.lean) uses the difference of these two normal components integrated against squared displacement and surface area. The flux tests use displacement times area density. The first thickness threshold only needs the first curvature bound. After the outer face is fixed its own curvature cost is absorbed by taking the wall sufficiently close. This removes a uniform outer curvature hypothesis from the conditional estimate.
+
+The component pairing identities and their costs are still hypotheses. Identification with the physical second variation, including normalization and orientation, and the geometric estimates for the volume collars remain open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 1,568 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,602 project declarations using only standard Lean axioms. The full library was not rebuilt.

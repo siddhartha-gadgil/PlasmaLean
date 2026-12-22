@@ -1590,6 +1590,17 @@ public import PlasmaLean.Design.CircularWallBulkPair
 public import PlasmaLean.Design.CircularWallBulkData
 public import PlasmaLean.Design.CircularWallTransfer
 public import PlasmaLean.Design.CircularWallPairingEnergy
+public import PlasmaLean.Design.CircularWallSeparate
+public import PlasmaLean.Design.CircularWallSurfaceTerm
+public import PlasmaLean.Design.CircularWallBend
+public import PlasmaLean.Design.CircularWallArea
+public import PlasmaLean.Design.CircularWallBendField
+public import PlasmaLean.Design.CircularWallNormal
+public import PlasmaLean.Design.CircularWallAllowance
+public import PlasmaLean.Design.CircularWallCurved
+public import PlasmaLean.Design.CircularWallCurvedEnergy
+public import PlasmaLean.Design.CircularWallCurvedStack
+public import PlasmaLean.Design.CircularWallCurvedEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
