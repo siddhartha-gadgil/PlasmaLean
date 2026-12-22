@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-115.md",
+ "report": "2026-12-22-progress-116.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Complex tube estimates for the pressure iteration",
-   "lead": "A compact neighborhood controls the Hamiltonian, velocity and twist at displaced momenta.",
-   "progress": "The interpolated twist changes by an amount bounded linearly in the comparison radius.",
+   "title": "Attained and prescribed comparison windows",
+   "lead": "The common strip controls the twist after a further restriction.",
+   "progress": "The local iteration estimates now follow from the same type of coefficient data as the physical construction.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,077",
+     "value": "2,084",
      "label": "modules in the targeted audit"
     }
    ],

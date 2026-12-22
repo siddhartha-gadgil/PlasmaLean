@@ -2108,6 +2108,13 @@ public import PlasmaLean.Design.CircularMovingTubeValues
 public import PlasmaLean.Design.CircularMovingTwistLower
 public import PlasmaLean.Design.CircularMovingTubeBox
 public import PlasmaLean.Design.CircularMovingFullTube
+public import PlasmaLean.Design.CircularMovingTwistStrip
+public import PlasmaLean.Design.CircularMovingFit
+public import PlasmaLean.Design.CircularMovingSampleFamily
+public import PlasmaLean.Design.CircularMovingSampleWindow
+public import PlasmaLean.Design.CircularMovingChooseWindow
+public import PlasmaLean.Design.CircularMovingAchieved
+public import PlasmaLean.Design.CircularMovingComparisonReturn
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

@@ -180,6 +180,7 @@ import PlasmaLean.Design.CircularMovingUniformReturn
 import PlasmaLean.Design.CircularMovingPeriodicData
 import PlasmaLean.Design.CircularMovingPeriodicReturn
 import PlasmaLean.Design.CircularMovingFullTube
+import PlasmaLean.Design.CircularMovingComparisonReturn
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -678,6 +679,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.twist_strip
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.twist_width
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.fit_settings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.sample_family
+#print axioms PlasmaLean.Circular.Construction.Flow.marked_sample
+#print axioms PlasmaLean.Circular.Construction.Flow.sample_window
+#print axioms PlasmaLean.Circular.Construction.Flow.choose_window
+#print axioms PlasmaLean.Circular.Construction.Flow.achieved_window
+#print axioms PlasmaLean.Circular.Construction.Flow.comparison_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.Newton.StripFunction.positive_width
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.narrow
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.real_near
