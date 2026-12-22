@@ -152,6 +152,7 @@ import PlasmaLean.Design.CircularWallHodgeShellEndpoints
 import PlasmaLean.Design.CircularWallMinimumShellEndpoints
 import PlasmaLean.Design.CircularWallCutMoments
 import PlasmaLean.Design.CircularWallCutEquivalence
+import PlasmaLean.Design.CircularWallMinimumBulkLimit
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1560,6 +1561,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CutTests.iff_moments
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.LeastShell.cut_values
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.displaced_tests
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClosedTest.pull
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.push_norm
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ShellProjection.sub
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Moments.push
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MomentCost.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LeastShell.relative_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.projected_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.push_inverse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.cost_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.vacuum_cost_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.minimum_bulk_limit
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

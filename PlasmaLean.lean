@@ -1854,6 +1854,17 @@ public import PlasmaLean.Design.CircularWallPhaseDeriv
 public import PlasmaLean.Design.CircularWallDetect
 public import PlasmaLean.Design.CircularWallCutTests
 public import PlasmaLean.Design.CircularWallCutEquivalence
+public import PlasmaLean.Design.CircularWallPullClosed
+public import PlasmaLean.Design.CircularWallPushNorm
+public import PlasmaLean.Design.CircularWallShellProjection
+public import PlasmaLean.Design.CircularWallPushMoments
+public import PlasmaLean.Design.CircularWallMomentCost
+public import PlasmaLean.Design.CircularWallScaleCost
+public import PlasmaLean.Design.CircularWallProjectionLimit
+public import PlasmaLean.Design.CircularWallPushInverse
+public import PlasmaLean.Design.CircularWallCostBounds
+public import PlasmaLean.Design.CircularWallVacuumCostLimit
+public import PlasmaLean.Design.CircularWallMinimumBulkLimit
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
