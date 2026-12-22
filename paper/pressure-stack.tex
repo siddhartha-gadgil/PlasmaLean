@@ -1268,6 +1268,32 @@ where $B_0$ is the polynomial seed field. Indeed the uniform total branch suppli
 
 The pinned, analytic and uniform reductions retain these choices. The periodic and comparison theorems also record the collar estimate directly, together with $|x-\kappa|<2u^2$ and $|y-\kappa|<1/4$. Thus the upper cap on the real discriminant margin parameter can be respected in advance. The collar controls the field in physical space. Its radius gives no direct lower bound for the complex strip of a family of straight parametrizations.
 
+\paragraph{Complex control from the physical collar.}
+On the collar where $V$ and $B_0$ are both vacuum, each component of $V-B_0$ is harmonic. For a scalar harmonic function bounded by $M$ on a real ball of radius $R$, let $p_n$ be the complexification of its $n$th derivative at the centre divided by $n!$. The interior derivative bound $(48n/R)^nM$, the cost $3^n$ of extending by coordinate axes and $n^n/n!\le3^n$ give
+\[
+ \|p_n\|(R/500)^n\le (432/500)^n M\le M .
+\]
+See \lean{MovingHarmonicBounds}{HarmonicLift.bound}. On the complex ball of radius $R/1000$ the series is bounded by $2M$. Its real restriction agrees near the centre by Taylor expansion, hence on the smaller real ball by analytic uniqueness (\lean{MovingHarmonicExtension}{HarmonicLift.extension}). Apply this componentwise in the complex maximum norm (\lean{MovingHarmonicVector}{HarmonicLift.vector_extension}).
+
+Taking $R=\delta_V/2$ gives, about every point in the half collar, a holomorphic extension of the difference on a complex ball of radius $\delta_V/2000$ with bound $2N_Vu^2$ by \lean{MovingCommonField}{collar_extension}. One may first shrink the fixed collar to lie in the vacuum domain of the seed. These local field estimates still require propagation through the flow to give travel charts with common domains and bounds.
+
+\paragraph{Uniform constants for the pinned section curves.}
+Here is a separate reduction for the return map. In the notation of the pinned lifts, put $I=f\circ J$. Suppose the real analytic graph and conjugacy have the periodicity and degree-one identities above, $1/4\le J'\le3$, $|I'|\le N$, and $\Omega/(2\pi)$ is retained at exponent six with constant $\gamma>0$. Assume the band has the area preservation and intersection hypotheses, signed twist greater than $c>0$ and contains every closed real $d$-ball about the central curve, $0<d\le1/8$. The holomorphic return and reciprocal density $P,q$ must satisfy \lean{PersistHolPatch}{HolPatch}. For $M\ge N+8$ require \lean{TubePatch}{Patch} on the closed complex $2Md$-balls about the real central curve. In particular,
+\[
+ \det(\dd P)\,q=q\circ P,\qquad
+ \max(\|\dd P\|,\|\dd^2 P\|,|q|,|q^{-1}|,\|\dd q\|)\le M .
+\]
+Finally suppose the central parametrization has a holomorphic degree-one lift $X$ on $|\Im z|<s$ with $\|X'\|\le A$, where $A,s>0$.
+
+Set
+\[
+ w=\min\left(\frac{s}{2},\frac{d}{2A},\frac{ds}{4A}\right),\qquad
+ K=\max\left(\frac{M^4}{\gamma},\frac{\gamma M^3}{c}\right).
+\]
+Integration in the imaginary direction and a Cauchy estimate for $X'$ keep the curve and tangent within $d/2$ of their real values (\lean{MovingCommonSixLift}{common_trial}). The signed twist supplies the common shear control $K$ (\lean{MovingCommonSixTube}{common_six}). Restart the iteration at one solution with the frequency of the other. The linear displacement bound can be kept fixed while shrinking the frequency neighbourhood to meet the smallness requirements (\lean{MovingCommonSix}{fixed_restart}, \lean{MovingCommonSixPair}{CommonSix.close}). Restrict to the band and pin the phase as before (\lean{MovingCommonSixBand}{CommonSix.banded}, \lean{MovingCommonSixPin}{CommonSix.pinned}).
+
+Thus \lean{MovingCommonSixFamily}{uniform_pinned} gives a common width $b_*=w/3$ and a pairwise Lipschitz constant depending only on $\gamma,M,N,c,A,s,d$. On that strip $\|Y_\omega'\|\le4+N$. The frequency neighbourhood may depend on the map. The common central strip, derivative control and complex return bounds are inputs here. Their uniform realization for the selected physical family remains open.
+
 \paragraph{The attained window and the required window.}
 There is now a comparison using the same seven scalar constants on both sides. Write
 \[
