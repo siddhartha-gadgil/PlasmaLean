@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-122.md",
+ "report": "2026-12-22-progress-123.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Finite flow intervals and coefficient control from travel charts",
-   "lead": "Only a central real determinant upper bound is needed in the sweep.",
-   "progress": "The proof permits shrinking the retained frequency interval.",
+   "title": "Common central lifts and travel charts",
+   "lead": "Phase changes preserve the common central strip.",
+   "progress": "The travel estimate now applies to nearby physical vacuum fields.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,123",
+     "value": "2,135",
      "label": "modules in the targeted audit"
     }
    ],
