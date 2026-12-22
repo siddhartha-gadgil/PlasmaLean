@@ -953,4 +953,28 @@ When $p=0$ the pressure terms vanish. Changing variables in $\int_{\mathcal D}J|
 Since $\int_E(\widetilde B-v)\cdot Y=0$ by \eqref{wallmoments}, subtracting $Y$ from both fields preserves the difference of their squared norms (\lean{WallLeastExcess}{LeastShell.excess}, \lean{WallLeastExcess}{LeastShell.relative_excess}). This gives the second identity. The combined construction is \lean{WallMinimumShell}{HodgeShells.minimum}, \lean{WallMinimumShellStack}{HodgeShellStack.minimum} and \lean{WallMinimumShellEndpoints}{minimum_shell_endpoints}.
 \end{proof}
 
-The two scalar cut conditions were verified for the continuous competitor. The formal minimum uses all the moments \eqref{wallmoments}. Lean has yet to identify this class with a formulation using two cut traces for weakly solenoidal $L^2$ fields, or to prove boundary regularity of $v$ or differentiability with respect to the displacement. In particular the theorem treats each displaced domain separately.
+\begin{proposition}\label{wallcutmoments}
+Let $Q=\Phi\circ P$ be the displaced chart on $C$. Suppose a continuous field $V$ on $E=Q(C)$ and the frozen competitor $\widetilde B$ have continuous box fluxes $Z_V,Z_{\widetilde B}$ on this same chart, satisfying the weak box tests and
+\[
+ DQ\, Z_V=j_Q(V\circ Q),\qquad
+ DQ\, Z_{\widetilde B}=j_Q(\widetilde B\circ Q).
+\]
+If the two scalar cuts \eqref{walltwocuts} agree for these fluxes, then $V$ satisfies all of \eqref{wallmoments}. In particular
+\[
+ \int_E |V|^2=\int_E|v|^2+\int_E|V-v|^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $F\in\mathcal S(E)$. By compactness of $C$ and angular periodicity, $Q$ maps a slab $(-d,1+d)\times\mathbb R^2$, $d>0$, into the neighbourhood where $F$ is closed (\lean{WallOpenSlab}{slab_near}). The pulled form $A=Q^*F$ is continuous. Local potentials of $F$ compose with the $C^1$ map $Q$ to give local primitives of $A$ (\lean{WallLocalForm}{ClosedTest.local_form}, \lean{WallPullForm}{ClosedTest.pull_form}). This avoids taking second derivatives of the chart.
+
+On the convex slab set $f(x)=\int_0^1 A(tx)[x]\,dt$. On a short segment with parameter interval $[s,t]$ in one potential chart, the corresponding integral is a difference of potential values, also for nearby $x$. Its derivative in $x$ is therefore $tA(tx)-sA(sx)$. Adding along the segment gives $df=A$ by \lean{WallRadialExact}{radial_exact}. The angular increments of $f$ have derivative zero by periodicity of $A$ and are constant on the slab. Subtracting the corresponding linear function of the angular variables gives
+\[
+ A=du+c_1\,d\theta_1+c_2\,d\theta_2
+\]
+with $u$ periodic and $C^1$ near the box (\lean{WallSlabPeriods}{slab_periods}, \lean{WallSplitForm}{ClosedTest.split}).
+
+For each flux the integral of $du$ against it vanishes by the weak box test. The two remaining integrals agree by constancy of the cut fluxes and the two equalities at angle zero (\lean{WallCutMoments}{ClosedTest.chart_eq}). Change variables through $Q$, injective on the open cell, to obtain the physical moment equality by \lean{WallChartPhysical}{chart_physical} and \lean{WallCutMoments}{TwoCuts.moments}. Apply Theorem~\ref{wallhodgethm} to get the energy identity (\lean{WallCutMoments}{LeastShell.compare_cuts}).
+\end{proof}
+
+The implication from cuts to moments uses continuous box fluxes. It assigns no cut traces to the $L^2$ minimizer and proves no converse. Boundary regularity of $v$ and differentiability with respect to the displacement remain open in Lean.
