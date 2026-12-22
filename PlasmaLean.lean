@@ -1497,6 +1497,11 @@ public import PlasmaLean.Design.CircularBadNormalize
 public import PlasmaLean.Design.CircularBadScale
 public import PlasmaLean.Design.CircularBadRescale
 public import PlasmaLean.Design.CircularBadEndpoints
+public import PlasmaLean.Design.CircularBadTrace
+public import PlasmaLean.Design.CircularBadContact
+public import PlasmaLean.Design.CircularBadContactInner
+public import PlasmaLean.Design.CircularBadContactOuter
+public import PlasmaLean.Design.CircularBadAlignment
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
