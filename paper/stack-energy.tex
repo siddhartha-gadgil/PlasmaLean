@@ -1287,4 +1287,37 @@ by \lean{WallComplexAction}{CurvedFace.complex_action} and \lean{WallTestBound}{
 Finally $w\rho$ is continuous. Parseval and Cauchy--Schwarz give the remaining assertions by \lean{WallSampling}{CurvedFace.sampling}. The simultaneous choice for the physical paths follows from \lean{WallSampleShell}{RateShells.sample}, \lean{WallSampleShellStack}{FluxShellStack.sample} and \lean{WallSampleShellEndpoints}{sample_shell_endpoints}.
 \end{proof}
 
-This verifies the finite outer tests of Section~\ref{wallfourier}. The neighbourhood can depend on $S$ and $\eta$. The proof gives no uniform estimate for the remaining high modes.
+This verifies the finite outer tests of Section~\ref{wallfourier}. The neighbourhood can depend on $S$ and $\eta$. The following estimate treats all modes in the vacuum direction with one constant.
+
+\subsection{A uniform test estimate in the vacuum direction}
+
+\begin{theorem}\label{wallouterdirection}
+For the fixed outer pressure sheet in Theorem~\ref{walloutersample} there are $d,C>0$ chosen before $S,\eta$ and the wall. For any $0<\varepsilon<d$ the wall can be selected as in that theorem with graph height below $\varepsilon$, so that for every compatible path, every $\varepsilon\le h<d$ and every real analytic complex-valued cylinder test $\Psi$ periodic in both angles,
+\[
+ |T(D_V\Psi(0,\cdot))|^2
+ \le C E_{\rm vac}\int_0^h\mathcal C_r(\Psi)\,\dd r .
+\]
+Thus \eqref{collarflux} holds in the outer vacuum direction with zero opposite-face cost.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal T$ for the outer normal tube. Choose its radius small enough that the local inverses cover a common tube and their radial and angular labels agree up to deck periods. Each real component $g$ of $\Psi$ then gives a global $C^2$ scalar $a$ with $a(\mathcal T(r,z))=g(r,z)$ on a smaller tube of fixed radius. Indeed compose with the local inverses and patch, preserving the prescribed values throughout this smaller tube (\lean{WallTubeExtension}{CurvedFace.tube_extension}).
+
+The differential of $\mathcal T$ has a uniform lower bound on unit vectors there by compactness of the period cell and nonsingularity at radius zero. Thus $A=\nabla a$ is a closed test satisfying
+\[
+ |A(\mathcal T(r,z))|\le C_0\|D\Psi(r,z)\|,\qquad
+ A(K_2(z))\cdot DK_2(z)V(z)=D_Vg(0,z)
+\]
+by \lean{WallTubeCoercive}{CurvedFace.tube_coercive}, \lean{WallPullGradient}{pull_gradient} and \lean{WallScalarProbe}{CurvedFace.scalar_probe}.
+
+The entire shell lies in $\mathcal T([0,h]\times[0,2\pi]^2)$ since its height is below $\varepsilon$. Bound its integral by the full tube integral, whose Jacobian is uniformly bounded above by \lean{WallTubeBulk}{CurvedFace.tube_bulk}. The squared operator norm is at most three times the sum of the squares of the three coordinate derivatives, so
+\[
+ \int_{[0,h]\times[0,2\pi]^2}\|D\Psi\|^2
+ \le 3(2\pi)^2\int_0^h\mathcal C_r(\Psi)\,\dd r
+\]
+by \lean{WallCylinderBound}{cylinder_derivative_bound}. Consequently each component test costs at most $B\int_0^h\mathcal C_r(\Psi)\,\dd r$ in squared $L^2(\mathcal D)$ norm, with $B$ independent of the chosen wall (\lean{WallProbeCost}{CurvedFace.probe_cost}). This use of the full tube avoids any factor involving the minimum graph height.
+
+Apply the outer flux identity to both component tests as in Theorem~\ref{walloutersample}. Cauchy--Schwarz gives the claim with $C=2B/(2\pi)^2$ by \lean{WallVacuumDirection}{CurvedFace.vacuum_direction}. The simultaneous application with the prescribed finite tests is \lean{WallDirectionShell}{SampleShells.direction}, \lean{WallDirectionShellStack}{SampleShellStack.direction} and \lean{WallDirectionShellEndpoints}{direction_shell_endpoints}.
+\end{proof}
+
+The other direction at the outer pressure sheet lies in the plasma annulus. Its estimate and the two directional estimates at the inner pressure sheet remain to be verified for the physical paths. The vacuum estimate alone does not establish coercivity.
