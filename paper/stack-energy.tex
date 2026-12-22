@@ -240,4 +240,24 @@ Both bounds are then at most $\eta(E+F/h)$ by \lean{WallThickness}{thickness} an
 
 Thus \lean{WallThinEnergy}{thin_energy} first fixes a positive thickness threshold using the inner face, $C$ and $J$. Once the inner outward height $h$ is below this threshold, fix the outer face and its flux constant. The outer outward height must lie below a second positive threshold, now with zero opposite-face cost. The two energy conclusions follow with the same weighted $L^2$ and energy assumptions, the stated flux bounds and one mean estimate per face. No separate finite directional bounds are needed.
 
+\paragraph{Continuous densities.}
+For a continuous complex density $\rho$ on the covering plane the two $L^2$ relations follow directly. Put
+\[
+ T(\varphi)=\langle\rho\varphi\rangle,\qquad
+ f_k=\langle\rho w e_k\rangle,\qquad D_f=\langle|\rho w|^2\rangle .
+\]
+Here $T$ is initially defined on continuous functions. Cauchy--Schwarz gives $|T_w(\varphi)|^2\le D_f\langle|\varphi|^2\rangle$ by \lean{WallDensity}{face_cauchy}. To use the algebraic statement for functionals on all functions, \lean{WallDensity}{density_test} extends $T$ linearly from the subspace of continuous functions. All the integrals in the tests use only its original values.
+
+For Parseval let $u=\rho w$ and
+\[
+ u_j(x)=(2\pi)^{-1}\int_0^{2\pi}u(x,y)e^{ijy}\,\dd y .
+\]
+Interval Parseval in $y$ gives $\sum_j|u_j(x)|^2=(2\pi)^{-1}\int_0^{2\pi}|u(x,y)|^2\,\dd y$ by \lean{WallParsevalOne}{parseval_one}. The right side is continuous and dominates every finite subsum. Integrate in $x$ by dominated convergence and apply interval Parseval to each continuous $u_j$. This gives $\sum_{i,j}|f_{(i,j)}|^2=D_f$ by \lean{WallParsevalFull}{face_full}. No periodicity assumption on $\rho$ is needed for this calculation.
+
+Thus for continuous densities $\rho,\sigma$ on the two faces, \lean{WallDensityEnergy}{density_energy} gives
+\[
+ W_*\ge E/2+P_*,\qquad \mathcal H(f)+\mathcal H(g)\le K'W_* ,
+\]
+where $g$ uses $\sigma$ and the outer clock. The hypotheses are the stated energy lower bound and the integral tests on each face. In \eqref{collarflux} the left side is $|\langle\rho D_Z\Psi(0,\cdot)\rangle|^2$ and the mean test uses $|\langle\rho w\rangle|^2$ on the inner face, with $F=D_g$. The outer face uses $\sigma$ and zero opposite-face cost. The alternative inward cutoff and order of thickness choices are unchanged (\lean{WallDensityFlux}{DensityFlux}, \lean{WallDensityFlux}{ClockFace.density}).
+
 To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the two mean estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
