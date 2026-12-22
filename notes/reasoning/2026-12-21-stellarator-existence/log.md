@@ -1521,3 +1521,11 @@ The targeted Lean 4.36.0 dependency closure covers 2,108 project modules. The in
 [The sweep domain](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingBoundedSweep.lean) uses a common strip, slope bound, frequency bound and travel chart clearance. [The sweep estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSweep.lean) exposes its norm and frequency Lipschitz constant. Extending the local step across a full turn and proving common chart and launch bounds remain necessary in this approach.
 
 The targeted Lean 4.36.0 dependency closure covers 2,114 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,256 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Finite flow intervals and coefficient control from travel charts
+
+[The finite interval theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingFlowFinite.lean) doubles the permitted travel time, with loss of complex radius controlled by the prescribed duration and the speed and step bounds. The short step hypotheses must hold along the reference trajectory.
+
+[The pinned family theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingPinnedControl.lean) controls all six complex coefficients from uniform chart clearance, chart and pinned bounds, bounded frequency, real agreement, marked seeds and a central determinant upper bound. [The abstract sweep criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingControlledSweepAchieved.lean) supplies an achieved comparison window under the corresponding sweep and central real estimates. Establishing common input bounds for the actual pressure family remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 2,123 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,309 project declarations using only standard Lean axioms. The full library was not rebuilt.

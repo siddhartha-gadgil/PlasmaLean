@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Finite flow intervals and coefficient control from travel charts](2026-12-22-progress-122.md)
+
 [22 December 2026 — Uniform short flows and complex sweep neighborhoods](2026-12-22-progress-121.md)
 
 [22 December 2026 — Six complex coefficient estimates suffice for cancellation](2026-12-22-progress-120.md)
