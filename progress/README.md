@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exact coverage of the physical vacuum region](2026-12-22-progress-77.md)
+
 [22 December 2026 — Positive normal graphs for the enclosing magnetic wall](2026-12-22-progress-76.md)
 
 [22 December 2026 — Magnetic walls enclosing controlled vacuum shells](2026-12-22-progress-75.md)

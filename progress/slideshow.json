@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-76.md",
+ "report": "2026-12-22-progress-77.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Positive normal graphs for the enclosing magnetic wall",
-   "lead": "Local tube inverses agree by uniform injectivity, and angular projection is globally invertible.",
-   "progress": "Exterior disjointness forces the periodic C¹ height to be strictly positive.",
+   "title": "Exact coverage of the physical vacuum region",
+   "lead": "The stretched box covers the entire closed shell including its two boundary surfaces.",
+   "progress": "The magnetic pairing now uses the physical vacuum region under the flux and deformation hypotheses.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,751",
+     "value": "1,758",
      "label": "modules in the targeted audit"
     }
    ],

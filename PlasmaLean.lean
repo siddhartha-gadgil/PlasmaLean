@@ -1784,6 +1784,13 @@ public import PlasmaLean.Design.CircularWallGlueNormal
 public import PlasmaLean.Design.CircularWallNormalGraph
 public import PlasmaLean.Design.CircularWallGraphShellStack
 public import PlasmaLean.Design.CircularWallGraphShellEndpoints
+public import PlasmaLean.Design.CircularWallClosedCore
+public import PlasmaLean.Design.CircularWallStretchImage
+public import PlasmaLean.Design.CircularWallRadialWall
+public import PlasmaLean.Design.CircularWallCoverWall
+public import PlasmaLean.Design.CircularWallPhysicalPair
+public import PlasmaLean.Design.CircularWallCoveredShellStack
+public import PlasmaLean.Design.CircularWallCoveredShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
