@@ -74,6 +74,29 @@ An additive constant in the response potential drops out. For the jet of \lean{C
 
 If the directions at each point of a nonempty open patch outside $K$ span space, annihilation gives $\nabla u=0$ there. Analytic continuation on the connected exterior gives zero everywhere in that region. Continuity up to the boundary gives $q=0$. This reasoning applies already to $C^1$ densities with the classical solution and representation above. The distributional argument is useful for the stronger density statement in arbitrary Sobolev order.
 
+\paragraph{Reciprocity with finite exterior energy.}
+Here are the parts of this recovery calculation already verified in Lean. On an oriented analytic face bounding a core $D$ with compact closure and with the base point in $D$, put $E=\mathbb R^3\setminus D$ and write $\mathcal F(Y)=J(Y\circ S)\cdot(-n\circ S)$. The divergence theorem proved by translating the core gives $-\int\mathcal F(Y)$ on $D$ and hence $+\int\mathcal F(Y)$ on $E$ for compactly supported $C^1$ fields (\lean{StackReciprocalGauss}{core_gauss}, \lean{StackReciprocalGauss}{exterior_gauss}).
+
+Let $a,b$ be decaying potentials with square-integrable gradients on $E$. Assume global $C^1$ extensions of the potentials and their gradient fields, requiring the gradient identities only on $E$. Put $s=a^2+b^2$ and $X=a\nabla b-b\nabla a$. To remove the support restriction, multiply $X$ by $\chi(ts)$, where $\chi$ is a $C^1$ cutoff vanishing up to $1$ and equal to one from $2$ onwards. The product has compact support. Since
+\[
+ |\dd s(X)|\le 2s(|\nabla a|^2+|\nabla b|^2),
+\]
+boundedness of $r\chi'(r)$ gives an integrable bound for the cutoff derivative, which tends pointwise to zero as $t\to\infty$. Where $s=0$ the flux itself vanishes. For harmonic $a,b$ this proves reciprocity (\lean{StackReciprocalBoundary}{reciprocal_on}). For $b$ everywhere positive and $\operatorname{div}X$ integrable the same argument gives
+\[
+ \int_{\T^2}\big((a\circ S)\mathcal F(\nabla b)-(b\circ S)\mathcal F(\nabla a)\big)
+   =\int_E(a\Delta b-b\Delta a)
+\]
+by \lean{MovingPotential}{source_identity}.
+
+Apply reciprocity with $q=\mathcal F(\nabla a)$ and harmonic correction $b$ satisfying $\mathcal F(\nabla b)=-\mathcal F(\nabla p)$ for the incident dipole potential $p=-\mu_0\pi h$. Then
+\[
+ \int_{\T^2}q\,((p+b)\circ S)
+  =\int_{\T^2}\big(q\,(p\circ S)-(a\circ S)\mathcal F(\nabla p)\big)
+\]
+by \lean{StackReciprocalPair}{Correction.pair}. The identification of $\nabla p$ with the dipole field and the pullback of the corrected potential are \lean{StackReciprocalDipole}{dipole_gradient} and \lean{StackReciprocalDipole}{Correction.pull}. The singular $p$ itself was never used as a global harmonic test on $E$.
+
+For regularizing a pole, replace $1/r$ inside $r=1$ by $(15-10r^2+3r^4)/8$. The two pieces agree through two derivatives, giving a $C^2$ potential with negative Laplacian $\tfrac{15}{2}(1-r^2)_+$ (\lean{MovingNewton}{regular}, \lean{MovingNewton}{grad}, \lean{MovingNewton}{div}). At this stage passing to a point source and differentiating in the pole still belong to the paper proof, as does existence of the exterior Neumann solutions.
+
 \paragraph{The remaining period.}
 Suppose a smooth cokernel element $g$ of $\mathcal L$ annihilates the pressure variations from all these loops. Passing to the dipoles and then using density gives
 \[
