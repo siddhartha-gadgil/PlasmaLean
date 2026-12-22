@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Independent traces across both pressure drops](2026-12-22-progress-44.md)
+
 [22 December 2026 — Opposing currents on separated pressure sheets](2026-12-22-progress-43.md)
 
 [22 December 2026 — Forced alignment at both zero-current interfaces](2026-12-22-progress-42.md)

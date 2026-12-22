@@ -118,18 +118,25 @@ theorem of_marked : Nonempty (AffineSurface (induced K B) ω β) := by
     · exact (Labels.derivatives_real ps sm re z).2.2.2.1
 
 include h in
-theorem realizeWithPotential {t x r b : ℝ} {G : TiltGraph ((induced K B).H t) ((induced K B).V t) (1/2) 2 x b}
+theorem realizeWithLabels {t x r b : ℝ} {G : TiltGraph ((induced K B).H t) ((induced K B).V t) (1/2) 2 x b}
     (tr : (induced K B).Winding t x r b G) (af : AnalyticOnNhd ℝ G.F univ)
-    (aa : AnalyticOnNhd ℝ G.A univ) : ∃ A : WindingTrace K B t x r b, A.F = G.F := by
+    (aa : AnalyticOnNhd ℝ G.A univ) : ∃ A : WindingTrace K B t x r b, A.F = G.F ∧ A.A = G.A := by
   obtain ⟨px,pu⟩ := affine_periodic h.kx h.ku G.fa G.fu
   refine ⟨⟨G.F,G.A,surfaceGrad K G.F,G.c,af,aa,gradient_analytic h.ak af h.imm,
-    G.fa,G.fu,G.pa,G.pu,G.bound,px,pu,fun z => (surfaceGrad_spec (h.imm z)).2,?_,?_⟩,rfl⟩
+    G.fa,G.fu,G.pa,G.pu,G.bound,px,pu,fun z => (surfaceGrad_spec (h.imm z)).2,?_,?_⟩,rfl,rfl⟩
   · intro z
     rw [← induced_energy (B := B) G.F (h.imm z)]
     have e := (tr z).1
     simpa [MetricData.level,induced,real_inner_self_eq_norm_sq,TiltGraph.mom] using e
   · intro z
     exact ⟨_,_,(tr z).2.1,induced_gradient K B G.F z,(tr z).2.2⟩
+
+include h in
+theorem realizeWithPotential {t x r b : ℝ} {G : TiltGraph ((induced K B).H t) ((induced K B).V t) (1/2) 2 x b}
+    (tr : (induced K B).Winding t x r b G) (af : AnalyticOnNhd ℝ G.F univ)
+    (aa : AnalyticOnNhd ℝ G.A univ) : ∃ A : WindingTrace K B t x r b, A.F = G.F := by
+  obtain ⟨A,e,_⟩ := realizeWithLabels h tr af aa
+  exact ⟨A,e⟩
 
 end AffineSurface
 

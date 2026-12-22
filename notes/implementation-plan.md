@@ -4791,3 +4791,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,469 project modules. The in
 At equal pressure, the difference of potential gradients satisfies a homogeneous linear equation along the seed trajectories. Contact propagates along one whole trajectory and forces equality of windings. Different windings therefore give uniformly independent traces. Evaluating the difference of potentials at critical points in the two coordinate systems orders the periods strictly. Analytic dependence preserves this sign for small pressure drops. The outer angle estimate for positive drops remains to be proved.
 
 The targeted Lean 4.36.0 dependency closure covers 1,482 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,151 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Independent traces across both pressure drops
+
+[The theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularJumpAngleConstruction.lean) gives independent traces on both interfaces of the same distributional equilibrium for every sufficiently small positive second pressure drop. Each distance from the opposite field line is bounded below uniformly in position. The bounds may depend on the chosen equilibrium.
+
+In the coordinates straightening the exterior winding, alignment is equivalent to one scalar directional derivative equalling the intermediate winding. This derivative depends jointly continuously on pressure and the angles, by uniform convergence of the label derivatives in the Newton iteration. Compactness and periodicity propagate avoidance of that value from zero pressure jump to a short interval. The two sheet currents have opposite signs with a nonzero residual. Neither exact cancellation nor a stability theorem follows from this result.
+
+The targeted Lean 4.36.0 dependency closure covers 1,491 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,186 project declarations using only standard Lean axioms. The full library was not rebuilt.

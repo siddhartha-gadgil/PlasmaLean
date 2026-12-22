@@ -22,9 +22,9 @@ open Metric ComplexMetric
 namespace AffineSurface
 variable {g : MetricData} {ω β : ℝ} (a : AffineSurface g ω β)
 
-theorem prepare {γ R : ℝ} (pg : 0 < γ) (lg : γ ≤ 1)
+theorem prepare_constant {γ R : ℝ} (pg : 0 < γ) (lg : γ ≤ 1)
     (pr : 0 < R) : ∃ q : Plan, ∃ u : Setup q, q.γ = γ ∧ u.a = ω ∧ q.r/2 ≤ R ∧
-      g.FitsSetup u a.p ∧ (∀ t, (u.seed t).b = β) ∧ 0 < q.e ∧
+      (∀ t, u.seed t = u.seed 0) ∧ g.FitsSetup u a.p ∧ (∀ t, (u.seed t).b = β) ∧ 0 < q.e ∧
       ∀ x ∈ patch ω (2*γ) 1, Allowed q x ∧ u.Tube x := by
   obtain ⟨n,r,hr,le,ctl⟩ := a.controls
   let b := min (min R (r/2)) (1/2)
@@ -45,7 +45,7 @@ theorem prepare {γ R : ℝ} (pg : 0 < γ) (lg : γ ≤ 1)
   let u : Setup q := ⟨ω,a.f.H,a.f.V,fun _ => a.l,start,fun _ _ z _ => a.j z,bal⟩
   let q' := d.enlarge.plan (d.enlarge.choose ω).run
   let u' : Setup q' := ⟨ω,a.f.H,a.f.V,fun _ => a.l,start,fun _ _ z _ => a.j z,bal⟩
-  refine ⟨q',u',rfl,rfl,(half_le_self pb.le).trans bR,
+  refine ⟨q',u',rfl,rfl,(half_le_self pb.le).trans bR,fun _ => rfl,
     ⟨⟨a.f,a.ext,rfl,rfl⟩,fun _ _ => by funext z; simp [u',slice,a.id],fun _ _ => a.w⟩,
     fun _ => a.period,(d.enlarge.choose ω).pos,?_⟩
   intro x hx
@@ -66,6 +66,13 @@ theorem prepare {γ R : ℝ} (pg : 0 < γ) (lg : γ ≤ 1)
   intro t ht z hz v hv
   have pt : ‖t‖ < r := by simpa [mem_ball,q,Settings.plan,d] using ht
   exact ctl t pt.le z hz v (hv.trans (show 2*b ≤ r by linarith))
+
+theorem prepare {γ R : ℝ} (pg : 0 < γ) (lg : γ ≤ 1)
+    (pr : 0 < R) : ∃ q : Plan, ∃ u : Setup q, q.γ = γ ∧ u.a = ω ∧ q.r/2 ≤ R ∧
+      g.FitsSetup u a.p ∧ (∀ t, (u.seed t).b = β) ∧ 0 < q.e ∧
+      ∀ x ∈ patch ω (2*γ) 1, Allowed q x ∧ u.Tube x := by
+  obtain ⟨q,u,e,f,l,_,r⟩ := a.prepare_constant pg lg pr
+  exact ⟨q,u,e,f,l,r⟩
 
 end AffineSurface
 

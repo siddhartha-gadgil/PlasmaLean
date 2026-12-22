@@ -1515,6 +1515,15 @@ public import PlasmaLean.Design.CircularJumpSignedWindow
 public import PlasmaLean.Design.CircularJumpOpposed
 public import PlasmaLean.Design.CircularJumpOpposedConstruction
 public import PlasmaLean.Design.CircularJumpStackAngle
+public import PlasmaLean.Design.CircularJumpDirection
+public import PlasmaLean.Design.CircularJumpJoint
+public import PlasmaLean.Design.CircularJumpJointWindow
+public import PlasmaLean.Design.CircularJumpAvoid
+public import PlasmaLean.Design.CircularJumpGap
+public import PlasmaLean.Design.CircularJumpAngleWindow
+public import PlasmaLean.Design.CircularJumpAngleStack
+public import PlasmaLean.Design.CircularJumpAngleDrop
+public import PlasmaLean.Design.CircularJumpAngleConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
