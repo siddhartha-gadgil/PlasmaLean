@@ -4977,3 +4977,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,631 project modules. The in
 [The three-region comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallDomainComparison.lean) proves all three signed sweep identities for nested mapped regions inside a fixed wall. It uses the two boundary graphs, the computed volume factors, and the reference map and field hypotheses. Selecting the magnetic wall and proving the physical flux and variation estimates remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,642 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,119 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Simultaneous deformations of the two graph cores
+
+[The extension](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallExtendGraph.lean) moves each point along its normal ray. The displacement decreases linearly to zero at the ends of a smaller interval. Strict monotonicity on each ray and uniqueness across the angular seams give a homeomorphism. Its maximum displacement is controlled by height alone.
+
+[Simultaneous extension](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallNestedGraphs.lean) uses disjoint neighbourhoods of the two surfaces avoiding the reference point and the wall. Consequently the path components bounded by the two graphs are nested automatically.
+
+[Graph comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallGraphComparison.lean) gives the three sweep identities and the finite energy formula without assuming ambient topological maps. The material maps in each region still require differentiability and the stated reference data. The topological extension is used only to determine the new regions. The magnetic wall and physical stability hypotheses remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,650 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,140 project declarations using only standard Lean axioms. The full library was not rebuilt.

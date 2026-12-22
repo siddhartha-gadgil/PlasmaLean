@@ -1675,6 +1675,14 @@ public import PlasmaLean.Design.CircularWallRegionMap
 public import PlasmaLean.Design.CircularWallMovement
 public import PlasmaLean.Design.CircularWallMappedLayers
 public import PlasmaLean.Design.CircularWallDomainComparison
+public import PlasmaLean.Design.CircularWallCompactBand
+public import PlasmaLean.Design.CircularWallPasting
+public import PlasmaLean.Design.CircularWallSlide
+public import PlasmaLean.Design.CircularWallExtendGraph
+public import PlasmaLean.Design.CircularWallExtendBoth
+public import PlasmaLean.Design.CircularWallGraphCore
+public import PlasmaLean.Design.CircularWallNestedGraphs
+public import PlasmaLean.Design.CircularWallGraphComparison
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

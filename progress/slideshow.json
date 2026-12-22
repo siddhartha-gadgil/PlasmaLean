@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-64.md",
+ "report": "2026-12-22-progress-65.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Pressure changes from the moved domains",
-   "lead": "A normal segment determines membership in the deformed core.",
-   "progress": "The shell gains and loses volume at both interfaces.",
+   "title": "Simultaneous deformations of the two graph cores",
+   "lead": "Two small continuous height graphs extend to one ambient homeomorphism.",
+   "progress": "The reference point and wall stay fixed, so both new cores remain nested.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,642",
+     "value": "1,650",
      "label": "modules in the targeted audit"
     }
    ],
