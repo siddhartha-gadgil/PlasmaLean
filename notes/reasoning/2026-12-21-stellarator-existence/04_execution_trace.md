@@ -1023,3 +1023,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,531 project modules. The in
 The two test faces come from the same equilibrium, with the inner coordinate system fixed first. Multiplying the surface density by the speed converts the finite directional tests into the tests of the exterior field. The corresponding high-frequency estimates and physical stability hypotheses remain to be established.
 
 The targeted Lean 4.36.0 dependency closure covers 1,537 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,402 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — The exterior clock in the energy criterion
+
+[The clock-weighted energy theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallClockEnergy.lean) uses the Fourier coefficients of the surface density multiplied by the exterior speed. The positive lower bound on speed controls division by it in the dual estimate. For the derivative tests, multiply the two inverse frame coefficients by the speed before extending the test functions. This keeps the original field directions in the flux hypotheses.
+
+Both straight faces of the equilibrium provide the required coordinates. The result is conditional on the collar and finite tests, the density assumptions and the second variation bound.
+
+The targeted Lean 4.36.0 dependency closure covers 1,543 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,438 project declarations using only standard Lean axioms. The full library was not rebuilt.

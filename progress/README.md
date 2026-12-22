@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — The exterior clock in the energy criterion](2026-12-22-progress-52.md)
+
 [22 December 2026 — Straight directions for both pressure sheets](2026-12-22-progress-51.md)
 
 [22 December 2026 — A collar test criterion for the two-sheet energy](2026-12-22-progress-50.md)

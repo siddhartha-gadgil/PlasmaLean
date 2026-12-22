@@ -1570,6 +1570,12 @@ public import PlasmaLean.Design.CircularWallStraight
 public import PlasmaLean.Design.CircularWallStraightStack
 public import PlasmaLean.Design.CircularWallStraightEndpoints
 public import PlasmaLean.Design.CircularWallClockTest
+public import PlasmaLean.Design.CircularWallClockBound
+public import PlasmaLean.Design.CircularWallClockProduct
+public import PlasmaLean.Design.CircularWallClockFace
+public import PlasmaLean.Design.CircularWallClockSymbol
+public import PlasmaLean.Design.CircularWallClockSpectral
+public import PlasmaLean.Design.CircularWallClockEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

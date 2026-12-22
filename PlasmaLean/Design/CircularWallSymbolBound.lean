@@ -22,7 +22,7 @@ open PlasmaLean.Circular.CoilControl.Newton
 namespace Persist
 open Metric
 
-private theorem three_terms {a b c : ℂ} {A B D X Y Z : ℝ}
+theorem three_flux_terms {a b c : ℂ} {A B D X Y Z : ℝ}
     (hx : 0 ≤ X) (hy : 0 ≤ Y) (pa : 0 ≤ A) (pb : 0 ≤ B) (pd : 0 ≤ D)
     (pz : 0 ≤ Z) (u : ‖a‖^2 ≤ A*X*Z) (v : ‖b‖^2 ≤ B*X*Z)
     (w : ‖c‖^2 ≤ Y*D*Z) :
@@ -56,7 +56,7 @@ theorem WallFrame.symbol {R z : ℝ → ℝ → ℝ} {X Y : Space → Space} {C 
   have rem := test_remainder pd dual (ca.add cb) (fun z => (abs_add_le _ _).trans
     (add_le_add (ma z) (mb z))) S g
   rw [← face_symbol,complex_tests aa ab rep T _ (facePoly_diff S g)]
-  exact three_terms (by positivity : 0 ≤ E+F/r) pd (mul_pos pc pa).le (mul_pos pc pb).le
+  exact three_flux_terms (by positivity : 0 ≤ E+F/r) pd (mul_pos pc pa).le (mul_pos pc pb).le
     (sq_nonneg _) (faceBudget_nonneg S g) (ta pc.le pe pf pr (testX U du) S g)
     (tb pc.le pe pf pr (testY V dv) S g) rem
 
