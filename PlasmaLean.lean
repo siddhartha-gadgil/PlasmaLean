@@ -1808,6 +1808,12 @@ public import PlasmaLean.Design.CircularWallMovedDiv
 public import PlasmaLean.Design.CircularWallMovedShell
 public import PlasmaLean.Design.CircularWallMovedShellStack
 public import PlasmaLean.Design.CircularWallMovedShellEndpoints
+public import PlasmaLean.Design.CircularWallZeroPrimitive
+public import PlasmaLean.Design.CircularWallCutVariance
+public import PlasmaLean.Design.CircularWallCutContinuity
+public import PlasmaLean.Design.CircularWallAngularTest
+public import PlasmaLean.Design.CircularWallTwoCuts
+public import PlasmaLean.Design.CircularWallTwoCutPair
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

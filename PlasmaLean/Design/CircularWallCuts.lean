@@ -38,7 +38,7 @@ def SameCuts (h : ℝ) (W Z : BoxPoint → BoxPoint) : Prop :=
 theorem compact_cutBox (h : ℝ) : IsCompact (cutBox h) :=
   isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
 
-private theorem box_order {h : ℝ} {f : BoxPoint → ℝ} (cf : ContinuousOn f (cutBox h)) :
+theorem box_order {h : ℝ} {f : BoxPoint → ℝ} (cf : ContinuousOn f (cutBox h)) :
     (∫ p in cutBox h, f p) =
       (∫ x in Icc (0:ℝ) (2*π), ∫ r in Icc 0 h, ∫ y in Icc (0:ℝ) (2*π), f (r,x,y)) ∧
     (∫ p in cutBox h, f p) =
