@@ -1182,7 +1182,7 @@ Choose $\lambda,B>0$ and $0<\rho\le\lambda/2$ first. These determine the real bo
 \]
 It is compact by finite dimensionality, and the principal roots have positive real parts (\lean{MovingRegion}{Packet.compact}, \lean{MovingRegion}{Packet.region_valid}). Thus the common coefficient bound for a family with Lipschitz constant $L_0$ can be chosen before the amplitude. For the prescribed pressures take the lower threshold for $L$ at least $\max(1,\mu_0(Q-H))$, ensuring $0<s\le1$.
 
-For the physical family the precise remaining condition is \lean{MovingUniform}{UniformWindow}. Use the same window restrictions on $\delta$ as before and require $\rho\le d_2$. Each retained sheet in the first window must have the induced metric data, margin parameter $\rho$, the real scalar bounds and the marked strip regularity. The six entries must lie in the region above throughout the strip and satisfy the pairwise Lipschitz bound $L_0$. For every schedule with the specified settings and initial error $7D$, every resulting comparison with a common coefficient bound must give the interpolated tube estimates at every retained final winding in the second window. These assumptions imply the analytic window by \lean{MovingUniform}{uniform_window}. Thus \lean{MovingUniformReturn}{uniform_return_construction} reduces the cancelling return to these bounds. The mean and reciprocal bounds are now conclusions.
+For the physical family the condition at this stage is \lean{MovingUniform}{UniformWindow}. Use the same window restrictions on $\delta$ as before and require $\rho\le d_2$. Each retained sheet in the first window must have the induced metric data, margin parameter $\rho$, the real scalar bounds and the marked strip regularity. The six entries must lie in the region above throughout the strip and satisfy the pairwise Lipschitz bound $L_0$. For every schedule with the specified settings and initial error $7D$, every resulting comparison with a common coefficient bound must give the interpolated tube estimates at every retained final winding in the second window. These assumptions imply the analytic window by \lean{MovingUniform}{uniform_window}. Thus \lean{MovingUniformReturn}{uniform_return_construction} reduces the cancelling return to these bounds. The mean and reciprocal bounds are now conclusions.
 
 \paragraph{A local estimate through the complex sweep.}
 There is a separate step toward verifying the strip hypotheses. For a fixed normalized section family and winding $x$ write
@@ -1259,7 +1259,29 @@ where $a_{Q,S}$ is the base twist coefficient of $S$. A lower bound on the real 
 
 Let $F$ bound $|y|$ and the absolute target frequency. With $K=81(3C+F+1+CL_0)$ require $q.B\ge\max(K+2,K+1+2F)$ by \lean{MovingTubeValues}{SampleBounds.residual}. Differentiation of the anchor and pencil, joint holomorphy, deck identities and real restriction complete the tube proof (\lean{MovingTubeHolDeriv}{twist_eq}, \lean{MovingTubeHolJoint}{Comparison.joint}, \lean{MovingTubeHolPeriod}{Comparison.periods}, \lean{MovingTubeHolReal}{Comparison.real}, \lean{MovingTubeHolTube}{Comparison.tube}). Together these scalar conditions imply the full tube in \lean{MovingFullTube}{Comparison.full_tube}.
 
-The order of choices remains important. The physical widths and estimates, including the real margins, are obtained after selecting $L$. The plan width \texttt{Settings.s} and its state radius are fixed before $L$. The winding window may shrink, but the argument above needs room for both the plan strip and the angular displacement. Matching the scalar bounds, radii and twist margin to the prescribed settings across scales remains open. The cancelling return on the displaced surface is still conditional on \lean{MovingUniform}{UniformWindow}.
+\paragraph{The attained window and the required window.}
+There is now a comparison using the same seven scalar constants on both sides. Write
+\[
+ c=(\lambda,B,\rho,N,\mu_*,L_0,h),\qquad
+ \lambda,B,\mu_*,h>0,\quad 0<\rho\le\lambda/2,\quad L_0\ge1 .
+\]
+For a selected physical family $\mathcal F$ at amplitude $L$, let $W(\mathcal F,c)$ denote \lean{MovingAchieved}{AchievedWindow}. It requires $\rho\le d'$ for the supplied radius cap $d'$ and some winding radius $0<\delta\le\min(u^2,1/2)$. On the exponent-three retained window of radius $\delta$ about $x$ require marked metric sheets of radius $\rho$ induced by the family, with real bounds $\lambda,B$. Require periodic holomorphic entries with the base sample bounds $N,\mu_*$ on the strip of width $h$ and pairwise Lipschitz constant $L_0$ for the full base sample there (\lean{MovingSampleWindow}{SampleWindow}). The increment is $t-u^3$. No interpolated tube occurs in this definition.
+
+Two implications explain the order of choices.
+\begin{enumerate}
+\item Starting from the physical periodic data, restrict the winding window to obtain the real bounds and take $\rho=\min(d',\lambda/2)$. Narrow the strip as above. The bounds and Lipschitz estimates for the six entries give the corresponding estimates for the sample with fixed increment (\lean{MovingSampleFamily}{PeriodicData.sample_family}). This produces $W(\mathcal F,c)$ for some $c$ by \lean{MovingAchieved}{achieved_window}.
+\item Starting with prescribed $c$, the base twist is bounded and holomorphic. On a narrower strip its real part is at least half the real lower bound by \lean{MovingTwistStrip}{SampleBounds.twist_width}. Choose the state radius small enough for the strip margin, the sample neighbourhood and the twist margin. With $F=|\kappa|+1$ the remaining plan bounds can then be fixed for all sufficiently small $D=\sqrt{t-u^3}$ (\lean{MovingFit}{fit_settings}). Both winding centres are within $1/4$ of $\kappa$ and $\delta\le1/2$, so $F$ suffices. Thus \lean{MovingChooseWindow}{choose_window} gives settings and a positive threshold for $D$ independent of the family. Below that threshold $W(\mathcal F,c)$ implies the uniform window, including the interpolated tubes.
+\end{enumerate}
+
+In \lean{MovingComparisonReturn}{comparison_return_construction} first prescribe $\lambda_1,B_1,\rho_1$ and obtain a divisor threshold $\gamma_0$. Choose $0<\gamma'\le\gamma_0$ and the remaining entries of $c_1$. For any $\mu_0>0$, pressures $P>Q>H$, current tolerance $\tau>0$ and lower amplitude threshold, Lean selects a larger positive $L$ and a family $\mathcal F$ with $0<|2\pi L\beta/\mu_0|<\tau$. The same family satisfies both statements
+\[
+ \begin{array}{c@{\qquad\qquad}c}
+ \text{Attained after selection} & \text{Sufficient with the prescribed constants}\\[2pt]
+ \exists c_2\ W(\mathcal F,c_2) &
+ W(\mathcal F,c_1)\ \Longrightarrow\ \text{cancelling return}.
+ \end{array}
+\]
+The winding radius can depend on the selected family in both statements. Substituting $c_2$ for $c_1$ after selection could change the divisor threshold, settings and required size of $L$. Proving the required window at the prescribed bounds for a suitable selection remains open. In particular the displayed pair of conclusions does not prove exact cancellation.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
