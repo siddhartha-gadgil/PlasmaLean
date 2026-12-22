@@ -878,7 +878,47 @@ Finally assume \lean{PrepareField}{Setup.Tube} at $f$ for the interpolated field
 
 Run the iteration once for the pair. Its two compatible slices give real graphs with analytic potential and straight label, with momenta in the designated real domains. Their periods depend only on their respective surface and final winding, by uniqueness in each domain (\lean{MovingRealization}{SurfacePair.realize}). Every retained surface winding occurs in such a pair. Indeed the first window contains $a$ and some $a'>a$ by \lean{MovingTarget}{window_neighbor}. Pair any $x>a$ with $a$, and any $x\le a$ with $a'$. Thus at fixed $x$ we obtain the whole column of graphs and its slope bound. The central graph identifies $P(a,b_0)=-\beta$. Applying the selection argument to $P+\beta$ now gives real analytic graphs of period $-\beta$ on both sides, with all the exponent-three conclusions above (\lean{MovingTarget}{surface_match}).
 
-This verifies the relative period selection for the stated Hamiltonian data. To apply it to the swept magnetic surfaces one still has to construct the real domains and central graph in this gauge and verify the endpoint estimates, plan bounds, tube and compatibility for those physical data. In particular the endpoint estimates include differences proportional to $d$ however small the separation of the windings.
+This verifies the relative period selection for the stated Hamiltonian data. The endpoint estimates include differences proportional to $d$ however small the separation of the windings.
+
+\paragraph{Returning to the metric equation.}
+For the metric branch the comparison can be made using three scalar coefficients on the initial strip. Write $s=t_2$ for the second normalized pressure increment, $e$ for the squared length before that increment, $\chi$ for the lower diagonal entry of the inverse metric and $\Delta_g$ for its determinant. On each surface assume an analytic intermediate potential $F$ with increments $2\pi\beta,2\pi c$, where $\beta$ is common. Write $P=F_\theta$, $Q=F_\phi$ and use the same symbols for their complex lifts agreeing on the real plane. In these coordinates put
+\[
+ H^{\rm rel}_s(z,p)=Q(z)+H_s(z,p+P(z)),\qquad
+ V^{\rm rel}_s(z,p)=V_s(z,p+P(z)).
+\]
+The graph potential is translated by $-F$ and the label is unchanged. Translation of the momentum domain preserves the curvature bounds and carries a graph of absolute period zero to one of relative period $-\beta$ (\lean{MovingTranslate}{Domain.shift}, \lean{MovingSheet}{MetricSheet.central}).
+
+At winding $x$ suppose $H_0(z,P)=-Q$ and $V_0(z,P)=x$ throughout the strip. Assume the regular branch conditions at $P$ for both increments and complex differentiability of $P$, as in \lean{MovingJets}{MetricSheet.StraightAt}. Put
+\[
+ R_j=\sqrt{\chi(e+2j)-\Delta_g P^2}\quad (j=0,s).
+\]
+The roots are on the principal branch. Since $R_s^2-R_0^2=2\chi s$, rationalizing the difference gives
+\[
+ \begin{aligned}
+ H^{\rm rel}_s(z,0)&=s\,a_H,& a_H&=-\frac{2}{R_s+R_0},\\
+ V^{\rm rel}_s(z,0)-x&=s\,a_V,& a_V&=-\frac{2\Delta_g P}{(R_s+R_0)R_s R_0},\\
+ \partial_p V^{\rm rel}_s(z,0)&=a_Q,& a_Q&=\frac{\Delta_g(e+2s)}{R_s^3}.
+ \end{aligned}
+\]
+See \lean{MovingMetric}{ComplexMetric.gauge_formulas} and \lean{MovingJets}{MetricSheet.coefficients}.
+
+For the pair $x,x+d$ take $0<D\le1$, $|s|\le D^2$. On the first sheet require $|a_H|\le A$, $|a_V|\le B'$ and continuity of $a_Q$ on real angles with mean $Q_0$. Require the absolute differences of the three coefficients on the strip to be bounded respectively by $dA,dB',dJ$. For the auxiliary data at interpolation parameter zero write $H,V$ for the first relative pair at increment $s$ and set
+\[
+ \begin{aligned}
+ H_{\rm aux}(z,p)&=H(z,p)-H(z,0)+p\big(x-D-V(z,0)\big),\\
+ V_{\rm aux}(z,p)&=V(z,p)+x-D-V(z,0).
+ \end{aligned}
+\]
+This gives the required values $0,x-D$ at zero momentum and keeps the derivative $q_0=a_Q$ (\lean{MovingAnchor}{MetricSheet.anchor_jet}). Multiplying the first two coefficient differences by $|s|\le D^2\le D$ gives the endpoint estimates, while the initial derivative error on the first sheet vanishes (\lean{MovingCoefficients}{MetricSheet.Comparison.pair}).
+
+Take the real domain on each sheet to be the set where the discriminant at increment $s$ is at least $\rho^2$ for some $\rho>0$, with curvature bounds $m,M$ as before. For the plan radius $r_*$ require the margin
+\[
+ \chi(e+2s)-\Delta_g(P+p)^2\ge\rho^2
+ \quad\text{for all real angles and } |p|\le r_*.
+\]
+Within $r_*/2$ of the flat state the label derivative has modulus at least $1/2$ and the numerator of the relative momentum has modulus at most $r_*/2$. Hence the real momentum lies in this interval (\lean{MovingMargin}{flat_momentum}). On the two real slices, agreement of metric coefficients and potential derivatives now gives the required branch identities and domain membership (\lean{MovingComplexGauge}{ComplexMetric.relative_trace}, \lean{MovingSheet}{MetricSheet.compatible}).
+
+Keep the plan inequalities, interpolated tube, window and divisor conditions above. These metric hypotheses give the required pairs by \lean{MovingMetricMatch}{MetricSheet.PreparedPair.surface}. Starting with a central graph of absolute period zero in the real domain, apply the relative selection and add $F$ back on each selected surface. The potential and label remain analytic and the period is $-\beta+\beta=0$ (\lean{MovingSheet}{MetricSheet.restore}). Thus \lean{MovingMetricMatch}{metric_match} gives absolute period zero for the original metric equation on both sides of the central pair. Applying this conditional result to the swept surfaces still requires the metric and potential lifts, the straight identities and central graph, the coefficient estimates and the plan, tube and margin bounds for those surfaces. The selection theorem alone makes no assertion of a spatial equilibrium.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
