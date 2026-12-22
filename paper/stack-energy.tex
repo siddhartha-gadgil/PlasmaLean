@@ -35,7 +35,7 @@ by \lean{WallInverse}{frame_inverse}. Put $D_U\varphi=d\varphi(U)$. The product 
  T(D_w\varphi)=T(D_U(a\varphi))+T(D_V(b\varphi))
               -T((D_Ua+D_Vb)\varphi).
 \end{equation}
-Lean checks \eqref{frametest} for differentiable $\varphi$ and any real linear functional on scalar functions by \lean{WallTests}{WallFrame.tests}. The pointwise identity also applies under distributional testing on smooth periodic functions. The Sobolev bounds used below and the stability conclusion remain arguments on paper.
+Lean checks \eqref{frametest} for differentiable $\varphi$ and any real linear functional on scalar functions by \lean{WallTests}{WallFrame.tests}. The pointwise identity also applies under distributional testing on smooth periodic functions. The application to Sobolev spaces on the physical surfaces is on paper. A separate Fourier criterion is given in Section~\ref{wallfourier}.
 
 \begin{lemma}\label{stackgap}
 Suppose the fields on opposite sides of each interface are linearly independent at every point and the outer trace on each admits straight angles with irrational winding. Fix $\Sigma_1$ and the fields $Y_0,Y_1$ up to and across it on their respective sides, with $Y_1$ defined in a fixed outer collar. For any $\epsilon>0$, take $\Sigma_2$ sufficiently close to $\Sigma_1$, then fix $\Sigma_2,Y_2$ and take the conducting wall sufficiently close to $\Sigma_2$. With these choices,
@@ -75,3 +75,52 @@ For the energy, repeat the subtraction in \eqref{wallvariation} in each region. 
  \big(\mathrm{II}_j(Y_{j-1},Y_{j-1})-\mathrm{II}_j(Y_j,Y_j)\big) f_j^2\,\dd S .
 \]
 The second fundamental forms use the indicated outward normals. Let $K$ bound the absolute values of the two surface coefficients. Such a bound can be taken before choosing the first gap when the second surface and its two traces stay bounded in $C^2$ and $C^0$, respectively, in regular charts converging to the first surface. Increase it to allow small perturbations. Taking $\epsilon$ with $K\epsilon<1/2$ gives $2\mu_0\delta W\ge E/2$, retaining also the compression terms. The form controls both normal displacements in $H^{1/2}$. There is no claim of a gap uniform in the layer widths, or of positivity on neutral interior motions.
+
+\subsection{A sufficient criterion using finitely many low modes}\label{wallfourier}
+
+There is another way to separate the two choices of gap. We give the conditional Fourier estimate verified in Lean. Work in fixed straight angles on each sheet. The intended unknown is the Fourier sequence of the displacement times the density $q$ in the straight flow identity above. The same sequence must occur in the derivative tests and the low modes on a given sheet.
+
+For $k\in\mathbb Z^2$ set $w_k=(1+k_1^2+k_2^2)^{1/2}$. Write $\mathcal H(f)=\sum w_k|f_k|^2$. Say that $f$ passes the derivative tests at cost $B$ if, for $j=1,2$ and every finitely supported complex sequence $a$,
+\[
+ \left|\sum_k k_j f_k a_k\right|^2\le B\sum_k w_k|a_k|^2.
+\]
+In each test take $a_k=\overline{k_j f_k}/w_k$ on a finite set and zero elsewhere. The resulting dual bounds and $w_k^2=1+k_1^2+k_2^2$ give
+\[
+ \mathcal H(f)\le D_f+2B,\qquad D_f=\sum_k|f_k|^2<\infty ,
+\]
+first on finite sets and then by exhaustion (\lean{WallDual}{half_dual}, \lean{WallHalf}{half_control}). If $w_k\ge R$ off a finite square $S$, then
+\[
+ R D_f\le D_f+2B+R\sum_{k\in S}|f_k|^2
+\]
+by \lean{WallCut}{cut_bound}.
+
+For an irrational winding $\omega$ suppose that
+\[
+ |f_0|^2\le A,\qquad |(k_1\omega+k_2)f_k|^2\le A\quad(k\in S).
+\]
+The finite sum is at most $M_S A$, with $M_S>0$ depending on the square and winding, by \lean{WallLow}{finite_modes}. The separate mean test is essential. For $C,\epsilon>0$ and $E\ge0$, take
+\[
+ B=C(E+D_f),\qquad R=1+2C+(2C+1)/\epsilon,\qquad A=E/(R M_S).
+\]
+Substitution yields $D_f\le\epsilon E$ and $\mathcal H(f)\le(\epsilon+2C(1+\epsilon))E$ by \lean{WallThin}{thin_modes}. Thus only finitely many small divisors enter.
+
+\paragraph{Choosing the tests in order.}
+Write $f,g$ for the inner and outer sequences, and put $F=D_g$. Fix the inner irrational winding and $C>0$. First choose the inner square and tolerance $\eta$ by the preceding argument with $a=\epsilon/4$ in place of $\epsilon$. Allow the inner tests to have costs
+\[
+ B_f=C(E+MF+D_f),\qquad A_f=\eta(E+MF).
+\]
+Here $M\ge0$ accounts for the outer face in the inner tests. It can be arbitrarily large and need only be fixed after the inner tests are chosen. Now take any outer irrational winding and $L_*>0$. Choose the outer square and tolerance $\delta$ using $b=\min(a,1/(1+M))$, and require
+\[
+ B_g=L_*(E+F),\qquad A_g=\delta E .
+\]
+The outer estimate gives $F\le bE$, hence $E+MF\le2E$. Applying the inner estimate then gives $D_f+F\le\epsilon E$ and $\mathcal H(f)+\mathcal H(g)\le K E$ by \lean{WallPair}{paired_modes}.
+
+In particular, suppose $J>0$ is fixed before choosing the inner tests, $P_*\ge0$, and the energy obeys
+\[
+ W_*\ge E+P_*-J(D_f+F).
+\]
+Taking $\epsilon=1/(2J)$ yields
+\[
+ W_*\ge E/2+P_*,\qquad \mathcal H(f)+\mathcal H(g)\le K'W_*
+\]
+by \lean{WallEnergy}{paired_energy}. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, and bulk extensions giving the derivative tests and the small low-mode bounds in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
