@@ -131,6 +131,7 @@ import PlasmaLean.Design.CircularWallOrientedEndpoints
 import PlasmaLean.Design.CircularWallDomainComparison
 import PlasmaLean.Design.CircularWallGraphComparison
 import PlasmaLean.Design.CircularWallTranslations
+import PlasmaLean.Design.CircularWallTranslatedStep
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1384,6 +1385,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.graph_side
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.wall_selection
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.translated_wall
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.pinned_six
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.slope_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.translation_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.translated_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.FrameStep.translated_remainder
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.translated_step
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

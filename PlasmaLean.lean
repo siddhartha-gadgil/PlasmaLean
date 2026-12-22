@@ -1686,6 +1686,12 @@ public import PlasmaLean.Design.CircularWallGraphComparison
 public import PlasmaLean.Design.CircularWallGraphSide
 public import PlasmaLean.Design.CircularWallSelection
 public import PlasmaLean.Design.CircularWallTranslations
+public import PlasmaLean.Design.CircularWallPinned
+public import PlasmaLean.Design.CircularWallSlopeMean
+public import PlasmaLean.Design.CircularWallResponse
+public import PlasmaLean.Design.CircularWallTranslatedPair
+public import PlasmaLean.Design.CircularWallTranslatedFrame
+public import PlasmaLean.Design.CircularWallTranslatedStep
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
