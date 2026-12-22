@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. Theorem~\ref{wallthreebulk} below gives all three mapped regional data for smooth paths. Matching their moved boundaries remains a separate step. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires compatible swept regions, interface estimates and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. Theorem~\ref{wallthreebulk} below gives all three mapped regional data for smooth paths. Theorem~\ref{wallgraphlimit} includes the sweeps when the paths admit compatible normal graphs. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ for these paths still requires the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -1126,4 +1126,37 @@ The absolute value on the left is bounded by a constant times $(u-1)^2$ near one
 The two limits are \lean{WallPlasmaLimit}{SmoothPath.plasma_limit} and \lean{WallPlasmaPaths}{CurvedStack.plasma_paths}. Add the vacuum limit and divide by $(2\pi)^2 L^2$ using \lean{WallAssembleBulk}{assemble_bulk}. The application to the same wall follows from \lean{WallBulkShell}{PathShells.bulk}, \lean{WallBulkShellStack}{PathShellStack.bulk} and \lean{WallBulkShellEndpoints}{bulk_shell_endpoints}.
 \end{proof}
 
-The calculation takes each integral on its own reference region. To obtain a common displaced configuration one still needs compatible images at both interfaces. Applying the sweep identities and establishing the Fourier test bounds for those motions remain necessary for the stability argument.
+The calculation takes each integral on its own reference region. To pass to the physical energy we now require matching images at both interfaces.
+
+\subsection{The physical energy limit for compatible graph motions}
+
+For each pressure sheet $j=1,2$ let $D_{j,s}^*$ be the core of the graph $K_j(z)-h_j(z,s)N_j(z)$, using the component containing $\texttt{circle}\,0$. Assume $h_j$ is jointly $C^1$, vanishes at $s=0$ and, for every sufficiently small nonzero $s$, takes equal values at labels representing the same point of the sheet. Put $u_j(z)=\partial_s h_j(z,0)$. With $\Psi_{1,s},\Psi_{2,s}$ the plasma paths and $\Phi_s$ the vacuum path, require for all sufficiently small nonzero $s$
+\begin{equation}\label{wallgraphmatch}
+ \Psi_{1,s}(D_1)=\Psi_{2,s}(D_1)=D_{1,s}^*,
+ \qquad
+ \Psi_{2,s}(D)=\Phi_s(D)=D_{2,s}^* .
+\end{equation}
+These are equalities of regions. Tangential labels on opposite sides may differ.
+
+\begin{theorem}\label{wallgraphlimit}
+At $H=0$ the equilibrium and magnetic wall of Theorem~\ref{wallthreebulk} can be chosen so that for all paths in that theorem with the compatible graph data above,
+\[
+ \lim_{s\to0}\frac{2\mu_0(\mathcal E(s)-\mathcal E(0))}{L^2(2\pi)^2s^2}
+ =
+ \frac{C_1+C_2+\|\Pi_{\mathcal D} b_0\|_2^2}{L^2(2\pi)^2}
+ +\mathcal S_1(u_1)+\mathcal S_2(u_2).
+\]
+Here $\mathcal E$ uses frozen plasma transport and the minimum at fixed closed-form moments in the displaced vacuum. The wall can be confined to any prescribed open neighbourhood of the second sheet inside its vacuum continuation.
+\end{theorem}
+
+\begin{proof}
+The winding traces give balanced fields near each face (\lean{WallPathBalance}{CurvedFace.balance_trace}). At zero exterior pressure $L^2t_1=\mu_0(P-Q)$ and $L^2t_2=\mu_0 Q$. The same shell field occurs on both faces. By \eqref{wallgraphmatch} and injectivity the displaced plasma shell is $D_{2,s}^*\setminus D_{1,s}^*$, while the displaced vacuum is $\overline{D'}\setminus D_{2,s}^*$ by preservation of the wall and base point. Uniform smallness of the graphs follows from compactness of the angular cell and descent (\lean{WallGraphBound}{graph_small}). Hence the graph comparison applies to the mapped data in Theorem~\ref{wallthreebulk}.
+
+At either face $D_z(0)=0$, so on a uniform collar the radial derivative bound and continuity of the relative volume factor give
+\[
+ |D_z(r)a_z(r)|\le M|r|,\qquad |h_j(z,s)|\le C|s|
+\]
+by \lean{WallDifferenceBound}{CurvedFace.difference_bound} and \lean{WallGraphSpeed}{graph_speed}. The signed integral is continuous in the base label. Its absolute value divided by $s^2$ is at most $MC^2$ for either sign of the height (\lean{WallSlabContinuous}{slab_continuous}, \lean{WallSlabContinuous}{slab_norm}). After multiplication by $2d(z)$ this gives the integrable bound required by \lean{WallMotionGraph}{CurvedFace.motion}. Thus the two normalized slab terms converge after division by $s^2$ to the stated surface terms. Add the bulk limit using \lean{WallGraphEnergy}{graph_energy}. The combination for the same equilibrium is \lean{WallEnergyShell}{BulkShells.energy}, \lean{WallEnergyShellStack}{BulkShellStack.energy} and \lean{WallEnergyShellEndpoints}{energy_shell_endpoints}.
+\end{proof}
+
+The theorem assumes compatible graph heights. It gives the quadratic coefficient without determining its sign. Coercivity still requires estimates relating the physical bulk terms to the interface velocities, including the Fourier test bounds above.
