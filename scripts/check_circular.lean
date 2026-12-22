@@ -179,6 +179,7 @@ import PlasmaLean.Design.CircularMovingCompare
 import PlasmaLean.Design.CircularMovingUniformReturn
 import PlasmaLean.Design.CircularMovingPeriodicData
 import PlasmaLean.Design.CircularMovingPeriodicReturn
+import PlasmaLean.Design.CircularMovingFullTube
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -677,6 +678,28 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.StripFunction.positive_width
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.narrow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.real_near
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.HolAt.deriv
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.deriv
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.twist_eq
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.joint
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.periods
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.real
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.tube
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Sample.smooth
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Sample.neighborhood
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.sample_bounds
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.control
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.compare
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.twist
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.values
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.residual
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.central_lower
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.SampleBounds.lower
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.box_of_dist
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Comparison.full_tube
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.central_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.central_compact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.charts
