@@ -869,4 +869,26 @@ For prescribed $p,\gamma$ it has $B=\widetilde B\circ\Phi$, $X=Y\circ\Phi$ and $
 The homeomorphism preserves the component of the wall complement containing the base point. Taking closures and set differences proves the image identity by \lean{WallFixedWall}{fixed_wall}. Since $\mathcal D$ is compact, reduce $\eta$ so the moved shell stays in $U$. Thus $Y$ is continuous on both shells. The pulled fields and the positive $J$ are continuous on the compact reference shell. In particular $J$ is bounded away from zero there. This gives integrability of $|Y|^2$, $J|B|^2$, $J|X|^2$, $JB\cdot X$, $F(J)$ and $p(J-1)$ for the energy comparison with $\gamma>1$. The cross pairing follows from Corollary~\ref{wallmovedflux}. These are the data used in \lean{WallMakeRegion}{make_region}, \lean{WallMappedShell}{MovedShells.mapped}, \lean{WallMappedShellStack}{MovedShellStack.mapped} and \lean{WallMappedShellEndpoints}{mapped_shell_endpoints}.
 \end{proof}
 
-This argument uses a supplied continuous displaced field $\widetilde B$ satisfying the weak law and the two cut constraints. Constructing such a field for the variational vacuum problem remains separate.
+\begin{corollary}\label{walltrialvacuum}
+Let $\Phi$ be a globally $C^1$ ambient homeomorphism satisfying the geometric conditions of Corollary~\ref{wallmappedvacuum}, including the displacement bound and nonsingularity on $\mathcal D$. The displaced shell admits a continuous solenoidal competitor satisfying the two cut constraints and giving a mapped vacuum datum.
+\end{corollary}
+
+\begin{proof}
+Transport the reference field by
+\[
+ \widetilde B(\Phi(x))=\frac{D\Phi(x)Y(x)}{|\det D\Phi(x)|},\qquad x\in\mathcal D .
+\]
+This is continuous by continuity of $\Phi^{-1}$ and the nonvanishing determinant (\lean{WallPushField}{push_law}, \lean{WallPushField}{push_cont}). For $\psi\in C^1_c(\mathbb R^3)$ the composition $\psi\circ\Phi$ is again a compactly supported $C^1$ test. Change of variables and the chain rule give
+\[
+ \int_{\Phi(\mathcal D)} d\psi(\widetilde B)
+ =\int_{\mathcal D}d(\psi\circ\Phi)(Y)=0
+\]
+by the reference weak law (\lean{WallFrozenDiv}{frozen_div}). With $Q=\Phi\circ P$ the two flux equations give
+\[
+ DQ\,Z=D\Phi(P)\,DP\,Z=j_P D\Phi(P)\,Y(P)
+ = j_Q\widetilde B(Q)=DQ\,Z' .
+\]
+Thus $Z=Z'$ throughout the closed box by nonsingularity. In particular \eqref{walltwocuts} holds by \lean{WallFrozenCuts}{frozen_cuts}. Apply Corollary~\ref{wallmappedvacuum} to this field (\lean{WallTrialShell}{MappedShells.trial}, \lean{WallTrialShellStack}{MappedShellStack.trial}, \lean{WallTrialShellEndpoints}{trial_shell_endpoints}).
+\end{proof}
+
+This proves nonemptiness of the class of solenoidal competitors for each such displacement. Frozen transport need not preserve vanishing curl. The vacuum minimization problem and regularity of its solution remain separate.
