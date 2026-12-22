@@ -564,7 +564,7 @@ Use the zero-period branch of \lean{JumpConstruction}{drop_return_construction} 
 Now keep the shell fixed. Its potential has zero meridional increment and the exponent-one bound is positive. Thus \lean{BadWindow}{zero_window} applies the analytic trace selection to the middle field on this new torus. For each $t\in T$ it gives an irrational exterior winding, an analytic tangent trace with zero meridional increment and an increase $2t$ in squared norm before scaling, and a vacuum continuation. The physical increase $2L^2t$ is exactly twice $\mu_0$ times the second drop. Applying the stress identity gives \lean{BadStacks}{zero_stacks}, the zero-period case of \lean{JumpBranch}{DropFamily}.
 \end{proof}
 
-The set $T$ may depend on the shell and the exterior collar may depend on $t$. This argument gives no prescribed second drop, twist of the new exterior return, pointwise separation of the field directions or stability estimate.
+The set $T$ may depend on the shell and the exterior collar may depend on $t$. This argument gives no prescribed second drop, twist of the new exterior return or stability estimate.
 \begin{corollary}\label{endpoints}
 Fix $\mu_0>0$, a core pressure $P$, an exterior pressure $H<P$ and an amplitude threshold $M$. There are two distinct nested analytic interfaces such that for every $\xi>0$ one can find $L>0$ with $L>M$ and a middle pressure $Q$ satisfying
 \[
@@ -582,7 +582,17 @@ Apply Theorem~\ref{zerostack} with first drop $P-H$ and amplitude $L_0>M$. Fix o
 Then $L^2t=\mu_0(P-Q)$ and $L^2s=\mu_0(Q-H)$. Density one supplies arbitrarily small positive $s$ before rescaling. Since $L\to L_0$ and $Q\to H$ as $s\downarrow0$, we can meet both strict inequalities by \lean{BadNormalize}{normalize_pressures}. Positive rescaling preserves the magnetic tori and zero periods by \lean{BadScale}{field_rescale} and \lean{BadScale}{zero_rescale}. Continue the exterior trace in a collar and apply the stress identity with the new amplitudes and pressures by \lean{BadRescale}{rescale_stack}. This gives \lean{BadEndpoints}{endpoint_construction}.
 \end{proof}
 
-The interfaces and normalized middle field are fixed before choosing the tolerance. The amplitude, exterior trace and collar may vary. The conclusion gives accumulation at $H$ and leaves $Q$ unprescribed. The nonzero opposite sheet currents of Theorem~\ref{twostep} and its energy conclusion require the further argument on paper below.
+The interfaces and normalized middle field are fixed before choosing the tolerance. The amplitude, exterior trace and collar may vary. The conclusion gives accumulation at $H$ and leaves $Q$ unprescribed.
+\paragraph{An obstruction to independent traces.}
+The zero periods in Corollary~\ref{endpoints} force linear dependence somewhere on \emph{each} sheet. More precisely, for the same equilibrium let $Y_0,Y_1,Y_2$ denote the successive physical fields. There are points $q_i\in\Sigma_i$ and real numbers $\lambda_i$ such that
+\[
+ Y_{i-1}(q_i)=\lambda_i Y_i(q_i),\qquad |\lambda_i|<1,\qquad i=1,2 .
+\]
+This is \lean{BadAlignment}{alignment_construction}.
+
+Indeed, on one sheet write $X,Y$ for its inner and outer traces. Both fields are tangent and their dual forms are closed by the vacuum equations. Their potentials $F,G$ on the covering plane have zero meridional increments and toroidal increments $m,n$ respectively by \lean{BadTrace}{zero_trace}. The positive pressure drop gives $|X|^2<|Y|^2$ everywhere. If $n=0$, the periodic function $G$ would have a critical point, where tangency would force $Y=0$. Hence $n\ne0$. Now $F-(m/n)G$ is periodic. At a maximum the tangent vector $X-(m/n)Y$ is orthogonal to the entire tangent plane, so it vanishes by \lean{TraceContact}{TraceForm.contact}. The strict norm inequality gives $|m/n|<1$ by \lean{BadContact}{trace_contact}.
+
+Apply this argument at the inner sheet by \lean{BadContactInner}{stack_contact_inner} and at the outer one by \lean{BadContactOuter}{stack_contact_outer}. The latter uses the very exterior field that realizes the stress balance. Thus the hypothesis of everywhere independent traces in the energy argument fails for this family. This gives no instability conclusion. It also explains the role of a nonzero intermediate circulation in Theorem~\ref{twostep}. There the two periods on opposite sides of either interface need not both vanish, even though a meridian outside both sheets detects zero net current.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
