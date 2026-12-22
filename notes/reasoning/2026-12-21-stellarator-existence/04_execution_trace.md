@@ -1085,3 +1085,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,581 project modules. The in
 [Pathwise energy growth](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallPathEnergy.lean) now applies to this original normalized energy change assuming the three sweep identities, conservation of the pairings, the bulk limit, domination of the surface quotients and the component estimates. The geometric derivation of these hypotheses from physical deformations and the cut flux constraints remains open in Lean. The result gives no uniform neighbourhood over all paths.
 
 The targeted Lean 4.36.0 dependency closure covers 1,586 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,768 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Conserved magnetic pairings in both plasma regions
+
+[The plasma pairing theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallFrozen.lean) applies to the scaled fields in the curved stack with its inner frame. The core and shell each admit a displacement radius. For any locally continuously differentiable displacement smaller than this radius, the frozen field law implies the pairing used in the energy subtraction. The radius keeps the straight interpolation inside the vacuum extension.
+
+[Weak tangency](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTangent.lean) follows by localizing a scalar test times the reference field and using the divergence theorem for fields tangent to a torus. In the shell one subtracts the two core integrals. [Transport](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTransport.lean) uses curl symmetry to express the interpolation derivative as an exact differential and integrates it by Fubini.
+
+The outer vacuum requires a different argument because the transported field may vary with fixed cuts. The signed volume changes, component controls and physical realization of the paths are also still open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 1,594 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,802 project declarations using only standard Lean axioms. The full library was not rebuilt.

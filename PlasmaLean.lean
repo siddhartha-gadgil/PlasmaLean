@@ -1619,6 +1619,14 @@ public import PlasmaLean.Design.CircularWallRegion
 public import PlasmaLean.Design.CircularWallSweepWork
 public import PlasmaLean.Design.CircularWallComparison
 public import PlasmaLean.Design.CircularWallPathEnergy
+public import PlasmaLean.Design.CircularWallHomotopy
+public import PlasmaLean.Design.CircularWallJoint
+public import PlasmaLean.Design.CircularWallWeakTransport
+public import PlasmaLean.Design.CircularWallLocalTest
+public import PlasmaLean.Design.CircularWallReference
+public import PlasmaLean.Design.CircularWallTangent
+public import PlasmaLean.Design.CircularWallTransport
+public import PlasmaLean.Design.CircularWallFrozen
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
