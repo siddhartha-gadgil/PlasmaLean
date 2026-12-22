@@ -691,6 +691,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.CancellingReturn.curve
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.inner_curved
 #print axioms PlasmaLean.Circular.Construction.Flow.cancelling_coercive_shells
+#print axioms PlasmaLean.Circular.Construction.Flow.interior_flow_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.SmallInterior.pair
 #print axioms PlasmaLean.Circular.Construction.Flow.centered_return_radius
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.section_disks
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.uniform_patch

@@ -34,7 +34,8 @@ theorem cancelling_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1)
       0 < a ∧ 0 < η ∧ 0 < δ ∧ 0 < N ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      SmallInterior p ∧ (∃ θ, WidthPair p θ a) ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
+      (∃ γ : ℝ, 0 < γ ∧ ι ∈ retained γ 1) ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
       ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
       ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
         L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
@@ -51,10 +52,11 @@ theorem cancelling_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1)
           (∃ c : ℝ, 0 < c ∧ ∀ q, ∀ l : ℝ, c ≤ ‖V (T q) - l • target p (T q)‖) ∧
           ∀ O : Set Space, IsOpen O → range T ⊆ O →
           CancellingReturn S w (U ∩ O) (L • target p) V L μ P Q H x y β := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     centered_return_radius ε he small
-  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,as',?_⟩
+  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,interior,⟨θ,width⟩,ar,
+    ⟨2*γ,by linarith only [in1.1],in1.2.2⟩,as',?_⟩
   have inside (x) : d.Z x ∈ F.LaunchDomain := sub (self_subset_cthickening _ (mem_range_self x))
   obtain ⟨sgn,st,ex⟩ := exterior_side d o (cores 1 one_pos).outer inside cf pf eq rad ins
   obtain ⟨imm⟩ := o.immersed as'

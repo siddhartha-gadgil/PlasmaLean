@@ -5,6 +5,8 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularMovingInterior
+
 public import PlasmaLean.Design.CircularJumpConstruction
 public import PlasmaLean.Design.CircularMovingCenterTrace
 
@@ -54,7 +56,7 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      WidthPair p θ a ∧
+      SmallInterior p ∧ WidthPair p θ a ∧
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
@@ -68,8 +70,8 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
             ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               CenteredTraces p S w L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g s₀ := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,F,d₁,d₂,ds,es,fl,_,_⟩ :=
-    analytic_flow_construction ε he small
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,F,d₁,d₂,ds,es,fl,_,_⟩ :=
+    interior_flow_construction ε he small
   have ar := d₁.upgrade ds fl d₁.has_competitor
   have as' := d₂.upgrade es fl d₂.has_competitor
   obtain ⟨seed⟩ := o.immersed as'
@@ -79,7 +81,7 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨g,pg,ang⟩ := o.angle_control vac o.in_domain seed irr pc pN
   obtain ⟨d,K,ε',E,pd,pk,pε,pE,T,_,lim,total⟩ := uniform_total o.2.2.2.2.1 vac o.in_domain
     seed in2.1 in2.2.1 in2.2.2
-  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     ⟨F,d₂,es⟩,K,δ,N,ε',E,g/2,d,r,s₀,pk,pδ,pN,pε,pE,half_pos pg,pd,pr,ps₀,?_⟩
   intro μ P Q H τ M pm pq qh pt
   let k := (P-H)/(P-Q)
@@ -145,7 +147,7 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      WidthPair p θ a ∧
+      SmallInterior p ∧ WidthPair p θ a ∧
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
@@ -167,7 +169,7 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
             ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               CenteredTraces p S w L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g s₀ := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     ⟨F,d,inside⟩,K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,out⟩ :=
     section_trace_radius ε he small
   obtain ⟨ρ,pr,sub,stable⟩ := Persist.section_stable d o inside vac isOpen_thickening
@@ -175,7 +177,7 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
   obtain ⟨U,σ,c,tol₀,op,cov,sg,pc,ptol,seed,tw⟩ :=
     Persist.uniform_twist d o inside vac isOpen_thickening
       (self_subset_thickening (lt_min pδ pε) _)
-  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,?_⟩
   intro μ P Q H τ M pm pq qh pt
   obtain ⟨M',enough⟩ := Persist.pressure_small ptol N E (μ*(P-Q)) (μ*(P-H))
@@ -193,7 +195,7 @@ theorem centered_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      WidthPair p θ a ∧
+      SmallInterior p ∧ WidthPair p θ a ∧
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
@@ -220,7 +222,7 @@ theorem centered_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
             ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               CenteredTraces p S w L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g s₀ := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,out⟩ :=
     twisting_return_radius ε he small
   have ins : U ⊆ Persist.strip d := by
@@ -244,7 +246,7 @@ theorem centered_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     have flank := flanked_branch d af pf sg pc rad (persistent_branch d meet)
     have sweep := swept_branch d inside o as' cf pf eq rad stripSub cover flank
     exact period_branch d inside o as' af pf eq rad stripSub cover sweep
-  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,stripSub,sg,pc,?_,?_⟩
   · intro y hy
     obtain ⟨q,hq,k,rfl⟩ := inc hy
@@ -297,7 +299,7 @@ theorem drop_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
             ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               DropTraces d L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,
     f,r,σ,c,cf,af,pf,eq,rad,stripSub,sg,pc,seed,out⟩ := centered_return_radius ε he small
   have inside (x) : d.Z x ∈ F.LaunchDomain := sub (self_subset_cthickening _ (mem_range_self x))

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Two analytic interior tori in the cancelling equilibrium](2026-12-22-progress-126.md)
+
 [22 December 2026 — Exact cancellation with two-interface wall coercivity](2026-12-22-progress-125.md)
 
 [22 December 2026 — Exact exterior period cancellation for prescribed pressure levels](2026-12-22-progress-124.md)

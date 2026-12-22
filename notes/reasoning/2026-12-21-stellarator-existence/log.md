@@ -1553,3 +1553,11 @@ The targeted Lean 4.36.0 dependency closure covers 2,150 project modules. The in
 [The strengthened equilibrium](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCancellation.lean) permits restricting the middle domain to any open neighborhood of the first interface. [The return statement](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingReturn.lean) exports strict nesting, disjointness, the middle field torus, a marked seed and retained frequencies. Realization with finitely many exterior coils remains separate.
 
 The targeted Lean 4.36.0 dependency closure covers 2,154 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,390 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Two analytic interior tori in the cancelling equilibrium
+
+[The strengthened wall theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCoercive.lean) retains two strictly nested analytic magnetic tori in the core. Both are field tori of the piecewise equilibrium for every choice of the field outside the core. [The interior construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingInterior.lean) retains arbitrarily small section curves of the same polynomial seed. [The nesting argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingInteriorPair.lean) places a further torus inside the smaller of the original two seed surfaces.
+
+The result applies before any coil correction that changes the field in the core. Persistence under such a correction requires additional estimates.
+
+The targeted Lean 4.36.0 dependency closure covers 2,156 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,396 project declarations using only standard Lean axioms. The full library was not rebuilt.

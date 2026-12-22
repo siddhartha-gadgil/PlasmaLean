@@ -5,6 +5,8 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularMovingInteriorPair
+
 public import PlasmaLean.Design.CircularWallCoerciveShellStack
 public import PlasmaLean.Design.CircularMovingCurved
 public import PlasmaLean.Design.CircularMovingCancellation
@@ -23,6 +25,7 @@ open PlasmaLean.Circular.CoilControl.Newton
 open PhaseData Stress Metric Persist
 
 open CoilControl
+open scoped Classical
 
 theorem cancelling_coercive_shells (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     ∃ (p : Poly) (ι κ η : ℝ) (R z S w : ℝ → ℝ → ℝ) (a b δ N : ℝ),
@@ -30,7 +33,18 @@ theorem cancelling_coercive_shells (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       0 < a ∧ 0 < η ∧ 0 < δ ∧ 0 < N ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      SmallInterior p ∧ (∃ θ, WidthPair p θ a) ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
+      (∃ γ : ℝ, 0 < γ ∧ ι ∈ retained γ 1) ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      (∃ (A h : ℝ → ℝ → ℝ) (ω γ : ℝ), IrrationalTorus p A h ω ∧
+        AnalyticOnNhd ℝ (torusMap A h) univ ∧ 0 < γ ∧ γ ≤ 1 ∧
+        ω ∈ retained (2*γ) 1 ∧ PairC1 p A h R z ω ι ∧
+        closure (core A h) ⊆ core R z ∧ range (torusMap A h) ⊆ core R z ∧
+        core A h ⊂ core R z ∧
+        Disjoint (range (torusMap A h)) (range (torusMap R z)) ∧
+        range (torusMap A h) ⊆ core S w ∧ range (torusMap R z) ⊆ core S w ∧
+        ∀ L : ℝ, 0 < L → ∀ E : Space → Space,
+          let B := (core S w).piecewise (L • target p) E
+          FieldTorus B A h ω ∧ FieldTorus B R z ι) ∧
       ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
       ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
         L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
@@ -57,9 +71,14 @@ theorem cancelling_coercive_shells (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             ∃ U' : Set Space, U' ⊆ U ∧
             CurvedStack S w A c U' (L • target p) V L μ P Q H v 0 ∧
             CoerciveShellStack i S w A c (L • target p) V L μ P Q H v 0 σ := by
-  obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,ak,get⟩ :=
+  obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,get⟩ :=
     cancelling_return_construction ε he small
-  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,ak,?_⟩
+  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,?_,?_⟩
+  · obtain ⟨A,h,ω,γ,tor,an,pg,lg,ret,pa,cl,surf,strict,dis,sub,inc,fields⟩ :=
+      interior.pair hh ap i (cores 1 one_pos)
+    refine ⟨A,h,ω,γ,tor,an,pg,lg,ret,pa,cl,surf,strict,dis,sub,inc,?_⟩
+    intro l pl E
+    exact fields l pl _ fun x hx => Set.piecewise_eq_of_mem _ _ _ hx
   intro μ P Q H τ M pm pq qh pt
   obtain ⟨L,pos,large,u,t,pu,lt,scale,tot,x,mx,y,my,xy,yx,hi,iy,β,pb,cur,
     V,sv,vv,bv,zero,per,⟨r,pr,trace,val⟩,gap,sol⟩ := get μ P Q H τ M pm pq qh pt
