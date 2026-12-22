@@ -1814,6 +1814,11 @@ public import PlasmaLean.Design.CircularWallCutContinuity
 public import PlasmaLean.Design.CircularWallAngularTest
 public import PlasmaLean.Design.CircularWallTwoCuts
 public import PlasmaLean.Design.CircularWallTwoCutPair
+public import PlasmaLean.Design.CircularWallMakeRegion
+public import PlasmaLean.Design.CircularWallFixedWall
+public import PlasmaLean.Design.CircularWallMappedShell
+public import PlasmaLean.Design.CircularWallMappedShellStack
+public import PlasmaLean.Design.CircularWallMappedShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

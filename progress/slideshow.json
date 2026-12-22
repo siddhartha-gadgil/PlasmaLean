@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-81.md",
+ "report": "2026-12-22-progress-82.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Two scalar cut fluxes suffice for vacuum pairing",
-   "lead": "The periodic weak tests force each transverse flux to be constant in its angle.",
-   "progress": "Conservation at one representative of each of the two cuts suffices for the integral identity.",
+   "title": "A mapped vacuum region for the energy comparison",
+   "lead": "Compactness and continuity provide all regional integrability conditions.",
+   "progress": "A fixed wall and the two representative flux equalities give a mapped vacuum energy step.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,781",
+     "value": "1,786",
      "label": "modules in the targeted audit"
     }
    ],
