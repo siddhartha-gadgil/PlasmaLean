@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-90.md",
+ "report": "2026-12-22-progress-91.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Quadratic bulk limits in all three physical regions",
-   "lead": "Compactness and the mean value theorem control both magnetic and adiabatic remainders.",
-   "progress": "The three-region bulk coefficient is the normalized sum of two plasma costs and a squared projection norm.",
+   "title": "The energy expansion for compatible graph motions",
+   "lead": "Jointly smooth graph heights give uniform displacement bounds and the two surface limits.",
+   "progress": "At zero exterior pressure the energy coefficient includes both graph terms and the minimized vacuum cost.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,850",
+     "value": "1,860",
      "label": "modules in the targeted audit"
     }
    ],

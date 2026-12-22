@@ -155,6 +155,7 @@ import PlasmaLean.Design.CircularWallCutEquivalence
 import PlasmaLean.Design.CircularWallMinimumBulkLimit
 import PlasmaLean.Design.CircularWallPathShellEndpoints
 import PlasmaLean.Design.CircularWallBulkShellEndpoints
+import PlasmaLean.Design.CircularWallEnergyShellEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1591,6 +1592,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PathShells.bulk
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PathShellStack.bulk
 #print axioms PlasmaLean.Circular.Construction.Flow.bulk_shell_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.graph_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.BulkShells.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.energy_shell_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — The energy expansion for compatible graph motions](2026-12-22-progress-91.md)
+
 [22 December 2026 — Quadratic bulk limits in all three physical regions](2026-12-22-progress-90.md)
 
 [22 December 2026 — Vacuum bulk limits for smooth wall-preserving paths](2026-12-22-progress-89.md)

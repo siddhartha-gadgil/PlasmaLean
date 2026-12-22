@@ -1883,6 +1883,16 @@ public import PlasmaLean.Design.CircularWallAssembleBulk
 public import PlasmaLean.Design.CircularWallBulkShell
 public import PlasmaLean.Design.CircularWallBulkShellStack
 public import PlasmaLean.Design.CircularWallBulkShellEndpoints
+public import PlasmaLean.Design.CircularWallDifferenceBound
+public import PlasmaLean.Design.CircularWallSlabContinuous
+public import PlasmaLean.Design.CircularWallGraphSpeed
+public import PlasmaLean.Design.CircularWallMotionGraph
+public import PlasmaLean.Design.CircularWallGraphBound
+public import PlasmaLean.Design.CircularWallPathBalance
+public import PlasmaLean.Design.CircularWallGraphEnergy
+public import PlasmaLean.Design.CircularWallEnergyShell
+public import PlasmaLean.Design.CircularWallEnergyShellStack
+public import PlasmaLean.Design.CircularWallEnergyShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
