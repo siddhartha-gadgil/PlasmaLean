@@ -1135,3 +1135,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,625 project modules. The in
 A magnetic wall at a suitable height is still required. The result also leaves the physical weak tests, changes of domains and uniform energy estimates to be proved.
 
 The targeted Lean 4.36.0 dependency closure covers 1,631 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,995 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Pressure changes from the moved domains
+
+[The changed core](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallChanged.lean) gains the positive layer and loses the negative layer up to sets of zero volume. The deformation is a uniformly small ambient homeomorphism carrying the original boundary onto a small continuously differentiable normal graph. It need not preserve the normal rays. Outside a fixed strip a short segment to the preimage misses the torus. Within the strip, follow the normal ray to an endpoint without crossing the moved boundary.
+
+[The volume calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallRegionMap.lean) converts reference pressure changes into physical integrals. For the shell the common interior cancels before integrating, avoiding any need to extend the shell field through the entire core.
+
+[The three-region comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallDomainComparison.lean) proves all three signed sweep identities for nested mapped regions inside a fixed wall. It uses the two boundary graphs, the computed volume factors, and the reference map and field hypotheses. Selecting the magnetic wall and proving the physical flux and variation estimates remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,642 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,119 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -128,6 +128,7 @@ import PlasmaLean.Design.CircularWallVacuumPair
 import PlasmaLean.Design.CircularWallSweepRadius
 import PlasmaLean.Design.CircularWallGraphPair
 import PlasmaLean.Design.CircularWallOrientedEndpoints
+import PlasmaLean.Design.CircularWallDomainComparison
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1359,6 +1360,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.oriented
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedStack.oriented_graph
 #print axioms PlasmaLean.Circular.Construction.Flow.oriented_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.away_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.exceptional
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.unique_band
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.radial_membership
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.changed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.layer_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.shell_gain_loss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RegionStep.Mapped.pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.movement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ThreeRegions.MappedLayers.sweeps
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ThreeRegions.domain_comparison
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

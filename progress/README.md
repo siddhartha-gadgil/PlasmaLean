@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Pressure changes from the moved domains](2026-12-22-progress-64.md)
+
 [22 December 2026 — Outward normal coordinates on the nested equilibrium](2026-12-22-progress-63.md)
 
 [22 December 2026 — Matched straight angles and variable wall heights](2026-12-22-progress-62.md)
