@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-109.md",
+ "report": "2026-12-22-progress-110.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Normalized strip curves for the actual physical shells",
-   "lead": "Each launch is fixed by one common angular normalization.",
-   "progress": "Pairwise strip control holds at each chosen scale.",
+   "title": "Choosing the divisor bound before the Newton cost",
+   "lead": "The divisor threshold is independent of the Newton cost.",
+   "progress": "The schedule starts at seven times the comparison radius and gives a quadratic remainder.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,029",
+     "value": "2,033",
      "label": "modules in the targeted audit"
     }
    ],
