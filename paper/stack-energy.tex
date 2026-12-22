@@ -774,3 +774,23 @@ Negative heights belong to $D$ and height zero belongs to $\overline D$. Exterio
 \end{proof}
 
 Choosing $\delta$ below the graph chart threshold places the magnetic wall at unit height in that chart. The entire closed shell lies in the vacuum continuation. The spatial $C^1$ estimate compares $K'$ with $K_*$ before the change of parameters. The formal graph conclusion gives no quantitative bound on $Db$.
+
+\begin{corollary}\label{wallcoveredshells}
+The wall in Corollary~\ref{wallgraphshells} can be chosen so that, for $C=[0,1]\times[0,2\pi]^2$,
+\[
+ P(s,q)=T(sb(q),q),\qquad P(C)=\mathcal D:=\overline{D'}\setminus D .
+\]
+This equality includes both boundary faces. The chart is injective on the open cell, $j_P>0$ throughout $C$, and $P(C)\subset U$.
+\end{corollary}
+
+\begin{proof}
+Choose a radius $d$ within the range of tubular uniqueness and orientation. Apply the graph construction in the intersection of $V$ with the interior of the tube $|r|<d$, taking the height tolerance below both $d$ and the graph chart threshold. The whole closed shell lies in this smaller neighbourhood. Hence outside the tube membership in $D'$ agrees with membership in $D$.
+
+Each radial segment from $-d$ to $d$ starts inside $D'$ and ends outside. It meets the wall only at $b(q)$ by tubular uniqueness and periodicity. Membership in $D'$ is constant on either side of that crossing, so for $|r|<d$ off the graph it is equivalent to $r<b(q)$ (\lean{WallRadialWall}{CurvedFace.radial_wall}). The original core satisfies $\overline D=D\cup\Sigma$ by \lean{WallClosedCore}{CurvedFace.closure_core_eq}. The ambient homeomorphism transports this identity to $D'$. Removing $D$ therefore leaves precisely $0\le r\le b(q)$, which is the image of the closed box by periodicity and positivity of $b$ (\lean{WallStretchImage}{CurvedFace.stretch_image}, \lean{WallCoverWall}{CurvedFace.cover_wall}). The other conclusions follow from the graph chart bounds.
+\end{proof}
+
+For the same equilibrium write $Y=LW$ for the physical exterior field. For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, the two continuous Piola fluxes above are thus defined on the reference box. If both satisfy the weak tests, their two cut fluxes agree at every angle, and $X\circ P=Y\circ Q$ on the open cell, then
+\[
+ \int_{\mathcal D} J B\cdot X=\int_{\mathcal D}|Y|^2 .
+\]
+Indeed the box pairing applies directly by the exact image identity (\lean{WallPhysicalPair}{PullbackPair.physical}, \lean{WallCoveredShellStack}{GraphShellStack.covered}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}). Verifying the tests, cuts and evaluation for the fields of an admissible motion remains a separate step.
