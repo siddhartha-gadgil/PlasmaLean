@@ -1012,6 +1012,47 @@ This supplies the central hypothesis by \lean{MovingGeometry}{ReturnGeometry.pre
 
 The pressure and current choices precede the conditional step. The theorem does not supply the listed family with its uniform bounds and physical realizations. Nor does it give a lower bound on the spatial separation from the difference of windings.
 
+\paragraph{Obtaining the angle margins from the central winding gap.}
+The two angle inequalities above compare errors in the iteration with the unknown period coefficient. One may instead bound those errors by a fixed multiple of the second pressure increment.
+
+Retain the metric comparison, budget, tube and discriminant conditions. In place of the two angle inequalities require
+\[
+ 2(E_*+2T_*)\le CD^2,\qquad 81B'\le m C/3
+\]
+for all the same pairs and final windings, with the same $C$ as in the period estimate. These are the conditions of \lean{MovingAuto}{MetricSheet.QuadraticPair}. Suppose also that
+\begin{equation}\label{centralmargin}
+ 2CD^2<r_0|a-b_0|.
+\end{equation}
+Then the conclusions of Corollary~\ref{movingreturn} hold with these modified assumptions.
+
+Indeed, use the comparison pair starting at $a$ with final frequency $b_0$, as in the recovery proof. This only needs the prepared pair. The flat seed has zero initial period, so taking the real part of the affine estimate at the first endpoint gives
+\[
+ \left|P(a,b_0)+\frac{a-b_0}{Q_0}\right|\le CD^2 .
+\]
+Here $P(a,b_0)$ denotes the relative period. Since $1/Q_0\ge r_0$, this gives $r_0|a-b_0|\le |P(a,b_0)|+CD^2$ by \lean{MovingLower}{SurfacePair.lower}. Relabelling and period uniqueness as above give $P(a,b_0)=-\beta$. In particular
+\[
+ |\beta|\ge r_0|a-b_0|-CD^2>\tfrac12r_0|a-b_0|>CD^2.
+\]
+This one lower bound applies to every pair because the intermediate period is common. Thus both angle inequalities follow, including the strict speed inequality, by \lean{MovingAuto}{MetricSheet.QuadraticPair.strong}. The passage from these hypotheses to those of the corollary is \lean{MovingAuto}{QuadraticGeometry.prepare}.
+
+For clarity, fix $\mu_0>0$, $P>Q>H$, comparison constants $C,r_0>0$ and any $\epsilon_0>0$ before taking $L$ large. Put
+\[
+ k_*=\frac{Q-H}{P-Q},\qquad
+ D=\sqrt{t-u^3}=\sqrt{k_*u^3}.
+\]
+For all sufficiently large $L$, every $u>0,t$ satisfying the two pressure scalings and every pair of centres with
+\[
+ u^2/2<|a-b_0|<3u^2
+\]
+satisfy \eqref{centralmargin} and
+\[
+ 0<D<\epsilon_0,\qquad D\le1,\qquad
+ 2u^2+|a-b_0|\le D,\qquad CD<r_0 .
+\]
+In fact $u\to0$ by the first pressure scaling. For $u<k_*/25$ one has $5u^2<D$, and $4Ck_*u<r_0$ implies \eqref{centralmargin} (\lean{MovingScale}{moving_radius}, \lean{MovingLarge}{moving_large}). The winding gap is supplied by \lean{MovingDrop}{moving_return_construction}. Thus any positive window radius $\delta\le u^2$ meets the width restriction, and the current lower bound under the comparison hypotheses is $|I|>(2\pi L/\mu_0)r_0u^2/4$.
+
+The threshold for these scalar estimates can be included in the prescribed lower threshold for $L$. The construction selects an amplitude above it. It does not give the physical family at every large amplitude. This argument still requires comparison estimates with constants fixed in advance, the divisor condition, the central metric and margin, and the physical realizations on the chosen side.
+
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
 \begin{align*}
