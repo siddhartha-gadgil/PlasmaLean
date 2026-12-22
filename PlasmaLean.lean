@@ -1998,6 +1998,15 @@ public import PlasmaLean.Design.CircularWallFreeAxis
 public import PlasmaLean.Design.CircularWallFreePath
 public import PlasmaLean.Design.CircularWallFreeFlux
 public import PlasmaLean.Design.CircularWallPositiveMass
+public import PlasmaLean.Design.CircularGapDiagonal
+public import PlasmaLean.Design.CircularGapDiagonalGraph
+public import PlasmaLean.Design.CircularGapTwoMaps
+public import PlasmaLean.Design.CircularGapSeparate
+public import PlasmaLean.Design.CircularMovingPencil
+public import PlasmaLean.Design.CircularMovingTilt
+public import PlasmaLean.Design.CircularMovingCritical
+public import PlasmaLean.Design.CircularGapPencil
+public import PlasmaLean.Design.CircularGapPencilMatch
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
