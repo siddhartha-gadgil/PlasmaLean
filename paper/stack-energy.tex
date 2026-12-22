@@ -142,7 +142,7 @@ Each squared angular derivative of the product is bounded by $2A_*^2(|\Phi|^2+|\
 \]
 where $\mathcal H(a)$ uses the original polynomial coefficients $a_k$. The extension is analytic and periodic in the angles (\lean{WallWeighted}{weighted_extension}).
 
-For each fixed direction $w$ on either interface of Corollary~\ref{angledendpoints}, \lean{WallFrameExtension}{WallFrame.extensions} supplies these estimates for the actual inverse frame coefficients. The constants may depend on the frame and $w$, but are independent of the polynomial and the thickness. This calculation uses the flat cylinder over the parametrizing angles. Passing to straight angles with the correct density and estimating the physical bulk integrals still require geometric bounds.
+For each fixed direction $w$ on either interface of Corollary~\ref{angledendpoints}, \lean{WallFrameExtension}{WallFrame.extensions} supplies these estimates for the actual inverse frame coefficients. The constants may depend on the frame and $w$, but are independent of the polynomial and the thickness. This calculation uses the flat cylinder over the parametrizing angles. Using the correct density in the flux bounds and estimating the physical bulk integrals still require geometric estimates.
 
 \paragraph{Choosing the tests in order.}
 Write $f,g$ for the inner and outer sequences, and put $F=D_g$. Fix the inner irrational winding and $C>0$. First choose the inner square and tolerance $\eta$ by the preceding argument with $a=\epsilon/4$ in place of $\epsilon$. Allow the inner tests to have costs
@@ -186,4 +186,18 @@ Since $D_{(\omega,1)}e_k=i(k_1\omega+k_2)e_k$, these are precisely the finite te
 
 Consequently \lean{WallCriterion}{collar_energy} gives the two bounds for $W_*$ above under the energy lower bound and the following hypotheses. For the inner functional use \eqref{collarflux} with $F=D_g$ and the finite tests at tolerance $\eta(E+F/h)$. Choose the inner test set and $\eta$ before specifying $h$ or the outer face. Then use the outer functional with its own flux constant, any positive thickness, zero opposite-face term and finite tests at tolerance $\delta E$. Its test set and $\delta$ may depend on $h$ through $M=1/h$. Each functional must satisfy its own $L^2$ relations.
 
-The irrational parameter in \lean{WallCriterion}{TestFace} is supplied separately from the analytic frame. The theorem does not identify it with the physical winding in straight coordinates. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+\paragraph{Straight angles and the low modes of the actual fields.}
+The irrational parameter in \lean{WallCriterion}{TestFace} can now be taken to be the winding of the outer trace on each interface of Corollary~\ref{angledendpoints}. Let $A$ be its straightening angle. Write $(g(\alpha,\phi),\phi)$ for the inverse of $(\theta,\phi)\mapsto(A(\theta,\phi),\phi)$ and put $\widetilde K(\alpha,\phi)=K(g(\alpha,\phi),\phi)$. This analytic embedding has the same image, and the inverse change of variables transports the frame by \lean{WallRelabel}{shifted_emb} and \lean{WallReframe}{reframe}. For the outer field $Y$ divided by its amplitude, differentiating the change of angles gives
+\[
+ d\widetilde K_z\big(w(z)(\omega,1)\big)=Y(\widetilde K(z)),
+ \qquad w(z)\ge r_0>0 .
+\]
+The clock $w$ is analytic since it is the second component of the unique coordinate vector of $Y$ (\lean{WallStraight}{straight_face}). By \lean{WallStraightEndpoints}{straight_endpoints} the inner face in these coordinates is fixed before choosing the displaced torus. The outer face uses the actual exterior field of the same weak equilibrium by \lean{WallStraightStack}{straight_stack}. Its winding is that of the exterior field, which differs from the middle winding on the displaced torus.
+
+For a complex linear functional $T$ write $T_w(\varphi)=T(w\varphi)$. The mean and finite directional tests for $T_w$ have the exact forms
+\[
+ T_w(1)=T(w),\qquad T_w(D_{(\omega,1)}e_k)=T(D_{w(\omega,1)}e_k)
+\]
+by \lean{WallClockTest}{clock_low}. For instance, if $T$ pairs against the displacement times the area density, the Fourier sequence uses that density multiplied by $w$. These identities convert tests along the physical direction to tests in the constant irrational direction. Their smallness and the two-sided derivative bounds for this same weighted functional still have to be proved.
+
+To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
