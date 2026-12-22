@@ -477,7 +477,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. One must still construct the mapped data and graph representations for admissible smooth paths and verify the weak tests, cuts and evaluation identity. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. One must still construct the mapped data and graph representations for admissible smooth paths and verify the weak tests for the displaced flux, cuts and evaluation identity. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -800,8 +800,25 @@ For each chosen wall the continuous positive height attains a positive minimum $
 \]
 The clearance $m$ depends on the chosen wall. The estimates do not bound $\max b/\min b$ uniformly as the walls approach the sheet.
 
-For the same equilibrium write $Y=LW$ for the physical exterior field. For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, the two continuous Piola fluxes above are thus defined on the reference box. If both satisfy the weak tests, their two cut fluxes agree at every angle, and $X\circ P=Y\circ Q$ on the open cell, then
+\begin{proposition}\label{wallreferenceflux}
+For the physical exterior field $Y=LW$ of the same equilibrium and the chart in Corollary~\ref{wallcoveredshells}, put $Z=(DP)^{-1}[j_P(Y\circ P)]$. Every angularly periodic $C^1$ test $u$ on the box satisfies
+\[
+ \int_C du(Z)=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The winding trace on the pressure sheet and the field torus equation on the magnetic wall give tangency of $Y$ to both faces (\lean{WallTraceTangent}{CurvedFace.trace_tangent}, \lean{WallTraceTangent}{field_tangent}). For a compactly supported $C^1$ spatial test $\psi$, localize $\psi Y$ inside $U$, agreeing with it near $\mathcal D$. The resulting compactly supported field is tangent to both faces and its divergence on $\mathcal D$ is $d\psi(Y)$. Subtract the two core divergence identities. The outer boundary is null for volume, so
+\[
+ \int_{\mathcal D}d\psi(Y)=0
+\]
+by \lean{WallShellDiv}{shell_div} and \lean{WallReferenceDiv}{CurvedFace.reference_div}. This localization uses no vacuum continuation through the inner core.
+
+To use an arbitrary box test, take the height below the tubular uniqueness radius. Coincident points of the chart have the same height parameter and differ by a common angular period of $P$ and $u$ (\lean{WallStretchSeams}{CurvedFace.stretch_seams}). Thus $f(Pp)=u(p)$ is well defined. A local inverse at $p$ gives a $C^1$ representative of $f$ near $Pp$ by composing $u$ with that inverse. Indeed this formula pulls back to $u$ near every point of the fibre by periodicity, and the compact remainder of the box has image avoiding $Pp$ (\lean{WallChartInverse}{chart_inverse}, \lean{WallTestDescent}{MatchedSeams.descend}). Patch these representatives into a compactly supported $C^1$ function $\psi$ agreeing with $f$ on $\mathcal D$ by \lean{WallTestExtension}{test_extension}. On the open cell the chain rule gives $du(Z)=j_P\,d\psi(Y)\circ P$. Change variables and discard the null seams to obtain the claim (\lean{WallFluxDescent}{MatchedSeams.flux}).
+\end{proof}
+
+For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, form the second Piola flux $Z'$ as above. If $Z'$ satisfies the weak tests, its two cut fluxes agree with those of $Z$ at every angle, and $X\circ P=Y\circ Q$ on the open cell, then
 \[
  \int_{\mathcal D} J B\cdot X=\int_{\mathcal D}|Y|^2 .
 \]
-Indeed the box pairing applies directly by the exact image identity (\lean{WallPhysicalPair}{PullbackPair.physical}, \lean{WallCoveredShellStack}{GraphShellStack.covered}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}). Verifying the tests, cuts and evaluation for the fields of an admissible motion remains a separate step.
+Apply the exact image identity and Proposition~\ref{wallreferenceflux} to the box pairing (\lean{WallPhysicalPair}{PullbackPair.physical}, \lean{WallCoveredShellStack}{GraphShellStack.covered}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}, \lean{WallReferenceShellStack}{CoveredShellStack.reference}, \lean{WallReferenceShellEndpoints}{reference_shell_endpoints}). The displaced tests, cut equalities and evaluation identity still require verification for an admissible motion.
