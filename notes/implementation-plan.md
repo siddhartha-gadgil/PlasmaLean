@@ -4823,3 +4823,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,503 project modules. The in
 These are sufficient conditions on Fourier data. The geometric test estimates for the actual plasma, the energy variation formula and stability under perturbations still require proof.
 
 The targeted Lean 4.36.0 dependency closure covers 1,510 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,251 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic Fourier extension into a flat collar
+
+[The cylinder extension](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallCylinder.lean) realizes a finite Fourier polynomial as the boundary value of an analytic function. Parseval on each angular face and explicit differentiation bound the integrated squared first-order norm by the squared half-order norm of the polynomial. The squared first-order norm on the opposite face is bounded by the same quantity divided by the height.
+
+These are actual integrals with normalized angular measure on a flat cylinder. The opposite-face estimate gives a way to handle a moving second boundary after the first spacing is fixed. Coordinate changes, the geometric flux inequalities and the physical second variation remain to be verified.
+
+The targeted Lean 4.36.0 dependency closure covers 1,517 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,310 project declarations using only standard Lean axioms. The full library was not rebuilt.

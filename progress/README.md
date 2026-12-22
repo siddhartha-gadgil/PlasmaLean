@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Analytic Fourier extension into a flat collar](2026-12-22-progress-48.md)
+
 [22 December 2026 — A conditional energy estimate for two moving sheets](2026-12-22-progress-47.md)
 
 [22 December 2026 — Analytic frames for the stability argument](2026-12-22-progress-46.md)
