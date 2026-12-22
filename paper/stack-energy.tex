@@ -343,4 +343,24 @@ A separate lemma, \lean{WallBulkLimit}{bulk_limit}, supplies a way to verify the
 \]
 Here almost everywhere $Z_0=0$, $Z'_0=Q$, $J_0=V_0=1$, $J$ is continuous at zero and $V'_0=D$. The magnetic and adiabatic integrands divided by $s^2$ must again be measurable and separately dominated by integrable functions for small nonzero $s$. The linear adiabatic term cancels before passage to the limit.
 
-To apply this result to physical paths one must still use the flux and volume constraints to identify $\Delta(s)$ with $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ after subtraction, justify the outward orientation, normal graphs, volume factors and domination, and verify the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
+\paragraph{Finite comparison in three regions.}
+One can do the subtraction before taking any limit. On a reference region write $B$ for the deformed field evaluated at the moved points, $X$ for the fixed extension evaluated there and $Y$ for the original field at the reference points, all in physical units. Use the reference measure throughout. The key hypothesis for this step is
+\[
+ \int J B\cdot X=\int |Y|^2 .
+\]
+Assume integrability of the two weighted squares and measurability of the cross term. The cross term is then integrable by Cauchy's inequality. Expanding $|B-X|^2$ now gives the exact magnetic subtraction (\lean{WallSubtraction}{magnetic_subtraction}). Set $F(J)=p(J^{1-\gamma}-1)/(\gamma-1)$. Assuming also integrability of $F(J)$ and $p(J-1)$, \lean{WallRegion}{RegionStep.subtract} gives
+\[
+\begin{aligned}
+ \int J|B|^2-\int|Y|^2+2\mu_0\int F(J)
+ &=\int J|B-X|^2+2\mu_0\int [F(J)+p(J-1)]-R,\\
+ R&=\int J|X|^2-\int |Y|^2+2\mu_0\int p(J-1).
+\end{aligned}
+\]
+
+Write $S_j^\pm$ for the signed integral of the reference total pressure $\mu_0 p+|X_{\rm ref}|^2/2$ over the slab swept by face $j$, using the physical field extension from the inner $(-)$ or outer $(+)$ side. In ray coordinates the integration factor is $d(z)a_z(r)$, with no cell normalization. For the core, shell and vacuum respectively, \lean{WallComparison}{ThreeRegions.Sweeps} assumes
+\[
+ R_c=2S_i^-,\qquad R_s=2(S_o^--S_i^+),\qquad R_v=-2S_o^+ .
+\]
+It also requires the same shell field on both faces, integrability of the sweeps and the two jump normalizations $L^2t_j=\mu_0(p_j^--p_j^+)$, with vacuum pressure zero. Thus $2(S_j^+-S_j^-)=(2\pi)^2 L^2 A_j(s)$ by \lean{WallSweepWork}{sweep_work}. Adding the three region identities and dividing by $(2\pi)^2 L^2$ gives precisely $\Delta(s)$ above (\lean{WallComparison}{ThreeRegions.comparison}). For $L,\mu_0>0$ and $\gamma>1$, if these hypotheses hold for all sufficiently small nonzero $s$, \lean{WallPathEnergy}{path_energy} transfers the limit, half derivative control and eventual strict bound to the normalized original three-region energy difference under the same motion, pairing and bulk limit assumptions.
+
+The remaining physical step is to realize these data for admissible deformations. One must prove the cross pairing from the frozen field and vacuum cut flux constraints, derive the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
