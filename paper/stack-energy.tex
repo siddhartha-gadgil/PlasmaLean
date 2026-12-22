@@ -419,4 +419,20 @@ For continuous heights set $\Lambda(u,v)=\{(r,z):z\in(0,2\pi)^2,\ u(z)<r\le v(z)
 \]
 The interval integral handles either sign of $v$ even when it changes across the sheet (\lean{WallLayer}{signed_layer}, \lean{WallSignedTube}{signed_tube}). With this choice of $a$ and $v(z)=h_z(s)$, \lean{WallSweepRadius}{sweep_radius} gives sweep integrability and identifies the signed physical layer integral with the sweep in the finite comparison.
 
-It remains to match the original vacuum trace coordinates with these straight angles, choose $-N$ outward, and show that the layers describe the gains and losses of the actual three regions for admissible motions. These steps are needed to identify the three regional pressure changes above. For the vacuum one must check coverage, the weak flux and Piola hypotheses and the cut equalities at all angles. In particular continuity of the box fluxes requires justification for a variational vacuum field initially in $L^2$. The identification with $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
+\paragraph{A variable height chart in straight angles.}
+We can take the curved face and the winding trace in the same parametrization for the same exterior field of the equilibrium. Indeed, let $\alpha$ be the first straightening label of the original trace. By \lean{WallStraight}{straight_face_lift} the inverse relabelling has the form $G(a,v)=(g(a,v),v)$ with $\alpha(g(a,v),v)=a$ and $g(\alpha(a,v),v)=a$. Thus $k=K\circ G$. The first component $g$ increases by $2\pi$ under the first deck translation and is periodic in the second variable. Composing the trace potential and trace field with $G$ therefore preserves the affine increments, jump and winding, and makes the new first label $a$ itself. This gives the desired straight trace by \lean{WallShiftTrace}{shift_trace} and \lean{WallMatched}{CurvedStack.matched}.
+
+On the unit height box $C=[0,1]\times[0,2\pi]^2$ put
+\[
+ P(s,z)=T(s\ell(z),z),\qquad j_P(s,z)=\ell(z)\,d(z)\,a_z(s\ell(z)).
+\]
+Here $\ell$ is any periodic $C^1$ function with $0<\ell<\eta$ for a sufficiently small fixed $\eta>0$. The stretch has triangular derivative of determinant $\ell(z)$, so the formula requires no bound on the slope of $\ell$ (\lean{WallStretch}{stretch_det}). The chart $P$ is injective on the open cell with positive absolute Jacobian on $C$. Its image lies in $U$, and the straight segments to $P$ and to every periodic $C^1$ map $Q$ with $\sup_C|Q-P|\le\eta$ stay in $U$ by \lean{WallReady}{ready_chart} and \lean{WallGraphChart}{graph_chart}.
+
+Suppose $DQ$ is nonsingular everywhere on $C$ and $B,J$ are continuous on $P(C)$. Inverting the derivatives gives continuous fluxes on the closed box,
+\[
+ Z=(DP)^{-1}\big[j_P(Y\circ P)\big],\qquad
+ Z'=(DQ)^{-1}\big[j_P(J\circ P)(B\circ P)\big] .
+\]
+These satisfy the two Piola equations by \lean{WallPiola}{pull_flux}. In particular \lean{WallPullbacks}{pullbacks} and \lean{WallGraphPair}{CurvedStack.graph_pair} give the exterior pairing once both weak tests, the two cut equalities at every angle and $X\circ P=Y\circ Q$ on the open cell hold.
+
+The chart construction does not establish that the graph at $s=1$ is a magnetic surface. To apply this comparison one must still choose $-N$ outward, identify a suitable wall and vacuum region, and verify the tests, cuts and evaluation identity for admissible deformations. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. One must also show that the signed layers describe the gains and losses of the actual three regions. The identification with $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
