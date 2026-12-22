@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-60.md",
+ "report": "2026-12-22-progress-61.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Vacuum pairing from two conserved cut fluxes",
-   "lead": "The trace potential separates the two angular periods.",
-   "progress": "Matching both cut fluxes preserves the vacuum cross term.",
+   "title": "Normal collars and signed volume integrals",
+   "lead": "The normal map is injective on a uniform two-sided strip modulo angular periods.",
+   "progress": "Its volume density at zero equals the surface area density.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,606",
+     "value": "1,617",
      "label": "modules in the targeted audit"
     }
    ],

@@ -4937,3 +4937,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,594 project modules. The in
 The admissible charts, their flux regularity, signed sweep identities and uniform component estimates must still be realized. The argument currently uses continuous fluxes in the charts and makes no assertion about arbitrary square-integrable vacuum variations.
 
 The targeted Lean 4.36.0 dependency closure covers 1,606 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,859 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Normal collars and signed volume integrals
+
+[Normal coordinates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTubeInjective.lean) are injective away from the angular seams for a common positive thickness on each fixed face. A continuous unit normal is automatically analytic here. [The volume factor](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTubeFactor.lean) divided by surface density equals one at height zero and stays between one half and two on a thinner collar.
+
+[The pressure sweep](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSweepRadius.lean) equals the integral over the positive layer minus the integral over the negative layer in physical space. This applies to every sufficiently small continuous height using the computed volume factor, with pressure continuous in a neighbourhood. [Nearby charts](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTubeChart.lean) satisfy the straight homotopy requirement in the same surface coordinates.
+
+One still needs to match the surface parametrizations, fix the outward orientation and prove that the signed layers represent changes of the three regions under the admissible deformations. Flux estimates and regularity of these motions also remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,617 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,941 project declarations using only standard Lean axioms. The full library was not rebuilt.

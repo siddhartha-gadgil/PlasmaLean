@@ -1639,6 +1639,17 @@ public import PlasmaLean.Design.CircularWallCellChange
 public import PlasmaLean.Design.CircularWallSeam
 public import PlasmaLean.Design.CircularWallReferencePair
 public import PlasmaLean.Design.CircularWallVacuumPair
+public import PlasmaLean.Design.CircularWallNormalRegular
+public import PlasmaLean.Design.CircularWallTubeLocal
+public import PlasmaLean.Design.CircularWallUniformSeparation
+public import PlasmaLean.Design.CircularWallTubeInjective
+public import PlasmaLean.Design.CircularWallCartesian
+public import PlasmaLean.Design.CircularWallTubeJac
+public import PlasmaLean.Design.CircularWallTubeFactor
+public import PlasmaLean.Design.CircularWallTubeChart
+public import PlasmaLean.Design.CircularWallLayer
+public import PlasmaLean.Design.CircularWallSignedTube
+public import PlasmaLean.Design.CircularWallSweepRadius
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
