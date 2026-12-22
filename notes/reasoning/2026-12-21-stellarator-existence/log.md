@@ -1505,3 +1505,11 @@ The targeted Lean 4.36.0 dependency closure covers 2,096 project modules. The in
 [Common launches](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCommonLaunchBranch.lean) also follow under quantitative complex patch and central extension hypotheses. Four analytic constants in the physical theorem still depend on the chosen field. Exact cancellation remains conditional.
 
 The targeted Lean 4.36.0 dependency closure covers 2,102 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,202 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Six complex coefficient estimates suffice for cancellation
+
+[The new reduction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingControlledReturn.lean) provides six coefficient estimates for the actual selected family at some positive width and finite bound. To infer exact cancellation it suffices to obtain them at the preassigned width and bound on any smaller positive frequency window. [The estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingControlledData.lean) concern a, b, c, e and the two derivatives of the marked potential. Each norm and each Lipschitz constant in frequency uses the same bound.
+
+[The controlled window theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingControlledAchieved.lean) chooses the complex margin and output strip before the family is selected. Uniform input bounds as the pressure scale varies remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 2,108 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,220 project declarations using only standard Lean axioms. The full library was not rebuilt.

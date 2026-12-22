@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Six complex coefficient estimates suffice for cancellation](2026-12-22-progress-120.md)
+
 [22 December 2026 — Real comparison bounds before the pressure scale](2026-12-22-progress-119.md)
 
 [22 December 2026 — Common rotation strips and vacuum extension estimates](2026-12-22-progress-118.md)
