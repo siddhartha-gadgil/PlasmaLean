@@ -1493,6 +1493,10 @@ public import PlasmaLean.Design.CircularBadShifts
 public import PlasmaLean.Design.CircularBadWindow
 public import PlasmaLean.Design.CircularBadStacks
 public import PlasmaLean.Design.CircularBadConstruction
+public import PlasmaLean.Design.CircularBadNormalize
+public import PlasmaLean.Design.CircularBadScale
+public import PlasmaLean.Design.CircularBadRescale
+public import PlasmaLean.Design.CircularBadEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

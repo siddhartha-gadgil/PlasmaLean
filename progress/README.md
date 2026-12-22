@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Prescribed central and exterior pressures with zero sheet currents](2026-12-22-progress-41.md)
+
 [22 December 2026 — Exact separated equilibria with zero meridional periods](2026-12-22-progress-40.md)
 
 [22 December 2026 — Exact weak equilibrium for a small additional pressure drop](2026-12-22-progress-39.md)
