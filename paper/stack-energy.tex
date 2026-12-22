@@ -638,4 +638,23 @@ To see the uniformity, take $\sigma=\min(1,w/20)$, $s=\sigma$, $\rho=2\sigma$ an
 
 The intersection hypothesis follows as well. For an exact translated trial the angular derivatives of the curve and its image are positive since the latter is a parameter shift followed by a constant translation (\lean{WallActionGraph}{WallTrial.action_graph}). Contract the curve vertically to height zero inside $S_\ell$. The image stays in $S_r$. Area preservation gives equal actions by the preceding homotopy argument, and disjoint graphs would be strictly ordered (\lean{WallActionHit}{action_hit}, \lean{WallActionBand}{CanonicalTube.action_band}). The preceding selection theorem now applies with $B=\rho+12\sigma=14\sigma$.
 
-This yields one-sided analytic accumulation without a twist bound or an assumed translated family. In comparison with Fayad and Krikorian's Theorem~1, the hypotheses here include canonical analytic coordinates and complex tube estimates. The conclusion controls the curves and their first derivatives on a common strip and makes no positive-measure assertion. For the final exterior field one must still realize these coordinates and hypotheses for the physical return, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
+The complex estimates and the real inverse used here follow from a real analytic hypothesis alone once the area form and central dynamics are in the indicated coordinates.
+
+\begin{theorem}\label{wallanalyticaccumulation}
+Let $F:\mathbb R^2\to\mathbb R^2$ satisfy $F(x+2\pi,y)=F(x,y)+(2\pi,0)$ and be real analytic on $S_r=\{(x,y):|y|<r\}$ for some $r>0$. Suppose $\det DF=1$ there and $F(t,0)=(t+2\pi\alpha,0)$ for all $t$, where $|j\alpha-k|\ge\zeta/j^3$ for some $\zeta>0$ and all integers $j>0$, $k\in\mathbb Z$. For each $\tau>0$ there exist an irrational $\beta$ with $|\beta-\alpha|<\tau$, a constant $m>0$ and a real analytic lift $Z:\mathbb R\to\mathbb R^2$ satisfying, for every $t$,
+\[
+\begin{gathered}
+ Z(t+2\pi)=Z(t)+(2\pi,0),\qquad F(Z(t))=Z(t+2\pi\beta),\\
+ Z_2(t)\ge m,\qquad Z_1'(t)\ge1/8,\qquad
+ \max\{\|Z(t)-(t,0)\|_\infty,\|Z'(t)-(1,0)\|_\infty\}\le\tau .
+\end{gathered}
+\]
+\end{theorem}
+
+\begin{proof}
+The inverse function theorem gives local injectivity about each $(t,0)$. Periodicity and compactness give a common radius $d>0$ in the maximum norm. Shrink the real band so that $|y|<d$ and $|F_1(t,y)-t-2\pi\alpha|<d/2$. If two points now have the same image, their first coordinates differ by less than $d$, so both belong to the same injectivity neighbourhood centred above the first coordinate of the first point (\lean{WallLocalInjective}{local_injective}). The image is open and the local analytic inverses agree there by injectivity (\lean{WallRealPreserve}{real_preserve}).
+
+Extend the periodic part of the lift holomorphically near the real band. The determinant identity extends by analytic continuation, as does the rotation identity along the central line. Compactness of a real period gives a common radius and bounds on the first two derivatives. Reducing the imaginary width and ball radius so their sum stays within this neighbourhood gives the canonical tube (\lean{WallCanonicalExtension}{canonical_extension}). A smaller real band maps into the injectivity band by continuity, periodicity and invariance of the centre. Apply the fixed-strip result with tolerance $\min(\tau,1/8)$ and restrict to the real line (\lean{WallRealAccumulation}{real_accumulation}). This proves \lean{WallAnalyticAccumulation}{analytic_accumulation}.
+\end{proof}
+
+Thus neither twist nor a separate intersection hypothesis is needed. In comparison with Fayad and Krikorian's Theorem~1, we assume real analyticity, canonical area coordinates and an exact central rotation. We obtain one-sided analytic graphs with a common strip in the construction, without a positive-measure assertion. For the final exterior field one must still realize these coordinates and hypotheses for the physical return, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
