@@ -1260,11 +1260,11 @@ where $a_{Q,S}$ is the base twist coefficient of $S$. A lower bound on the real 
 Let $F$ bound $|y|$ and the absolute target frequency. With $K=81(3C+F+1+CL_0)$ require $q.B\ge\max(K+2,K+1+2F)$ by \lean{MovingTubeValues}{SampleBounds.residual}. Differentiation of the anchor and pencil, joint holomorphy, deck identities and real restriction complete the tube proof (\lean{MovingTubeHolDeriv}{twist_eq}, \lean{MovingTubeHolJoint}{Comparison.joint}, \lean{MovingTubeHolPeriod}{Comparison.periods}, \lean{MovingTubeHolReal}{Comparison.real}, \lean{MovingTubeHolTube}{Comparison.tube}). Together these scalar conditions imply the full tube in \lean{MovingFullTube}{Comparison.full_tube}.
 
 \paragraph{Constants fixed by the seed.}
-Three constants can be chosen before the scalar window, pressures and amplitude. The total branch has a common positive lower bound $d'=d_2$ on the azimuthal speed of its normalized trace. The intermediate branch has a common physical collar of radius $\delta_V>0$ about the original outer torus $T$ and a constant $N_V>0$. Throughout this collar the normalized intermediate field $V$ is vacuum and satisfies
+Both speed bounds and the collar estimates can be chosen before the scalar window, pressures and amplitude. The total branch has a common positive lower bound $d'=d_2$ on the azimuthal speed of its normalized trace. The intermediate branch has a uniform positive lower bound $r_0$ on azimuthal speed at the torus, a common physical collar of radius $\delta_V>0$ about the original outer torus $T$ and a constant $N_V>0$. Throughout this collar the normalized intermediate field $V$ is vacuum and satisfies
 \[
  \max\big(\|V-B_0\|,\|\dd V-\dd B_0\|\big)\le N_V u^2,
 \]
-where $B_0$ is the polynomial seed field. Indeed the uniform total branch supplies the speed bound before the density selection, while the uniform intermediate branch supplies $\delta_V,N_V$ before that same selection. Carrying their witnesses through the return construction preserves all three constants (\lean{MovingRadius}{drop_return_radius}).
+where $B_0$ is the polynomial seed field. Indeed the uniform total branch supplies the speed bound before the density selection, while the uniform intermediate branch supplies $r_0,\delta_V,N_V$ before that same selection. Carrying their witnesses through the return construction preserves these constants (\lean{MovingRadius}{drop_return_radius}).
 
 The pinned, analytic and uniform reductions retain these choices. The periodic and comparison theorems also record the collar estimate directly, together with $|x-\kappa|<2u^2$ and $|y-\kappa|<1/4$. Thus the upper cap on the real discriminant margin parameter can be respected in advance. The collar controls the field in physical space. Its radius gives no direct lower bound for the complex strip of a family of straight parametrizations.
 
@@ -1294,6 +1294,12 @@ Integration in the imaginary direction and a Cauchy estimate for $X'$ keep the c
 
 Thus \lean{MovingCommonSixFamily}{uniform_pinned} gives a common width $b_*=w/3$ and a pairwise Lipschitz constant depending only on $\gamma,M,N,c,A,s,d$. On that strip $\|Y_\omega'\|\le4+N$. The frequency neighbourhood may depend on the map. The common central strip, derivative control and complex return bounds are inputs here. Their uniform realization for the selected physical family remains open.
 
+For the physical section the area and intersection hypotheses follow from the vacuum travel and twist hypotheses (\lean{MovingCommonLaunch}{uniform_launch}). In the fixed band of radius $r$, take $L_f\ge\sup|f'|$ and suppose the complex patch bounds hold with constant $M$ on balls of radius $a$ about the real graph. Replace $M$ by $M'=\max(M,3L_f+8)$ and take
+\[
+ d=\min\left(\frac18,\frac{a}{2M'},\frac{r}{2(1+L_f)}\right).
+\]
+Indeed $|I'|\le3L_f$ and real $d$-balls stay in the band. For the fixed section and the nearby vacuum fields of the period branch with marked winding $|x-\kappa|<1/4$, \lean{MovingCommonLaunchBranch}{common_branch} gives common pinned width, Lipschitz constant and slope bound under the stated complex patch and central lift assumptions. The winding neighbourhood and the strip for the six functions after sweeping may still depend on the field.
+
 \paragraph{The attained window and the required window.}
 There is now a comparison using the same seven scalar constants on both sides. Write
 \[
@@ -1308,15 +1314,34 @@ Two implications explain the order of choices.
 \item Starting with prescribed $c$, the base twist is bounded and holomorphic. On a narrower strip its real part is at least half the real lower bound by \lean{MovingTwistStrip}{SampleBounds.twist_width}. Choose the state radius small enough for the strip margin, the sample neighbourhood and the twist margin. With $F=|\kappa|+1$ the remaining plan bounds can then be fixed for all sufficiently small $D=\sqrt{t-u^3}$ (\lean{MovingFit}{fit_settings}). Both winding centres are within $1/4$ of $\kappa$ and $\delta\le1/2$, so $F$ suffices. Thus \lean{MovingChooseWindow}{choose_window} gives settings and a positive threshold for $D$ independent of the family. Below that threshold $W(\mathcal F,c)$ implies the uniform window, including the interpolated tubes.
 \end{enumerate}
 
-In \lean{MovingComparisonReturn}{comparison_return_construction} one can first prescribe $\lambda_1,B_1$ and $0<\rho_1\le\min(d',\lambda_1/2)$ and obtain a divisor threshold $\gamma_0$. Choose $0<\gamma'\le\gamma_0$ and the remaining entries of $c_1$. For any $\mu_0>0$, pressures $P>Q>H$, current tolerance $\tau>0$ and lower amplitude threshold, Lean selects a larger positive $L$ and a family $\mathcal F$ with $0<|2\pi L\beta/\mu_0|<\tau$. The same family satisfies both statements
+\paragraph{Matching the three real constants before amplitude selection.}
+In \lean{MovingComparisonReturn}{comparison_return_construction} the central parametrization of the actual swept family is $T\circ Z$ with $Z(q)=(g(q),q_2)$ and $A_1(g(q),q_2)=q_1$. Here $T$ is the original outer immersion and $A_1$ is the intermediate angular label. The trace on $T$ has speed at least the fixed $r_0$, and $u^3\le1$. Write $j=\partial_1g$. With subscript zero denoting the seed entries evaluated at $Z(q)$, the real change of variables gives
+\[
+ \tfrac12\le j\le2,\qquad \chi=\chi_0,\qquad
+ \Delta_g=\Delta_0/j^2,\qquad e=e_0+2u^3 .
+\]
+This is \lean{MovingRealTransform}{real_transform}. The second component of the velocity is unchanged since $Z$ fixes the second coordinate. The marked discriminant is its square and hence at least $r_0^2$.
+
+By compactness fix $C,D,E,A>0$ with $\chi_0\le C$, $D\le\Delta_0\le A$ and $e_0\le E$. Put $R=\min(D/4,r_0)$. Then $\Delta_g\ge R$ and the nonnegative discriminant implies $|P|\le\sqrt{C(E+2)/R}$. Thus the central real bounds hold with constants $R,C_0$ independent of the selected amplitude, where
+\[
+ C_0=C+4A+E+2+\sqrt{C(E+2)/R}
+\]
+by \lean{MovingRealCentral}{real_central}. At each scale the pairwise Lipschitz estimates give the real bounds $R/2,C_0+1$ throughout a smaller retained window (\lean{MovingRealStable}{PeriodicData.real_stable}). Its winding radius may depend on the scale. Consequently \lean{MovingRealReturn}{achieved_real} uses the same triple
+\[
+ c_{\rm real}=(\lambda,B,\rho)=
+ \big(R/2,C_0+1,\min(d',R/4)\big)
+\]
+for all the selected families.
+
+In \lean{MovingRealReturn}{real_return_construction} this triple precedes the divisor threshold $\gamma_0$. Choose $0<\gamma'\le\gamma_0$ and prescribe the four analytic constants $a_1=(N_1,\mu_{*,1},L_{0,1},h_1)$. For any $\mu_0>0$, pressures $P>Q>H$, current tolerance $\tau>0$ and lower amplitude threshold, Lean selects a larger positive $L$ and a family $\mathcal F$ with $0<|2\pi L\beta/\mu_0|<\tau$. Abbreviate $W(\mathcal F,(c_{\rm real},a))$ by $W_*(a)$. The same family satisfies both statements
 \[
  \begin{array}{c@{\qquad\qquad}c}
  \text{Attained after selection} & \text{Sufficient with the prescribed constants}\\[2pt]
- \exists c_2\ W(\mathcal F,c_2) &
- W(\mathcal F,c_1)\ \Longrightarrow\ \text{cancelling return}.
+ \exists a_2\ W_*(a_2) &
+ W_*(a_1)\ \Longrightarrow\ \text{cancelling return}.
  \end{array}
 \]
-The winding radius can depend on the selected family in both statements. Substituting $c_2$ for $c_1$ after selection could change the divisor threshold, settings and required size of $L$. Proving the required window at the prescribed bounds for a suitable selection remains open. In particular the displayed pair of conclusions does not prove exact cancellation.
+Only the sample bound, complex margin, Lipschitz constant and strip width remain to be matched in this reduction. Substituting $a_2$ for $a_1$ after selection could change the settings and required size of $L$. Exact cancellation remains conditional.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
