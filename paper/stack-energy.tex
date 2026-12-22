@@ -480,7 +480,7 @@ For sufficiently small $C^1$ heights that descend to the sheets at the chosen pa
 The chart construction does not establish that the graph at unit height is a magnetic surface. One must still choose a suitable wall, construct the mapped data and graph representations for admissible smooth paths and verify the weak tests, cuts and evaluation identity. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
-The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This suggests a route to a nearby magnetic wall even without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
+The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
 
 Let $F:\mathbb R^2\to\mathbb R^2$ preserve the line of height zero in the sense $F_2(x,0)=0$. Let $a$ be retained at exponent three with constant $\eta>0$. By \lean{JumpSides}{retained_three_sides} we can choose $0<\gamma\le1$ so that, for every $d>0$, the set
 \[
@@ -496,7 +496,7 @@ For every $b\in B_d$ and $0<r\le h$, suppose a parametrization $(X,Y)$ depending
 \]
 Assume $X$ injective, $Y$ continuous and $2\pi$-periodic with $Y(0)=r$, and that each parametrized image meets its image under $F$ in the lift. At the selected zero of $c$, equality of first coordinates at a meeting forces equality of parameters after the shift. The second coordinates then give $u=0$. If $Y$ vanished anywhere, the invariant zero line would propagate that zero along a dense forward orbit, contradicting $Y(0)>0$. Continuity and periodicity therefore give $\inf Y>0$ (\lean{WallGraphSide}{graph_side}, \lean{WallTranslations}{translated_wall}).
 
-This argument uses only the indicated intersections and scalar continuity, with no twist inequality. It gives one invariant parametrization with a positive lower height bound. The pin $Y(0)\le h$ alone gives no upper bound on the entire curve, and the hypotheses do not require $X$ to be a smooth degree-one lift. Constructing the translated family for the final exterior return, verifying the intersection and regularity properties, controlling its width and suspending a selected curve to a spatial magnetic wall remain open in Lean.
+This argument uses only the indicated intersections and scalar continuity, with no twist inequality. It gives one invariant parametrization with a positive lower height bound. The pin $Y(0)\le h$ alone gives no upper bound on the entire curve, and the hypotheses do not require $X$ to be a smooth degree-one lift. We next construct the family, control its width and verify the hypotheses for the physical section.
 
 \paragraph{One correction with the initial point fixed.}
 For the translated family we can solve a single analytic Newton step without a lower bound on the shear. Let $\Omega=2\pi b$ with $|k|^6|e^{ik\Omega}-1|\ge\gamma>0$ for $k\ne0$. Write $H_+(z)=H(z+\Omega)$ and $\Delta H=H_+-H$. Subtracting the mean of the forcing and then the value at zero of the Fourier solution gives
@@ -567,7 +567,7 @@ Thus at step $n$ the width is $\rho+6\sigma_n$ and the radius allowance is $d-a2
 \[
  P\circ X_\infty+v_\infty=X_{\infty,+},\qquad X_\infty(0)=Z(0).
 \]
-The result allows a nonzero translation. Selection also requires continuity of the translation constants, normalization and intersections. The uniform canonical hypotheses and starting trials must also be realized for the physical exterior return.
+The result allows a nonzero translation. Selection also requires continuity of the translation constants, normalization and intersections. The following results supply these data after normalization.
 
 \paragraph{Local uniqueness at a fixed pin.}
 The estimate for the pinned linear equations applies to every solution. In the notation of the single correction, take $f=g=0$. The mean of a periodic rotation difference is zero, so averaging the vertical equation gives $d=0$. With $w=\mathcal P Y$ the function $\eta-cw$ is rotation invariant and vanishes at zero. For irrational $\Omega/(2\pi)$ it vanishes on the real line by density and then on the strip by holomorphic uniqueness (\lean{WallRotationMean}{rotation_mean}, \lean{WallRotationUnique}{rotation_unique}). The horizontal equation now gives $c\langle D+Tw\rangle=0$. The response bound forces $c=0$, hence $\eta=0$ and by the same invariance argument $\xi=0$. Thus the kernel is trivial even without a lower shear bound (\lean{WallKernel}{translated_kernel}). Subtracting the constructed solution proves the estimates for any pinned solution by \lean{WallTranslatedBound}{translated_bound}.
@@ -690,4 +690,43 @@ Since $D(x,0)=(x,0)$ and $D'(x,0)(1,0)=(1,0)$, periodicity and continuity give a
 (\lean{WallBackEstimate}{back_estimate}). Apply Theorem~\ref{wallanalyticaccumulation} to $G$ with tolerance $\min(\tau,\delta,s/2)$. The curve and its image lie in $S_s$, so composing with $D$ gives the desired invariant lift. Its first coordinate is unchanged. Its periodic second coordinate has a positive minimum by sign preservation and compactness. This proves \lean{WallWeightedAccumulation}{weighted_accumulation}.
 \end{proof}
 
-For the final exterior field it remains to exhibit a real analytic return with the indicated invariant density and exact central rotation, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
+\subsection{Magnetic tori outside the second pressure sheet}\label{wallbarriers}
+\begin{theorem}\label{wallbarrierthm}
+The equilibria of Corollary~\ref{angledendpoints} can be chosen with the following additional property. Fix any allowed middle pressure and let $\Sigma$ be the second sheet with core $D$. There is an open vacuum neighbourhood $U$ of $\Sigma$ for the exterior continuation such that every open $V$ with $\Sigma\subset V\subset U$ contains a real analytic embedded magnetic torus of this same exterior field disjoint from $\overline D$. The path component of its complement containing the designated base point $\texttt{circle}\,0$ contains $\overline D$. The section curves can be taken arbitrarily close in $C^1$ to the central curve in the section coordinates below, with irrational return frequencies arbitrarily close to the exterior winding $v$.
+\end{theorem}
+
+\begin{proof}
+Write $B$ for the exterior continuation divided by the common amplitude $L>0$. Use the matched straight parametrization $K$ of the second sheet with cylindrical radius $R$ and height $z$. Its radius remains positive under relabelling (\lean{WallMatched}{CurvedStack.matched_radius}, \lean{WallOrientedGraph}{CurvedStack.oriented_graph}). The positive clock means
+\[
+ B(K(a,t))=w(a,t)DK(a,t)(v,1),\qquad w(a,t)>0 .
+\]
+In particular the azimuthal component of $B$ equals $Rw>0$. With toroidal angle as time the orbit through $K(a,0)$ is $K(a+tv,t)$ by \lean{WallClockPath}{section_speed}. In the meridional plane use coordinates (radius minus one, height), put $c(a)=(R(a,0)-1,z(a,0))$, and denote the one-turn return by $P$. We obtain $P(c(a))=c(a+2\pi v)$ by \lean{WallClockTravel}{section_travel}.
+
+The curve $c$ is regular and embedded modulo $2\pi$. For either $k=\pm1$ put
+\[
+ C_k(a,u)=c(a)+ku\,(-c_2'(a),c_1'(a)).
+\]
+At the centre $\det DC_k=k|c'|^2$ in the Euclidean plane. Local inversion, periodicity and compactness give a narrow analytic chart with uniqueness modulo the angular period (\lean{WallSectionChart}{sectionChart_det}, \lean{WallSectionLocal}{section_inj}, \lean{WallSectionEmbedding}{section_embedding}). Nearby paths make a full turn in $V$ with positive angular speed and analytic return (\lean{WallLocalReturn}{local_return}). Choose the local inverse branches around $(a+2\pi v,0)$. Uniqueness there glues them to a degree-one lift $G$ satisfying
+\[
+ C_k\circ G=P\circ C_k,\qquad G(a,0)=(a+2\pi v,0)
+\]
+on a sufficiently narrow band (\lean{WallSectionLift}{section_lift}).
+
+Write $b_\varphi$ for the azimuthal component of $B$ on the initial section. Conservation of magnetic flux gives $b_\varphi(Pq)\det DP(q)=b_\varphi(q)$. Thus
+\[
+ \rho(q)=k\,b_\varphi(C_k(q))\det DC_k(q)
+\]
+is a positive analytic periodic density on a narrower band and $\rho(Gq)\det DG(q)=\rho(q)$ by the chain rule (\lean{WallSectionWeight}{section_weight_law}, \lean{WallMagneticLift}{magnetic_lift}, \lean{WallClockLift}{clock_lift}). The factor $k$ makes the density positive for either orientation.
+
+Apply Corollary~\ref{wallweightedaccumulation} with $\alpha=v$. For arbitrarily small $\tau>0$ this yields an analytic degree-one lift $Y$ with positive height bounded away from zero, within $\tau$ of $(a,0)$ through one derivative. For some irrational $\beta$ with $|\beta-v|<\tau$, the physical section curve $Z=C_k\circ Y$ satisfies $P(Z(a))=Z(a+2\pi\beta)$ (\lean{WallClockLaunch}{clock_launch}). For small enough $\tau$ it is embedded modulo periods and misses $c$.
+
+Let $U_t$ denote angular evolution in the meridional coordinates. For $0\le t\le 2\pi$ use
+\[
+ U_t\big(Z(a-\beta t)\big)
+\]
+as section coordinates at angle $t$. The return identity joins the two ends analytically by local uniqueness of the flow. Positive cylindrical radius and uniqueness of evolution give injectivity modulo periods. Relabelling $a=j t-x$ gives an analytic embedded field torus with winding $j-\beta$ for each integer $j$ (\lean{WallClockSweep}{clock_sweep_embedded}, \lean{WallLaunchSweep}{clock_launch_sweep}). These are markings of the same surface. All its points lie in $V$ and the field remains tangent after scaling by $L$. Every point of $\Sigma$ likewise lies on a trajectory from $c$. If the two surfaces met, uniqueness back to the initial section would contradict disjointness there (\lean{WallClockApart}{clock_apart}).
+
+Finally choose $a_*$ at a maximum of $c_2$. Then $c_2'(a_*)=0$ and $c_1'(a_*)\ne0$. Choose $k$ with $kc_1'(a_*)>0$ before selecting the curve. Since $Y_1$ has degree one it attains $a_*$, so $Z$ has a point strictly above the entire central section (\lean{WallClockTop}{section_above}). The upward ray there misses $\Sigma$ and escapes the compact closed core (\lean{WallClockRay}{clock_ray}). Path connectedness and disjointness from $\Sigma$ put the entire suspended torus outside $\overline D$ by \lean{WallClockExterior}{clock_exterior}. For any point in $\overline D$, its path component in the open complement of the new torus is open and hence meets $D$. Since $D$ is path connected and contains the base point, this proves the inclusion by \lean{ShellDescend}{nest_core} and \lean{WallBarrierStack}{Barriers.nested}. Together these arguments give \lean{WallBarrierStack}{OrientedStack.barriers} and \lean{WallBarrierEndpoints}{barrier_endpoints}.
+\end{proof}
+
+The result uses no exterior twist bound. It retains the pressure interval and the strict current inequalities of Corollary~\ref{angledendpoints}, including the nonzero residual current. Containment in a prescribed neighbourhood and section closeness do not by themselves supply the estimates needed for the conducting wall. Boundedness of the new component, containment of the whole intervening shell in the vacuum continuation and bounds for the height and slope of the suspended torus as a normal graph still require formalization.
