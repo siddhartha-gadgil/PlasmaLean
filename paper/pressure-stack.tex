@@ -744,6 +744,72 @@ Take an interval of length $h<\lambda/2$ on either side of $\omega_1$. The disca
 
 The theorem \lean{GapSelection}{select_stack} combines these choices at small scale. It uses the exponent-one bound at $\iota$, the exponent-three bound for the winding of the total jump, the trace comparisons with the prescribed squared-length increments and zero poloidal period for the total jump, and the period expansion with its weighted difference estimate. The construction of the moving traces and the weighted difference estimate remain arguments on paper.
 
+\subsection{An alternative using separate slopes}\label{diagonalselection}
+
+For the zero selection alone one can dispense with the joint estimate \eqref{periodslope}. We give the precise alternative since it separates the effect of changing the surface from that of changing the final winding.
+
+\begin{proposition}\label{separateroots}
+Let $0<\gamma\le2$ and let $a,b_0$ satisfy the exponent-three divisor bound with constant $\gamma$. Intersect $\mathcal D_6$ with the closed intervals of radius $\delta>0$ about $a,b_0$ respectively. Suppose $B$ on this product satisfies $B(a,b_0)=0$. Suppose all secant slopes of $x\mapsto-B(x,y)$ and $y\mapsto B(x,y)$ lie in a common interval $[u,v]\subset(0,\infty)$. For every sufficiently small $h>0$ there is a zero with
+\[
+ 0<x-a<h,\qquad 0<y-b_0<h
+\]
+and another with both increments in $(-h,0)$. Both coordinates are retained. For each such $x$ the retained zero $y$ in the window is unique and is approached from either side by windings satisfying the exponent-ten bound with constant $\gamma/4$.
+\end{proposition}
+
+\begin{proof}
+Put $k=1-u/v<1$. In the rotated coordinates $p=x+y$, $q=y-x$ consider
+\[
+ R(p,q)=q-v^{-1}B\big((p-q)/2,(p+q)/2\big).
+\]
+A change first in $x$ and then in $y$ stays on the product at each endpoint. The slope assumptions give
+\[
+ |\Delta R|\le k(|\Delta x|+|\Delta y|)
+       =k\max\{|\Delta p|,|\Delta q|\}.
+\]
+This identity of norms is the reason for the rotation (\lean{GapDiagonal}{diagonal_lip}). Extend $R$ with the same Lipschitz bound to the plane. The fixed point $q=r(p)$ has Lipschitz constant at most $k$ by the maximum norm inequality. On the original set the fixed point equation is equivalent to $B=0$ (\lean{GapDiagonalGraph}{diagonal_zero}).
+
+The two functions $(p\mp r(p))/2$ are increasing, with slopes in $[(1-k)/2,(1+k)/2]$, and take the values $a,b_0$ at $p=a+b_0$. On either adjacent interval of length $h$ each function pulls the discarded set back to a set of length $o(h)$ by the inverse Lipschitz bound (\lean{GapTwoMaps}{simultaneous_maps}). Choosing $p$ outside both discarded sets gives a zero of the original period. Strict increase in $y$ gives uniqueness. The final assertion follows by the density estimate with exponents six and ten. This is \lean{GapSeparate}{separate_match}.
+\end{proof}
+
+\paragraph{A holomorphic comparison at fixed final winding.}
+Set $B(x,y)=b(x,y)$, $a=\omega_1$ and $b_0=\eta_0$. At fixed $x$ assume the graphs for all retained $y$ are solutions for the same Hamiltonian and velocity, with label derivatives between $\ell$ and $L_0$ and the pairwise curvature bounds $0<m\le M$ of \eqref{windorder}. Then the slopes in $y$ lie in $[1/(ML_0^2),1/(m\ell^2)]$ by \lean{GapPencil}{graph_increasing}.
+
+Now hold $y$ fixed. For each retained pair $x,x+d$, $d>0$, assume $d\le D$ and a holomorphic function $F$ on $|z|<4$ with
+\[
+ \Re F(1)=B(x,y),\qquad \Re F(1+d/D)=B(x+d,y),\qquad
+ |F(z)-\alpha+(z-1)D w|\le CD^2
+\]
+for some $\alpha\in\mathbb C$, $w\in[r_0,R_0]$, with $CD<r_0$ and uniform constants. The affine part and the function may depend on the pair. Expand the remainder about $1$ on the disc of radius three. By Cauchy's estimate its change at $1+d/D$ is bounded by
+\[
+ CD^2\sum_{n\ge1}(d/(3D))^n\le CDd .
+\]
+Thus even for $d\ll D^2$ the slope of $-B$ lies in $[r_0-CD,R_0+CD]$ (\lean{MovingPencil}{pencil_compare}, \lean{GapPencil}{PencilFamily.decreasing}). Taking an interval containing both slope ranges proves the conclusion of Proposition~\ref{separateroots} under these hypotheses (\lean{GapPencilMatch}{pencil_match}).
+
+The point of this comparison is that the second pressure equation can use the same divisors at $y$ throughout a holomorphic interpolation of the input data. There is no subtraction of inverse multipliers at two final windings. For instance, for $\rho=d/D$, scalar endpoint data $a_1,a_2$ and a balancing value $c_0$ at zero, use
+\[
+ a_1+(z-1)b_*+(1-z)(1-z/(1+\rho))(c_0-a_1+b_*),
+ \qquad b_*=(a_2-a_1)/\rho .
+\]
+The values at $1,1+\rho,0$ are $a_1,a_2,c_0$. If the three data and $b_*$ have modulus at most $E$, this polynomial has modulus at most $81E$ on $|z|<4$. The same argument applies after subtracting affine data (\lean{MovingPencil}{pencil_bound}, \lean{MovingPencil}{pencil_affine}). This interpolation of inputs alone does not give the required bound for the output period. Constructing such a holomorphic family of solutions for the moving surfaces and verifying the uniform column hypotheses remain necessary for this alternative.
+
+\paragraph{Direct comparison for changing Hamiltonians.}
+There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
+\begin{align*}
+ D_1((F_2-F_1)\circ Z)&=-(H_2-H_1)(p_2)\\
+ &\quad-\big(H_1(p_2)-H_1(p_1)-V_1(p_1)(p_2-p_1)\big),\\
+ D_1((A_2-A_1)\circ Z)&=\omega_2-\omega_1-J_2(V_2(p_2)-V_1(p_1)).
+\end{align*}
+See \lean{MovingTilt}{TiltGraph.pullback}. The second left side vanishes at an extremum of the periodic label difference. If $|V_2(p_2)-V_1(p_2)|\le E$ and $\partial_pV_1\ge m>0$ between the momenta, then there
+\[
+ |p_2-p_1|\le (|\omega_2-\omega_1|/\ell+E)/m.
+\]
+Subtract $(b_2-b_1)q_1+(c_2-c_1)q_2$ from $(F_2-F_1)\circ Z$ to obtain a periodic function $U$. Its first derivative in $q_1$ is $(p_2-p_1)/J_1-(b_2-b_1)$. Consequently at the same point
+\[
+ |b_2-b_1|\le (|\omega_2-\omega_1|/\ell+E)/(m\ell)+|\partial_{q_1}U|.
+\]
+This is \lean{MovingCritical}{TiltGraph.critical_elimination}. The periodic derivative still requires control and the estimate alone gives no signed lower slope.
+
+\subsection{Completion using the period expansion}
 Choose the side giving exterior surfaces $\Sigma_2$. At such a zero the period outside the second sheet is exactly zero. Since the intermediate and total-jump fields were independent at the central pair, the two traces on $\Sigma_2$ are independent for sufficiently small $h$ at each fixed $t$. This uses continuity of the actual solutions along the retained set.
 
 Continue the final trace harmonically as before. Only an individual collar is needed here. The exterior return still has strict twist for small $t$ and sufficiently small first gap. At the central pair it is the return of the total-jump solution, approaching the original one through one derivative. As $\Sigma_2$ approaches $\Sigma_1$, the traces and embeddings converge through two derivatives to the central data, so the boundary variational equations converge by the symmetric trace-free derivative argument of Corollary~\ref{outerbarrier}. Hence exterior magnetic tori accumulate from outside. Use the exponent-ten windings just found. The two inversions now cost $C\sigma^{-11}$ each, with defect estimate $C\sigma^{-44}e^2$, so the same iteration converges.
