@@ -497,3 +497,45 @@ For every $b\in B_d$ and $0<r\le h$, suppose a parametrization $(X,Y)$ depending
 Assume $X$ injective, $Y$ continuous and $2\pi$-periodic with $Y(0)=r$, and that each parametrized image meets its image under $F$ in the lift. At the selected zero of $c$, equality of first coordinates at a meeting forces equality of parameters after the shift. The second coordinates then give $u=0$. If $Y$ vanished anywhere, the invariant zero line would propagate that zero along a dense forward orbit, contradicting $Y(0)>0$. Continuity and periodicity therefore give $\inf Y>0$ (\lean{WallGraphSide}{graph_side}, \lean{WallTranslations}{translated_wall}).
 
 This argument uses only the indicated intersections and scalar continuity, with no twist inequality. It gives one invariant parametrization with a positive lower height bound. The pin $Y(0)\le h$ alone gives no upper bound on the entire curve, and the hypotheses do not require $X$ to be a smooth degree-one lift. Constructing the translated family for the final exterior return, verifying the intersection and regularity properties, controlling its width and suspending a selected curve to a spatial magnetic wall remain open in Lean.
+
+\paragraph{One correction with the initial point fixed.}
+For the translated family we can solve a single analytic Newton step without a lower bound on the shear. Let $\Omega=2\pi b$ with $|k|^6|e^{ik\Omega}-1|\ge\gamma>0$ for $k\ne0$. Write $H_+(z)=H(z+\Omega)$ and $\Delta H=H_+-H$. Subtracting the mean of the forcing and then the value at zero of the Fourier solution gives
+\[
+ \Delta\mathcal P H=H-\langle H\rangle,\qquad
+ (\mathcal P H)(0)=0,\qquad
+ \|\mathcal P H\|_{\rho-\sigma}\le p_\sigma(\|H\|_\rho),\quad
+ p_\sigma(e)=\frac{141557760\,e}{\gamma\sigma^7}
+\]
+for periodic holomorphic data real on the real line, $0<\sigma\le1$ and $\sigma<\rho$ (\lean{WallPinned}{pinned_six}).
+
+For a trial curve $Z$ use the canonical area frame $L=[Z',(0,1/Z_1')]$. Put $X=Z'_{1,+}$, $Y=-Z'_{2,+}$, $D=1/X$ with $X$ nonzero. A degree-one lift has $\langle X\rangle=1$ and $\langle Y\rangle=0$ by \lean{WallSlopeMean}{slope_mean}. Write $P\circ Z-Z_+=L_+(f,g)$ and denote the shear by $T$. Adding $(c,d)$ to $P$ contributes $(cD,dX+cY)$ in the shifted frame. Hence for $\widetilde Z=Z+L(\xi,\eta)$ solve
+\[
+ \Delta\eta=g+dX+cY,\qquad
+ \Delta\xi=f+T\eta+cD,\qquad \xi(0)=\eta(0)=0 .
+\]
+If $P=F$, the translation on the right of the preceding selection equation has components $(-c,-d)$, so its horizontal coefficient in turns is $-c/(2\pi)$.
+
+On a strip of width $\rho$ assume periodic analytic data real on the real line, with $f,g$ bounded by $E$, $T,X,D$ by $M$ and $Y$ by $\varepsilon$. Set
+\[
+ d=-\langle g\rangle,\qquad v=\mathcal P(g+dX),\qquad w=\mathcal P Y .
+\]
+For a fixed loss $0<s\le1$, $s<\rho$, assume $M p_s(\varepsilon)\le1/4$ and $D\ge3/4$ on the real line. Then $|\langle D+Tw\rangle|\ge1/2$ by \lean{WallResponse}{translation_mean}. Thus even for vanishing shear we can take
+\[
+ c=-\frac{\langle f+Tv\rangle}{\langle D+Tw\rangle},\qquad
+ \eta=v+cw,\qquad \xi=\mathcal P(f+T\eta+cD).
+\]
+The fixed loss only controls the denominator. For any $0<\sigma\le1$ with $2\sigma<\rho$, set $V=p_\sigma(E+EM)$, $W=p_\sigma(\varepsilon)$, $A=E+MV$ and $B=M+MW$. Then \lean{WallTranslatedPair}{translated_pair} gives real translations and corrections real on the real line with
+\[
+ |d|\le E,\quad |c|\le2A,\quad
+ \|\eta\|_{\rho-\sigma}\le V+2AW,\quad
+ \|\xi\|_{\rho-2\sigma}\le p_\sigma(A+2AB).
+\]
+Suppose on the smaller strip that each column of
+$DP(Z)L-L_+\left(\begin{smallmatrix}1&T\\0&1\end{smallmatrix}\right)$
+has norm at most $C$. Where the Taylor remainder of $P$ for the update is bounded by $J$, the equations cancel the linear terms, giving
+\[
+ \big|P(\widetilde Z)+(c,d)-\widetilde Z_+\big|
+ \le C\big(p_\sigma(A+2AB)+V+2AW\big)+J,\qquad
+ \widetilde Z(0)=Z(0).
+\]
+This is \lean{WallTranslatedFrame}{FrameStep.translated_remainder} and \lean{WallTranslatedStep}{translated_step}. Iteration still requires estimates for the column errors and remainder, control of the frame and strip through successive corrections, convergence and parameter continuity. The canonical frame and the translated family must also be realized for the final physical return.
