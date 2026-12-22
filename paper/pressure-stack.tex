@@ -1275,7 +1275,20 @@ On the collar where $V$ and $B_0$ are both vacuum, each component of $V-B_0$ is 
 \]
 See \lean{MovingHarmonicBounds}{HarmonicLift.bound}. On the complex ball of radius $R/1000$ the series is bounded by $2M$. Its real restriction agrees near the centre by Taylor expansion, hence on the smaller real ball by analytic uniqueness (\lean{MovingHarmonicExtension}{HarmonicLift.extension}). Apply this componentwise in the complex maximum norm (\lean{MovingHarmonicVector}{HarmonicLift.vector_extension}).
 
-Taking $R=\delta_V/2$ gives, about every point in the half collar, a holomorphic extension of the difference on a complex ball of radius $\delta_V/2000$ with bound $2N_Vu^2$ by \lean{MovingCommonField}{collar_extension}. One may first shrink the fixed collar to lie in the vacuum domain of the seed. These local field estimates still require propagation through the flow to give travel charts with common domains and bounds.
+Taking $R=\delta_V/2$ gives, about every point in the half collar, a holomorphic extension of the difference on a complex ball of radius $\delta_V/2000$ with bound $2N_Vu^2$ by \lean{MovingCommonField}{collar_extension}. One may first shrink the fixed collar to lie in the vacuum domain of the seed.
+\paragraph{Uniform short transitions.}
+Take a compact set of real triples $p=(\theta,\xi,\zeta)$ whose physical images lie in the half collar and where the reference field has positive angular component. At field value $v$ put $a=-v_1\sin\theta+v_2\cos\theta$. The augmented field with angle as time is
+\[
+ \left(1,\frac{(1+\xi)(v_1\cos\theta+v_2\sin\theta)}a,
+           \frac{(1+\xi)v_3}a\right).
+\]
+Treating the change in field value as an independent complex variable, compactness gives a common neighbourhood of regularity and a common bound (\lean{MovingFlowChart}{perturbed_control}). Compose with the holomorphic perturbation above. For all sufficiently close vacuum fields in the uniform norm on the collar this gives a holomorphic augmented field $F$ on a ball of fixed radius about each $p$, with fixed bound (\lean{MovingFlowCommon}{common_flow}).
+
+Apply the Cauchy series to the centred initial function $z-p$ with the linear operator sending a derivative to its evaluation on $F(z)$. Adding $p$ back gives
+\[
+ G(z,0)=z,\qquad \partial_\tau G(z,\tau)=\dd_zG(z,\tau)F(z)
+\]
+by \lean{MovingFlowStep}{step_control}. Along a real orbit $z(t)=(t,y(t))$ the derivative of $G(z(t),b-t)$ vanishes. Hence $G(z(a),b-a)=z(b)$ by \lean{MovingFlowMatch}{step_match}. More precisely \lean{MovingFlowShort}{short_flow} gives common $r,M>0$ with $G$ holomorphic and $\|G-p\|\le M$ on the ball of radius $r$ about $(p,0)$. The matching identity assumes $|b-a|<r$ and that the entire real orbit segment stays in the radius-$r$ ball about $p$. Uniform complex domains for a full transition still require control of the composition of these short steps.
 
 \paragraph{Uniform constants for the pinned section curves.}
 Here is a separate reduction for the return map. In the notation of the pinned lifts, put $I=f\circ J$. Suppose the real analytic graph and conjugacy have the periodicity and degree-one identities above, $1/4\le J'\le3$, $|I'|\le N$, and $\Omega/(2\pi)$ is retained at exponent six with constant $\gamma>0$. Assume the band has the area preservation and intersection hypotheses, signed twist greater than $c>0$ and contains every closed real $d$-ball about the central curve, $0<d\le1/8$. The holomorphic return and reciprocal density $P,q$ must satisfy \lean{PersistHolPatch}{HolPatch}. For $M\ge N+8$ require \lean{TubePatch}{Patch} on the closed complex $2Md$-balls about the real central curve. In particular,
@@ -1299,6 +1312,21 @@ For the physical section the area and intersection hypotheses follow from the va
  d=\min\left(\frac18,\frac{a}{2M'},\frac{r}{2(1+L_f)}\right).
 \]
 Indeed $|I'|\le3L_f$ and real $d$-balls stay in the band. For the fixed section and the nearby vacuum fields of the period branch with marked winding $|x-\kappa|<1/4$, \lean{MovingCommonLaunchBranch}{common_branch} gives common pinned width, Lipschitz constant and slope bound under the stated complex patch and central lift assumptions. The winding neighbourhood and the strip for the six functions after sweeping may still depend on the field.
+
+\paragraph{Transporting bounds through the sweep.}
+Suppose the pinned curves on a strip of width $b$ have derivative bound $A>0$ and pairwise Lipschitz constant $D$ in the rotation step. Restrict to windings $|\nu|\le K$ in the pinned window with the required retained rotations. Assume the travel chart domain contains the complex $\rho$-ball about each real launch pair
+\[
+ \big(q_2,Y_{\Omega(\nu)}(\nu q_2-q_1)\big),\qquad q\in[-\pi,\pi]^2 .
+\]
+Then a common thickening of the angular cell of radius
+\[
+ h=\min\left(1,\rho,\frac{\min(b,\rho/A)}{K+1}\right)
+\]
+suffices for the sweep (\lean{MovingBoundedSweep}{sweep_domain}). Indeed the argument of $Y$ changes by less than $(K+1)h$ and its image by less than $\rho$. If $M$ bounds the chart, its Lipschitz constant and $|z_2|$, the swept chart has both norm and winding Lipschitz constant at most
+\[
+ \max\{M,M(AM+2\pi D)\}
+\]
+by \lean{MovingSweep}{PinnedStrip.sweep_bound}. The two contributions come from varying $\nu z_2-z_1$ and varying $\Omega(\nu)$ separately. These estimates assume the common chart coverage and bounds for the whole sweep.
 
 \paragraph{The attained window and the required window.}
 There is now a comparison using the same seven scalar constants on both sides. Write
