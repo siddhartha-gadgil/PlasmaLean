@@ -1248,3 +1248,43 @@ For the right side, the gain of a core in the integral of a continuous scalar $P
 \end{proof}
 
 The three identities now hold for the variations appearing in the physical energy limit. Deriving the collar pairing estimates with constants in the required order remains a separate step towards coercivity.
+
+\subsection{Finite Fourier tests at the outer pressure sheet}
+
+\begin{theorem}\label{walloutersample}
+At zero exterior pressure fix a finite $S\subset\mathbb Z^2$ and $\eta>0$. The magnetic wall in Corollary~\ref{wallcompatiblelimit} can be chosen in any prescribed vacuum neighbourhood of the outer pressure sheet so that the following estimates hold for every compatible path. In straight angles on $\Sigma_2$ write
+\[
+ \rho=d_2 f_2,\quad T(G)=\langle\rho G\rangle,\quad
+ V=w(\omega,1),\qquad E_{\rm vac}=\frac{\|Q_2\|_2^2}{(2\pi)^2L^2},
+\]
+where $DK_2 V=Y_2\circ K_2/L$. Then
+\[
+ |T(w)|^2\le\eta E_{\rm vac},\qquad
+ |T(D_V e_k)|^2\le\eta E_{\rm vac}\quad(k\in S).
+\]
+In particular $E_{\rm vac}\le E$ for the normalized magnetic cost. The weighted functional $T_w(G)=T(wG)$ satisfies
+\[
+ \sum_{k\in\mathbb Z^2}|T_w(e_k)|^2=\langle|w\rho|^2\rangle,\qquad
+ |T_w(G)|^2\le\langle|w\rho|^2\rangle\langle|G|^2\rangle
+\]
+for continuous $G$.
+\end{theorem}
+
+\begin{proof}
+First realize each test as the evaluation of a closed form on the unscaled outer field. Extend a periodic $C^2$ scalar from the face by composing locally with the angular part of the tube inverse and patching representatives with the same trace (\lean{WallFaceExtension}{CurvedFace.face_extension}). Apply this to the real and imaginary parts of $e_k$. The gradients of the extensions give the two components of $D_V e_k$ by the chain rule (\lean{WallWaveForm}{CurvedFace.wave_form}).
+
+The constant wave has zero derivative, so the mean needs a separate test. Extend $\cos\theta_2,\sin\theta_2$ to functions $a,b$. The closed form $(a\,db-b\,da)/(a^2+b^2)$ is defined near the face and pulls back to $d\theta_2$. Its value on the unscaled field is $w$ by \lean{WallClockForm}{CurvedFace.clock_form} and \lean{WallSpeedForm}{CurvedFace.speed_form}.
+
+For any of these tests $G$ let $A,B$ denote the two real forms, taking $B=0$ for the mean. Put $c=(2\pi)^{-2}$. The vacuum identity of Proposition~\ref{wallactualflux} gives
+\[
+ L^2|T(G)|^2
+ =c^2\left[\left(\int_{\mathcal D} A(Q_2)\right)^2+
+           \left(\int_{\mathcal D} B(Q_2)\right)^2\right]
+ \le c^2\|Q_2\|_2^2\int_{\mathcal D}(|A|^2+|B|^2)
+\]
+by \lean{WallComplexAction}{CurvedFace.complex_action} and \lean{WallTestBound}{shell_test_bound}. The face has zero volume and the forms are bounded on a compact neighbourhood. Hence an open neighbourhood can be chosen so that the integral of each squared norm is at most $\eta/(2c)$ on every compact shell it contains (\lean{WallSmallTest}{CurvedFace.small_test}, \lean{WallSmallAction}{CurvedFace.small_action}). Intersect these finitely many neighbourhoods and place the whole shell inside the intersection by \lean{WallLightModes}{CurvedFace.light_modes} and the wall construction. The choice precedes the path. This gives the two bounds with the stated normalization.
+
+Finally $w\rho$ is continuous. Parseval and Cauchy--Schwarz give the remaining assertions by \lean{WallSampling}{CurvedFace.sampling}. The simultaneous choice for the physical paths follows from \lean{WallSampleShell}{RateShells.sample}, \lean{WallSampleShellStack}{FluxShellStack.sample} and \lean{WallSampleShellEndpoints}{sample_shell_endpoints}.
+\end{proof}
+
+This verifies the finite outer tests of Section~\ref{wallfourier}. The neighbourhood can depend on $S$ and $\eta$. The proof gives no uniform estimate for the remaining high modes.
