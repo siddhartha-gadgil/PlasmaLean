@@ -31,8 +31,8 @@ def Flanks (T : Plane → Plane) (f : ℝ → ℝ) (H : ℝ ≃o ℝ) (Ω σ r :
       ∃ Z, LiftCurve T H (f ∘ H) ω (D*|ω-Ω|) Z ∧
         ∀ t, Z t ∈ band f r ∧ 0 < σ*(ω-Ω)*((Z t).2-f (Z t).1)
 
-theorem flanks {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H : ℝ ≃o ℝ}
-    {Ω σ c r η : ℝ} (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2*π))
+theorem flanks_at {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H : ℝ ≃o ℝ}
+    {Ω σ c r γ : ℝ} (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2*π))
     (ah : AnalyticOnNhd ℝ (fun t => H t) univ) (dh : ∀ t, H (t+2*π) = H t+2*π)
     (low : ∀ t, deriv (fun u => H u) t ∈ Icc (1/4:ℝ) 3)
     (sg : |σ| = 1) (pc : 0 < c) (pr : 0 < r)
@@ -40,9 +40,10 @@ theorem flanks {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H :
     (tw : ∀ q ∈ band f r, c < σ * deriv (fun u => (T (q.1,u)).1) q.2)
     (prep : PreparedGraph (band f r) T ρ H (f ∘ H) Ω)
     (hit : IntersectionData T H (f ∘ H))
-    (pe : 0 < η) (le : η ≤ 1) (hf : Ω/(2*π) ∈ CoilControl.retained η 3) :
-    Flanks T f H Ω σ r := by
-  obtain ⟨γ,pg,right,left⟩ := six_sides pe le hf
+    (pg : 0 < γ) : ∃ D : ℝ, 0 < D ∧
+    ∀ᶠ ω : ℝ in 𝓝 Ω, ω ≠ Ω → ω/(2*π) ∈ CoilControl.retained γ 6 →
+      ∃ Z, LiftCurve T H (f ∘ H) ω (D*|ω-Ω|) Z ∧
+        ∀ t, Z t ∈ band f r ∧ 0 < σ*(ω-Ω)*((Z t).2-f (Z t).1) := by
   have ai : AnalyticOnNhd ℝ (f ∘ H) univ := fun t _ => (af _ trivial).comp (ah t trivial)
   obtain ⟨D,pd,get⟩ := lift_curve (persists prep hit) pg low ai (fun t => by simp [dh,pf (H t)])
   let Y := fun t => (H t,f (H t))
@@ -61,7 +62,7 @@ theorem flanks {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H :
   have cont : Continuous (fun ω : ℝ => D*|ω-Ω|) := by fun_prop
   have sm : ∀ᶠ ω : ℝ in 𝓝 Ω, D*|ω-Ω| < δ :=
     cont.continuousAt.eventually (gt_mem_nhds (by simp [pδ]))
-  refine ⟨γ,D,pg,pd,right,left,?_⟩
+  refine ⟨D,pd,?_⟩
   filter_upwards [sm,get] with ω small has
   intro ne freq
   obtain ⟨Z,l⟩ := has freq
@@ -75,6 +76,22 @@ theorem flanks {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H :
     simp [Y,← eq]
   have side := six_order af.continuous az.continuous dz dh sg pc pr rot dt tw inv ins off ne
   exact ⟨Z,⟨az,dz,lo,inv,near⟩,fun t => ⟨ins t,side t⟩⟩
+
+
+theorem flanks {T : Plane → Plane} {ρ : Plane → ℝ} {f : ℝ → ℝ} {H : ℝ ≃o ℝ}
+    {Ω σ c r η : ℝ} (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2*π))
+    (ah : AnalyticOnNhd ℝ (fun t => H t) univ) (dh : ∀ t, H (t+2*π) = H t+2*π)
+    (low : ∀ t, deriv (fun u => H u) t ∈ Icc (1/4:ℝ) 3)
+    (sg : |σ| = 1) (pc : 0 < c) (pr : 0 < r)
+    (dt : ∀ q ∈ band f r, DifferentiableAt ℝ T q)
+    (tw : ∀ q ∈ band f r, c < σ * deriv (fun u => (T (q.1,u)).1) q.2)
+    (prep : PreparedGraph (band f r) T ρ H (f ∘ H) Ω)
+    (hit : IntersectionData T H (f ∘ H))
+    (pe : 0 < η) (le : η ≤ 1) (hf : Ω/(2*π) ∈ CoilControl.retained η 3) :
+    Flanks T f H Ω σ r := by
+  obtain ⟨γ,pg,right,left⟩ := six_sides pe le hf
+  obtain ⟨D,pd,get⟩ := flanks_at af pf ah dh low sg pc pr dt tw prep hit pg
+  exact ⟨γ,D,pg,pd,right,left,get⟩
 
 end Persist
 

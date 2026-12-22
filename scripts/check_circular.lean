@@ -103,6 +103,7 @@ import PlasmaLean.Design.CircularShellConstruction
 import PlasmaLean.Design.CircularShellTrialConstruction
 import PlasmaLean.Design.CircularShellBalanceConstruction
 import PlasmaLean.Design.CircularSixDependenceConstruction
+import PlasmaLean.Design.CircularJumpConstruction
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1151,6 +1152,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.strip_lipschitz
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.lipschitz_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.lipschitz_return_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.straight_seed
+#print axioms PlasmaLean.Circular.CoilControl.retained_three_sides
+#print axioms PlasmaLean.Circular.CoilControl.Newton.AffineSurface.window
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.scaled_period_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.jump_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.exact_stack
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.fixed_drop
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.jump_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.drop_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.branch_drop
+#print axioms PlasmaLean.Circular.Construction.Flow.drop_traces
+#print axioms PlasmaLean.Circular.Construction.Flow.drop_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

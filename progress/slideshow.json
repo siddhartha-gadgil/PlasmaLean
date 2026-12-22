@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-38.md",
+ "report": "2026-12-22-progress-39.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Pairwise Lipschitz control of invariant curves on a common complex strip",
-   "lead": "Restarting the analytic iteration compares two nearby retained rotations directly.",
-   "progress": "Twist and irrationality identify the restarted curve. A common angular origin fixes its phase.",
+   "title": "Exact weak equilibrium for a small additional pressure drop",
+   "lead": "Fix either pressure field and a separate outer surface before choosing the additional pressure drop.",
+   "progress": "The exterior circulation can approach the intermediate value. Exact cancellation remains open here.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,431",
+     "value": "1,452",
      "label": "modules in the targeted audit"
     }
    ],

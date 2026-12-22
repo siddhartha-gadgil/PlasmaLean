@@ -42,20 +42,20 @@ private theorem shiftV {f : ComplexMetric} (per : f.Periodic) (t x y : ℂ) (v :
       ← fderiv_comp_add_right,funext (fun w => (shifts x y w).1)]
   · rw [show f.V t (x,y+2*π) = f.V t (x,y) from funext (fun w => (shifts x y w).2)]
 
-theorem tube {f : ComplexMetric} {g : MetricData} {d : Settings} {u : Seed d} {n : ℕ}
+theorem setup_tube {f : ComplexMetric} {g : MetricData} {d : Plan} {u : Setup d} {n : ℕ}
     (ext : f.Extends g) (per : f.Periodic) (eh : u.H = f.H) (ev : u.V = f.V)
     (L : cap n ≤ d.L) (B : cap n ≤ d.B) (M : cap n ≤ d.M) (m : d.m ≤ (cap n)⁻¹)
     (bound : ∀ t ∈ ball (0:ℂ) d.ρ, ∀ z ∈ strip d.s, ∀ v,
       dist v ((u.seed t).state z) ≤ 2*d.r → (t,z,v) ∈ interior (f.region u.a n)) :
-    u.setup.Tube u.a := by
-  have eH : u.setup.H = f.H := eh
-  have eV : u.setup.V = f.V := ev
-  have inside {t z v} (a : u.setup.tube t z v) : (t,z,v) ∈ interior (f.region u.a n) :=
+    u.Tube u.a := by
+  have eH : u.H = f.H := eh
+  have eV : u.V = f.V := ev
+  have inside {t z v} (a : u.tube t z v) : (t,z,v) ∈ interior (f.region u.a n) :=
     bound t a.1 z a.2.1 v (a.2.2.trans (show d.r/2 ≤ 2*d.r by linarith [d.hr]))
-  have ctl {t z v} (a : u.setup.tube t z v) : f.Control u.a n t z v :=
+  have ctl {t z v} (a : u.tube t z v) : f.Control u.a n t z v :=
     interior_subset (inside a)
   have twist_eq {t z v} (a : f.Control u.a n t z v) :
-      u.setup.twist t z v = f.curvature t z v := by
+      u.twist t z v = f.curvature t z v := by
     unfold twist curvature
     rw [eV,(a.good.deriv a.good.fixed.1 a.good.fixed.2).2]
   constructor
@@ -110,6 +110,14 @@ theorem tube {f : ComplexMetric} {g : MetricData} {d : Settings} {u : Seed d} {n
         fun w hw => (ctrl w hw).E.le.trans B⟩,
       ⟨fun w hw => (diff w hw).2.differentiableWithinAt,
         fun w hw => (ctrl w hw).R.le.trans B⟩⟩
+
+theorem tube {f : ComplexMetric} {g : MetricData} {d : Settings} {u : Seed d} {n : ℕ}
+    (ext : f.Extends g) (per : f.Periodic) (eh : u.H = f.H) (ev : u.V = f.V)
+    (L : cap n ≤ d.L) (B : cap n ≤ d.B) (M : cap n ≤ d.M) (m : d.m ≤ (cap n)⁻¹)
+    (bound : ∀ t ∈ ball (0:ℂ) d.ρ, ∀ z ∈ strip d.s, ∀ v,
+      dist v ((u.seed t).state z) ≤ 2*d.r → (t,z,v) ∈ interior (f.region u.a n)) :
+    u.setup.Tube u.a := by
+  exact setup_tube (u := u.setup) ext per eh ev L B M m bound
 
 end ComplexMetric
 end PlasmaLean.Circular.CoilControl.Newton
