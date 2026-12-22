@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-91.md",
+ "report": "2026-12-22-progress-92.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "The energy expansion for compatible graph motions",
-   "lead": "Jointly smooth graph heights give uniform displacement bounds and the two surface limits.",
-   "progress": "At zero exterior pressure the energy coefficient includes both graph terms and the minimized vacuum cost.",
+   "title": "Matching interface images suffice for the energy expansion",
+   "lead": "The implicit function theorem gives a local height and compactness gives one time interval for the whole torus.",
+   "progress": "Agreement of the moving surfaces as sets suffices even when the two parametrizations differ.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,860",
+     "value": "1,871",
      "label": "modules in the targeted audit"
     }
    ],

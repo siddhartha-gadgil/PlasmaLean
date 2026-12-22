@@ -1893,6 +1893,17 @@ public import PlasmaLean.Design.CircularWallGraphEnergy
 public import PlasmaLean.Design.CircularWallEnergyShell
 public import PlasmaLean.Design.CircularWallEnergyShellStack
 public import PlasmaLean.Design.CircularWallEnergyShellEndpoints
+public import PlasmaLean.Design.CircularWallLocalHeight
+public import PlasmaLean.Design.CircularWallClosestHeight
+public import PlasmaLean.Design.CircularWallHeightSlab
+public import PlasmaLean.Design.CircularWallUniformRoot
+public import PlasmaLean.Design.CircularWallTubeCover
+public import PlasmaLean.Design.CircularWallHeightExtend
+public import PlasmaLean.Design.CircularWallCoreMotion
+public import PlasmaLean.Design.CircularWallAutomaticGraph
+public import PlasmaLean.Design.CircularWallCompatibleShell
+public import PlasmaLean.Design.CircularWallCompatibleShellStack
+public import PlasmaLean.Design.CircularWallCompatibleShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

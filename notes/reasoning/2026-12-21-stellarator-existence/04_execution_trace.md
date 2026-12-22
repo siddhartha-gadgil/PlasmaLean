@@ -1313,3 +1313,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,850 project modules. The in
 [The interface calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallGraphEnergy.lean) derives the bounds needed to pass to the limit from joint C¹ regularity and single-valuedness. Its coefficient adds the two signed surface terms to the quadratic bulk limit. Establishing graph representations for arbitrary compatible paths and bounding the signed terms for stability remain separate steps.
 
 The targeted Lean 4.36.0 dependency closure covers 1,860 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,832 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Matching interface images suffice for the energy expansion
+
+[The endpoint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallCompatibleShellEndpoints.lean) now constructs both interface graphs. The neighboring paths need only carry the shared torus to the same set. The vacuum path still preserves the wall as a set and fixes the reference point on the axis. The total energy formula applies at zero exterior pressure.
+
+[The graph proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallAutomaticGraph.lean) selects the closest intersection of a normal line with the moved face. Local uniqueness from the implicit function theorem makes this selector jointly C¹ near time zero. Compactness and periodicity give a common interval and exclude additional parts of the moved surface outside the graph. Openness of each core identifies its image without fixing an interior point for the two plasma paths. The sign of the resulting quadratic form remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,871 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,864 project declarations using only standard Lean axioms. The full library was not rebuilt.
