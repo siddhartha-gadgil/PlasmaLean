@@ -198,6 +198,22 @@ For a complex linear functional $T$ write $T_w(\varphi)=T(w\varphi)$. The mean a
 \[
  T_w(1)=T(w),\qquad T_w(D_{(\omega,1)}e_k)=T(D_{w(\omega,1)}e_k)
 \]
-by \lean{WallClockTest}{clock_low}. For instance, if $T$ pairs against the displacement times the area density, the Fourier sequence uses that density multiplied by $w$. These identities convert tests along the physical direction to tests in the constant irrational direction. Their smallness and the two-sided derivative bounds for this same weighted functional still have to be proved.
+by \lean{WallClockTest}{clock_low}. For instance, if $T$ pairs against the displacement times the area density, the Fourier sequence uses that density multiplied by $w$. These identities convert tests along the physical direction to tests in the constant irrational direction.
+\paragraph{The energy criterion with the physical clock.}
+The crucial distinction is that the collar flux hypothesis \eqref{collarflux} uses $T$ along both actual field directions, whereas the Fourier sequence and the $L^2$ hypotheses use $T_w$. More precisely, on either straight face of \lean{WallClockEnergy}{TestFace.Realizes.clock} take
+\[
+ f_k=T_w(e_k),\quad D_f=\sum_k|f_k|^2<\infty,\qquad
+ |T_w(\varphi)|^2\le D_f\langle|\varphi|^2\rangle
+\]
+for continuous $\varphi$. Since $w\ge r_0>0$, testing against $\varphi/w$ gives the corresponding bound for $T$ with constant $D_f/r_0^2$ by \lean{WallClockFace}{ClockFace.dual}.
+
+For a fixed coordinate direction $u=aU+bV$, the product rule gives
+\begin{align*}
+ T_w(D_u\varphi)={}&T(D_U(wa\varphi))+T(D_V(wb\varphi))\\
+ &-T\big((D_U(wa)+D_V(wb))\varphi\big).
+\end{align*}
+The products $wa,wb$ are periodic and analytic. Apply the weighted extensions to them and the preceding unweighted dual bound to the last term (\lean{WallClockProduct}{clock_tests}, \lean{WallClockFace}{ClockFace.coeff}). This proves the derivative tests for $f$ at cost $C'(E+F/h+D_f)$ by \lean{WallClockSymbol}{ClockFace.symbol}.
+
+Combining with the mean and finite directional tests above gives \lean{WallClockSpectral}{ClockFace.spectral}. Thus \lean{WallClockEnergy}{clock_energy} gives $W_*\ge E/2+P_*$ and $\mathcal H(f)+\mathcal H(g)\le K'W_*$ for the two clock-weighted sequences, under the same energy lower bound and with the same order of choices as before. It suffices to establish \eqref{collarflux} for the original functionals, together with the weighted $L^2$ and Parseval relations and the small bounds on $T(w)$ and $T(D_{w(\omega,1)}e_k)$ on the prescribed finite sets.
 
 To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
