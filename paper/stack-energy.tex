@@ -477,7 +477,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-The chart construction does not establish that the graph at unit height is a magnetic surface. One must still choose a suitable wall, construct the mapped data and graph representations for admissible smooth paths and verify the weak tests, cuts and evaluation identity. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. One must still construct the mapped data and graph representations for admissible smooth paths and verify the weak tests, cuts and evaluation identity. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -752,4 +752,25 @@ In a time chart let $\mathcal G(t,p)$ denote the spatial point at angle $t$ laun
 Apply \lean{ShellAmbient}{ambient_move} to the central suspension in $V\setminus\{\texttt{circle}\,0\}$, choosing the displacement small enough also for that lemma. This gives a homeomorphism $e$ carrying the old sheet onto the barrier, fixing the base point and all points outside $V$. It carries the corresponding path components onto each other, hence $\overline{D'}=e(\overline D)$ is compact. If $p\in\overline{D'}\setminus D$ were outside $V$, then $e^{-1}(p)=p$, so $p\in\overline D\setminus D\subset\Sigma\subset V$, a contradiction. Together with exterior disjointness this gives \lean{WallShellMove}{ClockFace.shell_move} and \lean{WallThinShell}{Barriers.shell}. The same exterior field and pressure data are retained by \lean{WallShellStack}{BarrierStack.shells} and \lean{WallShellEndpoints}{shell_endpoints}.
 \end{proof}
 
-The entire intervening closed shell is therefore covered by the vacuum continuation. For the conducting wall estimates one still needs to express the barrier as a positive normal graph over the outer pressure sheet and control its height and slope in those coordinates.
+\begin{corollary}\label{wallgraphshells}
+In Corollary~\ref{wallthinshells} one may simultaneously require
+\[
+ \Sigma'=\{T(b(q),q):q\in\mathbb R^2\},\qquad
+ T(r,q)=K(q)-rN(q),\qquad 0<b(q)<\delta ,
+\]
+where $-N$ is the outward unit normal and $b$ is periodic and $C^1$.
+\end{corollary}
+
+\begin{proof}
+Reflect the nearby parametrization to obtain $Y(x,t)=K'(-x,t)$, close to $K$ in $C^1$ (\lean{WallReparametrize}{ClockFace.reparametrize}). At $K(q)$ choose a local analytic inverse of $T$ taking $K(q)$ to $(0,q)$. Its composition with $K$ is locally $p\mapsto(0,p)$ (\lean{WallTubeInverse}{CurvedFace.tube_inverse}). There is a fixed $a>0$ such that $T$ is injective on every ball of radius $a$ about $(0,q)$ by \lean{WallTubeUnique}{tube_unique_small}.
+
+Fix $h<\delta$ positive and smaller than the radius of the oriented tube. For sufficiently close first jets of $Y$ the inverse at $Y(q)$ gives coordinates $(u(q),g(q))$ in the indicated ball with
+\[
+ |u(q)|<h,\qquad \|Dg(q)-\mathrm{Id}\|\le\tfrac12 .
+\]
+Indeed the strict versions are open conditions on the point and first derivative in a local inverse chart. Periodicity and a finite cover of a fundamental cell give one tolerance for all $q$ (\lean{WallReadableNear}{readable_near}, \lean{WallReadablePeriod}{readable_per}, \lean{WallUniformFace}{uniform_face}). At nearby $p$ the same inverse applied to $Y(p)$ still lies in the ball about $(0,p)$. Injectivity there identifies the choices and gives $C^1$ coordinates globally (\lean{WallGlueNormal}{glue_normal}). Uniqueness also gives $u(q+d)=u(q)$ and $g(q+d)=g(q)+d$ for each deck period $d$.
+
+Negative heights belong to $D$ and height zero belongs to $\overline D$. Exterior disjointness thus gives $u>0$ by \lean{WallHeightPositive}{height_positive}. Since $g-\mathrm{Id}$ is $\tfrac12$-Lipschitz, the equation $g(q)=y$ has a unique solution by contraction. The inverse is $C^1$ and commutes with deck translations (\lean{WallNearIdentity}{near_identity}). Hence $b=u\circ g^{-1}$ has the asserted properties by \lean{WallHeightLift}{height_lift} and \lean{WallNormalGraph}{CurvedFace.normal_graph}. Use the smaller of the required tolerance and $\delta$ in Corollary~\ref{wallthinshells}. This proves the simultaneous assertion for the same equilibrium (\lean{WallGraphShellStack}{ShellStack.graphs}, \lean{WallGraphShellEndpoints}{graph_shell_endpoints}).
+\end{proof}
+
+Choosing $\delta$ below the graph chart threshold places the magnetic wall at unit height in that chart. The entire closed shell lies in the vacuum continuation. The spatial $C^1$ estimate compares $K'$ with $K_*$ before the change of parameters. The formal graph conclusion gives no quantitative bound on $Db$.
