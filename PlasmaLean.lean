@@ -2024,6 +2024,15 @@ public import PlasmaLean.Design.CircularMovingGaugeMatch
 public import PlasmaLean.Design.CircularMovingOffset
 public import PlasmaLean.Design.CircularMovingRealization
 public import PlasmaLean.Design.CircularMovingTarget
+public import PlasmaLean.Design.CircularMovingMetric
+public import PlasmaLean.Design.CircularMovingTranslate
+public import PlasmaLean.Design.CircularMovingComplexGauge
+public import PlasmaLean.Design.CircularMovingMargin
+public import PlasmaLean.Design.CircularMovingSheet
+public import PlasmaLean.Design.CircularMovingJets
+public import PlasmaLean.Design.CircularMovingAnchor
+public import PlasmaLean.Design.CircularMovingCoefficients
+public import PlasmaLean.Design.CircularMovingMetricMatch
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

@@ -1401,3 +1401,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,983 project modules. The in
 [The pair construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingRealization.lean) derives both graphs from a common analytic iteration. [The endpoint estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGaugePair.lean) control its initial error by interpolating Hamiltonian values and derivatives. The physical family still needs uniform endpoint estimates, analytic tube bounds, real compatibility and identification of the central graph.
 
 The targeted Lean 4.36.0 dependency closure covers 1,991 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,387 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Returning to zero absolute period in the metric equation
+
+[The metric theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingMetricMatch.lean) returns graphs in the original variables. The required central graph has zero absolute period. Translating its potential by the intermediate potential changes the target to −β. The inverse translation restores the absolute period and preserves analyticity and membership in the momentum domain.
+
+[The coefficient estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCoefficients.lean) use exact differences of square roots for the pressure increment and its velocity. The balanced anchor removes a constant and a linear momentum term without changing the curvature. Application to the stellarator still requires a family of surfaces and uniform estimates for the three metric coefficients, the analytic tube and real momentum margins.
+
+The targeted Lean 4.36.0 dependency closure covers 2,000 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,561 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -168,6 +168,7 @@ import PlasmaLean.Design.CircularGapPencilMatch
 import PlasmaLean.Design.CircularMovingCritical
 import PlasmaLean.Design.CircularMovingMatch
 import PlasmaLean.Design.CircularMovingTarget
+import PlasmaLean.Design.CircularMovingMetricMatch
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -653,6 +654,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.target_match
 #print axioms PlasmaLean.Circular.CoilControl.Newton.SurfacePair.realize
 #print axioms PlasmaLean.Circular.CoilControl.Newton.surface_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.ComplexMetric.gauge_formulas
+#print axioms PlasmaLean.Circular.CoilControl.Newton.AffinePotential.unshift_inside
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.restore
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.compatible
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.coefficients
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.anchor_jet
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.PreparedPair.surface
+#print axioms PlasmaLean.Circular.CoilControl.Newton.metric_match
 #print axioms PlasmaLean.Circular.CoilControl.select_stack
 #print axioms PlasmaLean.Circular.CoilControl.finite_difference
 #print axioms PlasmaLean.Circular.CoilControl.tiny_first
