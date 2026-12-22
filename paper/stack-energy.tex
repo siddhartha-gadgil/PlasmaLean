@@ -1180,4 +1180,33 @@ To glue these roots, at each label take the root of smallest absolute value. Nea
 The inverse image of the base point stays in the original open core by continuity. Hence the ambient homeomorphism carries the core onto the component of the moved complement containing the base point, even when the plasma path moves that point. Equal boundary images thus give equal cores by \lean{WallCoreMotion}{CurvedFace.common_core_motion}. Applying this to both interfaces gives \eqref{wallgraphmatch} and the result follows from \lean{WallCompatibleShell}{EnergyShells.compatible}, \lean{WallCompatibleShellStack}{EnergyShellStack.compatible} and \lean{WallCompatibleShellEndpoints}{compatible_shell_endpoints}.
 \end{proof}
 
-The formula gives the quadratic coefficient without determining its sign. Coercivity still requires estimates relating the physical bulk terms to the interface velocities, including the Fourier test bounds above.
+\paragraph{Normal velocities and conditional strict growth.}
+The normal speed in the energy formula can be read directly from either incident motion. Indeed let $\Xi_s$ be one of these motions. In local tube coordinates write
+\[
+ \Xi_s(K(q))=T(r(s),z(s)),\qquad r(0)=0,\quad z(0)=q .
+\]
+Taking the inner product of the derivative at zero with $-N(q)$ kills the tangential term and gives $\dot r(0)$. On the other hand $r(s)=h(z(s),s)$ and $D_z h(q,0)=0$ because $h(\cdot,0)=0$. Thus
+\[
+ u(q)=\partial_s h(q,0)
+ =-N(q)\cdot\left.\frac{d}{ds}\right|_0\Xi_s(K(q)).
+\]
+The closest root depends only on the image of the interface. Consequently the two incident normal speeds agree by \lean{WallNormalRate}{CurvedFace.normal_rate} and \lean{WallMatchRate}{CurvedFace.match_rate}.
+
+Write $\Delta(s)=2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Split the bulk coefficient as
+\[
+ E=\frac{\sum_{j=1}^2\int_{D_j}|\dot A_j|^2+\|\Pi_{\mathcal D}b_0\|_2^2}{L^2(2\pi)^2},
+ \qquad
+ P_*=\frac{\mu_0\gamma\sum_{j=1}^2p_j\int_{D_j}|\dot J_j|^2}{L^2(2\pi)^2}.
+\]
+Both are nonnegative by \lean{WallSplitCost}{split_cost}. Under the hypotheses of Corollary~\ref{wallcompatiblelimit} this gives
+\[
+ \lim_{s\to0}\frac{\Delta(s)}{s^2}=W_*
+ =E+P_*+\mathcal S_1(u_1)+\mathcal S_2(u_2)
+\]
+by \lean{WallRateShell}{EnergyShells.rates}, \lean{WallRateShellStack}{EnergyShellStack.rates} and \lean{WallRateShellEndpoints}{rate_shell_endpoints}. Neither velocity matching nor this limit needs a Fourier estimate.
+
+Now assume the component pairing identities and bounds above for the actual densities $d_j u_j$, with the ordered thickness thresholds. The outward tests on the outer face have zero opposite-face cost. Those on the inner face allow the mass of the outer clock-weighted density. Let $A=\mathcal H(f)+\mathcal H(g)$ for the Fourier coefficients of $w_jd_j u_j$. Then \lean{WallPhysicalCoercivity}{physical_coercivity} gives
+\[
+ W_*\ge E/2+P_*,\qquad A\le K'W_* .
+\]
+If any of $E,P_*,A$ is positive then $W_*>0$, and the limit yields $\Delta(s)>\tfrac12 W_*s^2$ for every sufficiently small nonzero $s$ along this path. The neighbourhood may depend on the path. Verifying the pairing hypotheses with the required thicknesses remains open. The argument gives no strict growth conclusion when all three quantities vanish.
