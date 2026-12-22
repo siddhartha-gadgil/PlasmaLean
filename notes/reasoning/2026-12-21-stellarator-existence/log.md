@@ -1393,3 +1393,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,974 project modules. The in
 [The pair calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingPair.lean) derives the holomorphic period estimate from the prepared pressure solver, initial source bounds and compatibility with two real graphs. Convexity fixes the periods at both real slices. [The remainder bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingTail.lean) sums all corrections after the first. Application to the actual moving surfaces requires constructing the solver data uniformly and identifying the central zero.
 
 The targeted Lean 4.36.0 dependency closure covers 1,983 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,266 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Constructing the relative period graphs
+
+[The relative-period theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingTarget.lean) obtains analytic graphs for the full retained product and selects separated windings on either side of the central pair. It requires a central graph with period −β. This offset accounts for the intermediate circulation β removed in the straight coordinates.
+
+[The pair construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingRealization.lean) derives both graphs from a common analytic iteration. [The endpoint estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGaugePair.lean) control its initial error by interpolating Hamiltonian values and derivatives. The physical family still needs uniform endpoint estimates, analytic tube bounds, real compatibility and identification of the central graph.
+
+The targeted Lean 4.36.0 dependency closure covers 1,991 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,387 project declarations using only standard Lean axioms. The full library was not rebuilt.

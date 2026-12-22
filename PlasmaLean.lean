@@ -2016,6 +2016,14 @@ public import PlasmaLean.Design.CircularMovingPeriod
 public import PlasmaLean.Design.CircularMovingGraph
 public import PlasmaLean.Design.CircularMovingPair
 public import PlasmaLean.Design.CircularMovingMatch
+public import PlasmaLean.Design.CircularMovingSeed
+public import PlasmaLean.Design.CircularMovingInterpolate
+public import PlasmaLean.Design.CircularMovingGauge
+public import PlasmaLean.Design.CircularMovingGaugePair
+public import PlasmaLean.Design.CircularMovingGaugeMatch
+public import PlasmaLean.Design.CircularMovingOffset
+public import PlasmaLean.Design.CircularMovingRealization
+public import PlasmaLean.Design.CircularMovingTarget
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
