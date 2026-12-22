@@ -618,4 +618,24 @@ Finally assume $P$ agrees on real inputs with the real lift $F$, and impose \lea
  X(0)=(0,r),\qquad P(X(z))=X(z+2\pi\beta),\qquad
  0<m\le X_2(t)\le H+d\quad(t\in\mathbb R)
 \]
-for some $m>0$. The lower bound follows from irrationality and the upper bound from trial closeness. For the final exterior field we still need to put the physical return into these canonical coordinates, verify the uniform estimates and intersections, and suspend the resulting curve to a magnetic wall.
+for some $m>0$. The lower bound follows from irrationality and the upper bound from trial closeness.
+
+\paragraph{Accumulation on a fixed complex strip.}
+A single canonical tube suffices for the entire construction. Assume $\alpha$ is retained at exponent three with positive constant. Let $P$ be a degree-one lift agreeing with $F$ on real inputs and satisfying $P(z,0)=(z+2\pi\alpha,0)$ for $|\Im z|<w$, $w>0$. Assume $P$ and $DP$ are complex differentiable on the closed balls of radius $2R>0$ about these $(z,0)$, with
+\[
+ \det DP=1,\qquad \|DP\|\le N,\qquad \|D^2P\|\le J,\qquad N\ge2 .
+\]
+These are the bounds of \lean{WallTubeData}{CanonicalTube}. On the real band $S_r=\{(x,y):|y|<r\}$ assume $F$ real analytic and satisfying \lean{PersistPreserve}{Preserves} for the constant density one. Thus it is injective with open image, analytic inverse on the image and Jacobian one. Require $F(S_\ell)\subset S_r$ for some $0<\ell\le r$.
+
+Then \lean{WallAccumulation}{CanonicalTube.accumulation} gives $B>0$ independent of the tolerance $\tau>0$. For every such $\tau$ there are an irrational $\beta$ with $|\beta-\alpha|<\tau$, a number $m>0$ and a holomorphic degree-one lift $X$ real on the real line such that, throughout $|\Im z|<B$,
+\[
+ P(X(z))=X(z+2\pi\beta),\qquad
+ \|X(z)-(z,0)\|<\tau,\qquad \|X'(z)-(1,0)\|<\tau ,
+\]
+and $X_1(0)=0$, $X_2(t)\ge m$ for real $t$. In particular the curves are graphs for small $\tau$. Their frequencies may coincide with $\alpha$.
+
+To see the uniformity, take $\sigma=\min(1,w/20)$, $s=\sigma$, $\rho=2\sigma$ and $M=N^4$. Choose $\varepsilon>0$ small enough for the fixed response bound. For any $\tau$, first decrease $d$ to meet the uniqueness condition, $2d\le\varepsilon$, $3d\le R$ and $d<\min(\ell,\tau)$. Then choose $H>0$ so that $H\le d$, $H+d<\min(\ell,\tau)$ and all the remaining smallness conditions hold (\lean{WallMargins}{wall_margins}). Every trial of radius $2d$ is within $R$ of the central line and its slope differs from $(1,0)$ by at most $\varepsilon$. Its radius-$R$ balls therefore fit in the given tube, and the horizontal slope is bounded away from zero. This supplies the canonical estimates by \lean{WallTubeTrial}{CanonicalTube.trial} and \lean{WallTubeBand}{CanonicalTube.band_data}.
+
+The intersection hypothesis follows as well. For an exact translated trial the angular derivatives of the curve and its image are positive since the latter is a parameter shift followed by a constant translation (\lean{WallActionGraph}{WallTrial.action_graph}). Contract the curve vertically to height zero inside $S_\ell$. The image stays in $S_r$. Area preservation gives equal actions by the preceding homotopy argument, and disjoint graphs would be strictly ordered (\lean{WallActionHit}{action_hit}, \lean{WallActionBand}{CanonicalTube.action_band}). The preceding selection theorem now applies with $B=\rho+12\sigma=14\sigma$.
+
+This yields one-sided analytic accumulation without a twist bound or an assumed translated family. In comparison with Fayad and Krikorian's Theorem~1, the hypotheses here include canonical analytic coordinates and complex tube estimates. The conclusion controls the curves and their first derivatives on a common strip and makes no positive-measure assertion. For the final exterior field one must still realize these coordinates and hypotheses for the physical return, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
