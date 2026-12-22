@@ -1904,6 +1904,13 @@ public import PlasmaLean.Design.CircularWallAutomaticGraph
 public import PlasmaLean.Design.CircularWallCompatibleShell
 public import PlasmaLean.Design.CircularWallCompatibleShellStack
 public import PlasmaLean.Design.CircularWallCompatibleShellEndpoints
+public import PlasmaLean.Design.CircularWallMatchRate
+public import PlasmaLean.Design.CircularWallNormalRate
+public import PlasmaLean.Design.CircularWallSplitCost
+public import PlasmaLean.Design.CircularWallRateShell
+public import PlasmaLean.Design.CircularWallRateShellStack
+public import PlasmaLean.Design.CircularWallRateShellEndpoints
+public import PlasmaLean.Design.CircularWallPhysicalCoercivity
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

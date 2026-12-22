@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-92.md",
+ "report": "2026-12-22-progress-93.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Matching interface images suffice for the energy expansion",
-   "lead": "The implicit function theorem gives a local height and compactness gives one time interval for the whole torus.",
-   "progress": "Agreement of the moving surfaces as sets suffices even when the two parametrizations differ.",
+   "title": "Physical normal speeds and the energy coefficient",
+   "lead": "Differentiating the moving tube coordinates identifies the graph rate with the normal velocity on either side.",
+   "progress": "The magnetic and compression costs are nonnegative. The signed interface terms still require estimates.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,871",
+     "value": "1,878",
      "label": "modules in the targeted audit"
     }
    ],

@@ -1313,3 +1313,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,860 project modules. The in
 [The graph proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallAutomaticGraph.lean) selects the closest intersection of a normal line with the moved face. Local uniqueness from the implicit function theorem makes this selector jointly C¹ near time zero. Compactness and periodicity give a common interval and exclude additional parts of the moved surface outside the graph. Openness of each core identifies its image without fixing an interior point for the two plasma paths. The sign of the resulting quadratic form remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,871 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,864 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Physical normal speeds and the energy coefficient
+
+[The endpoint formula](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallRateShellEndpoints.lean) uses actual normal velocities. Differentiating in a local tube inverse removes angular drift, since the height vanishes identically at time zero. The two neighboring paths yield equal normal velocities on their common moving interface. The magnetic and compressive bulk contributions are separately nonnegative.
+
+[The conditional estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallPhysicalCoercivity.lean) yields strict energy growth for a fixed path if the two collar pairing bounds hold at the prescribed scales and at least one magnetic, compressive or interface cost is positive. Deriving these bounds for physical fields remains open. The expansion itself requires no such bounds.
+
+The targeted Lean 4.36.0 dependency closure covers 1,878 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,887 project declarations using only standard Lean axioms. The full library was not rebuilt.

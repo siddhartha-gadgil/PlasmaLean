@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Physical normal speeds and the energy coefficient](2026-12-22-progress-93.md)
+
 [22 December 2026 — Matching interface images suffice for the energy expansion](2026-12-22-progress-92.md)
 
 [22 December 2026 — The energy expansion for compatible graph motions](2026-12-22-progress-91.md)
