@@ -33,7 +33,7 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      ∃ K δ N ε' E g : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧
+      ∃ K δ N ε' E g d' : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧
         ∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ) (ρ : ℝ),
         0 < ρ ∧ cthickening ρ (range d.Z) ⊆ F.LaunchDomain ∧
         Persist.Stable (target p) (2*π) (thickening (min δ ε') (range (torusMap S w)))
@@ -57,7 +57,7 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             Persist.offset d y / (2*π) ∈ CoilControl.retained η 3 ∧
             Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
-            ∃ r₀ d' β : ℝ, 0 < r₀ ∧ 0 < d' ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+            ∃ r₀ β : ℝ, 0 < r₀ ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               DropTraces d L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g ∧
               let T := torusMap S w
               let U := thickening δ (range T)
@@ -84,10 +84,10 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
                   (AnalyticWindow A V d₁ (t-u^3) x y β d' j R₁ m M₁ B₁ B₂ J u →
                     CancellingReturn S w U (L • target p) V L μ P Q H x y β) := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,pk,pδ,pN,pε,pE,pg,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
+    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     pinned_return_construction ε he small
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,pk,pδ,pN,pε,pE,pg,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,?_⟩
+    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,?_⟩
   intro j R₁ m M₁ pj pm' pM'
   obtain ⟨γ₀,pγ,lγ,_,ratio⟩ := three_ratio_cap (R := R₁) pj pm' pM' in2.1
   refine ⟨γ₀,pγ,lγ,?_⟩
@@ -96,11 +96,11 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨ε₀,pe,ok⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp
     (tune.and (ratio d₁.γ d₁.hp gd C)))
   obtain ⟨L,pl,ml,u,t,pu,lt,e,h,v,w',x,mx,y,my,ix,iy,fx,fy,rx,ry,lo,hi,sg',ky,xy,yx,
-    r',d',β,pr',pd',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',tiny,get⟩ :=
+    r',β,pr',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',tiny,get⟩ :=
       out μ P Q H τ M C j ε₀ pm pq qh pt pj pe
   obtain ⟨J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,mark,mov,sol⟩ := get d₁.γ d₁.hp (gd.trans lγ)
   refine ⟨L,pl,ml,u,t,pu,lt,e,h,v,w',x,mx,y,my,ix,iy,fx,fy,rx,ry,lo,hi,sg',ky,xy,yx,
-    r',d',β,pr',pd',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',
+    r',β,pr',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',
     J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,mark,mov,?_⟩
   have pD := Real.sqrt_pos.2 pos
   have good := ok (y := √(t-u^3)) (by rw [Real.dist_eq,sub_zero,abs_of_pos pD]; exact tiny) pD

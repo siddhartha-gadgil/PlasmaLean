@@ -768,6 +768,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingBranch.pinned
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.moving_strip_branch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedLaunches.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.drop_return_radius
 #print axioms PlasmaLean.Circular.Construction.Flow.pinned_return_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_align
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_phase
