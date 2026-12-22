@@ -383,7 +383,21 @@ The exterior field $Y$ supplied by \lean{WallVacuumPair}{CurvedStack.vacuum_pair
 \[
  \int_C du(Z)=\int_C du(Z')=0
 \]
-for every angularly periodic $C^1$ test function $u$. This weak condition includes the radial boundary test. Assume equality of their two families of cut fluxes, i.e. the integrals of $Z^a$ and $(Z')^a$ over $(r,v)$ agree at each $a$, and likewise for the $v$ components at each $v$.
+for every angularly periodic $C^1$ test function $u$. This weak condition includes the radial boundary test. For $W=Z,Z'$ write
+\[
+ F^a_W(a)=\int_0^h\!\int_0^{2\pi} W^a(r,a,v)\,dv\,dr,\qquad
+ F^v_W(v)=\int_0^h\!\int_0^{2\pi} W^v(r,a,v)\,da\,dr .
+\]
+Assume just two scalar equalities
+\begin{equation}\label{walltwocuts}
+ F^a_Z(0)=F^a_{Z'}(0),\qquad F^v_Z(0)=F^v_{Z'}(0).
+\end{equation}
+
+Each cut function $F$ is continuous by \lean{WallCutContinuity}{cut_continuity}. If $g$ is continuous on $[0,2\pi]$, vanishes at both endpoints and has integral zero, its periodic extension has a periodic $C^1$ primitive by \lean{WallZeroPrimitive}{zero_primitive}. Testing with this primitive in the corresponding angle and applying Fubini gives $\int gF=0$ by \lean{WallAngularTest}{BoxFlux.angular_test}. Put
+\[
+ w(x)=[x(2\pi-x)]^2,\qquad c=\frac{\int wF}{\int w},\qquad g=w(F-c).
+\]
+Then $\int g=0$ and $\int w(F-c)^2=\int gF-c\int g=0$. Positivity in the interior and continuity up to the endpoints give $F\equiv c$ by \lean{WallCutVariance}{cut_variance}. Thus \eqref{walltwocuts} gives equality at every angle by \lean{WallTwoCuts}{BoxFlux.cuts} and \lean{WallTwoCuts}{TwoCuts.all}.
 
 Along $P_t=A+t(P-A)$ the derivative of $(Y\circ P_t)\cdot DP_t Z$ is $d[(Y\circ P_t)\cdot(P-A)](Z)$ by symmetry of $DY$. Its integral vanishes by the weak test, so the pairing reduces to $A$ (\lean{WallCollapse}{collapse_deriv}, \lean{WallRetract}{retract_pair}). The pulled back one-form there is
 \[
@@ -433,7 +447,7 @@ Suppose $DQ$ is nonsingular everywhere on $C$ and $B,J$ are continuous on $P(C)$
  Z=(DP)^{-1}\big[j_P(Y\circ P)\big],\qquad
  Z'=(DQ)^{-1}\big[j_P(J\circ P)(B\circ P)\big] .
 \]
-These satisfy the two Piola equations by \lean{WallPiola}{pull_flux}. In particular \lean{WallPullbacks}{pullbacks} and \lean{WallGraphPair}{CurvedStack.graph_pair} give the exterior pairing once both weak tests, the two cut equalities at every angle and $X\circ P=Y\circ Q$ on the open cell hold.
+These satisfy the two Piola equations by \lean{WallPiola}{pull_flux}. In particular \lean{WallPullbacks}{pullbacks} and \lean{WallGraphPair}{CurvedStack.graph_pair} give the exterior pairing once both weak tests, \eqref{walltwocuts} and $X\circ P=Y\circ Q$ on the open cell hold.
 
 \paragraph{Choosing the outward side.}
 For an embedded torus $\Sigma$ with the same image as the face, let $D$ be its designated core, a path component of the complement. Assume $D$ is nonempty with compact closure. We can choose the sign of $N$ so that for some $\delta>0$ and every angle $z$,
@@ -817,7 +831,7 @@ by \lean{WallShellDiv}{shell_div} and \lean{WallReferenceDiv}{CurvedFace.referen
 To use an arbitrary box test, take the height below the tubular uniqueness radius. Coincident points of the chart have the same height parameter and differ by a common angular period of $P$ and $u$ (\lean{WallStretchSeams}{CurvedFace.stretch_seams}). Thus $f(Pp)=u(p)$ is well defined. A local inverse at $p$ gives a $C^1$ representative of $f$ near $Pp$ by composing $u$ with that inverse. Indeed this formula pulls back to $u$ near every point of the fibre by periodicity, and the compact remainder of the box has image avoiding $Pp$ (\lean{WallChartInverse}{chart_inverse}, \lean{WallTestDescent}{MatchedSeams.descend}). Patch these representatives into a compactly supported $C^1$ function $\psi$ agreeing with $f$ on $\mathcal D$ by \lean{WallTestExtension}{test_extension}. On the open cell the chain rule gives $du(Z)=j_P\,d\psi(Y)\circ P$. Change variables and discard the null seams to obtain the claim (\lean{WallFluxDescent}{MatchedSeams.flux}).
 \end{proof}
 
-For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, form the second Piola flux $Z'$ as above. If $Z'$ satisfies the weak tests, its two cut fluxes agree with those of $Z$ at every angle, and $X\circ P=Y\circ Q$ on the open cell, then
+For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, form the second Piola flux $Z'$ as above. If $Z'$ satisfies the weak tests, its two cut fluxes agree with those of $Z$ at angle zero, and $X\circ P=Y\circ Q$ on the open cell, then
 \[
  \int_{\mathcal D} J B\cdot X=\int_{\mathcal D}|Y|^2 .
 \]
@@ -829,7 +843,7 @@ For a wall as above there is $\eta>0$ with the following property. Let $\Phi$ be
  \int_{\Phi(\mathcal D)}d\psi(\widetilde B)=0
  \qquad(\psi\in C^1_c(\mathbb R^3)).
 \]
-Put $Q=\Phi\circ P$. Both $Z$ and $Z'=(DQ)^{-1}[j_Q(\widetilde B\circ Q)]$ satisfy the box flux tests. If their cut fluxes agree in both angular directions at every angle, then
+Put $Q=\Phi\circ P$. Both $Z$ and $Z'=(DQ)^{-1}[j_Q(\widetilde B\circ Q)]$ satisfy the box flux tests. If the two scalar constraints \eqref{walltwocuts} hold with $h=1$, then
 \[
  \int_{\mathcal D}|\det D\Phi(x)|\,\widetilde B(\Phi(x))\cdot Y(\Phi(x))\,dx
  =\int_{\mathcal D}|Y(x)|^2\,dx .
@@ -837,7 +851,7 @@ Put $Q=\Phi\circ P$. Both $Z$ and $Z'=(DQ)^{-1}[j_Q(\widetilde B\circ Q)]$ satis
 \end{corollary}
 
 \begin{proof}
-The chart $Q$ has the same fibres as $P$ and inherits the seam translations (\lean{WallMovedShell}{MatchedSeams.post}). Its absolute Jacobian is $j_Q(p)=j_P(p)|\det D\Phi(P(p))|$ (\lean{WallComposeJac}{compose_jac}). Apply the test descent argument of Proposition~\ref{wallreferenceflux} to $Q$ and the assumed physical weak law. In the preceding pairing take $B=\widetilde B\circ\Phi$, $J=|\det D\Phi|$ and $X=Y\circ\Phi$. Then $X\circ P=Y\circ Q$ identically. This gives \lean{WallMovedShell}{ReferenceShells.moved}, \lean{WallMovedShellStack}{ReferenceShellStack.moved} and \lean{WallMovedShellEndpoints}{moved_shell_endpoints}.
+The chart $Q$ has the same fibres as $P$ and inherits the seam translations (\lean{WallMovedShell}{MatchedSeams.post}). Its absolute Jacobian is $j_Q(p)=j_P(p)|\det D\Phi(P(p))|$ (\lean{WallComposeJac}{compose_jac}). Apply the test descent argument of Proposition~\ref{wallreferenceflux} to $Q$ and the assumed physical weak law. In the preceding pairing take $B=\widetilde B\circ\Phi$, $J=|\det D\Phi|$ and $X=Y\circ\Phi$. Then $X\circ P=Y\circ Q$ identically. This gives \lean{WallMovedShell}{ReferenceShells.moved}, \lean{WallMovedShellStack}{ReferenceShellStack.moved} and \lean{WallMovedShellEndpoints}{moved_shell_endpoints}. The reduction to the two representative cuts is \lean{WallTwoCutPair}{MovedPair.two_cuts}.
 \end{proof}
 
 The physical weak law includes the boundary condition. A sufficient hypothesis in \lean{WallMovedDiv}{moved_div} is that $\Phi$ takes the two cores and their boundary surfaces onto the corresponding cores and surfaces of two embedded tori, and $\widetilde B$ is $C^1$ and divergence free on a neighbourhood of the moved shell and tangent to both moved tori. Indeed $\Phi$ preserves closures and set differences, so the same subtraction of core identities applies. The torus image hypotheses and the cut equalities are separate inputs.
