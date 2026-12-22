@@ -1872,6 +1872,17 @@ public import PlasmaLean.Design.CircularWallSmoothLimit
 public import PlasmaLean.Design.CircularWallPathShell
 public import PlasmaLean.Design.CircularWallPathShellStack
 public import PlasmaLean.Design.CircularWallPathShellEndpoints
+public import PlasmaLean.Design.CircularWallMakePlasmaRegion
+public import PlasmaLean.Design.CircularWallPlasmaRates
+public import PlasmaLean.Design.CircularWallPlasmaStep
+public import PlasmaLean.Design.CircularWallPlasmaAdiabatic
+public import PlasmaLean.Design.CircularWallPlasmaMagnetic
+public import PlasmaLean.Design.CircularWallPlasmaLimit
+public import PlasmaLean.Design.CircularWallPlasmaPaths
+public import PlasmaLean.Design.CircularWallAssembleBulk
+public import PlasmaLean.Design.CircularWallBulkShell
+public import PlasmaLean.Design.CircularWallBulkShellStack
+public import PlasmaLean.Design.CircularWallBulkShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
