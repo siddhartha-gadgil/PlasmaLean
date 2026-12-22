@@ -1764,6 +1764,12 @@ public import PlasmaLean.Design.CircularWallClockRay
 public import PlasmaLean.Design.CircularWallClockExterior
 public import PlasmaLean.Design.CircularWallBarrierStack
 public import PlasmaLean.Design.CircularWallBarrierEndpoints
+public import PlasmaLean.Design.CircularWallClockReference
+public import PlasmaLean.Design.CircularWallClockClose
+public import PlasmaLean.Design.CircularWallShellMove
+public import PlasmaLean.Design.CircularWallThinShell
+public import PlasmaLean.Design.CircularWallShellStack
+public import PlasmaLean.Design.CircularWallShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

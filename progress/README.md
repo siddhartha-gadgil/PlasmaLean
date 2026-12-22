@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Magnetic walls enclosing controlled vacuum shells](2026-12-22-progress-75.md)
+
 [22 December 2026 — Physical magnetic barriers outside the second pressure interface](2026-12-22-progress-74.md)
 
 [22 December 2026 — Exterior accumulation for a variable flux density](2026-12-22-progress-73.md)
