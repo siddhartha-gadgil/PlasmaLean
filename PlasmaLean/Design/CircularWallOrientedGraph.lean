@@ -39,6 +39,7 @@ def OrientedStack (R z S w : ℝ → ℝ → ℝ) (F G : Space → Space) (L μ 
       ∃ t r : ℝ, 0 < r ∧ L^2*t = μ*(q-H) ∧
       ∃ i : CurvedFace, i.X = G ∧ i.Y = W ∧ i.ω = x ∧ i.lower = r ∧
         range i.toTestFace.map = range K ∧
+        ((∀ a u, 0 < S a u) → ∀ a u, 0 < i.R a u) ∧
         i.Outward (core S w) ∧ i.GraphPair (L • W) U ∧
         ∃ a : WindingTrace i.toTestFace.map (G ∘ i.toTestFace.map) t x r b,
           ∀ y, W (i.toTestFace.map y) = a.X y
@@ -48,15 +49,16 @@ theorem CurvedStack.oriented_graph {R z S w : ℝ → ℝ → ℝ} {V : Set Spac
     (s : CurvedStack R z S w V F G L μ p q H x b)
     (ak : AnalyticOnNhd ℝ (torusMap S w) univ) (pl : 0 < L) (ne : (core R z).Nonempty) :
     OrientedStack R z S w F G L μ p q H x b := by
-  obtain ⟨δ,W,pd,vac,per,trace,eq,t,r,pr,jump,i,hx,hy,hw,hl,ran,a,val⟩ := s.matched ak pl
+  obtain ⟨δ,W,pd,vac,per,trace,eq,t,r,pr,jump,i,hx,hy,hw,hl,ran,rad,a,val⟩ := s.matched_radius ak pl
   obtain ⟨_,_,_,dom,_⟩ := s
   obtain ⟨j,hj,side⟩ := i.oriented dom.outer ran (ne.mono dom.nested) dom.co
   have mp : j.toTestFace = i.toTestFace := congrArg ClockFace.toTestFace hj
-  refine ⟨δ,W,pd,vac,per,trace,eq,t,r,pr,jump,j,?_,?_,?_,?_,?_,side,?_,?_⟩
+  refine ⟨δ,W,pd,vac,per,trace,eq,t,r,pr,jump,j,?_,?_,?_,?_,?_,?_,side,?_,?_⟩
   · exact (congrArg TestFace.X mp).trans hx
   · exact (congrArg TestFace.Y mp).trans hy
   · exact (congrArg TestFace.ω mp).trans hw
   · exact (congrArg ClockFace.lower hj).trans hl
+  · rwa [mp]
   · rwa [mp]
   · have sub : range j.toTestFace.map ⊆ thickening δ (range (torusMap S w)) := by
       rw [mp,ran]

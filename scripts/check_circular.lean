@@ -138,6 +138,7 @@ import PlasmaLean.Design.CircularWallInvariant
 import PlasmaLean.Design.CircularWallAccumulation
 import PlasmaLean.Design.CircularWallAnalyticAccumulation
 import PlasmaLean.Design.CircularWallWeightedAccumulation
+import PlasmaLean.Design.CircularWallBarrierEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1445,6 +1446,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.chart_det
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.normalize_area
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.weighted_accumulation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.section_speed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.local_return
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.section_travel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.section_chart
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.section_lift
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.magnetic_lift
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.clock_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.clock_sweep_embedded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.clock_apart
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.clock_exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.OrientedStack.barriers
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Barriers.nested
+#print axioms PlasmaLean.Circular.Construction.Flow.barrier_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
