@@ -857,7 +857,7 @@ The chart $Q$ has the same fibres as $P$ and inherits the seam translations (\le
 The physical weak law includes the boundary condition. A sufficient hypothesis in \lean{WallMovedDiv}{moved_div} is that $\Phi$ takes the two cores and their boundary surfaces onto the corresponding cores and surfaces of two embedded tori, and $\widetilde B$ is $C^1$ and divergence free on a neighbourhood of the moved shell and tangent to both moved tori. Indeed $\Phi$ preserves closures and set differences, so the same subtraction of core identities applies. The torus image hypotheses and the cut equalities are separate inputs.
 
 \begin{corollary}\label{wallmappedvacuum}
-In Corollary~\ref{wallmovedflux} impose \eqref{walltwocuts} and suppose that $\Phi$ fixes the base point $\texttt{circle}\,0$ and preserves the wall $\Sigma'$ as a set. For sufficiently small displacement the full mapped vacuum datum of \lean{WallRegionMap}{RegionStep.Mapped} exists on
+In Corollary~\ref{wallmovedflux} impose \eqref{walltwocuts} and suppose that $\Phi$ preserves the wall $\Sigma'$ and its core $D'$ as sets. For sufficiently small displacement the full mapped vacuum datum of \lean{WallRegionMap}{RegionStep.Mapped} exists on
 \[
  \mathcal D=\overline{D'}\setminus D,\qquad
  \Phi(\mathcal D)=\overline{D'}\setminus\Phi(D).
@@ -866,7 +866,7 @@ For prescribed $p,\gamma$ it has $B=\widetilde B\circ\Phi$, $X=Y\circ\Phi$ and $
 \end{corollary}
 
 \begin{proof}
-The homeomorphism preserves the component of the wall complement containing the base point. Taking closures and set differences proves the image identity by \lean{WallFixedWall}{fixed_wall}. Since $\mathcal D$ is compact, reduce $\eta$ so the moved shell stays in $U$. Thus $Y$ is continuous on both shells. The pulled fields and the positive $J$ are continuous on the compact reference shell. In particular $J$ is bounded away from zero there. This gives integrability of $|Y|^2$, $J|B|^2$, $J|X|^2$, $JB\cdot X$, $F(J)$ and $p(J-1)$ for the energy comparison with $\gamma>1$. The cross pairing follows from Corollary~\ref{wallmovedflux}. These are the data used in \lean{WallMakeRegion}{make_region}, \lean{WallMappedShell}{MovedShells.mapped}, \lean{WallMappedShellStack}{MovedShellStack.mapped} and \lean{WallMappedShellEndpoints}{mapped_shell_endpoints}.
+Taking closures and set differences in $\Phi(D')=D'$ proves the image identity by \lean{WallFreeAxis}{fixed_wall_of_core}. A sufficient condition for core preservation is that $\Phi$ preserve the wall and fix the base point $x_*=\texttt{circle}\,0$, since $D'$ is the component of the wall complement containing $x_*$ (\lean{WallFixedWall}{fixed_wall}). Since $\mathcal D$ is compact, reduce $\eta$ so the moved shell stays in $U$. Thus $Y$ is continuous on both shells. The pulled fields and the positive $J$ are continuous on the compact reference shell. In particular $J$ is bounded away from zero there. This gives integrability of $|Y|^2$, $J|B|^2$, $J|X|^2$, $JB\cdot X$, $F(J)$ and $p(J-1)$ for the energy comparison with $\gamma>1$. The cross pairing follows from Corollary~\ref{wallmovedflux}. These are the data used in \lean{WallMakeRegion}{make_region}, \lean{WallMappedShell}{MovedShells.mapped}, \lean{WallMappedShellStack}{MovedShellStack.mapped} and \lean{WallMappedShellEndpoints}{mapped_shell_endpoints}.
 \end{proof}
 
 \begin{corollary}\label{walltrialvacuum}
@@ -1063,7 +1063,7 @@ The fixed projection is contractive, so both bounds tend to the asserted limit (
 Only the explicit field $Y$ enters the difference quotient. For the normalized energy comparison the displayed limit is divided by $(2\pi)^2L^2$.
 
 \begin{corollary}\label{wallpathbulk}
-For the equilibrium in the partial cancellation construction, choose a magnetic wall as above. Let $\Phi_0=\mathrm{Id}$ and let both $(s,x)\mapsto\Phi_s(x)$ and $(s,x)\mapsto\Phi_s^{-1}(x)$ be globally $C^2$ on $\mathbb R\times\mathbb R^3$. Suppose that for all sufficiently small nonzero $s$, $\Phi_s$ fixes $\texttt{circle}\,0$ and preserves the chosen wall as a set. Then the weak minimum gives a mapped vacuum step at pressure zero for all such $s$ sufficiently close to zero. Its bulk term satisfies
+For the equilibrium in the partial cancellation construction, choose a magnetic wall as above. Let $\Phi_0=\mathrm{Id}$ and let both $(s,x)\mapsto\Phi_s(x)$ and $(s,x)\mapsto\Phi_s^{-1}(x)$ be globally $C^2$ on $\mathbb R\times\mathbb R^3$. Suppose that for all sufficiently small nonzero $s$, $\Phi_s$ preserves the chosen wall as a set. Then the weak minimum gives a mapped vacuum step at pressure zero for all such $s$ sufficiently close to zero. Its bulk term satisfies
 \[
  \lim_{s\to0}\frac{\mathcal B_{v_s}}{s^2}
  =\left\|\Pi_{\mathcal D}\left(
@@ -1074,6 +1074,8 @@ The wall may be chosen before the path.
 \end{corollary}
 
 \begin{proof}
+The point $\Phi_s^{-1}(x_*)$ tends to $x_*\in D'$, so it lies in the open set $D'$ for small $s$. Since $\Phi_s$ maps the wall complement onto itself, it carries the component containing $\Phi_s^{-1}(x_*)$ onto the component containing $x_*$. Thus $\Phi_s(D')=D'$ even when the base point moves (\lean{WallFreePath}{wall_axis}, \lean{WallFreePath}{wall_core_of_mem}, \lean{WallFreePath}{wall_core}).
+
 Compactness of $\mathcal D$ gives uniform smallness of the displacement and $E_s\subset U$ near zero (\lean{WallSmoothLimit}{uniform_on_shell}). Thus the mapped minima exist by Corollary~\ref{wallweakbulk}. For the distortion bounds put
 \[
  r_\Psi(x)=\frac{\|D\Psi(x)\|_{\mathrm{op}}^2}{|\det D\Psi(x)|},
@@ -1103,7 +1105,7 @@ Dots denote derivatives at $s=0$. For $\gamma>1$ put
 \]
 
 \begin{theorem}\label{wallthreebulk}
-Choose the equilibrium and wall of Corollary~\ref{wallpathbulk}. Let the two plasma paths and the vacuum path $\Phi_s$ be global ambient diffeomorphisms starting at the identity, jointly $C^2$ in space and parameter along with their inverses. Require the vacuum path to preserve the wall and base point for all sufficiently small nonzero $s$. Then there are mapped regional data for the two frozen fields and the weak vacuum minimum for which the normalized bulk sum satisfies
+Choose the equilibrium and wall of Corollary~\ref{wallpathbulk}. Let the two plasma paths and the vacuum path $\Phi_s$ be global ambient diffeomorphisms starting at the identity, jointly $C^2$ in space and parameter along with their inverses. Require the vacuum path to preserve the wall as a set for all sufficiently small nonzero $s$. Then there are mapped regional data for the two frozen fields and the weak vacuum minimum for which the normalized bulk sum satisfies
 \[
  \lim_{s\to0}\frac{\mathcal B_{\rm total}(s)}{s^2}
  =\frac{C_1+C_2+\|\Pi_{\mathcal D}b_0\|_2^2}{(2\pi)^2L^2},
@@ -1150,7 +1152,7 @@ Here $\mathcal E$ uses frozen plasma transport and the minimum at fixed closed-f
 \end{theorem}
 
 \begin{proof}
-The winding traces give balanced fields near each face (\lean{WallPathBalance}{CurvedFace.balance_trace}). At zero exterior pressure $L^2t_1=\mu_0(P-Q)$ and $L^2t_2=\mu_0 Q$. The same shell field occurs on both faces. By \eqref{wallgraphmatch} and injectivity the displaced plasma shell is $D_{2,s}^*\setminus D_{1,s}^*$, while the displaced vacuum is $\overline{D'}\setminus D_{2,s}^*$ by preservation of the wall and base point. Uniform smallness of the graphs follows from compactness of the angular cell and descent (\lean{WallGraphBound}{graph_small}). Hence the graph comparison applies to the mapped data in Theorem~\ref{wallthreebulk}.
+The winding traces give balanced fields near each face (\lean{WallPathBalance}{CurvedFace.balance_trace}). At zero exterior pressure $L^2t_1=\mu_0(P-Q)$ and $L^2t_2=\mu_0 Q$. The same shell field occurs on both faces. By \eqref{wallgraphmatch} and injectivity the displaced plasma shell is $D_{2,s}^*\setminus D_{1,s}^*$, while the displaced vacuum is $\overline{D'}\setminus D_{2,s}^*$ by preservation of the wall core (\lean{WallFreePath}{wall_core}). Uniform smallness of the graphs follows from compactness of the angular cell and descent (\lean{WallGraphBound}{graph_small}). Hence the graph comparison applies to the mapped data in Theorem~\ref{wallthreebulk}.
 
 At either face $D_z(0)=0$, so on a uniform collar the radial derivative bound and continuity of the relative volume factor give
 \[
@@ -1165,7 +1167,7 @@ Under the path hypotheses of Theorem~\ref{wallthreebulk}, suppose that for all s
  \Psi_{1,s}(\Sigma_1)=\Psi_{2,s}(\Sigma_1),\qquad
  \Psi_{2,s}(\Sigma_2)=\Phi_s(\Sigma_2).
 \]
-Then there exist jointly $C^1$ graph heights satisfying \eqref{wallgraphmatch}, and the physical energy formula of Theorem~\ref{wallgraphlimit} holds. Only the vacuum path is required to preserve the wall and fix the base point.
+Then there exist jointly $C^1$ graph heights satisfying \eqref{wallgraphmatch}, and the physical energy formula of Theorem~\ref{wallgraphlimit} holds. Only the vacuum path is required to preserve the wall as a set. All three paths may move the base point.
 \end{corollary}
 
 \begin{proof}
@@ -1244,7 +1246,7 @@ In the vacuum use the frozen pushforward in the same integral. Its vector differ
 \]
 Thus its first derivative is $b_0$ since $D\Phi_0=I$ and the bracket vanishes at zero. Projection preserves pairing with every closed test by the definition of $\Pi_{\mathcal D}$ (\lean{WallVacuumTestChange}{SmoothPath.reference_eq}, \lean{WallVacuumTestChange}{SmoothPath.vacuum_test_change}). This uses neither a derivative of the minimizing field nor a boundary trace of $Q_2$.
 
-For the right side, the gain of a core in the integral of a continuous scalar $P$ has derivative $\int_{\Sigma_j} f_j P\,\dd S$. Indeed integrate first along each oriented normal segment. Division by $s$ leaves the endpoint value times the outward speed in the limit, with a uniform bound from compactness and the height estimate (\lean{WallLineRate}{line_rate}, \lean{WallScalarLayerRate}{scalar_layer_rate}, \lean{WallChangeRate}{change_rate}, \lean{WallFaceSweep}{CurvedFace.face_sweep}). Here the outward normal is $-N_j$. Take $P=\alpha_i(Y_i)$ locally at each face. The volume difference above is the negative of the gain. The middle region gains at its outer face and loses at its inner face, and the vacuum has a fixed wall. This gives the three signs by \lean{WallPlasmaFlux}{CurvedFace.core_flux}, \lean{WallPlasmaFlux}{CurvedFace.middle_flux} and \lean{WallVacuumFlux}{CurvedFace.vacuum_flux}. Use the common normal speeds to combine the results (\lean{WallStackFlux}{stack_flux}, \lean{WallFluxShellStack}{RateShellStack.flux}, \lean{WallFluxShellEndpoints}{flux_shell_endpoints}).
+For the right side, the gain of a core in the integral of a continuous scalar $P$ has derivative $\int_{\Sigma_j} f_j P\,\dd S$. Indeed integrate first along each oriented normal segment. Division by $s$ leaves the endpoint value times the outward speed in the limit, with a uniform bound from compactness and the height estimate (\lean{WallLineRate}{line_rate}, \lean{WallScalarLayerRate}{scalar_layer_rate}, \lean{WallChangeRate}{change_rate}, \lean{WallFaceSweep}{CurvedFace.face_sweep}). Here the outward normal is $-N_j$. Take $P=\alpha_i(Y_i)$ locally at each face. The volume difference above is the negative of the gain. The middle region gains at its outer face and loses at its inner face, and the vacuum has a fixed wall. This gives the three signs by \lean{WallPlasmaFlux}{CurvedFace.core_flux}, \lean{WallPlasmaFlux}{CurvedFace.middle_flux} and \lean{WallFreeFlux}{CurvedFace.vacuum_flux_free}. Use the common normal speeds to combine the results (\lean{WallStackFlux}{stack_flux}, \lean{WallFluxShellStack}{RateShellStack.flux}, \lean{WallFluxShellEndpoints}{flux_shell_endpoints}).
 \end{proof}
 
 The three identities now hold for the variations appearing in the physical energy limit. We next derive the directional estimates in the order needed for coercivity.
@@ -1404,9 +1406,9 @@ For each such equilibrium there is $K>0$ and one may choose an arbitrarily close
  A=\mathcal H(f)+\mathcal H(g)\le K E,\qquad
  \lim_{s\to0}\frac{\Delta(s)}{s^2}=W_*\ge E/2+P_* .
 \]
-Here $f,g$ are the Fourier coefficients of the two normal speeds multiplied by their respective area factors and clocks. The constant $K$ can be fixed before choosing the wall neighbourhood. If $E$, $P_*$ or $A$ is positive, then along this path
+Here $f,g$ are the Fourier coefficients of the two normal speeds multiplied by their respective area factors and clocks. The constant $K$ can be fixed before choosing the wall neighbourhood. If either interface has normal speed not identically zero, or if any of $E$, $P_*$ and $A$ is positive, then $W_*>0$ and along this path
 \[
- \Delta(s)>\tfrac12 W_* s^2
+ \Delta(s)>\tfrac12 W_* s^2>0
  \qquad\text{for all sufficiently small nonzero }s .
 \]
 \end{theorem}
@@ -1429,7 +1431,9 @@ For the clock and these finitely many waves, shrink the neighbourhood until the 
 \]
 Here $\delta$ incorporates the finite test constraint. This is \lean{WallInnerControl}{CurvedFace.inner_control} applied in \lean{WallInnerEstimate}{CurvedFace.inner_estimate}.
 
-The neighbourhood requirement can be imposed before selecting the second sheet by \lean{ThinCurvedEndpoints}{thin_curved_endpoints}. The interval for $Q$ is then chosen as in the endpoint construction. For each equilibrium the regional field hypotheses hold by \lean{WallAnnulusReady}{Ready.motion} and the stack construction. Apply Theorem~\ref{wallouterestimate} with tolerance $\min(\delta,\lambda)$. Its single wall supplies the premise of the last display for every compatible path. Adding the two mass and half-derivative bounds gives the first two conclusions with $K=K_1+K_2$. The sum of the two surface terms is bounded below by $-2\lambda E\ge-E/2$. The energy limit now proves the third conclusion and, when any indicated cost is positive, the strict inequality by convergence. See \lean{WallCoerciveShell}{OuterShells.coercive}, \lean{WallCoerciveShellStack}{DirectionShellStack.coercive} and \lean{WallCoerciveShellEndpoints}{coercive_shell_endpoints}.
+The neighbourhood requirement can be imposed before selecting the second sheet by \lean{ThinCurvedEndpoints}{thin_curved_endpoints}. The interval for $Q$ is then chosen as in the endpoint construction. For each equilibrium the regional field hypotheses hold by \lean{WallAnnulusReady}{Ready.motion} and the stack construction. Apply Theorem~\ref{wallouterestimate} with tolerance $\min(\delta,\lambda)$. Its single wall supplies the premise of the last display for every compatible path. Adding the two mass and half-derivative bounds gives the first two conclusions with $K=K_1+K_2$. The sum of the two surface terms is bounded below by $-2\lambda E\ge-E/2$. The energy limit now proves the third conclusion.
+
+If the normal speed is nonzero at a point, periodicity gives such a point in the closed angular cell. The area factor and clock there are strictly positive. By continuity the squared weighted speed has positive integral, even if the chosen point lies on a seam (\lean{WallPositiveMass}{CurvedFace.positive_mass}). Thus $0<D_f+D_g\le\sigma E$ forces $E>0$ (\lean{WallPositiveMass}{positive_magnetic}). Likewise $A>0$ forces $E>0$. In each stated case $W_*>0$, so convergence gives strict quadratic growth (\lean{WallPositiveMass}{positive_normal_growth}). See \lean{WallCoerciveShell}{OuterShells.coercive}, \lean{WallCoerciveShellStack}{DirectionShellStack.coercive} and \lean{WallCoerciveShellEndpoints}{coercive_shell_endpoints}.
 \end{proof}
 
 This result concerns a selected wall common to the paths. The interval of strict growth can depend on the path. It gives no strict conclusion for motions with all three costs zero. Exact current cancellation, persistence under coil perturbations and stability of an evolution require further arguments.
