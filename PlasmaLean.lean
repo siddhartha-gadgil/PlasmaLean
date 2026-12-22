@@ -1969,6 +1969,14 @@ public import PlasmaLean.Design.CircularWallOuterEstimate
 public import PlasmaLean.Design.CircularWallOuterShell
 public import PlasmaLean.Design.CircularWallOuterShellStack
 public import PlasmaLean.Design.CircularWallOuterShellEndpoints
+public import PlasmaLean.Design.CircularWallTwin
+public import PlasmaLean.Design.CircularWallLimitMass
+public import PlasmaLean.Design.CircularWallLimitTest
+public import PlasmaLean.Design.CircularWallTwinScale
+public import PlasmaLean.Design.CircularWallTwinHalf
+public import PlasmaLean.Design.CircularWallTwinLimit
+public import PlasmaLean.Design.CircularWallTwinGap
+public import PlasmaLean.Design.CircularWallInnerControl
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

@@ -1361,3 +1361,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,921 project modules. The in
 [The inward tests](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallInwardCost.lean) vanish at the other interface. The cost of the cutoff may depend on the separation of the two plasma boundaries. The outer vacuum estimates and finite clock tests now yield [the spectral bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSampleMass.lean). A separate argument is needed for the inner surface before concluding stability.
 
 The targeted Lean 4.36.0 dependency closure covers 1,936 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,059 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Compactness with a moving neighboring surface
+
+[The inner estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallInnerControl.lean) separates a local bound that may depend on the fixed first gap from an estimate on a wider collar. The latter allows an arbitrary finite loss coefficient for each individual test, multiplied by the mass of the neighboring face. The finite set of low modes is chosen before the local bound and these losses.
+
+[The proof by contradiction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallTwinGap.lean) normalizes the inner mass to one. A uniform tail estimate keeps that mass in the limit and convergence against each continuous test removes its individual loss. Irrational winding and the finite tests exclude unit mass. Applying this criterion to the physical annulus remains a separate step.
+
+The targeted Lean 4.36.0 dependency closure covers 1,944 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,087 project declarations using only standard Lean axioms. The full library was not rebuilt.

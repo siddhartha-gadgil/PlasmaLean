@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-97.md",
+ "report": "2026-12-22-progress-98.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Outer surface control for every compatible motion",
-   "lead": "A cutoff avoids the inner surface and controls every test on the plasma side of the outer interface.",
-   "progress": "A single wall makes the outer weighted mass and adverse curvature cost as small as prescribed relative to magnetic energy.",
+   "title": "Compactness with a moving neighboring surface",
+   "lead": "A fixed local estimate bounds the Fourier tail even when its constant depends on the gap.",
+   "progress": "Each extended test may have its own loss at the neighboring face. This loss vanishes in the normalized limit.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,936",
+     "value": "1,944",
      "label": "modules in the targeted audit"
     }
    ],
