@@ -477,7 +477,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. One must still construct the mapped data and graph representations for admissible smooth paths and verify the weak tests for the displaced flux, cuts and evaluation identity. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. One must still construct the mapped data and graph representations for admissible smooth paths and verify the physical weak law and the two cut equalities for the displaced field as in Corollary~\ref{wallmovedflux}. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -821,4 +821,23 @@ For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular d
 \[
  \int_{\mathcal D} J B\cdot X=\int_{\mathcal D}|Y|^2 .
 \]
-Apply the exact image identity and Proposition~\ref{wallreferenceflux} to the box pairing (\lean{WallPhysicalPair}{PullbackPair.physical}, \lean{WallCoveredShellStack}{GraphShellStack.covered}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}, \lean{WallReferenceShellStack}{CoveredShellStack.reference}, \lean{WallReferenceShellEndpoints}{reference_shell_endpoints}). The displaced tests, cut equalities and evaluation identity still require verification for an admissible motion.
+Apply the exact image identity and Proposition~\ref{wallreferenceflux} to the box pairing (\lean{WallPhysicalPair}{PullbackPair.physical}, \lean{WallCoveredShellStack}{GraphShellStack.covered}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}, \lean{WallReferenceShellStack}{CoveredShellStack.reference}, \lean{WallReferenceShellEndpoints}{reference_shell_endpoints}).
+
+\begin{corollary}\label{wallmovedflux}
+For a wall as above there is $\eta>0$ with the following property. Let $\Phi$ be an ambient homeomorphism, $C^1$ near each point of $\mathcal D$, with $\det D\Phi\ne0$ and $|\Phi(x)-x|\le\eta$ on $\mathcal D$. Let $\widetilde B$ be continuous on $\Phi(\mathcal D)$ with
+\[
+ \int_{\Phi(\mathcal D)}d\psi(\widetilde B)=0
+ \qquad(\psi\in C^1_c(\mathbb R^3)).
+\]
+Put $Q=\Phi\circ P$. Both $Z$ and $Z'=(DQ)^{-1}[j_Q(\widetilde B\circ Q)]$ satisfy the box flux tests. If their cut fluxes agree in both angular directions at every angle, then
+\[
+ \int_{\mathcal D}|\det D\Phi(x)|\,\widetilde B(\Phi(x))\cdot Y(\Phi(x))\,dx
+ =\int_{\mathcal D}|Y(x)|^2\,dx .
+\]
+\end{corollary}
+
+\begin{proof}
+The chart $Q$ has the same fibres as $P$ and inherits the seam translations (\lean{WallMovedShell}{MatchedSeams.post}). Its absolute Jacobian is $j_Q(p)=j_P(p)|\det D\Phi(P(p))|$ (\lean{WallComposeJac}{compose_jac}). Apply the test descent argument of Proposition~\ref{wallreferenceflux} to $Q$ and the assumed physical weak law. In the preceding pairing take $B=\widetilde B\circ\Phi$, $J=|\det D\Phi|$ and $X=Y\circ\Phi$. Then $X\circ P=Y\circ Q$ identically. This gives \lean{WallMovedShell}{ReferenceShells.moved}, \lean{WallMovedShellStack}{ReferenceShellStack.moved} and \lean{WallMovedShellEndpoints}{moved_shell_endpoints}.
+\end{proof}
+
+The physical weak law includes the boundary condition. A sufficient hypothesis in \lean{WallMovedDiv}{moved_div} is that $\Phi$ takes the two cores and their boundary surfaces onto the corresponding cores and surfaces of two embedded tori, and $\widetilde B$ is $C^1$ and divergence free on a neighbourhood of the moved shell and tangent to both moved tori. Indeed $\Phi$ preserves closures and set differences, so the same subtraction of core identities applies. The torus image hypotheses and the cut equalities are separate inputs.
