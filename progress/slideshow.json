@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-85.md",
+ "report": "2026-12-22-progress-86.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "The weak vacuum minimum in the mapped energy",
-   "lead": "Change of variables supplies the mapped vacuum data directly for the L² field.",
-   "progress": "The zero-pressure magnetic bulk differs from frozen transport by an exact squared distance.",
+   "title": "Two cut constraints imply all closed test moments",
+   "lead": "Local primitives glue along radial segments even though the chart is only C¹.",
+   "progress": "The exact part disappears against weak flux tests, leaving two angular periods.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,807",
+     "value": "1,815",
      "label": "modules in the targeted audit"
     }
    ],

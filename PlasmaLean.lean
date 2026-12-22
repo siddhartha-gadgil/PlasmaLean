@@ -1840,6 +1840,14 @@ public import PlasmaLean.Design.CircularWallBulkZero
 public import PlasmaLean.Design.CircularWallMinimumShell
 public import PlasmaLean.Design.CircularWallMinimumShellStack
 public import PlasmaLean.Design.CircularWallMinimumShellEndpoints
+public import PlasmaLean.Design.CircularWallLocalForm
+public import PlasmaLean.Design.CircularWallRadialExact
+public import PlasmaLean.Design.CircularWallOpenSlab
+public import PlasmaLean.Design.CircularWallSlabPeriods
+public import PlasmaLean.Design.CircularWallPullForm
+public import PlasmaLean.Design.CircularWallSplitForm
+public import PlasmaLean.Design.CircularWallChartPhysical
+public import PlasmaLean.Design.CircularWallCutMoments
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
