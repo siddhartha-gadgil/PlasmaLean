@@ -1136,6 +1136,38 @@ After these choices fix the pressures, permeability, current tolerance and ampli
 \end{enumerate}
 Since $|b_0-\kappa|<1/4$, every final winding satisfies $|f-\kappa|\le1$. Apply the hypothesis to the constructed schedule. The preceding cost estimates give the quadratic pairs and hence the full metric window by \lean{MovingWindow}{tune_window}. This yields the conditional cancelling return of \lean{MovingTuned}{analytic_return_construction}. The divisor threshold precedes the analytic settings and the latter precede the choice of amplitude. Verifying the stated metric, strip and tube hypotheses with that order of choices remains open in Lean.
 
+\paragraph{Real domains from scalar bounds.}
+For the marked seed on $K_x$ write $Y=G\circ K_x$ and take $F$ to be its dual potential. Assume bounds with constants $\lambda,B>0$,
+\[
+ 0<\chi\le B,\qquad e\le B,\qquad \lambda\le\Delta_g\le B,\qquad
+ |P|\le B,\qquad \chi e-\Delta_gP^2\ge\lambda^2 .
+\]
+The marked seed supplies continuity and positivity of $\chi$. The last inequality follows if $\dd K_x(x,1)=aY$ with $0<a\le1/\lambda$, since the discriminant equals the square of the azimuthal speed $1/a$ (\lean{MovingReal}{marked_discriminant}, \lean{MovingReal}{marked_margin}).
+
+For $0\le s\le1$ take the domain where the discriminant at increment $s$ is at least $\rho^2$, $0<\rho\le\lambda/2$. The level $e+2s$ lies between $\lambda^2/B$ and $B+2$. The square root of the discriminant lies between $\rho$ and $B+2$ on this domain. Thus the curvature bounds may be chosen as
+\[
+ m=\frac{\lambda^3}{B(B+2)^3},\qquad M=\frac{B(B+2)}{\rho^3}.
+\]
+Together with complex extensions agreeing on real angles these data supply a metric sheet by \lean{MovingReal}{MetricData.RealBounds.sheet}. For $|p|\le r_*$ with
+\[
+ r_*\le\min\left(\frac12,\frac{\lambda^2}{2B(1+2B)}\right)
+\]
+the decrease in the discriminant upon replacing $P$ by $P+p$ is at most $B|p|(1+2B)$. This proves the translated margin (\lean{MovingReal}{MetricData.RealBounds.shift_small}). For a uniform construction the same $\rho$ must also respect the central bound $d_2$.
+
+\paragraph{Uniform coefficient estimates on a strip.}
+Take the metric and potential from the same marked seed. The positive azimuthal component and the energy equation give $H_0(z,P)=-Q$ and $V_0(z,P)=x$ on real angles. With the stated complex branch regularity at increments $0,s$ and holomorphic lifts of both potential derivatives on the strip, apply the identity theorem in the two variables successively. This proves the straight identities throughout the strip (\lean{MovingStraight}{MetricSheet.marked_real}, \lean{MovingStraight}{MetricSheet.marked_strip}).
+
+Let $\alpha,\zeta,\chi$ be the entries of the symmetric inverse metric. The three coefficients $(a_H,a_V,a_Q)$ are functions of the six complex numbers
+\[
+ \mathcal P_x(z)=(\alpha,\zeta,\chi,e,P,s).
+\]
+On a compact set $\mathcal C$ where the two discriminants lie off the nonpositive real axis and the sum of their principal square roots is nonzero, this map has a common bound and Lipschitz constant $C_{\mathcal C}$. Indeed it is complex $C^1$ near every point, hence locally Lipschitz. Compactness gives a global bound on the set without requiring the line segments between its points to stay in the branch domain (\lean{MovingCompact}{Packet.bounds}).
+
+Suppose for $x<y$ the two tuples belong to this fixed set throughout the strip and
+$\|\mathcal P_y(z)-\mathcal P_x(z)\|\le L_0(y-x)$ with $L_0\ge1$. Then $A=B'=J=C_{\mathcal C}L_0$ suffices for all the coefficient estimates. Given the marked strip hypotheses, continuity of the first twist coefficient on real angles and its prescribed real mean, this proves the comparison for a plan of parameter radius four whenever $0<D\le1$ and $|s|\le D^2$ (\lean{MovingCompare}{MetricSheet.compact_comparison}).
+
+These reductions leave the uniform scalar bounds, common complex extensions with the specified regularity, compact range and Lipschitz control of the tuples to be verified for the swept family. The positive twist mean and its reciprocal bounds, and the full interpolated tube estimates, must also be supplied in the required order.
+
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
 \begin{align*}
