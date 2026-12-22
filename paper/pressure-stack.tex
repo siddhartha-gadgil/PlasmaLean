@@ -1098,6 +1098,44 @@ The strip width, frequency neighbourhood and Lipschitz constant here can depend 
 
 
 
+\paragraph{Choosing the divisor bound before the Newton schedule.}
+The condition on the retained set involves $C$, while the estimates defining $C$ depend on the divisor bound $\gamma$. This dependence is resolved at $D=0$. Fix $r_0>0,R_0,m,M$ with $m,M>0$ and put
+\[
+ \lambda(D)=\min\{r_0-CD,1/(4M)\},\qquad
+ \Lambda(D)=\max\{\lambda(D),R_0+CD,4/m\}.
+\]
+The ratio $2\Lambda(0)/\lambda(0)$ is independent of $C$. Choose $0<\gamma_0\le\min(\eta_*,1)$ so that
+\[
+ 8192\,\frac{2\Lambda(0)}{\lambda(0)}\,\gamma_0<\min(\eta_*,1).
+\]
+For every $0<\gamma\le\gamma_0$ and every fixed $C$ the required ratio bound holds for all sufficiently small $D>0$ by continuity (\lean{MovingRatio}{three_ratio_cap}). Only the smallness threshold here needs to depend on $C$.
+
+Next fix the analytic settings of \lean{PrepareTune}{Settings}, including this $\gamma$, the angular strip width $s_0$, parameter radius, state radius $r_*$ and uniform field bounds. Use parameter radius four for the paired comparisons. Fix the coefficient bounds $A,B',J$ with $J\ge0$. For all retained final windings with $|f-\kappa|\le1$, the one-step estimates admit common positive numerator bounds $U,V$ for the quadratic residual and linear correction costs with losses of orders $24,12$, respectively. Indeed in these bounds $|f|$ may be replaced by $|\kappa|+1$ (\lean{MovingTune}{Settings.moving_rates}).
+
+Choose $0<\sigma_0<\min(1,s_0/8)$, losses $\sigma_n=\sigma_0/2^n$ and widths $s_n=s_0-4\sigma_0+4\sigma_n$. Use $e_0=7D$ and
+\[
+ e_{n+1}=(U/\sigma_0^{24})\,2^{24n}e_n^2,\qquad
+ T_0=2(V/\sigma_0^{12})\,2^{24}(U/\sigma_0^{24}).
+\]
+For small $D$ the total correction budget is at most $r_*/2$, the tail bound is $49T_0D^2$, and both initial defects are at most $7D$. With $m_0,M_0$ the twist bounds in the settings put
+\[
+ H_*=\frac{884736\,(162A)}{\gamma\sigma_0^6},\qquad
+ F_*=\frac{81B'+M_0H_*+486JR_0}{m_0}.
+\]
+The coefficient $C_1$ of the first correction is at most $F_*$ whenever $1/Q_0\le R_0$. Thus
+\[
+ C=\max\{1,49T_0+F_*,2(H_*+98T_0),243B'/m\}
+\]
+suffices for the period and derivative estimates and both quadratic comparison bounds (\lean{MovingTune}{Settings.tune_moving}). The same schedule at a given $D$ works for every pair and final winding in the windows.
+
+\paragraph{Remaining analytic data on the actual tori.}
+After these choices fix the pressures, permeability, current tolerance and amplitude threshold as in Corollary~\ref{movingreturn}. Choose $L$ sufficiently large by the preceding construction so that $D=\sqrt{t-u^3}$ satisfies the schedule and ratio thresholds. On the resulting normalized family $K_x$, the remaining hypothesis \lean{MovingWindow}{AnalyticWindow} is as follows.
+\begin{enumerate}
+\item There is $0<\delta\le\min(u^2,1/2)$ and a family of metric sheets at increment $t-u^3$ with the prescribed $m,M,\beta$. The central margin parameter is at most $d_2$. At every retained $x$ in the first window the metric data are induced by $K_x,G\circ K_x$ and the translated momentum margin holds at radius $r_*$.
+\item For each ordered pair of distinct retained surface windings there is a mean $Q_0>0$ with $r_0\le1/Q_0\le R_0$. For every schedule with these settings and initial allowance $7D$ the two sheets satisfy \lean{MovingCoefficients}{MetricSheet.Comparison} with the specified $A,B',J,Q_0$, including the straight identities and coefficient estimates on the strip. The interpolated data for this comparison must satisfy \lean{PrepareField}{Setup.Tube} for every retained final winding in the second window.
+\end{enumerate}
+Since $|b_0-\kappa|<1/4$, every final winding satisfies $|f-\kappa|\le1$. Apply the hypothesis to the constructed schedule. The preceding cost estimates give the quadratic pairs and hence the full metric window by \lean{MovingWindow}{tune_window}. This yields the conditional cancelling return of \lean{MovingTuned}{analytic_return_construction}. The divisor threshold precedes the analytic settings and the latter precede the choice of amplitude. Verifying the stated metric, strip and tube hypotheses with that order of choices remains open in Lean.
+
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
 \begin{align*}
