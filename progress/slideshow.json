@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-104.md",
+ "report": "2026-12-22-progress-105.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Returning to zero absolute period in the metric equation",
-   "lead": "Subtracting the intermediate potential preserves the momentum domain after translation.",
-   "progress": "Restoring that potential gives an analytic graph of zero absolute period at every selected pair.",
+   "title": "Exact exterior cancellation and a separated outer trace",
+   "lead": "A quantitative bound on the relative momentum prevents alignment at the selected zero.",
+   "progress": "The same graph gives the vacuum collar, pressure jump and zero meridional period outside the second sheet.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,000",
+     "value": "2,010",
      "label": "modules in the targeted audit"
     }
    ],

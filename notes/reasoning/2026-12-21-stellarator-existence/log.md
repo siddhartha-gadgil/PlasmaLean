@@ -1409,3 +1409,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,991 project modules. The in
 [The coefficient estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCoefficients.lean) use exact differences of square roots for the pressure increment and its velocity. The balanced anchor removes a constant and a linear momentum term without changing the curvature. Application to the stellarator still requires a family of surfaces and uniform estimates for the three metric coefficients, the analytic tube and real momentum margins.
 
 The targeted Lean 4.36.0 dependency closure covers 2,000 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,561 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exact exterior cancellation and a separated outer trace
+
+[The physical theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingStack.lean) selects a separated second surface on a prescribed side and proves weak equilibrium along with the two period formulas. The hypothesis supplies the inner jump, the family of moving metrics, their physical realizations and the quantitative analytic estimates. The outer pressure jump, vacuum continuation, zero exterior period and angular gap follow together.
+
+[The momentum bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingMomentum.lean) compares the derivative and period at the first correction and sums the two remaining errors. [The separation argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSeparation.lean) uses convexity and an explicit bound on the velocity error. This result is conditional. It does not yet supply the required metric family or prove stability for the exactly cancelling equilibrium.
+
+The targeted Lean 4.36.0 dependency closure covers 2,010 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,587 project declarations using only standard Lean axioms. The full library was not rebuilt.

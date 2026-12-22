@@ -2033,6 +2033,16 @@ public import PlasmaLean.Design.CircularMovingJets
 public import PlasmaLean.Design.CircularMovingAnchor
 public import PlasmaLean.Design.CircularMovingCoefficients
 public import PlasmaLean.Design.CircularMovingMetricMatch
+public import PlasmaLean.Design.CircularMovingAngle
+public import PlasmaLean.Design.CircularMovingColumn
+public import PlasmaLean.Design.CircularMovingMismatch
+public import PlasmaLean.Design.CircularMovingMomentum
+public import PlasmaLean.Design.CircularMovingPhysical
+public import PlasmaLean.Design.CircularMovingSelect
+public import PlasmaLean.Design.CircularMovingSeparation
+public import PlasmaLean.Design.CircularMovingStack
+public import PlasmaLean.Design.CircularMovingStrong
+public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
