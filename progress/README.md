@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Finite energy comparison for three regions](2026-12-22-progress-58.md)
+
 [22 December 2026 — Second variation along a fixed motion](2026-12-22-progress-57.md)
 
 [22 December 2026 — Signed curvature on both moving interfaces](2026-12-22-progress-56.md)

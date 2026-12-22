@@ -1614,6 +1614,11 @@ public import PlasmaLean.Design.CircularWallMagnetic
 public import PlasmaLean.Design.CircularWallBulkLimit
 public import PlasmaLean.Design.CircularWallBalanced
 public import PlasmaLean.Design.CircularWallMotionEnergy
+public import PlasmaLean.Design.CircularWallSubtraction
+public import PlasmaLean.Design.CircularWallRegion
+public import PlasmaLean.Design.CircularWallSweepWork
+public import PlasmaLean.Design.CircularWallComparison
+public import PlasmaLean.Design.CircularWallPathEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

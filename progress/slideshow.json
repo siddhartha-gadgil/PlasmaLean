@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-57.md",
+ "report": "2026-12-22-progress-58.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Second variation along a fixed motion",
-   "lead": "The pressure jump supplies the moving surface term.",
-   "progress": "A positive bulk coefficient gives growth along the chosen path.",
+   "title": "Finite energy comparison for three regions",
+   "lead": "One conserved magnetic pairing cancels the cross term in each region.",
+   "progress": "The two moving boundaries leave signed pressure work.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,581",
+     "value": "1,586",
      "label": "modules in the targeted audit"
     }
    ],
