@@ -1159,4 +1159,25 @@ At either face $D_z(0)=0$, so on a uniform collar the radial derivative bound an
 by \lean{WallDifferenceBound}{CurvedFace.difference_bound} and \lean{WallGraphSpeed}{graph_speed}. The signed integral is continuous in the base label. Its absolute value divided by $s^2$ is at most $MC^2$ for either sign of the height (\lean{WallSlabContinuous}{slab_continuous}, \lean{WallSlabContinuous}{slab_norm}). After multiplication by $2d(z)$ this gives the integrable bound required by \lean{WallMotionGraph}{CurvedFace.motion}. Thus the two normalized slab terms converge after division by $s^2$ to the stated surface terms. Add the bulk limit using \lean{WallGraphEnergy}{graph_energy}. The combination for the same equilibrium is \lean{WallEnergyShell}{BulkShells.energy}, \lean{WallEnergyShellStack}{BulkShellStack.energy} and \lean{WallEnergyShellEndpoints}{energy_shell_endpoints}.
 \end{proof}
 
-The theorem assumes compatible graph heights. It gives the quadratic coefficient without determining its sign. Coercivity still requires estimates relating the physical bulk terms to the interface velocities, including the Fourier test bounds above.
+\begin{corollary}\label{wallcompatiblelimit}
+Under the path hypotheses of Theorem~\ref{wallthreebulk}, suppose that for all sufficiently small nonzero $s$ the images of the two pressure sheets agree across each interface,
+\[
+ \Psi_{1,s}(\Sigma_1)=\Psi_{2,s}(\Sigma_1),\qquad
+ \Psi_{2,s}(\Sigma_2)=\Phi_s(\Sigma_2).
+\]
+Then there exist jointly $C^1$ graph heights satisfying \eqref{wallgraphmatch}, and the physical energy formula of Theorem~\ref{wallgraphlimit} holds. Only the vacuum path is required to preserve the wall and fix the base point.
+\end{corollary}
+
+\begin{proof}
+For one sheet with parametrization $K$ and one incident path $\Xi_s$, use a local inverse of the normal tube $T$ at $K(q)$. Let $\rho$ be its radial component. By tubular uniqueness the equation of the original sheet locally is $\rho=0$. The displaced sheet near this point therefore has equation
+\[
+ \rho\big(\Xi_s^{-1}(T(r,z))\big)=0 .
+\]
+At time zero the left side is $r$, so the implicit function theorem gives a unique small root depending jointly $C^1$ on $(z,s)$ by \lean{WallLocalHeight}{CurvedFace.local_height}.
+
+To glue these roots, at each label take the root of smallest absolute value. Near $(q,0)$ the implicit root is strictly smaller in absolute value than every root outside its uniqueness interval. Thus the choice agrees locally with the implicit root and descends because the normal ray depends only on the surface point (\lean{WallClosestHeight}{CurvedFace.closest_local}, \lean{WallClosestHeight}{CurvedFace.closest_descends}). Compactness of the angular cell gives a common time interval and a common uniqueness radius (\lean{WallHeightSlab}{CurvedFace.height_slab}, \lean{WallUniformRoot}{CurvedFace.uniform_root}). The entire moved surface lies in this tube for small times by \lean{WallTubeCover}{CurvedFace.tube_cover}. Consequently the graph equals the whole image. A smooth change of time equal to the identity near zero extends the height to all parameters (\lean{WallHeightExtend}{height_extend}, \lean{WallAutomaticGraph}{CurvedFace.smooth_graph}).
+
+The inverse image of the base point stays in the original open core by continuity. Hence the ambient homeomorphism carries the core onto the component of the moved complement containing the base point, even when the plasma path moves that point. Equal boundary images thus give equal cores by \lean{WallCoreMotion}{CurvedFace.common_core_motion}. Applying this to both interfaces gives \eqref{wallgraphmatch} and the result follows from \lean{WallCompatibleShell}{EnergyShells.compatible}, \lean{WallCompatibleShellStack}{EnergyShellStack.compatible} and \lean{WallCompatibleShellEndpoints}{compatible_shell_endpoints}.
+\end{proof}
+
+The formula gives the quadratic coefficient without determining its sign. Coercivity still requires estimates relating the physical bulk terms to the interface velocities, including the Fourier test bounds above.
