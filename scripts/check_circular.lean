@@ -166,6 +166,7 @@ import PlasmaLean.Design.CircularWallInnerControl
 import PlasmaLean.Design.CircularWallCoerciveShellEndpoints
 import PlasmaLean.Design.CircularGapPencilMatch
 import PlasmaLean.Design.CircularMovingCritical
+import PlasmaLean.Design.CircularMovingMatch
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -635,6 +636,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.TiltGraph.critical_elimination
 #print axioms PlasmaLean.Circular.CoilControl.PencilFamily.decreasing
 #print axioms PlasmaLean.Circular.CoilControl.pencil_match
+#print axioms PlasmaLean.Circular.CoilControl.simultaneous_three
+#print axioms PlasmaLean.Circular.CoilControl.three_match
+#print axioms PlasmaLean.Circular.CoilControl.three_pencil
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Budget.quadratic_tail
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Sources.Valid.first_beta
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.period_affine
+#print axioms PlasmaLean.Circular.CoilControl.Newton.Domain.unique_period
+#print axioms PlasmaLean.Circular.CoilControl.Newton.pair_family
+#print axioms PlasmaLean.Circular.CoilControl.Newton.moving_match
 #print axioms PlasmaLean.Circular.CoilControl.select_stack
 #print axioms PlasmaLean.Circular.CoilControl.finite_difference
 #print axioms PlasmaLean.Circular.CoilControl.tiny_first

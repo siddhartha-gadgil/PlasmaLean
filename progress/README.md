@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Matching with the exponent-three pressure solver](2026-12-22-progress-102.md)
+
 [22 December 2026 — Selecting exact current zeros by separate slope bounds](2026-12-22-progress-101.md)
 
 [22 December 2026 — Strict energy growth for normal motion of either sheet](2026-12-22-progress-100.md)

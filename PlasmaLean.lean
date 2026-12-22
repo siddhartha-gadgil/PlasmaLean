@@ -2007,6 +2007,15 @@ public import PlasmaLean.Design.CircularMovingTilt
 public import PlasmaLean.Design.CircularMovingCritical
 public import PlasmaLean.Design.CircularGapPencil
 public import PlasmaLean.Design.CircularGapPencilMatch
+public import PlasmaLean.Design.CircularGapTwoThree
+public import PlasmaLean.Design.CircularGapThreeMatch
+public import PlasmaLean.Design.CircularGapThreePencil
+public import PlasmaLean.Design.CircularMovingTail
+public import PlasmaLean.Design.CircularMovingBeta
+public import PlasmaLean.Design.CircularMovingPeriod
+public import PlasmaLean.Design.CircularMovingGraph
+public import PlasmaLean.Design.CircularMovingPair
+public import PlasmaLean.Design.CircularMovingMatch
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
