@@ -163,4 +163,27 @@ Taking $\epsilon=1/(2J)$ yields
 \[
  W_*\ge E/2+P_*,\qquad \mathcal H(f)+\mathcal H(g)\le K'W_*
 \]
-by \lean{WallEnergy}{paired_energy}. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+by \lean{WallEnergy}{paired_energy}.
+
+\paragraph{A criterion in terms of flux tests.}
+The preceding implication can be stated without assuming the coordinate derivative tests. Let $T$ be a complex linear functional on scalar functions of the two parameters, $e_k(z)=e^{ik\cdot z}$ and $f_k=T(e_k)$. Assume the two $L^2$ relations
+\[
+ \sum_k|f_k|^2=D_f,\qquad |T(\varphi)|^2\le D_f\langle|\varphi|^2\rangle
+ \quad(\varphi\text{ continuous}).
+\]
+On a framed interface assume for both $Z=U,V$ and every real analytic complex-valued $\Psi$ periodic in the angular variables that
+\begin{equation}\label{collarflux}
+ |T(D_Z\Psi(0,\cdot))|^2\le C\left(
+ E\int_0^h\mathcal C_r(\Psi)\,\dd r+F\mathcal A_h(\Psi)\right).
+\end{equation}
+Here $h>0$ and $E,F\ge0$. This is the hypothesis \lean{WallFlux}{CollarFlux} on both sides of a single face.
+
+Apply \eqref{collarflux} to the two weighted extensions in the complex version of \eqref{frametest} (\lean{WallComplexTests}{complex_tests}). For a polynomial with coefficients $a_k$ the resulting squared bounds are constant multiples of $(E+F/h)\mathcal H(a)$ by \lean{WallFlux}{ExtensionBound.test}. The remainder costs at most a constant times $D_f\mathcal H(a)$ by the $L^2$ hypothesis and boundedness of the coefficient derivatives (\lean{WallLower}{frame_lower}). Thus \lean{WallSymbolBound}{WallFrame.symbol} gives both derivative tests at cost $C'(E+F/h+D_f)$ for a constant independent of $h$. The remaining tests are
+\[
+ |T(1)|^2\le A,\qquad |T(D_{(\omega,1)}e_k)|^2\le A\quad(k\in S).
+\]
+Since $D_{(\omega,1)}e_k=i(k_1\omega+k_2)e_k$, these are precisely the finite tests in \lean{WallSpectral}{WallFrame.spectral}.
+
+Consequently \lean{WallCriterion}{collar_energy} gives the two bounds for $W_*$ above under the energy lower bound and the following hypotheses. For the inner functional use \eqref{collarflux} with $F=D_g$ and the finite tests at tolerance $\eta(E+F/h)$. Choose the inner test set and $\eta$ before specifying $h$ or the outer face. Then use the outer functional with its own flux constant, any positive thickness, zero opposite-face term and finite tests at tolerance $\delta E$. Its test set and $\delta$ may depend on $h$ through $M=1/h$. Each functional must satisfy its own $L^2$ relations.
+
+The irrational parameter in \lean{WallCriterion}{TestFace} is supplied separately from the analytic frame. The theorem does not identify it with the physical winding in straight coordinates. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
