@@ -401,4 +401,22 @@ Assume $P$ is injective on the open cell. Write $j_P=|\det DP|$ using the volume
 \]
 Changing variables by $P$ now gives $\int_{P(C)} JB\cdot X=\int_{P(C)} |Y|^2$ (\lean{WallCellChange}{cell_change}, \lean{WallReferencePair}{reference_pair}). The boundary of the box is null, and its image under $P$ is null by differentiability (\lean{WallCell}{cutBox_ae_openCell}, \lean{WallSeam}{seam_null}). No injectivity of $Q$ enters this comparison.
 
-For physical paths one must still construct the charts covering the vacuum region, verify these weak flux and Piola hypotheses and derive the cut equalities at all angles from the transported cuts. In particular continuity of the box fluxes requires justification for a variational vacuum field initially in $L^2$. One must also establish the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
+\paragraph{Normal coordinates and signed layers.}
+Work now in the straight angles of a curved face and write $k$ for its parametrization. Set
+\[
+ T(r,z)=k(z)-rN(z),\qquad a_z(r)=\frac{|\det DT(r,z)|}{d(z)} .
+\]
+The chosen continuous unit normal is analytic since locally it agrees up to a constant sign with an analytic unit normal (\lean{WallNormalRegular}{normal_analytic}). At $r=0$ the derivative of $T$ has columns $-N,k_x,k_y$. Hence $T$ is locally injective and its absolute Jacobian is $d(z)$ by the Gram determinant formula (\lean{WallTubeLocal}{tube_local}, \lean{WallTubeJac}{tube_jac}). The Cartesian identification preserves volume (\lean{WallCartesian}{cart_equiv}).
+
+There is a single $\delta>0$ for this face such that $T$ is injective on $(-\delta,\delta)\times(0,2\pi)^2$ and $1/2<a_z(r)<2$ on this radial interval and the closed angular cell. Indeed, for any pair of angles in the closed cell, distinct base points stay separated locally by continuity. At equal base points a period translation puts both angles in one neighbourhood of local injectivity. Compactness of the product of the two cells makes the radius uniform, and continuity of $a_z(r)$ with $a_z(0)=1$ gives the second assertion (\lean{WallUniformSeparation}{uniform_separation}, \lean{WallTubeInjective}{tube_injective}, \lean{WallTubeFactor}{collar_bounds}).
+
+For any open neighbourhood of the sheet, the normal chart on $0\le r\le h$ for sufficiently small $h>0$ satisfies the straight segment condition above with base $k$. So does every sufficiently close periodic $C^1$ map, with closeness measured in the uniform norm (\lean{WallTubeChart}{normal_chart}, \lean{WallTubeChart}{nearby_chart}). Injectivity here is asserted for $T$ on the open cell. The segment assertion uses the same angular labels at the two ends.
+
+For continuous heights set $\Lambda(u,v)=\{(r,z):z\in(0,2\pi)^2,\ u(z)<r\le v(z)\}$. If $P$ is continuous on the neighbourhood and $v$ is uniformly small, change variables on the two layers separately and apply Fubini to obtain
+\[
+ \int_{T(\Lambda(0,v))} P-\int_{T(\Lambda(v,0))} P
+ =\int_{(0,2\pi)^2}d(z)\int_0^{v(z)} P(T(r,z))\,a_z(r)\,dr\,dz .
+\]
+The interval integral handles either sign of $v$ even when it changes across the sheet (\lean{WallLayer}{signed_layer}, \lean{WallSignedTube}{signed_tube}). With this choice of $a$ and $v(z)=h_z(s)$, \lean{WallSweepRadius}{sweep_radius} gives sweep integrability and identifies the signed physical layer integral with the sweep in the finite comparison.
+
+It remains to match the original vacuum trace coordinates with these straight angles, choose $-N$ outward, and show that the layers describe the gains and losses of the actual three regions for admissible motions. These steps are needed to identify the three regional pressure changes above. For the vacuum one must check coverage, the weak flux and Piola hypotheses and the cut equalities at all angles. In particular continuity of the box fluxes requires justification for a variational vacuum field initially in $L^2$. The identification with $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
