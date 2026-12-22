@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-117.md",
+ "report": "2026-12-22-progress-118.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A common central radius before scaling",
-   "lead": "The common vacuum collar and its first derivative estimate are retained in the return theorem.",
-   "progress": "The central radius can now be used to choose the comparison constants before prescribing the amplitude.",
+   "title": "Common rotation strips and vacuum extension estimates",
+   "lead": "The restarted curves have a common strip under fixed input bounds.",
+   "progress": "A vacuum error bounded by u²N extends with bound 2u²N on balls of radius δ/2000.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,085",
+     "value": "2,096",
      "label": "modules in the targeted audit"
     }
    ],

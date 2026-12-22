@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Common rotation strips and vacuum extension estimates](2026-12-22-progress-118.md)
+
 [22 December 2026 — A common central radius before scaling](2026-12-22-progress-117.md)
 
 [22 December 2026 — Attained and prescribed comparison windows](2026-12-22-progress-116.md)

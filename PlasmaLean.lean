@@ -2116,6 +2116,17 @@ public import PlasmaLean.Design.CircularMovingSampleWindow
 public import PlasmaLean.Design.CircularMovingChooseWindow
 public import PlasmaLean.Design.CircularMovingAchieved
 public import PlasmaLean.Design.CircularMovingComparisonReturn
+public import PlasmaLean.Design.CircularMovingCommonSix
+public import PlasmaLean.Design.CircularMovingCommonSixPair
+public import PlasmaLean.Design.CircularMovingCommonSixBand
+public import PlasmaLean.Design.CircularMovingCommonSixPin
+public import PlasmaLean.Design.CircularMovingCommonSixTube
+public import PlasmaLean.Design.CircularMovingCommonSixLift
+public import PlasmaLean.Design.CircularMovingCommonSixFamily
+public import PlasmaLean.Design.CircularMovingHarmonicBounds
+public import PlasmaLean.Design.CircularMovingHarmonicExtension
+public import PlasmaLean.Design.CircularMovingHarmonicVector
+public import PlasmaLean.Design.CircularMovingCommonField
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
