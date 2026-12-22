@@ -487,6 +487,40 @@ Use $Y_0=L\V$, $Y_1=LV$ and $Y_2$ in the three regions. The first pressure jump 
 \]
 for this piecewise field $B$. The two meridional period jumps are exactly opposite. This is \lean{ShellTwoFaces}{TwoFaces} together with the period in \lean{ShellSolenoidal}{SolenoidalFamily}, realized by \lean{ShellBalance}{BalancedTraces} in \lean{ShellBalanceConstruction}{solenoidal_return_construction}. At fixed $L,V,W$ we may require any positive tolerance and find retained steps arbitrarily close to the central one. The new $Y_2$ and its collar depend on the surface. There is no uniform lower bound supplied for the collar radius or the separation, and no straightening of $Y_2$ here. The stress argument would give weak equilibrium if the second residual vanished identically. Smallness alone leaves that condition open.
 
+\subsection{Exact equilibria for a further small drop}
+
+There is a second way to use a displaced torus. Allow the exterior period to vary and choose the pressure drop after fixing the shell. Then both jumps can be made exact.
+
+\begin{proposition}
+Use either of the selected fields $C=V,W$ separately. Write $P$ for the core pressure and $Q$ for the pressure immediately after its first jump. Thus the coefficient $\beta$ of the meridional period of $C$ is $b_1$ or zero respectively. For each branch there are displaced exterior tori of $C$ with steps arbitrarily close to its central step and the following property. Fix one such torus and any $\xi>0$. There exists $\Delta>0$ such that for every $H$ with $0<Q-H<\Delta$ there is a three-region weak equilibrium of pressures $P,Q,H$ on $D_2$ together with a collar of $\Sigma_2$. The middle field is $LC$. The outer field has meridional period $2\pi L b$ with $|b-\beta|<\xi$ and the same irrational winding on $\Sigma_2$ as the middle field.
+\end{proposition}
+
+\begin{proof}
+We first need exterior steps with exponent three, so that the pressure iteration can be used on the swept surface. We show that if $a$ is retained with constant $\eta>0$ at exponent three, every interval $(a,a+h)$ and $(a-h,a)$ for $h>0$ contains a point retained at the same exponent with constant $\gamma=\min(\eta,1)/2048$.
+
+For $N\le j<2N$, distinct fractions $k/j$ are separated by at least $1/(4N^2)$ by cross multiplication. The excluded intervals have radii $\gamma/j^4\le\gamma/N^4$. Thus at most $8N^2h+13$ distinct centres need be considered inside the enlarged interval of radius $h+\gamma/N^4$ about $a$. By \lean{JumpFareySpacing}{farey_spacing} and \lean{JumpFarey}{block_bound} the length discarded in this block is at most
+\[
+ 128\gamma\left(\frac h{N^2}+\frac1{N^4}\right).
+\]
+If there is any exclusion, start with the smallest offending denominator $N$. Since $a$ is retained, $hN^4\ge\eta-\gamma\ge\eta/2$. Hence the first bound is at most $h/4$ and summing the dyadic blocks costs at most $h/2$ (\lean{JumpSidesSum}{sum_blocks}, \lean{JumpSides}{retained_three_sides}). This proves accumulation on both sides without requiring density one. These steps satisfy the exponent-six condition as well. Choose the exterior side as above. Reflection and integer translation preserve the bound, so $x=k_0-\omega/(2\pi)$ is retained at exponent three on the resulting torus (\lean{JumpFamily}{jump_family}).
+
+Now fix this torus. Its analytic potential for $C$ may have nonzero meridional increment. Subtract $\beta$ times the meridional coordinate before applying the analytic lift and add the linear function back afterwards by \lean{JumpLift}{affine_lift}. The induced metric and the positive clock give the initial energy and winding identities for \lean{JumpData}{AffineSurface} by \lean{JumpGeometry}{AffineSurface.of_marked}. Only derivatives enter these identities. The periodic derivatives therefore admit the same local estimates as before (\lean{JumpPrepare}{AffineSurface.prepare}). In the pressure iteration measure changes of the meridional coefficient from $\beta$. The summable corrections give a holomorphic limit centred to this accuracy by \lean{JumpOrbit}{period_limit} and \lean{JumpOrbitControl}{scaled_period_graph}.
+
+More precisely, there are $C_0,\delta,e>0$ such that for $0<\alpha\le1$ and a target winding $y$ retained at exponent three with constant $\gamma$ and $|y-x|\le\min(1,\alpha e/2)$, the iteration gives a holomorphic function $b_*$ with
+\[
+ |b_*(z)-\beta|\le\alpha C_0\qquad (|z|<\alpha\delta).
+\]
+For every real $0\le t<\alpha\delta$ one obtains an analytic tangent trace with coefficient $\operatorname{Re}b_*(t)$, winding $y$ and squared norm $|C|^2+2t$. The trace extends to a vacuum collar by \lean{JumpWindow}{AffineSurface.window} and \lean{JumpCollar}{jump_window}.
+
+Take $y=x$, choose $\alpha C_0<\xi$ and set
+\[
+ \Delta=\alpha\delta L^2/\mu_0,\qquad t=\mu_0(Q-H)/L^2.
+\]
+Multiplication by $L$ gives the required second squared-field jump. Apply the two-interface stress calculation to obtain the exact distributional equations by \lean{JumpStack}{exact_stack} and \lean{JumpDrop}{fixed_drop}. The ordering of choices is recorded in \lean{JumpBranch}{DropFamily}. Its realization for each branch is \lean{JumpRealized}{branch_drop}, combined in \lean{JumpTraces}{DropTraces} and \lean{JumpConstruction}{drop_return_construction}.
+\end{proof}
+
+The outer period on the $W$ branch can thus be made arbitrarily small at fixed $L$ by restricting the further drop. On the $V$ branch the period is close to the nonzero middle period. Neither conclusion enforces zero exterior period together with the prescribed second drop of Theorem~\ref{twostep}. In particular $\Delta$ can depend on the displaced torus and the tolerance. We next address these simultaneous requirements on paper.
+
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
 \[
