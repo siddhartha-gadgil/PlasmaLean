@@ -1724,6 +1724,14 @@ public import PlasmaLean.Design.CircularWallWindow
 public import PlasmaLean.Design.CircularWallWindowContinuous
 public import PlasmaLean.Design.CircularWallFamily
 public import PlasmaLean.Design.CircularWallInvariant
+public import PlasmaLean.Design.CircularWallTubeData
+public import PlasmaLean.Design.CircularWallTubeTrial
+public import PlasmaLean.Design.CircularWallTubeBand
+public import PlasmaLean.Design.CircularWallActionGraph
+public import PlasmaLean.Design.CircularWallActionHit
+public import PlasmaLean.Design.CircularWallActionBand
+public import PlasmaLean.Design.CircularWallMargins
+public import PlasmaLean.Design.CircularWallAccumulation
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

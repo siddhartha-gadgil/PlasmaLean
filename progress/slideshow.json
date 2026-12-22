@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-70.md",
+ "report": "2026-12-22-progress-71.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Exterior invariant curves from canonical return bounds",
-   "lead": "Restarting at a shifted curve proves continuity of the translations.",
-   "progress": "The selected analytic curve stays uniformly above the central circle.",
+   "title": "Exterior accumulation on a common analytic strip",
+   "lead": "Preserved action forces each translated graph to meet its image.",
+   "progress": "The invariant curves approach the central circle through one derivative on a fixed strip.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,691",
+     "value": "1,699",
      "label": "modules in the targeted audit"
     }
    ],

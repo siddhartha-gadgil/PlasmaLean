@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exterior accumulation on a common analytic strip](2026-12-22-progress-71.md)
+
 [22 December 2026 — Exterior invariant curves from canonical return bounds](2026-12-22-progress-70.md)
 
 [22 December 2026 — Local uniqueness of the translated curve](2026-12-22-progress-69.md)
