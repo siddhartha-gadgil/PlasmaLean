@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exterior recovery from finite energy Neumann solutions](2026-12-22-progress-134.md)
+
 [22 December 2026 — Exterior reciprocity for corrected dipoles](2026-12-22-progress-133.md)
 
 [22 December 2026 — From pointwise layers to coil jets](2026-12-22-progress-132.md)

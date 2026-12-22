@@ -2230,6 +2230,15 @@ public import PlasmaLean.Design.CircularStackReciprocalPair
 public import PlasmaLean.Design.CircularMovingDecay
 public import PlasmaLean.Design.CircularMovingNewton
 public import PlasmaLean.Design.CircularMovingPotential
+public import PlasmaLean.Design.CircularMovingNewtonScale
+public import PlasmaLean.Design.CircularMovingNewtonLp
+public import PlasmaLean.Design.CircularMovingNewtonLimit
+public import PlasmaLean.Design.CircularStackPole
+public import PlasmaLean.Design.CircularStackPoleBoundary
+public import PlasmaLean.Design.CircularStackPolePair
+public import PlasmaLean.Design.CircularStackPoleVacuum
+public import PlasmaLean.Design.CircularMovingNewtonRepresentation
+public import PlasmaLean.Design.CircularMovingNeumannPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

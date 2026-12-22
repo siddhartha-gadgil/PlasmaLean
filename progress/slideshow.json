@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-133.md",
+ "report": "2026-12-22-progress-134.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Exterior reciprocity for corrected dipoles",
-   "lead": "The Neumann correction reduces to a boundary integral of the bare dipole.",
-   "progress": "A regularized Newtonian potential has a compact positive source.",
+   "title": "Exterior recovery from finite energy Neumann solutions",
+   "lead": "Differentiation recovers the corrected dipole pairing with its sign.",
+   "progress": "The normalization is the positive mass of the regularized source.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,199",
+     "value": "2,208",
      "label": "modules in the targeted audit"
     }
    ],
