@@ -260,4 +260,27 @@ Thus for continuous densities $\rho,\sigma$ on the two faces, \lean{WallDensityE
 \]
 where $g$ uses $\sigma$ and the outer clock. The hypotheses are the stated energy lower bound and the integral tests on each face. In \eqref{collarflux} the left side is $|\langle\rho D_Z\Psi(0,\cdot)\rangle|^2$ and the mean test uses $|\langle\rho w\rangle|^2$ on the inner face, with $F=D_g$. The outer face uses $\sigma$ and zero opposite-face cost. The alternative inward cutoff and order of thickness choices are unchanged (\lean{WallDensityFlux}{DensityFlux}, \lean{WallDensityFlux}{ClockFace.density}).
 
-To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the two mean estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+\paragraph{From component pairings to the integral tests.}
+The flux and mean inequalities can themselves be deduced from identities on a product collar. For each of $j=0,x,y,n$ let
+\[
+ \mathcal P_j(G)=
+ \int_0^h\langle b_j(r,\cdot)G(r,\cdot)\rangle\,\dd r
+       +\langle d_j G(h,\cdot)\rangle .
+\]
+Assume continuous coefficients with $\int_0^h\langle|b_j|^2\rangle\,\dd r\le CE$, $\langle|d_j|^2\rangle\le CF$ and $d_n=0$. For the outward field direction $V=w(\omega,1)$ assume the two identities
+\begin{align*}
+ \langle\rho D_V\Psi(0,\cdot)\rangle
+  &=\mathcal P_0(\Psi)+\mathcal P_x(\partial_x\Psi)
+    +\mathcal P_y(\partial_y\Psi)+\mathcal P_n(\partial_r\Psi),\\
+ \langle\rho w\rangle&=\mathcal P_y(1)
+\end{align*}
+for the analytic periodic tests above. Here $x,y$ denote the two straight angles. The second identity corresponds to testing with the closed form $\dd y$. On the inward side assume the first identity along $U$ with its own data at depth $s>0$, with zero opposite-face cost. The term multiplying the undifferentiated test accommodates differentiation of an inward cutoff. On the opposite face only the value and angular derivatives enter.
+
+Cauchy--Schwarz in the bulk and on the opposite face gives
+\[
+ |\mathcal P_j(G)|^2\le 2C\left(
+ E\int_0^h\langle|G|^2\rangle\,\dd r+F\langle|G(h,\cdot)|^2\rangle\right)
+\]
+by \lean{WallBulkPair}{CollarPair.bound}, omitting the last term for $j=n$. Bounding the square of the sum by four times the sum of the squares gives \eqref{collarflux} with the permissible constant $32C$ by \lean{WallBulkData}{CollarData.bound}. The mean costs at most $2C(hE+F)$ by \lean{WallBulkPair}{CollarPair.mean}. These deductions are \lean{WallTransfer}{ClockFace.pairings}. Consequently \lean{WallPairingEnergy}{pairing_energy} gives the same two energy conclusions assuming these component bounds and identities on the two interfaces and the energy lower bound. The inner outward collar has $F=D_g$ and the outer outward collar has $F=0$.
+
+To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, and identification of the component pairings with the Euclidean flux identities, including the closed angular form and the bounds on the pullback coefficients in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
