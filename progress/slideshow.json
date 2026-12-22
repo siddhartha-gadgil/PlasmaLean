@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-96.md",
+ "report": "2026-12-22-progress-97.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A uniform bound in the vacuum field direction",
-   "lead": "Periodic cylinder tests extend to closed physical probes with a uniform gradient bound.",
-   "progress": "A fixed constant controls every analytic test on all sufficiently thin outer vacuum shells.",
+   "title": "Outer surface control for every compatible motion",
+   "lead": "A cutoff avoids the inner surface and controls every test on the plasma side of the outer interface.",
+   "progress": "A single wall makes the outer weighted mass and adverse curvature cost as small as prescribed relative to magnetic energy.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,921",
+     "value": "1,936",
      "label": "modules in the targeted audit"
     }
    ],

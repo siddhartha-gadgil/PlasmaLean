@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Outer surface control for every compatible motion](2026-12-22-progress-97.md)
+
 [22 December 2026 — A uniform bound in the vacuum field direction](2026-12-22-progress-96.md)
 
 [22 December 2026 — Uniform finite Fourier tests on a thin vacuum shell](2026-12-22-progress-95.md)

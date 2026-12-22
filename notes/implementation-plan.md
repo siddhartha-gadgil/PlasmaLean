@@ -5185,3 +5185,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,908 project modules. The in
 [The extension argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallProbeCost.lean) uses a uniform lower bound on the tube differential and an upper bound on its Jacobian. Pulling back the two real gradient probes costs at most a fixed multiple of the cylinder first derivative budget. The projection controls their action without a trace of the vacuum response. The direction on the plasma side and the inner interface estimates remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,921 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,015 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Outer surface control for every compatible motion
+
+[The endpoint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallOuterShellEndpoints.lean) controls the outer displacement in the weighted half derivative norm. For every positive tolerance the outer weighted mass is at most that tolerance times the normalized magnetic cost. The signed surface term is bounded below by the negative of that same amount. The bound holds simultaneously for all compatible paths on the chosen wall.
+
+[The inward tests](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallInwardCost.lean) vanish at the other interface. The cost of the cutoff may depend on the separation of the two plasma boundaries. The outer vacuum estimates and finite clock tests now yield [the spectral bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSampleMass.lean). A separate argument is needed for the inner surface before concluding stability.
+
+The targeted Lean 4.36.0 dependency closure covers 1,936 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,059 project declarations using only standard Lean axioms. The full library was not rebuilt.
