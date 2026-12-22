@@ -519,7 +519,52 @@ Take $y=x$, choose $\alpha C_0<\xi$ and set
 Multiplication by $L$ gives the required second squared-field jump. Apply the two-interface stress calculation to obtain the exact distributional equations by \lean{JumpStack}{exact_stack} and \lean{JumpDrop}{fixed_drop}. The ordering of choices is recorded in \lean{JumpBranch}{DropFamily}. Its realization for each branch is \lean{JumpRealized}{branch_drop}, combined in \lean{JumpTraces}{DropTraces} and \lean{JumpConstruction}{drop_return_construction}.
 \end{proof}
 
-The outer period on the $W$ branch can thus be made arbitrarily small at fixed $L$ by restricting the further drop. On the $V$ branch the period is close to the nonzero middle period. Neither conclusion enforces zero exterior period together with the prescribed second drop of Theorem~\ref{twostep}. In particular $\Delta$ can depend on the displaced torus and the tolerance. We next address these simultaneous requirements on paper.
+The outer period on the $W$ branch can thus be made arbitrarily small at fixed $L$ by restricting the further drop. On the $V$ branch the period is close to the nonzero middle period. Neither conclusion enforces zero exterior period together with the prescribed second drop of Theorem~\ref{twostep}. In particular $\Delta$ can depend on the displaced torus and the tolerance. There is, however, an exact zero-period result if we allow the exterior winding to change.
+
+\subsection{Two distinct interfaces with zero net current on each}
+
+\begin{theorem}\label{zerostack}
+Fix $\mu_0>0$ and $P>Q$. For arbitrarily large $L$ there is a first pressure sheet with fields $L\V$ and $LW$ and drop $P-Q$. Write $y$ for the irrational winding of $W$ there. For irrational windings $x\ne y$ arbitrarily close to $y$ there is a second analytic magnetic torus of $W$ disjoint from the closed first core and enclosing it. Fix such a torus. There is a measurable $T\subset(0,\infty)$ with
+\[
+ \lim_{h\downarrow0}\frac{|T\cap(0,h]|}{h}=1
+\]
+such that for every $t\in T$ the pressures
+\[
+ P,\qquad Q,\qquad Q-L^2t/\mu_0
+\]
+give a weak equilibrium on the second core together with an exterior collar. The core, shell and exterior fields have zero meridional circulation on their respective interfaces.
+\end{theorem}
+
+The theorem is \lean{BadConstruction}{zero_stack_construction}. The net toroidal current on each sheet vanishes since both adjacent periods vanish. The surface current density may be nonzero. We need two different arithmetic bounds to carry out the construction. A uniform exponent-three bound lets us approach the first torus using a single persistence theorem. On the chosen second torus an exponent-one bound lets us apply the density-one pressure selection again. Its constant may depend on the torus.
+
+\begin{proof}
+Let $a$ be retained at exponent three with constant $\eta>0$. On either prescribed side of $a$ take coprime $p,q$ with $q$ arbitrarily large and $|a-p/q|\le1/q^2$. For completeness, start with adjacent integers bracketing $a$ and maintain brackets $p/q<a<r/s$ with $qr-ps=1$. Subtract the largest possible integer multiple of the smaller of $qa-p,r-sa$ from the larger, replacing the corresponding endpoint vector by its sum with that multiple of the other. Irrationality keeps the remainder positive. The sides alternate and both denominators grow without bound. After a lower endpoint update,
+\[
+ 0<qa-p<r-sa,\qquad q(r-sa)+s(qa-p)=1,
+\]
+which gives the required lower approximations. Reflect for the upper ones (\lean{BadApprox}{approx_below}, \lean{BadApprox}{approx_above}).
+
+With $\epsilon$ the sign of $p/q-a$ put
+\[
+ z=\frac pq+\frac{\epsilon\sqrt2}{8q^2},\qquad
+ \gamma=\min(1/40,\eta/2).
+\]
+Then $z$ is on the prescribed side and $|z-a|\le2/q^2$. For integers $n\ge1,k$ we claim
+\[
+ |nz-k|\ge\max\left\{\frac1{40q^2 n},\frac{\gamma}{n^3}\right\}.
+\]
+Indeed $8q^2(nz-k)=m+\epsilon n\sqrt2$ with $m=8q(np-kq)$. If this last sum has modulus below one, its conjugate has modulus at most $5n$ and their product is a nonzero integer. This proves the first bound in all cases by \lean{BadQuadratic}{bad_quadratic}. It gives the second for $n\ge q$. For $n<q$, coprimality gives $|nz-k|\ge1/(2q)$, sufficient when $n^3\ge2\gamma q$. Otherwise $n^2\le2\gamma q$ and hence
+\[
+ n^3|nz-k|\ge\eta-2n^4/q^2\ge\eta-8\gamma^2\ge\gamma.
+\]
+This proves \lean{BadNear}{near_bad} and \lean{BadSides}{bad_sides}.
+
+Use the zero-period branch of \lean{JumpConstruction}{drop_return_construction} with pressures $P,(P+Q)/2,Q$, retaining only its total drop $P-Q$. Apply the arithmetic argument to the normalized central return step. By \lean{BadShifts}{joint_sides} and \lean{BadShifts}{exterior_joint} we can take steps on the required exterior side. The two bounds survive the change $x=k_0-z$. The strengthened \lean{JumpFamily}{JumpFamily} thus supplies a swept shell with zero middle period on both boundaries and a badly approximable winding on its outer boundary.
+
+Now keep the shell fixed. Its potential has zero meridional increment and the exponent-one bound is positive. Thus \lean{BadWindow}{zero_window} applies the analytic trace selection to the middle field on this new torus. For each $t\in T$ it gives an irrational exterior winding, an analytic tangent trace with zero meridional increment and an increase $2t$ in squared norm before scaling, and a vacuum continuation. The physical increase $2L^2t$ is exactly twice $\mu_0$ times the second drop. Applying the stress identity gives \lean{BadStacks}{zero_stacks}, the zero-period case of \lean{JumpBranch}{DropFamily}.
+\end{proof}
+
+The set $T$ may depend on the shell and the exterior collar may depend on $t$. This argument gives no prescribed second drop, twist of the new exterior return, pointwise separation of the field directions or stability estimate. The nonzero opposite sheet currents of Theorem~\ref{twostep} and its energy conclusion require the further argument on paper below.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
