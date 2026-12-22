@@ -182,6 +182,7 @@ import PlasmaLean.Design.CircularMovingPeriodicReturn
 import PlasmaLean.Design.CircularMovingFullTube
 import PlasmaLean.Design.CircularMovingComparisonReturn
 import PlasmaLean.Design.CircularMovingCommonField
+import PlasmaLean.Design.CircularMovingRealReturn
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -680,6 +681,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.uniform_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.common_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.real_central
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PeriodicData.real_stable
+#print axioms PlasmaLean.Circular.Construction.Flow.achieved_real
+#print axioms PlasmaLean.Circular.Construction.Flow.real_return_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.fixed_restart
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.uniform_pinned
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.HarmonicLift.extension

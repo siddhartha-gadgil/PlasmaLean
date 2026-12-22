@@ -2127,6 +2127,12 @@ public import PlasmaLean.Design.CircularMovingHarmonicBounds
 public import PlasmaLean.Design.CircularMovingHarmonicExtension
 public import PlasmaLean.Design.CircularMovingHarmonicVector
 public import PlasmaLean.Design.CircularMovingCommonField
+public import PlasmaLean.Design.CircularMovingCommonLaunch
+public import PlasmaLean.Design.CircularMovingCommonLaunchBranch
+public import PlasmaLean.Design.CircularMovingRealTransform
+public import PlasmaLean.Design.CircularMovingRealCentral
+public import PlasmaLean.Design.CircularMovingRealStable
+public import PlasmaLean.Design.CircularMovingRealReturn
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

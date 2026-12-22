@@ -33,7 +33,7 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      ∃ K δ N ε' E g d' : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧
+      ∃ K δ N ε' E g d' r₀ : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧ 0 < r₀ ∧
         ∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ) (ρ : ℝ),
         0 < ρ ∧ cthickening ρ (range d.Z) ⊆ F.LaunchDomain ∧
         Persist.Stable (target p) (2*π) (thickening (min δ ε') (range (torusMap S w)))
@@ -57,7 +57,7 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             Persist.offset d y / (2*π) ∈ CoilControl.retained η 3 ∧
             Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
-            ∃ r₀ β : ℝ, 0 < r₀ ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+            ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
               DropTraces d L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g ∧
               let T := torusMap S w
               let U := thickening δ (range T)
@@ -78,16 +78,19 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
                   let A := stripSurface d V Y
                   ∃ s : ℝ, s ≠ 0 ∧
                   range (A x) = range T ∧
+                  (∃ (a' : WindingTrace T (target p ∘ T) (u^3) x r₀ β) (Z : Label),
+                    (∀ q, V (T q) = a'.X q) ∧ AnalyticOnNhd ℝ Z univ ∧
+                    (∀ q : Plane, a'.A (Z q,q.2) = q.1) ∧ A x = T ∘ relabel Z) ∧
                   (∀ᶠ l in 𝓝 x, l ∈ retained d₁.γ 3 → Nonempty (MarkedSeed (A l) (V ∘ A l) l β)) ∧
                   (∀ ξ : ℝ, 0 < ξ → ∀ᶠ l in 𝓝 x, l ∈ retained d₁.γ 3 → 0 < s*(l-x) →
                     C1Move (A x) (A l) ξ ∧ Disjoint (range (A l)) (closure (core S w))) ∧
                   (AnalyticWindow A V d₁ (t-u^3) x y β d' j R₁ m M₁ B₁ B₂ J u →
                     CancellingReturn S w U (L • target p) V L μ P Q H x y β) := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
+    K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     pinned_return_construction ε he small
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,?_⟩
+    K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,?_⟩
   intro j R₁ m M₁ pj pm' pM'
   obtain ⟨γ₀,pγ,lγ,_,ratio⟩ := three_ratio_cap (R := R₁) pj pm' pM' in2.1
   refine ⟨γ₀,pγ,lγ,?_⟩
@@ -96,12 +99,12 @@ theorem analytic_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨ε₀,pe,ok⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp
     (tune.and (ratio d₁.γ d₁.hp gd C)))
   obtain ⟨L,pl,ml,u,t,pu,lt,e,h,v,w',x,mx,y,my,ix,iy,fx,fy,rx,ry,lo,hi,sg',ky,xy,yx,
-    r',β,pr',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',tiny,get⟩ :=
+    β,pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',tiny,get⟩ :=
       out μ P Q H τ M C j ε₀ pm pq qh pt pj pe
-  obtain ⟨J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,mark,mov,sol⟩ := get d₁.γ d₁.hp (gd.trans lγ)
+  obtain ⟨J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,aligned,mark,mov,sol⟩ := get d₁.γ d₁.hp (gd.trans lγ)
   refine ⟨L,pl,ml,u,t,pu,lt,e,h,v,w',x,mx,y,my,ix,iy,fx,fy,rx,ry,lo,hi,sg',ky,xy,yx,
-    r',β,pr',pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',
-    J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,mark,mov,?_⟩
+    β,pb,cur,tr,a₁,a₂,V,W,val,bw,sv,sw,vv,bv,dist,zero,per,pos,eq',
+    J₀,b₁,D₁,δ₁,Y,pb₁,pD₁,pδ₁,pin,s,side,center,aligned,mark,mov,?_⟩
   have pD := Real.sqrt_pos.2 pos
   have good := ok (y := √(t-u^3)) (by rw [Real.dist_eq,sub_zero,abs_of_pos pD]; exact tiny) pD
   exact fun win => sol (good.1 (stripSurface d V Y) V η (t-u^3) x y β d' j u rfl iy good.2 win)

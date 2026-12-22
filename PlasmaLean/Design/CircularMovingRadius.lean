@@ -30,15 +30,15 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
       (∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ), (∀ x, d.Z x ∈ F.LaunchDomain)) ∧
-      ∃ K δ N ε' E g d' : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧
+      ∃ K δ N ε' E g d' r₀ : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧ 0 < r₀ ∧
         ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
         ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
           L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
           ∃ x ∈ CoilControl.retained η 3, ∃ y ∈ CoilControl.retained η 3,
             Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
-            ∃ r β : ℝ, 0 < r ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
-              SeparatedTraces p S w L μ P Q H (u^3) t x y r d' β δ N u ε' E g := by
+            ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+              SeparatedTraces p S w L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,F,d₁,d₂,ds,es,fl,_,_⟩ :=
     analytic_flow_construction ε he small
   have ar := d₁.upgrade ds fl d₁.has_competitor
@@ -50,7 +50,7 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨d,K,ε',E,pd,pk,pε,pE,T,_,lim,total⟩ := uniform_total o.2.2.2.2.1 vac o.in_domain
     seed in2.1 in2.2.1 in2.2.2
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    ⟨F,d₂,es⟩,K,δ,N,ε',E,g/2,d,pk,pδ,pN,pε,pE,half_pos pg,pd,?_⟩
+    ⟨F,d₂,es⟩,K,δ,N,ε',E,g/2,d,r,pk,pδ,pN,pε,pE,half_pos pg,pd,pr,?_⟩
   intro μ P Q H τ M pm pq qh pt
   let k := (P-H)/(P-Q)
   have big : 1 < k := (one_lt_div (sub_pos.mpr pq)).mpr (by linarith)
@@ -83,7 +83,7 @@ private theorem section_trace_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     simp only [Pi.smul_apply,wb]
     simpa using Y.period L u
   refine ⟨L,pl,ml,v^2,k*(v^2)^3,by positivity,lt_mul_of_one_lt_left (by positivity) big,
-    e,f,x,mx,y,my,ix,iy,lo,hi,sg,drift,lower,upper,r,β,pr,bg,smallL β nz bh,
+    e,f,x,mx,y,my,ix,iy,lo,hi,sg,drift,lower,upper,β,bg,smallL β nz bh,
     A,Y,V,W,pδ,pε,val,wb,winding_balance hh o mid A pδ vv val pm e,
     winding_balance hh o mid Y pε ww wb pm f,?_,vv,bd,ww,wd,?_,zero,last,?_⟩
   · intro m
@@ -119,7 +119,7 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      ∃ K δ N ε' E g d' : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧
+      ∃ K δ N ε' E g d' r₀ : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧ 0 < r₀ ∧
         ∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ) (ρ : ℝ),
         0 < ρ ∧ cthickening ρ (range d.Z) ⊆ F.LaunchDomain ∧
         Persist.Stable (target p) (2*π) (thickening (min δ ε') (range (torusMap S w)))
@@ -135,10 +135,10 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
           ∃ x ∈ CoilControl.retained η 3, ∃ y ∈ CoilControl.retained η 3,
             Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
-            ∃ r β : ℝ, 0 < r ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
-              SeparatedTraces p S w L μ P Q H (u^3) t x y r d' β δ N u ε' E g := by
+            ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+              SeparatedTraces p S w L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    ⟨F,d,inside⟩,K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',out⟩ :=
+    ⟨F,d,inside⟩,K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',out⟩ :=
     section_trace_radius ε he small
   obtain ⟨ρ,pr,sub,stable⟩ := Persist.section_stable d o inside vac isOpen_thickening
     (self_subset_thickening (lt_min pδ pε) _)
@@ -146,7 +146,7 @@ private theorem twisting_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1)
     Persist.uniform_twist d o inside vac isOpen_thickening
       (self_subset_thickening (lt_min pδ pε) _)
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,?_⟩
+    K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,?_⟩
   intro μ P Q H τ M pm pq qh pt
   obtain ⟨M',enough⟩ := Persist.pressure_small ptol N E (μ*(P-Q)) (μ*(P-H))
   obtain ⟨L,pl,ml,u,t,pu,lt,e,f,rest⟩ := out μ P Q H τ (max M M') pm pq qh pt
@@ -167,7 +167,7 @@ theorem drop_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1) ∧
       (0 < η ∧ η ≤ 1 ∧ κ ∈ CoilControl.retained (2*η) 1) ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      ∃ K δ N ε' E g d' : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧
+      ∃ K δ N ε' E g d' r₀ : ℝ, 0 < K ∧ 0 < δ ∧ 0 < N ∧ 0 < ε' ∧ 0 < E ∧ 0 < g ∧ 0 < d' ∧ 0 < r₀ ∧
         ∃ (F : Flow p (2*π)) (d : SectionWitness F S w κ) (ρ : ℝ),
         0 < ρ ∧ cthickening ρ (range d.Z) ⊆ F.LaunchDomain ∧
         Persist.Stable (target p) (2*π) (thickening (min δ ε') (range (torusMap S w)))
@@ -188,13 +188,13 @@ theorem drop_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             Persist.offset d y / (2*π) ∈ CoilControl.retained η 3 ∧
             Irrational x ∧ Irrational y ∧ u^2 < |x-κ| ∧ |x-κ| < 2*u^2 ∧
             0 < κ*(x-κ) ∧ |y-κ| < K*t ∧ u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
-            ∃ r β : ℝ, 0 < r ∧ 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
-              DropTraces d L μ P Q H (u^3) t x y r d' β δ N u ε' E g := by
+            ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+              DropTraces d L μ P Q H (u^3) t x y r₀ d' β δ N u ε' E g := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,out⟩ :=
+    K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',F,d,ρ,pr,sub,stable,U,σ,c,op,cov,sg,pc,seed,out⟩ :=
     twisting_return_radius ε he small
   have ins : U ⊆ Persist.strip d := by
-    obtain ⟨L,_,_,u,t,_,_,_,_,tw,_,x,_,y,_,_,_,_,_,_,_,_,_,r,β,_,_,_,tr⟩ :=
+    obtain ⟨L,_,_,u,t,_,_,_,_,tw,_,x,_,y,_,_,_,_,_,_,_,_,_,β,_,_,tr⟩ :=
       out 1 2 1 0 1 0 one_pos (by norm_num) one_pos one_pos
     obtain ⟨_,_,V,_,_,_,_,_,_,_,_,vv,bd,_⟩ := tr
     exact fun q hq => ((tw V vv bd).2 q hq).2.1
@@ -216,13 +216,13 @@ theorem drop_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     have sweep := swept_branch d inside o as' cf pf eq rad stripSub cover flank
     exact period_branch d inside o as' af pf eq rad stripSub cover sweep
   refine ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
-    K,δ,N,ε',E,g,d',pk,pδ,pN,pε,pE,pg,pd',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,stripSub,sg,pc,?_,?_⟩
+    K,δ,N,ε',E,g,d',r',pk,pδ,pN,pε,pE,pg,pd',pr',F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,stripSub,sg,pc,?_,?_⟩
   · intro y hy
     obtain ⟨q,hq,k,rfl⟩ := inc hy
     exact seed_translate d (seed q hq) k
   intro μ P Q H τ M pm pq qh pt
   obtain ⟨M',enough⟩ := pressure_small (by norm_num : (0:ℝ) < 1/4) 2 K (μ*(P-Q)) (μ*(P-H))
-  obtain ⟨L,pl,ml,u,t,pu,lt,e,h,v₀,w₀,x,mx,y,my,rx,ry,lo,hi,sg',ky,xy,yx,r',β,pr',pb,cur,tr⟩ :=
+  obtain ⟨L,pl,ml,u,t,pu,lt,e,h,v₀,w₀,x,mx,y,my,rx,ry,lo,hi,sg',ky,xy,yx,β,pb,cur,tr⟩ :=
     out μ P Q H τ (max M M') pm pq qh pt
   obtain ⟨m,n⟩ := max_lt_iff.mp ml
   obtain ⟨a₁,a₂⟩ := enough L u t n pu (lt_trans (by positivity) lt) e h
@@ -234,7 +234,7 @@ theorem drop_return_radius (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   have w' := upgrade (self_subset_thickening pε _) w₀
   exact ⟨L,pl,m,u,t,pu,lt,e,h,lipschitz_branch d af pf pc rad v,
     lipschitz_branch d af pf pc rad w',x,mx,y,my,ix,iy,fx,fy,rx,ry,lo,hi,sg',ky,xy,yx,
-    r',β,pr',pb,cur,drop_traces d pm pl o sg st ex (cores 1 one_pos).outer inside as' af pf rad eq stripSub pc
+    β,pb,cur,drop_traces d pm pl o sg st ex (cores 1 one_pos).outer inside as' af pf rad eq stripSub pc
       v w' ix iy pr' pd' in2.1 in2.2.1 fx fy tr⟩
 
 end PlasmaLean.Circular.Construction.Flow
