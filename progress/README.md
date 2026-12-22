@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exact separated equilibria with zero meridional periods](2026-12-22-progress-40.md)
+
 [22 December 2026 — Exact weak equilibrium for a small additional pressure drop](2026-12-22-progress-39.md)
 
 [22 December 2026 — Pairwise Lipschitz control of invariant curves on a common complex strip](2026-12-22-progress-38.md)

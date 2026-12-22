@@ -5,7 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularJumpShifts
+public import PlasmaLean.Design.CircularBadShifts
 
 /-! # A straight potential and arbitrarily fine shell for every sufficiently close exterior torus -/
 
@@ -28,7 +28,7 @@ variable {p : Poly} {F : Flow p (2*π)} {R z : ℝ → ℝ → ℝ} {ι : ℝ}
 
 def JumpFamily (V : Set Space) (B : Space → Space) (L Ω b : ℝ) :=
   ∃ C : ℝ → Plane, SweptTorus V B C Ω d.k ∧ sweepRange B C Ω d.k = range (torusMap R z) ∧
-  ∀ ξ : ℝ, 0 < ξ → ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧ ∃ᶠ ω in 𝓝 Ω, ω ≠ Ω ∧ ω/(2*π) ∈ CoilControl.retained γ 3 ∧
+  ∀ ξ : ℝ, 0 < ξ → ∃ γ : ℝ, 0 < γ ∧ γ ≤ 1 ∧ ∃ᶠ ω in 𝓝 Ω, ω ≠ Ω ∧ CoilControl.Bad γ (ω/(2*π)) ∧
     ∃ Z : ℝ → Plane, ShellControl d V B Z ω ∧ SweptTorus V B Z ω d.k ∧
       Disjoint (sweepRange B Z ω d.k) (closure (core R z)) ∧
       C1Move (sweptMap B C Ω d.k) (sweptMap B Z ω d.k) ξ ∧
@@ -56,7 +56,7 @@ theorem jump_family {f : ℝ → ℝ} {r τ Ω L b : ℝ} {H : ℝ ≃o ℝ}
     (ak : AnalyticOnNhd ℝ (torusMap R z) univ)
     (graph : range (fun x => d.chart.C (x,f x)) = range d.Z)
     (sub : band f r ⊆ strip d) (base : range (torusMap R z) ⊆ sweepRange B d.Z 0 d.k) : JumpFamily d V B L Ω b := by
-  obtain ⟨γ,pg,lg,hi,lo⟩ := three_sides pe freq
+  obtain ⟨γ,pg,lg,hi,lo⟩ := joint_sides pe freq
   obtain ⟨D,pD,curves⟩ := flanks_at af pf ah dh low sg pc pr
     (fun q hq => (ok q hq).2.2.2.1.differentiableAt)
     (fun q hq => (ok q hq).2.2.2.2) prep hit pg
@@ -77,7 +77,7 @@ theorem jump_family {f : ℝ → ℝ} {r τ Ω L b : ℝ} {H : ℝ ≃o ℝ}
     exact ⟨Z,l,ord,sweep_period d inside h ak af pf graph pr sub vac cov ok l.1 l.2.1
       (fun t => (ord t).1) tor,tor,apart⟩
   have fl : PeriodFlanks d V B f H Ω σ r :=
-    ⟨γ,D,pg,pD,hi.mono (fun _ m => lift m),lo.mono (fun _ m => lift m),full⟩
+    ⟨γ,D,pg,pD,hi.mono (fun _ m => lift m.1),lo.mono (fun _ m => lift m.1),full⟩
   have get := fun {ξ : ℝ} (px : 0 < ξ) => fine_threshold d px h cc af pf pr ah dh low vac cov ok eq irr fl
   refine ⟨_,(get one_pos).1,eq,?_⟩
   intro ξ px
@@ -88,10 +88,10 @@ theorem jump_family {f : ℝ → ℝ} {r τ Ω L b : ℝ} {H : ℝ ≃o ℝ}
     (c₁.continuousAt.eventually (gt_mem_nhds (by simp [pδ]))).and
       (c₂.continuousAt.eventually (gt_mem_nhds (by simp [pδ])))
   refine ⟨γ,pg,lg,?_⟩
-  apply ((exterior_three sg st hi lo).and_eventually (full.and sm)).mono
+  apply ((exterior_joint sg st hi lo).and_eventually (full.and sm)).mono
   rintro ω ⟨⟨sign,freq⟩,go,near,small⟩
   have ne : ω ≠ Ω := by intro e; simp [e] at sign
-  obtain ⟨Z,l,ord,per,tor,apart⟩ := go ne (lift freq)
+  obtain ⟨Z,l,ord,per,tor,apart⟩ := go ne (lift freq.1)
   have side : 0 < τ*((Z 0).2-f (Z 0).1) := by
     have pos := mul_pos sign (ord 0).2
     apply pos_of_mul_pos_left _ (sq_nonneg (σ*(ω-Ω)))

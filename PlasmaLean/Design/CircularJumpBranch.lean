@@ -5,7 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularJumpDrop
+public import PlasmaLean.Design.CircularBadStacks
 
 /-! # Exact equilibria on a family of shells with a fixed intermediate field -/
 
@@ -34,6 +34,8 @@ def DropFamily (V : Set Space) (B : Space → Space) (L μ P Q Ω β : ℝ) :=
       let K := sweptMap B Z ω d.k
       (∀ φ, meridional K (L • B) φ = L*(2*π*β)) ∧
       JumpWindow K (B ∘ K) x β γ ∧
+      (β = 0 → ZeroStacks R z (sweepR B Z ω d.k) (sweepZ B Z ω d.k)
+        V (L • target p) B L μ P Q x) ∧
       ∀ ξ : ℝ, 0 < ξ → ∃ Δ : ℝ, 0 < Δ ∧ ∀ H : ℝ, H < Q → Q-H < Δ →
         ∃ b : ℝ, |b-β| < ξ ∧ ExactStack R z (sweepR B Z ω d.k) (sweepZ B Z ω d.k)
           V (L • target p) B L μ P Q H x b
@@ -48,17 +50,23 @@ theorem drop_family {L μ P Q Ω β : ℝ}
   obtain ⟨γ,pg,lg,fr⟩ := get 1 one_pos
   refine ⟨γ,pg,fr.mono ?_⟩
   rintro ω ⟨ne,freq,Z,sh,tor,out,_,mer,⟨seed⟩⟩
-  have fx := retained_offset d freq
+  have fx := retained_offset d freq.1
   rw [offset,mul_div_cancel_left₀ _ two_pi_pos.ne'] at fx
   have win := jump_window tor.2.2.2.2.1 seed pg lg
-  refine ⟨ne,fx,CoilControl.retained_irrational pg fx,Z,sh,tor,out,mer,win,
-    fixed_drop sh.2 vf vg (field_tangent o L) tgi ?_ pm pl ji fx win⟩
-  intro q
-  obtain ⟨l,pl,el⟩ := seed.vel q
-  refine ⟨(L/l) • ((d.k:ℝ)-ω/(2*π),1),?_⟩
-  change fderiv ℝ (sweptMap B Z ω d.k) q _ = _
-  rw [map_smul,el,smul_smul,div_mul_cancel₀ _ pl.ne']
-  rfl
+  have tangent (q) : ∃ v, fderiv ℝ (sweptMap B Z ω d.k) q v = (L • B) (sweptMap B Z ω d.k q) := by
+    obtain ⟨l,pl,el⟩ := seed.vel q
+    refine ⟨(L/l) • ((d.k:ℝ)-ω/(2*π),1),?_⟩
+    rw [map_smul,el,smul_smul,div_mul_cancel₀ _ pl.ne']
+    rfl
+  refine ⟨ne,fx,CoilControl.retained_irrational pg fx,Z,sh,tor,out,mer,win,?_,
+    fixed_drop sh.2 vf vg (field_tangent o L) tgi tangent pm pl ji fx win⟩
+  intro e
+  subst β
+  obtain ⟨c,pc,lc,hc⟩ := freq.2
+  have marked := retained_offset d hc
+  rw [offset,mul_div_cancel_left₀ _ two_pi_pos.ne'] at marked
+  exact zero_stacks sh.2 vf vg (field_tangent o L) tgi tangent pm ji
+    (zero_window tor.2.2.2.2.1 seed pc lc marked)
 
 end Persist
 

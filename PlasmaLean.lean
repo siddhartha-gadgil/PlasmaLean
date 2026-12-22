@@ -1485,6 +1485,14 @@ public import PlasmaLean.Design.CircularJumpBranch
 public import PlasmaLean.Design.CircularJumpRealized
 public import PlasmaLean.Design.CircularJumpTraces
 public import PlasmaLean.Design.CircularJumpConstruction
+public import PlasmaLean.Design.CircularBadApprox
+public import PlasmaLean.Design.CircularBadQuadratic
+public import PlasmaLean.Design.CircularBadNear
+public import PlasmaLean.Design.CircularBadSides
+public import PlasmaLean.Design.CircularBadShifts
+public import PlasmaLean.Design.CircularBadWindow
+public import PlasmaLean.Design.CircularBadStacks
+public import PlasmaLean.Design.CircularBadConstruction
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
