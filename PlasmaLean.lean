@@ -1737,6 +1737,14 @@ public import PlasmaLean.Design.CircularWallRealAccumulation
 public import PlasmaLean.Design.CircularWallRealPreserve
 public import PlasmaLean.Design.CircularWallLocalInjective
 public import PlasmaLean.Design.CircularWallAnalyticAccumulation
+public import PlasmaLean.Design.CircularWallAnalyticPrimitive
+public import PlasmaLean.Design.CircularWallDensityChart
+public import PlasmaLean.Design.CircularWallInverseBand
+public import PlasmaLean.Design.CircularWallBackEstimate
+public import PlasmaLean.Design.CircularWallChartAnalytic
+public import PlasmaLean.Design.CircularWallChartDet
+public import PlasmaLean.Design.CircularWallNormalize
+public import PlasmaLean.Design.CircularWallWeightedAccumulation
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

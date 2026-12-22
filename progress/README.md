@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exterior accumulation for a variable flux density](2026-12-22-progress-73.md)
+
 [22 December 2026 — A real analytic invariant curve theorem without twist](2026-12-22-progress-72.md)
 
 [22 December 2026 — Exterior accumulation on a common analytic strip](2026-12-22-progress-71.md)
