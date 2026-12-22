@@ -1351,3 +1351,43 @@ by \lean{WallSampleMass}{CurvedFace.sample_mass}. The choice of $\lambda$ bounds
 \end{proof}
 
 In particular $W_*\ge(1-\tau)E+P_*+\mathcal S_1(f_1)$. The corresponding control of the inner sheet remains open in Lean. The outer estimate alone does not establish stability.
+
+\subsection{An inner sheet criterion with a separate loss for each test}
+
+A test crossing the plasma annulus can pick up a contribution from the moving outer sheet. Compactness allows that contribution to depend on the entire test. The order of choices is important because the test set for the inner sheet must be chosen before fixing the gap.
+
+\begin{theorem}\label{wallinnercriterion}
+On a fixed framed sheet with the straight coordinates of Section~\ref{wallfourier}, write $U,V$ for the tangential field directions on the inner and outer sides in the chart, with $V=w(\omega,1)$. For a normal speed $u$ of a smooth path put $T(G)=\langle d\,uG\rangle$, and let $f$ be the Fourier coefficients of $w d\,u$. Write $I_s(\Psi)=\int_0^s\mathcal C_t(\Psi)\,\dd t$.
+
+Given $C,\epsilon>0$ there exist a finite set $S$ and $\eta>0$ with the following property. For any $B,s,h,r>0$ and any real-valued function $b$ of the cylinder test there exist $\delta,K>0$ such that the following estimates suffice. Take $E\ge0$, $0\le a\le\delta E$ and assume
+\[
+ |T(w)|^2\le\eta E,\qquad |T(D_V e_k)|^2\le\eta E\quad(k\in S).
+\]
+For every analytic periodic cylinder test $\Psi$ assume
+\begin{align*}
+ |T(D_U\Psi(0,\cdot))|^2&\le CE I_s(\Psi),\\
+ |T(D_V\Psi(0,\cdot))|^2&\le BE I_h(\Psi),\\
+ |T(D_V\Psi(0,\cdot))|^2&\le CE I_r(\Psi)+b(\Psi)a .
+\end{align*}
+Then
+\[
+ D_f\le\epsilon E,\qquad \mathcal H(f)\le K E,\qquad
+ \mathcal S(u)\ge-\epsilon E.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $J>0$ be the curvature allowance for this face and put $\lambda=\min(\epsilon,\epsilon/J)$. Choose $S,\eta$ using the spectral estimate with constant $C$ and the finite mode argument with tolerance $\lambda/2$. These choices exclude unit mass at energy $\lambda^{-1}$ when the first and third directional estimates hold with $a=0$, since the resulting mass would be at most $1/2$ (\lean{WallTwinHalf}{exclude_unit}).
+
+Now fix $B,s,h,r,b$. If no $\delta$ gives $D_f\le\lambda E$, divide the violating functionals by $\sqrt{D_f}$ and the costs by $D_f$. The normalized mass is one, $E/D_f\le\lambda^{-1}$ and the normalized neighbouring cost tends to zero as the allowed ratio tends to zero. Enlarge the energy to $\lambda^{-1}$ by \lean{WallTwinScale}{Twin.raise}. The first two estimates with constant $\max(B,C)$ give uniform derivative tests at some fixed cost $M$ by \lean{WallTwin}{Twin.coarse}. This cost may depend on $B$.
+
+The weighted dual bound and the positive lower bound for $w$ give pointwise boundedness on continuous tests. Take the limit along one ultrafilter refining the tail filter of the sequence. Each scalar evaluation lies in a compact disk and linearity passes to the limit (\lean{WallLimitTest}{limit_test}). In particular each Fourier coefficient converges along this filter. For a finite square $S_R$ containing the modes with $w_k<R$, the derivative tests give
+\[
+ 1-\frac{1+2M}{R}\le\sum_{k\in S_R}|f_k|^2\le1 .
+\]
+Passing first to the limit on each finite set and then increasing $R$ preserves mass one (\lean{WallLimitMass}{limit_mass}). The weighted dual bound and the finite tests also pass to the limit. For each fixed $\Psi$ the term $b(\Psi)a$ tends to zero regardless of the size of $b(\Psi)$. The first and third estimates therefore yield precisely the excluded unit mass functional by \lean{WallTwinLimit}{twin_limit}.
+
+This proves the mass bound. Apply the derivative tests from the first two estimates once more to obtain the half-derivative bound (\lean{WallTwinGap}{twin_gap}). Finally $\mathcal S(u)\ge-JD_f\ge-\epsilon E$ by the choice of $\lambda$. The resulting criterion is \lean{WallInnerControl}{CurvedFace.inner_control}.
+\end{proof}
+
+To apply the criterion one still needs the physical inner tests with $C$ fixed before choosing the gap. The outer mass can then be made small after fixing the gap and the function $b$. No uniform bound on $b$ over all tests is required.
