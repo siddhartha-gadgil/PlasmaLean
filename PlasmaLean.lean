@@ -2079,6 +2079,16 @@ public import PlasmaLean.Design.CircularMovingSweepControl
 public import PlasmaLean.Design.CircularMovingSweepSlope
 public import PlasmaLean.Design.CircularMovingSweepGuard
 public import PlasmaLean.Design.CircularMovingUniformReturn
+public import PlasmaLean.Design.CircularMovingSweepPeriod
+public import PlasmaLean.Design.CircularMovingSweepPeriodLift
+public import PlasmaLean.Design.CircularMovingSweepPeriodMetric
+public import PlasmaLean.Design.CircularMovingTravelJet
+public import PlasmaLean.Design.CircularMovingTravelExtension
+public import PlasmaLean.Design.CircularMovingTravelChart
+public import PlasmaLean.Design.CircularMovingCovector
+public import PlasmaLean.Design.CircularMovingBundle
+public import PlasmaLean.Design.CircularMovingComponent
+public import PlasmaLean.Design.CircularMovingPeriodicData
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

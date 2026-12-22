@@ -177,6 +177,7 @@ import PlasmaLean.Design.CircularMovingPinned
 import PlasmaLean.Design.CircularMovingTuned
 import PlasmaLean.Design.CircularMovingCompare
 import PlasmaLean.Design.CircularMovingUniformReturn
+import PlasmaLean.Design.CircularMovingPeriodicData
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -675,6 +676,21 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.box_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.extend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MetricLip.extend_marked
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Travel.liftJet_diag
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Travel.extend_spec
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Travel.vector_spec
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.travel_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.travel_charts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.covector
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.covector_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweepCovector_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.covectors
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MetricLip.packet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.extend_component
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.periodic_data
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.average
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.compact
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.region_valid
