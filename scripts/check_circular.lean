@@ -160,6 +160,7 @@ import PlasmaLean.Design.CircularWallCompatibleShellEndpoints
 import PlasmaLean.Design.CircularWallPhysicalCoercivity
 import PlasmaLean.Design.CircularWallFluxShellEndpoints
 import PlasmaLean.Design.CircularWallSampleShellEndpoints
+import PlasmaLean.Design.CircularWallDirectionShellEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1622,6 +1623,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.sampling
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.RateShells.sample
 #print axioms PlasmaLean.Circular.Construction.Flow.sample_shell_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.tube_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.probe_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_direction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SampleShells.direction
+#print axioms PlasmaLean.Circular.Construction.Flow.direction_shell_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

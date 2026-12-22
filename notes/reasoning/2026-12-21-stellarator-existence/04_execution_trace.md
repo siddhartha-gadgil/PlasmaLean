@@ -1345,3 +1345,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,894 project modules. The in
 [The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSampling.lean) extends the real and imaginary parts of Fourier waves and uses the closed angular form for the mean. The surface has zero volume, so each fixed test has arbitrarily small squared integral throughout a sufficiently small vacuum neighborhood. The same functional satisfies Parseval and the weighted Cauchy estimate. Bounds uniform over all frequencies and the inner interface estimates remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,908 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,985 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A uniform bound in the vacuum field direction
+
+[The endpoint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallDirectionShellEndpoints.lean) now gives the vacuum directional estimate for the same walls and physical paths as the finite Fourier bounds. The constant and upper radius are fixed before the tolerance, test family, wall and motion. The cylinder can have any height between the wall height bound and the upper radius.
+
+[The extension argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallProbeCost.lean) uses a uniform lower bound on the tube differential and an upper bound on its Jacobian. Pulling back the two real gradient probes costs at most a fixed multiple of the cylinder first derivative budget. The projection controls their action without a trace of the vacuum response. The direction on the plasma side and the inner interface estimates remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,921 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 14,015 project declarations using only standard Lean axioms. The full library was not rebuilt.
