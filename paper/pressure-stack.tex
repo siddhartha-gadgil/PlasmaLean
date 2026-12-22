@@ -1225,7 +1225,41 @@ For a nearby retained winding $\nu$ put $t_\nu=\nu z_2-z_1$. Compare $Y_{\Omega(
 
 The real sweep identifies the metric and the two components of the potential derivative on this cell. Shrink the winding window again to ensure both invertibility of the complex Gram matrix and availability of the marked seeds. Now \lean{MovingPeriodicLaunch}{PinnedStrip.periodic_data} gives positive numbers $a_*,\ell$ such that for every exponent-three retained winding $\nu$ with constant $\gamma$ and $|\nu-x|\le a_*$ all six functions of the actual family are periodic and holomorphic on $|\Im z_1|,|\Im z_2|<\ell$, bounded and pairwise Lipschitz in $\nu$. This uses the same surfaces as the exterior displacement and the same nonzero meridional coefficient $\beta$ throughout (\lean{MovingPeriodicReturn}{periodic_return_construction}).
 
-The order of choices matters. The width $\ell$ and the estimates are obtained after choosing $L$. The window in winding may be reduced freely, but the strip width \texttt{Settings.s} is fixed before $L$. We have no proof that $\ell$ reaches that width or that the prescribed packet bounds, discriminant margins and Lipschitz constant hold there. The real scalar and radius bounds and the full interpolated tube estimates in \lean{MovingUniform}{UniformWindow} also remain to be verified. Exact cancellation on the displaced surface is conditional on this window.
+\paragraph{Real bounds and narrowing the physical strip.}
+For this same family the central marked immersion gives positive minima for the determinant and the zero-increment discriminant on the real cell. Periodicity and the Lipschitz estimates transfer these bounds to a smaller winding window. This gives the real bounds with some $\lambda,B>0$ by \lean{MovingNarrowReal}{PeriodicData.real_near}. In particular $\chi\ge\lambda^2/B$ and $\chi e-\Delta_gP^2\ge\lambda^2$. For a function bounded by $A$ on the strip of width $\ell$, Cauchy's estimate along the segment from the real part of $z$ gives
+\[
+ |f(z)-f(\Re z)|\le 2A h/\ell,\qquad |\Im z_j|<h\le\ell/4.
+\]
+Apply this to $\chi$ and the zero-increment discriminant. On a common narrower strip both real parts retain at least half their lower bounds. Adding $2s\chi$ preserves the discriminant bound for every real $s\ge0$ (\lean{MovingNarrow}{PeriodicData.narrow}).
+
+\paragraph{A scalar criterion for the whole interpolated tube.}
+Fix $N$ and $\mu_*>0$. Enlarge the packet $\mathcal P$ above to a sample $(\mathcal P,Q,p,j)$, with $p$ the momentum in the straight gauge and $j$ the angular Jacobian. At the base take the preceding packet region, $|\chi|\ge\mu_*$, $|Q|\le N$ and $(p,j)=(0,1)$. Put
+\[
+ R=\sqrt{\chi(e+2s)-\Delta_g(P+p)^2}.
+\]
+On a closed neighbourhood of radius $r_0'>0$ of this compact base the principal root is regular and $\chi j\ne0$. The three outputs
+\[
+ Q+\frac{\zeta(P+p)-R}{\chi},\qquad
+ \frac{\zeta+\Delta_g(P+p)/R}{\chi},\qquad
+ \frac{\Delta_g(e+2s)}{R^3j^2}
+\]
+have a common bound and Lipschitz constant $C$ there (\lean{MovingSample}{Sample.neighborhood}, \lean{MovingSampleBounds}{sample_bounds}). They are the Hamiltonian, velocity and twist of a single sheet at the shifted angle.
+
+Consider a comparison of periodic sheets $S,T$ at windings $y<x$ with plan $q$ and scale $D$. On a strip of width $h$ require holomorphic entries, base samples as above and sample difference at most $(x-y)L_0$ including the $Q$ component. Assume $L_0\ge0$,
+\[
+ q.s+2q.r\le h,\qquad 4q.r\le\min(1,r_0'),\qquad q.L\ge2.
+\]
+Within distance $2q.r$ of $(z_1,0,1,0,0)$ the shifted angle is still in this strip, $|j|\ge1/2$ and $\max(|p|,|j-1|)\le4q.r$ (\lean{MovingTubeBox}{box_of_dist}). This covers the tube and the balls used for the local residual bounds.
+
+The twist of the pencil differs from the third output of $S$ by at most $81CL_0D$ on the parameter disc of radius four. Indeed the endpoint difference is at most $C(x-y)L_0$, and the interpolation node is $(x-y)/D$. The anchor has the same curvature as $S$. Moving back to $(p,j)=(0,1)$ costs at most $4Cq.r$ (\lean{MovingTwist}{SampleBounds.twist}, \lean{MovingTwistLower}{SampleBounds.lower}). Thus it suffices to impose throughout the strip
+\[
+ q.m+4Cq.r+81CL_0D\le\Re a_{Q,S},\qquad C+81CL_0D\le q.M ,
+\]
+where $a_{Q,S}$ is the base twist coefficient of $S$. A lower bound on the real slice alone does not give the displayed complex margin.
+
+Let $F$ bound $|y|$ and the absolute target frequency. With $K=81(3C+F+1+CL_0)$ require $q.B\ge\max(K+2,K+1+2F)$ by \lean{MovingTubeValues}{SampleBounds.residual}. Differentiation of the anchor and pencil, joint holomorphy, deck identities and real restriction complete the tube proof (\lean{MovingTubeHolDeriv}{twist_eq}, \lean{MovingTubeHolJoint}{Comparison.joint}, \lean{MovingTubeHolPeriod}{Comparison.periods}, \lean{MovingTubeHolReal}{Comparison.real}, \lean{MovingTubeHolTube}{Comparison.tube}). Together these scalar conditions imply the full tube in \lean{MovingFullTube}{Comparison.full_tube}.
+
+The order of choices remains important. The physical widths and estimates, including the real margins, are obtained after selecting $L$. The plan width \texttt{Settings.s} and its state radius are fixed before $L$. The winding window may shrink, but the argument above needs room for both the plan strip and the angular displacement. Matching the scalar bounds, radii and twist margin to the prescribed settings across scales remains open. The cancelling return on the displaced surface is still conditional on \lean{MovingUniform}{UniformWindow}.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
