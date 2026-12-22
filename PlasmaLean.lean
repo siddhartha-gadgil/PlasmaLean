@@ -2219,6 +2219,17 @@ public import PlasmaLean.Design.CircularMovingExteriorPressure
 public import PlasmaLean.Design.CircularMovingLayer
 public import PlasmaLean.Design.CircularMovingLayerDipole
 public import PlasmaLean.Design.CircularMovingLayerPressure
+public import PlasmaLean.Design.CircularStackReciprocal
+public import PlasmaLean.Design.CircularStackReciprocalGauss
+public import PlasmaLean.Design.CircularStackReciprocalCut
+public import PlasmaLean.Design.CircularStackReciprocalDecay
+public import PlasmaLean.Design.CircularStackReciprocalCross
+public import PlasmaLean.Design.CircularStackReciprocalBoundary
+public import PlasmaLean.Design.CircularStackReciprocalDipole
+public import PlasmaLean.Design.CircularStackReciprocalPair
+public import PlasmaLean.Design.CircularMovingDecay
+public import PlasmaLean.Design.CircularMovingNewton
+public import PlasmaLean.Design.CircularMovingPotential
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
