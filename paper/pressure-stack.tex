@@ -564,7 +564,25 @@ Use the zero-period branch of \lean{JumpConstruction}{drop_return_construction} 
 Now keep the shell fixed. Its potential has zero meridional increment and the exponent-one bound is positive. Thus \lean{BadWindow}{zero_window} applies the analytic trace selection to the middle field on this new torus. For each $t\in T$ it gives an irrational exterior winding, an analytic tangent trace with zero meridional increment and an increase $2t$ in squared norm before scaling, and a vacuum continuation. The physical increase $2L^2t$ is exactly twice $\mu_0$ times the second drop. Applying the stress identity gives \lean{BadStacks}{zero_stacks}, the zero-period case of \lean{JumpBranch}{DropFamily}.
 \end{proof}
 
-The set $T$ may depend on the shell and the exterior collar may depend on $t$. This argument gives no prescribed second drop, twist of the new exterior return, pointwise separation of the field directions or stability estimate. The nonzero opposite sheet currents of Theorem~\ref{twostep} and its energy conclusion require the further argument on paper below.
+The set $T$ may depend on the shell and the exterior collar may depend on $t$. This argument gives no prescribed second drop, twist of the new exterior return, pointwise separation of the field directions or stability estimate.
+\begin{corollary}\label{endpoints}
+Fix $\mu_0>0$, a core pressure $P$, an exterior pressure $H<P$ and an amplitude threshold $M$. There are two distinct nested analytic interfaces such that for every $\xi>0$ one can find $L>0$ with $L>M$ and a middle pressure $Q$ satisfying
+\[
+ H<Q<P,\qquad Q-H<\xi,
+\]
+giving a weak equilibrium on the second core and an exterior collar with zero net toroidal current on each sheet. In particular one may take $H=0$ and obtain a positive middle pressure arbitrarily close to zero on the same shell.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{zerostack} with first drop $P-H$ and amplitude $L_0>M$. Fix one of its shells and put $t=\mu_0(P-H)/L_0^2$. For an allowed positive normalized second drop $s$, the unscaled squared-field jumps are $2t$ and $2s$. We now redistribute the fixed total drop $P-H$ between the two sheets by setting
+\[
+ L=\sqrt{\frac{\mu_0(P-H)}{t+s}},\qquad
+ Q=H+\frac{L^2s}{\mu_0}.
+\]
+Then $L^2t=\mu_0(P-Q)$ and $L^2s=\mu_0(Q-H)$. Density one supplies arbitrarily small positive $s$ before rescaling. Since $L\to L_0$ and $Q\to H$ as $s\downarrow0$, we can meet both strict inequalities by \lean{BadNormalize}{normalize_pressures}. Positive rescaling preserves the magnetic tori and zero periods by \lean{BadScale}{field_rescale} and \lean{BadScale}{zero_rescale}. Continue the exterior trace in a collar and apply the stress identity with the new amplitudes and pressures by \lean{BadRescale}{rescale_stack}. This gives \lean{BadEndpoints}{endpoint_construction}.
+\end{proof}
+
+The interfaces and normalized middle field are fixed before choosing the tolerance. The amplitude, exterior trace and collar may vary. The conclusion gives accumulation at $H$ and leaves $Q$ unprescribed. The nonzero opposite sheet currents of Theorem~\ref{twostep} and its energy conclusion require the further argument on paper below.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
