@@ -1803,6 +1803,11 @@ public import PlasmaLean.Design.CircularWallReferenceDiv
 public import PlasmaLean.Design.CircularWallTraceTangent
 public import PlasmaLean.Design.CircularWallReferenceShellStack
 public import PlasmaLean.Design.CircularWallReferenceShellEndpoints
+public import PlasmaLean.Design.CircularWallComposeJac
+public import PlasmaLean.Design.CircularWallMovedDiv
+public import PlasmaLean.Design.CircularWallMovedShell
+public import PlasmaLean.Design.CircularWallMovedShellStack
+public import PlasmaLean.Design.CircularWallMovedShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

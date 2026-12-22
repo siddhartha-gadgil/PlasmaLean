@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Vacuum pairing under a physical displacement](2026-12-22-progress-80.md)
+
 [22 December 2026 — Reference flux tests from tangency and zero divergence](2026-12-22-progress-79.md)
 
 [22 December 2026 — Small slopes and positive clearance of magnetic walls](2026-12-22-progress-78.md)
