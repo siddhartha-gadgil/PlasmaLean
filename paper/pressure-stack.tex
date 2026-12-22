@@ -1166,7 +1166,38 @@ On a compact set $\mathcal C$ where the two discriminants lie off the nonpositiv
 Suppose for $x<y$ the two tuples belong to this fixed set throughout the strip and
 $\|\mathcal P_y(z)-\mathcal P_x(z)\|\le L_0(y-x)$ with $L_0\ge1$. Then $A=B'=J=C_{\mathcal C}L_0$ suffices for all the coefficient estimates. Given the marked strip hypotheses, continuity of the first twist coefficient on real angles and its prescribed real mean, this proves the comparison for a plan of parameter radius four whenever $0<D\le1$ and $|s|\le D^2$ (\lean{MovingCompare}{MetricSheet.compact_comparison}).
 
-These reductions leave the uniform scalar bounds, common complex extensions with the specified regularity, compact range and Lipschitz control of the tuples to be verified for the swept family. The positive twist mean and its reciprocal bounds, and the full interpolated tube estimates, must also be supplied in the required order.
+\paragraph{An explicit scalar window.}
+The twist mean in this reduction can be computed on real angles. At the marked momentum $P$ the discriminant at increment $s\ge0$ is at least its value at zero. The complex square root there restricts to the positive real one. Thus $a_Q$ restricts to the continuous real curvature, and averaging the pointwise bounds over the two angles gives
+\[
+ m\le Q_0=\langle a_Q\rangle\le M,\qquad
+ 1/M\le 1/Q_0\le1/m
+\]
+by \lean{MovingAverage}{MetricSheet.average}. We may take $r_0=1/M$, $R_0=1/m$.
+
+Choose $\lambda,B>0$ and $0<\rho\le\lambda/2$ first. These determine the real bounds $m,M$ above and hence the divisor threshold $\gamma_0$. Next choose settings with $\gamma\le\gamma_0$, parameter radius four and state radius satisfying the displayed bound for $r_*$. Fix $N,\mu_*>0$ and $L_0\ge1$. For the six complex entries use the region
+\[
+ \|\mathcal P\|\le N,\qquad
+ \Re(\chi e-\Delta_gP^2)\ge\mu_*,\qquad
+ \Re(\chi(e+2s)-\Delta_gP^2)\ge\mu_* .
+\]
+It is compact by finite dimensionality, and the principal roots have positive real parts (\lean{MovingRegion}{Packet.compact}, \lean{MovingRegion}{Packet.region_valid}). Thus the common coefficient bound for a family with Lipschitz constant $L_0$ can be chosen before the amplitude. For the prescribed pressures take the lower threshold for $L$ at least $\max(1,\mu_0(Q-H))$, ensuring $0<s\le1$.
+
+For the physical family the precise remaining condition is \lean{MovingUniform}{UniformWindow}. Use the same window restrictions on $\delta$ as before and require $\rho\le d_2$. Each retained sheet in the first window must have the induced metric data, margin parameter $\rho$, the real scalar bounds and the marked strip regularity. The six entries must lie in the region above throughout the strip and satisfy the pairwise Lipschitz bound $L_0$. For every schedule with the specified settings and initial error $7D$, every resulting comparison with a common coefficient bound must give the interpolated tube estimates at every retained final winding in the second window. These assumptions imply the analytic window by \lean{MovingUniform}{uniform_window}. Thus \lean{MovingUniformReturn}{uniform_return_construction} reduces the cancelling return to these bounds. The mean and reciprocal bounds are now conclusions.
+
+\paragraph{A local estimate through the complex sweep.}
+There is a separate step toward verifying the strip hypotheses. For a fixed normalized section family and winding $x$ write
+\[
+ U_x(z)=Y_{\Omega(x)}(xz_2-z_1),\qquad
+ K_x^{\mathbb C}(z)=\mathcal K(z_2,U_x(z)),\qquad
+ B_x^{\mathbb C}(z)=\mathcal B(z_2,U_x(z)).
+\]
+Here $\mathcal K,\mathcal B$ are supplied complex charts for the position and field. Assume they are analytic, bounded and Lipschitz on a common set containing all evaluation points under consideration (\lean{MovingSweepControl}{SweepChart}). Use a winding set containing $a$ with the steps in the normalized window. On an angular neighbourhood containing a fixed positive buffer around an open set covering the real angular cell assume bounded $|z_2|$ and $xz_2-z_1$ in the strip of the section lifts. Use a common bound $A$ on their derivatives, available after reducing the strip by \lean{MovingSweepSlope}{PinnedStrip.slopes}.
+
+Split a difference of $U_x$ into a step change and an argument change. These cost at most $2\pi D_*|x-y|$ and $A|z_2||x-y|$ respectively. Composition now gives bounded analytic sweeps Lipschitz in winding by \lean{MovingSweep}{PinnedStrip.sweep} and \lean{MovingSweep}{PinnedStrip.sweep_analytic}. Cauchy's estimate on the buffer, applied also to differences, gives the same properties for the two angular derivatives of position (\lean{MovingSweepAlgebra}{SweepLip.axis}). Use the complex bilinear dot product to form their Gram matrix and the squared field length.
+
+Assume agreement of the central induced data with those of a real immersion on the cell. Such agreement follows from the real chart identities, sweep and differentiability hypotheses of \lean{MovingSweepChart}{sweepMetric_real}. The central Gram determinant is then nonzero there. By compactness its modulus has positive minimum $4c$. Shrink the neighbourhood so the central modulus exceeds $2c$ and restrict the windings so its change is less than $c$. The inverse Gram matrix is therefore bounded and Lipschitz by the reciprocal and product estimates (\lean{MovingSweepMetric}{SweepLip.metric}). This proves analyticity and pairwise Lipschitz bounds for all four metric entries on a common open neighbourhood of the cell for nearby windings (\lean{MovingSweepGuard}{PinnedStrip.near_metric}).
+
+This local statement assumes the complex charts and coverage. The physical application still requires these inputs, passage to a periodic strip, the potential derivative lifts, uniform scalar and discriminant bounds and the full tube estimates with the stated order of choices.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
