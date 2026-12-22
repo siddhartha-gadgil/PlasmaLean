@@ -1117,3 +1117,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,617 project modules. The in
 The arbitrary height need not describe a magnetic wall. Its existence and orientation, the test identities for the chosen fields and the physical domain comparison are further requirements.
 
 The targeted Lean 4.36.0 dependency closure covers 1,625 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,973 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Outward normal coordinates on the nested equilibrium
+
+[The choice of side](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSideChoice.lean) uses the bounded nonempty core, its definition as a path component and the two connected collar sides. The inverse function theorem gives a neighbourhood of the entire surface. Both sides cannot be outside the closed core or both inside the core. Reversing the normal if necessary therefore provides the correct sign on a uniform interval.
+
+[The oriented construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallOrientedEndpoints.lean) chooses the first orientation before the shell and carries the second through the matched vacuum pairing for the same equilibrium. The positive ray points outwards, so the stored normal used for the normal component of the surface acceleration points inwards.
+
+A magnetic wall at a suitable height is still required. The result also leaves the physical weak tests, changes of domains and uniform energy estimates to be proved.
+
+The targeted Lean 4.36.0 dependency closure covers 1,631 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,995 project declarations using only standard Lean axioms. The full library was not rebuilt.

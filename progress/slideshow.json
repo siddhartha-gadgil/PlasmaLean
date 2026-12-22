@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-62.md",
+ "report": "2026-12-22-progress-63.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Matched straight angles and variable wall heights",
-   "lead": "The same surface coordinates now carry the winding and vacuum pairing.",
-   "progress": "The chart stretches to a variable positive wall height.",
+   "title": "Outward normal coordinates on the nested equilibrium",
+   "lead": "The two connected sides fill a neighbourhood of each torus.",
+   "progress": "Positive heights lie outside the closed core and negative heights inside.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,625",
+     "value": "1,631",
      "label": "modules in the targeted audit"
     }
    ],

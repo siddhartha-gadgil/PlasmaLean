@@ -1658,6 +1658,12 @@ public import PlasmaLean.Design.CircularWallStretch
 public import PlasmaLean.Design.CircularWallGraphChart
 public import PlasmaLean.Design.CircularWallPullbacks
 public import PlasmaLean.Design.CircularWallGraphPair
+public import PlasmaLean.Design.CircularWallFlip
+public import PlasmaLean.Design.CircularWallSides
+public import PlasmaLean.Design.CircularWallSideChoice
+public import PlasmaLean.Design.CircularWallOriented
+public import PlasmaLean.Design.CircularWallOrientedGraph
+public import PlasmaLean.Design.CircularWallOrientedEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
