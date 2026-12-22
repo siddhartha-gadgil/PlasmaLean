@@ -9,7 +9,7 @@ Write $\Omega_0,\Omega_1,\Omega_2$ for the core, the plasma annulus and the vacu
  \sigma_{ij}\int_{\Sigma_j} f_j\,\alpha(Y_i)\,\dd S,\qquad
  \sigma_{ij}=\begin{cases}+1&i=j,\\-1&i=j-1.\end{cases}
 \end{equation}
-We use all $C^1$ closed one-forms up to the boundary, independently on each region. This regularity suffices for the pairing argument and allows transport by $C^2$ diffeomorphisms. The wall is fixed. We prove an estimate for all $L^2$ data satisfying \eqref{stackflux}, even when they are not induced by a displacement. Set
+We use all $C^1$ closed one-forms up to the boundary, independently on each region. This regularity suffices for the pairing argument and allows transport by $C^2$ diffeomorphisms. The wall is fixed. Proposition~\ref{wallactualflux} below verifies all three identities for the constructed equilibrium and compatible paths when the tests are defined on neighbourhoods of the respective closed regions. We prove an estimate for all $L^2$ data satisfying \eqref{stackflux}, even when they are not induced by a displacement. Set
 \[
  E=\sum_{i=0}^2\|Q_i\|_{L^2(\Omega_i)}^2,\qquad
  D=\sum_{j=1}^2\|f_j\|_{L^2(\Sigma_j)}^2.
@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. Theorem~\ref{wallthreebulk} below gives all three mapped regional data for smooth paths. Theorem~\ref{wallgraphlimit} includes the sweeps when the paths admit compatible normal graphs. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ for these paths still requires the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. Theorem~\ref{wallthreebulk} below gives all three mapped regional data for smooth paths. Theorem~\ref{wallgraphlimit} includes the sweeps when the paths admit compatible normal graphs. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ for these paths still requires quantitative component bounds for the Euclidean flux identities of Proposition~\ref{wallactualflux}. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -1210,3 +1210,41 @@ Now assume the component pairing identities and bounds above for the actual dens
  W_*\ge E/2+P_*,\qquad A\le K'W_* .
 \]
 If any of $E,P_*,A$ is positive then $W_*>0$, and the limit yields $\Delta(s)>\tfrac12 W_*s^2$ for every sufficiently small nonzero $s$ along this path. The neighbourhood may depend on the path. Verifying the pairing hypotheses with the required thicknesses remains open. The argument gives no strict growth conclusion when all three quantities vanish.
+
+\subsection{The closed-form flux identities for the constructed equilibrium}
+
+\begin{proposition}\label{wallactualflux}
+Use the equilibrium, wall and compatible paths of Corollary~\ref{wallcompatiblelimit}. Return to the indexing in \eqref{stackflux}, so $\Omega_0=D_1$, $\Omega_1=D_2$, $\Omega_2=\mathcal D$, and $Y_0,Y_1,Y_2$ are the three physical fields in that order. Put
+\[
+ Q_0=\dot A_1,\qquad Q_1=\dot A_2,\qquad Q_2=\Pi_{\mathcal D}b_0,\qquad
+ f_j=u_j .
+\]
+For each region choose a $C^1$ closed one-form $\alpha_i$ on a neighbourhood of $\overline{\Omega_i}$, independently of the other choices. With
+$S_{ij}=\int_{\Sigma_j} f_j\,\alpha_i(Y_i)\,\dd S$ for each incident pair, we have
+\[
+ \int_{\Omega_0}\alpha_0(Q_0)=-S_{01},\qquad
+ \int_{\Omega_1}\alpha_1(Q_1)=S_{11}-S_{12},\qquad
+ \int_{\Omega_2}\alpha_2(Q_2)=S_{22}.
+\]
+These integrals use physical volume and surface area without normalization. The identities alone require only matching normal velocities across each sheet, in addition to the smooth path and fixed wall conditions.
+\end{proposition}
+
+\begin{proof}
+Write $\Omega,Y,\alpha,\Xi_s$ for one region, its field, test and motion. For sufficiently small $s$ the segments joining $x$ to $\Xi_s x$ for $x\in\overline\Omega$ lie in the test neighbourhood. Integrating $\alpha$ along these segments gives a single-valued function with differential $\Xi_s^*\alpha-\alpha$, as one sees using local primitives. The integral of this exact form against $Y$ vanishes by the localized weak tangency law (\lean{WallLocalNoThrough}{local_noThrough}, \lean{WallRegionField}{CurvedStack.region_fields}). Changing variables gives
+\[
+ \int_\Omega J_s\,\alpha_{\Xi_s x}
+ \big((\mathcal P_{\Xi_s}Y)(\Xi_s x)-Y(\Xi_s x)\big)\,\dd x
+ =\int_\Omega\alpha(Y)-\int_{\Xi_s(\Omega)}\alpha(Y)
+\]
+by \lean{WallPlasmaTestChange}{plasma_test_identity}. In the plasma regions division by $s$ and passage to the limit on the left give the indicated volume pairings. The vector difference vanishes at zero and its difference quotient is uniformly bounded on the compact closure (\lean{WallPlasmaTestRate}{plasma_test_rate}, \lean{WallPlasmaTestChange}{plasma_test_change}).
+
+In the vacuum use the frozen pushforward in the same integral. Its vector difference multiplied by $J_s$ equals
+\[
+ D\Phi_s(x)\big(Y(x)-(\mathcal P_{\Phi_s^{-1}}Y)(x)\big).
+\]
+Thus its first derivative is $b_0$ since $D\Phi_0=I$ and the bracket vanishes at zero. Projection preserves pairing with every closed test by the definition of $\Pi_{\mathcal D}$ (\lean{WallVacuumTestChange}{SmoothPath.reference_eq}, \lean{WallVacuumTestChange}{SmoothPath.vacuum_test_change}). This uses neither a derivative of the minimizing field nor a boundary trace of $Q_2$.
+
+For the right side, the gain of a core in the integral of a continuous scalar $P$ has derivative $\int_{\Sigma_j} f_j P\,\dd S$. Indeed integrate first along each oriented normal segment. Division by $s$ leaves the endpoint value times the outward speed in the limit, with a uniform bound from compactness and the height estimate (\lean{WallLineRate}{line_rate}, \lean{WallScalarLayerRate}{scalar_layer_rate}, \lean{WallChangeRate}{change_rate}, \lean{WallFaceSweep}{CurvedFace.face_sweep}). Here the outward normal is $-N_j$. Take $P=\alpha_i(Y_i)$ locally at each face. The volume difference above is the negative of the gain. The middle region gains at its outer face and loses at its inner face, and the vacuum has a fixed wall. This gives the three signs by \lean{WallPlasmaFlux}{CurvedFace.core_flux}, \lean{WallPlasmaFlux}{CurvedFace.middle_flux} and \lean{WallVacuumFlux}{CurvedFace.vacuum_flux}. Use the common normal speeds to combine the results (\lean{WallStackFlux}{stack_flux}, \lean{WallFluxShellStack}{RateShellStack.flux}, \lean{WallFluxShellEndpoints}{flux_shell_endpoints}).
+\end{proof}
+
+The three identities now hold for the variations appearing in the physical energy limit. Deriving the collar pairing estimates with constants in the required order remains a separate step towards coercivity.
