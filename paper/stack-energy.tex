@@ -313,4 +313,34 @@ The inner face and its pairing constant determine the first threshold. Only the 
 
 To compare with the physical energy formula above, recall our sign convention $\mathrm{II}(v,v)=v\cdot\nabla_v n$ for the normal $n$ pointing into the next region. Differentiating $n\cdot DK\,U=0$ gives $n\cdot D^2K[U,U]=-\mathrm{II}(DK\,U,DK\,U)$. Thus choose $N=-n$ on each face. The conditional bound allows either sign of the unit normal. For a common field amplitude $L$, the physical surface integrals are $L^2(2\pi)^2$ times the terms $\mathcal S_j$. Accordingly $W_*$ corresponds to $2\mu_0\delta W/[L^2(2\pi)^2]$, with the bulk and compression energies divided by the same factor.
 
-The formal result estimates the displayed quadratic expression. Applying it to ideal variations still requires deriving the physical second variation, identifying the component pairings with the Euclidean flux identities including the closed angular form, and proving the bounds on the pullback coefficients in the stated order. One must also justify passage to perturbed configurations. Stability for the constructed equilibria remains outside this formal result.
+\paragraph{Second variation after subtraction.}
+The surface terms can be recovered directly from the work done in the two moving slabs. On each actual interface \lean{WallBalanced}{CurvedStack.balanced} supplies vacuum fields $X,Y$ locally on both sides, in units of $L$, with $(|Y|^2-|X|^2)/2=t$ on the interface for $t$ equal to the physical pressure drop times $\mu_0/L^2$. Put
+\[
+ D_z(r)=\tfrac12(|Y|^2-|X|^2)(K(z)-rN(z))-t .
+\]
+Then $D_z(0)=0$ and $D_z'(0)=B_N(z)$. Indeed, differentiate $X\circ K=DK\,U$ along $U$ and pair with $N$. The term involving $DU$ drops out, giving $N\cdot DX\,X=N\cdot D^2K[U,U]$. Since $X$ is curl free, $\nabla(|X|^2/2)=DX\,X$. Taking the derivative along $-N$ and subtracting in the indicated order gives the asserted sign (\lean{WallAcceleration}{acceleration_bend}, \lean{WallPressureBend}{pressure_bend}, \lean{WallPressureDerivative}{pressure_derivative}). This is a local calculation for the chosen normal.
+
+In \lean{WallMotion}{CurvedFace.Motion}, for almost every $z$ the signed height satisfies $h_z(0)=0$, $h_z'(0)=u(z)$ with $u$ continuous, and the relative volume factor $a_z$ is continuous near zero with $a_z(0)=1$. Define
+\[
+ A(s)=\left\langle 2d(z)\int_0^{h_z(s)} D_z(r)a_z(r)\,dr\right\rangle .
+\]
+The expression inside the brackets divided by $s^2$ tends to $d(z)B_N(z)u(z)^2$ for either sign of the height, by integration of the linear term in $r$ (\lean{WallSlab}{normal_slab_local}, \lean{WallSlabLimit}{slab_limit}). Assuming measurability and an integrable majorant for these quotients for all sufficiently small nonzero $s$, dominated convergence yields $A(s)/s^2\to\mathcal S(u)$ by \lean{WallSurfaceMeasure}{term_eq} and \lean{WallMotion}{Motion.limit}.
+
+For two such motions assume that the subtracted bulk term satisfies $b(s)/s^2\to E+P_*$. With the ordered thickness thresholds and component pairing hypotheses above, \lean{WallMotionEnergy}{motion_energy} gives
+\[
+ \Delta(s)=b(s)+A_i(s)+A_o(s),\qquad
+ \Delta(s)/s^2\longrightarrow W_*\ge E/2+P_* ,
+\]
+with the same half derivative control. If $E+P_*>0$, then along this fixed path $\Delta(s)>(E/4+P_*/2)s^2$ for all sufficiently small nonzero $s$. The neighbourhood can depend on the path. This gives no strict bound when $E+P_*=0$.
+
+A separate lemma, \lean{WallBulkLimit}{bulk_limit}, supplies a way to verify the bulk limit. For $\gamma>1$ it gives
+\[
+\begin{aligned}
+ &\frac1{s^2}\left(\int J_s|Z_s|^2\,dm+
+ 2\mu\int\left[p\frac{V_s^{1-\gamma}-1}{\gamma-1}+p(V_s-1)\right]d\nu\right)\\
+ &\hspace{3em}\longrightarrow \int |Q|^2\,dm+\mu\gamma p\int D^2\,d\nu .
+\end{aligned}
+\]
+Here almost everywhere $Z_0=0$, $Z'_0=Q$, $J_0=V_0=1$, $J$ is continuous at zero and $V'_0=D$. The magnetic and adiabatic integrands divided by $s^2$ must again be measurable and separately dominated by integrable functions for small nonzero $s$. The linear adiabatic term cancels before passage to the limit.
+
+To apply this result to physical paths one must still use the flux and volume constraints to identify $\Delta(s)$ with $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ after subtraction, justify the outward orientation, normal graphs, volume factors and domination, and verify the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
