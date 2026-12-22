@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires verification of the bulk limits (see Theorem~\ref{wallprojectionlimit} for the vacuum term), domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -1006,3 +1006,58 @@ For either field the integral of $du$ against its box flux vanishes. The remaini
 \end{proof}
 
 The formulas recover the two flux values from volume pairings for $v\in L^2(E)$. They require no classical traces of $v$ on cuts. Boundary regularity and differentiability with respect to the displacement remain open in Lean.
+
+\subsection{The vacuum bulk limit by projection on the fixed shell}
+
+The vacuum contribution at zero pressure is a squared distance on a moving domain. Its quadratic limit can be computed on $\mathcal D$ without differentiating the minimizing field. Write $\mathcal P_\Phi$ for the Piola pushforward
+\[
+ (\mathcal P_\Phi Z)(\Phi x)=\frac{D\Phi(x)Z(x)}{|\det D\Phi(x)|}.
+\]
+On any compact region $A$ denote by $\Pi_A$ the orthogonal projection in $L^2(A)$ onto the closed span of $\mathcal S(A)$, the orthogonal complement of the fields with all moments zero.
+
+\begin{theorem}\label{wallprojectionlimit}
+Let $\mathcal D\subset U$ be compact and $Y$ vacuum on $U$. For all sufficiently small nonzero $s$ let $\Phi_s$ be an ambient $C^2$ diffeomorphism with $C^2$ inverse and $E_s=\Phi_s(\mathcal D)\subset U$. Write $v_s$ for the minimum on $E_s$ at the moments of $\mathcal P_{\Phi_s}Y$. Suppose $K_s\to1$ and
+\[
+ |D\Psi(x)w|^2\le K_s|\det D\Psi(x)|\,|w|^2
+\]
+for every $w$, both for $\Psi=\Phi_s$ on $\mathcal D$ and for $\Psi=\Phi_s^{-1}$ on $E_s$. Assume
+\[
+ b_s=\frac{Y-\mathcal P_{\Phi_s^{-1}}Y}{s}\longrightarrow b_0
+ \quad\text{in }L^2(\mathcal D).
+\]
+Then
+\[
+ \lim_{s\to0}\frac{1}{s^2}\int_{E_s}|v_s-Y|^2
+ =\|\Pi_{\mathcal D}b_0\|_2^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+For $B\in L^2(A)$ let $m_A(B)$ be the least squared norm among fields with its moments. By orthogonal projection $m_A(B)=\|\Pi_A B\|_2^2$ (\lean{WallShellProjection}{ShellProjection}, \lean{WallProjectionLimit}{projection_exists}). Since $Y$ is a closed test on $E_s$, it is fixed by $\Pi_{E_s}$. Thus with $R_s=\mathcal P_{\Phi_s}Y-Y$ we have
+\[
+ e_s:=\int_{E_s}|v_s-Y|^2=m_{E_s}(R_s)
+\]
+by \lean{WallMomentCost}{LeastShell.relative_cost}.
+
+The Piola pushforward preserves equality of moments. Indeed for a closed test $F$ near $\Psi(A)$, the form $\Psi^*F$ is closed and $C^1$ near $A$ by \lean{WallPullClosed}{ClosedTest.pull}, and
+\[
+ \int_{\Psi(A)}(\mathcal P_\Psi Z)\cdot F
+ =\int_A Z\cdot\Psi^*F
+\]
+by \lean{WallPushMoments}{push_integral}. Moreover the stretch inequality gives
+\[
+ \|\mathcal P_\Psi Z\|_2^2
+ =\int_A\frac{|D\Psi(x)Z(x)|^2}{|\det D\Psi(x)|}\,dx
+ \le K_s\|Z\|_2^2 .
+\]
+Hence transporting a minimizing competitor bounds the new minimum by $K_s$ times the old one (\lean{WallPushNorm}{push_norm}, \lean{WallPushMoments}{Moments.push}, \lean{WallMomentCost}{MomentCost.transport}).
+
+The two pushforwards are inverse, so $\mathcal P_{\Phi_s^{-1}}(R_s/s)=b_s$ by \lean{WallPushInverse}{push_inverse}. Apply the bound in both directions and use quadratic scaling (\lean{WallScaleCost}{MomentCost.scale}, \lean{WallCostBounds}{cost_bounds}). For small $s$ we obtain
+\[
+ \frac{\|\Pi_{\mathcal D} b_s\|_2^2}{K_s}
+ \le \frac{e_s}{s^2}\le K_s\|\Pi_{\mathcal D} b_s\|_2^2 .
+\]
+The fixed projection is contractive, so both bounds tend to the asserted limit (\lean{WallProjectionLimit}{projected_limit}, \lean{WallVacuumCostLimit}{vacuum_cost_limit}, \lean{WallMinimumBulkLimit}{minimum_bulk_limit}).
+\end{proof}
+
+Only the explicit field $Y$ enters the difference quotient. Applying this criterion to an admissible motion still requires verifying the two distortion bounds and convergence of that quotient. For the normalized energy comparison the displayed limit is divided by $(2\pi)^2L^2$.
