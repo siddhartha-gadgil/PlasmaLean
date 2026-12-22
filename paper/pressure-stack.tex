@@ -1341,7 +1341,33 @@ In \lean{MovingRealReturn}{real_return_construction} this triple precedes the di
  W_*(a_1)\ \Longrightarrow\ \text{cancelling return}.
  \end{array}
 \]
-Only the sample bound, complex margin, Lipschitz constant and strip width remain to be matched in this reduction. Substituting $a_2$ for $a_1$ after selection could change the settings and required size of $L$. Exact cancellation remains conditional.
+Substituting $a_2$ for $a_1$ after selection could change the settings and required size of $L$. We next reduce the comparison to two constants.
+
+\paragraph{One common strip and one common bound.}
+Write $\mathcal C(a;b,N)$ for the periodic data of the selected family on the exponent-three retained window $|\nu-x|\le a$ with divisor constant $\gamma'$, on the strip $|\Im z_j|<b$, with the following bounds. For each of the six functions $F=\alpha,\zeta,\chi,e,P,Q$, require
+\[
+ |F_\nu(z)|\le N,\qquad
+ |F_\nu(z)-F_{\nu'}(z)|\le N|\nu-\nu'|
+\]
+for all retained pairs in the window (\lean{MovingControlledData}{ControlledData}). The norm and Lipschitz bounds use the same $N\ge1$. On a given strip the maximum of the six available constants and one suffices (\lean{MovingControlledExists}{control_exists}).
+
+Use $B=2C_0$ in the preceding real triple. At the centre the real bounds are then $2\lambda,B/2$. By \lean{MovingControlledNear}{PeriodicData.controlled_near} the real bounds $\lambda,B$ hold on a sufficiently small positive winding window. Restriction preserves the same $b,N$. In particular no common lower bound on this winding radius is necessary.
+
+Given $b,N$ in advance, the zero-increment discriminant has modulus at most $N^2+2N^4$. Apply the narrowing argument to this discriminant and to $\chi$. On a smaller strip of width $h>0$ chosen from $b,N,\lambda,B$, the lower bounds on their real parts are at least
+\[
+ \mu_*=\tfrac12\min(\lambda^2/B,\lambda^2).
+\]
+The same margin holds for the discriminant at the nonnegative increment (\lean{MovingControlledData}{controlled_narrow}). Since $t-u^3\le1$, the sample and its winding Lipschitz constant are bounded by $N$ in the maximum norm. Hence \lean{MovingControlledWindow}{controlled_window} and \lean{MovingControlledAchieved}{controlled_achieved} supply the earlier window with analytic constants $(N,\mu_*,N,h)$. These constants can all be specified before selecting the amplitude.
+
+Thus in \lean{MovingControlledReturn}{controlled_return_construction} one chooses $\gamma'$ as above and prescribes only $b_1>0$ and $N_1\ge1$. With the same pressure, current and amplitude requirements the selected family has a positive winding radius $a_0$ and satisfies
+\[
+ \begin{aligned}
+ &\exists b_2>0,\ N_2\ge1\quad \mathcal C(a_0;b_2,N_2),\\
+ &\big(\exists\,0<a'\le a_0\quad\mathcal C(a';b_1,N_1)\big)
+    \ \Longrightarrow\ \text{cancelling return}.
+ \end{aligned}
+\]
+The remaining issue is to control the six functions with a strip width and bound fixed before amplitude selection, even if the winding radius must shrink afterwards. Exact cancellation on the displaced surface remains conditional.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
