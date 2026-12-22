@@ -2139,6 +2139,12 @@ public import PlasmaLean.Design.CircularMovingControlledNear
 public import PlasmaLean.Design.CircularMovingControlledAchieved
 public import PlasmaLean.Design.CircularMovingControlledExists
 public import PlasmaLean.Design.CircularMovingControlledReturn
+public import PlasmaLean.Design.CircularMovingFlowChart
+public import PlasmaLean.Design.CircularMovingFlowCommon
+public import PlasmaLean.Design.CircularMovingFlowStep
+public import PlasmaLean.Design.CircularMovingFlowMatch
+public import PlasmaLean.Design.CircularMovingFlowShort
+public import PlasmaLean.Design.CircularMovingBoundedSweep
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

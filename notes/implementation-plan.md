@@ -5353,3 +5353,11 @@ The targeted Lean 4.36.0 dependency closure covers 2,102 project modules. The in
 [The controlled window theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingControlledAchieved.lean) chooses the complex margin and output strip before the family is selected. Uniform input bounds as the pressure scale varies remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 2,108 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,220 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Uniform short flows and complex sweep neighborhoods
+
+[The short flow theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingFlowShort.lean) selects the radius, displacement bound and field tolerance uniformly on compact input sets mapping into the half collar with positive reference angular speed. [The transport argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingFlowMatch.lean) identifies the analytic step along real solution curves staying inside the ball.
+
+[The sweep domain](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingBoundedSweep.lean) uses a common strip, slope bound, frequency bound and travel chart clearance. [The sweep estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSweep.lean) exposes its norm and frequency Lipschitz constant. Extending the local step across a full turn and proving common chart and launch bounds remain necessary in this approach.
+
+The targeted Lean 4.36.0 dependency closure covers 2,114 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,256 project declarations using only standard Lean axioms. The full library was not rebuilt.

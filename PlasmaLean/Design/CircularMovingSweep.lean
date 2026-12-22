@@ -47,7 +47,7 @@ def sweepLift {E : Type} (d : SectionWitness F R z ι) (Y : ℝ → ℂ → Angl
 variable {E : Type} [NormedAddCommGroup E] {W : Set ℝ} {U : Set Angles}
   {Y : ℝ → ℂ → Angles} {γ b D δ : ℝ} {T : Plane → Plane}
 
-theorem PinnedStrip.sweep {G : ℂ × Angles → E} {S : Set (ℂ × Angles)}
+theorem PinnedStrip.sweep_bound {G : ℂ × Angles → E} {S : Set (ℂ × Angles)}
     (h : PinnedStrip T H f (offset d x) γ r b D δ Y)
     (win : ∀ y ∈ W, |offset d y-offset d x| < δ ∧ offset d y/(2*π) ∈ retained γ 6)
     (ins : ∀ y ∈ W, ∀ z ∈ U, |((y:ℂ)*z.2-z.1).im| < b ∧ (z.2,sweepArg d Y y z) ∈ S)
@@ -55,9 +55,11 @@ theorem PinnedStrip.sweep {G : ℂ × Angles → E} {S : Set (ℂ × Angles)}
     (sl : ∀ y ∈ W, ∀ t : ℂ, |t.im| < b → ‖deriv (Y (offset d y)) t‖ ≤ A)
     (bd : ∀ p ∈ S, ‖G p‖ ≤ M)
     (lip : ∀ p ∈ S, ∀ q ∈ S, ‖G p - G q‖ ≤ M * ‖p-q‖) :
-    SweepLip W U (sweepLift d Y G) := by
+    let C := max M (M*(A*M+D*(2*π)))
+    (∀ y ∈ W, ∀ z ∈ U, ‖sweepLift d Y G y z‖ ≤ C) ∧
+    ∀ y ∈ W, ∀ x ∈ W, ∀ z ∈ U, ‖sweepLift d Y G y z - sweepLift d Y G x z‖ ≤ C*|y-x| := by
   let C := M*(A*M+D*(2*π))
-  refine ⟨max M C,le_max_of_le_left pm,fun y wy z uz =>
+  refine ⟨fun y wy z uz =>
     (bd _ (ins y wy z uz).2).trans (le_max_left _ _),?_⟩
   intro y wy v wv z uz
   have cv : Convex ℝ {t : ℂ | |t.im| < b} := by
@@ -82,6 +84,17 @@ theorem PinnedStrip.sweep {G : ℂ × Angles → E} {S : Set (ℂ × Angles)}
     ((add_le_add a bnd).trans ?_)) pm
   exact (add_le_add (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (tm z uz) (abs_nonneg _)) pa) le_rfl).trans_eq (by ring)
+
+theorem PinnedStrip.sweep {G : ℂ × Angles → E} {S : Set (ℂ × Angles)}
+    (h : PinnedStrip T H f (offset d x) γ r b D δ Y)
+    (win : ∀ y ∈ W, |offset d y-offset d x| < δ ∧ offset d y/(2*π) ∈ retained γ 6)
+    (ins : ∀ y ∈ W, ∀ z ∈ U, |((y:ℂ)*z.2-z.1).im| < b ∧ (z.2,sweepArg d Y y z) ∈ S)
+    {A M : ℝ} (pa : 0 ≤ A) (pm : 0 ≤ M) (tm : ∀ z ∈ U, ‖z.2‖ ≤ M)
+    (sl : ∀ y ∈ W, ∀ t : ℂ, |t.im| < b → ‖deriv (Y (offset d y)) t‖ ≤ A)
+    (bd : ∀ p ∈ S, ‖G p‖ ≤ M)
+    (lip : ∀ p ∈ S, ∀ q ∈ S, ‖G p - G q‖ ≤ M * ‖p-q‖) :
+    SweepLip W U (sweepLift d Y G) := by
+  exact ⟨_,le_max_of_le_left pm,h.sweep_bound win ins pa pm tm sl bd lip⟩
 
 theorem PinnedStrip.sweep_analytic [NormedSpace ℂ E] {G : ℂ × Angles → E}
     (h : PinnedStrip T H f (offset d x) γ r b D δ Y)
