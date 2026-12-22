@@ -1039,3 +1039,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,543 project modules. The in
 The inward flux estimate may use a separate fixed collar. Only the outward estimate is used for the small low modes. The mean pairing, the density hypotheses, the bulk flux bounds and the lower bound on the second variation remain inputs.
 
 The targeted Lean 4.36.0 dependency closure covers 1,546 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,451 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — The energy criterion for continuous densities
+
+[The density theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallDensityEnergy.lean) replaces the abstract assumptions on the Fourier coefficients and dual norm by proofs for continuous complex densities. Parseval in each variable, with dominated summation across the other integral, yields the exact squared norm on the angular cell. Cauchy–Schwarz supplies the dual estimate. Only the restriction of the linear functional to continuous tests is used for flux.
+
+The remaining inputs are integral flux estimates in collar coordinates, the separate mean estimates and the lower bound for the physical second variation.
+
+The targeted Lean 4.36.0 dependency closure covers 1,551 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,472 project declarations using only standard Lean axioms. The full library was not rebuilt.

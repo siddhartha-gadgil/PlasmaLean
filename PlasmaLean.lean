@@ -1579,6 +1579,11 @@ public import PlasmaLean.Design.CircularWallClockEnergy
 public import PlasmaLean.Design.CircularWallConstant
 public import PlasmaLean.Design.CircularWallThickness
 public import PlasmaLean.Design.CircularWallThinEnergy
+public import PlasmaLean.Design.CircularWallParsevalOne
+public import PlasmaLean.Design.CircularWallDensity
+public import PlasmaLean.Design.CircularWallParsevalFull
+public import PlasmaLean.Design.CircularWallDensityFlux
+public import PlasmaLean.Design.CircularWallDensityEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
