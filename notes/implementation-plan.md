@@ -4927,3 +4927,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,586 project modules. The in
 The outer vacuum requires a different argument because the transported field may vary with fixed cuts. The signed volume changes, component controls and physical realization of the paths are also still open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 1,594 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,802 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Vacuum pairing from two conserved cut fluxes
+
+[Vacuum transport](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallVacuumCuts.lean) compares two product charts by contracting each to the same equilibrium surface inside the vacuum extension. Curl symmetry converts the derivative to a periodic gradient. For continuous fluxes annihilating such gradients, the surface potential leaves only its two periods. Fubini identifies their coefficients with integrated cut fluxes.
+
+[Reference coordinates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallVacuumPair.lean) recover the magnetic cross pairing for the exterior branch of the curved stack under the stated flux pullback equations and injectivity of the reference chart on the open cell. The parameter seams and their images have zero volume. This step includes the Jacobian and uses the same exterior field as the equilibrium.
+
+The admissible charts, their flux regularity, signed sweep identities and uniform component estimates must still be realized. The argument currently uses continuous fluxes in the charts and makes no assertion about arbitrary square-integrable vacuum variations.
+
+The targeted Lean 4.36.0 dependency closure covers 1,606 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,859 project declarations using only standard Lean axioms. The full library was not rebuilt.

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Vacuum pairing from two conserved cut fluxes](2026-12-22-progress-60.md)
+
 [22 December 2026 — Conserved magnetic pairings in both plasma regions](2026-12-22-progress-59.md)
 
 [22 December 2026 — Finite energy comparison for three regions](2026-12-22-progress-58.md)

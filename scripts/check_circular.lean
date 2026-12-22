@@ -124,6 +124,7 @@ import PlasmaLean.Design.CircularWallCurvedEndpoints
 import PlasmaLean.Design.CircularWallMotionEnergy
 import PlasmaLean.Design.CircularWallPathEnergy
 import PlasmaLean.Design.CircularWallFrozen
+import PlasmaLean.Design.CircularWallVacuumPair
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1317,6 +1318,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.shell_noThrough
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.transported_pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedStack.conserves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.collapse_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.period_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SameCuts.integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.retract_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.vacuum_cuts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedStack.cut_pairing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.box_equiv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.cell_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.seam_null
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.reference_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedStack.vacuum_pairing
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

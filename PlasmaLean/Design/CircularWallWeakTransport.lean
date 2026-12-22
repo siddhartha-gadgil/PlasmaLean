@@ -22,8 +22,10 @@ open scoped ComplexConjugate
 open MeasureTheory
 
 
-theorem weak_transport {K : Set Space} {ν : Measure Space} [IsFiniteMeasure ν]
-    {F G : ℝ → Space → ℝ} (cp : IsCompact K) (supp : ∀ᵐ x ∂ν, x ∈ K)
+theorem weak_transport {E : Type*} [TopologicalSpace E] [MeasurableSpace E]
+    [SecondCountableTopology E] [BorelSpace E] [T2Space E]
+    {K : Set E} {ν : Measure E} [IsFiniteMeasure ν]
+    {F G : ℝ → E → ℝ} (cp : IsCompact K) (supp : ∀ᵐ x ∂ν, x ∈ K)
     (cg : ContinuousOn (Function.uncurry G) (Icc (0:ℝ) 1 ×ˢ K))
     (df : ∀ x ∈ K, ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt (fun s => F s x) (G t x) t)
     (zero : ∀ t ∈ Icc (0:ℝ) 1, (∫ x, G t x ∂ν) = 0) (i : Integrable (F 0) ν) :
