@@ -538,4 +538,33 @@ has norm at most $C$. Where the Taylor remainder of $P$ for the update is bounde
  \le C\big(p_\sigma(A+2AB)+V+2AW\big)+J,\qquad
  \widetilde Z(0)=Z(0).
 \]
-This is \lean{WallTranslatedFrame}{FrameStep.translated_remainder} and \lean{WallTranslatedStep}{translated_step}. Iteration still requires estimates for the column errors and remainder, control of the frame and strip through successive corrections, convergence and parameter continuity. The canonical frame and the translated family must also be realized for the final physical return.
+This is \lean{WallTranslatedFrame}{FrameStep.translated_remainder} and \lean{WallTranslatedStep}{translated_step}.
+
+\paragraph{Convergence for one frequency and initial point.}
+Fix $\Omega$ with the divisor bound above, a reference curve $Z$, and a final strip width $\rho>s$. A trial $(X,v)$ of radius $d$ and error $e$ on width $t$ consists of a holomorphic curve real on the real line, with $X(0)=Z(0)$, and a real constant vector $v$. The curve and return satisfy the degree-one lift identities, and
+\[
+ \max\{|v|,\|X-Z\|_t,\|X'-Z'\|_t\}\le d,\qquad
+ \|P\circ X+v-X_+\|_t\le e .
+\]
+These are the data of \lean{WallTrial}{WallTrial}. Fix $0<\sigma\le1$. For every trial of radius $d$ on any strip $\rho\le t\le\rho+6\sigma$, assume \lean{WallCanonicalData}{CanonicalData} with common bounds $M\ge2$, $0\le\varepsilon\le1/4$, $J\ge0$ and $R>0$. In particular $\det DP(X)=1$, the tangent, reciprocal horizontal slope, return derivative and shear have norm at most $M$, and $\|X'-(1,0)\|_t\le\varepsilon$. The frame data satisfy the reality and period conditions. On the closed balls of radius $R$ about the trial curve the return and its derivative are complex differentiable with $\|D^2P\|\le J$. A finite residual bound for the untranslated return suffices, since adding $v$ preserves the frame estimates and supplies the trial residual bound (\lean{WallAddTranslation}{CanonicalData.add_translation}).
+
+Keep $0<s\le1$ and $M p_s(\varepsilon)\le1/4$ fixed. The forcing components are bounded by $2M^4e$ and the frame column errors by $3M^4e/\sigma$ on a narrower strip. Three factors of $\sigma^{-7}$ enter the largest correction. More precisely, for a uniform $K\ge1$ put
+\[
+ D=4M^6K,\qquad A=12KM^8+JD^2 .
+\]
+If $De/\sigma^{21}\le R$ and $2\sigma<t$, \lean{WallCanonicalStep}{canonical_step} bounds each of the curve and translation increments by $De/\sigma^{21}$ and the new residual by $Ae^2/\sigma^{42}$ on width $t-2\sigma$. Here the Taylor term uses the second derivative bound, and the column contribution loses only $\sigma^{-22}$. Cauchy's estimate after a further loss of $\sigma$ bounds the derivative increment by $De/\sigma^{22}$.
+
+Start on width $\rho+6\sigma$ with radius $d-a$, $0<a\le R$, and error $e\ge0$ satisfying
+\[
+ Ae\le \sigma^{42}/2^{44},\qquad De\le a\sigma^{22}/2 .
+\]
+With $\sigma_n=\sigma 2^{-n}$ and $e_n=e\,2^{-44n}$, these inequalities give
+\[
+ Ae_n^2/\sigma_n^{42}\le e_{n+1},\qquad
+ De_n/\sigma_n^{22}\le a\,2^{-n-1}.
+\]
+Thus at step $n$ the width is $\rho+6\sigma_n$ and the radius allowance is $d-a2^{-n}$ (\lean{WallSchedule}{wall_schedule}, \lean{WallRun}{wall_run}). The translations converge and the curves converge uniformly on the final strip with derivatives converging locally. Continuity in the common tubes allows passage to the limit (\lean{WallTrialLimit}{wall_trial_limit}). Consequently \lean{WallSolve}{wall_solve} supplies an exact trial of radius $d$ on width $\rho$,
+\[
+ P\circ X_\infty+v_\infty=X_{\infty,+},\qquad X_\infty(0)=Z(0).
+\]
+The result allows a nonzero translation. To use the selection argument we still need the stated parameter continuity, normalization and intersections. The uniform canonical hypotheses and starting trials must also be realized for the physical exterior return.
