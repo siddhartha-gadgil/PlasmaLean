@@ -891,4 +891,44 @@ by the reference weak law (\lean{WallFrozenDiv}{frozen_div}). With $Q=\Phi\circ 
 Thus $Z=Z'$ throughout the closed box by nonsingularity. In particular \eqref{walltwocuts} holds by \lean{WallFrozenCuts}{frozen_cuts}. Apply Corollary~\ref{wallmappedvacuum} to this field (\lean{WallTrialShell}{MappedShells.trial}, \lean{WallTrialShellStack}{MappedShellStack.trial}, \lean{WallTrialShellEndpoints}{trial_shell_endpoints}).
 \end{proof}
 
-This proves nonemptiness of the class of solenoidal competitors for each such displacement. Frozen transport need not preserve vanishing curl. The vacuum minimization problem and regularity of its solution remain separate.
+This proves nonemptiness of the class of solenoidal competitors for each such displacement. Frozen transport need not preserve vanishing curl. To obtain the weak vacuum equations we minimize with the following volume constraints.
+
+\subsection{The vacuum minimum at fixed closed-form moments}\label{wallhodgemin}
+
+Keep the hypotheses of Corollary~\ref{walltrialvacuum}. Write $E=\Phi(\mathcal D)$ and let $\widetilde B$ denote the frozen competitor. Identify vector fields and one-forms by the Euclidean metric. Let $\mathcal S(E)$ consist of the restrictions to $E$ of all $C^1$ closed one-forms on open neighbourhoods of $E$. The neighbourhood may depend on the form. Prescribe
+\begin{equation}\label{wallmoments}
+ \int_E u\cdot F=\int_E\widetilde B\cdot F\qquad(F\in\mathcal S(E)).
+\end{equation}
+These volume integrals are defined for $u\in L^2(E;\mathbb R^3)$ since $E$ is compact. In particular they make sense without choosing values of $u$ on a cut.
+
+\begin{theorem}\label{wallhodgethm}
+For each permitted displacement sufficiently small on the shell there is a unique minimum $v$ of the squared $L^2$ norm subject to \eqref{wallmoments}. Every admissible $u$ satisfies
+\[
+ \|u\|_2^2=\|v\|_2^2+\|u-v\|_2^2 .
+\]
+The minimum obeys the weak vacuum equations
+\begin{align*}
+ \int_E \nabla\psi\cdot v&=0
+ &&(\psi\in C_c^2(\mathbb R^3)),\\
+ \int_E(\partial_i\varphi\,v_j-\partial_j\varphi\,v_i)&=0
+ &&(\varphi\in C_c^1(\mathbb R^3),\ \operatorname{supp}\varphi\subset E).
+\end{align*}
+Moreover the physical reference field $Y$ satisfies
+\begin{equation}\label{wallhodgepair}
+ \int_E v\cdot Y=\int_{\mathcal D}|Y|^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the real Hilbert space $L^2(E;\mathbb R^3)$ let $K=(\operatorname{span}\mathcal S(E))^\perp$. This is closed and the admissible class is $\widetilde B+K$. With $\Pi_K$ the orthogonal projection, take $v=\widetilde B-\Pi_K\widetilde B$. Then $v\perp K$ and $u-v\in K$, proving the norm identity and uniqueness up to equality almost everywhere (\lean{WallHilbertMin}{hilbert_min}, \lean{WallLeastShell}{least_shell}, \lean{WallLeastPair}{LeastShell.unique}).
+
+For the first weak equation, $\nabla\psi$ is a closed test by symmetry of the Hessian (\lean{WallGradientTest}{gradient_test}). Use \eqref{wallmoments} and the frozen weak law. This test is unrestricted at the boundary, so the identity encodes the zero normal flux condition as well as interior divergence. For the second equation put $z=\partial_i\varphi\,e_j-\partial_j\varphi\,e_i$. For every test $F$, integration by parts gives
+\[
+ \int_E z\cdot F=-\int_E\varphi(\partial_iF_j-\partial_jF_i)=0 .
+\]
+Indeed the integrands vanish off the support of $\varphi$, where no differentiability of $F$ is needed. Thus $z\in K$ and $\langle v,z\rangle=0$ (\lean{WallCurlTest}{curl_test}, \lean{WallWeakShell}{LeastShell.weak}).
+
+Finally take the displacement tolerance small enough that $E\subset U$. Then $Y$ itself is a closed test on the moved shell. Use \eqref{wallmoments} with $F=Y$, change variables by $\Phi$ and apply the frozen competitor pairing to obtain \eqref{wallhodgepair} (\lean{WallLeastPair}{LeastShell.pair}). The application to the equilibrium walls is \lean{WallHodgeShell}{TrialShells.hodge}, \lean{WallHodgeShellStack}{TrialShellStack.hodge} and \lean{WallHodgeShellEndpoints}{hodge_shell_endpoints}.
+\end{proof}
+
+The two scalar cut conditions were verified for the continuous competitor. The formal minimum uses all the moments \eqref{wallmoments}. Lean has yet to identify this class with a formulation using two cut traces for weakly solenoidal $L^2$ fields, or to prove boundary regularity of $v$ or differentiability with respect to the displacement. In particular the theorem treats each displaced domain separately.
