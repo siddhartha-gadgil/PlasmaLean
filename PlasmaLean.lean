@@ -1584,6 +1584,12 @@ public import PlasmaLean.Design.CircularWallDensity
 public import PlasmaLean.Design.CircularWallParsevalFull
 public import PlasmaLean.Design.CircularWallDensityFlux
 public import PlasmaLean.Design.CircularWallDensityEnergy
+public import PlasmaLean.Design.CircularWallPairing
+public import PlasmaLean.Design.CircularWallFirstCost
+public import PlasmaLean.Design.CircularWallBulkPair
+public import PlasmaLean.Design.CircularWallBulkData
+public import PlasmaLean.Design.CircularWallTransfer
+public import PlasmaLean.Design.CircularWallPairingEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-54.md",
+ "report": "2026-12-22-progress-55.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "The energy criterion for continuous densities",
-   "lead": "The test functionals are realized by normalized surface integrals.",
-   "progress": "The energy estimate now takes continuous densities on the two angular cells.",
+   "title": "Energy control from volume and boundary pairings",
+   "lead": "Cauchy–Schwarz now gives the flux bounds from volume and boundary pairings.",
+   "progress": "The toroidal component of the outward pairing supplies the mean estimate.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,551",
+     "value": "1,557",
      "label": "modules in the targeted audit"
     }
    ],

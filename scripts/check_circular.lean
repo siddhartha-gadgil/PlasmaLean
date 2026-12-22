@@ -119,6 +119,7 @@ import PlasmaLean.Design.CircularWallClockTest
 import PlasmaLean.Design.CircularWallClockEnergy
 import PlasmaLean.Design.CircularWallThinEnergy
 import PlasmaLean.Design.CircularWallDensityEnergy
+import PlasmaLean.Design.CircularWallPairingEnergy
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1268,6 +1269,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.density_test
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.density
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.density_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.bulk_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.bulk_first_le
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CollarPair.bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CollarData.bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Transfer.flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.pairings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.pairing_energy
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

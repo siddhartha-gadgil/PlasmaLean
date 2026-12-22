@@ -1039,3 +1039,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,546 project modules. The in
 The remaining inputs are integral flux estimates in collar coordinates, the separate mean estimates and the lower bound for the physical second variation.
 
 The targeted Lean 4.36.0 dependency closure covers 1,551 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,472 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Energy control from volume and boundary pairings
+
+[The pairing criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallPairingEnergy.lean) takes continuous volume and boundary coefficients in a collar chart. It bounds the integrated pairings against derivatives of a test function and the value term used for a cutoff. The far face takes only values and tangential derivatives. The toroidal pairing against one bounds the missing mean. These calculations give the directional and mean inequalities with a common factor of 32.
+
+Deriving these identities and coefficient costs from the physical domains, bounding the signed curvature term and proving the second variation formula remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,557 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,529 project declarations using only standard Lean axioms. The full library was not rebuilt.
