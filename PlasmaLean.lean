@@ -1550,6 +1550,13 @@ public import PlasmaLean.Design.CircularWallParseval
 public import PlasmaLean.Design.CircularWallDamp
 public import PlasmaLean.Design.CircularWallRadial
 public import PlasmaLean.Design.CircularWallCylinder
+public import PlasmaLean.Design.CircularWallSmooth
+public import PlasmaLean.Design.CircularWallMean
+public import PlasmaLean.Design.CircularWallProduct
+public import PlasmaLean.Design.CircularWallMultiplier
+public import PlasmaLean.Design.CircularWallBulk
+public import PlasmaLean.Design.CircularWallWeighted
+public import PlasmaLean.Design.CircularWallFrameExtension
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

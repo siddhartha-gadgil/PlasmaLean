@@ -999,3 +999,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,510 project modules. The in
 These are actual integrals with normalized angular measure on a flat cylinder. The opposite-face estimate gives a way to handle a moving second boundary after the first spacing is fixed. Coordinate changes, the geometric flux inequalities and the physical second variation remain to be verified.
 
 The targeted Lean 4.36.0 dependency closure covers 1,517 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,310 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Weighted tests for the inverse frame
+
+[The weighted extension theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallFrameExtension.lean) applies to the analytic frames of the two pressure sheets. For either coefficient expressing a fixed coordinate direction in the frame, multiply a trigonometric polynomial by that coefficient. Its analytic periodic extension has squared first-order bulk norm at most a fixed multiple of the original polynomial’s squared half-order norm. The opposite-face estimate has the additional inverse-height factor.
+
+The product estimate uses a uniform bound on the coefficient and its first derivatives. The geometry of the actual plasma regions still enters through the transfer of these flat tests to volume flux estimates.
+
+The targeted Lean 4.36.0 dependency closure covers 1,524 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,337 project declarations using only standard Lean axioms. The full library was not rebuilt.
