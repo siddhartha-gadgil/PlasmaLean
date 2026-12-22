@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-111.md",
+ "report": "2026-12-22-progress-112.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Comparing marked metrics on compact sets",
-   "lead": "The discriminant is the square of the second angular velocity on the marked seed.",
-   "progress": "Compactness supplies a common Lipschitz bound for the three pressure coefficients.",
+   "title": "Uniform coefficient bounds and local sweep estimates",
+   "lead": "Lean derives the twist average and its reciprocal bounds from the real domain.",
+   "progress": "A separate suspension estimate controls the complex coefficients near the central real torus.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,037",
+     "value": "2,048",
      "label": "modules in the targeted audit"
     }
    ],

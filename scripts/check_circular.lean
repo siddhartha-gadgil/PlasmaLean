@@ -176,6 +176,7 @@ import PlasmaLean.Design.CircularMovingActual
 import PlasmaLean.Design.CircularMovingPinned
 import PlasmaLean.Design.CircularMovingTuned
 import PlasmaLean.Design.CircularMovingCompare
+import PlasmaLean.Design.CircularMovingUniformReturn
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -674,6 +675,20 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.average
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.compact
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.region_valid
+#print axioms PlasmaLean.Circular.Construction.Flow.uniform_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.sweep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.sweep_analytic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.axis
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.metric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.sweepMetric_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.metric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.slopes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.guard
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.near_metric
+#print axioms PlasmaLean.Circular.Construction.Flow.uniform_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricData.real_domain
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricData.RealBounds.of_marked
 #print axioms PlasmaLean.Circular.CoilControl.Newton.marked_discriminant

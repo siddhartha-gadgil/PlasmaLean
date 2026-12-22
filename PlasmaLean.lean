@@ -2068,6 +2068,17 @@ public import PlasmaLean.Design.CircularMovingReal
 public import PlasmaLean.Design.CircularMovingStraight
 public import PlasmaLean.Design.CircularMovingCompact
 public import PlasmaLean.Design.CircularMovingCompare
+public import PlasmaLean.Design.CircularMovingAverage
+public import PlasmaLean.Design.CircularMovingRegion
+public import PlasmaLean.Design.CircularMovingUniform
+public import PlasmaLean.Design.CircularMovingSweep
+public import PlasmaLean.Design.CircularMovingSweepAlgebra
+public import PlasmaLean.Design.CircularMovingSweepMetric
+public import PlasmaLean.Design.CircularMovingSweepChart
+public import PlasmaLean.Design.CircularMovingSweepControl
+public import PlasmaLean.Design.CircularMovingSweepSlope
+public import PlasmaLean.Design.CircularMovingSweepGuard
+public import PlasmaLean.Design.CircularMovingUniformReturn
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

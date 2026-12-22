@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Uniform coefficient bounds and local sweep estimates](2026-12-22-progress-112.md)
+
 [22 December 2026 — Comparing marked metrics on compact sets](2026-12-22-progress-111.md)
 
 [22 December 2026 — Choosing the divisor bound before the Newton cost](2026-12-22-progress-110.md)
