@@ -1094,7 +1094,7 @@ by \lean{MovingStrip}{shifted_strip} and \lean{MovingStripPin}{pinned_strip}.
 
 For $x\in\mathcal R(\gamma)$ the translated and reflected winding $\Omega(x)/(2\pi)$ satisfies the exponent-three bound and hence the exponent-six bound. When $x$ is sufficiently close to $a$ and distinct from it, uniqueness up to translation identifies the real lift at $\Omega(x)$ with the strictly ordered curve used above. Its side relative to the central graph is invariant under this translation. Apply the shell estimates directly to the normalized lift using its own $C^1$ bound (\lean{MovingStripLaunch}{MovingBranch.pinned}). Thus we may define $K_x$ by sweeping the section chart applied to the real restriction of $Y_{\Omega(x)}$, with the same integer marking $k_0$ (\lean{MovingStripMetric}{stripSurface}, \lean{MovingStripMetric}{PinnedLaunches.physical}). The conclusion under \lean{MovingActual}{MetricWindow} holds for precisely this family by \lean{MovingPinned}{pinned_return_construction}.
 
-The strip width, frequency neighbourhood and Lipschitz constant here can depend on the chosen field and divisor constant. The proof still needs estimates through the sweep and the induced metric on complex angular strips, including the dependence on winding and control as the pressure scale changes. The section estimates alone do not verify the tube or budget bounds in the required order.
+The strip width, frequency neighbourhood and Lipschitz constant here can depend on the chosen field and divisor constant. The estimates below carry this dependence through the sweep and the induced metric for each fixed field. Their uniformity as the pressure scale changes remains open. The section estimates alone do not verify the tube or budget bounds in the required order.
 
 
 
@@ -1259,6 +1259,15 @@ where $a_{Q,S}$ is the base twist coefficient of $S$. A lower bound on the real 
 
 Let $F$ bound $|y|$ and the absolute target frequency. With $K=81(3C+F+1+CL_0)$ require $q.B\ge\max(K+2,K+1+2F)$ by \lean{MovingTubeValues}{SampleBounds.residual}. Differentiation of the anchor and pencil, joint holomorphy, deck identities and real restriction complete the tube proof (\lean{MovingTubeHolDeriv}{twist_eq}, \lean{MovingTubeHolJoint}{Comparison.joint}, \lean{MovingTubeHolPeriod}{Comparison.periods}, \lean{MovingTubeHolReal}{Comparison.real}, \lean{MovingTubeHolTube}{Comparison.tube}). Together these scalar conditions imply the full tube in \lean{MovingFullTube}{Comparison.full_tube}.
 
+\paragraph{Constants fixed by the seed.}
+Three constants can be chosen before the scalar window, pressures and amplitude. The total branch has a common positive lower bound $d'=d_2$ on the azimuthal speed of its normalized trace. The intermediate branch has a common physical collar of radius $\delta_V>0$ about the original outer torus $T$ and a constant $N_V>0$. Throughout this collar the normalized intermediate field $V$ is vacuum and satisfies
+\[
+ \max\big(\|V-B_0\|,\|\dd V-\dd B_0\|\big)\le N_V u^2,
+\]
+where $B_0$ is the polynomial seed field. Indeed the uniform total branch supplies the speed bound before the density selection, while the uniform intermediate branch supplies $\delta_V,N_V$ before that same selection. Carrying their witnesses through the return construction preserves all three constants (\lean{MovingRadius}{drop_return_radius}).
+
+The pinned, analytic and uniform reductions retain these choices. The periodic and comparison theorems also record the collar estimate directly, together with $|x-\kappa|<2u^2$ and $|y-\kappa|<1/4$. Thus the upper cap on the real discriminant margin parameter can be respected in advance. The collar controls the field in physical space. Its radius gives no direct lower bound for the complex strip of a family of straight parametrizations.
+
 \paragraph{The attained window and the required window.}
 There is now a comparison using the same seven scalar constants on both sides. Write
 \[
@@ -1273,7 +1282,7 @@ Two implications explain the order of choices.
 \item Starting with prescribed $c$, the base twist is bounded and holomorphic. On a narrower strip its real part is at least half the real lower bound by \lean{MovingTwistStrip}{SampleBounds.twist_width}. Choose the state radius small enough for the strip margin, the sample neighbourhood and the twist margin. With $F=|\kappa|+1$ the remaining plan bounds can then be fixed for all sufficiently small $D=\sqrt{t-u^3}$ (\lean{MovingFit}{fit_settings}). Both winding centres are within $1/4$ of $\kappa$ and $\delta\le1/2$, so $F$ suffices. Thus \lean{MovingChooseWindow}{choose_window} gives settings and a positive threshold for $D$ independent of the family. Below that threshold $W(\mathcal F,c)$ implies the uniform window, including the interpolated tubes.
 \end{enumerate}
 
-In \lean{MovingComparisonReturn}{comparison_return_construction} first prescribe $\lambda_1,B_1,\rho_1$ and obtain a divisor threshold $\gamma_0$. Choose $0<\gamma'\le\gamma_0$ and the remaining entries of $c_1$. For any $\mu_0>0$, pressures $P>Q>H$, current tolerance $\tau>0$ and lower amplitude threshold, Lean selects a larger positive $L$ and a family $\mathcal F$ with $0<|2\pi L\beta/\mu_0|<\tau$. The same family satisfies both statements
+In \lean{MovingComparisonReturn}{comparison_return_construction} one can first prescribe $\lambda_1,B_1$ and $0<\rho_1\le\min(d',\lambda_1/2)$ and obtain a divisor threshold $\gamma_0$. Choose $0<\gamma'\le\gamma_0$ and the remaining entries of $c_1$. For any $\mu_0>0$, pressures $P>Q>H$, current tolerance $\tau>0$ and lower amplitude threshold, Lean selects a larger positive $L$ and a family $\mathcal F$ with $0<|2\pi L\beta/\mu_0|<\tau$. The same family satisfies both statements
 \[
  \begin{array}{c@{\qquad\qquad}c}
  \text{Attained after selection} & \text{Sufficient with the prescribed constants}\\[2pt]
