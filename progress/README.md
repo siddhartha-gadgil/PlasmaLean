@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — The weak vacuum minimum in the mapped energy](2026-12-22-progress-85.md)
+
 [22 December 2026 — Weak vacuum minimization on displaced physical shells](2026-12-22-progress-84.md)
 
 [22 December 2026 — Flux-preserving competitors on displaced shells](2026-12-22-progress-83.md)

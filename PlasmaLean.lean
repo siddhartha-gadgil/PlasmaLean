@@ -1834,6 +1834,12 @@ public import PlasmaLean.Design.CircularWallLeastPair
 public import PlasmaLean.Design.CircularWallHodgeShell
 public import PlasmaLean.Design.CircularWallHodgeShellStack
 public import PlasmaLean.Design.CircularWallHodgeShellEndpoints
+public import PlasmaLean.Design.CircularWallLeastExcess
+public import PlasmaLean.Design.CircularWallWeakRegion
+public import PlasmaLean.Design.CircularWallBulkZero
+public import PlasmaLean.Design.CircularWallMinimumShell
+public import PlasmaLean.Design.CircularWallMinimumShellStack
+public import PlasmaLean.Design.CircularWallMinimumShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

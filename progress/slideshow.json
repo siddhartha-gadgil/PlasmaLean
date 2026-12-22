@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-84.md",
+ "report": "2026-12-22-progress-85.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Weak vacuum minimization on displaced physical shells",
-   "lead": "Orthogonal projection preserves the closed-form moments of the transported competitor.",
-   "progress": "The minimum satisfies weak curl and divergence equations and the physical magnetic pairing.",
+   "title": "The weak vacuum minimum in the mapped energy",
+   "lead": "Change of variables supplies the mapped vacuum data directly for the L² field.",
+   "progress": "The zero-pressure magnetic bulk differs from frozen transport by an exact squared distance.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,801",
+     "value": "1,807",
      "label": "modules in the targeted audit"
     }
    ],

@@ -149,6 +149,7 @@ import PlasmaLean.Design.CircularWallTwoCutPair
 import PlasmaLean.Design.CircularWallMappedShellEndpoints
 import PlasmaLean.Design.CircularWallTrialShellEndpoints
 import PlasmaLean.Design.CircularWallHodgeShellEndpoints
+import PlasmaLean.Design.CircularWallMinimumShellEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1533,6 +1534,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TrialShells.hodge
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TrialShellStack.hodge
 #print axioms PlasmaLean.Circular.Construction.Flow.hodge_shell_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LeastShell.excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LeastShell.relative_excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.weak_region
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RegionStep.bulk_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.HodgeShells.minimum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.HodgeShellStack.minimum
+#print axioms PlasmaLean.Circular.Construction.Flow.minimum_shell_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
