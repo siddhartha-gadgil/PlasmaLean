@@ -2202,6 +2202,7 @@ public import PlasmaLean.Design.CircularStackSmoothDensity
 public import PlasmaLean.Design.CircularStackSmoothPair
 public import PlasmaLean.Design.CircularStackSmoothDipole
 public import PlasmaLean.Design.CircularMovingDipoleStack
+public import PlasmaLean.Design.CircularMovingObservation
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
