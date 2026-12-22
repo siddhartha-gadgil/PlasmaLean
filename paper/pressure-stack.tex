@@ -920,6 +920,53 @@ Within $r_*/2$ of the flat state the label derivative has modulus at least $1/2$
 
 Keep the plan inequalities, interpolated tube, window and divisor conditions above. These metric hypotheses give the required pairs by \lean{MovingMetricMatch}{MetricSheet.PreparedPair.surface}. Starting with a central graph of absolute period zero in the real domain, apply the relative selection and add $F$ back on each selected surface. The potential and label remain analytic and the period is $-\beta+\beta=0$ (\lean{MovingSheet}{MetricSheet.restore}). Thus \lean{MovingMetricMatch}{metric_match} gives absolute period zero for the original metric equation on both sides of the central pair. Applying this conditional result to the swept surfaces still requires the metric and potential lifts, the straight identities and central graph, the coefficient estimates and the plan, tube and margin bounds for those surfaces. The selection theorem alone makes no assertion of a spatial equilibrium.
 
+\paragraph{Angular separation at the matching period.}
+For the same selected pair one can also prove independence of the traces on the second sheet. Put
+\[
+ T_* = 2D_*B_*A_*e_0^2,\qquad E_* = S(162A)D^2 .
+\]
+Strengthen the metric comparison hypotheses on each pair by requiring
+\[
+ 2(E_*+2T_*)\le|\beta|,\qquad 81B'D^2<m|\beta|/3
+\]
+as in \lean{MovingStrong}{MetricSheet.StrongPair}. Choose a retained neighbour strictly above $a$ in the window. By making $h$ small, the selected surface winding $x$ on either side of $a$ lies below that neighbour. Use this comparison pair, so $x$ is its first endpoint. Period uniqueness identifies the relative period at the selected final winding $f$ with $-\beta$ for this iteration as well (\lean{MovingSelect}{separated_match}).
+
+Write $X,W$ for the limiting angular position and relative potential in the Newton parameters, and $W_1,b^{(1)}$ for the first updated potential and its period coefficient on the real slice. Since the flat seed has zero momentum, $W_1$ is the first cohomological primitive plus its two linear terms. Thus
+\[
+ |\partial_1W_1-b^{(1)}|\le E_*,
+ \qquad |\partial_1W-\partial_1W_1|\le T_*,
+ \qquad |b^{(1)}+\beta|\le T_* .
+\]
+The first bound uses \lean{MovingColumn}{Setup.Sequence.first_column}. The other two sum the quadratic tail for the first derivative and the period separately (\lean{MovingMomentum}{Budget.Corrections.column_tail}, \lean{MovingTail}{Setup.Sequence.period_tail}). Hence $|\partial_1 W|\ge|\beta|/2$. Since $0<\partial_1 X\le3/2$, the relative momentum $p=\partial_1 W/\partial_1 X$ has modulus at least $|\beta|/3$ everywhere, also after composing with the inverse label (\lean{MovingMomentum}{Setup.Sequence.momentum_graph}).
+
+On the real domain $|V^{\rm rel}_s(z,0)-x|\le81B'D^2$. The lower curvature bound gives
+\[
+ |V^{\rm rel}_s(z,p)-V^{\rm rel}_s(z,0)|\ge m|p|>81B'D^2.
+\]
+Thus $V^{\rm rel}_s(z,p)\ne x$. The straightening label $\mathcal A$ satisfies
+$\dd\mathcal A(V^{\rm rel}_s(z,p),1)=f$ and $\partial_1\mathcal A>0$, so $\dd\mathcal A(x,1)\ne f$ pointwise (\lean{MovingMismatch}{moving_mismatch}, \lean{MovingSeparation}{Setup.SeedBounds.separated}). Restoring the original potential leaves this label unchanged.
+
+\begin{corollary}\label{movingstack}
+Assume the preceding metric, window, central graph and strengthened pair hypotheses at increment $s$. Let $\mu_0>0$ and suppose the physical core field $F_c$ and intermediate field $LG$ are vacuum fields on the reference domain and a neighbourhood $V$ of the plasma annulus respectively. Assume tangency of both on the first torus, and
+\[
+ |LG|^2=|F_c|^2+2\mu_0(P-Q)\quad\text{there},\qquad
+ L^2s=\mu_0(Q-H).
+\]
+Fix a side $\sigma(x-a)>0$ with $\sigma\ne0$. For every sufficiently close retained surface winding $x$ on this side assume a realization by an embedded torus $K$ with a marked seed for $G\circ K$ of winding $x$ and period coefficient $\beta$. Its induced metric data must equal the supplied sheet data. Require \lean{StressStackWeak}{StackDomains} for every exterior neighbourhood of this torus. In particular the open cores have compact closures and are nested, the first closed core lies in the reference domain and the closed outer core minus the open inner core lies in $V$, with each boundary in both adjacent field domains.
+
+Then for every sufficiently small $h>0$ there are matched windings $|x-a|,|f-b_0|<h$ on the prescribed side in $x$, an analytic outer torus as above and a vacuum continuation $LG_{\rm ext}$ on a collar of it. The three fields give a weak equilibrium with pressures $P,Q,H$ on the union of the outer core and this collar. On the outer torus the meridional circulations of $LG$ and $LG_{\rm ext}$ are $2\pi L\beta$ and zero at every azimuth, and for some $c_*>0$
+\[
+ \|G_{\rm ext}(Kz)-lG(Kz)\|\ge c_*
+ \qquad(z\in\mathbb R^2,\ l\in\mathbb R).
+\]
+\end{corollary}
+
+\begin{proof}
+Select the required side and use its realization. The restored graph yields a tangent trace equal to the surface gradient of its potential, with the same label $\mathcal A$ (\lean{MovingTrace}{MetricSheet.trace_labels}). If this trace were proportional to $G$, injectivity of the surface differential and the positive azimuthal speeds would identify the two angular directions after normalization to second component one. This would give $\dd\mathcal A(x,1)=f$. Compactness gives the uniform gap (\lean{MovingAngle}{moving_angle}, \lean{MovingPhysical}{separated_trace}). Integration of the two dual potentials gives the stated periods (\lean{MovingPhysical}{marked_meridian}). Continue the analytic trace to a vacuum collar. The domain hypotheses apply to that collar, and the metric equation gives exactly the remaining pressure balance. Apply \lean{JumpAngleStack}{angled_stack}. This is \lean{MovingStack}{moving_stack}.
+\end{proof}
+
+The corollary leaves the inner data, the physical realization on the chosen side and the strengthened pair estimates to be supplied together. For $L\ne0$ the gap proves independence on the outer sheet. Independence at the inner sheet and its individual circulation jump require information on the inner data. The result gives no common lower bound on the exterior collar width or gap.
+
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
 \begin{align*}
