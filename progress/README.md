@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Vacuum bulk limits for smooth wall-preserving paths](2026-12-22-progress-89.md)
+
 [22 December 2026 — Quadratic limit of the minimized vacuum energy](2026-12-22-progress-88.md)
 
 [22 December 2026 — Closed tests recover the two scalar cut fluxes](2026-12-22-progress-87.md)
