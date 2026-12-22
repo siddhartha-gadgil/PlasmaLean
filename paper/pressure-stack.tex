@@ -790,7 +790,51 @@ The point of this comparison is that the second pressure equation can use the sa
  a_1+(z-1)b_*+(1-z)(1-z/(1+\rho))(c_0-a_1+b_*),
  \qquad b_*=(a_2-a_1)/\rho .
 \]
-The values at $1,1+\rho,0$ are $a_1,a_2,c_0$. If the three data and $b_*$ have modulus at most $E$, this polynomial has modulus at most $81E$ on $|z|<4$. The same argument applies after subtracting affine data (\lean{MovingPencil}{pencil_bound}, \lean{MovingPencil}{pencil_affine}). This interpolation of inputs alone does not give the required bound for the output period. Constructing such a holomorphic family of solutions for the moving surfaces and verifying the uniform column hypotheses remain necessary for this alternative.
+The values at $1,1+\rho,0$ are $a_1,a_2,c_0$. If the three data and $b_*$ have modulus at most $E$, this polynomial has modulus at most $81E$ on $|z|<4$. The same argument applies after subtracting affine data (\lean{MovingPencil}{pencil_bound}, \lean{MovingPencil}{pencil_affine}). This interpolation of inputs alone does not give the required bound for the output period. We next derive this bound from explicit hypotheses on the pressure solver.
+
+\paragraph{Keeping exponent three throughout.}
+For the separate slope argument one can use exponent three for the centres, both selected windings and the subsequent approximations. Write $\mathcal R(\gamma)$ for the set defined by $|jx-k|\ge\gamma j^{-3}$ for $j\ge1$, $k\in\mathbb Z$. Suppose $a,b_0\in\mathcal R(\eta_*)$ with $\eta_*>0$. Replace the two retained windows by the restrictions of $\mathcal R(\gamma)$ to the same intervals. With the slope bounds $[u,v]$ on these windows put $K=2v/u$ and require
+\[
+ 0<\gamma,\qquad 8192 K\gamma\le\min(\eta_*,1).
+\]
+Then the conclusion of Proposition~\ref{separateroots} holds with these windows, and some $0<\theta<\gamma$ gives windings in $\mathcal R(\theta)$ on both sides of the selected $y$ at arbitrarily small distances.
+
+Indeed $K$ bounds the inverse Lipschitz constants of both coordinates. Around either centre the length discarded within distance $h$ is at most $h/(4K)$. To see this, if a gap occurs, let $N$ be the least denominator meeting this interval. Then $hN^4\ge\eta_*-\gamma\ge\eta_*/2$. By \lean{JumpFarey}{block_bound} the block $J\le j<2J$ with $J=2^nN$ discards length at most
+\[
+ 128\gamma(h/J^2+1/J^4)\le \frac{h}{8K}\,2^{-n}.
+\]
+Sum over $n\ge0$ (\lean{GapTwoThree}{scaled_blocks}). On either interval of length $h$ in the parameter $p$, the two preimages together therefore discard at most $h/2$ (\lean{GapTwoThree}{simultaneous_three}). A fixed positive proportion suffices here. The two-sided approximation follows from \lean{JumpSides}{retained_three_sides}. This gives \lean{GapThreeMatch}{three_match}, and with the preceding holomorphic comparison, \lean{GapThreePencil}{three_pencil}.
+
+\paragraph{Obtaining the period estimate from the pressure iteration.}
+We describe exactly which inputs suffice for the holomorphic comparison. Use $x,x+d$ for two retained surface windings and $f$ for the fixed final winding. Assume $0<2\delta\le D$ and a common pressure iteration for this pair on a disc of radius at least four, with allowed frequency $f$, constant initial period $b_*$ and initial error at most $e_0$. We require the preparation hypothesis of \lean{LiftIteration}{Setup.Prepared}. At every stage, each analytic trial in the prescribed neighbourhood with defect within the assigned budget must admit the local correction data. This assumption permits construction of the sequence by \lean{LiftIteration}{Setup.iterate}.
+
+Write $\langle\cdot\rangle$ for the angular mean, $T,Q,E$ for the first step sources and $t(z)=x+(z-1)D-f$. For every choice of first step data on the seed, throughout the parameter disc, assume
+\[
+ |t|\le K_0D,\qquad \|E\|\le A_0D^2,\qquad
+ |\langle T\rangle-t|\le B_0D^2,\qquad
+ |\langle Q\rangle-Q_0|\le J_0D ,
+\]
+where $Q_0>0$ and $r_0\le1/Q_0\le R_0$. Use the initial strip norm for $E$, let $M_0$ bound $Q$ and $m_0>0$ bound $|\langle Q\rangle|$ below. With the initial divisor constant $\gamma_0$ and strip loss $\sigma_0$ set $S(a)=884736\,a/(\gamma_0\sigma_0^6)$. Solving with source $-E+\langle E\rangle$ gives $\|v_a\|\le S(2A_0)D^2$ after this loss. Thus
+\[
+ \beta=-\frac{\langle T+Qv_a\rangle}{\langle Q\rangle},\qquad
+ |\beta+t/Q_0|\le C_1D^2,\qquad
+ C_1=\frac{B_0+M_0S(2A_0)+K_0J_0/Q_0}{m_0}
+\]
+by \lean{MovingBeta}{Sources.Valid.first_beta}. The refinement uses the smaller energy defect only for the first cohomology equation.
+
+For the remaining steps write $e_{n+1}\le A_* B_*^n e_n^2$ with correction costs $D_* B_*^n e_n$. The sequence $B_*e_{n+1}$ satisfies the same recurrence, and the initial smallness condition persists by quadratic decay. Applying the budget sum from this new starting point bounds the tail by $2D_*B_*e_1\le 2D_*B_*A_*e_0^2$ (\lean{MovingTail}{Budget.quadratic_tail}). Hence the exact holomorphic limit period $F$ satisfies
+\[
+ |F(z)-(b_*-t(z)/Q_0)|\le 2D_*B_*A_*e_0^2+C_1D^2
+\]
+by \lean{MovingPeriod}{Setup.Sequence.period_affine}. Require the right side to be at most $CD^2$ with $CD<r_0$.
+
+At each real slice $1,1+d/D$ require the identity initial angular label, compatibility with a real Hamiltonian and velocity on a domain with positive curvature bounds, and a graph in that domain with winding $f$ and the specified period $B(x,f)$ or $B(x+d,f)$. Both the given graph and the limiting real graph have label derivatives in $[1/2,2]$. Convexity at equal winding identifies their periods by \lean{MovingGraph}{Domain.unique_period}. Thus the real parts of $F$ give the two required values by \lean{MovingGraph}{Setup.Sequence.slice_period}. These are the hypotheses and conclusion of \lean{MovingPair}{PairInput} and \lean{MovingPair}{pair_family}. The iteration data can depend on the pair.
+
+Finally for each fixed surface winding assume all the retained final windings admit graphs with the specified periods in one real domain with common curvature bounds $0<m\le M$ and the same label bounds. With $B(a,b_0)=0$ take
+\[
+ u=\min(r_0-CD,1/(4M)),\qquad v=\max(u,R_0+CD,4/m).
+\]
+Under the divisor condition above, \lean{MovingMatch}{moving_match} now gives the exact retained zeros on both sides using exponent three throughout. This implication still requires physical preparation of the pairwise inputs, including their uniform first step and budget estimates and the compatible real graphs. In particular, the scale $D$ in this argument need only dominate $2\delta$. One must check the quadratic energy defect bound at the chosen scale.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
