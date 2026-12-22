@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-78.md",
+ "report": "2026-12-22-progress-79.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Small slopes and positive clearance of magnetic walls",
-   "lead": "The radial derivative of the inverse vanishes along the reference face.",
-   "progress": "An inverse angular derivative bound of two transfers slope control to the physical graph.",
+   "title": "Reference flux tests from tangency and zero divergence",
+   "lead": "Periodic tests descend through the seams and admit compactly supported C¹ extensions.",
+   "progress": "Tangency at both physical boundaries and zero divergence give the reference flux tests.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,759",
+     "value": "1,770",
      "label": "modules in the targeted audit"
     }
    ],
