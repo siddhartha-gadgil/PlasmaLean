@@ -1320,4 +1320,34 @@ by \lean{WallCylinderBound}{cylinder_derivative_bound}. Consequently each compon
 Apply the outer flux identity to both component tests as in Theorem~\ref{walloutersample}. Cauchy--Schwarz gives the claim with $C=2B/(2\pi)^2$ by \lean{WallVacuumDirection}{CurvedFace.vacuum_direction}. The simultaneous application with the prescribed finite tests is \lean{WallDirectionShell}{SampleShells.direction}, \lean{WallDirectionShellStack}{SampleShellStack.direction} and \lean{WallDirectionShellEndpoints}{direction_shell_endpoints}.
 \end{proof}
 
-The other direction at the outer pressure sheet lies in the plasma annulus. Its estimate and the two directional estimates at the inner pressure sheet remain to be verified for the physical paths. The vacuum estimate alone does not establish coercivity.
+\subsection{Control of the outer pressure sheet}
+
+\begin{theorem}\label{wallouterestimate}
+In the zero exterior pressure construction fix the equilibrium, including both pressure sheets. For every $\tau>0$ there are $d,K>0$ such that for any prescribed vacuum neighbourhood of the outer sheet and $0<\varepsilon<d$, one can select a magnetic wall there with height and slope below $\varepsilon$ for which all paths of Corollary~\ref{wallcompatiblelimit} satisfy
+\[
+ D_g=\langle|w\rho|^2\rangle\le\tau E,\qquad
+ \mathcal H(g)\le K E,\qquad
+ \mathcal S_2(f_2)\ge-\tau E .
+\]
+Here $g$ is the Fourier sequence of $w\rho=w d_2 f_2$, and $E$ is the total normalized magnetic cost. The constants may depend on the fixed equilibrium.
+\end{theorem}
+
+\begin{proof}
+Work first on the plasma side of the outer sheet. Choose a fixed inward tube of depth $s_0>0$ and a smooth cutoff $\chi$ equal to one near $\Sigma_2$, supported away from $\Sigma_1$, whose support in the outer core lies in the inward tube (\lean{WallInwardCutoff}{CurvedFace.inward_cutoff}). This choice uses separation of the pressure sheets and precedes the choice of the magnetic wall.
+
+Extend each real component of a cylinder test $\Psi$ in the reversed normal chart as in Theorem~\ref{wallouterdirection}. For the resulting scalar $a$ use $\nabla(\chi a)$ as the physical test. This closed form gives the desired tangential derivative at $\Sigma_2$ and vanishes on $\Sigma_1$. By the product rule its squared norm in tube coordinates is bounded by a fixed multiple of $|D\Psi|^2+|\Psi|^2$ (\lean{WallCutGradient}{cut_gradient}, \lean{WallCompactProbe}{CurvedFace.compact_probe}). The zeroth order part of $\mathcal C_r$ pays for the derivative of the cutoff, giving
+\[
+ \int_{\Omega_1}|\nabla(\chi a)|^2
+ \le B\int_0^{s_0}\mathcal C_r(\Psi)\,\dd r
+\]
+by \lean{WallCylinderTotal}{cylinder_total} and \lean{WallInwardCost}{CurvedFace.inward_cost}. In the middle flux identity the inner boundary term vanishes, leaving the negative of the outer pairing. Cauchy--Schwarz thus gives \eqref{collarflux} for the plasma direction at depth $s_0$ with zero opposite-face cost (\lean{WallPlasmaLaw}{CurvedFace.middle_law}, \lean{WallInwardDirection}{CurvedFace.inward_direction}).
+
+Enlarge the plasma and vacuum magnetic costs to $E$ and use the larger of the two directional constants (\lean{WallFluxMono}{DensityFlux.enlarge}). The spectral estimate in Section~\ref{wallfourier} now gives derivative tests at cost $C'(E+D_g)$ with $C'$ independent of the vacuum thickness. Take $J>0$ such that $\mathcal S_2(f_2)\ge-JD_g$ and set $\lambda=\min(\tau,\tau/J)$. The finite square and tolerance in \lean{WallThin}{thin_modes} for $C'$ and $\lambda$ are therefore determined before the wall is selected. Apply Theorem~\ref{wallouterdirection} with these samples. Parseval and the finite tests then give
+\[
+ D_g\le\lambda E,\qquad
+ \mathcal H(g)\le(\lambda+2C'(1+\lambda))E
+\]
+by \lean{WallSampleMass}{CurvedFace.sample_mass}. The choice of $\lambda$ bounds the negative surface contribution as claimed (\lean{WallOuterEstimate}{CurvedFace.outer_estimate}). The common wall and the energy limit for these paths are obtained together by \lean{WallOuterShell}{DirectionShells.outer}, \lean{WallOuterShellStack}{DirectionShellStack.outer} and \lean{WallOuterShellEndpoints}{outer_shell_endpoints}.
+\end{proof}
+
+In particular $W_*\ge(1-\tau)E+P_*+\mathcal S_1(f_1)$. The corresponding control of the inner sheet remains open in Lean. The outer estimate alone does not establish stability.
