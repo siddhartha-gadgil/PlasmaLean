@@ -1567,3 +1567,9 @@ The targeted Lean 4.36.0 dependency closure covers 2,156 project modules. The in
 [The theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingTermination.lean) chooses the farther torus first, then restricts the wall neighborhood to its open core. The wall shell inclusion controls the entire closed wall core. The two retained frequencies can have different positive constants. The result keeps the energy estimates for the inner wall and concerns the original collar field. Persistence after coil correction remains open.
 
 The targeted Lean 4.36.0 dependency closure covers 2,157 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,397 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Testing the pressure obstruction with actual dipoles
+
+[The surface calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingDipoleStack.lean) uses the speed times the area Jacobian and distinguishes the intermediate and exterior windings on the same surface. [The conditional pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularStackSmoothDipole.lean) tests the dipole responses and one linked response. Periodic integration by parts supplies a mean-zero density. Remaining inputs include the Green identities, physical variation formulas, Fredholm and differentiability hypotheses, and the incident layer representation.
+
+The targeted Lean 4.36.0 dependency closure covers 2,171 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,531 project declarations using only standard Lean axioms. The full library was not rebuilt.

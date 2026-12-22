@@ -190,6 +190,7 @@ import PlasmaLean.Design.CircularMovingCenterControl
 import PlasmaLean.Design.CircularMovingCancellation
 import PlasmaLean.Design.CircularMovingCoercive
 import PlasmaLean.Design.CircularMovingTermination
+import PlasmaLean.Design.CircularMovingDipoleStack
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -688,6 +689,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.dipole_stack_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.stack_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.longitude_correction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.test_of_control
+#print axioms PlasmaLean.Circular.CoilControl.stack_smooth_pressure
+#print axioms PlasmaLean.Circular.CoilControl.stack_density_pressure
+#print axioms PlasmaLean.Circular.CoilControl.stack_dipole_pressure
+#print axioms PlasmaLean.Circular.CoilControl.DipoleGreen.kill
+#print axioms PlasmaLean.Circular.CoilControl.DipoleStack.pairing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CoerciveShells.pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedLaunches.thin
 #print axioms PlasmaLean.Circular.Construction.Flow.CancellingReturn.curve

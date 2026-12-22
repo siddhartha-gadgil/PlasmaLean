@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-127.md",
+ "report": "2026-12-22-progress-128.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A magnetic termination beyond the conducting wall",
-   "lead": "Both windings have exponent-three Diophantine bounds.",
-   "progress": "The wall and its closed core lie inside the farther torus.",
+   "title": "Testing the pressure obstruction with actual dipoles",
+   "lead": "The pressure pairing now follows from physical field variation identities.",
+   "progress": "The analytic response and Green hypotheses remain explicit.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,157",
+     "value": "2,171",
      "label": "modules in the targeted audit"
     }
    ],
