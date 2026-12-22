@@ -1057,3 +1057,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,557 project modules. The in
 The component pairing identities and their costs are still hypotheses. Identification with the physical second variation, including normalization and orientation, and the geometric estimates for the volume collars remain open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 1,568 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,602 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Second variation along a fixed motion
+
+[Pressure balance](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallBalanced.lean) now links the two faces to the unscaled vacuum fields in the constructed equilibrium. Along the negative of the chosen normal, the derivative of the exterior minus interior total pressure gives the signed curvature difference. A moving normal segment has the corresponding quadratic pressure work, even when its endpoint changes sign.
+
+[The integrated surface limit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallMotion.lean) and [the bulk calculation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallBulkLimit.lean) use dominated convergence under stated integrability hypotheses. The magnetic and adiabatic terms require only first derivatives of the field difference and volume change.
+
+[The two-interface result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallMotionEnergy.lean) starts with the bulk limit and adds both moving surface integrals. Under the component pairing hypotheses it controls the weighted half derivatives and gives a positive quadratic lower bound along each fixed motion with positive bulk coefficient. The interval can depend on the motion. Still needed are the physical reduction to this subtracted expression, the geometric identification and bounds of the pairings, and the corresponding regularity and domination results. This does not establish general nonlinear stability.
+
+The targeted Lean 4.36.0 dependency closure covers 1,581 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,682 project declarations using only standard Lean axioms. The full library was not rebuilt.

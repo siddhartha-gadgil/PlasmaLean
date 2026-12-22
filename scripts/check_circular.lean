@@ -121,6 +121,7 @@ import PlasmaLean.Design.CircularWallThinEnergy
 import PlasmaLean.Design.CircularWallDensityEnergy
 import PlasmaLean.Design.CircularWallPairingEnergy
 import PlasmaLean.Design.CircularWallCurvedEndpoints
+import PlasmaLean.Design.CircularWallMotionEnergy
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1288,6 +1289,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.curved_energy
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.StraightStack.curve
 #print axioms PlasmaLean.Circular.Construction.Flow.curved_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.bend_shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.acceleration_bend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.pressure_bend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.pressure_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.normal_slab_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.slab_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.term_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.Motion.limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.adiabatic_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.magnetic_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.bulk_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedStack.balanced
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.motion_energy
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
