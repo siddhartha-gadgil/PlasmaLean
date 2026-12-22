@@ -654,7 +654,29 @@ Now $D_t$ is doubly periodic, since the increments of $R_t$ are constant. Joint 
 Use \lean{JumpAngleWindow}{signed_angle_window} in the preceding period argument, decreasing $\Delta$ if necessary. The vacuum continuation of this very trace gives the equilibrium in \lean{JumpAngleStack}{angled_stack}, \lean{JumpAngleDrop}{angled_drop} and \lean{JumpAngleConstruction}{angled_construction}.
 \end{proof}
 
-The outer bound can depend on the solution. The result gives partial cancellation, with a positive range of second drops determined after selecting the shell and exterior winding. Exact cancellation with prescribed pressures requires the following further argument on paper.
+The outer bound can depend on the solution. The result gives partial cancellation, with a positive range of second drops determined after selecting the shell and exterior winding.
+\begin{corollary}\label{angledendpoints}
+Fix $\mu_0>0$, endpoint pressures $P>H$, an amplitude threshold $M$ and a current tolerance $\tau>0$. There is a fixed pair of separated analytic interfaces and a number $\delta>0$ such that \emph{every} $Q\in(H,H+\delta)$ satisfies $Q<P$ and admits a weak equilibrium of pressures $P,Q,H$ on the second core together with an exterior collar. Its amplitude $L$ is positive and exceeds $M$. The traces are everywhere independent on both sheets. If $i$ is the inner current and $e$ the total, then
+\[
+ i(e-i)<0,\qquad 0<|e-i|<|i|<\tau,\qquad 0<|e|<|i|.
+\]
+In particular, for $H=0$ the middle pressure can be prescribed throughout an interval $(0,\delta)$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{opposed} with first drop $P-H$, obtaining amplitude $L_0>M$. Fix a shell, the exterior winding and the allowed second-drop interval. For $Q>H$ near $H$ set
+\[
+ a=\sqrt{\frac{P-Q}{P-H}},\qquad L=aL_0,\qquad
+ D=H-\frac{Q-H}{a^2}.
+\]
+Then $a\to1$ and $D\to H$ as $Q\downarrow H$. Thus $0<a<1$, $L>M$ and $H-D$ lies in the allowed interval for every sufficiently close $Q$ by \lean{JumpEndpointScale}{endpoint_scale}. Start from the equilibrium of pressures $P,H,D$ and transform its field and pressure by
+\[
+ (B,p)\longmapsto (aB,a^2p+k),\qquad k=(1-a^2)P .
+\]
+The new pressures are exactly $P,Q,H$. The transformation preserves weak solenoidality and takes each stress row to $a^2$ times the original row plus a constant vector. It preserves the vacuum equations in each region and the independence of adjacent traces by \lean{JumpRescale}{angled_rescale}. All currents scale by $a$, so the strict inequalities follow from partial cancellation by \lean{JumpCurrentBounds}{current_bounds}. This proves \lean{JumpEndpoints}{angled_endpoints}.
+\end{proof}
+
+This interval result uses every sufficiently small drop in Theorem~\ref{opposed}. In Corollary~\ref{endpoints} each sheet has zero net current and the middle pressures are only asserted to accumulate at $H$. In Corollary~\ref{angledendpoints} both sheet currents are nonzero and the total remains nonzero. The interval can depend on the initial choices, including $M$ and $\tau$. Theorem~\ref{twostep} asks for exact cancellation at arbitrary prescribed $p_1>p_2>0$, as well as coil realization and stability. These require the following further arguments on paper.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
