@@ -1007,3 +1007,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,524 project modules. The in
 This removes the separate Fourier derivative estimates from the hypotheses. Relating the irrational directions to the actual angular coordinates, deriving the bulk inequalities and verifying the second variation are further steps.
 
 The targeted Lean 4.36.0 dependency closure covers 1,531 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,385 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Straight directions for both pressure sheets
+
+[The straight-face result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallStraightEndpoints.lean) reparametrizes each sheet by its exterior winding coordinate. The image is unchanged. The inverse label preserves embeddedness, the tangent frame and analyticity. In these coordinates the exterior field is the image of the constant winding direction multiplied by a positive analytic speed.
+
+The two test faces come from the same equilibrium, with the inner coordinate system fixed first. Multiplying the surface density by the speed converts the finite directional tests into the tests of the exterior field. The corresponding high-frequency estimates and physical stability hypotheses remain to be established.
+
+The targeted Lean 4.36.0 dependency closure covers 1,537 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,402 project declarations using only standard Lean axioms. The full library was not rebuilt.

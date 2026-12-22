@@ -115,6 +115,7 @@ import PlasmaLean.Design.CircularWallEnergy
 import PlasmaLean.Design.CircularWallCylinder
 import PlasmaLean.Design.CircularWallFrameExtension
 import PlasmaLean.Design.CircularWallCriterion
+import PlasmaLean.Design.CircularWallClockTest
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1241,6 +1242,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WallFrame.symbol
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WallFrame.spectral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.collar_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.shifted_emb
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.reframe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.straight_face
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.straight_stack
+#print axioms PlasmaLean.Circular.Construction.Flow.straight_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.clock_low
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

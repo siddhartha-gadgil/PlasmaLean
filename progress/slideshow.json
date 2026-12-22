@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-50.md",
+ "report": "2026-12-22-progress-51.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A collar test criterion for the two-sheet energy",
-   "lead": "The frame and extension estimates now supply the high-frequency tests.",
-   "progress": "The physical collar inequalities and the energy formula remain hypotheses.",
+   "title": "Straight directions for both pressure sheets",
+   "lead": "The first straight coordinate system is fixed before the second sheet is selected.",
+   "progress": "The finite directional tests use the physical clock as a density weight.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,531",
+     "value": "1,537",
      "label": "modules in the targeted audit"
     }
    ],
