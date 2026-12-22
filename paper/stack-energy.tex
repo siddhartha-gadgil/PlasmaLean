@@ -977,4 +977,32 @@ with $u$ periodic and $C^1$ near the box (\lean{WallSlabPeriods}{slab_periods}, 
 For each flux the integral of $du$ against it vanishes by the weak box test. The two remaining integrals agree by constancy of the cut fluxes and the two equalities at angle zero (\lean{WallCutMoments}{ClosedTest.chart_eq}). Change variables through $Q$, injective on the open cell, to obtain the physical moment equality by \lean{WallChartPhysical}{chart_physical} and \lean{WallCutMoments}{TwoCuts.moments}. Apply Theorem~\ref{wallhodgethm} to get the energy identity (\lean{WallCutMoments}{LeastShell.compare_cuts}).
 \end{proof}
 
-The implication from cuts to moments uses continuous box fluxes. It assigns no cut traces to the $L^2$ minimizer and proves no converse. Boundary regularity of $v$ and differentiability with respect to the displacement remain open in Lean.
+\begin{proposition}\label{wallcutequivalence}
+Under the chart and flux hypotheses of Proposition~\ref{wallcutmoments}, equality of the two scalar cuts is equivalent to equality of all closed-form moments. There are $F_1,F_2\in\mathcal S(E)$ such that for the minimizer
+\[
+ \int_E v\cdot F_1=2\pi F^a_{Z_{\widetilde B}}(0),\qquad
+ \int_E v\cdot F_2=2\pi F^v_{Z_{\widetilde B}}(0).
+\]
+\end{proposition}
+
+\begin{proof}
+We use that $Q$ is $C^1$, angularly periodic, nonsingular on $C$, injective on the open cell and has matching seams. The last condition means that representatives of the same physical point differ by a translation preserving both the chart and each periodic test. These properties hold for $Q=\Phi\circ P$.
+
+Take either angular coordinate $\theta$. As in Proposition~\ref{wallreferenceflux}, descend $\cos\theta$ and $\sin\theta$ to $E$ and extend them to $C^1$ functions on space. Approximate the extensions uniformly to within $1/4$ each by $C^2$ functions $a,b$. With $A=a\circ Q$ and $B=b\circ Q$ we have
+\[
+ A\cos\theta+B\sin\theta>1/2
+\]
+on $C$ (\lean{WallSmoothAngle}{MatchedSeams.smooth_angle}). Thus $a^2+b^2>0$ on a neighbourhood of $E$. There the $C^1$ form
+\[
+ F=\frac{a\,db-b\,da}{a^2+b^2}
+\]
+is closed, since locally it is the differential of an argument (\lean{WallAngularForm}{angular_closed}). The approximation error in angle has a single periodic branch
+\[
+ u=\arctan\frac{B\cos\theta-A\sin\theta}{A\cos\theta+B\sin\theta}.
+\]
+Direct differentiation gives $Q^*F=d\theta+du$ by \lean{WallDetect}{MatchedSeams.detect}. In particular the approximation leaves the angular period exact.
+
+For either field the integral of $du$ against its box flux vanishes. The remaining integral is the integral of the cut flux over the corresponding angle. By constancy this gives $2\pi$ times the value at zero (\lean{WallCutTests}{MatchedSeams.cut_tests}). Equality of moments against these two forms gives equality of the cuts, completing the equivalence by \lean{WallCutEquivalence}{CutTests.iff_moments}. Taking the same two moments of the minimum gives the displayed formulas by \lean{WallCutEquivalence}{LeastShell.cut_values}.
+\end{proof}
+
+The formulas recover the two flux values from volume pairings for $v\in L^2(E)$. They require no classical traces of $v$ on cuts. Boundary regularity and differentiability with respect to the displacement remain open in Lean.
