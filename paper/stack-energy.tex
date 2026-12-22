@@ -283,4 +283,34 @@ Cauchy--Schwarz in the bulk and on the opposite face gives
 \]
 by \lean{WallBulkPair}{CollarPair.bound}, omitting the last term for $j=n$. Bounding the square of the sum by four times the sum of the squares gives \eqref{collarflux} with the permissible constant $32C$ by \lean{WallBulkData}{CollarData.bound}. The mean costs at most $2C(hE+F)$ by \lean{WallBulkPair}{CollarPair.mean}. These deductions are \lean{WallTransfer}{ClockFace.pairings}. Consequently \lean{WallPairingEnergy}{pairing_energy} gives the same two energy conclusions assuming these component bounds and identities on the two interfaces and the energy lower bound. The inner outward collar has $F=D_g$ and the outer outward collar has $F=0$.
 
-To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, and identification of the component pairings with the Euclidean flux identities, including the closed angular form and the bounds on the pullback coefficients in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+\paragraph{Separate curvature bounds for the two sheets.}
+There is no need in the conditional Fourier criterion to bound the curvature of the second surface before choosing it. Suppose the energy lower bound is
+\[
+ W_*\ge E+P_*-J D_f-A D_g .
+\]
+Fix $J>0$ with the inner face and use \lean{WallPairingEnergy}{pairing_energy} with coefficient $2J$ and auxiliary energy $E+P_*-2J(D_f+D_g)$. This determines the inner thickness threshold. For an admissible inner thickness and a chosen outer face the estimate then requires the outer collar to be sufficiently thin and gives $J(D_f+D_g)\le E/4$. Now allow any finite $A>0$ for this outer face. Shrink the outer collar further so that $A D_g\le E/4$, using \lean{WallSeparate}{ClockFace.light} with tolerance $1/(4A)$. Hence $W_*\ge E/2+P_*$. The auxiliary energy is at most $E+P_*\le 2W_*$, so the half-derivative bound follows too (\lean{WallSeparate}{separate_costs}). The outer thickness threshold may deteriorate with $A$.
+
+For a straight parametrization $K$ choose a continuous periodic unit normal $N$. An analytic choice is available by normalizing the cross product (\lean{WallNormal}{face_normal_analytic}). With the adjacent unscaled traces $DK\,U,DK\,V$ put
+\[
+ d=\sqrt{|K_x|^2|K_y|^2-(K_x\cdot K_y)^2},\qquad
+ B_N=N\cdot\big(D^2K[U,U]-D^2K[V,V]\big).
+\]
+Immersion gives $d>0$ by \lean{WallArea}{jac_positive}. The normal Hessian term is invariant under relabelling since the additional second derivative of the change of coordinates contributes a tangent vector (\lean{WallBend}{bend_relabel}). Continuity and periodicity follow from \lean{WallBendField}{field_bend}. For a normal displacement $u$ the density in the pairing is $\rho=d\,u$. Its surface term satisfies
+\[
+ \mathcal S(u)=\langle d B_N |u|^2\rangle
+   =\left\langle\frac{B_N}{d}|\rho|^2\right\rangle
+   \ge -J\langle|w\rho|^2\rangle .
+\]
+Indeed $B_N/(d w^2)$ is bounded on a period cell. This is the density conversion and lower bound of \lean{WallSurfaceTerm}{surface_density}, \lean{WallAllowance}{surface_allowance} and \lean{WallCurved}{CurvedFace.allowance}.
+
+Use the two area factors $d_i,d_o$ and clocks $w_i,w_o$ to form the Fourier sequences of $w_i d_i u_i$ and $w_o d_o u_o$. With the pairing hypotheses on $d_i u_i,d_o u_o$ and nonnegative $E,P_*$, \lean{WallCurvedEnergy}{curved_energy} now gives
+\[
+ W_*:=E+P_*+\mathcal S_i(u_i)+\mathcal S_o(u_o)
+ \ \ge\ E/2+P_*,\qquad
+ \mathcal H(f)+\mathcal H(g)\le K' W_* .
+\]
+The inner face and its pairing constant determine the first threshold. Only the second threshold needs the outer geometry and its pairing constant. The actual faces of Corollary~\ref{angledendpoints} carry these data on the same equilibrium, with the inner face chosen first (\lean{WallCurvedStack}{StraightStack.curve}, \lean{WallCurvedEndpoints}{curved_endpoints}).
+
+To compare with the physical energy formula above, recall our sign convention $\mathrm{II}(v,v)=v\cdot\nabla_v n$ for the normal $n$ pointing into the next region. Differentiating $n\cdot DK\,U=0$ gives $n\cdot D^2K[U,U]=-\mathrm{II}(DK\,U,DK\,U)$. Thus choose $N=-n$ on each face. The conditional bound allows either sign of the unit normal. For a common field amplitude $L$, the physical surface integrals are $L^2(2\pi)^2$ times the terms $\mathcal S_j$. Accordingly $W_*$ corresponds to $2\mu_0\delta W/[L^2(2\pi)^2]$, with the bulk and compression energies divided by the same factor.
+
+The formal result estimates the displayed quadratic expression. Applying it to ideal variations still requires deriving the physical second variation, identifying the component pairings with the Euclidean flux identities including the closed angular form, and proving the bounds on the pullback coefficients in the stated order. One must also justify passage to perturbed configurations. Stability for the constructed equilibria remains outside this formal result.
