@@ -1073,7 +1073,30 @@ For this selected family, \lean{MovingActual}{MetricWindow} asks for $0<\delta\l
 \end{enumerate}
 These conditions imply the cancelling return of Corollary~\ref{movingreturn}. The alignment gives the central metric identity, the exterior shell estimates supply the physical realization, and the large amplitude estimates give the scalar inequalities. This is \lean{MovingActual}{physical_return_construction}.
 
-The real selection above is uniform in the sense that the same family works for every displacement tolerance at the chosen field and divisor constant. The normalized Lipschitz family on a complex strip established earlier concerns the section curves for a fixed return. The real selection does not identify its parametrizations with that normalized family. One must still establish the analytic estimates on the chosen swept surfaces, including coefficient differences proportional to the frequency difference and the tube and budget bounds in the required order. Shrinking $\gamma$ can change the selected family.
+\paragraph{Using the same holomorphic lifts for the physical family.}
+The section curves in this reduction can be chosen simultaneously on one complex strip. Fix the field and $0<\gamma\le\eta_*$. Write $\Omega=\Omega(a)$ and $(J(t),f(J(t)))$ for the central graph in the lifted chart. There are $b_*,D_*,\delta_*>0$ and holomorphic curves $Y_\omega$ on $|\Im z|<b_*$ for
+\[
+ |\omega-\Omega|<\delta_*,\qquad
+ \operatorname{dist}(j\omega/(2\pi),\mathbb Z)\ge\gamma j^{-6}
+ \quad(j\ge1).
+\]
+Their real restrictions are invariant lifts in the band, and
+\[
+ Y_\Omega(t)=(J(t),f(J(t))),\qquad
+ (Y_\omega(J^{-1}(0)))_1=0,\qquad
+ \|Y_\nu(z)-Y_\omega(z)\|\le D_*|\nu-\omega| .
+\]
+In this formula $D_*$ denotes the Lipschitz constant for the lifts. The band condition follows by taking the initial real tolerance sufficiently small. The pairwise comparison first allows a real shift of phase. Translate each lift to put its unique first-coordinate zero at $J^{-1}(0)$. The phase estimate in \lean{MovingStrip}{banded_strip} controls the extra translation. Uniqueness up to translation at the central rotation then gives the stated central parametrization exactly. Cauchy's estimate on a disc of radius $b_*/2$ gives the real $C^1$ error bound
+\[
+ (D_*+2D_*/b_*)|\omega-\Omega|
+\]
+by \lean{MovingStrip}{shifted_strip} and \lean{MovingStripPin}{pinned_strip}.
+
+For $x\in\mathcal R(\gamma)$ the translated and reflected winding $\Omega(x)/(2\pi)$ satisfies the exponent-three bound and hence the exponent-six bound. When $x$ is sufficiently close to $a$ and distinct from it, uniqueness up to translation identifies the real lift at $\Omega(x)$ with the strictly ordered curve used above. Its side relative to the central graph is invariant under this translation. Apply the shell estimates directly to the normalized lift using its own $C^1$ bound (\lean{MovingStripLaunch}{MovingBranch.pinned}). Thus we may define $K_x$ by sweeping the section chart applied to the real restriction of $Y_{\Omega(x)}$, with the same integer marking $k_0$ (\lean{MovingStripMetric}{stripSurface}, \lean{MovingStripMetric}{PinnedLaunches.physical}). The conclusion under \lean{MovingActual}{MetricWindow} holds for precisely this family by \lean{MovingPinned}{pinned_return_construction}.
+
+The strip width, frequency neighbourhood and Lipschitz constant here can depend on the chosen field and divisor constant. The proof still needs estimates through the sweep and the induced metric on complex angular strips, including the dependence on winding and control as the pressure scale changes. The section estimates alone do not verify the tube or budget bounds in the required order.
+
+
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
