@@ -1529,6 +1529,22 @@ Continue the final trace harmonically as before. Only an individual collar is ne
 
 \input{stack-energy}
 
+\begin{corollary}[A magnetic termination beyond the wall]\label{retainedtermination}
+For the exterior field of Theorem~\ref{wallcancelverified} let $U$ be its open vacuum collar about the outer pressure interface. For every $\rho>0$ one can first fix a farther analytic magnetic torus in $U$ within $\rho$ in $C^1$ of the central suspension. The conducting wall in that theorem can then be chosen arbitrarily close to the pressure interface, with its closed core contained in the open core of the farther torus. Both tori are magnetic for the same exterior field and all its positive rescalings. Their irrational windings $\nu$ satisfy
+\[
+  \operatorname{dist}(j\nu,\mathbb Z)\ge c_\nu j^{-3},\qquad j\ge1,
+\]
+with separately supplied positive constants.
+\end{corollary}
+
+\begin{proof}
+Let $d$ be the permitted upper bound on the wall tolerance. Apply the wall selection first in $U$ with tolerance $\min(\rho,d/2)$. Denote the resulting open core by $D_{\rm far}$. It contains the closed plasma core, so
+\[
+ V=U\cap D_{\rm far}
+\]
+is an open neighbourhood of the outer interface. Apply the same selection in $V$ for any tolerance in $(0,d)$. The entire closed shell from that interface to the new wall lies in $V$. Together with the plasma core this covers the closed wall core, proving the claimed nesting. The second selection retains the same energy estimates for every compatible path. This is \lean{MovingTermination}{CoerciveShells.pair}.
+\end{proof}
+
 \subsection{Keeping the cancellation with finite coils}
 We explain the changes to Section~\ref{finitecoils}. Choose the two spacings in the order of Lemma~\ref{stackgap}, with a farther temporary termination surface beyond the conducting wall. The incident field and the external controls are defined as before. Since the total current vanishes we take the exterior meridian field $W$ of Section~\ref{coilshape} equal to zero.
 
@@ -1561,7 +1577,7 @@ Thus $g_1=0$ by \lean{StackMiddle}{MiddleTrace.kill}. In \lean{StackPairing}{Sta
 
 It follows that a finite number of controls suffice. Select a basis in the cokernel and apply the same implicit function theorem on the kernel complement. The external approximations and the thickening of coils are unchanged. The altered middle longitude period has no effect on either prescribed meridian period.
 
-We specify the wall choice needed for persistence here. The twist-free accumulation used in Theorem~\ref{wallcancelverified} alone does not supply the twist hypothesis of Corollary~\ref{analyticfixedtwist}. For this finite-coil argument choose the wall and the temporary termination surface from the strict-twist construction above, within the neighbourhood where the twist retains its sign. An increasing change of angle independent of height and subtraction of the graph height preserve this sign. Choose the two interior curves in the strict-twist annuli of the original small section construction. As in Section~\ref{finitecoils}, the signed area identity and convergence on a fixed complex neighbourhood permit the fixed-rotation iteration at each selected curve. Use the exponent-ten losses above for the wall and the exponent-one bounds for the two interior rotations. Thus the conducting torus and two tori strictly inside $\Sigma_1$ persist. This perturbation argument goes beyond Corollary~\ref{interiorverified}. Lemma~\ref{stackgap} allows the resulting small changes of the domains and fields. The energy subtraction again uses closed extensions on either side, as in Section~\ref{finitecoils}. This proves Theorem~\ref{twostep}.
+We specify the wall choice needed for persistence here. Corollary~\ref{retainedtermination} gives the nested pair and divisor bounds before coil correction. Its twist-free argument does not supply the twist hypothesis of Corollary~\ref{analyticfixedtwist}. For this finite-coil argument choose the wall and the temporary termination surface from the strict-twist construction above, within the neighbourhood where the twist retains its sign. An increasing change of angle independent of height and subtraction of the graph height preserve this sign. Choose the two interior curves in the strict-twist annuli of the original small section construction. As in Section~\ref{finitecoils}, the signed area identity and convergence on a fixed complex neighbourhood permit the fixed-rotation iteration at each selected curve. Use the exponent-ten losses above for the wall and the exponent-one bounds for the two interior rotations. Thus the conducting torus and two tori strictly inside $\Sigma_1$ persist. This perturbation argument goes beyond Corollary~\ref{interiorverified}. Lemma~\ref{stackgap} allows the resulting small changes of the domains and fields. The energy subtraction again uses closed extensions on either side, as in Section~\ref{finitecoils}. This proves Theorem~\ref{twostep}.
 
 \paragraph{Scope of the two-interface proof in Lean.}
 The theorem \lean{StackPressure}{stack_pressure} uses the preceding reduction with the Cartesian windings of Section~\ref{windings}. Given a neighbourhood of the base solution it selects finitely many circular centre lines. For every sufficiently small common thickness the tubes are disjoint and clear of the compact region. Both shapes, the scalar and the cut currents can be chosen so that both residuals vanish in that neighbourhood. The incident jet is that of the bounded Cartesian winding field.
