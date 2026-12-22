@@ -5161,3 +5161,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,871 project modules. The in
 [The conditional estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallPhysicalCoercivity.lean) yields strict energy growth for a fixed path if the two collar pairing bounds hold at the prescribed scales and at least one magnetic, compressive or interface cost is positive. Deriving these bounds for physical fields remains open. The expansion itself requires no such bounds.
 
 The targeted Lean 4.36.0 dependency closure covers 1,878 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,887 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Closed tests on all three moving regions
+
+[The joint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallStackFlux.lean) proves all three flux identities with independent closed tests on neighborhoods of the respective closures. The core contributes the negative of the inner face rate. The plasma annulus contributes the inner rate minus the outer rate. The fixed wall leaves just the positive outer rate for the vacuum. These rates use matching physical normal speeds.
+
+[The endpoint theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallFluxShellEndpoints.lean) verifies weak tangency and the remaining geometric hypotheses on the constructed equilibrium. The vacuum identity uses the projected response in L². No differentiability of the moving minimizer or boundary trace of this response is required. Uniform estimates for the test fields in thin regions remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,894 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,929 project declarations using only standard Lean axioms. The full library was not rebuilt.

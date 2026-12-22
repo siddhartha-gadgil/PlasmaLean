@@ -158,6 +158,7 @@ import PlasmaLean.Design.CircularWallBulkShellEndpoints
 import PlasmaLean.Design.CircularWallEnergyShellEndpoints
 import PlasmaLean.Design.CircularWallCompatibleShellEndpoints
 import PlasmaLean.Design.CircularWallPhysicalCoercivity
+import PlasmaLean.Design.CircularWallFluxShellEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1607,6 +1608,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.split_cost
 #print axioms PlasmaLean.Circular.Construction.Flow.rate_shell_endpoints
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.physical_coercivity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.face_sweep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.plasma_test_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.core_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.middle_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.stack_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.flux_shell_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
