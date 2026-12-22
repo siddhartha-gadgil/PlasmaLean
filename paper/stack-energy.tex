@@ -216,4 +216,28 @@ The products $wa,wb$ are periodic and analytic. Apply the weighted extensions to
 
 Combining with the mean and finite directional tests above gives \lean{WallClockSpectral}{ClockFace.spectral}. Thus \lean{WallClockEnergy}{clock_energy} gives $W_*\ge E/2+P_*$ and $\mathcal H(f)+\mathcal H(g)\le K'W_*$ for the two clock-weighted sequences, under the same energy lower bound and with the same order of choices as before. It suffices to establish \eqref{collarflux} for the original functionals, together with the weighted $L^2$ and Parseval relations and the small bounds on $T(w)$ and $T(D_{w(\omega,1)}e_k)$ on the prescribed finite sets.
 
-To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+\paragraph{Which side has to be thin?}
+In the clock criterion the field direction on the outer side $V=w(\omega,1)$ uses \eqref{collarflux} at height $h$. For the direction on the inner side $U$ one may use that bound or use a different height $s>0$ with no opposite-face term. In this case assume
+\[
+ |T(D_U\Psi(0,\cdot))|^2
+ \le C E \int_0^s\mathcal C_r(\Psi)\,\dd r .
+\]
+Indeed the weighted extension has bulk cost independent of $s$, so this alternative still gives the derivative estimate above by \lean{WallClockSymbol}{ClockFace.Tests}. In a physical collar one would cut the inward test off at a fixed depth, allowing the corresponding constant to depend on this depth. At the first sheet the core need not shrink with the annulus. Requiring the same small height with a uniform constant on the core side would impose additional smallness on the low modes there.
+
+Now take the outward test $\Psi(r,z)=e_k(z)$, constant across the collar. The bulk and opposite-face costs are exactly $h w_k^2$ and $w_k^2$ by \lean{WallConstant}{constant_wave}. Hence
+\[
+ |T(D_Ve_k)|^2\le C w_k^2(hE+F).
+\]
+The constant mode gives zero derivative, so we still assume the separate mean pairing
+\[
+ |T(w)|^2\le C(hE+F).
+\]
+For the finite set $S$ and tolerance $\eta$ it suffices to take
+\[
+ 0<h<\frac{\eta}{C\max_{k\in S\cup\{0\}}w_k^2}.
+\]
+Both bounds are then at most $\eta(E+F/h)$ by \lean{WallThickness}{thickness} and \lean{WallThinEnergy}{ClockFace.small_modes}.
+
+Thus \lean{WallThinEnergy}{thin_energy} first fixes a positive thickness threshold using the inner face, $C$ and $J$. Once the inner outward height $h$ is below this threshold, fix the outer face and its flux constant. The outer outward height must lie below a second positive threshold, now with zero opposite-face cost. The two energy conclusions follow with the same weighted $L^2$ and energy assumptions, the stated flux bounds and one mean estimate per face. No separate finite directional bounds are needed.
+
+To apply the criterion to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the two mean estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
