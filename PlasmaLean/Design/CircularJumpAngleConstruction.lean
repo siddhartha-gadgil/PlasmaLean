@@ -25,7 +25,7 @@ theorem angled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      WidthPair p θ a ∧
+      WidthPair p θ a ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
       ∀ μ P Q M τ : ℝ, 0 < μ → Q < P → 0 < τ →
       ∃ (L δ t y r β g : ℝ) (W : Space → Space),
         0 < L ∧ M < L ∧ 0 < δ ∧ 0 < t ∧ L^2*t = μ*(P-Q) ∧ Irrational y ∧ 0 < r ∧
@@ -44,10 +44,10 @@ theorem angled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
             ∀ H : ℝ, H ≤ Q → Q-H < Δ →
             ∃ j : ℝ, |j-β| < ξ ∧ β*(j-β) < 0 ∧ 0 < β*j ∧
               AngledStack S w A c U (L • target p) W L μ P Q H v j := by
-  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,_,_,_,_,
+  obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,_,_,_,ak,
     _,δ,_,_,_,g,_,_,_,_,_,pg,F,d,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,out⟩ :=
     drop_return_construction ε he small
-  refine ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,?_⟩
+  refine ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,ak,?_⟩
   intro μ P Q M τ pm pq pt
   obtain ⟨L,pl,ml,u,t,pu,_,scale,_,_,_,y,_,_,_,_,_,_,_,iy,_,_,_,_,_,_,_,r,_,β,pr,_,pb,cur,tr⟩ :=
     out μ P Q (Q-1) τ M pm pq (by linarith) pt

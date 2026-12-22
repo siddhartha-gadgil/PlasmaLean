@@ -1528,6 +1528,14 @@ public import PlasmaLean.Design.CircularJumpRescale
 public import PlasmaLean.Design.CircularJumpEndpointScale
 public import PlasmaLean.Design.CircularJumpCurrentBounds
 public import PlasmaLean.Design.CircularJumpEndpoints
+public import PlasmaLean.Design.CircularWallFrame
+public import PlasmaLean.Design.CircularWallComponents
+public import PlasmaLean.Design.CircularWallInverse
+public import PlasmaLean.Design.CircularWallData
+public import PlasmaLean.Design.CircularWallTrace
+public import PlasmaLean.Design.CircularWallStack
+public import PlasmaLean.Design.CircularWallEndpoints
+public import PlasmaLean.Design.CircularWallTests
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

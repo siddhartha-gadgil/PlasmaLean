@@ -975,3 +975,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,491 project modules. The in
 The proof starts with a first drop P − H and a variable auxiliary exterior pressure below H. Rescaling all fields together and adjusting the constant pressure offset gives the desired endpoints. The two sheet currents are nonzero with opposite signs. The outer magnitude and the magnitude of the residual are each strictly smaller than the inner magnitude, which is below the given tolerance. Exact cancellation and unrestricted intermediate pressures remain open in Lean.
 
 The targeted Lean 4.36.0 dependency closure covers 1,495 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,194 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Analytic frames for the stability argument
+
+[The frame theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallEndpoints.lean) supplies analytic components in the two angle coordinates for the actual traces on both sheets, retaining the exterior equilibrium witness. The frame determinant never vanishes. On a compact angle cell, the sum of the absolute values of a covector on the two directions controls its norm.
+
+The inverse coefficients are analytic and inherit the periods. The product rule now expresses a weak derivative test in any fixed direction as two tests along the fields and a term without derivatives of the test function. Estimating these tests by the magnetic energy, controlling low frequencies and establishing the full stability statement remain to be done.
+
+The targeted Lean 4.36.0 dependency closure covers 1,503 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,211 project declarations using only standard Lean axioms. The full library was not rebuilt.

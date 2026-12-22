@@ -26,7 +26,7 @@ theorem angled_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧ 0 < a ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
-      WidthPair p θ a ∧
+      WidthPair p θ a ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
       ∀ μ P H M τ : ℝ, 0 < μ → H < P → 0 < τ →
       ∃ (δ t y r β g : ℝ) (W : Space → Space),
         0 < δ ∧ 0 < t ∧ Irrational y ∧ 0 < r ∧
@@ -49,9 +49,9 @@ theorem angled_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
               let i := L*(2*π*β)/μ
               let e := L*(2*π*j)/μ
               i*(e-i) < 0 ∧ |i| < τ ∧ |e-i| ∈ Ioo 0 |i| ∧ |e| ∈ Ioo 0 |i| := by
-  obtain ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,get⟩ :=
+  obtain ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,ak,get⟩ :=
     angled_construction ε he small
-  refine ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,?_⟩
+  refine ⟨p,θ,a,b,ι,κ,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,ak,?_⟩
   intro μ P H M τ pm ph pt
   obtain ⟨L,δ,t,y,r,β,g,W,pl,ml,pd,pt',scale,iy,pr,pg,sign,cur,_,zero,mi,gap,tr,fr⟩ :=
     get μ P H M τ pm ph pt
