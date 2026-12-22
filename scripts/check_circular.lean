@@ -175,6 +175,7 @@ import PlasmaLean.Design.CircularMovingLarge
 import PlasmaLean.Design.CircularMovingActual
 import PlasmaLean.Design.CircularMovingPinned
 import PlasmaLean.Design.CircularMovingTuned
+import PlasmaLean.Design.CircularMovingCompare
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -673,6 +674,16 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricData.real_domain
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricData.RealBounds.of_marked
+#print axioms PlasmaLean.Circular.CoilControl.Newton.marked_discriminant
+#print axioms PlasmaLean.Circular.CoilControl.Newton.marked_margin
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricData.RealBounds.shift_small
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.marked_real
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.marked_strip
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.smooth
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.Packet.bounds
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.compact_comparison
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Settings.moving_rates
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Settings.tune_moving
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MovingCosts.quadratic

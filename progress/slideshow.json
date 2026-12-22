@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-110.md",
+ "report": "2026-12-22-progress-111.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Choosing the divisor bound before the Newton cost",
-   "lead": "The divisor threshold is independent of the Newton cost.",
-   "progress": "The schedule starts at seven times the comparison radius and gives a quadratic remainder.",
+   "title": "Comparing marked metrics on compact sets",
+   "lead": "The discriminant is the square of the second angular velocity on the marked seed.",
+   "progress": "Compactness supplies a common Lipschitz bound for the three pressure coefficients.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,033",
+     "value": "2,037",
      "label": "modules in the targeted audit"
     }
    ],
