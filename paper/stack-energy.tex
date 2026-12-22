@@ -363,4 +363,19 @@ Write $S_j^\pm$ for the signed integral of the reference total pressure $\mu_0 p
 \]
 It also requires the same shell field on both faces, integrability of the sweeps and the two jump normalizations $L^2t_j=\mu_0(p_j^--p_j^+)$, with vacuum pressure zero. Thus $2(S_j^+-S_j^-)=(2\pi)^2 L^2 A_j(s)$ by \lean{WallSweepWork}{sweep_work}. Adding the three region identities and dividing by $(2\pi)^2 L^2$ gives precisely $\Delta(s)$ above (\lean{WallComparison}{ThreeRegions.comparison}). For $L,\mu_0>0$ and $\gamma>1$, if these hypotheses hold for all sufficiently small nonzero $s$, \lean{WallPathEnergy}{path_energy} transfers the limit, half derivative control and eventual strict bound to the normalized original three-region energy difference under the same motion, pairing and bulk limit assumptions.
 
-The remaining physical step is to realize these data for admissible deformations. One must prove the cross pairing from the frozen field and vacuum cut flux constraints, derive the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
+\paragraph{The two frozen plasma pairings.}
+For the core and shell of \lean{WallCurvedEndpoints}{curved_endpoints}, the magnetic cross pairing follows from the frozen law by \lean{WallFrozen}{CurvedStack.conserves}. In either reference region $S$, take its physical equilibrium field $Y$ and write $\Phi_t(x)=x+t\xi(x)$, $0\le t\le1$. The displacement must be $C^1$ near the compact reference set containing the region and its bounding sheets. Only $\sup |\xi|$ there needs to be small for this identity, so that the entire segment remains in the open set carrying the vacuum extension of $Y$. With $X=Y\circ\Phi_1$, assume
+\[
+ JB=D\Phi_1\,Y\qquad\text{almost everywhere on }S .
+\]
+We obtain $\int_S JB\cdot X=\int_S |Y|^2$ without needing a global scalar potential for $Y$.
+
+Indeed $\int_S d\psi(Y)=0$ for every scalar $\psi$ of class $C^1$ near the compact set (\lean{WallReference}{NoThrough}). Cut off $\psi Y$ outside a neighbourhood of this set. Its divergence agrees with $d\psi(Y)$ on $S$ and its trace is tangent on each bounding sheet by the frame identities. Apply the core divergence identity once for the core and subtract the two nested core identities for the shell (\lean{WallLocalTest}{local_test}, \lean{WallTangent}{core_noThrough}, \lean{WallTangent}{shell_noThrough}). For the shell the cutoff lets us perform this subtraction even when $Y$ is only defined locally around the closed shell.
+
+Since $DY$ is symmetric, for $\psi_t=(Y\circ\Phi_t)\cdot \xi$ we have
+\[
+ \frac{d}{dt}\big[(Y\circ\Phi_t)\cdot D\Phi_t\,Y\big]=d\psi_t(Y).
+\]
+The derivative is jointly continuous on the compact product (\lean{WallHomotopy}{slide_deriv}, \lean{WallJoint}{potential_cont}). Integrating in $t$ and interchanging integrals therefore proves the pairing by \lean{WallWeakTransport}{weak_transport} and \lean{WallTransport}{transported_pair}.
+
+For physical paths one must still derive the vacuum cross pairing from the transported cut flux constraints, establish the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
