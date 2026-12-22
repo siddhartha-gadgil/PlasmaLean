@@ -132,4 +132,15 @@ For the layer formula the image must contain $\overline U$. Existence of such a 
 \]
 The normal derivative terms cancel. Approximate by Riemann sums with distinct nodes away from the finitely many existing circles, then realize the dipoles by small loops as above. This gives incident fields $H^{(j)}\to H_0$ in $C^{s+2}(\overline U)$, each produced by finitely many mutually disjoint circular coils also disjoint from the control coils. There is no uniform bound here on the individual currents or on the number of filaments.
 
+\paragraph{From a pointwise layer to jets.}
+Let $Z$ be a compact parameter space with a finite measure $\nu$ on a sigma algebra containing the open sets. Suppose $a:Z\to\mathbb R$ and the frame data $p(z)=(y_z,u_z,v_z)$ are continuous, with $y_z\notin K$ and $u_z,v_z$ independent. Write $B_p$ for the dipole field with the normalization of \lean{CoilShrink}{dipole_value} and $B_m$ for a unit filament field on an admissible loop. If on an open neighbourhood of $K$
+\[
+ H=b_0 B_m+\int_Z a(z)B_{p(z)}\,\dd\nu(z),
+\]
+then for every finite $n$,
+\[
+ j^n_K H=b_0 j^n_K B_m+\int_Z a(z)j^n_K B_{p(z)}\,\dd\nu(z).
+\]
+Indeed, choose a compact thickening $J$ of $K$ inside the neighbourhood, avoiding the compact set of centres. Joint smoothness off the centres gives continuity of the dipole jets on $J$ as functions of $z$. Their integrable norms dominate all spatial derivatives through order $n$ on the interior of $J$, including at points of $\partial K$. Differentiate there under the integral, then restrict to $K$ by a bounded linear map. This proves \lean{MovingLayer}{layer_jet}. Integration commutes with inclusion of the closed incident subspace in \lean{MovingLayerDipole}{dipole_layer}. Subtracting and restoring the linked filament gives \lean{MovingLayerDipole}{filament_layer}. For the surface integral above a parametrized torus supplies the two oriented tangent vectors of the frame, with the area factor in their cross product. The scalar weight absorbs the dipole normalization.
+
 Finally $W$ is only a device for specifying an exterior period. After solving the shape equation with a finite incident field, the actual field equals the Biot--Savart field of the external filaments and the new plasma sheet. Its distributional divergence is zero and its curl has just these sources, by normal continuity and the tangential jump. The same decay and uniqueness argument as above applies. No internal filament or temporary outer sheet occurs in this representation.
