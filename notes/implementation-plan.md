@@ -4815,3 +4815,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,495 project modules. The in
 The inverse coefficients are analytic and inherit the periods. The product rule now expresses a weak derivative test in any fixed direction as two tests along the fields and a term without derivatives of the test function. Estimating these tests by the magnetic energy, controlling low frequencies and establishing the full stability statement remain to be done.
 
 The targeted Lean 4.36.0 dependency closure covers 1,503 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,211 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A conditional energy estimate for two moving sheets
+
+[The Fourier criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallEnergy.lean) derives an energy lower bound and controls the two squared half-derivative norms from two weighted derivative tests, finitely many estimates along irrational windings, a separate mean test on each surface and a lower bound on the second variation. Weighted duality bounds the high frequencies. The finite tests for the inner sheet are chosen first. The estimate tolerates a finite coupling cost multiplying the outer displacement, since the outer tests can then be made more stringent.
+
+These are sufficient conditions on Fourier data. The geometric test estimates for the actual plasma, the energy variation formula and stability under perturbations still require proof.
+
+The targeted Lean 4.36.0 dependency closure covers 1,510 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,251 project declarations using only standard Lean axioms. The full library was not rebuilt.

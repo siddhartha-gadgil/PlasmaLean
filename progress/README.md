@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — A conditional energy estimate for two moving sheets](2026-12-22-progress-47.md)
+
 [22 December 2026 — Analytic frames for the stability argument](2026-12-22-progress-46.md)
 
 [22 December 2026 — A pressure interval at prescribed endpoints](2026-12-22-progress-45.md)

@@ -1536,6 +1536,13 @@ public import PlasmaLean.Design.CircularWallTrace
 public import PlasmaLean.Design.CircularWallStack
 public import PlasmaLean.Design.CircularWallEndpoints
 public import PlasmaLean.Design.CircularWallTests
+public import PlasmaLean.Design.CircularWallDual
+public import PlasmaLean.Design.CircularWallLow
+public import PlasmaLean.Design.CircularWallHalf
+public import PlasmaLean.Design.CircularWallCut
+public import PlasmaLean.Design.CircularWallThin
+public import PlasmaLean.Design.CircularWallPair
+public import PlasmaLean.Design.CircularWallEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
