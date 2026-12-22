@@ -568,3 +568,23 @@ Thus at step $n$ the width is $\rho+6\sigma_n$ and the radius allowance is $d-a2
  P\circ X_\infty+v_\infty=X_{\infty,+},\qquad X_\infty(0)=Z(0).
 \]
 The result allows a nonzero translation. To use the selection argument we still need the stated parameter continuity, normalization and intersections. The uniform canonical hypotheses and starting trials must also be realized for the physical exterior return.
+
+\paragraph{Local uniqueness at a fixed pin.}
+The estimate for the pinned linear equations applies to every solution. In the notation of the single correction, take $f=g=0$. The mean of a periodic rotation difference is zero, so averaging the vertical equation gives $d=0$. With $w=\mathcal P Y$ the function $\eta-cw$ is rotation invariant and vanishes at zero. For irrational $\Omega/(2\pi)$ it vanishes on the real line by density and then on the strip by holomorphic uniqueness (\lean{WallRotationMean}{rotation_mean}, \lean{WallRotationUnique}{rotation_unique}). The horizontal equation now gives $c\langle D+Tw\rangle=0$. The response bound forces $c=0$, hence $\eta=0$ and by the same invariance argument $\xi=0$. Thus the kernel is trivial even without a lower shear bound (\lean{WallKernel}{translated_kernel}). Subtracting the constructed solution proves the estimates for any pinned solution by \lean{WallTranslatedBound}{translated_bound}.
+
+Consider two exact solutions on width $t$,
+\[
+ P\circ X+a=X_+,\qquad P\circ Y+b=Y_+,\qquad X(0)=Y(0).
+\]
+Assume the same divisor and fixed loss conditions, $\Omega/(2\pi)$ irrational, canonical data along $X$, real $a$, and holomorphy, the period identities and frame reality for $Y$. In the canonical frame $L$ of $X$ the columns have zero error by \lean{WallExactFrame}{CanonicalData.exact_frame}. Thus $L^{-1}(Y-X)$ satisfies the pinned equations with translation $b-a$ and forcing
+\[
+ L_+^{-1}\big[P(Y)-P(X)-DP(X)(Y-X)\big].
+\]
+For $\|Y-X\|_t\le\delta\le R$, each forcing component is bounded by $2M^4J\delta^2$ (\lean{WallDifference}{translated_difference}, \lean{WallDifferenceBands}{CanonicalData.difference_bands}). Applying the linear estimate and returning to the original coordinates gives
+\[
+ \|Y-X\|_{t-2\sigma}\le D_*J\delta^2/\sigma^{21},
+ \qquad D_*=4M^6K
+\]
+for $s<t$, $0<\sigma\le1$, $2\sigma<t$ and a uniform $K\ge1$ (\lean{WallDistance}{wall_distance}).
+
+Start on width $\rho+6\sigma$ with $\rho>s$ and $D_*J\delta\le\sigma^{42}/2^{44}$. Relaxing the loss exponent from $21$ to $42$ permits the preceding schedule. On widths $\rho+6\sigma 2^{-n}$ the distance is at most $\delta 2^{-44n}$. Hence the curves agree on width $\rho$, and evaluation at zero gives $b=a$ (\lean{WallUnique}{wall_unique}). This comparison needs closeness of the curves on the wider complex strip. It gives local uniqueness at fixed parameters and leaves their continuous dependence to be proved.
