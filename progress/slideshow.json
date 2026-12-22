@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-113.md",
+ "report": "2026-12-22-progress-114.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "A common strip for the field and metric data",
-   "lead": "The complex angular components agree with derivatives of the real marked potential.",
-   "progress": "A single periodic extension preserves the pairwise bounds on the fundamental box.",
+   "title": "Holomorphic data for the physical return family",
+   "lead": "The central launches form a compact set inside the travel chart.",
+   "progress": "The torus and field give all six analytic coefficients with pairwise Lipschitz bounds.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,058",
+     "value": "2,062",
      "label": "modules in the targeted audit"
     }
    ],

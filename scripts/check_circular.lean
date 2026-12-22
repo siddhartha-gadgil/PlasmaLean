@@ -178,6 +178,7 @@ import PlasmaLean.Design.CircularMovingTuned
 import PlasmaLean.Design.CircularMovingCompare
 import PlasmaLean.Design.CircularMovingUniformReturn
 import PlasmaLean.Design.CircularMovingPeriodicData
+import PlasmaLean.Design.CircularMovingPeriodicReturn
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -676,6 +677,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.central_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.central_compact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.charts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.inside_box
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.inside
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedStrip.periodic_data
+#print axioms PlasmaLean.Circular.Construction.Flow.periodic_return_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.box_patch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.SweepLip.extend
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MetricLip.extend_marked

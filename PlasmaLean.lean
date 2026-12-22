@@ -2089,6 +2089,10 @@ public import PlasmaLean.Design.CircularMovingCovector
 public import PlasmaLean.Design.CircularMovingBundle
 public import PlasmaLean.Design.CircularMovingComponent
 public import PlasmaLean.Design.CircularMovingPeriodicData
+public import PlasmaLean.Design.CircularMovingTravelCentral
+public import PlasmaLean.Design.CircularMovingSweepInside
+public import PlasmaLean.Design.CircularMovingPeriodicLaunch
+public import PlasmaLean.Design.CircularMovingPeriodicReturn
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
