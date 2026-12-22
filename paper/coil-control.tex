@@ -168,6 +168,15 @@ For the layer formula the image must contain $\overline U$. Existence of such a 
 \]
 The normal derivative terms cancel. Approximate by Riemann sums with distinct nodes away from the finitely many existing circles, then realize the dipoles by small loops as above. This gives incident fields $H^{(j)}\to H_0$ in $C^{s+2}(\overline U)$, each produced by finitely many mutually disjoint circular coils also disjoint from the control coils. There is no uniform bound here on the individual currents or on the number of filaments.
 
+\paragraph{Deriving the layer on a solid chart.}
+Lean proves the layer identity given an enclosing surface and a chart. Suppose $K$ lies in the open core of an analytic embedded torus $S$ with compact closed core. Require this closed core to lie in the solid chart image, itself inside the vacuum region for $H_0$ and disjoint from $\Gamma$. For the geometry alone \lean{MovingEnclosingFace}{enclosing_face} builds a face from this torus. Its auxiliary frame uses the pushforwards of $(1,0)$ and $(\sqrt2,1)$ with clock one. These furnish geometric coordinates and imply no physical field-line frequency on $S$.
+
+Subtract the linked field with $I$ as above. Cut off the primitive and its gradient outside a neighbourhood of the closed core to get global extensions and a $C^2$ flux density on $S$ (\lean{MovingDoubleExtension}{double_extension}). Use \lean{StackPoleCorrection}{NeumannSolvable} on this enclosing face to obtain $h^+$. In the notation of the reciprocal calculation $\mathcal F$ uses the inward normal $N$. For an interior pole $y$, the regularized source is wholly inside the core once its radius is small enough. The exterior source integral is zero. The interior source integral tends to $-Mh(y)$. Adding with the two boundary orientations cancels the common normal derivative, giving
+\[
+ \int_{\T^2} ((h^+-h)\circ S)\,\mathcal F(\nabla k_y)=-Mh(y)
+\]
+by \lean{MovingDoublePotential}{Newtonian.double_potential}. Choose continuous frame vectors $u,v$ with $u\times v=JN$ by \lean{MovingDoubleFrame}{double_frame}. Differentiation at the interior pole and symmetry of the Newtonian Hessian give a dipole layer with weight $4((h^+-h)\circ S)/(\mu_0 M)$ on the angular square (\lean{StackDoubleField}{double_layer}, \lean{MovingGradientLayer}{gradient_layer}). Restoring the linked field proves \lean{MovingChartLayer}{chart_layer} throughout the enclosing core.
+
 \paragraph{From a pointwise layer to jets.}
 Let $Z$ be a compact parameter space with a finite measure $\nu$ on a sigma algebra containing the open sets. Suppose $a:Z\to\mathbb R$ and the frame data $p(z)=(y_z,u_z,v_z)$ are continuous, with $y_z\notin K$ and $u_z,v_z$ independent. Write $B_p$ for the dipole field with the normalization of \lean{CoilShrink}{dipole_value} and $B_m$ for a unit filament field on an admissible loop. If on an open neighbourhood of $K$
 \[
