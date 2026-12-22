@@ -2239,6 +2239,10 @@ public import PlasmaLean.Design.CircularStackPolePair
 public import PlasmaLean.Design.CircularStackPoleVacuum
 public import PlasmaLean.Design.CircularMovingNewtonRepresentation
 public import PlasmaLean.Design.CircularMovingNeumannPressure
+public import PlasmaLean.Design.CircularMovingAnnularStack
+public import PlasmaLean.Design.CircularStackPoleCorrection
+public import PlasmaLean.Design.CircularMovingKernelTest
+public import PlasmaLean.Design.CircularMovingKernelPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
