@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires verification of the bulk limits (see Corollary~\ref{wallpathbulk} for the vacuum term), domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. Theorem~\ref{wallthreebulk} below gives all three mapped regional data for smooth paths. Matching their moved boundaries remains a separate step. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires compatible swept regions, interface estimates and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -1088,4 +1088,42 @@ Set $G(s,x)=Y(x)-(\mathcal P_{\Phi_s^{-1}}Y)(x)$. The spatial derivative of the 
 Apply Theorem~\ref{wallprojectionlimit} and use the expression for the zero-pressure bulk in Corollary~\ref{wallweakbulk}. This is \lean{WallSmoothLimit}{SmoothPath.limit}, applied to the selected shell by \lean{WallPathShell}{MinimumShells.paths}, \lean{WallPathShellStack}{MinimumShellStack.paths} and \lean{WallPathShellEndpoints}{path_shell_endpoints}.
 \end{proof}
 
-The pressure in this regional energy step is zero. For an equilibrium with zero exterior pressure take $H=0$ in the endpoint theorem. The conclusion computes the vacuum term along each such path. The other regions and the interface terms still enter the stability estimate.
+The pressure in this regional energy step is zero. For an equilibrium with zero exterior pressure take $H=0$ in the endpoint theorem. The conclusion computes the vacuum term along each such path. We next combine it with the frozen plasma terms.
+
+\subsection{The three regional bulk terms}
+
+Let $D_1$ be the inner core, $D_2=D\setminus D_1$ the plasma shell and $\mathcal D$ the vacuum shell. Write $Y_1,Y_2,Y$ for the physical equilibrium fields, including their common amplitude $L$, and set $p_1=P$, $p_2=Q$. Use $H=0$ so the equilibrium exterior pressure agrees with the vacuum energy step. For the two plasma paths $\Psi_{i,s}$ define
+\[
+ J_i(s,x)=|\det D\Psi_{i,s}(x)|,\qquad
+ A_i(s,x)=\frac{D\Psi_{i,s}(x)Y_i(x)}{J_i(s,x)}-Y_i(\Psi_{i,s}(x)).
+\]
+Dots denote derivatives at $s=0$. For $\gamma>1$ put
+\[
+ C_i=\int_{D_i}|\dot A_i|^2+\mu_0\gamma p_i\int_{D_i}|\dot J_i|^2.
+\]
+
+\begin{theorem}\label{wallthreebulk}
+Choose the equilibrium and wall of Corollary~\ref{wallpathbulk}. Let the two plasma paths and the vacuum path $\Phi_s$ be global ambient diffeomorphisms starting at the identity, jointly $C^2$ in space and parameter along with their inverses. Require the vacuum path to preserve the wall and base point for all sufficiently small nonzero $s$. Then there are mapped regional data for the two frozen fields and the weak vacuum minimum for which the normalized bulk sum satisfies
+\[
+ \lim_{s\to0}\frac{\mathcal B_{\rm total}(s)}{s^2}
+ =\frac{C_1+C_2+\|\Pi_{\mathcal D}b_0\|_2^2}{(2\pi)^2L^2},
+ \qquad b_0=\left.\frac{d}{ds}\right|_0
+      (Y-\mathcal P_{\Phi_s^{-1}}Y).
+\]
+This assertion allows three independent paths.
+\end{theorem}
+
+\begin{proof}
+Each plasma region lies in a compact set on which its equilibrium field has a vacuum extension to an open neighbourhood. For small parameters the entire compact set moves inside this neighbourhood with displacement below the tolerance for the frozen cross pairing. Apply that pairing with displacement $\Psi_{i,s}-\mathrm{Id}$ and use the Piola law. This constructs each mapped datum by \lean{WallMakePlasmaRegion}{make_plasma_region} and \lean{WallPlasmaStep}{SmoothPath.plasma}.
+
+By \lean{WallPlasmaRates}{SmoothPath.rates}, $J_i,A_i$ are jointly $C^1$ near the initial compact set, with initial values $1,0$. Their parameter derivatives are bounded on a common short compact interval times that set. Thus $A_i/s$ and $(J_i-1)/s$ are uniformly bounded. Dominated convergence applied to $J_i|A_i/s|^2$ gives the first term of $C_i$ (\lean{WallPlasmaMagnetic}{plasma_magnetic}). For the second use
+\[
+ p_i\frac{u^{1-\gamma}-1}{\gamma-1}+p_i(u-1)
+ =\tfrac12\gamma p_i(u-1)^2+o((u-1)^2).
+\]
+The absolute value on the left is bounded by a constant times $(u-1)^2$ near one. With $u=J_i$ this controls the quotient by $s^2$ on the same bounded region. Dominated convergence and the factor $2\mu_0$ give the second term by \lean{WallPlasmaAdiabatic}{plasma_adiabatic}.
+
+The two limits are \lean{WallPlasmaLimit}{SmoothPath.plasma_limit} and \lean{WallPlasmaPaths}{CurvedStack.plasma_paths}. Add the vacuum limit and divide by $(2\pi)^2 L^2$ using \lean{WallAssembleBulk}{assemble_bulk}. The application to the same wall follows from \lean{WallBulkShell}{PathShells.bulk}, \lean{WallBulkShellStack}{PathShellStack.bulk} and \lean{WallBulkShellEndpoints}{bulk_shell_endpoints}.
+\end{proof}
+
+The calculation takes each integral on its own reference region. To obtain a common displaced configuration one still needs compatible images at both interfaces. Applying the sweep identities and establishing the Fourier test bounds for those motions remain necessary for the stability argument.
