@@ -1545,6 +1545,20 @@ Let $d$ be the permitted upper bound on the wall tolerance. Apply the wall selec
 is an open neighbourhood of the outer interface. Apply the same selection in $V$ for any tolerance in $(0,d)$. The entire closed shell from that interface to the new wall lies in $V$. Together with the plasma core this covers the closed wall core, proving the claimed nesting. The second selection retains the same energy estimates for every compatible path. This is \lean{MovingTermination}{CoerciveShells.pair}.
 \end{proof}
 
+\paragraph{A compact set on which to approximate the incident field.}
+The farther torus must also leave room outside the wall for estimates on a compact set. For the coercive equilibrium at $H=0$, write
+\[
+ \mathcal D=\{x:\operatorname{dist}(x,\text{axis})<1\}.
+\]
+The closed core of the first interface lies at distance at most $\varepsilon<1$ from the axis. In \lean{MovingCoercive}{cancelling_coercive_shells} we intersect the neighbourhood for the intervening shell with $\mathcal D$. Thus the entire closed core of the second interface lies in $\mathcal D$.
+
+Apply Corollary~\ref{retainedtermination} in $U\cap\mathcal D$ and use its nearer torus for observation. Write $D_{\rm obs}$ for its core. By shell containment $K=\overline{D_{\rm obs}}$ is compact, lies in $\mathcal D$ and is contained in $D_{\rm far}$, disjoint from the termination surface. The fixed linked circle is admissible on $K$ by \lean{MeridianGeometry}{link_ok}. Now restrict the wall selection once more to $U\cap D_{\rm obs}$. This leaves the same coercivity estimates and allows an arbitrarily close conducting wall with
+\[
+ \overline{D_{\rm wall}}\subset D_{\rm obs},\qquad
+ K\subset D_{\rm far}.
+\]
+The proof of the first inclusion again divides the closed core into the plasma core and the remaining shell. The result \lean{MovingObservation}{CoerciveShellStack.observation} keeps the same exterior vacuum field, equilibrium and circulation throughout these choices. It provides the separation needed to pose the approximation problem. A layer representation of the incident field on $K$ is a further step.
+
 \subsection{Keeping the cancellation with finite coils}
 We explain the changes to Section~\ref{finitecoils}. Choose the two spacings in the order of Lemma~\ref{stackgap}, with a farther temporary termination surface beyond the conducting wall. The incident field and the external controls are defined as before. Since the total current vanishes we take the exterior meridian field $W$ of Section~\ref{coilshape} equal to zero.
 
