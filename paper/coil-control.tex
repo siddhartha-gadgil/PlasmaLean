@@ -58,6 +58,22 @@ Its Newtonian potential agrees with $U_q$ off $\Sigma$ and is supported in $\ove
 \]
 The operator on the left is elliptic of order zero with principal symbol $2$, since the two boundary operators have symbols $|\zeta|$ and $1/|\zeta|$ in the induced metric. Hence $q$ is smooth. Pairing with $N_o q$ gives a sum of two nonnegative Dirichlet integrals, one exterior with Neumann datum $q$ and one interior with trace $N_o q$. Thus $q=0$, proving density.
 
+\paragraph{Direct recovery for classical densities.}\label{directrecovery}
+For a smooth annihilator the argument can stop on the exterior side. Write $S$ for the surface parametrization, $J$ for its area density and $q$ now for a mean-zero density in angular Lebesgue measure. Put $f\circ S=q/J$. Let $u$ be the decaying exterior harmonic solution with $\partial_{-n}u=f$, where $n$ points out of the bounded domain. Its trace is $N_o f$. Green representation in the exterior gives, for every exterior $y$,
+\[
+ u(y)=\int_\Sigma \big(G(x,y) f(x)+(N_o f)(x)\,\partial_{n_x}G(x,y)\big)\,\dd S_x
+     =U_f(y).
+\]
+Indeed the boundary term is $G\partial_{-n}u-u\partial_{-n}G$, and the distant sphere contributes zero in the limit since $u=O(|x|^{-1})$ and $\nabla u=O(|x|^{-2})$. Thus the plus sign comes from the outward normal of the exterior. For $h(x)=d\cdot\nabla_y G(x,y)$ put $\psi_{y,d}=(h|_\Sigma+N_o\partial_n h)\circ S$. Differentiating in $y$ off the surface and using Neumann symmetry gives
+\[
+ \int_{\T^2}q\,\psi_{y,d}
+  =\int_\Sigma \big(fh+(N_o f)\partial_n h\big)\,\dd S
+  = d\cdot\nabla u(y).
+\]
+An additive constant in the response potential drops out. For the jet of \lean{CoilFilaments}{dipoleJet} this last expression is multiplied by $-\mu_0\pi$ with $d=u_1\times u_2$ for frame vectors $u_1,u_2$.
+
+If the directions at each point of a nonempty open patch outside $K$ span space, annihilation gives $\nabla u=0$ there. Analytic continuation on the connected exterior gives zero everywhere in that region. Continuity up to the boundary gives $q=0$. This reasoning applies already to $C^1$ densities with the classical solution and representation above. The distributional argument is useful for the stronger density statement in arbitrary Sobolev order.
+
 \paragraph{The remaining period.}
 Suppose a smooth cokernel element $g$ of $\mathcal L$ annihilates the pressure variations from all these loops. Passing to the dipoles and then using density gives
 \[
