@@ -1848,6 +1848,12 @@ public import PlasmaLean.Design.CircularWallPullForm
 public import PlasmaLean.Design.CircularWallSplitForm
 public import PlasmaLean.Design.CircularWallChartPhysical
 public import PlasmaLean.Design.CircularWallCutMoments
+public import PlasmaLean.Design.CircularWallAngularForm
+public import PlasmaLean.Design.CircularWallSmoothAngle
+public import PlasmaLean.Design.CircularWallPhaseDeriv
+public import PlasmaLean.Design.CircularWallDetect
+public import PlasmaLean.Design.CircularWallCutTests
+public import PlasmaLean.Design.CircularWallCutEquivalence
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
