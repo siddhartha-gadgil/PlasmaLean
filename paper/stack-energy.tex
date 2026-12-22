@@ -378,4 +378,27 @@ Since $DY$ is symmetric, for $\psi_t=(Y\circ\Phi_t)\cdot \xi$ we have
 \]
 The derivative is jointly continuous on the compact product (\lean{WallHomotopy}{slide_deriv}, \lean{WallJoint}{potential_cont}). Integrating in $t$ and interchanging integrals therefore proves the pairing by \lean{WallWeakTransport}{weak_transport} and \lean{WallTransport}{transported_pair}.
 
-For physical paths one must still derive the vacuum cross pairing from the transported cut flux constraints, establish the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
+\paragraph{The exterior pairing from cut fluxes.}
+The exterior field $Y$ supplied by \lean{WallVacuumPair}{CurvedStack.vacuum_pairing} is the same physical field that realizes equilibrium and the outer winding trace. Write $K$ for the analytic parametrization of that sheet and $U$ for the vacuum neighbourhood of $K$. On the box $C=[0,h]\times[0,2\pi]^2$ set $A(r,a,v)=K(a,v)$. Let $P,Q$ be reference and displaced maps of class $C^1$ near $C$, periodic in both angles, with each straight segment from $A$ to either map lying in $U$. Take continuous box fluxes $Z,Z'$ satisfying
+\[
+ \int_C du(Z)=\int_C du(Z')=0
+\]
+for every angularly periodic $C^1$ test function $u$. This weak condition includes the radial boundary test. Assume equality of their two families of cut fluxes, i.e. the integrals of $Z^a$ and $(Z')^a$ over $(r,v)$ agree at each $a$, and likewise for the $v$ components at each $v$.
+
+Along $P_t=A+t(P-A)$ the derivative of $(Y\circ P_t)\cdot DP_t Z$ is $d[(Y\circ P_t)\cdot(P-A)](Z)$ by symmetry of $DY$. Its integral vanishes by the weak test, so the pairing reduces to $A$ (\lean{WallCollapse}{collapse_deriv}, \lean{WallRetract}{retract_pair}). The pulled back one-form there is
+\[
+ A^*(Y^\flat)=du+Lb\,da+Lc\,dv
+\]
+with $u$ periodic, obtained by removing the two affine terms from the scaled trace potential (\lean{WallPeriods}{period_split}). The exact part integrates to zero. Fubini and the two cut equalities identify the remaining integrals for $Z$ and $Z'$ (\lean{WallCuts}{SameCuts.integral}). Applying the same reduction to $Q$ yields
+\[
+ \int_C (Y\circ P)\cdot DP Z=\int_C (Y\circ Q)\cdot DQ Z'
+\]
+by \lean{WallVacuumCuts}{vacuum_cuts} and \lean{WallCutStack}{CurvedStack.cut_pairing}.
+
+Assume $P$ is injective on the open cell. Write $j_P=|\det DP|$ using the volume preserving linear identification of \lean{WallBoxEquiv}{box_equiv}. The required Piola and evaluation identities on that cell are
+\[
+ DP Z=j_P(Y\circ P),\quad DQ Z'=j_P(J\circ P)(B\circ P),\quad X\circ P=Y\circ Q .
+\]
+Changing variables by $P$ now gives $\int_{P(C)} JB\cdot X=\int_{P(C)} |Y|^2$ (\lean{WallCellChange}{cell_change}, \lean{WallReferencePair}{reference_pair}). The boundary of the box is null, and its image under $P$ is null by differentiability (\lean{WallCell}{cutBox_ae_openCell}, \lean{WallSeam}{seam_null}). No injectivity of $Q$ enters this comparison.
+
+For physical paths one must still construct the charts covering the vacuum region, verify these weak flux and Piola hypotheses and derive the cut equalities at all angles from the transported cuts. In particular continuity of the box fluxes requires justification for a variational vacuum field initially in $L^2$. One must also establish the three signed sweep identities by change of variables and verify that the normalized difference is $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$. Outward orientation, normal graphs, volume factors, domination and the component pairings from Euclidean flux identities including the closed angular form still require verification in Lean. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations also remain to be formalized. The pathwise conclusion alone does not prove stability.
