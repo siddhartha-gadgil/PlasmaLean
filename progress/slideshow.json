@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-131.md",
+ "report": "2026-12-22-progress-132.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Detecting pressure obstructions on an open patch",
-   "lead": "Three independent directions at each source suffice.",
-   "progress": "The link from the dipole pairing to exterior field values remains a hypothesis.",
+   "title": "From pointwise layers to coil jets",
+   "lead": "The integral uses a compact family with continuous weights and frames.",
+   "progress": "Additional pressure tests carry zero source measure.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,185",
+     "value": "2,188",
      "label": "modules in the targeted audit"
     }
    ],

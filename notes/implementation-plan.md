@@ -5431,3 +5431,9 @@ The targeted Lean 4.36.0 dependency closure covers 2,183 project modules. The in
 [The exterior proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingExterior.lean) propagates vanishing of a vacuum field from an open patch outside the observation region to the entire exterior and then to the surface along normal rays. [The resulting pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingExteriorPressure.lean) uses this route in place of interior matching. Its recovery identity, layer, operator and physical response data remain assumptions.
 
 The targeted Lean 4.36.0 dependency closure covers 2,185 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,626 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — From pointwise layers to coil jets
+
+[The layer theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingLayerDipole.lean) derives smoothness and uniform derivative identities on the observation set from a pointwise formula on its open neighborhood. [The pressure theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingLayerPressure.lean) extends the labels by all admissible frames with zero added measure. The temporary sheet still needs the pointwise representation. The physical operator and response assumptions remain.
+
+The targeted Lean 4.36.0 dependency closure covers 2,188 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,642 project declarations using only standard Lean axioms. The full library was not rebuilt.

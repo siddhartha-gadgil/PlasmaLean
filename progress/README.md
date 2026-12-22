@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — From pointwise layers to coil jets](2026-12-22-progress-132.md)
+
 [22 December 2026 — Detecting pressure obstructions on an open patch](2026-12-22-progress-131.md)
 
 [22 December 2026 — Annular pressure correction and harmonic matching](2026-12-22-progress-130.md)
