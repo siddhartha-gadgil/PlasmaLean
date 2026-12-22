@@ -1650,6 +1650,14 @@ public import PlasmaLean.Design.CircularWallTubeChart
 public import PlasmaLean.Design.CircularWallLayer
 public import PlasmaLean.Design.CircularWallSignedTube
 public import PlasmaLean.Design.CircularWallSweepRadius
+public import PlasmaLean.Design.CircularWallShiftTrace
+public import PlasmaLean.Design.CircularWallMatched
+public import PlasmaLean.Design.CircularWallReady
+public import PlasmaLean.Design.CircularWallPiola
+public import PlasmaLean.Design.CircularWallStretch
+public import PlasmaLean.Design.CircularWallGraphChart
+public import PlasmaLean.Design.CircularWallPullbacks
+public import PlasmaLean.Design.CircularWallGraphPair
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

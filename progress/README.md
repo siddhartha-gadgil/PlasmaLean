@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Matched straight angles and variable wall heights](2026-12-22-progress-62.md)
+
 [22 December 2026 — Normal collars and signed volume integrals](2026-12-22-progress-61.md)
 
 [22 December 2026 — Vacuum pairing from two conserved cut fluxes](2026-12-22-progress-60.md)

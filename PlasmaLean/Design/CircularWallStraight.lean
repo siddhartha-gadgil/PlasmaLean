@@ -29,13 +29,15 @@ def TestFace.Realizes (f : TestFace) (K : Map3) (X Y : Space → Space) (x r : �
     ∃ w : Label, AnalyticOnNhd ℝ w univ ∧ ∀ q, r ≤ w q ∧ 0 < w q ∧
       fderiv ℝ f.map q (w q • (x,1)) = Y (f.map q)
 
-theorem straight_face {R z : ℝ → ℝ → ℝ} {X Y : Space → Space} {t x r b : ℝ}
+theorem straight_face_lift {R z : ℝ → ℝ → ℝ} {X Y : Space → Space} {t x r b : ℝ}
     (i : EmbeddedTorus R z) (ak : AnalyticOnNhd ℝ (torusMap R z) univ)
     (ax : AnalyticOnNhd ℝ (X ∘ torusMap R z) univ)
     (tr : WindingTrace (torusMap R z) (X ∘ torusMap R z) t x r b)
     (pr : 0 < r) (ix : Irrational x) (val : ∀ q, Y (torusMap R z q) = tr.X q)
     (h : WallFrame (torusMap R z) (X ∘ torusMap R z) (Y ∘ torusMap R z)) :
-    ∃ f : TestFace, f.Realizes (torusMap R z) X Y x r := by
+    ∃ f : TestFace, f.Realizes (torusMap R z) X Y x r ∧
+      ∃ g : Label, AnalyticOnNhd ℝ g univ ∧ (∀ q : Plane, tr.A (g q,q.2) = q.1) ∧
+        (∀ q : Plane, g (tr.A q,q.2) = q.1) ∧ f.map = torusMap R z ∘ relabel g := by
   have ay : AnalyticOnNhd ℝ (Y ∘ torusMap R z) univ := by
     rw [show Y ∘ torusMap R z = tr.X from funext val]
     exact tr.ax
@@ -58,14 +60,24 @@ theorem straight_face {R z : ℝ → ℝ → ℝ} {X Y : Space → Space} {t x r
     obtain ⟨u,_,e⟩ := vel q
     exact ⟨_,e⟩)
   have sur : Function.Surjective (relabel g) := fun q => ⟨_,congrFun gf q⟩
-  refine ⟨f,rfl,rfl,rfl,sur.range_comp (torusMap R z),fun q => (V q).2,
-    fun q hq => analyticAt_snd.comp (av q hq),?_⟩
+  refine ⟨f,⟨rfl,rfl,rfl,sur.range_comp (torusMap R z),fun q => (V q).2,
+    fun q hq => analyticAt_snd.comp (av q hq),?_⟩,g,ag,right,left,rfl⟩
   intro q
   obtain ⟨u,pu,e⟩ := vel q
   have eq : V q = u • (x,1) := emb.immersion q ((dv q).trans e.symm)
   have eu : (V q).2 = u := by rw [eq]; simp
   simp only [eu]
   exact ⟨pu,pr.trans_le pu,e⟩
+
+theorem straight_face {R z : ℝ → ℝ → ℝ} {X Y : Space → Space} {t x r b : ℝ}
+    (i : EmbeddedTorus R z) (ak : AnalyticOnNhd ℝ (torusMap R z) univ)
+    (ax : AnalyticOnNhd ℝ (X ∘ torusMap R z) univ)
+    (tr : WindingTrace (torusMap R z) (X ∘ torusMap R z) t x r b)
+    (pr : 0 < r) (ix : Irrational x) (val : ∀ q, Y (torusMap R z q) = tr.X q)
+    (h : WallFrame (torusMap R z) (X ∘ torusMap R z) (Y ∘ torusMap R z)) :
+    ∃ f : TestFace, f.Realizes (torusMap R z) X Y x r := by
+  obtain ⟨f,hf,_⟩ := straight_face_lift i ak ax tr pr ix val h
+  exact ⟨f,hf⟩
 
 end Persist
 

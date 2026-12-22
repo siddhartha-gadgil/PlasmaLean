@@ -1115,3 +1115,13 @@ The targeted Lean 4.36.0 dependency closure covers 1,606 project modules. The in
 One still needs to match the surface parametrizations, fix the outward orientation and prove that the signed layers represent changes of the three regions under the admissible deformations. Flux estimates and regularity of these motions also remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,617 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,941 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Matched straight angles and variable wall heights
+
+[The matched face](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallMatched.lean) has both the straight exterior field direction and a winding trace for the same field and jump. The inverse label preserves both periods of the potential.
+
+[The graph chart](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallGraphChart.lean) stretches each radial interval to its own positive height. Injectivity, the positive Jacobian and the comparison homotopies hold for every sufficiently small continuously differentiable periodic height. [The vacuum theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallGraphPair.lean) constructs the two continuous flux pullbacks by inversion of the chart differentials. The physical pairing follows if these fluxes annihilate periodic gradients and have the same cuts, with the fixed field evaluated at the moved points.
+
+The arbitrary height need not describe a magnetic wall. Its existence and orientation, the test identities for the chosen fields and the physical domain comparison are further requirements.
+
+The targeted Lean 4.36.0 dependency closure covers 1,625 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,973 project declarations using only standard Lean axioms. The full library was not rebuilt.
