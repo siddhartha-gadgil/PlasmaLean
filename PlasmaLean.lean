@@ -1732,6 +1732,11 @@ public import PlasmaLean.Design.CircularWallActionHit
 public import PlasmaLean.Design.CircularWallActionBand
 public import PlasmaLean.Design.CircularWallMargins
 public import PlasmaLean.Design.CircularWallAccumulation
+public import PlasmaLean.Design.CircularWallCanonicalExtension
+public import PlasmaLean.Design.CircularWallRealAccumulation
+public import PlasmaLean.Design.CircularWallRealPreserve
+public import PlasmaLean.Design.CircularWallLocalInjective
+public import PlasmaLean.Design.CircularWallAnalyticAccumulation
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

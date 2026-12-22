@@ -136,6 +136,7 @@ import PlasmaLean.Design.CircularWallSolve
 import PlasmaLean.Design.CircularWallUnique
 import PlasmaLean.Design.CircularWallInvariant
 import PlasmaLean.Design.CircularWallAccumulation
+import PlasmaLean.Design.CircularWallAnalyticAccumulation
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1429,6 +1430,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.CanonicalTube.action_band
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.wall_margins
 #print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.CanonicalTube.accumulation
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.canonical_extension
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_accumulation
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.real_preserve
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.local_injective
+#print axioms PlasmaLean.Circular.Construction.Flow.RotationSeries.analytic_accumulation
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
