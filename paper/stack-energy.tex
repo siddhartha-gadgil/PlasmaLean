@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -929,6 +929,28 @@ For the first weak equation, $\nabla\psi$ is a closed test by symmetry of the He
 Indeed the integrands vanish off the support of $\varphi$, where no differentiability of $F$ is needed. Thus $z\in K$ and $\langle v,z\rangle=0$ (\lean{WallCurlTest}{curl_test}, \lean{WallWeakShell}{LeastShell.weak}).
 
 Finally take the displacement tolerance small enough that $E\subset U$. Then $Y$ itself is a closed test on the moved shell. Use \eqref{wallmoments} with $F=Y$, change variables by $\Phi$ and apply the frozen competitor pairing to obtain \eqref{wallhodgepair} (\lean{WallLeastPair}{LeastShell.pair}). The application to the equilibrium walls is \lean{WallHodgeShell}{TrialShells.hodge}, \lean{WallHodgeShellStack}{TrialShellStack.hodge} and \lean{WallHodgeShellEndpoints}{hodge_shell_endpoints}.
+\end{proof}
+
+\begin{corollary}\label{wallweakbulk}
+The minimizer $v$ of Theorem~\ref{wallhodgethm} itself gives a mapped regional datum for any prescribed $p,\gamma$, with
+\[
+ B=v\circ\Phi,\qquad X=Y\circ\Phi,\qquad J=|\det D\Phi|.
+\]
+For $p=0$ its bulk term $\mathcal B_v$ satisfies
+\[
+ \mathcal B_v=\int_E|v-Y|^2,\qquad
+ \int_E|\widetilde B-Y|^2=\mathcal B_v+\int_E|\widetilde B-v|^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+On $E$ both $|v|^2$ and $v\cdot Y$ are integrable, the latter by Cauchy--Schwarz. Change of variables gives integrability of $J|B|^2$ and $JB\cdot X$ on $\mathcal D$ and turns \eqref{wallhodgepair} into the regional cross pairing. The remaining terms are continuous on the compact reference shell as in Corollary~\ref{wallmappedvacuum}. Thus \lean{WallWeakRegion}{weak_region} supplies the mapped datum without a continuity hypothesis on $v$.
+
+When $p=0$ the pressure terms vanish. Changing variables in $\int_{\mathcal D}J|B-X|^2$ gives the first identity by \lean{WallBulkZero}{RegionStep.bulk_zero}. Pythagoras applied to the frozen competitor gives
+\[
+ \int_E|\widetilde B|^2=\int_E|v|^2+\int_E|\widetilde B-v|^2 .
+\]
+Since $\int_E(\widetilde B-v)\cdot Y=0$ by \eqref{wallmoments}, subtracting $Y$ from both fields preserves the difference of their squared norms (\lean{WallLeastExcess}{LeastShell.excess}, \lean{WallLeastExcess}{LeastShell.relative_excess}). This gives the second identity. The combined construction is \lean{WallMinimumShell}{HodgeShells.minimum}, \lean{WallMinimumShellStack}{HodgeShellStack.minimum} and \lean{WallMinimumShellEndpoints}{minimum_shell_endpoints}.
 \end{proof}
 
 The two scalar cut conditions were verified for the continuous competitor. The formal minimum uses all the moments \eqref{wallmoments}. Lean has yet to identify this class with a formulation using two cut traces for weakly solenoidal $L^2$ fields, or to prove boundary regularity of $v$ or differentiability with respect to the displacement. In particular the theorem treats each displaced domain separately.
