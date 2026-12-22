@@ -31,7 +31,7 @@ theorem CanonicalTube.accumulation {P : Angles → Angles} {F : Plane → Plane}
     (ar : Preserves (band (fun _ => 0) r) F (fun _ => 1)) (pl : 0 < l) (le : l ≤ r)
     (safe : MapsTo F (band (fun _ => 0) l) (band (fun _ => 0) r)) :
     ∃ B : ℝ, 0 < B ∧ ∀ τ : ℝ, 0 < τ →
-      ∃ (β y m : ℝ) (X : ℂ → Angles), Irrational β ∧ |β-α| < τ ∧ 0 < y ∧ 0 < m ∧
+      ∃ (β y m : ℝ) (X : ℂ → Angles), Irrational β ∧ (∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3) ∧ |β-α| < τ ∧ 0 < y ∧ 0 < m ∧
         WallTrial P (flatLaunch y) X 0 (2*π*β) B τ 0 ∧
         (∀ z : ℂ, |z.im| < B → P (X z) = X (z+((2*π*β:ℝ):ℂ)) ∧
           ‖X z-((z,0):Angles)‖ < τ ∧ ‖deriv X z-(1,0)‖ < τ) ∧
@@ -65,11 +65,15 @@ theorem CanonicalTube.accumulation {P : Angles → Angles} {F : Plane → Plane}
   have hit := h.action_band pw af ar le safe ins data.cap pb (η := η)
   obtain ⟨β,mb,ib,y,ny,X,tr,eq,m,pm,pos⟩ :=
     build data (by linarith) ang tiny err mv h.agree hit
+  have ret : ∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3 := by
+    rcases mb with e|⟨freq,_⟩
+    · exact ⟨ζ,pz,by rwa [e]⟩
+    exact ⟨η,pe,freq⟩
   have near : |β-α| < τ := by
     rcases mb with e|⟨_,a,b⟩
     · simpa [e] using pt
     exact abs_lt.mpr ⟨by linarith,by linarith⟩
-  refine ⟨β,y,m,X,ib,near,ny.1,pm,tr.weaken (by linarith),?_,pos⟩
+  refine ⟨β,y,m,X,ib,ret,near,ny.1,pm,tr.weaken (by linarith),?_,pos⟩
   intro z hz
   refine ⟨eq z hz,?_,?_⟩
   · have a : ‖flatLaunch y z - ((z,0):Angles)‖ = |y| := by

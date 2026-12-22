@@ -42,7 +42,7 @@ theorem clock_launch_sweep {V : Set Space} (i : ClockFace) (pos : ∀ a t, 0 < i
       (lt_mem_nhds (localPos t)))
   refine ⟨min r s,lt_min pr ps,?_⟩
   intro k τ β Y small y Z
-  obtain ⟨ib,_,ay,deg,low,cl,⟨m,pm,hi⟩,track⟩ := y
+  obtain ⟨ib,_,_,ay,deg,low,cl,⟨m,pm,hi⟩,track⟩ := y
   have mem (x : ℝ) : Y x ∈ flatBand (min r s) := by
     have a := (cl x).1
     rw [Prod.dist_eq,max_le_iff] at a

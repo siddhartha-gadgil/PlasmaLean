@@ -30,7 +30,7 @@ theorem weighted_accumulation {F : Plane → Plane} {ρ : Plane → ℝ} {α ζ 
     (per : Function.Periodic ρ ((2*π,0):Plane))
     (law : ∀ x ∈ flatBand r, ρ (F x) * (fderiv ℝ F x).det = ρ x)
     (pz : 0 < ζ) (ha : α ∈ retained ζ 3) (τ : ℝ) (pt : 0 < τ) :
-    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ |β-α| < τ ∧ 0 < m ∧
+    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ (∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3) ∧ |β-α| < τ ∧ 0 < m ∧
       (∀ t, m ≤ (Z t).2) ∧ LiftCurve F id (fun _ => 0) (2*π*β) τ Z := by
   obtain ⟨D,G,s,ps,dd,dg,ad,ag,fix,rot,det,side,conj⟩ :=
     normalize_area pr af df eq a pos per law
@@ -39,7 +39,7 @@ theorem weighted_accumulation {F : Plane → Plane} {ρ : Plane → ℝ} {α ζ 
   have pu : 0 < u := by unfold u; positivity
   have ud : u ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
   have us : u < s := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _)) (half_lt_self ps)
-  obtain ⟨β,m,Y,ib,near,pm,hi,ay,dy,low,inv,cl⟩ := analytic_accumulation ps ag dg det rot pz ha u pu
+  obtain ⟨β,m,Y,ib,ret,near,pm,hi,ay,dy,low,inv,cl⟩ := analytic_accumulation ps ag dg det rot pz ha u pu
   have ins (t : ℝ) : Y t ∈ flatBand s := by
     have e := (cl t).1
     rw [Prod.dist_eq,max_le_iff] at e
@@ -50,7 +50,7 @@ theorem weighted_accumulation {F : Plane → Plane} {ρ : Plane → ℝ} {α ζ 
   obtain ⟨t,ht,lt⟩ := isCompact_Icc.exists_isMinOn
     (nonempty_Icc.mpr two_pi_pos.le) az.continuous.snd.continuousOn
   have hp := (side _ (ins t)).2 (pm.trans_le (hi t))
-  refine ⟨β,_,Z,ib,near.trans_le (min_le_left _ _),hp,?_,az,dz,?_,?_,?_⟩
+  refine ⟨β,_,Z,ib,ret,near.trans_le (min_le_left _ _),hp,?_,az,dz,?_,?_,?_⟩
   · intro x
     have pp : Function.Periodic (fun t => (Z t).2) (2*π) := fun y => by simp [dz]
     obtain ⟨k,hk,_⟩ := existsUnique_sub_zsmul_mem_Ico two_pi_pos x 0

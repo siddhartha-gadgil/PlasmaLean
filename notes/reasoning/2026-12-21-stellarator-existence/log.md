@@ -1561,3 +1561,9 @@ The targeted Lean 4.36.0 dependency closure covers 2,154 project modules. The in
 The result applies before any coil correction that changes the field in the core. Persistence under such a correction requires additional estimates.
 
 The targeted Lean 4.36.0 dependency closure covers 2,156 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,396 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A magnetic termination beyond the conducting wall
+
+[The theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingTermination.lean) chooses the farther torus first, then restricts the wall neighborhood to its open core. The wall shell inclusion controls the entire closed wall core. The two retained frequencies can have different positive constants. The result keeps the energy estimates for the inner wall and concerns the original collar field. Persistence after coil correction remains open.
+
+The targeted Lean 4.36.0 dependency closure covers 2,157 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,397 project declarations using only standard Lean axioms. The full library was not rebuilt.

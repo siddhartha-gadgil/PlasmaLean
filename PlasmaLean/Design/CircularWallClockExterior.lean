@@ -36,9 +36,9 @@ theorem clock_exterior {V : Set Space} (i : ClockFace) (pos : ∀ a t, 0 < i.R a
   obtain ⟨δ,pδ,lt⟩ := exists_between (lt_min pt pd)
   obtain ⟨β,Y,y⟩ := clock_launch i pos vac sub pg freq unit δ pδ
   obtain ⟨pz,dis,tor⟩ := go (lt_min_iff.mp lt).2 y
-  obtain ⟨ib,near,ay,deg,low,cl,⟨m,pm,side⟩,travel⟩ := y
+  obtain ⟨ib,ret,near,ay,deg,low,cl,⟨m,pm,side⟩,travel⟩ := y
   have le := (lt_min_iff.mp lt).1
-  refine ⟨β,Y,⟨ib,near.trans le,ay,deg,low,fun t =>
+  refine ⟨β,Y,⟨ib,ret,near.trans le,ay,deg,low,fun t =>
     ⟨(cl t).1.trans le.le,(cl t).2.trans le.le⟩,⟨m,pm,side⟩,travel⟩,fun j => ⟨tor j,?_⟩⟩
   let Z := i.sectionChart ∘ Y
   have tr (t) : Travels V i.Y (2*π) (Z t) := (travel t).1

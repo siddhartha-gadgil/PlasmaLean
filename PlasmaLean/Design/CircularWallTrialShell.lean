@@ -29,6 +29,7 @@ def TrialShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -62,7 +63,7 @@ theorem MappedShells.trial {i : CurvedFace} {U : Set Space} {L : ℝ}
     (side : i.Outward (core i.R i.z)) (tan : TangentTrace i.R i.z (L • i.Y))
     (pl : 0 < L) : TrialShells i U (L • i.Y) := by
   intro V op sub inc ε pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
     gs V op sub inc ε pe
   let D := closure (core A c) \ core i.R i.z
   let P := i.tube ∘ stretch f
@@ -72,7 +73,7 @@ theorem MappedShells.trial {i : CurvedFace} {U : Set Space} {L : ℝ}
     exact ⟨shell.nested,shell.compact,shell.shell.trans inc,
       Φ,axis,bound,inner,fun y ey => fix y (fun e => ey (inc e))⟩
   have div := i.reference_div side wall emb dis vac tan (field_tangent (tori L pl) emb)
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,?_⟩
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,?_⟩
   intro Φ axis fixed reg near nz B
   change ∀ x ∈ D, (fderiv ℝ Φ x).det ≠ 0 at nz
   have law := push_law (L • i.Y) nz

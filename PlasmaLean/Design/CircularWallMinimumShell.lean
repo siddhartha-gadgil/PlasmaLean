@@ -30,6 +30,7 @@ def MinimumShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -60,13 +61,13 @@ def MinimumShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
 theorem HodgeShells.minimum {i : CurvedFace} {U : Set Space} {Y : Space → Space}
     (gs : HodgeShells i U Y) (vac : VacuumField U Y) : MinimumShells i U Y := by
   intro V op sub inc ε pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
     gs V op sub inc ε pe
   let D := closure (core A c) \ core i.R i.z
   have cp := i.compact_shell shell
   have su : D ⊆ U := shell.shell.trans inc
   obtain ⟨δ,pδ,thick⟩ := cp.exists_cthickening_subset_open vac.isOpen su
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,
     min η δ,lt_min pη pδ,?_⟩
   intro Φ axis fixed reg near nz B
   have ms : Φ '' D ⊆ U := by

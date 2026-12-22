@@ -35,6 +35,7 @@ def CoerciveShells (j : CurvedFace) (p q μ L : ℝ) (i : CurvedFace) (U : Set S
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε → ε < d →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -88,9 +89,9 @@ theorem OuterShells.coercive {j i : CurvedFace} {p q μ L τ : ℝ} {U : Set Spa
   obtain ⟨d,N,pd,pn,get⟩ := gs (min δ r) (lt_min pδ pr)
   refine ⟨d,M+N,pd,add_pos pm pn,?_⟩
   intro V op sub inc ε pe ed
-  obtain ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
+  obtain ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
     get V op sub inc ε pe ed
-  refine ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Ψ Χ Φ a b c fix meet
   obtain ⟨ej,ei,h,g,ch,cg,move,go⟩ := test Ψ Χ Φ a b c fix meet
   refine ⟨ej,ei,h,g,ch,cg,move,?_⟩

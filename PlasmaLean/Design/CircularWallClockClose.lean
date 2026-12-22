@@ -79,7 +79,7 @@ theorem clock_close (pos : ∀ a u, 0 < i.R a u)
     (i.clock_regular sy) pd
   refine ⟨min ε (ε/(2*π)),lt_min pe (div_pos pe two_pi_pos),?_⟩
   intro k τ β Z lt launch tz
-  obtain ⟨_,near,az,_,_,cl,_,tr⟩ := launch
+  obtain ⟨_,_,near,az,_,_,cl,_,tr⟩ := launch
   obtain ⟨lt₁,lt₂⟩ := lt_min_iff.mp lt
   have sz : Sweep (track i.Y) (i.sectionChart ∘ Z) (2*π*β/(2*π)) i.Y := by
     rw [mul_div_cancel_left₀ _ two_pi_pos.ne']

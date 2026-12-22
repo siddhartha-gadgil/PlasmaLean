@@ -43,7 +43,7 @@ theorem CoveredShells.clearance {i : CurvedFace} {U V : Set Space} {Y : Space �
       range (torusMap R z) = range (fun q => i.tube (b q,q)) ∧
       0 < m ∧ ∀ q, m ≤ b q ∧ ∀ r ∈ Icc 0 m,
         i.tube (r,q) ∈ closure (core R z) \ core i.R i.z := by
-  obtain ⟨R,z,α,irr,tor,_,_,_,_,wall,_,b,hb,slope,eq,img,_⟩ := walls V op sub inc ε pe
+  obtain ⟨R,z,α,irr,_,tor,_,_,_,_,wall,_,b,hb,slope,eq,img,_⟩ := walls V op sub inc ε pe
   obtain ⟨m,pm,lo⟩ := i.clearance hb
   refine ⟨R,z,α,b,m,irr,tor,wall,hb,slope,eq,pm,fun q => ⟨lo q,fun r hr => ?_⟩⟩
   rw [← img,i.stretch_image hb]

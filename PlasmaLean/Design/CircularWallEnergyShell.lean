@@ -34,6 +34,7 @@ def EnergyShells (j : CurvedFace) (p q μ L : ℝ) (i : CurvedFace) (U : Set Spa
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -75,9 +76,9 @@ theorem BulkShells.energy {j i : CurvedFace} {p q μ L t r : ℝ} {U : Set Space
     (pl : 0 < L) (jt : L^2*t = μ*(p-q)) (it : L^2*r = μ*q) :
     EnergyShells j p q μ L i U := by
   intro V op sub inc ε pe
-  obtain ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
+  obtain ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
     gs V op sub inc ε pe
-  refine ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Ψ Χ Φ i₁ i₂ i₃ fix h g ch cg move γ hg
   obtain ⟨u,v,b₀,v₀,rate,pr,first,second,data,lim⟩ := test Ψ Χ Φ i₁ i₂ i₃ fix γ hg
   refine ⟨u,v,b₀,v₀,rate,pr,first,second,data,?_⟩

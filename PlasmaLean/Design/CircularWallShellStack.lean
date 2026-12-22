@@ -28,6 +28,7 @@ def ThinShells (i : ClockFace) (U : Set Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧

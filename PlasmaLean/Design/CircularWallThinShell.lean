@@ -30,6 +30,7 @@ theorem Barriers.shell {i : ClockFace} {U : Set Space} (h : Barriers i U)
     {V : Set Space} (op : IsOpen V) (sub : range i.toTestFace.map ⊆ V) (inc : V ⊆ U)
     (ε : ℝ) (pe : 0 < ε) :
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -45,7 +46,15 @@ theorem Barriers.shell {i : ClockFace} {U : Set Space} (h : Barriers i U)
   obtain ⟨t,dis⟩ := tor 0
   have near := close k _ β Y (half_lt_self hd) y t
   obtain ⟨irr,field,_,_,emb,an,inside⟩ := t
-  refine ⟨_,_,_,irr,field,emb,an,inside,dis,move emb dis ?_,?_⟩
+  obtain ⟨γ,pg,ret⟩ := y.2.1
+  have freq : (↑(0:ℤ):ℝ) - 2*π*β/(2*π) ∈ CoilControl.retained γ 3 := by
+    rw [mul_div_cancel_left₀ _ two_pi_pos.ne',Int.cast_zero,zero_sub]
+    intro n hn k
+    have a := ret n hn (-k)
+    rw [Int.cast_neg,sub_neg_eq_add] at a
+    rw [show (n:ℝ)*(-β)-k = -((n:ℝ)*β+k) by ring,abs_neg]
+    exact a
+  refine ⟨_,_,_,irr,⟨γ,pg,freq⟩,field,emb,an,inside,dis,move emb dis ?_,?_⟩
   · exact fun q => ⟨(near q).1.trans (min_le_left _ _),(near q).2.trans (min_le_left _ _)⟩
   · exact fun q => ⟨(near q).1.trans (min_le_right _ _),(near q).2.trans (min_le_right _ _)⟩
 

@@ -27,13 +27,13 @@ theorem real_accumulation {F : Plane → Plane} {α ζ r : ℝ} (pr : 0 < r)
     (ar : Preserves (band (fun _ => 0) r) F (fun _ => 1))
     (eq : ∀ t, F (t,0) = (t+2*π*α,0)) (pz : 0 < ζ) (ha : α ∈ retained ζ 3)
     (τ : ℝ) (pt : 0 < τ) :
-    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ |β-α| < τ ∧ 0 < m ∧
+    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ (∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3) ∧ |β-α| < τ ∧ 0 < m ∧
       (∀ t, m ≤ (Z t).2) ∧ LiftCurve F id (fun _ => 0) (2*π*β) τ Z := by
   obtain ⟨P,w,N,J,R,pw,h⟩ := canonical_extension pr af df ar eq
   obtain ⟨l,pl,le,safe⟩ := safe_band continuous_const (fun _ => rfl) pr df
     af.continuousOn (fun t => by rw [eq])
   obtain ⟨b,pb,pick⟩ := h.accumulation pw pz ha af ar pl le safe
-  obtain ⟨β,y,m,X,ib,near,_,pm,tr,solution,pos⟩ := pick (min τ (1/8)) (by positivity)
+  obtain ⟨β,y,m,X,ib,ret,near,_,pm,tr,solution,pos⟩ := pick (min τ (1/8)) (by positivity)
   have low : ∀ t : ℝ, deriv id t ∈ Icc (1/4:ℝ) 3 := by intro t; norm_num
   have high : ∀ t : ℝ, |deriv (fun _ : ℝ => (0:ℝ)) t| ≤ 1 := by simp
   have close : CloseGraph X id (fun _ => 0) (min τ (1/8)) := by
@@ -50,7 +50,7 @@ theorem real_accumulation {F : Plane → Plane} {α ζ r : ℝ} (pr : 0 < r)
   have deg := (trace_regular (fun t => (an t).differentiableAt) an per.curve).2.1
   have cl := trace_close an per.curve close
   have lt := min_le_left τ ((1:ℝ)/8)
-  refine ⟨β,m,traceReal X,ib,near.trans_le lt,pm,pos,?_,deg,
+  refine ⟨β,m,traceReal X,ib,ret,near.trans_le lt,pm,pos,?_,deg,
     (trace_bounds an per.curve close low high small).1,?_,fun t =>
       ⟨(cl t).1.trans lt,(cl t).2.trans lt⟩⟩
   · intro t _

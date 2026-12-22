@@ -29,6 +29,7 @@ def PathShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -55,12 +56,12 @@ def PathShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
 theorem MinimumShells.paths {i : CurvedFace} {U : Set Space} {Y : Space → Space}
     (gs : MinimumShells i U Y) (vac : VacuumField U Y) : PathShells i U Y := by
   intro V op sub inc ε pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
     gs V op sub inc ε pe
   let D := closure (core A c) \ core i.R i.z
   have cp := i.compact_shell shell
   have su : D ⊆ U := shell.shell.trans inc
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Φ h fix γ μ
   have reg (s : ℝ) : ContDiff ℝ 1 (Φ s) :=
     (h.forward.comp (contDiff_const (c := s) |>.prodMk contDiff_id)).of_le (by norm_num)

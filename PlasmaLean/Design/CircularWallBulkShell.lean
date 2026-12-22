@@ -28,6 +28,7 @@ def BulkShells (D₁ D₂ : Set Space) (F G : Space → Space) (p q μ L : ℝ) 
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -59,9 +60,9 @@ theorem PathShells.bulk {i : CurvedFace} {U : Set Space} {Y F G : Space → Spac
     (gs : PathShells i U Y) (pl : PlasmaPaths R z S w F G p q μ) :
     BulkShells (core R z) (core S w \ core R z) F G p q μ L i U Y := by
   intro V op sub inc ε pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
     gs V op sub inc ε pe
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Ψ Χ Φ i₁ i₂ i₃ fix γ hg
   obtain ⟨r,t,hr,ht⟩ := pl Ψ Χ i₁ i₂ γ hg
   obtain ⟨u,v,b₀,v₀,rate,pr,data,lim⟩ := test Φ i₃ fix γ μ

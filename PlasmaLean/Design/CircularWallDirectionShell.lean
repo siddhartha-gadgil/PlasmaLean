@@ -35,6 +35,7 @@ def DirectionShells (j : CurvedFace) (p q μ L : ℝ) (i : CurvedFace) (U : Set 
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε → ε < d →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -84,9 +85,9 @@ theorem SampleShells.direction {j i : CurvedFace} {p q μ L : ℝ} {U : Set Spac
   obtain ⟨d,C,pd,pc,get⟩ := i.vacuum_direction
   refine ⟨d,C,pd,pc,?_⟩
   intro S η pη V op sub inc ε pe _
-  obtain ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
+  obtain ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
     gs S η pη V op sub inc ε pe
-  refine ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Ψ Χ Φ a b c fix meet
   obtain ⟨ej,ei,h,g,ch,cg,move,go⟩ := test Ψ Χ Φ a b c fix meet
   refine ⟨ej,ei,h,g,ch,cg,move,?_⟩

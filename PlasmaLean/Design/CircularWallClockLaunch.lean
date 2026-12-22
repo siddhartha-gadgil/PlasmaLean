@@ -24,7 +24,7 @@ namespace RotationSeries
 open Persist CoilControl
 
 def ClockLaunch (i : ClockFace) (V : Set Space) (k τ β : ℝ) (Y : ℝ → Plane) :=
-  Irrational β ∧ |β-i.ω| < τ ∧ AnalyticOnNhd ℝ Y univ ∧
+  Irrational β ∧ (∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3) ∧ |β-i.ω| < τ ∧ AnalyticOnNhd ℝ Y univ ∧
   (∀ t, Y (t+2*π) = Y t + ((2*π,0):Plane)) ∧
   (∀ t, 1/8 ≤ deriv (fun u => (Y u).1) t) ∧
   (∀ t, dist (Y t) (t,0) ≤ τ ∧ dist (deriv Y t) (1,0) ≤ τ) ∧
@@ -42,14 +42,14 @@ theorem clock_launch {V : Set Space} (i : ClockFace) (pos : ∀ a t, 0 < i.R a t
   let δ := min τ (r/2)
   have cap : δ ≤ τ := min_le_left _ _
   have small : δ < r := lt_of_le_of_lt (min_le_right _ _) (half_lt_self pr)
-  obtain ⟨β,m,Z,ib,near,pm,hi,az,dz,slope,inv,cl⟩ :=
+  obtain ⟨β,m,Z,ib,ret,near,pm,hi,az,dz,slope,inv,cl⟩ :=
     weighted_accumulation pr ag dg rot a p per law pg freq δ (by unfold δ; positivity)
   have mem (t : ℝ) : Z t ∈ flatBand r := by
     have bd := (cl t).1
     rw [Prod.dist_eq,max_le_iff] at bd
     exact lt_of_le_of_lt (by simpa [Real.dist_eq] using bd.2 : |(Z t).2-0| ≤ δ) small
   let Y := flipRadial k ∘ Z
-  refine ⟨β,Y,ib,near.trans_le cap,?_,?_,slope,?_,⟨m,pm,?_⟩,?_⟩
+  refine ⟨β,Y,ib,ret,near.trans_le cap,?_,?_,slope,?_,⟨m,pm,?_⟩,?_⟩
   · intro t _
     have h := az t (mem_univ t)
     exact (analyticAt_fst.comp h).prod (analyticAt_const.mul (analyticAt_snd.comp h))

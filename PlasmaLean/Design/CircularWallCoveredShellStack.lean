@@ -29,6 +29,7 @@ def CoveredShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -82,7 +83,7 @@ theorem GraphShellStack.covered {R z S w : ℝ → ℝ → ℝ} {F G : Space →
     rintro _ ⟨q,rfl⟩
     exact ⟨sub (mem_range_self q),mem_interior_iff_mem_nhds.mpr (i.tube_neighbourhood pa q)⟩
   let d := min ε (min a η)
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph⟩ :=
     gs _ (op.inter isOpen_interior) sub' (inter_subset_left.trans inc) d (lt_min pe (lt_min pa pη))
   have relax (v : ℝ) (le : d ≤ v) : Height f v :=
     ⟨hf.reg,hf.px,hf.py,fun q => ⟨(hf.small q).1,(hf.small q).2.trans_le le⟩⟩
@@ -90,7 +91,7 @@ theorem GraphShellStack.covered {R z S w : ℝ → ℝ → ℝ} {F G : Space →
     (relax a ((min_le_right _ _).trans (min_le_left _ _))) graph
   obtain ⟨inj,maps,jac,test⟩ := ctrl f (relax η ((min_le_right _ _).trans (min_le_right _ _)))
   have le : d ≤ ε := min_le_left _ _
-  refine ⟨A,c,α,irr,tori,emb,an,subA.trans inter_subset_left,dis,?_,
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA.trans inter_subset_left,dis,?_,
     fun q => ⟨(mv q).1.trans le,(mv q).2.trans le⟩,f,relax ε le,fun q => (slope q).trans_le le,graph,img,inj,maps,jac,η,pη,?_⟩
   · obtain ⟨Φ,axis,bound,inner,fix⟩ := shell.ambient
     exact ⟨shell.nested,shell.compact,shell.shell.trans inter_subset_left,

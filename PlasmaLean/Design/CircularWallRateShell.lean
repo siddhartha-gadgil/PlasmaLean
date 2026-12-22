@@ -35,6 +35,7 @@ def RateShells (j : CurvedFace) (p q μ L : ℝ) (i : CurvedFace) (U : Set Space
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -80,9 +81,9 @@ theorem EnergyShells.rates {j i : CurvedFace} {p q μ L : ℝ} {U : Set Space}
     (aj : circle 0 ∈ core j.R j.z) (ai : circle 0 ∈ core i.R i.z) :
     RateShells j p q μ L i U := by
   intro V op sub inc ε pe
-  obtain ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
+  obtain ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,test⟩ :=
     gs V op sub inc ε pe
-  refine ⟨R,z,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
+  refine ⟨R,z,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,?_⟩
   intro Ψ Χ Φ a b c fix meet
   obtain ⟨h,ch,rh,j₁⟩ := j.closest_graph a aj
   obtain ⟨g,cg,rg,i₁⟩ := i.closest_graph b ai

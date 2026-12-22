@@ -29,7 +29,7 @@ theorem analytic_accumulation {F : Plane → Plane} {α ζ r : ℝ} (pr : 0 < r)
     (det : ∀ x ∈ band (fun _ => 0) r, (fderiv ℝ F x).det = 1)
     (eq : ∀ t, F (t,0) = (t+2*π*α,0)) (pz : 0 < ζ) (ha : α ∈ retained ζ 3)
     (τ : ℝ) (pt : 0 < τ) :
-    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ |β-α| < τ ∧ 0 < m ∧
+    ∃ (β m : ℝ) (Z : ℝ → Plane), Irrational β ∧ (∃ γ : ℝ, 0 < γ ∧ β ∈ retained γ 3) ∧ |β-α| < τ ∧ 0 < m ∧
       (∀ t, m ≤ (Z t).2) ∧ LiftCurve F id (fun _ => 0) (2*π*β) τ Z := by
   obtain ⟨s,ps,le,inj⟩ := local_injective pr af df eq det
   have sub : band (fun _ => 0) s ⊆ band (fun _ => 0) r :=

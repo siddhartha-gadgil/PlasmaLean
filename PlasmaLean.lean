@@ -2187,6 +2187,7 @@ public import PlasmaLean.Design.CircularMovingRestricted
 public import PlasmaLean.Design.CircularMovingThin
 public import PlasmaLean.Design.CircularMovingCurved
 public import PlasmaLean.Design.CircularMovingCoercive
+public import PlasmaLean.Design.CircularMovingTermination
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

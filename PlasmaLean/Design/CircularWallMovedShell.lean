@@ -50,6 +50,7 @@ def MovedShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -66,12 +67,12 @@ theorem ReferenceShells.moved {i : CurvedFace} {U : Set Space} {Y : Space → Sp
     (gs : ReferenceShells i U Y) : MovedShells i U Y := by
   obtain ⟨h,ph,sep⟩ := i.unique_band
   intro V op sub inc ε pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph,img,inj,maps,jac,η,pη,test⟩ :=
     gs V op sub inc _ (lt_min pe ph)
   have le : min ε h ≤ ε := min_le_left _ _
   have small (v : ℝ) (l : min ε h ≤ v) : Height f v :=
     ⟨hf.reg,hf.px,hf.py,fun q => ⟨(hf.small q).1,(hf.small q).2.trans_le l⟩⟩
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,
     fun q => ⟨(mv q).1.trans le,(mv q).2.trans le⟩,f,small ε le,
     fun q => (slope q).trans_le le,graph,img,inj,maps,jac,η,pη,?_⟩
   intro Φ B reg close nz cb div Q

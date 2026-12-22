@@ -29,6 +29,7 @@ def GraphShells (i : CurvedFace) (U : Set Space) :=
   ∀ V : Set Space, IsOpen V → range i.toTestFace.map ⊆ V → V ⊆ U →
     ∀ ε : ℝ, 0 < ε →
     ∃ (R z : ℝ → ℝ → ℝ) (α : ℝ), Irrational α ∧
+      (∃ γ : ℝ, 0 < γ ∧ α ∈ CoilControl.retained γ 3) ∧
       (∀ L : ℝ, 0 < L → FieldTorus (L • i.Y) R z α) ∧ EmbeddedTorus R z ∧
       AnalyticOnNhd ℝ (torusMap R z) univ ∧ range (torusMap R z) ⊆ V ∧
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
@@ -72,11 +73,11 @@ theorem ShellStack.graphs {R z S w : ℝ → ℝ → ℝ} {F G : Space → Space
   intro U op sub inc ε pe
   rw [← coreEq] at side
   obtain ⟨η,pη,graph⟩ := i.normal_graph side pe
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv⟩ := thin U op sub inc _ (lt_min pe pη)
+  obtain ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,mv⟩ := thin U op sub inc _ (lt_min pe pη)
   have relax (r : ℝ) (le : min ε η ≤ r) :
       C1Move (sweptMap i.Y i.sectionCurve (2*π*i.ω) 0) (torusMap A c) r :=
     fun q => ⟨(mv q).1.trans le,(mv q).2.trans le⟩
-  refine ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,relax _ (min_le_left _ _),?_⟩
+  refine ⟨A,c,α,irr,ret,tori,emb,an,subA,dis,shell,relax _ (min_le_left _ _),?_⟩
   obtain ⟨px,py⟩ := ClockFace.reflected_periods emb
   have cm := i.toClockFace.reparametrize (rad tor.R_pos) vw (sub.trans inc) emb
     (relax _ (min_le_right _ _))
