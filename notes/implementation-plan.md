@@ -5169,3 +5169,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,878 project modules. The in
 [The endpoint theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallFluxShellEndpoints.lean) verifies weak tangency and the remaining geometric hypotheses on the constructed equilibrium. The vacuum identity uses the projected response in L². No differentiability of the moving minimizer or boundary trace of this response is required. Uniform estimates for the test fields in thin regions remain open.
 
 The targeted Lean 4.36.0 dependency closure covers 1,894 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,929 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Uniform finite Fourier tests on a thin vacuum shell
+
+[The endpoint result](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSampleShellEndpoints.lean) allows a prescribed finite set of outer Fourier modes and an arbitrary positive tolerance. One wall works for all compatible paths. The squared response of each directional test and of the weighted mean is at most the tolerance times the normalized projected vacuum energy.
+
+[The proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallSampling.lean) extends the real and imaginary parts of Fourier waves and uses the closed angular form for the mean. The surface has zero volume, so each fixed test has arbitrarily small squared integral throughout a sufficiently small vacuum neighborhood. The same functional satisfies Parseval and the weighted Cauchy estimate. Bounds uniform over all frequencies and the inner interface estimates remain open.
+
+The targeted Lean 4.36.0 dependency closure covers 1,908 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 13,985 project declarations using only standard Lean axioms. The full library was not rebuilt.
