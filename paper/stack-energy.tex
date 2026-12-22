@@ -478,3 +478,22 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
 The chart construction does not establish that the graph at unit height is a magnetic surface. One must still choose a suitable wall, construct the mapped data and graph representations for admissible smooth paths and verify the weak tests, cuts and evaluation identity. In particular continuity of $B$ requires justification for a variational vacuum field initially in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires the bulk limit, domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+
+\paragraph{Conditional selection of an exterior curve without a twist bound.}
+The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This suggests a route to a nearby magnetic wall even without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
+
+Let $F:\mathbb R^2\to\mathbb R^2$ preserve the line of height zero in the sense $F_2(x,0)=0$. Let $a$ be retained at exponent three with constant $\eta>0$. By \lean{JumpSides}{retained_three_sides} we can choose $0<\gamma\le1$ so that, for every $d>0$, the set
+\[
+ B_d=\{a\}\cup\{b:|b-a|<d,\ |jb-k|\ge\gamma/j^3
+            \text{ for all }j\ge1,\ k\in\mathbb Z,\ j\in\mathbb N\}
+\]
+accumulates at $a$ from both sides. For $h>0$ suppose a scalar translation $c(b,r)$ satisfies $c(b,0)=a-b$ and is continuous on $0\le r\le h$ for each $b\in B_d$. In the frequency variable we only require $b\mapsto c(b,h)$ to be continuous at $a$ relative to $B_d$. If $c(a,h)=0$, take $(a,h)$. Otherwise choose $b$ sufficiently close to $a$ with $b-a$ of the sign of $c(a,h)$. Then $c(b,h)$ and $c(b,0)$ have opposite signs. In either case \lean{WallSelection}{wall_selection} gives an irrational $b\in B_d$ and $0<r\le h$ with $c(b,r)=0$.
+
+For every $b\in B_d$ and $0<r\le h$, suppose a parametrization $(X,Y)$ depending on $(b,r)$ obeys
+\[
+ F(X(t),Y(t))=
+ \big(X(t+2\pi b)+2\pi c(b,r),\,Y(t+2\pi b)+u(b,r)\big).
+\]
+Assume $X$ injective, $Y$ continuous and $2\pi$-periodic with $Y(0)=r$, and that each parametrized image meets its image under $F$ in the lift. At the selected zero of $c$, equality of first coordinates at a meeting forces equality of parameters after the shift. The second coordinates then give $u=0$. If $Y$ vanished anywhere, the invariant zero line would propagate that zero along a dense forward orbit, contradicting $Y(0)>0$. Continuity and periodicity therefore give $\inf Y>0$ (\lean{WallGraphSide}{graph_side}, \lean{WallTranslations}{translated_wall}).
+
+This argument uses only the indicated intersections and scalar continuity, with no twist inequality. It gives one invariant parametrization with a positive lower height bound. The pin $Y(0)\le h$ alone gives no upper bound on the entire curve, and the hypotheses do not require $X$ to be a smooth degree-one lift. Constructing the translated family for the final exterior return, verifying the intersection and regularity properties, controlling its width and suspending a selected curve to a spatial magnetic wall remain open in Lean.

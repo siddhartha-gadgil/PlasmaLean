@@ -597,7 +597,7 @@ Apply this argument at the inner sheet by \lean{BadContactInner}{stack_contact_i
 \subsection{Partial cancellation on separated interfaces}
 
 \begin{theorem}\label{opposed}
-Fix $P>Q$, $\mu_0>0$ and a current tolerance $\tau>0$. For arbitrarily large $L$ there is a first pressure sheet with a nonzero current of magnitude below $\tau$ and everywhere independent field traces. On the intermediate branch there are separated outer magnetic tori with irrational windings $x$ arbitrarily close to the intermediate winding on the first sheet. Fix one such torus. For every $\xi>0$ there are an irrational winding $v\ne x$ and $\Delta>0$ such that every exterior pressure $H$ with $0\le Q-H<\Delta$ gives a weak equilibrium on the second core and an exterior collar. The exterior winding is $v$. If the middle and exterior meridional periods are $2\pi L\beta$ and $2\pi L j$, then
+Fix $P>Q$, $\mu_0>0$ and a current tolerance $\tau>0$. For arbitrarily large $L$ there is a first pressure sheet with a nonzero current of magnitude below $\tau$ and everywhere independent field traces. On the intermediate branch there are separated outer magnetic tori with irrational windings $x$ arbitrarily close to the intermediate winding on the first sheet. Fix one such torus. For every $\xi>0$ there are a winding $v\ne x$ retained at exponent three with some positive constant and a number $\Delta>0$ such that every exterior pressure $H$ with $0\le Q-H<\Delta$ gives a weak equilibrium on the second core and an exterior collar. The exterior winding is $v$. If the middle and exterior meridional periods are $2\pi L\beta$ and $2\pi L j$, then
 \[
  |j-\beta|<\xi,\qquad \beta(j-\beta)<0,\qquad \beta j>0.
 \]
@@ -660,7 +660,7 @@ Fix $\mu_0>0$, endpoint pressures $P>H$, an amplitude threshold $M$ and a curren
 \[
  i(e-i)<0,\qquad 0<|e-i|<|i|<\tau,\qquad 0<|e|<|i|.
 \]
-In particular, for $H=0$ the middle pressure can be prescribed throughout an interval $(0,\delta)$.
+The exterior winding $v$ can be fixed before varying $Q$, with $|nv-k|\ge\eta/n^3$ for some $\eta>0$ and every positive integer $n$ and integer $k$. In particular, for $H=0$ the middle pressure can be prescribed throughout an interval $(0,\delta)$.
 \end{corollary}
 
 \begin{proof}
@@ -673,7 +673,7 @@ Then $a\to1$ and $D\to H$ as $Q\downarrow H$. Thus $0<a<1$, $L>M$ and $H-D$ lies
 \[
  (B,p)\longmapsto (aB,a^2p+k),\qquad k=(1-a^2)P .
 \]
-The new pressures are exactly $P,Q,H$. The transformation preserves weak solenoidality and takes each stress row to $a^2$ times the original row plus a constant vector. It preserves the vacuum equations in each region and the independence of adjacent traces by \lean{JumpRescale}{angled_rescale}. All currents scale by $a$, so the strict inequalities follow from partial cancellation by \lean{JumpCurrentBounds}{current_bounds}. This proves \lean{JumpEndpoints}{angled_endpoints}.
+The new pressures are exactly $P,Q,H$. The transformation preserves weak solenoidality and takes each stress row to $a^2$ times the original row plus a constant vector. It preserves the vacuum equations in each region and the independence of adjacent traces by \lean{JumpRescale}{angled_rescale}. All currents scale by $a$, so the strict inequalities follow from partial cancellation by \lean{JumpCurrentBounds}{current_bounds}. The rescaling leaves the winding chosen by \lean{JumpAngleWindow}{signed_angle_window} unchanged, including its exponent-three bound. This proves \lean{JumpEndpoints}{angled_endpoints}.
 \end{proof}
 
 This interval result uses every sufficiently small drop in Theorem~\ref{opposed}. In Corollary~\ref{endpoints} each sheet has zero net current and the middle pressures are only asserted to accumulate at $H$. In Corollary~\ref{angledendpoints} both sheet currents are nonzero and the total remains nonzero. The interval can depend on the initial choices, including $M$ and $\tau$. Theorem~\ref{twostep} asks for exact cancellation at arbitrary prescribed $p_1>p_2>0$, as well as coil realization and stability. These require the following further arguments on paper.
