@@ -173,6 +173,7 @@ import PlasmaLean.Design.CircularMovingStack
 import PlasmaLean.Design.CircularMovingDrop
 import PlasmaLean.Design.CircularMovingLarge
 import PlasmaLean.Design.CircularMovingActual
+import PlasmaLean.Design.CircularMovingPinned
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -671,6 +672,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.banded_strip
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.shifted_strip
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.pinned_strip
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingBranch.pinned
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.moving_strip_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PinnedLaunches.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.pinned_return_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_align
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_labels

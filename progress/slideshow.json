@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-108.md",
+ "report": "2026-12-22-progress-109.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Physical shells on the retained winding set",
-   "lead": "A phase shift identifies the central suspension while preserving the physical field.",
-   "progress": "The outer realization follows from agreement with the induced metric on the selected branch.",
+   "title": "Normalized strip curves for the actual physical shells",
+   "lead": "Each launch is fixed by one common angular normalization.",
+   "progress": "Pairwise strip control holds at each chosen scale.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,024",
+     "value": "2,029",
      "label": "modules in the targeted audit"
     }
    ],

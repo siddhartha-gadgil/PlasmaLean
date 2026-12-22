@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Normalized strip curves for the actual physical shells](2026-12-22-progress-109.md)
+
 [22 December 2026 — Physical shells on the retained winding set](2026-12-22-progress-108.md)
 
 [22 December 2026 — Central current from the winding gap](2026-12-22-progress-107.md)

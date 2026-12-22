@@ -2055,6 +2055,11 @@ public import PlasmaLean.Design.CircularMovingAlign
 public import PlasmaLean.Design.CircularMovingBranch
 public import PlasmaLean.Design.CircularMovingBranchUniform
 public import PlasmaLean.Design.CircularMovingActual
+public import PlasmaLean.Design.CircularMovingStrip
+public import PlasmaLean.Design.CircularMovingStripPin
+public import PlasmaLean.Design.CircularMovingStripLaunch
+public import PlasmaLean.Design.CircularMovingStripMetric
+public import PlasmaLean.Design.CircularMovingPinned
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
