@@ -2041,6 +2041,12 @@ public import PlasmaLean.Design.CircularMovingPhysical
 public import PlasmaLean.Design.CircularMovingSelect
 public import PlasmaLean.Design.CircularMovingSeparation
 public import PlasmaLean.Design.CircularMovingStack
+public import PlasmaLean.Design.CircularMovingCentral
+public import PlasmaLean.Design.CircularMovingRelabel
+public import PlasmaLean.Design.CircularMovingRecover
+public import PlasmaLean.Design.CircularMovingReturn
+public import PlasmaLean.Design.CircularMovingGeometry
+public import PlasmaLean.Design.CircularMovingDrop
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
