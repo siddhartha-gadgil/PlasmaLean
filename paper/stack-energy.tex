@@ -729,4 +729,27 @@ as section coordinates at angle $t$. The return identity joins the two ends anal
 Finally choose $a_*$ at a maximum of $c_2$. Then $c_2'(a_*)=0$ and $c_1'(a_*)\ne0$. Choose $k$ with $kc_1'(a_*)>0$ before selecting the curve. Since $Y_1$ has degree one it attains $a_*$, so $Z$ has a point strictly above the entire central section (\lean{WallClockTop}{section_above}). The upward ray there misses $\Sigma$ and escapes the compact closed core (\lean{WallClockRay}{clock_ray}). Path connectedness and disjointness from $\Sigma$ put the entire suspended torus outside $\overline D$ by \lean{WallClockExterior}{clock_exterior}. For any point in $\overline D$, its path component in the open complement of the new torus is open and hence meets $D$. Since $D$ is path connected and contains the base point, this proves the inclusion by \lean{ShellDescend}{nest_core} and \lean{WallBarrierStack}{Barriers.nested}. Together these arguments give \lean{WallBarrierStack}{OrientedStack.barriers} and \lean{WallBarrierEndpoints}{barrier_endpoints}.
 \end{proof}
 
-The result uses no exterior twist bound. It retains the pressure interval and the strict current inequalities of Corollary~\ref{angledendpoints}, including the nonzero residual current. Containment in a prescribed neighbourhood and section closeness do not by themselves supply the estimates needed for the conducting wall. Boundedness of the new component, containment of the whole intervening shell in the vacuum continuation and bounds for the height and slope of the suspended torus as a normal graph still require formalization.
+The result uses no exterior twist bound. It retains the pressure interval and the strict current inequalities of Corollary~\ref{angledendpoints}, including the nonzero residual current.
+
+\begin{corollary}\label{wallthinshells}
+In Theorem~\ref{wallbarrierthm}, given $V$ and any $\delta>0$, one may choose a barrier $\Sigma'$ with core $D'$ such that
+\[
+ \overline D\subset D',\qquad \overline{D'}\text{ is compact},\qquad
+ \overline{D'}\setminus D\subset V .
+\]
+An ambient homeomorphism carrying $\Sigma,D$ onto $\Sigma',D'$ fixes the base point and every point outside $V$. For the straight parametrization $K$ above let $K_*(x,t)=K(-x,t)$. The new torus has a real analytic parametrization $K'$ satisfying, for all $q\in\mathbb R^2$,
+\[
+ \|K'(q)-K_*(q)\|\le\delta,\qquad
+ \|DK'(q)-DK_*(q)\|\le\delta .
+\]
+\end{corollary}
+
+\begin{proof}
+Use the marking $j=0$ for both suspensions. Starting on the central section at $-x-tv$ and following the field to angle $t$ gives $K(-x,t)$ by the clock equation (\lean{WallClockReference}{clock_reference_eq}). This accounts for the reflection in the comparison.
+
+In a time chart let $\mathcal G(t,p)$ denote the spatial point at angle $t$ launched from the section chart at $p$. The nearby map takes the form $\mathcal G(t,Y(-x-t\beta))$ using the unreflected section chart and absorbing the transverse sign $k$ into $Y$. The central map uses $Y_0(a)=(a,0)$ and frequency $v$. On a compact period box the arguments differ uniformly by a quantity tending to zero with the section $C^1$ error and $|\beta-v|$. The same holds for the argument derivatives, since the linear label has derivative $(-1,-\beta)$. Joint regularity of the flow and the chain rule give uniform control of both spatial maps and their first derivatives (\lean{ShellCompare}{time_close}). The time charts agree with the analytic suspensions across the seam. Periodicity therefore gives the bounds globally by \lean{WallClockClose}{clock_close}.
+
+Apply \lean{ShellAmbient}{ambient_move} to the central suspension in $V\setminus\{\texttt{circle}\,0\}$, choosing the displacement small enough also for that lemma. This gives a homeomorphism $e$ carrying the old sheet onto the barrier, fixing the base point and all points outside $V$. It carries the corresponding path components onto each other, hence $\overline{D'}=e(\overline D)$ is compact. If $p\in\overline{D'}\setminus D$ were outside $V$, then $e^{-1}(p)=p$, so $p\in\overline D\setminus D\subset\Sigma\subset V$, a contradiction. Together with exterior disjointness this gives \lean{WallShellMove}{ClockFace.shell_move} and \lean{WallThinShell}{Barriers.shell}. The same exterior field and pressure data are retained by \lean{WallShellStack}{BarrierStack.shells} and \lean{WallShellEndpoints}{shell_endpoints}.
+\end{proof}
+
+The entire intervening closed shell is therefore covered by the vacuum continuation. For the conducting wall estimates one still needs to express the barrier as a positive normal graph over the outer pressure sheet and control its height and slope in those coordinates.
