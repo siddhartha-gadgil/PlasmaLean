@@ -187,6 +187,7 @@ import PlasmaLean.Design.CircularMovingControlledReturn
 import PlasmaLean.Design.CircularMovingBoundedSweep
 import PlasmaLean.Design.CircularMovingPinnedControl
 import PlasmaLean.Design.CircularMovingCenterControl
+import PlasmaLean.Design.CircularMovingCancellation
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -685,6 +686,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.centered_return_radius
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.section_disks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.uniform_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.launch_control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.physical_control
+#print axioms PlasmaLean.Circular.Construction.Flow.metric_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.cancelling_return_construction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.section_runs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.section_flow
 #print axioms PlasmaLean.Circular.Construction.Flow.uniform_center_branch

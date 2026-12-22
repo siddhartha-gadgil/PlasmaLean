@@ -1537,3 +1537,11 @@ The targeted Lean 4.36.0 dependency closure covers 2,123 project modules. The in
 [The travel chart theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingFlowSection.lean) works on compact central launch sets for times of absolute value at most π and all sufficiently close vacuum fields. The return map at 2π requires its own estimates. The physical selection still needs to carry these data through to the comparison.
 
 The targeted Lean 4.36.0 dependency closure covers 2,135 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,340 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Exact exterior period cancellation for prescribed pressure levels
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCancellation.lean) gives an arbitrarily large field scale, a nonzero middle period with current magnitude below any prescribed positive tolerance and an exactly vanishing exterior meridional period. The result applies to every prescribed P > Q > H, including H = 0. The outer field lives in a vacuum collar. The proof does not supply finite coils or a stability theorem for this family.
+
+[Physical control](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingPhysicalControl.lean) supplies the common coefficient strip and bound after selecting the divisor cutoff. [The comparison estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingMetricBudget.lean) then fix all costs before the pressure scale is selected. The pressure selection retains the same inverse estimate and the final period matching uses that very family.
+
+The targeted Lean 4.36.0 dependency closure covers 2,150 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 15,382 project declarations using only standard Lean axioms. The full library was not rebuilt.

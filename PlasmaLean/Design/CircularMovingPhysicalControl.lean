@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PlasmaLean contributors
+-/
+module
+
+public import PlasmaLean.Design.CircularMovingLaunchControl
+public import PlasmaLean.Design.CircularMovingGraphNear
+public import PlasmaLean.Design.CircularMovingPinnedControl
+
+/-! # Common strip estimates for physical launches -/
+
+@[expose] public section
+noncomputable section
+namespace PlasmaLean.Circular.Construction.Flow
+open Set Filter Topology Fields MeasureTheory Real
+open scoped Interval
+open PolynomialField Vacuum Design.RationalStellarator Real Rotation
+open Harmonic Axis Control Forms Contract CircleEquation
+open PlasmaLean.Circular.CoilControl.Newton
+
+namespace Persist
+open Metric PhaseData Stress
+
+variable {p : Poly} {F : Flow p (2*π)} {R z : ℝ → ℝ → ℝ} {ι : ℝ}
+  {V : Set Space} {B : Space → Space} {σ c τ β x : ℝ}
+  {f : ℝ → ℝ} {r : ℝ} {H : ℝ ≃o ℝ} {d : SectionWitness F R z ι}
+
+open CoilControl
+
+open RotationSeries
+
+
+/-- The tolerances for the launch are chosen before the branch and the field. -/
+theorem physical_control (d : SectionWitness F R z ι) (o : IrrationalTorus p R z ι)
+    (inside : ∀ t, d.Z t ∈ F.LaunchDomain) (vac : VacuumField domain (target p))
+    (ak : AnalyticOnNhd ℝ (torusMap R z) univ) {δ : ℝ} (pδ : 0 < δ)
+    (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2*π)) (pr : 0 < r)
+    (eq : range (fun x => d.chart.C (x,f x)) = range d.Z) (sub : band f r ⊆ strip d)
+    (pc : 0 < c) {γ s₀ C : ℝ} (pg : 0 < γ) (lg : γ ≤ 1) (ps : 0 < s₀) (pC : 0 < C) :
+    let V := thickening δ (range (torusMap R z))
+    ∃ s N ε : ℝ, 0 < s ∧ 1 ≤ N ∧ 0 < ε ∧
+    ∀ {σ τ a l n : ℝ} {B₀ : Space → Space},
+      |σ| = 1 → Exterior d f r τ → ConfiningCore B₀ R z a l →
+      PeriodBranch d f r σ c V n → n ≤ ε →
+      ∀ {t x r₀ β : ℝ} {B : Space → Space}, |x-ι| < 1/4 → 0 < r₀ → x ∈ retained γ 3 →
+      ∀ tr : WindingTrace (torusMap R z) (target p ∘ torusMap R z) t x r₀ β,
+      InverseControl tr.A s₀ → (∀ q, B (torusMap R z q) = tr.X q) → VacuumField V B →
+      (∀ m ∈ V, ‖B m - target p m‖ ≤ n ∧ ‖fderiv ℝ B m - fderiv ℝ (target p) m‖ ≤ n) →
+      ∃ H : ℝ ≃o ℝ, MovingBranch d V B f H r σ τ x β ∧
+        ∃ (b D η : ℝ) (Y : ℝ → ℂ → Angles), PinnedLaunches d V B f H r σ τ x β γ b D η Y ∧
+        let k := stripSurface d B Y
+        ∃ (α : ℝ) (J : ℝ → Label), 0 < α ∧
+          (∀ y ∈ threeWindow γ α x, ∃ a : MarkedSeed (k y) (B ∘ k y) y β, J y = a.F) ∧
+          ((∀ p ∈ box, (induced (k x) (B ∘ k x)).det p ≤ C) →
+            ∃ a : ℝ, 0 < a ∧ a ≤ α ∧
+              ControlledData (threeWindow γ a x) (fun y => induced (k y) (B ∘ k y)) J s N) := by
+  intro V
+  obtain ⟨b,D,A,ε,pb,_,pa,pe,get⟩ :=
+    launch_control d o inside vac ak pδ af pf pr eq sub pc pg lg ps
+  obtain ⟨ρ,M,ε',pρ,pm,pe',flow⟩ := graph_flow d o inside vac pδ af.continuous pf eq
+    (fun t => sub (by simp [band,pr])) (3*((|ι|+1)*π+π))
+  obtain ⟨s,N,pw,pn,run⟩ := pinned_control (D := D) pb pa
+    (show 0 < |ι|+1 by positivity) (half_pos pρ) pm pC
+  refine ⟨s,N,min ε ε',pw,pn,lt_min pe pe',?_⟩
+  intro σ τ a l n B₀ sg ex cc v cap t x r₀ β B ix pr₀ hx tr inv val vv bd
+  obtain ⟨small,tiny⟩ := le_min_iff.mp cap
+  obtain ⟨H,ah,low,branch,η,pη,Y,lift,slope⟩ :=
+    get sg ex cc v small ix pr₀ hx tr inv val vv bd
+  refine ⟨H,branch,b,D,η,Y,lift,?_⟩
+  intro k
+  obtain ⟨O,G,L,ag,al,ch,field,cover⟩ := flow B vv
+    (fun y hy => ⟨(bd y hy).1.trans tiny,(bd y hy).2.trans tiny⟩) (H 0)
+  have pin := lift.1
+  obtain ⟨w,ω,mark⟩ := Metric.eventually_nhds_iff.mp lift.physical.2.1
+  obtain ⟨α,pα,aw,close⟩ := pin.chart_near pg pη pb pρ (half_pos ω) hx ix ah low cover
+  let W := threeWindow γ α x
+  have seeds (y) (hy : y ∈ W) : ∃ J : Label, ∃ a : MarkedSeed (k y) (B ∘ k y) y β, J = a.F := by
+    have near : dist y x < w := by
+      rw [Real.dist_eq]
+      exact lt_of_le_of_lt (le_trans hy.2 aw) (half_lt_self ω)
+    obtain ⟨a⟩ := mark near hy.1
+    exact ⟨_,a,rfl⟩
+  choose! J mk using seeds
+  refine ⟨α,J,pα,mk,?_⟩
+  have ok := (v.1.1.1.1.1.1.1.1 B vv bd).2
+  have sw (y) (hy : y ∈ W) := by
+    obtain ⟨l,_,band⟩ := pin.2.1 _ (close y hy).1
+    exact sweep_launch d vv (band_open af.continuous r) ok l.1.1 band l.1.2.2.2.1
+  exact run hx pα pin (fun y hy => (close y hy).1) (fun y hy => slope _ (close y hy).1)
+    (fun y hy => (close y hy).2.1) (fun y hy => (close y hy).2.2) ag al ch field sw mk
+
+end Persist
+end PlasmaLean.Circular.Construction.Flow

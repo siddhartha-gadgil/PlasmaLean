@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exact exterior period cancellation for prescribed pressure levels](2026-12-22-progress-124.md)
+
 [22 December 2026 — Common central lifts and travel charts](2026-12-22-progress-123.md)
 
 [22 December 2026 — Finite flow intervals and coefficient control from travel charts](2026-12-22-progress-122.md)
