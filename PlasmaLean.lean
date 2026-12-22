@@ -2203,6 +2203,17 @@ public import PlasmaLean.Design.CircularStackSmoothPair
 public import PlasmaLean.Design.CircularStackSmoothDipole
 public import PlasmaLean.Design.CircularMovingDipoleStack
 public import PlasmaLean.Design.CircularMovingObservation
+public import PlasmaLean.Design.CircularMovingAnnular
+public import PlasmaLean.Design.CircularMovingAnnularGeometry
+public import PlasmaLean.Design.CircularMovingAnnularVariation
+public import PlasmaLean.Design.CircularMovingAnnularDipole
+public import PlasmaLean.Design.CircularStackEnergy
+public import PlasmaLean.Design.CircularStackEnergyCore
+public import PlasmaLean.Design.CircularStackEnergyMatch
+public import PlasmaLean.Design.CircularStackEnergyFace
+public import PlasmaLean.Design.CircularStackEnergyTrace
+public import PlasmaLean.Design.CircularStackEnergyPressure
+public import PlasmaLean.Design.CircularMovingAnnularPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

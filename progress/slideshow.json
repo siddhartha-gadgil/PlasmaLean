@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-129.md",
+ "report": "2026-12-22-progress-130.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "An observation region between the wall and the sheet",
-   "lead": "The coercive wall can be chosen inside the observation torus.",
-   "progress": "The explicit linked circle clears its entire closure.",
+   "title": "Annular pressure correction and harmonic matching",
+   "lead": "The two surface charts now share a verified annular domain.",
+   "progress": "The remaining trace hypothesis asks for matched harmonic fields.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,172",
+     "value": "2,183",
      "label": "modules in the targeted audit"
     }
    ],

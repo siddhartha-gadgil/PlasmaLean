@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Annular pressure correction and harmonic matching](2026-12-22-progress-130.md)
+
 [22 December 2026 — An observation region between the wall and the sheet](2026-12-22-progress-129.md)
 
 [22 December 2026 — Testing the pressure obstruction with actual dipoles](2026-12-22-progress-128.md)
