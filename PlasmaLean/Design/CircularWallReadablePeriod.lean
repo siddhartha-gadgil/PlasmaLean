@@ -50,14 +50,16 @@ private theorem readable_shift {a d : ℝ} {q p : Plane} {x : Perturbation}
     rw [← fderiv_comp_add_right,funext fm]
   unfold readable
   rw [e,fm q]
-  obtain ⟨D,ad,right,dist,ht,bd⟩ := h
-  refine ⟨fun y => D y + (0,p),ad.add analyticAt_const,?_,?_,?_,?_⟩
+  obtain ⟨D,ad,right,dist,ht,rad,bd⟩ := h
+  refine ⟨fun y => D y + (0,p),ad.add analyticAt_const,?_,?_,?_,?_,?_⟩
   · filter_upwards [right] with y hy
     rw [ft,hy]
   · rw [show ((0:ℝ),q+p) = ((0:ℝ),q) + (0,p) by simp [Prod.mk_add_mk],
       dist_add_right]
     exact dist
   · simpa using ht
+  · rw [fderiv_add_const]
+    exact rad
   · rw [fderiv_add_const]
     exact bd
 

@@ -32,6 +32,7 @@ def readable (a d : ℝ) (q : Plane) (v : Perturbation) : Prop :=
   ∃ D : Space → BoxPoint, AnalyticAt ℝ D y ∧
     (∀ᶠ x in 𝓝 y, i.tube (D x) = x) ∧
     dist (D y) (0,q) < a ∧ |(D y).1| < d ∧
+    ‖(ContinuousLinearMap.fst ℝ ℝ Plane).comp ((fderiv ℝ D y).comp L)‖ < d/2 ∧
     ‖(ContinuousLinearMap.snd ℝ ℝ Plane).comp ((fderiv ℝ D y).comp L) -
       ContinuousLinearMap.id ℝ Plane‖ < 1/2
 

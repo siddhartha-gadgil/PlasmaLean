@@ -1791,6 +1791,7 @@ public import PlasmaLean.Design.CircularWallCoverWall
 public import PlasmaLean.Design.CircularWallPhysicalPair
 public import PlasmaLean.Design.CircularWallCoveredShellStack
 public import PlasmaLean.Design.CircularWallCoveredShellEndpoints
+public import PlasmaLean.Design.CircularWallClearance
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

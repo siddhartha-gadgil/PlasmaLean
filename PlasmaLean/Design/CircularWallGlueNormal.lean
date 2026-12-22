@@ -31,9 +31,10 @@ theorem glue_normal {a d : ℝ} {Y : Plane → Space} (cy : ContDiff ℝ 1 Y)
       fderiv ℝ Y q - fderiv ℝ i.toTestFace.map q)) :
     ∃ f : Plane → BoxPoint, ContDiff ℝ 1 f ∧ i.tube ∘ f = Y ∧
       (∀ q, dist (f q) (0,q) < a) ∧ (∀ q, |(f q).1| < d) ∧
+      (∀ q, ‖fderiv ℝ (fun x => (f x).1) q‖ < d/2) ∧
       ∀ q, ‖fderiv ℝ (fun x => (f x).2) q - ContinuousLinearMap.id ℝ Plane‖ ≤ 1/2 := by
   simp only [readable,add_sub_cancel] at ready
-  choose D an inv close low small using ready
+  choose D an inv close low slope small using ready
   let f := fun q => D q (Y q)
   have eq (q) : i.tube (f q) = Y q := (inv q).self_of_nhds
   have loc (q) : f =ᶠ[𝓝 q] D q ∘ Y := by
@@ -44,7 +45,14 @@ theorem glue_normal {a d : ℝ} {Y : Plane → Space} (cy : ContDiff ℝ 1 Y)
     filter_upwards [near,cy.continuous.continuousAt.eventually (inv q)] with u hu he
     exact inj u (mem_ball.mpr (close u)) (mem_ball.mpr hu) ((eq u).trans he.symm)
   refine ⟨f,contDiff_iff_contDiffAt.mpr fun q => ((an q).contDiffAt.comp q cy.contDiffAt).congr_of_eventuallyEq (loc q),
-    funext eq,close,low,fun q => ?_⟩
+    funext eq,close,low,?_,fun q => ?_⟩
+  · intro q
+    have h := ((an q).differentiableAt.hasFDerivAt.comp q
+      (cy.differentiable one_ne_zero q).hasFDerivAt).fst
+    have e : (fun x => (f x).1) =ᶠ[𝓝 q] fun x => (D q (Y x)).1 :=
+      (loc q).mono fun _ hu => congrArg Prod.fst hu
+    rw [(h.congr_of_eventuallyEq e).fderiv]
+    exact slope q
   have h := ((an q).differentiableAt.hasFDerivAt.comp q
     (cy.differentiable one_ne_zero q).hasFDerivAt).snd
   have e : (fun x => (f x).2) =ᶠ[𝓝 q] fun x => (D q (Y x)).2 :=

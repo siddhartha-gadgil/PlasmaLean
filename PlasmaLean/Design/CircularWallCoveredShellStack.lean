@@ -34,7 +34,7 @@ def CoveredShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
       WallShell i.toClockFace V R z ∧
       C1Move (sweptMap i.Y i.sectionCurve (2*π*i.ω) 0) (torusMap R z) ε ∧
-      ∃ b : Label, Height b ε ∧ range (torusMap R z) = range (fun q => i.tube (b q,q)) ∧
+      ∃ b : Label, Height b ε ∧ (∀ q, ‖fderiv ℝ b q‖ < ε) ∧ range (torusMap R z) = range (fun q => i.tube (b q,q)) ∧
       let P := i.tube ∘ stretch b
       let D := closure (core R z) \ core i.R i.z
       P '' cutBox 1 = D ∧ InjOn P (openCell 1) ∧ MapsTo P (cutBox 1) U ∧
@@ -82,7 +82,7 @@ theorem GraphShellStack.covered {R z S w : ℝ → ℝ → ℝ} {F G : Space →
     rintro _ ⟨q,rfl⟩
     exact ⟨sub (mem_range_self q),mem_interior_iff_mem_nhds.mpr (i.tube_neighbourhood pa q)⟩
   let d := min ε (min a η)
-  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,graph⟩ :=
+  obtain ⟨A,c,α,irr,tori,emb,an,subA,dis,shell,mv,f,hf,slope,graph⟩ :=
     gs _ (op.inter isOpen_interior) sub' (inter_subset_left.trans inc) d (lt_min pe (lt_min pa pη))
   have relax (v : ℝ) (le : d ≤ v) : Height f v :=
     ⟨hf.reg,hf.px,hf.py,fun q => ⟨(hf.small q).1,(hf.small q).2.trans_le le⟩⟩
@@ -91,7 +91,7 @@ theorem GraphShellStack.covered {R z S w : ℝ → ℝ → ℝ} {F G : Space →
   obtain ⟨inj,maps,jac,test⟩ := ctrl f (relax η ((min_le_right _ _).trans (min_le_right _ _)))
   have le : d ≤ ε := min_le_left _ _
   refine ⟨A,c,α,irr,tori,emb,an,subA.trans inter_subset_left,dis,?_,
-    fun q => ⟨(mv q).1.trans le,(mv q).2.trans le⟩,f,relax ε le,graph,img,inj,maps,jac,η,pη,?_⟩
+    fun q => ⟨(mv q).1.trans le,(mv q).2.trans le⟩,f,relax ε le,fun q => (slope q).trans_le le,graph,img,inj,maps,jac,η,pη,?_⟩
   · obtain ⟨Φ,axis,bound,inner,fix⟩ := shell.ambient
     exact ⟨shell.nested,shell.compact,shell.shell.trans inter_subset_left,
       Φ,axis,bound,inner,fun y hy => fix y (fun m => hy m.1)⟩

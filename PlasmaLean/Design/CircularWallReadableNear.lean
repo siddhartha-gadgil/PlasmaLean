@@ -48,12 +48,25 @@ theorem readable_near (i : CurvedFace) {a d : ℝ} (pa : 0 < a) (pd : 0 < d) (q 
     exact c.eventually (gt_mem_nhds (by simpa [ey,zero] using pa))
   have ht : ∀ᶠ u in 𝓝 (q,0), |(D (y u)).1| < d :=
     dy.fst.abs.eventually (gt_mem_nhds (by simpa [ey,zero] using pd))
+  have radial : (ContinuousLinearMap.fst ℝ ℝ Plane).comp
+      ((fderiv ℝ D (i.toTestFace.map q)).comp (fderiv ℝ i.toTestFace.map q)) = 0 := by
+    have eq : (fun p => (D (i.toTestFace.map p)).1) =ᶠ[𝓝 q] fun _ => 0 := by
+      have c : ContinuousAt (fun p : Plane => ((0:ℝ),p)) q := by fun_prop
+      filter_upwards [c.eventually left] with p hp
+      simpa only [tube,ray,zero_smul,add_zero] using congrArg Prod.fst hp
+    have diff := (an.differentiableAt.hasFDerivAt.comp q
+      (i.ak q trivial).differentiableAt.hasFDerivAt).fst
+    exact diff.unique ((hasFDerivAt_const (0:ℝ) q).congr_of_eventuallyEq eq)
+  have cr := (continuousAt_const (y := ContinuousLinearMap.fst ℝ ℝ Plane)).clm_comp
+    (da.clm_comp cl.continuousAt)
+  have rad := cr.norm.eventually (gt_mem_nhds (a := d/2) (by
+    simpa [ey,el,radial] using half_pos pd))
   have der := ((continuousAt_const (y := ContinuousLinearMap.snd ℝ ℝ Plane)).clm_comp
     (da.clm_comp cl.continuousAt)).sub (continuousAt_const (y := ContinuousLinearMap.id ℝ Plane))
   have bd := der.norm.eventually (gt_mem_nhds (a := (1/2:ℝ)) (by simp [ey,el,id]))
   filter_upwards [ty.eventually an.eventually_analyticAt,ty.eventually right.eventually_nhds,
-    dist,ht,bd] with u hu hru du tu bu
-  exact ⟨D,hu,hru,du,tu,bu⟩
+    dist,ht,rad,bd] with u hu hru du tu ru bu
+  exact ⟨D,hu,hru,du,tu,ru,bu⟩
 
 end CurvedFace
 end PlasmaLean.Circular.Construction.Flow.Persist

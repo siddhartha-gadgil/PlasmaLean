@@ -31,17 +31,19 @@ theorem CurvedFace.normal_graph (i : CurvedFace) {D : Set Space} (o : i.Outward 
     ∃ ε : ℝ, 0 < ε ∧ ∀ Y : Plane → Space, ContDiff ℝ 1 Y →
       Function.Periodic Y ((2*π,0) : Plane) → Function.Periodic Y ((0,2*π) : Plane) →
       Disjoint (range Y) (closure D) → C1Move i.toTestFace.map Y ε →
-      ∃ b : Label, Height b d ∧ range Y = range (fun q => i.tube (b q,q)) := by
+      ∃ b : Label, Height b d ∧ (∀ q, ‖fderiv ℝ b q‖ < d) ∧ range Y = range (fun q => i.tube (b q,q)) := by
   obtain ⟨a,pa,inj⟩ := i.tube_unique_small
   obtain ⟨h,ph,pos⟩ := i.height_positive o pd
-  obtain ⟨δ,pδ,get⟩ := uniform_face _ (i.readable_per a h) (i.readable_near pa ph)
+  obtain ⟨δ,pδ,get⟩ := uniform_face _ (i.readable_per a (min h d))
+    (i.readable_near pa (lt_min ph pd))
   refine ⟨δ/2,half_pos pδ,?_⟩
   intro Y cy px py dis mv
-  obtain ⟨f,cf,eq,close,low,der⟩ := i.glue_normal cy inj (fun q => get q _
+  obtain ⟨f,cf,eq,close,low,slope,der⟩ := i.glue_normal cy inj (fun q => get q _
     (lt_of_le_of_lt (max_le (mv q).1 (mv q).2) (half_lt_self pδ)))
   rw [← eq] at dis ⊢
-  refine i.height_lift cf ?_ (fun q => pos _ (low q)
-    (Set.disjoint_left.mp dis (mem_range_self (f := i.tube ∘ f) q))) der
+  refine i.height_lift cf ?_ (fun q => pos _ ((lt_min_iff.mp (low q)).1)
+    (Set.disjoint_left.mp dis (mem_range_self (f := i.tube ∘ f) q)))
+    (fun q => (slope q).trans_le (div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num))) der
   intro p hp q
   have yp : Function.Periodic Y p := by rcases hp with rfl|rfl <;> assumption
   apply inj (q+p) (mem_ball.mpr (close _))

@@ -34,7 +34,7 @@ def GraphShells (i : CurvedFace) (U : Set Space) :=
       Disjoint (range (torusMap R z)) (closure (core i.R i.z)) ∧
       WallShell i.toClockFace V R z ∧
       C1Move (sweptMap i.Y i.sectionCurve (2*π*i.ω) 0) (torusMap R z) ε ∧
-      ∃ b : Label, Height b ε ∧ range (torusMap R z) = range (fun q => i.tube (b q,q))
+      ∃ b : Label, Height b ε ∧ (∀ q, ‖fderiv ℝ b q‖ < ε) ∧ range (torusMap R z) = range (fun q => i.tube (b q,q))
 
 def GraphShellStack (R z S w : ℝ → ℝ → ℝ) (F G : Space → Space) (L μ p q H x b : ℝ) :=
     let K := torusMap S w
