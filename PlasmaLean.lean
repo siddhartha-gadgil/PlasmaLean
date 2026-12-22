@@ -1524,6 +1524,10 @@ public import PlasmaLean.Design.CircularJumpAngleWindow
 public import PlasmaLean.Design.CircularJumpAngleStack
 public import PlasmaLean.Design.CircularJumpAngleDrop
 public import PlasmaLean.Design.CircularJumpAngleConstruction
+public import PlasmaLean.Design.CircularJumpRescale
+public import PlasmaLean.Design.CircularJumpEndpointScale
+public import PlasmaLean.Design.CircularJumpCurrentBounds
+public import PlasmaLean.Design.CircularJumpEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

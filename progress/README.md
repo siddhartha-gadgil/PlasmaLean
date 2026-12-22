@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — A pressure interval at prescribed endpoints](2026-12-22-progress-45.md)
+
 [22 December 2026 — Independent traces across both pressure drops](2026-12-22-progress-44.md)
 
 [22 December 2026 — Opposing currents on separated pressure sheets](2026-12-22-progress-43.md)

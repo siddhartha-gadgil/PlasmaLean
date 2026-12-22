@@ -967,3 +967,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,482 project modules. The in
 In the coordinates straightening the exterior winding, alignment is equivalent to one scalar directional derivative equalling the intermediate winding. This derivative depends jointly continuously on pressure and the angles, by uniform convergence of the label derivatives in the Newton iteration. Compactness and periodicity propagate avoidance of that value from zero pressure jump to a short interval. The two sheet currents have opposite signs with a nonzero residual. Neither exact cancellation nor a stability theorem follows from this result.
 
 The targeted Lean 4.36.0 dependency closure covers 1,491 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,186 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A pressure interval at prescribed endpoints
+
+[The endpoint theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularJumpEndpoints.lean) allows any central pressure P above an exterior pressure H. On the same two distinct sheets, every intermediate pressure Q in a nonempty interval immediately above H gives a weak equilibrium with independent traces. The field scale varies with Q and stays above a prescribed threshold. In particular one may take H = 0.
+
+The proof starts with a first drop P − H and a variable auxiliary exterior pressure below H. Rescaling all fields together and adjusting the constant pressure offset gives the desired endpoints. The two sheet currents are nonzero with opposite signs. The outer magnitude and the magnitude of the residual are each strictly smaller than the inner magnitude, which is below the given tolerance. Exact cancellation and unrestricted intermediate pressures remain open in Lean.
+
+The targeted Lean 4.36.0 dependency closure covers 1,495 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,194 project declarations using only standard Lean axioms. The full library was not rebuilt.
