@@ -756,7 +756,7 @@ Apply \lean{ShellAmbient}{ambient_move} to the central suspension in $V\setminus
 In Corollary~\ref{wallthinshells} one may simultaneously require
 \[
  \Sigma'=\{T(b(q),q):q\in\mathbb R^2\},\qquad
- T(r,q)=K(q)-rN(q),\qquad 0<b(q)<\delta ,
+ T(r,q)=K(q)-rN(q),\qquad 0<b(q)<\delta,\quad \|Db(q)\|<\delta ,
 \]
 where $-N$ is the outward unit normal and $b$ is periodic and $C^1$.
 \end{corollary}
@@ -766,14 +766,18 @@ Reflect the nearby parametrization to obtain $Y(x,t)=K'(-x,t)$, close to $K$ in 
 
 Fix $h<\delta$ positive and smaller than the radius of the oriented tube. For sufficiently close first jets of $Y$ the inverse at $Y(q)$ gives coordinates $(u(q),g(q))$ in the indicated ball with
 \[
- |u(q)|<h,\qquad \|Dg(q)-\mathrm{Id}\|\le\tfrac12 .
+ |u(q)|<h,\qquad \|Du(q)\|<h/2,\qquad \|Dg(q)-\mathrm{Id}\|\le\tfrac12 .
 \]
-Indeed the strict versions are open conditions on the point and first derivative in a local inverse chart. Periodicity and a finite cover of a fundamental cell give one tolerance for all $q$ (\lean{WallReadableNear}{readable_near}, \lean{WallReadablePeriod}{readable_per}, \lean{WallUniformFace}{uniform_face}). At nearby $p$ the same inverse applied to $Y(p)$ still lies in the ball about $(0,p)$. Injectivity there identifies the choices and gives $C^1$ coordinates globally (\lean{WallGlueNormal}{glue_normal}). Uniqueness also gives $u(q+d)=u(q)$ and $g(q+d)=g(q)+d$ for each deck period $d$.
+The radial component of the inverse composed with the central map vanishes identically near the centre, so its derivative there is zero. Thus the strict versions are open conditions on the point and first derivative in a local inverse chart. Periodicity and a finite cover of a fundamental cell give one tolerance for all $q$ (\lean{WallReadableNear}{readable_near}, \lean{WallReadablePeriod}{readable_per}, \lean{WallUniformFace}{uniform_face}). At nearby $p$ the same inverse applied to $Y(p)$ still lies in the ball about $(0,p)$. Injectivity there identifies the choices and gives $C^1$ coordinates globally (\lean{WallGlueNormal}{glue_normal}). Uniqueness also gives $u(q+d)=u(q)$ and $g(q+d)=g(q)+d$ for each deck period $d$.
 
-Negative heights belong to $D$ and height zero belongs to $\overline D$. Exterior disjointness thus gives $u>0$ by \lean{WallHeightPositive}{height_positive}. Since $g-\mathrm{Id}$ is $\tfrac12$-Lipschitz, the equation $g(q)=y$ has a unique solution by contraction. The inverse is $C^1$ and commutes with deck translations (\lean{WallNearIdentity}{near_identity}). Hence $b=u\circ g^{-1}$ has the asserted properties by \lean{WallHeightLift}{height_lift} and \lean{WallNormalGraph}{CurvedFace.normal_graph}. Use the smaller of the required tolerance and $\delta$ in Corollary~\ref{wallthinshells}. This proves the simultaneous assertion for the same equilibrium (\lean{WallGraphShellStack}{ShellStack.graphs}, \lean{WallGraphShellEndpoints}{graph_shell_endpoints}).
+Negative heights belong to $D$ and height zero belongs to $\overline D$. Exterior disjointness thus gives $u>0$ by \lean{WallHeightPositive}{height_positive}. Since $g-\mathrm{Id}$ is $\tfrac12$-Lipschitz, the equation $g(q)=y$ has a unique solution by contraction. The inverse is $C^1$ and commutes with deck translations (\lean{WallNearIdentity}{near_identity}). The estimate $\|Dg\,v\|\ge\|v\|/2$ gives $\|D(g^{-1})\|\le2$. Thus $b=u\circ g^{-1}$ is periodic with
+\[
+ \|Db(q)\|\le 2\|Du(g^{-1}(q))\|<h<\delta .
+\]
+This gives the asserted properties by \lean{WallHeightLift}{CurvedFace.height_lift} and \lean{WallNormalGraph}{CurvedFace.normal_graph}. Use the smaller of the required tolerance and $\delta$ in Corollary~\ref{wallthinshells}. This proves the simultaneous assertion for the same equilibrium (\lean{WallGraphShellStack}{ShellStack.graphs}, \lean{WallGraphShellEndpoints}{graph_shell_endpoints}).
 \end{proof}
 
-Choosing $\delta$ below the graph chart threshold places the magnetic wall at unit height in that chart. The entire closed shell lies in the vacuum continuation. The spatial $C^1$ estimate compares $K'$ with $K_*$ before the change of parameters. The formal graph conclusion gives no quantitative bound on $Db$.
+Choosing $\delta$ below the graph chart threshold places the magnetic wall at unit height in that chart. The entire closed shell lies in the vacuum continuation. The spatial $C^1$ estimate compares $K'$ with $K_*$ before the change of parameters. The slope estimate holds in the original straight angles after reparametrization.
 
 \begin{corollary}\label{wallcoveredshells}
 The wall in Corollary~\ref{wallgraphshells} can be chosen so that, for $C=[0,1]\times[0,2\pi]^2$,
@@ -788,6 +792,13 @@ Choose a radius $d$ within the range of tubular uniqueness and orientation. Appl
 
 Each radial segment from $-d$ to $d$ starts inside $D'$ and ends outside. It meets the wall only at $b(q)$ by tubular uniqueness and periodicity. Membership in $D'$ is constant on either side of that crossing, so for $|r|<d$ off the graph it is equivalent to $r<b(q)$ (\lean{WallRadialWall}{CurvedFace.radial_wall}). The original core satisfies $\overline D=D\cup\Sigma$ by \lean{WallClosedCore}{CurvedFace.closure_core_eq}. The ambient homeomorphism transports this identity to $D'$. Removing $D$ therefore leaves precisely $0\le r\le b(q)$, which is the image of the closed box by periodicity and positivity of $b$ (\lean{WallStretchImage}{CurvedFace.stretch_image}, \lean{WallCoverWall}{CurvedFace.cover_wall}). The other conclusions follow from the graph chart bounds.
 \end{proof}
+
+For each chosen wall the continuous positive height attains a positive minimum $m$ on a compact period cell. Periodicity gives $m\le b(q)$ everywhere (\lean{WallClearance}{CurvedFace.clearance}). The exact image identity now yields
+\[
+ \{T(r,q):0\le r\le m,\ q\in\mathbb R^2\}\subset\mathcal D
+ \qquad\text{(\lean{WallClearance}{CoveredShells.clearance}).}
+\]
+The clearance $m$ depends on the chosen wall. The estimates do not bound $\max b/\min b$ uniformly as the walls approach the sheet.
 
 For the same equilibrium write $Y=LW$ for the physical exterior field. For every sufficiently uniformly close periodic $C^1$ map $Q$ with nonsingular derivative on $C$ and every continuous $B,J$ on $\mathcal D$, the two continuous Piola fluxes above are thus defined on the reference box. If both satisfy the weak tests, their two cut fluxes agree at every angle, and $X\circ P=Y\circ Q$ on the open cell, then
 \[
