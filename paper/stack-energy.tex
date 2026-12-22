@@ -15,6 +15,28 @@ We use all $C^1$ closed one-forms up to the boundary, independently on each regi
  D=\sum_{j=1}^2\|f_j\|_{L^2(\Sigma_j)}^2.
 \]
 
+\paragraph{Recovering coordinate derivatives from the two fields.}
+We isolate the part of the argument verified for the equilibria of Corollary~\ref{angledendpoints}. For each interface take its analytic parametrization $K$ and the adjacent field traces $X,Y$ divided by their common amplitude. Write
+\[
+ DK\,U=X,\qquad DK\,V=Y .
+\]
+For instance, the components of $U$ are the pairings of $X$ with the surface gradients of the two coordinate functions on the covering plane. Thus $U,V$ are analytic, and uniqueness gives periodicity (\lean{WallComponents}{wall_components}). Their determinant never vanishes. Compactness of a period cell and the unit covector sphere give $c>0$ such that
+\[
+ c\|p\|\le |p(U(z))|+|p(V(z))|
+\]
+for every covector $p$ and every $z$ by \lean{WallFrame}{wall_frame} and \lean{WallData}{make_wall_frame}. The inner and outer frames belong to the same equilibrium by \lean{WallStack}{framed_stack} and \lean{WallEndpoints}{framed_endpoints}. The bound is for a fixed configuration.
+
+For a constant direction $w$ write $w=aU+bV$, with periodic analytic coefficients
+\[
+ a=\frac{\det(w,V)}{\det(U,V)},\qquad b=\frac{\det(U,w)}{\det(U,V)}
+\]
+by \lean{WallInverse}{frame_inverse}. Put $D_U\varphi=d\varphi(U)$. The product rule gives
+\begin{equation}\label{frametest}
+ T(D_w\varphi)=T(D_U(a\varphi))+T(D_V(b\varphi))
+              -T((D_Ua+D_Vb)\varphi).
+\end{equation}
+Lean checks \eqref{frametest} for differentiable $\varphi$ and any real linear functional on scalar functions by \lean{WallTests}{WallFrame.tests}. The pointwise identity also applies under distributional testing on smooth periodic functions. The Sobolev bounds used below and the stability conclusion remain arguments on paper.
+
 \begin{lemma}\label{stackgap}
 Suppose the fields on opposite sides of each interface are linearly independent at every point and the outer trace on each admits straight angles with irrational winding. Fix $\Sigma_1$ and the fields $Y_0,Y_1$ up to and across it on their respective sides, with $Y_1$ defined in a fixed outer collar. For any $\epsilon>0$, take $\Sigma_2$ sufficiently close to $\Sigma_1$, then fix $\Sigma_2,Y_2$ and take the conducting wall sufficiently close to $\Sigma_2$. With these choices,
 \[
@@ -29,7 +51,7 @@ We use two compactness observations. First, for each fixed interface the two equ
 \begin{equation}\label{stackhalf}
  \|f_j\|_{H^{1/2}}^2\le C_j\big(E+\|f_j\|_{L^2}^2\big).
 \end{equation}
-Indeed take $\alpha=\dd\psi$ in \eqref{stackflux} with support in a fixed tubular neighbourhood of that interface missing the other moving surface. The extension used in \eqref{fluxhalf}, with zero graph height, bounds $\operatorname{div}_{\Sigma_j}(f_jY_i)$ in $H^{-1/2}$ by $C E^{1/2}$ for each adjacent field. Restriction of the extension to the vacuum costs nothing even when the wall approaches. Inverting the two tangential directions and treating the derivatives of the coefficients as terms of order zero gives \eqref{stackhalf} as before. For fixed interfaces the constants are uniform in the wall position. Thus bounded $E+D$ gives subsequential strong $L^2$ convergence of the displacements by compact Sobolev embedding.
+Indeed take $\alpha=\dd\psi$ in \eqref{stackflux} with support in a fixed tubular neighbourhood of that interface missing the other moving surface. The extension used in \eqref{fluxhalf}, with zero graph height, bounds $\operatorname{div}_{\Sigma_j}(f_jY_i)$ in $H^{-1/2}$ by $C E^{1/2}$ for each adjacent field. Restriction of the extension to the vacuum costs nothing even when the wall approaches. In coordinates let $J$ be the area density and take $T(\varphi)=\int f_jJ\varphi\,\dd z$ over one period cell. Apply \eqref{frametest} to the two coordinate directions. The first two terms are bounded by $C E^{1/2}\|\varphi\|_{H^{1/2}}$ by the divergence estimates and smooth multiplication. The last is bounded by $C\|f_j\|_{L^2}\|\varphi\|_{L^2}$. Thus both coordinate derivatives of $Jf_j$ are controlled in $H^{-1/2}$. Summing Fourier modes and dividing by the smooth positive $J$ gives \eqref{stackhalf} as before. For fixed interfaces the constants are uniform in the wall position. Thus bounded $E+D$ gives subsequential strong $L^2$ convergence of the displacements by compact Sobolev embedding.
 
 Second, suppose that the region outside the last interface shrinks to that interface while the interface and its outer field are fixed. For bounded $E$ the integral on the left of \eqref{stackflux} there tends to zero for every fixed smooth closed form on the collar by Cauchy--Schwarz. In straight angles $(a,u)$ let the outer field times surface density be $q(\omega,1)$ with $q>0$. For a limiting displacement $f$ the exact forms give $D_\omega(q f)=0$ in distributions. Irrationality kills every nonconstant Fourier mode. The form $\dd u$ kills the mean, so $f=0$.
 
