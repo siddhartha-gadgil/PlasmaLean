@@ -129,6 +129,21 @@ The second estimate follows from $w_k h\le e^{2w_k h}$. See \lean{WallDecay}{wal
 
 Thus on the product cylinder the bulk cost is bounded independently of thickness. Pairing a tangential derivative on the opposite face with a density of squared $L^2$ norm $F$ costs at most $h^{-1}F\mathcal H(a)$ after squaring, by Cauchy--Schwarz in the normalized measure. This explains why the next estimate allows a large coefficient of $F$. The extension alone supplies no small bound for the finitely many low modes.
 
+\paragraph{Including the inverse frame coefficients.}
+The two tests in \eqref{frametest} contain the products $a\varphi$ and $b\varphi$. Even when $\varphi$ is a trigonometric polynomial, these products may have infinitely many modes. Extend the polynomial first and multiply afterwards. For either coefficient $m$ set $\Psi(r,z)=m(z)\Phi(r,z)$. The same construction works for any periodic real analytic complex-valued $m$. Fix $A_*>0$ bounding $|m|$ and $\|dm\|$ on a period cell and hence everywhere by \lean{WallMultiplier}{multiplier_bound}. Write
+\[
+ \mathcal A_r(\Psi)=\left\langle|\Psi|^2+\sum_{j=1}^2|\partial_{z_j}\Psi|^2\right\rangle,
+ \qquad \mathcal C_r(\Psi)=\mathcal A_r(\Psi)+\langle|\partial_r\Psi|^2\rangle.
+\]
+Each squared angular derivative of the product is bounded by $2A_*^2(|\Phi|^2+|\partial_{z_j}\Phi|^2)$. Since $m$ is constant in $r$, the squared normal derivative costs at most $A_*^2|\partial_r\Phi|^2$. Thus both costs grow by at most a factor $5A_*^2$ by \lean{WallProduct}{face_first_product} and \lean{WallBulk}{cylinder_product}. For every $h>0$,
+\[
+ \int_0^h\mathcal C_r(\Psi)\,\dd r\le5A_*^2\mathcal H(a),\qquad
+ \mathcal A_h(\Psi)\le\frac{5A_*^2}{h}\mathcal H(a),
+\]
+where $\mathcal H(a)$ uses the original polynomial coefficients $a_k$. The extension is analytic and periodic in the angles (\lean{WallWeighted}{weighted_extension}).
+
+For each fixed direction $w$ on either interface of Corollary~\ref{angledendpoints}, \lean{WallFrameExtension}{WallFrame.extensions} supplies these estimates for the actual inverse frame coefficients. The constants may depend on the frame and $w$, but are independent of the polynomial and the thickness. This calculation uses the flat cylinder over the parametrizing angles. Passing to straight angles with the correct density and estimating the physical bulk integrals still require geometric bounds.
+
 \paragraph{Choosing the tests in order.}
 Write $f,g$ for the inner and outer sequences, and put $F=D_g$. Fix the inner irrational winding and $C>0$. First choose the inner square and tolerance $\eta$ by the preceding argument with $a=\epsilon/4$ in place of $\epsilon$. Allow the inner tests to have costs
 \[
