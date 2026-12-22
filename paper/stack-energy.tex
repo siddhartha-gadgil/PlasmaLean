@@ -491,7 +491,7 @@ Assume the designated base point $x_*=\texttt{circle}\,0$ lies in $D_i$, the inn
 
 For sufficiently small $C^1$ heights that descend to the sheets at the chosen parameter, \lean{WallGraphComparison}{ThreeRegions.graph_comparison} now gives the signed sweeps and finite comparison without prescribed ambient maps. It still takes the two motions with their regularity and domination assumptions, the actual volume factors, jump normalizations and the three mapped regional data. The piecewise linear radial construction supplies the topology. Its derivatives can jump, so the differentiable material maps required in the regional change of variables need a separate construction.
 
-Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires verification of the bulk limits (see Theorem~\ref{wallprojectionlimit} for the vacuum term), domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
+Corollary~\ref{wallgraphshells} below supplies a magnetic boundary at unit height in such a chart. Corollary~\ref{wallmappedvacuum} supplies the mapped vacuum data under the fixed wall, regularity, weak law and two cut hypotheses. One must still verify these hypotheses, the plasma data and the graph representations for admissible paths. The reference tests are proved in Proposition~\ref{wallreferenceflux} below. For the minimum at fixed closed-form moments, Corollary~\ref{wallweakbulk} below gives the mapped vacuum datum directly in $L^2$. Deducing the pathwise quadratic lower bound for $2\mu_0(\mathcal E(s)-\mathcal E(0))/[L^2(2\pi)^2]$ also requires verification of the bulk limits (see Corollary~\ref{wallpathbulk} for the vacuum term), domination and the component pairings from Euclidean flux identities including the closed angular form. Bounds on the pullback coefficients in the stated order and passage to perturbed configurations remain to be formalized. The pathwise conclusion alone does not prove stability.
 
 \paragraph{Conditional selection of an exterior curve without a twist bound.}
 The exterior winding in Corollary~\ref{angledendpoints} is retained at exponent three. This gives a route to the exterior tori of Theorem~\ref{wallbarrierthm} without a twist estimate on the final exterior field. The motivation is B.~Fayad and R.~Krikorian, \href{https://doi.org/10.24033/asens.2093}{\emph{Herman's last geometric theorem}}, Theorem~1. For a smooth annulus diffeomorphism with the intersection property, they prove that a smooth invariant curve of Diophantine rotation number is accumulated by a positive measure set of smooth invariant curves carrying dynamics smoothly conjugate to rotations. We prove a conditional selection step for a supplied family of translated curves.
@@ -1060,4 +1060,32 @@ The two pushforwards are inverse, so $\mathcal P_{\Phi_s^{-1}}(R_s/s)=b_s$ by \l
 The fixed projection is contractive, so both bounds tend to the asserted limit (\lean{WallProjectionLimit}{projected_limit}, \lean{WallVacuumCostLimit}{vacuum_cost_limit}, \lean{WallMinimumBulkLimit}{minimum_bulk_limit}).
 \end{proof}
 
-Only the explicit field $Y$ enters the difference quotient. Applying this criterion to an admissible motion still requires verifying the two distortion bounds and convergence of that quotient. For the normalized energy comparison the displayed limit is divided by $(2\pi)^2L^2$.
+Only the explicit field $Y$ enters the difference quotient. For the normalized energy comparison the displayed limit is divided by $(2\pi)^2L^2$.
+
+\begin{corollary}\label{wallpathbulk}
+For the equilibrium in the partial cancellation construction, choose a magnetic wall as above. Let $\Phi_0=\mathrm{Id}$ and let both $(s,x)\mapsto\Phi_s(x)$ and $(s,x)\mapsto\Phi_s^{-1}(x)$ be globally $C^2$ on $\mathbb R\times\mathbb R^3$. Suppose that for all sufficiently small nonzero $s$, $\Phi_s$ fixes $\texttt{circle}\,0$ and preserves the chosen wall as a set. Then the weak minimum gives a mapped vacuum step at pressure zero for all such $s$ sufficiently close to zero. Its bulk term satisfies
+\[
+ \lim_{s\to0}\frac{\mathcal B_{v_s}}{s^2}
+ =\left\|\Pi_{\mathcal D}\left(
+ \left.\frac{d}{ds}\right|_{0}\big(Y-\mathcal P_{\Phi_s^{-1}}Y\big)
+ \right)\right\|_2^2 .
+\]
+The wall may be chosen before the path.
+\end{corollary}
+
+\begin{proof}
+Compactness of $\mathcal D$ gives uniform smallness of the displacement and $E_s\subset U$ near zero (\lean{WallSmoothLimit}{uniform_on_shell}). Thus the mapped minima exist by Corollary~\ref{wallweakbulk}. For the distortion bounds put
+\[
+ r_\Psi(x)=\frac{\|D\Psi(x)\|_{\mathrm{op}}^2}{|\det D\Psi(x)|},
+ \qquad
+ K_s=1+\sup_{x\in\mathcal D}
+ \left|\max\{r_{\Phi_s}(x),r_{\Phi_s^{-1}}(\Phi_s x)\}-1\right|.
+\]
+Both ratios are jointly continuous and equal one at $s=0$. Compactness gives $K_s\to1$ and the operator norm inequality gives both stretch bounds (\lean{WallUniformStretch}{uniform_stretch}).
+
+Set $G(s,x)=Y(x)-(\mathcal P_{\Phi_s^{-1}}Y)(x)$. The spatial derivative of the inverse evaluated at $\Phi_s x$ is jointly $C^1$, with nonzero determinant. The Piola formula therefore gives $G$ of class $C^1$ near $\{0\}\times\mathcal D$ and $G(0,x)=0$ (\lean{WallInverseDiscrepancy}{inverse_discrepancy}). On a sufficiently short closed parameter interval times $\mathcal D$, bound $|\partial_sG|$ by $M$. The mean value estimate gives $|G(s,x)/s|\le M$. Its squared difference from $\partial_sG(0,x)$ tends pointwise to zero and is bounded by $4M^2$. Dominated convergence proves the required strong $L^2$ limit by \lean{WallStrongSlope}{strong_slope}.
+
+Apply Theorem~\ref{wallprojectionlimit} and use the expression for the zero-pressure bulk in Corollary~\ref{wallweakbulk}. This is \lean{WallSmoothLimit}{SmoothPath.limit}, applied to the selected shell by \lean{WallPathShell}{MinimumShells.paths}, \lean{WallPathShellStack}{MinimumShellStack.paths} and \lean{WallPathShellEndpoints}{path_shell_endpoints}.
+\end{proof}
+
+The pressure in this regional energy step is zero. For an equilibrium with zero exterior pressure take $H=0$ in the endpoint theorem. The conclusion computes the vacuum term along each such path. The other regions and the interface terms still enter the stability estimate.
