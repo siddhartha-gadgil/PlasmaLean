@@ -567,7 +567,7 @@ Thus at step $n$ the width is $\rho+6\sigma_n$ and the radius allowance is $d-a2
 \[
  P\circ X_\infty+v_\infty=X_{\infty,+},\qquad X_\infty(0)=Z(0).
 \]
-The result allows a nonzero translation. To use the selection argument we still need the stated parameter continuity, normalization and intersections. The uniform canonical hypotheses and starting trials must also be realized for the physical exterior return.
+The result allows a nonzero translation. Selection also requires continuity of the translation constants, normalization and intersections. The uniform canonical hypotheses and starting trials must also be realized for the physical exterior return.
 
 \paragraph{Local uniqueness at a fixed pin.}
 The estimate for the pinned linear equations applies to every solution. In the notation of the single correction, take $f=g=0$. The mean of a periodic rotation difference is zero, so averaging the vertical equation gives $d=0$. With $w=\mathcal P Y$ the function $\eta-cw$ is rotation invariant and vanishes at zero. For irrational $\Omega/(2\pi)$ it vanishes on the real line by density and then on the strip by holomorphic uniqueness (\lean{WallRotationMean}{rotation_mean}, \lean{WallRotationUnique}{rotation_unique}). The horizontal equation now gives $c\langle D+Tw\rangle=0$. The response bound forces $c=0$, hence $\eta=0$ and by the same invariance argument $\xi=0$. Thus the kernel is trivial even without a lower shear bound (\lean{WallKernel}{translated_kernel}). Subtracting the constructed solution proves the estimates for any pinned solution by \lean{WallTranslatedBound}{translated_bound}.
@@ -587,4 +587,35 @@ For $\|Y-X\|_t\le\delta\le R$, each forcing component is bounded by $2M^4J\delta
 \]
 for $s<t$, $0<\sigma\le1$, $2\sigma<t$ and a uniform $K\ge1$ (\lean{WallDistance}{wall_distance}).
 
-Start on width $\rho+6\sigma$ with $\rho>s$ and $D_*J\delta\le\sigma^{42}/2^{44}$. Relaxing the loss exponent from $21$ to $42$ permits the preceding schedule. On widths $\rho+6\sigma 2^{-n}$ the distance is at most $\delta 2^{-44n}$. Hence the curves agree on width $\rho$, and evaluation at zero gives $b=a$ (\lean{WallUnique}{wall_unique}). This comparison needs closeness of the curves on the wider complex strip. It gives local uniqueness at fixed parameters and leaves their continuous dependence to be proved.
+Start on width $\rho+6\sigma$ with $\rho>s$ and $D_*J\delta\le\sigma^{42}/2^{44}$. Relaxing the loss exponent from $21$ to $42$ permits the preceding schedule. On widths $\rho+6\sigma 2^{-n}$ the distance is at most $\delta 2^{-44n}$. Hence the curves agree on width $\rho$, and evaluation at zero gives $b=a$ (\lean{WallUnique}{wall_unique}). This comparison needs closeness of the curves on the wider complex strip.
+
+\paragraph{Continuity of translations and selection on a common strip.}
+Here is a sufficient criterion that constructs the family. Take the centre frequency $\alpha$ retained at exponent three with constant $\zeta>0$. Choose the two-sided accumulation constant $\eta\in(0,1]$ as above. For $H>0$ let
+\[
+ \mathcal B=\{\alpha\}\cup\{\beta:|\beta-\alpha|<H,\quad
+ |j\beta-k|\ge\eta/j^3\ \text{for all integers }j>0,\ k\in\mathbb Z\}.
+\]
+On $\mathcal B\times[0,H]$ take step $\Omega=2\pi\beta$ and reference curve $Z_r(z)=(z,r)$. The divisor bound holds with $\gamma=\min(\eta,\zeta)/2$ by \lean{WallBand}{wall_divisors}. Keep the preceding bounds on $M,\varepsilon,s,\rho,\sigma$ including $M p_s(\varepsilon)\le1/4$.
+
+Assume \lean{WallBand}{WallBand}. On width $\rho+18\sigma$ the central line satisfies $P(z,0)=(z+2\pi\alpha,0)$ and has canonical data. For all the indicated parameters every trial about $Z_r$ of radius $2d$ on any width in $[\rho+6\sigma,\rho+18\sigma]$ has canonical data with common bounds $M,\varepsilon,J,R$. Take $0<d\le1/4$, $3d\le R$, $H\le R$ and $2\pi H\le d$. For the constants $A,D$ of the iteration and $D_*$ of local uniqueness assume
+\[
+ \begin{aligned}
+ e&=(M+JR+1)H+2\pi MH,\\
+ Ae&\le \sigma^{42}/2^{44},\qquad De\le d\sigma^{22}/2,\qquad
+ 3dD_*J\le\sigma^{42}/2^{44}.
+ \end{aligned}
+\]
+The flat initial curve has error at most $e$. Thus \lean{WallWindow}{wall_window} gives exact translated trials of radius $d$ on width $\rho+12\sigma$. At $r=0$ use the exact flat curve with added translation $(2\pi(\beta-\alpha),0)$, giving the required initial sign.
+
+To compare two parameters, shift the first exact curve vertically by $r'-r$ and keep its translation. The residual at frequency $\beta'$ is at most
+\[
+ (M+JR+1)|r'-r|+2\pi M|\beta'-\beta|
+\]
+by \lean{WallRestartError}{CanonicalData.restart_error}. Restarting the iteration for sufficiently close parameters changes the translation by at most any prescribed $0<a<d$ and gives an exact trial within radius $2d$ on width $\rho+6\sigma$. The distance to the trial already chosen there is at most $3d$. Uniqueness identifies their translations (\lean{WallCompare}{wall_compare}). This proves joint continuity of the translation vector on the relative parameter set by \lean{WallWindowContinuous}{wall_window_continuous}. No continuity of the chosen curves is needed.
+
+Finally assume $P$ agrees on real inputs with the real lift $F$, and impose \lean{WallFamily}{WallHit}. For each $\beta\in\mathcal B$ and $0<r\le H$, every exact translated trial of radius $d$ about $Z_r$ on width $\rho+12\sigma$ must meet its image under $F$ in the lift. Its horizontal derivative is at least $1-d$ on the real line, hence the first coordinate is injective. The translations now meet the selection hypotheses (\lean{WallFamily}{wall_translations}). By \lean{WallInvariant}{wall_invariant}, some irrational $\beta\in\mathcal B$ and $0<r\le H$ give a holomorphic degree-one lift $X$ on that same strip with
+\[
+ X(0)=(0,r),\qquad P(X(z))=X(z+2\pi\beta),\qquad
+ 0<m\le X_2(t)\le H+d\quad(t\in\mathbb R)
+\]
+for some $m>0$. The lower bound follows from irrationality and the upper bound from trial closeness. For the final exterior field we still need to put the physical return into these canonical coordinates, verify the uniform estimates and intersections, and suspend the resulting curve to a magnetic wall.
