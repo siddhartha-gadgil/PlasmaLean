@@ -1825,6 +1825,15 @@ public import PlasmaLean.Design.CircularWallPushField
 public import PlasmaLean.Design.CircularWallTrialShell
 public import PlasmaLean.Design.CircularWallTrialShellStack
 public import PlasmaLean.Design.CircularWallTrialShellEndpoints
+public import PlasmaLean.Design.CircularWallHilbertMin
+public import PlasmaLean.Design.CircularWallCurlTest
+public import PlasmaLean.Design.CircularWallGradientTest
+public import PlasmaLean.Design.CircularWallLeastShell
+public import PlasmaLean.Design.CircularWallWeakShell
+public import PlasmaLean.Design.CircularWallLeastPair
+public import PlasmaLean.Design.CircularWallHodgeShell
+public import PlasmaLean.Design.CircularWallHodgeShellStack
+public import PlasmaLean.Design.CircularWallHodgeShellEndpoints
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-83.md",
+ "report": "2026-12-22-progress-84.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Flux-preserving competitors on displaced shells",
-   "lead": "The Piola transform of the reference field satisfies the displaced weak law.",
-   "progress": "Pointwise equality of chart fluxes preserves both cut constraints and gives a mapped region.",
+   "title": "Weak vacuum minimization on displaced physical shells",
+   "lead": "Orthogonal projection preserves the closed-form moments of the transported competitor.",
+   "progress": "The minimum satisfies weak curl and divergence equations and the physical magnetic pairing.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,792",
+     "value": "1,801",
      "label": "modules in the targeted audit"
     }
    ],
