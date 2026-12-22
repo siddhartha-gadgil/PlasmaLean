@@ -2214,6 +2214,8 @@ public import PlasmaLean.Design.CircularStackEnergyFace
 public import PlasmaLean.Design.CircularStackEnergyTrace
 public import PlasmaLean.Design.CircularStackEnergyPressure
 public import PlasmaLean.Design.CircularMovingAnnularPressure
+public import PlasmaLean.Design.CircularMovingExterior
+public import PlasmaLean.Design.CircularMovingExteriorPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

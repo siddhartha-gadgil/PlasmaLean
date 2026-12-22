@@ -32,23 +32,18 @@ theorem annulus_open : IsOpen (j.annulus i) :=
   (i.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn
     (circle 0)).sdiff isClosed_closure
 
-theorem annulus_connected (oj : j.Outward (core j.R j.z))
-    (nest : closure (core j.R j.z) ⊆ core i.R i.z) : IsPreconnected (j.annulus i) := by
+theorem punctured_connected {D : Set Space} (io : IsOpen D) (outer : IsPreconnected D) (oj : j.Outward (core j.R j.z))
+    (nest : closure (core j.R j.z) ⊆ D) : IsPreconnected (D \ closure (core j.R j.z)) := by
   have cl := j.closure_core_eq oj
   have jo := j.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn
     (circle 0)
-  have io := i.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn
-    (circle 0)
   have cover : range j.toTestFace.map ⊆ closure (core j.R j.z) := by rw [cl]; exact subset_union_right
   have inc := cover.trans nest
-  have outer : IsPreconnected (core i.R i.z) :=
-    (isPathConnected_pathComponentIn (pathComponentIn_nonempty_iff.mp
-      ((range_nonempty _).mono inc))).isConnected.isPreconnected
   obtain ⟨a,pa,ray⟩ := oj
   obtain ⟨b,pb,sub⟩ := j.small_strip io inc
   let d := min a b
   have pd : 0 < d := lt_min pa pb
-  have side : j.side d ⊆ j.annulus i := by
+  have side : j.side d ⊆ (D \ closure (core j.R j.z)) := by
     rintro _ ⟨⟨r,q⟩,⟨hr,_⟩,rfl⟩
     exact ⟨sub r (by rw [abs_of_pos hr.1]; exact hr.2.le.trans (min_le_right _ _)) q,
       (ray r ⟨hr.1,hr.2.trans_le (min_le_left _ _)⟩ q).2⟩
@@ -72,19 +67,19 @@ theorem annulus_connected (oj : j.Outward (core j.R j.z))
       · exact Or.inr (incl ⟨(r,p),⟨⟨h,hr.2⟩,trivial⟩,rfl⟩)
     · exact mem_of_superset (hu.mem_nhds hx) subset_union_right
   have extend {U V : Set Space} (hu : IsOpen U) (hv : IsOpen V)
-      (cov : j.annulus i ⊆ U ∪ V) (off : j.annulus i ∩ (U ∩ V) = ∅)
-      (small : j.side d ⊆ U) : j.annulus i ⊆ U := by
-    have dis : Disjoint (closure (core j.R j.z) ∪ U) (j.annulus i ∩ V) := by
+      (cov : (D \ closure (core j.R j.z)) ⊆ U ∪ V) (off : (D \ closure (core j.R j.z)) ∩ (U ∩ V) = ∅)
+      (small : j.side d ⊆ U) : (D \ closure (core j.R j.z)) ⊆ U := by
+    have dis : Disjoint (closure (core j.R j.z) ∪ U) ((D \ closure (core j.R j.z)) ∩ V) := by
       apply disjoint_left.mpr
       rintro x (hx|hx) ⟨hy,hv'⟩
       · exact hy.2 hx
       · exact Set.eq_empty_iff_forall_notMem.mp off x ⟨hy,hx,hv'⟩
-    have big : core i.R i.z ⊆ (closure (core j.R j.z) ∪ U) ∪ (j.annulus i ∩ V) := by
+    have big : D ⊆ (closure (core j.R j.z) ∪ U) ∪ ((D \ closure (core j.R j.z)) ∩ V) := by
       intro x hx
       by_cases h : x ∈ closure (core j.R j.z)
       · exact Or.inl (Or.inl h)
       exact (cov ⟨hx,h⟩).elim (fun m => Or.inl (Or.inr m)) (fun m => Or.inr ⟨⟨hx,h⟩,m⟩)
-    have all := outer.subset_left_of_subset_union (fill hu small) ((j.annulus_open i).inter hv)
+    have all := outer.subset_left_of_subset_union (fill hu small) ((io.sdiff isClosed_closure).inter hv)
       dis big ⟨_,inc (mem_range_self 0),Or.inl (cover (mem_range_self 0))⟩
     exact fun _ h => (all h.1).resolve_left h.2
   apply isPreconnected_iff_subset_of_disjoint.mpr
@@ -95,6 +90,21 @@ theorem annulus_connected (oj : j.Outward (core j.R j.z))
       (side.trans cov) empty with e|e
   · exact Or.inl (extend hu hv cov off e)
   · exact Or.inr (extend hv hu (union_comm U V ▸ cov) (by rw [inter_comm V U]; exact off) e)
+
+theorem annulus_connected (oj : j.Outward (core j.R j.z))
+    (nest : closure (core j.R j.z) ⊆ core i.R i.z) : IsPreconnected (j.annulus i) := by
+  have io := i.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn
+    (circle 0)
+  have inc : range j.toTestFace.map ⊆ core i.R i.z := by
+    apply Subset.trans _ nest
+    rw [j.closure_core_eq oj]
+    exact subset_union_right
+  exact j.punctured_connected io (isPathConnected_pathComponentIn (pathComponentIn_nonempty_iff.mp
+    ((range_nonempty _).mono inc))).isConnected.isPreconnected oj nest
+
+theorem exterior_connected (oj : j.Outward (core j.R j.z)) :
+    IsPreconnected (closure (core j.R j.z))ᶜ := by
+  simpa only [Set.sdiff_eq,univ_inter] using j.punctured_connected isOpen_univ isPreconnected_univ oj (subset_univ _)
 
 end Persist.CurvedFace
 end PlasmaLean.Circular.Construction.Flow
