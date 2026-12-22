@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — From a vacuum field to an incident dipole layer](2026-12-22-progress-136.md)
+
 [22 December 2026 — Neumann solvability at the regularity of the kernel](2026-12-22-progress-135.md)
 
 [22 December 2026 — Exterior recovery from finite energy Neumann solutions](2026-12-22-progress-134.md)

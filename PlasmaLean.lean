@@ -2243,6 +2243,16 @@ public import PlasmaLean.Design.CircularMovingAnnularStack
 public import PlasmaLean.Design.CircularStackPoleCorrection
 public import PlasmaLean.Design.CircularMovingKernelTest
 public import PlasmaLean.Design.CircularMovingKernelPressure
+public import PlasmaLean.Design.CircularMovingDoubleFrame
+public import PlasmaLean.Design.CircularMovingDoubleExtension
+public import PlasmaLean.Design.CircularStackDouble
+public import PlasmaLean.Design.CircularStackDoubleLayer
+public import PlasmaLean.Design.CircularStackDoubleField
+public import PlasmaLean.Design.CircularMovingDoublePotential
+public import PlasmaLean.Design.CircularMovingEnclosingFace
+public import PlasmaLean.Design.CircularMovingGradientLayer
+public import PlasmaLean.Design.CircularMovingChartLayer
+public import PlasmaLean.Design.CircularMovingChartPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
