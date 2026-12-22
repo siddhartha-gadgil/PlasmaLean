@@ -35,11 +35,16 @@ def MovingLaunch (d : SectionWitness F R z ι) (V : Set Space) (B : Space → Sp
 
 theorem MovingLaunch.outer {Z : ℝ → Plane} (go : MovingLaunch d V B x β Z)
     (control : ShellControl d V B Z (offset d x))
+    (apart : Disjoint (range (sweptMap B Z (offset d x) d.k)) (closure (core R z)))
     {t m M : ℝ} (S : MetricSheet t m M β)
     (eq : S.g = induced (sweptMap B Z (offset d x) d.k) (B ∘ sweptMap B Z (offset d x) d.k)) :
     OuterRealization S R z V B x :=
   ⟨sweepR B Z (offset d x) d.k,sweepZ B Z (offset d x) d.k,
-    go.1.2.2.2.2.1,go.2,eq,control.2⟩
+    go.1.2.2.2.2.1,go.2,control.1,apart,by
+      have tor := go.1.2.1
+      rw [show (d.k:ℝ)-offset d x/(2*π) = x by
+        rw [offset,mul_div_cancel_left₀ _ two_pi_pos.ne']; ring] at tor
+      exact tor,eq,control.2⟩
 
 def MovingBranch (d : SectionWitness F R z ι) (V : Set Space) (B : Space → Space)
     (f : ℝ → ℝ) (H : ℝ ≃o ℝ) (r σ τ x β : ℝ) :=

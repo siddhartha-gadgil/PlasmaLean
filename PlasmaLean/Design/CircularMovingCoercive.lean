@@ -1,0 +1,103 @@
+/-
+Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PlasmaLean contributors
+-/
+module
+
+public import PlasmaLean.Design.CircularWallCoerciveShellStack
+public import PlasmaLean.Design.CircularMovingCurved
+public import PlasmaLean.Design.CircularMovingCancellation
+
+/-! # Coercivity and the projected energy limit at three prescribed pressures -/
+
+@[expose] public section
+noncomputable section
+namespace PlasmaLean.Circular.Construction.Flow
+open Set Filter Topology Fields MeasureTheory Real
+open scoped Interval
+open PolynomialField Vacuum Design.RationalStellarator Real Rotation
+open Harmonic Axis Control Forms Contract CircleEquation
+open PlasmaLean.Circular.CoilControl.Newton
+
+open PhaseData Stress Metric Persist
+
+open CoilControl
+
+theorem cancelling_coercive_shells (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
+    ∃ (p : Poly) (ι κ η : ℝ) (R z S w : ℝ → ℝ → ℝ) (a b δ N : ℝ),
+      IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧
+      0 < a ∧ 0 < η ∧ 0 < δ ∧ 0 < N ∧
+      IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
+      (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
+      AnalyticOnNhd ℝ (torusMap S w) univ ∧
+      ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
+      ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
+        L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
+        ∃ x ∈ retained η 3, ∃ y ∈ retained η 3, u^2/2 < |x-y| ∧ |x-y| < 3*u^2 ∧
+        |x-κ| < 2*u^2 ∧ |y-κ| < 1/4 ∧ ∃ β : ℝ, 0 < κ*β ∧ |L*(2*π*β)/μ| ∈ Ioo 0 τ ∧
+        let T := torusMap S w
+        let U := thickening δ (range T)
+        ∃ V : Space → Space, Sheet p S w V δ L μ P Q ∧ VacuumField U V ∧
+          (∀ q ∈ U, ‖V q - target p q‖ ≤ u^2*N ∧
+            ‖fderiv ℝ V q - fderiv ℝ (target p) q‖ ≤ u^2*N) ∧
+          ZeroPeriod T (L • target p) ∧ (∀ φ, meridional T (L • V) φ = L*(2*π*β)) ∧
+          ∃ (r : ℝ) (i : CurvedFace), 0 < r ∧ i.X = target p ∧ i.Y = V ∧ i.ω = x ∧ i.lower = r ∧
+          i.Outward (core S w) ∧ range i.toTestFace.map = range T ∧
+          i.toTestFace.Realizes T (target p) V x r ∧
+          WallFrame T (target p ∘ T) (V ∘ T) ∧
+          ∀ σ : ℝ, 0 < σ → ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ a' v : ℝ,
+          |a'-x| < h ∧ |v-y| < h ∧ a' ≠ x ∧ Irrational a' ∧ Irrational v ∧
+          (∃ γ : ℝ, 0 < γ ∧ a' ∈ retained γ 3 ∧ v ∈ retained γ 3) ∧
+          ∃ A c : ℝ → ℝ → ℝ, EmbeddedTorus A c ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
+            closure (core S w) ⊆ core A c ∧ Disjoint (range (torusMap A c)) (closure (core S w)) ∧
+            FieldTorus (L • V) A c a' ∧
+            Nonempty (MarkedSeed (torusMap A c) (V ∘ torusMap A c) a' β) ∧
+            (∀ φ, meridional (torusMap A c) (L • V) φ = L*(2*π*β)) ∧
+            ∃ U' : Set Space, U' ⊆ U ∧
+            CurvedStack S w A c U' (L • target p) V L μ P Q H v 0 ∧
+            CoerciveShellStack i S w A c (L • target p) V L μ P Q H v 0 σ := by
+  obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,ak,get⟩ :=
+    cancelling_return_construction ε he small
+  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,ak,?_⟩
+  intro μ P Q H τ M pm pq qh pt
+  obtain ⟨L,pos,large,u,t,pu,lt,scale,tot,x,mx,y,my,xy,yx,hi,iy,β,pb,cur,
+    V,sv,vv,bv,zero,per,⟨r,pr,trace,val⟩,gap,sol⟩ := get μ P Q H τ M pm pq qh pt
+  have ix := retained_irrational pη mx
+  obtain ⟨fi,f,hx,hy,hw,hl,hr,hf⟩ := inner_curved o ak trace pr ix val gap
+  have co := (cores 1 one_pos).outer
+  obtain ⟨face,eq,side⟩ := f.oriented o.2.2.2.2.1 hr co.connected.nonempty co.compact
+  have e := congrArg ClockFace.toTestFace eq
+  refine ⟨L,pos,large,u,t,pu,lt,scale,tot,x,mx,y,my,xy,yx,hi,iy,β,pb,cur,
+    V,sv,vv,bv,zero,per,r,face,pr,(congrArg TestFace.X e).trans hx,
+    (congrArg TestFace.Y e).trans hy,(congrArg TestFace.ω e).trans hw,
+    (congrArg ClockFace.lower eq).trans hl,side,by rwa [e],by rwa [e],fi,?_⟩
+  intro σ pσ
+  have hx' := (congrArg TestFace.X e).trans hx
+  have hy' := (congrArg TestFace.Y e).trans hy
+  have hr' : range face.toTestFace.map = range (torusMap S w) := by rwa [e]
+  have ej : core face.R face.z = core S w := by unfold core; rw [← hr']; rfl
+  have oj : face.Outward (core face.R face.z) := by rwa [ej]
+  obtain ⟨O,op,sub,ctrl⟩ := face.inner_estimate oj (lt_min (half_pos pσ) (by norm_num : (0:ℝ)<1/4))
+  rw [hr'] at sub
+  have ph := qh.trans pq
+  filter_upwards [(sol O op sub).curve] with h result
+  obtain ⟨a',v,da,dv,ne,ia,iv,⟨γ,pg,ma,mv⟩,A,c,emb,az,sh,dis,tor,seed,mo,s⟩ := result
+  have near := s.choose_spec.choose_spec.2.1.middle
+  have near' : closure (core A c) \ core S w ⊆ O := near.trans inter_subset_right
+  have ret := show ∃ γ : ℝ, 0 < γ ∧ v ∈ retained γ 3 from ⟨γ,pg,mv⟩
+  specialize tor L pos
+  have orient := s.oriented_graph az pos co.connected.nonempty
+  have bulk := ((orient.barriers s tor pos ret).shells s tor pos co.connected.nonempty).graphs tor pos |>.covered.reference pos |>.moved.mapped.trial pos |>.hodge.minimum.paths.bulk (s.plasma_paths fi)
+  have bj := (s.balanced pos pm qh hx' hy' hr' trace val).1
+  obtain ⟨u,hu⟩ := co.connected.nonempty
+  have axis : circle 0 ∈ core S w :=
+    mem_pathComponentIn_self (show JoinedIn (range (torusMap S w))ᶜ (circle 0) u from hu).source_mem
+  have energy := bulk.energy s pos bj scale hx' hy' side hr' sh axis
+  have rate := energy.rates ph qh pm hr' sh axis
+  have flux := rate.flux s fi hx' side hr' sh axis
+  have dir := (flux.sample pos).direction pos
+  exact ⟨a',v,da,dv,ne,ia,iv,⟨γ,pg,ma,mv⟩,A,c,emb,az,sh,dis,tor,seed,mo,_,inter_subset_left,s,
+    dir.coercive s fi hx' hy' pσ near' ctrl pos side hr' sh axis⟩
+
+end PlasmaLean.Circular.Construction.Flow

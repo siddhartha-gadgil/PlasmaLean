@@ -5,6 +5,9 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularMovingRestricted
+public import PlasmaLean.Design.CircularMovingThin
+
 public import PlasmaLean.Design.CircularMovingRealCentral
 
 public import PlasmaLean.Design.CircularMovingMetricBudget
@@ -31,6 +34,7 @@ theorem cancelling_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1)
       0 < a ∧ 0 < η ∧ 0 < δ ∧ 0 < N ∧
       IrrationalTorus p R z ι ∧ IrrationalTorus p S w κ ∧ PairC1 p R z S w ι κ ∧
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
+      AnalyticOnNhd ℝ (torusMap S w) univ ∧
       ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
       ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
         L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
@@ -45,11 +49,12 @@ theorem cancelling_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1)
           (∃ r : ℝ, 0 < r ∧ ∃ tr : WindingTrace T (target p ∘ T) (u^3) x r β,
             ∀ q, V (T q) = tr.X q) ∧
           (∃ c : ℝ, 0 < c ∧ ∀ q, ∀ l : ℝ, c ≤ ‖V (T q) - l • target p (T q)‖) ∧
-          CancellingReturn S w U (L • target p) V L μ P Q H x y β := by
+          ∀ O : Set Space, IsOpen O → range T ⊆ O →
+          CancellingReturn S w (U ∩ O) (L • target p) V L μ P Q H x y β := by
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     centered_return_radius ε he small
-  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,?_⟩
+  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,as',?_⟩
   have inside (x) : d.Z x ∈ F.LaunchDomain := sub (self_subset_cthickening _ (mem_range_self x))
   obtain ⟨sgn,st,ex⟩ := exterior_side d o (cores 1 one_pos).outer inside cf pf eq rad ins
   obtain ⟨imm⟩ := o.immersed as'
@@ -106,13 +111,20 @@ theorem cancelling_return_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1)
   have ma' : x ∈ threeWindow γ' δ' x := ⟨ma,by simp [pδ'.le]⟩
   have central := fit x ma'
   rw [ax,align] at central
-  have geo : QuadraticGeometry S w (thickening δ (range (torusMap S w))) V η (t-u^3) x y β d' Z :=
+  intro O op inc
+  have geo : QuadraticGeometry S w (thickening δ (range (torusMap S w)) ∩ O) V η (t-u^3) x y β d' Z :=
     ⟨γ',δ',_,C,j,N',m,M'',_,T,gap,pos,bd,pδ',rr,central,pD,sm,by linarith only [widthD,cap],pm',pM',pair',
-      side,phys T (Eventually.of_forall fun l hl _ => fit l hl)⟩
+      side,by
+        filter_upwards [pin.2 1 one_pos,pin.thin br o (cores 1 one_pos).outer op inc] with l hl near
+        intro fl sy
+        obtain ⟨la,shell⟩ := hl fl.1
+        obtain ⟨_,sc,apart⟩ := shell sy
+        obtain ⟨thin,os⟩ := near fl.1 sy
+        exact la.restrict_outer sc apart (T l) (fit l fl) inc thin os⟩
   have val' : ∀ q, V (torusMap S w q) = a'.X q := by rw [same]; exact val
   have ret := geo.prepare in2.1 mx my as' o.2.2.2.2.1 a' a₂ val' az right left
   have data := ret.prepare in2.1 mx my as' o.2.2.2.2.1 a' a₂ val' az right left
-  apply data.solve in2.1 mx my sv.1 sv.2.1 (Stress.field_tangent o L) _ pm (fun q => (norm q).1) scale
+  apply data.solve in2.1 mx my sv.1 (sv.2.1.mono (isOpen_thickening.inter op) inter_subset_left) (Stress.field_tangent o L) _ pm (fun q => (norm q).1) scale
   intro q
   obtain ⟨v',w'',_,tan,_⟩ := a₁.flow q
   exact ⟨L • (v',w''),by rw [map_smul,tan,Pi.smul_apply,val]⟩

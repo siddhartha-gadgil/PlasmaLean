@@ -32,6 +32,9 @@ def OuterRealization {t m M β : ℝ} (S : MetricSheet t m M β)
     (R z : ℝ → ℝ → ℝ) (V : Set Space) (G : Space → Space) (x : ℝ) :=
   ∃ A c : ℝ → ℝ → ℝ, EmbeddedTorus A c ∧
     Nonempty (MarkedSeed (torusMap A c) (G ∘ torusMap A c) x β) ∧
+    closure (core R z) ⊆ core A c ∧
+    Disjoint (range (torusMap A c)) (closure (core R z)) ∧
+    (∀ l : ℝ, 0 < l → FieldTorus (l • G) A c x) ∧
     S.g = induced (torusMap A c) (G ∘ torusMap A c) ∧
     ∀ U, range (torusMap A c) ⊆ U → StackDomains R z A c domain V U
 
@@ -56,6 +59,10 @@ theorem moving_stack {t η γ δ a b D C r N m M β : ℝ} (S : ℝ → MetricSh
     ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ x y : ℝ, |x-a| < h ∧ |y-b| < h ∧ 0 < σ*(x-a) ∧
       ThreeMatched γ δ a b B x y ∧ ∃ A c : ℝ → ℝ → ℝ,
       EmbeddedTorus A c ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
+    closure (core R z) ⊆ core A c ∧
+    Disjoint (range (torusMap A c)) (closure (core R z)) ∧
+    (∀ l : ℝ, 0 < l → FieldTorus (l • G) A c x) ∧
+    Nonempty (MarkedSeed (torusMap A c) (G ∘ torusMap A c) x β) ∧
       (∀ φ, meridional (torusMap A c) (L • G) φ = L*(2*π*β)) ∧
       AngledStack R z A c V F G L μ P Q H y 0 := by
   intro B
@@ -71,9 +78,9 @@ theorem moving_stack {t η γ δ a b D C r N m M β : ℝ} (S : ℝ → MetricSh
     refine ⟨u,v,?_,?_,mul_pos pos (sub_pos.mpr hu.1),plus⟩
     all_goals rw [abs_lt]; constructor <;> linarith [hu.1,hu.2,hv.1,hv.2]
   obtain ⟨x,y,dx,dy,sign,e,sep⟩ := pick
-  obtain ⟨A,c,emb,⟨seed⟩,met,reg⟩ := go (y := x) (by rw [Real.dist_eq]; exact dx.trans hd) e.mem.1 sign
+  obtain ⟨A,c,emb,⟨seed⟩,nest,apart,tor,met,reg⟩ := go (y := x) (by rw [Real.dist_eq]; exact dx.trans hd) e.mem.1 sign
   obtain ⟨tr,gap⟩ := separated_trace (S x) met seed sep
-  refine ⟨x,y,dx,dy,sign,e,A,c,emb,seed.ak,marked_meridian seed L,
+  refine ⟨x,y,dx,dy,sign,e,A,c,emb,seed.ak,nest,apart,tor,⟨seed⟩,marked_meridian seed L,
     angled_stack reg vf vg tf tgi ?_ pm ji tr (S x).pos eq (tr.collar seed.ak emb) gap⟩
   intro l
   obtain ⟨s,ps,val⟩ := seed.vel l

@@ -37,8 +37,13 @@ def ReturnData (R z : ℝ → ℝ → ℝ) (V : Set Space) (G : Space → Space)
 def CancellingReturn (R z : ℝ → ℝ → ℝ) (V : Set Space) (F G : Space → Space)
     (L μ P Q H a b β : ℝ) :=
   ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ x y : ℝ, |x-a| < h ∧ |y-b| < h ∧ x ≠ a ∧
-    Irrational x ∧ Irrational y ∧ ∃ A c : ℝ → ℝ → ℝ,
+    Irrational x ∧ Irrational y ∧
+    (∃ γ : ℝ, 0 < γ ∧ x ∈ retained γ 3 ∧ y ∈ retained γ 3) ∧ ∃ A c : ℝ → ℝ → ℝ,
     EmbeddedTorus A c ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
+    closure (core R z) ⊆ core A c ∧
+    Disjoint (range (torusMap A c)) (closure (core R z)) ∧
+    (∀ l : ℝ, 0 < l → FieldTorus (l • G) A c x) ∧
+    Nonempty (MarkedSeed (torusMap A c) (G ∘ torusMap A c) x β) ∧
     (∀ φ, meridional (torusMap A c) (L • G) φ = L*(2*π*β)) ∧
     AngledStack R z A c V F G L μ P Q H y 0
 
@@ -57,6 +62,6 @@ theorem ReturnData.solve {R z : ℝ → ℝ → ℝ} {V : Set Space} {F G : Spac
   filter_upwards [moving_stack S hp ha hb pg bd pd center p sm wd hm hM data vf vg tf tgi pm ji eq
     side phys] with h ok
   obtain ⟨x,y,hx,hy,sg,e,rest⟩ := ok
-  exact ⟨x,y,hx,hy,fun ex => by simp [ex] at sg,e.irrational₁,e.irrational₂,rest⟩
+  exact ⟨x,y,hx,hy,fun ex => by simp [ex] at sg,e.irrational₁,e.irrational₂,⟨γ,pg,e.mem.1.1,e.mem.2.1⟩,rest⟩
 
 end PlasmaLean.Circular.Construction.Flow

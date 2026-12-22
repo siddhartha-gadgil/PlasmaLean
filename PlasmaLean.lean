@@ -2181,6 +2181,10 @@ public import PlasmaLean.Design.CircularMovingLaunchControl
 public import PlasmaLean.Design.CircularMovingPhysicalControl
 public import PlasmaLean.Design.CircularMovingMetricBudget
 public import PlasmaLean.Design.CircularMovingCancellation
+public import PlasmaLean.Design.CircularMovingRestricted
+public import PlasmaLean.Design.CircularMovingThin
+public import PlasmaLean.Design.CircularMovingCurved
+public import PlasmaLean.Design.CircularMovingCoercive
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

@@ -89,7 +89,7 @@ theorem physical {γ : ℝ} (pg : 0 < γ) :
   · intro t m M δ S fit
     filter_upwards [get 1 one_pos,fit] with y hy eq
     intro fy side
-    exact (hy fy.1).1.outer ((hy fy.1).2 side).2.1 _ (eq fy side)
+    exact (hy fy.1).1.outer ((hy fy.1).2 side).2.1 ((hy fy.1).2 side).2.2 _ (eq fy side)
 
 theorem aligned {t r₀ : ℝ} {G : Map3} (inside : ∀ u, d.Z u ∈ F.LaunchDomain)
     (o : IrrationalTorus p R z ι) (ak : AnalyticOnNhd ℝ (torusMap R z) univ)

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Exact cancellation with two-interface wall coercivity](2026-12-22-progress-125.md)
+
 [22 December 2026 — Exact exterior period cancellation for prescribed pressure levels](2026-12-22-progress-124.md)
 
 [22 December 2026 — Common central lifts and travel charts](2026-12-22-progress-123.md)
