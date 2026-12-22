@@ -601,7 +601,7 @@ Fix $P>Q$, $\mu_0>0$ and a current tolerance $\tau>0$. For arbitrarily large $L$
 \[
  |j-\beta|<\xi,\qquad \beta(j-\beta)<0,\qquad \beta j>0.
 \]
-At $H=Q$ the traces are everywhere independent on the outer sheet as well.
+For each such $H$ the two adjacent field traces are everywhere linearly independent on each sheet.
 \end{theorem}
 
 The physical sheet currents in the chosen orientation are $2\pi L\beta/\mu_0$ and $2\pi L(j-\beta)/\mu_0$. Thus the second current opposes the first, and the total has the sign of the first and strictly smaller magnitude. The total is nonzero and can be made arbitrarily small by the initial choice of $\tau$.
@@ -636,10 +636,25 @@ At the first point differentiate along the middle flow and at the second along t
 \]
 Consequently $(j-\beta)(v-x)>0$ by \lean{JumpSign}{jump_sign}.
 
-Choose the retained $v$ on the side $\beta(v-x)<0$ using the two-sided exponent-three accumulation. By \lean{JumpSignedWindow}{signed_window} we can do this with $|j-\beta|<\min(\xi,|\beta|)$ throughout a small interval of normalized drops, keeping $v$ fixed. The strict inequality $\beta(j-\beta)<0$ at zero persists by continuity of the period coefficient. The distance bound ensures $\beta j>0$. Taking the normalized drop to be $\mu_0(Q-H)/L^2$ now gives the theorem by \lean{JumpOpposed}{opposed_drop} and \lean{JumpOpposedConstruction}{opposed_construction}.
+Choose the retained $v$ on the side $\beta(v-x)<0$ using the two-sided exponent-three accumulation. By \lean{JumpSignedWindow}{signed_window} we can do this with $|j-\beta|<\min(\xi,|\beta|)$ throughout a small interval of normalized drops, keeping $v$ fixed. The strict inequality $\beta(j-\beta)<0$ at zero persists by continuity of the period coefficient. The distance bound ensures $\beta j>0$. Taking the normalized drop to be $t=\mu_0(Q-H)/L^2$ gives the equilibrium and current conclusions by \lean{JumpOpposed}{opposed_drop} and \lean{JumpOpposedConstruction}{opposed_construction}.
+
+\paragraph{Persistence of the outer angle.}
+Use the same pressure iteration with fixed exterior winding $v$, retaining also its inverse angular label $R_t$. Thus $A_t(R_t(\alpha,\phi),\phi)=\alpha$. We show that linear dependence of the two fields can be tested using just the derivative
+\[
+ D_t(z)=dR_t(z)(v,1),\qquad z=(\alpha,\phi).
+\]
+In the straightened labels the exterior velocity is a positive multiple of $(v,1)$. Differentiating the inverse change of labels gives the direction $(D_t(z),1)$ in the coordinates of the middle field, whose direction is $(x,1)$. The immersion therefore takes these directions to dependent vectors precisely when $D_t(z)=x$ (\lean{JumpDirection}{jump_direction}). In particular $D_0$ avoids $x$ by the equal-length argument.
+
+For each finite Newton iterate the two spatial derivatives of the inverse label are components of the state. Their differences from the pressure-independent seed are holomorphic in the pressure parameter with uniform bounds in the real angles. The Cauchy estimate on a smaller disc gives continuity in pressure uniformly in these angles. Together with spatial continuity this gives joint continuity. The summable estimates for the derivative corrections give uniform convergence to $dR_t$ by \lean{JumpJoint}{Sequence.joint_x}. The inverse identities for the limiting labels hold for the same traces by \lean{JumpJointWindow}{AffineSurface.joint_window}.
+
+Now $D_t$ is doubly periodic, since the increments of $R_t$ are constant. Joint continuity and compactness of a period cell give $D_t(z)\ne x$ everywhere for all sufficiently small $t\ge0$ by \lean{JumpAvoid}{avoid_direction}. For each such $t$, project the unscaled exterior trace $X_t$ onto the line spanned by $DK(x,1)$. The length of the perpendicular component has a positive minimum $c_t$ by \lean{JumpGap}{jump_gap}. Thus
+\[
+ |X_t(q)-\ell B(q)|\ge c_t\qquad(q\in\R^2,\ \ell\in\R).
+\]
+Use \lean{JumpAngleWindow}{signed_angle_window} in the preceding period argument, decreasing $\Delta$ if necessary. The vacuum continuation of this very trace gives the equilibrium in \lean{JumpAngleStack}{angled_stack}, \lean{JumpAngleDrop}{angled_drop} and \lean{JumpAngleConstruction}{angled_construction}.
 \end{proof}
 
-For $H<Q$ the continuation argument here controls the period. It supplies no outer angle estimate for positive second drop. Exact cancellation with prescribed pressures requires the following further argument on paper.
+The outer bound can depend on the solution. The result gives partial cancellation, with a positive range of second drops determined after selecting the shell and exterior winding. Exact cancellation with prescribed pressures requires the following further argument on paper.
 
 \subsection{Moving the second surface}
 Let $\nu$ denote the winding of $Y_1$ on a nearby magnetic surface, and $\eta$ the desired winding of $Y_2$ on it. Allow
