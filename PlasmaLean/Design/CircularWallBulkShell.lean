@@ -39,7 +39,7 @@ def BulkShells (D₁ D₂ : Set Space) (F G : Space → Space) (p q μ L : ℝ) 
       P '' cutBox 1 = D ∧ InjOn P (openCell 1) ∧ MapsTo P (cutBox 1) U ∧
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∀ Ψ Χ Φ : ℝ → Space ≃ₜ Space, SmoothPath Ψ → SmoothPath Χ → SmoothPath Φ →
-        (∀ᶠ s in 𝓝[≠] (0:ℝ), Φ s (circle 0) = circle 0 ∧
+        (∀ᶠ s in 𝓝[≠] (0:ℝ),
           Φ s '' range (torusMap R z) = range (torusMap R z)) →
         ∀ γ : ℝ, 1 < γ → ∃ (u : ℝ → ThreeRegions γ) (v : ∀ s : ℝ, ShellL2 (Φ s '' D))
           (b₀ v₀ : ShellL2 D), ⇑b₀ =ᵐ[volume.restrict D] referenceRate Φ Y ∧

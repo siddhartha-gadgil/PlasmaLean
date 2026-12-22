@@ -1646,6 +1646,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.OuterShells.coercive
 #print axioms PlasmaLean.Circular.Construction.Flow.thin_curved_endpoints
 #print axioms PlasmaLean.Circular.Construction.Flow.coercive_shell_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.fixed_wall_of_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.wall_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_flux_free
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.positive_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.positive_magnetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.positive_normal_growth
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

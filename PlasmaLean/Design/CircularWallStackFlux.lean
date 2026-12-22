@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularWallFreeFlux
 public import PlasmaLean.Design.CircularWallRegionField
 
 /-! # The three closed-test identities with common interface speeds -/
@@ -34,7 +35,7 @@ def StackFlux (j i : CurvedFace) (U : Set Space) (L : ℝ) :=
     Disjoint (range (torusMap A c)) (closure (core i.R i.z)) → FieldTorus Z A c α →
     let D := closure (core A c) \ core i.R i.z
     ∀ (Ψ Χ Φ : ℝ → Space ≃ₜ Space), SmoothPath Ψ → SmoothPath Χ → SmoothPath Φ →
-      (∀ᶠ s in 𝓝[≠] (0:ℝ), Φ s (circle 0) = circle 0 ∧
+      (∀ᶠ s in 𝓝[≠] (0:ℝ),
         Φ s '' range (torusMap A c) = range (torusMap A c)) →
       j.normalSpeed Ψ = j.normalSpeed Χ → i.normalSpeed Χ = i.normalSpeed Φ →
       ∀ b v : ShellL2 D, ⇑b =ᵐ[volume.restrict D] referenceRate Φ Z → ShellProjection D b v →
@@ -70,7 +71,7 @@ theorem stack_flux {j i : CurvedFace} {U : Set Space} {L : ℝ}
       have weak := i.reference_div oi wall emb dis (vac.mono op sub) tan (field_tangent tor emb)
       have t := local_noThrough cp.closure cp.measurableSet weak
       rwa [cp.isClosed.closure_eq] at t
-    rw [i.vacuum_flux oi (nest (subset_closure axis)) wall vac (wall.shell.trans sub)
+    rw [i.vacuum_flux_free oi (nest (subset_closure axis)) wall vac (wall.shell.trans sub)
       no rate proj test m fix]
     unfold CurvedFace.surfaceRate
     rw [ei]

@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularWallFreePath
 public import PlasmaLean.Design.CircularWallSmoothLimit
 
 /-! # Vacuum regions and the bulk limit along a smooth path preserving the selected wall -/
@@ -39,7 +40,7 @@ def PathShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
       P '' cutBox 1 = D ∧ InjOn P (openCell 1) ∧ MapsTo P (cutBox 1) U ∧
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∀ Φ : ℝ → Space ≃ₜ Space, SmoothPath Φ →
-        (∀ᶠ s in 𝓝[≠] (0:ℝ), Φ s (circle 0) = circle 0 ∧
+        (∀ᶠ s in 𝓝[≠] (0:ℝ),
           Φ s '' range (torusMap R z) = range (torusMap R z)) →
         ∀ γ μ : ℝ, ∃ (u : ℝ → RegionStep γ) (v : ∀ s : ℝ, ShellL2 (Φ s '' D))
           (b₀ v₀ : ShellL2 D), ⇑b₀ =ᵐ[volume.restrict D] referenceRate Φ Y ∧
@@ -72,8 +73,10 @@ theorem MinimumShells.paths {i : CurvedFace} {U : Set Space} {Y : Space → Spac
       u.Mapped D (closure (core A c) \ Φ s '' core i.R i.z) Y ∧
       u.p = 0 ∧ u.B = (⇑v) ∘ Φ s ∧ u.X = Y ∘ Φ s ∧
       u.J = fun y => |(fderiv ℝ (Φ s) y).det| := by
-    filter_upwards [fix,near] with s hs hn
-    obtain ⟨v,m,w,_,_,go⟩ := test (Φ s) hs.1 hs.2 (reg s) (fun x hx => (hn x hx).le)
+    have op : IsOpen (core A c) :=
+      emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn _
+    filter_upwards [fix,near,wall_core h op fix] with s hs hn same
+    obtain ⟨v,m,w,_,_,go⟩ := test (Φ s) same hs (reg s) (fun x hx => (hn x hx).le)
       (fun x _ => homeo_nz _ (reg s) (inv s) x)
     obtain ⟨u,mu,pr,eb,ex,ej,_⟩ := go γ 0
     exact ⟨u,v,m,w,mu,pr,eb,ex,ej⟩

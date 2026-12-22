@@ -46,7 +46,7 @@ def RateShells (j : CurvedFace) (p q μ L : ℝ) (i : CurvedFace) (U : Set Space
       P '' cutBox 1 = D ∧ InjOn P (openCell 1) ∧ MapsTo P (cutBox 1) U ∧
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∀ Ψ Χ Φ : ℝ → Space ≃ₜ Space, SmoothPath Ψ → SmoothPath Χ → SmoothPath Φ →
-        (∀ᶠ s in 𝓝[≠] (0:ℝ), Φ s (circle 0) = circle 0 ∧
+        (∀ᶠ s in 𝓝[≠] (0:ℝ),
           Φ s '' range (torusMap R z) = range (torusMap R z)) →
         (∀ᶠ s in 𝓝[≠] (0:ℝ),
           Ψ s '' range j.toTestFace.map = Χ s '' range j.toTestFace.map ∧

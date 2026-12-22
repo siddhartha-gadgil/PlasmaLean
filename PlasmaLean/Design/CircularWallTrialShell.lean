@@ -41,7 +41,7 @@ def TrialShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∃ η : ℝ, 0 < η ∧
         ∀ (Φ : Space ≃ₜ Space),
-          Φ (circle 0) = circle 0 → Φ '' range (torusMap R z) = range (torusMap R z) →
+          Φ '' core R z = core R z → Φ '' range (torusMap R z) = range (torusMap R z) →
           ContDiff ℝ 1 Φ →
           (∀ x ∈ D, dist (Φ x) x ≤ η) →
           (∀ x ∈ D, (fderiv ℝ Φ x).det ≠ 0) →

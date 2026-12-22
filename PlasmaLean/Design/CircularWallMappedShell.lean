@@ -7,6 +7,7 @@ module
 
 public import PlasmaLean.Design.CircularWallMakeRegion
 public import PlasmaLean.Design.CircularWallFixedWall
+public import PlasmaLean.Design.CircularWallFreeAxis
 
 /-! # The physical vacuum step for fixed-wall displacements -/
 
@@ -41,7 +42,7 @@ def MappedShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∃ η : ℝ, 0 < η ∧
         ∀ (Φ : Space ≃ₜ Space) (B : Space → Space),
-          Φ (circle 0) = circle 0 → Φ '' range (torusMap R z) = range (torusMap R z) →
+          Φ '' core R z = core R z → Φ '' range (torusMap R z) = range (torusMap R z) →
           (∀ x ∈ D, ContDiffAt ℝ 1 Φ x) →
           (∀ x ∈ D, dist (Φ x) x ≤ η) →
           (∀ x ∈ D, (fderiv ℝ Φ x).det ≠ 0) →
@@ -76,7 +77,7 @@ theorem MovedShells.mapped {i : CurvedFace} {U : Set Space} {Y : Space → Space
   refine ⟨W,Z,w,z,ref,mov,?_⟩
   intro cuts γ p
   have cont := vac.contDiffOn.continuousOn
-  rw [← fixed_wall Φ axis fixed]
+  rw [← fixed_wall_of_core Φ axis]
   exact make_region cp Φ B Y reg nz cb (cont.mono su) (cont.mono ms) (go cuts) γ p
 
 end Persist

@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Strict energy growth for normal motion of either sheet](2026-12-22-progress-100.md)
+
 [22 December 2026 — Coercivity on the constructed two-interface equilibrium](2026-12-22-progress-99.md)
 
 [22 December 2026 — Compactness with a moving neighboring surface](2026-12-22-progress-98.md)

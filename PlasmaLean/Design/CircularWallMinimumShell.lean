@@ -42,7 +42,7 @@ def MinimumShells (i : CurvedFace) (U : Set Space) (Y : Space → Space) :=
       (∀ p ∈ cutBox 1, 0 < boxJac cartEquiv P p) ∧
       ∃ η : ℝ, 0 < η ∧
         ∀ (Φ : Space ≃ₜ Space),
-          Φ (circle 0) = circle 0 → Φ '' range (torusMap R z) = range (torusMap R z) →
+          Φ '' core R z = core R z → Φ '' range (torusMap R z) = range (torusMap R z) →
           ContDiff ℝ 1 Φ →
           (∀ x ∈ D, dist (Φ x) x ≤ η) →
           (∀ x ∈ D, (fderiv ℝ Φ x).det ≠ 0) →
@@ -79,7 +79,7 @@ theorem HodgeShells.minimum {i : CurvedFace} {U : Set Space} {Y : Space → Spac
   have cont := vac.contDiffOn.continuousOn
   obtain ⟨u,mu,pressure,eb,ex,ej⟩ := weak_region cp Φ v Y (fun _ _ => reg.contDiffAt)
     nz (cont.mono su) (cont.mono ms) pair γ p
-  rw [← fixed_wall Φ axis fixed]
+  rw [← fixed_wall_of_core Φ axis]
   refine ⟨u,mu,pressure,eb,ex,ej,?_⟩
   intro zero μ
   rw [RegionStep.bulk_zero reg mu (pressure.trans zero) eb ex ej]

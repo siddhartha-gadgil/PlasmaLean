@@ -1994,6 +1994,10 @@ public import PlasmaLean.Design.CircularThinFrameEndpoints
 public import PlasmaLean.Design.CircularThinStraightEndpoints
 public import PlasmaLean.Design.CircularThinCurvedEndpoints
 public import PlasmaLean.Design.CircularWallCoerciveShellEndpoints
+public import PlasmaLean.Design.CircularWallFreeAxis
+public import PlasmaLean.Design.CircularWallFreePath
+public import PlasmaLean.Design.CircularWallFreeFlux
+public import PlasmaLean.Design.CircularWallPositiveMass
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2
