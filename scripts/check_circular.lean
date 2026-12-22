@@ -172,6 +172,7 @@ import PlasmaLean.Design.CircularMovingMetricMatch
 import PlasmaLean.Design.CircularMovingStack
 import PlasmaLean.Design.CircularMovingDrop
 import PlasmaLean.Design.CircularMovingLarge
+import PlasmaLean.Design.CircularMovingActual
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -670,6 +671,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_align
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.swept_labels
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingLaunch.outer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.moving_branch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingBranch.select
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingBranch.aligned
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovingBranch.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.physical_return_construction
 #print axioms PlasmaLean.Circular.CoilControl.Newton.SurfacePair.lower
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.QuadraticPair.strong
 #print axioms PlasmaLean.Circular.Construction.Flow.QuadraticGeometry.prepare
