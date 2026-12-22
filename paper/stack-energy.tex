@@ -657,4 +657,37 @@ The inverse function theorem gives local injectivity about each $(t,0)$. Periodi
 Extend the periodic part of the lift holomorphically near the real band. The determinant identity extends by analytic continuation, as does the rotation identity along the central line. Compactness of a real period gives a common radius and bounds on the first two derivatives. Reducing the imaginary width and ball radius so their sum stays within this neighbourhood gives the canonical tube (\lean{WallCanonicalExtension}{canonical_extension}). A smaller real band maps into the injectivity band by continuity, periodicity and invariance of the centre. Apply the fixed-strip result with tolerance $\min(\tau,1/8)$ and restrict to the real line (\lean{WallRealAccumulation}{real_accumulation}). This proves \lean{WallAnalyticAccumulation}{analytic_accumulation}.
 \end{proof}
 
-Thus neither twist nor a separate intersection hypothesis is needed. In comparison with Fayad and Krikorian's Theorem~1, we assume real analyticity, canonical area coordinates and an exact central rotation. We obtain one-sided analytic graphs with a common strip in the construction, without a positive-measure assertion. For the final exterior field one must still realize these coordinates and hypotheses for the physical return, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
+Thus neither twist nor a separate intersection hypothesis is needed. In comparison with Fayad and Krikorian's Theorem~1, we assume real analyticity, canonical area coordinates and an exact central rotation. We obtain one-sided analytic graphs with a common strip in the construction, without a positive-measure assertion.
+
+\begin{corollary}\label{wallweightedaccumulation}
+The conclusion of Theorem~\ref{wallanalyticaccumulation} holds with the unit Jacobian assumption replaced by
+\[
+ \rho(F(q))\det DF(q)=\rho(q)\qquad(q\in S_r)
+\]
+for a horizontally $2\pi$-periodic function $\rho$ which is positive and real analytic on $S_r$.
+\end{corollary}
+
+\begin{proof}
+Use the action coordinate
+\[
+ C(x,y)=\left(x,\int_0^y\rho(x,v)\,dv\right)
+       =\left(x,y\int_0^1\rho(x,ty)\,dt\right).
+\]
+At $(x,0)$ analyticity follows by viewing $(x,y)\mapsto[t\mapsto(x,ty)]$ as a bounded linear map into the space of continuous paths. Composition with $\rho$ is analytic near the constant path by the superposition lemma used in the flow construction, and integration is a bounded linear functional (\lean{WallAnalyticPrimitive}{primitive_analytic}). Periodicity and compactness give an analytic band of uniform positive width (\lean{WallChartAnalytic}{densityChart_analytic}). The chart has degree one and fixes the central line. Its triangular derivative has determinant $\rho$, so it is injective by strict increase in the vertical variable and preserves the sign of height (\lean{WallDensityChart}{densityChart_det}, \lean{WallDensityChart}{densityChart_pos}).
+
+Shrink the source band so that $F$ maps it into the band of analyticity of $C$. The image under $C$ of this smaller band is open, periodic and contains the central line. Thus it contains a flat band $S_s$ with $s>0$, on which the analytic local inverses agree to give a degree-one inverse $D$ (\lean{WallInverseBand}{inverse_band}). Put $G=C\circ F\circ D$. It has the same central rotation and
+\[
+ \det DG(q)=\frac{\rho(F(D(q)))\det DF(D(q))}{\rho(D(q))}=1
+\]
+by \lean{WallChartDet}{chart_det}. For $q,G(q)\in S_s$ we have $F(D(q))=D(G(q))$ by injectivity of $C$ (\lean{WallNormalize}{normalize_area}).
+
+Since $D(x,0)=(x,0)$ and $D'(x,0)(1,0)=(1,0)$, periodicity and continuity give a uniform $\delta>0$ such that for all $x$,
+\[
+ \max\{\|q-(x,0)\|_\infty,\|v-(1,0)\|_\infty\}\le\delta
+ \ \Longrightarrow\
+ \max\{\|D(q)-(x,0)\|_\infty,\|D'(q)v-(1,0)\|_\infty\}\le\tau
+\]
+(\lean{WallBackEstimate}{back_estimate}). Apply Theorem~\ref{wallanalyticaccumulation} to $G$ with tolerance $\min(\tau,\delta,s/2)$. The curve and its image lie in $S_s$, so composing with $D$ gives the desired invariant lift. Its first coordinate is unchanged. Its periodic second coordinate has a positive minimum by sign preservation and compactness. This proves \lean{WallWeightedAccumulation}{weighted_accumulation}.
+\end{proof}
+
+For the final exterior field it remains to exhibit a real analytic return with the indicated invariant density and exact central rotation, identify the positive side with the exterior and suspend the selected curves to magnetic walls.
