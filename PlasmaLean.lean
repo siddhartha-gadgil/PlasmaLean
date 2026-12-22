@@ -1576,6 +1576,9 @@ public import PlasmaLean.Design.CircularWallClockFace
 public import PlasmaLean.Design.CircularWallClockSymbol
 public import PlasmaLean.Design.CircularWallClockSpectral
 public import PlasmaLean.Design.CircularWallClockEnergy
+public import PlasmaLean.Design.CircularWallConstant
+public import PlasmaLean.Design.CircularWallThickness
+public import PlasmaLean.Design.CircularWallThinEnergy
 public import PlasmaLean.Design.CircularSmoothChart
 public import PlasmaLean.Design.CircularSmoothSuspension
 public import PlasmaLean.Design.CircularUniformC2

@@ -25,7 +25,8 @@ def ClockFace.Tests (f : ClockFace) (T : FaceTest) (C E D F r : ℝ) :=
   let K := f.toTestFace.map
   HasSum (fun k => ‖weightTest T f.speed (faceWave k)‖^2) D ∧
   (∀ φ, Continuous φ → ‖weightTest T f.speed φ‖^2 ≤ D*faceCost φ) ∧
-  PhysicalTest T K (f.X ∘ K) C E F r ∧ PhysicalTest T K (f.Y ∘ K) C E F r
+  (PhysicalTest T K (f.X ∘ K) C E F r ∨
+    ∃ s : ℝ, 0 < s ∧ PhysicalTest T K (f.X ∘ K) C E 0 s) ∧ PhysicalTest T K (f.Y ∘ K) C E F r
 
 theorem ClockFace.symbol (f : ClockFace) {C : ℝ} (pc : 0 < C) (w : Plane) :
     ∃ K : ℝ, 0 < K ∧ ∀ (T : FaceTest) (E D F r : ℝ), 0 ≤ E → 0 ≤ D → 0 ≤ F → 0 < r →
@@ -47,9 +48,15 @@ theorem ClockFace.symbol (f : ClockFace) {C : ℝ} (pc : 0 < C) (w : Plane) :
     (fun z => (abs_add_le _ _).trans (add_le_add (ma z) (mb z))) S g
   rw [mul_assoc D] at rem
   rw [← face_symbol,clock_tests ua ub repl T _ (facePoly_diff S g)]
-  exact three_flux_terms (by positivity : 0 ≤ E+F/r) pd (mul_pos pc pA).le (mul_pos pc pB).le
+  refine three_flux_terms (by positivity : 0 ≤ E+F/r) pd (mul_pos pc pA).le (mul_pos pc pB).le
     (by positivity : 0 ≤ f.lower⁻¹^2*(M+N)^2) (faceBudget_nonneg S g)
-    (ta pc.le pe pf pr (testX U du) S g) (tb pc.le pe pf pr (testY V dv) S g) rem
+    ?_ (tb pc.le pe pf pr (testY V dv) S g) rem
+  rcases testX with test|⟨s,ps,test⟩
+  · exact ta pc.le pe pf pr (test U du) S g
+  have le := ta pc.le pe le_rfl ps (test U du) S g
+  rw [zero_div,add_zero] at le
+  exact le.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+    (le_add_of_nonneg_right (div_nonneg pf pr.le)) (mul_pos pc pA).le) (faceBudget_nonneg S g))
 
 end Persist
 

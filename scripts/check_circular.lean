@@ -117,6 +117,7 @@ import PlasmaLean.Design.CircularWallFrameExtension
 import PlasmaLean.Design.CircularWallCriterion
 import PlasmaLean.Design.CircularWallClockTest
 import PlasmaLean.Design.CircularWallClockEnergy
+import PlasmaLean.Design.CircularWallThinEnergy
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1256,6 +1257,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.spectral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TestFace.Realizes.clock
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.clock_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.constant_wave
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.thickness
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ClockFace.small_modes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.thin_energy
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

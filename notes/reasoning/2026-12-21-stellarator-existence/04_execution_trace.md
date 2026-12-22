@@ -1031,3 +1031,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,537 project modules. The in
 Both straight faces of the equilibrium provide the required coordinates. The result is conditional on the collar and finite tests, the density assumptions and the second variation bound.
 
 The targeted Lean 4.36.0 dependency closure covers 1,543 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,438 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Eliminating the finite directional test hypotheses
+
+[The thin collar criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallThinEnergy.lean) derives all finite directional tests by extending each Fourier character constantly in the normal coordinate. The first thickness threshold is chosen before the second sheet. The threshold for the wall may then depend on the chosen sheet and spacing.
+
+The inward flux estimate may use a separate fixed collar. Only the outward estimate is used for the small low modes. The mean pairing, the density hypotheses, the bulk flux bounds and the lower bound on the second variation remain inputs.
+
+The targeted Lean 4.36.0 dependency closure covers 1,546 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,451 project declarations using only standard Lean axioms. The full library was not rebuilt.
