@@ -95,7 +95,20 @@ Apply reciprocity with $q=\mathcal F(\nabla a)$ and harmonic correction $b$ sati
 \]
 by \lean{StackReciprocalPair}{Correction.pair}. The identification of $\nabla p$ with the dipole field and the pullback of the corrected potential are \lean{StackReciprocalDipole}{dipole_gradient} and \lean{StackReciprocalDipole}{Correction.pull}. The singular $p$ itself was never used as a global harmonic test on $E$.
 
-For regularizing a pole, replace $1/r$ inside $r=1$ by $(15-10r^2+3r^4)/8$. The two pieces agree through two derivatives, giving a $C^2$ potential with negative Laplacian $\tfrac{15}{2}(1-r^2)_+$ (\lean{MovingNewton}{regular}, \lean{MovingNewton}{grad}, \lean{MovingNewton}{div}). At this stage passing to a point source and differentiating in the pole still belong to the paper proof, as does existence of the exterior Neumann solutions.
+For regularizing a pole, replace $1/r$ inside $r=1$ by $(15-10r^2+3r^4)/8$. The two pieces agree through two derivatives, giving a $C^2$ potential with negative Laplacian $\tfrac{15}{2}(1-r^2)_+$ (\lean{MovingNewton}{regular}, \lean{MovingNewton}{grad}, \lean{MovingNewton}{div}). Write $F$ for this regularization and $g=-\Delta F$. For an exterior point $y$ use
+\[
+ b_r(x)=r^{-1}F((x-y)/r),\qquad g_r(x)=r^{-3}g((x-y)/r).
+\]
+Then $b_r>0$, $\nabla b_r$ is square integrable and $\Delta b_r=-g_r$ by \lean{MovingNewtonScale}{pole_div} and \lean{MovingNewtonLp}{pole_memLp}. The mass $M=\int g$ is strictly positive, since $g$ is continuous, nonnegative and positive at zero. Its value is unnecessary. For $0<r<\operatorname{dist}(y,\overline D)$, the boundary values and gradients coincide with those of $k_y(x)=1/|x-y|$. The source is supported in the exterior and $\int_E a g_r\to M a(y)$ by \lean{MovingNewtonLimit}{density_limit}. Applying the source identity gives \lean{MovingNewtonRepresentation}{Newtonian.represents},
+\[
+ \int_{\T^2}\big((a\circ S)\mathcal F(\nabla k_y)-(k_y\circ S)q\big)=-M a(y).
+\]
+Differentiate along $y+t(-\mu_0/4)(u_1\times u_2)$. Separation from the compact face for small $t$ gives uniform bounds for differentiation of the two boundary terms (\lean{StackPoleBoundary}{boundary_deriv}). The derivatives of $k_y$ and its spatial gradient are $p$ and the corresponding dipole field. Reversing the order of the two terms and using reciprocity proves \lean{StackPolePair}{Correction.evaluate},
+\[
+ \int_{\T^2} q\,((p+b)\circ S)
+    =-\frac{\mu_0 M}{4}\nabla a(y)\cdot(u_1\times u_2).
+\]
+Here $b$ is the harmonic correction. This proves recovery with a nonzero constant using only positivity of the mass.
 
 \paragraph{The remaining period.}
 Suppose a smooth cokernel element $g$ of $\mathcal L$ annihilates the pressure variations from all these loops. Passing to the dipoles and then using density gives
