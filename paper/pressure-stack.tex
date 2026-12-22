@@ -1213,7 +1213,19 @@ More generally, assume local analytic data on one open neighbourhood of $[-\pi,\
 
 Applying this to the metric and the two coordinate directions gives periodic holomorphic extensions of $\alpha,\zeta,\chi,e,P,Q$ on one strip, with uniform bounds and pairwise Lipschitz estimates there (\lean{MovingSweepPeriodMetric}{MetricLip.extend_marked}, \lean{MovingPeriodicData}{periodic_data}). Adjoining the constant pressure increment to the first five functions also gives the corresponding tuple estimate by \lean{MovingBundle}{MetricLip.packet}.
 
-These arguments are local in the choice of field and require coverage of the complex arguments and agreement on the real cell. They do not yet provide the strip widths and bounds before the amplitude is selected. Uniform scalar and discriminant bounds and estimates on the full interpolated tube remain necessary.
+\paragraph{The strip attained by the physical family.}
+Apply this construction to the intermediate field $V$ at the amplitude selected above. Write $x$ for the central winding. The central launch set
+\[
+ \left\{\big(q_2,Y_{\Omega(x)}(xq_2-q_1)\big):
+        q\in[-\pi,\pi]^2\right\}
+\]
+is compact, with the section coordinates taken on the real slice. The central curve lies in the band of admissible launches and $|q_2|\le\pi$. Thus the complex travel charts cover this set (\lean{MovingTravelCentral}{PinnedStrip.charts}).
+
+For a nearby retained winding $\nu$ put $t_\nu=\nu z_2-z_1$. Compare $Y_{\Omega(\nu)}(t_\nu)$ first with $Y_{\Omega(x)}(t_\nu)$. Their distance is at most $D|\Omega(\nu)-\Omega(x)|$ by the pinned estimate. The second expression is continuous in both arguments near the central cell. Compactness therefore gives one winding window and one complex neighbourhood of the cell on which all the arguments lie in the travel charts. The exponent-three condition implies the required exponent-six condition for the shifted rotation. Shrinking the neighbourhood leaves a positive Cauchy margin for angular derivatives (\lean{MovingSweepInside}{PinnedStrip.inside}).
+
+The real sweep identifies the metric and the two components of the potential derivative on this cell. Shrink the winding window again to ensure both invertibility of the complex Gram matrix and availability of the marked seeds. Now \lean{MovingPeriodicLaunch}{PinnedStrip.periodic_data} gives positive numbers $a_*,\ell$ such that for every exponent-three retained winding $\nu$ with constant $\gamma$ and $|\nu-x|\le a_*$ all six functions of the actual family are periodic and holomorphic on $|\Im z_1|,|\Im z_2|<\ell$, bounded and pairwise Lipschitz in $\nu$. This uses the same surfaces as the exterior displacement and the same nonzero meridional coefficient $\beta$ throughout (\lean{MovingPeriodicReturn}{periodic_return_construction}).
+
+The order of choices matters. The width $\ell$ and the estimates are obtained after choosing $L$. The window in winding may be reduced freely, but the strip width \texttt{Settings.s} is fixed before $L$. We have no proof that $\ell$ reaches that width or that the prescribed packet bounds, discriminant margins and Lipschitz constant hold there. The real scalar and radius bounds and the full interpolated tube estimates in \lean{MovingUniform}{UniformWindow} also remain to be verified. Exact cancellation on the displaced surface is conditional on this window.
 
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
