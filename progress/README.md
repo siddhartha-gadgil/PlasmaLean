@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Flux-preserving competitors on displaced shells](2026-12-22-progress-83.md)
+
 [22 December 2026 — A mapped vacuum region for the energy comparison](2026-12-22-progress-82.md)
 
 [22 December 2026 — Two scalar cut fluxes suffice for vacuum pairing](2026-12-22-progress-81.md)

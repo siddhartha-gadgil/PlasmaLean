@@ -147,6 +147,7 @@ import PlasmaLean.Design.CircularWallReferenceShellEndpoints
 import PlasmaLean.Design.CircularWallMovedShellEndpoints
 import PlasmaLean.Design.CircularWallTwoCutPair
 import PlasmaLean.Design.CircularWallMappedShellEndpoints
+import PlasmaLean.Design.CircularWallTrialShellEndpoints
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1514,6 +1515,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovedShells.mapped
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MovedShellStack.mapped
 #print axioms PlasmaLean.Circular.Construction.Flow.mapped_shell_endpoints
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.frozen_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.frozen_cuts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.push_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.push_cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MappedShells.trial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MappedShellStack.trial
+#print axioms PlasmaLean.Circular.Construction.Flow.trial_shell_endpoints
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction
