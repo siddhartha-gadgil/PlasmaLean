@@ -104,6 +104,31 @@ The finite sum is at most $M_S A$, with $M_S>0$ depending on the square and wind
 \]
 Substitution yields $D_f\le\epsilon E$ and $\mathcal H(f)\le(\epsilon+2C(1+\epsilon))E$ by \lean{WallThin}{thin_modes}. Thus only finitely many small divisors enter.
 
+\paragraph{Extending the derivative tests on a flat cylinder.}
+Here is the origin of the weight on the right of the derivative tests. For a complex trigonometric polynomial with coefficients $a_k$ on a finite set $S$, put
+\[
+ \Phi(r,z)=\sum_{k\in S} a_k e^{-w_k r}e^{i k\cdot z},\qquad
+ \langle u\rangle=(2\pi)^{-2}\int_0^{2\pi}\!\!\int_0^{2\pi}u(z_1,z_2)\,\dd z_2\,\dd z_1 .
+\]
+This is a real analytic extension of the polynomial at $r=0$. Write
+\[
+ A(r)=\left\langle|\Phi|^2+|\partial_{z_1}\Phi|^2+|\partial_{z_2}\Phi|^2\right\rangle .
+\]
+The angular derivatives multiply each mode by $ik_j$ and the transverse derivative multiplies it by $-w_k$ (\lean{WallRadial}{face_dx}, \lean{WallRadial}{extension_radial}). Orthogonality in the normalized integral gives
+\[
+ A(r)=\langle|\partial_r\Phi|^2\rangle
+     =\sum_{k\in S}w_k^2e^{-2w_k r}|a_k|^2
+\]
+by \lean{WallOrthogonal}{face_orthogonal} and \lean{WallParseval}{face_parseval}. For every $h>0$,
+\begin{align*}
+ \int_0^h\!\big(A(r)+\langle|\partial_r\Phi|^2\rangle\big)\,\dd r
+ &=\sum_{k\in S}w_k(1-e^{-2w_k h})|a_k|^2\le\mathcal H(a),\\
+ A(h)&\le h^{-1}\mathcal H(a).
+\end{align*}
+The second estimate follows from $w_k h\le e^{2w_k h}$. See \lean{WallDecay}{wall_decay_eq}, \lean{WallDecay}{wall_leak} and \lean{WallCylinder}{cylinder_extension}.
+
+Thus on the product cylinder the bulk cost is bounded independently of thickness. Pairing a tangential derivative on the opposite face with a density of squared $L^2$ norm $F$ costs at most $h^{-1}F\mathcal H(a)$ after squaring, by Cauchy--Schwarz in the normalized measure. This explains why the next estimate allows a large coefficient of $F$. The extension alone supplies no small bound for the finitely many low modes.
+
 \paragraph{Choosing the tests in order.}
 Write $f,g$ for the inner and outer sequences, and put $F=D_g$. Fix the inner irrational winding and $C>0$. First choose the inner square and tolerance $\eta$ by the preceding argument with $a=\epsilon/4$ in place of $\epsilon$. Allow the inner tests to have costs
 \[
@@ -123,4 +148,4 @@ Taking $\epsilon=1/(2J)$ yields
 \[
  W_*\ge E/2+P_*,\qquad \mathcal H(f)+\mathcal H(g)\le K'W_*
 \]
-by \lean{WallEnergy}{paired_energy}. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, and bulk extensions giving the derivative tests and the small low-mode bounds in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
+by \lean{WallEnergy}{paired_energy}. To apply this to $W_*=2\mu_0\delta W$ with $P_*$ the compression term requires the physical second variation, control of the coordinate and density weights, transfer of the flat extension to the physical collars with the required bounds, and the small low-mode estimates in the stated order. One must also justify passage to perturbed configurations. These steps and stability for the constructed equilibria remain outside this formal result.
