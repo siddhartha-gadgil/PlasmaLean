@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-69.md",
+ "report": "2026-12-22-progress-70.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Local uniqueness of the translated curve",
-   "lead": "The difference of two exact solutions satisfies the pinned linear equations.",
-   "progress": "The Taylor remainder is quadratic, forcing agreement on a smaller strip.",
+   "title": "Exterior invariant curves from canonical return bounds",
+   "lead": "Restarting at a shifted curve proves continuity of the translations.",
+   "progress": "The selected analytic curve stays uniformly above the central circle.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,679",
+     "value": "1,691",
      "label": "modules in the targeted audit"
     }
    ],
