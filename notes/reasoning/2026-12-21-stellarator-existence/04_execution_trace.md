@@ -1007,3 +1007,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,517 project modules. The in
 The product estimate uses a uniform bound on the coefficient and its first derivatives. The geometry of the actual plasma regions still enters through the transfer of these flat tests to volume flux estimates.
 
 The targeted Lean 4.36.0 dependency closure covers 1,524 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,337 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — A collar test criterion for the two-sheet energy
+
+[The criterion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularWallCriterion.lean) controls the energy and both half-order norms assuming directional flux bounds on analytic collar tests, a squared-integrable density with Parseval control, finitely many tests in an irrational direction, the two mean bounds and the lower bound on the second variation. The proof estimates the two terms produced by the inverse frame using the weighted extensions. The derivative of the coefficients contributes a bounded term of order zero.
+
+This removes the separate Fourier derivative estimates from the hypotheses. Relating the irrational directions to the actual angular coordinates, deriving the bulk inequalities and verifying the second variation are further steps.
+
+The targeted Lean 4.36.0 dependency closure covers 1,531 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,385 project declarations using only standard Lean axioms. The full library was not rebuilt.

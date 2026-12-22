@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — A collar test criterion for the two-sheet energy](2026-12-22-progress-50.md)
+
 [22 December 2026 — Weighted tests for the inverse frame](2026-12-22-progress-49.md)
 
 [22 December 2026 — Analytic Fourier extension into a flat collar](2026-12-22-progress-48.md)

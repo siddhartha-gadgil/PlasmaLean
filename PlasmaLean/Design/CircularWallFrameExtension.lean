@@ -36,7 +36,10 @@ theorem WallFrame.extensions {R z : ℝ → ℝ → ℝ} {X Y : Space → Space}
       (∀ q, fderiv ℝ (torusMap R z) q (U q) = X (torusMap R z q)) ∧
       (∀ q, fderiv ℝ (torusMap R z) q (V q) = Y (torusMap R z q)) ∧
       AnalyticOnNhd ℝ a univ ∧ AnalyticOnNhd ℝ b univ ∧
-      (∀ q, a q • U q + b q • V q = w) ∧ ExtensionBound a ∧ ExtensionBound b := by
+      (∀ q, a q • U q + b q • V q = w) ∧
+      (∀ d, (∀ q, torusMap R z (q+d) = torusMap R z q) →
+        ∀ q, a (q+d) = a q ∧ b (q+d) = b q) ∧
+      ExtensionBound a ∧ ExtensionBound b := by
   obtain ⟨U,V,au,av,du,dv,det,per,_⟩ := h
   obtain ⟨a,b,aa,ab,rep,eq⟩ := frame_inverse au av det w
   have period (d : Plane) (e : ∀ q, torusMap R z (q+d) = torusMap R z q) (q : Plane) :
@@ -47,7 +50,7 @@ theorem WallFrame.extensions {R z : ℝ → ℝ → ℝ} {X Y : Space → Space}
     simpa using period (2*π,0) emb.periodicTorus.torusMap_add_θ (s,t)
   have pu (s t) : a (s,t+2*π) = a (s,t) ∧ b (s,t+2*π) = b (s,t) := by
     simpa using period (0,2*π) emb.periodicTorus.torusMap_add_φ (s,t)
-  refine ⟨U,V,a,b,du,dv,aa,ab,rep,?_,?_⟩
+  refine ⟨U,V,a,b,du,dv,aa,ab,rep,period,?_,?_⟩
   · exact weighted_extension (a := fun q => (a q : ℂ))
       (fun q v => (Complex.ofRealCLM.analyticAt _).comp (aa q v))
       ⟨fun s t => by simp [(px s t).1],fun s t => by simp [(pu s t).1]⟩
