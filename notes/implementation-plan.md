@@ -4783,3 +4783,11 @@ The targeted Lean 4.36.0 dependency closure covers 1,464 project modules. The in
 The vanishing meridional periods allow a linear combination of the two potentials to be periodic in both angles. At an extremum its differential vanishes. Tangency makes the corresponding combination of the fields zero, and the strict pressure drop gives the norm inequality. This rules out everywhere independent traces on either zero-current sheet. It leaves open a shell carrying a nonzero intermediate period and opposite sheet currents.
 
 The targeted Lean 4.36.0 dependency closure covers 1,469 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,125 project declarations using only standard Lean axioms. The full library was not rebuilt.
+
+### 22 December 2026 — Opposing currents on separated pressure sheets
+
+[The construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularJumpOpposedConstruction.lean) prescribes the first pressure drop and an upper bound on the first current. On a fixed displaced interface the second sheet current can be chosen with opposite sign and strictly smaller magnitude for every sufficiently small additional pressure drop. The exterior period remains nonzero.
+
+At equal pressure, the difference of potential gradients satisfies a homogeneous linear equation along the seed trajectories. Contact propagates along one whole trajectory and forces equality of windings. Different windings therefore give uniformly independent traces. Evaluating the difference of potentials at critical points in the two coordinate systems orders the periods strictly. Analytic dependence preserves this sign for small pressure drops. The outer angle estimate for positive drops remains to be proved.
+
+The targeted Lean 4.36.0 dependency closure covers 1,482 project modules. The incremental build treated warnings as errors. The [audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean) accepted 12,151 project declarations using only standard Lean axioms. The full library was not rebuilt.

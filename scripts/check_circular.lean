@@ -107,6 +107,7 @@ import PlasmaLean.Design.CircularJumpConstruction
 import PlasmaLean.Design.CircularBadConstruction
 import PlasmaLean.Design.CircularBadEndpoints
 import PlasmaLean.Design.CircularBadAlignment
+import PlasmaLean.Design.CircularJumpStackAngle
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -1183,6 +1184,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.stack_contact_inner
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.stack_contact_outer
 #print axioms PlasmaLean.Circular.Construction.Flow.alignment_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.dual_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.line_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.equal_winding
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.jump_sign
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.jump_angle
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.signed_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.opposed_drop
+#print axioms PlasmaLean.Circular.Construction.Flow.opposed_construction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.stack_angle
 #print axioms PlasmaLean.Circular.CoilControl.PeriodFamily.zero_drift
 #print axioms PlasmaLean.Circular.Construction.Flow.IrrationalTorus.controlled_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.coincident_construction

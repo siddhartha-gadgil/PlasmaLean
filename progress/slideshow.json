@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-42.md",
+ "report": "2026-12-22-progress-43.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Forced alignment at both zero-current interfaces",
-   "lead": "The fields are proportional somewhere on each of the two distinct sheets.",
-   "progress": "An everywhere positive angle requires changing the zero-current construction.",
+   "title": "Opposing currents on separated pressure sheets",
+   "lead": "Both sheet currents are nonzero and their sum can be arbitrarily small.",
+   "progress": "The outer angle bound holds at equal pressure. Opposite signs persist for small positive drops.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "1,469",
+     "value": "1,482",
      "label": "modules in the targeted audit"
     }
    ],

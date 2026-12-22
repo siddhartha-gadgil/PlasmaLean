@@ -57,7 +57,7 @@ theorem zero_stack_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     simpa only [eq] using (show Continuous f by unfold f; fun_prop).tendsto (Persist.offset d y)
   intro bad
   obtain ⟨ω,hω,n⟩ := (fr.and_eventually (tend.eventually bad)).exists
-  obtain ⟨ne,_,irr,Z,sh,tor,out,mer,_,get,_⟩ := hω
+  obtain ⟨ne,_,irr,Z,sh,tor,out,mer,_,_,get,_⟩ := hω
   apply n
   refine ⟨?_,irr,sweepR W Z ω d.k,sweepZ W Z ω d.k,sh.1,out,tor.2.1 L pl,
     tor.2.2.2.2.2.1,fun φ => ?_,get rfl⟩

@@ -33,6 +33,7 @@ def DropFamily (V : Set Space) (B : Space → Space) (L μ P Q Ω β : ℝ) :=
       Disjoint (sweepRange B Z ω d.k) (closure (core R z)) ∧
       let K := sweptMap B Z ω d.k
       (∀ φ, meridional K (L • B) φ = L*(2*π*β)) ∧
+      Nonempty (MarkedSeed K (B ∘ K) x β) ∧
       JumpWindow K (B ∘ K) x β γ ∧
       (β = 0 → ZeroStacks R z (sweepR B Z ω d.k) (sweepZ B Z ω d.k)
         V (L • target p) B L μ P Q x) ∧
@@ -58,7 +59,7 @@ theorem drop_family {L μ P Q Ω β : ℝ}
     refine ⟨(L/l) • ((d.k:ℝ)-ω/(2*π),1),?_⟩
     rw [map_smul,el,smul_smul,div_mul_cancel₀ _ pl.ne']
     rfl
-  refine ⟨ne,fx,CoilControl.retained_irrational pg fx,Z,sh,tor,out,mer,win,?_,
+  refine ⟨ne,fx,CoilControl.retained_irrational pg fx,Z,sh,tor,out,mer,⟨seed⟩,win,?_,
     fixed_drop sh.2 vf vg (field_tangent o L) tgi tangent pm pl ji fx win⟩
   intro e
   subst β
