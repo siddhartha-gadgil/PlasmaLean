@@ -1,14 +1,14 @@
 {
  "updated": "2026-12-22",
- "report": "2026-12-22-progress-106.md",
+ "report": "2026-12-22-progress-107.md",
  "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
  "slides": [
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
-   "title": "Recovering the central graph from the two pressure traces",
-   "lead": "The first label and the inverse second label can each cost a factor of two.",
-   "progress": "A wider derivative interval allows the strict convexity comparison to identify the central graph.",
+   "title": "Central current from the winding gap",
+   "lead": "The affine period estimate at the central parameter bounds the current from below.",
+   "progress": "At fixed pressure ratios the squared comparison radius is cubic in the small parameter.",
    "boundary": "The pressure derivative, Neumann identities and layer representation remain assumptions.",
    "metrics": [
     {
@@ -20,7 +20,7 @@
      "label": "field strength on the axis"
     },
     {
-     "value": "2,016",
+     "value": "2,020",
      "label": "modules in the targeted audit"
     }
    ],

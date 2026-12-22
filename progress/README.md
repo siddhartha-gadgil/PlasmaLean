@@ -1,5 +1,7 @@
 # Progress
 
+[22 December 2026 — Central current from the winding gap](2026-12-22-progress-107.md)
+
 [22 December 2026 — Recovering the central graph from the two pressure traces](2026-12-22-progress-106.md)
 
 [22 December 2026 — Exact exterior cancellation and a separated outer trace](2026-12-22-progress-105.md)

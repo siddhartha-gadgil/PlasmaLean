@@ -171,6 +171,7 @@ import PlasmaLean.Design.CircularMovingTarget
 import PlasmaLean.Design.CircularMovingMetricMatch
 import PlasmaLean.Design.CircularMovingStack
 import PlasmaLean.Design.CircularMovingDrop
+import PlasmaLean.Design.CircularMovingLarge
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -669,6 +670,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.Sequence.momentum_graph
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
+#print axioms PlasmaLean.Circular.CoilControl.Newton.SurfacePair.lower
+#print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.QuadraticPair.strong
+#print axioms PlasmaLean.Circular.Construction.Flow.QuadraticGeometry.prepare
+#print axioms PlasmaLean.Circular.CoilControl.Newton.moving_radius
+#print axioms PlasmaLean.Circular.CoilControl.Newton.moving_large
 #print axioms PlasmaLean.Circular.CoilControl.Newton.WideTrace.tilt
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.central_trace
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.relabel_jac
