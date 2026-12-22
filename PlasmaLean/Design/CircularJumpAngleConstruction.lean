@@ -40,7 +40,8 @@ theorem angled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
           FieldTorus (L • W) A c x ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
           (∀ φ, meridional (torusMap A c) (L • W) φ = L*(2*π*β)) ∧
           Nonempty (MarkedSeed (torusMap A c) (W ∘ torusMap A c) x β) ∧
-          ∀ ξ : ℝ, 0 < ξ → ∃ v Δ : ℝ, Irrational v ∧ v ≠ x ∧ 0 < Δ ∧
+          ∀ ξ : ℝ, 0 < ξ → ∃ v Δ : ℝ, Irrational v ∧
+            (∃ γ : ℝ, 0 < γ ∧ v ∈ CoilControl.retained γ 3) ∧ v ≠ x ∧ 0 < Δ ∧
             ∀ H : ℝ, H ≤ Q → Q-H < Δ →
             ∃ j : ℝ, |j-β| < ξ ∧ β*(j-β) < 0 ∧ 0 < β*j ∧
               AngledStack S w A c U (L • target p) W L μ P Q H v j := by

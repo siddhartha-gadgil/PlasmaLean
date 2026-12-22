@@ -28,7 +28,8 @@ theorem signed_angle_window {R z : ℝ → ℝ → ℝ} {B : Map3} {ω β γ : �
     (freq : ω ∈ CoilControl.retained γ 3)
     (emb : EmbeddedTorus R z) (seed : MarkedSeed (torusMap R z) B ω β)
     (ξ s : ℝ) (px : 0 < ξ) (ns : s ≠ 0) :
-    ∃ (x r δ : ℝ) (b : ℂ → ℂ), Irrational x ∧ 0 < s*(x-ω) ∧ 0 < r ∧ 0 < δ ∧
+    ∃ (x r δ : ℝ) (b : ℂ → ℂ), Irrational x ∧
+      (∃ γ : ℝ, 0 < γ ∧ x ∈ CoilControl.retained γ 3) ∧ 0 < s*(x-ω) ∧ 0 < r ∧ 0 < δ ∧
       DifferentiableOn ℂ b (ball 0 δ) ∧ ∀ t : ℝ, 0 ≤ t → t < δ →
         |(b t).re-β| < ξ ∧ ∃ tr : WindingTrace (torusMap R z) B t x r (b t).re,
           tr.HasCollar ∧ ∃ c : ℝ, 0 < c ∧ ∀ q, ∀ l : ℝ, c ≤ ‖tr.X q - l • B q‖ := by
@@ -60,7 +61,7 @@ theorem signed_angle_window {R z : ℝ → ℝ → ℝ} {B : Map3} {ω β γ : �
   have ne : x ≠ ω := by rintro rfl; simp at side
   obtain ⟨d,pd',ok⟩ := Metric.eventually_nhds_iff.mp (avoid_direction seed tr pr ne dx
     (by rw [eA]; exact xa) (by rw [eA]; exact ax) ct)
-  refine ⟨x,r,min (a*δ) d,b,CoilControl.retained_irrational pη m,side,pr,lt_min ad pd',
+  refine ⟨x,r,min (a*δ) d,b,CoilControl.retained_irrational pη m,⟨η,pη,m⟩,side,pr,lt_min ad pd',
     ab.mono (ball_subset_ball (min_le_left _ _)),?_⟩
   intro t pt lt
   obtain ⟨ht,td⟩ := lt_min_iff.mp lt

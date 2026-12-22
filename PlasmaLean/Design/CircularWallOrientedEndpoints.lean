@@ -40,7 +40,8 @@ theorem oriented_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
           closure (core S w) ⊆ core A c ∧ Disjoint (range (torusMap A c)) (closure (core S w)) ∧
           AnalyticOnNhd ℝ (torusMap A c) univ ∧
           Nonempty (MarkedSeed (torusMap A c) (W ∘ torusMap A c) x β) ∧
-          ∃ v Δ : ℝ, Irrational v ∧ v ≠ x ∧ 0 < Δ ∧
+          ∃ v Δ : ℝ, Irrational v ∧
+            (∃ γ : ℝ, 0 < γ ∧ v ∈ CoilControl.retained γ 3) ∧ v ≠ x ∧ 0 < Δ ∧
             ∀ Q : ℝ, H < Q → Q-H < Δ → Q < P ∧
             ∃ L j : ℝ, 0 < L ∧ M < L ∧ L^2*t = μ*(P-Q) ∧
               FieldTorus (L • W) A c x ∧ ZeroPeriod K (L • target p) ∧
@@ -64,8 +65,8 @@ theorem oriented_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     (congrArg TestFace.X e).trans hx,(congrArg TestFace.Y e).trans hy,
     (congrArg TestFace.ω e).trans hw,(congrArg ClockFace.lower eq).trans hl,
     side,by rwa [e],by rwa [e],fr.mono ?_⟩
-  rintro x ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,nv,hd,go⟩
-  refine ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,nv,hd,?_⟩
+  rintro x ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,ret,nv,hd,go⟩
+  refine ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,ret,nv,hd,?_⟩
   intro Q qh close
   obtain ⟨qp,L,j,pos,large,scale,tor,zero,mi,mo,fi,s,cur⟩ := go Q qh close
   exact ⟨qp,L,j,pos,large,scale,tor,zero,mi,mo,fi,s,s.oriented_graph az pos co.connected.nonempty,cur⟩

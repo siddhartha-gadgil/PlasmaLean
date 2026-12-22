@@ -38,7 +38,8 @@ theorem framed_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
           closure (core S w) ⊆ core A c ∧ Disjoint (range (torusMap A c)) (closure (core S w)) ∧
           AnalyticOnNhd ℝ (torusMap A c) univ ∧
           Nonempty (MarkedSeed (torusMap A c) (W ∘ torusMap A c) x β) ∧
-          ∃ v Δ : ℝ, Irrational v ∧ v ≠ x ∧ 0 < Δ ∧
+          ∃ v Δ : ℝ, Irrational v ∧
+            (∃ γ : ℝ, 0 < γ ∧ v ∈ CoilControl.retained γ 3) ∧ v ≠ x ∧ 0 < Δ ∧
             ∀ Q : ℝ, H < Q → Q-H < Δ → Q < P ∧
             ∃ L j : ℝ, 0 < L ∧ M < L ∧ L^2*t = μ*(P-Q) ∧
               FieldTorus (L • W) A c x ∧ ZeroPeriod K (L • target p) ∧
@@ -55,8 +56,8 @@ theorem framed_endpoints (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   intro μ P H M τ pm ph pt
   obtain ⟨δ,t,y,r,β,g,W,pd,pt',iy,pr,pg,sign,gap,⟨tr,val⟩,fr⟩ := get μ P H M τ pm ph pt
   refine ⟨δ,t,y,r,β,g,W,pd,pt',iy,pr,pg,sign,gap,⟨tr,val⟩,fr.mono ?_⟩
-  rintro x ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,nv,hd,go⟩
-  refine ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,nv,hd,?_⟩
+  rintro x ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,ret,nv,hd,go⟩
+  refine ⟨ne,ix,A,c,sh,dis,az,⟨seed⟩,v,d,iv,ret,nv,hd,?_⟩
   intro Q qh close
   obtain ⟨qp,L,j,pos,large,scale,tor,zero,mi,mo,s,cur⟩ := go Q qh close
   obtain ⟨fi,fo⟩ := framed_stack o ak tr val ⟨g,pg,gap⟩ seed s

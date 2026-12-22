@@ -34,13 +34,14 @@ theorem angled_drop {R z S w : ℝ → ℝ → ℝ} {V : Set Space} {F G : Space
     (ji : ∀ y, ‖(L • G) (torusMap R z y)‖^2 = ‖F (torusMap R z y)‖^2 + 2*μ*(P-Q))
     (pg : 0 < γ) (freq : x ∈ CoilControl.retained γ 3)
     (seed : MarkedSeed (torusMap S w) (G ∘ torusMap S w) x β) (nz : β ≠ 0) :
-    ∀ ξ : ℝ, 0 < ξ → ∃ y Δ : ℝ, Irrational y ∧ y ≠ x ∧ 0 < Δ ∧
+    ∀ ξ : ℝ, 0 < ξ → ∃ y Δ : ℝ, Irrational y ∧
+      (∃ γ : ℝ, 0 < γ ∧ y ∈ CoilControl.retained γ 3) ∧ y ≠ x ∧ 0 < Δ ∧
       ∀ H : ℝ, H ≤ Q → Q-H < Δ →
       ∃ b : ℝ, |b-β| < ξ ∧ β*(b-β) < 0 ∧ 0 < β*b ∧
         AngledStack R z S w V F G L μ P Q H y b := by
   intro ξ px
   have emb := (reg univ (subset_univ _)).outer
-  obtain ⟨y,r,δ,b,iy,side,pr,pd,ab,get⟩ :=
+  obtain ⟨y,r,δ,b,iy,ret,side,pr,pd,ab,get⟩ :=
     signed_angle_window pg freq emb seed (min ξ |β|) (-β)
       (lt_min px (abs_pos.mpr nz)) (neg_ne_zero.mpr nz)
   have ne : y ≠ x := by rintro rfl; simp at side
@@ -57,7 +58,7 @@ theorem angled_drop {R z S w : ℝ → ℝ → ℝ} {V : Set Space} {F G : Space
         Complex.continuous_ofReal.continuousAt
     exact continuousAt_const.mul ((Complex.continuous_re.continuousAt.comp d).sub continuousAt_const)
   obtain ⟨ε,pe,sm⟩ := Metric.eventually_nhds_iff.mp (cont.eventually (gt_mem_nhds neg))
-  refine ⟨y,min δ ε*L^2/μ,iy,ne,by positivity,?_⟩
+  refine ⟨y,min δ ε*L^2/μ,iy,ret,ne,by positivity,?_⟩
   intro H hq small
   let t := μ*(Q-H)/L^2
   have pt : 0 ≤ t := div_nonneg (mul_nonneg pm.le (sub_nonneg.mpr hq)) (sq_nonneg _)
