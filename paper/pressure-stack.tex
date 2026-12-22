@@ -967,6 +967,51 @@ Select the required side and use its realization. The restored graph yields a ta
 
 The corollary leaves the inner data, the physical realization on the chosen side and the strengthened pair estimates to be supplied together. For $L\ne0$ the gap proves independence on the outer sheet. Independence at the inner sheet and its individual circulation jump require information on the inner data. The result gives no common lower bound on the exterior collar width or gap.
 
+\paragraph{Recovering the first jump and the central period.}
+For the actual fields the inner data in Corollary~\ref{movingstack} are available. Even the central period follows from the two original traces once the moving metric family has the right central metric and margin.
+
+\begin{corollary}\label{movingreturn}
+Fix $0<\varepsilon<1$ in the seed construction. For arbitrary $\mu_0>0$, $P>Q>H$, current tolerance $\tau>0$ and amplitude threshold $M_*$ there are $L>\max(0,M_*)$, $u>0$, $t>u^3$ satisfying
+\[
+ L^2u^3=\mu_0(P-Q),\qquad L^2t=\mu_0(P-H).
+\]
+On the original outer seed torus $K$ there are analytic intermediate and total traces of windings $a,b_0$ in $\mathcal R(\eta_*)$ for some $\eta_*>0$, with normalized increments $u^3,t$ and period coefficients $\beta,0$. The intermediate field $G$ extends to a vacuum collar $V$. The first sheet has independent traces, zero core period and signed current
+\[
+ I=2\pi L\beta/\mu_0,\qquad 0<|I|<\tau.
+\]
+The analytic inverse of the intermediate angular label $A_1$ determines $Z(q)=(g(q),q_2)$ with $A_1(Z(q))=q_1$. Write $s=t-u^3$ and let $d_2>0$ be the lower bound on the total trace's azimuthal speed.
+
+Suppose the following data exist for these choices, as specified in \lean{MovingGeometry}{ReturnGeometry}.
+\begin{enumerate}
+\item A family of metric sheets at increment $s$ with common $\beta$ and positive curvature bounds $m,M$. At $a$ its metric data are induced by $K\circ Z$ and $G\circ K\circ Z$. Its central domain has discriminant threshold $\rho^2$ with $0<\rho\le d_2$.
+\item Positive $\gamma,\delta,D$ with $2\delta+|a-b_0|\le D$, $CD<r_0$ and $8192(2v/u_{\rm sl})\gamma\le\min(\eta_*,1)$, where $u_{\rm sl},v$ denote the lower and upper slope constants above. For every retained final frequency in the second window and every ordered pair of distinct windings in the first window, require \lean{MovingStrong}{MetricSheet.StrongPair}, including the plan, tube, margins and both angle inequalities.
+\item For some $\sigma\ne0$, every sufficiently close retained $x$ in the first window with $\sigma(x-a)>0$ has the physical realization of Corollary~\ref{movingstack} for the same field $G$ and collar $V$ (\lean{MovingStack}{OuterRealization}).
+\end{enumerate}
+Then for all sufficiently small $h>0$ there is a weak equilibrium with these pressures and an analytic outer torus with irrational intermediate and exterior windings $x,f$ satisfying $0<|x-a|<h$, $|f-b_0|<h$. The outer traces are everywhere independent, and the exterior meridional circulation is zero. The second current is $-I$.
+\end{corollary}
+
+\begin{proof}
+The existing construction \lean{JumpConstruction}{drop_return_construction} gives the two traces on $K$, the common amplitude and the analytic labels. The core field and $LG$ are tangent on $K$ and their squared norms differ by $2L^2u^3$. The intermediate period on $K$ is $2\pi L\beta$ and the first angle bound follows from the pointwise estimate of order $u^2$. In particular $L^2s=\mu_0(Q-H)$.
+
+Pull the total trace and its potential and label $A_2$ back by $Z$. The two periods are preserved because the inverse angular label respects the deck translations. The azimuthal component of velocity is unchanged. Subtraction of the two squared-length identities gives exactly the increment $s$ relative to the intermediate field. There is a loss in the angular derivative,
+\[
+ \partial_1(A_2\circ Z)=
+ \frac{(\partial_1 A_2)\circ Z}{(\partial_1 A_1)\circ Z}
+ \in [1/4,4],
+\]
+since both original derivatives lie in $[1/2,2]$ (\lean{MovingRelabel}{relabel_jac_ratio}, \lean{MovingRelabel}{relabel_trace}). The dual potential determines the tangent field as its surface gradient. The positive azimuthal component picks the metric branch and its square equals the discriminant. The lower bound $d_2$ thus places the entire graph inside the central domain by \lean{MovingCentral}{WideTrace.tilt}. This graph has period zero but only the wider derivative bounds.
+
+The first window contains a retained neighbour above $a$. For that pair and final winding $b_0$ the prepared iteration gives an analytic graph at $a$ with the narrower derivative bounds. No value of its relative period $p$ is needed as input. Restore its absolute period $p+\beta$ and compare both graphs in the wider class. Their common winding and the segment curvature bound give
+\[
+ m(1/4)^2(p+\beta)^2\le 0
+\]
+by \eqref{windorder}. Hence the narrower graph has absolute period zero (\lean{MovingRecover}{MetricSheet.recover}, \lean{MovingRecover}{MetricSheet.central_relabel}). This argument uses uniqueness of the period alone.
+
+This supplies the central hypothesis by \lean{MovingGeometry}{ReturnGeometry.prepare}. Apply \lean{MovingReturn}{ReturnData.solve} and use the two circulations at the outer sheet to obtain its signed current. This is the reduction in \lean{MovingDrop}{moving_return_construction}.
+\end{proof}
+
+The pressure and current choices precede the conditional step. The theorem does not supply the listed family with its uniform bounds and physical realizations. Nor does it give a lower bound on the spatial separation from the difference of windings.
+
 \paragraph{Direct comparison for changing Hamiltonians.}
 There is also a useful real-variable reduction. Let the two graphs have potentials $F_i$, momenta $p_i$, straight labels $A_i$, angular derivatives $J_i\ge\ell>0$, windings $\omega_i$, periods $(b_i,c_i)$ in units of $2\pi$, Hamiltonians $H_i$ and velocities $V_i$. In the first straight coordinates $q=(A_1(z),z_2)$ assume a $C^1$ inverse $z=Z(q)$. With $D_1=\omega_1\partial_{q_1}+\partial_{q_2}$, suppressing evaluation at $z$, the chain rule gives
 \begin{align*}
