@@ -1135,3 +1135,12 @@ run_cmd do
 #print axioms PlasmaLean.Kinetic.PeriodAveraging.chain
 #print axioms PlasmaLean.Kinetic.PeriodAveraging.chain_gronwall
 #print axioms PlasmaLean.Kinetic.PeriodAveraging.example_rotation
+#print axioms PlasmaLean.Kinetic.LoopAction.hasFDerivAt_action
+#print axioms PlasmaLean.Kinetic.LoopAction.hasFDerivAt_invariant
+#print axioms PlasmaLean.Kinetic.LoopAction.dInvariant_frozen
+#print axioms PlasmaLean.Kinetic.LoopAction.dInvariant_slow
+#print axioms PlasmaLean.Kinetic.LoopAction.zero_mean
+#print axioms PlasmaLean.Kinetic.LoopAction.zero_mean_time
+#print axioms PlasmaLean.Kinetic.LoopAction.exists_primitive
+#print axioms PlasmaLean.Kinetic.LoopAction.example_circle
+#print axioms PlasmaLean.Kinetic.LoopAction.example_shifted

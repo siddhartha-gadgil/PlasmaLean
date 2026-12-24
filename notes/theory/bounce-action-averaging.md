@@ -1,6 +1,6 @@
 # Averaged estimate for the bounce action: exact vacuum structure, a one-period lemma and the scales on QA2R
 
-**29 November 2026, numbers of 21 December 2026.** The direct drift bound on the QA2R tube was stopped by user decision (N-216). This note opens the averaged estimate. Lean now proves two general pieces: in a vacuum field the drift of a Littlejohn guiding centre changes neither the scalar potential nor the field strength, so the parallel motion is exactly that of a particle on a field line; and an invariant of a frozen flow changes by second order over each frozen period when the frozen forcing has zero mean. The zero-mean identity for the bounce action is not yet proved. A numerical screen (untrusted) gives the sizes on QA2R and shows that the banana precesses toroidally through every phase, so a statement over many bounces cannot rest on one tube. C2 remains open.
+**29 November 2026, numbers of 21 December 2026, zero-mean identity of 24 December 2026.** The direct drift bound on the QA2R tube was stopped by user decision (N-216). This note opens the averaged estimate. Lean now proves two general pieces: in a vacuum field the drift of a Littlejohn guiding centre changes neither the scalar potential nor the field strength, so the parallel motion is exactly that of a particle on a field line; and an invariant of a frozen flow changes by second order over each frozen period when the frozen forcing has zero mean. The zero-mean identity is now compiled for the canonical slow-fast system, given a C² family of closed frozen orbits; the family, the canonical coordinates and the link to the first-well action are not constructed for a magnetic field. A numerical screen (untrusted) gives the sizes on QA2R and shows that the banana precesses toroidally through every phase, so a statement over many bounces cannot rest on one tube. C2 remains open.
 
 ## Metadata
 
@@ -12,12 +12,12 @@
 | Addresses | G-10, G-8, Q-35, Q-1; RG.5 item 2 (C2 on the actual field) |
 | Depends on | N-206, N-210, N-212, N-213, N-214, N-216; `Kinetic.LabelDrift.rate_vacuum`, `velocity_vacuum`; `AveragedConfinement.displacement_le` |
 | Dependency requirement | The Littlejohn equations as a supplied model; the vacuum identities of N-214; the statement of the first-exit theorem with a corrector (`stays_inside_of_correction`, N-206) and of the moving-face theorem (N-212). |
-| Produces | Compiled exact parallel dynamics and Hamiltonian form of the label rate; compiled one-period averaging lemma with a chain over periods; sizes of the first- and second-order terms on QA2R (untrusted); the list of what a many-bounce statement needs. |
-| Difficulty | The two theorems are routine. The remaining steps are research: the zero-mean identity with differentiability of the action, certified constants in adapted coordinates, and action brackets at every precession phase. |
-| Status | General theorems verified (default build). Zero-mean identity: informal argument, not formalized. Scales: numerical observation (untrusted). Many-bounce statement on QA2R: open. |
-| Lean evidence | `PlasmaLean/Theory/Kinetic/VacuumParallel.lean` (default build): `inner_field_drift`, `inner_grad_drift`, `parallel_vacuum`, `potential_hasDerivAt`, `strength_hasDerivAt`, `parallel_hasDerivAt`, `reduced`, `reduced_hasGradientAt`, `rate_reduced`, `potential_const`. `PlasmaLean/Theory/Kinetic/PeriodAveraging.lean` (default build; written by a sub-agent, statements, axioms and build checked by the coordinator): `Segment`, `GronwallSegment`, `one_period_of_dist`, `dist_le_gronwall`, `one_period`, `chain`, `chain_gronwall`, `example_rotation`. Standard axioms only. |
+| Produces | Compiled exact parallel dynamics and Hamiltonian form of the label rate; compiled one-period averaging lemma with a chain over periods; compiled derivative of the action of a family of closed orbits and the zero-mean identity for the canonical system; sizes of the first- and second-order terms on QA2R (untrusted); the list of what a many-bounce statement needs. |
+| Difficulty | The general theorems are routine. The remaining steps are research: a C² family of closed frozen orbits and canonical coordinates for the actual field, certified constants in adapted coordinates, and action brackets at every precession phase. |
+| Status | General theorems verified (default build). Zero-mean identity: compiled for the canonical system with a supplied family of closed orbits (24 December 2026); not instantiated on a magnetic field. Scales: numerical observation (untrusted). Many-bounce statement on QA2R: open. |
+| Lean evidence | `PlasmaLean/Theory/Kinetic/VacuumParallel.lean` (default build): `inner_field_drift`, `inner_grad_drift`, `parallel_vacuum`, `potential_hasDerivAt`, `strength_hasDerivAt`, `parallel_hasDerivAt`, `reduced`, `reduced_hasGradientAt`, `rate_reduced`, `potential_const`. `PlasmaLean/Theory/Kinetic/PeriodAveraging.lean` (default build; written by a sub-agent, statements, axioms and build checked by the coordinator): `Segment`, `GronwallSegment`, `one_period_of_dist`, `dist_le_gronwall`, `one_period`, `chain`, `chain_gronwall`, `example_rotation`. `PlasmaLean/Theory/Kinetic/LoopAction.lean` (default build): `action`, `hasFDerivAt_action`, `frozen`, `slow`, `invariant`, `dInvariant`, `hasFDerivAt_invariant`, `dInvariant_frozen`, `dInvariant_slow`, `zero_mean`, `zero_mean_time`, `exists_primitive`, `example_circle`, `example_shifted`. Standard axioms only. |
 | Audit evidence | Not audited. Numerics: `scripts/dommaschk_kam/screen_action_drift.py`, results `scripts/dommaschk_kam/results/action_drift_20261221.json`. |
-| Last updated | 21 December 2026 (screen rerun and results recorded; written 29 November 2026) |
+| Last updated | 24 December 2026 (zero-mean identity compiled for the canonical system) |
 | Patched by / Alternatives | None |
 
 ## Purpose and scope
@@ -60,9 +60,28 @@ Setting: a frozen flow x′ = F(x), a perturbed flow y′ = F(y) + εG(y), a fun
 
 Hypotheses to keep in view: the solutions, the zero mean of the frozen forcing (Ψ(b) = Ψ(a)) and the constants ℓ, K, g are inputs. The file does not prove the zero-mean identity. The existing `AveragedConfinement.displacement_le` is the continuous form with a corrector on phase space; the present form needs a primitive along one frozen orbit only, which is what a certificate can supply.
 
-## The zero-mean identity (informal, not formalized)
+## The zero-mean identity (compiled Lean for the canonical system, default build)
 
-In the canonical form, freeze (α, β). The pair (χ, p) then moves in the one-degree-of-freedom Hamiltonian H(α, β, ·, ·); for a trapped state the orbit is closed with period τ, and J(α, β, E) = ∮ p dχ is its action. Differentiating under the integral gives ∂J/∂α = −∮ ∂H/∂α dt and ∂J/∂β = −∮ ∂H/∂β dt. Along the true orbit d/dt J(α, β, E) = (1/q)(∂J/∂β ∂H/∂α − ∂J/∂α ∂H/∂β), and over a frozen period, with the brackets denoting period averages, this integrates to (τ²/q)(−⟨∂H/∂β⟩⟨∂H/∂α⟩ + ⟨∂H/∂α⟩⟨∂H/∂β⟩) = 0. So with I = J and the frozen flow equal to the field-line motion, the hypothesis `mean` of the lemma holds over each bounce. **Proved informally.** A Lean proof needs the differentiability of J in the labels, including the dependence of the turning points, and Clebsch coordinates (or a coordinate-free substitute using `rate_reduced`).
+File `PlasmaLean/Theory/Kinetic/LoopAction.lean`, 24 December 2026.
+
+**Setting.** A Hamiltonian h(u, χ, p) with one degree of freedom depends on a parameter u in a normed space. A family of closed curves s ↦ (χ(u, s), p(u, s)), s ∈ [0, 1], is given for u in an open set U. The action is J(u) = ∫₀¹ p ∂χ/∂s ds = ∮ p dχ (`action`).
+
+- **`hasFDerivAt_action`.** Hypotheses: χ is C² and p is C¹ in (u, s) on U × ℝ; the curves are closed for u ∈ U; they lie on the levels h = e(u) for u ∈ U, with e differentiable at u₀; h is differentiable at the points of the curve of u₀; at u₀ the curve satisfies ∂χ/∂s = c ∂h/∂p and ∂p/∂s = −c ∂h/∂χ for a speed c(s) (so dt = c ds). Conclusion: J is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. With e the energy this is ∂J/∂E = ∮ dt; in a label λ at fixed energy it is ∂J/∂λ = −∮ ∂h/∂λ dt.
+- **Canonical system.** Phase space (α, β, χ, p), Hamiltonian H, frozen field (0, 0, ∂H/∂p, −∂H/∂χ) (`frozen`), slow field (−∂H/∂β, ∂H/∂α, 0, 0) (`slow`; the drift is 1/q times it), and I = J(α, β, H) (`invariant`).
+- **`dInvariant_frozen`.** For every J, the derivative of I along the frozen field is zero.
+- **`zero_mean`.** For a family of closed curves with parameter u = (α, β, E) on the levels H = E, which at u₀ is an orbit of the frozen field with speed c: J is differentiable at u₀, ∂J/∂E = ∫₀¹ c, ∂J/∂α = −∫₀¹ c ∂H/∂α, ∂J/∂β = −∫₀¹ c ∂H/∂β, I is differentiable at the points of the orbit, and ∫₀¹ c · dI(slow field) ds = 0.
+- **`zero_mean_time`, `exists_primitive`.** The same over one period [a, a + τ] of a frozen orbit in time, and a primitive Ψ of a continuous forcing with Ψ(a + τ) = Ψ(a). These are the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`.
+- **`example_circle`** (sanity). Circles of radius r for (χ² + p²)/2: the theorem gives dJ/dr = 2πr.
+- **`example_shifted`** (sanity). H = ½ log((χ − α)² + (p − β)²): the orbits are circles about the label, the period is 2π e^{2E}, ∂H/∂α = −e^{−E} at one point of the orbit, and the forcing has zero mean.
+
+**Proof.** Differentiate under the integral, exchange the mixed derivative (χ is C²), integrate by parts in s (the boundary term vanishes because the curves are closed), and use the derivative of the level condition in u together with the Hamilton equations. No turning points appear, because the closed curve is smooth in the (χ, p) plane.
+
+**What this does not give.**
+
+1. The family of closed frozen orbits is a hypothesis. For a magnetic well it should follow from the dependence of the frozen flow on initial data and the implicit function theorem at a regular trapped orbit; this is not proved.
+2. The canonical coordinates are a hypothesis of the setting. The statement that the Littlejohn equations in a vacuum field take this form in coordinates (α, β, χ) with B = ∇α × ∇β = ∇χ is not a Lean statement (`rate_reduced` is its coordinate-free part).
+3. The action here is ∮ p dχ. It is not identified in Lean with the first-well action ∫ √(2(h − |B|)) dl of the earlier notes (they agree up to the factor from the two legs and the mass normalization by the substitution dχ = |B| dl, p = m v∥/|B|; informal).
+4. The hypotheses `diff` and `forcing` of `Segment` on the perturbed orbit need dI near the frozen orbit and a Lipschitz constant ℓ, which contains second derivatives of J (item 2 of the next section).
 
 ## Scales on QA2R (numerical observation, untrusted)
 
@@ -96,7 +115,7 @@ Results: `scripts/dommaschk_kam/results/action_drift_20261221.json` (five runs, 
 
 ## What a many-bounce statement needs
 
-1. **The zero-mean identity in Lean**, in a form that fits `PeriodAveraging.Segment`: differentiability of the first-well action in the labels and the derivative formula. The existing action theory (height derivative, flight-time identity) covers the energy direction only.
+1. **The zero-mean identity on the actual field.** The identity is compiled for the canonical system with a supplied family of closed orbits (`LoopAction.zero_mean`). Still needed: the C² family of closed frozen orbits near a regular trapped orbit, the canonical form of the vacuum guiding-centre equations, and the identification of ∮ p dχ with the first-well action.
 2. **Constants in adapted coordinates.** ℓ is a Lipschitz constant of dJ·(drift), which contains second derivatives of the action and of the label map. The tube of N-216 gives the label a Lipschitz constant only. A C² tube (second variational equation) or a certified enclosure of the action gradient is needed.
 3. **Every precession phase.** The banana moves toroidally through a whole field period. The action brackets on the two faces must hold at every phase (N-212 has the abstract theorem; N-206 certifies one phase window of width 2⁻¹⁸).
 4. **A radial window wider than the banana.** The first-order oscillation of J is about 4,000 ε, against the margin 249/250000 of N-206. At the illustrative electron scale the window must be about 30 times wider in action than the certified strip. The two tori of C1 are about 125 strip widths apart, and in the screen the orbit uses about 6 % of the gap between them over three field periods, so there is room in position. Whether the action brackets on the two tori hold at every phase is not tested.
@@ -105,7 +124,7 @@ Results: `scripts/dommaschk_kam/results/action_drift_20261221.json` (five runs, 
 ## Reproduction
 
 ```bash
-lake build PlasmaLean.Theory.Kinetic.VacuumParallel PlasmaLean.Theory.Kinetic.PeriodAveraging
+lake build PlasmaLean.Theory.Kinetic.VacuumParallel PlasmaLean.Theory.Kinetic.PeriodAveraging PlasmaLean.Theory.Kinetic.LoopAction
 cd scripts/dommaschk_kam
 ../../.venv-ws/bin/python screen_action_drift.py --selftest
 ../../.venv-ws/bin/python screen_action_drift.py --eps 6.7e-6 2e-5 6e-5 --bounces 6 --output six.json
@@ -120,5 +139,5 @@ The screen is double precision and unvalidated; the gradient of |B| uses fourth-
 
 - The screen shows the orbit between tori C and A at every sampled phase. Do the first-well actions on C and on A bracket the orbit's action at every toroidal phase, and with what margin? (Decides whether item 3 is a finite certificate on the present field.)
 - Is there a corrected action whose turning-point values are constant to second order over a precession circuit? The uncorrected turning-point values move by about 830 ε in 60 bounces.
-- Can the zero-mean identity be proved without Clebsch coordinates, from `rate_reduced` and a flow label?
+- Can the canonical form be replaced by a coordinate-free statement, from `rate_reduced` and a flow label, so that `zero_mean` applies to the field without Clebsch coordinates?
 - Deeper wells have narrower bananas (N-214); which height class should a first population use?
