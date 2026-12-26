@@ -66,7 +66,7 @@ open Set Fields Vacuum Forms CoilControl SmoothBoundary PhaseData
 
 theorem vacuum_jet_mem (s : CurvedFace) (n : ℕ)
     (out : s.Outward (core s.R s.z))
-    (cp : IsCompact (closure (core s.R s.z))) (ext : NeumannSolvable s)
+    (cp : IsCompact (closure (core s.R s.z)))
     {Ω : Set Space} {H : Space → Space} (radius : ∀ a u, 0 < s.R a u)
     (thin : ∀ x ∈ closure (core s.R s.z), Metric.infDist x mirrorAxis < 1)
     (sc : closure (core s.R s.z) ⊆ Ω) (vac : VacuumField Ω H)
@@ -74,7 +74,7 @@ theorem vacuum_jet_mem (s : CurvedFace) (n : ℕ)
     jet K n H ∈ loopSpan K n μ := by
   let _ : CompactSpace ↥angularCell :=
     isCompact_iff_compactSpace.mp (isCompact_Icc.prod isCompact_Icc)
-  obtain ⟨f,a,cc,cu,cv,ca,eq⟩ := s.vacuum_layer out cp ext radius thin sc vac inc hp
+  obtain ⟨f,a,cc,cu,cv,ca,eq⟩ := s.incident_layer out cp radius thin sc vac inc hp
   have os : IsOpen (core s.R s.z) :=
     s.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn _
   have small : ∀ x ∈ K, Metric.infDist x mirrorAxis < 1 :=

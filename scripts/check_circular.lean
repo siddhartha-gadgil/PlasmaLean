@@ -701,6 +701,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.chart_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.sheet_split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.exterior_normalized

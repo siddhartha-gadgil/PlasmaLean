@@ -51,7 +51,7 @@ theorem CoerciveShellStack.incident {R z S w : ℝ → ℝ → ℝ} {F G : Space
         IsCompact (closure (core s.R s.z)) ∧ closure (core s.R s.z) ⊆ Ω ∧
         (∀ y ∈ closure (core s.R s.z), infDist y mirrorAxis < 1) ∧
         ∃ K : Set Space, IsCompact K ∧ K ⊆ core s.R s.z ∧ closure (core S w) ⊆ interior K ∧
-          (NeumannSolvable s → ∀ [CompactSpace ↥K] (n : ℕ), jet K n H ∈ loopSpan K n μ) ∧
+          (∀ [CompactSpace ↥K] (n : ℕ), jet K n H ∈ loopSpan K n μ) ∧
           ∃ V : Set Space, IsOpen V ∧ range i.toTestFace.map ⊆ V ∧ V ⊆ K ∧
             CoerciveShells j p q μ L i V τ ∧
             ∀ A c, WallShell i.toClockFace V A c → closure (core A c) ⊆ K := by
@@ -70,8 +70,8 @@ theorem CoerciveShellStack.incident {R z S w : ℝ → ℝ → ℝ} {F G : Space
     fun A c w => (closed A c w).trans subset_closure⟩
   · rw [← ei]
     exact nest.trans (interior_maximal subset_closure oa)
-  · intro ext _ n
-    exact s.vacuum_jet_mem n os cs ext rs ts sc vh inc pm
+  · intro _ n
+    exact s.vacuum_jet_mem n os cs rs ts sc vh inc pm
 
 end Persist
 end PlasmaLean.Circular.Construction.Flow

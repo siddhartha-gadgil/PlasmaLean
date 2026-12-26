@@ -6679,6 +6679,14 @@ If the auxiliary exterior Neumann problem is solvable, [the incident jet](https:
 
 The targeted rebuild checked 35 modules with warnings treated as errors. The axiom audit passed for 15,977 project declarations across 2,254 modules.
 
+### 26 December 2026 — Removing the auxiliary Neumann problem
+
+[The interior Green identity](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingInteriorGreen.lean) writes the gradient as a double layer plus a single layer whose density has integral zero. [Integration by parts in the angles](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingCharge.lean) converts the second term to a continuous dipole density. Resolving the resulting vector into [three coordinate frames](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingMomentFrames.lean) allows the density to vanish without choosing a direction at its zeros.
+
+[The incident layer](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingIncidentLayer.lean) now supplies both jet membership and the representation used in the pressure proof. The enclosing surface requires no exterior Neumann solve. The plasma face still requires one. The shape derivative, Fredholm conditions and physical pressure equation remain to be justified.
+
+The targeted rebuild checked 27 modules with warnings treated as errors. The axiom audit passed for 16,001 project declarations across 2,260 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.

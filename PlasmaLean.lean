@@ -2539,6 +2539,12 @@ public import PlasmaLean.Design.CircularStackMeridian
 public import PlasmaLean.Design.CircularStackMeridianOrientation
 public import PlasmaLean.Design.CircularStackMeridianPeriod
 public import PlasmaLean.Design.CircularMovingVacuumLayer
+public import PlasmaLean.Design.CircularMovingCharge
+public import PlasmaLean.Design.CircularMovingChargeMoment
+public import PlasmaLean.Design.CircularMovingInteriorGreen
+public import PlasmaLean.Design.CircularMovingVacuumMoment
+public import PlasmaLean.Design.CircularMovingMomentFrames
+public import PlasmaLean.Design.CircularMovingIncidentLayer
 public import PlasmaLean.Design.CircularMovingVacuumPressure
 public import PlasmaLean.Design.CircularMovingNewtonMass
 public import PlasmaLean.Design.CircularMovingSheetTensor

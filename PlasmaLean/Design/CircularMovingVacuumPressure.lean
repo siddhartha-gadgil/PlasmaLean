@@ -5,7 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularMovingVacuumLayer
+public import PlasmaLean.Design.CircularMovingIncidentLayer
 
 /-! # Conditional coil pressure correction for incident vacuum fields -/
 
@@ -49,7 +49,7 @@ theorem vacuum_pressure
     (df : HasFDerivAt F ((L.coprod P).coprod D) (0,h)) (fred : L.IsFredholm)
     {H : Space → Space} (hh : (h : Jet K n) = jet K n H)
     (s : CurvedFace) (out : s.Outward (core s.R s.z))
-    (cp : IsCompact (closure (core s.R s.z))) (ext : NeumannSolvable s)
+    (cp : IsCompact (closure (core s.R s.z)))
     {Ω : Set Space} (radius : ∀ a u, 0 < s.R a u)
     (thin : ∀ x ∈ closure (core s.R s.z), Metric.infDist x mirrorAxis < 1)
     (sc : closure (core s.R s.z) ⊆ Ω) (vac : VacuumField Ω H)
@@ -97,7 +97,7 @@ theorem vacuum_pressure
           (z : Jet K n) = jet K n (volumeField μ (totalCurrent m ρ b)) := by
   let _ : CompactSpace ↥angularCell :=
     isCompact_iff_compactSpace.mp (isCompact_Icc.prod isCompact_Icc)
-  obtain ⟨f,a,cc,cu,cv,ca,eq⟩ := s.vacuum_layer out cp ext radius thin sc vac inc hp
+  obtain ⟨f,a,cc,cu,cv,ca,eq⟩ := s.incident_layer out cp radius thin sc vac inc hp
   have os : IsOpen (core s.R s.z) :=
     s.emb.periodicTorus.isCompact_range_torusMap.isClosed.isOpen_compl.pathComponentIn _
   have small : ∀ x ∈ K, Metric.infDist x mirrorAxis < 1 :=
