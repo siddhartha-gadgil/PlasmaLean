@@ -1709,6 +1709,13 @@ For a classical corrected dipole, \lean{MovingAdjointTest}{adjoint_formula} give
 
 If every such pairing vanishes, $Z_g$ vanishes on an open patch and exterior continuation forces its boundary flux to vanish. This is the zero functional case of \lean{MovingAdjointTest}{adjoint_test}. The linked control and the middle variation then remove the remaining obstruction as above. The theorem allows periodic $C^2$ displacements on both faces. It assumes the shape fields, row identities and point test, together with the $C^1$ pressure map at a base zero, its stated derivative, the Fredholm and index hypotheses, nondegeneracy of the pairing, and the geometric, middle and longitude response data above.
 
+\paragraph{Deriving the middle variation test.}
+For an inner displacement alone the second displacement is zero. The trace relations then give zero normal flux on both sides of the outer face. Exterior Neumann uniqueness gives zero trace of the entire exterior variation (\lean{MovingShapeZero}{ShapeTrace.zero_flux}, \lean{MovingShapeZero}{HarmonicSide.zero_neumann}). Write $T$ for the marked parametrization of the outer face in the shell coordinates and $S$ for its parametrization in the exterior coordinates. Choose $p(q)$ with $S(p(q))=T(q)$. For the shell variation $Z$ the second pressure row $r_2$ therefore gives
+\[
+ Z(T(q))\cdot X(T(q))=-r_2(p(q)).
+\]
+This gives the middle test with its sign and change of parameters. The choice of $p$ is used only pointwise. The shell potential supplies the tangential primitive, and the inner trace gives the remaining flux equation (\lean{MovingShellTest}{shell_test}). Thus \lean{MovingRowPressure}{row_pressure} derives the middle test when $T$ marks the actual shell field and the shell variations for inner displacements extend as $C^2$ fields to a neighbourhood of the closed shell. It also requires the outer displacement and second row to take zero to zero.
+
 \paragraph{Weak exterior solutions and classical traces.}
 Let $E$ be the closed exterior and let $\mathcal G$ be the closed span in $L^2(E)$ of the restrictions of $\nabla\phi$ for $\phi\in C_c^2(\mathbb R^3)$. For $F\in L^2(E)$ the orthogonal projection $b$ onto $\mathcal G$ is the unique element of $\mathcal G$ with
 \[
@@ -1729,5 +1736,30 @@ Projection gives an $L^2$ class. Point evaluation, the classical traces used in 
  v'(0)h=S_0\bigl(b'(0)h+(A'(0)h)v(0)\bigr)
 \]
 by \lean{MovingNeumannSeries}{solve_local}. If $b(0)=0$ the last term drops out (\lean{MovingNeumannSeries}{solve_tangent}). Taking $S_0$ to be the gradient projection and $b'(0)h$ equal to the curl lift above yields the weak transport solution as the derivative (\lean{MovingWeakVariation}{weak_variation}). Applying this formula to the pressure map requires bounds for the reference solver and $C^1$ dependence of the pulled back data in spaces controlling the pressure traces.
+
+\paragraph{Testing a weak correction without its trace.}
+A weak dipole correction suffices for the adjoint calculation if the exterior shape field $Z_g=\nabla a$ has the classical traces above. The key point is that $Z_g\in\mathcal G$ (\lean{MovingEnergyGradient}{energy_gradient}). Here $a$ has a $C^1$ extension, tends to zero at infinity and has finite Dirichlet integral on $E$. We need no rate of decay of $a$.
+
+Indeed take $z\in\mathcal G^\perp$. Mollification extends $\int_E z\cdot\nabla f=0$ to all compactly supported $C^1$ functions $f$. Convolve with smooth normalized bumps of radii decreasing to zero. The gradients converge pointwise and are uniformly bounded on a common compact support, so the pairings converge (\lean{MovingEnergyGradientMollify}{compact_test_one}). Now let $\eta$ be a smooth compactly supported function and $\chi$ a smooth cutoff vanishing below one and equal to one for sufficiently large arguments. Test with
+\[
+ f_n=a\,\chi\bigl(n(a^2+\eta^2)\bigr).
+\]
+These functions have compact support since $a$ tends to zero. Boundedness of $t\chi'(t)$ and $2|a\eta|\le a^2+\eta^2$ give
+\[
+ |z\cdot\nabla f_n|\le C\bigl(|z\cdot\nabla a|+|z\cdot\nabla\eta|\bigr)
+\]
+by \lean{MovingEnergyGradientEstimate}{truncated_estimate}. The right side is integrable. Dominated convergence gives zero integral of $z\cdot\nabla a$ on $E\cap\{a^2+\eta^2>0\}$ (\lean{MovingEnergyGradientLocal}{localize_test}). Choosing $\eta=1$ on successively larger balls recovers all of $E$, including the zero set of $a$ (\lean{MovingEnergyGradient}{decaying_test}). Thus $Z_g\perp\mathcal G^\perp$.
+
+Write $B_d=B_{y,u,v}$ and let $b$ be its unique weak correction. Since $Z_g\in\mathcal G$, we may remove the orthogonal projection from $b$ in its pairing with $Z_g$. The divergence theorem applied to $a$ times the compactly supported curl used above gives
+\[
+ \langle b,Z_g\rangle_{L^2(E)}
+   =-\int_{\T^2}(a\circ S)\,\mathcal F(B_d)
+\]
+by \lean{MovingEnergyCurl}{energy_curl} and \lean{MovingWeakPair}{weak_pair}. With $\mathcal R(g_2,B_d)=\int Jg_2(Y\cdot B_d)\circ S$ on the outer face, exterior point recovery now gives \lean{MovingWeakAdjoint}{weak_adjoint},
+\[
+ \mathcal R(g_2,B_d)-\langle b,Z_g\rangle_{L^2(E)}
+   =\frac{\mu_0 M}{4}\,Z_g(y)\cdot(u\times v).
+\]
+The weak correction enters only through the volume pairing. In \lean{MovingWeakPressure}{weak_pressure} one assumes that for $g\in\ker L$ the left side equals $\mathcal B(g,D j_K^n B_d)$. This yields the point test of \lean{MovingRowPressure}{row_pressure} without any boundary regularity hypothesis on $b$. The hypotheses on the classical shape fields, the pressure map and its derivative, the Fredholm pairing and the longitude and linked responses remain.
 
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
