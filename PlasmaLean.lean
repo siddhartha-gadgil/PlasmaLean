@@ -2615,6 +2615,10 @@ public import PlasmaLean.Design.CircularMovingApproxFredholm
 public import PlasmaLean.Design.CircularMovingPressureSymbol
 public import PlasmaLean.Design.CircularMovingPressureEstimates
 public import PlasmaLean.Design.CircularMovingEstimatedEquilibrium
+public import PlasmaLean.Design.CircularMovingControlResponse
+public import PlasmaLean.Design.CircularMovingControlDerivative
+public import PlasmaLean.Design.CircularMovingControlCorrection
+public import PlasmaLean.Design.CircularMovingControlPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
