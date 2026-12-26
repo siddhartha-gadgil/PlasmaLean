@@ -2866,6 +2866,12 @@ public import PlasmaLean.Design.CircularMovingTangentialDifference
 public import PlasmaLean.Design.CircularMovingTangentialSquare
 public import PlasmaLean.Design.CircularMovingSmoothLift
 public import PlasmaLean.Design.CircularMovingSmoothLiftDifference
+public import PlasmaLean.Design.CircularMovingGraphPiola
+public import PlasmaLean.Design.CircularMovingSmoothLiftJoint
+public import PlasmaLean.Design.CircularMovingSmoothLiftLinear
+public import PlasmaLean.Design.CircularMovingSmoothLiftBand
+public import PlasmaLean.Design.CircularMovingSmoothLiftSquare
+public import PlasmaLean.Design.CircularMovingOrbitDifference
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

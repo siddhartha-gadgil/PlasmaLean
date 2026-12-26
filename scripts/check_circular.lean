@@ -255,6 +255,10 @@ import PlasmaLean.Design.CircularMovingRegularEquilibrium
 import PlasmaLean.Design.CircularMovingGraphCurrents
 import PlasmaLean.Design.CircularMovingTangentialSquare
 import PlasmaLean.Design.CircularMovingSmoothLiftDifference
+import PlasmaLean.Design.CircularMovingGraphPiola
+import PlasmaLean.Design.CircularMovingSmoothLiftBand
+import PlasmaLean.Design.CircularMovingSmoothLiftSquare
+import PlasmaLean.Design.CircularMovingOrbitDifference
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2123,3 +2127,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.TangentialTrace.realize_half
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.phaseMass_sum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.damped_difference_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CurrentTraces.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.damped_extension_band
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.damped_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.half_orbit_of_mixed
