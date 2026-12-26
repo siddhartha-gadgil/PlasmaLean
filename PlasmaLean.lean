@@ -2733,6 +2733,15 @@ public import PlasmaLean.Design.CircularMovingLoadRiesz
 public import PlasmaLean.Design.CircularMovingWorkDerivative
 public import PlasmaLean.Design.CircularMovingStrongDerivative
 public import PlasmaLean.Design.CircularMovingSmoothLoads
+public import PlasmaLean.Design.CircularMovingJetPair
+public import PlasmaLean.Design.CircularMovingOrbitMass
+public import PlasmaLean.Design.CircularMovingAtomLoads
+public import PlasmaLean.Design.CircularMovingOrbitEstimate
+public import PlasmaLean.Design.CircularMovingMagneticRepresentation
+public import PlasmaLean.Design.CircularMovingOrbitBilinear
+public import PlasmaLean.Design.CircularMovingOrbitShape
+public import PlasmaLean.Design.CircularMovingPhysicalOrbit
+public import PlasmaLean.Design.CircularMovingPhysicalEquilibrium
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
