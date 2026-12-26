@@ -2843,6 +2843,17 @@ public import PlasmaLean.Design.CircularMovingGraphZeroExtend
 public import PlasmaLean.Design.CircularMovingGraphGreenMatch
 public import PlasmaLean.Design.CircularMovingGraphWeakLoads
 public import PlasmaLean.Design.CircularMovingGraphClassicalFields
+public import PlasmaLean.Design.CircularMovingGraphPrimitive
+public import PlasmaLean.Design.CircularMovingGraphSlice
+public import PlasmaLean.Design.CircularMovingGraphPrimitiveGlue
+public import PlasmaLean.Design.CircularMovingGraphClosedSides
+public import PlasmaLean.Design.CircularMovingGraphSidePatch
+public import PlasmaLean.Design.CircularMovingGraphExteriorAverage
+public import PlasmaLean.Design.CircularMovingGraphExteriorLimit
+public import PlasmaLean.Design.CircularMovingGraphPotential
+public import PlasmaLean.Design.CircularMovingGraphClassical
+public import PlasmaLean.Design.CircularMovingGraphHarmonicSides
+public import PlasmaLean.Design.CircularMovingGraphHarmonicShape
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
