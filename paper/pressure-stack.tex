@@ -2333,7 +2333,31 @@ Writing $W(B,h,u)=\int_{\T^2}Jh\,B\cdot\nabla u$ with fields evaluated on $S$, t
 \[
  W(B,h(\cdot-te),u)=W(B_t,h,u\circ P_t)
 \]
-for periodic $h$ and differentiable $u$ (\lean{MovingShiftWork}{Translates.shapeWork_transport}). The negative translation here corresponds to reversing time in the mode formula. For either reference field every time derivative of the transported trace is smooth and tangent. For each fixed derivative order the angular bounds needed for the weak work estimate are uniform on $[-1,1]$ (\lean{MovingShiftFrame}{Translates.jet_X}, \lean{MovingShiftFrame}{Translates.jet_Y}, \lean{MovingShiftFrame}{RegularTangent.uniform}). The derivative bounds on the rotated energy entries remain open. They require control of the response of the harmonic fields to this transport.
+for periodic $h$ and differentiable $u$ (\lean{MovingShiftWork}{Translates.shapeWork_transport}). The negative translation here corresponds to reversing time in the mode formula. For either reference field every time derivative of the transported trace is smooth and tangent. For each fixed derivative order the angular bounds needed for the weak work estimate are uniform on $[-1,1]$ (\lean{MovingShiftFrame}{Translates.jet_X}, \lean{MovingShiftFrame}{Translates.jet_Y}, \lean{MovingShiftFrame}{RegularTangent.uniform}).
+
+\paragraph{The response on fixed gradient spaces.}
+For each of the three regions $U$, let $\mathcal G_U$ be the closure in $L^2(U;\mathbb R^3)$ of restrictions of gradients of compactly supported $C^2$ functions on space. Write $\Pi_U$ for the orthogonal projection onto this space and put
+\[
+ T_U(t)v=\Pi_U(G_t v),\qquad v\in\mathcal G_U.
+\]
+Since the metric varies only on a fixed compact set, its joint smoothness gives smooth dependence in the uniform norm (\lean{MovingMetricOperator}{metricField_smooth}). Consequently $T_U$ is smooth in operator norm, with $T_U(0)=I$ (\lean{MovingMetricOperator}{metricOperator_smooth}, \lean{MovingMetricOperator}{metricOperator_zero}).
+
+Given classical shape data, denote the pulled gradient of the harmonic potential on $U$ by $v_U(t)$. For the exterior, compact support of the change of variables preserves decay of the potential and finite energy of the gradient. These suffice for membership in $\mathcal G_U$ (\lean{MovingPulledEnergy}{pull_decay}, \lean{MovingPulledEnergy}{pull_mem}, \lean{MovingPulledEnergy}{decaying_gradient_mem}). Testing against a gradient amounts to composing the test potential with the inverse action (\lean{MovingPulledEnergy}{pulledEnergy_test}).
+
+Start with heights $h_j(\cdot-te_j)$ on faces $j=1,2$. Write $W_j(B_t)$ for the work on face $j$ with fixed height $h_j$ and test potential $u$. Then $\langle T_U(t)v_U(t),\nabla u\rangle$ is respectively
+\[
+ W_1(X_{1,t}),\qquad W_2(X_{2,t})-W_1(Y_{1,t}),\qquad -W_2(Y_{2,t})
+\]
+in the core, shell and exterior (\lean{MovingPulledShape}{pulled_inner_test}, \lean{MovingPulledShape}{pulled_shell_test}, \lean{MovingPulledShape}{pulled_outside_test}). For two such responses $v,w$, the magnetic energy is exactly $\sum_U\langle T_U(t)v_U(t),w_U(t)\rangle$ by \lean{MovingPulledShape}{pulled_magnetic}.
+
+\paragraph{Differentiating the boundary loads.}
+For real polynomial heights each individual work term is bounded in the restricted gradient norm. It therefore vanishes on the kernel of restriction and has a unique Riesz representative in $\mathcal G_U$ by \lean{MovingLoadRiesz}{test_riesz} and \lean{MovingLoadRiesz}{testMap_dense}. The same applies to every time derivative of the transported field. Write $z_n(t)$ for the representative obtained from the $n$th derivative. Against each test gradient the derivative of $z_n$ is $z_{n+1}$ (\lean{MovingWorkDerivative}{RegularTangent.work_derivative}). Uniform control of $z_{n+2}$ bounds the quadratic Taylor remainder on the dense test space, hence in Hilbert norm (\lean{MovingStrongDerivative}{strong_remainder}, \lean{MovingStrongDerivative}{strong_derivative}). Thus the load vector $z_0$ is smooth at zero and
+\[
+ \|z_0^{(n)}(0)\|\le D_n\sqrt{P(h_j)}
+\]
+by \lean{MovingSmoothLoads}{RegularTangent.smooth_loads}. Each $D_n$ is independent of the polynomial and the trial cutoff.
+
+The remaining step for the orbit criterion is to combine the signed load vectors with the inverse metric operators near zero, estimate derivatives of the resulting magnetic and area pairings and identify their sum with the rotated entries. The bounds for the load vectors alone do not establish the orbit estimates.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
