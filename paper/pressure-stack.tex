@@ -2028,7 +2028,7 @@ A separate calculation concerns complex modes. If a sesquilinear form is linear 
 \]
 by \lean{MovingFrequencyTranslation}{translatedPair_decay}. Taking $N=s+4$ gives the desired exponent for complex entries.
 
-For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient and multiplicity bounds, prove the estimates for the translated form, and verify the norm comparisons, load estimates and half-order coercivity.
+For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient and multiplicity bounds, prove the estimates for the translated form, and verify the norm comparisons and load estimates. The half-order lower bound for real polynomial heights with shape data is proved below.
 
 \paragraph{Estimating all entries by two operator families.}
 For a first order energy the natural data norm of a mode of frequency $k$ grows like $\sqrt{r_k}$, where $r_k=R(k,0)$. One extra translation derivative accommodates this growth. Put $N=s+5$ and let $F_\nu(t)$, $\nu=1,2$, be two fixed families of bounded complex-valued real bilinear forms on a real normed space $H$, each $C^N$ at zero in operator norm. Suppose $\|x_k\|\le L\sqrt{r_k}$, $\|y_l\|\le L\sqrt{r_l}$, and for each pair of modes we have the simultaneous translation law near zero
@@ -2131,7 +2131,35 @@ Use this twice for the two frame coefficients belonging to $d$. The remaining te
 \[
  C_d\sum_{k\in S} r_k |a_k|^2 .
 \]
-The constant is uniform over finite Fourier sums and all such $\lambda$ for the fixed pair of disjoint faces and direction. To apply the dual test criterion, one still needs to realize its coefficient pairings by these projected polynomials with the required coefficient bound and verify the area comparison in the chosen coordinates.
+The constant is uniform over finite Fourier sums and all such $\lambda$ for the fixed pair of disjoint faces and direction.
+
+\paragraph{Coercivity for real polynomial displacements.}
+For a real height $h(q)=\sum_{k\in S}a_k e^{ik\cdot q}$ we can construct just the two tests needed for the lower bound. First, the area density $J$ has a positive minimum on the angular cell, so \lean{MovingPolynomialMass}{poly_mass} gives
+\[
+ (2\pi)^2\sum_{k\in S}|a_k|^2
+ =\int_{\T^2}h^2\le C[h,h]\le CE.
+\]
+This controls the constant mode, which disappears under either derivative. For $\nu=1,2$ take
+\[
+ w_\nu=\operatorname{Re}\sum_{k\in S}\frac{i k_\nu a_k}{r_k}e^{ik\cdot q},
+ \qquad M_\nu=\sum_{k\in S}\frac{k_\nu^2|a_k|^2}{r_k}.
+\]
+Since $\partial_\nu h$ is real, taking the real part commutes with pairing against it. In Parseval's formula conjugation of one factor gives the positive sign. In angular measure, without the area density, the result is
+\[
+ \int_{\T^2}w_\nu\,\partial_\nu h=(2\pi)^2 M_\nu,\qquad
+ \sum_{k\in S}r_k\left|\frac{i k_\nu a_k}{r_k}\right|^2=M_\nu
+\]
+by \lean{MovingPolynomialTest}{polynomial_test_fst}, \lean{MovingPolynomialTest}{polynomial_test_snd} and \lean{MovingPolynomialCoercivity}{dual_mode_mass}. Thus the lift costs at most $C_\nu M_\nu$. The tested estimate gives $(2\pi)^4 M_\nu^2\le3 C_\nu M_\nu E$, hence $M_\nu\le3 C_\nu E/(2\pi)^4$ including when $M_\nu=0$ (\lean{MovingPolynomialCoercivity}{mode_bound}). Now
+\[
+ \sum_{k\in S}r_k|a_k|^2\le3\left(\sum_{k\in S}|a_k|^2+M_1+M_2\right)
+\]
+by \lean{MovingPolynomialCoercivity}{split_mass}.
+
+Fix outward oriented faces with compact core closures, the inner core containing the reference point on the circle and its closure lying in the outer core. For real heights with coefficients $a,b$ on the two faces and given \texttt{ShapeDerivative} data, \lean{MovingPolynomialCoercivity}{polynomial_coercivity} therefore proves
+\[
+ \sum_{k\in S}r_k|a_k|^2+\sum_{k\in T}r_k|b_k|^2\le C\mathcal E(x,x).
+\]
+The constant is independent of both frequency sets, the coefficients and the choice of shape data. Application to Galerkin spaces still requires constructing those data and comparing the chosen trial coordinates with these Fourier coefficients.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
