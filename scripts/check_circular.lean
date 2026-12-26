@@ -202,6 +202,8 @@ import PlasmaLean.Design.CircularMovingChartPressure
 import PlasmaLean.Design.CircularMovingVacuumPressure
 import PlasmaLean.Design.CircularMovingSheetExterior
 import PlasmaLean.Design.CircularMovingStackIncident
+import PlasmaLean.Design.CircularMovingShapePressure
+import PlasmaLean.Design.CircularMovingWeakVariation
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -704,6 +706,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.adjoint_formula
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.shape_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.transport_neumann
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.dipole_neumann
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.weak_variation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.sheet_split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.exterior_normalized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.shell_exterior
