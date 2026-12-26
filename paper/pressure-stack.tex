@@ -2771,7 +2771,23 @@ Suppose a reference harmonic correction $g_0$ is given on $\Omega$, normalized a
 \[
  j_{\rm value}+g_0.Y=H\qquad\text{on }\Omega\cap K.
 \]
-Restrict $g_0$ to the new exterior and add the new correction (\lean{MovingGraphContinued}{add_reference}). The resulting field matches the local solution on the moved outer face. Hence \lean{MovingGraphRealizedGraphs}{continued_incident_graphs} gives the prescribed graph realization for all sufficiently small displacements of order $s\ge19$. The reference continuation is an input. The theorem still treats a fixed incident jet and fixed period data.
+Restrict $g_0$ to the new exterior and add the new correction (\lean{MovingGraphContinued}{add_reference}). The resulting field matches the local solution on the moved outer face. Hence \lean{MovingGraphRealizedGraphs}{continued_incident_graphs} gives the prescribed graph realization for all sufficiently small displacements of order $s\ge19$. In this argument continuation of the reference potential is an input.
+
+\paragraph{Transporting the reference correction.}
+There is a way to avoid continuation. Let $U$ be the original closed exterior and suppose
+\[
+ H=I+\nabla a\quad\text{on }U.
+\]
+Here $I$ is a fixed incident field of class $C^2$ and vacuum on $\operatorname{int}K$. The potential $a$ is supplied as a normalized harmonic side with finite gradient energy on $U$. Require the previous local $C^{14}$ background regularity, vacuum equations on each relevant side in $\operatorname{int}K$ and reference traces, so $H$ is tangent on the original outer face.
+
+Write $W$ for the correction relative to $I$ on the new exterior, represented locally by $R-I$ and away from the motion by $\nabla a+v$ for the exterior weak correction $v$ (\lean{MovingGraphRelative}{relative_correction}). The segment argument now uses $I$ alone. Subtract the transported gradient of $a$ from $W$ to obtain
+\[
+ Z=W-\nabla(a\circ\Psi^{-1})
+   =\widetilde{I+v}-I\qquad\text{almost everywhere on }\Psi(U).
+\]
+The change of variables preserves the gradient identity and finite energy for the transported reference potential (\lean{MovingGraphCarry}{RegularMove.carry}, \lean{MovingGraphCarry}{RegularMove.carry_integrable}). Consequently $Z$ has a primitive $u$ by the completed gradient argument. At infinity $Z$ agrees almost everywhere with $v$, so $u$ has a common limit $b$ (\lean{MovingGraphCarry}{far_decay}). The desired potential is $u-b+a\circ\Psi^{-1}$. Its gradient is $W$, and the divergence equation for $W$ gives harmonicity (\lean{MovingGraphRelativeRealization}{relative_realization}). The harmonicity of $a\circ\Psi^{-1}$ separately is unnecessary.
+
+For a fixed jet with value $I$ throughout $K$, \lean{MovingGraphIncident}{incident_graphs} therefore supplies the graph realization for all sufficiently small displacements of order $s\ge19$. This theorem requires the reference harmonic correction only on the original closed exterior. Its existence and the dependence of the traces on varying data remain separate issues.
 
 \paragraph{A criterion at the pressure order.}
 Consider one coordinate trace $T$ and a gradient $v$ in the reference region. Let $F_d(t)$ be the pullback of $v$ under a domain-preserving shift translating the face in direction $d$. Write $\delta_h F(t)=F(t+h)-F(t)$. Suppose that for each coordinate direction,
@@ -2854,7 +2870,18 @@ $|\det A| A^{-1} A^{-\mathsf T}$ (\lean{MovingOrbitTensor}{DyProfile.tensor}). A
 \paragraph{Order eighteen for the tangential derivatives.}
 Take $s=19$, $n=18$ and $q=14$. Require $C^{19}$ backgrounds on open neighbourhoods of the respective closed sides intersected with $\operatorname{int} K$, with the same vacuum and trace data as in the graph construction. The four collar orders are exactly $n-q$. The paired shifts now yield the square estimate for all three pulled corrections (\lean{MovingOrbitStack}{ShiftEnergy.stack}). Applying the trace criterion to the two axes gives the order eighteen bounds (\lean{MovingOrbitStack}{SharpOrbit.traces}). The weak cross product estimate supplies the coordinate trace functionals to which these bounds apply (\lean{MovingOrbitStack}{SharpCoordinates.realized}).
 
-In \lean{MovingOrbitRecovery}{graph_stack_sharp}, for each sufficiently small displacement, the same three corrections have the weak field identities, the compact set recovery and the following additional property. For each tangential direction on each of the four incident sides there is a scalar trace of spectral order eighteen whose real coefficients agree with those of the coordinate derivative of the weak correction potential. This gives the order required for pressure for those reference derivatives. Identifying the complete physical traces and proving their differentiability in the parameters are further steps.
+In \lean{MovingOrbitRecovery}{graph_stack_sharp}, for each sufficiently small displacement, the same three corrections have the weak field identities, the compact set recovery and the following additional property. For each tangential direction on each of the four incident sides there is a scalar trace of spectral order eighteen whose real coefficients agree with those of the coordinate derivative of the weak correction potential. The physical meaning follows by lifting angular tests and evaluating the face integral on the recovered representative (\lean{MovingOrbitTraceLift}{angular_lift}, \lean{MovingOrbitTraceGauss}{RealizedCoordinates.classical}). Given the recovered physical fields on a common neighbourhood as above, let $B$ denote the corresponding reference field and $P$ its physical counterpart. With $K'=\Psi\circ\kappa$, the function
+\[
+ q\longmapsto P(K'(q))\cdot DK'(q)e-B(\kappa(q))\cdot D\kappa(q)e
+\]
+is the synthesis of a sequence of order eighteen for each $e$ and each of the four incident sides (\lean{MovingOrbitTracePhysical}{RealizedCoordinates.physical}, \lean{MovingOrbitTraceStack}{RegularMove.sharp_physical}). This identifies the tangential correction in physical coordinates. The Cartesian traces and parameter derivatives require further arguments.
+
+\paragraph{An abstract parameter argument.}
+A subspace can be presented as the range of an injective continuous linear map $J:Y\to F$ from a Banach space (\lean{MovingOrbitBanach}{Presented}). Suppose the family of bounded operators $M(x)$ on a Banach space $F$ depends continuously and linearly on a coefficient $x$ in another Banach space and preserves $J(Y)$. The induced action on $Y$ is bounded by the closed graph argument. Given $C^1$ data $x(p),b(p)$ at zero with $M(x(0))=1$, the equation
+\[
+ M(x(p))u=Jb(p)
+\]
+has a unique solution $u=Jv(p)$ near zero, with $v$ of class $C^1$ at zero (\lean{MovingOrbitSolve}{Presented.solve}). Moreover a linear observation specified by bounded coefficient functionals and realized at spectral order eighteen for every element of the Banach space is bounded into that spectral space (\lean{MovingOrbitSolve}{spectral_observation}). For the graph problem one must still exhibit spaces preserved by the physical action and check differentiability of the data in them.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
