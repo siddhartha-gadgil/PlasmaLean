@@ -2712,6 +2712,10 @@ public import PlasmaLean.Design.CircularMovingSpectralConvolution
 public import PlasmaLean.Design.CircularMovingSmoothMultiplier
 public import PlasmaLean.Design.CircularMovingSmoothArea
 public import PlasmaLean.Design.CircularMovingSpectralEquilibrium
+public import PlasmaLean.Design.CircularMovingAlgebraConvolution
+public import PlasmaLean.Design.CircularMovingSpectralAlgebra
+public import PlasmaLean.Design.CircularMovingSpectralTrace
+public import PlasmaLean.Design.CircularMovingCartesianEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
