@@ -2161,6 +2161,28 @@ Fix outward oriented faces with compact core closures, the inner core containing
 \]
 The constant is independent of both frequency sets, the coefficients and the choice of shape data.
 
+\paragraph{The reverse energy bound.}
+Write $P(h)=\sum_{k\in S} r_k|a_k|^2$. To control the energy from above, consider a tangent reference field $B$ and the shape field $Z$ on one side of a face with inward unit normal $N$. Lift the three Cartesian components of $h(N\times B)$ to compactly supported $C^2$ functions $f_j$ vanishing on the other face, with
+\[
+ \sum_{j=1}^3\int_{\mathbb R^3}|\nabla f_j|^2\le C P(h).
+\]
+This follows by the curved collar construction for the smooth frame fields (\lean{MovingCrossLift}{cross_lift_X}, \lean{MovingCrossLift}{cross_lift_Y}). Since $B\cdot N=0$, we have $(N\times Z)\cdot(N\times B)=Z\cdot B$. With $e_j$ the Cartesian unit vectors, \lean{MovingCrossWork}{cross_work} therefore gives the positive sign in
+\[
+ W=\int_{\T^2}Jh\, Z\cdot B
+   =\sum_{j=1}^3\int_{\T^2}\mathcal F\bigl(f_j(Z\times e_j)\bigr).
+\]
+The field $Z$ is curl free in the adjacent region $D$, so $\operatorname{div}(Z\times e_j)=0$ there. The divergence theorem and Cauchy--Schwarz bound the square of each flux integral by
+\[
+ \left(\int_{\mathbb R^3}|\nabla f_j|^2\right)\int_D |Z|^2
+\]
+(\lean{MovingCrossGauss}{core_cross_gauss}, \lean{MovingCrossGauss}{shell_cross_gauss}, \lean{MovingCrossGauss}{exterior_cross_gauss}). In the shell the other flux vanishes, and in the exterior compact support removes the boundary at infinity.
+
+With $E=\mathcal E(x,x)$ this yields $|W|\le E/8+C P(h)$ by \lean{MovingWorkBound}{work_bound}. The four work terms in the magnetic pairing therefore cost at most $E/2+C(P(h_1)+P(h_2))$ in total. The upper area bound and Parseval give $[h,h]\le C P(h)$ by \lean{MovingPolyMassUpper}{poly_mass_upper}. Absorbing $E/2$ proves the upper bound in \lean{MovingPolynomialUpper}{polynomial_upper}. Combined with the lower bound, this gives
+\[
+ c\bigl(P(h_1)+P(h_2)\bigr)\le\mathcal E(x,x)\le C\bigl(P(h_1)+P(h_2)\bigr)
+\]
+for all real polynomial displacements admitting the shape data above. This controls the diagonal size of the energy matrix. Decay away from the diagonal still requires a separate argument.
+
 \paragraph{Real coordinates and loads on two faces.}
 Choose a finite frequency set $S=-S$ for both faces. On each face take one real coordinate $z_k$ per signed frequency and set
 \[
