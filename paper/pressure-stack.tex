@@ -2199,7 +2199,21 @@ Synthesize $h_{s,b}(x)$ as the real part of the Fourier series with coefficients
 
 For $s\ge2$ and any sequence of symmetric finite sets $S_n$, \lean{MovingSpectralTrials}{DerivativeBounds.of_spectral} gives the derivative bounds on $P_n=\operatorname{ran}U_{S_n}$ with this $T$, assuming the same geometry, shape data on the full space, symmetric energy identity, matrix decay and load conditions. The finite trial argument at $s=2$ makes no claim of $C^2$ regularity for arbitrary sequences.
 
-To apply the paired equilibrium theorem one must still relate the combined Hilbert norm to the maximum norm on the product of the two face spaces and transport the operators and estimates. One also needs faithful evaluation on the full spaces, the required coverage of smooth tests, a suitable exhausting trial family, and the weighted load bound for the actual densities including the area factors. The physical shape data, trace products and matrix estimates remain to be constructed or verified.
+\paragraph{Separate face spaces and recovery.}
+Let $D$ split the two sequences in $\mathcal H$ into the product of two scalar $\ell^2$ spaces with the maximum norm. This is a continuous linear equivalence satisfying
+\[
+ \|Dx\|_{\max}^2\le\|x\|^2
+ =\|(Dx)_0\|^2+\|(Dx)_1\|^2\le2\|Dx\|_{\max}^2
+\]
+by \lean{MovingSeparate}{separate}, \lean{MovingSeparate}{component_norm_sq}, \lean{MovingSeparate}{separate_upper} and \lean{MovingSeparate}{separate_lower}. Take $S_n=[-n,n]^2\cap\mathbb Z^2$. Truncation converges in norm (\lean{MovingSpectralDensity}{truncation_tendsto}), and the ranges of $D U_{S_n}$ are finite dimensional, increasing and have dense union (\lean{MovingSeparate}{pairTrials_finite}, \lean{MovingSeparate}{pairTrials_mono}, \lean{MovingSeparate}{pairTrials_dense}). The theorem \lean{MovingPairTrials}{DerivativeBounds.of_surface_pair} gives the derivative estimates directly on these product spaces with $T$ acting separately on each face. The two reverse squared norm estimates now cost a factor of two. The geometric, shape, energy, matrix decay and load hypotheses remain.
+
+Write $H_t u$ for synthesis on a single face at order $t$. For $t\ge4$ uniform summability permits integration of the series term by term (\lean{MovingSpectralRecovery}{faceMean_series}). The real load of $H_t u$ at $k$ equals $(2\pi)^2 r_k^{-t}u_k$, so evaluation at all angles determines the entire sequence (\lean{MovingSpectralRecovery}{realLoad_synthesis}, \lean{MovingSpectralRecovery}{synthesis_injective}). The inclusion preserves traces, $H_t(Tu)=H_{t+1}u$ (\lean{MovingSpectralLoads}{synthesis_loseOne}).
+
+For displacement order $s=t+1$ the load estimate now follows whenever the density itself is $f=H_t u$. For symmetric $S$,
+\[
+ \sum_{k\in S}r_k^{2t}|\widehat f(k)|^2=\sum_{k\in S}u_k^2\le\|u\|^2.
+\]
+Enlarging $S$ to $S\cup(-S)$ gives the inequality for arbitrary finite sets (\lean{MovingSpectralLoads}{loadMass_synthesis_eq}, \lean{MovingSpectralLoads}{loadMass_synthesis}). For two faces the sum is bounded by the combined squared Hilbert norm (\lean{MovingSpectralLoads}{loadMass_height}). Applying this to the area pairing requires representing the densities \emph{after} multiplication by the area factors at order $t$. Coverage of smooth tests, the physical shape data, trace products and matrix decay still require proof.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
