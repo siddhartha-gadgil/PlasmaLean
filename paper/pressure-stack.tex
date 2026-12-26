@@ -2577,6 +2577,27 @@ Projection of $\operatorname{curl} A_U$ onto $\mathcal G_U$ gives the unique wea
 \paragraph{Nonlinear weak corrections on the graph family.}
 For the moving metric the local background fields of \lean{MovingGraphLocalStack}{graph_stack_local} are still required. At displacement order $s\ge7$, the extension and domain construction gives a jointly $C^3$ displacement family (\lean{MovingGraphExtensionOrder}{pair_extension_order}, \lean{MovingGraphNormalDomains}{graph_domains_order}). This supplies the spatially $C^2$ metric needed for inversion. Theorem \lean{MovingGraphNormalCartesian}{correction_collar} now gives the Cartesian derivative result on fixed collars. In \lean{MovingGraphNormalStack}{graph_stack_local_h1} all three weak corrections have this regularity at every sufficiently small displacement, on all four incident sides. These conclusions leave open the construction of classical harmonic representatives and the required differentiability of the physical traces into the pressure space.
 
+\paragraph{Interior recovery by a compact Newtonian test.}
+Consider a locally integrable scalar $u$ with $\int u\Delta\phi=\int f\phi$ for compactly supported $C^3$ tests in $U$. Take $f$ continuous with compact support in space. We wish to test against the Newtonian kernel at $y$. There are two difficulties, the singularity at $y$ and the tail outside $U$. A single radial profile deals with both. Put $z=|x|^2$ and take
+\[
+ F(x)=\begin{cases}(35-35z+21z^2-5z^3)/16&z\le1,\\
+ 1/|x|&z>1.\end{cases}
+ \qquad G(x)=\tfrac{105}{8}\max(1-z,0)^2.
+\]
+Then $F$ is $C^3$, $-\Delta F=G$ and $\int G=4\pi$ (\lean{MovingGraphNewtonSmooth}{regular}, \lean{MovingGraphNewtonSmooth}{div_Y}, \lean{MovingGraphNewtonSmooth}{mass_G}). Write $F_r(x)=r^{-1}F((x-y)/r)$ and $G_r(x)=r^{-3}G((x-y)/r)$. For $0<r\le R$ the difference $F_r-F_R$ is supported in the closed ball of radius $R$ about $y$ and has Laplacian $G_R-G_r$ (\lean{MovingGraphNewtonTest}{probe_support}, \lean{MovingGraphNewtonTest}{probe_div}).
+
+Fix $R>0$. Testing and letting $r$ decrease to zero gives
+\[
+ 4\pi u(y)=\int uG_R-\int f(x)\bigl(|x-y|^{-1}-F_R(x)\bigr)\,\dd x
+\]
+for almost every $y$ with $\overline B(y,R)\subset U$ (\lean{MovingGraphPoisson}{WeakPoisson.ae}). Here $\int uG_r\to4\pi u(y)$ by Lebesgue differentiation (\lean{MovingGraphLebesgue}{scaled_ae}), and the potential converges by local integrability of the kernel and dominated convergence (\lean{MovingGraphNewtonLimit}{potential_limit}). For $C^1$ data $f$ the right side is $C^1$ in $y$ (\lean{MovingGraphPoisson}{recover_regular}).
+
+For $v\in\mathcal G_U$ with weak divergence zero in the identity metric, each component extended by zero satisfies this test equation in $U$ with $f=0$. Indeed, for a constant vector $e$ one has
+\[
+ e\Delta\phi=\nabla(e\cdot\nabla\phi)+\operatorname{curl}(e\times\nabla\phi).
+\]
+Weak divergence kills the first pairing and membership in the gradient closure kills the second (\lean{MovingGraphWeakHarmonic}{component_poisson}). Thus for measurable $U$ and each $R>0$ there is a globally $C^1$ field $W_R$ agreeing almost everywhere with $v$ where $\overline B(y,R)\subset U$ (\lean{MovingGraphWeakHarmonic}{interior_recovery}). This applies to the linearized weak fields. The agreement region shrinks away from the boundary for fixed $R$, so this step leaves the classical traces at the faces open.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
