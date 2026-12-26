@@ -2753,6 +2753,12 @@ public import PlasmaLean.Design.CircularMovingMeridionalGraph
 public import PlasmaLean.Design.CircularMovingGraphResponse
 public import PlasmaLean.Design.CircularMovingIncidentRealized
 public import PlasmaLean.Design.CircularMovingMaterialEquilibrium
+public import PlasmaLean.Design.CircularMovingGraphDiffeo
+public import PlasmaLean.Design.CircularMovingGraphEmbeddingCollar
+public import PlasmaLean.Design.CircularMovingGraphEmbedding
+public import PlasmaLean.Design.CircularMovingSynthesisJoint
+public import PlasmaLean.Design.CircularMovingGraphExtension
+public import PlasmaLean.Design.CircularMovingGraphDomains
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
