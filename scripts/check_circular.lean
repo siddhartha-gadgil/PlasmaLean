@@ -220,6 +220,7 @@ import PlasmaLean.Design.CircularMovingCompactEquilibrium
 import PlasmaLean.Design.CircularMovingGalerkinEquilibrium
 import PlasmaLean.Design.CircularMovingDerivativeEquilibrium
 import PlasmaLean.Design.CircularMovingFrequencyReal
+import PlasmaLean.Design.CircularMovingOperatorDecay
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -722,6 +723,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.operator_decay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.neumann_decay
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.DerivativeBounds.of_fourier
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.folded_entry
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.translatedPair_decay
