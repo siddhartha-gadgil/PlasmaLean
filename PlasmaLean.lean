@@ -2920,6 +2920,11 @@ public import PlasmaLean.Design.CircularMovingGraphCascadeWindow
 public import PlasmaLean.Design.CircularMovingGraphCascadeCorrection
 public import PlasmaLean.Design.CircularMovingConeOrbit
 public import PlasmaLean.Design.CircularMovingGraphCascadeSides
+public import PlasmaLean.Design.CircularMovingGraphLocalVector
+public import PlasmaLean.Design.CircularMovingGraphWindowIntegral
+public import PlasmaLean.Design.CircularMovingGraphLocalSides
+public import PlasmaLean.Design.CircularMovingGraphStackRecovery
+public import PlasmaLean.Design.CircularMovingOrbitDescent
 public import PlasmaLean.Design.CircularMovingGraphLocalPoisson
 public import PlasmaLean.Design.CircularMovingGraphLocalRecover
 public import PlasmaLean.Design.CircularMovingMetricOperator
