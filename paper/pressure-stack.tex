@@ -2114,7 +2114,24 @@ The extension is smooth, periodic in $q$, equal to the prescribed polynomial at 
  \le \sum_{k\in S}|a_k|^2
  \left(|b_{r_k}'|^2+r_k^2|b_{r_k}|^2\right)
 \]
-by \lean{MovingFlatCollar}{collar_slice}. Integrating over $\mathbb R$ in $t$ bounds the cost by $C_\rho\sum_{k\in S} r_k|a_k|^2$ by \lean{MovingFlatCollar}{flat_collar}. The constant depends only on the chosen profile. This also bounds each real component. To obtain the lifts above, one must transfer the estimate to the curved collars, including the varying frame coefficients, and arrange vanishing on the other face. The coefficient pairings and area comparison must also be verified for the chosen trial coordinates.
+by \lean{MovingFlatCollar}{collar_slice}. Integrating over $\mathbb R$ in $t$ bounds the cost by $C_\rho\sum_{k\in S} r_k|a_k|^2$ by \lean{MovingFlatCollar}{flat_collar}. The constant depends only on the chosen profile. This also bounds each real component.
+
+\paragraph{Transfer to the curved collars.}
+Fix one face $S_1$ and a closed set disjoint from it, in particular the other face. Choose a thin normal tube $\Phi(t,q)=S_1(q)-tN(q)$ avoiding that set. A periodic $C^2$ function $U(t,q)$ supported in the inner half of this band defines a compactly supported $C^2$ function $u$ in space by descent through the tube coordinates and extension by zero (\lean{MovingCompactTube}{compact_tube}). The image of the seams has zero volume, so a bound on the Jacobian gives the volume comparison on the angular cell (\lean{MovingBandBulk}{band_bulk}). A uniform bound on the inverse differential gives the gradient comparison (\lean{MovingTubeGradient}{tube_gradient}). Together they yield, for a sufficiently small fixed $\rho$ and $U$ vanishing when $|t|\ge\rho$,
+\[
+ \int_{\mathbb R^3}|\nabla u|^2
+ \le C\int_{-\rho}^{\rho}\int_{[0,2\pi]^2}
+       \bigl(|\partial_t U|^2+|\nabla_q U|^2\bigr)\,\dd q\,\dd t
+\]
+by \lean{MovingTubeDirichlet}{tube_dirichlet}.
+
+Take any real linear map $\lambda:\mathbb C\to\mathbb R$ of norm at most one and put $w(q)=\lambda(F(0,q))$. For a fixed periodic $C^2$ coefficient $r$ use $U(t,q)=r(q)\lambda(F(t,q))$. The product rule bounds the integrand by a constant times $|F|^2+|\partial_t F|^2+|\nabla_q F|^2$ (\lean{MovingBoxProduct}{box_product}). Passing from angular measure to its mean costs the factor $(2\pi)^2$ (\lean{MovingBoxCylinder}{box_cylinder_le}). The flat estimate now gives a lift of $rw$ of Dirichlet cost at most $C_r\sum_{k\in S}r_k|a_k|^2$ (\lean{MovingFourierLift}{fourier_lift}).
+
+Use this twice for the two frame coefficients belonging to $d$. The remaining term $\int J|wR_d|^2$ has the same bound by compactness and Parseval (\lean{MovingFrameLift}{fourier_mass}). Thus \lean{MovingFrameLift}{frame_lift} supplies both extensions vanishing on the other face, with total lift cost at most
+\[
+ C_d\sum_{k\in S} r_k |a_k|^2 .
+\]
+The constant is uniform over finite Fourier sums and all such $\lambda$ for the fixed pair of disjoint faces and direction. To apply the dual test criterion, one still needs to realize its coefficient pairings by these projected polynomials with the required coefficient bound and verify the area comparison in the chosen coordinates.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
