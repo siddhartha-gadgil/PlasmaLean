@@ -2682,6 +2682,9 @@ public import PlasmaLean.Design.CircularMovingBoxProduct
 public import PlasmaLean.Design.CircularMovingBoxCylinder
 public import PlasmaLean.Design.CircularMovingFourierLift
 public import PlasmaLean.Design.CircularMovingFrameLift
+public import PlasmaLean.Design.CircularMovingPolynomialMass
+public import PlasmaLean.Design.CircularMovingPolynomialTest
+public import PlasmaLean.Design.CircularMovingPolynomialCoercivity
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

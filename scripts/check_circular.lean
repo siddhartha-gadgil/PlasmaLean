@@ -225,6 +225,7 @@ import PlasmaLean.Design.CircularMovingAngularBound
 import PlasmaLean.Design.CircularMovingDualCoercivity
 import PlasmaLean.Design.CircularMovingFlatCollar
 import PlasmaLean.Design.CircularMovingFrameLift
+import PlasmaLean.Design.CircularMovingPolynomialCoercivity
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -727,6 +728,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.poly_test_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.poly_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.polynomial_coercivity
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.frame_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.fourier_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.tube_dirichlet
