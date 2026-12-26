@@ -240,6 +240,7 @@ import PlasmaLean.Design.CircularMovingPressurePath
 import PlasmaLean.Design.CircularMovingMaterialEquilibrium
 import PlasmaLean.Design.CircularMovingGraphDomains
 import PlasmaLean.Design.CircularMovingGraphWeakResponse
+import PlasmaLean.Design.CircularMovingGraphRegularityData
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2089,3 +2090,5 @@ open PlasmaLean.Circular
 #print axioms Construction.Flow.TurnData.smooth_suspend
 #print axioms PlasmaLean.Contract.FieldTorus.embedded_of_injective_irrational
 #print axioms Construction.Flow.MagneticTwist.finite_turns
+
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.gradient_regular
