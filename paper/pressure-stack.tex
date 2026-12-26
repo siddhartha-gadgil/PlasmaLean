@@ -2079,7 +2079,28 @@ For the displacement pair $x$, the energy $\mathcal E(x,x)$ bounds each volume e
 \]
 by \lean{MovingAngularBound}{inner_angular_energy} and \lean{MovingAngularBound}{outer_angular_energy}.
 
-For a Fourier proof of half-order coercivity two steps remain here. One needs extensions bounding the parenthesis by a constant times $\|w\|_{H^{1/2}}^2$ uniformly in the trial dimension. Then tests dual to the two angular derivatives should bound their $H^{-1/2}$ norms. Together with the area term controlling the constant mode this would give the desired $H^{1/2}$ bound on the displacement. The tested inequalities alone do not yet give this uniform estimate in Lean.
+\paragraph{Dual tests for half-order coercivity.}
+For the next estimate use the stronger extension condition \lean{MovingAngularLift}{AngularLift}. Both $u,v$ must be compactly supported $C^1$ functions, both vanish on the other face, and the cost counts their Dirichlet integrals over all of space together with $\int J|wR_d|^2$. A lift of cost at most $b$ gives
+$\big|\int w\,\partial_d h\big|^2\le 3bE$ on either face, where $E=\mathcal E(x,x)$ (\lean{MovingAngularLift}{AngularLift.inner}, \lean{MovingAngularLift}{AngularLift.outer}).
+
+On a face with displacement coefficients $z_i$ and frequencies $k_i$ put $N(z)=\sum_i r_i z_i^2$, with $r_i=1+|k_{i1}|+|k_{i2}|$. Assume $\sum_i z_i^2\le C[h,h]$ in the area pairing of this face. For every coefficient vector $v$ require angular tests $w_\nu$ in the two coordinate directions with
+\[
+ \int_{\T^2}w_\nu\,\partial_\nu h=\sum_i k_{i\nu}z_i v_i,\qquad
+ \text{lift cost of }w_\nu\le C N(v)\qquad(\nu=1,2).
+\]
+These are the hypotheses in \lean{MovingDualCoercivity}{DualTests}. Choose separately $v_i^{(\nu)}=k_{i\nu}z_i/r_i$. Each satisfies $N(v^{(\nu)})\le N(z)$, and $r_i^2\le3(1+k_{i1}^2+k_{i2}^2)$ gives
+\[
+ N(z)\le3\left(\sum_i z_i^2+I_1+I_2\right),\qquad
+ I_\nu=\sum_i k_{i\nu}z_i v_i^{(\nu)}
+\]
+by \lean{MovingDualWeights}{dual_lower}, \lean{MovingDualWeights}{dualFirst_bound} and \lean{MovingDualWeights}{dualSecond_bound}. Since $I_\nu^2\le3 C N(z) E$, we have $I_\nu\le N(z)/12+9 C E$. Substitution yields $N(z)\le114 C E$ (\lean{MovingDualCoercivity}{DualTests.coercive}). Adding the two face estimates with constants $C_1,C_2$ bounds the sum of the two half-order norms squared by $114(C_1+C_2)E$ (\lean{MovingDualCoercivity}{dual_coercivity}).
+
+A single transverse profile has the required scaling. For any $\rho>0$ choose a smooth bump $b$ supported in $[-\rho,\rho]$ with $b(0)=1$. For $r\ge1$, $b_r(t)=b(rt)$ vanishes outside $[-\rho/r,\rho/r]$ and
+\[
+ \int_{\mathbb R}\bigl(|b_r'|^2+r^2|b_r|^2\bigr)
+ =r\int_{\mathbb R}\bigl(|b'|^2+|b|^2\bigr)
+\]
+by \lean{MovingCollarProfile}{collar_profile}. This is the flat one-mode cost. To apply the two-face estimate one must still realize the coefficient pairings and lift superpositions with uniform cost, accounting for the varying frame coefficients and the curved collars, and verify the area comparison in the chosen coordinates.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
