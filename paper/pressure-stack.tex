@@ -1933,7 +1933,7 @@ Regularity can now be stated entirely in the original displacement space. For $f
 \]
 there is a displacement $z\in\mathcal X$ with $A(u_n-z,u_n-z)\to0$. Given a weak solution $w$ in the completion, choose $Ju_n\to w$. These two conditions hold, so $w=Jz$ (\lean{MovingSequentialEnergy}{EnergyRegular.mem_range}).
 
-With the harmonic shape fields and their pressure rows, faithful continuous periodic displacements, continuous scalar rows and the separating area pairing, \lean{MovingVariationalEstimates}{variational_estimates} therefore supplies the first alternative of \lean{MovingPressureEstimates}{PressureEstimates} under two further hypotheses. The specified $M$ must be approximable in operator norm by finite rank maps, and the regularity condition must hold for every load. Establishing these two properties for the physical spaces remains open in Lean.
+With the harmonic shape fields and their pressure rows, faithful continuous periodic displacements, continuous scalar rows and the separating area pairing, \lean{MovingVariationalEstimates}{variational_estimates} therefore supplies the first alternative of \lean{MovingPressureEstimates}{PressureEstimates} under two further hypotheses. The specified $M$ must be approximable in operator norm by finite rank maps, and the regularity condition must hold for every load. The spectral argument below supplies these properties under the shape and trace hypotheses.
 
 The theorem \lean{MovingVariationalEquilibrium}{CurvedFace.variational_equilibrium} inserts this argument directly into the finite winding construction. Given the shift and these two properties, it uses the smooth tests and the trace variation formulas to derive the required operator estimates. With the local vacuum realization and the other geometric, shape and control hypotheses above it gives weak equilibrium throughout the complement of the closed tubes. This route does not require a boundary parametrix as an input.
 
@@ -1963,7 +1963,7 @@ For fixed continuous $h$ the functionals $y\mapsto J_j(q)h(q)r_j(y)(q)$ are poin
 
 The strong norm bound supplies a weak cluster point $z$ in the product of the two displacement spaces. The proof uses the Riesz identification and weak star compactness in each factor, with a common limiting filter (\lean{MovingGalerkinLimit}{weak_cluster_prod}). For each $x$ in the union of the trial spaces the equation holds eventually by \lean{MovingGalerkinSolve}{galerkin_nested}. It passes to the weak limit. Symmetry and density now give $A(x,z)=f_y(x)$ for all $x$ by \lean{MovingGalerkinSolution}{galerkin_solution}.
 
-For any energy Cauchy sequence $u_n$ with $A(x,u_n)\to f_y(x)$ for every $x$, the energy limit in the completion must equal the image of $z$, by density. This proves the required regularity (\lean{MovingEnergyStrong}{energy_strong}, \lean{MovingEnergyStrong}{EnergyRegular.of_solution}). Consequently \lean{MovingGalerkinEquilibrium}{galerkin_equilibrium} yields the same conditional weak equilibrium with the trial bound for every load in place of the regularity hypothesis. Choosing the physical spaces and trial subspaces and proving that bound remain open in Lean.
+For any energy Cauchy sequence $u_n$ with $A(x,u_n)\to f_y(x)$ for every $x$, the energy limit in the completion must equal the image of $z$, by density. This proves the required regularity (\lean{MovingEnergyStrong}{energy_strong}, \lean{MovingEnergyStrong}{EnergyRegular.of_solution}). Consequently \lean{MovingGalerkinEquilibrium}{galerkin_equilibrium} yields the same conditional weak equilibrium with the trial bound for every load in place of the regularity hypothesis. Below we obtain this bound in spectral spaces with square frequency truncations.
 
 \paragraph{A derivative test for the Galerkin bound.}
 Let $T=E_1\times E_2$ be the compact inclusion into the product of the row spaces. For any $k\ge0$ there is $C_k\ge0$ such that
@@ -2028,7 +2028,7 @@ A separate calculation concerns complex modes. If a sesquilinear form is linear 
 \]
 by \lean{MovingFrequencyTranslation}{translatedPair_decay}. Taking $N=s+4$ gives the desired exponent for complex entries.
 
-For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient bounds, prove the estimates for the translated form, and verify the norm comparisons and load estimates. The half-order lower bound for real polynomial heights with shape data is proved below.
+For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. Below we use real rotations to control both signs directly, and derive the norm comparisons and load estimates in spectral coordinates. The half-order lower bound for real polynomial heights with shape data is proved below.
 
 \paragraph{Estimating all entries by two operator families.}
 For a first order energy the natural data norm of a mode of frequency $k$ grows like $\sqrt{r_k}$, where $r_k=R(k,0)$. One extra translation derivative accommodates this growth. Put $N=s+5$ and let $F_\nu(t)$, $\nu=1,2$, be two fixed families of bounded complex-valued real bilinear forms on a real normed space $H$, each $C^N$ at zero in operator norm. Suppose $\|x_k\|\le L\sqrt{r_k}$, $\|y_l\|\le L\sqrt{r_l}$, and for each pair of modes we have the simultaneous translation law near zero
@@ -2181,7 +2181,7 @@ With $E=\mathcal E(x,x)$ this yields $|W|\le E/8+C P(h)$ by \lean{MovingWorkBoun
 \[
  c\bigl(P(h_1)+P(h_2)\bigr)\le\mathcal E(x,x)\le C\bigl(P(h_1)+P(h_2)\bigr)
 \]
-for all real polynomial displacements admitting the shape data above. This controls the diagonal size of the energy matrix. Decay away from the diagonal still requires a separate argument.
+for all real polynomial displacements admitting the shape data above. This controls the diagonal size of the energy matrix. The argument for decay away from the diagonal uses both angular translations below.
 
 \paragraph{Real coordinates and loads on two faces.}
 Choose a finite frequency set $S=-S$ for both faces. On each face take one real coordinate $z_k$ per signed frequency and set
@@ -2357,7 +2357,40 @@ For real polynomial heights each individual work term is bounded in the restrict
 \]
 by \lean{MovingSmoothLoads}{RegularTangent.smooth_loads}. Each $D_n$ is independent of the polynomial and the trial cutoff.
 
-The remaining step for the orbit criterion is to combine the signed load vectors with the inverse metric operators near zero, estimate derivatives of the resulting magnetic and area pairings and identify their sum with the rotated entries. The bounds for the load vectors alone do not establish the orbit estimates.
+\paragraph{Uniform bounds for the full response.}
+Fix the two outward oriented faces with compact core closures, strict nesting and the reference point in the inner core. Assume that for every displacement pair in the order $s\ge4$ space we have classical shape data. We prove that for each derivative order $m$ there is one constant $C_m$ for both angular directions and all four choices of faces such that
+\[
+ |F_\nu^{(m)}(0)|\le C_m\sqrt{r_k r_l}.
+\]
+Here $F_\nu$ is the rotated energy entry above. The proof does not require a differentiable choice of the classical shape fields as functions of the displacement.
+
+Index single modes by $\alpha=(b,k)$ and put $w_\alpha=\sqrt{r_k}$. On either face the polynomial mass of the corresponding height is at most $r_k$ by \lean{MovingAtomLoads}{atomHeight_mass}. For each region $U$ let $f_{U,\alpha}$ be the Riesz vector of the right hand side of its pulled equation, taking the difference of two vectors in the shell and the negative of the outer load in the exterior. The work estimates yield
+\[
+ \|f_{U,\alpha}^{(m)}(0)\|\le D_{U,m}w_\alpha
+\]
+by \lean{MovingAtomLoads}{atom_loads} and \lean{MovingJetPair}{JetBound}. Choose one ambient action realizing the same velocity $e$ on both faces. Equality against the dense test gradients implies $T_U(t)v_{U,\alpha}(t)=f_{U,\alpha}(t)$ (\lean{MovingAtomLoads}{test_ext}). Since $T_U(0)=I$, invertibility persists near zero (\lean{MovingMagneticRepresentation}{metric_near}). The physical magnetic pairing for the translated data therefore equals a sum of three terms
+\[
+ \left\langle f_{U,\alpha}(t),T_U(t)^{-1}f_{U,\beta}(t)\right\rangle .
+\]
+This identity determines the pulled response even when the shape fields are supplied separately for each translated pair.
+
+The inverse is smooth in operator norm near zero. Differentiating the displayed pairing $m$ times gives terms with $a+b+c=m$ derivatives on the first load, inverse and second load respectively. Each is bounded at zero, before its multinomial coefficient, by
+\[
+ D_{U,a}\,\|(T_U^{-1})^{(b)}(0)\|\,D_{U,c}\,w_\alpha w_\beta .
+\]
+The uniform product argument is \lean{MovingJetPair}{JetBound.pair_bound}. Applying it on all three regions gives the magnetic estimate (\lean{MovingOrbitEstimate}{metric_estimate}, \lean{MovingMagneticRepresentation}{magnetic_estimate}). For the area terms, change variables so both heights are fixed. Only $J_j(q+te)$ is differentiated. Since each height has absolute value at most two, the bound for each derivative is independent of both frequencies (\lean{MovingOrbitMass}{orbitMass_uniform}). We may enlarge it by $w_\alpha w_\beta\ge1$.
+
+\paragraph{Identification with the real rotations.}
+Reciprocity and linearity of the work in its height give a bilinear form on displacement pairs equal to $\mathcal E$ (\lean{MovingOrbitBilinear}{orbit_bilinear}). Write $\omega_k=k\cdot e$. The vector
+\[
+ \cos(\omega_k t)u_{b,k}+\sin(\omega_k t)u_{b,-k}
+\]
+has the original height evaluated at $q-te$ by \lean{MovingOrbitShape}{moved_height}. The plus sign follows from the negative translation. Theorems \lean{MovingOrbitShape}{orbit_shape} and \lean{MovingOrbitShape}{moved_entry} identify its energy against a second moved vector with the rotated block at rates $-\omega_k,-\omega_l$. Adding the magnetic and area estimates proves \lean{MovingPhysicalOrbit}{physical_orbit}. Taking $e=(-1,0)$ and $(0,-1)$ proves the simultaneous bound by \lean{MovingPhysicalOrbit}{angular_bounds}.
+
+\paragraph{Finite windings under the vacuum hypotheses.}
+With pressure order $r\ge5$ and $s=r+1$, choose $m=r+6$. The rotation criterion now gives matrix decay of exponent $r+5$, hence the derivative estimates and the Fredholm conclusion for the pressure operator. The theorem \lean{MovingPhysicalEquilibrium}{physical_equilibrium} derives the finite winding equilibrium above without independent assumptions on orbit derivatives, matrix decay, a parametrix or the index of the pressure derivative.
+
+The theorem still requires the nested geometry and marked irrational surface, compatible incident data and base jumps, four boundary field maps of class $C^1$ at the base point and their reference values. Classical harmonic shape fields for every displacement, the extra shell regularity and the motion identities must be supplied. The period, dipole and linked field responses and local realization by vacuum solutions on the moved regions are also hypotheses. The estimates control the pressure correction once these data are given.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
