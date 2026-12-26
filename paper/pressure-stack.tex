@@ -2030,6 +2030,27 @@ by \lean{MovingFrequencyTranslation}{translatedPair_decay}. Taking $N=s+4$ gives
 
 For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient and multiplicity bounds, prove the estimates for the translated form, and verify the norm comparisons, load estimates and half-order coercivity.
 
+\paragraph{Estimating all entries by two operator families.}
+For a first order energy the natural data norm of a mode of frequency $k$ grows like $\sqrt{r_k}$, where $r_k=R(k,0)$. One extra translation derivative accommodates this growth. Put $N=s+5$ and let $F_\nu(t)$, $\nu=1,2$, be two fixed families of bounded complex-valued real bilinear forms on a real normed space $H$, each $C^N$ at zero in operator norm. Suppose $\|x_k\|\le L\sqrt{r_k}$, $\|y_l\|\le L\sqrt{r_l}$, and for each pair of modes we have the simultaneous translation law near zero
+\[
+ F_\nu(t)(x_k,y_l)=e^{i(k_\nu-l_\nu)t}a_{kl}.
+\]
+The neighbourhood may depend on the pair. Differentiation commutes with evaluation by \lean{MovingFrequencyOperator}{iterated_eval}. Thus the entry at zero and the two derivatives of order $N$ are bounded in magnitude by $M L^2\sqrt{r_k r_l}$, where
+\[
+ M=\|F_1(0)\|+\|F_1^{(N)}(0)\|+\|F_2^{(N)}(0)\|
+\]
+by \lean{MovingFrequencyOperator}{operator_bound_at}. The preceding maximum argument gives a bound for $R(k,l)^N|a_{kl}|$ with the same weight and factor $3^N$. Since $\sqrt{r_k r_l}\le 2R(k,l)\min(r_k,r_l)$, we obtain
+\[
+ |a_{kl}|R(k,l)^{s+4}\le 2\cdot 3^N M L^2\min(r_k,r_l)
+\]
+by \lean{MovingHalfDecay}{half_weight}, \lean{MovingHalfDecay}{half_decay} and \lean{MovingOperatorDecay}{operator_decay}. Only three operator norms enter the constant, independently of the trial dimension.
+
+For a variational Neumann problem one can use forms
+\[
+ F_\nu(t)(x,y)=Q\bigl(A_\nu(t)^{-1}B_\nu(t)x,B_\nu(t)y\bigr)
+\]
+with $Q$ a fixed bounded complex-valued real bilinear form on a real Hilbert space $V$, $A_\nu(t):V\to V$ and $B_\nu(t):H\to V$. If the operator families are $C^N$ at zero and each $A_\nu(0)$ is invertible, smooth inversion and composition give the required differentiability of the forms (\lean{MovingTranslatedEnergy}{translatedForm_smooth}). With the mode bounds and translation law, \lean{MovingOperatorDecay}{neumann_decay} gives the same decay. Applying this argument requires realizing the physical translated energies by such families, proving the operator regularity and invertibility, and checking the mode norms and translation law. These conditions do not follow from the existence of individual vacuum fields.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
