@@ -6865,6 +6865,14 @@ The [product trials](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/P
 
 The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 17,067 project declarations across 2,395 modules.
 
+### 26 December 2026 — Equilibrium from spectral energy decay
+
+[Spectral equilibrium](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSpectralEquilibrium.lean) specializes the two row spaces to order r at least five and the heights to order r+1. [Smooth test inversion](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSpectralInversion.lean) and [rapid decay](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSpectralDecay.lean) give test coverage. [Convolution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSpectralConvolution.lean) and [smooth multipliers](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingSmoothMultiplier.lean) handle all four jump and area weights using only the assumed surface regularity.
+
+The remaining matrix estimate concerns the actual scaled total energy of pairs of single modes. The theorem still takes this decay, compatible vector trace products, the vacuum family and its first variations, and the geometric and control data as inputs. Its conclusion is stress equilibrium off the winding tubes.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 17,133 project declarations across 2,404 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.

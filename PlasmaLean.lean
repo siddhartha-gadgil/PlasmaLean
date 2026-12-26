@@ -2703,6 +2703,15 @@ public import PlasmaLean.Design.CircularMovingSeparate
 public import PlasmaLean.Design.CircularMovingSpectralRecovery
 public import PlasmaLean.Design.CircularMovingSpectralLoads
 public import PlasmaLean.Design.CircularMovingPairTrials
+public import PlasmaLean.Design.CircularMovingSurfaceValues
+public import PlasmaLean.Design.CircularMovingProductCoeff
+public import PlasmaLean.Design.CircularMovingSpectralDecay
+public import PlasmaLean.Design.CircularMovingSpectralInversion
+public import PlasmaLean.Design.CircularMovingComplexLoads
+public import PlasmaLean.Design.CircularMovingSpectralConvolution
+public import PlasmaLean.Design.CircularMovingSmoothMultiplier
+public import PlasmaLean.Design.CircularMovingSmoothArea
+public import PlasmaLean.Design.CircularMovingSpectralEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
