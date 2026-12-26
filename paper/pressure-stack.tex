@@ -2237,6 +2237,21 @@ uniformly over square truncations, where $A_{jk}$ uses the two reconstructed coo
 
 The conclusion is the finite winding equilibrium on the complement of the closed tubes, with both pressure jumps and parameters in the prescribed neighbourhood. It still requires the geometric and incident data, the marked irrational surface, base jumps and reference traces, trace products with $C^1$ field maps, classical shape data with shell regularity and motion identities, the specified period, dipole and link responses, and local vacuum realization. In particular the multiplier argument supplies no construction of those vacuum maps or proof of the matrix estimate.
 
+\paragraph{Cartesian boundary traces.}
+The trace product itself can be constructed at the same spectral order as the pressure. For $t\ge4$, suppose that $(r_k^t a_k)_k$ and $(r_k^t b_k)_k$ belong to $\ell^2$. Then $a,b$ belong to $\ell^1$ by \lean{MovingAlgebraConvolution}{norm_summable_of_weight}. Split the weight using
+\[
+ r_k^t\le 2^t(r_j^t+r_{k-j}^t).
+\]
+In each resulting convolution one factor is in $\ell^2$ with its weight and the other is in $\ell^1$ without a weight. This gives $(r_k^t(a*b)_k)_k\in\ell^2$ by \lean{MovingAlgebraConvolution}{radial_split} and \lean{MovingAlgebraConvolution}{algebra_convolution_four}.
+
+Thus products of two functions in the range of $H_t$ remain in that range (\lean{MovingSpectralAlgebra}{synthesis_preserves}). Faithful point evaluations determine the resulting multiplication $M_t$ uniquely. The closed graph theorem applies first to $y\mapsto M_t(x,y)$ and then to $x\mapsto M_t(x,\cdot)$ in the operator norm, giving continuous bilinear multiplication (\lean{MovingSpectralAlgebra}{spectral_mul_exists}, \lean{MovingSpectralAlgebra}{spectral_mul_apply}). For triples of scalar sequences $f,g$ define
+\[
+ D_t(f,g)=\sum_{j=1}^3 M_t(f_j,g_j).
+\]
+Its synthesized value at each point is the Euclidean dot product of the componentwise synthesized fields. Together with the constant row one this gives \lean{MovingSpectralTrace}{spectralTrace}.
+
+For $r\ge5$, \lean{MovingCartesianEquilibrium}{cartesian_equilibrium} uses this product on both faces at order $r$. The four boundary field maps now take values in triples of scalar sequences. The trace spaces, evaluation maps and products are fixed. The theorem still requires the four maps to be $C^1$ at the base parameter with the prescribed reference values, variations and local vacuum realization, as well as the geometry, shape fields and matrix estimate above.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
