@@ -31,7 +31,7 @@ open PhaseData
 
 open Metric
 
-private theorem cut_regular {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem cut_regular {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K Ω : Set Space} (cp : IsCompact K) (op : IsOpen Ω) (sub : K ⊆ Ω)
     {f : Space → E} {n : WithTop ℕ∞} (le : n ≤ 2) (sm : ContDiffOn ℝ n f Ω) :
     ∃ g : Space → E, ContDiff ℝ n g ∧ HasCompactSupport g ∧ ∀ x ∈ K, g =ᶠ[𝓝 x] f := by
