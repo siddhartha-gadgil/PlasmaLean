@@ -264,6 +264,9 @@ import PlasmaLean.Design.CircularMovingOrbitDifferenceBound
 import PlasmaLean.Design.CircularMovingGraphStackFlux
 import PlasmaLean.Design.CircularMovingOrbitShiftRate
 import PlasmaLean.Design.CircularMovingSmoothLiftBundle
+import PlasmaLean.Design.CircularMovingGraphStackVacuum
+import PlasmaLean.Design.CircularMovingConeBound
+import PlasmaLean.Design.CircularMovingSmoothLiftPair
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2142,3 +2145,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack_flux
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.pull_half_recurrence
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.damped_band_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack_vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.Cone.window_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.damped_pair_square
