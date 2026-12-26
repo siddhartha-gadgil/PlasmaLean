@@ -244,6 +244,8 @@ import PlasmaLean.Design.CircularMovingGraphRegularityData
 import PlasmaLean.Design.CircularMovingGraphStack
 import PlasmaLean.Design.CircularMovingGraphRepresentative
 import PlasmaLean.Design.CircularMovingGraphNormalGraph
+import PlasmaLean.Design.CircularMovingGraphWeakShape
+import PlasmaLean.Design.CircularMovingGraphNormalStack
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2098,3 +2100,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.response_shape
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.correction_derivatives
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.weak_shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack_local_h1

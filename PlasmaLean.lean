@@ -2793,6 +2793,17 @@ public import PlasmaLean.Design.CircularMovingGraphNormalFrame
 public import PlasmaLean.Design.CircularMovingGraphNormalFlux
 public import PlasmaLean.Design.CircularMovingGraphNormalL2
 public import PlasmaLean.Design.CircularMovingGraphNormalGraph
+public import PlasmaLean.Design.CircularMovingGraphCurlDatum
+public import PlasmaLean.Design.CircularMovingGraphTraceOrder
+public import PlasmaLean.Design.CircularMovingGraphCurlLift
+public import PlasmaLean.Design.CircularMovingGraphNormalProduct
+public import PlasmaLean.Design.CircularMovingGraphNormalInverse
+public import PlasmaLean.Design.CircularMovingGraphNormalCollar
+public import PlasmaLean.Design.CircularMovingGraphNormalCartesian
+public import PlasmaLean.Design.CircularMovingGraphWeakShape
+public import PlasmaLean.Design.CircularMovingGraphExtensionOrder
+public import PlasmaLean.Design.CircularMovingGraphNormalDomains
+public import PlasmaLean.Design.CircularMovingGraphNormalStack
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
