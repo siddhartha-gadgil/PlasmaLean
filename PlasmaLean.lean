@@ -2955,6 +2955,8 @@ public import PlasmaLean.Design.CircularMovingGraphCarry
 public import PlasmaLean.Design.CircularMovingGraphRelative
 public import PlasmaLean.Design.CircularMovingGraphRelativeRealization
 public import PlasmaLean.Design.CircularMovingGraphIncident
+public import PlasmaLean.Design.CircularMovingGraphSharpIncident
+public import PlasmaLean.Design.CircularMovingOrbitDomain
 public import PlasmaLean.Design.CircularMovingOrbitTraceLift
 public import PlasmaLean.Design.CircularMovingOrbitTraceGauss
 public import PlasmaLean.Design.CircularMovingOrbitTracePhysical
