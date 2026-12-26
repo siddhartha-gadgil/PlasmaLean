@@ -228,6 +228,7 @@ import PlasmaLean.Design.CircularMovingFrameLift
 import PlasmaLean.Design.CircularMovingPolynomialCoercivity
 import PlasmaLean.Design.CircularMovingRealTrials
 import PlasmaLean.Design.CircularMovingSpectralTrials
+import PlasmaLean.Design.CircularMovingPairTrials
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -730,6 +731,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.DerivativeBounds.of_surface_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.pairTrials_dense
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.loadMass_synthesis
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.synthesis_injective
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.DerivativeBounds.of_spectral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.synthesis_smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.inclusion_compact

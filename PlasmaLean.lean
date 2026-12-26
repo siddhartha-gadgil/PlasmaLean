@@ -2698,6 +2698,11 @@ public import PlasmaLean.Design.CircularMovingSynthesisSmooth
 public import PlasmaLean.Design.CircularMovingSpectralSpace
 public import PlasmaLean.Design.CircularMovingTrialTrace
 public import PlasmaLean.Design.CircularMovingSpectralTrials
+public import PlasmaLean.Design.CircularMovingSpectralDensity
+public import PlasmaLean.Design.CircularMovingSeparate
+public import PlasmaLean.Design.CircularMovingSpectralRecovery
+public import PlasmaLean.Design.CircularMovingSpectralLoads
+public import PlasmaLean.Design.CircularMovingPairTrials
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
