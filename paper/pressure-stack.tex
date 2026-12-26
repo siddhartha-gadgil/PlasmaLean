@@ -2461,6 +2461,38 @@ For two faces suppose the reference stack domains are given, the faces have posi
 
 This argument concerns the geometry of the change of variables. Lemma~\ref{shapeoperator} uses a bounded Sobolev extension from $H^s$ on the boundary to $H^{s+1/2}$ in space for normal graphs, with $s\ge8$. Joint $C^2$ regularity of the meridional extension by itself gives neither that half-derivative gain nor the required $C^1$ dependence of the physical field traces into the order $s-1$ space.
 
+\paragraph{Weak correction for graph deformations.}
+Use $\Phi_x(y)=y+D_x(y)$ as above, with $D_x$ linear in the displacement parameter, jointly $C^2$ and zero off a fixed compact set $L$. On a fixed region $U$ put
+\[
+ J_x=D_y\Phi_x,\qquad A_x=|\det J_x|J_x^{-1}J_x^{-\mathsf T},
+ \qquad T_x v=\Pi_U(A_x v)\quad(v\in\mathcal G_U).
+\]
+Here $J_x$ is the spatial differential of the ambient map. In a neighbourhood of zero the coefficients are bounded continuous matrix fields. They vary $C^1$ at zero in the supremum norm because the variation is supported in $L$ (\lean{MovingGraphMetricSup}{sup_regular}, \lean{MovingGraphMetric}{graph_metric}). Compression to gradients preserves the pairing with gradient tests and gives $C^1$ dependence in operator norm, with $T_0=I$ (\lean{MovingGraphMetric}{compress_pair}, \lean{MovingGraphMetric}{compress_smooth}, \lean{MovingGraphMetric}{compress_zero}).
+
+Fix a field $B$ with only $B\in L^2(U\cap L)$ required. Given a bounded continuous matrix field $Q$ supported in $L$, let $\Lambda_B(Q)=\Pi_U(Q\,\mathbf 1_L B)$. Then
+\[
+ \langle\Lambda_B(Q),v\rangle=\int_U QB\cdot v,\qquad
+ \|\Lambda_B(Q)\|\le\|Q\|_\infty\|B\|_{L^2(U\cap L)}
+\]
+by \lean{MovingGraphLoad}{graphLoad_pair} and \lean{MovingGraphLoad}{graphLoad_bound}. This localization allows unbounded exterior regions without assuming finite total energy of the reference field.
+
+For every sufficiently small $x$ there is a unique $u_x\in\mathcal G_U$ with
+\[
+ \int_U A_x u_x\cdot v=\int_U (I-A_x)B\cdot v
+ \qquad(v\in\mathcal G_U).
+\]
+Indeed $T_x u_x=\Lambda_B(I-A_x)$, so the Neumann series near $T_0=I$ applies. Theorem \lean{MovingGraphSolve}{graph_solve} gives $u_0=0$ and $C^1$ dependence at zero in the gradient norm. For a direction $h$, let $V=D_h$. The metric derivative is
+\[
+ A'_0[h]=(\operatorname{div}V)I-DV-(DV)^{\mathsf T}
+\]
+by \lean{MovingGraphMetricVariation}{metric_fderiv}. Since $u_0=0$, the derivative of $T_x$ contributes no term to the linearized equation. Hence
+\[
+ \langle u'_0[h],v\rangle=-\int_U A'_0[h]B\cdot v
+\]
+by \lean{MovingGraphWeakResponse}{graph_response}.
+
+The weak equation holds for a fixed reference covector $B$ and the varying metric. Further work is needed to construct the physical fields on the graphs, obtain their boundary values in the pressure space and verify the material and control derivatives. Uniqueness here refers to the correction in the closed gradient space.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
