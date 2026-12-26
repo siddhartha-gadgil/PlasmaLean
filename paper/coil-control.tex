@@ -241,9 +241,33 @@ Put $B=H_0-I B_\Gamma$. The two periods of $S^*(B\cdot\dd x)$ now vanish by the 
 \]
 On a small connected surface patch a local primitive of $B$ differs from $\varphi$ by a constant. Integrating on the segment shows that $g$ differs from that same primitive by a constant near the patch. Hence $\nabla g=B$ on a collar of $S$ by \lean{MovingGlue}{collar_potential}.
 
-Multiply $g$ by a smooth cutoff equal to one near $S$ and supported in this collar. Extend the product by zero and denote it by $g_0$. The one-form given by $B\cdot\dd x$ in $D$ and $\dd g_0$ outside $D$ is closed on $\R^3$, since both definitions agree near the boundary. Take its primitive on $\R^3$ and restrict to a neighbourhood of $\overline D$ where the form still equals $B\cdot\dd x$. This gives exactly the harmonic potential required by the double layer calculation (\lean{MovingGlueGlobal}{glue_potential}).
+Multiply $g$ by a smooth cutoff equal to one near $S$ and supported in this collar. Extend the product by zero and denote it by $g_0$. The one-form given by $B\cdot\dd x$ in $D$ and $\dd g_0$ outside $D$ is closed on $\R^3$, since both definitions agree near the boundary. Take its primitive on $\R^3$ and restrict to a neighbourhood of $\overline D$ where the form still equals $B\cdot\dd x$. This gives the harmonic potential for the two layer constructions below (\lean{MovingGlueGlobal}{glue_potential}).
 
-\paragraph{Deriving the layer.}
+\paragraph{Turning the flux into dipoles.}
+The surface primitive gives a layer directly from the interior Green formula. This avoids solving any exterior equation at the enclosing surface. Write $B=\nabla h$ near $\overline D$, let $N$ be the inward normal, put $J=|S_a\times S_u|$ and use the angular square $E=[0,2\pi]^2$. Set
+\[
+ f=J N\cdot (B\circ S),\qquad P(z)=z/|z|^3 .
+\]
+The divergence theorem gives $\int_E f=0$ (\lean{MovingInteriorGreen}{interior_flux_zero}). Apply Green's identity inside $D$ to $h$ and the regularized Newton kernel at $y\in D$, and let the regularization radius tend to zero. Differentiating at the pole gives
+\[
+ 4\pi B(y)=\int_E\bigl[(h\circ S)J\, DP(S-y)N-fP(S-y)\bigr]\,\dd a\,\dd u
+\]
+by \lean{MovingInteriorGreen}{interior_green} and \lean{MovingInteriorGreen}{interior_green_gradient}. The pole stays away from the boundary during differentiation.
+
+Only the first term is already a dipole layer. For the second, let $m(u)$ be the average of $f(a,u)$ in $a$ and set
+\[
+ A(a,u)=-\int_0^a(f(t,u)-m(u))\,\dd t,\qquad C(u)=-\int_0^u m(t)\,\dd t .
+\]
+Each primitive vanishes at both ends of its integration interval, the second by the zero total flux. Thus $\int_E f g=\int_E(A g_a+C g_u)$ for any $C^1$ vector function $g$ by \lean{MovingCharge}{charge_parts}. Apply this to $g=P(S-y)$. Since $DP$ is even we obtain
+\[
+ B(y)=\int_E DP(y-S)w\,\dd a\,\dd u,\qquad
+ w=\frac{(h\circ S)JN-A S_a-C S_u}{4\pi}
+\]
+by \lean{MovingChargeMoment}{charge_moment}. Restoring $I B_\Gamma$ gives \lean{MovingVacuumMoment}{vacuum_moment}.
+
+The continuous vector $w$ may vanish. To avoid choosing a direction at a zero, use three fixed orthonormal pairs with cross products the coordinate vectors $e_k$. Give the $k$th dipole at $S(a,u)$ weight $-4w_k/\mu_0$, by the shrinking loop calculation. This gives \lean{MovingMomentFrames}{moment_frames} and \lean{MovingIncidentLayer}{incident_layer} on three copies of the angular square. The same layer works throughout $D$.
+
+\paragraph{An alternative using an exterior solution.}
 The layer calculation uses the primitive on a neighbourhood of a closed core. In the chart version, suppose $K$ lies in the open core of an analytic embedded torus $S$ with compact closed core. Require this closed core to lie in the solid chart image, itself inside the vacuum region for $H_0$ and disjoint from $\Gamma$. For the geometry alone \lean{MovingEnclosingFace}{enclosing_face} builds a face from this torus. Its auxiliary frame uses the pushforwards of $(1,0)$ and $(\sqrt2,1)$ with clock one. These furnish geometric coordinates and imply no physical field-line frequency on $S$.
 
 Subtract the linked field with the current chosen for the corresponding primitive. Cut off the primitive and its gradient outside a neighbourhood of the closed core to get global extensions and a $C^2$ flux density on $S$ (\lean{MovingDoubleExtension}{double_extension}). Use \lean{StackPoleCorrection}{NeumannSolvable} on this enclosing face to obtain $h^+$. In the notation of the reciprocal calculation $\mathcal F$ uses the inward normal $N$. For an interior pole $y$, the regularized source is wholly inside the core once its radius is small enough. The exterior source integral is zero. The interior source integral tends to $-Mh(y)$. Adding with the two boundary orientations cancels the common normal derivative, giving
