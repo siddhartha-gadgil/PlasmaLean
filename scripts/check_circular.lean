@@ -199,6 +199,7 @@ import PlasmaLean.Design.CircularMovingPotential
 import PlasmaLean.Design.CircularMovingNeumannPressure
 import PlasmaLean.Design.CircularMovingKernelPressure
 import PlasmaLean.Design.CircularMovingChartPressure
+import PlasmaLean.Design.CircularMovingVacuumPressure
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -698,6 +699,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.Setup.SeedBounds.separated
 #print axioms PlasmaLean.Circular.CoilControl.Newton.separated_match
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.chart_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_layer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.glue_potential
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.subtract_trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.trace_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CoerciveShells.layer_room
+#print axioms PlasmaLean.Circular.CoilControl.SmoothBoundary.core_meridian
+#print axioms PlasmaLean.Circular.CoilControl.SmoothBoundary.core_poloidal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.chart_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.gradient_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.enclosing_face

@@ -2531,6 +2531,15 @@ public import PlasmaLean.Design.CircularMovingEnclosingFace
 public import PlasmaLean.Design.CircularMovingGradientLayer
 public import PlasmaLean.Design.CircularMovingChartLayer
 public import PlasmaLean.Design.CircularMovingChartPressure
+public import PlasmaLean.Design.CircularMovingTraceSplit
+public import PlasmaLean.Design.CircularMovingLayerRoom
+public import PlasmaLean.Design.CircularMovingGlue
+public import PlasmaLean.Design.CircularMovingGlueGlobal
+public import PlasmaLean.Design.CircularStackMeridian
+public import PlasmaLean.Design.CircularStackMeridianOrientation
+public import PlasmaLean.Design.CircularStackMeridianPeriod
+public import PlasmaLean.Design.CircularMovingVacuumLayer
+public import PlasmaLean.Design.CircularMovingVacuumPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
