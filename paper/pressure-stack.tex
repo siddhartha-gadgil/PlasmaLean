@@ -1997,6 +1997,39 @@ Indeed $2|w_i z_i w_j z_j|\le (w_i z_i)^2+(w_j z_j)^2$ and symmetry bound the ab
 
 The theorem \lean{MovingDerivativeEquilibrium}{derivative_equilibrium} uses the three estimates in the conditional equilibrium construction. For the physical problem one must choose the spaces, trial subspaces and tests, prove coercivity and the differentiated load estimate, and control the commutator uniformly as the trial spaces grow. The weighted row sum is one way to prove the latter bound. The assumptions on the vacuum realization and the shape and control variations remain.
 
+\paragraph{A sufficient Fourier estimate.}
+Take an integer $s\ge2$. Give each trial space finite real coordinates $z_i$ with reconstruction and coefficient maps inverse on that space. Attach frequencies $k_i\in\mathbb Z^2$ with each frequency occurring at most $m$ times, uniformly in the trial space. Write
+\[
+ R(k,l)=1+|k_1-l_1|+|k_2-l_2|,\qquad
+ r_i=R(k_i,0),\qquad w_i=r_i^{s-1},\qquad d_i=w_i\sqrt{r_i}.
+\]
+Identify $z$ with its reconstruction. Suppose $A$ has real symmetric matrix $(A_{ij})$ in these coordinates. The hypotheses of \lean{MovingFourierBounds}{DerivativeBounds.of_fourier} include the following comparisons with constants independent of the trial space,
+\[
+ \|z\|^2\asymp\sum_i r_i^{2s}z_i^2,\qquad
+ \sum_i w_i^2z_i^2\le c\|Tz\|^2,\qquad
+ \sum_i r_i z_i^2\le g A(z,z).
+\]
+The last is a half-order coercivity estimate. For each load $y$ assume $\mathcal B(z,y)=\sum_i z_i f_i$ with $\sum_i w_i^2f_i^2\le L_y$ uniformly over the trial spaces. Finally suppose
+\[
+ |A_{ij}|\,R(k_i,k_j)^{s+4}\le C\min(r_i,r_j).
+\]
+
+Take $D$ diagonal with entries $d_i$. Since $r_i d_i^2=r_i^{2s}$, applying the half-order estimate to $Dz$ controls $\|z\|^2$. Since $d_i^2=r_i^s w_i$, Cauchy--Schwarz bounds $|\mathcal B(D^2z,y)|$ by $\sqrt{L_y}(\sum_i r_i^{2s}z_i^2)^{1/2}$ (\lean{MovingFrequencyLoad}{energy_eq}, \lean{MovingFrequencyLoad}{load_bound}). For the commutator write $R=R(k_i,k_j)$. The inequality $|r_i-r_j|\le R$ gives
+\[
+ \frac{\min(r_i,r_j)(d_i-d_j)^2}{w_iw_j}\le s^2(2R)^s,\qquad
+ \frac{|A_{ij}|(d_i-d_j)^2}{w_iw_j}\le C s^2 2^s R^{-4}
+\]
+by \lean{MovingFrequencyWeights}{frequency_weights} and \lean{MovingFrequencyDecay}{entry_bound}. The last factor is summable on the lattice, by comparison with the product of the two one-dimensional weights $(1+|k_\nu-l_\nu|)^{-2}$. The multiplicity bound therefore gives a uniform row sum (\lean{MovingFrequencySum}{sum_bound}, \lean{MovingFrequencyDecay}{sum_modes}). This proves the commutator estimate by \lean{MovingFrequencyDecay}{fourier_error} and supplies the three derivative bounds.
+
+\paragraph{What translation can prove.}
+A separate calculation concerns complex modes. If a sesquilinear form is linear in its first argument and a matrix entry is $a$, multiplying the two modes by $e^{ik_\nu t}$ and $e^{il_\nu t}$ gives $e^{i(k_\nu-l_\nu)t}a$ (\lean{MovingFrequencyTranslation}{translatedPair_eq}). Suppose $|a|$ and the magnitudes of both pure translation derivatives of order $N$ at zero are bounded by $B\min(R(k,0),R(l,0))$. The derivative magnitudes are $|k_\nu-l_\nu|^N|a|$. Taking the largest of $1,|k_1-l_1|,|k_2-l_2|$ gives
+\[
+ |a| R(k,l)^N\le 3^N B\min(R(k,0),R(l,0))
+\]
+by \lean{MovingFrequencyTranslation}{translatedPair_decay}. Taking $N=s+4$ gives the desired exponent for complex entries.
+
+For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient and multiplicity bounds, prove the estimates for the translated form, and verify the norm comparisons, load estimates and half-order coercivity.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
