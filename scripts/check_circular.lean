@@ -234,6 +234,8 @@ import PlasmaLean.Design.CircularMovingCartesianEquilibrium
 import PlasmaLean.Design.CircularMovingPolynomialUpper
 import PlasmaLean.Design.CircularMovingMixedEnergy
 import PlasmaLean.Design.CircularMovingOrbitEquilibrium
+import PlasmaLean.Design.CircularMovingSmoothLoads
+import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
 import PlasmaLean.Design.CircularMovingShiftFrame
@@ -741,6 +743,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.RegularTangent.smooth_loads
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.orbit_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.shift_pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.atom_mixed

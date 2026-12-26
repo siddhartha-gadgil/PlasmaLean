@@ -2729,6 +2729,13 @@ public import PlasmaLean.Design.CircularMovingTurn
 public import PlasmaLean.Design.CircularMovingOrbitDecay
 public import PlasmaLean.Design.CircularMovingEntryDecay
 public import PlasmaLean.Design.CircularMovingOrbitEquilibrium
+public import PlasmaLean.Design.CircularMovingLoadRiesz
+public import PlasmaLean.Design.CircularMovingWorkDerivative
+public import PlasmaLean.Design.CircularMovingStrongDerivative
+public import PlasmaLean.Design.CircularMovingSmoothLoads
+public import PlasmaLean.Design.CircularMovingMetricOperator
+public import PlasmaLean.Design.CircularMovingPulledEnergy
+public import PlasmaLean.Design.CircularMovingPulledShape
 public import PlasmaLean.Design.CircularMovingAtomTrace
 public import PlasmaLean.Design.CircularMovingShiftMetric
 public import PlasmaLean.Design.CircularMovingShiftWork
