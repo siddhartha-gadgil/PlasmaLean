@@ -2716,6 +2716,12 @@ public import PlasmaLean.Design.CircularMovingAlgebraConvolution
 public import PlasmaLean.Design.CircularMovingSpectralAlgebra
 public import PlasmaLean.Design.CircularMovingSpectralTrace
 public import PlasmaLean.Design.CircularMovingCartesianEquilibrium
+public import PlasmaLean.Design.CircularMovingCrossLift
+public import PlasmaLean.Design.CircularMovingCrossWork
+public import PlasmaLean.Design.CircularMovingCrossGauss
+public import PlasmaLean.Design.CircularMovingPolyMassUpper
+public import PlasmaLean.Design.CircularMovingWorkBound
+public import PlasmaLean.Design.CircularMovingPolynomialUpper
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
