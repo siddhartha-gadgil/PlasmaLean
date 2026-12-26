@@ -5,13 +5,13 @@
 | ID | N-238 |
 | Kind | Candidate construction, current floor, ideal stability and finite thermal launch test |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220, N-232, N-236, N-237 |
-| Dependency requirement | The outer marked N-220 surface, an adjustable toroidal-current allowance, supported windings and a rigid perfectly conducting liner inside the original wall. The plasma interface remains free. |
+| Depends on | N-456, N-232, N-236, N-237 |
+| Dependency requirement | The outer marked N-456 surface, an adjustable toroidal-current allowance, supported windings and a rigid perfectly conducting liner inside the original wall. The plasma interface remains free. |
 | Produces | A positive-pressure ideal equilibrium, nonnegative full-device ideal energy under the added liner, and a finite collisionless thermal-retention estimate for the same guide |
 | Status | Manuscript proof for the physical KAM, trace compactness and thin-liner geometry. Lean checks the transverse direction, finite-volume weak flux, compression inequality, carrier-current floor and thermal margins. |
 | Last updated | 10 December 2026 |
 
-**For every sufficiently small prescribed positive pressure jump at fixed guide strength, the outer marked torus supports an equilibrium with nonnegative ideal perturbation energy.** This requires choosing a small toroidal plasma current proportional to the pressure and placing a rigid, perfectly conducting liner sufficiently close outside the free plasma interface. Supported windings restore the drive at the original vessel. The magnetic field inside the plasma is the N-220 guide. Its two rotational transforms persist, with the outer one evaluated on the plasma side. The small-pressure threshold depends on the fixed, weakly shaped device. The ideal energy result controls deformation of the interface and permits neutral bulk displacements. [Pressure and current construction](../reasoning/2026-12-10-shaped-wall-equilibrium/tilted-sheet.md) · [Energy and geometry](../reasoning/2026-12-10-shaped-wall-equilibrium/tilted-stability.md)
+**For every sufficiently small prescribed positive pressure jump at fixed guide strength, the outer marked torus supports an equilibrium with nonnegative ideal perturbation energy.** This requires choosing a small toroidal plasma current proportional to the pressure and placing a rigid, perfectly conducting liner sufficiently close outside the free plasma interface. Supported windings restore the drive at the original vessel. The magnetic field inside the plasma is the N-456 guide. Its two rotational transforms persist, with the outer one evaluated on the plasma side. The small-pressure threshold depends on the fixed, weakly shaped device. The ideal energy result controls deformation of the interface and permits neutral bulk displacements. [Pressure and current construction](../reasoning/2026-12-10-shaped-wall-equilibrium/tilted-sheet.md) · [Energy and geometry](../reasoning/2026-12-10-shaped-wall-equilibrium/tilted-stability.md)
 
 ### How much current is needed
 

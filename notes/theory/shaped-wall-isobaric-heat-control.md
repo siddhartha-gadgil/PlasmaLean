@@ -5,7 +5,7 @@
 | ID | N-286 |
 | Kind | Finite-rate control obstruction and an energy- and momentum-accounted reacting-fluid comparison |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-220 for the shaped wall and guide; N-256/N-258 for the accepted binary reaction and thermal rate; N-261 for the separate cooling law; N-269 for the rigid-wall variation; N-279/N-280 for the isobaric launch and its pressure tangent |
+| Depends on | N-456 for the shaped wall and guide; N-256/N-258 for the accepted binary reaction and thermal rate; N-261 for the separate cooling law; N-269 for the rigid-wall variation; N-279/N-280 for the isobaric launch and its pressure tangent |
 | Dependency requirement | The exclusion concerns the actual initially ash-free launch and bounded extraction per existing alpha. The construction uses a different local thermal equilibrium fluid, a reaction-correlated heavy neutral receiver and a separately specified effective reaction rate. |
 | Status | Mathematical construction and conservative kinematics below. Lean verifies the quadratic power limit, mass-shell budget, recoil inequality, thermodynamic bounds, burn clock and whole-load gain arithmetic. The receiver process and effective rate have no experimental certification. |
 | Last updated | 10 December 2026 |

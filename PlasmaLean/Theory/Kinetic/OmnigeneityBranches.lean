@@ -26,7 +26,7 @@ magnetic field each require separate evidence.
 
 Sources: Parra et al., Nuclear Fusion 55 (2015), Eqs. (3)–(8),
 doi:10.1088/0029-5515/55/3/033005. Velasco et al., PRL 133 (2024), Eqs. (3)–(5)
-and the sum rule following Eq. (5), doi:10.1103/PhysRevLett.133.185101. Research note N-221.
+and the sum rule following Eq. (5), doi:10.1103/PhysRevLett.133.185101. Research note N-457.
 -/
 
 @[expose] public section

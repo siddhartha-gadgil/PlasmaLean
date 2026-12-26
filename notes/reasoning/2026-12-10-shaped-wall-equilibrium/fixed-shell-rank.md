@@ -1,8 +1,8 @@
 # The two original magnetic tori cannot carry a pressure staircase with vacuum bulk
 
-Use the actual degree-five wall, its two selected KAM tori and its nonvanishing harmonic field \(H\) from N-220. Consider the three regions they bound inside the prescribed wall. Allow arbitrary harmonic tangent magnetic fields in each region, independent toroidal and poloidal periods wherever the topology allows them, discontinuous tangential fields, and constant pressures in each region. The magnetic permeability \(\mu_0\) is positive. The weak interface law with no material membrane is continuity of \(p+|B|^2/(2\mu_0)\).
+Use the actual degree-five wall, its two selected KAM tori and its nonvanishing harmonic field \(H\) from N-456. Consider the three regions they bound inside the prescribed wall. Allow arbitrary harmonic tangent magnetic fields in each region, independent toroidal and poloidal periods wherever the topology allows them, discontinuous tangential fields, and constant pressures in each region. The magnetic permeability \(\mu_0\) is positive. The weak interface law with no material membrane is continuity of \(p+|B|^2/(2\mu_0)\).
 
-**Obstruction.** For every sufficiently small positive wall amplitude in N-220, both pressure jumps vanish. This holds even if the surface currents may be large. Thus the natural proposal to use the *two already constructed surfaces* as pressure steps fails. The proof applies to this specific partition. A smooth current in a bulk region, a displaced interface, or extra current sheets changes the boundary-value problem.
+**Obstruction.** For every sufficiently small positive wall amplitude in N-456, both pressure jumps vanish. This holds even if the surface currents may be large. Thus the natural proposal to use the *two already constructed surfaces* as pressure steps fails. The proof applies to this specific partition. A smooth current in a bulk region, a displaced interface, or extra current sheets changes the boundary-value problem.
 
 ## Three independent measurements of an interface trace
 
@@ -54,11 +54,11 @@ C=\frac{(j/n)(A^{-2}-D^{-2})}{\int_A^D dr/(r v(r)^2)+t_D-t_A},
 \qquad z_A=-\frac{j}{nA^2}-Ct_A .
 \]
 
-The script encloses the limiting radii by \(0.4727775906<A_1<0.4727775907\) and \(0.5216421740<A_2<0.5216421741\) using the certified monotone twist, not by selecting approximate tori. It uses positive Bessel series with explicit tails, interval rectangles for the remaining one-dimensional integral, and the signed coefficients from N-220. The following outward integer enclosures are for determinants after the row normalization described above.
+The script encloses the limiting radii by \(0.4727775906<A_1<0.4727775907\) and \(0.5216421740<A_2<0.5216421741\) using the certified monotone twist, not by selecting approximate tori. It uses positive Bessel series with explicit tails, interval rectangles for the remaining one-dimensional integral, and the signed coefficients from N-456. The following outward integer enclosures are for determinants after the row normalization described above.
 
 | Inner interface | Shell | Modes \((j,n)\) | Determinant |
 | --- | --- | --- | --- |
 | \(A_1\) | \((A_1,A_2)\) | \((1,1),(1,15),(2,8)\) | \([2877,2914]\) |
 | \(A_2\) | \((A_2,1)\) | \((1,1),(1,15),(2,2)\) | \([910,1074]\) |
 
-All selected physical coefficients and all radial factors \(f(A)\) are nonzero. Invertibility is open, so the actual trace matrices have rank three for all sufficiently small positive \(\epsilon\). This establishes the two-step induction. The amplitude threshold is existential, consistently with the N-220 KAM theorem. The rational arithmetic certificate checks the limiting determinants. The PDE and KAM passage to the physical field is an informal analytic proof. [Replay script](computations/shell_pressure_rank.py) · [N-220 harmonic packet and winding bounds](../2026-12-09-shaped-wall/packet-certificate.md)
+All selected physical coefficients and all radial factors \(f(A)\) are nonzero. Invertibility is open, so the actual trace matrices have rank three for all sufficiently small positive \(\epsilon\). This establishes the two-step induction. The amplitude threshold is existential, consistently with the N-456 KAM theorem. The rational arithmetic certificate checks the limiting determinants. The PDE and KAM passage to the physical field is an informal analytic proof. [Replay script](computations/shell_pressure_rank.py) · [N-456 harmonic packet and winding bounds](../2026-12-09-shaped-wall/packet-certificate.md)

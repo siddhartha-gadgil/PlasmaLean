@@ -5,7 +5,7 @@
 | ID | N-451 |
 | Kind | Third time derivative at the material, geometric obstruction and a partial repair |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 shaped guide, N-443 curvature identity, N-447 smooth two-band preparation, N-448 inertia cap |
+| Depends on | N-456 shaped guide, N-443 curvature identity, N-447 smooth two-band preparation, N-448 inertia cap |
 | Requires | The final smooth N-447 initial layer with its given gas-side derivatives, constant initial common conservative BGK rate, no nuclear or radiative source in the layer, harmonic tangent launch field and zero electric field. Classical mixed derivatives and dominated moment differentiation through the indicated orders. |
 | Produces | No third-order specular continuation with scalar C4 for this preparation on any smooth embedded torus. A quantitative condition on a replacement third normal derivative of stress. |
 | Status | Lean checks the angular integration, anisotropy sign, parallel-surface algebra, integrated test and two-band moment inversion. Kinetic identification, surface calculus and topology are manuscript arguments. |

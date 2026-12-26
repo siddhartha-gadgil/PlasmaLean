@@ -5,7 +5,7 @@
 | ID | N-393 |
 | Kind | Finite-time kinetic exclusion for the compressed wall preparation |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 harmonic guide, N-285 material readouts, N-362 specular characteristics, N-376 counting repeated impacts and N-392 dense electron belt |
+| Depends on | N-456 harmonic guide, N-285 material readouts, N-362 specular characteristics, N-376 counting repeated impacts and N-392 dense electron belt |
 | Requires | The N-392 cold electron belt extended by the nearest wall normal into an initial 0.1 μm collar, a sufficiently weak 5 T member at fixed minor length at least 1 mm, or a fixed weak shape at sufficiently large finite uniform dilation, \(E=0\), and specular electron transport. The collisional bounds specify the loss integral on the counted trajectories. |
 | Produces | A spatially uniform initial wall-power failure from 1–2 ps, and a separate lower bound on charged incidence averaged over the whole wall and the 1.5 s gate, including unit-rate BGK scattering. |
 | Status | Manuscript characteristic and phase-volume proof; Lean checks the temperature-independent SI calibration, turn angle, first-flight bound, transverse impacts, sum of surviving returns and operating margins. |
@@ -63,7 +63,7 @@ Indeed \(x\le1.6\rho\) and \(x/\ell<0.00008\). The cyclotron center has distance
  2\arccos\!\left(\frac{d^2+\rho^2-\ell^2}{2d\rho}\right)
  =2\arccos\!\left(\frac{\ell z_W+\rho}{d}\right)<4.5.
 \]
-Here \(d/\ell\ge 1-\rho/\ell>0.9999\) and the argument is greater than \(-0.602\); \(\cos(2.25)<-0.602\), for example by the degree-eight alternating cosine bound. Hence the cylinder's first and subsequent waiting times satisfy the same bounds as above. The exact normal Jacobian exceeds 0.99 as well. For fixed \(\ell\) and the fixed finite gate, N-220's weak family converges in the local field and wall charts to this axial cylinder. The N-376 finite-transverse-itinerary argument on the compact marked population therefore supplies the same \(j h_g\) hitting-time bounds on sufficiently weak members *without* increasing \(\ell\). The required shaping threshold can depend on the gate and on \(\ell\). [Cylinder limit and finite-flight continuation on this family](shaped-wall-emitted-wall-returns.md)
+Here \(d/\ell\ge 1-\rho/\ell>0.9999\) and the argument is greater than \(-0.602\); \(\cos(2.25)<-0.602\), for example by the degree-eight alternating cosine bound. Hence the cylinder's first and subsequent waiting times satisfy the same bounds as above. The exact normal Jacobian exceeds 0.99 as well. For fixed \(\ell\) and the fixed finite gate, N-456's weak family converges in the local field and wall charts to this axial cylinder. The N-376 finite-transverse-itinerary argument on the compact marked population therefore supplies the same \(j h_g\) hitting-time bounds on sufficiently weak members *without* increasing \(\ell\). The required shaping threshold can depend on the gate and on \(\ell\). [Cylinder limit and finite-flight continuation on this family](shaped-wall-emitted-wall-returns.md)
 
 ## Integrating the flux over the full gate
 

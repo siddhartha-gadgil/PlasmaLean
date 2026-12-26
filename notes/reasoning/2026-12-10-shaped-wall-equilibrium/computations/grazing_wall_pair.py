@@ -1,4 +1,4 @@
-"""Enclose a paired wall patch of the N-220 guide using its original interval packet.
+"""Enclose a paired wall patch of the N-456 guide using its original interval packet.
 
 Angles are in radians. Curvature, magnetic strength and the potential coordinate
 use the unit minor radius and unit unperturbed guide.

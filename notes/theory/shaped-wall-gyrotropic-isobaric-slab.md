@@ -5,7 +5,7 @@
 | ID | N-350 |
 | Kind | Kinetic construction, wall-incidence counterexample and ignition obstruction |
 | Addresses | G-1, G-2, G-4, G-8, Q-22, Q-39 |
-| Depends on | N-220 original harmonic field, N-256 selected binary reaction, N-280 ignition derivative, N-285 operating measurements, N-290 electron occupation, N-345 wall impulse, N-346 parent momentum debit, N-348 general trace budget and N-349 anisotropic stress |
+| Depends on | N-456 original harmonic field, N-256 selected binary reaction, N-280 ignition derivative, N-285 operating measurements, N-290 electron occupation, N-345 wall impulse, N-346 parent momentum debit, N-348 general trace budget and N-349 anisotropic stress |
 | Requires | Semiclassical positive phase densities with wall-frame trace thermometry, specular reflection, a 5 T constant guide for the slab or the actual smooth nonvanishing guide for the shaped initial state, and no thermalizing collisions for the selected ignition calculation |
 | Produces | An exact collisionless, charge-neutral, current-free slab with a hot interior, two cold material walls and measured constant trace pressure. The original shaped wall admits the same static scalar pressure and wall readouts at launch. Its populated hot and cold regions separate immediately in pressure when the physical selected reaction starts. |
 | Status | The kinetic construction, spectral identification and moment integrals are manuscript results. Lean verifies the orbit invariants, cold power estimate, pressure matching, invertible Fourier correction, remaining Maxwell current and one-sided ignition gap. |

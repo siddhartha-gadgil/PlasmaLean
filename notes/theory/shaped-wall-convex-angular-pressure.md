@@ -5,9 +5,9 @@
 | ID | N-371 |
 | Kind | Instantaneous curved-wall kinetic force identity and whole-wall heat exclusion |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 material graph, N-292 material power bound, N-360 specular derivative, N-369 tangent rotation families |
+| Depends on | N-456 material graph, N-292 material power bound, N-360 specular derivative, N-369 tangent rotation families |
 | Requires | A classical specular gas-side kinetic trace at the tested time, integration of its derivatives against the pressure weight, and the stated parity of its electric, magnetic and source terms. The heat conclusion also assumes the operating mixture, local wall pressure floor and occupation ceiling. |
-| Produces | At a strictly elliptic point, a convex pressure-weighted angular law on the tangent momentum disk can satisfy scalar C4 only if it is affine. At the N-220 pressure floor this forces at least 495 kW/m² of gross whole-wall mean power for the sufficiently weak fixed packet if the convexity test holds on the elliptic patch. At the nominal loading, a stated positive force tolerance still forces over 478 kW/m². |
+| Produces | At a strictly elliptic point, a convex pressure-weighted angular law on the tangent momentum disk can satisfy scalar C4 only if it is affine. At the N-456 pressure floor this forces at least 495 kW/m² of gross whole-wall mean power for the sufficiently weak fixed packet if the convexity test holds on the elliptic patch. At the nominal loading, a stated positive force tolerance still forces over 478 kW/m². |
 | Status | The manuscript derives the curved-wall kinetic identity and curvature expansion. Lean proves circular angular integration by parts, almost-everywhere vanishing of a convex Hessian, the positive-superlevel area estimate the fixed-parameter curvature determinant, and exact and finite-tolerance kinetic bounds. |
 | Last updated | 11 December 2026 |
 
@@ -82,7 +82,7 @@ The following modifications of (1) clarify the role of parity and Maxwell's law.
 
 ## How much of the actual material is elliptic?
 
-For the fixed N-220 packet use minor-length units \(\ell=1\) and the physical one-cell wall graph \(r=1+\epsilon h(\theta,\sigma)+\epsilon^2k(\theta,\sigma)\). The bend \(1/N=O(\epsilon^2)\). In the \(\mathrm{II}=\langle Dn,\cdot\rangle\) convention the coordinate coefficients are
+For the fixed N-456 packet use minor-length units \(\ell=1\) and the physical one-cell wall graph \(r=1+\epsilon h(\theta,\sigma)+\epsilon^2k(\theta,\sigma)\). The bend \(1/N=O(\epsilon^2)\). In the \(\mathrm{II}=\langle Dn,\cdot\rangle\) convention the coordinate coefficients are
 \[
  \mathrm{II}_{\theta\theta}=1+O(\epsilon),\quad
  \mathrm{II}_{\theta\sigma}=O(\epsilon),\quad

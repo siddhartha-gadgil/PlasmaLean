@@ -5,7 +5,7 @@
 | ID | N-361 |
 | Kind | Finite-gate thermal wall obstruction and a counterexample when only mean pressure is specified |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 original frozen guide, N-285 operating gate, N-288 common pressure floor, N-290 electron occupation, N-345 arbitrary-angular wall support and N-358 relativistic wall flux |
+| Depends on | N-456 original frozen guide, N-285 operating gate, N-288 common pressure floor, N-290 electron occupation, N-345 arbitrary-angular wall support and N-358 relativistic wall flux |
 | Requires | Local zero charge and total particle current, specular gas trace, one tangential isotropic electron rest frame per event, semiclassical electron occupation, and the D/T/fully stripped helium mass-to-charge bounds. All temperature, density and power means use the same normalized readout. |
 | Produces | Mean gross kinetic power above 920 W/m² when the raw pressure stays at or above 429 kPa and the electron and positive-ion 100 eV budgets hold in the mean. A 600 W/m² readout forces a mean ion-budget excess above 50 kPa under the pressure floor, or a mean floor deficit above 75 kPa under the full temperature budgets and mean pressure floor. |
 | Status | Analytic kinetic-moment obstruction. No pointwise temperature, ion angular model, uniform electron boost, radiation coefficient, or long-time limit is required. |

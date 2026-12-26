@@ -1,4 +1,4 @@
-"""Certify the shell-rank determinant on the full N-220 marked radius band."""
+"""Certify the shell-rank determinant on the full N-456 marked radius band."""
 
 import sys
 from fractions import Fraction as Q

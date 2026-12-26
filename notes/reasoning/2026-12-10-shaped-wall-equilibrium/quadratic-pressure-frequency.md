@@ -1,13 +1,13 @@
 # An explicit quadratic frequency on every small outer-sheet pressure slice
 
-On the marked **outer** torus, fix an admissible N-220 seed with sufficiently small shaping. For every sufficiently small positive pressure \(e=\mu _0\Delta p/B_0^2\) on that device, one can choose the exterior rotation in \(\mathbb Q(\sqrt5)\) by a formula involving only \(e\) and the cell count \(N\). Its unique current in the local pressure chart lies in \(3e<j<6e\), where \(j=\mu_0 I_{\rm tor}/(2\pi B_0\ell_0)\). Its normalized full-flow vector in \(2\pi\)-periodic marked angles satisfies
+On the marked **outer** torus, fix an admissible N-456 seed with sufficiently small shaping. For every sufficiently small positive pressure \(e=\mu _0\Delta p/B_0^2\) on that device, one can choose the exterior rotation in \(\mathbb Q(\sqrt5)\) by a formula involving only \(e\) and the cell count \(N\). Its unique current in the local pressure chart lies in \(3e<j<6e\), where \(j=\mu_0 I_{\rm tor}/(2\pi B_0\ell_0)\). Its normalized full-flow vector in \(2\pi\)-periodic marked angles satisfies
 
 \[
            |k\cdot\Omega|\ge \frac{1}{20N|k|_2}
                  \quad (0\ne k\in\mathbb Z^2).
 \]
 
-The proof uses the N-220 full-turn clock and the N-238 manuscript's analytic energy/action chart. The arithmetic selection below is independent of their uncomputed smallness thresholds. It selects one current for each prescribed pressure, for which the tilted sheet is uniformly noncollinear on that particular device. In SI units its current lies between \(6\pi\ell_0\Delta p/B_0\) and \(12\pi\ell_0\Delta p/B_0\). [Pressure chart and separation cone](tilted-sheet.md) · [N-220 packet and marks](../2026-12-09-shaped-wall/packet-certificate.md)
+The proof uses the N-456 full-turn clock and the N-238 manuscript's analytic energy/action chart. The arithmetic selection below is independent of their uncomputed smallness thresholds. It selects one current for each prescribed pressure, for which the tilted sheet is uniformly noncollinear on that particular device. In SI units its current lies between \(6\pi\ell_0\Delta p/B_0\) and \(12\pi\ell_0\Delta p/B_0\). [Pressure chart and separation cone](tilted-sheet.md) · [N-456 packet and marks](../2026-12-09-shaped-wall/packet-certificate.md)
 
 ## The frequency interval at prescribed pressure
 

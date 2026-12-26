@@ -44,7 +44,7 @@ The separately implemented impedance method eliminates the inner displacement fi
 
 ## Winding and the particle probe
 
-Multiply the actual N-220 coefficients by \(t_{jn}\) before applying its square formula for \(2^{-37}\Omega(r)\), in turns per full toroidal circuit. Distinct positive longitudinal frequencies occur only once, so all surviving mean quadratic products have zero angular index in the centered configuration; the mean transverse gradient of the second-order core harmonic potential vanishes. The positive Bessel series imply the resulting rotation increases and is convex in the action \(r^2/2\). [Centered averaging and square formula](finite-pressure-winding.md)
+Multiply the actual N-456 coefficients by \(t_{jn}\) before applying its square formula for \(2^{-37}\Omega(r)\), in turns per full toroidal circuit. Distinct positive longitudinal frequencies occur only once, so all surviving mean quadratic products have zero angular index in the centered configuration; the mean transverse gradient of the second-order core harmonic potential vanishes. The positive Bessel series imply the resulting rotation increases and is convex in the action \(r^2/2\). [Centered averaging and square formula](finite-pressure-winding.md)
 
 | Radius | Enclosure in turns |
 | --- | --- |

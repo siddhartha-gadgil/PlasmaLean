@@ -1,12 +1,12 @@
-# A current floor for a stable pressure sheet on either N-220 target
+# A current floor for a stable pressure sheet on either N-456 target
 
-Fix the actual N-220 guide inside either of its two selected tori. Take smooth curl-free tangent traces, constant positive core pressure above vacuum, a freely moving interface, and the passive ideal plasma–vacuum energy of the companion calculation. For all sufficiently small wall amplitudes, then for every sufficiently small positive pressure jump on that fixed device, **nonnegative ideal energy requires**
+Fix the actual N-456 guide inside either of its two selected tori. Take smooth curl-free tangent traces, constant positive core pressure above vacuum, a freely moving interface, and the passive ideal plasma–vacuum energy of the companion calculation. For all sufficiently small wall amplitudes, then for every sufficiently small positive pressure jump on that fixed device, **nonnegative ideal energy requires**
 
 \[
                  |I_{\rm tor}|>\frac{\ell_0}{B_0}\,\Delta p .
 \]
 
-Here \(I_{\rm tor}\) is the enclosed toroidal plasma current at this sheet in amperes, \(B_0\) is the N-220 magnetic field unit in tesla, \(\ell_0\) its unit minor radius in metres, and \(\Delta p\) is in pascals. The numerical coefficient one is a conservative bound for the specified degree-five packet. A zero total current at a more distant wall allows a return sheet outside this one. The pressure threshold and wall-amplitude threshold are unevaluated, so this does not give a nominal operating-current requirement at a specified finite pressure. [Guide determinant and curvature](shaped-sheet-curvature.md) · [Ideal-energy trial and boundary model](adverse-sheet-stability.md)
+Here \(I_{\rm tor}\) is the enclosed toroidal plasma current at this sheet in amperes, \(B_0\) is the N-456 magnetic field unit in tesla, \(\ell_0\) its unit minor radius in metres, and \(\Delta p\) is in pascals. The numerical coefficient one is a conservative bound for the specified degree-five packet. A zero total current at a more distant wall allows a return sheet outside this one. The pressure threshold and wall-amplitude threshold are unevaluated, so this does not give a nominal operating-current requirement at a specified finite pressure. [Guide determinant and curvature](shaped-sheet-curvature.md) · [Ideal-energy trial and boundary model](adverse-sheet-stability.md)
 
 ## A quantitative test on one fixed geometry
 

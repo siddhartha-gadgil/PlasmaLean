@@ -5,7 +5,7 @@
 | ID | N-288 |
 | Kind | Quantitative exclusion of nearby equilibria and an optimized compact stress test |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220, N-265 for the physical bore, N-274 for compact Euclidean stress tests, N-275 and N-279 for the two burns, N-280 for the exact gate obstruction, N-284 and N-285 for the finite operating history |
+| Depends on | N-456, N-265 for the physical bore, N-274 for compact Euclidean stress tests, N-275 and N-279 for the two burns, N-280 for the exact gate obstruction, N-284 and N-285 for the finite operating history |
 | Dependency requirement | A compact round bore inside the actual vessel, the measured hot and cold pressure means defined below, and a bound on the harmonic guide strength. The numerical distances use a measured or justified 1 mT upper bound on RMS departure of the pulse field from the guide. |
 | Produces | RMS distance from every static scalar-pressure equilibrium compatible with two pressure measurements, a lower bound on missing stress, and a radial test attaining the optimal straight shear bound |
 | Status | The radial derivative and capacity, logarithm bounds, Hilbert-space stress comparison and SI distance inequalities compile. The weak reduction from the toroidal geometry and the PDE estimate for the actual pulse are analytic arguments. The physical dilation sufficient for 1 mT has no numerical evaluation. |

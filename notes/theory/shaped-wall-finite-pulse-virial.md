@@ -6,7 +6,7 @@
 | Title | A finite-pulse virial test using total stress and measured cut flux |
 | Kind | Proof and partial formalization |
 | Addresses | G-2, G-4, G-8, Q-22 |
-| Depends on | N-221, N-228, N-242 |
+| Depends on | N-457, N-228, N-242 |
 | Dependency requirement | Both local balances hold for the supplied history including all represented species, fields, sources and surface fluxes |
 | Produces | A signed wall-load lower bound and rejection horizon for a sealed pulse, and a measured-flow correction for an open pulse |
 | Difficulty | Moderate. The endpoint storage estimate and flux normalization determine which measurement can reject a pulse. |

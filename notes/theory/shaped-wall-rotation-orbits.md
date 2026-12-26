@@ -5,7 +5,7 @@
 | ID | N-369 |
 | Kind | Specular symmetry, first Chern class and kinetic evolution of an explicit finite-pulse preparation |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 embedded analytic torus, N-285 operating limits, N-292 incidence, N-350 cold ball, N-356 fractional angular budget and N-367 finite-degree grazing evolution |
+| Depends on | N-456 embedded analytic torus, N-285 operating limits, N-292 incidence, N-350 cold ball, N-356 fractional angular budget and N-367 finite-degree grazing evolution |
 | Requires | The instantaneous tests use specular reflection in the actual wall and the stated wall pressure and mixture laws. The time-dependent obstruction uses a smooth collisionless grazing trace, a stationary material torus, zero electric field, tangent magnetic field and no grazing source on the tested shell. |
 | Produces | Countably many fixed principal frames force isotropic stress almost everywhere. Two one-parameter rotation families give a smooth wall preparation below 597 W/m². Its original lobe fails scalar equilibrium at the first derivative. A revised lobe matches that derivative; its grazing distribution develops arbitrarily high angular harmonics immediately. The same topological obstruction applies to every nonconstant finite-degree grazing prescription depending on position only through the normal. |
 | Status | Manuscript surface, group and kinetic arguments. Lean checks selected reflection, winding, zero-transfer, incidence, normalization, scaling and time analyticity implications. |

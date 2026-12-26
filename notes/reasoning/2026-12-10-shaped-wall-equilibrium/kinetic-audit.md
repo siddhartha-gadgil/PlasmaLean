@@ -1,10 +1,10 @@
 # Can a uniform Maxwellian supply the thermal pulse on the shaped wall?
 
-A neutral common-temperature Maxwellian gives an exact collisional kinetic equilibrium on the original current-free N-220 field when the physical boundary reflects particles specularly. Its thermal pressure is positive and spatially constant. The exact solution also gives a direct rejection test for a prescribed cool edge or a limit on incident particle heat flux. Its kinetic equation contains elastic Coulomb collisions. Adding D–T fusion or changing the boundary to a material absorber changes the solution.
+A neutral common-temperature Maxwellian gives an exact collisional kinetic equilibrium on the original current-free N-456 field when the physical boundary reflects particles specularly. Its thermal pressure is positive and spatially constant. The exact solution also gives a direct rejection test for a prescribed cool edge or a limit on incident particle heat flux. Its kinetic equation contains elastic Coulomb collisions. Adding D–T fusion or changing the boundary to a material absorber changes the solution.
 
 ## An exact solution and its radial fluxes
 
-Fix one physical N-220 solid torus, its harmonic Euclidean field \(B_0\), dimensional field and length units, and \(E=0\). Take \(\Theta=k_BT>0\) in joules and constant positive species densities with \(\sum_s q_s n_s=0\). For D, T and electrons alone this means \(n_e=n_D+n_T\). The *full-particle* distributions are
+Fix one physical N-456 solid torus, its harmonic Euclidean field \(B_0\), dimensional field and length units, and \(E=0\). Take \(\Theta=k_BT>0\) in joules and constant positive species densities with \(\sum_s q_s n_s=0\). For D, T and electrons alone this means \(n_e=n_D+n_T\). The *full-particle* distributions are
 \[
  f_s(x,v)=n_s(m_s/2\pi\Theta)^{3/2}e^{-m_s|v|^2/(2\Theta)} .
 \]
@@ -32,7 +32,7 @@ For illustration the electrons alone at \(n_e=10^{20}\ {\rm m^{-3}},\,\Theta=10\
 
 An absorbing wall imposes zero incoming-to-plasma trace for \(v_n<0\), incompatible with \(f_s>0\) there. A number-conserving diffuse re-emitting wall with positive accommodation and a different wall temperature is likewise incompatible with the full stationary trace: the returned half-Maxwellian has a different velocity slope. Given Maxwellian incidence at a particular time and a fraction \(\alpha_s\) diffusely returned with temperature energy \(\Theta_w\), the net kinetic heat into the wall is \(2\alpha_s(\Theta-\Theta_w)\Gamma_s\). With absorption and no return, the unequal electron and ion half-range number fluxes also contradict an uncharged floating boundary at \(E=0\); a sheath, external circuit, or returned charge must be modeled. A tangent magnetic field or the tangential discontinuity of the two-region MHD construction supplies no specular reflection law for particles of arbitrary velocity. These one-way moments apply for a trace that is actually Maxwellian. They cannot be extrapolated as steady losses after changing its boundary condition.
 
-The long major radius of N-220 does not dilute a uniform material load relative to the stored plasma energy. In units where the unperturbed minor radius is one, the wall area satisfies \(A_w\ge4\pi^2(N-5/4)(3/4)\) from its parametrized area element, and \(V\le2\pi^2(N+5/4)(5/4)^2\). Hence \(A_w/V\ge(24/25)(N-5/4)/(N+5/4)\) for every geometrically certified packet. In physical units divide this bound by the length unit. For a Maxwellian trace \(A_w\sum_s Q_s^{\rm in}\) is whole-device incident power, while \(W=\tfrac32 V\Theta\sum_s n_s\). [Wall geometry](wall-audit.md)
+The long major radius of N-456 does not dilute a uniform material load relative to the stored plasma energy. In units where the unperturbed minor radius is one, the wall area satisfies \(A_w\ge4\pi^2(N-5/4)(3/4)\) from its parametrized area element, and \(V\le2\pi^2(N+5/4)(5/4)^2\). Hence \(A_w/V\ge(24/25)(N-5/4)/(N+5/4)\) for every geometrically certified packet. In physical units divide this bound by the length unit. For a Maxwellian trace \(A_w\sum_s Q_s^{\rm in}\) is whole-device incident power, while \(W=\tfrac32 V\Theta\sum_s n_s\). [Wall geometry](wall-audit.md)
 
 ## A finite-time loss witness with independently specified coefficients
 

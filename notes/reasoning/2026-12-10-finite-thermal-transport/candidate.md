@@ -1,6 +1,6 @@
 # What the finite-time criterion says about the prescribed-wall construction
 
-N-220 constructs a filled, static Euclidean vacuum field with two invariant magnetic tori and collisionless guiding-centre wells between them. The number of repeated cells and the device size vary with the perturbation. Its thermal population bound uses a specified Maxwellian. The construction supplies neither a finite-pressure equilibrium nor a collisional transport solution. Two independent tests become available when the objective is a finite pulse. [N-220 construction and hypotheses](../2026-12-09-shaped-wall/README.md)
+N-456 constructs a filled, static Euclidean vacuum field with two invariant magnetic tori and collisionless guiding-centre wells between them. The number of repeated cells and the device size vary with the perturbation. Its thermal population bound uses a specified Maxwellian. The construction supplies neither a finite-pressure equilibrium nor a collisional transport solution. Two independent tests become available when the objective is a finite pulse. [N-456 construction and hypotheses](../2026-12-09-shaped-wall/README.md)
 
 ## Local phase-space weight near a failed action test
 
@@ -26,7 +26,7 @@ This estimates a narrow, low-*parallel*-energy pocket. Its constituents may have
 
 ## A quantitative finite-time rejection test
 
-Use the independent escape result from N-220 for a static, nonvanishing vacuum field in a bounded region \(D\), zero electric field and first-order collisionless Littlejohn dynamics. Write \(b=\mathbf B/S\), let \(Q=|q|>0\) and \(m>0\), and suppose a bounded differentiable height \(W\) satisfies throughout \(D\)
+Use the independent escape result from N-456 for a static, nonvanishing vacuum field in a bounded region \(D\), zero electric field and first-order collisionless Littlejohn dynamics. Write \(b=\mathbf B/S\), let \(Q=|q|>0\) and \(m>0\), and suppose a bounded differentiable height \(W\) satisfies throughout \(D\)
 
 \[
 |b\cdot\nabla W|\le e,\qquad

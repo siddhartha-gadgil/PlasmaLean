@@ -158,7 +158,7 @@ theorem window_stock_required {s : PulseSpec} {h : PulseHistory s.duration}
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hsize hn) (by positivity)
     _ ≤ _ := by linarith only [hcap]
 
-/-- Volume floor for the exact N-220 wall. The physical-volume calibration is supplied
+/-- Volume floor for the exact N-456 wall. The physical-volume calibration is supplied
 after angular integration of `ShapedWallSize.radialVolume_average`. The pointwise wall
 enclosures are the inputs of `ShapedWallSize.nominal_point_repeats`. -/
 theorem nominal_volume_floor {ε wallH wallK minor vessel : ℝ} (hε : 0 < ε)

@@ -5,13 +5,13 @@
 | ID | N-237 |
 | Kind | Candidate rejection and variable-coefficient free-interface energy test |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the return map and harmonic packet, N-236 for the pressure sheets, current conventions and surface curvature |
+| Depends on | N-456 for the return map and harmonic packet, N-236 for the pressure sheets, current conventions and surface curvature |
 | Dependency requirement | The original harmonic core, either original marked torus as a free pressure interface, smooth curl-free fields on both sides, positive constant core pressure excess and zero enclosed toroidal current. The unflowing ideal plasma admits localized displacements, and the passive vacuum has positive clearance. |
 | Produces | Negative ideal energy at both candidate edges for sufficiently weak shaping and sufficiently small positive pressure jump on each fixed geometry |
 | Status | The candidate-specific geometric limits and three-dimensional trial construction are manuscript proofs. The packet coefficient signs have rational interval certificates. Lean checks the tangential stress derivative, action-moment estimates, Gaussian energy and passage from trial limits to a negative displacement. |
 | Last updated | 10 December 2026 |
 
-**The current-neutral N-236 pressure sheet is an exact static equilibrium with a free-interface ideal instability.** For every sufficiently weakly shaped N-220 vessel, either marked torus has the following property. At that fixed geometry there is a positive pressure threshold below which *every* smooth exterior vacuum trace supporting a nonzero pressure jump with zero meridional circulation gives a negative ideal-MHD energy trial. The existence result in N-236 produces such traces at a positive-measure set of pressures. The instability test also applies to any such trace at other pressures below the same threshold. A supported winding at positive standoff can close the equilibrium while permitting these localized displacements. [Equilibrium construction](shaped-wall-invariant-sheet.md) · [Variable-coefficient energy proof](../reasoning/2026-12-10-shaped-wall-equilibrium/adverse-sheet-stability.md)
+**The current-neutral N-236 pressure sheet is an exact static equilibrium with a free-interface ideal instability.** For every sufficiently weakly shaped N-456 vessel, either marked torus has the following property. At that fixed geometry there is a positive pressure threshold below which *every* smooth exterior vacuum trace supporting a nonzero pressure jump with zero meridional circulation gives a negative ideal-MHD energy trial. The existence result in N-236 produces such traces at a positive-measure set of pressures. The instability test also applies to any such trace at other pressures below the same threshold. A supported winding at positive standoff can close the equilibrium while permitting these localized displacements. [Equilibrium construction](shaped-wall-invariant-sheet.md) · [Variable-coefficient energy proof](../reasoning/2026-12-10-shaped-wall-equilibrium/adverse-sheet-stability.md)
 
 ### Locating a dangerous field direction
 

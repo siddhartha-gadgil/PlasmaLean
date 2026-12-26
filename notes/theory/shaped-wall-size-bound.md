@@ -5,7 +5,7 @@
 | ID | N-229 |
 | Kind | Necessary geometric bound and finite-pulse inventory bound |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the wall, N-221 for pulse accounting and N-227 for the dilute comparison |
+| Depends on | N-456 for the wall, N-457 for pulse accounting and N-227 for the dilute comparison |
 | Dependency requirement | The original wall coefficients and repeat law. The volume estimate uses an injective toroidal chart with longitudinal mean radius one at each angle. |
 | Produces | A necessary reference aspect ratio, a vessel volume floor and a thermal inventory bound for a specified hot volume fraction |
 | Difficulty | Realizing all criteria on the remaining unrestricted-size wall or replacing the wall by a more compact construction |
@@ -14,7 +14,7 @@
 | Audit evidence | Two point evaluations and a Fourier bound. Checked the cosine normalization, centerline length per repeat and full-device thermal inventory. |
 | Last updated | 10 December 2026 |
 
-**Every embedded wall with the N-220 coefficients and repeat law needs at least 1,013,916,310 repeats.** This excludes smaller reference aspect ratios for every choice of magnetic field and pulse duration. The only physical requirement used for the count is a nonnegative wall radius. [Original wall](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Pointwise and Fourier proofs](../reasoning/2026-12-10-shaped-wall-equilibrium/wall-size-obstruction.md)
+**Every embedded wall with the N-456 coefficients and repeat law needs at least 1,013,916,310 repeats.** This excludes smaller reference aspect ratios for every choice of magnetic field and pulse duration. The only physical requirement used for the count is a nonnegative wall radius. [Original wall](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Pointwise and Fourier proofs](../reasoning/2026-12-10-shaped-wall-equilibrium/wall-size-obstruction.md)
 
 Write the dimensionless radius as \(1+\epsilon h+\epsilon^2 k\) and the count as \(N=\lceil2^{-37}/\epsilon^2\rceil\). At \(\tan(\theta/2)=1/19\), \(\tan(s/2)=85/79\), the original coefficients give \(h\le110664958\) and \(k\le-140657966128602994357\). A nonnegative radius then requires \(y^2+110664958y-140657966128602994357\ge0\) at \(y=1/\epsilon\). At \(y=11804727715\) this increasing polynomial has value \(-6531962162\), giving the stated lower bound on the count. The exact rational checker supplies the two wall values as intervals. Lean proves their implication for every positive amplitude. Allowing an additive error of one percent of the reference minor radius at that point still requires more than a billion repeats. [Coefficient replay](../reasoning/2026-12-10-shaped-wall-equilibrium/computations/wall_size_obstruction.py) · [Lean theorems](../../PlasmaLean/Design/ShapedWallSize.lean)
 

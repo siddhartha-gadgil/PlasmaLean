@@ -10,7 +10,7 @@
 | Status | The spacetime and inventory reductions are manuscript proofs. Lean checks the integrated wall price, sign, bulk and endpoint bounds, and the numerical exclusions. |
 | Last updated | 2026-12-10 |
 
-**If at least 1% of incident rest mass and 1% of incident kinetic energy are removed from the plasma at the wall, a compact N-220 device cannot sustain the specified hot pressure and magnetic stress for 35 µs at 100 km major radius, or for 3.5 ns at 10 m major radius.** This finite-stock test uses no pointwise cap on the sheath electric field and no low-momentum occupation bound. Its heat conclusion changes if energetic particles return almost elastically. With only the 1% rest-mass removal, a 10 ms pulse still requires more than **600 GW/m² of gross incident kinetic power**, averaged over wall area and time, under the area and operating inputs below.
+**If at least 1% of incident rest mass and 1% of incident kinetic energy are removed from the plasma at the wall, a compact N-456 device cannot sustain the specified hot pressure and magnetic stress for 35 µs at 100 km major radius, or for 3.5 ns at 10 m major radius.** This finite-stock test uses no pointwise cap on the sheath electric field and no low-momentum occupation bound. Its heat conclusion changes if energetic particles return almost elastically. With only the 1% rest-mass removal, a 10 ms pulse still requires more than **600 GW/m² of gross incident kinetic power**, averaged over wall area and time, under the area and operating inputs below.
 
 ## Cumulative particle load
 

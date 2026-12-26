@@ -5,13 +5,13 @@
 | ID | N-352 |
 | Kind | Quantitative necessary condition for specular kinetic evolution |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 one-cell harmonic guide, N-288 operating pressure, N-345 wall incidence and inertia, N-351 first specular compatibility |
-| Produces | For every sufficiently weak nominal N-220 vessel, a wall-mean gross-power cap at a qualifying readout forces a transverse-stress separation or a lower bound on kinetic transport of the nongyrotropic distribution on more than 9.74% of physical wall area. |
+| Depends on | N-456 one-cell harmonic guide, N-288 operating pressure, N-345 wall incidence and inertia, N-351 first specular compatibility |
+| Produces | For every sufficiently weak nominal N-456 vessel, a wall-mean gross-power cap at a qualifying readout forces a transverse-stress separation or a lower bound on kinetic transport of the nongyrotropic distribution on more than 9.74% of physical wall area. |
 | Lean evidence | PlasmaLean.Design.GyrotropicWallResidual proves the four-sign projection and its bound, pitch integration by parts, integrated residual bound, finite-mode supremum estimate, probability and overlap bounds, transfer through the shape remainder and pointwise dichotomy. |
 | Status | Analytic necessary condition. The smallness threshold on the wall amplitude is qualitative. |
 | Last updated | 11 December 2026 |
 
-Let \(p=\operatorname{tr}P/3\) be the material-frame scalar pressure, \(\ell\) the physical minor length and \(\epsilon>0\) the N-220 shaping amplitude. Suppose the scalar equilibrium, species occupation and material assumptions below apply. On a subset of more than \(9.74\%\) of the original wall, a classical kinetic solution with gross wall-mean charged incidence at most \(600\,{\rm W\,m^{-2}}\) must satisfy at least one of
+Let \(p=\operatorname{tr}P/3\) be the material-frame scalar pressure, \(\ell\) the physical minor length and \(\epsilon>0\) the N-456 shaping amplitude. Suppose the scalar equilibrium, species occupation and material assumptions below apply. On a subset of more than \(9.74\%\) of the original wall, a classical kinetic solution with gross wall-mean charged incidence at most \(600\,{\rm W\,m^{-2}}\) must satisfy at least one of
 \[
  P_{\tau\tau}-P_{nn}\ \ge 0.9p,\qquad
  R\ \ge 1.305\times10^9 p\,\epsilon/\ell .
@@ -62,14 +62,14 @@ Thus the magnitude of the left side is at most \(R\). For the measured normal-st
 
 ## How much of the original wall is affected
 
-Normalize the flat parameter-torus measure to one in the one-cell coordinates \((\theta,\sigma)\). The N-220 graph has \(r=1+\epsilon h+\epsilon^2 k\). The potential has first perturbation \(f=\sum u_{j\nu}(r)\sin(j\theta-\nu\sigma)\) with \(h_\sigma=f_r(1)\). The actual bend \(1/N\le 2^{37}\epsilon^2\) contributes at second order as \(\epsilon\) tends to zero. The N-351 boundary expansion yields uniformly
+Normalize the flat parameter-torus measure to one in the one-cell coordinates \((\theta,\sigma)\). The N-456 graph has \(r=1+\epsilon h+\epsilon^2 k\). The potential has first perturbation \(f=\sum u_{j\nu}(r)\sin(j\theta-\nu\sigma)\) with \(h_\sigma=f_r(1)\). The actual bend \(1/N\le 2^{37}\epsilon^2\) contributes at second order as \(\epsilon\) tends to zero. The N-351 boundary expansion yields uniformly
 \[
  \ell\kappa=\epsilon F+O(\epsilon^2),\qquad
  F=h_{\theta\sigma}-f_\theta(1)
    =\sum_{j,\nu}a_{j\nu}\cos(j\theta-\nu\sigma),\quad
  a_{j\nu}=j[u'_{j\nu}(1)-u_{j\nu}(1)].
 \]
-There are 26 real cosines at distinct frequencies up to sign. The certified coefficient satisfies \(38<a_{2,2}<39\). Orthogonality gives \(L_2^2=\int F^2=\sum a_{j\nu}^2/2>38^2/2>26^2\). Cauchy–Schwarz gives \(F^2\le26\sum a_{j\nu}^2=52L_2^2\) pointwise. For \(A_0=\{|F|\ge L_2/2\}\) with coordinate area \(z\), split the mean of \(F^2/L_2^2\) to obtain \(1\le(1-z)/4+52z\), hence \(z\ge3/207\). This uses the actual finite packet; an isolated nonzero curvature value would give no specified area fraction. [N-220 packet certificate](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [N-351 boundary expansion and coefficient test](shaped-wall-gyrotropic-wall-compatibility.md)
+There are 26 real cosines at distinct frequencies up to sign. The certified coefficient satisfies \(38<a_{2,2}<39\). Orthogonality gives \(L_2^2=\int F^2=\sum a_{j\nu}^2/2>38^2/2>26^2\). Cauchy–Schwarz gives \(F^2\le26\sum a_{j\nu}^2=52L_2^2\) pointwise. For \(A_0=\{|F|\ge L_2/2\}\) with coordinate area \(z\), split the mean of \(F^2/L_2^2\) to obtain \(1\le(1-z)/4+52z\), hence \(z\ge3/207\). This uses the actual finite packet; an isolated nonzero curvature value would give no specified area fraction. [N-456 packet certificate](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [N-351 boundary expansion and coefficient test](shaped-wall-gyrotropic-wall-compatibility.md)
 
 For sufficiently small positive \(\epsilon\), take \(\|\ell\kappa-\epsilon F\|_\infty\le\epsilon\). Then \(\ell|\kappa|\ge12\epsilon\) everywhere on \(A_0\). The normalized physical surface area density relative to coordinate measure converges uniformly to 1 because the graph, its first derivatives and the metric converge uniformly to the round one-cell cylinder. Choose the same amplitude small enough that the density is at least \(0.99\). The physical area fraction of \(A_0\) is at least \(0.99(3/207)\). Repeating the cell and dilating the device preserve this fraction. [Original graph, metric and field](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md)
 
@@ -78,7 +78,7 @@ For the given packet one can certify the second and fourth moments of the full p
   L_2>5.94\times10^9,\qquad
   \int F^4 <5.51 L_2^4 .
 \]
-To reproduce both inequalities, run the following from the N-220 computations directory. All products use the existing 384-bit outward-rounded intervals. In the complex Fourier basis each of the signed frequencies has coefficient \(a_{j\nu}/2\). Its square has coefficients given by discrete convolution. Parseval applied first to \(F\) and then to \(F^2\) gives both integrals, including coincident frequencies in the convolution. The lower and upper integers below include the factors 2 and 4 separately to avoid rounding small coefficients. [Interval arithmetic and certified radial functions](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
+To reproduce both inequalities, run the following from the N-456 computations directory. All products use the existing 384-bit outward-rounded intervals. In the complex Fourier basis each of the signed frequencies has coefficient \(a_{j\nu}/2\). Its square has coefficients given by discrete convolution. Parseval applied first to \(F\) and then to \(F^2\) gives both integrals, including coincident frequencies in the convolution. The lower and upper integers below include the factors 2 and 4 separately to avoid rounding small coefficients. [Interval arithmetic and certified radial functions](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
 
 ~~~python
 from fractions import Fraction

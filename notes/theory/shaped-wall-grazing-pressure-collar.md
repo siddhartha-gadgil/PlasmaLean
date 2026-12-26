@@ -5,7 +5,7 @@
 | ID | N-363 |
 | Kind | Nonlinear stationary kinetic collar; first-derivative repair and higher-order pressure test |
 | Addresses | G-1, G-2, G-7, G-8, Q-39 |
-| Depends on | N-220 original material and guide, N-350 cold momentum ball, N-357 wall-current derivative, N-360 nonlinear magnetic continuation |
+| Depends on | N-456 original material and guide, N-350 cold momentum ball, N-357 wall-current derivative, N-360 nonlinear magnetic continuation |
 | Requires | The actual analytic material, nonzero tangent wall guide, specular collisionless stationary VM, the stated factorized angular spectrum, and trace-based scalar pressure |
 | Produces | A positive, neutral collar obeying the material limits, with zero scalar force and zero current gradient at the material. Its first explicit angular choice fails C4 at the next derivative on the actual vessel at every size. Both derivatives can be tuned; only isotropy cancels every planar order in this family. |
 | Status | Manuscript nonlinear continuation, Euclidean normal differentiation and analytic planar rigidity. Lean checks the angular weights, cancellations, curvature coefficient, quantitative lower bound and the radial moment recurrence. |

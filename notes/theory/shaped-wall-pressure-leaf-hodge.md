@@ -5,13 +5,13 @@
 | ID | N-250 |
 | Kind | Equilibrium obstruction and a necessary condition for warped pressure surfaces |
 | Addresses | G-1, G-4, G-8, Q-39 |
-| Depends on | N-220, N-235, N-237, N-238 |
-| Dependency requirement | The actual harmonic N-220 field, its two embedded marked tori, their fixed-cell convergence and the signed finite packet |
+| Depends on | N-456, N-235, N-237, N-238 |
+| Dependency requirement | The actual harmonic N-456 field, its two embedded marked tori, their fixed-cell convergence and the signed finite packet |
 | Produces | A positive field-change floor for distance-stratified scalar pressure and an alternative in terms of angular variation of normal spacing |
 | Status | Manuscript proof for the surface geometry and packet limit. Lean proves the regular-leaf tangencies, coordinate flux reduction, integral estimates, numerical margin implication and orbitwise spacing bound. |
 | Last updated | 10 December 2026 |
 
-**Around either marked N-220 torus, a smooth scalar-pressure equilibrium with pressure varying solely with signed distance must change the magnetic field by more than \(4B_0\epsilon\) somewhere on each sufficiently close active pressure surface.** Here \(B_0\) is the guide-field scale and \(\epsilon>0\) is the original sufficiently small wall amplitude. The comparison is to the actual core guide \(H\) continued into its vacuum collar. The pressure slope can be arbitrarily small, the current can be distributed throughout the pressure gradient, and the proof permits both magnetic periods to change. Warping the pressure surfaces gives an alternative, with a quantitative requirement on their normal spacing. [Actual marked tori and field expansion](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [KAM embedding regularity budget](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
+**Around either marked N-456 torus, a smooth scalar-pressure equilibrium with pressure varying solely with signed distance must change the magnetic field by more than \(4B_0\epsilon\) somewhere on each sufficiently close active pressure surface.** Here \(B_0\) is the guide-field scale and \(\epsilon>0\) is the original sufficiently small wall amplitude. The comparison is to the actual core guide \(H\) continued into its vacuum collar. The pressure slope can be arbitrarily small, the current can be distributed throughout the pressure gradient, and the proof permits both magnetic periods to change. Warping the pressure surfaces gives an alternative, with a quantitative requirement on their normal spacing. [Actual marked tori and field expansion](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [KAM embedding regularity budget](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
 
 ## Two conditions on a regular leaf
 
@@ -28,7 +28,7 @@ Tangency on just one invariant torus implies neither co-closure nor (1). For gen
 
 ## The actual guide fails the co-closure test
 
-Use the N-220 unit minor length and unit guide field. The dimensionless straight-cell coordinates are \((x,y,s)\) with \(s\) of period \(2\pi\) per cell. The embedded bent metric is \(dx^2+dy^2+(1+\kappa x)^2ds^2\), with \(\kappa=O(\epsilon^2)\). On the compact annular collar, the magnetic potential is \(s+\epsilon f+O_{C^2}(\epsilon^2)\) modulo its period. A marked torus in a cell tends in \(C^2\) to \(r=A\); the two limiting radii are about 0.47278 and 0.52164. This uses convergence of the rotation-conjugated section in fixed high finite norms and smooth single-cell suspension. It does not differentiate the KAM torus with respect to \(\epsilon\). The repeated surface is invariant under the one-cell isometry. [Field expansion and actual radii](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Fixed-norm estimates and one-cell symmetry](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
+Use the N-456 unit minor length and unit guide field. The dimensionless straight-cell coordinates are \((x,y,s)\) with \(s\) of period \(2\pi\) per cell. The embedded bent metric is \(dx^2+dy^2+(1+\kappa x)^2ds^2\), with \(\kappa=O(\epsilon^2)\). On the compact annular collar, the magnetic potential is \(s+\epsilon f+O_{C^2}(\epsilon^2)\) modulo its period. A marked torus in a cell tends in \(C^2\) to \(r=A\); the two limiting radii are about 0.47278 and 0.52164. This uses convergence of the rotation-conjugated section in fixed high finite norms and smooth single-cell suspension. It does not differentiate the KAM torus with respect to \(\epsilon\). The repeated surface is invariant under the one-cell isometry. [Field expansion and actual radii](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Fixed-norm estimates and one-cell symmetry](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
 
 On the marked torus itself, \(H\) is tangent. For its outward Euclidean unit normal \(n\), the orthonormal divergence trace gives
 \[

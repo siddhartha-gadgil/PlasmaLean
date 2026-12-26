@@ -5,7 +5,7 @@
 | ID | N-365 |
 | Kind | Finite-gate collision test using the measured moments of magnetized gas close to the material |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 original harmonic guide, N-275 energy-matched relaxation, N-285 operating point, N-288 pressure floor, N-290 and N-293 electron packing, N-359 positive source transport, N-362 magnetic reflected trajectories |
+| Depends on | N-456 original harmonic guide, N-275 energy-matched relaxation, N-285 operating point, N-288 pressure floor, N-290 and N-293 electron packing, N-359 positive source transport, N-362 magnetic reflected trajectories |
 | Requires | A sufficiently weak member of the original 5 T family at fixed minor length at least 1 mm, a neutral D/T/e exterior gas, and the stated bounds on raw kinetic pressure per electron and total momentum in a gas layer of thickness 0.83 micrometres. |
 | Produces | In the stated closed relaxation model, electrons below 0.32 eV alone exclude the 600 W/m² cap even for a mean over the full 1.5 s gate. The material population and its angular or energy distribution at launch can be arbitrary. |
 | Status | The source moment comparison and application of the orbit bounds to the physical wall are analytic arguments. Algebraic, integral and numerical implications are identified in the accompanying Lean module. |
@@ -64,7 +64,7 @@ Here the hemisphere integral of the incoming cosine equals \(\pi\), and \(v\,d|p
 
 ## Why one micrometre of gas suffices
 
-Fix \(\ell\ge1\) mm and one second of lookback. Each selected electron has \(|p_{\rm mom}|/(eB_0)<0.382\,\mu{\rm m}\) using \(B_0=5\) T for the reference axial field. Use N-362's meridional canonical quantity \(I=r^2/2-\det(s,p_m)/(qB_0)\) in physical length units. Its endpoint error, including every specular return, tends uniformly to zero for the bounded electron momentum shell on sufficiently weak N-220 members. For an orbit ending at any wall radius \(r_W\), any earlier radius \(r\) within that second satisfies
+Fix \(\ell\ge1\) mm and one second of lookback. Each selected electron has \(|p_{\rm mom}|/(eB_0)<0.382\,\mu{\rm m}\) using \(B_0=5\) T for the reference axial field. Use N-362's meridional canonical quantity \(I=r^2/2-\det(s,p_m)/(qB_0)\) in physical length units. Its endpoint error, including every specular return, tends uniformly to zero for the bounded electron momentum shell on sufficiently weak N-456 members. For an orbit ending at any wall radius \(r_W\), any earlier radius \(r\) within that second satisfies
 \[
  r_W-r\le2\frac{|p_{\rm mom}|}{eB_0}+
               \frac{2|\Delta I|}{r_W+r}.
@@ -73,4 +73,4 @@ The endpoint determinants are bounded by \((r_W+r)|p_{\rm mom}|\). The estimate 
 
 At time \(t\) count the most recent \(\min(t,1\,{\rm s})\). The preceding orbit remains in the measured gas throughout this segment for flux-almost-every reflected history. Electron energy is conserved on flights and reflections, so the lower phase density on this shell survives integration of the positive source. The regenerated weight is at least \(1-\exp[-\min(t,1)]\) at one inverse second. Its mean over the specified 1.5 s gate is \((1+e^{-1})/3>0.455\). Even with the allowed tilt, the whole-wall, whole-time mean incidence exceeds **610 W/m²**. A pointwise or instantaneous cap also fails; for instance, the smaller 0.30 eV shell already gives more than 680 W/m² at one second. The argument counts no contributions from faster particles or from the unrefreshed initial state.
 
-These estimates are conditional on the common-rate collision law, the gas-side column and the small total momentum there. A collisionless preparation or a very thin, rapidly moving, nonneutral or ash-bearing edge requires its own estimate. The smallness threshold in actual N-220 shaping has not been evaluated. [Lean source and flux bounds](../../PlasmaLean/Design/MagnetizedWallRefill.lean)
+These estimates are conditional on the common-rate collision law, the gas-side column and the small total momentum there. A collisionless preparation or a very thin, rapidly moving, nonneutral or ash-bearing edge requires its own estimate. The smallness threshold in actual N-456 shaping has not been evaluated. [Lean source and flux bounds](../../PlasmaLean/Design/MagnetizedWallRefill.lean)

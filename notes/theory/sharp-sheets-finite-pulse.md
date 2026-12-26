@@ -5,7 +5,7 @@
 | ID | N-225 |
 | Kind | Finite-duration exclusion, fixed-pressure construction and operating tests |
 | Addresses | G-1, G-2, G-4, G-8, G-10, Q-30, Q-39 |
-| Depends on | N-220 for the wall, N-221 for the operational criteria, N-222 for kinetic transmission, N-224 for the current-neutral family |
+| Depends on | N-456 for the wall, N-457 for the operational criteria, N-458 for kinetic transmission, N-224 for the current-neutral family |
 | Dependency requirement | An exact physical realization uses ordinary bulk currents, integrated Maxwell–Ampère and actual weak endpoint electric fields on a patch crossing one interface. The separate ideal equilibrium calculation uses a fixed perfect wall and harmonic fields on each subregion. |
 | Produces | An exclusion of the precise sharp-field witness for every positive pulse in the regular Maxwell model, a quantitative carrier-energy test for approximations and a fixed-pressure ideal equilibrium construction |
 | Status | Local continuum Maxwell argument and free-boundary arguments are analytic. Current inequalities and the same-witness exclusion compile. Finite-thickness force and centered rotation have reproducible interval enclosures. |

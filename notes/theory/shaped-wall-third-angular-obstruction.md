@@ -5,7 +5,7 @@
 | ID | N-453 |
 | Kind | Third classical reflection obstruction at a strictly convex material point |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 shaped magnetic wall, N-443 curvature condition, N-447 notched material, N-450 angular susceptibility |
+| Depends on | N-456 shaped magnetic wall, N-443 curvature condition, N-447 notched material, N-450 angular susceptibility |
 | Requires | The smooth N-447 two-band initial preparation through its first two normal derivatives, each corrected angular profile flat near grazing and with one change from increasing to decreasing at absolute normal cosine below one half. The field is the stated harmonic launch, with zero electric field, zero initial charge and current, constant initial matched BGK rate, specular material and sufficiently regular momentum integrals. |
 | Produces | Incompatibility of third differentiated reflection with the second time derivative of scalar force balance for these data, even with free higher normal derivatives. A three-coefficient geometric condition for general flat angular profiles, and a positive two-scale local angular repair of the scalar test at one point. |
 | Status | Lean verifies the transport and angular algebra, principal curvature coefficients, signed integral comparison, strict obstruction and the two-scale linear system. The kinetic differentiation and surface identities, compact support argument and two-scale limiting construction are manuscript derivations. |

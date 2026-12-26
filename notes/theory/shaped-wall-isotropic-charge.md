@@ -5,13 +5,13 @@
 | ID | N-278 |
 | Kind | Scale-independent multi-species kinetic obstruction on the shaped wall |
 | Addresses | G-1, G-2, G-7, G-8, Q-39 |
-| Depends on | N-220, N-221, N-230, N-232, N-249, N-265, N-275, N-277 |
+| Depends on | N-456, N-457, N-230, N-232, N-249, N-265, N-275, N-277 |
 | Dependency requirement | A filled connected vessel with one connected stationary perfectly conducting wall. All plasma charge enters Gauss's law. Massive charged species have regular laboratory-isotropic spectra throughout an open time interval and momentum-even local sources. Momentum-tail and boundary traces admit the integrations below. |
 | Produces | Spatially uniform spectra from global neutrality, a coercive estimate for an imperfect isotropy law, and identification of the original harmonic field at fixed magnetic flux |
 | Status | Lean checks the velocity reversal, radial integration by parts, susceptibility bound, charge identity, almost-everywhere rigidity, continuity upgrade and constancy on an arbitrary connected open region. The reduction of a regular kinetic solution to these local derivatives and weak Gauss data is given below. |
 | Last updated | 10 December 2026 |
 
-**On the filled N-220 vessel, a globally neutral plasma that remains locally isotropic in the laboratory frame under momentum-even sources has spatially uniform spectra throughout the interval.** The species can have different, nonthermal spectra, and can react or cool in time. The field, charge separation and material reflection probabilities are initially unrestricted subject to the stated Maxwell and wall conditions. If a positive-density species must stay hot in the core and colder at the inner material trace, this excludes the entire kinetic closure at every scale. The argument starts from each local spectrum and the transport equation, without specifying a global function of particle energy. [Lean source](../../PlasmaLean/Theory/Kinetic/IsotropicChargeRigidity.lean) · [Earlier energy-only exclusion](fixed-field-thermal-profiles.md) · [Finite-pulse core and edge contract](../../PlasmaLean/Theory/Contract/FinitePulse.lean)
+**On the filled N-456 vessel, a globally neutral plasma that remains locally isotropic in the laboratory frame under momentum-even sources has spatially uniform spectra throughout the interval.** The species can have different, nonthermal spectra, and can react or cool in time. The field, charge separation and material reflection probabilities are initially unrestricted subject to the stated Maxwell and wall conditions. If a positive-density species must stay hot in the core and colder at the inner material trace, this excludes the entire kinetic closure at every scale. The argument starts from each local spectrum and the transport equation, without specifying a global function of particle energy. [Lean source](../../PlasmaLean/Theory/Kinetic/IsotropicChargeRigidity.lean) · [Earlier energy-only exclusion](fixed-field-thermal-profiles.md) · [Finite-pulse core and edge contract](../../PlasmaLean/Theory/Contract/FinitePulse.lean)
 
 ## Opposite directions at the same energy
 
@@ -34,7 +34,7 @@ Indeed \(K_s=e_s-m_s\) gives \(r^2=K_s(e_s+m_s)\), so \(e_s+r^2/e_s\ge r^2/(2K_s
 
 ## What the conducting boundary adds
 
-Let \(\rho=\sum_s q_s n_s\), \(\chi=\sum_s q_s^2 a_s\). Then \(\nabla\rho=\chi E\). If \(\rho=0\) on an open part of the plasma containing charged particles, \(E=0\) there and every spectrum has zero spatial derivative there. Global neutrality \(\int_\Omega\rho=0\) is weaker and is sufficient on the actual N-220 geometry.
+Let \(\rho=\sum_s q_s n_s\), \(\chi=\sum_s q_s^2 a_s\). Then \(\nabla\rho=\chi E\). If \(\rho=0\) on an open part of the plasma containing charged particles, \(E=0\) there and every spectrum has zero spatial derivative there. Global neutrality \(\int_\Omega\rho=0\) is weaker and is sufficient on the actual N-456 geometry.
 
 The zero tangential electric trace makes the limiting gas-side charge density constant on the connected wall, with value \(\rho_w\). This uses a regular density trace and bounded continuous \(\chi,E\) up to the wall. The constant is a **volume charge-density trace**, distinct from the conductor's surface charge. Use the physical Gauss equation \(\epsilon_0\operatorname{div}E=\rho\) with the zero-boundary test function \(\rho-\rho_w\). Integration by parts gives
 \[

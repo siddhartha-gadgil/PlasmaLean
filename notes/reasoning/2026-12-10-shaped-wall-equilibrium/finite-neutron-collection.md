@@ -1,4 +1,4 @@
-# Delayed collection of neutrons from the reacting N-220 core
+# Delayed collection of neutrons from the reacting N-456 core
 
 In the collisionless neutron model, **at least 95% of the neutron count and kinetic energy from the homogeneous part of the D–T burn reach the closed liner by \(T+6.5a/v_*\)**, if every such neutron has lab speed at least \(v_*>0\). Here \(T\) is the end of the burn and \(a\) is any physical minor radius enclosing the cavity in a circular tube about the original reference circle. For hot fuel spectra supported below 60 keV per incident ion the earlier kinematic check gives \(v_*>0.15c\). The bound has no factor growing with the number of toroidal repeats. With arbitrary compact fuel spectra and uniform outgoing CM directions, a separate estimate guarantees at least **96.525% of emitted neutron kinetic energy** by \(T+600a/c\). Neither conclusion assumes that the charged plasma persists beyond the burn. [Reacting core and definition of the burn](reacting-curved-layer.md) · [Low-energy fuel and product-speed bounds](dilute-reacting-pulse.md)
 

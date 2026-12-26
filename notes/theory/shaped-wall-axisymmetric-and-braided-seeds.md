@@ -5,13 +5,13 @@
 | ID | N-254 |
 | Kind | Boundary-data obstruction and integral estimate |
 | Addresses | G-1, G-4, G-8, Q-39 |
-| Depends on | N-220, N-251, N-252 |
+| Depends on | N-456, N-251, N-252 |
 | Dependency requirement | The original filled vacuum field and the bounding meridian of either marked invariant torus. |
 | Produces | An axisymmetric current bound and a strict period obstruction for two nonsymmetric families of exact equilibria. |
 | Status | The geometric and paper-specific reductions are manuscript arguments. Lean checks the weighted integral bound, current conversion, oriented polar-disk Stokes identity and sign estimates. |
 | Last updated | 10 December 2026 |
 
-On either marked N-220 torus, the magnetic flow of the original guide \(H\) is conjugate to an irrational linear flow. Every trajectory is dense. Its **meridional circulation is exactly zero**, since the meridian bounds a disk in the solid torus on which \(H^\flat\) is closed. These two trace data rule out an axisymmetric Grad–Shafranov seed. A signed disk calculation also rules out the sufficiently small braided equilibria of Enciso, Peñafiel-Tomás and Peralta-Salas, and the explicit sheared family of Landreman, as exact replacements on the mark. In a scalar-pressure equilibrium \(J\cdot\nabla p=0\), so \(dB^\flat\) restricts to zero on any regular pressure leaf. There the circulation depends only on the oriented meridional homology class. [Marked trace and smooth collar](shaped-wall-warped-pressure-jet.md) · [Lean estimates](../../PlasmaLean/Theory/Equilibrium/MeridianSeedObstruction.lean)
+On either marked N-456 torus, the magnetic flow of the original guide \(H\) is conjugate to an irrational linear flow. Every trajectory is dense. Its **meridional circulation is exactly zero**, since the meridian bounds a disk in the solid torus on which \(H^\flat\) is closed. These two trace data rule out an axisymmetric Grad–Shafranov seed. A signed disk calculation also rules out the sufficiently small braided equilibria of Enciso, Peñafiel-Tomás and Peralta-Salas, and the explicit sheared family of Landreman, as exact replacements on the mark. In a scalar-pressure equilibrium \(J\cdot\nabla p=0\), so \(dB^\flat\) restricts to zero on any regular pressure leaf. There the circulation depends only on the oriented meridional homology class. [Marked trace and smooth collar](shaped-wall-warped-pressure-jet.md) · [Lean estimates](../../PlasmaLean/Theory/Equilibrium/MeridianSeedObstruction.lean)
 
 ## Axisymmetric fields
 

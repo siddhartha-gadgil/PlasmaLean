@@ -19,7 +19,7 @@ import Mathlib.Tactic
 
 The first tests concern samples on one surface of the covector pulled back
 with the **physical** Euclidean metric. The Fourier obstruction applies to
-radial deformations of the actual N-220 toroidal coordinate lines.
+radial deformations of the actual N-456 toroidal coordinate lines.
 -/
 
 public section

@@ -5,7 +5,7 @@
 | ID | N-284 |
 | Kind | Uniform kinetic moment and surface-crossing bounds for a finite pulse |
 | Addresses | G-2, G-8, G-10, Q-39 |
-| Depends on | N-220, N-258, N-275, N-279 |
+| Depends on | N-456, N-258, N-275, N-279 |
 | Dependency requirement | Fix one accepted template, smooth preparation, species, physical units and finite comparison time before dilating. Use the smooth nonradiating kinetic solution and its uniform local comparison estimate. |
 | Produces | Per-species, energy-window-resolved signed number and lab kinetic-energy fluxes, normalized crossing bounds through every time prefix, and an actual outward transition-flow example |
 | Status | Manuscript derivation from the local PDE comparison. Lean checks the functional, reflection, moment, surface, tolerance and departure implications. The PDE constants and sufficient dilation remain unevaluated. |
@@ -15,7 +15,7 @@ On the N-275 and N-279 pulses, the signed particle and kinetic-energy flux densi
 
 ## A local comparison valid at every observation point
 
-Fix one sufficiently weak N-220 template and its repeat number, one of the smooth hot/cold loading profiles, and a fixed physical time \(T\), here 6.2 s. Keep densities, temperatures, magnetic strength and the collision and reaction laws fixed. Choose a reference length \(L_0>0\) in metres and write \(s=\ell/L_0\). All inverse powers below concern this dimensionless \(s\). Constants may depend on the fixed data and on \(T,L_0\). At each observation point \(x\), freeze the initial mixture fraction and magnetic guide at their values \(w(d(x)/\ell),H_\ell(x)\). Denote the corresponding spatially homogeneous solution for species \(i\) by \(F_{i,x}(t)\). For this comparison \(x\) is a label held fixed while the homogeneous law evolves. It is isotropic in the lab frame at every time. Its fuel and ash populations may depart from a Jüttner law as the burn proceeds.
+Fix one sufficiently weak N-456 template and its repeat number, one of the smooth hot/cold loading profiles, and a fixed physical time \(T\), here 6.2 s. Keep densities, temperatures, magnetic strength and the collision and reaction laws fixed. Choose a reference length \(L_0>0\) in metres and write \(s=\ell/L_0\). All inverse powers below concern this dimensionless \(s\). Constants may depend on the fixed data and on \(T,L_0\). At each observation point \(x\), freeze the initial mixture fraction and magnetic guide at their values \(w(d(x)/\ell),H_\ell(x)\). Denote the corresponding spatially homogeneous solution for species \(i\) by \(F_{i,x}(t)\). For this comparison \(x\) is a label held fixed while the homogeneous law evolves. It is isotropic in the lab frame at every time. Its fuel and ash populations may depart from a Jüttner law as the burn proceeds.
 
 Take \(p_i^{\rm ref}=m_ic\), \(q=p/(m_ic)\), \(\gamma(q)=\sqrt{1+|q|^2}\), \(W(q)=\gamma(q)^5\). For a fixed positive reference density \(n_*\) write the dimensionless density \(\tilde f_i(t,x,q)=(m_ic)^3 f_i(t,x,m_icq)/n_*\), and scale \(F_{i,x}\) in the same way. The factors use genuine SI momentum and a physical mass. Conversion from the weights and variables used in local well-posedness changes constants by finite, species-dependent factors.
 

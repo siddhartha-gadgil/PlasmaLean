@@ -5,7 +5,7 @@
 | ID | N-240 |
 | Kind | Operating exclusions and quantitative stability criterion |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-221, N-229, N-238, N-239 |
+| Depends on | N-457, N-229, N-238, N-239 |
 | Dependency requirement | The original wall coefficients, the weak-shaping inner core bound, a chosen tilted trace and its physical-time conjugacy. The fusion exclusions assume the project reactivity enclosures, a declared distribution model and a full-startup ledger. |
 | Produces | Pressure and stored-energy floors for separate species temperatures, an admissible gap formula and a test for whether dilation fits the current and conductance budgets. |
 | Status | Lean checks the arithmetic, rate envelopes and quantitative implications. The area geometry, functional estimates for a particular surface and kinetic/compositional assumptions are stated in the derivations. |

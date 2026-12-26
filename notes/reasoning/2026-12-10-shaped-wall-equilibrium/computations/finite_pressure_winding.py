@@ -1,6 +1,6 @@
 """Enclose the first-order harmonic transmission and limiting full-turn rotation.
 
-Run with Python 3. The original N-220 packet, radial Bessel tail estimates and
+Run with Python 3. The original N-456 packet, radial Bessel tail estimates and
 384-bit outward-rounded intervals come from the neighboring finite_packet.py.
 This checker uses positive comparison for the annular transfer matrix.
 """

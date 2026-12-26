@@ -5,11 +5,11 @@
 | ID | N-235 |
 | Kind | Candidate rejection, pressure-surface condition and first-order repair |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the wall and its harmonic modes, N-234 for the pressure profile, magnetic collar and global force tests |
+| Depends on | N-456 for the wall and its harmonic modes, N-234 for the pressure profile, magnetic collar and global force tests |
 | Dependency requirement | Smooth static scalar-pressure MHD. Use the same physical wall and fixed cell, a fixed collar in the normal tubular neighborhood, and sufficiently small positive shaping amplitude. |
 | Produces | A proof that the two-parameter collar fails local static force balance, a two-sided residual order, and the magnetic shape an alternative pressure level must have to first order |
 | Difficulty | Producing an invariant matching surface and solving the coupled local equilibrium equations on the resulting layer |
-| Status | Pressure tangency at the cutoff and the positive radial series gap are verified in Lean. The Neumann expansion, cutoff argument and application to the actual N-220/N-234 geometry are manuscript proofs. |
+| Status | Pressure tangency at the cutoff and the positive radial series gap are verified in Lean. The Neumann expansion, cutoff argument and application to the actual N-456/N-234 geometry are manuscript proofs. |
 | Lean evidence | VacuumPressure.not_balanceOn_of_transverse_profile_lip, Fields.CylindricalWallMode.radial_slope_gap and fitted_amplitude |
 | Audit evidence | Flat cutoffs, nonzero boundary Fourier modes, fixed width, shrinking offsets, and the signed-distance convention distinguished |
 | Last updated | 10 December 2026 |

@@ -21,7 +21,7 @@ The neoclassical allowance is the remaining energy or particle inventory after o
 The model relating these histories to an equilibrium is supplied in `withFinitePulse`. It must
 identify the geometry, profiles, D–T reactivity and electric-field closure, including relevant
 collisional, turbulent, impurity and exhaust physics. The ledger proves consequences of their
-fluxes. See N-221 for the kinetic regimes and the definitions of deposited heat and pulse gain.
+fluxes. See N-457 for the kinetic regimes and the definitions of deposited heat and pulse gain.
 -/
 
 public section

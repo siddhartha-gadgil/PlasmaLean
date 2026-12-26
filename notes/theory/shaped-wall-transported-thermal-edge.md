@@ -5,7 +5,7 @@
 | ID | N-421 |
 | Kind | Positive finite-time kinetic construction with a specified inner inflow |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped guide, N-275 magnetic streaming, N-285 material readout, N-404 nominal pressure, N-417 and N-419 time-dependent wall spectra |
+| Depends on | N-456 shaped guide, N-275 magnetic streaming, N-285 material readout, N-404 nominal pressure, N-417 and N-419 time-dependent wall spectra |
 | Requires | A smooth static shaped guide and specular fixed material, zero electric field and collision rate in the D/e layer, the N-419 uniform momentum cutoffs, and the constructed initial and incoming inner-cut data. |
 | Produces | A strictly positive collisionless solution on a layer of finite positive thickness for the full 1.5 s gate, with the prescribed physical material trace, both thermometers below 100 eV and gross incidence below 475 W/m². Quantitative particle and energy supply estimates are given on the actual inner cut. |
 | Status | The signed-distance flight construction and weak transport integral are analytic. Lean checks the transverse first crossing, compatible trajectory assignment and occupation, trace moments, flight error and net stock transfer. |

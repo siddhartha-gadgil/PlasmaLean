@@ -5,7 +5,7 @@
 | ID | N-322 |
 | Kind | Kinetic obstruction to an ideal pressure interface and a dimensional material-load bound |
 | Addresses | G-1, G-2, G-7, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped geometry, N-225 finite-pulse sheet current, N-238 ideal close-liner stability and ordinary kinetic transmission, N-285 finite-pulse operating point, N-318 nominal pressure equilibrium, N-320 thermal birth measures, N-321 elastic scattering laws |
+| Depends on | N-456 shaped geometry, N-225 finite-pulse sheet current, N-238 ideal close-liner stability and ordinary kinetic transmission, N-285 finite-pulse operating point, N-318 nominal pressure equilibrium, N-320 thermal birth measures, N-321 elastic scattering laws |
 | Status | Lean checks tangency at contact, the finite flight inequality, relativistic speed band, geometric acceleration, integrated dose, and failure of the finite-pulse gross-incidence contract. Measure superposition, magnetic-torus regularity and thermal weighting are manuscript inputs and derivations. |
 | Last updated | 11 December 2026 |
 

@@ -5,7 +5,7 @@
 | ID | N-368 |
 | Kind | All-order curved-wall rigidity, finite-order constructions, and a distribution-dependent order bound |
 | Addresses | G-1, G-2, G-7, G-8, Q-39 |
-| Depends on | N-220 actual material, N-357 transverse transport, N-360 nonlinear magnetic collar, N-363 grazing pressure collar; N-366 supplies a grazing plateau under its additional return hypotheses |
+| Depends on | N-456 actual material, N-357 transverse transport, N-360 nonlinear magnetic collar, N-363 grazing pressure collar; N-366 supplies a grazing plateau under its additional return hypotheses |
 | Requires | The specular collisionless collar, zero electric field, smooth normal derivatives, a common angular profile about the material normal with a constant neighborhood at grazing, positive compact radial envelopes, and scalar pressure equal to one third of the raw kinetic trace |
 | Produces | Every nonconstant angular profile in this family fails some finite scalar-force derivative at a strictly elliptic point of the actual wall, at every size. Positive preparations can nevertheless cancel any prescribed finite number of derivatives. |
 | Status | Manuscript Euclidean transport recurrence, finite-part calculation and finite-order construction. Lean verifies the signed highest coefficient, triangular recovery, uniform polynomial density, and separation of the two compact moment measures. |

@@ -5,7 +5,7 @@
 | ID | N-358 |
 | Kind | Covariant wall-moment obstruction for populations with different drift velocities |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 frozen harmonic guide, N-285 and N-288 operating readouts, N-290 electron occupation and kinetic incidence, N-292 and N-293 pressure bounds, N-345 arbitrary-angular normal-stress bound |
+| Depends on | N-456 frozen harmonic guide, N-285 and N-288 operating readouts, N-290 electron occupation and kinetic incidence, N-292 and N-293 pressure bounds, N-345 arbitrary-angular normal-stress bound |
 | Dependency requirement | Local vanishing particle charge four-current, common electron rest frame with an isotropic electronic spectrum respecting the semiclassical spin cap, and the stated ion mass-to-charge ratios. The proper-pressure test uses ion components individually isotropic in tangential rest frames. The raw-temperature test allows arbitrary ion angular distributions. |
 | Produces | Proper thermal pressure of 429 kPa forces gross incidence above 104 MW/m². At a 600 W/m² cap the mean proper pressure is below 18.47 Pa. A 429 kPa raw trace with the 100 eV raw edge-thermometer hypotheses below forces gross incidence above 1800 W/m². Uncapped raw ion populations need over 172 kPa of excess mean pressure to evade the latter test at 600 W/m². |
 | Status | Local and common-measure analytic consequences of the specified kinetic and readout laws. Independent of device size, wall curvature, grazing differentiability and pulse duration. |

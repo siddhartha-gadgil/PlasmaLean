@@ -5,7 +5,7 @@
 | ID | N-386 |
 | Kind | Exact kinetic pressure control and finite-gate exclusion |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 harmonic field, N-256 microscopic response, N-258 reacting gain and pressure bounds, N-275 conservative kinetic model, N-285 operating point, N-297 fixed-clock core, N-379 outer angular preparation, N-380 material comparison, N-381 matched exterior energy |
+| Depends on | N-456 harmonic field, N-256 microscopic response, N-258 reacting gain and pressure bounds, N-275 conservative kinetic model, N-285 operating point, N-297 fixed-clock core, N-379 outer angular preparation, N-380 material comparison, N-381 matched exterior energy |
 | Requires | Spatially homogeneous, neutral radial D/e buffer and a prescribed scalar relaxation rate on its domain of dependence. The material exclusion uses the original particle densities and thermometers. The extension to a reacting angular exterior uses a nonnegative integrable temporal rate uniform across the exterior, zero electric field and the prescribed harmonic guide. |
 | Produces | An exact tracking trajectory on separated protected interiors, the rate required by a prescribed pressure curve, and a whole-gate failure at the original wall density even when the electron scattering rate varies with time. |
 | Status | The microscopic and transport reductions are manuscript arguments. Lean verifies the inverse control, its derivative, positivity and quantitative operating inequalities. |

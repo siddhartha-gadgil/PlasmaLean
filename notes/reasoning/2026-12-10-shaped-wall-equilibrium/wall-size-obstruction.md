@@ -1,6 +1,6 @@
-# The original N-220 wall requires at least 1,013,916,310 cells
+# The original N-456 wall requires at least 1,013,916,310 cells
 
-The degree-five N-220 device has radial wall \(\rho=1+\epsilon h(\theta,s)+\epsilon^2k(\theta,s)\), \(0<\epsilon\), and repeat count \(N=\lceil 2^{-37}/\epsilon^2\rceil\). Nonnegative radius at a single point forces \(N\ge1{,}013{,}916{,}310\). The result uses the prescribed wall, independently of the equilibrium, invariant tori, or particle model. [Original wall specification and coefficient normalization](../2026-12-09-shaped-wall/packet-certificate.md)
+The degree-five N-456 device has radial wall \(\rho=1+\epsilon h(\theta,s)+\epsilon^2k(\theta,s)\), \(0<\epsilon\), and repeat count \(N=\lceil 2^{-37}/\epsilon^2\rceil\). Nonnegative radius at a single point forces \(N\ge1{,}013{,}916{,}310\). The result uses the prescribed wall, independently of the equilibrium, invariant tori, or particle model. [Original wall specification and coefficient normalization](../2026-12-09-shaped-wall/packet-certificate.md)
 
 ## Exact wall evaluations
 

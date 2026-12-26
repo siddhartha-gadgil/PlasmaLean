@@ -5,7 +5,7 @@
 | ID | N-298 |
 | Kind | Finite-time obstruction from the kinetic and Maxwell equations |
 | Addresses | G-2, G-4, G-7, Q-39 |
-| Depends on | N-220, N-275, N-284, N-285 |
+| Depends on | N-456, N-275, N-284, N-285 |
 | Dependency requirement | The dilute N-275 hot/cold loading, its laboratory collision and reaction operators, the original filled harmonic guide and a smooth interior kinetic–Maxwell evolution |
 | Produces | A negative fourth time derivative of a measured magnetic observable at every finite dilation, excluding a pulse on the exactly frozen guide |
 | Status | The manuscript derives the current derivatives from the prescribed kinetic equations. Lean checks the relativistic population bounds, magnetic rotation identity, Maxwell cancellations, signed test, taper cost and dynamical exclusion. |

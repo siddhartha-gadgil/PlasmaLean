@@ -145,7 +145,7 @@ theorem marked_floors {A ι j : ℝ} (hj : 0 ≤ j)
     linarith only [price, A0, mul_le_mul_of_nonneg_right bound hj']
 
 /-- The reduced distance x from mι/N to an integer is at most one half.
-The N-220 quadratic-irrational separation controls the inverse multiplier of
+The N-456 quadratic-irrational separation controls the inverse multiplier of
 the entire normalized roof by 48 m², independent of the device repeat count. -/
 theorem uniform_inverse {N m x : ℝ} (hN : 0 < N) (hm : 0 < m) (hx : 0 ≤ x)
     (half : x ≤ 1 / 2) (separated : 1 ≤ 192 * N * m * x) :

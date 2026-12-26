@@ -1,4 +1,4 @@
-"""Check necessary size bounds for the actual N-220 wall using rational arithmetic."""
+"""Check necessary size bounds for the actual N-456 wall using rational arithmetic."""
 
 from fractions import Fraction
 from math import ceil, floor, isqrt

@@ -5,7 +5,7 @@
 | ID | N-300 |
 | Kind | Candidate exclusion by surface Hodge theory and an explicit nearby equilibrium |
 | Addresses | G-1, G-2, G-8, Q-30, Q-39 |
-| Depends on | N-220 for the filled vessel, N-250 for the regular-leaf equations, N-275 and N-285 for the fixed launch, N-299 for its two initial pressures |
+| Depends on | N-456 for the filled vessel, N-250 for the regular-leaf equations, N-275 and N-285 for the fixed launch, N-299 for its two initial pressures |
 | Produces | A field-independent obstruction on a round toroidal pressure band, a force-error bound for an outward pressure drop and a smooth warped Grad–Shafranov comparator |
 | Status | Lean proves the complex rigidity from both surface equations, the radial force contradiction, the launch and robust-design consequences from their chart readouts, and the comparator PDE. The physical-coordinate reduction and its domain of validity are proved below. |
 | Last updated | 11 December 2026 |

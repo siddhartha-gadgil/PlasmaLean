@@ -5,7 +5,7 @@
 | ID | N-282 |
 | Kind | Relativistic kinetic symmetry obstruction and signed particle-transport result |
 | Addresses | G-2, G-4, G-8, Q-39 |
-| Depends on | N-220, N-258, N-275, N-279 |
+| Depends on | N-456, N-258, N-275, N-279 |
 | Dependency requirement | Smooth finite-pulse Vlasov evolution, the stated Jüttner launch with full momentum tails, bounded Lorentz force on the interior corridor, and local tritium balance |
 | Produces | Quantitative frozen-field parity obstruction, exact outer tritium support radius on the two causal launches, strictly positive time-integrated outward tritium flux and a first-order launch diagnostic |
 | Status | Manuscript support propagation and application to the shaped vessel. Lean verifies the parity differential, both characteristic estimates, signed residual, attenuation, launch slope and cumulative flux identities. |

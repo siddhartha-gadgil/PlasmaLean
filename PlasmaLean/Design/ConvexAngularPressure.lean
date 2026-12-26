@@ -228,7 +228,7 @@ theorem certified_weak_ellipticity {ε f a b d : ℝ} (pos : 0 < ε)
   rw [sq_abs] at off
   nlinarith only [sq, hab, off, pos]
 
-/-- The N220 wall graph has at most 52 complex frequencies. A uniform
+/-- The N456 wall graph has at most 52 complex frequencies. A uniform
 relative area density of 99 percent transfers the parameter area to the
 physical material. The 104 MW/m² normal-pressure floor on this part alone
 costs at least 495 kW/m² averaged over the whole wall. -/

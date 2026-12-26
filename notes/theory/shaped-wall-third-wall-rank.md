@@ -5,7 +5,7 @@
 | ID | N-454 |
 | Kind | Rank of three measured surface functions on the actual weakly shaped torus |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 fixed degree-five packet and Neumann expansion, N-447 prepared layer, N-451 pressure-weighted anisotropy, N-453 angular slope formula |
+| Depends on | N-456 fixed degree-five packet and Neumann expansion, N-447 prepared layer, N-451 pressure-weighted anisotropy, N-453 angular slope formula |
 | Requires | Sufficiently small positive shaping for the fixed unit-radius packet, the physical N-453 second time trace and regularity, position-independent angular and radial profiles in the material frame, scalar pressure at least 480652 Pa, charged inertia at most 0.52 kg/m³ and gross specular incidence at most 600 W/m². |
 | Produces | A third-order incompatibility independent of the number and signs of angular notches and of the third and higher normal derivatives of the initial phase density that preserve the stated trace conditions. |
 | Status | Lean checks the radial series tail comparison, leading Fourier minor, exact elimination, stability of independence and contradiction with nonzero anisotropy. Surface expansions, identification of the physical angular law and the projection limits are manuscript calculations. |
@@ -28,7 +28,7 @@ The identity uses the angular integrations and the prescribed first two normal d
 
 ## The mean and two Fourier projections
 
-Normalize the leading guide strength and minor radius to one. Uniform dilation scales \(C,D\) by the inverse cube of length and \(M\) by inverse length times field strength squared. Independence is invariant under these nonzero scalings. In cell angle \(\theta\) and axial coordinate \(s\), use the graph \(1+\epsilon h+O(\epsilon^2)\) and harmonic potential \(s+\epsilon f+O(\epsilon^2)\). Bending enters at second order. This is the fixed N-220 packet, with the cell and field expansions pulled back to the reference wall. Use coordinate Fourier integrals on that cell, so there is no perturbed area weight in the projections. [Wall and harmonic expansion](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md)
+Normalize the leading guide strength and minor radius to one. Uniform dilation scales \(C,D\) by the inverse cube of length and \(M\) by inverse length times field strength squared. Independence is invariant under these nonzero scalings. In cell angle \(\theta\) and axial coordinate \(s\), use the graph \(1+\epsilon h+O(\epsilon^2)\) and harmonic potential \(s+\epsilon f+O(\epsilon^2)\). Bending enters at second order. This is the fixed N-456 packet, with the cell and field expansions pulled back to the reference wall. Use coordinate Fourier integrals on that cell, so there is no perturbed area weight in the projections. [Wall and harmonic expansion](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md)
 
 At zero shaping \(L=\mathrm{diag}(-1,0)\) in the meridional and axial orthonormal frame. Its variation is \(\nabla^2 h+\mathrm{diag}(h,0)\). The tangential field components vary by \((f_\theta,f_s)\). Thus
 \[

@@ -5,7 +5,7 @@
 | ID | N-324 |
 | Kind | Geometric kinetic obstruction on a finite pulse |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped vessel, N-242 finite-width kinetic layer, N-318 nominal pressure configuration, N-320 hot-core geometry and thermal measure, N-322 first-contact interpretation |
+| Depends on | N-456 shaped vessel, N-242 finite-width kinetic layer, N-318 nominal pressure configuration, N-320 hot-core geometry and thermal measure, N-322 first-contact interpretation |
 | Dependency requirement | A hot birth set with a positive density on all momentum cones, an enclosing open annulus required to stay empty, a passive interface traversed by full orbits, and a uniform bound on the electromagnetic force until first exit |
 | Produces | A finite-rigidity cone of tritons entering the annulus by 14 ns on the wider N-318 device, and a finite-band obstruction at any time past the supporting plane's light-travel time in bounded electric and magnetic fields |
 | Status | Lean checks the rigidity budget, projected flight, triton speed, shaped-slab escape and positive common-time population. The passage from the physical force law to the impulse bound and the thermal weight estimate are manuscript deductions. |

@@ -5,7 +5,7 @@
 | ID | N-256 |
 | Kind | Finite-time construction and a thermal-kernel certificate |
 | Addresses | G-2, G-7, G-8, G-10, Q-39 |
-| Depends on | N-221, N-238, N-242, N-247 |
+| Depends on | N-457, N-238, N-242, N-247 |
 | Dependency requirement | Spatially homogeneous fuel in the actual harmonic guide, a rotation-equivariant positive linear collision evolution preserving each 15 keV thermal reference, and the specified microscopic D–T law |
 | Produces | A four-percent burn before five seconds, a 10 keV surviving-ion temperature floor and an explicit net fuel-bath heat allowance |
 | Status | The homogeneous realization and relativistic thermal integral have manuscript proofs and an exact-rational quadrature. Lean checks the positivity comparison, product mass, clipped-response bound, thermal survival, time integration and heat arithmetic. |

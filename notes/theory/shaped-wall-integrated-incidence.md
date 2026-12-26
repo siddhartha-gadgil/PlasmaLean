@@ -5,7 +5,7 @@
 | ID | N-397 |
 | Kind | Finite-gate pressure obstruction from a gross wall-energy measurement |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 prescribed harmonic guide, N-275 reactive kinetic evolution, N-379 two-beam exterior, N-380 reflected comparison, N-389 spatial variation and first-refresh count, N-392 hot-core pressure |
+| Depends on | N-456 prescribed harmonic guide, N-275 reactive kinetic evolution, N-379 two-beam exterior, N-380 reflected comparison, N-389 spatial variation and first-refresh count, N-392 hot-core pressure |
 | Requires | The original two-beam exterior and counts, protected unit-rate reacting core, specular material, zero electric field, bounded cumulative rate and controlled spatial variation on each exterior causal region. |
 | Produces | A pressure gap exceeding 78,095 Pa on the full gate mean, a strict gap on over 99.35% of its duration, and a gap exceeding 50 kPa over nearly one second. |
 | Status | The kinetic comparison and particle labeling follow the cited manuscript arguments. Lean verifies the pressure accounting, averaging, monotone tail integral and operating windows. |

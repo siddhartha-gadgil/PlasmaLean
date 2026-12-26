@@ -4,7 +4,7 @@ Fix one sufficiently weakly shaped N-238 device and one of its admitted positive
 
 ### Preparing the two plateau fields
 
-Use \(H\) for the original core field and \(V\) for the tilted exterior field. Both have smooth vacuum continuations into a tubular neighborhood of the chosen surface \(\Sigma\); the N-220 field is defined on both sides already. At every point of \(\Sigma\),
+Use \(H\) for the original core field and \(V\) for the tilted exterior field. Both have smooth vacuum continuations into a tubular neighborhood of the chosen surface \(\Sigma\); the N-456 field is defined on both sides already. At every point of \(\Sigma\),
 \[
  H\cdot(V-H)=\mu_0p-\tfrac12|V-H|^2>0 .
 \]

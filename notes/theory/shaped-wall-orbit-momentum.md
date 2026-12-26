@@ -5,7 +5,7 @@
 | ID | N-231 |
 | Kind | Exact symmetry obstruction and finite-time full-orbit bound |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the wall and harmonic wells, N-226 for the alternate plasma core, N-229 for the major-radius floor |
+| Depends on | N-456 for the wall and harmonic wells, N-226 for the alternate plasma core, N-229 for the major-radius floor |
 | Dependency requirement | Euclidean fixed geometry and a vacuum magnetic well for the rigidity result. A measured guide-field error, spatial clearance and launch distribution for the pulse estimate. |
 | Produces | The full finite wall symmetry group, exclusion of affine particle integrals on open interior patches and a quantitative 16-second alternative |
 | Difficulty | Certifying the amplitude needed for the guide-field tolerance and controlling the self-consistent field, collisions and sources |

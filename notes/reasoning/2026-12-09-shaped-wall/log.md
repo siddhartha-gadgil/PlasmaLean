@@ -1,6 +1,6 @@
 # Proof record
 
-9 December 2026. The N-218 high-order wells lie inside the central hole of its first invariant barrier. N-219 gives control of interior jets, with the quantitative compatibility of a new well and the earlier twist left open. We are testing a winding-generating wall with a well at a preselected positive radius, bounded on both radial sides. Other investigations test winding on explicit filled walls and bulk thermal escape at fixed aspect ratio.
+9 December 2026. The N-218 high-order wells lie inside the central hole of its first invariant barrier. N-455 gives control of interior jets, with the quantitative compatibility of a new well and the earlier twist left open. We are testing a winding-generating wall with a well at a preselected positive radius, bounded on both radial sides. Other investigations test winding on explicit filled walls and bulk thermal escape at fixed aspect ratio.
 
 The two wall primitives and the third-order Neumann error were independently derived. The exact jet-control route and the explicit second-order wall route both put the well in the intervening annulus. The latter route yields the finite Fourier example in the [manuscript](05_final_manuscript.md). The [kinetic calculation](annular-bounces.md) checks all-time continuation, the measured birth window and actual parallel-velocity reversals. The [action test](morse-action-obstruction.md) compares two regular neighbouring wells at the same energy on any leaf through a spatial Morse minimum.
 

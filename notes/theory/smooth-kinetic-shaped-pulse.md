@@ -5,7 +5,7 @@
 | ID | N-227 |
 | Kind | Finite-time smooth kinetic construction and operating exclusions |
 | Addresses | G-1, G-2, G-8, G-10, Q-38, Q-39 |
-| Depends on | N-220 for the vacuum winding surfaces, N-221 for the operational pulse, N-225 for the current-carrier obstruction, N-226 for the two-sign energy-only exclusion |
+| Depends on | N-456 for the vacuum winding surfaces, N-457 for the operational pulse, N-225 for the current-carrier obstruction, N-226 for the two-sign energy-only exclusion |
 | Dependency requirement | Relativistic Vlasov–Maxwell with physically supported smooth particles and a stationary perfectly conducting wall. A reacting version additionally specifies a smooth binary D–T reaction channel. |
 | Produces | A dilute positive-pressure finite-time construction, a guard-radius test for ordinary particles and a necessary density-duration product for absorbed gain |
 | Difficulty | A static pressure-bearing equilibrium on the same smooth field, stability, verified absolute operating parameters and credible transport, reaction, deposition and component data |

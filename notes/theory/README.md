@@ -241,13 +241,13 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Helical vacuum field with twisted flux surfaces and a magnetic well](helical-mirror-and-twist.md) (N-218). Informal same-field existence and Maxwellian population estimate, fixed-energy action and pressure obstructions, with standalone Lean checks of the jets and two evolutionary benchmarks.
 
-- [Hodge wall control, projective flux and complex vacuum fields](../reasoning/2026-12-09-chern-hodge-complex/README.md) (N-219). Euclidean spatial wells, a twisted Hopf shell with an obstruction to filling, and a Lean-checked angular residence theorem.
+- [Hodge wall control, projective flux and complex vacuum fields](../reasoning/2026-12-09-chern-hodge-complex/README.md) (N-455). Euclidean spatial wells, a twisted Hopf shell with an obstruction to filling, and a Lean-checked angular residence theorem.
 
-- [Magnetic wells between two winding surfaces on a prescribed filled wall](../reasoning/2026-12-09-shaped-wall/README.md) (N-220). The same vacuum field confines an annular thermal cohort. An aspect-ratio obstruction and a fixed-size escape theorem quantify the limits.
+- [Magnetic wells between two winding surfaces on a prescribed filled wall](../reasoning/2026-12-09-shaped-wall/README.md) (N-456). The same vacuum field confines an annular thermal cohort. An aspect-ratio obstruction and a fixed-size escape theorem quantify the limits.
 
-- [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-221). Source assessment and default Lean operational contract for heat, fuel, output and common-witness composition.
+- [Thermal transport for a finite stellarator burn](../reasoning/2026-12-10-finite-thermal-transport/README.md) (N-457). Source assessment and default Lean operational contract for heat, fuel, output and common-witness composition.
 
-- [Pressure-bearing stable core on the prescribed wall](../reasoning/2026-12-10-shaped-wall-equilibrium/README.md) (N-222). All-period ideal stability with a current sheet, pressure and current bounds, two winding surfaces and thermal operating limits.
+- [Pressure-bearing stable core on the prescribed wall](../reasoning/2026-12-10-shaped-wall-equilibrium/README.md) (N-458). All-period ideal stability with a current sheet, pressure and current bounds, two winding surfaces and thermal operating limits.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
@@ -261,7 +261,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Which hot equilibria can share the vacuum wall stress?](shaped-wall-stress-obstruction.md) (N-228). The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields.
 
-- [The prescribed shaped wall requires over a billion repeats](shaped-wall-size-bound.md) (N-229). The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
+- [The prescribed shaped wall requires over a billion repeats](shaped-wall-size-bound.md) (N-229). The N-456 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
 
 - [Can the original harmonic field sustain a hot core and a cool edge?](fixed-field-thermal-profiles.md) (N-230). A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.
 
@@ -305,7 +305,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [The marked tori require a change of field or pressure-surface spacing](shaped-wall-pressure-leaf-hodge.md) (N-250). Smooth pressure depending only on signed distance near either marked torus requires a magnetic change exceeding four times the guide scale times the shaping amplitude. Warped pressure surfaces have a necessary angular spacing.
 
-- [Warped pressure surfaces through an actual N-220 torus](shaped-wall-warped-pressure-jet.md) (N-251). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
+- [Warped pressure surfaces through an actual N-456 torus](shaped-wall-warped-pressure-jet.md) (N-251). Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform.
 
 - [A pressure drop requires poloidal current across the full toroidal ribbon](shaped-wall-poloidal-current.md) (N-252). A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.
 

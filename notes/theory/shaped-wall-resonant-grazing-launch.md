@@ -5,8 +5,8 @@
 | ID | N-373 |
 | Kind | Time-dependent boundary compatibility, energy elimination and curved-wall kinetic exclusion |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 material and guide, N-362 reflected transport, N-366 grazing geometry, N-369 repaired rotation families |
-| Requires | A fixed sufficiently weak N-220 device, its actual guide as the stationary magnetic wall trace, zero electric field and kinetic source on the tested gas-side collar and occupied shell, and a classical specular history smooth through grazing. The angular launch is prescribed at only one instant. |
+| Depends on | N-456 material and guide, N-362 reflected transport, N-366 grazing geometry, N-369 repaired rotation families |
+| Requires | A fixed sufficiently weak N-456 device, its actual guide as the stationary magnetic wall trace, zero electric field and kinetic source on the tested gas-side collar and occupied shell, and a classical specular history smooth through grazing. The angular launch is prescribed at only one instant. |
 | Produces | The repaired two-lobe launch at every finite positive degree and in every laboratory orientation cannot be a time slice or smooth initial endpoint of such a pulse. The later angular shape and all interior modes are unrestricted. |
 | Status | Manuscript derivations of curved transport and actual tangent-direction coverage. Lean checks jet elimination, analytic continuation on the angular covering space, the native lobe test and the contradiction on a bounded trajectory. |
 | Last updated | 11 December 2026 |
@@ -56,7 +56,7 @@ For an unmagnetized sphere it reduces to \(Dh_2=-Xh_0/6\), agreeing with the fir
 
 Fix the launch time. Subtract any homogeneous isotropic radial background, which solves the zero-electric-field magnetic Vlasov equation for every smooth \(B\). Divide by the shell's positive radial multiplier on an open radius interval. Then its launch coefficients \(h_0,h_2\) are independent of radius while \(g=q/r\) varies over an open interval. No such factorization at later times is required.
 
-There is a nonempty open subset of \(UW\) where \(b\ne0\) and \(g=-k/b\) lies in the physical interval. The actual weak N-220 wall has \(k(\widehat b,\widehat b)<0\) somewhere: in minor-length units it is \(-\epsilon h_{\sigma\sigma}+O(\epsilon^2)\), since the mixed curvature and the guide's meridional tilt are both \(O(\epsilon)\). The fixed, nonzero graph coefficient has both signs of \(h_{\sigma\sigma}\). At this point the large meridional principal curvature is positive. For any interior value of \(g\), \(a<0\) at \(\pm\widehat b\), while one of the two strongly curved directions has \(a>0\) by choosing the sign of its magnetic summand. An intermediate direction has \(a=0\) and \(b\ne0\). Continuity of \(-k/b\) then gives the open subset, without an assumption on root multiplicities. [Actual wall curvature and Fourier data](shaped-wall-convex-angular-pressure.md)
+There is a nonempty open subset of \(UW\) where \(b\ne0\) and \(g=-k/b\) lies in the physical interval. The actual weak N-456 wall has \(k(\widehat b,\widehat b)<0\) somewhere: in minor-length units it is \(-\epsilon h_{\sigma\sigma}+O(\epsilon^2)\), since the mixed curvature and the guide's meridional tilt are both \(O(\epsilon)\). The fixed, nonzero graph coefficient has both signs of \(h_{\sigma\sigma}\). At this point the large meridional principal curvature is positive. For any interior value of \(g\), \(a<0\) at \(\pm\widehat b\), while one of the two strongly curved directions has \(a>0\) by choosing the sign of its magnetic summand. An intermediate direction has \(a=0\) and \(b\ne0\). Continuity of \(-k/b\) then gives the open subset, without an assumption on root multiplicities. [Actual wall curvature and Fourier data](shaped-wall-convex-angular-pressure.md)
 
 On this open set multiply (4) by \(b\) and use \(g=-k/b\):
 \[

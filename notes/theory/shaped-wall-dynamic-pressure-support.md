@@ -5,7 +5,7 @@
 | ID | N-445 |
 | Kind | Finite-time Maxwell and kinetic momentum identities on the actual pressure-bearing vessel |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 shaped PEC vessel, N-274 magnetic stress probe, N-275 physical kinetic and Maxwell equations, N-297 changing magnetic stresses, N-309 cold current response, N-430 pressure-work test, N-433 protected core, N-437 hot operating curve |
+| Depends on | N-456 shaped PEC vessel, N-274 magnetic stress probe, N-275 physical kinetic and Maxwell equations, N-297 changing magnetic stresses, N-309 cold current response, N-430 pressure-work test, N-433 protected core, N-437 hot operating curve |
 | Requires | One smooth Maxwell–kinetic history with exact scalar C4, a fixed conducting boundary, and the measured terms specified for each conclusion. The main toroidal bound permits arbitrary evolving volume charge and magnetic current. |
 | Produces | A shape-dependent budget for an inductive toroidal electric field, a mean-space-charge requirement for a general closed electromagnetic cycle, and an exclusion of nonlinear one-profile and finite-time-polynomial magnetic drives under the stated mechanical closure. |
 | Status | Maxwell stress subtraction, physical momentum balance, boundary terms, temporal interpolation and the Hodge and virial arguments are manuscript proofs. Lean checks the component and integral estimates, cycle variance and charge bounds, top polynomial minor, susceptibility and numerical prices. |

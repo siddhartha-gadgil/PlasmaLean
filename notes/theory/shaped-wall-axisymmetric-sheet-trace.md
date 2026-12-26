@@ -5,13 +5,13 @@
 | ID | N-306 |
 | Kind | Rigidity of a closed surface one-form and exclusion on the prescribed Fourier wall |
 | Addresses | G-1, G-2, G-4, G-8, Q-30, Q-39 |
-| Depends on | N-220, N-229, N-294 |
-| Dependency requirement | A smooth coaxial magnetic torus with an axisymmetric required exterior strength, a connected vacuum gap of positive clearance, and the actual positive embedded N-220 wall tangent to the field |
-| Produces | An exact classification of smooth closed traces for a prescribed squared strength on a torus of revolution. On every admissible N-220 wall, the exterior field vanishes for all such sheets, with arbitrary magnetic periods. |
+| Depends on | N-456, N-229, N-294 |
+| Dependency requirement | A smooth coaxial magnetic torus with an axisymmetric required exterior strength, a connected vacuum gap of positive clearance, and the actual positive embedded N-456 wall tangent to the field |
+| Produces | An exact classification of smooth closed traces for a prescribed squared strength on a torus of revolution. On every admissible N-456 wall, the exterior field vanishes for all such sheets, with arbitrary magnetic periods. |
 | Status | The surface argument, vacuum uniqueness and physical gap geometry are manuscript proofs. The interval computation below uses the original checked packet. Lean checks the orbit and integral comparisons, the weighted-cut sign and the pressure-jump implication. |
 | Last updated | 11 December 2026 |
 
-A surface current cannot connect an axisymmetric Grad–Shafranov core directly to a nonzero vacuum guide on the original N-220 wall when its free boundary is a torus of revolution about the device axis. This holds even if the outside field is allowed a different direction, and both of its circulation periods are free. The result covers **every positive amplitude for which the prescribed N-220 wall is an embedded positive radial graph**, including any accepted operating branch. A positive drop of scalar gas pressure from the core to the vacuum side is consequently impossible. The free sheet must have the usual equality of normal total stress, without an independently supported surface load. [Earlier smooth direct-matching result](shaped-wall-axisymmetric-core-matching.md) · [Lean reductions](../../PlasmaLean/Design/AxisymmetricSheetTrace.lean)
+A surface current cannot connect an axisymmetric Grad–Shafranov core directly to a nonzero vacuum guide on the original N-456 wall when its free boundary is a torus of revolution about the device axis. This holds even if the outside field is allowed a different direction, and both of its circulation periods are free. The result covers **every positive amplitude for which the prescribed N-456 wall is an embedded positive radial graph**, including any accepted operating branch. A positive drop of scalar gas pressure from the core to the vacuum side is consequently impossible. The free sheet must have the usual equality of normal total stress, without an independently supported surface load. [Earlier smooth direct-matching result](shaped-wall-axisymmetric-core-matching.md) · [Lean reductions](../../PlasmaLean/Design/AxisymmetricSheetTrace.lean)
 
 ## A closed surface trace of prescribed speed
 

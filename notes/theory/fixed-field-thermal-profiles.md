@@ -5,7 +5,7 @@
 | ID | N-230 |
 | Kind | Equilibrium and kinetic exclusions, with finite-pulse fuel and energy tests |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the normalized field, N-221 for the finite-pulse specification, N-226 for the energy distributions, N-228 for stress balance and N-229 for vessel volume |
+| Depends on | N-456 for the normalized field, N-457 for the finite-pulse specification, N-226 for the energy distributions, N-228 for stress balance and N-229 for vessel volume |
 | Dependency requirement | Static scalar-pressure force balance on the specified field. The distribution, absorption and burn hypotheses below apply to their respective results. |
 | Produces | An exact pressure-profile rejection, a quantitative quasineutrality test, an absorbing-wall momentum test and a stock-limited maximum pulse duration |
 | Difficulty | Finding a smooth field and transport distribution that jointly satisfy the operating criteria on the prescribed wall |
@@ -14,7 +14,7 @@
 | Audit evidence | Rigid-wall constant pressure and reflected counterstreaming beams test the scope. The wall coefficient replay and full-device measure conventions are in N-229. |
 | Last updated | 10 December 2026 |
 
-**The specified N-220 field cannot support any static scalar pressure difference across the connected plasma.** Its field is fixed by the vacuum equations, wall tangency and circulation. Ampère's law gives zero current, and force balance gives zero derivative of the actual pressure function. A hot core joined to a zero-pressure collar violates this statement. A rigid wall can support constant positive pressure, so a temperature difference alone requires a kinetic argument. The same pressure obstruction applies to any globally real-analytic magnetic field which is vacuum on one open interior patch. It also applies when the pressure alone is analytic and the field has such a patch. [Original field and normalization](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Lean proof and uniform-pressure example](../../PlasmaLean/Theory/Equilibrium/VacuumPressure.lean) · [Harmonic fields on a solid torus](https://arxiv.org/abs/2406.08178)
+**The specified N-456 field cannot support any static scalar pressure difference across the connected plasma.** Its field is fixed by the vacuum equations, wall tangency and circulation. Ampère's law gives zero current, and force balance gives zero derivative of the actual pressure function. A hot core joined to a zero-pressure collar violates this statement. A rigid wall can support constant positive pressure, so a temperature difference alone requires a kinetic argument. The same pressure obstruction applies to any globally real-analytic magnetic field which is vacuum on one open interior patch. It also applies when the pressure alone is analytic and the field has such a patch. [Original field and normalization](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Lean proof and uniform-pressure example](../../PlasmaLean/Theory/Equilibrium/VacuumPressure.lean) · [Harmonic fields on a solid torus](https://arxiv.org/abs/2406.08178)
 
 ## A distribution that cannot produce a cool edge
 

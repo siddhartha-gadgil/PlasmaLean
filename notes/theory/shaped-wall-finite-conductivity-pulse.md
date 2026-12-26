@@ -5,7 +5,7 @@
 | ID | N-239 |
 | Kind | Finite-time construction and operating exclusions |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-221, N-228, N-234, N-237, N-238 |
+| Depends on | N-457, N-228, N-234, N-237, N-238 |
 | Dependency requirement | Fix an admitted tilted state for the layer construction and a positive relaxed ideal gap for the passive liner estimate. The gain test specifies a separate thermal fuel history and a cycle energy ledger. |
 | Produces | Finite-time bounds for liner displacement, an ordinary current-carrying kinetic pulse after geometric dilation, and a lower bound on the operating pressure needed for net electricity. |
 | Status | Lean checks the energy and conductance inequalities, the magnetic divergence and current identities, and the gain exclusion using supplied empirical reactivity intervals. The Vlasov–Maxwell construction and the geometric liner estimates have manuscript proofs. |

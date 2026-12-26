@@ -98,7 +98,7 @@ theorem l2_test_bound (ν : Measure X) (H B G : X → E)
     (by simpa using hd.norm) (by simpa using hg.norm)
   simpa [Real.sqrt_eq_rpow, Real.rpow_two] using bound
 
-/-- The common N-220 Fourier witness has normalized pairing above
+/-- The common N-456 Fourier witness has normalized pairing above
 12.5 times the normalized field scale and test gradient below 3.1.
 These conservative margins force a gap above four times that scale. -/
 theorem marked_mode_gap {scale pairing gradMean err : ℝ}

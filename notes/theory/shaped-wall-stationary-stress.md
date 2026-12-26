@@ -5,8 +5,8 @@
 | ID | N-349 |
 | Kind | Exact stationary momentum-tensor construction on the original vessel and a limit on virial exclusions |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 physical wall and fixed harmonic guide, N-231 exact dihedral symmetries, N-339 conformal fields, N-345 vertical kinetic impulse obstruction |
-| Dependency requirement | Sufficiently weak positive shaping in the original N-220 family. Choose the target positive wall stresses, their tolerances and the radial profile before shrinking the shaping amplitude. |
+| Depends on | N-456 physical wall and fixed harmonic guide, N-231 exact dihedral symmetries, N-339 conformal fields, N-345 vertical kinetic impulse obstruction |
+| Dependency requirement | Sufficiently weak positive shaping in the original N-456 family. Choose the target positive wall stresses, their tolerances and the radial profile before shrinking the shaping amplitude. |
 | Produces | A smooth positive tensor of constant trace and zero divergence, with purely normal material traction, arbitrarily close to a prescribed positive biaxial wall tensor on the entire shaped vessel |
 | Status | Complete mathematical proof using the conformal Korn inequality and standard elliptic boundary estimates. Lean checks the reference profiles, core and wall bounds, elliptic symbol, kernel reductions, coercivity perturbation and central-circle virial. |
 | Lean evidence | In `PlasmaLean.Design.ShapedWallStationaryStress`, `radial_stress_balance`, `wall_parameters` and `positive_stress` verify the limiting tensor. `conformal_symbol`, `axial_periodicity` and `perturbation_coercivity` check the local symbol and algebraic steps in continuation. `circle_lever` integrates the stated central-circle chain rule. |

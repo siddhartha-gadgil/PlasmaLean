@@ -5,7 +5,7 @@
 | ID | N-398 |
 | Kind | Finite-flight comparison and finite-time momentum obstruction on a curved material wall |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 harmonic guide, N-275 physical kinetic sources, N-362 regular specular flights, N-392 dense cold belt, N-393 shaped-wall flight comparison, N-394 flat section stress, N-395 pressure interpolation |
+| Depends on | N-456 harmonic guide, N-275 physical kinetic sources, N-362 regular specular flights, N-392 dense cold belt, N-393 shaped-wall flight comparison, N-394 flat section stress, N-395 pressure interpolation |
 | Requires | A sufficiently weak shaped member with 4.9–5.1 T surface guide strength, sufficiently large finite dilation, zero electric field, the maintained physical material trace specified below, positive characteristic electron transport with the stated survival, local neutrality, the N-392 spin ceiling, bulk scalar pressure at most 1.4 MPa and the physical charged momentum equation. |
 | Produces | On the shaped wall the measured belt cannot persist under zero normal force for 0.32 s beyond its first 8 ps. On a 1.5 s gate it requires over \(1.4\times10^{-4}\) Pa s of inward impulse per unit material area in the first 1.7 nm, already 10 fs before the gate ends. |
 | Status | The characteristic continuity, physical trace and collar-test reductions are manuscript proofs. The N-394 rational integral certificate and six local Lean declarations verify the scalar bounds for transport, curvature, stored momentum and the two consequences. |
@@ -15,7 +15,7 @@ The N-395 pressure history can be matched at each instant by changing the weight
 
 ## Transport from the prescribed wall trace
 
-Fix a smooth N-220 member with nonvanishing tangent guide and wall strength in \([4.9,5.1]\) T. Uniform dilation by \(D\) scales its lengths and preserves the magnitude profile in material coordinates. On each fixed physical neighborhood the field derivatives and principal curvatures are \(O(D^{-1})\). Denote the material by \(W\), its area by \(A\), the inward signed distance by \(s\), nearest projection by \(\pi\) and \(\nabla s\) by \(w\). Use the local depth
+Fix a smooth N-456 member with nonvanishing tangent guide and wall strength in \([4.9,5.1]\) T. Uniform dilation by \(D\) scales its lengths and preserves the magnitude profile in material coordinates. On each fixed physical neighborhood the field derivatives and principal curvatures are \(O(D^{-1})\). Denote the material by \(W\), its area by \(A\), the inward signed distance by \(s\), nearest projection by \(\pi\) and \(\nabla s\) by \(w\). Use the local depth
 \[
  h(y)=0.3r_0/(e|B(y)|),\qquad y\in W .
 \]

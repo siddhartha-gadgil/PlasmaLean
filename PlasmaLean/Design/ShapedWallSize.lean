@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Tactic
 
 /-!
-# A necessary aspect ratio of the N-220 radial wall
+# A necessary aspect ratio of the N-456 radial wall
 
 Use normalized angular and axial measure on one cell. A nonnegative radius of
 mean one has every real cosine coefficient at most two. At indices (-1,21)

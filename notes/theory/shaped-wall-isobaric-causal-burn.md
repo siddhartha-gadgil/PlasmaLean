@@ -5,8 +5,8 @@
 | ID | N-279 |
 | Kind | Common initial equilibrium and kinetic construction, followed by a whole-vessel static exclusion |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-220, N-233, N-258, N-265, N-269, N-275 |
-| Dependency requirement | Accepted weak N-220 geometry and sufficiently large dilation, an initially fully ionized classical gas, nonradiating local conservative BGK and selected relativistic D–T kinetics, a rigid specular perfectly conducting wall |
+| Depends on | N-456, N-233, N-258, N-265, N-269, N-275 |
+| Dependency requirement | Accepted weak N-456 geometry and sufficiently large dilation, an initially fully ionized classical gas, nonradiating local conservative BGK and selected relativistic D–T kinetics, a rigid specular perfectly conducting wall |
 | Produces | Finite-pressure stable ideal launch, two persistent marked field tori, whole-load absorbed gain above 3.249 and a signed volume-pressure obstruction at four-percent core burn |
 | Status | Launch, energy accounts, integrated pressure obstruction, wall incidence and dilute-layer tests have Lean proofs from the physical inputs described below. Smooth kinetic evolution uses the manuscript continuation argument of N-275. |
 | Last updated | 10 December 2026 |

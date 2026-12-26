@@ -5,13 +5,13 @@
 | ID | N-313 |
 | Kind | Harmonic exterior construction and free-interface obstruction |
 | Addresses | G-1, G-2, G-4, G-8, Q-20, Q-30 |
-| Depends on | N-220 marked tori and full-turn conjugacy, the Euclidean closed-surface strength virial used in N-236 |
+| Depends on | N-456 marked tori and full-turn conjugacy, the Euclidean closed-surface strength virial used in N-236 |
 | Dependency requirement | The actual shaped magnetic wall, an original marked torus retained as a set, and a connected current-free annulus between them |
 | Produces | Exact winding selection by a meridional period, a tolerance bound with the full repeat factor, and exclusion of a single mobile pressure sheet inside the retained mark when its core is current-free |
 | Status | The physical geometry, Hodge reduction and circle dynamics are proved below. Lean checks the finite-clock and limiting inequalities, intermediate-value selection and pressure jump. |
 | Last updated | 11 December 2026 |
 
-Fix either original N-220 marked torus \(T\), with target \(\iota_0\) in the untwisted circular framing, on a sufficiently weak member of the actual bent family. Let \(W\) be its original wall. Every smooth vacuum field tangent to \(T,W\), crossing toroidal sections and having the same **signed lifted rotation on \(T\)**, is a constant multiple of the filled guide \(H\) in the intervening annulus. Its enclosed toroidal current is exactly zero even if the allowed current is positive. Conversely, on this very annulus and this same marked set, a continuously adjustable harmonic circulation realizes **every sufficiently nearby rotation number**. Thus an exterior winding measurement can determine, or deliberately change, a physical magnetic period. [N-220, §§2–3](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Lean proofs](../../PlasmaLean/Design/HelicalPressureMatching.lean)
+Fix either original N-456 marked torus \(T\), with target \(\iota_0\) in the untwisted circular framing, on a sufficiently weak member of the actual bent family. Let \(W\) be its original wall. Every smooth vacuum field tangent to \(T,W\), crossing toroidal sections and having the same **signed lifted rotation on \(T\)**, is a constant multiple of the filled guide \(H\) in the intervening annulus. Its enclosed toroidal current is exactly zero even if the allowed current is positive. Conversely, on this very annulus and this same marked set, a continuously adjustable harmonic circulation realizes **every sufficiently nearby rotation number**. Thus an exterior winding measurement can determine, or deliberately change, a physical magnetic period. [N-456, §§2–3](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Lean proofs](../../PlasmaLean/Design/HelicalPressureMatching.lean)
 
 ## Two harmonic fields on the actual annulus
 
@@ -29,7 +29,7 @@ Let \(u_0\) be the smooth rotation coordinate on the meridional section of \(T\)
 \[
        \lambda=du-(\iota_0/N)ds,\qquad \lambda(H)=0 .
 \]
-It has no zero and \(\lambda(G)>0\), fixing the stated meridional orientation. In the one-cell coordinates \(du\to d\theta\) by convergence of the section conjugacy in \(C^1\) and of the finite-cell \(H\)-flow. Thus \(\lambda(G)\to a^{-2}\) uniformly. This construction uses the toroidal section clock. It requires no approximation of the physical travel time along a field line. [N-220 suspension and actual integer lift](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
+It has no zero and \(\lambda(G)>0\), fixing the stated meridional orientation. In the one-cell coordinates \(du\to d\theta\) by convergence of the section conjugacy in \(C^1\) and of the finite-cell \(H\)-flow. Thus \(\lambda(G)\to a^{-2}\) uniformly. This construction uses the toroidal section clock. It requires no approximation of the physical travel time along a field line. [N-456 suspension and actual integer lift](../reasoning/2026-12-10-shaped-wall-equilibrium/shaped-sheet-curvature.md)
 
 Orient \(B\) so \(ds(B)>0\) on \(T\). Lift one of its lines with \(s=N\phi\) and set \(F(\phi)=u(\phi)-\iota_0\phi\). The exact identity is
 \[

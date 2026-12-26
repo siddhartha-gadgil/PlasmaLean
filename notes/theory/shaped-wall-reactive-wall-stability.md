@@ -5,7 +5,7 @@
 | ID | N-269 |
 | Kind | Frozen ideal energy principle, finite-pulse fluid estimates and a kinetic pressure comparison |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-220 for the vessel and harmonic field, N-258 and N-261 for the specular homogeneous burn, binary energy bounds and pressure history |
+| Depends on | N-456 for the vessel and harmonic field, N-258 and N-261 for the specular homogeneous burn, binary energy bounds and pressure history |
 | Dependency requirement | Rigid perfectly conducting fixed wall, full-volume spatially uniform plasma, original time-independent harmonic guide, comoving ideal-fluid mass loss. Each pulse estimate specifies its perturbation source law. |
 | Status | Spatial energy identities and kinetic moment comparisons derived below. Lean checks nonnegativity of the reduced Hessian, the programmed pressure coefficient, differential comparison, source matrix estimate and numerical energy factors. |
 | Last updated | 10 December 2026 |

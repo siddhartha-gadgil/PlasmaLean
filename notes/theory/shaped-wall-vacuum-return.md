@@ -5,13 +5,13 @@
 | ID | N-391 |
 | Kind | Return-map continuation, elliptic magnetic axis and a restriction on the radial extent of C1 |
 | Addresses | G-1, G-2, G-11, Q-21, Q-39 |
-| Depends on | N-220 filled vacuum field, repeated-cell return expansion, exact Fourier–Bessel packet and annular KAM construction |
-| Requires | The original degree-five N-220 vacuum solution with \(L=2^{-37}\), sufficiently small positive wall amplitude, and the untwisted circular framing. Winding is about the actual central field line in each meridional plane. |
+| Depends on | N-456 filled vacuum field, repeated-cell return expansion, exact Fourier–Bessel packet and annular KAM construction |
+| Requires | The original degree-five N-456 vacuum solution with \(L=2^{-37}\), sufficiently small positive wall amplitude, and the untwisted circular framing. Winding is about the actual central field line in each meridional plane. |
 | Produces | A locally unique, stable elliptic magnetic axis, an additional embedded invariant torus of transform \(5\sqrt2/64\), and a bound below \(1/8\) on every asymptotic field-line winding in an invariant solid torus containing over 20% of the gas volume. |
 | Status | Manuscript application of the Cartesian Neumann-return expansion and invariant-circle theorems. Exact rational checks of the packet numbers. Lean checks the modal coefficient algebra, return-angle comparison, iterate and volume bounds, and the obstruction in the native C1 predicate. |
 | Last updated | 11 December 2026 |
 
-The two originally marked surfaces have transforms \(\sqrt2/8\) and \(\sqrt2/2\). The same vacuum field has an elliptic magnetic axis whose limiting linearized transform is about **0.00004396746 turns per circuit**. A third magnetic torus inside the two marks encloses over **one fifth of the whole vessel**. Every field line in this solid torus away from its axis advances by less than 0.12 poloidal turns per full toroidal circuit in the sense below. Thus a \(1/8\) lower bound on the two marked surfaces can coexist with lower winding throughout a substantial part of the 15 keV core. C1 allows the surface set to be specified. Adding the third surface to that set makes the \(1/8\) condition false. The calculation concerns the filled harmonic field itself. [N-220 original construction](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Normative C1 surface predicate](../../PlasmaLean/Theory/Contract/StellaratorContract.lean)
+The two originally marked surfaces have transforms \(\sqrt2/8\) and \(\sqrt2/2\). The same vacuum field has an elliptic magnetic axis whose limiting linearized transform is about **0.00004396746 turns per circuit**. A third magnetic torus inside the two marks encloses over **one fifth of the whole vessel**. Every field line in this solid torus away from its axis advances by less than 0.12 poloidal turns per full toroidal circuit in the sense below. Thus a \(1/8\) lower bound on the two marked surfaces can coexist with lower winding throughout a substantial part of the 15 keV core. C1 allows the surface set to be specified. Adding the third surface to that set makes the \(1/8\) condition false. The calculation concerns the filled harmonic field itself. [N-456 original construction](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Normative C1 surface predicate](../../PlasmaLean/Theory/Contract/StellaratorContract.lean)
 
 ## The return at the center of the disk
 
@@ -21,9 +21,9 @@ Use \(z=x+iy\) in the meridional disk, in units with minor radius one. The secti
  =G_\tau(z)+O_{r_1,k,L}(\epsilon)\quad\text{in }C^k,\qquad
  G_\tau(z)=e^{2\pi i\tau L\Omega(|z|)}z .
 \]
-Here \(\Omega\) is the sum of the squared-amplitude contributions in N-220. To include the center, do the one-cell ODE expansion in Cartesian coordinates, where the Bessel packet and its field derivatives are smooth on a slightly larger disk. Its leading drift on the punctured disk is \(iz\Omega(|z|)\). The series below show that this expression extends smoothly across zero, so the Cartesian identity extends there with all fixed derivatives. The one-cell error is \(O(\epsilon^3)\). The \(N=\lceil L\epsilon^{-2}\rceil\) steps on the larger disk accumulate \(O_L(\epsilon)\) by the same differentiated discrete Grönwall estimate. Their trajectories stay in the larger disk by the zeroth-order estimate and continuation. Partial cells add \(O(\epsilon)\) in \(C^k\). The comparison uses the fixed-cell elliptic estimate for the original period-normalized Euclidean Neumann field. [One-cell derivation and uniform estimates](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Harmonic Poincaré maps under shape variation](https://arxiv.org/abs/2406.08178)
+Here \(\Omega\) is the sum of the squared-amplitude contributions in N-456. To include the center, do the one-cell ODE expansion in Cartesian coordinates, where the Bessel packet and its field derivatives are smooth on a slightly larger disk. Its leading drift on the punctured disk is \(iz\Omega(|z|)\). The series below show that this expression extends smoothly across zero, so the Cartesian identity extends there with all fixed derivatives. The one-cell error is \(O(\epsilon^3)\). The \(N=\lceil L\epsilon^{-2}\rceil\) steps on the larger disk accumulate \(O_L(\epsilon)\) by the same differentiated discrete Grönwall estimate. Their trajectories stay in the larger disk by the zeroth-order estimate and continuation. Partial cells add \(O(\epsilon)\) in \(C^k\). The comparison uses the fixed-cell elliptic estimate for the original period-normalized Euclidean Neumann field. [One-cell derivation and uniform estimates](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Harmonic Poincaré maps under shape variation](https://arxiv.org/abs/2406.08178)
 
-Let \(I=|z|^2/2\). For one angular mode of index \(j\), longitudinal frequency \(n>0\) and actual signed amplitude \(c_{jn}\), put \(u=c_{jn}2^jj!I_j(nr)/n^j\). N-220 obtained
+Let \(I=|z|^2/2\). For one angular mode of index \(j\), longitudinal frequency \(n>0\) and actual signed amplitude \(c_{jn}\), put \(u=c_{jn}2^jj!I_j(nr)/n^j\). N-456 obtained
 \[
  \Omega_{jn}
  =\frac{j}{2n}\left[n^2(u/r)^2+\big((u/r)'\big)^2+
@@ -44,7 +44,7 @@ Every active mode contributes positively to both quantities. For the actual ampl
  0.0054756520&<L\partial_I\Omega(0)<0.0054756521.
 \end{split}
 \]
-The same rational arithmetic gives the following outward windows, in the unscaled \(\Omega\) units: at \(29/64\) the floor is \(14196226600\), and at \(117/256\) it is \(15781467466\). The upper bounds are the respective floors plus one. The following replay uses the unchanged N-220 checker from its own directory. [Exact packet linear systems](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
+The same rational arithmetic gives the following outward windows, in the unscaled \(\Omega\) units: at \(29/64\) the floor is \(14196226600\), and at \(117/256\) it is \(15781467466\). The upper bounds are the respective floors plus one. The following replay uses the unchanged N-456 checker from its own directory. [Exact packet linear systems](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
 
 ~~~python
 from fractions import Fraction as Q

@@ -5,7 +5,7 @@
 | ID | N-375 |
 | Kind | Finite-pulse kinetic obstruction for a class of initial preparations |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 and N-265 analytic geometry and weak-shaping estimates, N-355 transverse strength variation, N-366 short magnetic returns, N-369 repaired angular populations, N-373 second boundary compatibility |
+| Depends on | N-456 and N-265 analytic geometry and weak-shaping estimates, N-355 transverse strength variation, N-366 short magnetic returns, N-369 repaired angular populations, N-373 second boundary compatibility |
 | Requires | A smooth one-sided specular kinetic history through grazing for a positive time, a static analytic tangent guide trace, zero electric field and no kinetic source in the exterior gas collar, and a separated launch angular profile on an open momentum band for one charged species |
 | Produces | At constant grazing value every positive-order launch pitch derivative vanishes under the stated analytic sampling hypotheses. Every fixed nonconstant normal-dependent analytic angular law fails on all sufficiently weak original members. This includes positive mixtures of arbitrarily many repaired lobes. |
 | Status | Manuscript geometric and kinetic proof, with compiled Lean checks of the jet transport algebra, positive-arc propagation, analytic sampling, meridian reflection, shape-limit implication and lobe moment. The weak-shaping threshold is unevaluated. |

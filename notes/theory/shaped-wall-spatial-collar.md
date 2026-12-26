@@ -5,7 +5,7 @@
 | ID | N-389 |
 | Kind | Finite-pulse pressure and transport obstruction |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 harmonic guide, N-258 homogeneous burn, N-285 operating point, N-292 semiclassical occupation, N-297 pressure gate, N-379 angular loading, N-380 reflected characteristic comparison and N-386 temporal control |
+| Depends on | N-456 harmonic guide, N-258 homogeneous burn, N-285 operating point, N-292 semiclassical occupation, N-297 pressure gate, N-379 angular loading, N-380 reflected characteristic comparison and N-386 temporal control |
 | Requires | The original reacting angular exterior, a protected 15 keV core with unit relaxation rate, prescribed harmonic magnetic field and zero electric field. The spatial rate obeys the scale or local oscillation bounds below. |
 | Produces | A uniform exclusion for spatially varying collision rates and wall-averaged readouts. With a finite exposure envelope, even readouts averaged jointly over the complete wall and gate contradict scalar equilibrium. |
 | Status | The local kinetic comparison and particle labeling are manuscript arguments. Lean verifies the Fermi-ball margin, averaged gain and ash bounds, the stopping inequality and the hot-pressure integral. |

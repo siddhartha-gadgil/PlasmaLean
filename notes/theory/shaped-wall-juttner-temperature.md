@@ -5,7 +5,7 @@
 | ID | N-277 |
 | Kind | Relativistic kinetic exclusion and finite-pulse velocity diagnostic |
 | Addresses | G-2, G-7, G-8, Q-39 |
-| Depends on | N-221, N-230, N-231, N-232, N-249, N-267 |
+| Depends on | N-457, N-230, N-231, N-232, N-249, N-267 |
 | Dependency requirement | A massive species with an exact, positive drifting Jüttner spectrum in a connected gas region throughout a time interval. The exact theorem permits a normalized source affine in particle velocity. The approximate diagnostic permits additional sources with the stated four-sample bound. |
 | Produces | A boundary-temperature maximum principle, a cold-patch harmonic-measure bound and a four-momentum test in physical units |
 | Status | The shell coefficient identities, Killing second-derivative cancellation, timelike interpolation, boundary-measure estimate and integrated forcing diagnostic are Lean theorems. The passage from regular Lorentz streaming to the shell identities and the identification of harmonic measure use the analytic arguments below. |

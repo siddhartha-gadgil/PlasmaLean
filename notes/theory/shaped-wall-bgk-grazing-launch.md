@@ -5,8 +5,8 @@
 | ID | N-377 |
 | Kind | Collisional kinetic boundary compatibility and perturbation bound |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped material and guide, N-275 laboratory BGK model, N-369 compact repaired launch, N-373 resonant grazing identity, N-375 launch holonomy |
-| Requires | A sufficiently weak N-220 member, its analytic harmonic guide on the launch wall, a smooth specular gas-side history through grazing, the electric and magnetic launch jets below, and a conservative laboratory BGK electron channel with a positive smooth common scalar rate. Variable-rate calibration uses a compact high-energy tail and an occupied spatially homogeneous radial plateau. |
+| Depends on | N-456 shaped material and guide, N-275 laboratory BGK model, N-369 compact repaired launch, N-373 resonant grazing identity, N-375 launch holonomy |
+| Requires | A sufficiently weak N-456 member, its analytic harmonic guide on the launch wall, a smooth specular gas-side history through grazing, the electric and magnetic launch jets below, and a conservative laboratory BGK electron channel with a positive smooth common scalar rate. Variable-rate calibration uses a compact high-energy tail and an occupied spatially homogeneous radial plateau. |
 | Produces | Even with BGK scattering, the repaired two-lobe preparation admits no smooth pulse of any positive duration. The whole angular law can change after launch. A nonzero physical residual also bounds how much a general calibrated perturbation must change the measured launch derivatives. |
 | Status | Manuscript kinetic and geometric reduction. Lean checks the sourced jet algebra, loss cancellation, actual three-direction circle calibration, the two-energy and radial-rate tests, angular analytic continuation, the physical residual and the perturbation estimate. |
 | Last updated | 11 December 2026 |

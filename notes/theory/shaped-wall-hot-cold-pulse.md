@@ -5,7 +5,7 @@
 | ID | N-232 |
 | Kind | Constructive kinetic examples, finite-time estimates and an operating exclusion |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the filled guide, N-221 for the pulse, N-230 for the energy-only exclusion and N-231 for the missing affine invariant |
+| Depends on | N-456 for the filled guide, N-457 for the pulse, N-230 for the energy-only exclusion and N-231 for the missing affine invariant |
 | Dependency requirement | Nonrelativistic collisionless Vlasov–Maxwell, specular particles and a stationary perfectly conducting wall for the self-consistent witness. Stated bounds for heat incidence and the D–T rate use the actual launch distribution. |
 | Produces | Regular, neutral initial populations with 100:1 core-to-edge moment temperatures at constant pressure, a selected global weak evolution, finite-pulse bulk inventory control, and exclusion at an insufficient incident heat limit |
 | Difficulty | Obtaining a material wall load, collisional transport and reacting histories together with field-line geometry on the same evolving state |

@@ -5,7 +5,7 @@
 | ID | N-274 |
 | Kind | Exact energy and wall-work identity, nonlinear adiabatic rigidity and a local magnetic-field bound |
 | Addresses | G-1, G-2, G-4, G-8, Q-30, Q-39 |
-| Depends on | N-220 for the field and wall, N-228 for weak stress and cut-flux pairing, N-230 for the fixed-field pressure equation, N-246 for the time-dependent comparison, N-251 for the surface-layer comparison, N-262/N-265 for the circular bore, N-269 for the ideal homogeneous comparison |
+| Depends on | N-456 for the field and wall, N-228 for weak stress and cut-flux pairing, N-230 for the fixed-field pressure equation, N-246 for the time-dependent comparison, N-251 for the surface-layer comparison, N-262/N-265 for the circular bore, N-269 for the ideal homogeneous comparison |
 | Dependency requirement | A connected stationary scalar-pressure fluid in the original fixed Euclidean vessel, finite magnetic energy and a specified magnetic cut flux. The local test drops the flux and wall-traction conditions. The adiabatic result requires its own conserved pressure moment. |
 | Status | The manuscript proves the physical reductions and the compact-stress estimate. Lean checks the integral rigidity theorems, the fifth-power stability bound and the SI implications of the compact test. |
 | Last updated | 10 December 2026 |
@@ -14,7 +14,7 @@
 
 ## Two measurements determine the magnetic energy excess
 
-Let \(\Omega\) be the connected original N-220 solid torus with volume \(V\), and \(H\) its filled harmonic Neumann field. The reference fluid has uniform pressure \(p_0\ge0\). Let \(B\) be divergence free and tangent to the same wall. Both states satisfy static weak stress balance, including transmission of total traction across any internal plasma interfaces. There are no independent body forces or material supports inside. With SI permeability \(\mu_0\), the momentum flux is \(T=p\,I+(|B|^2I/2-B\otimes B)/\mu_0\). The relative wall traction is \(q n\), with \(q=p-p_0+(|B|^2-|H|^2)/(2\mu_0)\) at the wall. Define the measured mechanical moment
+Let \(\Omega\) be the connected original N-456 solid torus with volume \(V\), and \(H\) its filled harmonic Neumann field. The reference fluid has uniform pressure \(p_0\ge0\). Let \(B\) be divergence free and tangent to the same wall. Both states satisfy static weak stress balance, including transmission of total traction across any internal plasma interfaces. There are no independent body forces or material supports inside. With SI permeability \(\mu_0\), the momentum flux is \(T=p\,I+(|B|^2I/2-B\otimes B)/\mu_0\). The relative wall traction is \(q n\), with \(q=p-p_0+(|B|^2-|H|^2)/(2\mu_0)\) at the wall. Define the measured mechanical moment
 
 \[
  W=\int_{\partial\Omega}q\,(x-x_0)\cdot n\,dA .
@@ -70,7 +70,7 @@ Indeed the conditional mean \(m\) of \(u=(p/p_*)^{1/\gamma}\) on that set is at 
 
 ## A pressure test supported entirely inside the original wall
 
-This estimate requires no frozen entropy, cut-flux specification, wall traction or prescribed layer shape. Use physical Euclidean cylindrical radius \(\rho\), height \(z\), and azimuth \(\phi\). Set \(s=R\phi\), \(\rho=R+r\cos\theta,\ z=r\sin\theta,\ h=\rho/R\). The bore \(r<c=0.9\ell\) must have compact closure inside the wall. The original N-220 wall has \(R=N\ell\); for example the coefficient certificate at \(0<\epsilon\le2^{-41}\) gives \(|w|<0.00034\) in \(r_{\rm wall}=\ell(1+w)\) and \(N\ge2^{45}\). More generally the bore inclusion and \(N\ge10^9\) suffice below. Let \(a=0.4\ell,\ b=0.6\ell\). Assume hot pressure \(p\ge p_h\) on \(r<a\) and cold pressure \(p\le p_c\) on \(b<r<c\). The pressure may vary arbitrarily in the intervening region and elsewhere. [N-265 wall bounds](shaped-wall-electrostatic-sheath.md) · [N-262 bore geometry](shaped-wall-coil-scale.md)
+This estimate requires no frozen entropy, cut-flux specification, wall traction or prescribed layer shape. Use physical Euclidean cylindrical radius \(\rho\), height \(z\), and azimuth \(\phi\). Set \(s=R\phi\), \(\rho=R+r\cos\theta,\ z=r\sin\theta,\ h=\rho/R\). The bore \(r<c=0.9\ell\) must have compact closure inside the wall. The original N-456 wall has \(R=N\ell\); for example the coefficient certificate at \(0<\epsilon\le2^{-41}\) gives \(|w|<0.00034\) in \(r_{\rm wall}=\ell(1+w)\) and \(N\ge2^{45}\). More generally the bore inclusion and \(N\ge10^9\) suffice below. Let \(a=0.4\ell,\ b=0.6\ell\). Assume hot pressure \(p\ge p_h\) on \(r<a\) and cold pressure \(p\le p_c\) on \(b<r<c\). The pressure may vary arbitrarily in the intervening region and elsewhere. [N-265 wall bounds](shaped-wall-electrostatic-sheath.md) · [N-262 bore geometry](shaped-wall-coil-scale.md)
 
 Write \(e_r=\cos\theta\,e_\rho+\sin\theta\,e_z\). Use the Lipschitz test \(X=f(r)e_r/h\) where
 

@@ -5,7 +5,7 @@
 | ID | N-326 |
 | Kind | Full-device ideal stability and physical wall-load exclusion for a fixed pressure-sheet family |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220, N-238, N-318, N-320, N-322, N-323 |
+| Depends on | N-456, N-238, N-318, N-320, N-322, N-323 |
 | Dependency requirement | The wide four-metre supported pressure core with the N-318 exterior tilt, a freely moving sheet and a passive conducting liner. The wall-load alternative specifies a 15 keV triton launch and local liner geometry. |
 | Produces | An upper limit tending to zero on minimum stable clearance, a joint ideal-stability and wall-load exclusion, and an alternative exterior tilt |
 | Status | The curved helical trial, collar extension and local flight arguments are manuscript proofs. Lean checks the energy sign, nominal margins, growth estimate, patch area and operating dichotomy. |

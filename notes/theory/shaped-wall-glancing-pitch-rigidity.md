@@ -5,7 +5,7 @@
 | ID | N-366 |
 | Kind | Magnetic billiard inverse problem on a torus, with finite-time kinetic and material consequences |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped guide, N-231 material symmetry, N-285 pulse, N-292 kinetic wall-power estimate, N-355 strength variation, N-360 material curvature, N-362 reflected flight and N-363 angular collar |
+| Depends on | N-456 shaped guide, N-231 material symmetry, N-285 pulse, N-292 kinetic wall-power estimate, N-355 strength variation, N-360 material curvature, N-362 reflected flight and N-363 angular collar |
 | Requires | A collisionless gas-side collar with specular elastic reflection, zero electric field, and a smooth stationary magnetic field tangent at the wall. The primary result assumes a smooth trace which at each point is invariant under rotations about the material normal. |
 | Produces | Every positive-order angular Taylor coefficient of such a distribution vanishes at grazing throughout any open time interval on the original sufficiently weak shaped torus. A continuous, position-dependent spectrum is constant on a band near grazing on compact interior time windows. Analyticity on the connected open pitch interval then forces complete isotropy. |
 | Status | Manuscript geometry, reflected-flight expansion and unit tangent bundle argument. Lean checks selected flight, parity, transport, curvature and spectral implications. |
@@ -34,7 +34,7 @@ For the last equality use \(0=-u+\ddot d(0)s_{\rm ret}/2+d'''(0)s_{\rm ret}^2/6+
 
 ## From the two endpoint values to an equation on the wall
 
-At each wall point of sufficiently weak N-220 geometry at least one principal curvature is positive. In fact the larger one exceeds \(0.9/\ell\) by the \(C^2\) convergence to the round cylinder in minor-length units. Taking one of the two signs of its principal direction makes \(L(v)\ge0\); \(a>0\) on an open tangent arc. [Curvature on the actual material](shaped-wall-ampere-collar-continuation.md)
+At each wall point of sufficiently weak N-456 geometry at least one principal curvature is positive. In fact the larger one exceeds \(0.9/\ell\) by the \(C^2\) convergence to the round cylinder in minor-length units. Taking one of the two signs of its principal direction makes \(L(v)\ge0\); \(a>0\) on an open tangent arc. [Curvature on the actual material](shaped-wall-ampere-collar-continuation.md)
 
 First compare values at the two ends of the flight for the grazing coefficient \(F_0(\tau,x)=F(\tau,x,P,0)\). The first-order equation is \(V^{-1}\partial_\tau F_0+\nabla_v F_0=0\) on the open arc. It extends to every unit \(v\) because it is a trigonometric polynomial in the direction. Thus \(F_0\) is constant in wall position and time, separately for each species and energy. Pitch-dependent remainder terms cancel at order \(u\) since \(u_{\rm ret}=u+O(u^2)\).
 

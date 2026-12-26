@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| ID | N-220 |
+| ID | N-456 |
 | Kind | Construction and obstruction |
-| Addresses | G-1, G-8, G-10, Q-34, Q-39, Q-40 |
-| Depends on | N-32, N-50, N-213, N-218, N-219 |
+| Addresses | G-1, G-8, G-10, Q-34, Q-39, Q-42 |
+| Depends on | N-32, N-50, N-213, N-218, N-455 |
 | Dependency requirement | Physical Euclidean Hodge star and period, smooth elliptic Neumann estimates, an exact area-preserving invariant-circle theorem, and the static collisionless particle equations. |
 | Produces | A single filled wall with winding and trapped thermal births between two magnetic surfaces; limits on aspect ratio, omnigeneity and bulk thermal retention. |
 | Difficulty | The absolute amplitude range depends on elliptic and invariant-circle constants. |
@@ -15,7 +15,7 @@
 
 > Follow the most promising approach of shaping the wall and solving for its Euclidean magnetic field till you find a solution or obstruction.
 
-The primary question is whether one prescribed wall and its ordinary, period-normalized Euclidean Neumann vacuum field can give both rotational transform on nested magnetic surfaces and a population of true guiding centres confined between them. A second question concerns the limitation on this procedure close to a round torus at fixed size and field. This follows N-218, N-219, G-1, G-10 and Q-39. The shape and integral curves are physical Euclidean objects in the untwisted circular bending frame. Kinetic claims use static, zero-electric-field collisionless Littlejohn dynamics. The scope is magnetic and particle confinement.
+The primary question is whether one prescribed wall and its ordinary, period-normalized Euclidean Neumann vacuum field can give both rotational transform on nested magnetic surfaces and a population of true guiding centres confined between them. A second question concerns the limitation on this procedure close to a round torus at fixed size and field. This follows N-218, N-455, G-1, G-10 and Q-39. The shape and integral curves are physical Euclidean objects in the untwisted circular bending frame. Kinetic claims use static, zero-electric-field collisionless Littlejohn dynamics. The scope is magnetic and particle confinement.
 
 Modes are autonomous problem solving with an informal proof and targeted Lean checks of quantitative consequences. The decisive comparison is between the scale of the return map on the actual filled wall, the allowed change in the local magnetic derivatives and the physical location of the trapped population relative to both tori.
 

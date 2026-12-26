@@ -5,7 +5,7 @@
 | ID | N-449 |
 | Kind | Fixed-preparation verdict and quantitative uncertainty test for finite observations |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 for the harmonic guide, N-275 and N-285 for the dilute physical preparation and finite-pulse performance, N-299 for the launch pressure, N-308 for the protected interior cut and its Faraday pairing |
+| Depends on | N-456 for the harmonic guide, N-275 and N-285 for the dilute physical preparation and finite-pulse performance, N-299 for the launch pressure, N-308 for the protected interior cut and its Faraday pairing |
 | Requires | The prescribed connected harmonic launch for the ignition test. For a delayed gate, the protected N-275 hot region, cold collar, and self-consistent pulse on the stated sufficiently large finite dilation. Magnetic distance uses a spatial RMS guide strength at most 5.2 T on the observing tube. |
 | Produces | Rejection of the five-criterion conjunction for this preparation, a joint pressure, traction, field-pairing and force-residual error floor for any normalized finite observation, and a lower bound of 204.1 mT on the spatial RMS separation of time-mean fitted and actual fields when pressure and cut traction are retained. |
 | Status | Lean proves the native affine-test reduction, signed exposure inequality, imperfect Faraday pairing estimate, mean-field energy and separation, and the finite-pulse robust-contract verdict. The kinetic pressure and physical cut readings are the analytic inputs identified in N-275, N-285 and N-308. |

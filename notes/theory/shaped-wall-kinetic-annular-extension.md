@@ -5,7 +5,7 @@
 | ID | N-425 |
 | Kind | Positive finite-time magnetic kinetic construction with specular reflection and a priced initial population |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 shaped harmonic guide, N-285 diagnostics, N-392 cold belts, N-394 canonical wall motion, N-404 nominal pressure, N-419 and N-421 comparison traces |
+| Depends on | N-456 shaped harmonic guide, N-285 diagnostics, N-392 cold belts, N-394 canonical wall motion, N-404 nominal pressure, N-419 and N-421 comparison traces |
 | Requires | A sufficiently large finite dilation of the weakly shaped 4.9–5.2 T guide, prescribed static magnetic field, zero electric field, no collisions or radiation, D and electrons, specular material, and the positive initial distributions constructed below. |
 | Produces | A source-free kinetic solution on the closed vessel through 1.5 s. At the material it tracks the nominal pressure with exactly neutral counts, zero mean particle velocity and momentum by species, raw temperatures below 100 eV, electron occupation below the spin ceiling and gross power below 425 W/m². There is no inner inflow boundary. |
 | Status | The physical flow, canonical-momentum drift, wall-moment retuning and Liouville change of variables are manuscript arguments. Lean checks the single-encounter geometry estimates, two positive populations, angular moment inversion, initial-data assignment, pushforward energy and numerical costs. |

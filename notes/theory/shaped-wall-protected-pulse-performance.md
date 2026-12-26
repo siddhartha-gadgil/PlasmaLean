@@ -5,7 +5,7 @@
 | ID | N-285 |
 | Kind | Finite-pulse operating contract with relativistic thermal and first-collision energy accounting |
 | Addresses | G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-220, N-221, N-258, N-275, N-279, N-280, N-282 |
+| Depends on | N-456, N-457, N-258, N-275, N-279, N-280, N-282 |
 | Dependency requirement | The dilute-edge N-275 kinetic evolution at sufficiently large dilation, its smooth accepted D–T reaction and unit BGK refresh rate, a stationary specular conductor with an insulated material-temperature model |
 | Produces | A predeclared 1.5 s, 1.69 absorbed-gain operating point satisfying the full finite-pulse transport and operating ledgers on one history, with an explicit energy reserve on every positive-radius cut |
 | Status | Manuscript construction of physical moment data and their deposition and balance laws. Lean constructs the operating specification and history and proves the actual FinitePulsePerformance predicate from those moment inputs. |
@@ -16,7 +16,7 @@ Choose **1.5 seconds before running the pulse**. Throughout this interval both h
 
 ## The operating specification
 
-Use the fixed weak N-220 shape, hot and cold loading, closed four-charged-species collision operator and original harmonic launch of N-275. In particular the wall gas contains deuterons and electrons at \(10^{13}\,\mathrm m^{-3}\) and 0.1 keV each, with no tritium. The wall is stationary and perfectly conducting, charged reflection is elastic and specular, and the nuclear products are the actual kinematic alpha and neutron. Fix the isotropic conditional center-of-momentum emission law and \(\nu=1\,\mathrm s^{-1}\). Keep the radiative multiplier zero and the initial plasma already ionized. [Kinetic equations, causal separation and smooth transition](shaped-wall-causal-burn.md)
+Use the fixed weak N-456 shape, hot and cold loading, closed four-charged-species collision operator and original harmonic launch of N-275. In particular the wall gas contains deuterons and electrons at \(10^{13}\,\mathrm m^{-3}\) and 0.1 keV each, with no tritium. The wall is stationary and perfectly conducting, charged reflection is elastic and specular, and the nuclear products are the actual kinematic alpha and neutron. Fix the isotropic conditional center-of-momentum emission law and \(\nu=1\,\mathrm s^{-1}\). Keep the radiative multiplier zero and the initial plasma already ionized. [Kinetic equations, causal separation and smooth transition](shaped-wall-causal-burn.md)
 
 Let \(V_1=2\pi^2R\ell^2\), with \(\ell\) the transverse unit length. Use physical nested cut volumes \(V_r\), \(0<r\le1\), ending at the actual shaped vessel. They can include the two marked magnetic surfaces. In minor-radius units start with the round graph \(r\), add separate fixed smooth bumps in the radial label, equal to one at each limiting mark radius, multiplying its actual marked graph minus that radius. Near \(r=1\) add a third cutoff times the actual wall displacement. Use disjoint supports away from the axis. At sufficiently weak shaping the displacements are small uniformly. The resulting graphs increase strictly with \(r\), are exact at the marks and wall, exceed \(0.99r\), and lie below \(1.01r\). These are fixed control cuts during the pulse. A general intermediate cut need not be an invariant magnetic surface. For \(r\le0.60\) the whole cut is in the homogeneous hot region. At every radius its protected volume is at least
 \[

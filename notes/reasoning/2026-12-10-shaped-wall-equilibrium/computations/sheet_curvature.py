@@ -1,4 +1,4 @@
-"""Enclose the radial and angular acceleration of the actual N-220 packet.
+"""Enclose the radial and angular acceleration of the actual N-456 packet.
 
 The angle is theta=pi/2. The phase s is given in integer multiples of pi/4.
 The reported components are f_rs and f_{theta s}/r on each limiting circle.

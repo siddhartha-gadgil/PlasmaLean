@@ -5,7 +5,7 @@
 | ID | N-320 |
 | Kind | Finite-time collisionless full-orbit estimates for three thermal species |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220, N-238, N-285, N-314, N-318 |
+| Depends on | N-456, N-238, N-285, N-314, N-318 |
 | Dependency requirement | The wider N-318 hot core, its 5 T guide normalization and 480652.9902 Pa equilibrium, its sufficiently weak nonzero shaping, zero electric field, and a uniform-in-volume, 15 keV rest-frame Maxwell–Jüttner launch |
 | Produces | Separate number and initial-energy first-hit bounds for D, T and electrons on the entire initial hot core at all times through 16 s, including unbounded momentum tails |
 | Status | Lean checks the aperture, gamma power integrals, thermal moment integrands, isotropic pitch average, full probability integration and SI bounds. The N-318 equilibrium and physical reductions below are manuscript results. |

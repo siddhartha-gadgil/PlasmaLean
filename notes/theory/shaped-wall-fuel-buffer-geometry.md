@@ -52,7 +52,7 @@ Measure signed distance \(s\) from a smooth closed starting surface **inside** t
 \]
 A regular signed distance is linear along the normals in its tubular neighborhood, and the curvatures here are those of its intermediate surfaces. [Tubular geometry and integration over closed surfaces](https://link.springer.com/article/10.1186/s40687-016-0053-1)
 
-In a flat tangentially periodic slab, \(\rho=1,\kappa=0\) and \(A=(C/2)(s-w)^2 n\otimes n\) attains (3). For any actual smooth N-220 collar satisfying the tube conditions, dilation by \(D\) multiplies \(w\) by \(D\), divides \(\kappa\) by \(D\) and fixes \(\rho\). If the reference half-width is \(w_0\), (3) requires \(D^2\le 2M\rho(1+\kappa_0w_0)/(Cw_0^2)\). This conclusion applies to a complete shell without fitting a straight periodic strip into the bent device. It is unnecessary for that shell to follow a magnetic surface.
+In a flat tangentially periodic slab, \(\rho=1,\kappa=0\) and \(A=(C/2)(s-w)^2 n\otimes n\) attains (3). For any actual smooth N-456 collar satisfying the tube conditions, dilation by \(D\) multiplies \(w\) by \(D\), divides \(\kappa\) by \(D\) and fixes \(\rho\). If the reference half-width is \(w_0\), (3) requires \(D^2\le 2M\rho(1+\kappa_0w_0)/(Cw_0^2)\). This conclusion applies to a complete shell without fitting a straight periodic strip into the bent device. It is unnecessary for that shell to follow a magnetic surface.
 
 ## Operating margins and distributed sources
 

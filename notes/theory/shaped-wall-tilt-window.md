@@ -5,7 +5,7 @@
 | ID | N-329 |
 | Kind | Constructive ideal free-interface stability window at nominal guide field and pressure |
 | Addresses | G-1, G-2, G-8, Q-30, Q-39 |
-| Depends on | N-44 periodic-cylinder energy and Fourier impedances, N-220 geometric scales, N-318 prescribed guide and pressure, N-326 helical instability at the original tilt, N-327 corrected helical trial and revised rotation |
+| Depends on | N-44 periodic-cylinder energy and Fourier impedances, N-456 geometric scales, N-318 prescribed guide and pressure, N-326 helical instability at the original tilt, N-327 corrected helical trial and revised rotation |
 | Dependency requirement | Static scalar-pressure ideal MHD, a sharp free interface in the straight periodic cylinder, a passive rigid perfectly conducting wall, ideal plasma flux freezing and the stated vacuum cut ensemble |
 | Produces | Positive half-derivative interface energy at all axial periods with a 19 mm material standoff at one quadratic irrational exterior rotation, or 5 mm at another |
 | Status | Lean verifies the two parameter windows, their combined all-helical-mode lower bound, the axisymmetric bounds and the high-frequency symbol. The ideal energy reduction, integration by parts and impedance estimates are manuscript and source inputs. |

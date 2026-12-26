@@ -5,7 +5,7 @@
 | ID | N-268 |
 | Kind | Finite-time kinetic obstruction on the original shaped vessel |
 | Addresses | G-1, G-2, G-7, G-8, Q-39 |
-| Depends on | N-220, N-229, N-246, N-258, N-262 |
+| Depends on | N-456, N-229, N-246, N-258, N-262 |
 | Dependency requirement | The actual toroidal enclosure, the harmonic guide at the fixed vessel flux, Lorentz characteristic transport to first contact, and the electromagnetic energy above that guide |
 | Produces | Species-resolved first-contact fractions and a minimum electromagnetic energy required to steer the fuel away from the wall |
 | Difficulty | Collisional diffusion during a first flight, the material response after contact and the larger minor-scale family |
@@ -16,7 +16,7 @@ For the shaped-wall family with reference minor scale \(\ell\le10\) nm, a 15 keV
 
 ## Physical state and available energy
 
-Use the fixed N-220 solid torus, of major radius \(R=N\ell\). Its outer tube radius is \(a\le2.1536\ell\), and \(N\ge1{,}013{,}916{,}310\). Thus every member with \(R\le10\) m satisfies the minor-scale condition. Larger \(R\) qualifies whenever the actual ratio \(R/N\) does. Let \(H\) be its vacuum harmonic field at the **actual** magnetic cut flux. Use a launch normalization with \(\sup|H|\le5.2\) T. The test imposes no such supremum on the subsequent field \(B\).
+Use the fixed N-456 solid torus, of major radius \(R=N\ell\). Its outer tube radius is \(a\le2.1536\ell\), and \(N\ge1{,}013{,}916{,}310\). Thus every member with \(R\le10\) m satisfies the minor-scale condition. Larger \(R\) qualifies whenever the actual ratio \(R/N\) does. Let \(H\) be its vacuum harmonic field at the **actual** magnetic cut flux. Use a launch normalization with \(\sup|H|\le5.2\) T. The test imposes no such supremum on the subsequent field \(B\).
 
 Initialize D and T with the same spatial density \(n(x)\le n_0=5\times10^{19}\,\mathrm{m^{-3}}\), electrons with \(2n(x)\), and at each birth position an isotropic centered Maxwell–Jüttner momentum law at \(\Theta=15\) keV. Put \(N_0=\int n(x)\,dx>0\). The plasma can occupy only a fraction of the volume. Let \(N_s=N_0,N_0,2N_0\) for the three species. Track their actual relativistic Lorentz trajectories before first contact. The argument requires volume-preserving characteristic transport in \((x,p)\) up to stopping, which holds for regular relativistic Vlasov characteristics because their six-dimensional force field is divergence free. It also applies to the surviving no-interruption part of a transported population with nonnegative killing. A global weak solution without an identified characteristic flow requires a separate transport argument. [Bounded-domain relativistic Vlasov–Maxwell equations](https://doi.org/10.1002/mma.7070)
 

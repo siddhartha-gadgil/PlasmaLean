@@ -5,11 +5,11 @@
 | ID | N-315 |
 | Kind | Fixed-surface obstruction and a lower bound on the three-dimensional field correction |
 | Addresses | G-1, G-8, Q-30, Q-39 |
-| Depends on | N-220 for the field and the two marked tori, N-236 for the one-cell graph expansion, N-254 for the meridional-period test, N-305 for the axisymmetric pressure core, N-307 for its lifted winding |
+| Depends on | N-456 for the field and the two marked tori, N-236 for the one-cell graph expansion, N-254 for the meridional-period test, N-305 for the axisymmetric pressure core, N-307 for its lifted winding |
 | Status | Lean proves the four-normal obstruction for the native field-torus predicate and the finite-error inequalities. A rational interval certificate checks the two limiting matrices. The passage from the limiting magnetic graphs to the actual vessel is an analytic argument below. |
 | Last updated | 11 December 2026 |
 
-On either of the two original N-220 magnetic tori, four points at the same cylindrical radius and height have tangent planes that admit no common nonzero vector in co-rotating cylindrical coordinates. An axisymmetric field therefore fails the project's C1 test on **either marked surface**, for any winding value and any enclosed current allowance. Both surfaces lie inside the hot plateau of the N-305 five-tesla pressure core. Modifying the field only outside that core cannot recover the original marks. The result also bounds the size of the nonaxisymmetric field needed *inside* the core. [Original marked surfaces](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Pressure core](shaped-wall-dirichlet-pressure-pedestal.md) · [Lean module](../../PlasmaLean/Design/MarkedNormalCrossings.lean)
+On either of the two original N-456 magnetic tori, four points at the same cylindrical radius and height have tangent planes that admit no common nonzero vector in co-rotating cylindrical coordinates. An axisymmetric field therefore fails the project's C1 test on **either marked surface**, for any winding value and any enclosed current allowance. Both surfaces lie inside the hot plateau of the N-305 five-tesla pressure core. Modifying the field only outside that core cannot recover the original marks. The result also bounds the size of the nonaxisymmetric field needed *inside* the core. [Original marked surfaces](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Pressure core](shaped-wall-dirichlet-pressure-pedestal.md) · [Lean module](../../PlasmaLean/Design/MarkedNormalCrossings.lean)
 
 ## Four points on one circle
 
@@ -35,7 +35,7 @@ The mean cancels exactly. Both \(G_\theta(0,s)\) and \(G_s(0,s)\) are odd. Hence
 | Inner | \(-0.05947431,\ -0.25329619\) | 600,000,000 | 110,000 |
 | Outer | \(-0.05848933,\ -0.24612345\) | 3,000,000,000 | 240,000 |
 
-Each interval inequality is strict, so the same bounds hold for the actual paired slopes for sufficiently small shaping. This limiting argument gives an existential amplitude threshold. The bounds use the packet normalization of N-220. [Executable certificate](../reasoning/2026-12-10-shaped-wall-equilibrium/computations/marked_normal_crossings.py)
+Each interval inequality is strict, so the same bounds hold for the actual paired slopes for sufficiently small shaping. This limiting argument gives an existential amplitude threshold. The bounds use the packet normalization of N-456. [Executable certificate](../reasoning/2026-12-10-shaped-wall-equilibrium/computations/marked_normal_crossings.py)
 
 ## A lower bound on the field correction
 

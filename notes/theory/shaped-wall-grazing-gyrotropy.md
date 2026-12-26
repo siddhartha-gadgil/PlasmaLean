@@ -5,7 +5,7 @@
 | ID | N-354 |
 | Kind | Finite-interval and stationary obstructions from intrinsic transport on the material wall |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 normalized original harmonic guide and one-cell wall packet, N-285 operating gate, N-288 measured pressure floor, N-292 material incidence law, N-351 wall geometry and regularity |
+| Depends on | N-456 normalized original harmonic guide and one-cell wall packet, N-285 operating gate, N-288 measured pressure floor, N-292 material incidence law, N-351 wall geometry and regularity |
 | Dependency requirement | A classical specular trace including grazing momenta on the fixed wall, \(E=0\), tangent \(B=H\), vanishing kinetic source at grazing. On a positive time interval the trace of each pressure carrier is gyrotropic. For a stationary trace only its even part must be gyrotropic. The readout uses C4 with actual trace pressure and the N-292 material and mixture hypotheses. |
 | Produces | On every sufficiently weak nominal vessel the interval wall trace is constant in time, wall position and direction on each momentum sphere. Its radial spectrum is species-dependent. Gross incidence at a qualifying operating time exceeds 104 MW/m² everywhere. The stationary even-part theorem also applies to gate-averaged even traces with matched odd endpoints and gives the same bound on gate-averaged incidence. |
 | Status | Analytic proof for the sufficiently weak family. Its upper amplitude threshold is unevaluated. No angular hypothesis or derivative bound in an interior collar is required. |
@@ -32,7 +32,7 @@ The derivative of \(s\) along an intrinsic wall geodesic is \(s u\kappa+u^2 q\).
 \]
 The spatial derivatives here hold \(r,s\) fixed. The sum and difference use \(-r<s<r\); grazing directions parallel to \(b\) follow by continuity.
 
-The harmonic period form restricted to \(W\) is locally \(d\phi\). With the N-220 normalization \(H=\nabla^W\phi=S b\), so \(\kappa=\tau(\log S)\) by symmetry of the surface Hessian. Define \(z=s/S\). At fixed \(z\) the first equation in (1) gives a vanishing derivative along the potential levels. In a neighborhood of any admissible \((x,z)\), \(F=G(t,\phi,r,z)\). This step only uses local connected components. A high-pitch level need not cover an entire potential circle.
+The harmonic period form restricted to \(W\) is locally \(d\phi\). With the N-456 normalization \(H=\nabla^W\phi=S b\), so \(\kappa=\tau(\log S)\) by symmetry of the surface Hessian. Define \(z=s/S\). At fixed \(z\) the first equation in (1) gives a vanishing derivative along the potential levels. In a neighborhood of any admissible \((x,z)\), \(F=G(t,\phi,r,z)\). This step only uses local connected components. A high-pitch level need not cover an entire potential circle.
 
 Let \(d=\operatorname{div}_W H=bS+S q\). Substituting the new coordinates into the second equation of (1) gives
 \[
@@ -49,12 +49,12 @@ the resulting two linear equations give \(G_\phi=G_z=0\), and (2) gives \(G_t=0\
 
 Use dimensionless minor-length and normalized field units for the geometry, so \(S=1\) at \(\epsilon=0\). Formula (3) defines an analytic function on the entire connected \(W\times\mathbb R_z\) for each fixed \(r>0\): its momentum dependence is merely polynomial. We may test nontriviality at the geometric argument \(z=r\) without imposing a transport equation there. This avoids differentiating inaccessible kinetic data when \(rS>r\).
 
-The N-220 wall is \(r_{\rm wall}=1+\epsilon h+\epsilon^2 k\), its bend is \(O(\epsilon^2)\), and its true Neumann potential is \(\phi=\sigma+\epsilon f+O(\epsilon^2)\) restricted to the wall. With \(f\) and its untilded partial derivatives evaluated on the unit reference wall, these imply
+The N-456 wall is \(r_{\rm wall}=1+\epsilon h+\epsilon^2 k\), its bend is \(O(\epsilon^2)\), and its true Neumann potential is \(\phi=\sigma+\epsilon f+O(\epsilon^2)\) restricted to the wall. With \(f\) and its untilded partial derivatives evaluated on the unit reference wall, these imply
 \[
  S=1+\epsilon f_\sigma+O(\epsilon^2),\quad
  q=O(\epsilon),\quad bS=\epsilon f_{\sigma\sigma}+O(\epsilon^2).
 \]
-At \(z=r\), cancellation in \(A=r^2[(S^{-1}-S)q-bS]\) gives \(A=-r^2\epsilon f_{\sigma\sigma}+O(r^2\epsilon^2)\). The analogous expansion of \(V\) is \(1+2\epsilon f_\sigma+O(\epsilon^2)\). The errors hold with the two transverse derivatives needed for (3). Indeed the seed and the finite-mode boundary are smooth with every fixed-order residual \(O(\epsilon^3)\) in the one-cell Neumann correction. Smooth boundary estimates after uniform fixed-cell flattening preserve every finite derivative order used here. Replacing \(\sigma\) by the genuine potential coordinate \(\phi\) changes these first-order terms by \(O(\epsilon^2)\) in the same norms. [N-220 seed, residuals and one-cell correction](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Boundary regularity used for the physical wall](shaped-wall-gyrotropic-wall-compatibility.md)
+At \(z=r\), cancellation in \(A=r^2[(S^{-1}-S)q-bS]\) gives \(A=-r^2\epsilon f_{\sigma\sigma}+O(r^2\epsilon^2)\). The analogous expansion of \(V\) is \(1+2\epsilon f_\sigma+O(\epsilon^2)\). The errors hold with the two transverse derivatives needed for (3). Indeed the seed and the finite-mode boundary are smooth with every fixed-order residual \(O(\epsilon^3)\) in the one-cell Neumann correction. Smooth boundary estimates after uniform fixed-cell flattening preserve every finite derivative order used here. Replacing \(\sigma\) by the genuine potential coordinate \(\phi\) changes these first-order terms by \(O(\epsilon^2)\) in the same norms. [N-456 seed, residuals and one-cell correction](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Boundary regularity used for the physical wall](shaped-wall-gyrotropic-wall-compatibility.md)
 
 Write \(a_{j\nu}=u_{j\nu}(1)\) for the **actual signed** coefficient of \(\sin(j\theta-\nu\sigma)\) in the first-order potential at the wall. In \((\theta,\phi)\), the first-order coefficients of \(V\) and \(A\) for that mode are
 \[
@@ -67,7 +67,7 @@ The contribution of the same mode to (3), divided by \(\epsilon^2\), is the cons
  =-2r^2\epsilon^2\sum_{j,\nu}j^3\nu^3 a_{j\nu}^2
       +O(r^2\epsilon^3)<0
 \]
-for every sufficiently small positive \(\epsilon\). The same amplitude threshold works at all \(r>0\) by the displayed \(r^2\) factor. For example the original \((2,2)\) mode alone gives \(128a_{22}^2>17860\). In the N-220 computations directory, the outward-rounded certificate for this last inequality is as follows. [Packet certificate](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Original interval arithmetic](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
+for every sufficiently small positive \(\epsilon\). The same amplitude threshold works at all \(r>0\) by the displayed \(r^2\) factor. For example the original \((2,2)\) mode alone gives \(128a_{22}^2>17860\). In the N-456 computations directory, the outward-rounded certificate for this last inequality is as follows. [Packet certificate](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Original interval arithmetic](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py)
 
 ~~~python
 from fractions import Fraction

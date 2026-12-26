@@ -5,7 +5,7 @@
 | ID | N-321 |
 | Kind | Whole-population full-particle retention estimate in a prescribed nonaxisymmetric magnetic core |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 core geometry, N-238 finite-time kinetic barriers, N-318 fixed-guide equilibrium, N-320 whole-core Jüttner launch and moments |
+| Depends on | N-456 core geometry, N-238 finite-time kinetic barriers, N-318 fixed-guide equilibrium, N-320 whole-core Jüttner launch and moments |
 | Status | Manuscript stochastic dynamics, stopping and averaging proof. Lean checks corrector cancellation, curvature and bracket estimates, stopped-event inequality, radial integral, mean chord, volume normalization and numerical thresholds. |
 | Last updated | 11 December 2026 |
 

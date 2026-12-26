@@ -5,7 +5,7 @@
 | ID | N-228 |
 | Kind | Nonexistence theorem and necessary operating bounds |
 | Addresses | G-1, G-2, G-4, G-8, Q-30, Q-39 |
-| Depends on | N-220 for the reference harmonic field, N-224–N-226 for the annular comparison and N-227 for the actual smooth launch field |
+| Depends on | N-456 for the reference harmonic field, N-224–N-226 for the annular comparison and N-227 for the actual smooth launch field |
 | Dependency requirement | Static isotropic ideal MHD in a bounded Euclidean torus, divergence-free total stress with its boundary traction, and a comparison vacuum field tangent to the wall. |
 | Produces | An exact rejection of the smooth launch field as a hot static equilibrium, a broader pressure ceiling and a uniqueness result at fixed vacuum traction and toroidal magnetic flux |
 | Difficulty | Realizing an allowable wall response and a smooth current distribution compatible with the rotation, stability and pulse requirements |
@@ -27,7 +27,7 @@ The N-227 compact magnetic addition points purely in the toroidal direction. It 
 
 Two conclusions extend beyond that candidate.
 
-- **Arbitrary interior, same wall traction.** The mean pressure excess obeys \(2\mu_0\overline P\le\langle H_Z^2\rangle\). On the N-220 family at bounded guide strength, the vacuum vertical component is \(O(\epsilon)\), so any fixed positive mean beta is excluded for sufficiently small wall amplitude under matched traction. At the N-225 plateau pressures the mean tends to about 0.758 MPa. Matching that mean would require at least 1.38 T RMS vertical reference field. This is a necessary reference-field scale. No numerical maximum wall amplitude follows from the order estimate.
+- **Arbitrary interior, same wall traction.** The mean pressure excess obeys \(2\mu_0\overline P\le\langle H_Z^2\rangle\). On the N-456 family at bounded guide strength, the vacuum vertical component is \(O(\epsilon)\), so any fixed positive mean beta is excluded for sufficiently small wall amplitude under matched traction. At the N-225 plateau pressures the mean tends to about 0.758 MPa. Matching that mean would require at least 1.38 T RMS vertical reference field. This is a necessary reference-field scale. No numerical maximum wall amplitude follows from the order estimate.
 - **Same wall traction and same toroidal magnetic flux.** The full dilation \(X=(x,y,z)\) and harmonic orthogonality through a meridional cut give \(6\mu_0\int P+\|B-H\|_2^2=0\). If \(P\ge0\), pressure equals the reference and \(B=H\) almost everywhere. The flux here is the magnetic flux through the cut. The small-net-current criterion constrains a different integral, the circulation around a meridional loop. Matched traction alone permits a change of cut flux. [Full dilation, pressure ceiling and boundary-error estimates](../reasoning/2026-12-10-shaped-wall-equilibrium/wall-stress-virial.md)
 
 The wall **shape** leaves its magnetic stress free to change. In the stepped N-224–N-226 branch the annular vacuum field responds to a moving pressure interface and supplies different wall traction. Its two prescribed winding surfaces and its ideal-wall energy estimate are consistent with this obstruction. That exact branch fails regular Maxwell current closure for a separate reason. [Finite-pressure magnetic surfaces](nominal-winding-and-wall-incidence.md) · [Finite-pulse current closure](sharp-sheets-finite-pulse.md) · [Lean stress and pressure tests](../../PlasmaLean/Theory/Equilibrium/WallVirial.lean)

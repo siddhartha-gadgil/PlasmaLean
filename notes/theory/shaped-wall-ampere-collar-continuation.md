@@ -5,19 +5,19 @@
 | ID | N-360 |
 | Kind | Local nonlinear stationary Vlasov–Maxwell construction and scalar force test |
 | Addresses | G-1, G-2, G-7, G-8, Q-39 |
-| Depends on | N-220 analytic material torus and guide, N-285 operating readouts, N-350 cold spectra, N-357 transverse wall trace and measured current derivative |
+| Depends on | N-456 analytic material torus and guide, N-285 operating readouts, N-350 cold spectra, N-357 transverse wall trace and measured current derivative |
 | Requires | A fixed analytic wall and nonvanishing analytic tangential magnetic trace with compatible normal curl, compact transverse momentum supports, specular reflection and collisionless transport for the construction |
 | Produces | An exact, smooth stationary D/T/e Vlasov–Maxwell solution on a finite gas-side collar of the actual wall, with the N-357 material measurements. Positive curvature excludes scalar C4 for this solution and for the stated wider class of distributions. |
 | Status | Nonlinear existence, global collar gluing, and the pressure identity are manuscript arguments. Lean checks the stream graph test, continuity and Ampère constraint propagation, curvature signs, and the quantitative force bound. |
 | Last updated | 11 December 2026 |
 
-The N-357 cold wall population admits its **own stationary magnetic field** in a gas-side collar of the actual N-220 torus. The field equals the original harmonic guide at the material. It changes in the normal direction as required by the current, while the charge density vanishes identically. All three material temperatures stay below \(0.1\) keV, gross incident charged power stays below \(600\ {\rm W/m^2}\), and the measured scalar pressure is \(480652.9902\) Pa. The construction satisfies the full stationary Vlasov and Maxwell equations throughout the collar.
+The N-357 cold wall population admits its **own stationary magnetic field** in a gas-side collar of the actual N-456 torus. The field equals the original harmonic guide at the material. It changes in the normal direction as required by the current, while the charge density vanishes identically. All three material temperatures stay below \(0.1\) keV, gross incident charged power stays below \(600\ {\rm W/m^2}\), and the measured scalar pressure is \(480652.9902\) Pa. The construction satisfies the full stationary Vlasov and Maxwell equations throughout the collar.
 
 This nonlinear repair **fails scalar force balance**. At a convex patch of the curved material the current vanishes, while the outward derivative of the measured scalar pressure is strictly negative. On a sufficiently weakly shaped original member its magnitude times the physical minor length exceeds \(432587\) Pa. The tensor momentum law still holds. The obstruction is precisely the extra identification of scalar trace pressure with the pressure in C4. [Cold wall data and prescribed-field current test](shaped-wall-transverse-wall-population.md) · [Original material and Neumann field](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md)
 
 ## Continue the momentum graphs and the magnetic field together
 
-Write \(W\) for the actual material, \(s\) for signed outward normal distance and \(y=(y^1,y^2)\) for local material coordinates. The gas lies at \(s<0\). The wall of N-220 is a finite analytic packet. Locally its harmonic guide is the gradient of a harmonic potential with homogeneous Neumann data. Analytic elliptic boundary regularity on an analytic boundary gives analytic wall values, independently of the potential's global periods. In particular the frame \(n,b=H/|H|,\tau=b\times n\) on the fixed compact wall is analytic. [Morrey on analytic elliptic boundary regularity](https://www.jstor.org/stable/2372831)
+Write \(W\) for the actual material, \(s\) for signed outward normal distance and \(y=(y^1,y^2)\) for local material coordinates. The gas lies at \(s<0\). The wall of N-456 is a finite analytic packet. Locally its harmonic guide is the gradient of a harmonic potential with homogeneous Neumann data. Analytic elliptic boundary regularity on an analytic boundary gives analytic wall values, independently of the potential's global periods. In particular the frame \(n,b=H/|H|,\tau=b\times n\) on the fixed compact wall is analytic. [Morrey on analytic elliptic boundary regularity](https://www.jstor.org/stable/2372831)
 
 Use the full-number smooth density \(F(\lambda)\) from N-357, with \(\lambda=(u,w,z)\) the kinetic momentum in the material frame \((n,\tau,b)\). Its support is compact, avoids \(u=0\) by a positive margin, and is invariant under normal reflection and total reversal. Write \(d\nu=F(\lambda)d^3\lambda\). The construction below treats \(\nu\) as a fixed positive measure; it requires no analytic continuation of the compactly supported density.
 
@@ -91,7 +91,7 @@ Indeed, on each transverse plane the unsubtracted integrand is \(w_i^2\partial_u
 
 ## Consequence on the actual wall and at finite times
 
-A compact smooth bounded core has an open patch with both outward principal curvatures positive: maximize distance to an interior point and compare second derivatives with the enclosing sphere. On the N-220 wall in units of the minor length \(\ell\), the surface and its first two derivatives converge locally uniformly in the repeated coordinates to the unit circular cylinder. Its strongly curved principal direction therefore has \(k_1>0.9/\ell\) on sufficiently weak members. On the strictly elliptic patch \(k_2>0\) as well. Equations (1)–(3) give \(j=0\) at the material, while (4) gives
+A compact smooth bounded core has an open patch with both outward principal curvatures positive: maximize distance to an interior point and compare second derivatives with the enclosing sphere. On the N-456 wall in units of the minor length \(\ell\), the surface and its first two derivatives converge locally uniformly in the repeated coordinates to the unit circular cylinder. Its strongly curved principal direction therefore has \(k_1>0.9/\ell\) on sufficiently weak members. On the strictly elliptic patch \(k_2>0\) as well. Equations (1)–(3) give \(j=0\) at the material, while (4) gives
 \[
             -\ell\,\partial_n p_{\rm sc}
             \ >\ 0.9p_{\rm sc}\ >\ 432587\ {\rm Pa}

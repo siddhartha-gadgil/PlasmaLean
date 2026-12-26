@@ -5,7 +5,7 @@
 | ID | N-374 |
 | Kind | Exact source obstruction and finite-tolerance magnetic-field bound |
 | Addresses | G-1, G-2, G-4, G-8, Q-22, Q-39 |
-| Depends on | N-220 for the prescribed symmetric harmonic field, N-229 for its necessary repeat count, N-262 for the dimensional normalization, N-275 and N-285 for the protected-pulse size and output convention |
+| Depends on | N-456 for the prescribed symmetric harmonic field, N-229 for its necessary repeat count, N-262 for the dimensional normalization, N-275 and N-285 for the protected-pulse size and output convention |
 | Requires | Free-space magnetostatics and a specified nonzero longitudinal period. The exact count uses disjoint closed current filaments. The tolerance estimate also admits localized steady volume currents. |
 | Produces | Minimum turns or conductor span for exact generation, a field-error inequality valid without any source symmetry, and separate dimensional evaluations at two operating scales |
 | Difficulty | Moderate. Exact source recovery depends on the codimension of the currents. The tolerance estimate depends on the actual full toroidal radius. |
@@ -13,7 +13,7 @@
 | Lean evidence | [RepeatedWallCoils.lean](../../PlasmaLean/Design/RepeatedWallCoils.lean) |
 | Last updated | 11 December 2026 |
 
-**Producing the exact N-220 harmonic guide with localized closed filament coils requires at least 1,013,916,310 linked current loops.** If fewer loops generate it, at least one conductor spans a distance greater than \(\sqrt3\) times the major radius. There is also an obstruction at finite field tolerance. At the four-metre minor-length normalization, 70 current packages each at most a kilometre across need a total current times conductor length exceeding \(1.38\times10^{29}\) A m even to come within 0.1 T of the 5 T circulation-normalized guide on the central circle. The numbers 70, one kilometre and 0.1 T are explicit engineering choices. The magnetic, transport and stability requirements of the five-clause contract do not prescribe them. [N-220 field](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Repeat floor](shaped-wall-size-bound.md) · [Project criteria](../formalization/00-model-contracts.md)
+**Producing the exact N-456 harmonic guide with localized closed filament coils requires at least 1,013,916,310 linked current loops.** If fewer loops generate it, at least one conductor spans a distance greater than \(\sqrt3\) times the major radius. There is also an obstruction at finite field tolerance. At the four-metre minor-length normalization, 70 current packages each at most a kilometre across need a total current times conductor length exceeding \(1.38\times10^{29}\) A m even to come within 0.1 T of the 5 T circulation-normalized guide on the central circle. The numbers 70, one kilometre and 0.1 T are explicit engineering choices. The magnetic, transport and stability requirements of the five-clause contract do not prescribe them. [N-456 field](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Repeat floor](shaped-wall-size-bound.md) · [Project criteria](../formalization/00-model-contracts.md)
 
 ## Exact field identifies the filament currents
 
@@ -57,7 +57,7 @@ For \(N\ge50481\), \(\lfloor N/71\rfloor/N\ge10/711\) and \(\sin(10\pi/711)>0.04
 
 | Source and geometry assumptions | Major radius lower bound | Distance \(d\) at the unserved probe | Necessary \(\mathcal I\) |
 | --- | ---: | ---: | ---: |
-| \(\ell=4\) m, any admitted N-220 shape | \(4{,}055{,}665{,}240\) m | \(>1.78\times10^8\) m | \(>1.38\times10^{29}\) A m |
+| \(\ell=4\) m, any admitted N-456 shape | \(4{,}055{,}665{,}240\) m | \(>1.78\times10^8\) m | \(>1.38\times10^{29}\) A m |
 | \(\ell\ge4\times10^{10}\) m, \(N\ge2^{45}\) | \(>1.407\times10^{24}\) m | \(>6.16\times10^{22}\) m | \(>5.72\times10^{72}\) A m |
 
 ## Which physical requirement this decides

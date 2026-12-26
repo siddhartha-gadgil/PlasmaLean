@@ -5,7 +5,7 @@
 | ID | N-289 |
 | Kind | Finite-pulse kinetic obstruction |
 | Addresses | G-2, G-7, G-8, Q-39 |
-| Depends on | N-220 for the connected solid torus, N-270 for relativistic one-way flux, N-278 and N-281 for isotropic kinetic transport, N-285 for the operating point |
+| Depends on | N-456 for the connected solid torus, N-270 for relativistic one-way flux, N-278 and N-281 for isotropic kinetic transport, N-285 for the operating point |
 | Dependency requirement | All charged species remain locally isotropic in the stationary wall frame on a positive time interval, all kinetic sources are even in momentum, the charged gas fills the vessel, its volume charge supplies Gauss's law, and its spectra have continuous gas-side traces at a single connected perfectly conducting boundary. |
 | Produces | At each time one sign of charge has wall kinetic energy incidence at least its local half-range core moment. Core electron and deuteron floors of 10 keV and \(4\times10^{19}\) m⁻³ imply total gross wall incidence above 28.6 GW/m² at every wall point. |
 | Status | Lean checks the sign test, radial pressure integration on a band, pressure and curl algebra, boundary access from the weak minimum principle, extension of the spectrum to a contact, half-line integral comparison, relativistic power bound and finite-pulse contract implication. The kinetic moment reductions, potential topology, PDE minimum principle and gas trace regularity are detailed below. |

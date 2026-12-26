@@ -5,7 +5,7 @@
 | ID | N-441 |
 | Kind | Transfer of an exact symmetry construction and a finite-pulse material obstruction |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 for the weakly shaped torus, N-270 for the relativistic pressure inequality, N-285 for the operating budget, N-412 for the area and normal measurements, N-437 for the electron pressure-to-speed comparison, N-439 for the exact curved angular-momentum construction |
+| Depends on | N-456 for the weakly shaped torus, N-270 for the relativistic pressure inequality, N-285 for the operating budget, N-412 for the area and normal measurements, N-437 for the electron pressure-to-speed comparison, N-439 for the exact curved angular-momentum construction |
 | Requires | The measured weak-shape geometry stated below. The virtual electron population at the wall inherits an actual hot-core law expressed in momentum magnitude and mechanical toroidal angular momentum divided by that magnitude. The real trace may fall below the virtual population by a quantified deficit. |
 | Produces | An area- and gate-mean heat bound on the original shaped material for this symmetry construction. With full transmission and the 600 W/m² cap, the core's mean meridional pressure per electron is below 0.015 eV, independent of aspect ratio and uniform physical dilation. Separately, dense passive material must show less than 0.0051 eV in mean normal electron stress per particle. |
 | Status | Momentum-coordinate transport, the geometric divergence identity and interpretation of the physical traces are manuscript proofs. Lean verifies the angular integral, pitch spreading, numerical geometry, weighted mass-shell support, operating heat bounds and aspect-ratio implication. |

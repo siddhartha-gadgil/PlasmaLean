@@ -5,7 +5,7 @@
 | ID | N-340 |
 | Kind | Literature synthesis, absorbing-orbit probability and transfer to signed transport budgets |
 | Addresses | G-2, G-8, Q-22, Q-38, Q-39 |
-| Depends on | N-221 finite-pulse transport contract, N-285 protected operating point, N-319 well-transition bounds, N-333 reacting curved layer |
+| Depends on | N-457 finite-pulse transport contract, N-285 protected operating point, N-319 well-transition bounds, N-333 reacting curved layer |
 | Produces | A backward probability bound with certified one-step errors, an exact identity for returns and arrivals, and sufficient per-cut thermal-energy and species-inventory tests |
 | Status | Lean checks the backward bounds, measure identities, diffusion allowance and native transport projection. Experimental measurements concern W7-X; transition probabilities for a compact version of the shaped-wall device are unmeasured. |
 | Last updated | 11 December 2026 |

@@ -1,4 +1,4 @@
-"""Certify two independent pairs of surface normals on each N-220 mark."""
+"""Certify two independent pairs of surface normals on each N-456 mark."""
 
 import sys
 from fractions import Fraction

@@ -5,8 +5,8 @@
 | ID | N-355 |
 | Kind | Geometric obstruction to a colliding finite pulse, with an area certificate on the original vessel |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 harmonic guide and helical packet, N-285 operating point, N-292 material readout, N-351 specular derivative, N-354 intrinsic grazing transport |
-| Requires | Sufficiently weak positive shaping of the fixed N-220 packet, nonzero original harmonic guide, zero tangential electric field at the material, specular traces with a classical grazing transport equation, and gyrotropic boundary traces of all populations entering the local sources on an open time interval |
+| Depends on | N-456 harmonic guide and helical packet, N-285 operating point, N-292 material readout, N-351 specular derivative, N-354 intrinsic grazing transport |
+| Requires | Sufficiently weak positive shaping of the fixed N-456 packet, nonzero original harmonic guide, zero tangential electric field at the material, specular traces with a classical grazing transport equation, and gyrotropic boundary traces of all populations entering the local sources on an open time interval |
 | Produces | A positive-area patch of wall isotropy even with local rotation-covariant collisions and reactions. Under the stated operating and wall laws the whole-wall mean gross kinetic power exceeds 1144 W/m² at each qualifying time. |
 | Status | Manuscript reduction from the kinetic equation and the one-cell harmonic expansion. Reproducible interval arithmetic verifies the coefficient margins. Lean verifies the sublevel transport domain, cancellation of matched sources, pitch rigidity and the native finite-pulse exclusion for the measured patch. |
 | Last updated | 11 December 2026 |
@@ -40,7 +40,7 @@ Subtract (1) at the endpoints. With \(\Delta\) denoting the left-minus-right dif
 \]
 It suffices that the polynomial in brackets be nonzero at *one algebraic test value* of \(z\). Continuity then forces \(G_z=0\) on the whole open pitch interval; the finite set of roots cannot support a nonzero continuous derivative. In particular one may evaluate the **polynomial** at \(z=r\), even where \(r/S_*<r\). The proof never evaluates a particle law at an impossible pitch. The wall distributions are isotropic in the laboratory at both ends of every such pair. [Compiled elimination of the exceptional pitches](../../PlasmaLean/Design/PairedGrazingWall.lean)
 
-## An explicit area of pairs on N-220
+## An explicit area of pairs on N-456
 
 Let \(\theta\) denote the angle in the original one-cell wall graph and set \(y=\theta-\pi/2\). In the true potential coordinate the fixed-packet expansion and its derivatives give
 \[

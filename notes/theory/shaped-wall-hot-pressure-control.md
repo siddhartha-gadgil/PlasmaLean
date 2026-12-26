@@ -5,7 +5,7 @@
 | ID | N-435 |
 | Kind | Positive full-pulse hot kinetic branch with singular initial pressure control |
 | Addresses | G-1, G-2, G-4, G-8, Q-39 |
-| Depends on | N-220 shaped guide, N-256 accepted D–T reaction, N-258 radial kinetics, N-275 conservative matched BGK, N-279 fixed-wall ideal energy, N-285 operating specification, N-404 finite-gate burn and thermal bounds, N-414 true startup bill, N-426 analytic homogeneous kinetics, N-429 nominal triton incidence, N-432 initial hot pressure response |
+| Depends on | N-456 shaped guide, N-256 accepted D–T reaction, N-258 radial kinetics, N-275 conservative matched BGK, N-279 fixed-wall ideal energy, N-285 operating specification, N-404 finite-gate burn and thermal bounds, N-414 true startup bill, N-426 analytic homogeneous kinetics, N-429 nominal triton incidence, N-432 initial hot pressure response |
 | Requires | The adopted nonradiating model with isotropic conditional CM emission, the nominal unit-rate 15 keV core, physical homogeneous radial populations, and the freedom to choose one time-dependent positive common BGK frequency. |
 | Produces | A one-parameter hot kinetic family with distinct active fuel inventories and the same full pressure history. Its whole-vessel realization exceeds the gross material power ceiling throughout, and each changed loading misses the exact launch electron floor. |
 | Status | Kinetic realization, analytic ignition construction and continuation are manuscript proofs. Lean checks thermal production, pressure-response sign, reciprocal loading, singular-clock identities, resolvent coefficients, pressure-error propagation, wall continuity and fluence, two native pulse exclusions and the whole-gas gain arithmetic. |
@@ -85,7 +85,7 @@ For these positive fitted rates, holding \(\nu(t)\) fixed gives the usual positi
 
 ## Same-state verdict when the hot gas fills the shaped vessel
 
-Fill the fixed N-220 gas volume \(\Omega\) up to its actual specular material wall with the preceding homogeneous distributions. Reflection preserves all radial laws. At any point of the material, with either choice of orientation for the unit normal, incoming tritons alone carry the one-way kinetic power
+Fill the fixed N-456 gas volume \(\Omega\) up to its actual specular material wall with the preceding homogeneous distributions. Reflection preserves all radial laws. At any point of the material, with either choice of orientation for the unit normal, incoming tritons alone carry the one-way kinetic power
 \[
               Q_{T,a}(t)=\tfrac14\int_{\mathbb R^3}K_T(p)|v_T(p)|f_{T,a}(t,p)\,d^3p .
 \]
@@ -97,7 +97,7 @@ The actual nuclear-release component can also be evaluated. Let \(b_a(T)\) count
 
 | Criterion | Verdict for this same material-filled history |
 | --- | --- |
-| C1, marked transform with zero current | The unchanged N-220 harmonic guide retains its two marked rotating magnetic surfaces, with transforms \(\sqrt2/8\) and \(\sqrt2/2\). The true charge current vanishes everywhere. The geometric surface identifications use the existing weak-shape construction. [Marked surfaces](shaped-wall-vacuum-return.md) |
+| C1, marked transform with zero current | The unchanged N-456 harmonic guide retains its two marked rotating magnetic surfaces, with transforms \(\sqrt2/8\) and \(\sqrt2/2\). The true charge current vanishes everywhere. The geometric surface identifications use the existing weak-shape construction. [Marked surfaces](shaped-wall-vacuum-return.md) |
 | C2, thermal transport | Each species has zero signed particle and kinetic-energy flux through every fixed cut, by radiality at each time. The orbit-excursion and bounce-drift criteria would require independent bounds on the specified orbit populations. The finite-pulse operating test fails at the material. [Transport and operating predicates](../../PlasmaLean/Theory/Contract/FinitePulse.lean) |
 | C3, frozen ideal energy | At every time the true \(h(t)>0\) is spatially constant and \(H\) is current-free. For admissible fixed-wall ideal displacements \(\xi\), twice the frozen potential energy is \(\int_\Omega (\lvert\nabla\times(\xi\times H)\rvert^2/\mu_0+\gamma h(t)\lvert\nabla\cdot\xi\rvert^2)\,dx\ge0\), with fixed \(\gamma>1\). This allows neutral displacements. Stability of the time-dependent kinetic evolution is a separate assertion. [Rigid-wall energy calculation](shaped-wall-isobaric-causal-burn.md) |
 | C4, static force balance and marked barriers | At each time the full kinetic stress is \(h(t)I\). Both \(\nabla h(t)\) and \((\nabla\times H)\times H\) vanish, the rigid material bears the boundary traction, and the marked magnetic surfaces persist on this same state. [Harmonic guide and force balance](shaped-wall-isobaric-causal-burn.md) |

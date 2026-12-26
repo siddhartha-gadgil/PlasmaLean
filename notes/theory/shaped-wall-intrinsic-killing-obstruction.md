@@ -5,7 +5,7 @@
 | ID | N-372 |
 | Kind | Geometric obstruction and kinetic application |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39. Which rotating wall distributions can survive a finite operating interval? |
-| Depends on | N-220 for the analytic wall and its finite packet, N-367 for smooth grazing transport, N-369 for rotated material templates and the incidence test |
+| Depends on | N-456 for the analytic wall and its finite packet, N-367 for smooth grazing transport, N-369 for rotated material templates and the incidence test |
 | Dependency requirement | The actual one-cell wall graph and its derivative bounds, the classical collisionless specular trace, and the neutral-mixture wall law when converting isotropy to power |
 | Produces | An intrinsic curvature certificate, a local single-template exclusion without an angular-degree bound, and a test for two species maintaining the same grazing profile |
 | Difficulty | Moderate. The surface symmetry and the kinetic separation both have to hold locally. |
@@ -13,7 +13,7 @@
 | Lean evidence | [IntrinsicWallKilling.lean](../../PlasmaLean/Design/IntrinsicWallKilling.lean) |
 | Last updated | 11 December 2026 |
 
-Every sufficiently weak member of the N-220 shaped-wall family has a material surface with **no nonzero local intrinsic Killing vector field**, even on a small open patch. Consequently a smooth collisionless shell whose grazing trace remains even under momentum reversal cannot display a single nonconstant rotated tangent-axis profile at any time in that interval, if its shape comes from a fixed countable collection and its local amplitude is free. These conclusions use neither an infinite operating time nor a bound on angular harmonic degree. The symmetry of the full distribution at one isolated launch does not impose the time hypothesis. [Actual N-220 geometry](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Grazing kinetic equation](shaped-wall-angular-degree.md) · [Rotated material templates](shaped-wall-rotation-orbits.md)
+Every sufficiently weak member of the N-456 shaped-wall family has a material surface with **no nonzero local intrinsic Killing vector field**, even on a small open patch. Consequently a smooth collisionless shell whose grazing trace remains even under momentum reversal cannot display a single nonconstant rotated tangent-axis profile at any time in that interval, if its shape comes from a fixed countable collection and its local amplitude is free. These conclusions use neither an infinite operating time nor a bound on angular harmonic degree. The symmetry of the full distribution at one isolated launch does not impose the time hypothesis. [Actual N-456 geometry](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Grazing kinetic equation](shaped-wall-angular-degree.md) · [Rotated material templates](shaped-wall-rotation-orbits.md)
 
 ## Two independent invariants of the actual surface
 
@@ -38,7 +38,7 @@ Write the complex Fourier coefficients of \(F\) as \(F_i\) in the basis \(e^{i(i
 2\det(a,b)(a\cdot b-|a|^2) F_a^2 F_b=-416 F_a^2F_b.
 \]
 
-For a potential mode \(c_{2,n} U_{2,n}(r)\sin(2\theta-ns)\), the prescribed wall primitive is \(c_{2,n}U'_{2,n}(1)\cos(2\theta-ns)/n\). Hence \(F_{(2,-n)}=n c_{2,n} U'_{2,n}(1)/2\), including the factor one-half from cosine to complex coefficients. In the N-220 [computations directory](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py), the existing integer-bound routine reproduces both full paired intervals with the following code. `device_coefficients` already includes the device amplitude factor. `radial_values` returns the radial value and its derivative, in that order.
+For a potential mode \(c_{2,n} U_{2,n}(r)\sin(2\theta-ns)\), the prescribed wall primitive is \(c_{2,n}U'_{2,n}(1)\cos(2\theta-ns)/n\). Hence \(F_{(2,-n)}=n c_{2,n} U'_{2,n}(1)/2\), including the factor one-half from cosine to complex coefficients. In the N-456 [computations directory](../reasoning/2026-12-09-shaped-wall/computations/finite_packet.py), the existing integer-bound routine reproduces both full paired intervals with the following code. `device_coefficients` already includes the device amplitude factor. `radial_values` returns the radial value and its derivative, in that order.
 
 ```python
 from fractions import Fraction
@@ -86,4 +86,4 @@ There is also an application without reversal symmetry. If two source-free grazi
 
 ## Evidence boundary
 
-`packet_triple`, `packet_wedge_multiplier` and `packet_wedge_lower` verify the integer frequency selection, signed three-term multiplier and conditional numerical lower bound. `invariant_direction_zero`, `persistent_even_grazing`, `paired_speed_grazing`, `director_equations` and `projected_power_rate` check the local linear algebra and separation steps. `countable_shape_rigidity` proves the connected countable image in the metric orbit space has at most one member. The wall expansion, analytic continuation, transport reduction, profile ODE classification and recovery of the local director are manuscript proofs. The integer interval assertions above use the existing N-220 checker. The class excluded here still permits unrestricted changes of shell occupancy away from grazing. It supplies no classification of general pressure-carrying mixtures or a verdict on stellarators in other geometries. [Lean module](../../PlasmaLean/Design/IntrinsicWallKilling.lean)
+`packet_triple`, `packet_wedge_multiplier` and `packet_wedge_lower` verify the integer frequency selection, signed three-term multiplier and conditional numerical lower bound. `invariant_direction_zero`, `persistent_even_grazing`, `paired_speed_grazing`, `director_equations` and `projected_power_rate` check the local linear algebra and separation steps. `countable_shape_rigidity` proves the connected countable image in the metric orbit space has at most one member. The wall expansion, analytic continuation, transport reduction, profile ODE classification and recovery of the local director are manuscript proofs. The integer interval assertions above use the existing N-456 checker. The class excluded here still permits unrestricted changes of shell occupancy away from grazing. It supplies no classification of general pressure-carrying mixtures or a verdict on stellarators in other geometries. [Lean module](../../PlasmaLean/Design/IntrinsicWallKilling.lean)

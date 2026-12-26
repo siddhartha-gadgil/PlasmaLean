@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| ID | N-221 |
+| ID | N-457 |
 | Kind | Literature assessment and proposed operating criterion |
 | Addresses | G-2, G-8, G-10, Q-22, Q-38, Q-39 |
-| Depends on | N-213 for the adopted trapped-band test, N-217 for ambipolarity and partial omnigeneity, N-220 for the prescribed-wall example |
+| Depends on | N-213 for the adopted trapped-band test, N-217 for ambipolarity and partial omnigeneity, N-456 for the prescribed-wall example |
 | Dependency requirement | The geometric results use regular trapped orbits and the stated magnetic model. Finite-pulse deductions assume species conservation and a specified power balance. |
 | Produces | Two-species transport criteria, an energy and fuel budget for every part of a pulse, and a finite-time rejection test for a class of vacuum walls |
 | Difficulty | Predicting fluxes on the same finite-pressure configuration over evolving profiles and electric fields |
@@ -70,7 +70,7 @@ A separate W7-X long-pulse scenario reported 1.8 GJ of injected energy with a de
 
 W7-X provides a direct experimental comparison. In the analysis of discharge 20180918.045, Beidler et al. applied the *measured* density and temperature profiles to the actual geometry and several *computed* alternative configurations. At the same field and volume, two less optimized configurations would have required more neoclassical heat flow across part of the radius than the heating supplied. The optimized device sustained the profiles with appreciable residual turbulent transport. Separate discharges illustrate the difference between sustaining profiles for seconds and the much shorter energy-replacement time. [Beidler et al., Fig. 3](https://doi.org/10.1038/s41586-021-03687-w) · [Langenberg et al.](https://doi.org/10.1063/5.0199958) · [W7-X experimental comparisons](experiments.md)
 
-For the prescribed-wall candidate in N-220, the mismatch of two regular bounce actions survives as an obstruction to exact omnigeneity on any regular surface through the Morse minimum. The relevant low-height population near one pocket, at fixed field and a fixed positive magnetic-moment window, scales as the square of the allowed mirror-height excess. The initial thermal energy weight has the same exponent. This reconciles a large *relative* action error with a small absolute local phase-space weight. Collisional exchange with the rest of the distribution, transport through the rest of the volume, and the pressure equilibrium still determine viability. A separate, finite-time height test can exclude too-large whole-device retention for some walls. [Derivations and domains of validity](candidate.md)
+For the prescribed-wall candidate in N-456, the mismatch of two regular bounce actions survives as an obstruction to exact omnigeneity on any regular surface through the Morse minimum. The relevant low-height population near one pocket, at fixed field and a fixed positive magnetic-moment window, scales as the square of the allowed mirror-height excess. The initial thermal energy weight has the same exponent. This reconciles a large *relative* action error with a small absolute local phase-space weight. Collisional exchange with the rest of the distribution, transport through the rest of the volume, and the pressure equilibrium still determine viability. A separate, finite-time height test can exclude too-large whole-device retention for some walls. [Derivations and domains of validity](candidate.md)
 
 The project already allows bounded drift, an effective-ripple threshold, and a predeclared finite trapped-band diagnostic under C2. C5 already allows a finite interval. **Implemented operating criterion (10 December 2026).** Derive the C2 tolerance from the two-species flux allowance for the intended C5 pulse. Use the orbit-band proof as intermediate evidence, and compare candidates with different geometries against the same power and fueling budgets. The adopted equilibrium, stability, and engineering clauses each retain their own evidence requirements. A same-candidate finite-pressure profile and a regime-resolved transport estimate are the missing inputs for evaluation. [Band review rule](../../theory/band-form-fixed-inputs.md) · [Current project contracts](../../formalization/00-model-contracts.md)
 

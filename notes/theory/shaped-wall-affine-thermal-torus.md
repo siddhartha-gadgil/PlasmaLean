@@ -11,7 +11,7 @@
 | Status | The Vlasov construction, geometry and integrals have manuscript proofs. Lean checks the differential Grad–Shafranov equation, torque, excursion, rotation equations, magnetic cap and current arithmetic. |
 | Last updated | 11 December 2026 |
 
-A single rotational symmetry suffices to put a continuum of hot populations in a smooth toroidal cavity with a cold outer wall. Force balance and Ampère current come from those same populations. The hot core encloses more than \(2.24\times10^{14}\) A. This auxiliary axisymmetric chamber consequently fails the zero-current version of C1 even though its magnetic surfaces have large rotational transform. The prescribed N-220 markings require a different field. Reacting gain and stability remain open. [Affine kinetic moments](shaped-wall-affine-thermal-current.md) · [Original marked-surface test](shaped-wall-marked-normal-crossings.md)
+A single rotational symmetry suffices to put a continuum of hot populations in a smooth toroidal cavity with a cold outer wall. Force balance and Ampère current come from those same populations. The hot core encloses more than \(2.24\times10^{14}\) A. This auxiliary axisymmetric chamber consequently fails the zero-current version of C1 even though its magnetic surfaces have large rotational transform. The prescribed N-456 markings require a different field. Reacting gain and stability remain open. [Affine kinetic moments](shaped-wall-affine-thermal-current.md) · [Original marked-surface test](shaped-wall-marked-normal-crossings.md)
 
 ## A conserved momentum through the major-circle bend
 

@@ -1,4 +1,4 @@
-"""Enclose first-order pressure matching determinants on the fixed N-220 shells.
+"""Enclose first-order pressure matching determinants on the fixed N-456 shells.
 
 Run with Python 3. The finite packet supplies the certified winding profile and
 outward dyadic arithmetic. Only rational operations are used in this test.

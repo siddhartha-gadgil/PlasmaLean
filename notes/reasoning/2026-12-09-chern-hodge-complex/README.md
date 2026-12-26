@@ -1,11 +1,11 @@
-# Auxiliary geometry for stellarator vacuum fields (N-219)
+# Auxiliary geometry for stellarator vacuum fields (N-455)
 
 > Launch agents to push the Chern-Weil and Hodge methods as far as they can go, and others to explore complex geometry methods.
 
 | Field | Value |
 | --- | --- |
-| ID and kind | N-219, construction and obstruction |
-| Addresses | G-1, G-8, G-10, Q-34, Q-37, Q-39, Q-40 |
+| ID and kind | N-455, construction and obstruction |
+| Addresses | G-1, G-8, G-10, Q-34, Q-37, Q-39, Q-42 |
 | Depends on | N-32, N-42, N-50, N-213, N-217, N-218 |
 | Dependency requirement | The ordinary Euclidean Hodge star, period-normalized solid-torus Neumann field, physical arclength, static collisionless dynamics and a specified birth measure. |
 | Produces | Wall control of interior field derivatives, a Euclidean collar with twist, a complete filling test, and a finite residence theorem for angular fields. |
@@ -25,4 +25,4 @@ The [research brief](05_research_brief.md) explains what survives in physical Eu
 
 Task mode was autonomous exploratory research, with a targeted Lean check once an explicit particle identity emerged.
 
-The [follow-up wall construction (N-220)](../2026-12-09-shaped-wall/05_final_manuscript.md) puts a controlled thermal well between two winding tori of the same filled field and gives a finite degree-five wall prescription.
+The [follow-up wall construction (N-456)](../2026-12-09-shaped-wall/05_final_manuscript.md) puts a controlled thermal well between two winding tori of the same filled field and gives a finite degree-five wall prescription.

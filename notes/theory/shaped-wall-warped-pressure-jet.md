@@ -1,17 +1,17 @@
-# Warped pressure surfaces through an actual N-220 torus
+# Warped pressure surfaces through an actual N-456 torus
 
 | Field | Value |
 |---|---|
 | ID | N-251 |
 | Kind | Local construction and scalar-equilibrium compatibility test |
 | Addresses | G-1, G-4, G-8, Q-39 |
-| Depends on | N-220, N-235, N-250 |
-| Dependency requirement | One embedded N-220 marked torus, its smooth physical-time Diophantine angles and original vacuum trace with zero meridional period |
+| Depends on | N-456, N-235, N-250 |
+| Dependency requirement | One embedded N-456 marked torus, its smooth physical-time Diophantine angles and original vacuum trace with zero meridional period |
 | Produces | A smooth pressure collar with exact field and current tangency, zero net toroidal current on every leaf, uniform nonzero transform near the mark and scalar force residual flat there |
 | Status | Manuscript proof for the geometric construction, recursion and smooth realization. Exact finite-width scalar force balance remains open for the specified trace. |
 | Last updated | 10 December 2026 |
 
-**Either marked N-220 torus admits a smooth collar with the original magnetic field on that torus and any prescribed pressure slope there.** The field is exactly solenoidal. Every leaf is tangent to both the magnetic field and the current, has zero poloidal Ampère circulation and carries a nonzero rotational transform. On the center torus the pressure force is exactly balanced. At a transverse label distance \(|t|\) the remaining physical force error is \(O_N(|t|^N)\) for each \(N\). This improves the signed-distance obstruction by allowing the spacing between neighboring pressure surfaces to depend on position. [Full proof and scope](../reasoning/2026-12-10-shaped-wall-equilibrium/warped-pressure-jet.md) · [Signed-distance obstruction, N-250](shaped-wall-pressure-leaf-hodge.md)
+**Either marked N-456 torus admits a smooth collar with the original magnetic field on that torus and any prescribed pressure slope there.** The field is exactly solenoidal. Every leaf is tangent to both the magnetic field and the current, has zero poloidal Ampère circulation and carries a nonzero rotational transform. On the center torus the pressure force is exactly balanced. At a transverse label distance \(|t|\) the remaining physical force error is \(O_N(|t|^N)\) for each \(N\). This improves the signed-distance obstruction by allowing the spacing between neighboring pressure surfaces to depend on position. [Full proof and scope](../reasoning/2026-12-10-shaped-wall-equilibrium/warped-pressure-jet.md) · [Signed-distance obstruction, N-250](shaped-wall-pressure-leaf-hodge.md)
 
 ## What must change to carry pressure
 
@@ -25,7 +25,7 @@ C_\ell'(0)=-\mu_0P'(0)/\omega^2 .
 \]
 Thus demanding both magnetic periods be stationary would rule out a nonzero first pressure derivative. The longitude frequency in this identity is the second component of \(\omega\). It is measured with the magnetic parameter \(dX/ds=H\). [Fixed-device physical-time conjugacy](../reasoning/2026-12-10-shaped-wall-equilibrium/moving-sheet-extension.md)
 
-At every higher order the derivative of the longitudinal period absorbs the mean source in the normal force equation. A periodic potential for the new closed-form coefficient solves a scalar equation along \(\omega\). Differentiating solenoidality gives a second equation along \(\omega\) for the next normal spacing. Its source integrates to zero by the divergence theorem on the two-torus. Fourier division at the single original Diophantine frequency solves both equations. Smooth Borel extension realizes the embedding jets, and a smooth change of surface coordinates removes the flat tangential velocity. A periodic elliptic solve corrects the divergence exactly, by adding an exact one-form flat at the mark. The angular smoothness required at each order is finite but increases with the order. For the fixed analytic N-220 seed the invariant-circle regularity bootstrap and return-time correction provide smooth data. A single finite-regularity estimate only supports the corresponding finite-order result. [Induction, Borel extension and elliptic projection](../reasoning/2026-12-10-shaped-wall-equilibrium/warped-pressure-jet.md)
+At every higher order the derivative of the longitudinal period absorbs the mean source in the normal force equation. A periodic potential for the new closed-form coefficient solves a scalar equation along \(\omega\). Differentiating solenoidality gives a second equation along \(\omega\) for the next normal spacing. Its source integrates to zero by the divergence theorem on the two-torus. Fourier division at the single original Diophantine frequency solves both equations. Smooth Borel extension realizes the embedding jets, and a smooth change of surface coordinates removes the flat tangential velocity. A periodic elliptic solve corrects the divergence exactly, by adding an exact one-form flat at the mark. The angular smoothness required at each order is finite but increases with the order. For the fixed analytic N-456 seed the invariant-circle regularity bootstrap and return-time correction provide smooth data. A single finite-regularity estimate only supports the corresponding finite-order result. [Induction, Borel extension and elliptic projection](../reasoning/2026-12-10-shaped-wall-equilibrium/warped-pressure-jet.md)
 
 ## Exact consequences and tests on nearby leaves
 

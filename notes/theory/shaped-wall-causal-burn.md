@@ -5,8 +5,8 @@
 | ID | N-275 |
 | Kind | Finite-pulse kinetic construction and whole-load absorbed-gain test |
 | Addresses | G-1, G-2, G-4, G-7, G-8, Q-39 |
-| Depends on | N-220, N-232, N-242, N-256, N-258, N-265, N-269 |
-| Dependency requirement | A fixed accepted weak N-220 template, sufficiently large physical dilation, relativistic streaming and Maxwell evolution, smooth selected binary reaction, local conservative BGK relaxation, stationary specular conducting wall |
+| Depends on | N-456, N-232, N-242, N-256, N-258, N-265, N-269 |
+| Dependency requirement | A fixed accepted weak N-456 template, sufficiently large physical dilation, relativistic streaming and Maxwell evolution, smooth selected binary reaction, local conservative BGK relaxation, stationary specular conducting wall |
 | Produces | A collisional nonradiating model with a four-percent local burn before 6.2 s, more than three-percent whole-load tritium burn, absorbed gain above 5.59, and a tritium-free 0.1 keV wall layer throughout the pulse |
 | Status | Manuscript smooth existence at sufficiently large dilation. Lean proves the cone and continuation comparisons, volume-integrated count, cold incident-power bound and absorbed-gain implication. The analytic continuation threshold has no evaluated numerical value. |
 | Follow-up evidence | N-298 and N-299 measures this prescribed launch. [Static pressure exclusion](shaped-wall-dilute-launch-pressure.md) · [Kinetic field response](shaped-wall-harmonic-launch-response.md) |
@@ -16,7 +16,7 @@ The same time-dependent kinetic solution has a hot reacting core, the two origin
 
 ## One domain, one field, one launch
 
-Fix a sufficiently weak accepted N-220 seed with \(\epsilon\le 2^{-41}\), then keep its shape and repeat number fixed. Write \(\ell\) for metres per transverse radius unit, \(R=N\ell\) for major radius and \(d(x)\) for Euclidean distance to the central circle. Both marked tori fit inside \(d<0.60\ell\) in the weak family, since their limiting minor radii are below 0.53. The N-265 wall radii lie in \([0.99966,1.00034]\ell\), and \(N=\lceil 2^{-37}/\epsilon^2\rceil\ge 2^{45}\). Dilation carries the harmonic Neumann guide to \(H_\ell(x)=H_1(x/\ell)\) at the same physical field strength. [Original shaped wall and marked tori](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Two limiting radii](../reasoning/2026-12-10-shaped-wall-equilibrium/fixed-shell-rank.md) · [High-repeat radius enclosure](shaped-wall-electrostatic-sheath.md)
+Fix a sufficiently weak accepted N-456 seed with \(\epsilon\le 2^{-41}\), then keep its shape and repeat number fixed. Write \(\ell\) for metres per transverse radius unit, \(R=N\ell\) for major radius and \(d(x)\) for Euclidean distance to the central circle. Both marked tori fit inside \(d<0.60\ell\) in the weak family, since their limiting minor radii are below 0.53. The N-265 wall radii lie in \([0.99966,1.00034]\ell\), and \(N=\lceil 2^{-37}/\epsilon^2\rceil\ge 2^{45}\). Dilation carries the harmonic Neumann guide to \(H_\ell(x)=H_1(x/\ell)\) at the same physical field strength. [Original shaped wall and marked tori](../reasoning/2026-12-09-shaped-wall/05_final_manuscript.md) · [Two limiting radii](../reasoning/2026-12-10-shaped-wall-equilibrium/fixed-shell-rank.md) · [High-repeat radius enclosure](shaped-wall-electrostatic-sheath.md)
 
 Fix a smooth radial cutoff \(w(d/\ell)\) taking values in \([0,1]\), equal to one through 0.70 and zero from 0.75 outwards. At each point load the convex combination \(w F^h+(1-w)F^c\) of the following laboratory-frame isotropic momentum densities.
 
@@ -53,7 +53,7 @@ Choose \(\ell\ge4\times10^{10}\,\mathrm m\) **and** large enough for step 5. The
 
 ## What the single pulse measures
 
-Stop at the N-258 core's first four-percent crossing \(T_4<6.2\) s. Core surviving fuel pressure temperatures exceed 10 keV, electron pressure temperature is at least 15 keV, and charged pressure exceeds 1.04 MPa at the crossing. Isotropy gives exactly zero signed net kinetic heat and particle flux through each surface element in the protected tube. Its magnetic field equals the same actual N-220 guide throughout, so both marked tori retain their field-line rotations, and each full poloidal cut ending there encloses no plasma conduction current. At the edge the charged one-way incident power, summed over deuterons and electrons, is bounded by
+Stop at the N-258 core's first four-percent crossing \(T_4<6.2\) s. Core surviving fuel pressure temperatures exceed 10 keV, electron pressure temperature is at least 15 keV, and charged pressure exceeds 1.04 MPa at the crossing. Isotropy gives exactly zero signed net kinetic heat and particle flux through each surface element in the protected tube. Its magnetic field equals the same actual N-456 guide throughout, so both marked tori retain their field-line rotations, and each full poloidal cut ending there encloses no plasma conduction current. At the edge the charged one-way incident power, summed over deuterons and electrons, is bounded by
 \[
  Q=\frac{n_c}{4}\sum_{s=D,e}\langle K_s|v_s|\rangle
  \le\frac{n_c c}{4}(0.6\,\mathrm{keV})<73\,000\,\mathrm{W/m^2}.

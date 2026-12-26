@@ -5,8 +5,8 @@
 | ID | N-302 |
 | Kind | Constructive weak static MHD equilibrium and magnetic-energy separation |
 | Addresses | G-1, G-4, G-8, Q-39 |
-| Depends on | N-220, N-236, N-251 |
-| Dependency requirement | A fixed accepted smooth N-220 torus and its two original marked surfaces and physical-time angular conjugacies. The weak construction uses the bounded-domain scheme of Enciso, Peñafiel-Tomás and Peralta-Salas. |
+| Depends on | N-456, N-236, N-251 |
+| Dependency requirement | A fixed accepted smooth N-456 torus and its two original marked surfaces and physical-time angular conjugacies. The weak construction uses the bounded-domain scheme of Enciso, Peñafiel-Tomás and Peralta-Salas. |
 | Produces | A continuous distributional stress equilibrium on the entire shaped device, with exact C1 on both marks, nonconstant positive scalar pressure and an invariant topological torus foliation across their intervening shell. Matched flux forces a finite magnetic-energy increase. |
 | Status | The bounded-domain adaptation and weak gluing are manuscript arguments. Lean transfers the actual embedded C1 contract, checks the characteristic symbol and the stress conversion, and proves the equipartition and separation estimates. |
 | Last updated | 11 December 2026 |

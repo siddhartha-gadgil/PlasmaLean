@@ -5,7 +5,7 @@
 | ID | N-241 |
 | Kind | Same-state construction and edge obstruction |
 | Addresses | G-1, G-2, G-4, G-8, G-10, Q-39 |
-| Depends on | N-220, N-238, N-239, N-240 |
+| Depends on | N-456, N-238, N-239, N-240 |
 | Dependency requirement | The admitted, ideally stable tilted pressure family and the freedom to vary external guide drive and use a sufficiently close passive liner. |
 | Produces | A stable sharp-sheet branch at prescribed dimensional pressure below any positive enclosed-current allowance, a constructive current choice, and an obstruction for a smooth warm boundary adjoining empty vacuum. |
 | Status | The geometry and KAM estimates are manuscript arguments. Lean checks the pressure/current quantifiers, frequency selection, magnetic energy ledger and endpoint pressure estimate. |

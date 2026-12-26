@@ -5,7 +5,7 @@
 | ID | N-379 |
 | Kind | Finite-time kinetic construction in the prescribed original field |
 | Addresses | G-1, G-2, G-8, Q-22, Q-39 |
-| Depends on | N-220 vessel and harmonic guide, N-350 cold radial population, N-362 reflected flow and trace measure, N-369 repaired angular law, N-373 and N-375 classical obstructions |
+| Depends on | N-456 vessel and harmonic guide, N-350 cold radial population, N-362 reflected flow and trace measure, N-369 repaired angular law, N-373 and N-375 classical obstructions |
 | Requires | A fixed weak original shape with a smooth static tangent field, arbitrary uniform physical dilation at fixed field strength, a prescribed finite duration, source-free relativistic transport with \(E=0\) and exact specular reflection |
 | Produces | A genuine weak solution with the exact N-369 repaired angular wall launch and less than 597 W/m² gross charged material power through the gate. All material species temperatures stay below 100 eV. An exact 15 keV core coexists with arbitrarily small global charge, current and weak scalar-force residual. At fixed \(M_0\), the linked scaling \(M=M_0 k^2,\ L=k^5\) gives vanishing energetic incidence as well. |
 | Status | Manuscript characteristic construction. Lean checks the reflection, repeated-flight estimates, pressure tuning, integrated diagnostics, explicit heat margin and directions of concentration. The scales prove existence; no device-sized realization is asserted. |

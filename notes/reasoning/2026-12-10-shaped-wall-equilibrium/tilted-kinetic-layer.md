@@ -13,7 +13,7 @@ Use SI units. Let \(n\) be the constant slab normal, \(x\) its coordinate, and \
 
 Set \(U_\pm=-n\times B_\pm\), \(e=(U_+-U_-)/d\), \(a_+=a_-+d\), and \(U_0=U_--a_-e\). Then \(U_0\perp e\), \(U_\pm=U_0+a_\pm e\), and \(a_+^2-a_-^2=2\mu_0p_h\). Seek tangential vector potential \(A(x)=U_0x+a(x)e\), so \(B=n\times A'\). The electric field will vanish. The tilt is unrestricted in sign. The condition \(a_->0\) is equivalent to \(B_-\cdot(B_+-B_-)>0\).
 
-For the tilted action ray on any fixed sufficiently small marked N-220 torus, \(d\le C B_0t\) uniformly over the torus and \(\mu_0p_h\ge c B_0^2t\) for sufficiently small accepted \(t>0\). Here \(c,C>0\) and \(B_0\) is the reference field strength. Thus \(d^2/(2\mu_0p_h)=O(t)\) and \(a_-\ge c'B_0>0\). This is why a single monotone scalar front works even though the two fields are not parallel. For general near-parallel pairs the ratio \(d^2/p_h\) need not be small; a two-momentum construction below covers that case.
+For the tilted action ray on any fixed sufficiently small marked N-456 torus, \(d\le C B_0t\) uniformly over the torus and \(\mu_0p_h\ge c B_0^2t\) for sufficiently small accepted \(t>0\). Here \(c,C>0\) and \(B_0\) is the reference field strength. Thus \(d^2/(2\mu_0p_h)=O(t)\) and \(a_-\ge c'B_0>0\). This is why a single monotone scalar front works even though the two fields are not parallel. For general near-parallel pairs the ratio \(d^2/p_h\) need not be small; a two-momentum construction below covers that case.
 
 ## Exact neutrality with independent compact hot spectra
 

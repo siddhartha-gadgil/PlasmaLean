@@ -2,10 +2,10 @@
 
 | Field | Value |
 | --- | --- |
-| ID | N-222 |
+| ID | N-458 |
 | Kind | Constructive equilibrium, stability analysis and candidate exclusions |
 | Addresses | G-1, G-2, G-4, G-8, G-10, Q-30, Q-39 |
-| Depends on | N-44 for the straight close-wall interface estimate, N-220 for the repeated Euclidean wall and its twist, N-221 for the finite-pulse contracts |
+| Depends on | N-44 for the straight close-wall interface estimate, N-456 for the repeated Euclidean wall and its twist, N-457 for the finite-pulse contracts |
 | Dependency requirement | Smooth harmonic Neumann fields, fixed conducting wall, a movable tangential discontinuity and the ideal plasma–vacuum energy principle. Finite-pulse applications additionally require an independently specified kinetic and operating model. |
 | Produces | A weak equilibrium and all-period ideal interface bound on the same wall, two internal tori, a kink exclusion, two pressure obstructions and current–pressure screening |
 | Difficulty | Obtaining thermal D–T and electron fluxes, wall loads and output for the same pressure-bearing field at independently specified machine settings |
@@ -14,7 +14,7 @@
 | Audit evidence | Exact rational enclosures for the fixed-interface obstruction. Independent checks of the shape derivative, magnetic-flux projection and thin-shell limit. |
 | Last updated | 11 December 2026 |
 
-**One pressure-bearing configuration on the N-220 outer wall has both prescribed rotational transforms and a nonnegative ideal-MHD potential energy for every admissible full-device perturbation.** The construction uses a plasma–vacuum interface inside a rigid perfectly conducting wall. It requires a toroidal sheet current. The energy controls displacement of the interface in a half-derivative Sobolev norm. Fluid relabelings can have zero energy. The proof does not give bulk displacement coercivity, stability to resistive perturbations or a burning plasma.
+**One pressure-bearing configuration on the N-456 outer wall has both prescribed rotational transforms and a nonnegative ideal-MHD potential energy for every admissible full-device perturbation.** The construction uses a plasma–vacuum interface inside a rigid perfectly conducting wall. It requires a toroidal sheet current. The energy controls displacement of the interface in a half-derivative Sobolev norm. Fluid relabelings can have zero energy. The proof does not give bulk displacement coercivity, stability to resistive perturbations or a burning plasma.
 
 ## Verdict for the finite operating pulse
 
@@ -95,7 +95,7 @@ Normalize the outer radius to one for the geometric construction. For physical f
 B_e=B_i\sqrt{1-3s/4},\qquad K=a B_i\sqrt{s}.
 \]
 
-At the straight reference the exterior has axial field \(B_e\) and azimuthal field \(K/r\). Set the pressure difference to \(sB_i^2/(8\mu_0)>0\). Solve the total-pressure matching equation for the moving interface while fixing these periods, the pressure difference and the actual N-220 wall. Invertibility on one cell gives a weak MHD equilibrium on the whole closed torus. An estimate uniform in the phase gained between cells transfers the cylinder's positive interface energy to the shaped device. The proof retains a separate flux projection for exactly periodic displacements, including uniform expansion. Choosing \(s>0\) sufficiently small first, then the wall amplitude sufficiently small for that fixed \(s\), gives tori of transforms \(\sqrt2/8\) and \(\sqrt2/2\) inside the hot core. There is no evaluated joint amplitude or reactor-scale operating point. [Close-wall existence, energy and winding proofs](close-wall.md) · [Shape derivative and pressure matching](ift-check.md) · [Supplied cylinder construction](../../../sources/fusion_complex_geometry_reproducibility/continuation_stability.tex)
+At the straight reference the exterior has axial field \(B_e\) and azimuthal field \(K/r\). Set the pressure difference to \(sB_i^2/(8\mu_0)>0\). Solve the total-pressure matching equation for the moving interface while fixing these periods, the pressure difference and the actual N-456 wall. Invertibility on one cell gives a weak MHD equilibrium on the whole closed torus. An estimate uniform in the phase gained between cells transfers the cylinder's positive interface energy to the shaped device. The proof retains a separate flux projection for exactly periodic displacements, including uniform expansion. Choosing \(s>0\) sufficiently small first, then the wall amplitude sufficiently small for that fixed \(s\), gives tori of transforms \(\sqrt2/8\) and \(\sqrt2/2\) inside the hot core. There is no evaluated joint amplitude or reactor-scale operating point. [Close-wall existence, energy and winding proofs](close-wall.md) · [Shape derivative and pressure matching](ift-check.md) · [Supplied cylinder construction](../../../sources/fusion_complex_geometry_reproducibility/continuation_stability.tex)
 
 | Criterion | Evidence on this configuration |
 | --- | --- |
@@ -131,9 +131,9 @@ Here \(a\) is the design's reference radius, held fixed in specifying its pressu
 
 ## What fails and why
 
-* **The two original N-220 magnetic surfaces as pressure steps.** In the three original subregions, even arbitrary vacuum periods and independent sheet currents cannot generate a nonzero pressure jump. Two exact interval determinants exclude all proposed pressure-matching coefficients. [Proof and replay](fixed-shell-rank.md)
+* **The two original N-456 magnetic surfaces as pressure steps.** In the three original subregions, even arbitrary vacuum periods and independent sheet currents cannot generate a nonzero pressure jump. Two exact interval determinants exclude all proposed pressure-matching coefficients. [Proof and replay](fixed-shell-rank.md)
 * **A moving interface with equal axial guide fields.** It produces a genuine weak equilibrium, but a full-device external kink gives negative energy. At reference radii \(a=3/4,b=1\), the normalized trial has energy at most \(-7/32\) at its optimal continuous axial wave number. The negative sign persists for periodic wave numbers nearby and for sufficiently small bending and shaping. This is a geometric exclusion for that branch. [Energy calculation](stability-new-branch.md)
-* **An exactly neutralized pair of sheets centered on the axis.** The straight cylinder can have nonnegative energy at every wave number. Under the stated centered continuation hypotheses the bend produces a transverse force proportional to an integrated pressure excess plus a positive magnetic term. The N-220 wall lacks the compensating mode at this order. [Neutralized pair and force calculation](neutralized-sheets.md)
+* **An exactly neutralized pair of sheets centered on the axis.** The straight cylinder can have nonnegative energy at every wave number. Under the stated centered continuation hypotheses the bend produces a transverse force proportional to an integrated pressure excess plus a positive magnetic term. The N-456 wall lacks the compensating mode at this order. [Neutralized pair and force calculation](neutralized-sheets.md)
 * **Preserving the entire original vacuum line field.** An exact smooth equilibrium \(B=aH\) on this domain has constant pressure. Thin smooth transition layers can satisfy force balance approximately with zero net toroidal current. A moving Diophantine interface with a changed longitudinal period also gives a first-order pressure jump at zero meridional current. [Bulk pressure and current](pressure-continuation.md) · [Moving-interface variation](linear-moving-interface.md)
 * **Using a spatially uniform Maxwellian at a material wall.** A specular-wall elastic model admits an exact collisional equilibrium, but its one-way incident heat flux is large even when net heat flux is zero. A cool absorbing edge and fuel consumption change the solution. [Kinetic and material-wall audit](kinetic-audit.md)
 
@@ -151,7 +151,7 @@ The starting design and the search for pressure obstructions came from the user'
 
 [N-228](../../theory/shaped-wall-stress-obstruction.md). The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields.
 
-[N-229](../../theory/shaped-wall-size-bound.md). The N-220 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
+[N-229](../../theory/shaped-wall-size-bound.md). The N-456 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.
 
 [N-230](../../theory/fixed-field-thermal-profiles.md). A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.
 

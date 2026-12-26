@@ -5,7 +5,7 @@
 | ID | N-243 |
 | Kind | End-of-cycle exclusion and a pressure-controlled kinetic reference |
 | Addresses | G-2, G-4, G-7, G-8, G-10, Q-39 |
-| Depends on | N-221, N-239, N-242 |
+| Depends on | N-457, N-239, N-242 |
 | Dependency requirement | One consistently billed heated volume and event population, a lower retained charged energy per event, and an energy–pressure relation for that population. The selective-exhaust example uses the narrow N-242 spectrum. |
 | Produces | A collision-insensitive charged-energy ledger, a hard-tail alternative, and a necessary removal fraction for an idealized pressure-controlled core. |
 | Status | The energy and exhaust implications compile in Lean. Internal energy conservation, final-state moment information and the physical means of export are explicit inputs. |

@@ -5,7 +5,7 @@
 | ID | N-327 |
 | Kind | Explicit ideal perturbation, fixed-clearance exclusion and choice of exterior winding |
 | Addresses | G-1, G-8, Q-39 |
-| Depends on | N-220 bent core, N-318 fixed-pressure Hamiltonian and marked surfaces, N-326 linked-flux extension for a rigid liner |
+| Depends on | N-456 bent core, N-318 fixed-pressure Hamiltonian and marked surfaces, N-326 linked-flux extension for a rigid liner |
 | Dependency requirement | A uniform 5 T axial guide and constant 480652.9902 Pa hot pressure in the straight limit, a free sharp sheet on the wide third surface, and the N-318 exterior trace at the indicated one-cell tilt |
 | Produces | Negative full-device ideal direction at the second tilt for any fixed positive minimum clearance in the weak-shaping limit, and a higher tilt passing the entire polynomial trial family |
 | Status | Lean verifies the polynomial divergence identity and radial integral, limiting sign and quantitative margins at both tilts, and the convergence implication. The curved trial, gauge extension and energy-principle identification use the manuscript arguments. |

@@ -5,7 +5,7 @@
 | ID | N-265 |
 | Kind | Self-consistent, finite-time Vlasov–Poisson field and first-wall-contact bound |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the exact wall packet, N-229 for its repeat law, N-256 for the Jüttner normalization, N-262 for full relativistic first flights |
+| Depends on | N-456 for the exact wall packet, N-229 for its repeat law, N-256 for the Jüttner normalization, N-262 for full relativistic first flights |
 | Dependency requirement | Grounded Dirichlet electrostatics, collisionless transport with absorbing or specular nonemitting wall, a bounded initial phase density of the stated form, and an almost-everywhere characteristic representation. The contact estimates also use a magnetic cap of 5.2 T. |
 | Status | The Poisson and kinetic proofs below are analytic. Lean checks the radial barrier, explicit packet bounds, supporting-ball criterion, cumulative electric-field comparison and numerical scales. |
 | Last updated | 10 December 2026 |
@@ -16,7 +16,7 @@ Here the major radius is \(R=N\ell\), with physical reference minor length \(\el
 
 ## The actual wall admits a uniform exterior ball
 
-In units of \(\ell\) use cylindrical coordinates \((\rho,\phi,z)\), \(d=\sqrt{(\rho-N)^2+z^2}\), \(\theta=\arg((\rho-N)+iz)\), \(s=N\phi\). The N-220 surface is \(g=d-1-w(\theta,s)=0\), \(w=\epsilon h+\epsilon^2k\). Its published interval sums satisfy \(\sum|h_{jn}|<663224983\) and \(\sum|k_{jn}|<152920470055880297903\), with \(|j|\le4,\ |n|\le52\). At the chosen amplitudes \(D=\sum|w_{jn}|<0.00034\) and \(N=\lceil2^{-37}\epsilon^{-2}\rceil\ge2^{45}\). The slab half-width is below \(1.00034\). [Packet, coefficients and Euclidean embedding](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Fourier support replay](../reasoning/2026-12-09-shaped-wall/computations/wall_fourier.py)
+In units of \(\ell\) use cylindrical coordinates \((\rho,\phi,z)\), \(d=\sqrt{(\rho-N)^2+z^2}\), \(\theta=\arg((\rho-N)+iz)\), \(s=N\phi\). The N-456 surface is \(g=d-1-w(\theta,s)=0\), \(w=\epsilon h+\epsilon^2k\). Its published interval sums satisfy \(\sum|h_{jn}|<663224983\) and \(\sum|k_{jn}|<152920470055880297903\), with \(|j|\le4,\ |n|\le52\). At the chosen amplitudes \(D=\sum|w_{jn}|<0.00034\) and \(N=\lceil2^{-37}\epsilon^{-2}\rceil\ge2^{45}\). The slab half-width is below \(1.00034\). [Packet, coefficients and Euclidean embedding](../reasoning/2026-12-09-shaped-wall/packet-certificate.md) · [Fourier support replay](../reasoning/2026-12-09-shaped-wall/computations/wall_fourier.py)
 
 Take any chord between two wall points of distance below one. Each point of the segment is within half a chord length of a wall endpoint. Since \(d\) is distance to the reference circle, \(0.49<d<1.51\) on the segment. In the meridional plane the Hessian of \(d\) is positive semidefinite; in the azimuthal direction its extra eigenvalue is \(\cos\theta/\rho\). Hence \(D^2d\ge-0.001\,\mathrm{Id}\). Along the chord,
 

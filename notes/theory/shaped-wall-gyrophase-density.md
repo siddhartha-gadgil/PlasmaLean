@@ -5,7 +5,7 @@
 | ID | N-392 |
 | Kind | Sharp velocity-space rearrangement, finite-pulse exclusion and constructive counterexample |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 tangent vacuum guide, N-285 operating readouts, N-290 semiclassical occupation, N-297 core energy defect, N-350 original cold population, N-386 late core pressure |
+| Depends on | N-456 tangent vacuum guide, N-285 operating readouts, N-290 semiclassical occupation, N-297 core energy defect, N-350 original cold population, N-386 late core pressure |
 | Requires | Positive physical wall-frame trace, electron spin occupation ceiling, common averaging measure for particle counts, pressure and gross incident power. The numerical pressure exclusion uses D/T/e thermometry, charge balance and the late pressure of the protected reacting core on the filled harmonic field. |
 | Produces | A count price independent of scattering and wall density, an ash or electron gyrophase requirement late in the pulse, and a family of smooth finite distributions meeting the wall readouts at more than twice the launch pressure. |
 | Status | The phase-volume calculation, physical trace identification and positive distribution construction are manuscript arguments. Lean checks the sharp layer-cake bound, relativistic cutoff, SI lower estimate and the operating margins. |

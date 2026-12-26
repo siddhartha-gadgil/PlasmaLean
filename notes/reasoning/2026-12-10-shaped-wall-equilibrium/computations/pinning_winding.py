@@ -1,4 +1,4 @@
-"""Centered thin-middle limit of N-220. All check arithmetic is outward dyadic."""
+"""Centered thin-middle limit of N-456. All check arithmetic is outward dyadic."""
 
 from fractions import Fraction as F
 from functools import lru_cache

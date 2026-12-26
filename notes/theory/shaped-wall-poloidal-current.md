@@ -5,7 +5,7 @@
 | ID | N-252 |
 | Kind | Equilibrium obstruction and formalization |
 | Addresses | G-1, G-4, G-8, Q-39 |
-| Depends on | The N-220 full-device marking and repeat law, N-236 and N-238 for comparison |
+| Depends on | The N-456 full-device marking and repeat law, N-236 and N-238 for comparison |
 | Dependency requirement | Smooth nested magnetic surfaces on the whole pressure-bearing annulus, static isotropic ideal MHD, forward mean physical toroidal field |
 | Produces | A signed endpoint obstruction, a finite-current bound involving the total variation of rotational transform, and an SI current requirement |
 | Status | Geometric reduction proved below. Lean checks the invariant average, integral and current bounds. |
@@ -72,7 +72,7 @@ When \(I_m(a)=I_m(b)=0\), both endpoint terms drop out. The bound allows \(I_m'\
 
 For \(R_{\min}\ge4.0\times10^9\,\mathrm{m}\), a \(320\,\mathrm{kPa}\) pressure drop, and \(B_{\max}\le5\,\mathrm T\), the demand is at least \(1.60849\times10^{15}\,\mathrm A\). With zero enclosed current this is the positive difference in longitudinal circulations **divided by \(\mu_0\)**. For a repeated device it sums over all cells traversed by the full ribbon. It neither assigns this rating to one coil nor provides a lower bound on the enclosed toroidal plasma current. With equal longitudinal periods and a hypothetical \(100\,\mathrm{kA}\) all-surface toroidal-current cap, the sum of the two endpoint transform magnitudes and the total variation must exceed \(1.6\times10^{10}\). With zero endpoint currents the variation alone must exceed this value. The two marks \(\sqrt2/8,\sqrt2/2\) constrain only endpoint values if a repair retains them.
 
-The N-220 repeat law requires \(N\ge1{,}013{,}916{,}310\), with major radius \(N\ell_0\). At \(\ell_0=4\,\mathrm m\), subtracting the maximum minor radius still allows the displayed radius lower bound, since the major radius divided by the largest minor radius exceeds \(470\) million. Both the field-strength cap and the pressure drop are additional operating inputs. The geometric radius alone cannot establish this current demand. [Physical size conventions and bounds](shaped-wall-size-bound.md)
+The N-456 repeat law requires \(N\ge1{,}013{,}916{,}310\), with major radius \(N\ell_0\). At \(\ell_0=4\,\mathrm m\), subtracting the maximum minor radius still allows the displayed radius lower bound, since the major radius divided by the largest minor radius exceeds \(470\) million. Both the field-strength cap and the pressure drop are additional operating inputs. The geometric radius alone cannot establish this current demand. [Physical size conventions and bounds](shaped-wall-size-bound.md)
 
 ## A rational closed-orbit check
 

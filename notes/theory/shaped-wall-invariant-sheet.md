@@ -5,7 +5,7 @@
 | ID | N-236 |
 | Kind | Candidate construction, quantitative obstruction and stability test |
 | Addresses | G-1, G-2, G-8, Q-39 |
-| Depends on | N-220 for the analytic magnetic surfaces and their twist, N-234 and N-235 for pressure matching |
+| Depends on | N-456 for the analytic magnetic surfaces and their twist, N-234 and N-235 for pressure matching |
 | Dependency requirement | Fix one of the two marked tori and the original vessel. The positive construction allows separately supported currents between the plasma and the vessel. The plasma has constant scalar pressure, a free current sheet at its edge, and a harmonic field in its interior. |
 | Produces | A positive-pressure continuum equilibrium with the original wall drive, an error floor when the intervening shell must be vacuum throughout, and tests of a finite winding and of free-interface stability |
 | Difficulty | Stability of the free sheet, smooth kinetic realization, finite-time transport and source engineering on the same geometry |

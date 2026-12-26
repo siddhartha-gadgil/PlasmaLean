@@ -1,6 +1,6 @@
 # How close must the ideal liner be?
 
-Fix one tilted N-220 sheet, its two fields, and the full bent torus. A positive compression margin and a Diophantine **physical-time** exterior surface flow give a sufficient upper bound on the maximum gap to a rigid perfect conductor. The bound uses norms on the actual sheet. A numerical clearance would require numerical upper bounds on those norms and a lower bound on the full-flow Diophantine constant.
+Fix one tilted N-456 sheet, its two fields, and the full bent torus. A positive compression margin and a Diophantine **physical-time** exterior surface flow give a sufficient upper bound on the maximum gap to a rigid perfect conductor. The bound uses norms on the actual sheet. A numerical clearance would require numerical upper bounds on those norms and a lower bound on the full-flow Diophantine constant.
 
 ## Physical energy and the compression margin
 
