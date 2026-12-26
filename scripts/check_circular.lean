@@ -290,6 +290,9 @@ import PlasmaLean.Design.CircularMovingGraphIncident
 import PlasmaLean.Design.CircularMovingGraphSharpIncident
 import PlasmaLean.Design.CircularMovingGraphVectorTraces
 import PlasmaLean.Design.CircularMovingGraphNormalized
+import PlasmaLean.Design.CircularMovingGraphAction
+import PlasmaLean.Design.CircularMovingOrbitActiveLoad
+import PlasmaLean.Design.CircularMovingOrbitAlgebra
 import PlasmaLean.Design.CircularMovingGraphPressureComponent
 import PlasmaLean.Design.CircularMovingOrbitTraceObservation
 import PlasmaLean.Design.CircularMovingOrbitMultiply
@@ -2223,3 +2226,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.tangential_material
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.spectral_rows
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.RegularOrbit.matrix_mul
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.regular_response
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.RegularResponse.trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.regular_graphLoad
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.active_presented

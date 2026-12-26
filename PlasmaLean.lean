@@ -2968,6 +2968,16 @@ public import PlasmaLean.Design.CircularMovingGraphScale
 public import PlasmaLean.Design.CircularMovingGraphReferenceModes
 public import PlasmaLean.Design.CircularMovingGraphBaseTraces
 public import PlasmaLean.Design.CircularMovingGraphNormalized
+public import PlasmaLean.Design.CircularMovingGraphSmoothTrace
+public import PlasmaLean.Design.CircularMovingGraphRegularResponse
+public import PlasmaLean.Design.CircularMovingGraphSubspace
+public import PlasmaLean.Design.CircularMovingGraphAction
+public import PlasmaLean.Design.CircularMovingOrbitProjected
+public import PlasmaLean.Design.CircularMovingOrbitClass
+public import PlasmaLean.Design.CircularMovingOrbitActive
+public import PlasmaLean.Design.CircularMovingOrbitActiveLoad
+public import PlasmaLean.Design.CircularMovingOrbitPresented
+public import PlasmaLean.Design.CircularMovingOrbitAlgebra
 public import PlasmaLean.Design.CircularMovingGraphPressureComponent
 public import PlasmaLean.Design.CircularMovingOrbitTraceDerivative
 public import PlasmaLean.Design.CircularMovingOrbitTraceMaterial
