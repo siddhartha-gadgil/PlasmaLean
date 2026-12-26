@@ -2296,7 +2296,44 @@ Second, \lean{MovingAngularTranslation}{angular_translation_band} realizes an an
 \[
  P_t(S_j(q))=S_j(q+t e_j).
 \]
-Each core is invariant because an orbit starting off its boundary stays in the same path component of the complement (\lean{MovingShiftDomains}{core}). Thus all three volume domains are preserved. To obtain the required matrix decay one still needs estimates for derivatives of the translated energy and the corresponding frequency identities.
+Each core is invariant because an orbit starting off its boundary stays in the same path component of the complement (\lean{MovingShiftDomains}{core}). Thus all three volume domains are preserved.
+
+\paragraph{A derivative criterion for the translated entries.}
+The active component of $u_{b,k}$ is $\psi_k(q)=\cos(k\cdot q)-\sin(k\cdot q)$ and its other component vanishes. The translation law is
+\[
+ \psi_k(q+te)=\cos((k\cdot e)t)\psi_k(q)-\sin((k\cdot e)t)\psi_{-k}(q)
+\]
+by \lean{MovingAtomTrace}{atom_fst_translate} and \lean{MovingAtomTrace}{atom_snd_translate}. With the faces fixed, write $a,b,c,d$ in row order for the block of $\mathcal E$ on frequencies $(k,-k)$ and $(l,-l)$. In direction $\nu=1,2$, set $p=k_\nu$, $q=l_\nu$. The first rotated entry is
+\[
+ F_\nu(t)=\cos(pt)(a\cos(qt)-b\sin(qt))-\sin(pt)(c\cos(qt)-d\sin(qt)).
+\]
+Assume for every pair of faces and all signed frequencies that
+\[
+ |F_\nu^{(n+1)}(0)|\le M\sqrt{r_k r_l}\qquad(\nu=1,2).
+\]
+This controls the whole rotated block by changing the signs of $k,l$ (\lean{MovingEntryDecay}{OrbitBound.block}).
+
+Under rotation the complex number $a+d+i(c-b)$ acquires the factor $e^{i(p-q)t}$ (\lean{MovingTurn}{character_turn}). Changing $(q,b,d)$ to $(-q,-b,-d)$ gives the character with rate $p+q$. The two real parts sum to $2a$ (\lean{MovingTurn}{character_recombine}). Differentiation controls the corresponding frequency powers. Combining these bounds with the mixed energy estimate gives
+\[
+ |a|R(\nu(k),\nu(l))^n\le C\min(r_k,r_l)
+\]
+by \lean{MovingOrbitDecay}{orbit_decay} and \lean{MovingEntryDecay}{entry_decay}, where $\nu(k)$ denotes the folded frequency. One power accounts for replacing the geometric mean by the smaller weight. Thus \lean{MovingOrbitEquilibrium}{orbit_equilibrium} can use just the two derivative estimates of order $r+6$ at zero in place of matrix decay with exponent $r+5$.
+
+\paragraph{Transport of the energy and the work.}
+For the ambient action let $D_t=DP_t$ and $G_t=|\det D_t|D_t^{-1}D_t^{-\mathsf T}$. This metric is jointly smooth and equals the identity at time zero and outside a fixed compact set (\lean{MovingShiftMetric}{metric_smooth}, \lean{MovingShiftMetric}{metric_zero}, \lean{MovingShiftMetric}{metric_compact}). On each invariant measurable region $U$, \lean{MovingShiftMetric}{dirichlet_change} gives for $C^1$ functions
+\[
+ \int_U \nabla u\cdot\nabla v
+ =\int_U G_t\nabla(u\circ P_t)\cdot\nabla(v\circ P_t).
+\]
+On a face $S$ with translation velocity $e$, put
+\[
+ B_t(S(q))=\frac{J(q+te)}{J(q)}D_t(S(q))^{-1}B(S(q+te)).
+\]
+Writing $W(B,h,u)=\int_{\T^2}Jh\,B\cdot\nabla u$ with fields evaluated on $S$, the change of variables gives
+\[
+ W(B,h(\cdot-te),u)=W(B_t,h,u\circ P_t)
+\]
+for periodic $h$ and differentiable $u$ (\lean{MovingShiftWork}{Translates.shapeWork_transport}). The negative translation here corresponds to reversing time in the mode formula. For either reference field every time derivative of the transported trace is smooth and tangent. For each fixed derivative order the angular bounds needed for the weak work estimate are uniform on $[-1,1]$ (\lean{MovingShiftFrame}{Translates.jet_X}, \lean{MovingShiftFrame}{Translates.jet_Y}, \lean{MovingShiftFrame}{RegularTangent.uniform}). The derivative bounds on the rotated energy entries remain open. They require control of the response of the harmonic fields to this transport.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
