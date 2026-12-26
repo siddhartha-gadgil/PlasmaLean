@@ -2894,6 +2894,10 @@ public import PlasmaLean.Design.CircularMovingConeAverage
 public import PlasmaLean.Design.CircularMovingConeBound
 public import PlasmaLean.Design.CircularMovingSmoothLiftUniform
 public import PlasmaLean.Design.CircularMovingSmoothLiftPair
+public import PlasmaLean.Design.CircularMovingSmoothLiftDomains
+public import PlasmaLean.Design.CircularMovingConeLocal
+public import PlasmaLean.Design.CircularMovingConeSides
+public import PlasmaLean.Design.CircularMovingConeVector
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

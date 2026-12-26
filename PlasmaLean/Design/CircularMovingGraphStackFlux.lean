@@ -47,6 +47,7 @@ theorem graph_stack_flux (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : ∀ 
       IsCompact L ∧ L ⊆ interior K ∧ circle 0 ∉ L ∧
       ContDiff ℝ 15 (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
+      ShiftEnergy i o s D L ∧
       Responds D (core i.R i.z) F (fun t => shapeWork i i.X (synthesis s t.1)) ∧
       Responds D (core o.R o.z \ core i.R i.z) G
         (fun t Y => shapeWork o o.X (synthesis s t.2) Y - shapeWork i i.Y (synthesis s t.1) Y) ∧
@@ -81,9 +82,9 @@ theorem graph_stack_flux (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : ∀ 
           (o.movedR s x.2) (o.movedZ s x.2) (Φ '' U) (Φ '' V) K ∧
         closure (Φ '' core i.R i.z) ⊆ Φ '' core o.R o.z ∧
         closure (Φ '' core o.R o.z) ⊆ interior K := by
-  obtain ⟨D,L,cp,sub,base,c,fix,a,b,d,bi,bg,bg',bo,ev⟩ :=
+  obtain ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,ev⟩ :=
     graph_stack_transport i o hs pi po dom oi oo nest inside cf cg ch vf vg vh fi gi go ho
-  refine ⟨D,L,cp,sub,base,c,fix,a,b,d,bi,bg,bg',bo,?_⟩
+  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,?_⟩
   obtain ⟨rf,rg,rh⟩ := stack_no_flux i o dom oi oo nest cf.localRegular cg.localRegular
     ch.localRegular vf vg vh fi gi go ho
   obtain ⟨M,_,em⟩ := graph_metric D cp (c.of_le (by norm_num)) fix

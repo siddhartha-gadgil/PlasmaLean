@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
+public import PlasmaLean.Design.CircularMovingSmoothLiftDomains
 public import PlasmaLean.Design.CircularMovingGraphLocalStack
 public import PlasmaLean.Design.CircularMovingGraphNormalDomains
 public import PlasmaLean.Design.CircularMovingGraphNormalCartesian
@@ -25,6 +26,16 @@ namespace Persist.GraphMetric
 open PhaseData Frequency CoilControl CoilControl.SmoothBoundary
 open CurvedFace
 open scoped RealInnerProductSpace
+
+/-- The same displacement has the endpoint energy bound for both angular actions. -/
+def ShiftEnergy (i o : CurvedFace) (s : ℕ) (D : SurfacePair →ₗ[ℝ] (Space → Space))
+    (L : Set Space) : Prop :=
+  ∀ e f : Plane, (∀ k, |angularRate k e| ≤ R k 0) → (∀ k, |angularRate k f| ≤ R k 0) →
+    ∃ P : AmbientShift, P.Translates i e ∧ P.Translates o f ∧
+      (∀ t y, y ∉ L → P.move t y = y) ∧
+      ∀ x, Summable (fun j : ℕ => ((2:ℝ)^j)^(2*(s-1)+1) *
+        motionEnergy (shiftedMotion P (D x) s j))
+
 /-- The same higher-order graph simultaneously realizes the three weak responses
 and the four one-sided Cartesian Sobolev estimates. -/
 theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 ≤ n) (hs : n + 4 ≤ s) (pi : ∀ a b, 0 < i.R a b)
@@ -48,6 +59,7 @@ theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 �
       IsCompact L ∧ L ⊆ interior K ∧ circle 0 ∉ L ∧
       ContDiff ℝ n (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
+      ShiftEnergy i o s D L ∧
       Responds D (core i.R i.z) F (fun t => shapeWork i i.X (synthesis s t.1)) ∧
       Responds D (core o.R o.z \ core i.R i.z) G
         (fun t Y => shapeWork o o.X (synthesis s t.2) Y - shapeWork i i.Y (synthesis s t.1) Y) ∧
@@ -66,7 +78,7 @@ theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 �
           (o.movedR s x.2) (o.movedZ s x.2) (Φ '' U) (Φ '' V) K ∧
         closure (Φ '' core i.R i.z) ⊆ Φ '' core o.R o.z ∧
         closure (Φ '' core o.R o.z) ⊆ interior K := by
-  obtain ⟨D,L,cp,sub,base,c,fix,fg,ev⟩ := i.graph_domains_order o
+  obtain ⟨D,L,cp,sub,base,c,fix,fg,shift,ev⟩ := i.damped_domains o
     (le_trans (show 2 ≤ 3 by norm_num) hn) hs pi po dom oi oo nest inside
   have sm : ContDiff ℝ 2 (fun p : SurfacePair × Space => D p.1 p.2) :=
     c.of_le (by exact_mod_cast (show 2 ≤ n by omega))
@@ -115,7 +127,7 @@ theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 �
       closure_minimal (fun _ h => ⟨subset_closure h.1,h.2⟩) (isClosed_closure.sdiff dom.oi)
     exact fun _ h => sg ⟨inc h.1,h.2⟩
   obtain ⟨bi,bo⟩ := shell_collars D cp sm fix sp opg (cg'.of_le (by norm_num)) i o sep sg'
-  exact ⟨D,L,cp,sub,base,c,fix,a,b,d,
+  exact ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,
     core_collar D cp sm fix sp opi (ci.of_le (by norm_num)) i si,bi,bo,
     exterior_collar D cp sm fix sp opo (co.of_le (by norm_num)) o so,ev⟩
 
@@ -142,6 +154,7 @@ theorem graph_stack_local_h1 (i o : CurvedFace) {s : ℕ} (hs : 7 ≤ s) (pi : �
       IsCompact L ∧ L ⊆ interior K ∧ circle 0 ∉ L ∧
       ContDiff ℝ 3 (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
+      ShiftEnergy i o s D L ∧
       Responds D (core i.R i.z) F (fun t => shapeWork i i.X (synthesis s t.1)) ∧
       Responds D (core o.R o.z \ core i.R i.z) G
         (fun t Y => shapeWork o o.X (synthesis s t.2) Y - shapeWork i i.Y (synthesis s t.1) Y) ∧

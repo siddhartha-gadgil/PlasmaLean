@@ -69,6 +69,7 @@ theorem graph_stack_currents (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : 
       IsCompact L ∧ L ⊆ interior K ∧ circle 0 ∉ L ∧
       ContDiff ℝ 15 (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
+      ShiftEnergy i o s D L ∧
       Responds D (core i.R i.z) F (fun t => shapeWork i i.X (synthesis s t.1)) ∧
       Responds D (core o.R o.z \ core i.R i.z) G
         (fun t Y => shapeWork o o.X (synthesis s t.2) Y - shapeWork i i.Y (synthesis s t.1) Y) ∧
@@ -91,7 +92,7 @@ theorem graph_stack_currents (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : 
           (o.movedR s x.2) (o.movedZ s x.2) (Φ '' U) (Φ '' V) K ∧
         closure (Φ '' core i.R i.z) ⊆ Φ '' core o.R o.z ∧
         closure (Φ '' core o.R o.z) ⊆ interior K := by
-  obtain ⟨D,L,cp,sub,base,c,fix,a,b,d,bi,bg,bg',bo,ev⟩ :=
+  obtain ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,ev⟩ :=
     graph_stack_local_order i o (n := 15) (by norm_num) hs pi po dom oi oo nest inside
       cf.localRegular cg.localRegular ch.localRegular vf vg vh fi gi go ho
   have sm : ContDiff ℝ 2 (fun p : SurfacePair × Space => D p.1 p.2) := c.of_le (by norm_num)
@@ -107,7 +108,7 @@ theorem graph_stack_currents (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : 
     have inc : closure (core o.R o.z \ core i.R i.z) ⊆ closure (core o.R o.z) \ core i.R i.z :=
       closure_minimal (fun _ h => ⟨subset_closure h.1,h.2⟩) (isClosed_closure.sdiff dom.oi)
     exact fun _ h => sg ⟨inc h.1,sub h.2⟩
-  refine ⟨D,L,cp,sub,base,c,fix,a,b,d,bi,bg,bg',bo,?_⟩
+  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,?_⟩
   have si' : closure (core i.R i.z) ∩ L ⊆ Ωi := fun _ h => si ⟨h.1,sub h.2⟩
   have so' : closure (core o.R o.z)ᶜ ∩ L ⊆ Ωo := by
     rw [dom.oo.isClosed_compl.closure_eq]
