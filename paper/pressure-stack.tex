@@ -1896,7 +1896,46 @@ Then $Jx\mapsto\sigma^{-1}\mathcal B(x,y)$ extends to a bounded functional on $\
 \[
  \langle w,Jx\rangle=\sigma^{-1}\mathcal B(x,y)\qquad(x\in\mathcal X)
 \]
-by \lean{MovingEnergyShift}{energy_solution}. The remaining regularity hypothesis is that each such $w$ belongs to $J\mathcal X$ itself. Writing $w=Jz$ and using separation of rows gives $(L-M)z=y$. Injectivity follows by testing with $x=z$, so the bounded inverse theorem gives the isomorphism required by \lean{MovingEnergyShift}{PressureEstimates.of_energy}. The factor $\sigma$ allows either sign of the form. Neither the representation of the physical form by this inner product nor the regularity implication follows from the weak existence argument.
+by \lean{MovingEnergyShift}{energy_solution}. The remaining regularity hypothesis is that each such $w$ belongs to $J\mathcal X$ itself. Writing $w=Jz$ and using separation of rows gives $(L-M)z=y$. Injectivity follows by testing with $x=z$, so the bounded inverse theorem gives the isomorphism required by \lean{MovingEnergyShift}{PressureEstimates.of_energy}. The factor $\sigma$ allows either sign of the form. We next obtain the inner product from the two pressure rows.
+
+\paragraph{The energy of the two pressure rows.}
+For displacements $x,z$ write $h_j(x),h_j(z)$ for their labels on the two faces, and $Z_D(x),Z_D(z)$ for the corresponding harmonic shape fields in the core, shell and exterior $D$. Set
+\[
+ \mathcal M(x,z)=\sum_D\int_D Z_D(x)\cdot Z_D(z),\qquad
+ [f,g]_j=\int_{\T^2}J_j f g .
+\]
+The orientations in Green's formula determine the sign of $\mathcal M$. For potentials $a,b$ in a given region put $G_j(a,b)=\int_{\T^2}(a\circ S_j)\mathcal F_j(\nabla b)$, with the normal pointing into the corresponding core. The integral of $\nabla a\cdot\nabla b$ is $-G_1$ in the core, $G_1-G_2$ in the shell and $G_2$ in the exterior (\lean{MovingBoundedEnergy}{core_energy}, \lean{MovingBoundedEnergy}{shell_energy}, \lean{MovingExteriorEnergy}{exterior_energy}). In the unbounded region the cutoff for $a\nabla b$ uses the scale $a^2+c^2$, where $c$ is a strictly positive regularized Newton potential. The scale tends to zero at infinity and stays positive even at zeros of $a$. The cutoff error is dominated by a constant times $(|\nabla a|+|\nabla c|)|\nabla b|$, integrable by finite energy.
+
+Applying the trace integration by parts on both faces now gives
+\[
+ \ell^{-1}\mathcal B(x,Lz)
+  =-\mathcal M(x,z)-\sum_{j=1}^2[h_j(x),\kappa_j h_j(z)]_j
+\]
+by \lean{MovingMagneticEnergy}{pairing_energy}. Suppose the bounded map $M$ has rows $(1-\kappa_j)h_j(z)$. The curvature terms then cancel, leaving
+\[
+ -\ell^{-1}\mathcal B(x,(L-M)z)
+  =\mathcal M(x,z)+\sum_{j=1}^2[h_j(x),h_j(z)]_j
+  =:\mathcal E(x,z)
+\]
+by \lean{MovingMassShift}{shifted_energy}. Bilinearity follows from the left side, even if the harmonic fields were provided separately for each displacement. The right side is symmetric, and $\mathcal M(x,x)\ge0$ (\lean{MovingMagneticEnergy}{magnetic_nonneg}). The area terms are nonnegative and each vanishes only for the zero continuous periodic displacement, since $J_j>0$ (\lean{MovingAreaEnergy}{weightedRow_nonneg}, \lean{MovingAreaEnergy}{weightedRow_definite}). Faithfulness therefore makes $\mathcal E$ positive definite.
+
+Use the normalization $A=\ell\mathcal E$ of \lean{MovingPressureEnergy}{pressureForm}, so that $\sigma=-1$ in the shifted criterion. For continuous rows $r_j(y)$ the area Cauchy--Schwarz inequality gives
+\[
+ |\mathcal B(x,y)|^2\le
+ 2\ell\left(\sum_{j=1}^2[r_j(y),r_j(y)]_j\right) A(x,x)
+\]
+by \lean{MovingAreaEnergy}{weightedRow_cauchy} and \lean{MovingPressureEnergy}{totalEnergy_load}. Thus \lean{MovingPressureEnergy}{pressure_energy} supplies positivity, symmetry and the bound on every load. Completing the displacement space in the norm $A(x,x)^{1/2}$ gives a Hilbert space and an injective linear map $J$ with dense image and $A(x,z)=\langle Jz,Jx\rangle$ (\lean{MovingGramCompletion}{gram_completion_dense}). This uses the energy norm even when the given Banach norm on displacements is stronger.
+
+Regularity can now be stated entirely in the original displacement space. For $f(x)=\mathcal B(x,y)$, suppose that whenever
+\[
+ A(u_m-u_n,u_m-u_n)\longrightarrow0,\qquad A(x,u_n)\longrightarrow f(x)
+ \quad\text{for every }x,
+\]
+there is a displacement $z\in\mathcal X$ with $A(u_n-z,u_n-z)\to0$. Given a weak solution $w$ in the completion, choose $Ju_n\to w$. These two conditions hold, so $w=Jz$ (\lean{MovingSequentialEnergy}{EnergyRegular.mem_range}).
+
+With the harmonic shape fields and their pressure rows, faithful continuous periodic displacements, continuous scalar rows and the separating area pairing, \lean{MovingVariationalEstimates}{variational_estimates} therefore supplies the first alternative of \lean{MovingPressureEstimates}{PressureEstimates} under two further hypotheses. The specified $M$ must be approximable in operator norm by finite rank maps, and the regularity condition must hold for every load. Establishing these two properties for the physical spaces remains open in Lean.
+
+The theorem \lean{MovingVariationalEquilibrium}{CurvedFace.variational_equilibrium} inserts this argument directly into the finite winding construction. Given the shift and these two properties, it uses the smooth tests and the trace variation formulas to derive the required operator estimates. With the local vacuum realization and the other geometric, shape and control hypotheses above it gives weak equilibrium throughout the complement of the closed tubes. This route does not require a boundary parametrix as an input.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
