@@ -2625,6 +2625,16 @@ public import PlasmaLean.Design.CircularMovingPairedEquilibrium
 public import PlasmaLean.Design.CircularMovingAlgebraTrace
 public import PlasmaLean.Design.CircularMovingHalfSpace
 public import PlasmaLean.Design.CircularMovingEnergyShift
+public import PlasmaLean.Design.CircularMovingBoundedEnergy
+public import PlasmaLean.Design.CircularMovingExteriorEnergy
+public import PlasmaLean.Design.CircularMovingMagneticEnergy
+public import PlasmaLean.Design.CircularMovingMassShift
+public import PlasmaLean.Design.CircularMovingAreaEnergy
+public import PlasmaLean.Design.CircularMovingGramCompletion
+public import PlasmaLean.Design.CircularMovingPressureEnergy
+public import PlasmaLean.Design.CircularMovingSequentialEnergy
+public import PlasmaLean.Design.CircularMovingVariationalEstimates
+public import PlasmaLean.Design.CircularMovingVariationalEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
