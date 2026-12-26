@@ -1737,6 +1737,14 @@ Projection gives an $L^2$ class. Point evaluation, the classical traces used in 
 \]
 by \lean{MovingNeumannSeries}{solve_local}. If $b(0)=0$ the last term drops out (\lean{MovingNeumannSeries}{solve_tangent}). Taking $S_0$ to be the gradient projection and $b'(0)h$ equal to the curl lift above yields the weak transport solution as the derivative (\lean{MovingWeakVariation}{weak_variation}). Applying this formula to the pressure map requires bounds for the reference solver and $C^1$ dependence of the pulled back data in spaces controlling the pressure traces.
 
+\paragraph{The coefficient in the weak equation.}
+For a bounded continuous matrix field $A$, multiplication $M_A$ on $L^2(E)$ has norm at most $\|A\|_\infty$ (\lean{MovingMultiplier}{multiplier_apply_bound}). The map $A\mapsto M_A$ is bounded linear. Write $\Pi$ for the gradient projection. The equation for $v\in\mathcal G$
+\[
+ \int_E v\cdot\nabla\phi=\int_E (b+Av)\cdot\nabla\phi
+ \quad(\phi\in C_c^2(\mathbb R^3))
+\]
+is equivalent to $v=\Pi(b+M_Av)$ by \lean{MovingMultiplierSolve}{pulled_iff}. Thus for $C^1$ families $A(t),b(t)$ in the uniform and $L^2$ norms respectively, both zero at the reference parameter, the unique solution for nearby parameters is $C^1$ in $L^2$ and $v'(0)h=\Pi(b'(0)h)$ (\lean{MovingMultiplierSolve}{pulled_tangent}, \lean{MovingMultiplierSolve}{pulled_derivative_weak}). For a change of variables $\Phi$ the intended coefficient is $I-\det(\dd\Phi)(\dd\Phi)^{-1}(\dd\Phi)^{-\mathsf T}$. Identifying the data of the moving vacuum problem with this equation and controlling its boundary traces are separate steps.
+
 \paragraph{Testing a weak correction without its trace.}
 A weak dipole correction suffices for the adjoint calculation if the exterior shape field $Z_g=\nabla a$ has the classical traces above. The key point is that $Z_g\in\mathcal G$ (\lean{MovingEnergyGradient}{energy_gradient}). Here $a$ has a $C^1$ extension, tends to zero at infinity and has finite Dirichlet integral on $E$. We need no rate of decay of $a$.
 
@@ -1788,5 +1796,26 @@ Thus \lean{MovingTracePressure}{trace_pressure} supplies finitely many disjoint 
      =2\mu_0\Delta p_j
 \]
 by \lean{MovingTraceProduct}{residual_zero}. The pairing uses the common factor $\ell$ multiplying the two area integrals. The theorem retains the geometric assumptions, harmonic shape fields and shell regularity, Fredholm property with index zero, nondegenerate pairing, and longitude, linked and weak dipole response identities. One must still construct the $C^1$ trace maps with these reference and motion properties and prove that the traces at the selected parameters come from the vacuum solutions on the moved domains with the required tangency and periods. The pointwise jump equations alone do not establish that realization.
+
+\paragraph{Equilibrium off the winding tubes.}
+There is a useful separation between solving for tangency on prescribed regions and selecting the regions to balance pressure. For the first problem \lean{MovingTraceEquilibrium}{trace_equilibrium} makes the following local assumption. For all parameters $w$ sufficiently near $w_0$ whose incident jet is realized by a vacuum field on a neighbourhood of $K$, require the data of \lean{MovingTraceBalance}{TraceVacuum}. These consist of two embedded tori with nested cores $D_1,D_2$, with $\overline{D_1}\subset D_2$ and $\overline{D_2}\subset\operatorname{int}K$, a vacuum field $F_1$ on $D_1$, a vacuum field $F_2$ in the intervening shell and a finite energy harmonic correction $\nabla u$ on the entire closed exterior of $D_2$. The core and shell fields have $C^1$ extensions across their boundaries. Their vacuum equations are imposed on their respective open regions (\lean{MovingSideBalance}{SideVacuum}). For incident field $H$, the traces from the two sides of each face must be
+\[
+ (F_1,F_2)|_{\partial D_1}=\ell(A_1,B_1),\qquad
+ (F_2,H+\nabla u)|_{\partial D_2}=\ell(A_2,B_2)
+\]
+in the given parametrizations. All four traces must be tangent. Only the value component of the jet of $H$ enters these identities. There is no pressure equation in this local assumption.
+
+Intersect the requested neighbourhood with the one in the assumption before choosing the windings. Write $C$ for the union of their closed tubes and $J$ for the total winding current. Then $C$ is compact and disjoint from $K$, $J$ vanishes off $C$, and the volume field $H_J$ is vacuum on $C^c$ (\lean{MovingCoilVacuum}{finite_vacuum}). Its jet is the selected incident jet, so the realization gives the required exterior trace with $H=H_J$ by \lean{MovingCoilVacuum}{jetValue_vacuum}. Use the successive fields
+\[
+ F_1,\qquad F_2,\qquad H_J+\nabla u
+\]
+with pressures $p,q,0$. On each interface tangency makes the normal magnetic flux zero. For a constant vector $v$ the stress row is
+\[
+ \left(p_{\rm loc}+\frac{|B|^2}{2\mu_0}\right)v
+ -\frac{B\cdot v}{\mu_0}B .
+\]
+Its normal component agrees on the two sides by the pointwise pressure jumps. The row is divergence free in each open region, so integration against compactly supported tests cancels both interface terms (\lean{MovingSideWeak}{weak_stack_side}, \lean{MovingSideBalance}{stack_balance_side}). This gives weak equilibrium on \emph{all} of $\mathbb R^3\setminus C$ by \lean{MovingTraceBalance}{balance}.
+
+The conclusion is conditional on the local realization and the hypotheses of the trace theorem. In particular, the realization condition by itself does not identify the two tori with specific normal graphs or fix the periods of the fields. To apply the result to the proposed family one must construct the nearby vacuum solutions, verify the trace and derivative hypotheses with the intended geometry and periods, and establish the required persistence and stability properties after correction.
 
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
