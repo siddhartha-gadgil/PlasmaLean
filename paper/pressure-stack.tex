@@ -2493,6 +2493,28 @@ by \lean{MovingGraphWeakResponse}{graph_response}.
 
 The weak equation holds for a fixed reference covector $B$ and the varying metric. Further work is needed to construct the physical fields on the graphs, obtain their boundary values in the pressure space and verify the material and control derivatives. Uniqueness here refers to the correction in the closed gradient space.
 
+\paragraph{Tangential regularity in the gradient norm.}
+Fix a measurable region $U$ invariant under the smooth ambient angular action $P_t$. To differentiate a weak solution we first define the action on test gradients by
+\[
+ R_t\nabla u=\nabla(u\circ P_t).
+\]
+The Dirichlet change of variables gives $\|R_t\nabla u\|^2\le\|T_U(-t)\|\,\|\nabla u\|^2$, where $T_U$ is the compressed shift metric. Thus even if restriction has a kernel, the action is well defined and extends by density to $\mathcal G_U$ (\lean{MovingGraphRegularityPull}{pullTest_bound}, \lean{MovingGraphRegularityPull}{pullGradient_test}). We have $R_{s+t}=R_t R_s$ and $R_t^{-1}=R_{-t}$ by \lean{MovingGraphRegularityPull}{pullGradient_add} and \lean{MovingGraphRegularityPull}{pullGradient_inverse}.
+
+Let $Tv=f$ in $\mathcal G_U$ and define $T_t=R_{-t}^{*}T R_{-t}$ and $f_t=R_{-t}^{*}f$. Then
+\[
+ T_t R_t v=f_t
+\]
+by \lean{MovingGraphRegularity}{translated_equation}. If $T$ is invertible and $T_t,f_t$ are $C^n$ at zero in operator and gradient norm respectively, $R_t v=T_t^{-1}f_t$ near zero gives the same regularity for the solution orbit (\lean{MovingGraphRegularity}{pullGradient_regular}). This only differentiates the translated equation. It requires no operator norm derivative of $R_t$.
+
+For a concrete criterion let $T$ be the compression of a $C^n$ matrix field $A$ equal to $I$ off a compact set, and suppose $\langle f,\nabla u\rangle=\int_U F\cdot\nabla u$ for every compactly supported $C^2$ potential, with $F$ a compactly supported $C^n$ field on space. Put $J_t=DP_t$. On the test space the translated coefficients are
+\[
+ A_t=|\det J_t|J_t^{-1}(A\circ P_t)J_t^{-\mathsf T},
+ \qquad F_t=|\det J_t|J_t^{-1}(F\circ P_t)
+\]
+by \lean{MovingGraphRegularityChange}{shiftMatrix_test} and \lean{MovingGraphRegularityChange}{piola_test}. Their variation is confined to a common compact set. Joint $C^n$ regularity therefore gives $C^n$ dependence in supremum norm (\lean{MovingGraphRegularitySup}{regular_family}), hence the required regularity of the translated operator and load (\lean{MovingGraphRegularityOperator}{translatedOperator_regular}, \lean{MovingGraphRegularityData}{translatedLoad_regular}).
+
+For each finite $n$ satisfying these hypotheses and invertible $T$, \lean{MovingGraphRegularityData}{gradient_regular} gives strong derivatives through order $n$ at zero. The group law propagates this conclusion to every time by \lean{MovingGraphRegularityData}{orbit_regular}. The derivatives here are along the chosen angular action in $L^2$. Establishing the coefficient and load regularity for the moving vacuum problem at the needed orders and recovering the boundary traces still require further estimates.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
