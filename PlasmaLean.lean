@@ -2771,6 +2771,14 @@ public import PlasmaLean.Design.CircularMovingGraphRegularitySup
 public import PlasmaLean.Design.CircularMovingGraphRegularityChange
 public import PlasmaLean.Design.CircularMovingGraphRegularityOperator
 public import PlasmaLean.Design.CircularMovingGraphRegularityData
+public import PlasmaLean.Design.CircularMovingGraphEulerian
+public import PlasmaLean.Design.CircularMovingGraphExteriorFlux
+public import PlasmaLean.Design.CircularMovingGraphEulerianWeak
+public import PlasmaLean.Design.CircularMovingGraphRegularityMetric
+public import PlasmaLean.Design.CircularMovingGraphRegularityWeak
+public import PlasmaLean.Design.CircularMovingGraphFamily
+public import PlasmaLean.Design.CircularMovingGraphInteriorFlux
+public import PlasmaLean.Design.CircularMovingGraphStack
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

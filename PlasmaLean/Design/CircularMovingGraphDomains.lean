@@ -99,6 +99,8 @@ theorem graph_domains (hs : 6 ≤ s) (pi : ∀ a b, 0 < i.R a b)
       IsCompact L ∧ L ⊆ interior K ∧ circle 0 ∉ L ∧
       ContDiff ℝ 2 (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
+      (∀ x q, (i.toTestFace.map q + D x (i.toTestFace.map q) = i.chart (synthesis s x.1) q) ∧
+        (o.toTestFace.map q + D x (o.toTestFace.map q) = o.chart (synthesis s x.2) q)) ∧
       ∀ᶠ x in 𝓝 (0 : SurfacePair), ∃ Φ : Space ≃ₜ Space, (∀ y, Φ y = y + D x y) ∧
         ContDiff ℝ 2 Φ ∧ ContDiff ℝ 2 Φ.symm ∧
         (∀ q, Φ (i.toTestFace.map q) = i.chart (synthesis s x.1) q) ∧
@@ -137,7 +139,7 @@ theorem graph_domains (hs : 6 ≤ s) (pi : ∀ a b, 0 < i.R a b)
   have sub : L ⊆ interior K := fun _ h =>
     Classical.byContradiction fun n => disjoint_left.mp dis (.inl n) h
   have base : circle 0 ∉ L := disjoint_left.mp dis (.inr rfl)
-  refine ⟨D,L,cp,sub,base,c,fix,?_⟩
+  refine ⟨D,L,cp,sub,base,c,fix,fg,?_⟩
   filter_upwards [graph_diffeo D cp fix c,
     (continuous_fst.tendsto (0 : SurfacePair)).eventually (i.graph_embedding pi hs),
     (continuous_snd.tendsto (0 : SurfacePair)).eventually (o.graph_embedding po hs)]
