@@ -1871,4 +1871,19 @@ In \lean{MovingControlPressure}{control_equilibrium} these calculations replace 
 \end{itemize}
 Assuming continuity of the evaluated scalar rows, the theorem now gives the same equilibrium off the winding tubes. The changes of the fields are hypotheses. In particular, a weak dipole correction in $L^2$ alone does not supply the classical derivative used here. The trace maps and their local vacuum realization, the shape fields and motion identities, the geometric and pairing hypotheses and one of the two operator estimates are still required.
 
+\paragraph{Separation by smooth periodic tests.}
+One can construct the bilinear pairing from the two area densities. On face $j$ let $g_j$ and $r_j$ be the label functions of a displacement and a pressure row. In \lean{MovingPairedEquilibrium}{paired_equilibrium} the displacement maps are faithful linear maps into periodic $C^2$ functions. The scalar row evaluations are faithful and give continuous periodic functions. Assume on each face that every smooth periodic scalar function occurs as a displacement and also as a scalar row (\lean{MovingPairingProduct}{CoversTests}). This is a condition on the four spaces. It does not assert that the pressure derivative can produce arbitrary smooth rows.
+
+For one face suppose a continuous periodic $r$ satisfies $\int_{\T^2}Jhr=0$ for every smooth periodic $h$. If $r(q)\ne0$, the image under the embedding $S$ of
+\[
+ \{p\in[0,2\pi]^2:r(q)r(p)\le0\}
+\]
+is compact and misses $S(q)$ by periodicity and injectivity on the torus. Choose a nonnegative smooth ambient bump $\psi$ equal to one at $S(q)$ and supported away from this compact set. Then $h=r(q)\,\psi\circ S$ is smooth and periodic even across the seams of the square. The integrand $Jhr$ is nonnegative everywhere and positive at $q$, a contradiction (\lean{MovingPairingTest}{weightedRow_test}).
+
+Now take
+\[
+ \mathcal B(g,r)=\ell\sum_{j=1}^2\int_{\T^2} J_j g_j r_j
+\]
+as in \lean{MovingPairingProduct}{pairingProduct_apply}. Test one face at a time, setting the other component to zero. The displacement tests separate rows and the row tests separate displacements by the same argument with the factors exchanged. Faithfulness and $\ell>0$ give nondegeneracy on the product spaces (\lean{MovingPairingProduct}{pairingProduct_tests}). The equilibrium theorem thus uses the concrete pairing throughout, including in the alternative involving the right parametrix. It retains the hypotheses on the operator estimates, trace realization, shape and control variations.
+
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
