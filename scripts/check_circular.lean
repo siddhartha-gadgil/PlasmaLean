@@ -216,6 +216,7 @@ import PlasmaLean.Design.CircularMovingAlgebraTrace
 import PlasmaLean.Design.CircularMovingHalfSpace
 import PlasmaLean.Design.CircularMovingEnergyShift
 import PlasmaLean.Design.CircularMovingVariationalEquilibrium
+import PlasmaLean.Design.CircularMovingCompactEquilibrium
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -718,6 +719,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.compact_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.variational_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.PressureEstimates.of_energy
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.HalfSpace.frozen_pair

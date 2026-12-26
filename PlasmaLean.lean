@@ -2635,6 +2635,10 @@ public import PlasmaLean.Design.CircularMovingPressureEnergy
 public import PlasmaLean.Design.CircularMovingSequentialEnergy
 public import PlasmaLean.Design.CircularMovingVariationalEstimates
 public import PlasmaLean.Design.CircularMovingVariationalEquilibrium
+public import PlasmaLean.Design.CircularMovingCompactShift
+public import PlasmaLean.Design.CircularMovingProductApprox
+public import PlasmaLean.Design.CircularMovingHilbertApprox
+public import PlasmaLean.Design.CircularMovingCompactEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
