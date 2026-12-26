@@ -30,7 +30,7 @@ Use separate predicates, with explicit parameters:
 | `DesignFeasible` | Explicit conjunction of the required contracts for the same candidate and operating states |
 | `EmbeddedCurrentFreeTransform` (C1) | A nonempty family of embedded field tori with bounded net loop current and a positive lower bound on the magnitude of the rotational transform of each surface. [Stellarator contract](#stellarator-contract-c1-c2-and-c5) |
 | `BounceAveragedDrift`, `Omnigenous`, `EffectiveRippleBound` (C2, partly in Lean: `Contract.OmnigeneityContract` over `Kinetic.Boozer.OmnigenousOn`/`ApproxOmnigenousOn`, Boozer guiding-centre model; `EffectiveRippleBound` not in Lean) | Field, certified surfaces, guiding-centre model, species (thermal ions and electrons), energy and pitch ranges, trapped-orbit class, drift or ε_eff bound; see [stellarator contract](#stellarator-contract-c1-c2-and-c5) |
-| `ThermalPerformance` (C5, not yet in Lean as a contract predicate) | The same candidate as C1–C4, operating interval, power balance (Bosch–Hale alpha heating, bremsstrahlung, transport losses), neoclassical losses from C2, supplied anomalous scaling, burn threshold and wall limits; see [stellarator contract](#stellarator-contract-c1-c2-and-c5) |
+| `FinitePulsePerformance` (operational C2/C5) | On a supplied transport history for the same equilibrium, maintain the species profiles, inventory and energy floors, machine limits, and requested output throughout a specified finite pulse. The yield or gain is tested at the end of the declared interval or electric cycle. |
 
 Avoid an unqualified `Stable : Prop` encompassing all these meanings. In particular, linearly stable ideal MHD is compatible with kinetic microinstabilities and poor confinement.
 
@@ -43,9 +43,8 @@ contract (`notes/implementation-plan.md`, section "The stellarator contract"): C
 rotational transform, C2 omnigeneity or small neoclassical transport for thermal particles, C3
 finite-β MHD stability, C4 existence, C5 thermal performance on the same candidate. C3 and C4 use the existing predicates `LinearMHDStable` and
 `EquilibriumExists`/`FieldLineBarrier`. The entries below for C1, C2 and C5 are **normative
-specifications** (plan question Q-21, goal G-11); C1 and C2 are partly in Lean (status below), C5 is
-not yet in Lean. A Lean definition that
-implements them must reproduce the listed content and pass the sanity triad before any claim uses it.
+specifications** (plan question Q-21, goal G-11). The geometric C1 and C2 clauses have partial
+formalizations. The operational C2/C5 route below applies to a supplied finite-pulse history.
 
 **Lean status (30 October 2026, Q-21, Q-18): C1 and C2 partly in Lean** (default build, standard
 axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, namespace
@@ -83,7 +82,7 @@ axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, name
   certifies embeddedness on the same surfaces that carry the current, transform, ray-order
   and defect bounds. The [circular vacuum construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md) proves `EmbeddedCurrentFreeTransform` on two radially separated tori with a common unit-circle reference, zero loop current at every toroidal angle and absolute transform at least 1/3. The underlying `FieldTorus` and `NestedTori` predicates still need a
   separate embedding argument in other applications. [N-52](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/irrational-return-embedding.md)
-- C2, two admissible forms (user decision, 23 November 2026): the chart form below, or the
+- C2 geometric routes (user decisions, November 2026) include the chart form below and the
   **band form**: for stated species, energy and pitch ranges and a stated birth band of phase
   space, a certified bound keeping the orbits within a stated radial range through a stated
   time (the form of N-51, `VolumeChart.exists_inverse_square_orbits`). The band form is weaker
@@ -139,13 +138,36 @@ axioms only). Module `PlasmaLean/Theory/Contract/StellaratorContract.lean`, name
 | Model | A guiding-centre model named as a hypothesis (Littlejohn or a Boozer-coordinate drift model), species (charge, mass), energy E and magnetic moment μ (or pitch λ) ranges; the flux label ψ and field-line label α on certified surfaces with a chart (Boozer or other straight-field-line angles) whose existence is proved |
 | Trapped orbits | For fixed (ψ, α, E, μ), a bounce interval between consecutive turning points where v∥ = 0 on the field line, with v∥ ≠ 0 inside; nondegeneracy of the turning points (B·∇B ≠ 0 there) stated or the degenerate (marginally trapped) set excluded |
 | Bounce-averaged radial drift | ⟨ψ̇⟩_b = (∮ v_d·∇ψ dl/v∥) / (∮ dl/v∥), with v_d the drift velocity of the stated model; equivalently, in terms of the second adiabatic invariant J = ∮ m v∥ dl, ⟨ψ̇⟩_b is proportional to ∂J/∂α. The proportionality must be a theorem in the chosen model |
-| `Omnigenous` | ⟨ψ̇⟩_b = 0 for every trapped orbit in the stated class on every confining surface (equivalently J independent of α). Quasisymmetry (‖B‖ depends on ψ and one helical angle) and quasi-isodynamicity (poloidally closed ‖B‖ contours) are sufficient conditions, to be proved as theorems |
+| `Omnigenous` | ⟨ψ̇⟩_b = 0 for every trapped orbit in the stated class on every confining surface (equivalently J independent of α). Quasisymmetry in Boozer coordinates is sufficient in the stated guiding-centre model. Quasi-isodynamicity combines omnigeneity with poloidally closing contours of field strength. [Landreman and Catto](https://doi.org/10.1088/0741-3335/53/3/035016) |
 | Bounded drift | The quantitative form: sup ‖⟨ψ̇⟩_b‖ ≤ D over the class, with D and its units stated, for thermal ions and electrons at stated temperatures (not only 3.5 MeV alphas) |
 | `EffectiveRippleBound` | ε_eff(ψ) ≤ ε_max on the confining surfaces, with ε_eff defined exactly as in Nemov–Kasilov–Kernbichler–Heyn (Phys. Plasmas 6, 4622, 1999), including the field-line length and the normalization (reference field B₀, major radius R₀); a certified value needs enclosures of the bounce integrals, not samples. The link to a 1/ν-regime diffusivity (χ ∝ ε_eff^{3/2}) is a supplied model law, used only in G-2 (Q-22) |
 | Sanity triad | (1) **axisymmetric ⇒ omnigenous**: in an axisymmetric field ⟨ψ̇⟩_b = 0 for every trapped orbit (canonical momentum conservation), so ε_eff = 0; (2) consistency with C1: an axisymmetric field passes C2 but fails C1 when current-free (ι = 0), so C1 ∧ C2 excludes tokamaks and trivial fields; (3) a generic 3-D field is not omnigenous: an explicit field (for example a field with a single-harmonic helical ripple on a torus) with a trapped orbit class and ⟨ψ̇⟩_b ≠ 0 |
 | Not covered | Collisions, the radial electric field (E × B drift, which matters in stellarators and must be added as a separate clause), finite orbit width, and turbulence; C2 alone is not a transport bound (`TransportBound` remains separate) |
 
 ### C5: `ThermalPerformance` (temperature on the same candidate)
+
+**Operational C2/C5 (10 December 2026).** For a finite D–T pulse first choose a
+`PlasmaLean.Contract.PulseSpec`. At each positive-radius control volume and each time through
+the pulse, `FinitePulseTransport` checks separate D, T and electron particle balances and their
+combined thermal energy budget. The available allowance includes the initial reserve and excludes
+other identified losses. D–T fuel consumption uses the same fusion energy that counts towards
+yield. `FinitePulsePerformance` adds pointwise core density and temperature floors, deposited
+alpha heating, heating and fueling limits, edge temperatures, peak wall loads and the specified
+output target. The burn interval may end while the device still has stored energy. An optional
+effective-ripple test accepts a supplied dimensional rate law in its collisionality regime.
+
+At each cut, a sufficient alternative uses energy-weighted first exits and separate first-exit counts for each species. The history must also account for sources, energy changes and any returns or arrivals used as credits. The allowance comes from the specified operating point and its initial stock. A rare loss can carry a large fraction of the energy. Piecewise constancy of the bounce action within orbit classes gives one physical route to low neoclassical losses when the transitions are treated. A simulation or experiment must still determine the relevant rates, including turbulent transport where present. [First-passage theorem and literature review](https://github.com/siddhartha-gadgil/PlasmaLean/blob/research/2026-12-09-chern-hodge-complex/notes/theory/shaped-wall-finite-first-passage.md) · [Piecewise omnigenous stellarators](https://doi.org/10.1103/PhysRevLett.133.185101) · [W7-X transport measurements](https://doi.org/10.1038/s41586-021-03687-w)
+
+For any subinterval `[a,b]` of a successful pulse, `FinitePulsePerformance.wall_energy_interval` bounds the integrated wall flux by the duration times the chosen wall-flux limit. A measured cohort exceeding that budget rules out the same history through `not_performance_of_wall_energy`. The protected shaped-wall example specifies 1.5 seconds and measures gross incident charged energy at its material. Its 600 W/m² ceiling permits at most 900 J/m² in that interval. The Lean theorems `AlphaRecoilIncidence.no_operating_pulse` and `DeepSkippingStress.no_operating_pulse` apply this integral bound to two specified wall populations on the same reacting history. Each theorem requires the physical first-impact energy to enter the measured wall flux, the stated collision and momentum balances, and the absence of an additional inward force. A specular material may return incident energy to the gas, so the readout definition determines whether the test applies. The general finite-pulse contract still takes duration, loss allowances, wall limits and the desired output from the chosen operating specification.
+
+A material failure on an early interval tests every pulse that includes that interval. An independently measured upper bound on fusion energy can test shorter gates on the same absorbed startup account. The theorem `BufferGainDuration.no_pulse_of_fuel_overlap` implements this duration split for the transmitting buffer, using the integral of deuteron density times triton density throughout the device. An operating input excludes a robust design when every otherwise admissible equilibrium and transport history at that input fails. The theorem `no_robust_transmitting_buffer` applies that quantifier to the preparation and physical bounds in N-408.
+
+`Bridge.DesignContracts.withFinitePulse` uses the existing robust design entry point. The
+physical realization relation must link the history to its equilibrium, geometry, species
+profiles, reactivity, electric field, turbulent fluxes and wall deposition. A maintained state
+is a separate goal from a positive fusion yield, absorbed plasma gain or net electric export.
+Geometric chart and band results remain available for estimating fluxes. A partial or piecewise
+action certificate alone supplies no thermal flux law. [Formal interface](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Theory/Contract/FinitePulse.lean)
 
 | Component | Required content |
 | --- | --- |

@@ -140,6 +140,2910 @@
    ]
   },
   {
+   "id": "shaped-annular-well",
+   "eyebrow": "Research · 9 December 2026",
+   "title": "One shaped wall puts a thermal well between two winding magnetic surfaces.",
+   "lead": "The degree-five wall gives physical rotations √2/8 and √2/2. The same filled Euclidean field produces a local magnetic-strength minimum between those surfaces in every cell.",
+   "metrics": [
+    {
+     "value": "c ε²",
+     "label": "Whole-device lower bound on the all-time trapped Maxwellian fraction for the degree-five construction"
+    },
+    {
+     "value": "Order ε⁻²",
+     "label": "Cell count for fixed nonzero transform, necessary in the stated near-round repeated-cell class"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A complementary loss result",
+     "text": "At fixed size and field, a smooth approach to an axisymmetric wall has all-time Maxwellian survival at most O(δ⁶) in the static guiding-centre model.",
+     "status": "Analytic proof and conditional Lean inequality",
+     "kind": "partial"
+    },
+    {
+     "title": "A pressurized core on the same wall",
+     "text": "A moving current sheet and a close perfectly conducting wall support both winding surfaces and a positive interface-energy bound for every physical period. The pressure and allowable current constrain each other.",
+     "status": "Analytic equilibrium and stability proof, scalar Lean screens",
+     "kind": "partial"
+    },
+    {
+     "title": "A finite-pulse exclusion",
+     "text": "At the stated 10 keV reference both winding targets survive. A passive conductor admits a growing perturbation whose declared displacement limit is reached before absorbed gain ten is possible.",
+     "status": "Analytic mode, exact winding intervals and checked pulse implication",
+     "kind": "partial"
+    },
+    {
+     "title": "An equilibrium with cancelling currents",
+     "text": "On two relocated internal collars the target rotations persist in a weak ideal model. A nonzero thickness is necessary to sustain the 5 T reference pressure.",
+     "status": "Conditional analytic branch, checked scalar pressure bounds",
+     "kind": "partial"
+    },
+    {
+     "title": "Finite-pulse test of the exact sheets",
+     "text": "At 5 T the ideal construction balances a 320.4 kPa core. Ordinary plasma currents cannot maintain its exact sheet field over any positive pulse, even on average. Lean checks the same-equilibrium exclusion under the localized Maxwell law.",
+     "status": "Analytic ideal branch, interval pinning and compiled finite-pulse exclusion",
+     "kind": "partial"
+    },
+    {
+     "title": "Winding and wall heat at 5 T",
+     "text": "The two prescribed transforms survive on the actual eccentric ideal state at 320.4 kPa. At the reference density and temperature, a globally isotropic energy-only distribution exposes every wall point to more than 65 GW/m² of incident kinetic power.",
+     "status": "Interval winding and compiled two-charge wall exclusion",
+     "kind": "partial"
+    },
+    {
+     "title": "Smooth finite-duration plasma",
+     "text": "A sufficiently dilute smooth plasma avoids the wall over a duration fixed in advance. A model with actual D–T reactions gives positive finite yield. Lean checks the necessary density-duration product for a prescribed absorbed gain.",
+     "status": "Analytic kinetic construction and compiled support and gain tests",
+     "kind": "partial"
+    },
+    {
+     "title": "Static pressure and wall force",
+     "text": "The smooth pulse's launch field admits no hot, static ideal-MHD equilibrium for any nonnegative scalar pressure profile. Matching the vacuum force on the wall also bounds the allowable mean pressure for arbitrary interior fields.",
+     "status": "Static stress obstruction with explicit boundary and flux assumptions",
+     "kind": "partial"
+    },
+    {
+     "title": "A necessary size for the prescribed wall",
+     "text": "The N-456 wall requires at least 1,013,916,310 repeats for its radius to stay nonnegative. At one metre reference minor radius, a 1% hot fraction at the nominal density and temperature stores over 96.1 TJ.",
+     "status": "Necessary geometry from exact pointwise coefficient bounds",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the core and edge have different temperatures?",
+     "text": "A static equilibrium on the literal harmonic field has uniform pressure. A quasineutral D–T energy-only distribution has uniform species temperatures. The 10 keV / 100 eV profile needs at least 98% endpoint charge imbalance under common pressure in this closure.",
+     "status": "Exact and error-tolerant profile exclusions",
+     "kind": "partial"
+    },
+    {
+     "title": "Full charged-particle confinement",
+     "text": "A positive vacuum well excludes every full-particle affine momentum integral. At 5 T a suitable member of the prescribed wall family retains over 95% of thermal particles and initial kinetic energy for 16 s in a collisionless guide-field comparison.",
+     "status": "Conditional 16-second orbit retention with explicit field tolerance",
+     "kind": "partial"
+    },
+    {
+     "title": "Hot and cold populations on the prescribed wall",
+     "text": "A reflecting collisionless weak solution retains regional inventories and thermal energies at nominal density to any prescribed bulk accuracy over a fixed pulse. The smooth launch has a 100-to-1 temperature contrast and over 5.25 TW/m² of incident hot-electron power at the wall.",
+     "status": "Bulk estimates and an initial wall-incidence exclusion",
+     "kind": "partial"
+    },
+    {
+     "title": "Pressure at the material edge",
+     "text": "A passive quasineutral D–T material trace carrying 320 kPa delivers at least 51.2 MW/m² of one-way kinetic power under the semiclassical electron occupation bound. A 10 MW/m² incident cap allows less than 34% of that normal particle stress.",
+     "status": "Conditional distribution-independent exclusion at 10 MW/m²",
+     "kind": "partial"
+    },
+    {
+     "title": "A current-neutral magnetic layer",
+     "text": "Smooth rescaling along the original vacuum guide cannot carry a pressure gradient. A direction-changing collar on the prescribed wall preserves the protected interior, supports a nominal pressure profile with a small local force residual, and exactly satisfies every affine force and torque test.",
+     "status": "All affine force tests; local equilibrium remains open",
+     "kind": "partial"
+    },
+    {
+     "title": "The shaped-wall collar fails local equilibrium",
+     "text": "The two-parameter pressure layer passes every affine test but fails static scalar equilibrium for all sufficiently small positive shaping amplitudes. Its guide crosses the inner parallel pressure surface. The Fourier response gives a different first-order shape for a magnetic matching surface.",
+     "status": "Local scalar equilibrium excluded for this pressure layer",
+     "kind": "partial"
+    },
+    {
+     "title": "A pressure sheet with the original wall drive",
+     "text": "A supported winding closes a zero-net-current pressure sheet on the original vessel for a positive-measure set of small pressures at fixed guide strength. A vacuum annulus extending directly to the wall has a certified pressure mismatch on either marked torus.",
+     "status": "Static sheet with supported windings; operating stability and transport open",
+     "kind": "partial"
+    },
+    {
+     "title": "An unstable pressure sheet on both marked tori",
+     "text": "Every sufficiently small positive pressure jump on either marked torus with the original harmonic core and zero net toroidal current admits a negative ideal-energy displacement in the passive free-interface model. This rules out C3 for the N-236 sheet at weak shaping.",
+     "status": "Zero-current free sheet excluded by ideal energy",
+     "kind": "partial"
+    },
+    {
+     "title": "A tilted sheet stabilized by a close conducting liner",
+     "text": "Every sufficiently small prescribed pressure on the outer marked surface admits a small toroidal current and a close passive perfect conductor giving nonnegative ideal energy. A same-field 16 s collisionless launch retains over 95.37% of initial thermal energy for each species in the stated four-metre reference experiment.",
+     "status": "Positive-pressure ideal stability with additional conducting liner; reactor pulse open",
+     "kind": "partial"
+    },
+    {
+     "title": "A smooth finite-time edge and a minimum pulse pressure",
+     "text": "A smooth nonreacting edge can persist for a fixed pulse after dilation. A finite-conductivity liner has an all-time-within-pulse displacement bound. At 5 T and 16 s, full-startup thermal D–T net export requires more than 46.79265 kPa at the modeled efficiency product of 0.20.",
+     "status": "Finite-time models and gain exclusion; common operating point open",
+     "kind": "partial"
+    },
+    {
+     "title": "A pressure, current and size window for a finite pulse",
+     "text": "At a four-metre reference length the full-core 16 s startup exceeds 24.35 PJ for common species temperatures and 0.6125 PJ for the broader thermal model. A Diophantine trace yields an explicit sufficient liner-gap formula in terms of device constants.",
+     "status": "Quantitative conditional thresholds; reacting state open",
+     "kind": "partial"
+    },
+    {
+     "title": "Prescribed pressure and current on a stable ideal sheet",
+     "text": "Adjustable guide drive permits a stable sharp sheet at any prescribed dimensional pressure and positive current allowance. Six quadratic frequencies give a full-clock divisor. Smooth warm carriers face a static vacuum-edge obstruction.",
+     "status": "Ideal state and pressure-preserving current scaling; smooth equilibrium open",
+     "kind": "partial"
+    },
+    {
+     "title": "A reacting shaped-wall pulse and its ash-pressure exclusion",
+     "text": "A smooth dilated core at fixed density burns 3% of narrow-shell D–T fuel before 16 s or 4% of broad thermal fuel before 20,000 s. Retained ash raises charged pressure by over 372 kPa at 3% burn. The model quantifies delayed neutron collection and conditional cycle gain.",
+     "status": "Finite reacting evolution in a cutoff kinetic model; common equilibrium and engineered cycle open",
+     "kind": "partial"
+    },
+    {
+     "title": "Charged heat exhaust for a confined reacting pulse",
+     "text": "With the stated retained energy per reaction and final energy distribution, a net-electric cycle needs over 45% pressure-volume headroom without export. Even expansion inside a liner at 20% of minor radius cannot absorb it at the starting mean pressure.",
+     "status": "Physical exhaust or pressure change needed; actual realization open",
+     "kind": "partial"
+    },
+    {
+     "title": "Charged energy at 3% and 4% burn",
+     "text": "With a one-percent liner gap and 95% of the marked volume participating, both fuel preparations require energy export at their burn milestones to hold the initial mean pressure. The result allows arbitrarily energetic final particles.",
+     "status": "Two pressure-limited operating choices excluded",
+     "kind": "partial"
+    },
+    {
+     "title": "Intact-neutron energy at a distant blanket",
+     "text": "For the specified 16-second construction, free-neutron decay caps expected intact-neutron collection at 9.75 MeV per deep birth. The example cycle requires 11.4 MeV. More collection time cannot close the gap.",
+     "status": "Specified deep-neutron recovery excluded",
+     "kind": "partial"
+    },
+    {
+     "title": "Finite-time wall load at measured magnetic flux",
+     "text": "A flux-matched harmonic vacuum field and the energy-momentum balances give a lower bound on the measured wall-force moment during a hot pulse. The transient correction falls with the inverse square of duration.",
+     "status": "Time-integrated wall inequality checked; device load open",
+     "kind": "partial"
+    },
+    {
+     "title": "Geometry of neutron escape",
+     "text": "At 95% participation the protected 16-second burn delivers less than 3.9 MeV of intact-neutron energy per deep birth, even to an ideal absorber at the hot boundary. At 98.5%, intact neutrons alone cannot repay full startup under the stated efficiencies.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Pressure steps on the original guide tori",
+     "text": "Any fixed finite stack of eligible original guide tori with limiting radii from 15/32 to 17/32 has zero free pressure jumps for sufficiently weak shaping in current-free bulk regions.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Entropy cost of carrying the plasma current",
+     "text": "The electron-ion relative velocity imposes an entropy-production floor proportional to squared conduction current under an explicit pair-moment bound. A finite pulse with prescribed current and entropy allowance requires a minimum carrier area.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Normal spacing of smooth pressure surfaces",
+     "text": "Smooth pressure depending only on signed distance near either marked torus requires a magnetic change exceeding four times the guide scale times the shaping amplitude. Warped pressure surfaces have a necessary angular spacing.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "A warped pressure layer through either marked torus",
+     "text": "Varying the normal spacing preserves the original field on either marked torus and solves scalar pressure balance to every transverse order there. Every nearby constructed leaf has zero meridional circulation and nonzero rotational transform. For the two original marks, 5.05 T of available field excludes a 320 kPa drop from the 5 T inner guide at zero meridional current.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "The poloidal current required for a pressure drop",
+     "text": "A smooth regular toroidal pressure layer with zero meridional current and a monotone pressure drop must change its longitudinal magnetic circulation. At the specified shaped-wall size, 320 kPa of drop and a 5 T ceiling require over 1.60 quadrillion amperes of signed poloidal current across a full toroidal ribbon.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Pressure and magnetic flux inside the outer marked torus",
+     "text": "At 320 kPa, retaining the original cut flux inside the outer marked torus forces the peak field above 5.057 T, allowing internal free sheets and arbitrary enclosed current. The nominal single free sheet separately requires over 5.079 T.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Meridional circulation of exact pressure-equilibrium seeds",
+     "text": "Axisymmetric fields with dense torus orbits, the cited small-braid family, and the explicit sheared family each carry a nonzero meridional circulation on the relevant surfaces. They cannot reproduce the specified zero-current guide trace there.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Energy in neutron-decay daughters at the burn deadline",
+     "text": "In the collisionless narrow-fuel model, at least 0.495% of deep neutrons decay before the first 3% burn and each decay deposits over 11.84 MeV into charged daughters at birth. With at most 0.0064 other events per initial pair the specified prompt cycle misses startup.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Four-percent burn with velocity-changing thermal scattering",
+     "text": "A homogeneous 15 keV thermal-bath model at the specified density burns 4% of each fuel before five seconds while both fuels stay above 10 keV. At 99% protected volume, an intact-neutron-only cycle through that crossing returns less than 83 keV against at least 90 keV of startup.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Four-percent burn with energy-conserving fuel collisions",
+     "text": "With no external fuel heat, independent self-collisions in D and T give a four-percent passage between 2.49 and 10.87 seconds. Both ion pressure temperatures stay above 10.06 keV through the crossing.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Fuel, electrons and fusion ash exchange energy in the same pulse",
+     "text": "A homogeneous closed four-species collision model at 15 keV initial temperature reaches four-percent burn before 6.2 seconds. With zero mean CM emission direction per incident pair, the gate exceeds 1.04 MPa even while the ash exchanges energy with the fuels and electrons.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Intact-neutron energy at any burn duration or density",
+     "text": "At nominal density and at least 99.73% protected fuel, intact neutrons cannot repay full 15 keV startup for any burn duration or fraction. At 99.9% protection a density increase sufficient for break-even violates a 5.05 T ceiling in the stated unforced, flux-preserving static vessel.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Exact integer intervals certify the finite degree-five interpolation. A single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces.",
+   "boundary": "The original vacuum well has an asymptotic population bound. A separate finite-pressure equilibrium on this wall has ideal interface stability and both transforms. A common finite-pulse thermal history is open.",
+   "evidence": [
+    {
+     "label": "Proofs and model scope",
+     "href": "progress.html#thermal-wells-between-winding-surfaces-9-december-2026"
+    },
+    {
+     "label": "Research graph",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-burn-stress",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "How much pressure reaches the shaped wall during a burn?",
+   "lead": "The final ten milliseconds of the model burn give a measured time interval on which to test the required pressure against wall heat, magnetic flux and momentum conservation.",
+   "cards": [
+    {
+     "title": "Radiation during the closed burn",
+     "text": "The homogeneous 15 keV mixture reaches four-percent burn before 6.2 seconds even at twice the specified electron–ion radiation rate. With nominal cooling the charged pressure exceeds 884 kPa at the crossing. The soft-photon first-scattering estimate requires a measured electron column.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Charge-separated edges over a finite burn",
+     "text": "A passive wall under 10 MW/m² carries less than 350 Pa of kinetic traction with the specified hot incident phase density. The final 10 ms of the closed four-percent burn force a peak above 5.05 T if at least 21% of the vessel follows the homogeneous history and the stated flux, force and endpoint budgets hold.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Vessel flux and the outer vacuum gap",
+     "text": "At 320 kPa a 5.05 T cap fails on the weakly shaped vessel if the original whole-vessel flux and longitudinal drive are retained and the gap outside the outer mark is vacuum. A powered gap at the four-metre scale would have to carry over 3.9 × 10¹³ A through one full ribbon.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    }
+   ],
+   "boundary": "The collision and emission laws, whole-vessel flux, wall trace and internal force budgets must hold together on the tested vessel.",
+   "progress": "The accepted reaction rate is bounded over its full support. Lean checks the late pressure integral, the material traction estimate and the finite-time field test.",
+   "evidence": [
+    {
+     "label": "Registered proofs and operating assumptions",
+     "href": "implementation-plan.html"
+    }
+   ],
+   "metrics": [
+    {
+     "value": "36 GW/m²",
+     "label": "Minimum incident kinetic power for direct 320 kPa particle traction at the specified hot phase density"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-energy-scale",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What can a finite shaped-wall pulse deliver?",
+   "lead": "The certified repeat count sets the cross section at each major radius. Magnetic circulation sets a separate minimum stored energy.",
+   "cards": [
+    {
+     "title": "Full-orbit wall losses and magnetic inventory",
+     "text": "At major radius up to 100 km, over half of each thermal fuel species reaches the wall within 4 ns under the stated Lorentz-field bounds. At a 10 m major radius, the entire nominal unreplenished fuel releases under 13 µJ even at full burn. At a four-metre minor scale, the required bore field stores over 3.44 EJ.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    },
+    {
+     "title": "Repaying the magnetic field over repeated pulses",
+     "text": "Even full energy recovery from the hot stock and primary products at the stated efficiencies requires at least 31 fresh four-percent burns on the original outer marked core to repay one completely unrecovered magnetic charge. An already energized persistent field has a separately measured cycle debit.",
+     "status": "Model-specific theorem",
+     "kind": "partial"
+    }
+   ],
+   "boundary": "The magnetic inventory is a one-time charge for a persistent field. Any charge lost between pulses enters the operating budget.",
+   "progress": "The bounds use the measured flux and the geometry of the actual marked torus. They allow full burn for the compact inventory bound and credit all primary products in the cycle comparison.",
+   "evidence": [
+    {
+     "label": "Registered proofs and operating assumptions",
+     "href": "implementation-plan.html"
+    }
+   ],
+   "metrics": [
+    {
+     "value": "2.4 ps",
+     "label": "Upper first-contact time for over 97% of nominal D and T at the 10 m major-radius limit and stated fields"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-compact-contact",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What happens to the thermal fuel when it reaches the wall?",
+   "lead": "The same magnetic guide admits very different finite pulses as the wall response changes.",
+   "metrics": [
+    {
+     "value": "11 ps",
+     "label": "First fuel-contact window in the 10 m absorbing-wall gain test"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a grounded sheath save the compact launch?",
+     "text": "In the explicit weak-shaping range and at major radii up to 350 km, a grounded electrostatic sheath stays below 0.40 MV/m for 2.4 ps. With field strength up to 5.2 T, over 97% of each nominal hot species reaches the wall.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Wall impulse from a finite stock of plasma",
+     "text": "At a major radius up to 100 km the specified pressure and flux history lasts less than 35 µs if the wall removes at least 1% of incident rest mass and 1% of incident kinetic energy, under the stated stock and source bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Absorbing and reflecting walls give different burn outcomes",
+     "text": "At 10 m major radius, 99.5% permanent first-hit capture under the tested interruption and field bounds excludes all-duration net gain. On the same guide an ideal specular charged wall, neutron calorimeter and small net auxiliary draw permit positive continuum-model output with a hot edge.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "First contacts from the energy of the Maxwell field",
+     "text": "On the at-most-10-nm minor scale, electromagnetic energy of at most 100 keV per initially loaded pair above the harmonic guide implies that over 90% of D and T and over 83% of electrons reach the wall on their first collisionless flights. Avoiding half the fuel contacts costs over 4.3 MeV per loaded pair.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a self-generated Maxwell field prevent permanent fuel loss?",
+     "text": "For reference minor length up to 0.5 nm, the stated Maxwell energy, first-hit capture, interruption and efficiency bounds exclude positive electricity at every duration, even crediting all tritium decay. A 7 km member contains 273,000 to 274,000 nominal pairs at full density and misses break-even by over 63.74 keV per pair.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the plasma create enough field energy to avoid fuel capture?",
+     "text": "On a passive, fixed-flux high-repeat wall, the startup plasma and the limited early reactions bound the Maxwell field energy available to steer fuel. At a reference minor length up to 0.2 nm, even 99% permanent capture excludes gain at every duration under the specified launch, interruption and conversion bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "On the passive fixed-flux branch the available steering energy follows from the hot startup and the fuel that can burn before the first flights end.",
+   "boundary": "A first encounter removes fuel only to the extent that the material captures it. The ideal reflecting solution keeps the edge as hot as the core.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-specular-conditions",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Which conditions can the reflecting burn satisfy?",
+   "lead": "A reflecting-wall pulse requires a stability model, a sufficiently small wall heat loss and a physically realizable initial population.",
+   "metrics": [
+    {
+     "value": "15 keV",
+     "label": "Initial electron and fuel temperature in the homogeneous comparison"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Finite-time stability of a pressure-changing reflecting plasma",
+     "text": "On the original rigid wall, the linear density-responsive fluid has perturbation-energy amplification below 11 through the first 4% burn at nominal radiation and below 17 through double radiation. The response law is specified independently of the kinetic base state.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much wall heat can the specular burn afford?",
+     "text": "A wall fed by the homogeneous radiating electron trace sees over 5.62 TW/m² of incident electron power. At a 10 m major radius, the full-stock budget requires the product of hot-trace participation and net energy accommodation to be below three parts in 10¹⁴.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the nominal electron population fit inside the wall?",
+     "text": "At a 10 m major radius in the high-repeat branch, a hard nominal density cap excludes every closed-fuel reaction. A mean cap bounds the chance of even one below 0.081%. In the specified whole-space quantum model the nominal launch energy cannot localize 82.11% of the electron ensemble.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The separate tests use the same nominal thermal preparation and state the additional inputs required by each model.",
+   "boundary": "Programmed fluid sources and an ideal energy-return law are separate assumptions from a physical kinetic and material response.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-thermal-profiles",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Which thermal profiles can the shaped wall support?",
+   "lead": "The magnetic energy, the kinetic source and the conducting boundary impose independent tests on a proposed hot core.",
+   "metrics": [
+    {
+     "value": "1%",
+     "label": "Maximum harmonic measure of a 100 eV edge seen from a 10 keV point in the stated thermal model"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What pressure contrast costs in magnetic energy",
+     "text": "At fixed magnetic cut flux, total energy and integrated dilation work, the monatomic static state has the original harmonic field and constant pressure. A 320 kPa contrast on the specified bore regions requires more than 15.7 mT RMS field departure under the stated guide-strength bound.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How cold can the boundary of an exact thermal gas be?",
+     "text": "For a massive species that maintains an exact local drifting Jüttner law with a velocity-affine normalized source, a 10 keV point assigns at most 1% harmonic measure to gas-boundary temperatures at or below 100 eV. A four-momentum diagnostic measures departures from this closure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can charge separation maintain the hot core?",
+     "text": "On a connected neutral filled conducting vessel, charged populations with laboratory-isotropic spectra and momentum-even sources throughout an interval must have spatially uniform spectra under the stated trace and regularity hypotheses. A strictly colder edge excludes finite-pulse performance at every size in this class.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The susceptibility identity applies to nonmonotone isotropic spectra throughout a pulse.",
+   "boundary": "A transition with directional particle distributions can evade the isotropic test.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-ignition",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What changes when the cold edge matches the hot-core pressure?",
+   "lead": "Dilute and dense cold edges give two finite burns on the same family of magnetic vessels. The dense edge also supports the initial static pressure.",
+   "metrics": [
+    {
+     "value": "6.2 s",
+     "label": "Upper bound on the time to four-percent local burn in the nonradiating models"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A finite burn with a dilute cold edge",
+     "text": "At sufficiently large dilation, a nonradiating kinetic model has a 15 keV hot core and a 0.1 keV dilute material edge over a four-percent local burn shorter than 6.2 s. Whole-load absorbed gain exceeds 5.59 and charged wall incidence is below 73 kW/m². The continuation scale remains unevaluated.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "When can locally released energy reach the wall?",
+     "text": "At the minimum causal scale of the dilute cold-edge example, the earliest signal from newly released fuel energy reaches the wall after 33.28 s, beyond the burn gate. Recovery at later times depends on energy transport, collection and the cumulative cost of waiting.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A hot core and cold edge in one pressure-balanced launch",
+     "text": "The dense cold-edge model starts at 480.65 kPa in a stable ideal-MHD equilibrium and has whole-load absorbed gain above 3.249 over its four-percent core burn. The wall receives 817–818 GW/m² of one-way charged power and the gate violates static equilibrium even with arbitrary magnetic response in the transition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the pressure-balanced launch remain an equilibrium?",
+     "text": "The pressure-matched radial launch loses static scalar force balance immediately for every smooth initial electric drive. Its core pressure rises faster than 140,750 Pa/s. With fixed wall traction even a nonradial mixture of the same spectra fails if its pure hot region exceeds 37/317 of the vessel.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The pressure, wall incidence and travel time for newly released energy can be compared with the same pulse.",
+   "boundary": "Smooth kinetic continuation uses a manuscript argument at an unevaluated large scale. Collection and electrical conversion need further physical inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-finite-transport",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "How much thermal transport does the finite burn tolerate?",
+   "lead": "A high-energy tritium tail puts some fuel outside its initially loaded region. The cumulative amount is bounded over each part of the burn.",
+   "metrics": [
+    {
+     "value": "<1%",
+     "label": "Net tritium crossing the initial fuel boundary at the specified large scale"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What can an electric potential do to a thermal spectrum?",
+     "text": "For a persistently isotropic species with an even source, finite electric work cannot turn the hot tritium tail into an empty edge. An explicitly charged stationary two-temperature mixture nevertheless has pressure temperatures of 11.2625 and 0.06495 keV at its two ends.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does any tritium have to cross the initial fuel edge?",
+     "text": "For every positive prefix of the model burn, some tritium crosses the initial outer edge of its support. The protected core still has zero signed flux. Sustained directional symmetry throughout the transition is incompatible with the hot tail and tritium-free cold gas under the stated source law.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much tritium can cross during a finite burn?",
+     "text": "In the hot-core model a sufficiently large admissible dilation with minor reference length at least 5.7 × 10¹¹ m bounds the cumulative net outward tritium at its initial support edge below 1% of the loaded stock at every prefix through the four-percent core burn. Tighter positive allowances can be achieved by dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Thermal particle and energy transport through the transition",
+     "text": "Under the large-dilation kinetic continuation estimate, signed D, T and electron number and kinetic-energy flux densities in the transition are bounded by a constant divided by minor length. Over the finite pulse the cumulative flux divided by an extensive reference stock decays as the inverse square of dilation for a bounded-area family of scaled surfaces.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The lower bound uses positivity of the actual kinetic solution. A causal collar gives an upper bound on particle loss, and the local kinetic comparison also controls signed energy flux in the transition.",
+   "boundary": "The scale and transport model enter each conclusion. The pulse budgets for a physical reactor still require measured or validated transport and wall inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-common-burn",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Does one field support the finite operating point?",
+   "lead": "The dilute-edge pulse maintains the required fuel density, temperature and output for a time fixed before ignition. Its pressure measurements also test whether that same field can be static.",
+   "metrics": [
+    {
+     "value": "1.69",
+     "label": "Minimum absorbed gain over 1.5 seconds in the specified nonradiating kinetic model"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A fixed operating time for the dilute-edge burn",
+     "text": "The dilute-edge kinetic construction meets a fixed 1.5-second operating point with absorbed gain at least 1.69 and gross charged wall incidence below 546 W/m². Lean proves the finite-pulse predicate from the physical moment inputs. Smooth kinetic continuation still requires an unevaluated large dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a static field reproduce the burning pressure profile?",
+     "text": "Throughout the fixed 1.5-second pulse a static equilibrium fitting both pressure measurements within 10 kPa needs a field more than 27 mT RMS from the actual field, under the guide and response bounds. At the four-percent core crossing the gaps exceed 36 mT for the dense edge and 69 mT for the dilute edge.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can cooling preserve the pressure-balanced ignition?",
+     "text": "Bounded cooling per existing alpha cannot regulate the initially ash-free ignition. An alternative fluid model maintains uniform pressure by transferring energy and momentum to a neutral receiver at each reaction. Its dense wall still exceeds the incidence limit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can unresolved magnetic fluctuations support the mean pressure?",
+     "text": "The measured finite-pulse pressure contrast requires over 522 mT RMS magnetic fluctuations if the mean field stays within 1 mT of the guide and only magnetic stress supplies the balance. When both field variations stay below 1 mT, over 109 kPa of averaged work is missing from that balance.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The equilibrium test uses interior measurements. A trial static equilibrium may have different coils, currents and transition pressure.",
+   "boundary": "The smooth kinetic construction uses a large, unevaluated dilation and an insulated specular wall. A reaction-correlated regulator changes the source and retains the dense model's large incident load.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-charge-and-scale",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "What do charge and physical size allow?",
+   "lead": "A spectral comparison constrains the wall power of an isotropic plasma. The proper width of a prescribed density band gives a separate relativistic limit on dilation.",
+   "metrics": [
+    {
+     "value": "28.6 GW/m²",
+     "label": "Lower bound on gross wall incidence for the stated isotropic hot populations"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can net plasma charge keep both thermal species off the wall?",
+     "text": "With persistent lab-frame isotropy for the mobile charges, momentum-even sources and a connected conducting wall, at least one hot charge sign reaches the wall with gross incidence above 28.6 GW/m² under the stated density and temperature floors. The test permits arbitrary net charge and finite momentum support.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How large can a horizon-free plasma collar be?",
+     "text": "In a horizon-free Einstein initial-data realization with an untrapped enclosing boundary, the dense cold collar has proper width below 4.0 × 10¹⁵ m and the common hot band below 4.4 × 10¹⁶ m. A separate flat-space guide calculation counts the stresses of an isolated installation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How little charged power can an anisotropic wall population carry?",
+     "text": "For a locally neutral, specular D/T/e/helium wall trace obeying semiclassical electron occupation, at least 430 kPa normal and at most 481 kPa scalar kinetic pressure require over 100 MW/m² gross charged incidence. The bound allows different ion and electron temperatures and arbitrary angular distributions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Net plasma charge, a cutoff in particle energy and a finite pulse are included in the isotropic test.",
+   "boundary": "An anisotropic transition can evade the incidence argument. The proper-width ceiling assumes an Einstein initial-data realization and leaves a finite range of possible sizes.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-operating-equilibrium",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Can the original harmonic field support an operating plasma?",
+   "lead": "In a filled vessel a harmonic guide in scalar equilibrium requires constant pressure up to the gas side of the wall. Electron occupation limits how much normal pressure charged particles can supply at a given incident power.",
+   "metrics": [
+    {
+     "value": ">100 MW/m²",
+     "label": "Gross charged incidence forced by the pressure of the operating core in the specified wall model"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can any pressure-matched history on the harmonic field meet the pulse target?",
+     "text": "The fixed harmonic field cannot supply both scalar-MHD equilibrium and the declared operating point in a filled vessel with the specified locally neutral, passive kinetic wall trace. The operating pressure forces at least 100.45 MW/m² of gross wall incidence against a 600 W/m² cap, even with anisotropic spectra.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much field change does a low-incidence material wall require?",
+     "text": "A 600 W/m² gross incidence cap limits the weighted mean wall pressure to less than 18.5 Pa in the stated wall model. A static field supporting the operating core must change by more than 19.17 mT in the bore or increase the wall RMS strength by more than 19.17 mT, with no transition pressure measurement.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The exclusion uses the density, temperature and incident power of one history. A separate force test prices a departure from the harmonic guide using only hot-core and wall observations.",
+   "boundary": "The harmonic-field exclusion assumes a locally neutral semiclassical wall trace with passive energy return and kinetic normal stress consistent with the scalar equilibrium pressure. The pressure-budget calculation uses its stated kinetic wall law.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-repair",
+   "eyebrow": "Research · 10 December 2026",
+   "title": "Can plasma currents repair the shaped-wall candidate?",
+   "lead": "A current can balance a pressure gradient at launch. The construction must also deliver the observed pressure rise on the same field history, with a measured edge and a finite electric drive.",
+   "metrics": [
+    {
+     "value": ">7.4 mT",
+     "label": "Magnetic change required between ignition and 1.5 seconds for the measured hot and cold pressure changes"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can an axisymmetric current core match the prescribed wall?",
+     "text": "The Fourier wall excludes a nonzero laboratory-axisymmetric vacuum exterior in the stated weak-shaping range. A localized smooth equilibrium attains arbitrary positive pressure contrast, but its field vanishes on the plateaus and its hot volume fails the operating pressure and wall tests.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much parallel current must a pressure gradient drive?",
+     "text": "On either irrational marked torus a pressure gradient forces parallel current. Its mean-zero profile approaches a cosine as shaping weakens. Rational surfaces impose a distinct orbit-average condition whose failure on a dense set is open.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a finite-thickness kinetic current layer sustain the burn?",
+     "text": "The planar Vlasov moment equations bound the departure from gyrotropy needed to reach a vacuum edge. A sheared positive scalar-pressure solution uses a populated exterior. In a curved layer of buffered radius ratio at most 1.0081 with fixed endpoint tractions, the modeled burn needs over 372 kPa while the 5.2 T magnetic fields can supply less than 350.5 kPa.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a preloaded magnetic field change fast enough during the finite burn?",
+     "text": "The homogeneous hot model exceeds 637 kPa at 1.5 s. Fitting the pressure change requires over 7.4 mT of magnetic motion even when the field already carries current at ignition. Two endpoint fields with the specified spatial derivative limits require more than 172 kV/m of time-mean RMS electric field at the geometric scale.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "An exact compact current shell, the pressure-driven currents on the marked tori and a finite-thickness kinetic layer each give a different test of a proposed repair.",
+   "boundary": "The pressure-growth calculation uses the stated closed D–T kinetic model. A different pressure regulator, a larger inductive drive or a different current distribution changes the measured inputs.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-dilute-launch",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "The prescribed pressure transition excludes every smooth equilibrium field",
+   "lead": "The initial hot core and dilute edge are joined by concentric circular pressure surfaces. On this curved toroidal band, Hodge theory fixes the angular dependence of the field, and three measurements of the normal force contradict a nonzero pressure slope.",
+   "metrics": [
+    {
+     "value": "240.326 kPa",
+     "label": "Minimum peak error of a constant pressure at launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can any magnetic field support the prescribed pressure transition?",
+     "text": "At ignition the prescribed pressure varies across concentric circular tori. Surface Hodge theory and three normal-force readings exclude every smooth scalar-MHD equilibrium on this preparation, including fields with arbitrary currents. A warped axisymmetric flux solves the local equilibrium equation.",
+     "status": "Fixed launch excluded",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the burning plasma keep its harmonic field after launch?",
+     "text": "For the prescribed dilute launch, a smooth self-consistent evolution has a nonzero fourth time derivative in one whole-field measurement. The harmonic field departs on arbitrarily short intervals at every finite dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the fixed launch be a scalar-pressure equilibrium?",
+     "text": "The fixed hot core and dilute edge exclude static scalar-pressure balance on the prescribed harmonic field at ignition. Every constant pressure has peak error of at least 240.326 kPa, independently of device size or wall physics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The two initial pressure measurements settle the fixed candidate at every size. A separate magnetic measurement detects the start of the kinetic response.",
+   "boundary": "Changing the pressure surfaces changes this conclusion. An explicit warped axisymmetric flux solves the local equation. Matching the marked stellarator and evolving its fuel and fields remain open.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-interior-equilibria",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which pressure surfaces can the bore support?",
+   "lead": "An explicit warped profile gives a rigidity theorem. Allowing the surfaces to adjust produces a smooth hot core with the measured pressure contrast.",
+   "metrics": [
+    {
+     "value": "5.12 T",
+     "label": "Upper field bound inside the constructed bore"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which pressures fit the explicit warped magnetic surfaces?",
+     "text": "On the polynomial warped tori, every regular scalar-pressure equilibrium has affine pressure in the flux label. At the dilute operating contrast a transition between the two prescribed levels would need more than 3.06 T poloidal field.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A smooth hot core with a current-free cold collar",
+     "text": "A smooth equilibrium inside the circular bore realizes the actual hot and dilute pressure plateaus, 5 T on its axis and less than 5.12 T throughout, at sufficiently small curvature. Its cold collar is current free. The two prescribed transforms and the vessel boundary still need matching.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many turns does the smooth finite-pressure core produce?",
+     "text": "For the specified smooth pedestal on the radius-0.90 bore, elliptic comparison and horizontal force balance bound the poloidal field from below. In the checked regular mark bands at the original repeat floor the lifted winding exceeds 130,000, outside both prescribed values.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "Reproducing the two original marked rotations and matching the outer wall require additional conditions.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-pressure-matching",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a current sheet or a weak equilibrium close the outer gap?",
+   "lead": "A free sheet on a surface of revolution propagates rotational symmetry into vacuum. Rougher three-dimensional equilibria can preserve the marks at a quantifiable energy cost.",
+   "metrics": [
+    {
+     "value": "14.91 MJ/m³",
+     "label": "Minimum full-chamber magnetic energy at the retained cut flux"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A free sheet cannot join the axisymmetric core to the shaped vacuum wall",
+     "text": "On a smooth torus of revolution a smooth closed magnetic trace with axisymmetric strength inherits rotational symmetry. The original wall excludes its nonzero axisymmetric vacuum continuation under the stated packet tests. A positive free pressure jump cannot match a zero-pressure vacuum by this route.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A weak pressure equilibrium preserving both original marks",
+     "text": "A bounded-domain construction yields a continuous weak pressure equilibrium on the entire vessel with both original magnetic traces, conditional on the described chamber extension. Constancy of total pressure on its boundaries forces equipartition of integrated magnetic energy.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "The finite pulse cannot pay for a full constant-traction chamber",
+     "text": "At 4.999 T retained flux, filling the vessel with constant-total-pressure chambers costs more than 14.91 MJ per cubic metre. A 1.5-second closed pulse with 12 MJ/m³ available initially and the stated reaction ceiling supplies at most 14.529 MJ/m³.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "An exterior with distributed currents and varying total boundary pressure requires a different calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-equilibrium-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can equilibrium be maintained during the measured burn?",
+   "lead": "The pressure and its production can be measured on the same pulse as the field. An interior cold collar also makes its surrounding stress measurable.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Entire predeclared operating gate tested"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A radial launch cannot stay in scalar equilibrium through ignition",
+     "text": "Variable initial pressure on a complete circular band rules out smooth equilibrium at ignition. If initial pressure is constant and its production varies radially, independently chosen smooth static fields at times approaching ignition require unbounded magnetic energy under the stated regularity.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "No static slice inside a causally protected cold collar",
+     "text": "In the protected pulse an interior cut still has its cold vacuum-reference traction. Throughout the 1.5-second gate a static fit to the measured hot pressure would require over 546 kPa of additional horizontal traction moment per unit enclosed volume. This permits arbitrary finite-energy fields and balanced internal sheets.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the cold gas maintain a force-free current in the outer layer?",
+     "text": "For an initially neutral cold mantle with zero initial electric field and isotropic charge-weighted second velocity moment, the prescribed relaxation makes a nonzero force-free current incompatible with a magnetic field fixed on any positive interval, under the stated conducting boundary conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state which physical reductions are manuscript arguments and which implications Lean checks.",
+   "boundary": "The radial-family result uses smooth pressure response. The cold-collar result allows weak equilibrium and balanced sheets but requires its measured traction.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-cold-current-duration",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a dilute cold gas hold a steady current?",
+   "lead": "Two angular components of the deuteron and electron distributions cancel the initial current loss in a magnetized periodic slab. Their subsequent motion produces a pressure difference with bounded storage.",
+   "metrics": [
+    {
+     "value": "25.2 ps",
+     "label": "Upper limit on a static interval for the compensated 5 T slab preparation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Cold particles can cancel the initial collisional current loss",
+     "text": "In a flat periodic 5 T helix, a smooth deuteron and electron preparation cancels the initial current derivative while preserving its total pressure tensor. A signed component of the magnetic field departs at fourth order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How long can the cold gas maintain the static helix?",
+     "text": "In the periodic cold 5 T benchmark, static field maintenance with zero electric field ends before 50.4 ps for arbitrary angular spectra at the measured energy. The pressure-isotropic launch gives 25.2 ps. A separate tensor test retains the current, geometry and boundary fluxes of a curved mantle.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The time estimate allows arbitrary higher velocity harmonics and uses a finite kinetic-energy bound.",
+   "boundary": "The numerical time limit is for a periodic helix in the stated collision model. Applying the curved-vessel test requires its actual kinetic boundary fluxes and current geometry.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-original-marks",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What does keeping the original magnetic tori require?",
+   "lead": "The measured tangent planes test the pressure core. The rotation on a torus fixes a magnetic period in the vacuum outside it. A reacting pulse supplies a separate test of the forces on the wall.",
+   "metrics": [
+    {
+     "value": "4 points",
+     "label": "Samples at one cylindrical radius and height on each magnetic torus"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much current does a smooth mantle need?",
+     "text": "Outside the pressure core, closing the shaped wall with a normalized magnetic change of order ε requires a parallel-current factor bounded away from zero. The estimate allows smooth thin layers and fields that break cell symmetry.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A measured rotation determines a vacuum period",
+     "text": "One retained signed winding fixes the vacuum exterior up to field strength. Any single free pressure sheet below this mark has zero pressure jump when its core is also current-free. Adjusting a harmonic period realizes nearby rotations on the same marked torus.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What survives during a burn on both magnetic tori?",
+     "text": "The supported ideal equilibrium admits 480.65 kPa if the guide and liner can vary. A separate smooth modeled pulse preserves both marked rotations through 3% fuel burn before 10.75 s. Its core pressure rise exceeds 553 kPa and violates static equilibrium at the burn gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Four tangent planes test each original magnetic torus",
+     "text": "Four points on each original torus exclude every axisymmetric candidate field there, for any proposed current and winding. They bound the peak three-dimensional correction at the measured radius, inside the five-tesla pressure core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A smooth modeled burn retains the two original rotations to three-percent fuel consumption.",
+   "boundary": "Static force balance at burn, the original five-tesla operating point and the thermal readouts require one shared field and plasma history.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-nominal-ideal",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the original tori carry the nominal pressure?",
+   "lead": "A freely moving pressure interface beyond the two marked tori permits an extra exterior magnetic current. A conducting liner close to that interface stabilizes the ideal perturbations.",
+   "metrics": [
+    {
+     "value": "5.12 T",
+     "label": "Upper bound in the plasma and adjacent vacuum at 480.65 kPa"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A pressure sheet at the specified 5 T guide strength",
+     "text": "With a supported winding and a sufficiently close conducting liner, an ideal equilibrium preserves both original tori at 5 T guide normalization and 480.65 kPa. The field in the plasma and neighboring vacuum stays below 5.12 T. The standoff and allowable shaping are existential.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Two magnetic surfaces fix the vacuum traction",
+     "text": "If the annulus from the inner mark through the outer mark to the wall is current-free, both geometric marks fix the vacuum field up to strength, even with free winding. Bounded external strength excludes a fixed positive mean pressure excess inside, for arbitrary core currents and cut flux at sufficiently weak shaping.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A smooth current moves both original magnetic surfaces",
+     "text": "A small constant force-free factor yields a smooth, ideally stable, uniform-pressure state on the original rigid vessel with both rotations on nearby surfaces. A signed normal Fourier component forces both original geometric tori to move.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes give the operating hypotheses, analytic derivations and Lean evidence.",
+   "boundary": "The required clearance is positive but unquantified. The exterior winding, kinetic current layer and burn require further physical data.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-hot-thermal-orbits",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much of the hot plasma can leave during a pulse?",
+   "lead": "Thermal birth positions, momenta and observation time enter each loss estimate. Changes of magnetic well and scattering have different effects on first crossings of a measured surface.",
+   "metrics": [
+    {
+     "value": "15 keV",
+     "label": "Initial temperature of each thermal species in the prescribed pressure-core experiments"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How well changes affect finite-time particle loss",
+     "text": "A finite pulse can tolerate radial drift and changes of magnetic well. Correcting the action by one offset per well gives a first-hit bound. Cycle sums determine the smallest uniform transition discrepancy in a finite table.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Thermal orbits in the 15 keV pressure core",
+     "text": "At 5 T guide normalization and 480.65 kPa, fewer than 0.96% of tritons and 0.066% of electrons first exit the core in 16 s in the collisionless prescribed-field experiment, including the high-energy tails of their 15 keV spectra.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Pitch scattering in the 15 keV pressure core",
+     "text": "At one isotropic direction reset per second, fewer than 1.97% of tritons first exit the 5 T core in 1.5 s. Continuous angular diffusion at the same first-moment relaxation rate gives a 2.72% bound. These are prescribed-field elastic-scattering tests.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "First triton arrivals at a close conducting liner",
+     "text": "A 15 keV hot triton trace cannot maintain an exact sharp vacuum edge under bounded collisionless forces, even with singular sheet carriers. On a stable close-liner selection, first triton arrivals in one nanosecond exclude a 190 MW/m² gross incidence ceiling.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes give the operating hypotheses, analytic derivations and Lean evidence.",
+   "boundary": "The species experiments use prescribed electromagnetic fields. Their first-exit fractions and kinetic energy weights do not specify the heating and electric output of a reacting pulse.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-thermal-liner",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much room does the operating plasma edge need?",
+   "lead": "The magnetic period fixes the current across a meridional section. The material standoff also sets the space available to a helical interface perturbation and to energetic particle orbits.",
+   "metrics": [
+    {
+     "value": "8 MA",
+     "label": "Lower bound on the toroidal current required at the wide pressure interface"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A smooth thermal pressure transition with bounded wall power",
+     "text": "An exact neutral planar kinetic equilibrium matches the two field traces of the operating branch as asymptotes. A specular wall 41 cm beyond half pressure receives less than 15 W/m² from the full thermal spectra of deuterons, tritons and electrons.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How quickly can a thermal tail reach the vacuum?",
+     "text": "An isotropic hot triton population on any positive-volume interior subset reaches the enclosing vacuum with positive mass within 14 ns in the prescribed 5.12 T magnetic experiment. The selected high-energy cohort has probability below three times exp(−120000) at 15 keV.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much plasma current fits in the liner gap?",
+     "text": "The fixed wide sheet requires over 8 MA. A 40 μm annular section with nominal charge inventory can carry less than 6.83 MA. At the same density a carrier-only repair needs more than 47 μm even at the causal speed limit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can liner clearance stabilize the hot sheet and protect the wall?",
+     "text": "At sufficiently weak shaping every fixed positive minimum gap admits a full-device ideal kink on the nominal wide sheet. If the liner instead comes within 5 μm and its local slope is at most 0.004, the 15 keV launch violates the gross incident-power limit near that point.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The proofs compare the measured magnetic periods, kinetic populations and material limits at the specified five-tesla operating point.",
+   "boundary": "The smooth kinetic construction is planar. The kink and prompt-incidence exclusion is for the sharp sheet, under the stated clearance and thermal-launch hypotheses.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-uniform-tilt",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which exterior field direction leaves room for a stable liner?",
+   "lead": "The core pressure and its two magnetic markings stay fixed as the exterior rotation changes. Each test uses perturbations on the entire device.",
+   "metrics": [
+    {
+     "value": "19 mm",
+     "label": "Certified stable cylindrical clearance at an exterior rotation of one over the square root of six"
+    }
+   ],
+   "cards": [
+    {
+     "title": "An improved helical test rejects the second tilt",
+     "text": "A low-degree helical displacement excludes the second exterior rotation at every fixed minimum clearance in the weak-shaping limit. The trial changes sign at a third rotation while the nominal compression margin persists.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which tilts stabilize the entire cylindrical spectrum?",
+     "text": "At the nominal pressure, a rotation of one over the square root of six admits a 19 mm cylindrical liner gap. A second rotation admits 5 mm. The ideal energy estimates cover all axial periods and meridional harmonics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A stable positive clearance on the actual shaped vessel",
+     "text": "At the third tilt, one positive liner clearance independent of sufficiently weak shaping preserves the two marks, 5 T guide, 480.65 kPa pressure and full-device ideal stability. For a full thermal launch under the stated rate and density bounds, no pulse duration gives both literal vacuum and absorbed break-even.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The curved analytic continuation yields one positive physical standoff independent of sufficiently weak shaping.",
+   "boundary": "The curved clearance is unquantified. The density and reaction assumptions enter the finite-pulse gain test separately.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-stable-thermal-edge",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which particle distributions protect the operating wall?",
+   "lead": "The edge temperature, incident kinetic power and material temperature are three independent measurements. A thermal distribution with small density can still be hot.",
+   "metrics": [
+    {
+     "value": "0.1 keV",
+     "label": "Species edge pressure-temperature ceiling in the tested operating specification"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A cold populated edge on the smooth planar pedestal",
+     "text": "The bare thermal pedestal exceeds the 0.1 keV edge ceiling. Adding neutral 1 eV gas and adjusting the hot preparation meets the core density and temperature floors, an edge temperature below 0.0111 keV, and incident power below 15.0012 W/m² in one stationary planar slab.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much power reaches the stable liner?",
+     "text": "On the curved 15 keV sharp launch, 195–255 keV tritons exceed 800 W/m² of gross incidence within 9.1 ns across gaps up to 19.05 mm. Shorter pulses cannot repay startup under the stated reaction and inventory bounds. Every pulse duration fails the operating specification.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A thermal transition at the stable field orientation",
+     "text": "Two canonical momenta and a neutral cold population give an exact planar current layer at the stable branch's end fields. The same slab meets the nominal hot floors, keeps all three edge temperatures below 0.020 keV and limits gross wall incidence to less than 27 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium.",
+   "boundary": "A finite three-dimensional reacting current layer must satisfy its own particle, field, stability and gain equations.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-reacting-front",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does the smooth reacting layer pass the same equilibrium test as the pulse?",
+   "lead": "A reacting core and a thermal current layer share one curved magnetic field. Their energy, pressure and wall readings can be tested through the full pulse.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Duration of the modeled pulse with absorbed gain at least 1.69"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A reacting current layer on the actual curved vessel",
+     "text": "A sufficiently dilated curved pulse reaches absorbed gain 1.69 over 1.5 s. Its thermal current layer fails scalar force balance throughout that same interval, even after time averaging. Retained products independently give more than 34 kPa excess mean pressure at the gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which endpoints survive on a filled kinetic cylinder?",
+     "text": "A sufficiently broad cylinder realizes the 5 T axis and both prescribed wall-field components, with edge temperatures below 0.020 keV and gross incidence below 27 W/m². Exact zero enclosed current forces zero rotation on its circular marks.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Why two planar momentum populations cannot follow the shaped interface",
+     "text": "The two cutoff populations cannot keep their prescribed form on any open patch of the actual curved interface through a collisionless pulse, even with variable weights, directions and offsets. Principal curvature gives a quantitative lower bound on the kinetic residual coefficient.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "The trace pressure of the two-momentum front fails scalar equilibrium",
+     "text": "Two interior cuts of the exact planar D/T/e front differ by more than 100 Pa in scalar normal traction. A divergence-free scalar fit to a specified square prism must change its measured face tractions by more than 100/3 Pa somewhere.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The existence proof uses a sufficiently large dilation with no evaluated upper size. The pulse fails the static scalar pressure condition throughout the gate.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-isotropic-carriers",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which particle distributions support the measured scalar pressure?",
+   "lead": "A distribution odd in momentum can carry current while its contribution to pressure vanishes. Geometry and the enclosed current then decide which constructions survive.",
+   "metrics": [
+    {
+     "value": "491 W/m²",
+     "label": "Upper gross wall incidence in the two explicit affine thermal examples"
+    }
+   ],
+   "cards": [
+    {
+     "title": "An isotropic kinetic slab and an unstable round cylinder",
+     "text": "An exact finite slab meets the magnetic and thermal end conditions, has isotropic pressure and minimizes the ideal potential energy. A 600 W/m² cap forces its width above 46 million m. The filled cylindrical version has an ideal interchange instability.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A hot toroidal equilibrium and the current enclosed by its core",
+     "text": "A smooth axisymmetric solid torus has an isotropic hot core, below 0.035 keV at the material wall, less than 491 W/m² incident power and an all-time orbit bound. Every regular meridian encloses plasma current, exceeding 2.24 × 10¹⁴ A at the hot-core boundary.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an angular dipole carry plasma current on the original wall?",
+     "text": "The original wall and each original magnetic mark have no nonzero tangent ambient conformal field. A neutral gas on the specular equipotential wall with electrostatic force and at most angular dipoles cannot sustain a dipolar plasma current on any positive interval under the specified source law.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which higher angular harmonics can carry a stationary current?",
+     "text": "In the original fixed vacuum guide, a source-free population with isotropic even angular distribution cannot sustain a hot core and cold edge on any open time interval with zero electric field and a specular wall. The proof allows arbitrary odd angular harmonics.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How thin can a current layer be under scalar pressure balance?",
+     "text": "With the measured nominal hot and cold moments, a stationary planar scalar equilibrium needs more than 1.1 mm even if its particle stress is anisotropic. An exactly gyrotropic layer would have to supply over 32 Pa (T m)² of the wall fourth moment from particles above 2 TeV under the 600 W/m² gross bound.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The positive equilibria occupy auxiliary geometries. Each negative result specifies its kinetic and geometric hypotheses.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-trace-thermal-equilibria",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a cold wall coexist with scalar force balance?",
+   "lead": "Two positive kinetic constructions balance the measured planar pressure. Closing the rotating layer around a reacting core tests how long this pressure balance can persist in a toroidal pulse.",
+   "metrics": [
+    {
+     "value": "0.02 W/m²",
+     "label": "Upper gross incidence at the cold outer cut of the slab with both prescribed field vectors"
+    }
+   ],
+   "cards": [
+    {
+     "title": "A stationary current between two genuine thermal reservoirs",
+     "text": "A neutral D/T/e layer connects the full hot and cold relativistic spectra with measured scalar pressure in exact force balance. A finite outer cut has incidence below 1 W/m². The two magnetic end strengths are attained asymptotically with a fixed direction.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A thermal layer matching both tilted field vectors",
+     "text": "One finite planar D/T/e equilibrium realizes both prescribed field vectors at its cuts, exact scalar force balance and the hot core floors. Its outer cut stays below 0.002 keV and 0.02 W/m². Its ideal potential energy is minimal for the stated slab displacements.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A kinetic wall test with unrestricted wall pressure anisotropy",
+     "text": "On the fixed harmonic guide a 600 W/m² mean wall cap excludes a stationary state even with anisotropic wall stress if the specified hot core has vertical stress at least 0.3% of its scalar pressure. At the stated endpoint pressure and inventory bounds a 1.5 s pulse with an isotropic core requires a minor length above 135.5 km.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Closing the rotating thermal layer around a reacting core",
+     "text": "The closed shaped-wall pulse matches initial core and collar pressures, carries ordinary layer current and reaches an absorbed gain of at least 1.69 in 1.5 s. Loss of thermal fuel forces a negative normalized equilibrium virial after ignition, below −1470 Pa at the gate. Including fast charged products gives the opposite sign there. The launch derivative excludes uninterrupted static equilibrium at any finite size admitting this preparation and its smooth evolution.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Where the reacting core loses force balance",
+     "text": "In the reacting N-346 pulse, peak radial stress divergence times minor length exceeds 62.8 kPa for thermal pressure alone. The force after time averaging over 1.5 s still exceeds 29.2 kPa on that scale. Both bounds are independent of the major radius.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "At 1.5 s the localized scalar force times minor length exceeds 62.8 kPa for the surviving thermal fuel. Averaging the stress over the entire pulse leaves a lower bound of 29.2 kPa on that scale.",
+   "boundary": "The size needed for the curved kinetic construction has no evaluated upper bound. Different core loading, energy deposition or dynamic equilibrium would require a new calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-kinetic-stress",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What pressure can particles actually support?",
+   "lead": "The sharp sheet needs its own carrier stress. On the smooth harmonic guide, a distribution can pass the launch readouts while fusion changes its pressure balance.",
+   "metrics": [
+    {
+     "value": "994 kA/m",
+     "label": "Lower bound on surface current for the ideal tilted sheet"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can particles carry the ideal surface current?",
+     "text": "The sharp N-330 field needs over 994,000 A/m of surface current. Full kinetic scalar pressure excludes massive singular carriers on any slice. A separate curvature test excludes a time-dependent carrier sheet when the actual bulk normal traction matches the prescribed jump.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which flux can replace thermal fuel pressure at ignition?",
+     "text": "Any angular distribution on an undriven cut with vanishing trace flux and fixed boundary traction has an ignition obstruction under the selected reaction. At the nominal event count the thermal trace debit exceeds 1,550 J/m³ per hot volume. Ordinary signed kinetic-energy flux alone does not determine the trace flux.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How small can vertical stress be on the shaped wall?",
+     "text": "On sufficiently weak members of the actual shaped family there are positive divergence-free tensors with constant scalar pressure and arbitrarily low normal wall stress. At 480.65 kPa one example has vertical stress below 0.02 Pa throughout the inner 0.60 minor radii.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "A cold kinetic wall at constant scalar pressure",
+     "text": "A neutral current-free collisionless slab has scalar pressure 480652.9902 Pa, hot core readings and two cold walls below 600 W/m². Rotating the reservoirs onto the actual marked guide gives the same initial readouts. Starting the selected reaction separates the hot and cold pressure derivatives and excludes maintained scalar equilibrium for that loading.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A static tensor on the shaped vessel and an exact kinetic slab clarify which measurements exclude a plasma loading.",
+   "boundary": "Stationary kinetic continuation on the three-dimensional wall requires control of the particle distribution and its boundary derivatives.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-specular-curvature",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "When does the curved wall force an isotropic pressure?",
+   "lead": "The magnetic field and the specular reflection law sample four particle velocities at each wall point. A mixed curvature of the actual harmonic field constrains its angular distributions.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Whole-wall mean limit on gross incident particle energy"
+    },
+    {
+     "value": "1144 W/m²",
+     "label": "Lower bound on whole-wall mean gross incidence from the paired patch with local collisions"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which distributions can reflect from the original curved wall?",
+     "text": "For the sufficiently weak fixed shaped-wall family, smooth specular evolution with a population gyrotropic in a wall collar at one time forces isotropy of its wall trace. With all charged populations of this form and the stated neutral semiclassical wall law, the original harmonic scalar-pressure branch exceeds the 600 W/m² gross wall limit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much departure from gyrotropy does the curved wall require?",
+     "text": "On a positive fraction of the original wall the 600 W/m² mean gross cap requires a quantitative departure from gyrotropy in the normal stress or in the kinetic transport derivative. The curvature scale enters explicitly, so a bound on distribution values alone cannot test this condition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can the distribution at a specular wall sustain?",
+     "text": "On the original harmonic guide, a smooth collisionless trace gyrotropic only at the wall throughout an interval must be isotropic there. The qualifying operating point exceeds 104 MW/m². An endpoint test also excludes certain pulses with gyrotropy only in the time-averaged even distribution.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Do local collisions change the curved-wall verdict?",
+     "text": "Independent of the local collision rate, gyrotropic material traces of all participating populations through an operating interval force isotropy on a certified patch. With the specified neutral semiclassical wall, its contribution alone places the whole-wall mean gross incidence above 1144 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A gyroangle-independent distribution at the material over an interval forces isotropy on a patch where local collision sources agree after rotation. The rest of the wall can contribute zero and the operating limit is still exceeded.",
+   "boundary": "The result requires the kinetic equation to extend to grazing velocities on the actual wall. General gyroangle-dependent wall distributions and nonlocal surface sources remain open.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-angular-power",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How tangential must the wall population be?",
+   "lead": "The material power cap constrains angular populations even at one instant. Transporting a low-power nongyrotropic population into the actual curved wall collar exposes a separate incompatibility with the frozen magnetic field.",
+   "metrics": [
+    {
+     "value": "99.93%",
+     "label": "Minimum fraction of kinetic trace carried within 3.59 degrees of the tangent plane at the operating readout"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the wall plasma can have isotropic thermal pressure?",
+     "text": "At the qualifying 600 W/m² readout, more than 99.93% of kinetic trace must lie within 3.59 degrees of the tangent plane. Even an isotropic angular subpopulation can supply less than 0.01789% of the total trace pressure. The bounds allow arbitrary angular distributions elsewhere.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a distribution avoid grazing and carry the wall pressure?",
+     "text": "A neutral, smooth stationary test-particle collar on the actual curved wall can have low incident power and vanish near grazing. Its interior current has a nonzero normal derivative at the material, which rules out a self-consistent realization with the prescribed harmonic field.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can separately drifting thermal species support the cold wall?",
+     "text": "Wall-tangent species drifts allow less than 18.47 Pa of mean proper thermal pressure at 600 W/m² when each population is isotropic in its own rest frame and the electron gas has one such frame. With material-frame edge thermometry under the stated 100 eV cap, a single isotropic electron rest population also excludes D/T ions with arbitrary angular distributions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The wall tests now distinguish angular pressure, proper thermal pressure carried by drifting species, and the current produced inside the material collar.",
+   "boundary": "Gyroangle-dependent, evolving populations with a different current or pressure supply still require a common kinetic and equilibrium construction.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-collision-refill",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What can a cold population sustain at the curved wall?",
+   "lead": "An exact kinetic collar supplies its own magnetic field. Specular curvature, collision-induced wall power and averaged electron thermometry test different requirements of the same design.",
+   "metrics": [
+    {
+     "value": "3 ns",
+     "label": "Time at which the dense collisional preparation already violates its 600 W/m² limit"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How quickly do collisions refill the incoming wall directions?",
+     "text": "In the dense cold D/e preparation, energy-conserving relaxation at one inverse second forces wall incidence above 750 W/m² at 3 ns on sufficiently weak or dilated members under the specified clearance. A separate 0.63 m source measurement tests arbitrary pre-existing angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the curved wall population produce its own magnetic field?",
+     "text": "A positive-width stationary Vlasov–Maxwell collar realizes the low-power material distributions with its own magnetic field. At a convex patch the scalar pressure derivative times the minor length exceeds 432587 Pa in magnitude while the wall current vanishes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Do averaged edge temperatures still rule out a thermal electron gas?",
+     "text": "Even with varying electron drift and only ratios of whole-gate pressure and density means, one electron rest frame with a radial distribution requires gross incidence above 920 W/m² at the operating pressure. Ion directions may vary freely under the stated temperature budgets.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can narrow particle beams stay confined at fixed minor radius?",
+     "text": "For every fixed finite pulse and minor length at least 1 mm, sufficiently weak original members retain the collisionless hot-core and cold-wall readouts in the prescribed guide. The excursion estimate permits arbitrarily many specular returns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Collisionless trajectories can carry the hot and cold readouts at a fixed minor length on sufficiently weak members.",
+   "boundary": "The self-consistent collar fails scalar equilibrium. The collisionless trajectory result uses the prescribed guide. Neither supplies a reacting equilibrium.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-grazing-collar",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How far can a grazing population preserve pressure?",
+   "lead": "A material population with occupied grazing velocities can satisfy additional pressure and magnetic derivative conditions. Transport into the volume gives independent restrictions.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Gross incidence ceiling used to test the material preparations"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can particles at grazing cancel the material force error?",
+     "text": "An exact kinetic collar with nonzero grazing population has zero material force and zero current gradient. The first chosen distribution fails the next scalar force derivative at every size. A second can match it, but every fixed nonconstant angular profile of the stated family fails on sufficiently dilated copies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which wall distributions can sustain constant pressure in a spherical billiard?",
+     "text": "In a stationary field-free ball, uniform volume pressure fixes the reversal-even angular trace and excludes the wall-power cap. An exactly self-consistent, low-power, isobaric open spherical collar shows why extending the pressure condition to the interior matters.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can slow electrons refill the wall flux in a submicrometre gas layer?",
+     "text": "On sufficiently weak original members, a 0.83 micrometre gas layer with the stated cold raw particle readings and slow total flow forces more than 610 W/m² over the full 1.5 s gate. Electrons below 0.32 eV suffice independently of the initial angular distribution.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can short grazing flights determine about angular wall spectra?",
+     "text": "On the sufficiently weak shaped guide, short collisionless flights force a continuous wall spectrum symmetric about the material normal to be constant on a band of grazing angles. Analyticity in pitch then forces isotropy and over 104 MW/m² at the operating pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The curved kinetic collar matches material force and current. Short flights on the torus rule out analytic angular spectra symmetric about the wall normal at the operating pressure.",
+   "boundary": "The spherical free-flight comparison has different dynamics from the shaped magnetic torus.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-angular-evolution",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How do rotating beams evolve on the torus?",
+   "lead": "Two rotating particle populations realize a smooth, low-power launch. The sphere of wall normals and the torus geodesic flow determine which angular descriptions can persist.",
+   "metrics": [
+    {
+     "value": "597 W/m²",
+     "label": "Upper bound on gross incidence of the two-axis launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much angular detail does a low-power wall require?",
+     "text": "At the operating pressure and power cap, a positive aggregate angular polynomial of degree at most 1,313,269 cannot carry the measured wall trace. The shellwise exclusion reaches degree 1,412,945. Smooth collisionless grazing traces of uniformly finite degree are stationary geodesic integrals on the torus.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can rotating two particle populations achieve?",
+     "text": "Two rotated populations give a smooth angular loading below 597 W/m². The first fails scalar force balance at the actual curved wall. A revised loading matches that force there and requires infinitely many angular harmonics at all but countably many times of a smooth collisionless pulse. A Chern-class argument gives the same degree obstruction for nonconstant finite-degree grazing laws that depend on position only through the wall normal.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the material admit a local continuous isometry?",
+     "text": "On sufficiently weak members of the actual shaped family, intrinsic curvature and its gradient exclude a nonzero local Killing field on any open part of the wall. A source-free grazing trace with the stated persistent symmetry therefore excludes nonconstant single tangent-axis profiles in the tested class.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A positive two-beam profile fails the material force test. Adjusting its value on the beam axis restores that derivative. Arbitrarily high angular harmonics then appear on any smooth source-free collisionless history.",
+   "boundary": "Later launch tests exclude smooth evolution of the repaired lobes in the specified collisionless and thermal-relaxation models. A weak prescribed-field solution can maintain the finite-gate wall readings.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-curvature-force",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What does a curved wall require of the pressure?",
+   "lead": "A kinetic magnetic collar can match any prescribed number of material force derivatives. A second test integrates the curvature of the pressure-weighted angular distribution.",
+   "metrics": [
+    {
+     "value": "495 kW/m²",
+     "label": "Whole-wall gross power floor if the convex angular gas meets scalar force balance on the specified elliptic patch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the tuned magnetic collar keep scalar force balanced?",
+     "text": "Every fixed nonconstant common angular aperture in the tuned collisionless collar fails a finite scalar-pressure derivative on the actual curved wall at every size. For any chosen finite derivative order, a different positive aperture passes all tests up to that order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does a low wall flux force the gas to have small drift?",
+     "text": "Two cold neutral layers with zero current and opposite bulk drifts leave less than 0.00007 W/m² in any common electron gain profile. A separate moving material population exceeds 100 m/s in momentum per rest-mass density with incident power below 597 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How does angular convexity affect force at a curved wall?",
+     "text": "For a reversal-even gas, convexity of its pressure-weighted angular density as a function of tangential momentum direction forces either a scalar-force error on an elliptic wall patch or isotropic stress there. At the operating pressure the resulting whole-wall mean is at least 495 kW/m² on sufficiently weak members.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Every fixed nonconstant common aperture in the tuned magnetic collar fails at some finite order on the actual wall.",
+   "boundary": "The collisional exclusion requires a measurement of gas flow. Opposite drifts can leave a negligible common collision gain.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-launch-compatibility",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which wall populations can start a finite pulse?",
+   "lead": "Near a grazing trajectory, specular reflection constrains the angular population and its derivatives before the plasma moves appreciably.",
+   "metrics": [
+    {
+     "value": "Any positive duration",
+     "label": "Gate lengths excluded for the repaired two-beam launch under the stated kinetic hypotheses"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the repaired two-beam preparation start a pulse?",
+     "text": "The repaired beams cannot start a smooth collisionless pulse of any positive duration on the sufficiently weak shaped wall, for every degree and orientation. A zero in the launch spectrum would propagate along a straight line trapped on the compact material.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which fixed angular prescriptions admit a smooth launch?",
+     "text": "Every fixed nonisotropic analytic angular law depending on wall position through its normal and shared by one species over an open momentum band fails as a smooth collisionless launch on sufficiently weak members. This includes positive mixtures of repaired lobes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can collisions rescue the repaired beams at ignition?",
+     "text": "The repaired two-beam loading also fails smooth Maxwell–BGK launch under the stated initial field and specular wall conditions. The argument admits a smooth positive common relaxation rate and unrestricted later angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can retuning the beam axes and weights evade the launch test?",
+     "text": "For a compact family of repaired angular spectra with a uniformly positive average second pitch coefficient, retuning the weights and axes as the shaping changes cannot produce smooth launches on arbitrarily weak members. A nonzero helical mode detects the discrepancy.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The second boundary condition excludes both repaired beams. Transport around spherical meridians excludes fixed nonisotropic analytic prescriptions of the stated class. Comparing two phases within a single physical cell also tests beam families whose axes and weights change with the vessel.",
+   "boundary": "The shape threshold can depend on the angular law. Unrestricted momentum-dependent or nonsmooth spectra require separate evidence.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-weak-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does the weak pulse keep its wall power below 600 W/m²?",
+   "lead": "The repaired beams give a 15 keV protected core and a low-power wall in the prescribed collisionless field. The same exterior responds differently when collisions scatter electrons.",
+   "metrics": [
+    {
+     "value": "1 ns",
+     "label": "Time by which the specified reacting and collisional exterior exceeds the wall cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can opposite gas drifts suppress returning electrons?",
+     "text": "Electron gains with the specified very cold proper temperature and bulk speeds of 92.5–93.5 km/s, in arbitrary directions, force mean gross wall incidence above 845 W/m² on sufficiently weak members. The gain measurement need extend only 1.5 nm into the gas.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What happens to wall heat if smoothness at grazing is relaxed?",
+     "text": "An exact weak collisionless history for the prescribed magnetic guide can start from the repaired two-beam family and keep wall power below 600 W/m² for any fixed finite gate at sufficient energy and dilation. The associated collar moments can approximate the prescribed pressure and temperatures.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the weak low-power pulse survive thermal relaxation and fusion?",
+     "text": "In the prescribed guide, restoring the specified complete thermal relaxation and D–T reaction channel to the repaired exterior takes the characteristic solution above 729 W/m² by 1 ns, against its 600 W/m² material cap, at sufficiently large shell momentum and dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The collisionless pulse releases zero fusion energy. With thermal relaxation and D–T reactions, the prepared high-energy particles supply the energy for a radial electron population that strikes the material.",
+   "boundary": "The quantitative reacting comparison uses a prescribed magnetic field and zero electric field.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-mixed-fuel-ignition",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can magnetic forces hold the repaired plasma through ignition?",
+   "lead": "The core and the transition start at the same pressure. Hot deuterons encounter dense cold tritons in the transition, raising its pressure much faster than in the core.",
+   "metrics": [
+    {
+     "value": ">1.94 MPa/s",
+     "label": "Initial pressure rise from one reaction population near equal mixing"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How quickly do the core and the outer plasma separate in pressure?",
+     "text": "The repaired pulse begins with uniform pressure. At the specified unit relaxation rate the outer gas gains over 479,050 Pa/s and the hot core gains less than 315,102 Pa/s. An evolving Maxwell field with the stated initial data cannot maintain scalar force balance through ignition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can changing the scattering rate repair the reacting launch?",
+     "text": "Near equal mixing in the smooth fuel transition, fusion between hot deuterons and cold tritons alone raises pressure by more than 1.94 MPa/s. This excludes maintained scalar equilibrium at every nonnegative scalar relaxation rate with the stated interior launch traces.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The pressure difference appears to first order in time. With zero initial electric field and the harmonic magnetic guide, the measured magnetic stress changes by a smaller order even when Maxwell’s equations evolve freely.",
+   "boundary": "The tests require the specified initial fuel spectra and local kinetic moment traces. The quantitative wall-power prediction also uses a prescribed field.",
+   "evidence": [
+    {
+     "label": "Manuscript results and Lean checks",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-separated-fuel",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can fuel separation keep the core and buffer in equilibrium?",
+   "lead": "Exchanging the hot ion populations before adding cold fuel preserves the pressure and the initial heating rate everywhere. The next time derivative tests whether that agreement can last.",
+   "metrics": [
+    {
+     "value": ">676,000 Pa/s²",
+     "label": "Difference in initial pressure acceleration for the new staged preparation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can separated fuels start with the same pressure and heating everywhere?",
+     "text": "A neutral loading on the shaped vessel matches initial pressure and its first time derivative everywhere. The hot core and a fuel-separated plateau then differ in pressure acceleration by over 676,000 Pa/s². In a prescribed field the gross electron incidence exceeds 632 W/m² by 2.5 ns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much pressure acceleration can a cold region supply?",
+     "text": "A buffer containing an interior ball of radius 10¹⁰ m cannot preserve scalar equilibrium through ignition in the stated cold or fuel-separated model. The estimate permits arbitrary angular structure and spatially varying relaxation with initial core rate at most twice per second.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How large can a region without reacting fuel be?",
+     "text": "At unit scattering rate, a tritium-free ball of radius 2.00 × 10⁹ m or greater cannot balance the reacting core under the stated launch conditions. The geometric constant for a ball is sharp among positive tensors with the prescribed trace cap.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "At the nominal unit scattering rate, no tritium-free ball with radius as large as 2.00 × 10⁹ m can supply the measured core acceleration, even if the angular populations in the ball vary freely.",
+   "boundary": "The geometric result uses scalar equilibrium, the specified initial fields and interior pressure derivatives. A different fuel loading or a rate that changes through ignition changes the source.",
+   "evidence": [
+    {
+     "label": "Assumptions and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-controlled-burn",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What survives a time-dependent choice of scattering rate?",
+   "lead": "A controlled interior buffer can follow the reacting core for a positive time. The material edge, the whole-vessel mean pressure and the full cost of the initial gas provide independent measurements.",
+   "metrics": [
+    {
+     "value": "0.23 s",
+     "label": "Verified interval of exact pressure tracking in separated homogeneous interiors"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a time-dependent scattering rate make the buffer follow the burn?",
+     "text": "A fuel-free interior gas follows the actual burning-core pressure for at least 0.23 s. For the original reacting exterior in the prescribed harmonic guide, every time-dependent rate uniform across the collar fails the full 1.5 s pressure and wall tests under the stated scale conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much of the vessel must compensate for missing reactions?",
+     "text": "With 50% ordinary hot gas, 0.3% fuel exchange and rate ramp, and 49.7% inactive gas, the core pressure accelerates over 5600 Pa/s² faster than the vessel mean. This excludes maintained scalar equilibrium at every size for the specified loading and boundary conditions.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What must a gain of 1.69 register at the wall or in the field?",
+     "text": "A separated loading with energetic reservoirs over at least 56% of the vessel requires more than 7742 J/m³ in combined traction change, electric storage and exported energy. In the closed harmonic guide a measured gate pressure at most 482270 Pa caps gain below 1.676.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "In the prescribed guide, the protected core exceeds 636 kPa near the 1.5 s gate. Passing the wall tests would keep the original exterior below 485 kPa for every temporal rate uniform across that collar.",
+   "boundary": "Pressure tracking in separated interiors leaves the transition and wall to be tested. The mechanical gain bound uses actual endpoint traction and electric energy.",
+   "evidence": [
+    {
+     "label": "Operating assumptions and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-spatial-scattering",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can a varying scattering rate save the exterior?",
+   "lead": "The same 1.5-second pulse supplies measurements in the hot core, the outer gas and at the material. Helium from earlier reactions contributes to the pressure even though the wall thermometers omit it.",
+   "metrics": [
+    {
+     "value": ">48 kPa",
+     "label": "Minimum gap between the core and exterior mean pressures for the prepared, slowly varying collar"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can scattered patches hide pressure from averaged wall diagnostics?",
+     "text": "With controlled spatial variation in the scattering rate the original prepared exterior and protected core cannot match pressures. For a bounded total exposure even diagnostics averaged over the full wall and 1.5 s gate give under 484001 Pa outside and over 533000 Pa in the core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can rapid changes in scattering hide regenerated pressure?",
+     "text": "For the measured bounds on target temperature, density and drift, arbitrary changes in scattering leave wall pressure below 597000 Pa at the required incidence. The reacting core exceeds 636000 Pa near the declared gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state the hypotheses and separate the physical reductions from their Lean proofs.",
+   "boundary": "The test using a smooth spatial profile permits wall and gate averages. A second estimate covers arbitrary rate changes under measured bounds on the collision gains.",
+   "evidence": [
+    {
+     "label": "Research graph and proofs",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-electron-count",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What can the field geometry and electron count sustain?",
+   "lead": "The filled vacuum field has a low-winding central region. At the material, the measured gross energy supply also limits the cold electron count for a population independent of gyrophase.",
+   "metrics": [
+    {
+     "value": ">20%",
+     "label": "Fraction of the vessel enclosed by the additional low-transform magnetic torus"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the vessel lies inside the low-transform core?",
+     "text": "An additional invariant torus of transform 5√2/64 encloses over 20% of the vessel. Winding on each circuit inside it is below 0.12, while the original two marked surfaces keep their transforms above 1/8.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many cold electrons can reach the wall within its power budget?",
+     "text": "At a 636 kPa readout a gyrotropic electron trace requires over 79900 Pa of ash. With at most 10000 Pa of ash, more than 11% of electrons must lie outside every gyrotropic subpopulation. Positive wall spectra with variable angular width reach 1.4 MPa under 539 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The linked research notes state the hypotheses and separate the physical reductions from their Lean proofs.",
+   "boundary": "The two original marked tori retain their assigned rotations. The dense angular distributions satisfy the instantaneous wall tests and require their own kinetic history.",
+   "evidence": [
+    {
+     "label": "Research graph and proofs",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-dense-wall-histories",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which dense wall spectra persist for the pulse?",
+   "lead": "The temperature and power limits admit cold electrons in narrow bands of momentum directions. Their subsequent orbits determine whether the low incidence can persist.",
+   "metrics": [
+    {
+     "value": ">695 W/m²",
+     "label": "Gate mean from a subset of the cold electrons for the normal extension at the nominal rate"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Does the dense angular belt survive magnetic rotation?",
+     "text": "Continuing the dense wall belt by the material normal into the first 0.1 μm of gas produces mean gross incidence above 1480 W/m² collisionlessly and above 695 W/m² at the nominal collision rate. This includes weak shaping at each fixed minor radius of at least 1 mm.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can conserved momenta continue the measured wall belt?",
+     "text": "In a flat 5 T guide, wall-connected electrons 1.63 nm inside the gas supply more normal stress than all particles at the wall. Maintaining this trace for 1.5 s also exhausts the available momentum in the stated collisionless current-free slab.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the dense wall spectrum have enough pressure capacity for the core?",
+     "text": "The stated homogeneous reacting core stays within the dense spectrum’s instantaneous pressure capacity through the 1.5-second gate under the hypotheses of the note.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each study compares quantities measured in a single specified geometry or pulse.",
+   "boundary": "Repeated wall impacts apply to the stated extension on the shaped wall. The independent momentum test concerns a flat guide and traces held fixed.",
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-averaged-inventory",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What do averaged material measurements rule out?",
+   "lead": "The wall counts electrons with arbitrary directions. On the prepared reacting exterior, the total energy of the original fast particles also constrains how much pressure can change before the gate ends.",
+   "metrics": [
+    {
+     "value": "1.923 MPa",
+     "label": "Upper bound on the measured D, T and electron pressure from thermometry and gross incidence"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What is the wall density ceiling with arbitrary electron directions?",
+     "text": "The measured 100 eV and 600 W/m² ceilings imply fewer than 6 × 10²² electrons/m³ averaged over the wall. This caps measured D/T/e pressure below 1.923 MPa. A positive spectrum realizes 1.775 MPa under 596 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can time averaging hide the difference in core and outer pressure?",
+     "text": "For the originally prepared exterior with the specified spatial and exposure bounds, the single gate-integrated wall heat measurement already rules out sustained scalar equilibrium. The pressure estimate includes all species and permits short high-scattering episodes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each study compares quantities measured in a single specified geometry or pulse.",
+   "boundary": "The density bound uses the spin ceiling, charge balance and measured raw moments. The bulk-pressure test uses the original preparation and the prescribed guide.",
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-recoil-power",
+   "title": "Can D–T recoil hold the prepared dense layer in place?",
+   "lead": "The curved material gives cold electrons short paths on which the normal momentum flux in the gas exceeds its value at the wall. The reacting layer would need an inward force to last the full pulse.",
+   "metrics": [
+    {
+     "value": ">5604 J/m²",
+     "label": "Gross first-impact alpha energy required at the wall, against a 900 J/m² operating allowance"
+    }
+   ],
+   "progress": "The birth directions that produce outward mean neutron momentum also aim a fraction of their alpha energy at the material before the gate closes.",
+   "boundary": "The exclusion is for the maintained belt spectra, the nominal first-flight survival, the current-free guide and the stated reaction and gross-incidence model.",
+   "eyebrow": "Research · 11 December 2026",
+   "cards": [
+    {
+     "title": "How much force does the maintained dense belt need on the curved wall?",
+     "text": "At large finite dilation the 1.5-second pulse needs more than 0.00014 Pa·s of inward impulse per square metre of material in its outermost 1.7 nm. This includes time-dependent pressure-matching weights and unobserved interior populations.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can reacting fuel supply the force without overheating the wall?",
+     "text": "Maintaining the dense belt on the current-free shaped guide would deliver more than 5604 J/m² from first alpha impacts. The 1.5-second operating condition allows 900 J/m². The native finite-pulse predicate fails under the stated transport and trace inputs.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-skipping-ions",
+   "title": "Can changing the cold ion orbits rescue the pulse?",
+   "lead": "The wall temperature, density and pressure leave freedom to choose opposite tangential ion velocities. Measurements at different distances inside the same gas test that choice.",
+   "metrics": [
+    {
+     "value": "2",
+     "label": "Distinct depths detecting the role of the opposite-bending ion populations"
+    }
+   ],
+   "progress": "The repaired material spectrum passes the first normal-stress test. Within 0.90 μm its reacting history would require over 3.786 MJ/m² of first-impact alpha energy against 900 J/m² allowed.",
+   "boundary": "The orbit comparisons apply to the specified cold ion populations and guide. Full design criteria still require a common operating history.",
+   "eyebrow": "Research · 11 December 2026",
+   "cards": [
+    {
+     "title": "Can cold ion orbits repair the first normal-stress discrepancy?",
+     "text": "Changing the cold ions at fixed pressure and electron density can pass the necessary normal-stress test in the first nanometres under the material limits. The result concerns the selected inner section.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What does a deeper cut measure in the paired cold ions?",
+     "text": "Within 0.90 μm of the wall the inward-moving quarter of each cold ion population already requires more than 0.103 Pa·s of additional impulse over the gate. If D–T recoil supplies it, its alphas deliver over 3.786 MJ/m² against the 900 J/m² allowance.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Research graph and assumptions",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-depth-feasibility",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which wall populations can satisfy every depth test?",
+   "lead": "A single spectrum has to fit the measured material state and every section of the same gas. Positive averages of depth measurements expose conflicts between populations.",
+   "metrics": [
+    {
+     "value": ">15%",
+     "label": "Fraction of electrons outside the single-pair admissible cone at the ash-free launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which spectra satisfy the normal-stress tests at all depths?",
+     "text": "Two depth probes can reject every spectrum in a class even when no single probe rejects it. A separate smooth nongyrotropic spectrum passes every planar normal-stress comparison at the initial pressure under 596 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How many electron directions require compensation between populations?",
+     "text": "For a tangentially symmetric pair the section stress never exceeds its material value exactly when the perpendicular tangential momentum is at most √3 times the normal momentum. At the ash-free launch more than 15% of electrons must lie outside this angular cone under the wall limits.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Two depth measurements can jointly reject a search class even when each one on its own allows a solution. A smooth low-power launch gives a separate example that passes all the planar inequalities.",
+   "boundary": "The convex feasibility result concerns wall-connected normal stress. Completing the interior distribution, kinetic evolution and magnetic equilibrium requires additional conditions.",
+   "evidence": [
+    {
+     "label": "Research graph and hypotheses",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-controlled-interiors",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How far can exact interior constructions go?",
+   "lead": "Conservative relaxation controls the pressure of a fuel-free buffer. Canonical momentum in a tangent guide gives a second construction in which the wall heat changes while the density, scalar pressure and electric current stay fixed throughout a slab.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Exact matching between the burning core and a separated controlled buffer"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a fuel-free interior track the core for the full pulse?",
+     "text": "The nominal reacting hot pressure increases and stays below 955137 Pa through 1.5 s. The fuel-free interior buffer has pressure capacity above 959000 Pa and follows the actual core exactly over the entire gate with a finite nonnegative scattering rate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a stationary plasma carry less wall power than the gyrotropic optimum?",
+     "text": "A tangential canonical-momentum harmonic lowers electron incidence below the gyrotropic minimum in the stated bounded search while preserving density, current and scalar pressure in the whole planar slab. Selected smooth neutral preparations also attain the stated material operating range.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The buffer retains a pressure margin at the end of the actual burn. The stationary construction supplies another class of low-power spectra which already solve the equations in the flat slab.",
+   "boundary": "The buffer result leaves the transitions and material to be matched. The slab uses a constant tangent guide and its own collision assumptions.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-buffer-duration",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Does a short enough pulse protect the wall?",
+   "lead": "The same operating gate must pay back the absorbed startup and respect the wall limit from ignition. First impacts of the pressure-carrying buffer test these requirements at very different times.",
+   "metrics": [
+    {
+     "value": "4 µs",
+     "label": "Time by which the transmitting buffer exceeds the wall allowance"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can canonical harmonics support the late pressure?",
+     "text": "Under 600 W/m² and 100 eV thermometry, the three measured species carry less than 604500 Pa for any convex mixture of individually occupation-capped single harmonics. An ash-free 637000 Pa trace costs over 666 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What reaches the material from the controlled buffer?",
+     "text": "A transparent interface cannot join the radial buffer to the canonical slab. A fully covering transmitting layer up to 350 m thick under the stated field and curvature bounds delivers over 577000 J/m² by four microseconds at unit relaxation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a shorter burn rescue the transmitting buffer?",
+     "text": "The nominal core alone needs more than 0.2494 s to reach absorbed breakeven. An assembly exposing the controlled buffer to the stated transparent collar fails at every duration under the early fuel-overlap and emitting-area bounds, including when its transition burns.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a radial buffer carry the required pressure with slower particles?",
+     "text": "Any radial fuel-free D/e buffer conserving kinetic energy and tracking the full core pressure must carry fast particles near ignition. An exposed thin transmitting layer receives more energy than the specified wall allows under the stated field, curvature and survival bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an electric field deflect the buffer particles in time?",
+     "text": "With electric field up to 100 MV/m and magnetic field up to 5.2 T, the original buffer still delivers over 565000 J/m² by four microseconds across the specified 350 m layer. The duration test survives a wall limit averaged over the entire 1.5 s when at least 0.16% of the wall has the stated transmission.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The duration exclusion also allows a reacting transition with a measured bound on its fuel overlap.",
+   "boundary": "The first-impact proof uses a specified exiting distribution, geometry, electric and magnetic fields, and transmission to the material.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-angular-pressure",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the buffer direct its particles away from the wall?",
+   "lead": "Three tests use different measurements of the same pressure reservoir. They count newly scattered electrons, compare beam directions with the normals of the torus, and use the measured shear of the harmonic guide.",
+   "metrics": [
+    {
+     "value": "16 mm",
+     "label": "Depth of the fixed thermal target in the electron refill test"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much thermal refill reaches material next to the buffer?",
+     "text": "With the fixed D/e target through the last 16 mm, tracking the hot pressure without inward pressure supply sends over 949 J/m² to material in 1.5 s against the 900 J/m² limit, for arbitrary launch angles.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can one beam direction avoid the surface of a torus?",
+     "text": "Every fixed direction meets an outward cone with cosine above 0.8 on more than 5.9% of a sufficiently weak shaped torus. The specified fast population crossing a 120 μm layer exceeds the material limit even with one percent angular deficit.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a gyrotropic bridge connect hot fuel to a tritium-free buffer?",
+     "text": "Under the stated kinetic sources, smooth maintained gyrotropy forces each species to be radial and spatially constant on every connected open region of the sufficiently weak shaped guide. A bridge between the two tritium counts must break this symmetry.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The shear test applies in any open region of the guide, including a buried transition.",
+   "boundary": "The tests have separate hypotheses on the local collision target, the spatial alignment of a fast population and maintained gyrotropy.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-exterior-fuel",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the burn pay for pressure throughout the vessel?",
+   "lead": "The charged energy balance and tritium count put a price on an exterior matching the hot-core pressure. Moving the hot cut outward changes the answer even on the same magnetic wall.",
+   "metrics": [
+    {
+     "value": "1.935",
+     "label": "Gain cleared by the wider protected core with the entire initial load billed"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Which core volumes can pay for a pressure-loaded vessel?",
+     "text": "The fuel-separated layout has absorbed gain below 1.534 on every prefix through 1.5 s at equal pressure. A wider protected core clears 1.935 at the endpoint, but its direct buffer continuation fails the 100 eV edge test.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the dense cold fuel supply the missing reactions?",
+     "text": "The original dense homogeneous cold buffer produces fewer than 4.35 × 10¹⁰ D–T events per cubic metre in 1.5 s. Even admitting all possible transition births, the specified fuel-rich shaped layout has gain below 1.583 at uniform endpoint pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A narrow hot core misses the 1.69 target in both specified fuel-poor and fuel-rich layouts.",
+   "boundary": "The larger hot core still needs a different edge population. Its direct controlled buffer exceeds the species temperature limits at the material.",
+   "evidence": [
+    {
+     "label": "Research graph and mathematical evidence",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-returning-population",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can an edge pass every instantaneous test and still fail during the pulse?",
+   "lead": "The pressure increase can be met at fixed particle count and kinetic energy by changing which momenta carry the pressure. Short return flights test whether a plasma can make that change.",
+   "metrics": [
+    {
+     "value": "470 W/m²",
+     "label": "Upper gross flux of the constructed wall spectra against the 600 W/m² cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What reaches the wall when local thermal targets vary?",
+     "text": "The tested density and pressure interval guarantees a thermal electron component carrying over 11850 J/m³. Through 21 cm at unit minimum relaxation it produces more than 932 J/m² in 1.5 s, even when the temperature and density vary.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which wall spectra track the burn at fixed particle energy?",
+     "text": "Explicit D/e spectra follow the full nominal pressure curve with fixed counts and fixed kinetic energy for each species. Each thermometer stays below 100 eV and the gross material flux below 470 W/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can returning particles realize those wall spectra?",
+     "text": "The fixed-energy trace has an empty energy band and a falling maximum on a different band. A locally occupied thermal gas cannot realize that exact history at any admissible relaxation schedule. A separate 20 m test gives over 860 W/m² even with the gap populated.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The exact trial is excluded for every admissible relaxation schedule under the tested kinetic and material conditions.",
+   "boundary": "The empty-band proof uses the detailed spectra. The separate finite-power exclusion uses a measured bound on the spatial variation of the collision rate.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-transported-edge",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "A gas layer that carries the finite burn pressure to the material",
+   "lead": "Matching the thermal population at grazing velocities makes it possible to propagate the corrected wall data through a thin layer of the actual vessel. Three electron momentum intervals then adjust the pressure and electromagnetic source derivatives.",
+   "metrics": [
+    {
+     "value": "480 W/m²",
+     "label": "Upper gross material incidence after matching the pressure, charge and current derivatives"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the edge carry a positive thermal background?",
+     "text": "A strictly positive D/e trace tracks the 1.5 s burn with constant counts and energies and under 472 W/m² incident power. It equals its own matched thermal state throughout a grazing strip and at all sufficiently high energies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What do returns reveal above a positive thermal background?",
+     "text": "In the specified 3 µm gas neighborhood, 4 ps of rising pressure exclude every fixed heat-admissible repair at sufficiently large finite dilation. Returning 125 eV electrons reveal the rate, and a second population tests it.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a kinetic gas carry the wall spectra for the full finite burn?",
+     "text": "A positive collisionless gas in a nonzero layer of the actual shaped wall realizes the entire 1.5 s material history under 475 W/m². The required initial data, inner inflow and signed transfer are identified.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the transported layer also satisfy the magnetic force at the material?",
+     "text": "The transported positive layer can keep pressure, charge and current gradients zero at the material throughout 1.5 s, with incidence below 480 W/m² and fixed species counts and kinetic energies.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The wall history comes from an explicit transported population for the full 1.5 s gate.",
+   "boundary": "The construction supplies inflow at the inner cut and uses the prescribed guide. Exact force balance in an open gas region and a whole-device source for that inflow remain open.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-closed-return-supply",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Where can the returning wall particles come from?",
+   "lead": "Short magnetic returns carry the history of the same particles back to the wall. A separate high-rigidity construction gives each programmed particle just one encounter during the pulse.",
+   "metrics": [
+    {
+     "value": "425 W/m²",
+     "label": "Upper gross incidence for the closed initial loading"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How much of the late electron population must be renewed?",
+     "text": "Complete returns through an 80 µm gas layer require more than 239 kJ/m³ of regenerated electron kinetic energy at the material for each fixed smooth trace at sufficiently large finite dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a static electric sheath remove the conflicting returns?",
+     "text": "For the fixed tested spectra, monotone distance sheaths of either sign still admit incompatible returns at large finite dilation. Bounded space charge also excludes a sign-changing distance sheath through the first 3 nm under the stated gas measurements.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can initial particles supply the changing material pressure?",
+     "text": "A closed collisionless gas supplies the wall history from initial data alone at less than 425 W/m². Its programmed particles cost below 258 J/m² of wall area and have individual energies above 2×10¹⁹ eV.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Both the renewal test and the positive closed kinetic construction use finite observation times.",
+   "boundary": "The closed model needs particles above 2×10¹⁹ eV on a sufficiently large vessel. The source-free guide is prescribed.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-open-collar-pressure",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Where does the pressure outside the hot core come from?",
+   "lead": "A wall pressure history fixes moments of the particles that enter the gas. Their different transit times constrain the pressure within the layer. A second test measures how much scalar pressure the whole exterior must produce.",
+   "metrics": [
+    {
+     "value": "0.286",
+     "label": "Lower average integrated relaxation dose for a fuel-free exterior under the stated matching law"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the transported wall spectra sustain exact pressure in an open layer?",
+     "text": "The implemented two-endpoint spectra fail exact scalar force balance on every positive-thickness collar and every open pulse subinterval. The separate closed loading also fails on each fixed local collar at sufficiently large dilation.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which plasma outside the hot core must produce scalar pressure?",
+     "text": "A collisionless exterior fails independently of its spectra and initial loading. A fuel-free thermal relaxation exterior needs an average integrated dose above 0.286 over the nominal 1.5 s gate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The two-endpoint material law fails exact scalar force balance on any open subinterval of the burn.",
+   "boundary": "Current-carrying fields or a source-bearing exterior with a different particle history require a new common-state test.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-thermal-source-supply",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can the thermal source and the core supply the required particles?",
+   "lead": "Returning particles record how much a thermal source can add without exceeding the measured heat. At the core boundary, hot tritons themselves give a separate minimum transmission.",
+   "metrics": [
+    {
+     "value": "566 J/m³",
+     "label": "Upper renewed electron moment at the tested peak heat and count"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can thermal relaxation supply the missing returning particles?",
+     "text": "On the complete electron return paths in the tested 80 µm layer, the required renewed moment exceeds 239,000 J/m³. The allowed thermal source and peak heat limit supply less than 566 J/m³ at any collision rate.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the protected core meet a tritium-free buffer directly?",
+     "text": "The nominal gas sends more than 1.23×10²⁵ tritons per square metre per second across a stationary surface. A sharp tritium-free buffer conflicts with this trace, and a smooth adjoining layer must carry some transmitted fuel.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Complete magnetic returns and the same finite gate exclude the tested thermal repair for every nonnegative local relaxation rate.",
+   "boundary": "These comparisons require the stated gas-side target measurements and the actual transmitted core trace.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-magnetic-continuation",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Can magnetic currents supply the missing pressure force?",
+   "lead": "A fixed magnetic stress preserves the pressure increment across the vessel. An evolving field has to supply the missing stress while respecting the initial electric field, the shape of the flux surfaces and the protected core.",
+   "metrics": [
+    {
+     "value": "39",
+     "label": "Minimum meridional pressure degree for a 100 Pa core-increment tolerance under the stated closed-exterior and wall measurements"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a preloaded magnetic field respond to the first rise in core pressure?",
+     "text": "An initially current-carrying field still fails at ignition for a passive exterior on a stationary conducting vessel with zero initial electric field and the stated finite-current bounds.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Which deformations preserve scalar magnetic equilibrium?",
+     "text": "A leafwise metric test characterizes scalar equilibrium in a deformed regular annulus. The actual wall excludes the tested purely radial deformations of toroidal circles. A smooth cylindrical layer supports less than 84 kPa under the stated field and radius limits.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How accurately can a low-degree field protect the wide core?",
+     "text": "An open nominal core excludes an analytic current-bearing magnetic repair. With inert exterior mean and a wall tracking the core increment, a meridional polynomial needs degree at least 39 for 100 Pa accuracy throughout the wide core.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Magnetic preload alone cannot supply the first rise in pressure on the passive conducting branch.",
+   "boundary": "Externally driven fields and distributed plasma sources require their own same-state test.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-transmitted-thermal-control",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Transmitting fuel across a pressure-controlled transition",
+   "lead": "Tritium can move through a graded buffer throughout the finite pulse on a prescribed guide. The actual hot plasma and buffer have opposite pressure responses to changing the collision rate.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Exact pressure tracking in the dilute graded straight-guide construction"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can moving tritons enter the buffer while pressure keeps tracking the burn?",
+     "text": "A nonuniform reacting gas tracks the nominal pressure throughout 1.5 s near the buffer on a prescribed straight guide. At the curved hot end a separate five-moment repair matches Maxwell and scalar pressure through second order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can fuel and electron spectra cancel the next electromagnetic response together?",
+     "text": "On the actual curved hot rim, coupled deuterium and electron adjustments give a graded launch with zero current through second order and pressure tracking through third order.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Adjusting both ion and electron spectra enlarges the set of compatible initial pressure and field derivatives.",
+   "boundary": "The full-pulse buffer result and the finite-order hot-rim result apply on different domains.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-hot-pulse-control",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "A reacting core that meets the operating thermometers",
+   "lead": "One shaped-field trajectory keeps the prescribed pressure and core temperatures for the full pulse. Carrying that same electron distribution to the material determines its incident power.",
+   "metrics": [
+    {
+     "value": "8 TW/m²",
+     "label": "Lower bound on electron incidence at each material point for the homogeneous hot continuation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a different hot fuel ratio reproduce the whole nominal burn pressure?",
+     "text": "A family with different D/T ratios tracks the nominal pressure on the shaped harmonic field for 1.5 s. The homogeneous material receives over 59 GW/m² from tritons. The simple changed-ratio preparation also misses the electron core floor.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What can a graded or angular particle distribution change over the pulse?",
+     "text": "Graded fuel tracks the whole nominal hot pulse on a prescribed straight guide after physical preparation. A separate nonuniform kinetic–Maxwell gas preserves the full pressure tensor and changes local one-way tritium transport on the straight guide.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the core meet its operating temperatures and survive direct material contact?",
+     "text": "Nearby D/T ratios retain every hot density and temperature floor, the same pressure and absorbed nuclear gain above 2.30. Their homogeneous continuation to the actual material gives over 8 TW/m² from electrons alone.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The full hot loading releases more than 2.30 times its absorbed charged startup energy in the adopted finite model.",
+   "boundary": "The prescribed material allows 600 W/m². A spatially distinct compatible cold transition is still open.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-material-inflow",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Transporting pressure into a cold material layer",
+   "lead": "Particle flight supplies the full pressure curve in a planar collar. On the curved material, reflection also fixes part of the gas-side pressure gradient.",
+   "metrics": [
+    {
+     "value": "400 W/m²",
+     "label": "Upper gross wall power in the closed planar comparison through 1.5 seconds"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can inward pressure transport supply the curved cold layer?",
+     "text": "A cold inner annulus tracks the prescribed pressure locally. At the material, every smooth continuation of the centered grazing trace has a curvature-forced pressure gradient and fails harmonic force balance.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a reflecting material layer carry the full pressure history?",
+     "text": "A neutral collisionless slab matches both raw thermometers and the full 1.5-second pressure on a positive submicrometre collar below 400 W/m². Finite families of regular spectra fail on the fixed shaped guide when its measured flight-time rows detect the wall pressure.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can the curved material support the correct pressure at ignition?",
+     "text": "A small angular depletion repairs the first curved-wall condition. Ordinary and cubic dipoles fail at the second reflection derivative. A smooth two-band inflow and a corrected normal derivative satisfy both reflection and force balance through second order at ignition.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The flat comparison has no magnetic field or fuel. The corrected curved material is verified at ignition through the orders stated in its note.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "third-reflection",
+   "eyebrow": "Research · 21 December 2026",
+   "title": "The first two derivatives can agree and the third can fail",
+   "lead": "On a torus the normal pressure supply has a geometric constraint. The first change in magnetic force also tests the velocity covariance.",
+   "metrics": [
+    {
+     "value": "3",
+     "label": "Time derivative at which the two-band preparation fails"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can the corrected cold layer pass third reflection?",
+     "text": "The two-band layer fails third reflection on every smooth closed torus with the specified initial derivatives. A cubic normal stress correction removes this one integrated obstruction.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Does the corrected layer generate a compatible magnetic force?",
+     "text": "For sufficiently weak shaping the two-band launch fails third-order magnetic force balance at every dilation and every constant pressure-flux split between species. A cubic mixed covariance changes this boundary response.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each manuscript identifies the physical inputs and the steps proved in Lean.",
+   "boundary": "The tests use classical reflection at ignition. Changing the second time trace at the material requires a new calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "third-material-rank",
+   "eyebrow": "Research · 21 December 2026",
+   "title": "A local angular correction faces a global test",
+   "lead": "Two angular scales can cancel one scalar defect at a selected point. Two measured harmonics of the actual wall separate the remaining terms.",
+   "metrics": [
+    {
+     "value": "600 W/m²",
+     "label": "Gross incidence cap imposing a strict sign on the pressure-weighted angular moment"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a narrow grazing correction survive the third derivative?",
+     "text": "A single narrow grazing correction fails at a strictly convex point even with free higher normal derivatives. A second angular scale can remove that scalar defect at one point.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can several angular corrections work everywhere on the shaped wall?",
+     "text": "For sufficiently weak shaping in the fixed degree-five family, no position-independent zonal retuning with the specified second time trace can meet third reflection, scalar force balance and the heat cap. Arbitrary cubic changes preserving that trace are covered.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each manuscript identifies the physical inputs and the steps proved in Lean.",
+   "boundary": "The tests use classical reflection at ignition. Changing the second time trace at the material requires a new calculation.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-scattering-curvature",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Which angular distributions can reach the wall?",
+   "lead": "The material heat budget constrains the polar distribution weighted by kinetic energy and speed. A separate test detects whether collisions erase the angular structure that supports pressure.",
+   "metrics": [
+    {
+     "value": "0.88",
+     "label": "Lower bound on total variation error for a degree-one-million fit at the measured D/e density"
+    }
+   ],
+   "cards": [
+    {
+     "title": "What changes when collisions scatter directions at fixed speed?",
+     "text": "A cold electron ball stays outside the thermal gain shell at every angular-scattering rate. At 19700/s a gas satisfying the deuteron thermometer and 600 W/m² heat cap needs at least 168433800 W/m² of integrated angular-moment divergence.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can angular diffusion preserve a curvature-compatible trace?",
+     "text": "Freely angular-diffusing zonal pressure with the stated curvature condition has isotropic normal stress on an open interval even for shell rates whose maximum-to-minimum ratio is below 10/3. Under the neutral D/e spin and pressure bounds this costs over 115 MW/m².",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "What angular resolution can distinguish a pressure-bearing cold edge?",
+     "text": "At the measured D/e density and 600 W/m² cap the energy-transport angular marginal cannot have degree at most 79730000. Every degree-one-million approximation misses it by over 0.88 in total variation. A second bound prices the angular sharpness of a curvature repair.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The spectral rigidity result needs a specified angular collision law and spatial source. The angular-resolution estimate uses measured pressure and power.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-shifted-pulse",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Testing the same pressure and field over a finite gate",
+   "lead": "Changing the observation window preserves the stress mismatch of the original protected pulse. A driven exterior instead has an electric and mechanical momentum budget on the same vessel.",
+   "metrics": [
+    {
+     "value": "204.1 mT",
+     "label": "Minimum discrepancy between the time-mean fields of the pulse and an equilibrium fit with matching pressure and boundary work at RMS guide strength up to 5.2 T"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Does any finite window of the original pulse admit a common equilibrium?",
+     "text": "The specified dilute preparation fails at ignition at every dilation. On the protected pulse, every normalized time exposure has a joint error floor above 832.4 kPa. At RMS guide strength up to 5.2 T, an equilibrium fit preserving pressure and cut traction moves the time-mean field by over 204.1 mT RMS.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can an electrical drive cycle maintain scalar equilibrium?",
+     "text": "On the stated weak torus a closed field cycle with zero mechanical momentum residual places at most 1.5 × 10⁻¹⁴ of integrated electric energy in the toroidal component. If charge is also pointwise mean-neutral and the normal electric field at the material is time-independent, the electric field vanishes.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Each research note identifies its physical hypotheses and the reductions checked in Lean.",
+   "boundary": "The fixed-preparation verdict and closed-drive tests have different hypotheses. The established gain is absorbed model gain.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-sign-crossing",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "Tracking pressure through a change in collision response",
+   "lead": "At an interior crossing the pressure effect of increasing the collision rate passes through zero. A cold material edge adds an independent restriction on that same rate.",
+   "metrics": [
+    {
+     "value": "1.5 s",
+     "label": "Predeclared operating interval for the reacting crossing construction"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a reacting gas pass through zero pressure response during operation?",
+     "text": "A fueled gas crosses zero pressure response inside the gate. A local spatial crossing tracks exactly on a prescribed straight guide. A separate shaped-field gas attains arbitrarily small pressure error over 1.5 s and fails the hot-material test.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "How much thermal relaxation can a cold edge hide from the wall?",
+     "text": "Under the measured thermal source and return conditions, a cold fuel-free edge must import pressure. In the first half micrometre and first second the mean clipped relaxation rate must be below 0.000039 per second.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a 20 micrometre cold edge pass the finite material heat test?",
+     "text": "At the specified positive electron target and a BGK rate of at least 19,700/s, the material receives over 967 J/m² in 1.5 s, against 900 J/m² allowed. No large-device limit is needed.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The research notes identify the physical hypotheses and the reductions verified by Lean.",
+   "boundary": "The short-flight exclusion uses a measured thermal source through 20 µm. The separate bound for an arbitrarily varying rate uses measured magnetic returns or sufficiently large finite dilation.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-toroidal-momentum",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "What toroidal angular momentum lets the material see",
+   "lead": "An exact curved comparison changes a one-way particle count while preserving tensor pressure. Its transfer to the shaped material places a quantitative limit on the meridional part of the core electron stress.",
+   "metrics": [
+    {
+     "value": "0.015 eV",
+     "label": "Upper gate-mean meridional pressure per core electron for full transmission at the 600 W/m² cap"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Can a curved field carry a nonuniform distribution invisible to pressure?",
+     "text": "In an axisymmetric toroidal vacuum guide a reacting gas changes actual one-way wall counts while preserving all stress and field moments under the stated angular construction. The shaped wall obstructs the same invariant.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    },
+    {
+     "title": "Can a toroidal angular-momentum distribution protect the shaped wall?",
+     "text": "A transmitted angular-momentum population meeting the 600 W/m² wall cap needs a gate-mean meridional pressure below 0.015 eV per core electron. An isotropic 15 keV core tensor gives over 1.75 TW/m² in the mechanical-momentum case.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The research notes identify the physical hypotheses and the reductions verified by Lean.",
+   "boundary": "The material test uses the actual outgoing population or its measured deficit relative to the transferred spectrum.",
+   "evidence": [
+    {
+     "label": "Research graph and verification",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-repeated-filaments",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How many localized coils could make the exact guide?",
+   "lead": "The vacuum field repeats around the torus. Analytic continuation carries this symmetry into the current distribution for a finite set of closed filaments.",
+   "metrics": [
+    {
+     "value": "1,013,916,310",
+     "label": "Minimum linked loops unless one conductor spans more than √3 times the major radius"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How many localized coils can reproduce the repeated guide?",
+     "text": "Exact filament generation of the prescribed guide requires at least 1,013,916,310 linked current loops unless one conductor spans more than √3 times the major radius. At the four-metre scale, 70 kilometre-wide current packages matching the guide within 0.1 T require more than 1.38 × 10²⁹ A m.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "A separate 0.1 T field-error test at the four-metre reference scale requires more than 1.38 × 10²⁹ A m for 70 closed current packages each at most one kilometre across.",
+   "boundary": "The package count and diameter are explicit engineering assumptions. A supported surface current has different constraints.",
+   "evidence": [
+    {
+     "label": "Research graph and verification status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "shaped-wall-finite-exits",
+   "eyebrow": "Research · 11 December 2026",
+   "title": "How much radial transport fits inside a finite pulse?",
+   "lead": "Every control volume has a finite reserve of energy and fuel. First exits can bound transport if their energies, returns and time of crossing are accounted for.",
+   "metrics": [
+    {
+     "value": "0.5%",
+     "label": "Additional fuel-exit allowance in the stated conservative inventory calculation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "How first exits certify finite thermal transport",
+     "text": "Certified first-exit probabilities can imply thermal-energy and inventory limits at every radius and time. For the stated fuel reserve, a conservative loss-only estimate leaves 0.5% uncompensated first-exit allowance. Returning particles and arrivals allow more first exits at the same net loss.",
+     "status": "Model-specific result",
+     "kind": "partial"
+    }
+   ],
+   "progress": "The notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result.",
+   "boundary": "The shaped-wall transition probabilities for a smaller device remain unmeasured. The zero-spare electron bound is specific to the original inventory floor.",
+   "evidence": [
+    {
+     "label": "Research graph and proof status",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
+   "id": "hodge-and-complex-vacuum",
+   "eyebrow": "Research · 9 December 2026",
+   "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
+   "lead": "A moving Euclidean wall prescribes interior field derivatives. A different construction uses the conformal geometry of a Hopf torus to prescribe winding on a shell.",
+   "metrics": [
+    {
+     "value": "c G²",
+     "label": "Whole-device Maxwellian lower bound for a family of Hodge wells with degree-five jet matching"
+    },
+    {
+     "value": "3δ²/4",
+     "label": "Leading winding on the explicit shell"
+    }
+   ],
+   "cards": [
+    {
+     "title": "The core changes the field",
+     "text": "A quadratic boundary moment rules out filling the prescribed shell trace. The filled harmonic field exists with a different trace.",
+     "status": "Informal proof",
+     "kind": "partial"
+    }
+   ],
+   "progress": "Three standalone Lean theorems check the angular escape bound from physical guiding-centre equations and the stated chart identities.",
+   "boundary": "The filled Hopf winding is open. The shell bounce fraction decreases with the requested count.",
+   "evidence": [
+    {
+     "label": "Results and scope",
+     "href": "progress.html#hodge-and-complex-vacuum-fields-9-december-2026"
+    },
+    {
+     "label": "Research graph",
+     "href": "implementation-plan.html"
+    }
+   ]
+  },
+  {
    "id": "helical-mirror-and-twist",
    "eyebrow": "Candidate construction · 9 December 2026",
    "title": "A helical vacuum mirror can also have nested magnetic surfaces.",
@@ -475,12 +3379,12 @@
     },
     {
      "title": "C5 · thermal performance",
-     "text": "Core above burn temperature on the same candidate, with C2-derived neoclassical losses. Shown only on a Solov'ev tokamak model (transport solutions supplied) and in 0-D on stellarator parameters, with proved obstructions at measured confinement factors.",
-     "status": "Tokamak model and 0-D only",
+     "text": "The finite-pulse contract checks core profiles and wall limits on a common equilibrium. Every prefix must fit the available heat and fueling budgets. Yield, absorbed plasma gain and whole-cycle net electricity have separate targets.",
+     "status": "Verified contract and accounting fixtures. Candidate open.",
      "kind": "partial"
     }
    ],
-   "progress": "Plan restructured around the contract on 30 October (user-approved): goals restated, new questions Q-18–Q-22 on net current, drift and ε_eff, current-free finite β, definitions and thermal neoclassical bounds.",
+   "progress": "Lean checks finite-pulse heat and particle budgets for thermal D, T and electrons, including a common electric field, startup energy and the cost of a constant thermal deficit.",
    "boundary": "The C1 surface results address the certified members of each family. Thermal omnigeneity and performance on either field require additional theory and candidate evidence.",
    "evidence": [
     {

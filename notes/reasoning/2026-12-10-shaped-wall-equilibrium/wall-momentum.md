@@ -1,0 +1,43 @@
+# Pressure at a material wall forces a one-way kinetic energy flux
+
+At a stationary material surface, particle normal momentum flux \(p\) and an upper bound \(\rho\) on the local mass density imply an incident kinetic energy flux of at least \(p\sqrt{p/\rho}/4\) whenever the wall returns no more particle kinetic energy than it receives. Pure absorption with no emission doubles this lower bound. Both constants are sharp for arbitrary velocity measures. The result applies without isotropy, a Maxwellian, or an orbit model. It requires the pressure to reach the material as **particle** momentum. This is a test of the rigid-wall uniform-pressure branch. A pressure step supported by a magnetic vacuum collar has a different wall trace.
+
+## The moment inequality
+
+Work at a point and time in the rest frame of the wall. Let \(n\) point from the plasma into the material and use the nonnegative mass-weighted velocity trace \(d\nu=\sum_s m_s f_s(v)\,d^3v\), allowing anisotropy, multiple species and beams. On the incident half \(v_n=v\cdot n>0\), put \(M_j=\int v_n^j\,d\nu\), and let
+\[
+F_{\rm in}=\frac12\int_{v_n>0}|v|^2v_n\,d\nu,\qquad
+F_{\rm out}=\frac12\int_{v_n<0}|v|^2|v_n|\,d\nu.
+\]
+\(M_0\) has units kg m\(^{-3}\), \(M_2\) is in Pa, and \(M_3,F_{\rm in}\) are in W m\(^{-2}\). The inequality \(F_{\rm in}\ge M_3/2\) discards nonnegative tangential kinetic energy. For any measure on nonnegative speeds,
+\[
+M_3\ \ge\ M_2\sqrt{M_2/M_0}
+\]
+if \(M_0>0\); zero mass has zero momentum. This follows from Hölder's inequality. A direct proof integrates \(2v^3-3c v^2+c^3=(v-c)^2(2v+c)\ge0\) with \(c=\sqrt{M_2/M_0}\). Infinite incident third moment already violates any finite incident ceiling.
+
+* Under **specular reflection**, the non-grazing halves have equal mass and equal normal second moment. If the total density is at most \(\rho\) and its kinetic normal stress is at least \(p\), then \(2M_0\le\rho,\ 2M_2\ge p\), so \(F_{\rm in}\ge p\sqrt{p/\rho}/4\). The wall impulse per incident particle is \(2m v_n\). Stationary elastic reflection has \(F_{\rm in}=F_{\rm out}\) and transfers zero net kinetic energy.
+* More generally, use the entire trace with speed \(|v_n|\). Its second moment is the full kinetic normal traction and its third moment is at most \(2(F_{\rm in}+F_{\rm out})\). If \(F_{\rm out}\le F_{\rm in}\), the same \(1/4\) bound follows even for a diffuse return or a change of species. A nonzero outward particle-energy source would instead give the bound on the sum of both one-way fluxes.
+* At a **purely absorbing boundary with no particle emission**, the incident trace supplies the full particle stress. Thus \(M_0\le\rho,\ M_2\ge p\), giving \(F_{\rm in}\ge p\sqrt{p/\rho}/2\). Absorbed particles can still cause energy to leave in other channels, including emitted photons. Net material heating must use the relevant surface-energy balance.
+
+Equal normally directed incident and specular beams of speed \(v=\sqrt{p/\rho}\) attain equality in the first estimate. One normally incident beam of that speed attains the second. If species pressures and densities are separately known, one may sum the per-species bounds; this often strengthens the result because electrons carry substantial pressure and very little mass. A density ceiling is essential: holding pressure fixed while increasing the mass density of monoenergetic beams lets their energy flux tend to zero. [Checked Lean moment bounds and sharpness fixture](../../../PlasmaLean/Theory/Kinetic/WallMomentum.lean)
+
+## A 320 kPa comparison
+
+Take an equimolar D–T mixture with \(n_D+n_T=n_e=10^{20}\ {\rm m}^{-3}\). The mass density is approximately \(4.15\times10^{-7}\ {\rm kg\,m^{-3}}\) using \(2.5\,{\rm u}\) per ion and including electron mass. Equal ion and electron temperatures of approximately 10 keV give 320 kPa. Now use only the stated pressure and density at the material, dropping the temperature and Maxwellian assumptions.
+
+| Actual boundary condition | Minimum incident flux | Ratio to 10 MW m\(^{-2}\) |
+| --- | ---: | ---: |
+| Specular or kinetically passive return | \(7.02\times10^{10}\ {\rm W\,m^{-2}}\) | \(7.02\times10^3\) |
+| Purely absorbing, without re-emission | \(1.40\times10^{11}\ {\rm W\,m^{-2}}\) | \(1.40\times10^4\) |
+
+If electrons alone still exert 160 kPa at that surface with \(n_e=10^{20}\ {\rm m^{-3}}\), their separate passive-return bound is \(1.68\times10^{12}\ {\rm W\,m^{-2}}\). The direct Maxwellian value in the earlier analysis is larger because it fixes the full velocity distribution. [Earlier kinetic wall calculation](kinetic-audit.md) · [NIST electron mass](https://physics.nist.gov/cgi-bin/cuu/Value?me)
+
+W7-X reports a 10 MW m\(^{-2}\) design peak heat flux for its water-cooled high-heat-flux divertor, and an initial long-pulse campaign demonstrated 6 MW m\(^{-2}\) power density on divertor modules. These refer to target thermal loading and depend on the component, cooling and duration. A predeclared incident-particle ceiling of 10 MW m\(^{-2}\) is violated outright by the displayed pressure-contact scenarios. If 10 MW m\(^{-2}\) is instead an absorbed thermal ceiling, a proven kinetic deposition fraction \(\alpha\) gives a rejection when \(\alpha F_{\rm in}^{\min}>10\ {\rm MW\,m^{-2}}\), even before additional heating. At the weaker passive bound this needs \(\alpha>1.424\times10^{-4}\). No deposition fraction follows from pressure alone, as the ideal specular fixture shows. [W7-X divertor design load](https://doi.org/10.1063/1.5098761) · [Water-cooled target operation, Grulke et al.](https://sites.fusion.ciemat.es/jlvelasco/files/papers/grulke2024w7x.pdf#page=6)
+
+## Which hypotheses can change the result?
+
+* **Normal versus scalar and magnetic stress.** Use the wall trace of \(\sum_s m_s\int v_n^2 f_s\,dv\). A fluid-frame normal thermal pressure is a lower bound on this moment after adding the ram contributions. An isotropic scalar pressure at a core surface supplies no bound at a distant solid target. A tangential field contributes \(B_t^2/(2\mu_0)\) to the normal MHD momentum flux and can sustain mechanical load without depositing that amount of particle heat. Sheaths carry electric-field stresses and change the incident ion and electron distributions. The conclusion applies again if their actual material trace has the hypothesized pressure and density. A cool sheath, volumetric radiation, detachment or a vacuum layer requires its own momentum/energy balance. [Geraldini, Parra and Militello, kinetic magnetic presheath](https://scientific-publications.ukaea.uk/wp-content/uploads/UKAEA-CCFE-PR1858.pdf)
+* **Cold dense contact.** Maintaining \(320\) kPa while requiring \(F_{\rm in}\le10\ {\rm MW\,m^{-2}}\) under passive return requires \(\rho\ge p^3/(16F_{\max}^2)=20.48\ {\rm kg\,m^{-3}}\); pure absorption requires at least \(81.92\ {\rm kg\,m^{-3}}\). With the same equimolar composition, the weaker value corresponds to approximately \(4.9\times10^{27}\) ions m\(^{-3}\). The ideal fully ionized, equal-temperature relation would then give about \(2\times10^{-4}\) eV per species. This algebra illustrates the density tradeoff; at such temperatures a fully ionized D–T equation of state requires independent justification. Reducing the particle normal pressure at the wall is another physically distinct way to meet a load limit.
+* **Finite duration.** The estimate applies at each time the trace hypotheses hold. A 1 ms maintained 320 kPa contact at the quoted density implies at least \(70\ {\rm MJ\,m^{-2}}\) of *incident* energy under passive return. More generally apply the same moment inequality to the measure of traces over an area-time patch. If the return is passive on the patch in total, \(E_{\rm in}\ge(\int p\,dA\,dt)^{3/2}/(4\sqrt{\int\rho\,dA\,dt})\). A uniform bound on incident power is violated even by a short pulse if the trace exists there. For a *stored-heat* budget \(H_{\rm margin}\) per area, a constant lower deposition fraction \(\alpha\), and cooling extraction at most \(q_{\rm cool}\), the pulse can last at most \(H_{\rm margin}/(\alpha F_{\rm in}^{\min}-q_{\rm cool})\) whenever the denominator is positive. A source term, material transient capacity, available area, or cooling history can change this duration. The physical heat-load specification and the modeled incident-flux ceiling must be declared separately.
+
+The exclusion therefore applies to uniform positive kinetic **wall** pressure at bounded density and tight incident-load limits, including many non-Maxwellian traces. It does not exclude the positive-pressure core behind the [stable plasma–vacuum interface](close-wall.md); the independent issue there is whether particles and energy actually reach the material through the vacuum gap.

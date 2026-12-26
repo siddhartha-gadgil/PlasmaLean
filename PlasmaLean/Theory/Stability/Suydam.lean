@@ -404,4 +404,22 @@ theorem hardy_sharp {C : ℝ} (hC : C < 4) : ∃ x₁ : ℝ, ∃ ξ ξ' : ℝ �
     rw [suydamForm_eq hC1] at hneg
     linarith
 
+/-- At a simple resonance with adverse pressure coefficient, strict Suydam stability
+allows two real homogeneous Newcomb exponents. Both powers diverge at the resonant
+surface, including the branch which is locally square integrable. The reduction of
+a particular screw pinch to the indicial equation is a physical input. -/
+theorem suydam_adverse_exponents {F G : ℝ} (hF : 0 < F) (hG : G < 0)
+    (hS : 0 < F + 4 * G) :
+    ∃ a b : ℝ, -1 < a ∧ a < -(1 / 2) ∧ -(1 / 2) < b ∧ b < 0 ∧
+      F * a * (a + 1) = G ∧ F * b * (b + 1) = G := by
+  let u := Real.sqrt ((F + 4 * G) / F)
+  have hx := div_pos hS hF
+  have hu : 0 < u := Real.sqrt_pos.2 hx
+  have hupper : (F + 4 * G) / F < 1 := (div_lt_one hF).2 (by linarith)
+  have hu1 : u < 1 := by
+    simpa only [u, Real.sqrt_one] using Real.sqrt_lt_sqrt hx.le hupper
+  have hs : u ^ 2 * F = F + 4 * G := (eq_div_iff hF.ne').1 (Real.sq_sqrt hx.le)
+  refine ⟨(-1 - u) / 2, (-1 + u) / 2, by linarith, by linarith, by linarith,
+    by linarith, ?_, ?_⟩ <;> nlinarith only [hs]
+
 end PlasmaLean.Stability

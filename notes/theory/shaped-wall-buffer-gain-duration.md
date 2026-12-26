@@ -1,0 +1,41 @@
+# Can a shorter pulse rescue the fuel-free buffer near the wall?
+
+| Field | Value |
+|---|---|
+| ID | N-408 |
+| Kind | Duration-independent exclusion for an assembled candidate |
+| Addresses | G-1, G-2, G-8, G-10, Q-39 |
+| Depends on | N-256 accepted D–T kernel, N-258 startup and the homogeneous core, N-285 operating accounts, N-395 burn-rate bounds, N-404 controlled buffer, N-407 first charged arrivals |
+| Requires | One predeclared gain basis including the initially loaded hot pairs, the specified fuel overlap for a short pulse, and a transparent material collar with the N-407 outward buffer trace for the first two microseconds of a longer pulse. |
+| Produces | A disjoint pair of time bounds, a threshold for the active area, and a whole-device fuel-overlap measurement that can reject a shorter gate even if its transition burns. |
+| Status | The underlying transport and reaction bounds are manuscript results. Lean checks the recovery times, area and overlap bounds, and rejection of the native finite-pulse predicate at any duration satisfying the stated inputs. |
+| Last updated | 11 December 2026 |
+
+The controlled interior buffer can follow the core pressure for 1.5 s. A specific way of placing it near the material fails **at every positive operating duration**, including very short pulses. This conclusion applies when the same assembled device carries its radial buffer trace onto the inner side of the transmitting collar. For gates through four microseconds the available nuclear energy is too small. By four microseconds the wall has already received too much energy. The minimum requested absorbed gain here is unity. The original operating target is 1.69. [Full-pulse buffer](shaped-wall-full-buffer-tracking.md) · [Gross material readout and gain basis](shaped-wall-protected-pulse-performance.md)
+
+## The wall sets a deadline
+
+Let the inner side be a regular parallel surface at most 350 m inside the measured material, with distance Hessian at most \(10^{-4}\,\mathrm m^{-1}\). Use \(E=0\), \(|B|\le5.2\) T and survival of at least 0.999 along the selected D and electron flights. The unit relaxation rate meets this last condition. The N-404 radial shell retains more than 3,845 Pa in the selected energy band throughout the original gate, and all earlier times inherit this bound. Emit only outward directions whose normal cosine is at least 0.8, and only over the first two microseconds. All their first hits occur within four microseconds of ignition. The N-407 change of area and time of first arrival gives the following bound on energy arriving per unit **total material area** when the emitting patch projects normally onto a fraction \(\eta\) of the total material area.
+\[
+  H_4 \ge\ 577000\,\eta\quad\mathrm{J/m^2}.
+\]
+This compares a positive counted first-arrival cohort to the gross readout, which also dominates its area average when the contract measures the spatial peak. The derivation requires actual emitted buffer particles through the marked patch. An interior protected region separated from the patch by unspecified gas need not present that trace. By the native 600 W/m² limit any successful gate lasting at least four microseconds has \(H_4\le0.0024\ \mathrm{J/m^2}\). Even \(\eta=4.16\,10^{-9}\) exceeds this allowance because \(577000\eta\ge0.00240032\). The full surface corresponds to \(\eta=1\). This rejects every extension of the same four-microsecond prefix. [Buffer transmission and first hits](shaped-wall-buffer-transmission.md) · [Native interval wall budget](../../PlasmaLean/Theory/Contract/FinitePulse.lean)
+
+## The shortest time compatible with absorbed gain
+
+For the nominal homogeneous core, one initially loaded D–T pair and its two electrons at 15 keV cost at least 90 keV of absorbed kinetic energy. Allow 17,600 keV of total fusion release per accepted reaction, rounded upward from the contract value. If this core supplies all the births, unity gain requires a burned fraction of at least \(90/17600\). That first crossing lies in the first N-395 bin, where \(b'\le0.005(4.10)=0.0205\ \mathrm{s}^{-1}\). Integrating from ignition gives a necessary time **greater than 0.2494 s**. For gain 1.69 the first crossing of \(1.69(90)/17600\) is between the thresholds 0.006 and 0.018. The first 0.006 costs at least \(0.006/0.0205\) seconds and the remainder costs at least its size divided by 0.0286 s⁻¹. Their sum exceeds **0.385 s**. Equivalently, during four microseconds the homogeneous core's gain is below 0.00001604. The first crossing argument applies even if the burn later runs faster, extra gas and other startup costs are permitted, and additional absorbed input increases the denominator. [Burn bins](shaped-wall-core-pressure-window.md) · [Charged startup and released energy](shaped-wall-protected-pulse-performance.md)
+
+One need not assume all reactions occur in the core. Let \(N_*>0\) be a count of initially loaded hot pairs with their electrons actually charged to startup at the same 90 keV lower bound. Define the measured whole-device overlap at positive gate duration \(T\) by
+\[
+  D_T=\frac{1}{TN_*}\int_0^T\!\int_V n_D(x,t)n_T(x,t)\,dV\,dt .
+\]
+The accepted binary model has pointwise rate coefficient at most \(1.8\,10^{-21}\ \mathrm{m^3/s}\) for arbitrary parent momenta. Thus events per initial hot pair are at most \(1.8\,10^{-21}D_T T\). At \(T\le4\,\mu\mathrm{s}\), absorbed breakeven requires \(D_T>7.10\,10^{23}\ \mathrm{m^{-3}}\). With \(D_T\le6.0\,10^{22}\ \mathrm{m^{-3}}\) even the most favorable release gives a ratio at most **0.08448**. A sufficient preparation for that overlap bound has at most \(N_*\) tritons throughout the plasma and deuteron density at most \(6.0\,10^{22}\ \mathrm{m^{-3}}\) wherever the tritons occur. Fuel redistribution and nonthermal parent spectra are allowed in this estimate. The bound is a volume-time input. Wall density measurements alone cannot establish it. [Microscopic response ceiling](shaped-wall-chamber-flux-energy.md) · [Lean duration and rejection theorems](../../PlasmaLean/Design/BufferGainDuration.lean)
+
+Under either short-time burn test and the stated longer-time wall measurement, no choice of duration attains even unity absorbed gain with the material cap. A changed lower-energy buffer spectrum, magnetic deflection, an electrically active or sufficiently opaque transition, or a buffer which never presents the radial outgoing trace to this collar requires a different first-arrival calculation.
+
+
+## Allowing transient heat spikes
+
+Replace the pointwise wall ceiling by a single allowance on the mean gross power over the entire wall and gate. Now any time profile is admissible if its total is at most 600 times the duration in seconds, in J/m². For a gate of at most 1.5 s this allows up to 900 J/m², even if all of it arrives at startup. Gross charged incidence is nonnegative, so counted early arrivals still contribute to that final total. An emitting patch covering at least **0.16%** of the material with first arrivals of at least 565000 J/m² times its area fraction already deposits **904 J/m²** by four microseconds. The original full-cover buffer exceeds this test by a wide margin. On shorter gates the independent startup and fusion comparison still applies. Thus the finite-duration rejection through 1.5 s survives this relaxation of the material policy. The Lean theorem `no_gain_with_average_wall` uses only the integrated wall observable and gain inequality for this conclusion. For a nonnegative absorbed-heat readout, the same test uses the measured fraction of the cohort energy actually deposited by four microseconds. The sufficient condition becomes covered area fraction times this energy-weighted deposition fraction at least 0.0016. This requires an independent material-response measurement. A temperature limit with cooling or a signed net heat observable also needs its own heat-capacity and cooling balance.
+
+For a design evaluated over an operating range, one admissible input suffices for rejection when every physically realizable equilibrium history at that input has these measurements. The Lean theorem `no_robust_transmitting_buffer` carries the two time bounds into the common-equilibrium design contract with that quantifier explicit. [Common equilibrium and finite-pulse design](../../PlasmaLean/Theory/Contract/FinitePulse.lean)

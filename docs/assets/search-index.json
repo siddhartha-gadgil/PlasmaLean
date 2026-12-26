@@ -24,6 +24,408 @@
     "text": "exact weak quasisymmetry forces a rank identity; where it fails, the defect is bounded below. a new research note argues that vacuum fields from localized coils cannot be exactly weakly quasisymmetric. its local core is now a lean theorem, with a quantitative form the note lacks. the note's headline overstates it: it excludes exact weak quasisymmetry of vacuum fields from localized coils, not stellarators. c1–c5 were not changed in lean since n-213; their targets were weakened, and none needs exact quasisymmetry."
   },
   {
+    "title": "One shaped wall puts a thermal well between two winding magnetic surfaces.",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-annular-well",
+    "text": "one shaped wall puts a thermal well between two winding magnetic surfaces. the degree-five wall gives physical rotations √2/8 and √2/2. the same filled euclidean field produces a local magnetic-strength minimum between those surfaces in every cell. exact integer intervals certify the finite degree-five interpolation. a single positive cohort in the energy wells has a clock for repeated physical guiding-centre bounces."
+  },
+  {
+    "title": "How much pressure reaches the shaped wall during a burn?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-burn-stress",
+    "text": "how much pressure reaches the shaped wall during a burn? the final ten milliseconds of the model burn give a measured time interval on which to test the required pressure against wall heat, magnetic flux and momentum conservation. the accepted reaction rate is bounded over its full support. lean checks the late pressure integral, the material traction estimate and the finite-time field test."
+  },
+  {
+    "title": "What can a finite shaped-wall pulse deliver?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-energy-scale",
+    "text": "what can a finite shaped-wall pulse deliver? the certified repeat count sets the cross section at each major radius. magnetic circulation sets a separate minimum stored energy. the bounds use the measured flux and the geometry of the actual marked torus. they allow full burn for the compact inventory bound and credit all primary products in the cycle comparison."
+  },
+  {
+    "title": "What happens to the thermal fuel when it reaches the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-compact-contact",
+    "text": "what happens to the thermal fuel when it reaches the wall? the same magnetic guide admits very different finite pulses as the wall response changes. on the passive fixed-flux branch the available steering energy follows from the hot startup and the fuel that can burn before the first flights end."
+  },
+  {
+    "title": "Which conditions can the reflecting burn satisfy?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-specular-conditions",
+    "text": "which conditions can the reflecting burn satisfy? a reflecting-wall pulse requires a stability model, a sufficiently small wall heat loss and a physically realizable initial population. the separate tests use the same nominal thermal preparation and state the additional inputs required by each model."
+  },
+  {
+    "title": "Which thermal profiles can the shaped wall support?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-profiles",
+    "text": "which thermal profiles can the shaped wall support? the magnetic energy, the kinetic source and the conducting boundary impose independent tests on a proposed hot core. the susceptibility identity applies to nonmonotone isotropic spectra throughout a pulse."
+  },
+  {
+    "title": "What changes when the cold edge matches the hot-core pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-ignition",
+    "text": "what changes when the cold edge matches the hot-core pressure? dilute and dense cold edges give two finite burns on the same family of magnetic vessels. the dense edge also supports the initial static pressure. the pressure, wall incidence and travel time for newly released energy can be compared with the same pulse."
+  },
+  {
+    "title": "How much thermal transport does the finite burn tolerate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-finite-transport",
+    "text": "how much thermal transport does the finite burn tolerate? a high-energy tritium tail puts some fuel outside its initially loaded region. the cumulative amount is bounded over each part of the burn. the lower bound uses positivity of the actual kinetic solution. a causal collar gives an upper bound on particle loss, and the local kinetic comparison also controls signed energy flux in the transition."
+  },
+  {
+    "title": "Does one field support the finite operating point?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-common-burn",
+    "text": "does one field support the finite operating point? the dilute-edge pulse maintains the required fuel density, temperature and output for a time fixed before ignition. its pressure measurements also test whether that same field can be static. the equilibrium test uses interior measurements. a trial static equilibrium may have different coils, currents and transition pressure."
+  },
+  {
+    "title": "What do charge and physical size allow?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-charge-and-scale",
+    "text": "what do charge and physical size allow? a spectral comparison constrains the wall power of an isotropic plasma. the proper width of a prescribed density band gives a separate relativistic limit on dilation. net plasma charge, a cutoff in particle energy and a finite pulse are included in the isotropic test."
+  },
+  {
+    "title": "Can the original harmonic field support an operating plasma?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-operating-equilibrium",
+    "text": "can the original harmonic field support an operating plasma? in a filled vessel a harmonic guide in scalar equilibrium requires constant pressure up to the gas side of the wall. electron occupation limits how much normal pressure charged particles can supply at a given incident power. the exclusion uses the density, temperature and incident power of one history. a separate force test prices a departure from the harmonic guide using only hot-core and wall observations."
+  },
+  {
+    "title": "Can plasma currents repair the shaped-wall candidate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-repair",
+    "text": "can plasma currents repair the shaped-wall candidate? a current can balance a pressure gradient at launch. the construction must also deliver the observed pressure rise on the same field history, with a measured edge and a finite electric drive. an exact compact current shell, the pressure-driven currents on the marked tori and a finite-thickness kinetic layer each give a different test of a proposed repair."
+  },
+  {
+    "title": "The prescribed pressure transition excludes every smooth equilibrium field",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-dilute-launch",
+    "text": "the prescribed pressure transition excludes every smooth equilibrium field the initial hot core and dilute edge are joined by concentric circular pressure surfaces. on this curved toroidal band, hodge theory fixes the angular dependence of the field, and three measurements of the normal force contradict a nonzero pressure slope. the two initial pressure measurements settle the fixed candidate at every size. a separate magnetic measurement detects the start of the kinetic response."
+  },
+  {
+    "title": "Which pressure surfaces can the bore support?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-interior-equilibria",
+    "text": "which pressure surfaces can the bore support? an explicit warped profile gives a rigidity theorem. allowing the surfaces to adjust produces a smooth hot core with the measured pressure contrast. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
+    "title": "Can a current sheet or a weak equilibrium close the outer gap?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-pressure-matching",
+    "text": "can a current sheet or a weak equilibrium close the outer gap? a free sheet on a surface of revolution propagates rotational symmetry into vacuum. rougher three-dimensional equilibria can preserve the marks at a quantifiable energy cost. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
+    "title": "Can equilibrium be maintained during the measured burn?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-equilibrium-pulse",
+    "text": "can equilibrium be maintained during the measured burn? the pressure and its production can be measured on the same pulse as the field. an interior cold collar also makes its surrounding stress measurable. the linked research notes state which physical reductions are manuscript arguments and which implications lean checks."
+  },
+  {
+    "title": "Can a dilute cold gas hold a steady current?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-cold-current-duration",
+    "text": "can a dilute cold gas hold a steady current? two angular components of the deuteron and electron distributions cancel the initial current loss in a magnetized periodic slab. their subsequent motion produces a pressure difference with bounded storage. the time estimate allows arbitrary higher velocity harmonics and uses a finite kinetic-energy bound."
+  },
+  {
+    "title": "What does keeping the original magnetic tori require?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-original-marks",
+    "text": "what does keeping the original magnetic tori require? the measured tangent planes test the pressure core. the rotation on a torus fixes a magnetic period in the vacuum outside it. a reacting pulse supplies a separate test of the forces on the wall. a smooth modeled burn retains the two original rotations to three-percent fuel consumption."
+  },
+  {
+    "title": "Can the original tori carry the nominal pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-nominal-ideal",
+    "text": "can the original tori carry the nominal pressure? a freely moving pressure interface beyond the two marked tori permits an extra exterior magnetic current. a conducting liner close to that interface stabilizes the ideal perturbations. the linked research notes give the operating hypotheses, analytic derivations and lean evidence."
+  },
+  {
+    "title": "How much of the hot plasma can leave during a pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-hot-thermal-orbits",
+    "text": "how much of the hot plasma can leave during a pulse? thermal birth positions, momenta and observation time enter each loss estimate. changes of magnetic well and scattering have different effects on first crossings of a measured surface. the linked research notes give the operating hypotheses, analytic derivations and lean evidence."
+  },
+  {
+    "title": "How much room does the operating plasma edge need?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-liner",
+    "text": "how much room does the operating plasma edge need? the magnetic period fixes the current across a meridional section. the material standoff also sets the space available to a helical interface perturbation and to energetic particle orbits. the proofs compare the measured magnetic periods, kinetic populations and material limits at the specified five-tesla operating point."
+  },
+  {
+    "title": "Which exterior field direction leaves room for a stable liner?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-uniform-tilt",
+    "text": "which exterior field direction leaves room for a stable liner? the core pressure and its two magnetic markings stay fixed as the exterior rotation changes. each test uses perturbations on the entire device. the curved analytic continuation yields one positive physical standoff independent of sufficiently weak shaping."
+  },
+  {
+    "title": "Which particle distributions protect the operating wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-stable-thermal-edge",
+    "text": "which particle distributions protect the operating wall? the edge temperature, incident kinetic power and material temperature are three independent measurements. a thermal distribution with small density can still be hot. a cold neutral population and a small adjustment of the core spectrum preserve the operating pressure jump in a planar collisionless equilibrium."
+  },
+  {
+    "title": "Does the smooth reacting layer pass the same equilibrium test as the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-reacting-front",
+    "text": "does the smooth reacting layer pass the same equilibrium test as the pulse? a reacting core and a thermal current layer share one curved magnetic field. their energy, pressure and wall readings can be tested through the full pulse. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
+    "title": "Which particle distributions support the measured scalar pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-isotropic-carriers",
+    "text": "which particle distributions support the measured scalar pressure? a distribution odd in momentum can carry current while its contribution to pressure vanishes. geometry and the enclosed current then decide which constructions survive. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
+    "title": "Can a cold wall coexist with scalar force balance?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-trace-thermal-equilibria",
+    "text": "can a cold wall coexist with scalar force balance? two positive kinetic constructions balance the measured planar pressure. closing the rotating layer around a reacting core tests how long this pressure balance can persist in a toroidal pulse. at 1.5 s the localized scalar force times minor length exceeds 62.8 kpa for the surviving thermal fuel. averaging the stress over the entire pulse leaves a lower bound of 29.2 kpa on that scale."
+  },
+  {
+    "title": "What pressure can particles actually support?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-kinetic-stress",
+    "text": "what pressure can particles actually support? the sharp sheet needs its own carrier stress. on the smooth harmonic guide, a distribution can pass the launch readouts while fusion changes its pressure balance. a static tensor on the shaped vessel and an exact kinetic slab clarify which measurements exclude a plasma loading."
+  },
+  {
+    "title": "When does the curved wall force an isotropic pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-specular-curvature",
+    "text": "when does the curved wall force an isotropic pressure? the magnetic field and the specular reflection law sample four particle velocities at each wall point. a mixed curvature of the actual harmonic field constrains its angular distributions. a gyroangle-independent distribution at the material over an interval forces isotropy on a patch where local collision sources agree after rotation. the rest of the wall can contribute zero and the operating limit is still exceeded."
+  },
+  {
+    "title": "How tangential must the wall population be?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-power",
+    "text": "how tangential must the wall population be? the material power cap constrains angular populations even at one instant. transporting a low-power nongyrotropic population into the actual curved wall collar exposes a separate incompatibility with the frozen magnetic field. the wall tests now distinguish angular pressure, proper thermal pressure carried by drifting species, and the current produced inside the material collar."
+  },
+  {
+    "title": "What can a cold population sustain at the curved wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-collision-refill",
+    "text": "what can a cold population sustain at the curved wall? an exact kinetic collar supplies its own magnetic field. specular curvature, collision-induced wall power and averaged electron thermometry test different requirements of the same design. collisionless trajectories can carry the hot and cold readouts at a fixed minor length on sufficiently weak members."
+  },
+  {
+    "title": "How far can a grazing population preserve pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-grazing-collar",
+    "text": "how far can a grazing population preserve pressure? a material population with occupied grazing velocities can satisfy additional pressure and magnetic derivative conditions. transport into the volume gives independent restrictions. the curved kinetic collar matches material force and current. short flights on the torus rule out analytic angular spectra symmetric about the wall normal at the operating pressure."
+  },
+  {
+    "title": "How do rotating beams evolve on the torus?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-evolution",
+    "text": "how do rotating beams evolve on the torus? two rotating particle populations realize a smooth, low-power launch. the sphere of wall normals and the torus geodesic flow determine which angular descriptions can persist. a positive two-beam profile fails the material force test. adjusting its value on the beam axis restores that derivative. arbitrarily high angular harmonics then appear on any smooth source-free collisionless history."
+  },
+  {
+    "title": "What does a curved wall require of the pressure?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-curvature-force",
+    "text": "what does a curved wall require of the pressure? a kinetic magnetic collar can match any prescribed number of material force derivatives. a second test integrates the curvature of the pressure-weighted angular distribution. every fixed nonconstant common aperture in the tuned magnetic collar fails at some finite order on the actual wall."
+  },
+  {
+    "title": "Which wall populations can start a finite pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-launch-compatibility",
+    "text": "which wall populations can start a finite pulse? near a grazing trajectory, specular reflection constrains the angular population and its derivatives before the plasma moves appreciably. the second boundary condition excludes both repaired beams. transport around spherical meridians excludes fixed nonisotropic analytic prescriptions of the stated class. comparing two phases within a single physical cell also tests beam families whose axes and weights change with the vessel."
+  },
+  {
+    "title": "Does the weak pulse keep its wall power below 600 W/m²?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-weak-pulse",
+    "text": "does the weak pulse keep its wall power below 600 w/m²? the repaired beams give a 15 kev protected core and a low-power wall in the prescribed collisionless field. the same exterior responds differently when collisions scatter electrons. the collisionless pulse releases zero fusion energy. with thermal relaxation and d–t reactions, the prepared high-energy particles supply the energy for a radial electron population that strikes the material."
+  },
+  {
+    "title": "Can magnetic forces hold the repaired plasma through ignition?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-mixed-fuel-ignition",
+    "text": "can magnetic forces hold the repaired plasma through ignition? the core and the transition start at the same pressure. hot deuterons encounter dense cold tritons in the transition, raising its pressure much faster than in the core. the pressure difference appears to first order in time. with zero initial electric field and the harmonic magnetic guide, the measured magnetic stress changes by a smaller order even when maxwell’s equations evolve freely."
+  },
+  {
+    "title": "Can fuel separation keep the core and buffer in equilibrium?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-separated-fuel",
+    "text": "can fuel separation keep the core and buffer in equilibrium? exchanging the hot ion populations before adding cold fuel preserves the pressure and the initial heating rate everywhere. the next time derivative tests whether that agreement can last. at the nominal unit scattering rate, no tritium-free ball with radius as large as 2.00 × 10⁹ m can supply the measured core acceleration, even if the angular populations in the ball vary freely."
+  },
+  {
+    "title": "What survives a time-dependent choice of scattering rate?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-controlled-burn",
+    "text": "what survives a time-dependent choice of scattering rate? a controlled interior buffer can follow the reacting core for a positive time. the material edge, the whole-vessel mean pressure and the full cost of the initial gas provide independent measurements. in the prescribed guide, the protected core exceeds 636 kpa near the 1.5 s gate. passing the wall tests would keep the original exterior below 485 kpa for every temporal rate uniform across that collar."
+  },
+  {
+    "title": "Can a varying scattering rate save the exterior?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-spatial-scattering",
+    "text": "can a varying scattering rate save the exterior? the same 1.5-second pulse supplies measurements in the hot core, the outer gas and at the material. helium from earlier reactions contributes to the pressure even though the wall thermometers omit it. the linked research notes state the hypotheses and separate the physical reductions from their lean proofs."
+  },
+  {
+    "title": "What can the field geometry and electron count sustain?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-electron-count",
+    "text": "what can the field geometry and electron count sustain? the filled vacuum field has a low-winding central region. at the material, the measured gross energy supply also limits the cold electron count for a population independent of gyrophase. the linked research notes state the hypotheses and separate the physical reductions from their lean proofs."
+  },
+  {
+    "title": "Which dense wall spectra persist for the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-dense-wall-histories",
+    "text": "which dense wall spectra persist for the pulse? the temperature and power limits admit cold electrons in narrow bands of momentum directions. their subsequent orbits determine whether the low incidence can persist. each study compares quantities measured in a single specified geometry or pulse."
+  },
+  {
+    "title": "What do averaged material measurements rule out?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-averaged-inventory",
+    "text": "what do averaged material measurements rule out? the wall counts electrons with arbitrary directions. on the prepared reacting exterior, the total energy of the original fast particles also constrains how much pressure can change before the gate ends. each study compares quantities measured in a single specified geometry or pulse."
+  },
+  {
+    "title": "Can D–T recoil hold the prepared dense layer in place?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-recoil-power",
+    "text": "can d–t recoil hold the prepared dense layer in place? the curved material gives cold electrons short paths on which the normal momentum flux in the gas exceeds its value at the wall. the reacting layer would need an inward force to last the full pulse. the birth directions that produce outward mean neutron momentum also aim a fraction of their alpha energy at the material before the gate closes."
+  },
+  {
+    "title": "Can changing the cold ion orbits rescue the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-skipping-ions",
+    "text": "can changing the cold ion orbits rescue the pulse? the wall temperature, density and pressure leave freedom to choose opposite tangential ion velocities. measurements at different distances inside the same gas test that choice. the repaired material spectrum passes the first normal-stress test. within 0.90 μm its reacting history would require over 3.786 mj/m² of first-impact alpha energy against 900 j/m² allowed."
+  },
+  {
+    "title": "Which wall populations can satisfy every depth test?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-depth-feasibility",
+    "text": "which wall populations can satisfy every depth test? a single spectrum has to fit the measured material state and every section of the same gas. positive averages of depth measurements expose conflicts between populations. two depth measurements can jointly reject a search class even when each one on its own allows a solution. a smooth low-power launch gives a separate example that passes all the planar inequalities."
+  },
+  {
+    "title": "How far can exact interior constructions go?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-controlled-interiors",
+    "text": "how far can exact interior constructions go? conservative relaxation controls the pressure of a fuel-free buffer. canonical momentum in a tangent guide gives a second construction in which the wall heat changes while the density, scalar pressure and electric current stay fixed throughout a slab. the buffer retains a pressure margin at the end of the actual burn. the stationary construction supplies another class of low-power spectra which already solve the equations in the flat slab."
+  },
+  {
+    "title": "Does a short enough pulse protect the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-buffer-duration",
+    "text": "does a short enough pulse protect the wall? the same operating gate must pay back the absorbed startup and respect the wall limit from ignition. first impacts of the pressure-carrying buffer test these requirements at very different times. the duration exclusion also allows a reacting transition with a measured bound on its fuel overlap."
+  },
+  {
+    "title": "Can the buffer direct its particles away from the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-angular-pressure",
+    "text": "can the buffer direct its particles away from the wall? three tests use different measurements of the same pressure reservoir. they count newly scattered electrons, compare beam directions with the normals of the torus, and use the measured shear of the harmonic guide. the shear test applies in any open region of the guide, including a buried transition."
+  },
+  {
+    "title": "Can the burn pay for pressure throughout the vessel?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-exterior-fuel",
+    "text": "can the burn pay for pressure throughout the vessel? the charged energy balance and tritium count put a price on an exterior matching the hot-core pressure. moving the hot cut outward changes the answer even on the same magnetic wall. a narrow hot core misses the 1.69 target in both specified fuel-poor and fuel-rich layouts."
+  },
+  {
+    "title": "Can an edge pass every instantaneous test and still fail during the pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-returning-population",
+    "text": "can an edge pass every instantaneous test and still fail during the pulse? the pressure increase can be met at fixed particle count and kinetic energy by changing which momenta carry the pressure. short return flights test whether a plasma can make that change. the exact trial is excluded for every admissible relaxation schedule under the tested kinetic and material conditions."
+  },
+  {
+    "title": "A gas layer that carries the finite burn pressure to the material",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-transported-edge",
+    "text": "a gas layer that carries the finite burn pressure to the material matching the thermal population at grazing velocities makes it possible to propagate the corrected wall data through a thin layer of the actual vessel. three electron momentum intervals then adjust the pressure and electromagnetic source derivatives. the wall history comes from an explicit transported population for the full 1.5 s gate."
+  },
+  {
+    "title": "Where can the returning wall particles come from?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-closed-return-supply",
+    "text": "where can the returning wall particles come from? short magnetic returns carry the history of the same particles back to the wall. a separate high-rigidity construction gives each programmed particle just one encounter during the pulse. both the renewal test and the positive closed kinetic construction use finite observation times."
+  },
+  {
+    "title": "Where does the pressure outside the hot core come from?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-open-collar-pressure",
+    "text": "where does the pressure outside the hot core come from? a wall pressure history fixes moments of the particles that enter the gas. their different transit times constrain the pressure within the layer. a second test measures how much scalar pressure the whole exterior must produce. the two-endpoint material law fails exact scalar force balance on any open subinterval of the burn."
+  },
+  {
+    "title": "Can the thermal source and the core supply the required particles?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-thermal-source-supply",
+    "text": "can the thermal source and the core supply the required particles? returning particles record how much a thermal source can add without exceeding the measured heat. at the core boundary, hot tritons themselves give a separate minimum transmission. complete magnetic returns and the same finite gate exclude the tested thermal repair for every nonnegative local relaxation rate."
+  },
+  {
+    "title": "Can magnetic currents supply the missing pressure force?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-magnetic-continuation",
+    "text": "can magnetic currents supply the missing pressure force? a fixed magnetic stress preserves the pressure increment across the vessel. an evolving field has to supply the missing stress while respecting the initial electric field, the shape of the flux surfaces and the protected core. magnetic preload alone cannot supply the first rise in pressure on the passive conducting branch."
+  },
+  {
+    "title": "Transmitting fuel across a pressure-controlled transition",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-transmitted-thermal-control",
+    "text": "transmitting fuel across a pressure-controlled transition tritium can move through a graded buffer throughout the finite pulse on a prescribed guide. the actual hot plasma and buffer have opposite pressure responses to changing the collision rate. adjusting both ion and electron spectra enlarges the set of compatible initial pressure and field derivatives."
+  },
+  {
+    "title": "A reacting core that meets the operating thermometers",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-hot-pulse-control",
+    "text": "a reacting core that meets the operating thermometers one shaped-field trajectory keeps the prescribed pressure and core temperatures for the full pulse. carrying that same electron distribution to the material determines its incident power. the full hot loading releases more than 2.30 times its absorbed charged startup energy in the adopted finite model."
+  },
+  {
+    "title": "Transporting pressure into a cold material layer",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-material-inflow",
+    "text": "transporting pressure into a cold material layer particle flight supplies the full pressure curve in a planar collar. on the curved material, reflection also fixes part of the gas-side pressure gradient. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
+    "title": "The first two derivatives can agree and the third can fail",
+    "section": "Progress slideshow",
+    "url": "slides.html#third-reflection",
+    "text": "the first two derivatives can agree and the third can fail on a torus the normal pressure supply has a geometric constraint. the first change in magnetic force also tests the velocity covariance. each manuscript identifies the physical inputs and the steps proved in lean."
+  },
+  {
+    "title": "A local angular correction faces a global test",
+    "section": "Progress slideshow",
+    "url": "slides.html#third-material-rank",
+    "text": "a local angular correction faces a global test two angular scales can cancel one scalar defect at a selected point. two measured harmonics of the actual wall separate the remaining terms. each manuscript identifies the physical inputs and the steps proved in lean."
+  },
+  {
+    "title": "Which angular distributions can reach the wall?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-scattering-curvature",
+    "text": "which angular distributions can reach the wall? the material heat budget constrains the polar distribution weighted by kinetic energy and speed. a separate test detects whether collisions erase the angular structure that supports pressure. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
+    "title": "Testing the same pressure and field over a finite gate",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-shifted-pulse",
+    "text": "testing the same pressure and field over a finite gate changing the observation window preserves the stress mismatch of the original protected pulse. a driven exterior instead has an electric and mechanical momentum budget on the same vessel. each research note identifies its physical hypotheses and the reductions checked in lean."
+  },
+  {
+    "title": "Tracking pressure through a change in collision response",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-sign-crossing",
+    "text": "tracking pressure through a change in collision response at an interior crossing the pressure effect of increasing the collision rate passes through zero. a cold material edge adds an independent restriction on that same rate. the research notes identify the physical hypotheses and the reductions verified by lean."
+  },
+  {
+    "title": "What toroidal angular momentum lets the material see",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-toroidal-momentum",
+    "text": "what toroidal angular momentum lets the material see an exact curved comparison changes a one-way particle count while preserving tensor pressure. its transfer to the shaped material places a quantitative limit on the meridional part of the core electron stress. the research notes identify the physical hypotheses and the reductions verified by lean."
+  },
+  {
+    "title": "How many localized coils could make the exact guide?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-repeated-filaments",
+    "text": "how many localized coils could make the exact guide? the vacuum field repeats around the torus. analytic continuation carries this symmetry into the current distribution for a finite set of closed filaments. a separate 0.1 t field-error test at the four-metre reference scale requires more than 1.38 × 10²⁹ a m for 70 closed current packages each at most one kilometre across."
+  },
+  {
+    "title": "How much radial transport fits inside a finite pulse?",
+    "section": "Progress slideshow",
+    "url": "slides.html#shaped-wall-finite-exits",
+    "text": "how much radial transport fits inside a finite pulse? every control volume has a finite reserve of energy and fuel. first exits can bound transport if their energies, returns and time of crossing are accounted for. the notes identify the kinetic measurements, physical assumptions and compiled mathematical implications for each result."
+  },
+  {
+    "title": "A wall can create a magnetic well or obstruct a proposed vacuum filling.",
+    "section": "Progress slideshow",
+    "url": "slides.html#hodge-and-complex-vacuum",
+    "text": "a wall can create a magnetic well or obstruct a proposed vacuum filling. a moving euclidean wall prescribes interior field derivatives. a different construction uses the conformal geometry of a hopf torus to prescribe winding on a shell. three standalone lean theorems check the angular escape bound from physical guiding-centre equations and the stated chart identities."
+  },
+  {
     "title": "A helical vacuum mirror can also have nested magnetic surfaces.",
     "section": "Progress slideshow",
     "url": "slides.html#helical-mirror-and-twist",
@@ -63,7 +465,7 @@
     "title": "The aim: one candidate satisfying C1–C5 with common witnesses — not merely a non-axisymmetric field.",
     "section": "Progress slideshow",
     "url": "slides.html#stellarator-contract",
-    "text": "the aim: one candidate satisfying c1–c5 with common witnesses — not merely a non-axisymmetric field. tokamaks confine plasma with a large toroidal plasma current, which brings current-driven instabilities, disruptions and the need for current drive. an axisymmetric current-free field has ι = 0, so it confines nothing; a stellarator gets its rotational transform from 3-d shaping. non-axisymmetry therefore follows from c1; it is not the target. every result card in this deck is labelled with the clause it serves. plan restructured around the contract on 30 october (user-approved): goals restated, new questions q-18–q-22 on net current, drift and ε_eff, current-free finite β, definitions and thermal neoclassical bounds."
+    "text": "the aim: one candidate satisfying c1–c5 with common witnesses — not merely a non-axisymmetric field. tokamaks confine plasma with a large toroidal plasma current, which brings current-driven instabilities, disruptions and the need for current drive. an axisymmetric current-free field has ι = 0, so it confines nothing; a stellarator gets its rotational transform from 3-d shaping. non-axisymmetry therefore follows from c1; it is not the target. every result card in this deck is labelled with the clause it serves. lean checks finite-pulse heat and particle budgets for thermal d, t and electrons, including a common electric field, startup energy and the cost of a constant thermal deficit."
   },
   {
     "title": "Small assumptions. Reusable proofs. One candidate.",
@@ -3846,6 +4248,1434 @@
     "text": "9 december 2026 — a helical mirror with transform and a conditional bounce clock (n-218) implementation plan"
   },
   {
+    "title": "9 December 2026 — Wall control and complex vacuum candidates (N-455)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#9-december-2026-wall-control-and-complex-vacuum-candidates-n-455",
+    "text": "9 december 2026 — wall control and complex vacuum candidates (n-455) implementation plan"
+  },
+  {
+    "title": "9 December 2026 — Winding and thermal wells between the same two tori (N-456)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#9-december-2026-winding-and-thermal-wells-between-the-same-two-tori-n-456",
+    "text": "9 december 2026 — winding and thermal wells between the same two tori (n-456) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite-pulse thermal transport (N-457)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-pulse-thermal-transport-n-457",
+    "text": "10 december 2026 — finite-pulse thermal transport (n-457) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Operational C2/C5 in the default Lean library",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-operational-c2c5-in-the-default-lean-library",
+    "text": "10 december 2026 — operational c2/c5 in the default lean library implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Stable pressure-bearing core on the N-456 wall (N-458)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-stable-pressure-bearing-core-on-the-n-456-wall-n-458",
+    "text": "10 december 2026 — stable pressure-bearing core on the n-456 wall (n-458) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite-conductivity operating exclusion (N-223)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-conductivity-operating-exclusion-n-223",
+    "text": "10 december 2026 — finite-conductivity operating exclusion (n-223) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Opposing currents, winding and thermal pressure (N-224)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-opposing-currents-winding-and-thermal-pressure-n-224",
+    "text": "10 december 2026 — opposing currents, winding and thermal pressure (n-224) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can the two-sheet equilibrium last for a finite pulse? (N-225)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-the-two-sheet-equilibrium-last-for-a-finite-pulse-n-225",
+    "text": "10 december 2026 — can the two-sheet equilibrium last for a finite pulse? (n-225) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Magnetic surfaces and wall heat at the five-tesla operating point (N-226)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-magnetic-surfaces-and-wall-heat-at-the-five-tesla-operating-point-n-226",
+    "text": "10 december 2026 — magnetic surfaces and wall heat at the five-tesla operating point (n-226) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A smooth plasma pulse on the shaped wall (N-227)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-smooth-plasma-pulse-on-the-shaped-wall-n-227",
+    "text": "10 december 2026 — a smooth plasma pulse on the shaped wall (n-227) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Which hot equilibria can share the vacuum wall stress? (N-228)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-which-hot-equilibria-can-share-the-vacuum-wall-stress-n-228",
+    "text": "10 december 2026 — which hot equilibria can share the vacuum wall stress? (n-228) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The prescribed shaped wall requires over a billion repeats (N-229)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-prescribed-shaped-wall-requires-over-a-billion-repeats-n-229",
+    "text": "10 december 2026 — the prescribed shaped wall requires over a billion repeats (n-229) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Fixed-field pressure and thermal profiles (N-230)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-fixed-field-pressure-and-thermal-profiles-n-230",
+    "text": "10 december 2026 — fixed-field pressure and thermal profiles (n-230) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Which momenta confine full particles on the shaped wall? (N-231)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-which-momenta-confine-full-particles-on-the-shaped-wall-n-231",
+    "text": "10 december 2026 — which momenta confine full particles on the shaped wall? (n-231) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A hot core and a cold edge on the same shaped wall (N-232)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-hot-core-and-a-cold-edge-on-the-same-shaped-wall-n-232",
+    "text": "10 december 2026 — a hot core and a cold edge on the same shaped wall (n-232) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much core pressure can reach the shaped material wall? (N-233)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-core-pressure-can-reach-the-shaped-material-wall-n-233",
+    "text": "10 december 2026 — how much core pressure can reach the shaped material wall? (n-233) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A magnetic layer that preserves the interior and passes the global force tests (N-234)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-magnetic-layer-that-preserves-the-interior-and-passes-the-global-force-tests-n-234",
+    "text": "10 december 2026 — a magnetic layer that preserves the interior and passes the global force tests (n-234) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The vacuum guide crosses the inner edge of the pressure layer (N-235)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-vacuum-guide-crosses-the-inner-edge-of-the-pressure-layer-n-235",
+    "text": "10 december 2026 — the vacuum guide crosses the inner edge of the pressure layer (n-235) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure-bearing magnetic surface inside the original shaped wall (N-236)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-bearing-magnetic-surface-inside-the-original-shaped-wall-n-236",
+    "text": "10 december 2026 — a pressure-bearing magnetic surface inside the original shaped wall (n-236) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The free zero-current pressure sheet fails the ideal stability criterion (N-237)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-free-zero-current-pressure-sheet-fails-the-ideal-stability-criterion-n-237",
+    "text": "10 december 2026 — the free zero-current pressure sheet fails the ideal stability criterion (n-237) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A small toroidal current and a close conducting liner stabilize the pressure sheet (N-238)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-small-toroidal-current-and-a-close-conducting-liner-stabilize-the-pressure-sheet-n-238",
+    "text": "10 december 2026 — a small toroidal current and a close conducting liner stabilize the pressure sheet (n-238) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite conductivity, a smooth plasma edge and a minimum pulse pressure (N-239)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-conductivity-a-smooth-plasma-edge-and-a-minimum-pulse-pressure-n-239",
+    "text": "10 december 2026 — finite conductivity, a smooth plasma edge and a minimum pulse pressure (n-239) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What size, temperature history and liner clearance can a pulse tolerate? (N-240)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-size-temperature-history-and-liner-clearance-can-a-pulse-tolerate-n-240",
+    "text": "10 december 2026 — what size, temperature history and liner clearance can a pulse tolerate? (n-240) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What can a stronger guide achieve on the shaped wall? (N-241)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-can-a-stronger-guide-achieve-on-the-shaped-wall-n-241",
+    "text": "10 december 2026 — what can a stronger guide achieve on the shaped wall? (n-241) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A finite reacting core, delayed neutron collection and the pressure of retained ash (N-242)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-finite-reacting-core-delayed-neutron-collection-and-the-pressure-of-retained-ash-n-242",
+    "text": "10 december 2026 — a finite reacting core, delayed neutron collection and the pressure of retained ash (n-242) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much alpha energy must leave a pressure-limited burn? (N-243)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-alpha-energy-must-leave-a-pressure-limited-burn-n-243",
+    "text": "10 december 2026 — how much alpha energy must leave a pressure-limited burn? (n-243) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can a relativistic tail carry the energy at the two burn milestones? (N-244)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-a-relativistic-tail-carry-the-energy-at-the-two-burn-milestones-n-244",
+    "text": "10 december 2026 — can a relativistic tail carry the energy at the two burn milestones? (n-244) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Free-neutron lifetime and a remote shaped-wall collector (N-245)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-free-neutron-lifetime-and-a-remote-shaped-wall-collector-n-245",
+    "text": "10 december 2026 — free-neutron lifetime and a remote shaped-wall collector (n-245) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A kinetic-energy floor requires a measured wall-force moment over a finite pulse (N-246)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-kinetic-energy-floor-requires-a-measured-wall-force-moment-over-a-finite-pulse-n-246",
+    "text": "10 december 2026 — a kinetic-energy floor requires a measured wall-force moment over a finite pulse (n-246) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Neutron escape from a protected fuel volume (N-247)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-neutron-escape-from-a-protected-fuel-volume-n-247",
+    "text": "10 december 2026 — neutron escape from a protected fuel volume (n-247) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A finite stack of pressure steps on the original magnetic surfaces (N-248)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-finite-stack-of-pressure-steps-on-the-original-magnetic-surfaces-n-248",
+    "text": "10 december 2026 — a finite stack of pressure steps on the original magnetic surfaces (n-248) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much entropy must the current in the shaped plasma produce? (N-249)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-entropy-must-the-current-in-the-shaped-plasma-produce-n-249",
+    "text": "10 december 2026 — how much entropy must the current in the shaped plasma produce? (n-249) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The marked tori require a change of field or pressure-surface spacing (N-250)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-marked-tori-require-a-change-of-field-or-pressure-surface-spacing-n-250",
+    "text": "10 december 2026 — the marked tori require a change of field or pressure-surface spacing (n-250) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Warped pressure surfaces through an actual N-456 torus (N-251)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-warped-pressure-surfaces-through-an-actual-n-456-torus-n-251",
+    "text": "10 december 2026 — warped pressure surfaces through an actual n-456 torus (n-251) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure drop requires poloidal current across the full toroidal ribbon (N-252)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-drop-requires-poloidal-current-across-the-full-toroidal-ribbon-n-252",
+    "text": "10 december 2026 — a pressure drop requires poloidal current across the full toroidal ribbon (n-252) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Field ceiling and orbit-class admissions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-field-ceiling-and-orbit-class-admissions",
+    "text": "10 december 2026 — field ceiling and orbit-class admissions implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The pressure and cut flux inside the outer mark impose a peak field (N-253)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-pressure-and-cut-flux-inside-the-outer-mark-impose-a-peak-field-n-253",
+    "text": "10 december 2026 — the pressure and cut flux inside the outer mark impose a peak field (n-253) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A meridional current test for exact pressure-equilibrium seeds (N-254)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-meridional-current-test-for-exact-pressure-equilibrium-seeds-n-254",
+    "text": "10 december 2026 — a meridional current test for exact pressure-equilibrium seeds (n-254) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Where the neutron energy goes by the first three-percent burn (N-255)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-where-the-neutron-energy-goes-by-the-first-three-percent-burn-n-255",
+    "text": "10 december 2026 — where the neutron energy goes by the first three-percent burn (n-255) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A five-second reacting core with velocity-changing collisions (N-256)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-five-second-reacting-core-with-velocity-changing-collisions-n-256",
+    "text": "10 december 2026 — a five-second reacting core with velocity-changing collisions (n-256) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Four-percent fuel burn with energy-conserving velocity relaxation (N-257)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-four-percent-fuel-burn-with-energy-conserving-velocity-relaxation-n-257",
+    "text": "10 december 2026 — four-percent fuel burn with energy-conserving velocity relaxation (n-257) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A closed collision model for the reacting fuel, electrons and alpha ash (N-258)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-closed-collision-model-for-the-reacting-fuel-electrons-and-alpha-ash-n-258",
+    "text": "10 december 2026 — a closed collision model for the reacting fuel, electrons and alpha ash (n-258) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A whole-cycle neutron bound independent of burn duration and burn fraction (N-259)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-whole-cycle-neutron-bound-independent-of-burn-duration-and-burn-fraction-n-259",
+    "text": "10 december 2026 — a whole-cycle neutron bound independent of burn duration and burn fraction (n-259) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — From vessel flux and longitudinal drive to the flux inside the outer mark (N-260)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-from-vessel-flux-and-longitudinal-drive-to-the-flux-inside-the-outer-mark-n-260",
+    "text": "10 december 2026 — from vessel flux and longitudinal drive to the flux inside the outer mark (n-260) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A radiating kinetic burn and a test for photon escape (N-261)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-radiating-kinetic-burn-and-a-test-for-photon-escape-n-261",
+    "text": "10 december 2026 — a radiating kinetic burn and a test for photon escape (n-261) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Magnetic inventory and finite pulse size on the prescribed wall (N-262)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-magnetic-inventory-and-finite-pulse-size-on-the-prescribed-wall-n-262",
+    "text": "10 december 2026 — magnetic inventory and finite pulse size on the prescribed wall (n-262) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can a charge-separated sheath support the shaped wall during a finite pulse? (N-263)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-a-charge-separated-sheath-support-the-shaped-wall-during-a-finite-pulse-n-263",
+    "text": "10 december 2026 — can a charge-separated sheath support the shaped wall during a finite pulse? (n-263) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How many four-percent burns can repay a magnet charge? (N-264)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-many-four-percent-burns-can-repay-a-magnet-charge-n-264",
+    "text": "10 december 2026 — how many four-percent burns can repay a magnet charge? (n-264) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A grounded sheath cannot save the compact thermal launch (N-265)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-grounded-sheath-cannot-save-the-compact-thermal-launch-n-265",
+    "text": "10 december 2026 — a grounded sheath cannot save the compact thermal launch (n-265) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How long can a compact vessel supply the hot plasma's wall impulse? (N-266)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-long-can-a-compact-vessel-supply-the-hot-plasmas-wall-impulse-n-266",
+    "text": "10 december 2026 — how long can a compact vessel supply the hot plasma's wall impulse? (n-266) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Compact shaped-wall pulses with absorbing or reflecting material (N-267)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-compact-shaped-wall-pulses-with-absorbing-or-reflecting-material-n-267",
+    "text": "10 december 2026 — compact shaped-wall pulses with absorbing or reflecting material (n-267) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — First wall contact from the energy available to a self-consistent Maxwell field (N-268)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-first-wall-contact-from-the-energy-available-to-a-self-consistent-maxwell-field-n-268",
+    "text": "10 december 2026 — first wall contact from the energy available to a self-consistent maxwell field (n-268) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Stability of a rigid-wall fluid along the homogeneous radiating burn (N-269)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-stability-of-a-rigid-wall-fluid-along-the-homogeneous-radiating-burn-n-269",
+    "text": "10 december 2026 — stability of a rigid-wall fluid along the homogeneous radiating burn (n-269) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much electron kinetic energy can the material remove through the burn gate? (N-270)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-electron-kinetic-energy-can-the-material-remove-through-the-burn-gate-n-270",
+    "text": "10 december 2026 — how much electron kinetic energy can the material remove through the burn gate? (n-270) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite particle count and quantum localization of the hot launch (N-271)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-particle-count-and-quantum-localization-of-the-hot-launch-n-271",
+    "text": "10 december 2026 — finite particle count and quantum localization of the hot launch (n-271) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — First material contact and net-electric failure from an integral Maxwell budget (N-272)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-first-material-contact-and-net-electric-failure-from-an-integral-maxwell-budget-n-272",
+    "text": "10 december 2026 — first material contact and net-electric failure from an integral maxwell budget (n-272) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The early fuel count bounds the energy available to steer the remaining ions (N-273)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-early-fuel-count-bounds-the-energy-available-to-steer-the-remaining-ions-n-273",
+    "text": "10 december 2026 — the early fuel count bounds the energy available to steer the remaining ions (n-273) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What pressure contrast costs on the original shaped wall (N-274)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-pressure-contrast-costs-on-the-original-shaped-wall-n-274",
+    "text": "10 december 2026 — what pressure contrast costs on the original shaped wall (n-274) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A reacting hot core and a cold material trace on the same shaped torus (N-275)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-reacting-hot-core-and-a-cold-material-trace-on-the-same-shaped-torus-n-275",
+    "text": "10 december 2026 — a reacting hot core and a cold material trace on the same shaped torus (n-275) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What can a calorimeter on the material wall recover? (N-276)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-can-a-calorimeter-on-the-material-wall-recover-n-276",
+    "text": "10 december 2026 — what can a calorimeter on the material wall recover? (n-276) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much of a thermal vessel can stay cold around a hot point? (N-277)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-of-a-thermal-vessel-can-stay-cold-around-a-hot-point-n-277",
+    "text": "10 december 2026 — how much of a thermal vessel can stay cold around a hot point? (n-277) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can an isotropic plasma sustain a hot core by separating charge? (N-278)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-an-isotropic-plasma-sustain-a-hot-core-by-separating-charge-n-278",
+    "text": "10 december 2026 — can an isotropic plasma sustain a hot core by separating charge? (n-278) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure-matched kinetic launch and the loss of static balance during burn (N-279)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-matched-kinetic-launch-and-the-loss-of-static-balance-during-burn-n-279",
+    "text": "10 december 2026 — a pressure-matched kinetic launch and the loss of static balance during burn (n-279) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The first loss of static force balance when the pressure-matched core ignites (N-280)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-first-loss-of-static-force-balance-when-the-pressure-matched-core-ignites-n-280",
+    "text": "10 december 2026 — the first loss of static force balance when the pressure-matched core ignites (n-280) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How electric work constrains thermal spectra during a finite pulse (N-281)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-electric-work-constrains-thermal-spectra-during-a-finite-pulse-n-281",
+    "text": "10 december 2026 — how electric work constrains thermal spectra during a finite pulse (n-281) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Antipodal fuel symmetry and outward tritium transport on every burn prefix (N-282)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-antipodal-fuel-symmetry-and-outward-tritium-transport-on-every-burn-prefix-n-282",
+    "text": "10 december 2026 — antipodal fuel symmetry and outward tritium transport on every burn prefix (n-282) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How much tritium can cross its initial support boundary during the burn? (N-283)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-much-tritium-can-cross-its-initial-support-boundary-during-the-burn-n-283",
+    "text": "10 december 2026 — how much tritium can cross its initial support boundary during the burn? (n-283) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Finite-pulse particle and kinetic-energy transport across a slowly varying profile (N-284)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-finite-pulse-particle-and-kinetic-energy-transport-across-a-slowly-varying-profile-n-284",
+    "text": "10 december 2026 — finite-pulse particle and kinetic-energy transport across a slowly varying profile (n-284) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A fixed 1.5-second thermal operating point on the shaped kinetic pulse (N-285)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-fixed-15-second-thermal-operating-point-on-the-shaped-kinetic-pulse-n-285",
+    "text": "10 december 2026 — a fixed 1.5-second thermal operating point on the shaped kinetic pulse (n-285) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — What it takes to keep a reacting plasma isobaric on the original guide (N-286)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-what-it-takes-to-keep-a-reacting-plasma-isobaric-on-the-original-guide-n-286",
+    "text": "10 december 2026 — what it takes to keep a reacting plasma isobaric on the original guide (n-286) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Proper width and stress support of an isolated toroidal guide (N-287)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-proper-width-and-stress-support-of-an-isolated-toroidal-guide-n-287",
+    "text": "10 december 2026 — proper width and stress support of an isolated toroidal guide (n-287) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — The magnetic distance between a burning pulse and a static equilibrium (N-288)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-the-magnetic-distance-between-a-burning-pulse-and-a-static-equilibrium-n-288",
+    "text": "10 december 2026 — the magnetic distance between a burning pulse and a static equilibrium (n-288) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A conducting wall must see one sign of an isotropic hot plasma (N-289)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-conducting-wall-must-see-one-sign-of-an-isotropic-hot-plasma-n-289",
+    "text": "10 december 2026 — a conducting wall must see one sign of an isotropic hot plasma (n-289) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Electron occupation limits the reduction of wall incidence by cooling (N-290)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-electron-occupation-limits-the-reduction-of-wall-incidence-by-cooling-n-290",
+    "text": "10 december 2026 — electron occupation limits the reduction of wall incidence by cooling (n-290) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Can unresolved field fluctuations support the burning plasma? (N-291)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-can-unresolved-field-fluctuations-support-the-burning-plasma-n-291",
+    "text": "10 december 2026 — can unresolved field fluctuations support the burning plasma? (n-291) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — A pressure-matched material wall excludes the frozen harmonic operating point (N-292)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-a-pressure-matched-material-wall-excludes-the-frozen-harmonic-operating-point-n-292",
+    "text": "10 december 2026 — a pressure-matched material wall excludes the frozen harmonic operating point (n-292) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Wall incidence and the field needed to support a hot core (N-293)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-wall-incidence-and-the-field-needed-to-support-a-hot-core-n-293",
+    "text": "10 december 2026 — wall incidence and the field needed to support a hot core (n-293) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — An axisymmetric pressure core inside the original shaped vessel (N-294)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-an-axisymmetric-pressure-core-inside-the-original-shaped-vessel-n-294",
+    "text": "10 december 2026 — an axisymmetric pressure core inside the original shaped vessel (n-294) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Pressure-driven current on the two marked tori of the shaped wall (N-295)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-pressure-driven-current-on-the-two-marked-tori-of-the-shaped-wall-n-295",
+    "text": "10 december 2026 — pressure-driven current on the two marked tori of the shaped wall (n-295) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — Which finite-Larmor-radius layers can carry the pressure through a burn? (N-296)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-which-finite-larmor-radius-layers-can-carry-the-pressure-through-a-burn-n-296",
+    "text": "10 december 2026 — which finite-larmor-radius layers can carry the pressure through a burn? (n-296) implementation plan"
+  },
+  {
+    "title": "10 December 2026 — How fast must a pressure-supporting magnetic field change during the burn? (N-297)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#10-december-2026-how-fast-must-a-pressure-supporting-magnetic-field-change-during-the-burn-n-297",
+    "text": "10 december 2026 — how fast must a pressure-supporting magnetic field change during the burn? (n-297) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The first magnetic response of the shaped hot-core kinetic pulse (N-298)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-first-magnetic-response-of-the-shaped-hot-core-kinetic-pulse-n-298",
+    "text": "11 december 2026 — the first magnetic response of the shaped hot-core kinetic pulse (n-298) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The original dilute kinetic launch fails static force balance at every scale (N-299)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-original-dilute-kinetic-launch-fails-static-force-balance-at-every-scale-n-299",
+    "text": "11 december 2026 — the original dilute kinetic launch fails static force balance at every scale (n-299) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The prescribed circular pressure transition excludes every smooth static magnetic field (N-300)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-prescribed-circular-pressure-transition-excludes-every-smooth-static-magnetic-field-n-300",
+    "text": "11 december 2026 — the prescribed circular pressure transition excludes every smooth static magnetic field (n-300) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which pressure profiles fit the warped Solov’ev tori? (N-301)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-pressure-profiles-fit-the-warped-solovev-tori-n-301",
+    "text": "11 december 2026 — which pressure profiles fit the warped solov’ev tori? (n-301) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A continuous weak pressure equilibrium with the two original magnetic traces (N-302)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-continuous-weak-pressure-equilibrium-with-the-two-original-magnetic-traces-n-302",
+    "text": "11 december 2026 — a continuous weak pressure equilibrium with the two original magnetic traces (n-302) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can an independent magnetic field support the pressure just after isobaric ignition? (N-303)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-an-independent-magnetic-field-support-the-pressure-just-after-isobaric-ignition-n-303",
+    "text": "11 december 2026 — can an independent magnetic field support the pressure just after isobaric ignition? (n-303) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of the shaped vessel can have constant total boundary pressure? (N-304)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-the-shaped-vessel-can-have-constant-total-boundary-pressure-n-304",
+    "text": "11 december 2026 — how much of the shaped vessel can have constant total boundary pressure? (n-304) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A smooth pressure pedestal with a five-tesla axis and a current-free cold collar (N-305)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-smooth-pressure-pedestal-with-a-five-tesla-axis-and-a-current-free-cold-collar-n-305",
+    "text": "11 december 2026 — a smooth pressure pedestal with a five-tesla axis and a current-free cold collar (n-305) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An axisymmetric pressure sheet cannot match a vacuum guide to the original wall (N-306)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-axisymmetric-pressure-sheet-cannot-match-a-vacuum-guide-to-the-original-wall-n-306",
+    "text": "11 december 2026 — an axisymmetric pressure sheet cannot match a vacuum guide to the original wall (n-306) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much winding does the smooth pressure pedestal require? (N-307)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-winding-does-the-smooth-pressure-pedestal-require-n-307",
+    "text": "11 december 2026 — how much winding does the smooth pressure pedestal require? (n-307) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can any time slice of the protected thermal pulse be a static equilibrium? (N-308)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-any-time-slice-of-the-protected-thermal-pulse-be-a-static-equilibrium-n-308",
+    "text": "11 december 2026 — can any time slice of the protected thermal pulse be a static equilibrium? (n-308) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can the cold gas sustain a force-free current around the pressure core? (N-309)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-the-cold-gas-sustain-a-force-free-current-around-the-pressure-core-n-309",
+    "text": "11 december 2026 — can the cold gas sustain a force-free current around the pressure core? (n-309) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cold quadrupole carriers that cancel collisional current loss at ignition (N-310)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cold-quadrupole-carriers-that-cancel-collisional-current-loss-at-ignition-n-310",
+    "text": "11 december 2026 — cold quadrupole carriers that cancel collisional current loss at ignition (n-310) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How long can the compensated cold current carry a static magnetic helix? (N-311)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-long-can-the-compensated-cold-current-carry-a-static-magnetic-helix-n-311",
+    "text": "11 december 2026 — how long can the compensated cold current carry a static magnetic helix? (n-311) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Starting a smooth force-free mantle on the actual shaped wall (N-312)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-starting-a-smooth-force-free-mantle-on-the-actual-shaped-wall-n-312",
+    "text": "11 december 2026 — starting a smooth force-free mantle on the actual shaped wall (n-312) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How a retained magnetic rotation determines the vacuum exterior (N-313)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-a-retained-magnetic-rotation-determines-the-vacuum-exterior-n-313",
+    "text": "11 december 2026 — how a retained magnetic rotation determines the vacuum exterior (n-313) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A scaled free interface and a reacting core on both original magnetic tori (N-314)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-scaled-free-interface-and-a-reacting-core-on-both-original-magnetic-tori-n-314",
+    "text": "11 december 2026 — a scaled free interface and a reacting core on both original magnetic tori (n-314) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Four tangent planes exclude an axisymmetric field on each original magnetic torus (N-315)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-four-tangent-planes-exclude-an-axisymmetric-field-on-each-original-magnetic-torus-n-315",
+    "text": "11 december 2026 — four tangent planes exclude an axisymmetric field on each original magnetic torus (n-315) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Two retained magnetic surfaces determine vacuum traction on an arbitrary pressure core (N-316)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-two-retained-magnetic-surfaces-determine-vacuum-traction-on-an-arbitrary-pressure-core-n-316",
+    "text": "11 december 2026 — two retained magnetic surfaces determine vacuum traction on an arbitrary pressure core (n-316) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A constant force-free current crosses the original inner magnetic surface (N-317)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-constant-force-free-current-crosses-the-original-inner-magnetic-surface-n-317",
+    "text": "11 december 2026 — a constant force-free current crosses the original inner magnetic surface (n-317) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A tilted pressure sheet at a fixed 5 T guide and 480.65 kPa (N-318)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-tilted-pressure-sheet-at-a-fixed-5-t-guide-and-48065-kpa-n-318",
+    "text": "11 december 2026 — a tilted pressure sheet at a fixed 5 t guide and 480.65 kpa (n-318) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How magnetic-well transitions enter a finite-pulse loss budget (N-319)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-magnetic-well-transitions-enter-a-finite-pulse-loss-budget-n-319",
+    "text": "11 december 2026 — how magnetic-well transitions enter a finite-pulse loss budget (n-319) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — All-energy thermal particle retention through 16 seconds in the fixed-guide pressure core (N-320)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-all-energy-thermal-particle-retention-through-16-seconds-in-the-fixed-guide-pressure-core-n-320",
+    "text": "11 december 2026 — all-energy thermal particle retention through 16 seconds in the fixed-guide pressure core (n-320) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Finite-pulse hot-core losses with elastic pitch scattering at 15 keV (N-321)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-finite-pulse-hot-core-losses-with-elastic-pitch-scattering-at-15-kev-n-321",
+    "text": "11 december 2026 — finite-pulse hot-core losses with elastic pitch scattering at 15 kev (n-321) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — First triton arrivals rule out a sharp hot sheet beside a close liner (N-322)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-first-triton-arrivals-rule-out-a-sharp-hot-sheet-beside-a-close-liner-n-322",
+    "text": "11 december 2026 — first triton arrivals rule out a sharp hot sheet beside a close liner (n-322) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A relativistic thermal pedestal at the fixed-guide magnetic traces (N-323)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-relativistic-thermal-pedestal-at-the-fixed-guide-magnetic-traces-n-323",
+    "text": "11 december 2026 — a relativistic thermal pedestal at the fixed-guide magnetic traces (n-323) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A full thermal momentum tail reaches the vacuum through a diffuse edge (N-324)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-full-thermal-momentum-tail-reaches-the-vacuum-through-a-diffuse-edge-n-324",
+    "text": "11 december 2026 — a full thermal momentum tail reaches the vacuum through a diffuse edge (n-324) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much current can fit between the hot core and the liner? (N-325)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-current-can-fit-between-the-hot-core-and-the-liner-n-325",
+    "text": "11 december 2026 — how much current can fit between the hot core and the liner? (n-325) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Liner clearance, a helical kink and the first thermal arrivals (N-326)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-liner-clearance-a-helical-kink-and-the-first-thermal-arrivals-n-326",
+    "text": "11 december 2026 — liner clearance, a helical kink and the first thermal arrivals (n-326) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An incompressible helical displacement rules out the second exterior tilt (N-327)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-incompressible-helical-displacement-rules-out-the-second-exterior-tilt-n-327",
+    "text": "11 december 2026 — an incompressible helical displacement rules out the second exterior tilt (n-327) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cooling the populated edge of the relativistic pedestal (N-328)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cooling-the-populated-edge-of-the-relativistic-pedestal-n-328",
+    "text": "11 december 2026 — cooling the populated edge of the relativistic pedestal (n-328) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Two finite liner clearances with all-mode ideal stability in the cylinder (N-329)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-two-finite-liner-clearances-with-all-mode-ideal-stability-in-the-cylinder-n-329",
+    "text": "11 december 2026 — two finite liner clearances with all-mode ideal stability in the cylinder (n-329) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A stable tilted sheet with positive clearance on the curved vessel (N-330)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-stable-tilted-sheet-with-positive-clearance-on-the-curved-vessel-n-330",
+    "text": "11 december 2026 — a stable tilted sheet with positive clearance on the curved vessel (n-330) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — First triton arrivals exclude the sharp finite-gap candidate at any operating duration (N-331)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-first-triton-arrivals-exclude-the-sharp-finite-gap-candidate-at-any-operating-duration-n-331",
+    "text": "11 december 2026 — first triton arrivals exclude the sharp finite-gap candidate at any operating duration (n-331) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A thermal kinetic pedestal for the stable exterior tilt (N-332)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-thermal-kinetic-pedestal-for-the-stable-exterior-tilt-n-332",
+    "text": "11 december 2026 — a thermal kinetic pedestal for the stable exterior tilt (n-332) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A curved ordinary current layer around a reacting shaped-wall pulse (N-333)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-curved-ordinary-current-layer-around-a-reacting-shaped-wall-pulse-n-333",
+    "text": "11 december 2026 — a curved ordinary current layer around a reacting shaped-wall pulse (n-333) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A filled kinetic cylinder with the thermal and magnetic data of the stable tilt (N-334)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-filled-kinetic-cylinder-with-the-thermal-and-magnetic-data-of-the-stable-tilt-n-334",
+    "text": "11 december 2026 — a filled kinetic cylinder with the thermal and magnetic data of the stable tilt (n-334) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Why the two planar momentum populations cannot stay in their prescribed form on the curved torus (N-335)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-why-the-two-planar-momentum-populations-cannot-stay-in-their-prescribed-form-on-the-curved-torus-n-335",
+    "text": "11 december 2026 — why the two planar momentum populations cannot stay in their prescribed form on the curved torus (n-335) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The smooth thermal pedestal fails scalar force balance at its measured pressure (N-336)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-smooth-thermal-pedestal-fails-scalar-force-balance-at-its-measured-pressure-n-336",
+    "text": "11 december 2026 — the smooth thermal pedestal fails scalar force balance at its measured pressure (n-336) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An isotropic thermal current layer with a sharp wall-flux cost (N-337)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-isotropic-thermal-current-layer-with-a-sharp-wall-flux-cost-n-337",
+    "text": "11 december 2026 — an isotropic thermal current layer with a sharp wall-flux cost (n-337) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A curved toroidal equilibrium with a hot core, a cold wall and an enclosed-current obstruction (N-338)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-curved-toroidal-equilibrium-with-a-hot-core-a-cold-wall-and-an-enclosed-current-obstruction-n-338",
+    "text": "11 december 2026 — a curved toroidal equilibrium with a hot core, a cold wall and an enclosed-current obstruction (n-338) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which angular currents can the original shaped wall support? (N-339)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-angular-currents-can-the-original-shaped-wall-support-n-339",
+    "text": "11 december 2026 — which angular currents can the original shaped wall support? (n-339) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — First passage as a sufficient test for a finite thermal pulse (N-340)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-first-passage-as-a-sufficient-test-for-a-finite-thermal-pulse-n-340",
+    "text": "11 december 2026 — first passage as a sufficient test for a finite thermal pulse (n-340) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A sheared magnetic guide forces a stationary angular dipole (N-341)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-sheared-magnetic-guide-forces-a-stationary-angular-dipole-n-341",
+    "text": "11 december 2026 — a sheared magnetic guide forces a stationary angular dipole (n-341) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The pressure and wall spectrum required by a thin thermal layer (N-342)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-pressure-and-wall-spectrum-required-by-a-thin-thermal-layer-n-342",
+    "text": "11 december 2026 — the pressure and wall spectrum required by a thin thermal layer (n-342) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Exact scalar force balance between hot and cold relativistic thermal spectra (N-343)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-exact-scalar-force-balance-between-hot-and-cold-relativistic-thermal-spectra-n-343",
+    "text": "11 december 2026 — exact scalar force balance between hot and cold relativistic thermal spectra (n-343) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A positive thermal layer with a rotating field and exact scalar trace pressure (N-344)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-positive-thermal-layer-with-a-rotating-field-and-exact-scalar-trace-pressure-n-344",
+    "text": "11 december 2026 — a positive thermal layer with a rotating field and exact scalar trace pressure (n-344) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The vertical momentum a cold wall cannot return (N-345)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-vertical-momentum-a-cold-wall-cannot-return-n-345",
+    "text": "11 december 2026 — the vertical momentum a cold wall cannot return (n-345) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A rotating thermal layer around the reacting shaped-wall core (N-346)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-rotating-thermal-layer-around-the-reacting-shaped-wall-core-n-346",
+    "text": "11 december 2026 — a rotating thermal layer around the reacting shaped-wall core (n-346) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can singular plasma carriers support the shaped current sheet? (N-347)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-singular-plasma-carriers-support-the-shaped-current-sheet-n-347",
+    "text": "11 december 2026 — can singular plasma carriers support the shaped current sheet? (n-347) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Ignition tests for arbitrary angular distributions on a fixed volume (N-348)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-ignition-tests-for-arbitrary-angular-distributions-on-a-fixed-volume-n-348",
+    "text": "11 december 2026 — ignition tests for arbitrary angular distributions on a fixed volume (n-348) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A stationary anisotropic stress on the original shaped wall (N-349)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-stationary-anisotropic-stress-on-the-original-shaped-wall-n-349",
+    "text": "11 december 2026 — a stationary anisotropic stress on the original shaped wall (n-349) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A pressure-matched particle population on the original harmonic guide (N-350)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-pressure-matched-particle-population-on-the-original-harmonic-guide-n-350",
+    "text": "11 december 2026 — a pressure-matched particle population on the original harmonic guide (n-350) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A gyrotropic preparation forces isotropy at the shaped wall (N-351)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-gyrotropic-preparation-forces-isotropy-at-the-shaped-wall-n-351",
+    "text": "11 december 2026 — a gyrotropic preparation forces isotropy at the shaped wall (n-351) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A finite wall area must carry a kinetic gyrotropy defect (N-352)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-finite-wall-area-must-carry-a-kinetic-gyrotropy-defect-n-352",
+    "text": "11 december 2026 — a finite wall area must carry a kinetic gyrotropy defect (n-352) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How large is the force on the reacting fuel's composition transition? (N-353)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-large-is-the-force-on-the-reacting-fuels-composition-transition-n-353",
+    "text": "11 december 2026 — how large is the force on the reacting fuel's composition transition? (n-353) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Grazing transport excludes a gyrotropic wall trace on the original guide (N-354)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-grazing-transport-excludes-a-gyrotropic-wall-trace-on-the-original-guide-n-354",
+    "text": "11 december 2026 — grazing transport excludes a gyrotropic wall trace on the original guide (n-354) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Collisions at paired points of the shaped wall (N-355)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-collisions-at-paired-points-of-the-shaped-wall-n-355",
+    "text": "11 december 2026 — collisions at paired points of the shaped wall (n-355) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Wall power bounds the thermal pressure and angular entropy (N-356)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-wall-power-bounds-the-thermal-pressure-and-angular-entropy-n-356",
+    "text": "11 december 2026 — wall power bounds the thermal pressure and angular entropy (n-356) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Cold specular particles in an actual curved wall collar (N-357)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-cold-specular-particles-in-an-actual-curved-wall-collar-n-357",
+    "text": "11 december 2026 — cold specular particles in an actual curved wall collar (n-357) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Gross wall power of tangentially drifting thermal populations (N-358)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-gross-wall-power-of-tangentially-drifting-thermal-populations-n-358",
+    "text": "11 december 2026 — gross wall power of tangentially drifting thermal populations (n-358) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Electrons scattered toward the curved material wall during a finite pulse (N-359)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-electrons-scattered-toward-the-curved-material-wall-during-a-finite-pulse-n-359",
+    "text": "11 december 2026 — electrons scattered toward the curved material wall during a finite pulse (n-359) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A self-consistent magnetic collar and its scalar-pressure obstruction (N-360)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-self-consistent-magnetic-collar-and-its-scalar-pressure-obstruction-n-360",
+    "text": "11 december 2026 — a self-consistent magnetic collar and its scalar-pressure obstruction (n-360) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Averaged edge thermometry bounds wall power even with unbounded electron drift (N-361)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-averaged-edge-thermometry-bounds-wall-power-even-with-unbounded-electron-drift-n-361",
+    "text": "11 december 2026 — averaged edge thermometry bounds wall power even with unbounded electron drift (n-361) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Specular characteristics carrying hot-core and cold-wall pressures (N-362)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-specular-characteristics-carrying-hot-core-and-cold-wall-pressures-n-362",
+    "text": "11 december 2026 — specular characteristics carrying hot-core and cold-wall pressures (n-362) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A grazing population that cancels the first wall force (N-363)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-grazing-population-that-cancels-the-first-wall-force-n-363",
+    "text": "11 december 2026 — a grazing population that cancels the first wall force (n-363) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What the pressure inside a spherical billiard determines at its wall (N-364)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-the-pressure-inside-a-spherical-billiard-determines-at-its-wall-n-364",
+    "text": "11 december 2026 — what the pressure inside a spherical billiard determines at its wall (n-364) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A submicrometre gas layer tests collisional wall power on the original guide (N-365)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-submicrometre-gas-layer-tests-collisional-wall-power-on-the-original-guide-n-365",
+    "text": "11 december 2026 — a submicrometre gas layer tests collisional wall power on the original guide (n-365) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Short grazing flights constrain a wall distribution throughout a finite pulse (N-366)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-short-grazing-flights-constrain-a-wall-distribution-throughout-a-finite-pulse-n-366",
+    "text": "11 december 2026 — short grazing flights constrain a wall distribution throughout a finite pulse (n-366) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Angular degree required by the wall-power cap (N-367)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-angular-degree-required-by-the-wall-power-cap-n-367",
+    "text": "11 december 2026 — angular degree required by the wall-power cap (n-367) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A fixed-size obstruction for the grazing pressure collar (N-368)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-fixed-size-obstruction-for-the-grazing-pressure-collar-n-368",
+    "text": "11 december 2026 — a fixed-size obstruction for the grazing pressure collar (n-368) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which rotations of a particle distribution work on the shaped wall? (N-369)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-rotations-of-a-particle-distribution-work-on-the-shaped-wall-n-369",
+    "text": "11 december 2026 — which rotations of a particle distribution work on the shaped wall? (n-369) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Opposite bulk drifts in the shaped-wall gas layer (N-370)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-opposite-bulk-drifts-in-the-shaped-wall-gas-layer-n-370",
+    "text": "11 december 2026 — opposite bulk drifts in the shaped-wall gas layer (n-370) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Convex angular pressure at the shaped material (N-371)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-convex-angular-pressure-at-the-shaped-material-n-371",
+    "text": "11 december 2026 — convex angular pressure at the shaped material (n-371) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The shaped wall has no local intrinsic Killing field (N-372)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-shaped-wall-has-no-local-intrinsic-killing-field-n-372",
+    "text": "11 december 2026 — the shaped wall has no local intrinsic killing field (n-372) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A second grazing compatibility excludes the repaired two-lobe launch (N-373)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-second-grazing-compatibility-excludes-the-repaired-two-lobe-launch-n-373",
+    "text": "11 december 2026 — a second grazing compatibility excludes the repaired two-lobe launch (n-373) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Coil count and field error on the repeated shaped wall (N-374)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-coil-count-and-field-error-on-the-repeated-shaped-wall-n-374",
+    "text": "11 december 2026 — coil count and field error on the repeated shaped wall (n-374) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Grazing launch jets and spherical meridian holonomy (N-375)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-grazing-launch-jets-and-spherical-meridian-holonomy-n-375",
+    "text": "11 december 2026 — grazing launch jets and spherical meridian holonomy (n-375) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Counting collisions at their point of emission on the shaped wall (N-376)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-counting-collisions-at-their-point-of-emission-on-the-shaped-wall-n-376",
+    "text": "11 december 2026 — counting collisions at their point of emission on the shaped wall (n-376) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — BGK gain calibration excludes the repaired angular launch (N-377)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-bgk-gain-calibration-excludes-the-repaired-angular-launch-n-377",
+    "text": "11 december 2026 — bgk gain calibration excludes the repaired angular launch (n-377) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Comparing two wall phases rules out bounded retuning of grazing profiles (N-378)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-comparing-two-wall-phases-rules-out-bounded-retuning-of-grazing-profiles-n-378",
+    "text": "11 december 2026 — comparing two wall phases rules out bounded retuning of grazing profiles (n-378) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A weak collisionless pulse with low wall power on the shaped vessel (N-379)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-weak-collisionless-pulse-with-low-wall-power-on-the-shaped-vessel-n-379",
+    "text": "11 december 2026 — a weak collisionless pulse with low wall power on the shaped vessel (n-379) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Thermal relaxation refills the incident electron population of the repaired weak pulse (N-380)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-thermal-relaxation-refills-the-incident-electron-population-of-the-repaired-weak-pulse-n-380",
+    "text": "11 december 2026 — thermal relaxation refills the incident electron population of the repaired weak pulse (n-380) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The core and repaired collar have incompatible initial pressure rates (N-381)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-core-and-repaired-collar-have-incompatible-initial-pressure-rates-n-381",
+    "text": "11 december 2026 — the core and repaired collar have incompatible initial pressure rates (n-381) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Hot deuterons striking cold tritons exclude the mixed launch (N-382)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-hot-deuterons-striking-cold-tritons-exclude-the-mixed-launch-n-382",
+    "text": "11 december 2026 — hot deuterons striking cold tritons exclude the mixed launch (n-382) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Separating the fuels matches the initial pressure rise but fails its acceleration (N-383)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-separating-the-fuels-matches-the-initial-pressure-rise-but-fails-its-acceleration-n-383",
+    "text": "11 december 2026 — separating the fuels matches the initial pressure rise but fails its acceleration (n-383) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How wide can a fuel-separated buffer be at ignition? (N-384)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-wide-can-a-fuel-separated-buffer-be-at-ignition-n-384",
+    "text": "11 december 2026 — how wide can a fuel-separated buffer be at ignition? (n-384) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The maximum size of a fuel-free region during pressure-matched ignition (N-385)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-maximum-size-of-a-fuel-free-region-during-pressure-matched-ignition-n-385",
+    "text": "11 december 2026 — the maximum size of a fuel-free region during pressure-matched ignition (n-385) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A controlled fuel-free buffer follows the burning core for 0.23 seconds (N-386)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-controlled-fuel-free-buffer-follows-the-burning-core-for-023-seconds-n-386",
+    "text": "11 december 2026 — a controlled fuel-free buffer follows the burning core for 0.23 seconds (n-386) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of a staged burn must compensate the outer gas at ignition? (N-387)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-a-staged-burn-must-compensate-the-outer-gas-at-ignition-n-387",
+    "text": "11 december 2026 — how much of a staged burn must compensate the outer gas at ignition? (n-387) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What absorbed gain costs in wall traction or electric energy (N-388)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-absorbed-gain-costs-in-wall-traction-or-electric-energy-n-388",
+    "text": "11 december 2026 — what absorbed gain costs in wall traction or electric energy (n-388) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Spatially varying relaxation and wall-averaged measurements (N-389)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-spatially-varying-relaxation-and-wall-averaged-measurements-n-389",
+    "text": "11 december 2026 — spatially varying relaxation and wall-averaged measurements (n-389) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure that regenerated particles can carry at a low-power wall (N-390)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-that-regenerated-particles-can-carry-at-a-low-power-wall-n-390",
+    "text": "11 december 2026 — pressure that regenerated particles can carry at a low-power wall (n-390) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A magnetic axis and a low-transform inner region of the shaped vacuum field (N-391)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-magnetic-axis-and-a-low-transform-inner-region-of-the-shaped-vacuum-field-n-391",
+    "text": "11 december 2026 — a magnetic axis and a low-transform inner region of the shaped vacuum field (n-391) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How many cold electrons can the wall accommodate? (N-392)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-many-cold-electrons-can-the-wall-accommodate-n-392",
+    "text": "11 december 2026 — how many cold electrons can the wall accommodate? (n-392) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The dense cold electron belt rotates into the shaped wall (N-393)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-dense-cold-electron-belt-rotates-into-the-shaped-wall-n-393",
+    "text": "11 december 2026 — the dense cold electron belt rotates into the shaped wall (n-393) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A cold electron belt forces a normal-stress rise inside a flat magnetic wall (N-394)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-cold-electron-belt-forces-a-normal-stress-rise-inside-a-flat-magnetic-wall-n-394",
+    "text": "11 december 2026 — a cold electron belt forces a normal-stress rise inside a flat magnetic wall (n-394) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The protected core stays inside the wall pressure window (N-395)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-protected-core-stays-inside-the-wall-pressure-window-n-395",
+    "text": "11 december 2026 — the protected core stays inside the wall pressure window (n-395) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A density ceiling for arbitrary electron directions at the material (N-396)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-density-ceiling-for-arbitrary-electron-directions-at-the-material-n-396",
+    "text": "11 december 2026 — a density ceiling for arbitrary electron directions at the material (n-396) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A gate-mean incidence ceiling bounds the pressure of the two-beam collar (N-397)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-gate-mean-incidence-ceiling-bounds-the-pressure-of-the-two-beam-collar-n-397",
+    "text": "11 december 2026 — a gate-mean incidence ceiling bounds the pressure of the two-beam collar (n-397) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Normal momentum required by the dense cold belt on the shaped vessel (N-398)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-normal-momentum-required-by-the-dense-cold-belt-on-the-shaped-vessel-n-398",
+    "text": "11 december 2026 — normal momentum required by the dense cold belt on the shaped vessel (n-398) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Wall incidence of the alphas paired with useful neutron recoil (N-399)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-wall-incidence-of-the-alphas-paired-with-useful-neutron-recoil-n-399",
+    "text": "11 december 2026 — wall incidence of the alphas paired with useful neutron recoil (n-399) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Opposite ion streams reverse the first interior stress comparison (N-400)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-opposite-ion-streams-reverse-the-first-interior-stress-comparison-n-400",
+    "text": "11 december 2026 — opposite ion streams reverse the first interior stress comparison (n-400) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A deeper normal-stress test for the four-box ion preparation (N-401)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-deeper-normal-stress-test-for-the-four-box-ion-preparation-n-401",
+    "text": "11 december 2026 — a deeper normal-stress test for the four-box ion preparation (n-401) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which wall spectra pass every normal-stress depth test? (N-402)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-wall-spectra-pass-every-normal-stress-depth-test-n-402",
+    "text": "11 december 2026 — which wall spectra pass every normal-stress depth test? (n-402) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which particle directions pass every planar depth test in an isolated pair? (N-403)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-particle-directions-pass-every-planar-depth-test-in-an-isolated-pair-n-403",
+    "text": "11 december 2026 — which particle directions pass every planar depth test in an isolated pair? (n-403) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A fuel-free buffer tracks the actual nominal burn for the whole pulse (N-404)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-fuel-free-buffer-tracks-the-actual-nominal-burn-for-the-whole-pulse-n-404",
+    "text": "11 december 2026 — a fuel-free buffer tracks the actual nominal burn for the whole pulse (n-404) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A stationary canonical harmonic reduces wall heat at fixed bulk moments (N-405)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-stationary-canonical-harmonic-reduces-wall-heat-at-fixed-bulk-moments-n-405",
+    "text": "11 december 2026 — a stationary canonical harmonic reduces wall heat at fixed bulk moments (n-405) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A single canonical harmonic cannot carry the late pressure at the wall-power limit (N-406)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-single-canonical-harmonic-cannot-carry-the-late-pressure-at-the-wall-power-limit-n-406",
+    "text": "11 december 2026 — a single canonical harmonic cannot carry the late pressure at the wall-power limit (n-406) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The controlled buffer cannot feed a transparent thin wall layer (N-407)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-controlled-buffer-cannot-feed-a-transparent-thin-wall-layer-n-407",
+    "text": "11 december 2026 — the controlled buffer cannot feed a transparent thin wall layer (n-407) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can a shorter pulse rescue the fuel-free buffer near the wall? (N-408)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-a-shorter-pulse-rescue-the-fuel-free-buffer-near-the-wall-n-408",
+    "text": "11 december 2026 — can a shorter pulse rescue the fuel-free buffer near the wall? (n-408) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Energy conservation forces fast particles in every radial tracking buffer (N-409)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-energy-conservation-forces-fast-particles-in-every-radial-tracking-buffer-n-409",
+    "text": "11 december 2026 — energy conservation forces fast particles in every radial tracking buffer (n-409) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Electric work allowed on the buffer's first flight to the material (N-410)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-electric-work-allowed-on-the-buffers-first-flight-to-the-material-n-410",
+    "text": "11 december 2026 — electric work allowed on the buffer's first flight to the material (n-410) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure tracking forces thermal electron incidence through a 16 mm material layer (N-411)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-tracking-forces-thermal-electron-incidence-through-a-16-mm-material-layer-n-411",
+    "text": "11 december 2026 — pressure tracking forces thermal electron incidence through a 16 mm material layer (n-411) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A toroidal material exposes every common Cartesian beam direction (N-412)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-toroidal-material-exposes-every-common-cartesian-beam-direction-n-412",
+    "text": "11 december 2026 — a toroidal material exposes every common cartesian beam direction (n-412) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A homogeneous pressure reservoir on the shaped guide must be radial (N-413)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-homogeneous-pressure-reservoir-on-the-shaped-guide-must-be-radial-n-413",
+    "text": "11 december 2026 — a homogeneous pressure reservoir on the shaped guide must be radial (n-413) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much exterior fusion pays for a pressure-matched vessel? (N-414)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-exterior-fusion-pays-for-a-pressure-matched-vessel-n-414",
+    "text": "11 december 2026 — how much exterior fusion pays for a pressure-matched vessel? (n-414) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The original dense cold fuel does not supply the missing fusion yield (N-415)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-original-dense-cold-fuel-does-not-supply-the-missing-fusion-yield-n-415",
+    "text": "11 december 2026 — the original dense cold fuel does not supply the missing fusion yield (n-415) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure determines a common thermal electron source even when the gas changes (N-416)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-determines-a-common-thermal-electron-source-even-when-the-gas-changes-n-416",
+    "text": "11 december 2026 — pressure determines a common thermal electron source even when the gas changes (n-416) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Fixed-energy wall spectra track the full nominal pressure curve (N-417)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-fixed-energy-wall-spectra-track-the-full-nominal-pressure-curve-n-417",
+    "text": "11 december 2026 — fixed-energy wall spectra track the full nominal pressure curve (n-417) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Why the fixed-energy, low-incidence wall history fails kinetic transport (N-418)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-why-the-fixed-energy-low-incidence-wall-history-fails-kinetic-transport-n-418",
+    "text": "11 december 2026 — why the fixed-energy, low-incidence wall history fails kinetic transport (n-418) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A strictly positive pressure-tracking wall trace with a thermal grazing strip (N-419)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-strictly-positive-pressure-tracking-wall-trace-with-a-thermal-grazing-strip-n-419",
+    "text": "11 december 2026 — a strictly positive pressure-tracking wall trace with a thermal grazing strip (n-419) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Returning electrons detect relaxation above a positive thermal floor (N-420)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-returning-electrons-detect-relaxation-above-a-positive-thermal-floor-n-420",
+    "text": "11 december 2026 — returning electrons detect relaxation above a positive thermal floor (n-420) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A collisionless layer realizing the complete low-incidence wall history (N-421)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-collisionless-layer-realizing-the-complete-low-incidence-wall-history-n-421",
+    "text": "11 december 2026 — a collisionless layer realizing the complete low-incidence wall history (n-421) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Matching pressure, charge and current derivatives at the material throughout the burn (N-422)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-matching-pressure-charge-and-current-derivatives-at-the-material-throughout-the-burn-n-422",
+    "text": "11 december 2026 — matching pressure, charge and current derivatives at the material throughout the burn (n-422) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Returning electrons require new cold pressure at the material (N-423)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-returning-electrons-require-new-cold-pressure-at-the-material-n-423",
+    "text": "11 december 2026 — returning electrons require new cold pressure at the material (n-423) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An electrostatic sheath and the two returning wall populations (N-424)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-electrostatic-sheath-and-the-two-returning-wall-populations-n-424",
+    "text": "11 december 2026 — an electrostatic sheath and the two returning wall populations (n-424) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A closed collisionless vessel realizes the material history from initial data (N-425)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-closed-collisionless-vessel-realizes-the-material-history-from-initial-data-n-425",
+    "text": "11 december 2026 — a closed collisionless vessel realizes the material history from initial data (n-425) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Flight-time moments exclude exact pressure balance for the affine wall spectra (N-426)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-flight-time-moments-exclude-exact-pressure-balance-for-the-affine-wall-spectra-n-426",
+    "text": "11 december 2026 — flight-time moments exclude exact pressure balance for the affine wall spectra (n-426) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Finite pressure production required outside the protected core (N-427)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-finite-pressure-production-required-outside-the-protected-core-n-427",
+    "text": "11 december 2026 — finite pressure production required outside the protected core (n-427) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A thermal return cannot supply the required cold population at the allowed wall power (N-428)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-thermal-return-cannot-supply-the-required-cold-population-at-the-allowed-wall-power-n-428",
+    "text": "11 december 2026 — a thermal return cannot supply the required cold population at the allowed wall power (n-428) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut (N-429)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-homogeneous-reacting-core-cannot-meet-an-exactly-fuel-free-buffer-at-a-transparent-cut-n-429",
+    "text": "11 december 2026 — a homogeneous reacting core cannot meet an exactly fuel-free buffer at a transparent cut (n-429) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Magnetic field change required by exterior pressure production (N-430)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-magnetic-field-change-required-by-exterior-pressure-production-n-430",
+    "text": "11 december 2026 — magnetic field change required by exterior pressure production (n-430) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Which magnetic conjugacies preserve force balance in the shaped cavity? (N-431)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-which-magnetic-conjugacies-preserve-force-balance-in-the-shaped-cavity-n-431",
+    "text": "11 december 2026 — which magnetic conjugacies preserve force balance in the shaped cavity? (n-431) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Pressure feedback across a graded, tritium-transmitting gas (N-432)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-pressure-feedback-across-a-graded-tritium-transmitting-gas-n-432",
+    "text": "11 december 2026 — pressure feedback across a graded, tritium-transmitting gas (n-432) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much of a pressure or current repair can be hidden outside the hot core? (N-433)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-of-a-pressure-or-current-repair-can-be-hidden-outside-the-hot-core-n-433",
+    "text": "11 december 2026 — how much of a pressure or current repair can be hidden outside the hot core? (n-433) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A graded hot rim matches the current and cubic pressure response (N-434)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-graded-hot-rim-matches-the-current-and-cubic-pressure-response-n-434",
+    "text": "11 december 2026 — a graded hot rim matches the current and cubic pressure response (n-434) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A changed hot fuel ratio tracks the entire nominal pressure history (N-435)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-changed-hot-fuel-ratio-tracks-the-entire-nominal-pressure-history-n-435",
+    "text": "11 december 2026 — a changed hot fuel ratio tracks the entire nominal pressure history (n-435) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Prepared hot fuel and exact angular transport on a straight guide (N-436)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-prepared-hot-fuel-and-exact-angular-transport-on-a-straight-guide-n-436",
+    "text": "11 december 2026 — prepared hot fuel and exact angular transport on a straight guide (n-436) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The pressure-controlled hot core meets its thermometry floors and fails at the wall (N-437)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-pressure-controlled-hot-core-meets-its-thermometry-floors-and-fails-at-the-wall-n-437",
+    "text": "11 december 2026 — the pressure-controlled hot core meets its thermometry floors and fails at the wall (n-437) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A positive reacting gas crosses zero pressure response inside its operating pulse (N-438)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-positive-reacting-gas-crosses-zero-pressure-response-inside-its-operating-pulse-n-438",
+    "text": "11 december 2026 — a positive reacting gas crosses zero pressure response inside its operating pulse (n-438) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Hidden angular transport on a curved torus and the shaped-wall test (N-439)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-hidden-angular-transport-on-a-curved-torus-and-the-shaped-wall-test-n-439",
+    "text": "11 december 2026 — hidden angular transport on a curved torus and the shaped-wall test (n-439) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How much relaxation can a cold electron layer hide from the material? (N-440)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-much-relaxation-can-a-cold-electron-layer-hide-from-the-material-n-440",
+    "text": "11 december 2026 — how much relaxation can a cold electron layer hide from the material? (n-440) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — An angular-momentum population exposes the outer shaped wall (N-441)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-an-angular-momentum-population-exposes-the-outer-shaped-wall-n-441",
+    "text": "11 december 2026 — an angular-momentum population exposes the outer shaped wall (n-441) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A short thermal flight excludes a calibrated cold edge at finite device size (N-442)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-short-thermal-flight-excludes-a-calibrated-cold-edge-at-finite-device-size-n-442",
+    "text": "11 december 2026 — a short thermal flight excludes a calibrated cold edge at finite device size (n-442) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Inward pressure transport in a cold layer on the self-consistent field (N-443)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-inward-pressure-transport-in-a-cold-layer-on-the-self-consistent-field-n-443",
+    "text": "11 december 2026 — inward pressure transport in a cold layer on the self-consistent field (n-443) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — What angular diffusion forces at a specular material (N-444)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-what-angular-diffusion-forces-at-a-specular-material-n-444",
+    "text": "11 december 2026 — what angular diffusion forces at a specular material (n-444) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can a time-dependent magnetic pressure layer close its electric drive cycle? (N-445)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-a-time-dependent-magnetic-pressure-layer-close-its-electric-drive-cycle-n-445",
+    "text": "11 december 2026 — can a time-dependent magnetic pressure layer close its electric drive cycle? (n-445) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A reflecting layer can carry the entire pressure history by free flight (N-446)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-reflecting-layer-can-carry-the-entire-pressure-history-by-free-flight-n-446",
+    "text": "11 december 2026 — a reflecting layer can carry the entire pressure history by free flight (n-446) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — A small change at grazing repairs the first curved-wall condition (N-447)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-a-small-change-at-grazing-repairs-the-first-curved-wall-condition-n-447",
+    "text": "11 december 2026 — a small change at grazing repairs the first curved-wall condition (n-447) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — Can angular diffusion preserve the pressure condition at a curved material? (N-448)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-can-angular-diffusion-preserve-the-pressure-condition-at-a-curved-material-n-448",
+    "text": "11 december 2026 — can angular diffusion preserve the pressure condition at a curved material? (n-448) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — The specified dilute shaped-wall pulse fails on every observation window (N-449)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-the-specified-dilute-shaped-wall-pulse-fails-on-every-observation-window-n-449",
+    "text": "11 december 2026 — the specified dilute shaped-wall pulse fails on every observation window (n-449) implementation plan"
+  },
+  {
+    "title": "11 December 2026 — How accurately must the cold material's angular distribution be resolved? (N-450)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#11-december-2026-how-accurately-must-the-cold-materials-angular-distribution-be-resolved-n-450",
+    "text": "11 december 2026 — how accurately must the cold material's angular distribution be resolved? (n-450) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — The two-band cold layer fails third reflection on a closed torus (N-451)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-the-two-band-cold-layer-fails-third-reflection-on-a-closed-torus-n-451",
+    "text": "21 december 2026 — the two-band cold layer fails third reflection on a closed torus (n-451) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — The third magnetic derivative excludes the two-band launch (N-452)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-the-third-magnetic-derivative-excludes-the-two-band-launch-n-452",
+    "text": "21 december 2026 — the third magnetic derivative excludes the two-band launch (n-452) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — Third reflection excludes a single narrow grazing correction (N-453)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-third-reflection-excludes-a-single-narrow-grazing-correction-n-453",
+    "text": "21 december 2026 — third reflection excludes a single narrow grazing correction (n-453) implementation plan"
+  },
+  {
+    "title": "21 December 2026 — Two harmonics exclude arbitrary grazing retuning of the prescribed cold layer (N-454)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#21-december-2026-two-harmonics-exclude-arbitrary-grazing-retuning-of-the-prescribed-cold-layer-n-454",
+    "text": "21 december 2026 — two harmonics exclude arbitrary grazing retuning of the prescribed cold layer (n-454) implementation plan"
+  },
+  {
     "title": "12 December 2026 — Period-rigidity note assessed; the rank identity of weak quasisymmetry in Lean (N-219)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#12-december-2026-period-rigidity-note-assessed-the-rank-identity-of-weak-quasisymmetry-in-lean-n-219",
@@ -5212,6 +7042,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
     "text": "24 december 2026 — zero-mean identity for the action of closed orbits (n-222) implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Shaped-wall research line merged into main; its colliding identifiers renumbered",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-shaped-wall-research-line-merged-into-main-its-colliding-identifiers-renumbered",
+    "text": "26 december 2026 — shaped-wall research line merged into main; its colliding identifiers renumbered implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
@@ -6826,6 +8662,18 @@
     "section": "Verified progress",
     "url": "progress.html#helical-mirror-and-twist-9-december-2026",
     "text": "helical mirror and twist, 9 december 2026 verified progress"
+  },
+  {
+    "title": "Hodge and complex vacuum fields, 9 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#hodge-and-complex-vacuum-fields-9-december-2026",
+    "text": "hodge and complex vacuum fields, 9 december 2026 verified progress"
+  },
+  {
+    "title": "Thermal wells between winding surfaces, 9 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#thermal-wells-between-winding-surfaces-9-december-2026",
+    "text": "thermal wells between winding surfaces, 9 december 2026 verified progress"
   },
   {
     "title": "Period rigidity and the rank identity, 12 December 2026",
