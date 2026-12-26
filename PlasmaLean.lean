@@ -2804,6 +2804,12 @@ public import PlasmaLean.Design.CircularMovingGraphWeakShape
 public import PlasmaLean.Design.CircularMovingGraphExtensionOrder
 public import PlasmaLean.Design.CircularMovingGraphNormalDomains
 public import PlasmaLean.Design.CircularMovingGraphNormalStack
+public import PlasmaLean.Design.CircularMovingGraphNewtonSmooth
+public import PlasmaLean.Design.CircularMovingGraphLebesgue
+public import PlasmaLean.Design.CircularMovingGraphNewtonTest
+public import PlasmaLean.Design.CircularMovingGraphNewtonLimit
+public import PlasmaLean.Design.CircularMovingGraphPoisson
+public import PlasmaLean.Design.CircularMovingGraphWeakHarmonic
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
