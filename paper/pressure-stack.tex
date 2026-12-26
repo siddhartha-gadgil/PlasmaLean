@@ -2100,7 +2100,21 @@ A single transverse profile has the required scaling. For any $\rho>0$ choose a 
  \int_{\mathbb R}\bigl(|b_r'|^2+r^2|b_r|^2\bigr)
  =r\int_{\mathbb R}\bigl(|b'|^2+|b|^2\bigr)
 \]
-by \lean{MovingCollarProfile}{collar_profile}. This is the flat one-mode cost. To apply the two-face estimate one must still realize the coefficient pairings and lift superpositions with uniform cost, accounting for the varying frame coefficients and the curved collars, and verify the area comparison in the chosen coordinates.
+by \lean{MovingCollarProfile}{collar_profile}. This is the flat one-mode cost.
+
+\paragraph{Superpositions in a flat collar.}
+One can sum these extensions without a loss depending on the number of modes. For any finite $S\subset\mathbb Z^2$ and complex coefficients $a_k$ let
+\[
+ F(t,q)=\sum_{k\in S} a_k b_{r_k}(t)e^{ik\cdot q},
+ \qquad r_k=1+|k_1|+|k_2|.
+\]
+The extension is smooth, periodic in $q$, equal to the prescribed polynomial at $t=0$ and zero for $|t|\ge\rho$. Angular differentiation multiplies the coefficients by $ik_\nu$ and transverse differentiation replaces $b_{r_k}$ by $b_{r_k}'$ (\lean{MovingFacePolyDerivative}{facePoly_fderiv}, \lean{MovingFlatCollar}{collar_radial}). Write $\langle\cdot\rangle$ for the angular mean. Parseval gives $\langle |F|^2\rangle=\sum_k|a_k b_{r_k}|^2$. Equivalently, the sum of the integrals of the squares of the real and imaginary parts in angular measure is $(2\pi)^2$ times this sum (\lean{MovingFacePolyCell}{cell_face_parseval_split}). Applying the same argument to the derivatives, and using $1+|k|^2\le r_k^2$, gives
+\[
+ \left\langle |F|^2+|\nabla_q F|^2+|\partial_t F|^2\right\rangle
+ \le \sum_{k\in S}|a_k|^2
+ \left(|b_{r_k}'|^2+r_k^2|b_{r_k}|^2\right)
+\]
+by \lean{MovingFlatCollar}{collar_slice}. Integrating over $\mathbb R$ in $t$ bounds the cost by $C_\rho\sum_{k\in S} r_k|a_k|^2$ by \lean{MovingFlatCollar}{flat_collar}. The constant depends only on the chosen profile. This also bounds each real component. To obtain the lifts above, one must transfer the estimate to the curved collars, including the varying frame coefficients, and arrange vanishing on the other face. The coefficient pairings and area comparison must also be verified for the chosen trial coordinates.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
