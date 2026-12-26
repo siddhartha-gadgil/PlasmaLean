@@ -42,7 +42,7 @@ In \lean{CoilFilaments}{sheet_to_filaments} one specifies a meridian and a famil
 \]
 Here the $\gamma_j$ are smooth periodic curves with nowhere vanishing tangent, one-to-one modulo the period, mutually disjoint and disjoint from $K$. The incident field $B$ is a vacuum field throughout the complement of the filaments by \lean{CoilVacuum}{filament_vacuum}. Its jet on $K$ is the incident datum in the pressure equation.
 
-In \lean{MeridianFilaments}{linked_filaments} the meridian is the explicit circle $\Gamma$. We supply the thin torus, the inclusion of $K$ in the open unit tube and the pairing of the pressure derivative with the actual field trace plus an exact correction (\lean{MeridianPairing}{SurfacePairing}). Lean derives both periods. The trace and energy identities, the layer representation on the chosen solid torus and the analytic hypotheses on the moving boundary and Neumann operators still require the arguments on paper.
+In \lean{MeridianFilaments}{linked_filaments} the meridian is the explicit circle $\Gamma$. We supply the thin torus, the inclusion of $K$ in the open unit tube and the pairing of the pressure derivative with the actual field trace plus an exact correction (\lean{MeridianPairing}{SurfacePairing}). Lean derives both periods. This criterion takes the trace and energy identities and layer representation as inputs. Section~\ref{pressurestack} gives a two-interface criterion deriving the layer and the detection of pressure obstructions under explicit hypotheses on the incident vacuum field, exterior Neumann problems and moving-boundary responses.
 
 \paragraph{Choosing circles.}
 Can we restrict the entire selection argument to circles even when the supplied dipole frames are arbitrary? Given independent vectors $p,q$, put

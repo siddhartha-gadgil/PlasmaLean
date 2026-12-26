@@ -162,20 +162,47 @@ These are the hypotheses of \lean{MeridianDescent}{SolidChart}. Suppose the imag
 
 Pull back $(H_0-I B_\Gamma)\cdot\dd x$ to the cylinder. The form is closed and the cylinder convex, so it has a primitive. Its increment under $u\mapsto u+2\pi$ is constant and vanishes on the axis by the choice of $I$ (\lean{MeridianPrimitive}{chart_primitive}). The fibre condition makes the primitive single-valued on the image. Composing with a local inverse of $\Phi$ gives its derivative there by \lean{MeridianLift}{chart_lift} and \lean{MeridianDescent}{chart_descent}. Thus \lean{MeridianDescent}{chart_subtract} gives $H_0-I B_\Gamma=\nabla h$ on the image. The round tube $\Phi(u,x,y)=((1+x)\cos u,(1+x)\sin u,y)$ with $\delta\le1$ is the example in \lean{MeridianDescent}{subtract_primitive}.
 
-For the layer formula the image must contain $\overline U$. Existence of such a chart here remains to be checked in Lean. On paper we can argue directly on a slightly larger solid torus inside the temporary sheet. The axis generates its first homology since the angular projection has degree one on the axis. The vanishing period therefore makes the path integral single-valued throughout this neighbourhood of $\overline U$. The potential $h$ is harmonic by zero divergence. Choose a smooth torus $S$ enclosing $\overline U$ in that neighbourhood and let $h^+$ be the decaying exterior harmonic solution with the same normal derivative as $h$, both taken along the normal out of $S$. Adding the two Green formulas gives
+For this proof of the layer formula the chart image must contain $\overline U$. Existence of such a chart here remains to be checked in Lean. On paper we can argue directly on a slightly larger solid torus inside the temporary sheet. The axis generates its first homology since the angular projection has degree one on the axis. The vanishing period therefore makes the path integral single-valued throughout this neighbourhood of $\overline U$. The potential $h$ is harmonic by zero divergence. Choose a smooth torus $S$ enclosing $\overline U$ in that neighbourhood and let $h^+$ be the decaying exterior harmonic solution with the same normal derivative as $h$, both taken along the normal out of $S$. Adding the two Green formulas gives
 \[
  h(x)=\int_S (h^+-h)(y)\,\partial_{n_y}G(x,y)\,\dd S(y),\qquad x\in U.
 \]
 The normal derivative terms cancel. Approximate by Riemann sums with distinct nodes away from the finitely many existing circles, then realize the dipoles by small loops as above. This gives incident fields $H^{(j)}\to H_0$ in $C^{s+2}(\overline U)$, each produced by finitely many mutually disjoint circular coils also disjoint from the control coils. There is no uniform bound here on the individual currents or on the number of filaments.
 
-\paragraph{Deriving the layer on a solid chart.}
-Lean proves the layer identity given an enclosing surface and a chart. Suppose $K$ lies in the open core of an analytic embedded torus $S$ with compact closed core. Require this closed core to lie in the solid chart image, itself inside the vacuum region for $H_0$ and disjoint from $\Gamma$. For the geometry alone \lean{MovingEnclosingFace}{enclosing_face} builds a face from this torus. Its auxiliary frame uses the pushforwards of $(1,0)$ and $(\sqrt2,1)$ with clock one. These furnish geometric coordinates and imply no physical field-line frequency on $S$.
+\paragraph{Recovering the primitive from the surface.}
+There is also a construction which uses no parametrization of the solid torus. It will be useful when the vacuum region is only slightly larger than the closed core. Write $D$ for the open core of an analytic embedded torus
+\[
+ S(a,u)=(R(a,u)\cos u,R(a,u)\sin u,z(a,u)),\qquad R>0.
+\]
+Suppose $K\subset D$, $\overline D$ is compact and lies in the open unit tube about $Q$, and $H_0$ is vacuum on a neighbourhood of $\overline D$. The distinction between two periods is important. In this construction choose the current from the longitude on $S$,
+\[
+ d=\int_0^{2\pi} H_0(S(0,u))\cdot S_u(0,u)\,\dd u,\qquad I=d/c.
+\]
+We can make this choice before knowing whether the longitude of $S$ is homologous to $Q$ in the region of definition of $H_0$.
 
-Subtract the linked field with $I$ as above. Cut off the primitive and its gradient outside a neighbourhood of the closed core to get global extensions and a $C^2$ flux density on $S$ (\lean{MovingDoubleExtension}{double_extension}). Use \lean{StackPoleCorrection}{NeumannSolvable} on this enclosing face to obtain $h^+$. In the notation of the reciprocal calculation $\mathcal F$ uses the inward normal $N$. For an interior pole $y$, the regularized source is wholly inside the core once its radius is small enough. The exterior source integral is zero. The interior source integral tends to $-Mh(y)$. Adding with the two boundary orientations cancels the common normal derivative, giving
+First the meridian period vanishes. The angular one-form $\dd u$ is smooth on the unit tube since the tube misses the vertical axis. Its dual vector field $A=(-x_2,x_1,0)/(x_1^2+x_2^2)$ has zero curl. Thus $\operatorname{div}(H_0\times A)=0$. Using the divergence theorem and the constant orientation sign of the surface gives
+\[
+ 0=\int_{\T^2} (H_0\times A)(S)\cdot(S_a\times S_u)\,\dd a\,\dd u
+  =\int_{\T^2} H_0(S)\cdot S_a\,\dd a\,\dd u .
+\]
+Indeed $A(S)\cdot S_a=0$ and $A(S)\cdot S_u=1$. The integral in $a$ is independent of $u$ by closedness. This proves the assertion (\lean{StackMeridian}{longitude_integral}, \lean{StackMeridianPeriod}{core_poloidal}).
+
+Put $B=H_0-I B_\Gamma$. The two periods of $S^*(B\cdot\dd x)$ now vanish by the calculation for $\Gamma$. The primitive on the angular plane is periodic by \lean{MovingTraceSplit}{trace_split} and \lean{MovingTraceSplit}{subtract_trace}. Write its descent to the surface as $\varphi$. For $x$ close to the surface let $p(x)$ be the foot of its short normal segment and put
+\[
+ g(x)=\varphi(p(x))+
+   \int_0^1 B\bigl(p(x)+t(x-p(x))\bigr)\cdot(x-p(x))\,\dd t .
+\]
+On a small connected surface patch a local primitive of $B$ differs from $\varphi$ by a constant. Integrating on the segment shows that $g$ differs from that same primitive by a constant near the patch. Hence $\nabla g=B$ on a collar of $S$ by \lean{MovingGlue}{collar_potential}.
+
+Multiply $g$ by a smooth cutoff equal to one near $S$ and supported in this collar. Extend the product by zero and denote it by $g_0$. The one-form given by $B\cdot\dd x$ in $D$ and $\dd g_0$ outside $D$ is closed on $\R^3$, since both definitions agree near the boundary. Take its primitive on $\R^3$ and restrict to a neighbourhood of $\overline D$ where the form still equals $B\cdot\dd x$. This gives exactly the harmonic potential required by the double layer calculation (\lean{MovingGlueGlobal}{glue_potential}).
+
+\paragraph{Deriving the layer.}
+The layer calculation uses the primitive on a neighbourhood of a closed core. In the chart version, suppose $K$ lies in the open core of an analytic embedded torus $S$ with compact closed core. Require this closed core to lie in the solid chart image, itself inside the vacuum region for $H_0$ and disjoint from $\Gamma$. For the geometry alone \lean{MovingEnclosingFace}{enclosing_face} builds a face from this torus. Its auxiliary frame uses the pushforwards of $(1,0)$ and $(\sqrt2,1)$ with clock one. These furnish geometric coordinates and imply no physical field-line frequency on $S$.
+
+Subtract the linked field with the current chosen for the corresponding primitive. Cut off the primitive and its gradient outside a neighbourhood of the closed core to get global extensions and a $C^2$ flux density on $S$ (\lean{MovingDoubleExtension}{double_extension}). Use \lean{StackPoleCorrection}{NeumannSolvable} on this enclosing face to obtain $h^+$. In the notation of the reciprocal calculation $\mathcal F$ uses the inward normal $N$. For an interior pole $y$, the regularized source is wholly inside the core once its radius is small enough. The exterior source integral is zero. The interior source integral tends to $-Mh(y)$. Adding with the two boundary orientations cancels the common normal derivative, giving
 \[
  \int_{\T^2} ((h^+-h)\circ S)\,\mathcal F(\nabla k_y)=-Mh(y)
 \]
-by \lean{MovingDoublePotential}{Newtonian.double_potential}. Choose continuous frame vectors $u,v$ with $u\times v=JN$ by \lean{MovingDoubleFrame}{double_frame}. Differentiation at the interior pole and symmetry of the Newtonian Hessian give a dipole layer with weight $4((h^+-h)\circ S)/(\mu_0 M)$ on the angular square (\lean{StackDoubleField}{double_layer}, \lean{MovingGradientLayer}{gradient_layer}). Restoring the linked field proves \lean{MovingChartLayer}{chart_layer} throughout the enclosing core.
+by \lean{MovingDoublePotential}{Newtonian.double_potential}. Choose continuous frame vectors $u,v$ with $u\times v=JN$ by \lean{MovingDoubleFrame}{double_frame}. Differentiation at the interior pole and symmetry of the Newtonian Hessian give a dipole layer with weight $4((h^+-h)\circ S)/(\mu_0 M)$ on the angular square (\lean{StackDoubleField}{double_layer}, \lean{MovingGradientLayer}{gradient_layer}). Restoring the linked field proves \lean{MovingChartLayer}{chart_layer} for the chart construction and \lean{MovingVacuumLayer}{vacuum_layer} for the surface construction. In both cases the representation holds throughout the enclosing core.
 
 \paragraph{From a pointwise layer to jets.}
 Let $Z$ be a compact parameter space with a finite measure $\nu$ on a sigma algebra containing the open sets. Suppose $a:Z\to\mathbb R$ and the frame data $p(z)=(y_z,u_z,v_z)$ are continuous, with $y_z\notin K$ and $u_z,v_z$ independent. Write $B_p$ for the dipole field with the normalization of \lean{CoilShrink}{dipole_value} and $B_m$ for a unit filament field on an admissible loop. If on an open neighbourhood of $K$
