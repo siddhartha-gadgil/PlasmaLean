@@ -2600,6 +2600,13 @@ public import PlasmaLean.Design.CircularMovingTraceVariation
 public import PlasmaLean.Design.CircularMovingTraceBlocks
 public import PlasmaLean.Design.CircularMovingTracePressure
 public import PlasmaLean.Design.CircularMovingBaseJumpStack
+public import PlasmaLean.Design.CircularMovingCoilVacuum
+public import PlasmaLean.Design.CircularMovingSideWeak
+public import PlasmaLean.Design.CircularMovingSideBalance
+public import PlasmaLean.Design.CircularMovingTraceBalance
+public import PlasmaLean.Design.CircularMovingTraceEquilibrium
+public import PlasmaLean.Design.CircularMovingMultiplier
+public import PlasmaLean.Design.CircularMovingMultiplierSolve
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
