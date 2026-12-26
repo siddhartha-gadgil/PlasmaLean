@@ -2674,6 +2674,14 @@ public import PlasmaLean.Design.CircularMovingDualCoercivity
 public import PlasmaLean.Design.CircularMovingFacePolyDerivative
 public import PlasmaLean.Design.CircularMovingFacePolyCell
 public import PlasmaLean.Design.CircularMovingFlatCollar
+public import PlasmaLean.Design.CircularMovingTubeGradient
+public import PlasmaLean.Design.CircularMovingCompactTube
+public import PlasmaLean.Design.CircularMovingBandBulk
+public import PlasmaLean.Design.CircularMovingTubeDirichlet
+public import PlasmaLean.Design.CircularMovingBoxProduct
+public import PlasmaLean.Design.CircularMovingBoxCylinder
+public import PlasmaLean.Design.CircularMovingFourierLift
+public import PlasmaLean.Design.CircularMovingFrameLift
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
