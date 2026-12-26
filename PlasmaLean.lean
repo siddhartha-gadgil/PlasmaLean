@@ -2759,6 +2759,12 @@ public import PlasmaLean.Design.CircularMovingGraphEmbedding
 public import PlasmaLean.Design.CircularMovingSynthesisJoint
 public import PlasmaLean.Design.CircularMovingGraphExtension
 public import PlasmaLean.Design.CircularMovingGraphDomains
+public import PlasmaLean.Design.CircularMovingGraphLoad
+public import PlasmaLean.Design.CircularMovingGraphMetricSup
+public import PlasmaLean.Design.CircularMovingGraphMetric
+public import PlasmaLean.Design.CircularMovingGraphSolve
+public import PlasmaLean.Design.CircularMovingGraphMetricVariation
+public import PlasmaLean.Design.CircularMovingGraphWeakResponse
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
