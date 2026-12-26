@@ -2607,6 +2607,14 @@ public import PlasmaLean.Design.CircularMovingTraceBalance
 public import PlasmaLean.Design.CircularMovingTraceEquilibrium
 public import PlasmaLean.Design.CircularMovingMultiplier
 public import PlasmaLean.Design.CircularMovingMultiplierSolve
+public import PlasmaLean.Design.CircularMovingRegularCokernel
+public import PlasmaLean.Design.CircularMovingPeetre
+public import PlasmaLean.Design.CircularMovingParametrix
+public import PlasmaLean.Design.CircularMovingClosedFredholm
+public import PlasmaLean.Design.CircularMovingApproxFredholm
+public import PlasmaLean.Design.CircularMovingPressureSymbol
+public import PlasmaLean.Design.CircularMovingPressureEstimates
+public import PlasmaLean.Design.CircularMovingEstimatedEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
