@@ -2702,6 +2702,14 @@ The identity $\operatorname{curl} B=(\det M) M^{-1}\big((\operatorname{curl} A)\
 \]
 The right sides on the three reference regions are $-J_1[B]$, $J_2[B]-J_3[B]$ and $J_4[B]$ (\lean{MovingGraphPiola}{CurrentTraces.transport}). For the small graphs of \lean{MovingGraphCurrents}{graph_stack_currents} these transport hypotheses follow automatically. Indeed $\Psi(y)=y+D(x)y$ is $C^3$ in $y$. On the fixed compact support of the displacement, continuity at $x=0$ gives invertibility and positive determinant uniformly, while outside the support the derivative is the identity (\lean{MovingGraphOrientation}{graph_orientation}). Thus \lean{MovingGraphOrientation}{graph_stack_transport} gives all three physical curl pairings on the actual moved regions for every sufficiently small displacement. The test is pulled back before evaluation against the reference currents. The formula alone gives neither the normal component of the correction nor the complete physical field on the moved boundary.
 
+\paragraph{Weak tangency for the full fields.}
+In each reference region $U$ let $B$ denote the background and $v$ the weak correction for a small displacement. Under the same graph hypotheses, \lean{MovingGraphStackFlux}{graph_stack_flux} retains the preceding curl identities for the corrections and proves
+\[
+ \int_{\Psi(U)}\widetilde{B+v}\cdot\nabla\phi
+ =\int_U B\cdot\nabla(\phi\circ\Psi)=0
+\]
+for every compactly supported $C^2$ scalar test with support in $\operatorname{int}K$. The first equality follows by transforming the gradient pairing and using the metric equation for $v$ (\lean{MovingGraphTransportFlux}{total_flux}). The graph change fixes points outside $\operatorname{int}K$, so the pulled test has the required support. The reference vacuum equations and tangency give the second equality (\lean{MovingGraphTangentFlux}{stack_no_flux}, \lean{MovingGraphTangentFlux}{NoFlux.transport}). These tests may cross the moved interfaces. They express vanishing normal flux weakly for the full fields on each side, within the control set. The classical moving traces and their derivatives are still needed.
+
 \paragraph{A criterion at the pressure order.}
 Consider one coordinate trace $T$ and a gradient $v$ in the reference region. Let $F_d(t)$ be the pullback of $v$ under a domain-preserving shift translating the face in direction $d$. Write $\delta_h F(t)=F(t+h)-F(t)$. Suppose that for each coordinate direction,
 \[
@@ -2738,6 +2746,13 @@ for data of order $n+1$ (\lean{MovingTangentialSquare}{phaseMass_sum}). The spli
 
 For a positive-radius face and $m+4\le s$, the extension of a real displacement of order $s$ is jointly $C^m$ in its coefficients and position (\lean{MovingSmoothLiftJoint}{damped_joint}). Linearity, periodicity and support control (\lean{MovingSmoothLiftLinear}{dampedValue}, \lean{MovingSmoothLiftLinear}{damped_vanish}) give an ambient extension supported in an arbitrarily thin band avoiding a prescribed closed set disjoint from the face. Throughout the band its expression in tube coordinates is $\operatorname{Re} E(t,q)$ times the meridional vector at $q$ (\lean{MovingSmoothLiftBand}{damped_extension_band}).
 
+For $1\le m\le n-3$ take this extension $D$ at spectral order $n+1$. Assume that an ambient shift $P_t$ acts throughout the band by $(r,q)\mapsto(r,q+te)$ with $|k\cdot e|\le\rho_k$. For each displacement $x$, put $Z_j(y)=\delta_{2^{-j}}^{n+1}(t\mapsto D(x)(P_t y))(0)$. Then
+\[
+ \sum_j 2^{(2n+1)j}\int_{\mathbb R^3}
+ \big(\|DZ_j(y)\|^2+|Z_j(y)|^2\big)\,\dd y<\infty
+\]
+(\lean{MovingSmoothLiftBundle}{damped_band_square}). The change of variables and the smooth meridional factor are controlled in the first order energy (\lean{MovingSmoothLiftEnergy}{motion_transfer}, \lean{MovingSmoothLiftWeight}{weighted_motion}, \lean{MovingSmoothLiftMotion}{damped_motion_square}). In the product difference formula, terms differentiating the smooth factor use the lower difference estimates (\lean{MovingSmoothLiftAngular}{angularWeight_bound}, \lean{MovingSmoothLiftLower}{lower_lift}, \lean{MovingSmoothLiftProduct}{translated_box_square}). The band translation hypothesis identifies the resulting differences with the ambient ones (\lean{MovingSmoothLiftTranslation}{translated_motion}).
+
 \paragraph{Differences of the solution.}
 Write $h_j=2^{-j}$ and say that a sequence $z_j$ satisfies the square estimate if
 $\sum_j 2^{(2n+1)j}\|z_j\|^2<\infty$.
@@ -2751,7 +2766,7 @@ For $a,b>0$ with $a+b=n+1$, assume also
  \|(\delta_{h_j}^a A(0))(\delta_{h_j}^b v(a h_j))\|
  \le C_{a,b} h_j^{n+1}.
 \]
-The discrete product rule leaves just $A(0)\delta_{h_j}^{n+1}v(0)$ to estimate. The mixed terms contribute convergent geometric sums, so $\delta_{h_j}^{n+1}v(0)$ satisfies the square estimate (\lean{MovingOrbitDifference}{half_orbit_of_mixed}). For fixed integers $p,k\ge0$, $C^p$ regularity of $F$ at zero gives $\|\delta_{h_j}^p F(kh_j)\|\le C_{p,k}h_j^p$. Local derivative bounds cover the small steps and enlarging the constant covers the finitely many others (\lean{MovingOrbitDifferenceBound}{dyadic_difference}). Thus $C^a$ regularity of $A$ in operator norm and $C^b$ regularity of $v$ suffice for the corresponding mixed term (\lean{MovingOrbitDifferenceBound}{dyadic_product}). For an orbit of class $C^{n+1}$ at zero the square estimate follows directly (\lean{MovingOrbitDifferenceBound}{half_orbit_smooth}). To apply this to the physical correction one still needs estimates for the curved load and metric terms, and control of their parameter variations.
+The discrete product rule leaves just $A(0)\delta_{h_j}^{n+1}v(0)$ to estimate. The mixed terms contribute convergent geometric sums, so $\delta_{h_j}^{n+1}v(0)$ satisfies the square estimate (\lean{MovingOrbitDifference}{half_orbit_of_mixed}). For fixed integers $p,k\ge0$, $C^p$ regularity of $F$ at zero gives $\|\delta_{h_j}^p F(kh_j)\|\le C_{p,k}h_j^p$. Local derivative bounds cover the small steps and enlarging the constant covers the finitely many others (\lean{MovingOrbitDifferenceBound}{dyadic_difference}). Thus $C^a$ regularity of $A$ in operator norm and $C^b$ regularity of $v$ suffice for the corresponding mixed term (\lean{MovingOrbitDifferenceBound}{dyadic_product}). For an orbit of class $C^{n+1}$ at zero the square estimate follows directly (\lean{MovingOrbitDifferenceBound}{half_orbit_smooth}). There is also a recursive version for a pulled gradient on a measurable invariant region. Assume the same inverse and highest order square estimates, and the bounds $\|\delta_{h_j}^b f(0)\|=O(h_j^b)$ for $0\le b\le n$. For $1\le a\le n$, $0\le b\le n+1-a$, it suffices that a bound of order $b$ for the shifted solution difference implies a bound of order $a+b$ after applying $\delta_{h_j}^a A(0)$. The group action supplies the shifts, so induction gives all lower orders and then the required square estimate (\lean{MovingOrbitRate}{half_orbit_recurrence}, \lean{MovingOrbitShiftRate}{pull_half_recurrence}). Applying this to the physical correction still requires the load and metric bounds for the solution equation and control of parameter variations.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
