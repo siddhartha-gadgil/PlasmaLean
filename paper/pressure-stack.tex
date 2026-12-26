@@ -1948,6 +1948,23 @@ Suppose multiplication by $\kappa_j$ preserves the scalar row space. This means 
 
 Cover the image of the unit ball under $M_j$ by finitely many balls of radius $\varepsilon$ and project orthogonally onto the span of their centres. Composing this projection with $M_j$ gives a finite rank operator within $\varepsilon$ in operator norm (\lean{MovingHilbertApprox}{hilbert_approx}). The two approximations give the desired approximation of $M_1\times M_2$ by \lean{MovingProductApprox}{product_approx}. This argument uses the Hilbert structure of each target separately. The variational theorem now applies with the regularity condition for all loads. Compactness of the physical inclusions, preservation of the row spaces by the curvature multipliers and energy regularity still have to be verified, along with the geometric and vacuum hypotheses.
 
+\paragraph{A Galerkin criterion for regularity.}
+The regularity condition can be reduced to estimates for finite systems. In addition to the assumptions of the compact inclusion theorem, take both displacement spaces to be real Hilbert spaces. Fix increasing finite dimensional subspaces $P_n$ with dense union in the displacement space $\mathcal X=\mathcal X_1\times\mathcal X_2$ in its original norm. For a fixed load $y$ set $f_y(x)=\mathcal B(x,y)$. Solve
+\[
+ z_n\in P_n,\qquad A(x,z_n)=f_y(x)\quad(x\in P_n).
+\]
+Positive definiteness gives uniqueness and hence existence in finite dimensions (\lean{MovingGalerkinSolve}{galerkin_unique}, \lean{MovingGalerkinSolve}{galerkin_solve}). The load estimate above with $x=z_n$ bounds $A(z_n,z_n)$ independently of $n$. The extra hypothesis in \lean{MovingGalerkinSolution}{TrialBound} is
+\[
+ \sup_n\|z_n\|_{\mathcal X}\le C_y<\infty .
+\]
+This is a bound in the original displacement norm for each load separately. The energy bound alone need not control this norm.
+
+For fixed continuous $h$ the functionals $y\mapsto J_j(q)h(q)r_j(y)(q)$ are pointwise bounded as $q$ ranges over the compact angular cell. Uniform boundedness and integration give continuity of $[h,r_j(y)]_j$ in $y$ by \lean{MovingAreaContinuous}{area_continuous}. The inclusions $E_j$ give the corresponding continuity in the displacement variable. Thus $f_y$ and $A(x,\cdot)$ are continuous in the original norm.
+
+The strong norm bound supplies a weak cluster point $z$ in the product of the two displacement spaces. The proof uses the Riesz identification and weak star compactness in each factor, with a common limiting filter (\lean{MovingGalerkinLimit}{weak_cluster_prod}). For each $x$ in the union of the trial spaces the equation holds eventually by \lean{MovingGalerkinSolve}{galerkin_nested}. It passes to the weak limit. Symmetry and density now give $A(x,z)=f_y(x)$ for all $x$ by \lean{MovingGalerkinSolution}{galerkin_solution}.
+
+For any energy Cauchy sequence $u_n$ with $A(x,u_n)\to f_y(x)$ for every $x$, the energy limit in the completion must equal the image of $z$, by density. This proves the required regularity (\lean{MovingEnergyStrong}{energy_strong}, \lean{MovingEnergyStrong}{EnergyRegular.of_solution}). Consequently \lean{MovingGalerkinEquilibrium}{galerkin_equilibrium} yields the same conditional weak equilibrium with the trial bound for every load in place of the regularity hypothesis. Choosing the physical spaces and trial subspaces and proving that bound remain open in Lean.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
