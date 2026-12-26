@@ -277,6 +277,9 @@ import PlasmaLean.Design.CircularMovingGraphStackRecovery
 import PlasmaLean.Design.CircularMovingOrbitDescent
 import PlasmaLean.Design.CircularMovingGraphStackClassical
 import PlasmaLean.Design.CircularMovingOrbitJacobian
+import PlasmaLean.Design.CircularMovingGraphLocalGraphs
+import PlasmaLean.Design.CircularMovingGraphSegmentCorrection
+import PlasmaLean.Design.CircularMovingOrbitProfile
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2175,3 +2178,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.RegularMove.tangent_shell
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.orbitJac_square
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.orbitJac_point_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.local_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LocalVacuum.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LocalVacuum.toTrace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.eventual_transport_primitive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.DyProfile.solve
