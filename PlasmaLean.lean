@@ -2651,6 +2651,13 @@ public import PlasmaLean.Design.CircularMovingPressureInterpolation
 public import PlasmaLean.Design.CircularMovingDoubleCommutator
 public import PlasmaLean.Design.CircularMovingDerivativeBounds
 public import PlasmaLean.Design.CircularMovingDerivativeEquilibrium
+public import PlasmaLean.Design.CircularMovingFrequencyWeights
+public import PlasmaLean.Design.CircularMovingFrequencySum
+public import PlasmaLean.Design.CircularMovingFrequencyDecay
+public import PlasmaLean.Design.CircularMovingFrequencyLoad
+public import PlasmaLean.Design.CircularMovingFourierBounds
+public import PlasmaLean.Design.CircularMovingFrequencyTranslation
+public import PlasmaLean.Design.CircularMovingFrequencyReal
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
