@@ -2956,6 +2956,16 @@ public import PlasmaLean.Design.CircularMovingGraphRelative
 public import PlasmaLean.Design.CircularMovingGraphRelativeRealization
 public import PlasmaLean.Design.CircularMovingGraphIncident
 public import PlasmaLean.Design.CircularMovingGraphSharpIncident
+public import PlasmaLean.Design.CircularMovingGraphGram
+public import PlasmaLean.Design.CircularMovingGraphDual
+public import PlasmaLean.Design.CircularMovingGraphDualFrame
+public import PlasmaLean.Design.CircularMovingSpectralAngular
+public import PlasmaLean.Design.CircularMovingSpectralChart
+public import PlasmaLean.Design.CircularMovingGraphRebuild
+public import PlasmaLean.Design.CircularMovingGraphCartesian
+public import PlasmaLean.Design.CircularMovingGraphVectorTraces
+public import PlasmaLean.Design.CircularMovingOrbitWindow
+public import PlasmaLean.Design.CircularMovingOrbitGenerator
 public import PlasmaLean.Design.CircularMovingOrbitDomain
 public import PlasmaLean.Design.CircularMovingOrbitTraceLift
 public import PlasmaLean.Design.CircularMovingOrbitTraceGauss
