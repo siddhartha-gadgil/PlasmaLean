@@ -2686,6 +2686,37 @@ Theorem \lean{MovingGraphHarmonicShape}{WeakShape.harmonic_fields} applies the w
 \paragraph{Using the constructed response for finite windings.}
 For pressure order $r\ge18$ the displacements have order $s=r+1\ge19$. In \lean{MovingRegularEquilibrium}{regular_equilibrium} the cover by the compact control set and nesting give both compact core closures. Thus the preceding construction supplies the linear response and the shell regularity used in the pressure estimate. The two pressure path identities refer to these particular fields. The theorem assumes four $C^1$ trace maps at the base point, compatible geometry, reference and incident data, and nearby vacuum realization. The period, linked field and dipole responses, including exterior tangency along the dipole paths, remain hypotheses. Under these conditions the conclusion gives finite disjoint winding tubes, both pointwise jumps and weak equilibrium on the complement of the closed tubes.
 
+\paragraph{Currents for the nonlinear corrections.}
+Return to the graph family and assume the stack domains, positive cylindrical radii, outward orientation, strict nesting and containment of the closed outer core in the interior of the compact control set. Suppose the three background fields have the prescribed four traces, are vacuum on their respective regions inside this interior and are $C^{14}$ on neighbourhoods of the corresponding closed sides there. For displacement order $s\ge19$, \lean{MovingGraphCurrents}{graph_stack_currents} constructs a jointly $C^{15}$ displacement extension. It retains the three signed weak responses and the four collar estimates. At every sufficiently small displacement, its three weak corrections admit four $C^9$ tangential currents on the \emph{reference} faces. Their curl pairings with compactly supported $C^2$ vector tests have exactly the signs $-J_1$, $J_2-J_3$, $J_4$ above. Indeed, angular regularity of order fourteen suffices for this construction (\lean{MovingTangentialApprox}{angular_currents_two}). The currents describe the pulled corrections. To obtain physical field maps one still needs the full traces in moving coordinates and their dependence on the parameters.
+
+\paragraph{A criterion at the pressure order.}
+Consider one coordinate trace $T$ and a gradient $v$ in the reference region. Let $F_d(t)$ be the pullback of $v$ under a domain-preserving shift translating the face in direction $d$. Write $\delta_h F(t)=F(t+h)-F(t)$. Suppose that for each coordinate direction,
+\[
+ \sum_{j\ge0}2^{(2n+1)j}\|\delta_{2^{-j}}^{n+1}F_d(0)\|_{\mathcal G_U}^2<\infty .
+\]
+Writing $\omega_k=k\cdot d$, the sum of the squared real coefficients at $k,-k$ after $n+1$ differences equals the original sum times
+\[
+ (2-2\cos(\omega_k h))^{n+1}
+\]
+(\lean{MovingTangentialDifference}{difference_energy}). For $|\omega_k|\ge1$, choose $j$ with $1\le|\omega_k|2^{-j}<2$. The multiplier is bounded below there. Applying the weak trace bound to the differences and using both axes now gives $\sum_k\rho_k^{2n}|T_k(v)|^2<\infty$ (\lean{MovingTangentialDifference}{half_order}). For $n\ge4$ this realizes the coefficients by synthesis at order $n$ (\lean{MovingTangentialDifference}{realize_half}). This criterion asks for half an angular derivative beyond the desired trace order.
+
+\paragraph{Upper estimates for a damped extension.}
+Let $b$ be smooth and compactly supported with $b(0)=1$. Extend the Fourier series in a flat collar by
+\[
+ E(t,q)=\sum_k b(\rho_k t)a_k e^{\mathrm i k\cdot q}.
+\]
+It has the prescribed value at zero for the spectral coefficients and is locally a finite sum for $t\ne0$ (\lean{MovingSmoothLift}{damped_zero}, \lean{MovingSmoothLift}{damped_truncated}). Denote by $\mathcal D$ the integrated flat first order energy, including the squared value. For angular differences of order $p$, the finite collar estimate and passage to the limit give
+\[
+ \mathcal D(\delta_h^p E)\le
+ \left(\int_{\mathbb R}(|b'|^2+|b|^2)\right)
+ \sum_k\rho_k |a_k|^2(2-2\cos(\omega_k h))^p
+\]
+when the series is finite (\lean{MovingSmoothLiftDifference}{damped_difference_bound}). For $p=n+1$ and $|\omega_k|\le\rho_k$, summing the series on the right at $h=2^{-j}$ with weights $2^{(2n+1)j}$ gives at most
+\[
+ (4^{n+1}+4)\sum_k\rho_k^{2(n+1)}|a_k|^2
+\]
+for data of order $n+1$ (\lean{MovingTangentialSquare}{phaseMass_sum}). The split at $2^j$ comparable to $\rho_k$ uses boundedness of the phase factor on one side and its quadratic estimate on the other. To apply the trace criterion to the nonlinear response one must still transfer this estimate through the curved geometry and the variable coefficient equation, including estimates for parameter derivatives.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
