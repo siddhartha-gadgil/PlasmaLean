@@ -2028,7 +2028,7 @@ A separate calculation concerns complex modes. If a sesquilinear form is linear 
 \]
 by \lean{MovingFrequencyTranslation}{translatedPair_decay}. Taking $N=s+4$ gives the desired exponent for complex entries.
 
-For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient and multiplicity bounds, prove the estimates for the translated form, and verify the norm comparisons and load estimates. The half-order lower bound for real polynomial heights with shape data is proved below.
+For real trigonometric modes, products can involve sums as well as differences of frequencies. Label each mode by $\nu(k)=(|k_1|,|k_2|)$. This preserves $R(k,0)$ and satisfies $R(\nu(k),\nu(l))\le R(k,l)$. If a real matrix entry is the real part of $\sum_j c_j a_j$, where all signed pairs indexing $a_j$ have the same pair of labels and $\sum_j|c_j|\le L$, the triangle inequality gives the same decay estimate in the labels with the constant multiplied by $L$ (\lean{MovingFrequencyReal}{folded_entry}). The coefficients include both changes of basis. For the physical application one must still exhibit the signed expansions with uniform coefficient bounds, prove the estimates for the translated form, and verify the norm comparisons and load estimates. The half-order lower bound for real polynomial heights with shape data is proved below.
 
 \paragraph{Estimating all entries by two operator families.}
 For a first order energy the natural data norm of a mode of frequency $k$ grows like $\sqrt{r_k}$, where $r_k=R(k,0)$. One extra translation derivative accommodates this growth. Put $N=s+5$ and let $F_\nu(t)$, $\nu=1,2$, be two fixed families of bounded complex-valued real bilinear forms on a real normed space $H$, each $C^N$ at zero in operator norm. Suppose $\|x_k\|\le L\sqrt{r_k}$, $\|y_l\|\le L\sqrt{r_l}$, and for each pair of modes we have the simultaneous translation law near zero
@@ -2159,7 +2159,33 @@ Fix outward oriented faces with compact core closures, the inner core containing
 \[
  \sum_{k\in S}r_k|a_k|^2+\sum_{k\in T}r_k|b_k|^2\le C\mathcal E(x,x).
 \]
-The constant is independent of both frequency sets, the coefficients and the choice of shape data. Application to Galerkin spaces still requires constructing those data and comparing the chosen trial coordinates with these Fourier coefficients.
+The constant is independent of both frequency sets, the coefficients and the choice of shape data.
+
+\paragraph{Real coordinates and loads on two faces.}
+Choose a finite frequency set $S=-S$ for both faces. On each face take one real coordinate $z_k$ per signed frequency and set
+\[
+ a_k=\tfrac12(z_k+z_{-k})+\tfrac i2(z_k-z_{-k}).
+\]
+Then $a_{-k}=\overline{a_k}$, so the sum with these coefficients is real. For any even weight $p$, pairing $k$ and $-k$ gives
+$\sum_{k\in S}p_k|a_k|^2=\sum_{k\in S}p_k z_k^2$
+(\lean{MovingRealModes}{realPoly_eq}, \lean{MovingRealModes}{realCoeff_mass}). If present, $k=0$ occurs once per face and $a_0=z_0$. The basis function for $z_k$ is $\cos(k\cdot q)-\sin(k\cdot q)$. The folded label $\nu(k)$ has multiplicity at most eight across both faces by \lean{MovingModeTags}{tag_mult}. With face index $b=0,1$, \lean{MovingRealCoercivity}{real_coercivity} gives
+\[
+ \sum_{b,k}r_k z_{b,k}^2\le C\mathcal E(x,x)=\frac C\ell A(x,x)
+\]
+for the corresponding displacement $x$ with shape data and $A=\ell\mathcal E$, $\ell>0$.
+
+For a given load $y$ suppose $\mathcal B(x,y)=\sum_b\int_{\T^2}h_b(x)f_b$ for continuous real densities $f_b$ in angular measure. Any area factor must be included in $f_b$. Use the mean Fourier coefficient $\widehat f_b(k)=(2\pi)^{-2}\int_{\T^2}f_b(q)e^{-ik\cdot q}\,\dd q$. The minus sign in the sine term gives a plus sign in
+\[
+ F_{b,k}=(2\pi)^2\bigl(\operatorname{Re}\widehat f_b(k)+\operatorname{Im}\widehat f_b(k)\bigr).
+\]
+In particular $F_{b,0}=\int_{\T^2} f_b$. By \lean{MovingRealLoad}{realLoad_cell}, \lean{MovingDataMass}{data_pair} and \lean{MovingDataMass}{data_mass},
+\[
+ \mathcal B(x,y)=\sum_{b,k}z_{b,k}F_{b,k},\qquad
+ \sum_{b,k}w_k^2 F_{b,k}^2=(2\pi)^4\sum_{b,k}w_k^2|\widehat f_b(k)|^2 .
+\]
+Thus the load estimate requires a uniform bound on the right hand side over trial sets for each fixed $y$.
+
+The theorem \lean{MovingRealTrials}{DerivativeBounds.of_real_fourier} combines these facts for $s\ge2$. It assumes mutually inverse trial coordinates and reconstruction realizing these heights, shape data for every displacement, the symmetric energy identity, the two norm comparisons, the matrix decay estimate in folded labels and the stated load hypotheses. It forms the trial matrix by evaluating $A$ on reconstructed coordinate vectors (\lean{MovingRealCoercivity}{trialMatrix_pair}) and derives the derivative bounds without a separate coercivity assumption. Constructing the spaces and shape data and proving the physical norm, decay and load estimates remain open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
