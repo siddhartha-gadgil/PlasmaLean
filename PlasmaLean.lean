@@ -2645,6 +2645,12 @@ public import PlasmaLean.Design.CircularMovingAreaContinuous
 public import PlasmaLean.Design.CircularMovingGalerkinSolution
 public import PlasmaLean.Design.CircularMovingEnergyStrong
 public import PlasmaLean.Design.CircularMovingGalerkinEquilibrium
+public import PlasmaLean.Design.CircularMovingDerivativeTest
+public import PlasmaLean.Design.CircularMovingEhrling
+public import PlasmaLean.Design.CircularMovingPressureInterpolation
+public import PlasmaLean.Design.CircularMovingDoubleCommutator
+public import PlasmaLean.Design.CircularMovingDerivativeBounds
+public import PlasmaLean.Design.CircularMovingDerivativeEquilibrium
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
