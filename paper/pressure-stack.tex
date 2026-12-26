@@ -1937,6 +1937,17 @@ With the harmonic shape fields and their pressure rows, faithful continuous peri
 
 The theorem \lean{MovingVariationalEquilibrium}{CurvedFace.variational_equilibrium} inserts this argument directly into the finite winding construction. Given the shift and these two properties, it uses the smooth tests and the trace variation formulas to derive the required operator estimates. With the local vacuum realization and the other geometric, shape and control hypotheses above it gives weak equilibrium throughout the complement of the closed tubes. This route does not require a boundary parametrix as an input.
 
+\paragraph{Compact inclusions into the row spaces.}
+In \lean{MovingCompactEquilibrium}{compact_equilibrium} take the two scalar row spaces $\mathcal Y_j$ to be real Hilbert spaces. Assume compact linear inclusions $E_j:\mathcal X_j\to\mathcal Y_j$ preserving the label functions,
+\[
+ r_j(E_j x)=h_j(x).
+\]
+Every smooth periodic test must still occur as a displacement on each face. Its image under $E_j$ supplies the same test as a pressure row, so no separate coverage assumption on the rows is needed.
+
+Suppose multiplication by $\kappa_j$ preserves the scalar row space. This means that each $y$ admits a row $T_jy$ with $r_j(T_jy)=\kappa_j r_j(y)$. Faithfulness makes $T_j$ unique and linear. If $y_n\to y$ and $T_j y_n\to z$, bounded point evaluations give $r_j(z)=\kappa_j r_j(y)$ at every label. Thus $T_j$ has closed graph and is bounded by \lean{MovingCompactShift}{row_multiplier}. It follows that $M_j=(I-T_j)E_j$ is compact and has precisely the required row $(1-\kappa_j)h_j(x)$ (\lean{MovingCompactShift}{compact_shift}).
+
+Cover the image of the unit ball under $M_j$ by finitely many balls of radius $\varepsilon$ and project orthogonally onto the span of their centres. Composing this projection with $M_j$ gives a finite rank operator within $\varepsilon$ in operator norm (\lean{MovingHilbertApprox}{hilbert_approx}). The two approximations give the desired approximation of $M_1\times M_2$ by \lean{MovingProductApprox}{product_approx}. This argument uses the Hilbert structure of each target separately. The variational theorem now applies with the regularity condition for all loads. Compactness of the physical inclusions, preservation of the row spaces by the curvature multipliers and energy regularity still have to be verified, along with the geometric and vacuum hypotheses.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
