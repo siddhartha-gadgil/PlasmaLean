@@ -2598,6 +2598,31 @@ For $v\in\mathcal G_U$ with weak divergence zero in the identity metric, each co
 \]
 Weak divergence kills the first pairing and membership in the gradient closure kills the second (\lean{MovingGraphWeakHarmonic}{component_poisson}). Thus for measurable $U$ and each $R>0$ there is a globally $C^1$ field $W_R$ agreeing almost everywhere with $v$ where $\overline B(y,R)\subset U$ (\lean{MovingGraphWeakHarmonic}{interior_recovery}). This applies to the linearized weak fields. The agreement region shrinks away from the boundary for fixed $R$, so this step leaves the classical traces at the faces open.
 
+\paragraph{Second weak derivatives on the collars.}
+There are two further ways to use the angular regularity of the linearized gradients. The first works in the volume. Suppose their pullback orbits are $C^n$ as in the weak shape construction, with $n\ge2$. On each face choose two commuting ambient shifts inducing the two angular translations and fixing the other face (\lean{MovingGraphMixedShifts}{commuting_shifts}). Write $P_t,Q_t$ for their actions on gradients. We need the derivative at zero of $t\mapsto P_t w$ for $w=(\dd/\dd t)_{t=0} Q_t v$. Separate differentiation alone would miss this term. Use also the orbit of the joint shift, and put
+\[
+ H(t)=P_t Q_t v-P_t v.
+\]
+In the second order Taylor expansion of $H$, subtract the contribution from the second derivative of $Q_t v$. Strong continuity then gives the desired derivative (\lean{MovingGraphMixedContinuity}{pullGradient_tendsto}, \lean{MovingGraphMixedOrbit}{mixed_orbit}, \lean{MovingGraphMixedDerivative}{orbitJet_derivative}).
+
+Differentiating the pulled divergence identity couples $w$ to the original field $v$ through the first variation of the metric (\lean{MovingGraphMixedDiv}{orbit_div}). Keeping this extra flux in the normal derivative calculation gives the first weak derivatives of $w$ (\lean{MovingGraphMixedResidual}{flux_residual}, \lean{MovingGraphMixedCoupled}{coupled_normal}, \lean{MovingGraphMixedJet}{orbitJet_H1}). The localized weak derivative rules allow the frame inversion to be repeated with first order data (\lean{MovingGraphMixedWeakD}{WeakD.mul}, \lean{MovingGraphMixedSobolev}{WindowH}, \lean{MovingGraphMixedFrame}{vectorH_frame}, \lean{MovingGraphMixedIncrease}{vectorH_succ}). For disjoint faces this yields $H^2$ on collars on all four sides in the same weak test convention (\lean{MovingGraphMixedShape}{WeakShape.near_two}). Periodic $C^3$ heights suffice to start this argument with $n=2$.
+
+\paragraph{Tangential currents without a classical representative.}
+The second argument works directly with boundary functionals. For a face chart $K$, start with the two coordinate derivatives of $u\circ K$ for test gradients $\nabla u$. The weak cross product estimate extends their real Fourier coefficients to bounded linear functionals $T_k$ on $\mathcal G_U$. For either coordinate, with $\rho_k=1+|k_1|+|k_2|$, one obtains
+\[
+ \sum_k \rho_k^{-1}|T_k(v)|^2<\infty,\qquad
+ \sum_k \rho_k^{2n-1}|T_k(v)|^2<\infty.
+\]
+The first estimate follows by duality (\lean{MovingTangentialTrace}{TangentialTrace.summable}, \lean{MovingTangentialCoordinate}{coordinate_trace}). The second uses translation of the coefficients and the $C^n$ orbits in the two coordinate directions (\lean{MovingTangentialCoordinate}{TangentialTrace.translate}, \lean{MovingTangentialBootstrap}{order_summable}). If $m+4\le s$ and $s+1\le n$, synthesis gives $C^m$ coordinate functions $a,b$ (\lean{MovingTangentialBootstrap}{realize}). Thus periodic $C^{m+6}$ heights suffice via the weak shape construction.
+
+Write $K_1\times K_2=\sigma\,\mathrm{area}\,N$ for the oriented chart columns. The current density $J=\sigma(bK_1-aK_2)$ is tangent and descends to the face. Its pairing $J[A]$ integrates $A(K(q))\cdot J(q)$ against the cell measure, with no further area factor. Pairing the coefficients against smooth periodic weights extends the formula from test gradients to the energy space (\lean{MovingTangentialPair}{TangentialTrace.smooth_pair}, \lean{MovingTangentialCurrent}{RegularField.current}). Under the nested outward face hypotheses, index the four currents from inside to outside. For every compactly supported $C^\infty$ vector test $A$, write $I_U=\int_U\operatorname{curl} A\cdot v_U$. Then
+\[
+ I_{\rm core}=-J_1[A],\qquad
+ I_{\rm shell}=J_2[A]-J_3[A],\qquad
+ I_{\rm exterior}=J_4[A]
+\]
+by \lean{MovingTangentialStack}{WeakShape.boundary_currents}. These identities determine the action on curl tests without assuming classical fields up to either face. Passing to classical boundary values and constructing the moving trace maps still require further arguments.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
