@@ -2667,6 +2667,10 @@ public import PlasmaLean.Design.CircularMovingAngularTest
 public import PlasmaLean.Design.CircularMovingFrameInverse
 public import PlasmaLean.Design.CircularMovingFluxEnergy
 public import PlasmaLean.Design.CircularMovingAngularBound
+public import PlasmaLean.Design.CircularMovingAngularLift
+public import PlasmaLean.Design.CircularMovingDualWeights
+public import PlasmaLean.Design.CircularMovingCollarProfile
+public import PlasmaLean.Design.CircularMovingDualCoercivity
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
