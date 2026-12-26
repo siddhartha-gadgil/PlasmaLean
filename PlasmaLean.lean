@@ -2725,6 +2725,14 @@ public import PlasmaLean.Design.CircularMovingPolynomialUpper
 public import PlasmaLean.Design.CircularMovingTotalCauchy
 public import PlasmaLean.Design.CircularMovingAtom
 public import PlasmaLean.Design.CircularMovingMixedEnergy
+public import PlasmaLean.Design.CircularMovingTurn
+public import PlasmaLean.Design.CircularMovingOrbitDecay
+public import PlasmaLean.Design.CircularMovingEntryDecay
+public import PlasmaLean.Design.CircularMovingOrbitEquilibrium
+public import PlasmaLean.Design.CircularMovingAtomTrace
+public import PlasmaLean.Design.CircularMovingShiftMetric
+public import PlasmaLean.Design.CircularMovingShiftWork
+public import PlasmaLean.Design.CircularMovingShiftFrame
 public import PlasmaLean.Design.CircularMovingWeakCross
 public import PlasmaLean.Design.CircularMovingWeakCrossUniform
 public import PlasmaLean.Design.CircularMovingAngularTranslation
