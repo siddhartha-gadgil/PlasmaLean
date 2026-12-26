@@ -2743,6 +2743,16 @@ public import PlasmaLean.Design.CircularMovingOrbitShape
 public import PlasmaLean.Design.CircularMovingPhysicalOrbit
 public import PlasmaLean.Design.CircularMovingPhysicalEquilibrium
 public import PlasmaLean.Design.CircularMovingPressurePath
+public import PlasmaLean.Design.CircularMovingFluxVariation
+public import PlasmaLean.Design.CircularMovingFluxOrientation
+public import PlasmaLean.Design.CircularMovingFirstTangency
+public import PlasmaLean.Design.CircularMovingTangentDerivative
+public import PlasmaLean.Design.CircularMovingMaterialRow
+public import PlasmaLean.Design.CircularMovingSurfaceResponse
+public import PlasmaLean.Design.CircularMovingMeridionalGraph
+public import PlasmaLean.Design.CircularMovingGraphResponse
+public import PlasmaLean.Design.CircularMovingIncidentRealized
+public import PlasmaLean.Design.CircularMovingMaterialEquilibrium
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
