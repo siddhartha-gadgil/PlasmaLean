@@ -2622,6 +2622,9 @@ public import PlasmaLean.Design.CircularMovingControlPressure
 public import PlasmaLean.Design.CircularMovingPairingTest
 public import PlasmaLean.Design.CircularMovingPairingProduct
 public import PlasmaLean.Design.CircularMovingPairedEquilibrium
+public import PlasmaLean.Design.CircularMovingAlgebraTrace
+public import PlasmaLean.Design.CircularMovingHalfSpace
+public import PlasmaLean.Design.CircularMovingEnergyShift
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

@@ -212,6 +212,9 @@ import PlasmaLean.Design.CircularMovingMultiplierSolve
 import PlasmaLean.Design.CircularMovingEstimatedEquilibrium
 import PlasmaLean.Design.CircularMovingControlPressure
 import PlasmaLean.Design.CircularMovingPairedEquilibrium
+import PlasmaLean.Design.CircularMovingAlgebraTrace
+import PlasmaLean.Design.CircularMovingHalfSpace
+import PlasmaLean.Design.CircularMovingEnergyShift
 import PlasmaLean.Design.CircularFirstStep
 import PlasmaLean.Design.CircularConjugacy
 import PlasmaLean.Design.CircularAnnulus
@@ -714,6 +717,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.incident_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.vacuum_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.PressureEstimates.of_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.HalfSpace.frozen_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.ScalarTrace.reference
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.paired_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.control_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.control_response
