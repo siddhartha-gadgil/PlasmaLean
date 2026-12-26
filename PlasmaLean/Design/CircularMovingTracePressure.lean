@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularMovingTraceBlocks
+public import PlasmaLean.Design.CircularMovingPressurePath
 
 /-! # Solving both pointwise pressure equations for finite windings -/
 
@@ -80,9 +81,9 @@ theorem trace_pressure {E₁ E₂ : Type*}
       weightedRow o (val₂ x.2) (fun z => u.row z y.2)))
     (shape : ∀ x : X₁ × X₂, ShapeDerivative i o (val₁ x.1) (val₂ x.2))
     (shellReg : ∀ x, ContDiffOn ℝ 2 (shape (x,0)).shell.Y O)
-    (motion₁ : ∀ x, t.Motion i a b (shapePath h x) (val₁ x.1)
+    (motion₁ : ∀ x, t.PressurePath i a b (shapePath h x) (val₁ x.1)
       (shape x).innerSide.Y (shape x).shell.Y)
-    (motion₂ : ∀ x, u.Motion o d e (shapePath h x) (val₂ x.2)
+    (motion₂ : ∀ x, u.PressurePath o d e (shapePath h x) (val₂ x.2)
       (shape x).shell.Y (shape x).outside.Y)
     (outPos : ∀ a u, 0 < o.R a u) (cover : core o.R o.z ⊆ K)
     {W : Set (((X₁ × X₂) × ℝ) × V)} (nw : W ∈ 𝓝 (0,h)) :
@@ -121,10 +122,10 @@ theorem trace_pressure {E₁ E₂ : Type*}
     constructor
     · funext z
       exact (TraceProduct.direction F h hf x ((t.row z).comp (ContinuousLinearMap.fst ℝ Y₁ Y₂))).unique
-        (t.variation i a b (μ*(p-q)/l^2) (motion₁ x) z)
+        (t.row_variation i a b (μ*(p-q)/l^2) (motion₁ x) z)
     · funext z
       exact (TraceProduct.direction F h hf x ((u.row z).comp (ContinuousLinearMap.snd ℝ Y₁ Y₂))).unique
-        (u.variation o d e (μ*(q-0)/l^2) (motion₂ x) z)
+        (u.row_variation o d e (μ*(q-0)/l^2) (motion₂ x) z)
   obtain ⟨N,m,ok,go⟩ := i.weak_pressure incl cl hp hf base (blocks F h hf) fred hh
     s out cp radius thin sc vac inc o mark irr oi oo nest ran op sub B sep inj index_zero
     val₁ val₂ faithful₁ faithful₂ reg₁ reg₂ atZero pos reg lon r s₂ l area shape

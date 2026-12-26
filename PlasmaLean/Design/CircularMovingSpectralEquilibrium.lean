@@ -65,9 +65,9 @@ theorem spectral_equilibrium {r : ℕ} (hr : 5 ≤ r) {E₁ E₂ : Type*}
     (ref₁ : t.Reference i a b (0,h)) (ref₂ : u.Reference o d e (0,h))
     (shape : ∀ x : ScalarModes × ScalarModes, ShapeDerivative i o (synthesis (r+1) x.1) (synthesis (r+1) x.2))
     (shellReg : ∀ x, ContDiffOn ℝ 2 (shape (x,0)).shell.Y O)
-    (motion₁ : ∀ x, t.Motion i a b (shapePath h x) (synthesis (r+1) x.1)
+    (motion₁ : ∀ x, t.PressurePath i a b (shapePath h x) (synthesis (r+1) x.1)
       (shape x).innerSide.Y (shape x).shell.Y)
-    (motion₂ : ∀ x, u.Motion o d e (shapePath h x) (synthesis (r+1) x.2)
+    (motion₂ : ∀ x, u.PressurePath o d e (shapePath h x) (synthesis (r+1) x.2)
       (shape x).shell.Y (shape x).outside.Y)
     (outPos : ∀ a u, 0 < o.R a u) (cover : core o.R o.z ⊆ K)
     (realize : ∀ᶠ w : ((ScalarModes × ScalarModes) × ℝ) × V in 𝓝 (0,h),
@@ -167,10 +167,10 @@ theorem spectral_equilibrium {r : ℕ} (hr : 5 ≤ r) {E₁ E₂ : Type*}
     constructor
     · funext z
       exact (TraceProduct.direction F h hf x ((t.row z).comp (ContinuousLinearMap.fst ℝ ScalarModes ScalarModes))).unique
-        (t.variation i a b (μ*(p-q)/l^2) (motion₁ x) z)
+        (t.row_variation i a b (μ*(p-q)/l^2) (motion₁ x) z)
     · funext z
       exact (TraceProduct.direction F h hf x ((u.row z).comp (ContinuousLinearMap.snd ℝ ScalarModes ScalarModes))).unique
-        (u.variation o d e (μ*(q-0)/l^2) (motion₂ x) z)
+        (u.row_variation o d e (μ*(q-0)/l^2) (motion₂ x) z)
   have ck : IsCompact K := isCompact_iff_compactSpace.mpr inferInstance
   have co := ck.of_isClosed_subset isClosed_closure (closure_minimal cover ck.isClosed)
   have ci := co.of_isClosed_subset isClosed_closure (nest.trans subset_closure)

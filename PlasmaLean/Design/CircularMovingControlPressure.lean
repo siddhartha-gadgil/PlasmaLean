@@ -89,9 +89,9 @@ theorem control_equilibrium {E₁ E₂ : Type*}
       weightedRow o (val₂ x.2) (fun z => u.row z y.2)))
     (shape : ∀ x : X₁ × X₂, ShapeDerivative i o (val₁ x.1) (val₂ x.2))
     (shellReg : ∀ x, ContDiffOn ℝ 2 (shape (x,0)).shell.Y O)
-    (motion₁ : ∀ x, t.Motion i a b (shapePath h x) (val₁ x.1)
+    (motion₁ : ∀ x, t.PressurePath i a b (shapePath h x) (val₁ x.1)
       (shape x).innerSide.Y (shape x).shell.Y)
-    (motion₂ : ∀ x, u.Motion o d e (shapePath h x) (val₂ x.2)
+    (motion₂ : ∀ x, u.PressurePath o d e (shapePath h x) (val₂ x.2)
       (shape x).shell.Y (shape x).outside.Y)
     (outPos : ∀ a u, 0 < o.R a u) (cover : core o.R o.z ⊆ K)
     (realize : ∀ᶠ w : ((X₁ × X₂) × ℝ) × V in 𝓝 (0,h),

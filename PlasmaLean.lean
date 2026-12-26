@@ -2742,6 +2742,7 @@ public import PlasmaLean.Design.CircularMovingOrbitBilinear
 public import PlasmaLean.Design.CircularMovingOrbitShape
 public import PlasmaLean.Design.CircularMovingPhysicalOrbit
 public import PlasmaLean.Design.CircularMovingPhysicalEquilibrium
+public import PlasmaLean.Design.CircularMovingPressurePath
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape
