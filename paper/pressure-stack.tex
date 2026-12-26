@@ -1818,4 +1818,28 @@ Its normal component agrees on the two sides by the pointwise pressure jumps. Th
 
 The conclusion is conditional on the local realization and the hypotheses of the trace theorem. In particular, the realization condition by itself does not identify the two tori with specific normal graphs or fix the periods of the fields. To apply the result to the proposed family one must construct the nearby vacuum solutions, verify the trace and derivative hypotheses with the intended geometry and periods, and establish the required persistence and stability properties after correction.
 
+\paragraph{Two ways to prove index zero.}
+For the pressure map constructed from traces, let $L:\mathcal X\to\mathcal Y$ be its shape derivative between the product Banach spaces. The theorem \lean{MovingEstimatedEquilibrium}{estimated_equilibrium} gives the same weak equilibrium under either of the following alternatives in \lean{MovingPressureEstimates}{PressureEstimates}, replacing the Fredholm and index hypotheses.
+
+First, suppose $U:\mathcal X\to\mathcal Y$ is a bounded isomorphism and $L-U$ is an operator norm limit of finite rank maps. Choose such a map $F$ so close to $L-U$ that $V=L-F$ is invertible. Then $LV^{-1}=I+FV^{-1}$ preserves $E=\operatorname{im} F$ and acts as the identity modulo $E$. Its kernel lies in $E$, and its cokernel is $E/(LV^{-1})E$. Rank and nullity on $E$ give equal dimensions (\lean{MovingApproxFredholm}{finite_rank_fredholm}). The range is closed since it is the range of a bounded map between Banach spaces with finite dimensional cokernel (\lean{MovingClosedFredholm}{closed_range_of_finite_coker}). This proves \lean{MovingApproxFredholm}{approx_fredholm} and \lean{MovingApproxFredholm}{approx_index_zero}.
+
+Second, suppose we have bounded left and right parametrices $P_0,R_0$ with
+\[
+ P_0L=I-A,\qquad LR_0=I-K_0.
+\]
+Require $A^m$ compact for some $m$. Multiplying the left identity by the finite geometric sum gives $QL=I-A^m$ and hence
+\[
+ \|x\|\le \|Q\|\,\|Lx\|+\|A^m x\|.
+\]
+This gives a finite dimensional kernel and closed range by \lean{MovingParametrix}{left_peetre_pow}. Indeed the kernel unit ball is compact. On a closed complement of the kernel a sequence of unit vectors with images tending to zero would have a subsequence on which $A^m x$ converges. The estimate makes that subsequence Cauchy and its limit would be a unit vector in the kernel (\lean{MovingPeetre}{peetre}).
+
+On the right require some $n$ such that for every $\lambda\in\mathcal Y^*$,
+$\lambda K_0^n=\mathcal B(g,\cdot)$ for some $g\in\mathcal X$. An annihilator of the range satisfies $\lambda=\lambda K_0^n$ by the right identity (\lean{MovingParametrix}{right_regular}). Symmetry and nondegeneracy force its representative $g$ into $\ker L$. Continuous functionals separate points of the quotient by the closed range, so this quotient injects into the dual of $\ker L$. Conversely each kernel element defines a functional on the quotient, with the resulting map injective by nondegeneracy. This proves equality of dimensions by \lean{MovingRegularCokernel}{regular_cokernel}. Both arguments give \lean{MovingPressureEstimates}{PressureEstimates.fredholm} in the setting of the area pairing.
+
+One geometric ingredient is available for the second approach. Identify a nonzero surface covector with its tangent vector $v$. For the two traces $X,Y$ on either reference face there is $c>0$ uniform on the compact angular square such that
+\[
+ \frac{(v\cdot X)^2+(v\cdot Y)^2}{|v|}\ge c|v|.
+\]
+Indeed the traces span the tangent plane, so the numerator is positive on unit tangent vectors. Compactness and homogeneity give the bound (\lean{MovingPressureSymbol}{symbol_pos}, \lean{MovingPressureSymbol}{symbol_bound}). This estimates the magnitude of the proposed diagonal symbol up to normalization. Identifying the principal symbol of the physical operator as in Lemma~\ref{shapeoperator}, controlling the terms between distinct faces and constructing parametrices with the stated remainder properties remain to be formalized. The geometric estimate alone gives neither alternative above.
+
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
