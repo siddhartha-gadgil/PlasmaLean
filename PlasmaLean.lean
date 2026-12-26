@@ -2593,6 +2593,13 @@ public import PlasmaLean.Design.CircularMovingEnergyCurl
 public import PlasmaLean.Design.CircularMovingWeakPair
 public import PlasmaLean.Design.CircularMovingWeakAdjoint
 public import PlasmaLean.Design.CircularMovingWeakPressure
+public import PlasmaLean.Design.CircularMovingTraceProduct
+public import PlasmaLean.Design.CircularMovingBaseJump
+public import PlasmaLean.Design.CircularMovingShapeCalculus
+public import PlasmaLean.Design.CircularMovingTraceVariation
+public import PlasmaLean.Design.CircularMovingTraceBlocks
+public import PlasmaLean.Design.CircularMovingTracePressure
+public import PlasmaLean.Design.CircularMovingBaseJumpStack
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
