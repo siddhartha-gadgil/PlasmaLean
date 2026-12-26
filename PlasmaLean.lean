@@ -2559,6 +2559,9 @@ public import PlasmaLean.Design.CircularStackLongitudeDecay
 public import PlasmaLean.Design.CircularStackLongitudeDecayRegular
 public import PlasmaLean.Design.CircularStackLongitudeDecaySide
 public import PlasmaLean.Design.CircularMovingSheetExterior
+public import PlasmaLean.Design.CircularMovingStackPeriod
+public import PlasmaLean.Design.CircularMovingVacuumJet
+public import PlasmaLean.Design.CircularMovingStackIncident
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
