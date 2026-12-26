@@ -2539,7 +2539,24 @@ Take $s\ge6$ and the reference domain hypotheses of \lean{MovingGraphDomains}{gr
 \]
 The boundary calculation uses $V\cdot N_j=g_j$ and tangency of the reference fields (\lean{MovingGraphInteriorFlux}{graph_interior_flux}, \lean{MovingGraphInteriorFlux}{graph_shell_flux}, \lean{MovingGraphExteriorFlux}{graph_exterior_flux}, \lean{MovingGraphInteriorFlux}{graph_exterior_work}). The opposite signs on the two shell faces are essential.
 
-These identities give the required shape loads against test gradients. To apply the material equilibrium theorem one still needs classical harmonic representatives with the required boundary regularity and the actual trace maps and their variations on the moved domains.
+For each of the three fields it suffices to have a $C^2$ extension on an open neighbourhood of the intersection of its closed reference region with $\operatorname{int}K$. Indeed the part meeting the fixed support $L$ is compact. A cutoff produces a global extension agreeing near this part (\lean{MovingGraphLocalStack}{LocalRegular.extend}). Only values there enter the metric perturbation and the material gradient. Theorem \lean{MovingGraphLocalStack}{graph_stack_local} therefore gives the same three weak responses under these local regularity assumptions, retaining the regional vacuum equations and reference trace identities.
+
+\paragraph{Recovery of the four shape conditions.}
+The three weak gradients are unique by density of test gradients (\lean{MovingGraphRepresentative}{WeakDatum.unique}). Suppose each agrees almost everywhere on its region with the gradient of a classical harmonic side. The exterior representative then has finite energy. For each face take compactly supported $C^2$ tests vanishing on the other face. The divergence theorem with the indicated signs isolates the boundary flux, and integration by parts in the angular coordinates transfers derivatives from the test to the surface current (\lean{MovingGraphCurrent}{ChartCurrent.of_chart}, \lean{MovingGraphRecoverTrace}{recover_trace}). A continuous periodic difference annihilated by all these tests vanishes pointwise, since the tests extend from one face while avoiding the other (\lean{MovingGraphFaceTests}{face_tests}). Applying this on both sides of both faces gives the four normal conditions by \lean{MovingGraphRecoverShape}{ShapeDerivative.of_weak}. For each displacement of order $s\ge6$, \lean{MovingGraphRepresentative}{response_shape} gives weak gradients for which such classical representatives suffice to construct the shape data. Existence of those representatives is still required.
+
+\paragraph{Weak derivatives of the tangential components and flux.}
+For a small graph parameter fix a weak correction $v$ and write $A$ for the metric at that parameter. Let $P_t,Q_t$ be two ambient actions preserving $U$, with infinitesimal generators $X,Y$. The derivative $w$ at zero of the $P$-orbit of $v$ represents the distributional gradient of $X\cdot v$ by \lean{MovingGraphNormalTest}{generator_rate} and \lean{MovingGraphNormalWeak}{weak_contraction}. The analogous statement holds for $Y$. To recover the conormal flux, use
+\[
+ ((X\times Y)\cdot T)W
+ =((Y\times T)\cdot W)X+((T\times X)\cdot W)Y+((X\times Y)\cdot W)T
+\]
+for a constant vector $T$ and $W=Av$ (\lean{MovingGraphNormalFrame}{frame_decompose}). The weak equation gives $\operatorname{div}(Av)=\operatorname{div}F$ for the localized volume load $F$. Taking the divergence of the identity reduces the derivative along $T$ of $(X\times Y)\cdot Av$ to known terms and two angular derivatives. Weak curl freeness of $v$ and the differentiated gradient orbits control the latter (\lean{MovingGraphNormalCurl}{weak_curl}, \lean{MovingGraphNormalAngular}{weak_scalar}, \lean{MovingGraphNormalFlux}{weak_flux}).
+
+Under the joint $C^2$ graph assumptions with $B$ of class $C^1$ near $\overline U\cap L$, \lean{MovingGraphNormalGraph}{correction_derivatives} obtains weak derivatives along every constant $T$ of all three scalar functions
+\[
+ X\cdot v,\qquad Y\cdot v,\qquad (X\times Y)\cdot Av .
+\]
+Precisely, for each function $f$ the derivative is represented by $g$ square integrable on $U\cap C$ for every compact $C$, with $\int_U f\,\partial_T\phi=-\int_U g\phi$ for compactly supported $C^2$ tests supported in $U$ (\lean{MovingGraphNormalGraph}{EnergyDerivative}, \lean{MovingGraphNormalL2}{fluxRate_mem}). The result concerns the indicated components, even where the generators are dependent. Recovering the full classical fields and the required boundary trace maps needs further regularity.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
