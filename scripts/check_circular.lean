@@ -284,6 +284,8 @@ import PlasmaLean.Design.CircularMovingGraphFarField
 import PlasmaLean.Design.CircularMovingGraphExteriorHarmonic
 import PlasmaLean.Design.CircularMovingOrbitCollar
 import PlasmaLean.Design.CircularMovingGraphRealizedGraphs
+import PlasmaLean.Design.CircularMovingGraphContinued
+import PlasmaLean.Design.CircularMovingOrbitRecovery
 import PlasmaLean.Design.CircularMovingOrbitCorrection
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
@@ -2194,3 +2196,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.fixed_incident_graphs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.realized_graphs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.correction_half
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.continued_incident_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack_sharp

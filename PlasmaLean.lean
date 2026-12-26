@@ -2948,6 +2948,9 @@ public import PlasmaLean.Design.CircularMovingGraphJoin
 public import PlasmaLean.Design.CircularMovingGraphGlobalCorrection
 public import PlasmaLean.Design.CircularMovingGraphExteriorRealization
 public import PlasmaLean.Design.CircularMovingGraphRealizedGraphs
+public import PlasmaLean.Design.CircularMovingGraphContinued
+public import PlasmaLean.Design.CircularMovingOrbitStack
+public import PlasmaLean.Design.CircularMovingOrbitRecovery
 public import PlasmaLean.Design.CircularMovingOrbitLoad
 public import PlasmaLean.Design.CircularMovingOrbitCorrection
 public import PlasmaLean.Design.CircularMovingGraphLocalPoisson
