@@ -7,6 +7,54 @@ Temporarily terminate the exterior field on a magnetic torus from Corollary~\ref
 
 Take $H_0$ to be the field of the temporary sheet alone. It is vacuum past $\overline U$. On the exterior of the plasma the field of the plasma sheet alone is curl free, divergence free and decaying. Its circulation on a meridian is the exterior circulation since $H_0$ extends through the plasma. After subtracting $W$ with this same period the remainder is the gradient of a single-valued decaying harmonic function. Indeed the meridian generates the first homology of the exterior of this solid torus, and the fields decay at least quadratically. Tangency fixes that gradient by the exterior Neumann problem. This identifies $H_0$ in the shape equation.
 
+\paragraph{Reconstruction inside the vacuum annulus.}
+For the incident field there is a direct calculation which avoids taking boundary values of a singular integral. Write $S_-$ for the outermost pressure surface and $S_+$ for the temporary termination. Let $D_\pm$ be their open cores, with $\overline{D_-}\subset D_+$, and write $A=D_+\setminus\overline{D_-}$. Let $B$ be vacuum on a neighbourhood of $\overline A$ and tangent to both surfaces. In each case use the normal $N$ pointing \emph{into} its core. For either surface $S$ define
+\[
+ \mathcal T_S B(y)=\frac{1}{4\pi}\int_S
+       (N(x)\times B(x))\times\frac{y-x}{|y-x|^3}\,\dd S_x,
+       \qquad y\notin S .
+\]
+The current per unit area terminating $B$ on its way out of the core is $N\times B/\mu_0$. The factor $\mu_0$ in the Biot--Savart law cancels the denominator.
+
+The pullback of $B\cdot\dd x$ to $S$ is closed. Its wedge product with the differential of a scalar test function integrates to zero on the parameter torus. In vector notation this says $\int_S\nabla\varphi\cdot(N\times B)\,\dd S=0$ (\lean{StackSheetDivergence}{sheet_divergence}). Pushing the current forward as a compactly supported measure gives a vacuum field off $S$ with $\mathcal T_S B(y)=O(|y|^{-3})$ as $|y|\to\infty$ (\lean{MovingSurfaceCurrent}{surface_vacuum}, \lean{MovingSurfaceCurrent}{surface_decay}, \lean{MovingTerminationField}{terminating_vacuum}). This step needs the vacuum equations near $S$ alone.
+
+To recover $B$ at $y\in A$, take $K_r=\nabla b_r$, where $b_r$ is the regularization of $1/|x-y|$ described below. Its source $g_r=-\Delta b_r$ is supported in the closed ball of radius $r$ about $y$. In this calculation the exact mass matters. Radial integration gives \lean{MovingNewtonMass}{mass_eq_four_pi},
+\[
+ M=4\pi\int_0^1 \tfrac{15}{2}(1-t^2)t^2\,\dd t=4\pi .
+\]
+For a constant vector $v$, put
+\[
+ X_v=(K_r\cdot v)B-(K_r\cdot B)v+(B\cdot v)K_r.
+\]
+Symmetry of the two derivatives cancels the mixed terms, giving $\operatorname{div} X_v=-(B\cdot v)g_r$ by \lean{MovingSheetTensor}{tensor_div} and \lean{MovingPoleCurl}{pole_curl}. Tangency gives
+\[
+ X_v\cdot N=((N\times B)\times K_r)\cdot v .
+\]
+For $r$ smaller than the distance to either surface, $K_r(x)=(y-x)/|y-x|^3$ on both. The flux into each core is therefore $4\pi\,\mathcal T_S B(y)\cdot v$ (\lean{MovingSheetFlux}{sheet_flux}). The outward flux from the annulus takes the inner contribution with a plus sign and the outer one with a minus sign (\lean{StackSheetGauss}{shell_gauss}). Thus
+\[
+ -\int_A (B\cdot v)g_r
+    =4\pi\big(\mathcal T_{S_-}B(y)-\mathcal T_{S_+}B(y)\big)\cdot v .
+\]
+As $r\downarrow0$ the left side tends to $-4\pi B(y)\cdot v$. We get
+\[
+ B=\mathcal T_{S_+}B-\mathcal T_{S_-}B \qquad\text{on }A.
+\]
+This is the identity in \lean{MovingSheetReconstruction}{annular_representation}. The use of a global $C^1$ field in the divergence theorem is harmless. Cut $B$ off outside the vacuum neighbourhood, keeping it unchanged near the closed shell. Both sheet fields depend only on their respective traces (\lean{MovingSheetSplit}{sheet_congr}, \lean{MovingSheetSplit}{sheet_split}). In particular $-\mathcal T_{S_-}B$ is the correction to the incident field $H_0=\mathcal T_{S_+}B$ there. The sheet on $S_-$ in this formula bounds the annular field alone. For a physical pressure jump the field on the other side contributes to the sheet current as well.
+
+\paragraph{A primitive on the exterior.}
+Assume $S_-$ has positive cylindrical radius and its closed core lies at distance less than one from the reference unit circle. As in the construction the core contains the reference point of that circle. There is a useful converse to the gluing argument below. Suppose $Z$ is vacuum on a neighbourhood of the closed exterior of $S_-$ and has zero meridian period. Choose an auxiliary field $A_0=I B_\Gamma$ in the closed core matching its longitude period. The tangential trace of $Z-A_0$ has both periods zero, so there is a collar primitive. Cut it off to give a function $g_0$ agreeing with the primitive near the surface. Glue $Z$ outside to $A_0+\nabla g_0$ inside. The resulting form is closed on all of space and has a primitive, which restricts to a primitive for $Z$ on a neighbourhood of the closed exterior (\lean{MovingOutsideGlue}{outside_glue_potential}). In particular the longitude period of $Z$ must itself vanish (\lean{StackLongitude}{exterior_exact}). The field of the linked loop entered only in the interior, away from its source.
+
+Apply this to the correction when $B$ has zero meridian period. On the open exterior of $S_-$ put $Z=-\mathcal T_{S_-}B$. On a thin open collar crossing $S_-$ put $Z=B-H_0$. The two agree on the overlap by the annular identity, hence give a vacuum field on a neighbourhood of the closed exterior (\lean{MovingSheetPaste}{paste_vacuum}). Since $H_0$ extends through $\overline{D_-}$ its meridian period vanishes by \lean{StackMeridianPeriod}{core_poloidal}. Thus $Z$ has zero meridian period too. We obtain $Z=\nabla h$ with $\Delta h=0$ and $\nabla h=O(|y|^{-3})$ at infinity. This argument never evaluates the inner sheet integral on its own surface.
+
+To choose the additive constant it suffices to use $|\nabla h(x)|\le C/|x|^2$ far from the origin. On any fixed ray the derivative is integrable at infinity. To compare two points $x,y$ of radius $r$ with $x\cdot y\ge0$, join them by two segments through $x+y$. Both stay outside the open ball of radius $r$, so $|h(x)-h(y)|\le 2C/r$. At most three such comparisons join any point to a fixed ray, using the opposite ray and an orthogonal one if necessary (\lean{StackLongitudeDecay}{reference_ray}). Thus $h$ has one limit at infinity (\lean{StackLongitudeDecay}{at_infinity}). Subtract it. Extend the normalized potential and its field separately as $C^1$ functions across the compact core, preserving them near the closed exterior. The field extension belongs to $L^2(\mathbb R^3)$ by the same quadratic bound (\lean{StackLongitudeDecayRegular}{square_integrable}). This gives the finite energy exterior data of \lean{StackLongitudeDecaySide}{exterior_normalized}. The gradient and harmonicity equations are required only on the closed exterior.
+
+In the notation of the two pressure construction, take $B$ to be the scaled exterior field on the vacuum collar and choose an analytic embedded magnetic torus $S_+$ satisfying the wall shell hypotheses. With the thinness and zero period assumptions above, \lean{MovingSheetExterior}{shell_exterior} combines the steps. For the normalized harmonic potential $u$ and its field $Y$ one has
+\[
+ Y|_{S_-}=(B-H_0)|_{S_-},\qquad
+ Y=-\mathcal T_{S_-}B\quad\text{on }\mathbb R^3\setminus\overline{D_-}.
+\]
+In particular the trace of $H_0+Y$ is the full prescribed vector on the base surface. The argument supplies a solution for this particular exterior datum. Solvability for arbitrary perturbations enters separately in the shape equation.
+
 \paragraph{Small loops and scalar potentials.}
 Put $G(x,y)=1/(4\pi|x-y|)$. For $y$ outside $\overline U$ and a unit direction $d$, the gradient in $x$ of
 $h(x)=d\cdot\nabla_y G(x,y)$ is a limit of fields of circular filaments. In fact the unit-current loop bounding the disk of radius $\epsilon$ at $y$ with oriented normal $d$ produces
@@ -99,7 +147,7 @@ For regularizing a pole, replace $1/r$ inside $r=1$ by $(15-10r^2+3r^4)/8$. The 
 \[
  b_r(x)=r^{-1}F((x-y)/r),\qquad g_r(x)=r^{-3}g((x-y)/r).
 \]
-Then $b_r>0$, $\nabla b_r$ is square integrable and $\Delta b_r=-g_r$ by \lean{MovingNewtonScale}{pole_div} and \lean{MovingNewtonLp}{pole_memLp}. The mass $M=\int g$ is strictly positive, since $g$ is continuous, nonnegative and positive at zero. Its value is unnecessary. For $0<r<\operatorname{dist}(y,\overline D)$, the boundary values and gradients coincide with those of $k_y(x)=1/|x-y|$. The source is supported in the exterior and $\int_E a g_r\to M a(y)$ by \lean{MovingNewtonLimit}{density_limit}. Applying the source identity gives \lean{MovingNewtonRepresentation}{Newtonian.represents},
+Then $b_r>0$, $\nabla b_r$ is square integrable and $\Delta b_r=-g_r$ by \lean{MovingNewtonScale}{pole_div} and \lean{MovingNewtonLp}{pole_memLp}. The mass $M=\int g$ is strictly positive, since $g$ is continuous, nonnegative and positive at zero. Positivity suffices for detection. The reconstruction of the sheet field above uses the exact value $M=4\pi$. For $0<r<\operatorname{dist}(y,\overline D)$, the boundary values and gradients coincide with those of $k_y(x)=1/|x-y|$. The source is supported in the exterior and $\int_E a g_r\to M a(y)$ by \lean{MovingNewtonLimit}{density_limit}. Applying the source identity gives \lean{MovingNewtonRepresentation}{Newtonian.represents},
 \[
  \int_{\T^2}\big((a\circ S)\mathcal F(\nabla k_y)-(k_y\circ S)q\big)=-M a(y).
 \]
