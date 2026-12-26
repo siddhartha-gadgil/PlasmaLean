@@ -2621,7 +2621,43 @@ Write $K_1\times K_2=\sigma\,\mathrm{area}\,N$ for the oriented chart columns. T
  I_{\rm shell}=J_2[A]-J_3[A],\qquad
  I_{\rm exterior}=J_4[A]
 \]
-by \lean{MovingTangentialStack}{WeakShape.boundary_currents}. These identities determine the action on curl tests without assuming classical fields up to either face. Passing to classical boundary values and constructing the moving trace maps still require further arguments.
+by \lean{MovingTangentialStack}{WeakShape.boundary_currents}. These identities determine the action on curl tests without assuming classical fields up to either face. Approximation extends the identities to compactly supported $C^2$ vector tests (\lean{MovingTangentialApprox}{WeakShape.boundary_currents_two}).
+
+\paragraph{Classical vector representatives up to both faces.}
+The currents let us remove the distance restriction in the Newtonian argument. Keep the outward orientation, compact core closures, reference point in the inner core and strict nesting. Suppose we have weak shape data of order $n\ge14$ with periodic $C^{11}$ heights. In particular, periodic $C^{15}$ heights suffice to construct the data at $n=14$. For each of the three regions $U$, there is a field $W_U$ of class $C^1$ on all of space with
+\[
+ W_U=v_U\qquad\text{almost everywhere on }U
+\]
+(\lean{MovingGraphClassicalFields}{WeakShape.classical_fields}). Each field extends its own side. There is no equality requirement between the one-sided values across an interface.
+
+Fix a constant $e$ and set $u=e\cdot v_U$. We first compute $\int_U u\Delta\phi$ for compactly supported $C^3$ scalar tests, now allowed to cross the faces. In the splitting of $e\Delta\phi$ above, the gradient part pairs by the weak shape equation with the curl $A$ of a lifting field for the signed work. The curl part uses the $C^2$ test $e\times\nabla\phi$. Taking $s=13$, $m=9$ gives four $C^9$ currents. The three integrals are respectively
+\[
+ -L_1,\qquad L_2-L_3,\qquad L_4,
+\qquad L=\int \nabla\phi(K(q))\cdot D(q)\,\dd q,
+\]
+where the integral uses the cell measure and $D=\mathrm{area}\,(A(K)\cdot N)e+J\times e$ on the corresponding face (\lean{MovingGraphWeakLoads}{WeakShape.response_loads}, \lean{MovingGraphResponseLoad}{responseLoad_eq}).
+
+To write $L$ as the flux of $b\nabla\phi-\phi\nabla b$, put $T=D/\mathrm{area}$ and extend $T\times N$ to a field $P$. Prescribe
+\[
+ b|_K=T\cdot N,\qquad
+ \partial_N b|_K=-(\operatorname{curl}P)(K)\cdot N.
+\]
+Indeed the tangential part of the integrand is the normal component of $P\times\nabla\phi$ times the area. Integration of the flux of $\operatorname{curl}(\phi P)$ gives the desired identity (\lean{MovingGraphSurfaceGreen}{surface_green}).
+
+\paragraph{Cancelling the boundary terms before recovery.}
+The freedom in higher derivatives of $b$ is essential here. First make a compact $C^8$ extension $a$ with the prescribed value and normal derivative. Also construct a compact $C^8$ function $d$ with $d=0$ and $\nabla d=N$ on the face (\lean{MovingGraphJetTrace}{normal_trace}, \lean{MovingGraphJetDefining}{signed_defining}). Set
+\[
+ q=|\nabla d|^2,\qquad f=\tfrac12(q-2)\Delta a,\qquad
+ g=-\tfrac16(2f\Delta d+4\nabla d\cdot\nabla f),\qquad
+ b=a+d^2 f+d^3g.
+\]
+The terms in $\Delta b$ without an explicit factor of $d$ sum to $(q-1)^2\Delta a$. The coefficient of $d$ vanishes when $q=1$. Thus both $\Delta b$ and its derivative vanish on the face, while the prescribed first derivatives are unchanged (\lean{MovingGraphJetLaplacian}{lap_cube}, \lean{MovingGraphJetCorrection}{correct}, \lean{MovingGraphJetHarmonic}{harmonic_trace}). Each extension may be supported away from the other face (\lean{MovingGraphGreenMatch}{match_load}). In the shell we add the two extensions.
+
+Green's formula now gives
+\[
+ \int_U u\Delta\phi=\int_U b\Delta\phi-\int_U\phi\Delta b
+\]
+with precisely the three signs above (\lean{MovingGraphGreenDomains}{green_core}, \lean{MovingGraphGreenDomains}{green_shell}, \lean{MovingGraphGreenDomains}{green_exterior}). Consequently $\mathbf 1_U(u-b)$ solves Poisson's equation on all of space with source $-\mathbf 1_U\Delta b$. The cancellation on the frontier makes this source compactly supported and $C^1$ (\lean{MovingGraphZeroExtend}{zero_extend}). Apply the Newtonian formula with radius one everywhere, add back $b$ and assemble the three components (\lean{MovingGraphRecoverGreen}{recover_green}, \lean{MovingGraphClassicalFields}{classical_field}). The scalar $b$ here corrects a single component. A common scalar potential for each vector field, its normalization at infinity in the exterior and the nonlinear trace maps remain to be constructed.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
