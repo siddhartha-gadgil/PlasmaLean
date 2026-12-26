@@ -1565,6 +1565,17 @@ The proof of the first inclusion again divides the closed core into the plasma c
 \]
 The neighbourhood left for the wall still admits the coercivity estimates. In particular a field vacuum on $D_{\rm far}$ is vacuum on a neighbourhood of $\overline D$.
 
+\paragraph{Approximating the actual incident field.}
+Start with the coercive stack at zero exterior pressure and zero total meridian period. Assume the outer plasma face has positive cylindrical radius and its closed core lies in $\mathcal D$. The period must vanish in the coordinates used to select the outer magnetic tori. Equality of the images of two parametrizations alone would leave the choice of cycle undetermined. Instead \lean{MovingStackPeriod}{CoerciveShellStack.observation_period} computes the period directly from the winding trace in the chosen coordinates.
+
+Take the positive field scale and permeability of the construction. For every positive tolerance in the $C^1$ choice of the far torus, \lean{MovingStackIncident}{CoerciveShellStack.incident} gives the nested regions above together with the field $H_0$ of that torus and the finite energy harmonic correction of Section~\ref{coilcontrol}. The total trace on the outer plasma face agrees with the original field. These conclusions use no general Neumann existence theorem. Suppose in addition that the exterior Neumann problem on the auxiliary surface $S=\partial D$ is solvable for every periodic $C^2$ flux density in the sense of \lean{StackPoleCorrection}{NeumannSolvable}. Then for every finite order $n$,
+\[
+ j_K^n H_0\in
+ \overline{\operatorname{span}_{\mathbb R}
+ \{j_K^n B_c : c\text{ is a smooth embedded loop disjoint from }K\}} ,
+\]
+where $B_c$ is the field of unit current in $c$. Indeed the layer formula on $D$ gives one linked filament and an integral of dipoles. Every dipole jet belongs to the closed span by shrinking loops. Integration preserves membership in this closed subspace (\lean{MovingVacuumJet}{filament_layer_mem}, \lean{MovingVacuumJet}{vacuum_jet_mem}). Thus one can approximate the incident field through any prescribed order while retaining room for the conducting wall. Exact pressure correction with disjoint windings requires the further argument below.
+
 \subsection{Keeping the cancellation with finite coils}
 We explain the changes to Section~\ref{finitecoils}. Choose the two spacings in the order of Lemma~\ref{stackgap}, with a farther temporary termination surface beyond the conducting wall. The incident field and the external controls are defined as before. Since the total current vanishes we take the exterior meridian field $W$ of Section~\ref{coilshape} equal to zero.
 
