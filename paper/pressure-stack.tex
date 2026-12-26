@@ -2556,7 +2556,26 @@ Under the joint $C^2$ graph assumptions with $B$ of class $C^1$ near $\overline 
 \[
  X\cdot v,\qquad Y\cdot v,\qquad (X\times Y)\cdot Av .
 \]
-Precisely, for each function $f$ the derivative is represented by $g$ square integrable on $U\cap C$ for every compact $C$, with $\int_U f\,\partial_T\phi=-\int_U g\phi$ for compactly supported $C^2$ tests supported in $U$ (\lean{MovingGraphNormalGraph}{EnergyDerivative}, \lean{MovingGraphNormalL2}{fluxRate_mem}). The result concerns the indicated components, even where the generators are dependent. Recovering the full classical fields and the required boundary trace maps needs further regularity.
+Precisely, for each function $f$ the derivative is represented by $g$ square integrable on $U\cap C$ for every compact $C$, with $\int_U f\,\partial_T\phi=-\int_U g\phi$ for compactly supported $C^2$ tests supported in $U$ (\lean{MovingGraphNormalGraph}{EnergyDerivative}, \lean{MovingGraphNormalL2}{fluxRate_mem}). The result concerns the indicated components, even where the generators are dependent.
+
+\paragraph{Recovering Cartesian components in a collar.}
+Choose ambient actions translating the two coordinate angles on both faces. Their generators $X,Y$ restrict to the chart columns, so $Z=X\times Y$ is nonzero there. The coefficient $A$ is the identity at the reference parameter. Compactness gives a fixed compact neighbourhood of each face on which $Z\cdot AZ\ne0$ for every sufficiently small parameter (\lean{MovingGraphNormalCollar}{frame_near}). The linear map
+\[
+ v\longmapsto (X\cdot v,Y\cdot v,Z\cdot Av)
+\]
+has determinant $Z\cdot A^{\mathsf T}Z=Z\cdot AZ$. For spatially $C^2$ coefficients one can therefore express any Cartesian component using $C^2$ multipliers near the face. The weak product rule and localization recover all first weak derivatives of these components (\lean{MovingGraphNormalProduct}{EnergyDerivative.mul}, \lean{MovingGraphNormalInverse}{invert_conormal}). Below, $H^1$ in a collar means square integrability of the field and its weak first derivatives on the intersection of the region with a compact neighbourhood of the face, using the test convention above.
+
+\paragraph{Linearized responses from surface data alone.}
+For this problem no reference volume fields need be supplied. Fix the nested oriented faces as in the energy estimate, and take periodic $C^{n+1}$ heights with integer $n\ge1$. The signed work functional in each region can be represented in the form
+\[
+ W_U(\nabla\phi)=\int_U \operatorname{curl} A_U\cdot\nabla\phi
+\]
+with a compactly supported $C^{n+1}$ vector field $A_U$. Indeed extend the tangential traces and a velocity of the prescribed normal speed from each face, vanishing on the other face (\lean{MovingGraphTraceOrder}{trace_order}, \lean{MovingGraphCurlLift}{face_lifts}). The curl of the cross product gives the required boundary work. In the shell combine the extensions from both faces, with the orientations giving the difference of works (\lean{MovingGraphCurlLift}{curl_data}). These extensions need not solve any vacuum equation.
+
+Projection of $\operatorname{curl} A_U$ onto $\mathcal G_U$ gives the unique weak gradient with that work. It is weakly divergence free and its orbit under each domain-preserving ambient shift is $C^n$ in the gradient norm (\lean{MovingGraphCurlDatum}{CurlDatum.solve}, \lean{MovingGraphCurlDatum}{CurlDatum.solenoidal}, \lean{MovingGraphCurlDatum}{CurlDatum.angular}). Applying the collar argument with $A=I$ gives $H^1$ regularity on the core side, both shell sides and the exterior side. Theorem \lean{MovingGraphWeakShape}{weak_shape} collects these conclusions. Given classical harmonic representatives agreeing almost everywhere with the three gradients, \lean{MovingGraphWeakShape}{WeakShape.classical} supplies the full shape data.
+
+\paragraph{Nonlinear weak corrections on the graph family.}
+For the moving metric the local background fields of \lean{MovingGraphLocalStack}{graph_stack_local} are still required. At displacement order $s\ge7$, the extension and domain construction gives a jointly $C^3$ displacement family (\lean{MovingGraphExtensionOrder}{pair_extension_order}, \lean{MovingGraphNormalDomains}{graph_domains_order}). This supplies the spatially $C^2$ metric needed for inversion. Theorem \lean{MovingGraphNormalCartesian}{correction_collar} now gives the Cartesian derivative result on fixed collars. In \lean{MovingGraphNormalStack}{graph_stack_local_h1} all three weak corrections have this regularity at every sufficiently small displacement, on all four incident sides. These conclusions leave open the construction of classical harmonic representatives and the required differentiability of the physical traces into the pressure space.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
