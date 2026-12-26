@@ -1676,4 +1676,58 @@ In \lean{MovingChartPressure}{chart_pressure} the pointwise layer is derived by 
 
 The surface construction gives \lean{MovingVacuumPressure}{vacuum_pressure}. Use the enclosing face $S$ and observation set $K$ above. The new choice of linked current uses the longitude period of $H_0$ on $S$. There is no hypothesis on a chart of the solid torus. The flux on $S$ contributes a tangential dipole moment by \lean{MovingChargeMoment}{charge_moment}. Hence \lean{StackPoleCorrection}{NeumannSolvable} is required only on the outer plasma face, for the response calculation. Given this solvability and the pressure operator and response hypotheses, every neighbourhood of the base point admits finitely many windings with pairwise disjoint tubes clear of $K$ and zero pressure residual. Their centre lines can be fixed for all sufficiently small positive radii, with currents and shape allowed to vary. For the temporary magnetic torus, \lean{MovingSheetShell}{sheet_shell} gives the nested cores, orientation and tangent traces required by \lean{MovingSheetSplit}{sheet_split}. Thus the field of the outer sheet is vacuum near the closed core of $S$ and the annular field differs from it by the negative of the inner terminating field. The cancellation of the meridian period allows the primitive construction of Section~\ref{coilcontrol} without a separate circulation field $W$. One must still verify the base zero of the pressure operator for these data, construct the exterior Neumann solutions at the plasma face and verify the hypotheses on the moving-domain operator and its responses.
 
+\paragraph{Using the shape fields themselves.}
+There is another choice of hypotheses for the same finite winding conclusion. The shape derivative already involves an exterior harmonic field. Its flux is just the datum needed for the adjoint test. Thus one can ask for classical fields for the actual displacements and dispense with a solution operator for arbitrary exterior densities.
+
+Measure both displacements along the inward normals of their cores. On a face $S$ write $X,Y$ for the unperturbed fields on the inner and outer sides. For a displacement $g$, let $Z$ be the derivative on one of these sides with unperturbed field $B$. The trace condition in \lean{MovingShapeSymmetry}{ShapeTrace} can be supplied in chart coordinates by
+\[
+ B\circ S=\dd S\,A,\qquad
+ J N\cdot (Z\circ S)=\operatorname{div}_{a,u}(Jg A)
+\]
+for a periodic $C^1$ tangential velocity $A$ (\lean{MovingShapeSymmetryTrace}{ShapeTrace.of_chart}). On the exterior this gives $q=\partial_\omega(Jcg)$ by \lean{MovingShapeSymmetryTrace}{ShapeTrace.outer_flux}. For each pair of displacements require three harmonic gradients in the closed core, closed shell and closed exterior with these four traces and finite exterior energy (\lean{MovingShapeSymmetryPair}{ShapeDerivative}). As in \lean{StackEnergyMatch}{HarmonicSide}, potentials and fields have $C^1$ extensions.
+
+Write $Z_-,Z_+$ for the corresponding derivatives on the inner and outer sides of a face and $\kappa$ for the difference of the two bending terms in \lean{WallCurved}{jump}. The assumed row of $L$ on this face is
+\[
+ r_g= (Y\cdot Z_+-X\cdot Z_-)\circ S-\kappa g
+\]
+in the normalization of \lean{MovingShapeSymmetryRows}{shapeRow}. To see symmetry, pair a field term with a test displacement $h$. For $Z=\nabla v$ we have
+\[
+ \int J h (B\cdot Z)\circ S
+ =-\int (v\circ S)\operatorname{div}_{a,u}(Jh A).
+\]
+Green reciprocity exchanges the two variations. The shell contributes its two boundary terms with opposite signs, and the term in $\kappa gh$ is symmetric on each face. See \lean{MovingShapeSymmetry}{core_reciprocal}, \lean{MovingShapeSymmetry}{shell_reciprocal} and \lean{MovingShapeSymmetryPair}{pairing_symm}. If the pressure pairing $\mathcal B$ is a common scalar times the sum of the two area pairings, \lean{MovingShapeSymmetryRows}{weighted_symm} proves symmetry of $L$ from these rows.
+
+There are two readings of the second component of the residual. The area pairing uses \texttt{secondRow} in the angles of the exterior field. The middle variation test uses \texttt{row} in the marked angles of the shell field on that same face. Even for a variation of the inner interface alone the middle field occurs with a minus sign in $r_g$, whereas the middle test takes its scalar product with the unperturbed shell field with a plus sign. The two readings can therefore involve both a change of coordinates and a change of sign. The hypotheses specify their respective identities separately.
+
+For $g\in\ker L$ let $Z_g$ be its exterior shape field, and let $D$ denote the derivative in the incident jet. For a dipole at $y\notin K$ with independent frame vectors $u,v$, the point test in \lean{MovingShapePressure}{shape_pressure} is
+\[
+ \mathcal B(g,D j_K^n B_{y,u,v})
+ =\frac{\mu_0 M}{4}\,Z_g(y)\cdot(u\times v),
+ \qquad M=4\pi .
+\]
+For a classical corrected dipole, \lean{MovingAdjointTest}{adjoint_formula} gives precisely the right side for the physical pressure response. Indeed integration by parts changes the weighted tangential derivative of the corrected potential into its pairing with $-q$. Exterior reciprocity and the point recovery formula give the displayed positive sign. Identifying the left side with that physical response still requires the derivative of the chosen pressure map.
+
+If every such pairing vanishes, $Z_g$ vanishes on an open patch and exterior continuation forces its boundary flux to vanish. This is the zero functional case of \lean{MovingAdjointTest}{adjoint_test}. The linked control and the middle variation then remove the remaining obstruction as above. The theorem allows periodic $C^2$ displacements on both faces. It assumes the shape fields, row identities and point test, together with the $C^1$ pressure map at a base zero, its stated derivative, the Fredholm and index hypotheses, nondegeneracy of the pairing, and the geometric, middle and longitude response data above.
+
+\paragraph{Weak exterior solutions and classical traces.}
+Let $E$ be the closed exterior and let $\mathcal G$ be the closed span in $L^2(E)$ of the restrictions of $\nabla\phi$ for $\phi\in C_c^2(\mathbb R^3)$. For $F\in L^2(E)$ the orthogonal projection $b$ onto $\mathcal G$ is the unique element of $\mathcal G$ with
+\[
+ \int_E b\cdot\nabla\phi=\int_E F\cdot\nabla\phi
+\]
+for all such tests. Also $\|b\|_2\le\|F\|_2$ (\lean{MovingWeakNeumann}{weak_neumann}). Two choices of $F$ give useful boundary data.
+
+For $q=\partial_\omega(Jcg)$ with periodic $g\in C^2$, extend $gN\times(Y\circ S)$ from the surface to a compactly supported $C^2$ vector potential $A$ (\lean{MovingVectorTrace}{vector_trace_extension}). Take $F=\operatorname{curl}A$. By \lean{MovingCurlPair}{curl_pair} the right side is the flux of $A\times\nabla\phi$, hence
+\[
+ -\int Jcg\,\partial_\omega(\phi\circ S)=\int q\,(\phi\circ S)
+\]
+by \lean{MovingTransportLift}{transport_lift}. This gives \lean{MovingTransportNeumann}{transport_neumann}. For the dipole correction use the negative curl of a cutoff vector potential agreeing near the closed core with
+$\tfrac{\mu_0}{4}(u\times v)\times P(x-y)$, where $P(x)=x/|x|^3$. Its negative curl cancels the dipole flux on the boundary and avoids the singularity at the source (\lean{MovingWeakDipole}{dipole_curl_lift}, \lean{MovingWeakDipole}{dipole_neumann}).
+
+Projection gives an $L^2$ class. Point evaluation, the classical traces used in the pressure rows and identification of these fields with derivatives of the moving solution still require proof. One part of the differentiability argument is independent of the boundary estimates. Given a bounded reference solver $S_0$ with values in a Banach space and $C^1$ data $b,A$ with $A(0)=0$, the equation $v=S_0(b(x)+A(x)v)$ has the unique local solution
+\[
+ v(x)=(1-S_0 A(x))^{-1}S_0 b(x),\qquad
+ v'(0)h=S_0\bigl(b'(0)h+(A'(0)h)v(0)\bigr)
+\]
+by \lean{MovingNeumannSeries}{solve_local}. If $b(0)=0$ the last term drops out (\lean{MovingNeumannSeries}{solve_tangent}). Taking $S_0$ to be the gradient projection and $b'(0)h$ equal to the curl lift above yields the weak transport solution as the derivative (\lean{MovingWeakVariation}{weak_variation}). Applying this formula to the pressure map requires bounds for the reference solver and $C^1$ dependence of the pulled back data in spaces controlling the pressure traces.
+
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
