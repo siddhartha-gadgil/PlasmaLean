@@ -2671,6 +2671,9 @@ public import PlasmaLean.Design.CircularMovingAngularLift
 public import PlasmaLean.Design.CircularMovingDualWeights
 public import PlasmaLean.Design.CircularMovingCollarProfile
 public import PlasmaLean.Design.CircularMovingDualCoercivity
+public import PlasmaLean.Design.CircularMovingFacePolyDerivative
+public import PlasmaLean.Design.CircularMovingFacePolyCell
+public import PlasmaLean.Design.CircularMovingFlatCollar
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
