@@ -2662,6 +2662,11 @@ public import PlasmaLean.Design.CircularMovingHalfDecay
 public import PlasmaLean.Design.CircularMovingFrequencyOperator
 public import PlasmaLean.Design.CircularMovingTranslatedEnergy
 public import PlasmaLean.Design.CircularMovingOperatorDecay
+public import PlasmaLean.Design.CircularMovingFrameRecovery
+public import PlasmaLean.Design.CircularMovingAngularTest
+public import PlasmaLean.Design.CircularMovingFrameInverse
+public import PlasmaLean.Design.CircularMovingFluxEnergy
+public import PlasmaLean.Design.CircularMovingAngularBound
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
