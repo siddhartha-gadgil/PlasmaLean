@@ -2274,6 +2274,30 @@ Its synthesized value at each point is the Euclidean dot product of the componen
 
 For $r\ge5$, \lean{MovingCartesianEquilibrium}{cartesian_equilibrium} uses this product on both faces at order $r$. The four boundary field maps now take values in triples of scalar sequences. The trace spaces, evaluation maps and products are fixed. The theorem still requires the four maps to be $C^1$ at the base parameter with the prescribed reference values, variations and local vacuum realization, as well as the geometry, shape fields and matrix estimate above.
 
+\paragraph{Mixed energies and angular translations.}
+Let $u_{b,k}$ represent a single real mode on face $b$ at order $s\ge4$. Its only nonzero sequence coordinate has value $r_k^s$, so its physical amplitude is one. The vector is independent of the trial cutoff once $k$ occurs (\lean{MovingAtom}{pairBuild_single}). Given shape data on the full pair space, \lean{MovingAtom}{atom_upper} gives $\mathcal E(u_{b,k},u_{b,k})\le C r_k$. For two sets of shape data with continuous heights, Cauchy--Schwarz on the three volume and two area integrals gives
+\[
+ |\mathcal E(x,y)|\le\sqrt{\mathcal E(x,x)}\sqrt{\mathcal E(y,y)}
+\]
+by \lean{MovingTotalCauchy}{totalEnergy_cauchy}. Thus
+\[
+ |\mathcal E(u_{b,k},u_{c,l})|\le C\sqrt{r_k r_l}
+\]
+by \lean{MovingMixedEnergy}{atom_mixed}. This estimate gives no decay with the separation of the folded frequencies.
+
+Two further results bear on translating the Neumann problem. First, in the cross product argument one can replace $Z$ by $\nabla u$ for any compactly supported $C^2$ scalar test $u$, since the proof uses only the vanishing curl. The resulting flux estimates hold in the core, on either boundary of the shell and in the exterior (\lean{MovingWeakCross}{weak_cross_core}, \lean{MovingWeakCross}{weak_cross_shell}, \lean{MovingWeakCross}{weak_cross_exterior}). For a tangent field $B$ with $C^2$ trace, bound each component of $N\times B$ and its angular differential by $M$ on the cell. For the adjacent domain $D$ and a real polynomial height $h$,
+\[
+ \left|\int_{\T^2} Jh\,B\cdot\nabla u\right|^2
+ \le C M^2 P(h)\int_D|\nabla u|^2
+\]
+by \lean{MovingWeakCrossUniform}{WeakCross.uniform}. The geometry fixes $C$ uniformly over the fields satisfying these bounds.
+
+Second, \lean{MovingAngularTranslation}{angular_translation_band} realizes an angular translation $q\mapsto q+t e$ by a smooth ambient action, equal to that translation on the inner half of a normal collar and fixed outside the collar. The two disjoint faces admit disjoint supports, so the actions commute. For any two prescribed velocities $e_1,e_2$, \lean{MovingShiftDomains}{shift_pair} gives one compactly supported action $P_t$ with
+\[
+ P_t(S_j(q))=S_j(q+t e_j).
+\]
+Each core is invariant because an orbit starting off its boundary stays in the same path component of the complement (\lean{MovingShiftDomains}{core}). Thus all three volume domains are preserved. To obtain the required matrix decay one still needs estimates for derivatives of the translated energy and the corresponding frequency identities.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
