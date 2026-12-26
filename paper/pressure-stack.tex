@@ -1842,4 +1842,33 @@ One geometric ingredient is available for the second approach. Identify a nonzer
 \]
 Indeed the traces span the tangent plane, so the numerator is positive on unit tangent vectors. Compactness and homogeneity give the bound (\lean{MovingPressureSymbol}{symbol_pos}, \lean{MovingPressureSymbol}{symbol_bound}). This estimates the magnitude of the proposed diagonal symbol up to normalization. Identifying the principal symbol of the physical operator as in Lemma~\ref{shapeoperator}, controlling the terms between distinct faces and constructing parametrices with the stated remainder properties remain to be formalized. The geometric estimate alone gives neither alternative above.
 
+\paragraph{Control variations on fixed surfaces.}
+The longitude and incident controls leave the shapes fixed. Their paths through $w_0$ are
+\[
+ ((0,t),h),\qquad ((0,0),h+t\,d),
+\]
+where $d$ is an incident jet direction. At a face parametrized by $S$, write $X,Y$ for the normalized reference fields. If the two normalized traces along either path have pointwise derivatives $\dot X,\dot Y$ in these coordinates, the derivative of the pressure row is
+\[
+ r=\dot Y\cdot(Y\circ S)-\dot X\cdot(X\circ S).
+\]
+There is no bending term since the surface is fixed (\lean{MovingControlDerivative}{control_variation}). Bounded point evaluation and uniqueness of the derivative identify $r$ with the corresponding row of $P(1)$ or $D(d)$ by \lean{MovingControlDerivative}{period_row} and \lean{MovingControlDerivative}{incident_row}. In particular if $\dot X=0$ and $\dot Y=(A\circ S)/\ell$, then for continuous $g,r$,
+\[
+ \ell\int_{\T^2}Jgr=\int_{\T^2}Jg\,(A\cdot Y)\circ S=\mathcal R(g,A)
+\]
+by \lean{MovingControlResponse}{control_response}. This explains the factor $\ell$ in the pressure pairing.
+
+For a dipole direction suppose the physical derivative of the exterior field on the face is $A=B_d+\nabla v$, where $v$ is a classical exterior harmonic correction decaying at infinity with finite energy. If the family is tangent to this fixed face, differentiating its vanishing normal component gives $A\cdot N=0$ (\lean{MovingControlCorrection}{deriv_normal_zero}, \lean{MovingControlCorrection}{deriv_tangent}). This supplies the correction data used in the classical adjoint formula (\lean{MovingControlCorrection}{Correction.of_variation}, \lean{MovingControlCorrection}{Correction.of_direction}). For the weak dipole solution $b$, comparing the two adjoint identities at the same pole gives
+\[
+ \mathcal R(g_2,A)=\mathcal R(g_2,B_d)-\langle b,Z_g\rangle_{L^2(E)}
+\]
+by \lean{MovingControlResponse}{correction_work}. The equality identifies the two pressure tests without taking a boundary trace of $b$. The route through the trace derivative does require the classical harmonic variation $\nabla v$.
+
+In \lean{MovingControlPressure}{control_equilibrium} these calculations replace the three pressure response identities by the following fixed surface data (\lean{MovingControlPressure}{FieldChange}). We state the changes in physical units, multiplying the derivatives of the normalized traces by $\ell$.
+\begin{itemize}
+\item For the longitude path only the first face enters the pairing with an inner displacement. Its core trace has zero derivative and its shell trace changes by the cylindrical longitude field plus a gradient.
+\item For the linked incident loop and for each dipole, the core trace and both shell traces have zero derivative. The exterior trace changes by the unit linked field plus a gradient, or by $B_d+\nabla v$ as above, respectively.
+\item Along each dipole path the exterior trace has zero normal component against the \emph{fixed} reference normal at every label for all sufficiently small path parameters. This permits the tangency argument just given.
+\end{itemize}
+Assuming continuity of the evaluated scalar rows, the theorem now gives the same equilibrium off the winding tubes. The changes of the fields are hypotheses. In particular, a weak dipole correction in $L^2$ alone does not supply the classical derivative used here. The trace maps and their local vacuum realization, the shape fields and motion identities, the geometric and pairing hypotheses and one of the two operator estimates are still required.
+
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
