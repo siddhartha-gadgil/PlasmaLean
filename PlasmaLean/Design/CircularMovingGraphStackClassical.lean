@@ -70,7 +70,7 @@ theorem graph_stack_classical (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi :
           WeakCorrection D (core o.R o.z)ᶜ H x c ∧
           WeakStack Φ i o K F G H a b c ∧
           ∃ (S : Set Space) (P Q R : Space → Space),
-            IsCompact S ∧ closure (Φ '' core o.R o.z) ⊆ interior S ∧ S ⊆ interior K ∧
+            IsCompact S ∧ L ⊆ interior S ∧ closure (Φ '' core o.R o.z) ⊆ interior S ∧ S ⊆ interior K ∧
             PhysicalRegion (Φ '' core i.R i.z) S (transported Φ (F + a.val)) P ∧
             PhysicalRegion (Φ '' (core o.R o.z \ core i.R i.z)) S (transported Φ (G + b.val)) Q ∧
             PhysicalRegion (Φ '' (core o.R o.z)ᶜ) S (transported Φ (H + c.val)) R ∧
@@ -99,12 +99,14 @@ theorem graph_stack_classical (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi :
   have co : IsCompact (closure (Φ '' core o.R o.z)) := by
     rw [← Φ.image_closure]
     exact dom.co.image Φ.continuous
-  obtain ⟨δ,pδ,sk⟩ := co.exists_cthickening_subset_open isOpen_interior outer
-  let S := cthickening δ (closure (Φ '' core o.R o.z))
-  have cs : IsCompact S := co.cthickening
-  have inc : closure (Φ '' core o.R o.z) ⊆ interior S :=
+  have joint := cp.union co
+  obtain ⟨δ,pδ,sk⟩ := joint.exists_cthickening_subset_open isOpen_interior (union_subset sub outer)
+  let S := cthickening δ (L ∪ closure (Φ '' core o.R o.z))
+  have cs : IsCompact S := joint.cthickening
+  have both : L ∪ closure (Φ '' core o.R o.z) ⊆ interior S :=
     (self_subset_thickening pδ _).trans (interior_maximal
       (thickening_subset_cthickening _ _) isOpen_thickening)
+  have inc : closure (Φ '' core o.R o.z) ⊆ interior S := subset_union_right.trans both
   have si : range (movedPoint Φ i) ⊆ interior S := by
     rintro _ ⟨q,rfl⟩
     have m : i.toTestFace.map q ∈ closure (core i.R i.z) := by
@@ -126,7 +128,7 @@ theorem graph_stack_classical (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi :
     si so hq.regular hq.flux hq.vacuum
   have to' := h.tangent_exterior o oo (nest (subset_closure axis)) dom.co isOpen_interior
     so hr.regular hr.flux hr.vacuum
-  exact ⟨Φ,e,h,⟨u,v,w,hu,hv,hw,weak,S,P,Q,R,cs,inc,sk,hp,hq,hr,ti,tu,tv,to'⟩,geom⟩
+  exact ⟨Φ,e,h,⟨u,v,w,hu,hv,hw,weak,S,P,Q,R,cs,subset_union_left.trans both,inc,sk,hp,hq,hr,ti,tu,tv,to'⟩,geom⟩
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

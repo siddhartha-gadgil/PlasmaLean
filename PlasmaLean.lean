@@ -2943,6 +2943,13 @@ public import PlasmaLean.Design.CircularMovingGraphExteriorHarmonic
 public import PlasmaLean.Design.CircularMovingOrbitTensor
 public import PlasmaLean.Design.CircularMovingOrbitGraph
 public import PlasmaLean.Design.CircularMovingOrbitCollar
+public import PlasmaLean.Design.CircularMovingGraphFarRecovery
+public import PlasmaLean.Design.CircularMovingGraphJoin
+public import PlasmaLean.Design.CircularMovingGraphGlobalCorrection
+public import PlasmaLean.Design.CircularMovingGraphExteriorRealization
+public import PlasmaLean.Design.CircularMovingGraphRealizedGraphs
+public import PlasmaLean.Design.CircularMovingOrbitLoad
+public import PlasmaLean.Design.CircularMovingOrbitCorrection
 public import PlasmaLean.Design.CircularMovingGraphLocalPoisson
 public import PlasmaLean.Design.CircularMovingGraphLocalRecover
 public import PlasmaLean.Design.CircularMovingMetricOperator

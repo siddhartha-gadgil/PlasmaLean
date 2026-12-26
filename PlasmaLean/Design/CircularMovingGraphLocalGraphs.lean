@@ -54,7 +54,7 @@ theorem local_graphs (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : ∀ a b,
   obtain ⟨D,L,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,ev⟩ :=
     graph_stack_classical i o hs pi po dom oi oo nest inside cf cg ch vf vg vh fi gi go ho
   filter_upwards [ev] with x ex
-  obtain ⟨Ψ,_,h,⟨u,v,w,_,_,_,_,S,P,Q,H',cs,inc,sk,p,q,r,ti,tj,tk,tl⟩,
+  obtain ⟨Ψ,_,h,⟨u,v,w,_,_,_,_,S,P,Q,H',cs,_,inc,sk,p,q,r,ti,tj,tk,tl⟩,
     ci,co,ei,eo,dm,nested,_⟩ := ex
   have mi : movedPoint Ψ i = Forms.torusMap (i.movedR s x.1) (i.movedZ s x.1) := by
     exact (show movedPoint Ψ i = _ from funext ci).trans (i.chart_eq pi _)
