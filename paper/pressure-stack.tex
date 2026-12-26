@@ -2513,7 +2513,33 @@ For a concrete criterion let $T$ be the compression of a $C^n$ matrix field $A$ 
 \]
 by \lean{MovingGraphRegularityChange}{shiftMatrix_test} and \lean{MovingGraphRegularityChange}{piola_test}. Their variation is confined to a common compact set. Joint $C^n$ regularity therefore gives $C^n$ dependence in supremum norm (\lean{MovingGraphRegularitySup}{regular_family}), hence the required regularity of the translated operator and load (\lean{MovingGraphRegularityOperator}{translatedOperator_regular}, \lean{MovingGraphRegularityData}{translatedLoad_regular}).
 
-For each finite $n$ satisfying these hypotheses and invertible $T$, \lean{MovingGraphRegularityData}{gradient_regular} gives strong derivatives through order $n$ at zero. The group law propagates this conclusion to every time by \lean{MovingGraphRegularityData}{orbit_regular}. The derivatives here are along the chosen angular action in $L^2$. Establishing the coefficient and load regularity for the moving vacuum problem at the needed orders and recovering the boundary traces still require further estimates.
+For each finite $n$ satisfying these hypotheses and invertible $T$, \lean{MovingGraphRegularityData}{gradient_regular} gives strong derivatives through order $n$ at zero. The group law propagates this conclusion to every time by \lean{MovingGraphRegularityData}{orbit_regular}. The derivatives here are along the chosen angular action in $L^2$.
+
+\paragraph{Applying the regularity criterion to a graph.}
+At each fixed finite order $n$, take $B$ of class $C^n$ on an open neighbourhood of $\overline U\cap L$. For all sufficiently small parameters $x$ for which $D_x$ is spatially $C^{n+1}$, $A_x$ is spatially $C^n$ by \lean{MovingGraphRegularityMetric}{metric_spatial}. The load $(I-A_x)B$ on $U$ has a compactly supported $C^n$ representative in space by \lean{MovingGraphRegularityWeak}{local_source}. Invertibility persists near zero, so \lean{MovingGraphRegularityWeak}{correction_regular} applies the preceding criterion to the weak correction $u_x$. Its orbit is $C^n$ for every ambient shift preserving $U$. In particular the joint $C^2$ hypothesis gives one strong angular derivative for a smooth reference field (\lean{MovingGraphRegularityWeak}{correction_one}).
+
+\paragraph{Eulerian response on the three regions.}
+Let $B$ be a global $C^2$ extension of the reference field for one region and suppose it is curl free and divergence free on $U\cap L$. In direction $h$ put $V=D_h$. Subtract the change in the pulled reference covector to form the Eulerian gradient
+\[
+ z_U=u'_0[h]-\nabla(B\cdot V).
+\]
+Since $V$ has compact support the subtracted gradient belongs to $\mathcal G_U$. The tensor variation satisfies
+\[
+ A'_0[h]B+\nabla(B\cdot V)=\operatorname{curl}(B\times V)
+\]
+on $U\cap L$ by \lean{MovingGraphEulerian}{eulerian_curl}. Thus the minus sign in the derivative equation reverses the cross product, giving
+\[
+ \int_U z_U\cdot\nabla\phi=\int_U\operatorname{curl}(V\times B)\cdot\nabla\phi
+\]
+for every compactly supported $C^2$ test potential $\phi$ by \lean{MovingGraphEulerianWeak}{eulerian_weak}. The theorem \lean{MovingGraphFamily}{weak_family} combines this formula with the weak solve and the first angular derivative of its solution.
+
+Take $s\ge6$ and the reference domain hypotheses of \lean{MovingGraphDomains}{graph_domains}. Assume three global $C^2$ fields $F,G,H$ agreeing with the reference traces $X_1$, $(Y_1,X_2)$ and $Y_2$ respectively. Each must be vacuum on its own region intersected with the interior of the control set $K$. In particular the exterior field need only satisfy the vacuum equations there. Theorem \lean{MovingGraphStack}{graph_stack} supplies a single graph family with support in $\operatorname{int} K$ and all three weak responses. With $g_j=H_s h_j$, write $W_j(B)=\int_{\T^2}J_j g_j B\cdot\nabla\phi$ on the corresponding face. For the core, shell and exterior in that order, the three right hand sides are
+\[
+ W_1(X_1),\qquad W_2(X_2)-W_1(Y_1),\qquad -W_2(Y_2).
+\]
+The boundary calculation uses $V\cdot N_j=g_j$ and tangency of the reference fields (\lean{MovingGraphInteriorFlux}{graph_interior_flux}, \lean{MovingGraphInteriorFlux}{graph_shell_flux}, \lean{MovingGraphExteriorFlux}{graph_exterior_flux}, \lean{MovingGraphInteriorFlux}{graph_exterior_work}). The opposite signs on the two shell faces are essential.
+
+These identities give the required shape loads against test gradients. To apply the material equilibrium theorem one still needs classical harmonic representatives with the required boundary regularity and the actual trace maps and their variations on the moved domains.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
