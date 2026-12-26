@@ -13,7 +13,7 @@ public import PlasmaLean.Design.CircularMovingSmoothLiftPair
 noncomputable section
 namespace PlasmaLean.Circular.Construction.Flow
 open Set Filter Topology Fields MeasureTheory Real
-open scoped Interval
+open scoped Interval ContDiff
 open PolynomialField Vacuum Design.RationalStellarator Real Rotation
 open Harmonic Axis Control Forms Contract CircleEquation
 open PlasmaLean.Circular.CoilControl.Newton
@@ -62,6 +62,7 @@ theorem damped_domains {n : ℕ} (hn : 2 ≤ n) (hs : n + 4 ≤ s) (pi : ∀ a b
       (∀ x y, y ∉ L → D x y = 0) ∧
       (∀ x q, (i.toTestFace.map q + D x (i.toTestFace.map q) = i.chart (synthesis s x.1) q) ∧
         (o.toTestFace.map q + D x (o.toTestFace.map q) = o.chart (synthesis s x.2) q)) ∧
+      (∀ x y, y ∉ range i.toTestFace.map ∪ range o.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
       (∀ e f : Plane, (∀ k, |angularRate k e| ≤ R k 0) → (∀ k, |angularRate k f| ≤ R k 0) →
         ∃ P : AmbientShift, P.Translates i e ∧ P.Translates o f ∧
           (∀ t y, y ∉ L → P.move t y = y) ∧
@@ -101,14 +102,14 @@ theorem damped_domains {n : ℕ} (hn : 2 ≤ n) (hs : n + 4 ≤ s) (pi : ∀ a b
   have sep : Disjoint (range i.toTestFace.map) (range o.toTestFace.map) :=
     disjoint_left.mpr fun _ h => pathComponentIn_subset (nest (si h))
   have pred : s - 1 + 1 = s := by omega
-  obtain ⟨D,L,cp,dis,c,fix,fg,_,shift⟩ := i.damped_pair_square o (n := s-1)
+  obtain ⟨D,L,cp,dis,c,fix,fg,_,away,shift⟩ := i.damped_pair_square o (n := s-1)
     (m := n) (by omega) (by omega) pi po
     (isOpen_interior.isClosed_compl.union isClosed_singleton) ai ao sep
   rw [pred] at fg shift
   have sub : L ⊆ interior K := fun _ h =>
     Classical.byContradiction fun n => disjoint_left.mp dis (.inl n) h
   have base : circle 0 ∉ L := disjoint_left.mp dis (.inr rfl)
-  refine ⟨D,L,cp,sub,base,c,fix,fg,shift,?_⟩
+  refine ⟨D,L,cp,sub,base,c,fix,fg,away,shift,?_⟩
   have h6 : 6 ≤ s := by omega
   filter_upwards [graph_diffeo D cp fix (c.of_le (by exact_mod_cast hn)),
     (continuous_fst.tendsto (0 : SurfacePair)).eventually (i.graph_embedding pi h6),

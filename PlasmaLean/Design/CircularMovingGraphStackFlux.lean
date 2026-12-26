@@ -56,6 +56,10 @@ theorem graph_stack_flux (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : ∀ 
       CollarH1 D (core o.R o.z \ core i.R i.z) G i ∧
       CollarH1 D (core o.R o.z \ core i.R i.z) G o ∧
       CollarH1 D (core o.R o.z)ᶜ H o ∧
+      CollarH2 D (core i.R i.z) F i 4 ∧
+      CollarH2 D (core o.R o.z \ core i.R i.z) G i 4 ∧
+      CollarH2 D (core o.R o.z \ core i.R i.z) G o 4 ∧
+      CollarH2 D (core o.R o.z)ᶜ H o 4 ∧
       ∀ᶠ x in 𝓝 (0 : SurfacePair), (∀ (Ψ : Space ≃ₜ Space),
         (∀ y, Ψ y = y + D x y) → ∀ a b c,
         WeakCorrection D (core i.R i.z) F x a →
@@ -82,9 +86,9 @@ theorem graph_stack_flux (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : ∀ 
           (o.movedR s x.2) (o.movedZ s x.2) (Φ '' U) (Φ '' V) K ∧
         closure (Φ '' core i.R i.z) ⊆ Φ '' core o.R o.z ∧
         closure (Φ '' core o.R o.z) ⊆ interior K := by
-  obtain ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,ev⟩ :=
+  obtain ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,t₁,t₂,t₃,t₄,ev⟩ :=
     graph_stack_transport i o hs pi po dom oi oo nest inside cf cg ch vf vg vh fi gi go ho
-  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,?_⟩
+  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,t₁,t₂,t₃,t₄,?_⟩
   obtain ⟨rf,rg,rh⟩ := stack_no_flux i o dom oi oo nest cf.localRegular cg.localRegular
     ch.localRegular vf vg vh fi gi go ho
   obtain ⟨M,_,em⟩ := graph_metric D cp (c.of_le (by norm_num)) fix

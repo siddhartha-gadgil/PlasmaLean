@@ -77,14 +77,15 @@ theorem damped_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
       (∀ x q, (i.toTestFace.map q + D x (i.toTestFace.map q) = i.chart (synthesis (n+1) x.1) q) ∧
         (o.toTestFace.map q + D x (o.toTestFace.map q) = o.chart (synthesis (n+1) x.2) q)) ∧
       (∀ x y, Disjoint (tsupport (D (x,0))) (tsupport (D (0,y)))) ∧
+      (∀ x y, y ∉ range i.toTestFace.map ∪ range o.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
       ∀ e f : Plane, (∀ k, |angularRate k e| ≤ R k 0) → (∀ k, |angularRate k f| ≤ R k 0) →
       ∃ P : AmbientShift, P.Translates i e ∧ P.Translates o f ∧
         (∀ t y, y ∉ L → P.move t y = y) ∧
         ∀ x, Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) *
           motionEnergy (shiftedMotion P (D x) (n+1) j)) := by
   obtain ⟨d,g,pd,pg,ad,ag,dis,shift⟩ := i.uniform_shift_pair o ca ai ao sep
-  obtain ⟨F,a,pa,ha,_,cf,zf,fi,sf⟩ := i.damped_band_square pm hs pi ca ai (half_pos pd)
-  obtain ⟨G,b,pb,hb,_,cg,zg,go,sg⟩ := o.damped_band_square pm hs po ca ao (half_pos pg)
+  obtain ⟨F,a,pa,ha,_,cf,af,zf,fi,sf⟩ := i.damped_band_square pm hs pi ca ai (half_pos pd)
+  obtain ⟨G,b,pb,hb,_,cg,ag₁,zg,go,sg⟩ := o.damped_band_square pm hs po ca ao (half_pos pg)
   let L := i.tube '' cellBand d
   let M := o.tube '' cellBand g
   have cl : IsCompact L := (compact_cellBand d).image (i.tube_analytic i.normal_analytic).continuous
@@ -97,7 +98,7 @@ theorem damped_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
   have gm (x y) (hy : y ∉ M) := zg x y (fun h => hy (incm h))
   let D : SurfacePair →ₗ[ℝ] (Space → Space) :=
     F.comp (LinearMap.fst _ _ _) + G.comp (LinearMap.snd _ _ _)
-  refine ⟨D,L ∪ M,cl.union cm,disjoint_union_right.mpr ⟨ad,ag⟩,?_,?_,?_,?_,?_⟩
+  refine ⟨D,L ∪ M,cl.union cm,disjoint_union_right.mpr ⟨ad,ag⟩,?_,?_,?_,?_,?_,?_⟩
   · exact (cf.comp ((contDiff_fst.fst).prodMk contDiff_snd)).add
       (cg.comp ((contDiff_fst.snd).prodMk contDiff_snd))
   · intro x y hy
@@ -113,6 +114,8 @@ theorem damped_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
     exact Disjoint.mono (closure_minimal (fun z hz => by
       by_contra h; exact hz (fl x z h)) cl.isClosed)
       (closure_minimal (fun z hz => by by_contra h; exact hz (gm y z h)) cm.isClosed) dis
+  · intro x y hy
+    exact (af x.1 y (fun m => hy (.inl m))).add (ag₁ x.2 y (fun m => hy (.inr m)))
   intro e f he hf
   obtain ⟨P,on,other,out⟩ := shift e f
   refine ⟨P,?_,?_,out,?_⟩

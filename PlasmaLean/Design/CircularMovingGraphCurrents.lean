@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularMovingGraphNormalStack
+public import PlasmaLean.Design.CircularMovingGraphCascadeSides
 public import PlasmaLean.Design.CircularMovingTangentialApprox
 
 /-! # Tangential boundary currents for nonlinear vacuum corrections -/
@@ -78,6 +79,10 @@ theorem graph_stack_currents (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : 
       CollarH1 D (core o.R o.z \ core i.R i.z) G i ∧
       CollarH1 D (core o.R o.z \ core i.R i.z) G o ∧
       CollarH1 D (core o.R o.z)ᶜ H o ∧
+      CollarH2 D (core i.R i.z) F i 4 ∧
+      CollarH2 D (core o.R o.z \ core i.R i.z) G i 4 ∧
+      CollarH2 D (core o.R o.z \ core i.R i.z) G o 4 ∧
+      CollarH2 D (core o.R o.z)ᶜ H o 4 ∧
       ∀ᶠ x in 𝓝 (0 : SurfacePair), (∀ a b c,
         WeakCorrection D (core i.R i.z) F x a →
         WeakCorrection D (core o.R o.z \ core i.R i.z) G x b →
@@ -108,11 +113,22 @@ theorem graph_stack_currents (i o : CurvedFace) {s : ℕ} (hs : 19 ≤ s) (pi : 
     have inc : closure (core o.R o.z \ core i.R i.z) ⊆ closure (core o.R o.z) \ core i.R i.z :=
       closure_minimal (fun _ h => ⟨subset_closure h.1,h.2⟩) (isClosed_closure.sdiff dom.oi)
     exact fun _ h => sg ⟨inc h.1,sub h.2⟩
-  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,?_⟩
   have si' : closure (core i.R i.z) ∩ L ⊆ Ωi := fun _ h => si ⟨h.1,sub h.2⟩
   have so' : closure (core o.R o.z)ᶜ ∩ L ⊆ Ωo := by
     rw [dom.oo.isClosed_compl.closure_eq]
     exact fun _ h => so ⟨h.1,sub h.2⟩
+  have c8 (x) : ContDiff ℝ (↑(4+4 : ℕ)) (D x) := (sp x).of_le (by norm_num)
+  have sep : Disjoint (range i.toTestFace.map) (range o.toTestFace.map) := by
+    have incl : range i.toTestFace.map ⊆ closure (core i.R i.z) := by
+      rw [i.closure_core_eq oi]
+      exact subset_union_right
+    exact disjoint_left.mpr fun _ h => pathComponentIn_subset (nest (incl h))
+  obtain ⟨t₂,t₃⟩ := shell_collars_two (n := 4) D cp sm fix c8 opg
+    (cg'.of_le (by norm_num)) i o sep sg'
+  refine ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,bi,bg,bg',bo,
+    core_collar_two D cp sm fix c8 opi (ci.of_le (by norm_num)) i si',t₂,t₃,
+    exterior_collar_two D cp sm fix c8 opo (co.of_le (by norm_num)) o
+      (fun _ m => so ⟨m.1,sub m.2⟩),?_⟩
   filter_upwards [ev,correction_regular (n := 14) D cp sm fix dom.oi.measurableSet opi si' ci,
     correction_regular (n := 14) D cp sm fix (dom.oo.measurableSet.diff dom.oi.measurableSet) opg sg' cg',
     correction_regular (n := 14) D cp sm fix dom.oo.measurableSet.compl opo so' co] with x ex ri rg ro

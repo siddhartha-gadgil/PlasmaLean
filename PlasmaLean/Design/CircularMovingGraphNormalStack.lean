@@ -25,11 +25,12 @@ namespace Persist.GraphMetric
 
 open PhaseData Frequency CoilControl CoilControl.SmoothBoundary
 open CurvedFace
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace ContDiff
 
 /-- The same displacement has the endpoint energy bound for both angular actions. -/
 def ShiftEnergy (i o : CurvedFace) (s : ℕ) (D : SurfacePair →ₗ[ℝ] (Space → Space))
     (L : Set Space) : Prop :=
+  (∀ x y, y ∉ range i.toTestFace.map ∪ range o.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
   ∀ e f : Plane, (∀ k, |angularRate k e| ≤ R k 0) → (∀ k, |angularRate k f| ≤ R k 0) →
     ∃ P : AmbientShift, P.Translates i e ∧ P.Translates o f ∧
       (∀ t y, y ∉ L → P.move t y = y) ∧
@@ -78,7 +79,7 @@ theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 �
           (o.movedR s x.2) (o.movedZ s x.2) (Φ '' U) (Φ '' V) K ∧
         closure (Φ '' core i.R i.z) ⊆ Φ '' core o.R o.z ∧
         closure (Φ '' core o.R o.z) ⊆ interior K := by
-  obtain ⟨D,L,cp,sub,base,c,fix,fg,shift,ev⟩ := i.damped_domains o
+  obtain ⟨D,L,cp,sub,base,c,fix,fg,away,shift,ev⟩ := i.damped_domains o
     (le_trans (show 2 ≤ 3 by norm_num) hn) hs pi po dom oi oo nest inside
   have sm : ContDiff ℝ 2 (fun p : SurfacePair × Space => D p.1 p.2) :=
     c.of_le (by exact_mod_cast (show 2 ≤ n by omega))
@@ -127,7 +128,7 @@ theorem graph_stack_local_order (i o : CurvedFace) {s : ℕ} {n : ℕ} (hn : 3 �
       closure_minimal (fun _ h => ⟨subset_closure h.1,h.2⟩) (isClosed_closure.sdiff dom.oi)
     exact fun _ h => sg ⟨inc h.1,h.2⟩
   obtain ⟨bi,bo⟩ := shell_collars D cp sm fix sp opg (cg'.of_le (by norm_num)) i o sep sg'
-  exact ⟨D,L,cp,sub,base,c,fix,shift,a,b,d,
+  exact ⟨D,L,cp,sub,base,c,fix,⟨away,shift⟩,a,b,d,
     core_collar D cp sm fix sp opi (ci.of_le (by norm_num)) i si,bi,bo,
     exterior_collar D cp sm fix sp opo (co.of_le (by norm_num)) o so,ev⟩
 

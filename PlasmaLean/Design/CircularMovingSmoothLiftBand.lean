@@ -49,6 +49,7 @@ theorem damped_extension_band {s m : ℕ} (hs : m + 4 ≤ s) (pos : ∀ a b, 0 <
       0 < d ∧ d < ε ∧ ContDiff ℝ ∞ β ∧ HasCompactSupport β ∧ β 0 = 1 ∧
       Function.support β = ball 0 (d/2) ∧ Disjoint K (i.tube '' cellBand d) ∧
       ContDiff ℝ m (fun p : ScalarModes × Space => D p.1 p.2) ∧
+      (∀ x y, y ∉ range i.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
       (∀ x y, y ∉ i.tube '' cellBand (d/2) → D x y = 0) ∧
       (∀ x q, D x (i.toTestFace.map q) = synthesis s x q • i.meridional q) ∧
       ∀ x r, |r| ≤ d → ∀ q, D x (i.tube (r,q)) =
@@ -123,6 +124,30 @@ theorem damped_extension_band {s m : ℕ} (hs : m + 4 ≤ s) (pos : ∀ a b, 0 <
       apply fixed
       rintro ⟨w,hw,e⟩
       exact hp ⟨w,⟨abs_le.mp ((abs_le.mpr hw.1).trans (half_le_self pd.le)),hw.2⟩,e⟩
+  have away (t : ScalarModes) (x : Space) (hx : x ∉ range i.toTestFace.map) :
+      ContDiffAt ℝ ∞ (F t) x := by
+    by_cases m : x ∈ L
+    · obtain ⟨P,an,patch⟩ := (show x ∈ i.dampedPatch a from interior_subset (sub m).2)
+      have ne : (P x).1 ≠ 0 := by
+        intro z
+        apply hx
+        exact ⟨(P x).2,by simpa [tube,ray,z] using patch.self_of_nhds.2⟩
+      let α := realCoeff (amplitude s t)
+      obtain ⟨n,eq⟩ := (damped_truncated kβ α ne).exists
+      have cs : ContDiff ℝ ∞ (fun p : BoxPoint =>
+          (collar (square n) α β p.1 p.2).re • i.meridional p.2) :=
+        (Complex.reCLM.contDiff.comp (collar_smooth _ _ cβ)).smul
+          ((i.meridional_smooth pos).comp contDiff_snd)
+      apply (cs.contDiffAt.comp x an.contDiffAt).congr_of_eventuallyEq
+      filter_upwards [patch,an.continuousAt.fst.eventually eq] with y hy ey
+      rw [show F t y = T t (P y) from
+        (congrArg (F t) hy.2.symm).trans (ev t _ hy.1)]
+      exact congrArg (fun w : ℂ => w.re • i.meridional (P y).2) (congrFun ey (P y).2)
+    apply (show ContDiffAt ℝ ∞ (fun _ => (0:Space)) x from contDiffAt_const).congr_of_eventuallyEq
+    filter_upwards [cp.isClosed.isOpen_compl.mem_nhds m] with y hy
+    apply fixed
+    rintro ⟨w,hw,e⟩
+    exact hy ⟨w,⟨abs_le.mp ((abs_le.mpr hw.1).trans (half_le_self pd.le)),hw.2⟩,e⟩
   let D : ScalarModes →ₗ[ℝ] (Space → Space) :=
     { toFun := F
       map_add' := by
@@ -135,7 +160,7 @@ theorem damped_extension_band {s m : ℕ} (hs : m + 4 ≤ s) (pos : ∀ a b, 0 <
         by_cases hx : Has x <;> simp [F,T,hx,mul_smul] }
 
   refine ⟨D,d,β,pd,de,cβ,kβ,zβ,sβ,disjoint_left.mpr (fun _ hk hl => (sub hl).1 hk),
-    smooth,fixed,?_,fun x r hr q => ev x _ (hr.trans_lt da)⟩
+    smooth,away,fixed,?_,fun x r hr q => ev x _ (hr.trans_lt da)⟩
   intro x q
   simpa [tube,ray,T,D,dampedValue,damped_zero _ zβ] using
     ev x (0,q) (by simpa using pa)
