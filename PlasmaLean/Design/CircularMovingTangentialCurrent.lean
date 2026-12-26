@@ -158,8 +158,14 @@ private theorem make_current (i : CurvedFace) {f g : Label}
     rw [lin (coordinate_continuous i (1,0) u) (coordinate_continuous i (0,1) u)]
     exact integral_congr_ae (Eventually.of_forall fun q => (tangent_flux hσ ori u A q).symm)
 
+def Angular (n : ℕ) {U : Set Space} (v : gradientSpace U) : Prop :=
+  ∀ P : AmbientShift, (∀ t, P.move t '' U = U) →
+    ContDiff ℝ n (fun s => P.pullGradient U s v)
+
 /-- Regular angular orbits yield a classical tangential boundary current. -/
-theorem RegularField.current (r : RegularField n U work v) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
+theorem angular_current
+    (r : ∀ P : AmbientShift, (∀ t, P.move t '' U = U) →
+      ContDiff ℝ n (fun s => P.pullGradient U s v)) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
     (weak : WeakCross i j U) (off : Disjoint (range j.toTestFace.map) (range i.toTestFace.map))
     (mu : MeasurableSet U) {P Q : AmbientShift}
     (inv : ∀ t, P.move t '' U = U) (inq : ∀ t, Q.move t '' U = U)
@@ -168,12 +174,22 @@ theorem RegularField.current (r : RegularField n U work v) (hm : m+4 ≤ s) (hn 
   have hs : 4 ≤ s := by omega
   obtain ⟨tf⟩ := coordinate_trace weak off (1,0)
   obtain ⟨tg⟩ := coordinate_trace weak off (0,1)
-  obtain ⟨f,ef⟩ := tf.realize hs hn mu inv inq hp hq (r.angular P inv).contDiffAt
-    (r.angular Q inq).contDiffAt
-  obtain ⟨g,eg⟩ := tg.realize hs hn mu inv inq hp hq (r.angular P inv).contDiffAt
-    (r.angular Q inq).contDiffAt
+  obtain ⟨f,ef⟩ := tf.realize hs hn mu inv inq hp hq (r P inv).contDiffAt
+    (r Q inq).contDiffAt
+  obtain ⟨g,eg⟩ := tg.realize hs hn mu inv inq hp hq (r P inv).contDiffAt
+    (r Q inq).contDiffAt
   exact make_current i (synthesis_smooth hm f) (synthesis_periodic f)
     (synthesis_smooth hm g) (synthesis_periodic g) tf tg ef eg
+
+/-- Regular angular orbits yield a classical tangential boundary current. -/
+theorem RegularField.current (r : RegularField n U work v) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
+    (weak : WeakCross i j U) (off : Disjoint (range j.toTestFace.map) (range i.toTestFace.map))
+    (mu : MeasurableSet U) {P Q : AmbientShift}
+    (inv : ∀ t, P.move t '' U = U) (inq : ∀ t, Q.move t '' U = U)
+    (hp : P.Translates i (1,0)) (hq : Q.Translates i (0,1)) :
+    ∃ J : BoundaryCurrent m i, J.Represents v := by
+  exact angular_current r.angular
+    hm hn weak off mu inv inq hp hq
 
 end GraphMetric
 end Persist

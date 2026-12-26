@@ -151,6 +151,38 @@ private theorem pair_limit (J : BoundaryCurrent m i) {g : ℕ → Space → Spac
 
 /-- Four oriented surface currents represent the three volume gradients
 against all compactly supported C² vector tests. -/
+theorem angular_currents_two
+    (a : gradientSpace (core i.R i.z)) (b : gradientSpace (core o.R o.z \ core i.R i.z))
+    (c : gradientSpace (core o.R o.z)ᶜ)
+    (ra : Angular n a) (rb : Angular n b) (rc : Angular n c)
+    (hm : m+4 ≤ s) (hn : s+1 ≤ n)
+    (oi : i.Outward (core i.R i.z)) (oo : o.Outward (core o.R o.z))
+    (axis : circle 0 ∈ core i.R i.z)
+    (ci : IsCompact (closure (core i.R i.z))) (co : IsCompact (closure (core o.R o.z)))
+    (nest : closure (core i.R i.z) ⊆ core o.R o.z) :
+    ∃ (J₁ J₂ : BoundaryCurrent m i) (J₃ J₄ : BoundaryCurrent m o),
+      ∀ A : Space → Space, ContDiff ℝ 2 A → HasCompactSupport A →
+        (∫ x in core i.R i.z, ⟪fieldCurl A x,a.val x⟫) = -J₁.pair A ∧
+        (∫ x in core o.R o.z \ core i.R i.z, ⟪fieldCurl A x,b.val x⟫) =
+          J₂.pair A - J₃.pair A ∧
+        (∫ x in (core o.R o.z)ᶜ, ⟪fieldCurl A x,c.val x⟫) = J₄.pair A := by
+  obtain ⟨J₁,J₂,J₃,J₄,resp⟩ := angular_currents a b c ra rb rc hm hn oi oo axis ci co nest
+  refine ⟨J₁,J₂,J₃,J₄,fun A ca ka => ?_⟩
+  obtain ⟨g,B,M,ib,hg,lim,der⟩ := mollify_vector ca ka
+  have eq (n) := resp (g n) (hg n).1 (hg n).2.1
+  have surf {j : CurvedFace} (J : BoundaryCurrent m j) :=
+    pair_limit J (fun n => (hg n).1) (fun n => (hg n).2.2.1) lim
+  have vol {U : Set Space} (v : gradientSpace U) :=
+    curl_limit v ib (fun n => (hg n).1) (fun n => (hg n).2.2.2) der
+  exact ⟨tendsto_nhds_unique (vol a)
+      ((surf J₁).neg.congr' (Eventually.of_forall fun n => (eq n).1.symm)),
+    tendsto_nhds_unique (vol b)
+      (((surf J₂).sub (surf J₃)).congr' (Eventually.of_forall fun n => (eq n).2.1.symm)),
+    tendsto_nhds_unique (vol c)
+      ((surf J₄).congr' (Eventually.of_forall fun n => (eq n).2.2.symm))⟩
+
+/-- Four oriented surface currents represent the three volume gradients
+against all compactly supported C² vector tests. -/
 theorem WeakShape.boundary_currents_two (w : WeakShape n i o h k) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
     (oi : i.Outward (core i.R i.z)) (oo : o.Outward (core o.R o.z))
     (axis : circle 0 ∈ core i.R i.z)
@@ -162,20 +194,8 @@ theorem WeakShape.boundary_currents_two (w : WeakShape n i o h k) (hm : m+4 ≤ 
         (∫ x in core o.R o.z \ core i.R i.z, ⟪fieldCurl A x,w.shell.val x⟫) =
           J₂.pair A - J₃.pair A ∧
         (∫ x in (core o.R o.z)ᶜ, ⟪fieldCurl A x,w.outside.val x⟫) = J₄.pair A := by
-  obtain ⟨J₁,J₂,J₃,J₄,resp⟩ := w.boundary_currents hm hn oi oo axis ci co nest
-  refine ⟨J₁,J₂,J₃,J₄,fun A ca ka => ?_⟩
-  obtain ⟨g,B,M,ib,hg,lim,der⟩ := mollify_vector ca ka
-  have eq (n) := resp (g n) (hg n).1 (hg n).2.1
-  have surf {j : CurvedFace} (J : BoundaryCurrent m j) :=
-    pair_limit J (fun n => (hg n).1) (fun n => (hg n).2.2.1) lim
-  have vol {U : Set Space} (v : gradientSpace U) :=
-    curl_limit v ib (fun n => (hg n).1) (fun n => (hg n).2.2.2) der
-  exact ⟨tendsto_nhds_unique (vol w.innerSide)
-      ((surf J₁).neg.congr' (Eventually.of_forall fun n => (eq n).1.symm)),
-    tendsto_nhds_unique (vol w.shell)
-      (((surf J₂).sub (surf J₃)).congr' (Eventually.of_forall fun n => (eq n).2.1.symm)),
-    tendsto_nhds_unique (vol w.outside)
-      ((surf J₄).congr' (Eventually.of_forall fun n => (eq n).2.2.symm))⟩
+  exact angular_currents_two w.innerSide w.shell w.outside w.innerData.angular w.shellData.angular w.outerData.angular
+    hm hn oi oo axis ci co nest
 
 end GraphMetric
 end Persist

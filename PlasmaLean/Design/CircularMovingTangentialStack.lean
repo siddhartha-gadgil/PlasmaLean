@@ -123,17 +123,21 @@ theorem BoundaryCurrent.Represents.exterior {v : gradientSpace (core i.R i.z)ᶜ
 
 /-- Four oriented surface currents represent the three volume gradients
 against all compactly supported smooth vector tests. -/
-theorem WeakShape.boundary_currents (w : WeakShape n i o h k) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
+theorem angular_currents
+    (a : gradientSpace (core i.R i.z)) (b : gradientSpace (core o.R o.z \ core i.R i.z))
+    (c : gradientSpace (core o.R o.z)ᶜ)
+    (ra : Angular n a) (rb : Angular n b) (rc : Angular n c)
+    (hm : m+4 ≤ s) (hn : s+1 ≤ n)
     (oi : i.Outward (core i.R i.z)) (oo : o.Outward (core o.R o.z))
     (axis : circle 0 ∈ core i.R i.z)
     (ci : IsCompact (closure (core i.R i.z))) (co : IsCompact (closure (core o.R o.z)))
     (nest : closure (core i.R i.z) ⊆ core o.R o.z) :
     ∃ (J₁ J₂ : BoundaryCurrent m i) (J₃ J₄ : BoundaryCurrent m o),
       ∀ A : Space → Space, ContDiff ℝ ∞ A → HasCompactSupport A →
-        (∫ x in core i.R i.z, ⟪fieldCurl A x,w.innerSide.val x⟫) = -J₁.pair A ∧
-        (∫ x in core o.R o.z \ core i.R i.z, ⟪fieldCurl A x,w.shell.val x⟫) =
+        (∫ x in core i.R i.z, ⟪fieldCurl A x,a.val x⟫) = -J₁.pair A ∧
+        (∫ x in core o.R o.z \ core i.R i.z, ⟪fieldCurl A x,b.val x⟫) =
           J₂.pair A - J₃.pair A ∧
-        (∫ x in (core o.R o.z)ᶜ, ⟪fieldCurl A x,w.outside.val x⟫) = J₄.pair A := by
+        (∫ x in (core o.R o.z)ᶜ, ⟪fieldCurl A x,c.val x⟫) = J₄.pair A := by
   have sep : Disjoint (range i.toTestFace.map) (range o.toTestFace.map) := by
     apply disjoint_left.mpr
     intro p hp
@@ -145,17 +149,33 @@ theorem WeakShape.boundary_currents (w : WeakShape n i o h k) (hm : m+4 ≤ s) (
   obtain ⟨Q,q,t⟩ := i.shift_pair o sep (0,1) (0,1)
   have ax := nest (subset_closure axis)
   obtain ⟨a,b⟩ := weak_cross_shell i o oi oo axis ci co nest
-  obtain ⟨J₁,r₁⟩ := w.innerData.current hm hn (weak_cross_core i o oi axis ci) sep.symm
+  obtain ⟨J₁,r₁⟩ := angular_current ra hm hn (weak_cross_core i o oi axis ci) sep.symm
     (core_measurable i) p.core_image q.core_image p q
-  obtain ⟨J₂,r₂⟩ := w.shellData.current hm hn a sep.symm (shell_measurable i o)
+  obtain ⟨J₂,r₂⟩ := angular_current rb hm hn a sep.symm (shell_measurable i o)
     (p.shell_image r) (q.shell_image t) p q
-  obtain ⟨J₃,r₃⟩ := w.shellData.current hm hn b sep (shell_measurable i o)
+  obtain ⟨J₃,r₃⟩ := angular_current rb hm hn b sep (shell_measurable i o)
     (p.shell_image r) (q.shell_image t) r t
-  obtain ⟨J₄,r₄⟩ := w.outerData.current hm hn (weak_cross_exterior o i oo ax co) sep
+  obtain ⟨J₄,r₄⟩ := angular_current rc hm hn (weak_cross_exterior o i oo ax co) sep
     (core_measurable o).compl r.exterior_image t.exterior_image r t
   exact ⟨J₁,J₂,J₃,J₄,fun _ ca ka =>
     ⟨r₁.interior_flux oi axis ci ca ka,r₂.shell r₃ oi oo axis ci co nest ca ka,
       r₄.exterior oo ax co ca ka⟩⟩
+
+/-- Four oriented surface currents represent the three volume gradients
+against all compactly supported smooth vector tests. -/
+theorem WeakShape.boundary_currents (w : WeakShape n i o h k) (hm : m+4 ≤ s) (hn : s+1 ≤ n)
+    (oi : i.Outward (core i.R i.z)) (oo : o.Outward (core o.R o.z))
+    (axis : circle 0 ∈ core i.R i.z)
+    (ci : IsCompact (closure (core i.R i.z))) (co : IsCompact (closure (core o.R o.z)))
+    (nest : closure (core i.R i.z) ⊆ core o.R o.z) :
+    ∃ (J₁ J₂ : BoundaryCurrent m i) (J₃ J₄ : BoundaryCurrent m o),
+      ∀ A : Space → Space, ContDiff ℝ ∞ A → HasCompactSupport A →
+        (∫ x in core i.R i.z, ⟪fieldCurl A x,w.innerSide.val x⟫) = -J₁.pair A ∧
+        (∫ x in core o.R o.z \ core i.R i.z, ⟪fieldCurl A x,w.shell.val x⟫) =
+          J₂.pair A - J₃.pair A ∧
+        (∫ x in (core o.R o.z)ᶜ, ⟪fieldCurl A x,w.outside.val x⟫) = J₄.pair A := by
+  exact angular_currents w.innerSide w.shell w.outside w.innerData.angular w.shellData.angular w.outerData.angular
+    hm hn oi oo axis ci co nest
 
 end GraphMetric
 end Persist
