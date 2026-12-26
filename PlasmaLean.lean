@@ -2898,6 +2898,17 @@ public import PlasmaLean.Design.CircularMovingSmoothLiftDomains
 public import PlasmaLean.Design.CircularMovingConeLocal
 public import PlasmaLean.Design.CircularMovingConeSides
 public import PlasmaLean.Design.CircularMovingConeVector
+public import PlasmaLean.Design.CircularMovingGraphFluxPull
+public import PlasmaLean.Design.CircularMovingGraphMovedGreen
+public import PlasmaLean.Design.CircularMovingGraphMovedNormal
+public import PlasmaLean.Design.CircularMovingGraphMovedSurface
+public import PlasmaLean.Design.CircularMovingGraphMovedTrace
+public import PlasmaLean.Design.CircularMovingGraphMovedMatch
+public import PlasmaLean.Design.CircularMovingGraphMovedCurrent
+public import PlasmaLean.Design.CircularMovingConePull
+public import PlasmaLean.Design.CircularMovingConeMean
+public import PlasmaLean.Design.CircularMovingConeIncrement
+public import PlasmaLean.Design.CircularMovingConeProduct
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

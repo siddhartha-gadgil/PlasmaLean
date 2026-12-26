@@ -269,6 +269,8 @@ import PlasmaLean.Design.CircularMovingConeBound
 import PlasmaLean.Design.CircularMovingSmoothLiftPair
 import PlasmaLean.Design.CircularMovingSmoothLiftDomains
 import PlasmaLean.Design.CircularMovingConeVector
+import PlasmaLean.Design.CircularMovingGraphMovedCurrent
+import PlasmaLean.Design.CircularMovingConeProduct
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2153,3 +2155,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.damped_domains
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.vector_collar_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_sides
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.RegularMove.current_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.RegularMove.green_shell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.collar_stencil
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CollarMatrix.endpoint

@@ -29,7 +29,7 @@ open CoilControl.Newtonian Newtonian.Smooth
 
 variable {b φ : Space → ℝ}
 
-private def compactPotential (c : ContDiff ℝ 3 b) (k : HasCompactSupport b) : Potential univ where
+def compactPotential (c : ContDiff ℝ 3 b) (k : HasCompactSupport b) : Potential univ where
   u := b
   Y := gradient b
   cu := c.of_le (by norm_num)
@@ -40,7 +40,7 @@ private def compactPotential (c : ContDiff ℝ 3 b) (k : HasCompactSupport b) : 
     exact (image_eq_zero_of_notMem_tsupport hx).symm
   grad := fun _ _ _ => inner_gradient_left.symm
 
-private theorem green_integral (U : Set Space) (cb : ContDiff ℝ 3 b) (kb : HasCompactSupport b)
+theorem green_integral (U : Set Space) (cb : ContDiff ℝ 3 b) (kb : HasCompactSupport b)
     (c : ContDiff ℝ 3 φ) (k : HasCompactSupport φ) :
     (∫ x in U, b x * fieldDiv (gradient φ) x) - (∫ x in U, φ x * fieldDiv (gradient b) x) =
       ∫ x in U, fieldDiv (greenVector b φ) x := by
