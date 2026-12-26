@@ -1782,7 +1782,14 @@ If the four traces are $C^1$ at the base parameter $w_0=((0,0),h)$, so is $F$ (\
 
 The two reference jumps come from the equilibrium itself. The winding trace gives a constant difference of squared lengths, preserved on changing parametrization (\lean{MovingBaseJump}{baseJump_of_trace}, \lean{MovingBaseJump}{CoerciveShellStack.observation_jump}). In particular \lean{MovingBaseJumpStack}{cancelling_coercive_jumps} supplies both jumps on the same cancelling stack. Require that the four evaluations at $w_0$ give those reference fields in the chosen coordinates (\lean{MovingTraceVariation}{Reference}). Then $F(w_0)=0$ by \lean{MovingTraceVariation}{balance}.
 
-For each straight path in the shape variables, \lean{MovingTraceVariation}{Motion} describes the pointwise variation. At a fixed label let $r(t)$ be the moving point with $r'(0)=gN$, and write the trace on one side as $U(t,r(t))$. Assume joint differentiability at the reference point, with $U(0,\cdot)=B$ curl free there and with Eulerian derivative $Z$ at fixed position given by the corresponding harmonic shape field. The chain rule gives, at the reference point,
+For each straight path in the shape variables the pressure argument only needs the scalar identity
+\[
+ \left.\frac{\dd}{\dd t}\right|_{0}
+ \frac{|C(t)|^2-|A(t)|^2}{2}=r_g
+\]
+at each label, with $A,C$ the two field traces along the path. This is \lean{MovingPressurePath}{PressurePath}. Subtracting a constant leaves the same derivative for the evaluated residual (\lean{MovingPressurePath}{row_variation}). The pressure and equilibrium theorems below, from \lean{MovingTracePressure}{trace_pressure} through \lean{MovingPhysicalEquilibrium}{physical_equilibrium}, use this identity. They retain the separate regularity assumptions on the trace maps.
+
+A sufficient condition is \lean{MovingTraceVariation}{Motion}, by \lean{MovingPressurePath}{Motion.pressurePath}. At a fixed label let $r(t)$ be the moving point with $r'(0)=gN$, and write the trace on one side as $U(t,r(t))$. Assume joint differentiability at the reference point, with $U(0,\cdot)=B$ curl free there and with Eulerian derivative $Z$ at fixed position given by the corresponding harmonic shape field. The chain rule gives, at the reference point,
 \[
  \left.\frac{\dd}{\dd t}\right|_{0}\frac{|U(t,r(t))|^2}{2}
  = B\cdot Z+g\, B\cdot (\dd B)N
@@ -1795,7 +1802,7 @@ Thus \lean{MovingTracePressure}{trace_pressure} supplies finitely many disjoint 
  \ell^2\bigl(|B_j(w)(\theta)|^2-|A_j(w)(\theta)|^2\bigr)
      =2\mu_0\Delta p_j
 \]
-by \lean{MovingTraceProduct}{residual_zero}. The pairing uses the common factor $\ell$ multiplying the two area integrals. The theorem retains the geometric assumptions, harmonic shape fields and shell regularity, Fredholm property with index zero, nondegenerate pairing, and longitude, linked and weak dipole response identities. One must still construct the $C^1$ trace maps with these reference and motion properties and prove that the traces at the selected parameters come from the vacuum solutions on the moved domains with the required tangency and periods. The pointwise jump equations alone do not establish that realization.
+by \lean{MovingTraceProduct}{residual_zero}. The pairing uses the common factor $\ell$ multiplying the two area integrals. The theorem retains the geometric assumptions, harmonic shape fields and shell regularity, Fredholm property with index zero, nondegenerate pairing, and longitude, linked and weak dipole response identities. One must still construct the $C^1$ trace maps with these reference and pressure derivative properties and prove that the traces at the selected parameters come from the vacuum solutions on the moved domains with the required tangency and periods. The pointwise jump equations alone do not establish that realization.
 
 \paragraph{Equilibrium off the winding tubes.}
 There is a useful separation between solving for tangency on prescribed regions and selecting the regions to balance pressure. For the first problem \lean{MovingTraceEquilibrium}{trace_equilibrium} makes the following local assumption. For all parameters $w$ sufficiently near $w_0$ whose incident jet is realized by a vacuum field on a neighbourhood of $K$, require the data of \lean{MovingTraceBalance}{TraceVacuum}. These consist of two embedded tori with nested cores $D_1,D_2$, with $\overline{D_1}\subset D_2$ and $\overline{D_2}\subset\operatorname{int}K$, a vacuum field $F_1$ on $D_1$, a vacuum field $F_2$ in the intervening shell and a finite energy harmonic correction $\nabla u$ on the entire closed exterior of $D_2$. The core and shell fields have $C^1$ extensions across their boundaries. Their vacuum equations are imposed on their respective open regions (\lean{MovingSideBalance}{SideVacuum}). For incident field $H$, the traces from the two sides of each face must be
@@ -1869,7 +1876,7 @@ In \lean{MovingControlPressure}{control_equilibrium} these calculations replace 
 \item For the linked incident loop and for each dipole, the core trace and both shell traces have zero derivative. The exterior trace changes by the unit linked field plus a gradient, or by $B_d+\nabla v$ as above, respectively.
 \item Along each dipole path the exterior trace has zero normal component against the \emph{fixed} reference normal at every label for all sufficiently small path parameters. This permits the tangency argument just given.
 \end{itemize}
-Assuming continuity of the evaluated scalar rows, the theorem now gives the same equilibrium off the winding tubes. The changes of the fields are hypotheses. In particular, a weak dipole correction in $L^2$ alone does not supply the classical derivative used here. The trace maps and their local vacuum realization, the shape fields and motion identities, the geometric and pairing hypotheses and one of the two operator estimates are still required.
+Assuming continuity of the evaluated scalar rows, the theorem now gives the same equilibrium off the winding tubes. The changes of the fields are hypotheses. In particular, a weak dipole correction in $L^2$ alone does not supply the classical derivative used here. The trace maps and their local vacuum realization, the shape fields and pressure path identities, the geometric and pairing hypotheses and one of the two operator estimates are still required.
 
 \paragraph{Separation by smooth periodic tests.}
 One can construct the bilinear pairing from the two area densities. On face $j$ let $g_j$ and $r_j$ be the label functions of a displacement and a pressure row. In \lean{MovingPairedEquilibrium}{paired_equilibrium} the displacement maps are faithful linear maps into periodic $C^2$ functions. The scalar row evaluations are faithful and give continuous periodic functions. Assume on each face that every smooth periodic scalar function occurs as a displacement and also as a scalar row (\lean{MovingPairingProduct}{CoversTests}). This is a condition on the four spaces. It does not assert that the pressure derivative can produce arbitrary smooth rows.
@@ -2257,7 +2264,7 @@ Take pressure rows at order $r\ge5$ and displacements at order $r+1$. The displa
 \]
 uniformly over square truncations, where $A_{jk}$ uses the two reconstructed coordinate vectors. The proof derives symmetry and the energy identity from the shape fields and their trace variation formulas.
 
-The conclusion is the finite winding equilibrium on the complement of the closed tubes, with both pressure jumps and parameters in the prescribed neighbourhood. It still requires the geometric and incident data, the marked irrational surface, base jumps and reference traces, trace products with $C^1$ field maps, classical shape data with shell regularity and motion identities, the specified period, dipole and link responses, and local vacuum realization. In particular the multiplier argument supplies no construction of those vacuum maps or proof of the matrix estimate.
+The conclusion is the finite winding equilibrium on the complement of the closed tubes, with both pressure jumps and parameters in the prescribed neighbourhood. It still requires the geometric and incident data, the marked irrational surface, base jumps and reference traces, trace products with $C^1$ field maps, classical shape data with shell regularity and pressure path identities, the specified period, dipole and link responses, and local vacuum realization. In particular the multiplier argument supplies no construction of those vacuum maps or proof of the matrix estimate.
 
 \paragraph{Cartesian boundary traces.}
 The trace product itself can be constructed at the same spectral order as the pressure. For $t\ge4$, suppose that $(r_k^t a_k)_k$ and $(r_k^t b_k)_k$ belong to $\ell^2$. Then $a,b$ belong to $\ell^1$ by \lean{MovingAlgebraConvolution}{norm_summable_of_weight}. Split the weight using
@@ -2390,7 +2397,49 @@ has the original height evaluated at $q-te$ by \lean{MovingOrbitShape}{moved_hei
 \paragraph{Finite windings under the vacuum hypotheses.}
 With pressure order $r\ge5$ and $s=r+1$, choose $m=r+6$. The rotation criterion now gives matrix decay of exponent $r+5$, hence the derivative estimates and the Fredholm conclusion for the pressure operator. The theorem \lean{MovingPhysicalEquilibrium}{physical_equilibrium} derives the finite winding equilibrium above without independent assumptions on orbit derivatives, matrix decay, a parametrix or the index of the pressure derivative.
 
-The theorem still requires the nested geometry and marked irrational surface, compatible incident data and base jumps, four boundary field maps of class $C^1$ at the base point and their reference values. Classical harmonic shape fields for every displacement, the extra shell regularity and the motion identities must be supplied. The period, dipole and linked field responses and local realization by vacuum solutions on the moved regions are also hypotheses. The estimates control the pressure correction once these data are given.
+The theorem still requires the nested geometry and marked irrational surface, compatible incident data and base jumps, four boundary field maps of class $C^1$ at the base point and their reference values. Classical harmonic shape fields for every displacement, the extra shell regularity and the pressure path identities must be supplied. The period, dipole and linked field responses and local realization by vacuum solutions on the moved regions are also hypotheses. The estimates control the pressure correction once these data are given.
+
+\paragraph{Material variations and tangential drift.}
+Let $K$ parametrize one face with inward unit normal $N$ and density $J$. Suppose the moving chart has velocity $H$, with $H\cdot N=g$. At a fixed label let $A,C$ have initial values $B_-,B_+$ at $K(q)$ and derivatives
+\[
+ A'(0)=Z_-+DB_-H,\qquad C'(0)=Z_++DB_+H.
+\]
+These are conditions on the traces themselves. They allow a common tangential drift $T=H-gN$. For nonzero scale the reference jump equation says that $(|B_+|^2-|B_-|^2)/2$ is constant along $K$. Writing $T=DK\,v$ and differentiating in direction $v$ gives
+\[
+ B_+\cdot DB_+T=B_-\cdot DB_-T
+\]
+by \lean{MovingMaterialRow}{jump_tangent}. With differentiable curl-free reference fields on the face, only the normal part contributes to the geometric term. Thus \lean{MovingMaterialRow}{material_row} recovers $r_g$ from the material derivatives.
+
+The same drift cancels in the differentiated tangency equation. Write $K_a=\partial_a K$ and $H_a=\partial_a H$. Assume the two moving chart columns have derivatives $H_a$ at time zero, as holds for $K+tH$ by \lean{MovingTangentDerivative}{affine_chart_derivative}. If a trace is tangent for nearby times, its scalar product with the cross product of the columns vanishes. Differentiation on either side gives
+\[
+ (Z+DBH)\cdot(K_1\times K_2)+
+ B\cdot(H_1\times K_2+K_1\times H_2)=0
+\]
+by \lean{MovingTangentDerivative}{tangent_derivative}. No derivative of the moving field's tangential coordinates is needed.
+
+For a solenoidal reference field, the terms involving $H$ are the angular divergence of
+\[
+ \bigl(B\cdot(H\times K_2), B\cdot(K_1\times H)\bigr)
+\]
+by \lean{MovingFluxVariation}{flux_variation}. Write $B=DK\,U$ and $K_1\times K_2=\sigma JN$ with one sign $\sigma$ on the whole chart. The displayed pair is $-\sigma JgU$ (\lean{MovingFluxOrientation}{flux_orientation}, \lean{MovingFluxOrientation}{flux_components}). Cancelling the sign gives
+\[
+ J Z\cdot N=\operatorname{div}_q(JgU)
+\]
+by \lean{MovingFirstTangency}{FirstTangency.datum}. This is the required flux datum for the harmonic variation.
+
+For affine graphs $K+tH$, \lean{MovingSurfaceResponse}{MaterialSide} records the initial value, the material derivative and pointwise tangency for nearby times. With $H$ of class $C^1$, \lean{MovingSurfaceResponse}{MaterialSide.first} gives the differentiated tangency equation. The hypothesis \lean{MovingSurfaceResponse}{FaceVacuum} requires differentiability, zero divergence and zero curl of the reference field along the face.
+
+A useful choice keeps the azimuth $\phi$ fixed. For $R>0$ write $e_\phi=(-\sin\phi,\cos\phi,0)$ and set
+\[
+ V=N-\frac{N\cdot e_\phi}{R}\,\partial_\phi K,\qquad H=gV.
+\]
+Then $V\cdot N=1$ and $V\cdot e_\phi=0$ (\lean{MovingMeridionalGraph}{meridional_normal}, \lean{MovingMeridionalGraph}{meridional_azimuth}). Thus the two cylindrical coordinates $R,z$ can be varied at fixed azimuth with the prescribed normal speed. The transverse field is smooth and periodic by \lean{MovingMeridionalGraph}{meridional_smooth}, \lean{MovingMeridionalGraph}{meridional_first} and \lean{MovingMeridionalGraph}{meridional_second}.
+
+For the two meridional graphs, \lean{MovingGraphResponse}{OnGraphs} requires a vacuum realization whose two parametrizations equal the specified displaced charts. A straight path in spectral coordinates gives the affine chart $K+tH$ by \lean{MovingGraphResponse}{cell_motion}. Along this path the incident field stays fixed. Thus the local realization implies tangency of all four traces (\lean{MovingGraphResponse}{graph_tangent}). Combining tangency with the initial values and the material derivatives gives the response on each face (\lean{MovingGraphResponse}{graph_response}). Theorems \lean{MovingSurfaceResponse}{SurfaceResponse.traces} and \lean{MovingSurfaceResponse}{SurfaceResponse.pressure} now give all four Neumann conditions and both scalar pressure path identities.
+
+The same realization also implies the fixed-surface normal condition along each dipole path. A point dipole is a vacuum field off its centre. Adding its scalar multiple to the base field realizes the perturbed jet on the original open set with the centre deleted (\lean{MovingIncidentRealized}{dipole_vacuum}, \lean{MovingIncidentRealized}{incident_realized}). The displacement is zero, so the realized outer trace is tangent to the original face (\lean{MovingGraphResponse}{OnGraphs.outer_normal}).
+
+Consequently \lean{MovingMaterialEquilibrium}{material_equilibrium} gives the finite winding equilibrium with the two graph identities at the selected parameters. It assumes local vacuum realization on the prescribed graphs, the four $C^1$ trace maps and their material derivative formulas, reference vacuum data and harmonic corrections in the three regions (\lean{MovingGraphResponse}{Corrections}), including finite exterior energy and the additional shell regularity. The geometric and base data and the period, dipole and linked response formulas are still required. The boundary conditions for the corrections follow from the moving traces.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
