@@ -2872,6 +2872,8 @@ public import PlasmaLean.Design.CircularMovingSmoothLiftLinear
 public import PlasmaLean.Design.CircularMovingSmoothLiftBand
 public import PlasmaLean.Design.CircularMovingSmoothLiftSquare
 public import PlasmaLean.Design.CircularMovingOrbitDifference
+public import PlasmaLean.Design.CircularMovingGraphOrientation
+public import PlasmaLean.Design.CircularMovingOrbitDifferenceBound
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

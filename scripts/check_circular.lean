@@ -259,6 +259,8 @@ import PlasmaLean.Design.CircularMovingGraphPiola
 import PlasmaLean.Design.CircularMovingSmoothLiftBand
 import PlasmaLean.Design.CircularMovingSmoothLiftSquare
 import PlasmaLean.Design.CircularMovingOrbitDifference
+import PlasmaLean.Design.CircularMovingGraphOrientation
+import PlasmaLean.Design.CircularMovingOrbitDifferenceBound
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2131,3 +2133,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.damped_extension_band
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.damped_square
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.half_orbit_of_mixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_stack_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.dyadic_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.half_orbit_smooth
