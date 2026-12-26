@@ -251,6 +251,7 @@ import PlasmaLean.Design.CircularMovingGraphMixedShape
 import PlasmaLean.Design.CircularMovingTangentialStack
 import PlasmaLean.Design.CircularMovingGraphClassicalFields
 import PlasmaLean.Design.CircularMovingGraphHarmonicShape
+import PlasmaLean.Design.CircularMovingRegularEquilibrium
 import PlasmaLean.Design.CircularMovingPulledShape
 import PlasmaLean.Design.CircularMovingAtomTrace
 import PlasmaLean.Design.CircularMovingShiftMetric
@@ -2113,3 +2114,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WeakShape.classical_fields
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.harmonic_shape
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.spectral_shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.regular_harmonic_shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.regular_equilibrium

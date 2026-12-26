@@ -2854,6 +2854,13 @@ public import PlasmaLean.Design.CircularMovingGraphPotential
 public import PlasmaLean.Design.CircularMovingGraphClassical
 public import PlasmaLean.Design.CircularMovingGraphHarmonicSides
 public import PlasmaLean.Design.CircularMovingGraphHarmonicShape
+public import PlasmaLean.Design.CircularMovingGraphJetQuartic
+public import PlasmaLean.Design.CircularMovingGraphJetCorrectionTwo
+public import PlasmaLean.Design.CircularMovingGraphJetHarmonicTwo
+public import PlasmaLean.Design.CircularMovingGraphZeroTwo
+public import PlasmaLean.Design.CircularMovingGraphPoissonTwo
+public import PlasmaLean.Design.CircularMovingGraphRecoverGreenTwo
+public import PlasmaLean.Design.CircularMovingRegularEquilibrium
 public import PlasmaLean.Design.CircularMovingMetricOperator
 public import PlasmaLean.Design.CircularMovingPulledEnergy
 public import PlasmaLean.Design.CircularMovingPulledShape

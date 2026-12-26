@@ -7,6 +7,8 @@ module
 
 public import PlasmaLean.Design.CircularMovingGraphGreenMatch
 public import PlasmaLean.Design.CircularMovingGraphWeakLoads
+public import PlasmaLean.Design.CircularMovingGraphZeroTwo
+public import PlasmaLean.Design.CircularMovingGraphRecoverGreenTwo
 
 /-! # Classical representatives up to each side of both interfaces -/
 
@@ -39,24 +41,25 @@ open scoped ShapeCoefficient
 open CoilControl.Newtonian Newtonian.Smooth
 
 def ClassicalField (U : Set Space) (v : gradientSpace U) :=
-  ∃ W : Space → Space, ContDiff ℝ 1 W ∧ W =ᵐ[volume.restrict U] v.val
+  ∃ W : Space → Space, ContDiff ℝ 2 W ∧ W =ᵐ[volume.restrict U] v.val
 
 theorem classical_field (mu : MeasurableSet U) (v : gradientSpace U)
-    (load : ∀ e : Space, ∃ b : Space → ℝ, ContDiff ℝ 3 b ∧ HasCompactSupport b ∧
+    (load : ∀ e : Space, ∃ b : Space → ℝ, ContDiff ℝ 4 b ∧ HasCompactSupport b ∧
       (∀ x ∈ frontier U, fieldDiv (gradient b) x = 0 ∧
-        fderiv ℝ (fieldDiv (gradient b)) x = 0) ∧
+        fderiv ℝ (fieldDiv (gradient b)) x = 0 ∧
+        fderiv ℝ (fderiv ℝ (fieldDiv (gradient b))) x = 0) ∧
       ∀ φ : Space → ℝ, ContDiff ℝ 3 φ → HasCompactSupport φ →
       (∫ x in U, ⟪e,v.val x⟫ * fieldDiv (gradient φ) x) =
         (∫ x in U, b x * fieldDiv (gradient φ) x) -
         (∫ x in U, φ x * fieldDiv (gradient b) x)) : ClassicalField U v := by
-  have coord (j : Fin 3) : ∃ W : Space → ℝ, ContDiff ℝ 1 W ∧
+  have coord (j : Fin 3) : ∃ W : Space → ℝ, ContDiff ℝ 2 W ∧
       W =ᵐ[volume.restrict U] fun x => v.val x j := by
     obtain ⟨b,c,k,z,e⟩ := load (EuclideanSpace.single j 1)
     have m : MemLp (U.indicator (fun x => v.val x j)) 2 volume := by
       apply (memLp_indicator_iff_restrict mu.nullMeasurableSet).mpr
       exact (EuclideanSpace.proj (𝕜 := ℝ) j).comp_memLp v.val
-    obtain ⟨d,kd⟩ := zero_extend c k z
-    exact recover_green mu (m.locallyIntegrable (by norm_num)) c k d kd (by simpa using e)
+    obtain ⟨d,kd⟩ := zero_extend_two c k z
+    exact recover_green_two mu (m.locallyIntegrable (by norm_num)) (c.of_le (by norm_num)) k d kd (by simpa using e)
   choose W c e using coord
   refine ⟨fun x => WithLp.toLp 2 (fun j => W j x),(contDiff_piLp 2).mpr c,?_⟩
   filter_upwards [ae_all_iff.mpr e] with x hx
@@ -82,7 +85,7 @@ theorem WeakShape.classical_fields {n : ℕ} {i o : CurvedFace} {h k : Plane →
     obtain ⟨b,c,kb,_,g⟩ := match_load i oi axis ci ca I e isClosed_empty (empty_disjoint _)
     refine ⟨b,c,kb,fun x hx => g.flat x (frontier_core oi hx),?_⟩
     intro φ d t
-    rw [(data e φ d t).1,green_core i oi axis ci c kb d t,g.pair φ (d.of_le (by norm_num))]
+    rw [(data e φ d t).1,green_core i oi axis ci (c.of_le (by norm_num)) kb d t,g.pair φ (d.of_le (by norm_num))]
   · intro e
     have sep : Disjoint (range i.toTestFace.map) (range o.toTestFace.map) := by
       apply disjoint_left.mpr
@@ -108,13 +111,13 @@ theorem WeakShape.classical_fields {n : ℕ} {i o : CurvedFace} {h k : Plane →
       exact (frontier_shell oi oo hx).elim (f.flat x) (j.flat x)
     · intro φ u t
       rw [(data e φ u t).2.1,green_shell i o oi oo ci co axis nest
-        (show ContDiff ℝ 3 (a+b) from c.add d) (k₁.add k₂) u t,
+        (show ContDiff ℝ 3 (a+b) from (c.add d).of_le (by norm_num)) (k₁.add k₂) u t,
         f.pair φ (u.of_le (by norm_num)),j.pair φ (u.of_le (by norm_num))]
   · intro e
     obtain ⟨b,c,kb,_,g⟩ := match_load o oo base co cc N e isClosed_empty (empty_disjoint _)
     refine ⟨b,c,kb,fun x hx => g.flat x (frontier_exterior oo hx),?_⟩
     intro φ d t
-    rw [(data e φ d t).2.2,green_exterior o oo base co c kb d t,g.pair φ (d.of_le (by norm_num))]
+    rw [(data e φ d t).2.2,green_exterior o oo base co (c.of_le (by norm_num)) kb d t,g.pair φ (d.of_le (by norm_num))]
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

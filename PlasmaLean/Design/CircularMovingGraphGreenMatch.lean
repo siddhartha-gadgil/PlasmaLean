@@ -7,7 +7,7 @@ module
 
 public import PlasmaLean.Design.CircularMovingGraphResponseLoad
 public import PlasmaLean.Design.CircularMovingGraphGreenDomains
-public import PlasmaLean.Design.CircularMovingGraphJetHarmonic
+public import PlasmaLean.Design.CircularMovingGraphJetHarmonicTwo
 public import PlasmaLean.Design.CircularMovingGraphZeroExtend
 
 /-! # Surface gradients as scalar Green boundary data -/
@@ -44,7 +44,8 @@ variable (i : CurvedFace)
 
 structure GreenMatch (b : Space → ℝ) (load : (Space → ℝ) → ℝ) : Prop where
   flat : ∀ x ∈ range i.toTestFace.map, fieldDiv (gradient b) x = 0 ∧
-    fderiv ℝ (fieldDiv (gradient b)) x = 0
+    fderiv ℝ (fieldDiv (gradient b)) x = 0 ∧
+    fderiv ℝ (fderiv ℝ (fieldDiv (gradient b))) x = 0
   pair : ∀ φ : Space → ℝ, ContDiff ℝ 2 φ → load φ = greenLoad i b φ
 
 variable {i o : CurvedFace} {b a : Space → ℝ} {load : (Space → ℝ) → ℝ}
@@ -60,7 +61,8 @@ theorem GreenMatch.localize (h : GreenMatch i b load)
   · intro x hx
     have eq : fieldDiv (gradient a) =ᶠ[𝓝 x] fieldDiv (gradient b) :=
       (e x hx).eventually_nhds.mono d
-    rw [eq.self_of_nhds,eq.fderiv_eq]
+    rw [eq.self_of_nhds,eq.fderiv_eq,(show fderiv ℝ (fieldDiv (gradient a)) =ᶠ[𝓝 x]
+      fderiv ℝ (fieldDiv (gradient b)) from eq.eventually_nhds.mono fun y h => (show fieldDiv (gradient a) =ᶠ[𝓝 y] fieldDiv (gradient b) from h).fderiv_eq).fderiv_eq]
     exact h.flat x hx
   · intro φ c
     rw [h.pair φ c,greenLoad,greenLoad]
@@ -73,7 +75,7 @@ theorem match_load (i : CurvedFace) (oi : i.Outward (core i.R i.z))
     (axis : circle 0 ∈ core i.R i.z) (ci : IsCompact (closure (core i.R i.z)))
     {A : Space → Space} (ca : ContDiff ℝ 9 A) (J : BoundaryCurrent 9 i) (e : Space)
     {K : Set Space} (ck : IsClosed K) (off : Disjoint K (range i.toTestFace.map)) :
-    ∃ b : Space → ℝ, ContDiff ℝ 3 b ∧ HasCompactSupport b ∧ Disjoint K (tsupport b) ∧
+    ∃ b : Space → ℝ, ContDiff ℝ 4 b ∧ HasCompactSupport b ∧ Disjoint K (tsupport b) ∧
       GreenMatch i b (responseLoad i A J e) := by
   let W := coefficient i A J e
   let T := fun q => (i.area q)⁻¹ • W q
@@ -102,7 +104,7 @@ theorem match_load (i : CurvedFace) (oi : i.Outward (core i.R i.z))
     (ct.of_le (by norm_num)).inner ℝ i.normal_analytic.contDiff
   have cg : ContDiff ℝ 8 (fun q => -⟪fieldCurl R (i.toTestFace.map q),i.N q⟫) :=
     ((dc.comp i.ak.contDiff).inner ℝ i.normal_analytic.contDiff).neg
-  obtain ⟨b,cb,kb,dis,t⟩ := i.harmonic_trace cf cg
+  obtain ⟨b,cb,kb,dis,t⟩ := i.harmonic_trace_two cf cg
     (fun p q h => by rw [desc p q h,np p q h]) (fun p q h => by rw [np p q h,h]) ck off
   refine ⟨b,cb.of_le (by norm_num),kb,dis,?_,?_⟩
   · rintro _ ⟨q,rfl⟩

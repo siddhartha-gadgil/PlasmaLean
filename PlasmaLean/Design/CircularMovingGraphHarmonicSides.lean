@@ -66,13 +66,13 @@ private theorem normalize_side (mu : MeasurableSet U) (reg : RegularField n U wo
 
 /-- Given local extension germs at the boundary, an exact weak gradient
 has a classical harmonic representative on the entire closed side. -/
-theorem harmonic_side (mu : MeasurableSet U) (reg : RegularField n U work v)
+theorem harmonic_side_exact (mu : MeasurableSet U) (reg : RegularField n U work v)
     (cw : ContDiff ℝ 1 W) (eq : v.val =ᵐ[volume.restrict U] W)
     (hd : closure (interior U) = D)
     (patch : ∀ u : Space → ℝ, (∀ p ∈ interior U, HasFDerivAt u (innerSL ℝ (W p)) p) →
       ∀ x ∈ frontier (interior U), Patch (interior U) u x)
     (far : IsCompact D ∨ ∃ R : ℝ, 0 < R ∧ {x : Space | R < ‖x‖} ⊆ U) :
-    ∃ a : HarmonicSide D, v.val =ᵐ[volume.restrict U] a.Y := by
+    ∃ a : HarmonicSide D, a.Y = W := by
   have e : v.val =ᵐ[volume.restrict (interior U)] W :=
     eq.filter_mono (ae_mono (Measure.restrict_mono interior_subset le_rfl))
   obtain ⟨u,du⟩ := gradient_potential isOpen_interior interior_subset cw.continuous.continuousOn e
@@ -80,10 +80,20 @@ theorem harmonic_side (mu : MeasurableSet U) (reg : RegularField n U work v)
   have div := rep_div reg.div cw eq
   rw [hd] at df div
   obtain ⟨g,cg,lim,dg⟩ := normalize_side mu reg cw eq hd far cf df
-  refine ⟨⟨g,W,cg,cw,lim,?_,fun x hx => div hx⟩,eq⟩
+  refine ⟨⟨g,W,cg,cw,lim,?_,fun x hx => div hx⟩,rfl⟩
   intro x hx z
   rw [(dg x hx).fderiv]
   rfl
+
+theorem harmonic_side (mu : MeasurableSet U) (reg : RegularField n U work v)
+    (cw : ContDiff ℝ 1 W) (eq : v.val =ᵐ[volume.restrict U] W)
+    (hd : closure (interior U) = D)
+    (patch : ∀ u : Space → ℝ, (∀ p ∈ interior U, HasFDerivAt u (innerSL ℝ (W p)) p) →
+      ∀ x ∈ frontier (interior U), Patch (interior U) u x)
+    (far : IsCompact D ∨ ∃ R : ℝ, 0 < R ∧ {x : Space | R < ‖x‖} ⊆ U) :
+    ∃ a : HarmonicSide D, v.val =ᵐ[volume.restrict U] a.Y := by
+  obtain ⟨a,h⟩ := harmonic_side_exact mu reg cw eq hd patch far
+  exact ⟨a,h.symm ▸ eq⟩
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow
