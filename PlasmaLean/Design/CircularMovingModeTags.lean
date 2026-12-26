@@ -38,22 +38,26 @@ open Frequency CoilControl PhaseData
 
 namespace Frequency
 
+/-- A signed frequency and a choice of surface. -/
 abbrev TwoFaces (S : Finset FaceMode) := Bool × ↥S
 
+/-- Fold signs to compare the decay of real basis elements. -/
 def tag (S : Finset FaceMode) (j : TwoFaces S) := fold j.2.val
 
-private theorem sign_inj {x y : ℤ} (eq : |x| = |y|)
-    (s : decide (0 ≤ x) = decide (0 ≤ y)) : x = y := by
-  by_cases hx : 0 ≤ x
-  · have hy : 0 ≤ y := of_decide_eq_true (s.symm.trans (decide_eq_true hx))
-    simpa [abs_of_nonneg hx,abs_of_nonneg hy] using eq
-  have hy : ¬ 0 ≤ y := of_decide_eq_false (s.symm.trans (decide_eq_false hx))
-  simpa only [abs_of_neg (lt_of_not_ge hx),abs_of_neg (lt_of_not_ge hy),neg_inj] using eq
+private def side (x : ℤ) : Bool := if 0 ≤ x then true else false
 
+private theorem sign_inj {x y : ℤ} (eq : |x| = |y|)
+    (s : side x = side y) : x = y := by
+  unfold side at s
+  split_ifs at s with hx hy hy
+  · simpa [abs_of_nonneg hx,abs_of_nonneg hy] using eq
+  · simpa only [abs_of_neg (lt_of_not_ge hx),abs_of_neg (lt_of_not_ge hy),neg_inj] using eq
+
+/-- At most four choices of signs and two surfaces share a folded frequency. -/
 theorem tag_mult (S : Finset FaceMode) : Multiplicity 8 (tag S) := by
   intro p
   let signs := fun j : TwoFaces S =>
-    (j.1,decide (0 ≤ j.2.val.1),decide (0 ≤ j.2.val.2))
+    (j.1,side j.2.val.1,side j.2.val.2)
   have size : (Finset.univ : Finset (Bool × Bool × Bool)).card = 8 := by simp
   rw [← size]
   apply Finset.card_le_card_of_injOn signs (fun _ _ => Finset.mem_univ _)
@@ -63,9 +67,11 @@ theorem tag_mult (S : Finset FaceMode) : Multiplicity 8 (tag S) := by
   simp only [tag,fold,Prod.mk.injEq] at same
   exact Prod.ext e.1 (Subtype.ext (Prod.ext (sign_inj same.1 e.2.1) (sign_inj same.2 e.2.2)))
 
+/-- Extend one surface's finite coordinate vector by zero. -/
 def onFace {S : Finset FaceMode} (z : TwoFaces S → ℝ) (b : Bool) (k : FaceMode) :=
   if h : k ∈ S then z (b,⟨k,h⟩) else 0
 
+/-- Split a sum on the product into the two surface sums. -/
 theorem sum_faces {S : Finset FaceMode} (z : TwoFaces S → ℝ) (f : FaceMode → ℝ → ℝ) :
     (∑ j, f j.2.val (z j)) =
       (∑ k ∈ S, f k (onFace z false k)) + (∑ k ∈ S, f k (onFace z true k)) := by

@@ -2691,6 +2691,13 @@ public import PlasmaLean.Design.CircularMovingRealCoercivity
 public import PlasmaLean.Design.CircularMovingRealLoad
 public import PlasmaLean.Design.CircularMovingDataMass
 public import PlasmaLean.Design.CircularMovingRealTrials
+public import PlasmaLean.Design.CircularMovingRealRecovery
+public import PlasmaLean.Design.CircularMovingSynthesis
+public import PlasmaLean.Design.CircularMovingWaveBounds
+public import PlasmaLean.Design.CircularMovingSynthesisSmooth
+public import PlasmaLean.Design.CircularMovingSpectralSpace
+public import PlasmaLean.Design.CircularMovingTrialTrace
+public import PlasmaLean.Design.CircularMovingSpectralTrials
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart

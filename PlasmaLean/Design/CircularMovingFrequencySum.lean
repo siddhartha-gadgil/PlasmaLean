@@ -39,7 +39,7 @@ private def weight (n : ℤ) : ℝ := 1 / (1 + |(n : ℝ)|)^2
 private theorem summable_weight : Summable weight := by
   have h : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1)^2) := by
     simpa using (summable_nat_add_iff 1).mpr
-      (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2))
+      (Real.summable_one_div_nat_pow.mpr (by norm_num : 1 < 2))
   apply Summable.of_nat_of_neg
   · simpa [weight,add_comm] using h
   · simpa [weight,add_comm] using h
