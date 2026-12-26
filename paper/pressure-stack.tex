@@ -2051,6 +2051,36 @@ For a variational Neumann problem one can use forms
 \]
 with $Q$ a fixed bounded complex-valued real bilinear form on a real Hilbert space $V$, $A_\nu(t):V\to V$ and $B_\nu(t):H\to V$. If the operator families are $C^N$ at zero and each $A_\nu(0)$ is invertible, smooth inversion and composition give the required differentiability of the forms (\lean{MovingTranslatedEnergy}{translatedForm_smooth}). With the mode bounds and translation law, \lean{MovingOperatorDecay}{neumann_decay} gives the same decay. Applying this argument requires realizing the physical translated energies by such families, proving the operator regularity and invertibility, and checking the mode norms and translation law. These conditions do not follow from the existence of individual vacuum fields.
 
+\paragraph{Recovering angular derivatives from the shape fields.}
+For the half-order coercivity estimate, fix either face $S$ with displacement $h$ and write $X\circ S=\dd S\,U$, $Y\circ S=\dd S\,V$. Since $U,V$ are independent and the area density $J$ is positive, each constant angular vector $d$ admits smooth periodic coefficients $r,s$ with
+\[
+ J(rU+sV)=d
+\]
+by \lean{MovingFrameInverse}{frame_inverse}. Let $Z_-,Z_+$ be the two adjacent shape fields. Taking the angular divergence after multiplication by $h$ and using the two shape trace identities gives
+\[
+ \partial_d h=r\mathcal F(Z_-)+s\mathcal F(Z_+)+Jh\,R_d,\qquad
+ R_d=\partial_U r+\partial_V s
+\]
+by \lean{MovingFrameRecovery}{ShapeTrace.recover}. In particular, no division by a field-line frequency is needed.
+
+Pair this identity with a continuous test $w$ in angular measure (\lean{MovingAngularTest}{ShapeTrace.test}). Let $u,v$ be ambient $C^1$ extensions of $wr,ws$ from this face. Denote the adjacent regions by $D_-,D_+$, in order from inside to outside. For an inner face test require $v$ to vanish on the outer face. For an outer face test require $u$ to vanish on the inner face and $v$ to have compact support. The divergence theorem and Cauchy--Schwarz give, for example,
+\[
+ \left|\int_{\T^2}wr\,\mathcal F(Z_-)\right|^2
+ \le \int_{D_-}|\nabla u|^2\int_{D_-}|Z_-|^2 .
+\]
+The vanishing trace removes the other boundary term in the shell. These estimates are \lean{MovingFluxEnergy}{core_flux_energy}, \lean{MovingFluxEnergy}{shell_inner_flux_energy}, \lean{MovingFluxEnergy}{shell_outer_flux_energy} and \lean{MovingFluxEnergy}{exterior_flux_energy}.
+
+For the displacement pair $x$, the energy $\mathcal E(x,x)$ bounds each volume energy and each area term separately (\lean{MovingAngularBound}{ShapeDerivative.parts_le}). Applying Cauchy--Schwarz also to the remainder gives
+\[
+ \left|\int_{\T^2} w\,\partial_d h\right|^2
+ \le 3\mathcal E(x,x)
+ \left(\int_{D_-}|\nabla u|^2+\int_{D_+}|\nabla v|^2+
+             \int_{\T^2}J|w R_d|^2\right)
+\]
+by \lean{MovingAngularBound}{inner_angular_energy} and \lean{MovingAngularBound}{outer_angular_energy}.
+
+For a Fourier proof of half-order coercivity two steps remain here. One needs extensions bounding the parenthesis by a constant times $\|w\|_{H^{1/2}}^2$ uniformly in the trial dimension. Then tests dual to the two angular derivatives should bound their $H^{-1/2}$ norms. Together with the area term controlling the constant mode this would give the desired $H^{1/2}$ bound on the displacement. The tested inequalities alone do not yet give this uniform estimate in Lean.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
