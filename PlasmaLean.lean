@@ -2582,6 +2582,17 @@ public import PlasmaLean.Design.CircularMovingTransportNeumann
 public import PlasmaLean.Design.CircularMovingWeakDipole
 public import PlasmaLean.Design.CircularMovingNeumannSeries
 public import PlasmaLean.Design.CircularMovingWeakVariation
+public import PlasmaLean.Design.CircularMovingEnergyGradientMollify
+public import PlasmaLean.Design.CircularMovingEnergyGradientEstimate
+public import PlasmaLean.Design.CircularMovingEnergyGradientLocal
+public import PlasmaLean.Design.CircularMovingEnergyGradient
+public import PlasmaLean.Design.CircularMovingShellTest
+public import PlasmaLean.Design.CircularMovingShapeZero
+public import PlasmaLean.Design.CircularMovingRowPressure
+public import PlasmaLean.Design.CircularMovingEnergyCurl
+public import PlasmaLean.Design.CircularMovingWeakPair
+public import PlasmaLean.Design.CircularMovingWeakAdjoint
+public import PlasmaLean.Design.CircularMovingWeakPressure
 public import PlasmaLean.Design.CircularMovingStrong
 public import PlasmaLean.Design.CircularMovingTrace
 public import PlasmaLean.Design.CircularSmoothChart
