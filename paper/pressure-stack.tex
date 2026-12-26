@@ -2213,7 +2213,29 @@ For displacement order $s=t+1$ the load estimate now follows whenever the densit
 \[
  \sum_{k\in S}r_k^{2t}|\widehat f(k)|^2=\sum_{k\in S}u_k^2\le\|u\|^2.
 \]
-Enlarging $S$ to $S\cup(-S)$ gives the inequality for arbitrary finite sets (\lean{MovingSpectralLoads}{loadMass_synthesis_eq}, \lean{MovingSpectralLoads}{loadMass_synthesis}). For two faces the sum is bounded by the combined squared Hilbert norm (\lean{MovingSpectralLoads}{loadMass_height}). Applying this to the area pairing requires representing the densities \emph{after} multiplication by the area factors at order $t$. Coverage of smooth tests, the physical shape data, trace products and matrix decay still require proof.
+Enlarging $S$ to $S\cup(-S)$ gives the inequality for arbitrary finite sets (\lean{MovingSpectralLoads}{loadMass_synthesis_eq}, \lean{MovingSpectralLoads}{loadMass_synthesis}). For two faces the sum is bounded by the combined squared Hilbert norm (\lean{MovingSpectralLoads}{loadMass_height}). Applying this to the area pairing requires representing the densities \emph{after} multiplication by the area factors at order $t$.
+
+\paragraph{Smooth test functions and multipliers.}
+Let $F_k(h)$ denote the real load above. For smooth periodic $h$, integration by parts gives
+\[
+ F_k((a\partial_1+\partial_2)h)=(ak_1+k_2)F_{-k}(h)
+\]
+by \lean{MovingSpectralDecay}{realLoad_along}. Taking $a=0,1$ controls both coordinates, so iteration bounds $r_k^n|F_k(h)|$ for every $n$ (\lean{MovingSpectralDecay}{realLoad_decay}). In particular $(r_k^t F_k(h))_k$ is square summable for every integer $t\ge0$ (\lean{MovingSpectralDecay}{realLoad_summable}). For $t\ge4$, dividing this sequence by $(2\pi)^2$ and synthesizing recovers $h$ by uniqueness of the loads (\lean{MovingSpectralInversion}{realLoad_unique}, \lean{MovingSpectralInversion}{synthesis_inversion}). This proves coverage of smooth tests.
+
+For continuous periodic $h$, membership in the range of $H_t$ is equivalent to $(r_k^t\widehat h(k))_k\in\ell^2$ (\lean{MovingComplexLoads}{synthesis_iff_complex}). For smooth periodic $g$ the corresponding sequence is in $\ell^1$ (\lean{MovingComplexLoads}{loadCoeff_summable}). Expand $g$ using inversion. Uniform summability allows multiplication by $h$ and integration term by term, giving
+\[
+ \widehat{gh}(k)=\sum_j\widehat g(j)\widehat h(k-j)
+\]
+by \lean{MovingProductCoeff}{loadCoeff_product}. Since $r_k\le r_j r_{k-j}$, the weighted convolution of these $\ell^1$ and $\ell^2$ data is square summable (\lean{MovingSpectralConvolution}{weighted_convolution}). Thus multiplication by $g$ preserves the range of $H_t$ (\lean{MovingSmoothMultiplier}{smooth_multiplier}). On each curved face the jump coefficient $\kappa$ in the compact shift and the area density $J$ in the load are smooth and periodic (\lean{MovingSmoothArea}{jump_smooth}, \lean{MovingSmoothArea}{jump_periodic}, \lean{MovingFace}{area_smooth}, \lean{MovingSmoothArea}{area_periodic}). Hence all four multipliers preserve the pressure space without further hypotheses. In particular \lean{MovingSurfaceValues}{area_load} realizes the density $\ell J H_t y$ at order $t$, so the preceding load estimate applies.
+
+\paragraph{Conditional equilibrium in spectral coordinates.}
+Take pressure rows at order $r\ge5$ and displacements at order $r+1$. The displacement maps are faithful and give periodic $C^2$ functions (\lean{MovingSurfaceValues}{values_faithful}, \lean{MovingSurfaceValues}{values_regular}). With the row evaluations equal to $H_r$, \lean{MovingSpectralEquilibrium}{spectral_equilibrium} applies the product estimates to the physical form $A=\ell\mathcal E$. It retains the matrix hypothesis
+\[
+ |A_{jk}|R(\nu_j,\nu_k)^{r+5}\le C\min(r_j,r_k)
+\]
+uniformly over square truncations, where $A_{jk}$ uses the two reconstructed coordinate vectors. The proof derives symmetry and the energy identity from the shape fields and their trace variation formulas.
+
+The conclusion is the finite winding equilibrium on the complement of the closed tubes, with both pressure jumps and parameters in the prescribed neighbourhood. It still requires the geometric and incident data, the marked irrational surface, base jumps and reference traces, trace products with $C^1$ field maps, classical shape data with shell regularity and motion identities, the specified period, dipole and link responses, and local vacuum realization. In particular the multiplier argument supplies no construction of those vacuum maps or proof of the matrix estimate.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
