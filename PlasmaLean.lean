@@ -2925,6 +2925,12 @@ public import PlasmaLean.Design.CircularMovingGraphWindowIntegral
 public import PlasmaLean.Design.CircularMovingGraphLocalSides
 public import PlasmaLean.Design.CircularMovingGraphStackRecovery
 public import PlasmaLean.Design.CircularMovingOrbitDescent
+public import PlasmaLean.Design.CircularMovingGraphRecoveredVacuum
+public import PlasmaLean.Design.CircularMovingGraphInteriorCurl
+public import PlasmaLean.Design.CircularMovingGraphRecoveredNormal
+public import PlasmaLean.Design.CircularMovingGraphRecoveredSides
+public import PlasmaLean.Design.CircularMovingGraphStackClassical
+public import PlasmaLean.Design.CircularMovingOrbitJacobian
 public import PlasmaLean.Design.CircularMovingGraphLocalPoisson
 public import PlasmaLean.Design.CircularMovingGraphLocalRecover
 public import PlasmaLean.Design.CircularMovingMetricOperator
