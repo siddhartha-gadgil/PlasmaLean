@@ -2185,7 +2185,21 @@ In particular $F_{b,0}=\int_{\T^2} f_b$. By \lean{MovingRealLoad}{realLoad_cell}
 \]
 Thus the load estimate requires a uniform bound on the right hand side over trial sets for each fixed $y$.
 
-The theorem \lean{MovingRealTrials}{DerivativeBounds.of_real_fourier} combines these facts for $s\ge2$. It assumes mutually inverse trial coordinates and reconstruction realizing these heights, shape data for every displacement, the symmetric energy identity, the two norm comparisons, the matrix decay estimate in folded labels and the stated load hypotheses. It forms the trial matrix by evaluating $A$ on reconstructed coordinate vectors (\lean{MovingRealCoercivity}{trialMatrix_pair}) and derives the derivative bounds without a separate coercivity assumption. Constructing the spaces and shape data and proving the physical norm, decay and load estimates remain open.
+The theorem \lean{MovingRealTrials}{DerivativeBounds.of_real_fourier} combines these facts for $s\ge2$. It assumes mutually inverse trial coordinates and reconstruction realizing these heights, shape data for every displacement, the symmetric energy identity, the two norm comparisons, the matrix decay estimate in folded labels and the stated load hypotheses. It forms the trial matrix by evaluating $A$ on reconstructed coordinate vectors (\lean{MovingRealCoercivity}{trialMatrix_pair}) and derives the derivative bounds without a separate coercivity assumption.
+
+\paragraph{A concrete Hilbert scale.}
+Use $\mathcal H=\ell^2(\{0,1\}\times\mathbb Z^2;\mathbb R)$ at each order $s$, with physical coordinates $z_{b,k}=r_k^{-s}x_{b,k}$ for $x\in\mathcal H$. The inclusion $T$ from order $s$ to order $s-1$ divides $x_{b,k}$ by $r_k$. It is injective and compact by finite frequency truncation (\lean{MovingSpectralSpace}{inclusion_injective}, \lean{MovingSpectralSpace}{inclusion_compact}). For a finite symmetric set $S$ let $U_S z$ have entries $r_k^s z_{b,k}$ on $S$ and zero elsewhere. Reading the coordinates recovers $z$ (\lean{MovingSpectralSpace}{read_build}). For $s\ge2$,
+\[
+ \|U_S z\|^2=\sum_{b,k}r_k^{2s}z_{b,k}^2,\qquad
+ \|T U_S z\|^2=\sum_{b,k}w_k^2 z_{b,k}^2
+\]
+by \lean{MovingSpectralSpace}{build_norm} and \lean{MovingSpectralSpace}{inclusion_build_norm}.
+
+Synthesize $h_{s,b}(x)$ as the real part of the Fourier series with coefficients $a_k$ above on face $b$. On the trial range this gives exactly the real polynomial (\lean{MovingTrialTrace}{height_build}), from which $z_{b,k}$ can also be read by dividing its real load by $(2\pi)^2$ (\lean{MovingRealRecovery}{realLoad_realPoly}). Moreover $h_{s,b}(Tx)=h_{s+1,b}(x)$ by \lean{MovingTrialTrace}{height_inclusion}. For $s\ge4$ the uniform majorant $2\|x\|r_k^{-4}$ gives continuous periodic traces with bounded point evaluation (\lean{MovingSynthesis}{harmonicTerm_bound}, \lean{MovingSynthesis}{synthesis_continuous}, \lean{MovingSynthesis}{synthesis_periodic}, \lean{MovingSynthesis}{evaluate}). Each derivative of order $j$ costs at most $r_k^j$ on a single wave (\lean{MovingWaveBounds}{faceWave_mul_bound}). Thus $s\ge m+4$ suffices for $C^m$ traces by \lean{MovingSynthesisSmooth}{synthesis_smooth}, in particular $s\ge6$ for $C^2$.
+
+For $s\ge2$ and any sequence of symmetric finite sets $S_n$, \lean{MovingSpectralTrials}{DerivativeBounds.of_spectral} gives the derivative bounds on $P_n=\operatorname{ran}U_{S_n}$ with this $T$, assuming the same geometry, shape data on the full space, symmetric energy identity, matrix decay and load conditions. The finite trial argument at $s=2$ makes no claim of $C^2$ regularity for arbitrary sequences.
+
+To apply the paired equilibrium theorem one must still relate the combined Hilbert norm to the maximum norm on the product of the two face spaces and transport the operators and estimates. One also needs faithful evaluation on the full spaces, the required coverage of smooth tests, a suitable exhausting trial family, and the weighted load bound for the actual densities including the area factors. The physical shape data, trace products and matrix estimates remain to be constructed or verified.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
