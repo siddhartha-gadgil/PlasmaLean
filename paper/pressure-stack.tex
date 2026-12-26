@@ -1965,6 +1965,38 @@ The strong norm bound supplies a weak cluster point $z$ in the product of the tw
 
 For any energy Cauchy sequence $u_n$ with $A(x,u_n)\to f_y(x)$ for every $x$, the energy limit in the completion must equal the image of $z$, by density. This proves the required regularity (\lean{MovingEnergyStrong}{energy_strong}, \lean{MovingEnergyStrong}{EnergyRegular.of_solution}). Consequently \lean{MovingGalerkinEquilibrium}{galerkin_equilibrium} yields the same conditional weak equilibrium with the trial bound for every load in place of the regularity hypothesis. Choosing the physical spaces and trial subspaces and proving that bound remain open in Lean.
 
+\paragraph{A derivative test for the Galerkin bound.}
+Let $T=E_1\times E_2$ be the compact inclusion into the product of the row spaces. For any $k\ge0$ there is $C_k\ge0$ such that
+\[
+ k\|Tz\|^2\le \tfrac12\|z\|^2+C_k A(z,z).
+\]
+Indeed if this failed we could choose unit vectors $z_m$ with $A(z_m,z_m)\to0$ while $Tz_m$ stays away from zero. Take a convergent subsequence of $Tz_m$ with limit $u$. For every $x$ we have $\mathcal B(x,Tz_m)=\mathcal B(z_m,Tx)\to0$ by the load estimate. Continuity and separation imply $u=0$, a contradiction (\lean{MovingEhrling}{ehrling_limit_sq}, \lean{MovingPressureInterpolation}{pressure_interpolation}).
+
+Choose maps $D_n$ with $D_n^2z\in P_n$ for $z\in P_n$. With $D=D_n$ suppose on each trial space that
+\begin{align*}
+ \|z\|^2&\le a A(Dz,Dz)+b\|Tz\|^2,\\
+ A(Dz,Dz)-A(D^2z,z)&\le c\|Tz\|^2,\\
+ \mathcal B(D^2z,y)&\le d_y\|z\|
+\end{align*}
+for nonnegative $a,b,c$ independent of $n$ and a constant $d_y$ for each fixed load, also independent of $n$ (\lean{MovingDerivativeBounds}{DerivativeBounds}). Test the finite equation with $D^2z_n$. The three estimates give
+\[
+ \|z_n\|^2\le a d_y\|z_n\|+(b+ac)\|Tz_n\|^2 .
+\]
+Taking $k=b+ac$ in the preceding interpolation estimate and using the energy bound on $z_n$ yields the uniform displacement bound (\lean{MovingDerivativeTest}{TrialBound.of_derivative}, \lean{MovingDerivativeBounds}{DerivativeBounds.trial}).
+
+There is a sufficient finite matrix test for the second inequality. In real coordinates on a trial space suppose $A$ has symmetric matrix $(A_{ij})$ and $D$ is diagonal with entries $d_i$. Symmetrizing the sum gives \lean{MovingDoubleCommutator}{double_commutator},
+\[
+ A(Dz,Dz)-A(D^2z,z)=-\tfrac12\sum_{i,j} A_{ij}(d_i-d_j)^2 z_i z_j .
+\]
+For positive weights $w_i$ it therefore suffices that
+\[
+ \sup_i\sum_j \frac{|A_{ij}|(d_i-d_j)^2}{w_iw_j}\le 2c,\qquad
+ \sum_i(w_i z_i)^2\le\|Tz\|^2 .
+\]
+Indeed $2|w_i z_i w_j z_j|\le (w_i z_i)^2+(w_j z_j)^2$ and symmetry bound the absolute error by $c\sum_i(w_i z_i)^2$ (\lean{MovingDoubleCommutator}{double_commutator_bound}, \lean{MovingDerivativeBounds}{mode_error}).
+
+The theorem \lean{MovingDerivativeEquilibrium}{derivative_equilibrium} uses the three estimates in the conditional equilibrium construction. For the physical problem one must choose the spaces, trial subspaces and tests, prove coercivity and the differentiated load estimate, and control the commutator uniformly as the trial spaces grow. The weighted row sum is one way to prove the latter bound. The assumptions on the vacuum realization and the shape and control variations remain.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
