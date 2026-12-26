@@ -1886,4 +1886,34 @@ Now take
 \]
 as in \lean{MovingPairingProduct}{pairingProduct_apply}. Test one face at a time, setting the other component to zero. The displacement tests separate rows and the row tests separate displacements by the same argument with the factors exchanged. Faithfulness and $\ell>0$ give nondegeneracy on the product spaces (\lean{MovingPairingProduct}{pairingProduct_tests}). The equilibrium theorem thus uses the concrete pairing throughout, including in the alternative involving the right parametrix. It retains the hypotheses on the operator estimates, trace realization, shape and control variations.
 
+\paragraph{A weak solution for a shifted operator.}
+Here is a sufficient condition for the first index argument. Suppose $M:\mathcal X\to\mathcal Y$ is an operator norm limit of finite rank maps. Let $J:\mathcal X\to\mathcal H$ be linear and injective into a real Hilbert space. For some $\sigma\ne0$ assume
+\[
+ \mathcal B(x,(L-M)z)=\sigma\langle Jz,Jx\rangle,\qquad
+ |\mathcal B(x,y)|\le C_y\|Jx\|.
+\]
+Then $Jx\mapsto\sigma^{-1}\mathcal B(x,y)$ extends to a bounded functional on $\overline{J\mathcal X}$. Its Riesz representative $w$ solves
+\[
+ \langle w,Jx\rangle=\sigma^{-1}\mathcal B(x,y)\qquad(x\in\mathcal X)
+\]
+by \lean{MovingEnergyShift}{energy_solution}. The remaining regularity hypothesis is that each such $w$ belongs to $J\mathcal X$ itself. Writing $w=Jz$ and using separation of rows gives $(L-M)z=y$. Injectivity follows by testing with $x=z$, so the bounded inverse theorem gives the isomorphism required by \lean{MovingEnergyShift}{PressureEstimates.of_energy}. The factor $\sigma$ allows either sign of the form. Neither the representation of the physical form by this inner product nor the regularity implication follows from the weak existence argument.
+
+\paragraph{Freezing the two fields at one point.}
+To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
+\[
+ a=-\frac{v\cdot X}{|v|}e^{|v|n\cdot x}\sin\alpha,\qquad
+ b=\frac{v\cdot Y}{|v|}e^{-|v|n\cdot x}\sin\alpha
+\]
+are harmonic and decay on rays into $n\cdot x<0$ and $n\cdot x>0$ respectively (\lean{MovingHalfSpace}{harmonic}, \lean{MovingHalfSpace}{ray_decay}). The outward normal derivative on each half-space multiplies the boundary mode by $|v|$ (\lean{MovingHalfSpace}{dirichlet_neumann}, \lean{MovingHalfSpace}{neumann_dirichlet}). Using the same normal $n$ for both potentials gives
+\[
+ \partial_n a=\partial_X h,\qquad \partial_n b=\partial_Y h,\qquad
+ \partial_X a-\partial_Y b=-\frac{(v\cdot X)^2+(v\cdot Y)^2}{|v|}h
+\]
+on the plane (\lean{MovingHalfSpace}{frozen_pair}). This is a calculation for individual modes with constant coefficients. Passing to the curved vacuum domains and estimating the remainder is necessary to identify the principal symbol of the actual pressure derivative.
+
+\paragraph{A concrete trace product.}
+A real normed commutative algebra $\mathcal A$ with faithful bounded point evaluations preserving products and the unit and yielding continuous periodic functions supplies vector traces in $\mathcal A^3$. The dot product $\sum_{k=1}^3 f_k g_k$ is bounded bilinear (\lean{MovingAlgebraTrace}{dot_apply}, \lean{MovingAlgebraTrace}{product}). If every smooth periodic scalar test is represented, this construction includes the two reference fields on each face (\lean{MovingAlgebraTrace}{represent_field}, \lean{MovingAlgebraTrace}{reference}).
+
+For example, take $\mathcal A=C((\mathbb R/2\pi\mathbb Z)^2,\mathbb R)$ in the uniform norm. Every continuous periodic function descends through the quotient map (\lean{MovingAlgebraTrace}{wrap_quotient}, \lean{MovingAlgebraTrace}{represent}), giving the scalar test assumption by \lean{MovingAlgebraTrace}{coversTests}. This example realizes the multiplication, evaluation and reference traces. It does not show that the moving vacuum solutions depend differentiably on the parameters in spaces suitable for the operator estimates.
+
 This construction permits a reduced edge pressure. The thickness of the annulus was selected for magnetic stability and can be very small. The two-volume heat solution at equal pressure does not automatically apply here.
