@@ -2937,6 +2937,12 @@ public import PlasmaLean.Design.CircularMovingGraphSegmentCorrection
 public import PlasmaLean.Design.CircularMovingOrbitCost
 public import PlasmaLean.Design.CircularMovingOrbitUniform
 public import PlasmaLean.Design.CircularMovingOrbitProfile
+public import PlasmaLean.Design.CircularMovingGraphFarField
+public import PlasmaLean.Design.CircularMovingGraphTransportGradient
+public import PlasmaLean.Design.CircularMovingGraphExteriorHarmonic
+public import PlasmaLean.Design.CircularMovingOrbitTensor
+public import PlasmaLean.Design.CircularMovingOrbitGraph
+public import PlasmaLean.Design.CircularMovingOrbitCollar
 public import PlasmaLean.Design.CircularMovingGraphLocalPoisson
 public import PlasmaLean.Design.CircularMovingGraphLocalRecover
 public import PlasmaLean.Design.CircularMovingMetricOperator
