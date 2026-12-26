@@ -289,6 +289,10 @@ import PlasmaLean.Design.CircularMovingOrbitRecovery
 import PlasmaLean.Design.CircularMovingGraphIncident
 import PlasmaLean.Design.CircularMovingGraphSharpIncident
 import PlasmaLean.Design.CircularMovingGraphVectorTraces
+import PlasmaLean.Design.CircularMovingGraphNormalized
+import PlasmaLean.Design.CircularMovingGraphPressureComponent
+import PlasmaLean.Design.CircularMovingOrbitTraceObservation
+import PlasmaLean.Design.CircularMovingOrbitMultiply
 import PlasmaLean.Design.CircularMovingOrbitGenerator
 import PlasmaLean.Design.CircularMovingOrbitDomain
 import PlasmaLean.Design.CircularMovingOrbitTraceStack
@@ -2214,3 +2218,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.chart_dual
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.rebuild_smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.regular_presented
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.normalized_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.tangential_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.tangential_material
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.spectral_rows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.RegularOrbit.matrix_mul
