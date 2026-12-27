@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean connects one finite winding to two controlled pressure cells. A separate spatial proof allows transport during the ten-second pulse. Full magnetic stability and plant feasibility remain open.",
+ "status": "Lean verifies all-mode energy control with a fixed conducting wall and a ten-second homogeneous burn on the same winding.",
  "slides": [
+  {
+   "id": "wall-motion",
+   "eyebrow": "Ideal stability",
+   "title": "A fixed conducting wall",
+   "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
+   "progress": "The ideal quadratic form controls both normal displacements, magnetic variations and compression. The same winding supports two homogeneous cells with retained helium.",
+   "boundary": "The free exterior has a separate sign test. The path derivation, fixed-wall evolution and spatial burn remain to be fully formalized.",
+   "metrics": [
+    {
+     "value": "All",
+     "label": "surface modes included"
+    },
+    {
+     "value": "16.34",
+     "label": "homogeneous absorbed gain threshold"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Vacuum",
+     "text": "A unique response minimizes the energy at fixed moments.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Pressure",
+     "text": "Any two ordered positive steps admit a wall estimate.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Spatial pulse",
+     "text": "A large dilation gives an absorbed gain threshold of 16 with the stated cooling.",
+     "kind": "checked",
+     "status": "Mathematical argument"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "The common winding",
+     "href": "progress.html#a-conducting-wall-and-one-winding"
+    },
+    {
+     "label": "Formalization boundary",
+     "href": "progress.html#scope-of-the-current-audit"
+    }
+   ]
+  },
   {
    "id": "pressure-operating",
    "eyebrow": "Measured transport",

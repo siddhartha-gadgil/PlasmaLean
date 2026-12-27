@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · Lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. The kinetic estimates are informal. The model assumes prescribed magnetic fields, cooling and wall limits.",
+    "section": "Evidence updated 2026-12-27 · The proof controls both pressure surfaces and the least-energy vacuum response. A separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. The engineering requirements remain open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "A fixed conducting wall",
+    "section": "Progress slideshow",
+    "url": "slides.html#wall-motion",
+    "text": "a fixed conducting wall the two pressure surfaces may move and the plasma can slip tangentially. the initial flux at the wall stays fixed. the ideal quadratic form controls both normal displacements, magnetic variations and compression. the same winding supports two homogeneous cells with retained helium."
   },
   {
     "title": "Pressure and ten seconds of operation",
@@ -7980,6 +7986,24 @@
     "text": "27 december 2026 — verify the retained helium reference pulse on the corrected winding implementation plan"
   },
   {
+    "title": "27 December 2026 — Control both reference heights and test tangential perturbations by closed forms",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-control-both-reference-heights-and-test-tangential-perturbations-by-closed-forms",
+    "text": "27 december 2026 — control both reference heights and test tangential perturbations by closed forms implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Select the corrected winding with the conducting wall and both height bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-select-the-corrected-winding-with-the-conducting-wall-and-both-height-bounds",
+    "text": "27 december 2026 — select the corrected winding with the conducting wall and both height bounds implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove all-mode positivity for a conducting wall on the retained winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-all-mode-positivity-for-a-conducting-wall-on-the-retained-winding",
+    "text": "27 december 2026 — prove all-mode positivity for a conducting wall on the retained winding implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8173,9 +8197,15 @@
   },
   {
     "title": "Verified progress",
-    "section": "Lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. The kinetic estimates are informal. The model assumes prescribed magnetic fields, cooling and wall limits.",
+    "section": "The proof controls both pressure surfaces and the least-energy vacuum response. A separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. The engineering requirements remain open.",
     "url": "progress.html",
-    "text": "verified progress lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. the kinetic estimates are informal. the model assumes prescribed magnetic fields, cooling and wall limits."
+    "text": "verified progress the proof controls both pressure surfaces and the least-energy vacuum response. a separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. the engineering requirements remain open."
+  },
+  {
+    "title": "A conducting wall and one winding",
+    "section": "Verified progress",
+    "url": "progress.html#a-conducting-wall-and-one-winding",
+    "text": "a conducting wall and one winding verified progress"
   },
   {
     "title": "Coil pressure and the initial distribution",

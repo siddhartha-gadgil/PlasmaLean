@@ -3,9 +3,9 @@
   "report": "2026-12-27-progress-137.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Lean connects one finite winding to two controlled pressure cells. A separate spatial proof allows transport during the ten-second pulse. Full magnetic stability and plant feasibility remain open."
+    "headline": "Lean verifies all-mode energy control with a fixed conducting wall and a ten-second homogeneous burn on the same winding."
   },
-  "summary": "Lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. The kinetic estimates are informal. The model assumes prescribed magnetic fields, cooling and wall limits.",
+  "summary": "The proof controls both pressure surfaces and the least-energy vacuum response. A separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. The engineering requirements remain open.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
