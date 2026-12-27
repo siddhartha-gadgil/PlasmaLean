@@ -4044,7 +4044,11 @@ $J(v\cdot n)$ on this set, where $J$ is the surface area factor
 Both corrected pressure tori satisfy the grazing and outward chart
 hypotheses for their enclosed domains
 (\lean{MovingGraphCoilWallExists}{coil_equilibrium_wall}).
-The global field regularity required for flight is a separate hypothesis.
+In the inner domain a compactly supported $C^1$ extension agrees exactly
+with the realized field. Throughout the larger domain, which includes
+the current sheet, uniformly bounded smooth fields of compact support
+converge pointwise and in $L^1$ to the piecewise field
+(\lean{MovingGraphCoilSmooth}{field_smooth_prescription}).
 
 For finitely many species at common $T>0$, set
 $M_s=b_s e^{-e_s/T}$, $b_s>0$, and $G_s(f)=T[h(f,M_s)-M_s]$.
@@ -4062,6 +4066,16 @@ The modal potential vanishes on exit, so escaped particles leave no
 terminal charge moment. The midpoint identity cancels kinetic work
 against the field energy change. The subtraction of $M_s$ accounts for
 the vacuum reference term at the wall.
+
+With compactly supported grounded modes,
+\lean{MovingGraphCoilMesh}{coil_equilibrium_mesh} iterates these flights
+at fixed step size for the exact inner extension and each outer
+approximation. Intervening velocity updates must preserve species masses
+and the charge moment and supply a nonnegative lower bound on free energy
+dissipated. At every step surviving mass plus cumulative loss equals
+initial mass per species. Remaining free energy plus accumulated wall
+terms and dissipation bounds is at most the initial free energy.
+Passage to continuous time is separate.
 
 \paragraph{Absorption with self-consistent electric field (paper proofs).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/49e65ad8dd349cb310951fbafe6053ca22a3194d/notes/theory/circular-absorbing-vpfp.md}{N-459, Theorems 1--4}
@@ -4118,8 +4132,11 @@ estimate justifies exact kinetic balances including internal exit energy.
 For full Poisson feedback, local total energy includes the electric field
 and the bath exchange term. With only angular scattering this source
 vanishes, giving normalized signed total flux $O(a\sqrt\sigma)$ uniformly
-over internal regions and time subintervals. This allows cancellation
-and leaves smallness of internal first-exit energy open.
+over internal regions and time subintervals. Lean derives the cutoff
+limit and bound in (E8) given the source-free weak balance, entropy,
+field energy, reference moment and launch bounds
+(\lean{MovingGraphCellFluxEnergy}{signed_flux}). The signed flux allows
+cancellation and leaves smallness of internal first-exit energy open.
 The estimates require no magnetic geometry. They establish neither magnetic
 advantage nor coupling to interface motion.
 
