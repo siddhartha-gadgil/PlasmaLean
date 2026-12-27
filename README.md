@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Thermal pressure and a finite burn](notes/theory/circular-isobaric-burn.md) (27 December).** Lean verifies a neutral three-species launch on the [finite-coil pressure domains](PlasmaLean/Design/CircularMovingGraphGasLaunchCoil.lean). A separate [controlled-cell theorem](PlasmaLean/Design/CircularMovingGraphBurnPerformance.lean) derives fuel temperatures and gain relative to absorbed startup and auxiliary heat under supplied reaction and cooling assumptions. The [vessel comparison](notes/theory/circular-reacting-kinetics.md) is informal. A common C1–C5 design and net electrical gain remain open.
+
 **[Circular vacuum axis in Lean](notes/theory/circular-formalization.md) (21 December, Q-41).** The circular vacuum field, periodic axis, nonresonant linearized equation and integral control selection compile in Lean. Physical return-map twist and confinement remain open.
 **Can several angular corrections work everywhere on the shaped wall? (21 December, N-454).** For sufficiently weak shaping in the fixed degree-five family, no position-independent zonal retuning with the specified second time trace can meet third reflection, scalar force balance and the heat cap. Arbitrary cubic changes preserving that trace are covered. [Proof and scope](notes/theory/shaped-wall-third-wall-rank.md)
 

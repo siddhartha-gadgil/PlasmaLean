@@ -1,8 +1,60 @@
 {
- "updated": "2026-12-22",
- "report": "2026-12-22-progress-136.md",
- "status": "Embedded C1 holds for the circular, rational and Dommaschk vacuum constructions. The circular heat balance is conditional on supplied model laws. Device-scale confinement and operation remain open.",
+ "updated": "2026-12-27",
+ "report": "2026-12-27-progress-137.md",
+ "status": "Lean matches a neutral kinetic launch to a finite-coil pressure equilibrium. A separate reacting cell theorem gives conditional thermal and gain margins. The five conditions on one device remain open.",
  "slides": [
+  {
+   "id": "kinetic-pressure-burn",
+   "eyebrow": "Thermal performance",
+   "title": "A pressure-matched launch and a controlled burn",
+   "lead": "The initial plasma pressure agrees with the two-cell magnetic equilibrium. The reacting cell calculation makes additional assumptions.",
+   "progress": "Lean proves the gain inequalities from the launch moments, differential equations and local control laws.",
+   "boundary": "External interval checks supply the reaction moments. Cooling and exhaust are prescribed. Net electric output remains open.",
+   "metrics": [
+    {
+     "value": "9.75–10 s",
+     "label": "modeled duration"
+    },
+    {
+     "value": "15 keV",
+     "label": "initial temperature"
+    },
+    {
+     "value": ">13.08",
+     "label": "fusion energy over absorbed input"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Initial pressure",
+     "text": "Three neutralizing species have the prescribed pressure tensor.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Fuel",
+     "text": "Both fuel temperatures exceed 11.4 keV on the supplied trajectory.",
+     "kind": "checked",
+     "status": "Conditional theorem"
+    },
+    {
+     "title": "Heat removal",
+     "text": "The ability to remove heat throughout the plasma still needs a physical model.",
+     "kind": "next",
+     "status": "Open"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Thermal assumptions and checks",
+     "href": "progress.html#charged-heat-and-a-finite-burn"
+    },
+    {
+     "label": "Scope of the Lean audit",
+     "href": "progress.html#scope-of-the-current-audit"
+    }
+   ]
+  },
   {
    "id": "circular-island",
    "eyebrow": "Finite coils",
