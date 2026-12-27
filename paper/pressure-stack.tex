@@ -3405,6 +3405,34 @@ for every embedded torus in the periodic $C^2$ class used here. This includes th
 
 Indeed, the frontier of each such core lies in the image of a Lipschitz map from the angular square by \lean{MovingGraphLayerCore}{core_square}. After dilation write $K$ for its Lipschitz constant. For $0<r\le1$, a grid covers the image by at most $(2\pi+1)^2/r^2$ balls of radius $(K+1)r$, by \lean{MovingGraphLayerGrid}{layer_grid}. Increasing the radii to $(K+2)r$ covers the inner layer of width $r$. Summing the ball volumes gives a bound proportional to $r$, and for $r>1$ the volume of $D$ suffices. See \lean{MovingGraphLayerCover}{layer_of_square} and \lean{MovingGraphLayerScaled}{scaled_core_layer}. The common thermal history therefore applies to every such $D$ by \lean{MovingGraphLayerScaled}{ThermalHistory.core_rates}. These tests require no field tangency on the control surfaces. They yield neither a foliation by magnetic tori nor a pointwise normal flux.
 
+\paragraph{The interior continuity equation.}
+Between turns the surviving population has a weak current determined by the same velocity distribution. Use physical coordinates, write $U$ for the finite-volume open absorbing cell and prescribe an initial number density $\rho\ge0$. Write $p_T$ for the deficit at time $T=nh+t$, $0<t<h$, and put
+\[
+ d(T,x)=\frac{\rho}{M_0}\int (1-p_T(x,v))\,d\nu_0(v),\qquad
+ j(T,x)=\frac{\rho}{M_0}\int v(1-p_T(x,v))\,d\nu_0(v).
+\]
+For every $\psi\in C_c^1(U)$, \lean{MovingGraphWeakContinuity}{weak_continuity} gives
+\[
+ \frac{d}{dt}\int d(nh+t,x)\psi(x)\,dx
+   =\int \nabla\psi(x)\cdot j(nh+t,x)\,dx .
+\]
+To prove this, pull the test back along the last flight, keeping the survival factor from the preceding turns fixed. For an individual start, differentiate the test along the trajectory until contact and set its derivative to zero afterwards. Near a first contact both the test and its derivative already vanish by the support condition. Thus the killed test has continuous derivative even there, by \lean{MovingGraphWeakLeg}{weak_deriv} and \lean{MovingGraphWeakLeg}{weak_flux_continuous}. Its derivative is bounded by $\|\nabla\psi\|_\infty |v|$ on starts in the cell and vanishes for other starts at positive times. This bound is integrable for both weights by \lean{MovingGraphWeakSpeed}{speed_integrable}. Differentiation under the integral and change of variables give the phase space identity for both number and raw kinetic energy in \lean{MovingGraphWeakEquation}{weak_equation}. Splitting off the velocity integral for number by \lean{MovingGraphWeakSplit}{velocity_split} gives the displayed formula. This interior test argument does not identify a normal trace on a control surface.
+
+\paragraph{Residual charge.}
+Take deuterons, tritons and electrons with $\rho_D+\rho_T=\rho_e$ and measure charge in elementary charge units. The density bounds and the missing momentum estimate give, throughout the common region of observation,
+\[
+ |d_D+d_T-d_e|\le\delta\rho_e,\qquad
+ |j_D+j_T-j_e|\le\delta\sum_{i=D,T,e}\rho_i\sqrt{3/(2\beta_i)} .
+\]
+Here the subscripts denote species. The initial Maxwellian momentum vanishes, so the magnitude of each number current is bounded directly by the missing momentum, without dividing by the surviving density. See \lean{MovingGraphChargeSource}{charge_sources}.
+
+For a common control volume $D_0$ satisfying the layer bound, let $N_i(T)$ denote the surviving number there, normalized to $N_i(0)=\rho_i|D_0|$ by \lean{MovingGraphChargeBudget}{ThermalHistory.pulse_budget}. At every upper limit in the window the integral of the signed outward charge rate equals
+\[
+ N_e(T)-N_D(T)-N_T(T),\qquad
+ |N_e(T)-N_D(T)-N_T(T)|\le\delta\rho_e|D_0|.
+\]
+Indeed the electron deficit and the combined ion deficit both lie between zero and the same upper bound. Their difference gives the estimate of \lean{MovingGraphChargeTriple}{charge_budget}. This controls net charge from time zero. Instantaneous ambipolarity and a self-consistent electric field remain open.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
@@ -3427,7 +3455,14 @@ Return to the smooth reference pair $i,o$ and normal velocities $h,k$. Write $a$
 \]
 where the norm sums the three squared bulk norms and $N_i,N_o$ denote the normal work terms. This is \lean{MovingGraphIdealProjection}{Variations.split}.
 
-In the core and shell take $Q$ to be the curls of $V\times F$ and $W\times G$, respectively, for compactly supported $C^2$ displacements and $C^2$ backgrounds matching the reference traces. The inner normal velocities must agree, but tangential slip is allowed. The outer normal velocity is $k$. The exterior variation must be square integrable and satisfy the exterior gradient tests. The two interior tests follow from the flux identities in \lean{MovingGraphIdealDisplacement}{Displacement.variations}. Multiply the preceding identity by $\mu^{-1}$ and add the two nonnegative compressional terms with coefficients $\gamma p,\gamma q$. The resulting ideal quadratic form, in the convention of twice the energy variation, is bounded below by $-\mathcal P_a(h,k)/\mu$ by \lean{MovingGraphIdealDisplacement}{Displacement.lower}. Nonpositivity of this pairing for all admissible data would suffice. Its sign and the corresponding moving-interface estimate for the realized coil equilibrium remain to be established.
+In the core and shell take $Q$ to be the curls of $V\times F$ and $W\times G$, respectively, for compactly supported $C^2$ displacements and $C^2$ backgrounds matching the reference traces. The inner normal velocities must agree, but tangential slip is allowed. The outer normal velocity is $k$. The exterior variation must be square integrable and satisfy the exterior gradient tests. The two interior tests follow from the flux identities in \lean{MovingGraphIdealDisplacement}{Displacement.variations}. Multiply the preceding identity by $\mu^{-1}$ and add the two nonnegative compressional terms with coefficients $\gamma p,\gamma q$. The resulting ideal quadratic form, in the convention of twice the energy variation, is bounded below by $-\mathcal P_a(h,k)/\mu$ by \lean{MovingGraphIdealDisplacement}{Displacement.lower}. Nonpositivity of this pairing for all admissible data would suffice. One can establish the sign on a subspace of the reference problem.
+
+\paragraph{High frequencies on the reference interfaces.}
+Take real trigonometric polynomial heights $h,k$ with coefficients $a_m,b_m$. Put $r_m=1+|m_1|+|m_2|$ and $s_m=|a_m|^2+|b_m|^2$. For the preceding ideal quadratic form $\mathcal Q$ on admissible displacements there are constants $C,N>0$ depending on the reference geometry and fields such that
+\[
+ \sum_m r_m s_m\le C\mu\mathcal Q+N\sum_{r_m<N}s_m .
+\]
+Indeed the shifted half-order bound controls the left side by the negative pressure pairing plus a multiple of $\sum_m s_m$. The extra term comes from replacing normal work by weighted mass. Its coefficient is bounded by compactness and Parseval, by \lean{MovingGraphIdealTrace}{shift_bound}. Choose $N$ large enough to absorb the part with $r_m\ge N$ into half the left side. This gives \lean{MovingGraphIdealTrace}{trace_garding}. Polynomial traces admit harmonic shape fields, so the projection inequality gives \lean{MovingGraphIdealTrace}{ideal_garding}. In particular, if both traces vanish on a common finite band of modes, the exact quadratic energy is nonnegative and controls their squared half-order norms by \lean{MovingGraphIdealTrace}{ideal_high}. Coupling to the low modes and transfer of the estimate to the displaced interfaces of the finite-coil equilibrium remain open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
