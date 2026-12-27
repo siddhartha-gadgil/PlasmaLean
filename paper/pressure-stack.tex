@@ -3105,6 +3105,13 @@ There are a compact control set $K$ containing the closed outer core in its inte
  0<\frac1\mu\left|\int_0^{2\pi} G(\kappa'_i(\theta,\phi))\cdot
  \partial_\theta\kappa'_i(\theta,\phi)\,\dd\theta\right|<\tau.
 \]
+On the displaced outer face $\kappa'_o$, the total exterior field $B_{\rm ext}$ has exactly zero meridional circulation,
+\[
+ \int_0^{2\pi} B_{\rm ext}(\kappa'_o(\theta,\phi))\cdot
+ \partial_\theta\kappa'_o(\theta,\phi)\,\dd\theta=0
+ \qquad\text{for every }\phi.
+\]
+Before choosing the winding centres one may prescribe a closed set $Z$ disjoint from both reference faces. A single orientation-preserving $C^{15}$ diffeomorphism of space takes both parametrizations to the displaced ones and maps each core onto its displaced core. It fixes $Z$ pointwise and fixes the point of the circular axis at angle zero.
 \end{theorem}
 
 \begin{proof}
@@ -3112,10 +3119,14 @@ Use the cancelling construction with the coercivity parameter set to one. The sa
 
 Since $\ell>0$, the vacuum equations and zero poloidal period for the scaled exterior trace pass to $Y_o$ (\lean{MovingGraphReferenceUnscale}{ReferenceStack.unscaled_vac}, \lean{MovingGraphReferenceUnscale}{ReferenceStack.unscaled_period}). The coercive shells leave room for a temporary current sheet. Between the outer pressure face and this sheet choose successively a compact control region $K$ and a surrounding face. Take $I$ to be the field of the temporary terminating sheet. It is vacuum through the closed core of the surrounding face. The annular representation and the normalized exterior primitive give $Y_o=I+\nabla a$ on the exterior portion of $\operatorname{int}K$, including the outer pressure face. Use $Y_o$ locally and $I+\nabla a$ elsewhere to define the exterior reference field (\lean{MovingGraphReferenceExterior}{reference_exterior}). This choice gives the required local regularity and global splitting on the original exterior.
 
-Analyticity of the regional vacuum fields supplies the remaining regularity and face conditions. The meridional integral on the inner face depends continuously on the displacement, the normalized shell trace and $\phi$. Periodicity and compactness of $[0,2\pi]$ preserve the strict inequalities simultaneously for every $\phi$ on one neighbourhood of the reference tuple (\lean{MovingGraphCurrentPersistence}{tracePeriod_near}, \lean{MovingGraphCurrentPersistence}{current_persistence}). Intersect $E$ with this condition. Applying \lean{MovingGraphReferenceCoils}{ReferenceStack.realize} for the chosen jet order and neighbourhood proves \lean{MovingGraphCoilExistence}{coil_equilibrium_exists}.
+Analyticity of the regional vacuum fields supplies the remaining regularity and face conditions. The meridional integral on the inner face depends continuously on the displacement, the normalized shell trace and $\phi$. Periodicity and compactness of $[0,2\pi]$ preserve the strict inequalities simultaneously for every $\phi$ on one neighbourhood of the reference tuple (\lean{MovingGraphCurrentPersistence}{tracePeriod_near}, \lean{MovingGraphCurrentPersistence}{current_persistence}). Intersect $E$ with this condition.
+
+The incident coil field is vacuum throughout $\operatorname{int}K$, so its meridional period on the original outer face vanishes by the core argument. For sufficiently small displacement, the straight homotopy from each original meridian to its graph stays in this vacuum region. Pulling back the closed field form shows that the periods agree. The exterior harmonic correction is a gradient and integrates to zero around each moved meridian (\lean{MovingGraphCurrentExterior}{exterior_cancellation}).
+
+Extend both displacements together with compact support avoiding $Z$ and the chosen axis point. Smallness of the displacement gives an invertible derivative with positive determinant and a global homeomorphism (\lean{MovingGraphCompactMotion}{ReferenceStack.graph_motion}). Fixing the axis point identifies the corresponding path components of the complements (\lean{MovingGraphCompactMotion}{carry_graph_core}). Restrict the parameter neighbourhood to ensure both this construction and the meridian homotopy apply. Applying \lean{MovingGraphReferenceCoils}{ReferenceStack.realize} for the chosen jet order and neighbourhood proves \lean{MovingGraphCoilExistence}{coil_equilibrium_exists}.
 \end{proof}
 
-The bound on the displaced inner face uses the shell trace alone. It does not establish cancellation of the net toroidal current after displacement. The two interior tori in Theorem~\ref{coilsexist} belong to the reference field. Their persistence, force balance inside the conductors, and stability and transport for the realized equilibrium remain separate questions.
+Exterior cancellation in Theorem~\ref{coilsexist} concerns the total exterior field, including the coil field and its harmonic correction. We may take $Z$ to contain the two interior reference tori. Fixing their points preserves their location in the core but gives no identity between the two magnetic fields there. Invariance of those tori for the realized field, force balance inside the conductors, and stability and transport remain separate questions.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
