@@ -4604,14 +4604,18 @@ the subluminal dispersion estimate, energy and charge budgets, transport
 of both transverse modes and the longitudinal Gauss and mean identities.
 The kinetic construction and continuation remain on paper.
 
-Given the wedge support, kinetic and cutoff bounds and spherical
-retarded inequality of N-471 (M24)--(M25),
-\lean{MovingGraphTransverse}{spherical} proves coincidence almost
-everywhere. Weighted tangential integration leaves one logarithm.
-A low-momentum weight prevents a second from angular diffusion, allowing
-Osgood comparison (\lean{MovingGraphConeComparison}{Comparison.zero}). On the stopped ball $1+\omega\cdot\nabla K$ is bounded away from
-zero, so cone flux controls the discrepancy and yields local uniform
-control of the driven fields, excluding the stop.
+From ordinary and singular weighted weak tests, wedge support,
+the momentum cutoff bound and the spherical retarded inequality,
+\lean{MovingGraphConePhase}{spherical_phase} derives both phase
+estimates of N-471 (M24) and proves coincidence almost everywhere.
+Tangential integration leaves one logarithm, allowing Osgood comparison.
+For discrepancies dominated by a weak balance with
+$|F|\le vU$, $v<1$, plus planar and uniform errors,
+\lean{MovingGraphLateralWindow}{Lateral.uniform} proves (M27).
+The backward cone integrals tend to zero in essential supremum if
+the initial and source $L^1$ errors, planar $L^1$ error and uniform
+remainder vanish uniformly over centres. Applying these bounds to
+the stopped solutions and excluding the stop remain paper arguments.
 
 At time $t$ the fields and populations agree with the initial fields and
 homogeneous histories beyond distance $t$ from both sheets. The waves
@@ -4621,22 +4625,30 @@ account subtracts $K-m|\nabla K|^2/2$ alongside directed energy and
 records both rates. With the same material and storage assumptions the
 hybrid ten-second absorbed gain exceeds $16$.
 
-For the N-469 histories, \lean{MovingGraphCutInventoryTransfer}{wall_performance}
-constructs nested cuts on every sufficiently large wall dilation for
-any fixed signal and measurement radius. The ten-second test follows
-given the spatial ledger and measured bounded moments and densities
-matching the two layers away from a sheet neighbourhood of volume
-$O(L^2)$, with zero inventory and power densities in the undisturbed
-empty extension. This controls even the narrow measuring bands
-(\lean{MovingGraphCutProfileReadout}{profile_margins}).
-From the launch profile, weak number and heat balances, source bounds
-and signed flux and energy readings,
-\lean{MovingGraphCutLedgerSeal}{ledger_of_support} derives the ledger
-given a safe plant, $50$ keV preparation per electron and zero gross
-electrical output. Species currents must have common compact support
-inside the outer cut. Continuity of its outward rates upgrades zero
-cumulative loss to zero rate. The transfer gives absorbed gain above
-$16.33$ (\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
+For N-469, \lean{MovingGraphCutInventoryTransfer}{wall_performance}
+supplies nested cuts at every sufficiently large wall dilation for a
+fixed signal and measurement radius. On these cuts
+\lean{MovingGraphCutMeasured}{measured_performance} constructs one
+history passing the ten-second test. Inputs include the launch profile,
+weak number and heat balances, integrable powers, a safe plant and a
+prescribed electric diagnostic. Bounded moments, uncentred velocity
+energy, counts, fusion and deposition must match the homogeneous data
+away from the $O(L^2)$ sheet layer, with empty inventory and zero
+production beyond the occupied region outside that layer.
+
+Common compact support of species currents inside the outer cut permits
+choosing its outward rates identically zero
+(\lean{MovingGraphCutRecord}{record}). For clipped cubes with weak
+moment balances and bounded speed, the directed correction
+$2\bar v\cdot p-n|\bar v|^2$ uses the full cube mean and the clipped
+moments $p,n$. Its variation is controlled even through vacuum.
+Together with the weak dispersion balance this gives a signed correction
+rate (\lean{MovingGraphCutCubeSum}{Valid.primitive}). The estimate
+requires bounded density, overlap at most four and vanishing momentum
+on cells meeting the undisturbed region. The resulting ledger charges
+$50$ keV preparation per electron, gives no electrical credit and yields
+absorbed gain above $16.33$
+(\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
 N-471 supplies the kinetic argument on paper.
 
 \paragraph{Relativistic release (paper proof).}
