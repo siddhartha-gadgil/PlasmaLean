@@ -4548,14 +4548,14 @@ Fix the wall at an arbitrarily small positive offset $b$ from the
 \emph{reference} outer face inside the coil-free region. One ambient map
 moves both interfaces while fixing the wall. Intersect the graph and
 four-trace restrictions with those for the two invariant tori before
-choosing a positive winding thickness. \lean{MovingGraphWallBeta}{coil_wall_beta}
-gives the fixed-wall bound for every $p>q>0$ with positive plasma ratio
-$\beta=2\mu\int_O P/\int_O |X|^2$, invariant under spatial dilation.
-No uniform lower bound across windings is asserted.
-\lean{MovingGraphWallEvolutionFamily}{coil_wall_evolution} proves
-unforced linear stability for every such pressure pair.
-At the operating pressures \lean{MovingGraphWallEvolutionFamily}{coil_wall_evolution_retained}
-includes both homogeneous histories on the same winding and wall.
+choosing a positive winding thickness. \lean{MovingGraphWallVariationFamily}{coil_wall_variation}
+gives positive plasma ratio $\beta=2\mu\int_O P/\int_O |X|^2$,
+physical energy paths and unforced linear stability on one family
+for every $p>q>0$. The ratio is invariant under spatial dilation
+(\lean{MovingGraphWallBeta}{volumeBeta_dilate}), with no uniform lower
+bound asserted across windings. At the operating pressures
+\lean{MovingGraphWallVariationFamily}{coil_wall_variation_retained}
+includes both homogeneous histories.
 
 The remaining argument is on paper.
 Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.

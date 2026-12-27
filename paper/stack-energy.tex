@@ -77,7 +77,31 @@ same compactness a reference solution of \eqref{stackflux} with
 $A=1$, $E\le2$, impossible. Now apply \eqref{stackhalf}.
 \end{proof}
 
-For the energy, repeat the subtraction in \eqref{wallvariation} in each region. The pressure is constant in each plasma component, and the two tractions cancel separately at each moving surface. Thus for smooth ideal variations with plasma displacements $\xi_0,\xi_1$,
+For $\gamma>1$ write $\mathcal E(s)$ for plasma magnetic and
+adiabatic energy plus the strict vacuum minimum at fixed flux moments.
+For a common $C^2$ displacement $V$ supported inside the vessel, use
+$I+sV$ and freeze the two plasma fields. In each plasma region the
+material energy density is
+$|(I+sDV)Y_i|^2/(2\mu_0 J_s)+p_{i+1}J_s^{1-\gamma}/(\gamma-1)$,
+where $J_s=\det(I+sDV)$. The divergence theorem converts the linear
+terms to tractions which cancel at each interface. The quadratic boundary
+terms give the normal derivatives of the pressure jumps times $f_j^2$
+(\lean{MovingGraphWallJump}{wall_jump}). The vacuum projection removes
+the excess cost of freezing the vacuum field
+(\lean{MovingGraphWallMinimum}{vacuum_path}).
+
+For ambient $C^2$ displacements with matching normal components choose
+$V=\xi_1$ near the plasma. First flow the core along $Z=\xi_0-V$.
+Tangency preserves the core (\lean{MovingGraphWallCorePath}{sliding}).
+Conserved mass and magnetic pairings cancel the linear correction.
+With $U=\nabla\times(Z\times Y_0)$ and $h=-\operatorname{div}Z$,
+the magnetic and compression squares gain
+$|U|^2+2U\cdot\nabla\times(V\times Y_0)$ and
+$h^2-2h\operatorname{div}V$ after integration. This replaces $V$ by
+$\xi_0$ in the core squares alone.
+\lean{MovingGraphWallVariation}{physical_variation} realizes each pair
+with $\lim_{s\to0}2(\mathcal E(s)-\mathcal E(0))/s^2=2\delta W$.
+This two-sided limit requires no $C^2$ dependence of energy. Explicitly,
 \[
  2\mu_0\delta W=E+
  \mu_0\gamma\sum_{i=0}^1 p_{i+1}\|\operatorname{div}\xi_i\|_{L^2(\Omega_i)}^2

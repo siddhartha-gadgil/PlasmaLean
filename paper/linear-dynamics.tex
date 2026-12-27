@@ -8,9 +8,8 @@ we omit fast particle and electric stresses. For background see
 \href{https://pos.sissa.it/031/017/pdf}{Goedbloed, \emph{Magnetohydrodynamic Spectral Theory of Laboratory and Astrophysical Plasmas}}.
 
 \paragraph{Scope of the formal proof.} Lean verifies unforced evolution for the fixed-wall quadratic form
-with displacement and velocity data. Identification with the path
-second variation, independent initial strain data and the forced
-evolution below remain paper arguments.
+with displacement and velocity data. Independent initial strain data
+and the forced evolution below remain paper arguments.
 
 \begin{theorem}\label{linearevolution}
 For arbitrary finite energy initial displacement and square integrable initial velocity there is a unique global weak displacement evolution in the class specified below. Its unforced energy is constant. The velocity, magnetic field variations in all three regions, plasma pressure variations and the two normal displacements are bounded uniformly in time, in volume $L^2$ for the first three quantities and surface $H^{1/2}$ for the last. An applied acceleration integrable in time in the mass norm adds at most its integrated norm to the square root of twice the energy. The same observable estimates hold for independent initial field, pressure and surface data satisfying the linear flux and vacuum constraints below.
@@ -92,6 +91,9 @@ $(J^*v)'=-u+J^*Ju$ form a strongly continuous group on $V\times\mathcal H$
 for all real times (\lean{MovingGraphWallEvolutionGroup}{group_exists}).
 Twice the conserved energy $\|v\|_{\mathcal H}^2+\|u\|_V^2-\|Ju\|_{\mathcal H}^2$
 controls the stated observables but allows neutral displacements.
+After quotienting by zero energy and completing in the energy norm,
+\lean{MovingGraphWallEvolutionIsometry}{Evolution.isometry} extends the
+group to strongly continuous surjective linear isometries.
 
 \input{linear-domain}
 
