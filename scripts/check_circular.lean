@@ -547,6 +547,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpectrumWinding
 import PlasmaLean.Design.CircularMovingGraphRelProductLimitAligned
 import PlasmaLean.Design.CircularMovingGraphRelCapTraceBackground
 import PlasmaLean.Design.CircularMovingGraphRelCapField
+import PlasmaLean.Design.CircularMovingGraphRelProductLimitSource
+import PlasmaLean.Design.CircularMovingGraphRelCapStopDilated
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3433,3 +3435,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.Reaction.RegionalLimit.spatial
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PlanarCap.winding_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.sampled_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.stop
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.source
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.loss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.response
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.dilated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.stopped
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.sample
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.dilated
