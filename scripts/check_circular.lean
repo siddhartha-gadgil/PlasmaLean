@@ -479,6 +479,10 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothSpatial
 import PlasmaLean.Design.CircularMovingGraphRelLocalLimitSquare
 import PlasmaLean.Design.CircularMovingGraphVelocityAverageCurrent
 import PlasmaLean.Design.CircularMovingGraphWaveZoneTrace
+import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothReal
+import PlasmaLean.Design.CircularMovingGraphRelDaughterDensity
+import PlasmaLean.Design.CircularMovingGraphRelFlightLp
+import PlasmaLean.Design.CircularMovingGraphWaveZoneJump
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3245,3 +3249,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.kinetic_moments
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.maxwell_moments
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Sequence.identify
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.solve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.gain_densities
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Driver.preserves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Driver.transportLp_continuous
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Mollifier.observe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.CurrentLaw.bound_force
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.remove_rate
