@@ -360,6 +360,9 @@ import PlasmaLean.Design.CircularMovingGraphGroundedFlight
 import PlasmaLean.Design.CircularMovingGraphAngularSphere
 import PlasmaLean.Design.CircularMovingGraphExitChartFlux
 import PlasmaLean.Design.CircularMovingGraphTagLedger
+import PlasmaLean.Design.CircularMovingGraphTorusWallExists
+import PlasmaLean.Design.CircularMovingGraphCoilWallExists
+import PlasmaLean.Design.CircularMovingGraphCellEstimateCurrent
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2681,3 +2684,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.tag_cancel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.TagData.destinations
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.tag_reset
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.corrected_surface
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.torus_wall_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_close
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_regime
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_scale_decay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.strip_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_reference
