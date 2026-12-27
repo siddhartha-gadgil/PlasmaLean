@@ -4449,8 +4449,8 @@ planar limit elsewhere. The spatial burn retains the two gain comparisons
 and approaches the homogeneous stresses in volume average. Exact jump
 balance throughout the pulse is proved only for the comparison histories.
 
-For nested measurements, harmonic levels in meridional annuli give
-intermediate tori. The boundary turns cancel, so the argument principle
+The paper proof uses smooth toroidal cuts from harmonic levels
+in meridional annuli. The boundary turns cancel, so the argument principle
 excludes critical points. Transport the cuts by the common deformation
 and label by enclosed volume fraction. At and above $\theta/2$ the
 global error controls inventories per unit volume. Smaller cuts share a
@@ -4487,12 +4487,22 @@ half-width $L^{-1/4}$ in volume fraction, clipped at zero and one.
 At the edge the empty fraction is thus $O(L^{-1/12})$. Only the relative
 resolution shrinks.
 
+For all sufficiently large dilations \lean{MovingGraphCutWall}{wall_observations}
+constructs open cuts of every prescribed volume, including both plasma
+regions, with a buffered core and a collar of thickness comparable to
+$L^{2/3}$ inside the wall. Interpolating $D\subset E$ by
+$D\cup(E\cap B_r(0))$ allows nonsmooth or disconnected cuts.
+\lean{MovingGraphCutResolution}{annulus_empty_bound} verifies the
+empty fraction bound.
+
 Inventories use sharp cuts. Stored heat subtracts the mean velocity of
 each species in each full physical unit cube before integrating over its
 intersection with a cut. The speed bound makes this correction Lipschitz
-in the measured moments even at vacuum. Mollifying each cut indicator
-bounds the signed rates by the perimeter times the flux bound. The weak
-equation identifies their weak-star limits on every time prefix.
+in the measured moments even at vacuum. Given a weak balance with
+bounded measurable density, source and flux, \lean{MovingGraphCutFluxTrace}{Observes.rates}
+gives signed outward rates on all the constructed cuts. Smooth interior
+tests approximate the integrated flux uniformly over time intervals,
+giving the exact balance on every prefix.
 Together these measurements give absorbed gain at least $13$ for one
 spatial history. The kinetic construction and its identification with
 the Lean inputs remain informal.
@@ -4587,7 +4597,13 @@ For fixed duration and sufficiently large $L$ the proof constructs a
 weak solution with bounded fields and a momentum bound independent of
 $L$. It allows inverse-cube angular scattering and, under \S12, bounded
 rates including zero. Stop at a momentum cap and translate to a sheet.
-The planar Maxwell characteristics give a bound independent of the cap.
+For the planar comparison in \S3, \lean{MovingGraphPlanar}{Sources.pulse}
+bounds the driven fields independently of the cap. Averaged backward
+triangles bound transverse currents by the weak energy flux. This uses
+the subluminal dispersion estimate, energy and charge budgets, transport
+of both transverse modes and the longitudinal Gauss and mean identities.
+The kinetic construction and continuation remain on paper.
+
 Integrating the retarded kernels in the two tangential directions
 leaves one logarithm. A separate low-momentum weight prevents a second
 logarithm from angular diffusion. Osgood comparison identifies the planar
