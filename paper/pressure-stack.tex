@@ -4498,6 +4498,37 @@ Together these measurements give absorbed gain at least $13$ for one
 spatial history. The kinetic construction and its identification with
 the Lean inputs remain informal.
 
+\paragraph{Retaining helium (paper proof).}
+For $0.9n_*\le n\le n_*$, \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/87ab15672de029a2d695d73e77e7f50bb73820bc/notes/theory/circular-retained-helium.md}{N-469, \S\S1--5}
+replaces the cooling schedule by a
+local law. All helium stays, all transferred kinetic
+energy is deposited and sustaining auxiliary power and direct fast
+extraction vanish. Write $Y$ for local alpha birth power and $B$ for
+gross free-free radiation. With $P=Y-L_f$, set the additional cooling
+to $C=(P-B)s(P-B)$, where the smooth switch rises from zero to one on
+$[0,1]$ in the normalized units. On the homogeneous histories it is fully
+on. The ten-second heat removal $B+C$ integrated per initial electron
+exceeds $159.65$ keV at fixed pressure, of which free-free radiation
+removes less than $16.2$ keV. The additional sink is indispensable
+under this energy balance. Its realization and electrical cost are open.
+
+In the homogeneous calculation the fast stock satisfies
+$W'=Y-4W$, $W(0)=0$. Lean checks the relative-gate Maxwellian event
+energy bound $48.5$ keV by a signed panel sum and proves log-convexity of $R$
+(\lean{MovingGraphBurnBoschEvent}{event_energy},
+\lean{MovingGraphBurnHazardComparison}{log_convex}).
+Given initial logarithmic decay at most $0.043$ per second, mean alpha
+birth energy per pair in $[3540,3900]$ keV and launch event mean and
+variance at most $3569.1$ keV and $300$ keV$^2$ respectively, \lean{MovingGraphBurnHazardDeposit}{alpha_availability} gives
+$3500\int_0^t R-\int_0^t 4W\ge0.00074t$ through ten seconds.
+Indeed, the stock exceeds $88.4tR(t)$ for $t>0$, while integrating
+survival weights bounds $\int_0^t(Y-3500R)$ by $88.2tR(t)$. The Gaussian correlation estimates supplying the decay bound remain
+on paper. Under the spatial and plant assumptions of N-468 the integrated
+rate errors cost $O(tL^{-1/2})$ per initial electron, preserving the
+margin even near zero. With $50$ keV startup the absorbed gain exceeds $16.34$ in
+the homogeneous model and $16$ for sufficiently large dilations.
+These comparisons give no electrical credit.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
