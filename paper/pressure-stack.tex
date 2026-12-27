@@ -4687,10 +4687,12 @@ observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
-and translate to a sheet. In \S3, \lean{MovingGraphPlanar}{Sources.pulse}
-bounds planar fields independently of the cap by averaging weak energy
-flux on backward triangles. This uses subluminality, energy and charge
-budgets, transverse transport and longitudinal Gauss and mean identities.
+and translate to a sheet. For bounded six-species densities,
+\lean{MovingGraphPlanarKinetic}{PlanarKinetic.field} derives (M6)
+independently of the cap from local energy bounds, initially neutral
+charge continuity, Maxwell transport on the line and zero driven
+normal magnetic field. Positive energy flux and signed charge tests
+on backward triangles control transverse and longitudinal fields.
 
 The same cancellation on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
 off zero permits weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
@@ -4904,7 +4906,9 @@ Choose $P>P_*$ and measurable radial rates continuous and nonnegative
 off zero with $\nu_i(p)\le M_i/|p|^3$ for $0<|p|\le P+1$.
 One $S$ works for all sufficiently large dilations and every sensor
 radius at least $\max(P,m_\alpha+7000)$
-(\lean{MovingGraphRelRetardedShort}{ShortBurn}).
+(\lean{MovingGraphRelRetardedShort}{ShortBurn}). This includes
+$\nu_i(p)=\alpha_i/|p|^3$ with six independent $\alpha_i\ge0$
+(\lean{MovingGraphRelRetardedCubic}{ShortBurn.inverse_cube}).
 
 Set the kernel radius and angular step to $1/(n+1)$. Stop at ten or
 first contact $P_*+\|q\|_\infty\int_0^t\|E_{\rm obs}\|_\infty=P$
@@ -4913,29 +4917,28 @@ By (M8) the field bound $B_P$ ensures every run reaches
 $S=\min\{10,(P-P_*)/(1+\|q\|_\infty B_P)\}>0$
 (\lean{MovingGraphRelRetardedLifetime}{StoppedRun.lifetime},
 \lean{MovingGraphRelRetardedShort}{ControlledBurn.short}).
-At fixed dilation $L$, \lean{MovingGraphRelCapGlobalFixed}{StoppedRun.global_solution}
-retains the launch and winding in the limit. Particles stay within
-radius $LR_0+S$ for launch radius $LR_0$. Their $L^1_tL^2_x$ current
-drives one whole-space Maxwell field continuous in $L^2$ on $[0,S]$.
-For $L_n\to\infty$, translate by $y_n$ and extract a subsequence
-(\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup}).
-If $y_n/L_n\to z$ the launch becomes constant or planar with incident
-field $H(z)$. If $|y_n|/L_n\to\infty$ both vanish.
-The finite winding field is continuous and decays at infinity
-(\lean{MovingGraphRelBackgroundContinuous}{finite_cont},
-\lean{MovingGraphRelBackgroundContinuous}{finite_decay}).
+At fixed $L$, particles stay within $LR_0+S$ for launch radius
+$LR_0$. Their $L^1_tL^2_x$ current drives a continuous $L^2$ Maxwell
+history $U$. Strong convergence on interior prefixes
+(\lean{MovingGraphRelGlobalEnergyFixed}{StoppedRun.global_energy_solution})
+makes $W(t)+\|U(t)\|_2^2/2+\int_0^t D(s)\,ds$ constant on $[0,S]$
+for a continuous representative $W$ of particle energy and nonnegative
+integrable whole-space cooling $D$. The field energy omits the winding
+and its cross term (\lean{MovingGraphRelRetardedEnergy}{RawEnergy}).
 
-Velocity averaging gives almost everywhere convergence of continuous
-moments of all six species. On finite patches the integrated loss
-and tested source converge (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
+For $L_n\to\infty$, translation by $y_n$ with $y_n/L_n\to z$
+gives a subsequential constant or planar launch with incident field
+$H(z)$. Both vanish if $|y_n|/L_n\to\infty$
+(\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup}).
+
+Velocity averaging gives almost everywhere moment convergence and
+local convergence of loss and tested source
+(\lean{MovingGraphRelProductLimitSample}{Sample.loss},
 \lean{MovingGraphRelProductLimitSource}{Sample.source}).
-In the large-dilation limit their current
-drives local Maxwell fields which agree on overlaps by finite propagation
+Local Maxwell fields agree by finite propagation
 (\lean{MovingGraphRelProductLimitFieldOverlap}{FieldData.overlap}).
-In both limits the outer window equals one on the momentum support,
-so the source and cooling loss use full counts, retaining the helium band
-(\lean{MovingGraphRelCapGlobalRaw}{LocalDynamics.raw},
-\lean{MovingGraphRelCapGlobalRaw}{LocalDynamics.raw_test}).
+The window equals one on the support, giving unrestricted source
+and loss almost everywhere (\lean{MovingGraphRelRetardedWhole}{GlobalDynamics.whole}).
 For $0<T<S$ and compact $C^2$ tests vanishing at $T$,
 \lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
 \[
@@ -4950,18 +4953,14 @@ give the spherical Laplacian with an integrable majorant at zero.
 Strong local field convergence controls the Lorentz term
 (\lean{MovingGraphRelAngularLimitWeak}{weak_angular},
 \lean{MovingGraphRelCapTransportWeak}{weak_stream}).
-The angular and source moments are absolutely integrable in momentum
-almost everywhere, and the tested streaming term is time integrable
-(\lean{MovingGraphRelProductLimitAbsolute}{angular_integrable},
-\lean{MovingGraphRelProductLimitAbsolute}{law_slot_integrable},
-\lean{MovingGraphRelProductLimitForce}{stream_integrable}).
 For almost every $T$ general tests give the same formula with
-$\langle f(T),\phi(T)\rangle$ on the left.
-At fixed cap, a bounded initial discrepancy confined locally to a
-planar strip of half-width $d$ contributes $O(d+h)$ to the initial
-cone term at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
-Since $B_P$ can grow with $P$, survival through ten model units
-and spatial performance in SI remain open in Lean.
+$\langle f(T),\phi(T)\rangle$ on the left
+(\lean{MovingGraphRelRetardedWhole}{WholePulse}). The endpoint
+energy identity concerns the scalar representative alone.
+At fixed cap a bounded launch discrepancy in a strip of width $d$
+costs $O(d+h)$ at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
+Identifying the planar comparison, ten-unit survival and spatial
+performance in SI remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
