@@ -2951,6 +2951,18 @@ Assume also $\ell>0$, the two reference pressure jumps for pressures $p,r,s$ and
 
 For each $d$, the three classical fields selected by \texttt{spectral\_shape} agree almost everywhere in their respective regions with the components of one weak shape solution of order fourteen (\lean{MovingGraphHarmonicShape}{MatchedShape}, \lean{MovingGraphHarmonicShape}{spectral_shape_matched}). Retain the physical representatives used to construct the four differentiable traces. The material pressure calculation now applies at both faces, with the same shell variation in the two rows. Thus \lean{MovingGraphIncidentPressure}{incident_pressure_paths} obtains both \texttt{PressurePath} identities along every ray $td$ for the very maps satisfying \texttt{OnGraphs}. The incident jet stays fixed throughout. The finite winding argument still requires joint dependence on varying incident data and the control derivatives.
 
+\paragraph{Adding incident and period controls.}
+Let $A,B,C,D$ denote the four trace maps in order from the core outwards, with base incident jet $Lh$ for a linear map $L$ from a normed space $J$ to jets. Suppose $T(x)$ is a bounded linear map from $J$ to Cartesian modes of order eighteen, depending $C^1$ at zero on displacement $x$ in operator norm. For every small $x$ and every $w\in J$, require that $\ell T(x)w$, evaluated on the moved outer face, be tangent and equal there to the incident increment $Lw$ plus a finite-energy harmonic gradient on the moved exterior (\lean{MovingGraphExteriorSum}{ExteriorTrace}).
+
+For a scalar $c$, use the four traces
+\[
+ A(x),\qquad (1+tc)B(x),\qquad (1+tc)C(x),\qquad
+ D(x)+T(x)(j-h).
+\]
+Scaling the shell field and adding the exterior corrections preserves the graph conditions with incident jet $Lj$ (\lean{MovingGraphShellScale}{scale_shell_graphs}, \lean{MovingGraphExteriorSum}{exterior_superposition}, \lean{MovingGraphJointControl}{control_graphs}). These maps are jointly $C^1$ at $(0,0,h)$, and setting $t=0$, $j=h$ preserves both pressure paths (\lean{MovingGraphJointControl}{smooth_controls}, \lean{MovingGraphJointControl}{control_pressure}).
+
+Along $j=h+sw$ the inner pair is constant and the exterior derivative is $T(0)w$ (\lean{MovingGraphShellPeriod}{shell_incident}, \lean{MovingGraphJointControl}{outer_incident}). Along the period path the core trace stays fixed and the shell trace on the inner face has derivative $cY_i$, where $Y_i$ is its reference value (\lean{MovingGraphShellPeriod}{shell_period}). Constructing the family $T$, identifying its prescribed incident responses and matching $cY_i$ to the required longitude form remain necessary.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
