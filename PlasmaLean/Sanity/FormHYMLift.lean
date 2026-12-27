@@ -126,7 +126,7 @@ theorem wrong_sign_not_antiSelfDual :
   have e (a b : LiftSpace) :
       ((Prod.fst : LiftSpace → Space) ∘ ![a, b]) = ![a.1, b.1] := by
     funext i; fin_cases i <;> rfl
-  simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+  simp only [sub_apply, smul_apply,
     ContinuousAlternatingMap.compContinuousLinearMap_apply, ContinuousLinearMap.coe_fst', e,
     lift_e0_tau, lift_e0_spatial, flux_coordVec] at h0
   rw [flux_apply, volForm_vec] at h0

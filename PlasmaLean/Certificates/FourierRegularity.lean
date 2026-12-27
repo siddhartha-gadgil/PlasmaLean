@@ -225,14 +225,14 @@ theorem evalCos_add (x y : Ell1Z) (θ : ℝ) :
   unfold evalCos
   rw [← (summable_evalCos x θ).tsum_add (summable_evalCos y θ)]
   congr 1; funext k
-  rw [lp.coeFn_add, Pi.add_apply]; ring
+  rw [FunLike.coe_add, Pi.add_apply]; ring
 
 /-- Point evaluation commutes with scalars. -/
 theorem evalCos_smul (c : ℝ) (x : Ell1Z) (θ : ℝ) : evalCos (c • x) θ = c * evalCos x θ := by
   unfold evalCos
   rw [← tsum_mul_left]
   congr 1; funext k
-  rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]; ring
+  rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]; ring
 
 /-! ### Products of even cosine series -/
 

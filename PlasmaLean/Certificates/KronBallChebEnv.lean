@@ -206,7 +206,7 @@ theorem ctr3_Pr3 (S N M D : ℕ) (hS : 1 ≤ S) (hD : 1 ≤ D) {c : ℂ} (hc : c
     ctr3 S N M D c (1, 0, 0) (Pr3 S N M D) = algebraMap ℂ FA (64 + (c + c⁻¹) / 2) := by
   have e : ∀ n P, ctr3 S N M D c (1, 0, 0) (C P * X ^ n) =
       algebraMap ℂ FA (c ^ n * (c ^ (D * 1))⁻¹) * ctr S N M (1, 0, 0) P := fun n P => by
-    rw [mul_comm]; exact ctr3_X_pow_C S N M D c (1, 0, 0) n P
+    rw [mul_comm (C P) (X ^ n)]; exact ctr3_X_pow_C S N M D c (1, 0, 0) n P
   rw [Pr3, ctr3_add, mul_add, ctr3_add, e, e, e, ctr_Tpoly', ctr_Tpoly', ← map_mul, ← map_mul,
     ← map_mul, ← map_add, ← map_add]
   congr 1

@@ -151,8 +151,8 @@ theorem coeff_gridPolyNM (N M : ℕ) (g : ℕ → ℕ → ℤ) (i j : ℕ) :
     intro i' j'
     rw [coeff_monomial_apply]
     by_cases hj : j' = j
-    · simp only [hj, ↓reduceIte, coeff_monomial_apply]
-    · simp [hj]
+    · simp only [hj, ↓reduceIte, coeff_monomial_apply, eq_comm]
+    · simp [hj, Ne.symm hj]
   simp only [gridPolyNM, finsetSum_coeff, h1]
   have h2 : ∀ x, (∑ y ∈ range (2 * M + 1), if x = i then (if y = j then g x y else 0) else 0) =
       if x = i then (if j ≤ 2 * M then g x j else 0) else 0 := by

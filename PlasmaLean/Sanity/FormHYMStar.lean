@@ -117,9 +117,9 @@ theorem lift_e0_wedge_self :
   have h := wedge_liftStar_apply (hymLiftAt (flux (coordVec 0))) (hymLiftAt (flux (coordVec 0)))
     ![(coordVec 0, 0), (coordVec 1, 0), (coordVec 2, 0), (0, 1)]
   rw [liftStar_hymLiftAt, lift_e0_inner, liftVol_frame,
-    show -hymLiftAt (flux (coordVec 0)) = (-1 : ℝ) • hymLiftAt (flux (coordVec 0)) by simp,
+    show -hymLiftAt (flux (coordVec 0)) = (-1 : ℝ) • hymLiftAt (flux (coordVec 0)) by module,
     ContinuousAlternatingMap.wedge_smul_right] at h
-  simp only [ContinuousAlternatingMap.smul_apply, smul_eq_mul] at h
+  simp only [smul_apply, smul_eq_mul] at h
   linarith
 
 /-! ### Rejected: the form with the opposite sign -/
@@ -135,8 +135,8 @@ theorem wrongSign_eq : wrongSign = sdLiftAt (flux (coordVec 0)) := by
   intro u v s t
   have e : ((Prod.fst : LiftSpace → Space) ∘ ![(u, s), (v, t)]) = ![u, v] := by
     funext i; fin_cases i <;> rfl
-  simp only [wrongSign, sdLiftAt, ContinuousAlternatingMap.sub_apply,
-    ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.compContinuousLinearMap_apply,
+  simp only [wrongSign, sdLiftAt, sub_apply,
+    smul_apply, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     ContinuousLinearMap.coe_fst', e, hymLiftAt_apply, ofParts_apply]
   simp only [nsmul_eq_mul, Nat.cast_ofNat]
   ring

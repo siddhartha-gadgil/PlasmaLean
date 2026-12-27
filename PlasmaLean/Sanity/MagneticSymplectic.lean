@@ -63,7 +63,7 @@ theorem landau_magneticForm (q B₀ : ℝ) (z v w : PhaseSpace) :
       strongDualCotangentSymplecticForm v w +
         q * B₀ * (v.1 0 * w.1 1 - v.1 1 * w.1 0) := by
   rw [canonicalForm_fderiv_kineticMomentumMap_flux q (landau B₀).differentiableAt,
-    curl_landau, map_smul, ContinuousAlternatingMap.smul_apply, flux_coordVec_two, smul_eq_mul]
+    curl_landau, map_smul, smul_apply, flux_coordVec_two, smul_eq_mul]
   ring
 
 /-- **Content check**: with zero charge the magnetic term vanishes, for every vector
@@ -102,7 +102,7 @@ theorem landau_inverse_magneticForm (q B₀ : ℝ) (z v w : PhaseSpace) :
       strongDualCotangentSymplecticForm v w -
         q * B₀ * (v.1 0 * w.1 1 - v.1 1 * w.1 0) := by
   rw [canonicalForm_fderiv_kineticMomentumMap_neg_flux q (landau B₀).differentiableAt,
-    curl_landau, map_smul, ContinuousAlternatingMap.smul_apply, flux_coordVec_two, smul_eq_mul]
+    curl_landau, map_smul, smul_apply, flux_coordVec_two, smul_eq_mul]
   ring
 
 /-- Regression (audit AV-H1): the kinetic momentum map of the Landau gauge pulls the magnetic
@@ -125,7 +125,7 @@ theorem uniform_magneticForm_lorentzForceField (m q B₀ : ℝ) (z w : PhaseSpac
           (lorentzForceField m q (fun _ => B₀ • coordVec 2) z).1 1 * w.1 0) =
       fderiv ℝ (freeParticleHamiltonian m) z w := by
   rw [← magneticForm_lorentzForceField m q (fun _ => B₀ • coordVec 2) z w, magneticForm,
-    map_smul, ContinuousAlternatingMap.smul_apply, flux_coordVec_two, smul_eq_mul]
+    map_smul, smul_apply, flux_coordVec_two, smul_eq_mul]
   ring
 
 /-- Regression (audit AV-H1), rejected: with `+ q` in place of `− q` in the magnetic form the

@@ -222,9 +222,9 @@ theorem formGrad_angle (b : Bool) {x : Space} (hx : x ∈ chartBase b) :
   simp only [wireField, PiLp.smul_apply, smul_eq_mul, a0, a1, a2]
   have hpos : x 0 ^ 2 + x 1 ^ 2 ≠ 0 := by simpa [wireR2] using hne
   cases b <;>
-    simp only [Bool.false_eq_true, ↓reduceIte, neg_apply, inv_neg, neg_smul,
-      ContinuousLinearMap.comp_neg, ContinuousLinearMap.neg_comp, ContinuousLinearMap.smul_comp,
-      neg_neg, Fin.isValue, ContinuousLinearMap.comp_apply, smul_apply, one_apply_eq_self,
+    simp only [Bool.false_eq_true, ↓reduceIte, neg_apply, inv_neg, Complex.neg_im,
+      ContinuousLinearMap.comp_neg, ContinuousLinearMap.smul_comp,
+      Fin.isValue, ContinuousLinearMap.comp_apply, smul_apply, one_apply_eq_self,
       smul_eq_mul, Complex.imCLM_apply, Complex.mul_im, Complex.inv_re, wireZ_re, wireZ_im,
       Complex.inv_im, mul_neg, neg_mul, mul_zero, zero_mul, add_zero, normSq_wireZ] <;>
     unfold wireR2 <;> field_simp <;> ring
