@@ -4621,19 +4621,23 @@ account subtracts $K-m|\nabla K|^2/2$ alongside directed energy and
 records both rates. With the same material and storage assumptions the
 hybrid ten-second absorbed gain exceeds $16$.
 
-For supplied retained-helium histories, exact signed cut balances,
-plant safety and the stated one-sided errors,
-\lean{MovingGraphBurnRetainSpatialTransfer}{spatial_transfer} verifies
-the target $16$ and \lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}
-gives gain above $16.33$. Power estimates use the occupied electron count
-and inventories use design counts. With occupied count at least $cL^3$
-and uniformly vanishing diagnostic errors,
-\lean{MovingGraphBurnRetainSpatialFamily}{spatial_family_scaled}
-allows $O(L^{5/2})$ errors in fusion and deposition rates.
-\lean{MovingGraphCutProfileReadout}{profile_margins} gives core density
-and temperature floors and the edge temperature bound for bounded moments
-matching these histories outside a sufficiently small fraction of each
-measuring band. N-471 supplies the spatial estimates on paper.
+For the N-469 histories, \lean{MovingGraphCutInventoryTransfer}{wall_performance}
+constructs nested cuts on every sufficiently large wall dilation for
+any fixed signal and measurement radius. The ten-second test follows
+given the spatial ledger and measured bounded moments and densities
+matching the two layers away from a sheet neighbourhood of volume
+$O(L^2)$, with zero inventory and power densities in the undisturbed
+empty extension. This controls even the narrow measuring bands
+(\lean{MovingGraphCutProfileReadout}{profile_margins}).
+From the launch profile, weak number and heat balances, source bounds
+and signed flux and energy readings,
+\lean{MovingGraphCutLedgerSeal}{ledger_of_support} derives the ledger
+given a safe plant, $50$ keV preparation per electron and zero gross
+electrical output. Species currents must have common compact support
+inside the outer cut. Continuity of its outward rates upgrades zero
+cumulative loss to zero rate. The transfer gives absorbed gain above
+$16.33$ (\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
+N-471 supplies the kinetic argument on paper.
 
 \paragraph{Relativistic release (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
@@ -4654,8 +4658,18 @@ winding and ideal wall for every such pair
 (\lean{MovingGraphRelWall}{coil_rel_wall}).
 
 The cut fuel laws use the gated Bosch--Hale fit at invariant excess
-energy with the laboratory collision flux. Boosting the two opposite
-daughter momenta conserves four-momentum. For event rate $R$ the
+energy with laboratory flux bounded by
+\lean{MovingGraphRelCollisionFlux}{flux_ratio}. For every accepted pair
+Lean checks four-momentum conservation under the boost and the alpha
+birth window $1700<K_\alpha<6100$ keV
+(\lean{MovingGraphRelCollisionLab}{four_momentum},
+\lean{MovingGraphRelCollisionWindow}{alpha_window}).
+Fixing the deuteron momentum in the centre-of-mass frame and the emission
+direction, the absolute Jacobian of each daughter momentum with respect
+to total laboratory momentum is at least $0.1985^3$ on the accepted
+support (\lean{MovingGraphRelCollisionJacobian}{daughter_jacobian}).
+
+For event rate $R$ the
 count ledger must report $17589R$ in keV units. The physical ledger
 keeps $QR$ with $Q=17589.24788799\ldots$ keV from the nominal masses.
 Dividing this second power by $17589$ overcounts every positive burn
