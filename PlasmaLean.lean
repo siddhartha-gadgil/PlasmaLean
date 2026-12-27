@@ -3580,6 +3580,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelThermal
 public import PlasmaLean.Design.CircularMovingGraphRelThermalMixture
 public import PlasmaLean.Design.CircularMovingGraphRelThermalKinetic
 public import PlasmaLean.Design.CircularMovingGraphRelThermalController
+public import PlasmaLean.Design.CircularMovingGraphRelWall
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
