@@ -483,6 +483,8 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothReal
 import PlasmaLean.Design.CircularMovingGraphRelDaughterDensity
 import PlasmaLean.Design.CircularMovingGraphRelFlightLp
 import PlasmaLean.Design.CircularMovingGraphWaveZoneJump
+import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothSolenoidal
+import PlasmaLean.Design.CircularMovingGraphWaveZoneBall
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3256,3 +3258,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Mollifier.observe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.CurrentLaw.bound_force
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.remove_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.stepped_initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.coil_initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Mild.control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.restricted_defect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.cut_joint
