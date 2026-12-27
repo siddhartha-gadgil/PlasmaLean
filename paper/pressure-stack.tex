@@ -3996,30 +3996,29 @@ $1-r^2\ge2\gamma h/(1+2\gamma h)$ gives
 for any test vector $w$ (\lean{MovingGraphOUKickDual}{ouKick_dual}).
 
 \paragraph{One absorbing flight with electric feedback.}
-For supplied positive-mass Lorentz paths starting in an open vessel, let
-$a,b(z)$ be the initial and surviving charge moments of bounded
-differentiable modes vanishing on the wall, at finite-dimensional trial voltage $z$.
-Assume integrable charge and initial kinetic energy, measurable initial
-and stopped mode values and joint position continuity in time and voltage.
-At each voltage suppose almost every path stays inside, leaves the closure
-or ends on the wall. Then $b$ is continuous by dominated convergence
-(\lean{MovingGraphKilledMoment}{integral_killed_continuous}).
-For absolutely continuous initial phase laws this path condition follows
-given a differentiable inverse flow and the wall charts of
-\lean{MovingGraphGrazing}{regular_ae}. An exceptional contact is tangent
-by local minimality of a defining function. Pulling back contact time,
-two wall coordinates and two tangent velocity coordinates gives a null
-image in six dimensions.
+Take countably many positive-mass species starting in an open vessel with
+the wall charts of \lean{MovingGraphGrazing}{regular_ae}. Assume integrable
+charge and initial kinetic energy and an absolutely continuous phase
+marginal. Let $B$ be globally bounded and $C^1$, and the finite vector
+of $C^2$ potential modes bounded in the vessel, zero on the wall and
+with globally bounded derivative. Adjoining the voltage $z$ as a constant
+coordinate gives a Lorentz system of at most linear growth.
+\lean{MovingGraphModalFlow}{modal_flow} constructs its global flow,
+jointly continuous in voltage, time and phase, with inverse at negative
+time. Zero phase divergence gives volume preservation before killing
+(\lean{MovingGraphForceTraceAll}{ModalFlow.preserves}).
 
+Write $a,b(z)$ for the initial and surviving charge moments. At each $z$,
+an interior-time wall contact without leaving the closure is tangent.
+Pulling back contact time, two wall coordinates and two tangent velocity
+coordinates gives a null image in six dimensions. Endpoint contacts
+contribute zero by grounding, so dominated convergence gives continuity
+of $b$ (\lean{MovingGraphKilledMoment}{integral_killed_continuous}).
 Brouwer applied to $x\mapsto b((a+x)/2)$ on a sufficiently large ball
-gives $z=(a+b(z))/2$. The integrated kinetic gain through first exit or
-flight end is $\langle z,a-b(z)\rangle=(\|a\|^2-\|b(z)\|^2)/2$ by
-\lean{MovingGraphModalStep}{modal_step}. This counts the kinetic energy
-carried away at exit. For countably many species,
-\lean{MovingGraphFlightStep}{flight_step} gives a common voltage when
-the supplied flows are jointly continuous in voltage, time and phase,
-differentiable in time and phase with inverse at negative time, and
-the initial phase marginal is absolutely continuous.
+gives one common voltage $z=(a+b(z))/2$. For any flight duration,
+\lean{MovingGraphGroundedFlight}{grounded_flight} gives integrated kinetic
+gain $\langle z,a-b(z)\rangle=(\|a\|^2-\|b(z)\|^2)/2$, counting each
+particle through first exit or flight end.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
