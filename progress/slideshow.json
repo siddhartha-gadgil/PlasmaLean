@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean matches a neutral kinetic launch to a finite-coil pressure equilibrium. A separate reacting cell theorem gives conditional thermal and gain margins. The five conditions on one device remain open.",
+ "status": "A full Poisson argument controls cumulative losses for reacting pressure cells. Lean verifies compact thermal launch data and conditional burn estimates. A single device meeting all five conditions remains open.",
  "slides": [
+  {
+   "id": "full-field-work",
+   "eyebrow": "Collective electric field",
+   "title": "Work and heat at first exit",
+   "lead": "A neutral launch evolves with the full grounded electric field. Individual species can exchange energy even if their total work is small.",
+   "progress": "The proof controls absolute work and cumulative heat on a prescribed interval as the device grows.",
+   "boundary": "The transport proof is informal. A small cumulative loss per volume allows concentrated incidence at the wall.",
+   "metrics": [
+    {
+     "value": "L^(−1/7)",
+     "label": "normalized work bound at fixed time"
+    },
+    {
+     "value": "p < 1/15",
+     "label": "growing pulse exponent for inverse-cube scattering without reactions"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Current",
+     "text": "A tensor bound controls fast populations in space and time.",
+     "kind": "checked",
+     "status": "Mathematical argument"
+    },
+    {
+     "title": "Fuel",
+     "text": "A smooth cutoff keeps the launch mean at 22.5 keV.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Limits",
+     "text": "The size needed and the feasibility of the local heat sink are unknown.",
+     "kind": "next",
+     "status": "Open"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Selected losses",
+     "href": "progress.html#work-with-the-full-electric-field"
+    },
+    {
+     "label": "Formalization boundary",
+     "href": "progress.html#scope-of-the-current-audit"
+    }
+   ]
+  },
   {
    "id": "kinetic-pressure-burn",
    "eyebrow": "Thermal performance",

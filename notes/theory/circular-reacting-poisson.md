@@ -17,6 +17,8 @@
 | Audit evidence | Independent review checked the tensor, compactness, scaling and reaction hypotheses. Section 6 specifies zero wall trace in the definition of internal flux. |
 | Last updated | 2026-12-27 |
 
+[N-464, section 7](circular-poisson-work.md) improves the normalized power in (D5) from $-17/200$ to $-1/7$ for exact launch by localizing the tensor argument in time.
+
 ## Purpose
 
 The electric field reacts to charge down to arbitrarily small spatial scales. We want control that survives removal of the projection in [N-461](circular-reacting-kinetics.md), including on data with pressure jumps. The two estimates play different roles. An energy comparison controls the total cost of the interface layers. A positive space-time tensor then bounds the absolute work of the individual species, which does not follow from the signed total work. Section 8 applies both estimates to a specified burn with prescribed cooling.

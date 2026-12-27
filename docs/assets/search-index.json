@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · The corrected coil domains admit an angular-scattering mesh with exact particle and energy accounts. On a controlled reacting cell trajectory Lean derives the two fuel temperatures and an absorbed-input gain bound. The cross-section integrals and heat sinks remain inputs. Full kinetic evolution and hardware feasibility are open.",
+    "section": "Evidence updated 2026-12-27 · A mathematical comparison gives small normalized work and first-exit heat under dilation. Lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. Physical heat removal and a complete stability proof remain open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Work and heat at first exit",
+    "section": "Progress slideshow",
+    "url": "slides.html#full-field-work",
+    "text": "work and heat at first exit a neutral launch evolves with the full grounded electric field. individual species can exchange energy even if their total work is small. the proof controls absolute work and cumulative heat on a prescribed interval as the device grows."
   },
   {
     "title": "A pressure-matched launch and a controlled burn",
@@ -7830,6 +7836,24 @@
     "text": "27 december 2026 — reacting cells with full poisson feedback implementation plan"
   },
   {
+    "title": "27 December 2026 — Thermal calibration of a smooth compact fuel launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-thermal-calibration-of-a-smooth-compact-fuel-launch",
+    "text": "27 december 2026 — thermal calibration of a smooth compact fuel launch implementation plan"
+  },
+  {
+    "title": "27 December 2026 — From panel enclosures to the two actual fuel laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-from-panel-enclosures-to-the-two-actual-fuel-laws",
+    "text": "27 december 2026 — from panel enclosures to the two actual fuel laws implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Absolute work and internal first-exit heat for growing pulses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-absolute-work-and-internal-first-exit-heat-for-growing-pulses",
+    "text": "27 december 2026 — absolute work and internal first-exit heat for growing pulses implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8023,9 +8047,9 @@
   },
   {
     "title": "Verified progress",
-    "section": "The corrected coil domains admit an angular-scattering mesh with exact particle and energy accounts. On a controlled reacting cell trajectory Lean derives the two fuel temperatures and an absorbed-input gain bound. The cross-section integrals and heat sinks remain inputs. Full kinetic evolution and hardware feasibility are open.",
+    "section": "A mathematical comparison gives small normalized work and first-exit heat under dilation. Lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. Physical heat removal and a complete stability proof remain open.",
     "url": "progress.html",
-    "text": "verified progress the corrected coil domains admit an angular-scattering mesh with exact particle and energy accounts. on a controlled reacting cell trajectory lean derives the two fuel temperatures and an absorbed-input gain bound. the cross-section integrals and heat sinks remain inputs. full kinetic evolution and hardware feasibility are open."
+    "text": "verified progress a mathematical comparison gives small normalized work and first-exit heat under dilation. lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. physical heat removal and a complete stability proof remain open."
   },
   {
     "title": "Coil pressure and the initial distribution",
@@ -8038,6 +8062,12 @@
     "section": "Verified progress",
     "url": "progress.html#charged-heat-and-a-finite-burn",
     "text": "charged heat and a finite burn verified progress"
+  },
+  {
+    "title": "Work with the full electric field",
+    "section": "Verified progress",
+    "url": "progress.html#work-with-the-full-electric-field",
+    "text": "work with the full electric field verified progress"
   },
   {
     "title": "Scope of the current audit",

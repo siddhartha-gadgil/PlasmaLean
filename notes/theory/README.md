@@ -274,6 +274,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Reacting cells with full Poisson feedback](circular-reacting-poisson.md) (N-463). Full Dirichlet field, discontinuous pressures, cumulative losses and a conditional burn comparison.
 
+- [Absolute work and internal first-exit heat for growing pulses](circular-poisson-work.md) (N-464). Short-interval tensor estimate for the full field, Gaussian launch and a fixed-duration improvement for reacting cells.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
