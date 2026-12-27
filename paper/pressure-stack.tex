@@ -4639,7 +4639,12 @@ For $A\in C_c^1$, the free electric field therefore satisfies
 \]
 by \lean{MovingGraphMaxwellKirchhoffTest}{electric_test} and
 \lean{MovingGraphMaxwellKirchhoffScale}{Represents.electric}.
-Deriving the free-field bound from (M7) remains a paper argument.
+Test with a translated nonnegative unit kernel. Polar integration
+and (M7) bound the result almost everywhere in time. Continuity
+extends the bound to all $t\in[0,S]$, uniformly in observation point,
+kernel and sufficiently large dilation
+(\lean{MovingGraphMaxwellKirchhoffBound}{wall_electric}).
+Bounds for the free magnetic and driven fields remain open in Lean.
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -4869,8 +4874,11 @@ Take nonnegative unit kernels of radii $h_n\le1$ with $h_n\to0$
 and positive angular steps $\delta_n\to0$. Fix radial rates continuous
 and nonnegative off zero with $\nu_i(p)\le M_i/|p|^3$ for
 $0<|p|\le P+1$. Assume $\liminf\tau_n\ge S>0$.
-At fixed dilation \lean{MovingGraphRelCapDynamicsFixed}{StoppedRun.fixed}
+At fixed dilation $L$, \lean{MovingGraphRelCapGlobalFixed}{StoppedRun.global_solution}
 gives a subsequential limit with the original launch and winding.
+Particles remain within radius $LR_0+S$ for reference launch radius
+$R_0$. Their current belongs to $L^1_tL^2_x$ and drives a single
+whole-space Maxwell field continuous in $L^2$ on $[0,S]$.
 For $L_n\to\infty$ and arbitrary translations $y_n$,
 \lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup} gives
 a subsequence with $y_n/L_n\to z$ or $|y_n|/L_n\to\infty$.
@@ -4880,18 +4888,19 @@ The finite winding field is continuous and decays at infinity
 (\lean{MovingGraphRelBackgroundContinuous}{finite_cont},
 \lean{MovingGraphRelBackgroundContinuous}{finite_decay}).
 
-Velocity averaging gives almost everywhere convergence of all
-continuous moments of all six species. On finite patches the integrated
-loss and tested nonangular source converge
-(\lean{MovingGraphRelProductLimitSample}{Sample.loss},
-\lean{MovingGraphRelProductLimitSource}{Sample.source}). The six species drive the
-limiting Maxwell evolution. For a ball $B_r$ observed up to
-$0<T<S$, use launch data on $B_{r+T+1}$ and current on $B_{r+T+2}$.
-Finite propagation makes the fields agree almost everywhere on
-overlaps at each common time
+Velocity averaging gives almost everywhere convergence of continuous
+moments of all six species. On finite patches the integrated loss
+and tested source converge (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
+\lean{MovingGraphRelProductLimitSource}{Sample.source}).
+In the large-dilation limit their current
+drives local Maxwell fields which agree on overlaps by finite propagation
 (\lean{MovingGraphRelProductLimitFieldOverlap}{FieldData.overlap}).
-For compact $C^2$ tests supported spatially in the ball and vanishing
-at $T$, \lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
+In both limits the outer window equals one on the momentum support,
+so the source and cooling loss use full counts, retaining the helium band
+(\lean{MovingGraphRelCapGlobalRaw}{LocalDynamics.raw},
+\lean{MovingGraphRelCapGlobalRaw}{LocalDynamics.raw_test}).
+For $0<T<S$ and compact $C^2$ tests vanishing at $T$,
+\lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
 \[
  0=\langle f_0,\phi(0)\rangle+
  \int_0^T\!\left[\langle f,(\partial_t+v\cdot\nabla_x+
