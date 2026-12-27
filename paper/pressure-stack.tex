@@ -4570,10 +4570,52 @@ For sufficiently large $L$, the same gap $Lb$ exceeds the measuring
 collar and even the ten-second photon flight distance. The model stores
 extracted heat in isolated distributed reservoirs. An insulated lossless
 wall initially at $300$ K then stays there with zero heat flux.
-The kinetic test prescribes the magnetic field of the initial equilibrium,
-including sheet currents absent from the radial kinetic launch. The
-proof gives neither magnetic feedback during burn nor a way to cool
-the stores between pulses.
+N-470 prescribes the equilibrium magnetic field throughout the pulse.
+
+\paragraph{Releasing the sheet currents (paper proof).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5df2967b82c5fdb772283d05d2425d6fab9accd9/notes/theory/circular-maxwell-continuation.md}{N-471, \S\S1--12}
+starts with the same stepped field and zero electric field. The neutral
+radial launch carries no current. Both sheets are released at once.
+Only the winding current is maintained. Maxwell's equations use the
+actual particle current $\sum_s q_s\int \nabla K_s(p) f_s\,dp$ and full
+charge. With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
+$|p|=0.8m$, covering the calibrated windows. Its tail keeps
+$|\nabla K|<1$. The activated local reaction, transfer and cooling laws
+of N-469 use a common switch in sources and accounts.
+
+For fixed duration and sufficiently large $L$ the proof constructs a
+weak solution with bounded fields and a momentum bound independent of
+$L$. It allows inverse-cube angular scattering and, under \S12, bounded
+rates including zero. Stop at a momentum cap and translate to a sheet.
+The planar Maxwell characteristics give a bound independent of the cap.
+Integrating the retarded kernels in the two tangential directions
+leaves one logarithm. A separate low-momentum weight prevents a second
+logarithm from angular diffusion. Osgood comparison identifies the planar
+limit. On the stopped ball $1+\omega\cdot\nabla K$ is bounded away from
+zero, so cone flux controls the discrepancy and yields local uniform
+control of the driven fields, excluding the stop.
+
+At time $t$ the fields and populations agree with the initial fields and
+homogeneous histories beyond distance $t$ from both sheets. The waves
+miss the coils and wall. The affected volume is $O_S(L^2)$, giving
+$O_S(t/L)$ cumulative power error per initial electron. The thermal
+account subtracts $K-m|\nabla K|^2/2$ alongside directed energy and
+records both rates. With the same material and storage assumptions the
+ten-second absorbed gain exceeds $16$. This hybrid result gives no
+fully relativistic calibration, post-release equilibrium or nonlinear
+stability.
+
+For supplied retained-helium histories, exact signed cut balances,
+plant safety and the stated one-sided errors,
+\lean{MovingGraphBurnRetainSpatialTransfer}{spatial_transfer} verifies
+the target $16$ and \lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}
+gives gain above $16.33$. Power estimates use the occupied electron count
+and inventories use design counts. With occupied count at least $cL^3$
+and uniformly vanishing diagnostic errors,
+\lean{MovingGraphBurnRetainSpatialFamily}{spatial_family_scaled}
+allows $O(L^{5/2})$ errors in fusion and deposition rates.
+N-471 gives $O(L^2)$ on paper. The kinetic solution and verification
+of the observation hypotheses remain outside Lean.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
