@@ -294,6 +294,11 @@ import PlasmaLean.Design.CircularMovingGraphAction
 import PlasmaLean.Design.CircularMovingGraphActiveResponse
 import PlasmaLean.Design.CircularMovingInteriorJets
 import PlasmaLean.Design.CircularMovingGraphSmoothIncident
+import PlasmaLean.Design.CircularMovingGraphFixedIncident
+import PlasmaLean.Design.CircularMovingGraphReferenceSupport
+import PlasmaLean.Design.CircularMovingGraphShiftResponse
+import PlasmaLean.Design.CircularMovingGraphActiveWindows
+import PlasmaLean.Design.CircularMovingOrbitModelMetric
 import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 import PlasmaLean.Design.CircularMovingOrbitDeterminant
 import PlasmaLean.Design.CircularMovingOrbitActiveLoad
@@ -2242,3 +2247,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.smooth_incident_graphs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.jacobian
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.determinant
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.differentiable_incident_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.regular_stack
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.active_windows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.metric_difference

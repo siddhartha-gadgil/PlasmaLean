@@ -2978,6 +2978,11 @@ public import PlasmaLean.Design.CircularMovingOrbitMatrixModel
 public import PlasmaLean.Design.CircularMovingGraphActiveResponse
 public import PlasmaLean.Design.CircularMovingInteriorJets
 public import PlasmaLean.Design.CircularMovingGraphSmoothIncident
+public import PlasmaLean.Design.CircularMovingGraphReferenceSupport
+public import PlasmaLean.Design.CircularMovingGraphActiveWindows
+public import PlasmaLean.Design.CircularMovingOrbitModelMetric
+public import PlasmaLean.Design.CircularMovingGraphShiftResponse
+public import PlasmaLean.Design.CircularMovingGraphFixedIncident
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected
