@@ -1,4 +1,4 @@
-"""Rational intervals for the nonrelativistic 15 keV accepted D-T source in N-462.
+"""Rational intervals for the nonrelativistic 15 keV accepted D-T source in N-462 and N-469.
 Run python3 scripts/circular/check_burn.py from the repository root.
 All inequalities use exact integers or fractions. Floats are for display only."""
 from fractions import Fraction as Q
@@ -47,8 +47,44 @@ def sample(a,b):
     return floor(kb),ceil(kt)
 
 
+def retained_helium():
+    """Check the scalar steps in the ten-second proof of N-469."""
+    eps=Q("0.00001")
+    m,D,T,A,N=map(Q,("0.00034","3343.5837768","5007.3567512","6644.6573450","1674.92750056"))
+    assert 2*eps*Q("16.9") < m
+    assert (1-eps)**-3 < Q("1.000031")
+    a,beta=T/(D+T),N/(A+N)
+    assert Q("0.599")<a<Q("0.601") and Q("0.2013")<beta<Q("0.20133")
+    assert a*a+(1-a)**2 < Q("0.522") and a**4+(1-a)**4 < Q("0.16")
+    assert beta+(1-2*beta)*(D+T)/(A+N) < Q("0.802")
+    assert Q(3540)<beta*17589<Q("3541.2")
+    for mean in map(Q,("2.54","2.71")):
+        u=mean+m
+        cond=Q("1.000031")*(2*u*u+Q(".16")*(27-u*u)+Q(".362")*(26*u)**2/Q("337.5"))
+        assert cond/(200*mean)<Q(".043")
+    assert (1+m/Q("2.54"))/(1-eps)**2 < Q("1.0002")
+    assert Q("41.2")+Q("1.0002")*(Q(".20133")*Q("48.5")+Q(".802")*Q("22.515"))<Q("69.1")
+    assert Q("1.0002")*((Q(".20133")*42)**2+Q("1.5")*(Q(".802")*Q("15.01"))**2)<300
+    x=Q(".43")
+    z,zhi=negative_exp(x)
+    assert z>Q(".65") and (1-z)/x<Q(".813") and (1/z-1-x)/x**2<Q(".581")
+    m,b,c=map(Q,("69.1",".581","88.2"))
+    assert c>b*(m+82) and m*Q(".813")+b*300/164<c*Q(".65")
+    assert Q(3540,40)*(1-negative_exp(Q(20))[1]**2) > Q("88.4")
+    r=Q(".005715")
+    assert Q(".2")*r*z>Q(".00074")
+    count=r*(1-zhi)/Q(".043")
+    assert count>Q(".04644977")
+    assert 17589*count/50>Q("16.34") and 3540*count-Q(191,40)>Q("159.65")
+    assert Q("3569.1")*Q(".006775")/4<Q("6.05")
+    assert Q("22.5")-Q("6.05")-Q("14.5")*Q(".06775")>Q("15.46")
+    assert Q("5.35e-37")*10**20/Q("1.602176634e-16")*Q("1.1355")*sqrt_hi(Q("18.19"))<Q("1.62")
+    assert Q(".9")*(3140*Q(".0029")-Q("1.62"))>1
+    print("N-469 absorbed gain lower bound",floor(17589*count/50))
+
+
 def check(step=16):
-    """Use step panels per keV for all five moment enclosures."""
+    """Use step panels per keV for the moment enclosures."""
     assert isinstance(step, int) and step > 0
     t0,t1=Q(15),Q("15.01")
     m1,m2=Q("1.128"),Q("1.13")
@@ -58,7 +94,7 @@ def check(step=16):
     q=t1*m2*(x**2+2*x+2)/sqrt_lo(x)*negative_exp(x)[1]
     assert p<Q(".00001") and q<Q(".003")
     print("tail upper",ceil(p),ceil(q))
-    kk=lo=hi=k2=mE=Q(0)
+    kk=lo=hi=k2=mE=pivot=Q(0)
     for i in range(8*step,90*step):
         a,b=Q(i,step),Q(i+1,step)
         kl,ku=sample(a,b)
@@ -67,9 +103,13 @@ def check(step=16):
         wu=m2*sqrt_hi(b/t0)*negative_exp(a/t1)[1]/(t0*step)
         if 9<=a<=b<=81:
             lo+=floor(wl*kl,10**10)
+        left=wl*kl if 9<=a<=b<=81 else Q(0)
+        pivot+=ceil((wu*ku if b>=Q("48.5") else left)*(b-Q("48.5")),10**10)
         hi+=ceil(wu*ku,10**10)
         k2+=ceil(wu*ku**2,10**10)
         mE+=ceil(wu*ku*(b+Q(3,2)*t1),10**10)
+    print("N-469 signed upper bound",pivot)
+    assert pivot<0
     lo -= 2*kk*p
     loss=(1-p)**2
     hi/=loss
@@ -114,6 +154,7 @@ def check(step=16):
     assert 3000*Q('.0405')-3400*rhi/4>Q('2.1')*55
     assert 3400*(Q('.04091')-rhi/4)-Q(191,40)>Q('2.33')*55
     print("accepted events lower bound at 9.75 s", floor(b))
+    retained_helium()
     print("All rational inequalities passed")
     return kk,lo,hi,k2,mE
 

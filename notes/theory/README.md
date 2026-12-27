@@ -284,6 +284,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Ten seconds with measured spatial transport](circular-spatial-performance.md) (N-468). Sharp particle and heat cuts, a populated edge measurement and balances through every time prefix. Specifies which inputs to the Lean transfer are proved informally.
 
+- [Retained helium and the minimum cooling requirement](circular-retained-helium.md) (N-469). A local energy law removes the need to prescribe two time schedules. No helium exhaust or auxiliary heating is used during operation.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
