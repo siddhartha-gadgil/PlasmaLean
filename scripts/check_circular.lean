@@ -353,6 +353,7 @@ import PlasmaLean.Design.CircularMovingGraphSkewEvolution
 import PlasmaLean.Design.CircularMovingGraphCoilWeak
 import PlasmaLean.Design.CircularMovingGraphCoilCommon
 import PlasmaLean.Design.CircularMovingGraphBathControl
+import PlasmaLean.Design.CircularMovingGraphOUKickDual
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2639,3 +2640,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.boundary_of_poisson
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.electric_work
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.moment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ou_current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ouKick_sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ouKick_drop
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ouKick_dual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ouKick_current

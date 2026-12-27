@@ -3256,6 +3256,11 @@ public import PlasmaLean.Design.CircularMovingGraphBathElectric
 public import PlasmaLean.Design.CircularMovingGraphBathMoment
 public import PlasmaLean.Design.CircularMovingGraphBathStrip
 public import PlasmaLean.Design.CircularMovingGraphBathControl
+public import PlasmaLean.Design.CircularMovingGraphOUKick
+public import PlasmaLean.Design.CircularMovingGraphOUKickDrop
+public import PlasmaLean.Design.CircularMovingGraphOUKickCurrent
+public import PlasmaLean.Design.CircularMovingGraphBathOU
+public import PlasmaLean.Design.CircularMovingGraphOUKickDual
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
