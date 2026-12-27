@@ -335,6 +335,19 @@ import PlasmaLean.Design.CircularMovingGraphCoilStrength
 import PlasmaLean.Design.CircularMovingGraphCoilTori
 import PlasmaLean.Design.CircularMovingGraphCoilTransform
 import PlasmaLean.Design.CircularMovingGraphCoilPulse
+import PlasmaLean.Design.CircularMovingGraphCoilSpatial
+import PlasmaLean.Design.CircularMovingGraphPulseSpace
+import PlasmaLean.Design.CircularMovingGraphPulseDilation
+import PlasmaLean.Design.CircularMovingGraphPulseDilationExit
+import PlasmaLean.Design.CircularMovingGraphPulseMount
+import PlasmaLean.Design.CircularMovingGraphPulseCurrent
+import PlasmaLean.Design.CircularMovingGraphPulseMounts
+import PlasmaLean.Design.CircularMovingGraphPulseFamily
+import PlasmaLean.Design.CircularMovingGraphPulseTransform
+import PlasmaLean.Design.CircularMovingGraphPulseQuadratic
+import PlasmaLean.Design.CircularMovingGraphPulseSpatial
+import PlasmaLean.Design.CircularMovingGraphIdealProjection
+import PlasmaLean.Design.CircularMovingGraphIdealDisplacement
 import PlasmaLean.Design.CircularMovingGraphPulseScale
 import PlasmaLean.Design.CircularMovingGraphPulseTime
 import PlasmaLean.Design.CircularMovingGraphPulsePair
@@ -2501,3 +2514,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.magnetic_excess
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.work
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TraceVacuum.bulk_stability
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.dilate_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.dilate_equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.spatial_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.dilate_transform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.quadratic_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.PulsePair.spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.Variations.split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.Displacement.lower
