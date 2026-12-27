@@ -369,6 +369,7 @@ import PlasmaLean.Design.CircularMovingGraphCellFluxEnergy
 import PlasmaLean.Design.CircularMovingGraphGasPitch
 import PlasmaLean.Design.CircularMovingGraphModalWorkGram
 import PlasmaLean.Design.CircularMovingGraphGasLaunchCoil
+import PlasmaLean.Design.CircularMovingGraphGasFloorLimit
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2724,3 +2725,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.pressure_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TraceVacuum.pressure_mesh
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_dt_mesh
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_ball_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_floor_limit

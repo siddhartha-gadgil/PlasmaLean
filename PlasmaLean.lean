@@ -3324,6 +3324,10 @@ public import PlasmaLean.Design.CircularMovingGraphGasLaunchState
 public import PlasmaLean.Design.CircularMovingGraphGasLaunchPressure
 public import PlasmaLean.Design.CircularMovingGraphGasLaunchMesh
 public import PlasmaLean.Design.CircularMovingGraphGasLaunchCoil
+public import PlasmaLean.Design.CircularMovingGraphGasFloorMoment
+public import PlasmaLean.Design.CircularMovingGraphGasFloorCompare
+public import PlasmaLean.Design.CircularMovingGraphGasFloorBound
+public import PlasmaLean.Design.CircularMovingGraphGasFloorLimit
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
