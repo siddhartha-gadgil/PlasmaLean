@@ -549,6 +549,9 @@ import PlasmaLean.Design.CircularMovingGraphRelCapTraceBackground
 import PlasmaLean.Design.CircularMovingGraphRelCapField
 import PlasmaLean.Design.CircularMovingGraphRelProductLimitSource
 import PlasmaLean.Design.CircularMovingGraphRelCapStopDilated
+import PlasmaLean.Design.CircularMovingGraphRelProductLimitCollision
+import PlasmaLean.Design.CircularMovingGraphRelConeWave
+import PlasmaLean.Design.CircularMovingGraphRelCapTransportBackground
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3443,3 +3446,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.stopped
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.sample
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.dilated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.collision
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.collision_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ConeGeometry.wall_m7
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ConeGeometry.wave_cell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.LinearGrowth.product
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.Background.pair_limit
