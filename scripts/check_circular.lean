@@ -292,6 +292,7 @@ import PlasmaLean.Design.CircularMovingGraphVectorTraces
 import PlasmaLean.Design.CircularMovingGraphNormalized
 import PlasmaLean.Design.CircularMovingGraphAction
 import PlasmaLean.Design.CircularMovingGraphActiveResponse
+import PlasmaLean.Design.CircularMovingInteriorJets
 import PlasmaLean.Design.CircularMovingOrbitActiveLoad
 import PlasmaLean.Design.CircularMovingOrbitAlgebra
 import PlasmaLean.Design.CircularMovingGraphPressureComponent
@@ -2234,3 +2235,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.active_response
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.RegularOrbit.active_mul
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.matrix_model
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.vacuum_jets_on_compacts

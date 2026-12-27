@@ -2976,6 +2976,7 @@ public import PlasmaLean.Design.CircularMovingGraphSupported
 public import PlasmaLean.Design.CircularMovingOrbitActiveCollar
 public import PlasmaLean.Design.CircularMovingOrbitMatrixModel
 public import PlasmaLean.Design.CircularMovingGraphActiveResponse
+public import PlasmaLean.Design.CircularMovingInteriorJets
 public import PlasmaLean.Design.CircularMovingOrbitProjected
 public import PlasmaLean.Design.CircularMovingOrbitClass
 public import PlasmaLean.Design.CircularMovingOrbitActive
