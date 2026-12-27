@@ -3266,6 +3266,8 @@ public import PlasmaLean.Design.CircularMovingGraphKilledMoment
 public import PlasmaLean.Design.CircularMovingGraphModalEnergy
 public import PlasmaLean.Design.CircularMovingGraphTerminalTime
 public import PlasmaLean.Design.CircularMovingGraphModalStep
+public import PlasmaLean.Design.CircularMovingGraphGrazing
+public import PlasmaLean.Design.CircularMovingGraphFlightStep
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

@@ -355,6 +355,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilCommon
 import PlasmaLean.Design.CircularMovingGraphBathControl
 import PlasmaLean.Design.CircularMovingGraphOUKickDual
 import PlasmaLean.Design.CircularMovingGraphModalStep
+import PlasmaLean.Design.CircularMovingGraphFlightStep
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2651,3 +2652,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.modal_fixed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.integral_killed_continuous
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.regular_of_crossing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.flight_step
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.regular_ae
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.null_sheet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.regular
