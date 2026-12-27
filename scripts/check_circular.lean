@@ -406,6 +406,8 @@ import PlasmaLean.Design.CircularMovingGraphWallSelect
 import PlasmaLean.Design.CircularMovingGraphWallFamily
 import PlasmaLean.Design.CircularMovingGraphWallWeight
 import PlasmaLean.Design.CircularMovingGraphWallCloseStrain
+import PlasmaLean.Design.CircularMovingGraphWallDefect
+import PlasmaLean.Design.CircularMovingGraphWallBeta
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2871,3 +2873,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.Weighted.formula
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallClose.physical
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallClose.closable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.wall_loss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.motion_loss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.wall_defect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AtPressure.positiveVolumeBeta
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.volumeBeta_dilate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_beta
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_retained_beta
