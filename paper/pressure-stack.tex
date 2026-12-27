@@ -4239,6 +4239,46 @@ velocity sets by $C_L\|B^{(\ell)}-B_L\|_1$. One removes the approximation
 at fixed $L$ before dilation. These estimates imply neither a magnetic
 advantage nor coupling to interface motion.
 
+\paragraph{Reactions on a fixed time interval (paper proof).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55deec20540af4ec3fb0f09727297a6b1afb0ad4/notes/theory/circular-reacting-kinetics.md}{N-461, (R1)--(R9) and \S\S4--8}
+fixes $S$ before dilation and uses fixed grounded modes, prescribed
+bounded static $B_L$ and nonnegative angular rates continuous at positive
+speed and $O(r^{-3})$ near zero. Launch neutral radial $C^1$ profiles
+with Gaussian bounds on values and gradients in each cell.
+The local gain and loss laws satisfy the growth, Lipschitz and velocity
+moment continuity hypotheses of \S2, commute with rotations, conserve
+charge and do not increase total particle number. They act in a fixed
+velocity window, with a bounded-speed alternative for compact launches.
+
+Write $F_{L,s}$ for the evolving homogeneous reaction solution in each
+cell. The absorbing equation has distributional solutions satisfying,
+for every fixed $k\ge0$, uniformly through $S$,
+\[
+ \|E_L(t)\|_\infty+
+ L^{-3}\sum_s\int(1+|v|^k)|f_s(t)-F_{L,s}(t)|\,dx\,dv=O_{S,k}(L^{-1}).
+\]
+A fixed point in the currents determines the voltage. On compact speed
+bands the streaming derivatives are bounded locally in $L^2_{t,x}H^{-2}_v$.
+Velocity averaging gives strong compactness of moments for the local
+reaction terms. Differentiating the projected charge equation removes
+the factor $L$ in (R1). Comparison along flights then gives the estimate
+above and Gaussian-weighted essential supremum error $O_S(L^{-1})$
+at distance $\kappa L$ inside a cell, for fixed $\kappa>0$.
+
+If all populated launch cells have such clearance from the wall, peak
+incident charged kinetic power per area is $O_S(e^{-c_S L^2})$ almost
+everywhere. With compact launches and bounded product speeds it vanishes
+for large $L$. In this bounded-speed case label only initial particles
+surviving reaction losses, counting gains as new particles. Under joint
+moment continuity of the selected loss term, normalized first-exit count
+and kinetic energy from a fixed smooth internal region $LA$ are
+$O_S(L^{-1})$ at every prefix by the bounded travel distance.
+The two-body example (R19)--(R22) permits positive fuel consumption and
+electron heating when the reaction windows overlap the relevant profiles.
+Cell pressure can change. Lean checks the source-free angular mesh above.
+The reacting construction does not establish magnetic force balance
+during burn or a gain threshold.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
