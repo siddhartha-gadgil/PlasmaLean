@@ -1872,7 +1872,7 @@ by \lean{MovingControlResponse}{correction_work}. The equality identifies the tw
 
 In \lean{MovingControlPressure}{control_equilibrium} these calculations replace the three pressure response identities by the following fixed surface data (\lean{MovingControlPressure}{FieldChange}). We state the changes in physical units, multiplying the derivatives of the normalized traces by $\ell$.
 \begin{itemize}
-\item For the longitude path only the first face enters the pairing with an inner displacement. Its core trace has zero derivative and its shell trace changes by the cylindrical longitude field plus a gradient.
+\item For the longitude path only the first face enters the pairing with an inner displacement. Its core trace has zero derivative. The derivative of the shell trace must agree with the cylindrical longitude field plus a gradient after pairing pointwise with the reference shell field (\lean{MovingControlPressure}{ProjectedChange}). Equality of the vectors suffices (\lean{MovingControlPressure}{FieldChange.projected}).
 \item For the linked incident loop and for each dipole, the core trace and both shell traces have zero derivative. The exterior trace changes by the unit linked field plus a gradient, or by $B_d+\nabla v$ as above, respectively.
 \item Along each dipole path the exterior trace has zero normal component against the \emph{fixed} reference normal at every label for all sufficiently small path parameters. This permits the tangency argument just given.
 \end{itemize}
@@ -3009,7 +3009,7 @@ For the nested outward faces of positive radius in the stack, the damped extensi
 \paragraph{Joint pressure paths.}
 Let $L:J\to\operatorname{Jet}(K,n)$ be linear with $Lh=\ell j_0$, where $j_0$ is the fixed incident jet used for the two pressure paths. Assume the hypotheses of that construction and the pointwise conditions above for the increments. Write $P_w$ for the tangent reference field obtained by adding the prescribed finite-energy harmonic correction to the incident field with jet value $(Lw)/\ell$. The operator just constructed has $T(0)w=P_w\circ\kappa_o$, where $\kappa_o$ parametrizes the outer face.
 
-For every $c\in\mathbb R$, \lean{MovingGraphJointPressure}{joint_pressure_paths} gives one family of four normalized trace maps, jointly $C^1$ at $(0,0,h)$ in displacement, shell scaling parameter and incident data. The maps have the prescribed reference values, realize the graphs for nearby parameters and satisfy both pressure paths in every displacement direction. The incident derivative in direction $w$ vanishes on the first three traces and equals $P_w\circ\kappa_o$ on the fourth. On the inner face the period derivative is $(0,cY_i)$. Thus the choice of reference fields and the matching of this last trace to the prescribed longitude form are separate from the joint differentiability argument.
+For every $c\in\mathbb R$, \lean{MovingGraphJointPressure}{joint_pressure_paths} gives one family of four normalized trace maps, jointly $C^1$ at $(0,0,h)$ in displacement, shell scaling parameter and incident data. The maps have the prescribed reference values, realize the graphs for nearby parameters and satisfy both pressure paths in every displacement direction. The incident derivative in direction $w$ vanishes on the first three traces and equals $P_w\circ\kappa_o$ on the fourth. On the inner face the period derivative is $(0,cY_i)$. We show below how to choose $c$ for the longitude test.
 
 \paragraph{A weak Neumann solution for each incident field.}
 For a vacuum field $I$ on $\operatorname{int}K$ containing the closed outer core, write $b_I$ for its signed flux density in the outer face coordinates, with the normal convention of \texttt{SmoothBoundary.flux}. Gauss' theorem on the core gives $\int b_I=0$. A periodic primitive construction and integration by parts represent the resulting boundary load by pairing against the curl of a compactly supported field. Projection onto the exterior gradient space gives a unique $w\in\mathcal G_U$ satisfying
@@ -3018,14 +3018,30 @@ For a vacuum field $I$ on $\operatorname{int}K$ containing the closed outer core
    =-\int_{\mathrm{cell}} b_I(q)\,\varphi(\kappa_o(q))\,dq
  \qquad (\varphi\in C_c^2(\mathbb R^3))
 \]
-(\lean{MovingGraphIncidentLoad}{incident_neumann}). For tests supported in $\operatorname{int}K$ the incident term cancels this boundary integral, giving zero weak flux of $I+w$ (\lean{MovingGraphIncidentLoad}{incident_no_flux}, \lean{MovingGraphIncidentLoad}{incident_load}). This provides the weak solution for each field. The regularity and bounded pointwise dependence needed for the reference family require further work.
+(\lean{MovingGraphIncidentLoad}{incident_neumann}). For tests supported in $\operatorname{int}K$ the incident term cancels this boundary integral, giving zero weak flux of $I+w$ (\lean{MovingGraphIncidentLoad}{incident_no_flux}, \lean{MovingGraphIncidentLoad}{incident_load}).
+
+There is also a bounded linear solution operator. Let the vacuum fields $I_g$ depend on a Banach parameter $g$ with bounded linear evaluation at each point of the outer face. For fixed $\varphi$, the integrand of the boundary load is continuous on the compact cell and depends boundedly and linearly on $g$ at each point. The observation argument gives a bounded map into continuous functions, hence a bounded load functional after integration. Pairings against the dense test gradients separate the weak solutions. Applying the observation argument again gives a bounded linear map $g\mapsto w_g$ into $\mathcal G_U$ (\lean{MovingGraphIncidentNeumannOperator}{incident_neumann_operator}). Regularity and bounded pointwise dependence of the corrected fields still require proof.
 
 \paragraph{A sufficient period condition for shell scaling.}
 Suppose $Y_i$ is vacuum in a neighbourhood of the positive-radius inner face, its poloidal period vanishes and its toroidal period is $2\pi a$ with $a\ne0$. Subtract the longitude form from the trace of $a^{-1}Y_i$. The resulting tangential form is exact. A correction vanishing on the face supplies the missing normal derivative (\lean{MovingGraphShellControl}{normal_repair}, \lean{MovingGraphShellControl}{shell_longitude}). Thus for some $f$ of class $C^1$ at the face, the choice $c=(\ell a)^{-1}$ gives
 \[
  cY_i=\ell^{-1}(\nabla\phi+\nabla f)
 \]
-there, with $\phi$ the toroidal angle. This is the required period variation (\lean{MovingGraphShellControl}{shell_control}). The original mixed-period shell has nonzero poloidal period, so this sufficient condition does not resolve its longitude control.
+there, with $\phi$ the toroidal angle. This is the required period variation (\lean{MovingGraphShellControl}{shell_control}). The original mixed-period shell has nonzero poloidal period, so this criterion for vector equality does not apply to it.
+
+\paragraph{Why mixed periods suffice for pressure.}
+The derivative of $\tfrac12|Y_i|^2$ only measures the pairing of the variation with $Y_i$. The pressure argument and the equilibrium theorems that use it therefore accept the projected change above. Retain the positive radius and neighbourhood vacuum hypotheses. Write $P,Q$ for the poloidal and toroidal periods, $v=(\omega_i,1)$ for the direction of the straightened flow and $a=(P\omega_i+Q)/(2\pi)$. Splitting off both periods gives an ambient $C^2$ function $g$ with
+\[
+ (Y_i\circ\kappa_i)\cdot D\kappa_i\,v
+   =D(g\circ\kappa_i)\,v+a
+\]
+(\lean{MovingGraphShellDirection}{flow_split}). At a maximum of $g\circ\kappa_i$ the derivative vanishes. The left side is strictly positive since $Y_i\circ\kappa_i$ is a positive multiple of the nonzero immersed velocity $D\kappa_i\,v$. Thus $a>0$ (\lean{MovingGraphShellDirection}{flow_pos}).
+
+Since $\dd\phi(v)=1$ in the angular chart, taking $f=g/a$ gives
+\[
+ Y_i\cdot(\nabla\phi+\nabla f)=a^{-1}|Y_i|^2
+\]
+on the face (\lean{MovingGraphShellDirection}{shell_direction}). Consequently $c=(\ell a)^{-1}$ makes the shell scaling derivative $cY_i$ satisfy the projected longitude condition even for mixed periods (\lean{MovingGraphShellDirection}{shell_projected_change}).
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
