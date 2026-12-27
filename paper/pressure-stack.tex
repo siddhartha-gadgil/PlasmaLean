@@ -3613,6 +3613,54 @@ In any real basis $(e_i)$ of $Y$ put
 \]
 Then $Q\ge0$ on $\mathcal X$ if and only if $B$ is positive semidefinite, by \lean{MovingGraphExactReduction}{exact_reduction} and \lean{MovingGraphReductionMatrix}{matrix_psd_iff}. Indeed $F(Tu)\le Q(u)$ and a negative value of $F$ gives an admissible negative motion by approximation. This finite matrix includes the effect of all higher frequencies. Its entries still require infinite-dimensional infima, even though the exterior minimization alone is attained. The sign of the matrix remains open.
 
+\paragraph{A lower bound in terms of displacement.}
+Every negative vector of the reduced matrix lifts to an admissible motion of negative action with exactly those low coefficients, by \lean{MovingGraphExactReductionWitness}{ExactReduction.matrix_test}. Even without deciding whether such a vector exists, one can bound how negative the action can be. For the same equilibrium, \lean{MovingGraphCoilGrowth}{coil_equilibrium_growth} gives $\Lambda>0$ independent of $\gamma\ge0$ such that
+\[
+ Q_\gamma(u)\ge-\Lambda m(u),\qquad
+ m(u)=\int_I |V_1|^2+\int_{O\setminus I}|V_2|^2 .
+\]
+The mass density in this estimate is one. The constant can depend on the realization.
+
+Write $b(u)$ for the sum of the two interior squared $L^2$ norms of the frozen variations $X_1,X_2$. Apply the lower bound with finite correction to the doubled surface potentials and retain half the magnetic energy. This gives a finite band $L_0$ and $G>0$ with
+\[
+ b(u)-G\sum_{m\in L_0}(|\widehat h_1(m)|^2+|\widehat h_2(m)|^2)
+       \le 2\mu Q_\gamma(u)
+\]
+by \lean{MovingGraphActionReserve}{action_reserve}. We bound the sum by $\varepsilon b(u)+C_\varepsilon m(u)$ for every $\varepsilon>0$.
+
+For one frequency on a face parametrized by $K$, write $B$ for the field on its inner side. This field is nonzero there by the trace gap. For either normalized real test $w$ giving the real or imaginary Fourier coefficient, choose the vector trace
+\[
+ a(q)=\frac{w(q)B(K(q))}{j_K(q)|B(K(q))|^2}.
+\]
+Thus $\int_Q h\,j_K\,a\cdot(B\circ K)$ extracts that coefficient by \lean{MovingGraphLiftPhase}{phase_tests}. Extend $a$ to a compactly supported $C^1$ vector field $A$ vanishing near the other face. Since the face has volume zero, cutting off the extension in a thin neighbourhood gives arbitrarily small $\|A\|_2$ while preserving the trace by \lean{MovingGraphSmallLift}{RegularMove.small_lift}. Its curl need only have finite norm.
+
+Apply Stokes' formula to $(V\times B)\times A$ in the adjacent interior region. Tangency gives the required boundary pairing up to sign. Its absolute value is bounded by
+\[
+ \|\nabla\times(V\times B)\|_2\|A\|_2+
+   \|V\|_2\|B\|_\infty\|\nabla\times A\|_2 .
+\]
+See \lean{MovingGraphLiftStokes}{stokes_energy}, \lean{MovingGraphLiftStokesBound}{RegularMove.stokes_flux} and \lean{MovingGraphLiftStokesPair}{moved_trace_control}. Squaring and summing over the finite list proves the desired interpolation inequality by \lean{MovingGraphLiftPhaseLow}{phase_low}. Choosing $G\varepsilon<1$ proves the mass bound (\lean{MovingGraphActionLower}{action_lower}).
+
+\paragraph{A conditional bound over a pulse.}
+Dilate space by $L>0$ at fixed field strength and pressures. Keep the amplitudes of the displacements fixed, so $V_{i,L}(Lx)=V_i(x)$, and take $X_{3,L}(Lx)=L^{-1}X_3(x)$. Testing with $u(L\,\cdot)$ in the original coordinates transports the weak exterior condition by \lean{MovingGraphExteriorDilation}{ExteriorTest.dilate}. Each curl and divergence contributes $L^{-1}$ and the volume contributes $L^3$. The surface Jacobian gains $L^2$ and the normal pressure derivative gains $L^{-1}$ by \lean{MovingGraphJumpDilation}{normalJump_dilate}. Thus the scaled action and displacement mass satisfy
+\[
+ Q_{\gamma,L}=L Q_\gamma,\qquad m_L=L^3m,\qquad
+ Q_{\gamma,L}\ge-\lambda m_L,\quad \lambda=\Lambda/L^2
+\]
+by \lean{MovingGraphWorkDilation}{work_scale} and \lean{MovingGraphWorkDilation}{inertia_scale}.
+
+Suppose an admissible history is given in physical time on $[0,T]$. Write $m(t)$ here for its scaled displacement mass and $v(t)\ge0$ for the kinetic term. Assume conservation of $E=v(t)+Q_{\gamma,L}(u(t))$ and continuity of $m$, with $m$ differentiable in the interior and $m'\le2\sqrt{mv}$. Then $F=E+2\lambda m$ satisfies
+\[
+ v+\lambda m\le F,\qquad F'\le4\lambda\sqrt{mv}
+       \le2\sqrt\lambda\,(v+\lambda m)\le2\sqrt\lambda\,F.
+\]
+Multiplication by $e^{-2\sqrt\lambda\,t}$ gives, for $0\le t\le T\le L\tau$,
+\[
+ v(t)+\lambda m(t)\le e^{2\sqrt\Lambda\,\tau}
+       \bigl(E+2\lambda m(0)\bigr)
+\]
+by \lean{MovingGraphPulseGrowth}{pulse_growth} and \lean{MovingGraphScaledControl}{control}. This estimate assumes the history and its conservation law. It leaves construction of the dynamics and bounds for the normal interface traces open. Its scale-independent factor applies over times proportional to $L$. The particle estimates above extend to times proportional to $L^2$ under separate assumptions.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
