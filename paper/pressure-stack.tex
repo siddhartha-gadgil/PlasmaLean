@@ -3579,7 +3579,39 @@ The exceptional set $Z$ may depend on the realized equilibrium. Suppose a real v
 \[
  \dim_{\mathbb R}Y\le4|Z|
 \]
-by \lean{MovingGraphIdealIndex}{IdealHigh.finite_index}. The bound counts real and imaginary parts on both interfaces. It permits a negative direction to have infinitely many nonzero Fourier coefficients outside $Z$. The low modes and their coupling to the other modes remain uncontrolled.
+by \lean{MovingGraphIdealIndex}{IdealHigh.finite_index}. The bound counts real and imaginary parts on both interfaces. It permits a negative direction to have infinitely many nonzero Fourier coefficients outside $Z$. We can retain that coupling in an exact finite-dimensional test for the sign.
+
+\paragraph{Reduction to the attainable Fourier data.}
+For the realized equilibrium of \lean{MovingGraphCoilReduction}{coil_equilibrium_reduction}, let $\mathcal X$ consist of the admissible tuples $u=(h_1,h_2,V_1,V_2,X_3)$ just described, now with no modes excluded. The regularity, periodicity, trace and exterior test requirements are linear. In particular, continuity of the incident field near the outer face ensures integrability of the surface terms when adding the exterior test identities. This gives the real vector space \lean{MovingGraphAdmissibleLinear}{motions}. Denote its action by $Q_\gamma(u)=\mathcal Q_{\rm mov}$.
+
+There is a finite set $L$ of frequencies and a constant $C>0$ for which, simultaneously for all $\gamma\ge0$,
+\[
+ Q_\gamma(u)\ge -C\sum_{m\in L}
+    \bigl(|\widehat h_1(m)|^2+|\widehat h_2(m)|^2\bigr).
+\]
+This stronger form of the preceding high-frequency argument keeps the mass of the low modes on the right when absorbing the shift. Apply \lean{MovingGraphFullGarding}{full_garding} on the two sides and \lean{MovingGraphFullGardingPair}{pair_garding} to combine the bounds. The compressional terms are nonnegative, giving \lean{MovingGraphFullGardingAction}{action_garding}.
+
+Write $Tu$ for the two lists of coefficients in this sum and $Y=T\mathcal X$ for their attainable range. Thus $\dim_{\mathbb R}Y\le 4|L|$. For $y\in Y$ define
+\[
+ F_\gamma(y)=\inf\{Q_\gamma(u):u\in\mathcal X,\ Tu=y\}.
+\]
+Every such set of values is nonempty and bounded below. Each infimum is finite and can be approached to arbitrary accuracy with exactly the prescribed coefficients. The other Fourier coefficients and all bulk fields are free to vary subject to admissibility.
+
+We give the reason that $F_\gamma$ is quadratic, since existence of a minimizing motion has not been established. Suppress $\gamma$. Scaling gives $F(ay)=a^2F(y)$, including $a=0$ by the lower bound at zero and the zero motion. Take sequences of motions $u_n,v_n$ approaching the infima at $y,z$ respectively. By the parallelogram identity for $Q$,
+\[
+ F(y+z)+F(y-z)\le 2F(y)+2F(z).
+\]
+Applying this inequality to $y+z,y-z$ and using homogeneity gives equality. Hence $Q(u_n+v_n)$ and $Q(u_n-v_n)$ approach their respective infima, since the two nonnegative errors have sum tending to zero. Applying the same argument to $au_n,v_n$ passes the cross term identity of \lean{MovingGraphEnergyLawAction}{action_cross} to the limit.
+\[
+ F(ay+z)=a^2F(y)+F(z)+a\bigl(F(y+z)-F(y)-F(z)\bigr).
+\]
+The parallelogram identity gives additivity of the polarization and this formula gives real homogeneity. See \lean{MovingGraphReduction}{lower_para}, \lean{MovingGraphReduction}{sum_limit} and \lean{MovingGraphReduction}{lower_cross}.
+
+In any real basis $(e_i)$ of $Y$ put
+\[
+ B_{ij}=\tfrac12\bigl(F(e_i+e_j)-F(e_i)-F(e_j)\bigr).
+\]
+Then $Q\ge0$ on $\mathcal X$ if and only if $B$ is positive semidefinite, by \lean{MovingGraphExactReduction}{exact_reduction} and \lean{MovingGraphReductionMatrix}{matrix_psd_iff}. Indeed $F(Tu)\le Q(u)$ and a negative value of $F$ gives an admissible negative motion by approximation. This finite matrix includes the effect of all higher frequencies. Its entries still require infinite-dimensional infima, even though the exterior minimization alone is attained. The sign of the matrix remains open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
