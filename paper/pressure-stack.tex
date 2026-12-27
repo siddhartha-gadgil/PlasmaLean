@@ -3011,6 +3011,22 @@ Let $L:J\to\operatorname{Jet}(K,n)$ be linear with $Lh=\ell j_0$, where $j_0$ is
 
 For every $c\in\mathbb R$, \lean{MovingGraphJointPressure}{joint_pressure_paths} gives one family of four normalized trace maps, jointly $C^1$ at $(0,0,h)$ in displacement, shell scaling parameter and incident data. The maps have the prescribed reference values, realize the graphs for nearby parameters and satisfy both pressure paths in every displacement direction. The incident derivative in direction $w$ vanishes on the first three traces and equals $P_w\circ\kappa_o$ on the fourth. On the inner face the period derivative is $(0,cY_i)$. Thus the choice of reference fields and the matching of this last trace to the prescribed longitude form are separate from the joint differentiability argument.
 
+\paragraph{A weak Neumann solution for each incident field.}
+For a vacuum field $I$ on $\operatorname{int}K$ containing the closed outer core, write $b_I$ for its signed flux density in the outer face coordinates, with the normal convention of \texttt{SmoothBoundary.flux}. Gauss' theorem on the core gives $\int b_I=0$. A periodic primitive construction and integration by parts represent the resulting boundary load by pairing against the curl of a compactly supported field. Projection onto the exterior gradient space gives a unique $w\in\mathcal G_U$ satisfying
+\[
+ \int_U w\cdot\nabla\varphi
+   =-\int_{\mathrm{cell}} b_I(q)\,\varphi(\kappa_o(q))\,dq
+ \qquad (\varphi\in C_c^2(\mathbb R^3))
+\]
+(\lean{MovingGraphIncidentLoad}{incident_neumann}). For tests supported in $\operatorname{int}K$ the incident term cancels this boundary integral, giving zero weak flux of $I+w$ (\lean{MovingGraphIncidentLoad}{incident_no_flux}, \lean{MovingGraphIncidentLoad}{incident_load}). This provides the weak solution for each field. The regularity and bounded pointwise dependence needed for the reference family require further work.
+
+\paragraph{A sufficient period condition for shell scaling.}
+Suppose $Y_i$ is vacuum in a neighbourhood of the positive-radius inner face, its poloidal period vanishes and its toroidal period is $2\pi a$ with $a\ne0$. Subtract the longitude form from the trace of $a^{-1}Y_i$. The resulting tangential form is exact. A correction vanishing on the face supplies the missing normal derivative (\lean{MovingGraphShellControl}{normal_repair}, \lean{MovingGraphShellControl}{shell_longitude}). Thus for some $f$ of class $C^1$ at the face, the choice $c=(\ell a)^{-1}$ gives
+\[
+ cY_i=\ell^{-1}(\nabla\phi+\nabla f)
+\]
+there, with $\phi$ the toroidal angle. This is the required period variation (\lean{MovingGraphShellControl}{shell_control}). The original mixed-period shell has nonzero poloidal period, so this sufficient condition does not resolve its longitude control.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
