@@ -3222,6 +3222,14 @@ public import PlasmaLean.Design.CircularMovingGraphTrial
 public import PlasmaLean.Design.CircularMovingGraphKineticTrace
 public import PlasmaLean.Design.CircularMovingGraphArbitraryHeight
 public import PlasmaLean.Design.CircularMovingGraphCoilGalerkin
+public import PlasmaLean.Design.CircularMovingGraphSkewCompare
+public import PlasmaLean.Design.CircularMovingGraphSkewResolvent
+public import PlasmaLean.Design.CircularMovingGraphSkewFlow
+public import PlasmaLean.Design.CircularMovingGraphSkewCauchy
+public import PlasmaLean.Design.CircularMovingGraphSkewResidual
+public import PlasmaLean.Design.CircularMovingGraphSkewLimit
+public import PlasmaLean.Design.CircularMovingGraphSkewUnique
+public import PlasmaLean.Design.CircularMovingGraphSkewEvolution
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
