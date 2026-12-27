@@ -3144,6 +3144,15 @@ public import PlasmaLean.Design.CircularMovingGraphLayerCore
 public import PlasmaLean.Design.CircularMovingGraphLayerScaled
 public import PlasmaLean.Design.CircularMovingGraphProtectedCore
 public import PlasmaLean.Design.CircularMovingGraphCoilProtected
+public import PlasmaLean.Design.CircularMovingGraphWeakSpeed
+public import PlasmaLean.Design.CircularMovingGraphWeakLeg
+public import PlasmaLean.Design.CircularMovingGraphWeakEquation
+public import PlasmaLean.Design.CircularMovingGraphChargeBudget
+public import PlasmaLean.Design.CircularMovingGraphChargeTriple
+public import PlasmaLean.Design.CircularMovingGraphChargeSource
+public import PlasmaLean.Design.CircularMovingGraphWeakSplit
+public import PlasmaLean.Design.CircularMovingGraphWeakContinuity
+public import PlasmaLean.Design.CircularMovingGraphIdealTrace
 public import PlasmaLean.Design.CircularMovingGraphBallLayer
 public import PlasmaLean.Design.CircularMovingGraphIdealProjection
 public import PlasmaLean.Design.CircularMovingGraphIdealDisplacement
