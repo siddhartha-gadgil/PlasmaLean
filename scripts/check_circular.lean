@@ -532,6 +532,9 @@ import PlasmaLean.Design.CircularMovingGraphRelCapFamily
 import PlasmaLean.Design.CircularMovingGraphRelProductLimitSpace
 import PlasmaLean.Design.CircularMovingGraphRelSpectrumAll
 import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothRestrict
+import PlasmaLean.Design.CircularMovingGraphRelSpectrumStopped
+import PlasmaLean.Design.CircularMovingGraphRelProductLimitLoss
+import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothError
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3398,3 +3401,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.Reaction.RegionalLimit.law
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.all_species
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.local_tendsto
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.stopped_moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.Reaction.RegionalLimit.removed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.local_history_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.source_limit
