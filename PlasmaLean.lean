@@ -3462,6 +3462,14 @@ public import PlasmaLean.Design.CircularMovingGraphWallCurvatureBound
 public import PlasmaLean.Design.CircularMovingGraphWallCurvature
 public import PlasmaLean.Design.CircularMovingGraphWallSign
 public import PlasmaLean.Design.CircularMovingGraphWallSelect
+public import PlasmaLean.Design.CircularMovingGraphWallFrozen
+public import PlasmaLean.Design.CircularMovingGraphWallFrozenLocal
+public import PlasmaLean.Design.CircularMovingGraphWallVacuumProject
+public import PlasmaLean.Design.CircularMovingGraphWallPhysical
+public import PlasmaLean.Design.CircularMovingGraphWallVacuum
+public import PlasmaLean.Design.CircularMovingGraphWallPhysicalMinimum
+public import PlasmaLean.Design.CircularMovingGraphWallIdeal
+public import PlasmaLean.Design.CircularMovingGraphWallFamily
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
