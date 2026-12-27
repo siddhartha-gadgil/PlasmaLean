@@ -4687,15 +4687,32 @@ observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
-and translate to a sheet. For bounded six-species densities,
-\lean{MovingGraphPlanarKinetic}{Planar.Kinetic.field} derives (M6)
-independently of the cap from local energy bounds, initially neutral
-charge continuity, Maxwell transport on the line and zero driven
-normal magnetic field. Positive energy flux and signed charge tests
-on backward triangles control transverse and longitudinal fields.
+and translate to a sheet. \lean{MovingGraphRelColumnModel}{Column.model}
+solves an auxiliary regularization with admissible local gain, extending
+the smoothed current sampled on the normal axis across a ball. Launch two bounded seeds
+of capped momentum in a truncated slab with bounded measurable
+magnetic profile (\lean{MovingGraphRelColumnLaunch}{Column.launch},
+\lean{MovingGraphRelColumnTrace}{Column.slab}).
+With planar incident field and sufficient margin, symmetry restores
+ordinary convolution centrally. Slab half-width $Z+1+t$ contains
+particles and current for initial width $2Z$
+(\lean{MovingGraphRelColumnSlab}{Slab.local_drive},
+\lean{MovingGraphRelColumnBand}{Model.normal}).
 
-The same cancellation on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
-off zero permits weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
+With continuous current forcing and zero initial electric and normal
+magnetic components, planar observations obey the line formulas
+(\lean{MovingGraphRelColumnDAlembert}{Column.dalembert}).
+Their field energy law allows bounded measurable data
+(\lean{MovingGraphPlanarFieldEnergy}{maxwell_balance}).
+Under density, fuel and momentum caps the raw source conserves charge
+and adds at most $3899$ times the rate parameter to charged count
+plus charged kinetic energy (\lean{MovingGraphPlanarRaw}{Packed.source}).
+Given local energy bounds, initially neutral charge continuity and
+Maxwell transport with zero driven normal magnetic field, triangle
+tests give cap-independent (M6) (\lean{MovingGraphPlanarKinetic}{Planar.Kinetic.field}).
+
+Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
+off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
 For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
 the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
 Angular diffusion cancels the singular electric drift. Under the
@@ -4706,6 +4723,11 @@ Given the weighted phase tests, wedge support, momentum cutoff
 estimate and spherical retarded inequality, tangential integration
 and Osgood comparison give equality almost everywhere
 (\lean{MovingGraphConePhase}{spherical_phase}).
+For regularized pulses, angular dissipation bounds absolute and
+squared discrepancies from $C_c^1$ comparisons against nonnegative
+$C_c^1$ tests radial in momentum
+(\lean{MovingGraphRelRetardedTraceKato}{Pulse.kato},
+\lean{MovingGraphRelRetardedTraceSquare}{Pulse.square_balance}).
 For (M27) assume uniform bulk $L^1$ convergence on cylinders.
 Compare the nonnegative error with zero-data balances of speed $v<1$
 and bounded source $B$, up to planar errors of $L^1$ norm $\eta$.
@@ -4716,20 +4738,19 @@ For $P>P_0+QSB_0$, \lean{MovingGraphDriven}{fixed_cap} requires
 translated comparisons at persistent excess over $B_0$. These
 comparisons remain informal.
 
-On a stationary patch $B_R(a)$ let $D_r(t)$ sum the phase and field
-$L^2$ errors on $B_{r-t}(a)$. Assume a continuous mild phase difference
-with causal isometries, contractive angular gain, phase norm bounded on
-$B_{R+1}$ and initial error $\le e$ on $B_R$. The loss cancels the jump
-rate (\lean{MovingGraphWaveZoneMild}{Mild.control}). At fixed momentum
-cap take the negative smoothed velocity moment as Maxwell forcing.
-If the remaining phase source is bounded locally by $K$ times the phase
-and observed field errors, with $K>0$ also bounding the moment operator,
-a common unit mollifier of radius $h\le1$ gives
-$D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$ for $r+h\le R$
+On a stationary patch sum phase and field $L^2$ errors on
+$B_{r-t}(a)$ as $D_r(t)$. Assume continuous mild differences,
+causal isometries, contractive angular gain, bounded phase norm
+on $B_{R+1}$ and initial error $\le e$ on $B_R$.
+The gain offsets the jump loss (\lean{MovingGraphWaveZoneMild}{Mild.control}).
+At fixed cap, bound the remaining local source by $K>0$ times phase
+and observed field errors and the current operator norm by $K$.
+For a common unit mollifier of radius $h\le1$,
+$D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$ if $r+h\le R$
 (\lean{MovingGraphWaveZoneResponse}{response}).
-Weighting by $e^{-4Kt}$ halves the bound per radius step $h$.
-As $e,h\to0$ this identifies weak $L^2$ phase traces by uniform
-decay on strict subcones (\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
+Weighting by $e^{-4Kt}$ halves the bound per step $h$, identifying weak traces
+on strict subcones as $e,h\to0$
+(\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
 In N-471 disturbances remain within $t$ of the sheets, missing coils
 and wall. This $O_S(L^2)$ volume costs $O_S(t/L)$ per initial electron.
 
@@ -4929,19 +4950,17 @@ At large dilation the launch cone stays clear of the conductors.
 Finite propagation and $\operatorname{curl}H_L=0$ there preserve
 the winding cross term (\lean{MovingGraphRelGlobalEnergyTotal}{WallData.total_energy}).
 
-For $L_n\to\infty$, translation by $y_n$ with $y_n/L_n\to z$
-gives a subsequential constant or planar launch with incident field
-$H(z)$. Both vanish if $|y_n|/L_n\to\infty$
+For $L_n\to\infty$ and translations $y_n/L_n\to z$ a subsequential
+launch limit is constant or planar with incident field $H(z)$. Both
+vanish if $|y_n|/L_n$ tends to infinity
 (\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup}).
-
-Velocity averaging gives almost everywhere moment convergence and
-local convergence of loss and tested source
+Averaging gives local convergence of loss and tested source
 (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
 \lean{MovingGraphRelProductLimitSource}{Sample.source}).
-Local Maxwell fields agree by finite propagation
+Finite propagation glues local Maxwell fields
 (\lean{MovingGraphRelProductLimitFieldOverlap}{FieldData.overlap}).
-The window equals one on the support, giving unrestricted source
-and loss almost everywhere (\lean{MovingGraphRelRetardedWhole}{GlobalDynamics.whole}).
+On the support the unrestricted laws hold almost everywhere
+(\lean{MovingGraphRelRetardedWhole}{GlobalDynamics.whole}).
 For $0<T<S$ and compact $C^2$ tests vanishing at $T$,
 \lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
 \[
