@@ -4897,34 +4897,30 @@ bounds on powers, populations, release and deposition. Thermal phase
 measures, release and deposition match the cells and exterior vacuum
 off interface strips. These data imply passing histories.
 
-\paragraph{A common limit up to the first momentum stop.}
-Fix $P>P_*$ before dilation and smoothing, with outer window
-beyond $\max(P,m_\alpha+7000)$. Stop at $T>0$ or first contact
-$P_*+\|q\|_\infty\int_0^t\|E_{\rm obs}(s)\|_\infty\,ds=P$,
-whichever comes first. Until then the Maxwell history, momentum
-bound and physical source law persist
-(\lean{MovingGraphRelCapStopHit}{Pulse.stop},
-\lean{MovingGraphRelCapStopControlled}{ControlledBurn.stopped}).
+\paragraph{A weak pulse on the calibrated winding.}
+For this same coil family, \lean{MovingGraphRelRetardedCoil}{coil_short}
+gives an unsmoothed six-species solution on $[0,S]$, $0<S\le10$.
+Choose $P>P_*$ and measurable radial rates continuous and nonnegative
+off zero with $\nu_i(p)\le M_i/|p|^3$ for $0<|p|\le P+1$.
+One $S$ works for all sufficiently large dilations and every sensor
+radius at least $\max(P,m_\alpha+7000)$
+(\lean{MovingGraphRelRetardedShort}{ShortBurn}).
 
-Take nonnegative unit kernels of radii $h_n\le1$ with $h_n\to0$
-and positive angular steps $\delta_n\to0$. Fix radial rates continuous
-and nonnegative off zero with $\nu_i(p)\le M_i/|p|^3$ for
-$0<|p|\le P+1$. Given the wall and launch bounds, (M8) gives a
-common field bound $B_P$ up to the stop for all sufficiently large
-dilations, uniformly in kernel, step and admissible controller.
-Hence $\tau_n\ge\min\{T,(P-P_*)/(1+\|q\|_\infty B_P)\}>0$
-by \lean{MovingGraphRelRetardedLifetime}{StoppedRun.lifetime}.
-Take $0<S\le\liminf\tau_n$.
+Set the kernel radius and angular step to $1/(n+1)$. Stop at ten or
+first contact $P_*+\|q\|_\infty\int_0^t\|E_{\rm obs}\|_\infty=P$
+(\lean{MovingGraphRelCapStopControlled}{ControlledBurn.stopped}).
+By (M8) the field bound $B_P$ ensures every run reaches
+$S=\min\{10,(P-P_*)/(1+\|q\|_\infty B_P)\}>0$
+(\lean{MovingGraphRelRetardedLifetime}{StoppedRun.lifetime},
+\lean{MovingGraphRelRetardedShort}{ControlledBurn.short}).
 At fixed dilation $L$, \lean{MovingGraphRelCapGlobalFixed}{StoppedRun.global_solution}
-gives a subsequential limit with the original launch and winding.
-Particles remain within radius $LR_0+S$ for reference launch radius
-$R_0$. Their current belongs to $L^1_tL^2_x$ and drives a single
-whole-space Maxwell field continuous in $L^2$ on $[0,S]$.
-For $L_n\to\infty$ and arbitrary translations $y_n$,
-\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup} gives
-a subsequence with $y_n/L_n\to z$ or $|y_n|/L_n\to\infty$.
-In the first case the limiting launch is constant or planar with
-constant incident field $H(z)$. In the second both vanish.
+retains the launch and winding in the limit. Particles stay within
+radius $LR_0+S$ for launch radius $LR_0$. Their $L^1_tL^2_x$ current
+drives one whole-space Maxwell field continuous in $L^2$ on $[0,S]$.
+For $L_n\to\infty$, translate by $y_n$ and extract a subsequence
+(\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup}).
+If $y_n/L_n\to z$ the launch becomes constant or planar with incident
+field $H(z)$. If $|y_n|/L_n\to\infty$ both vanish.
 The finite winding field is continuous and decays at infinity
 (\lean{MovingGraphRelBackgroundContinuous}{finite_cont},
 \lean{MovingGraphRelBackgroundContinuous}{finite_decay}).
@@ -4961,8 +4957,11 @@ almost everywhere, and the tested streaming term is time integrable
 \lean{MovingGraphRelProductLimitForce}{stream_integrable}).
 For almost every $T$ general tests give the same formula with
 $\langle f(T),\phi(T)\rangle$ on the left.
-Since $B_P$ can grow with $P$, this gives only a positive prefix.
-Survival through $T$ and SI conversion remain open in Lean.
+At fixed cap, a bounded initial discrepancy confined locally to a
+planar strip of half-width $d$ contributes $O(d+h)$ to the initial
+cone term at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
+Since $B_P$ can grow with $P$, survival through ten model units
+and spatial performance in SI remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
