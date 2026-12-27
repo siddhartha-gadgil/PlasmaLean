@@ -616,6 +616,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnPreparePair
 import PlasmaLean.Design.CircularMovingGraphRelColumnPrepareWall
 import PlasmaLean.Design.CircularMovingGraphRelColumnExtractSupport
 import PlasmaLean.Design.CircularMovingGraphRelColumnRealize
+import PlasmaLean.Design.CircularMovingGraphRelColumnEndpointCube
+import PlasmaLean.Design.CircularMovingGraphRelColumnDeviationStrip
+import PlasmaLean.Design.CircularMovingGraphRelExteriorWeighted
+import PlasmaLean.Design.CircularMovingGraphRelColumnRaysCurrent
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3646,3 +3650,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.late_support
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.sample_product
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.endpoint
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.realize_inverse_cube
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.deviation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Exterior.weighted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.RayWeight.current
