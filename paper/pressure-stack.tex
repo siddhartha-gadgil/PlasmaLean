@@ -4868,23 +4868,30 @@ normal widths in $[0,1]$. Compact strips admit $L^1$ time multipliers
 On compact annuli, angular absorption on a larger annulus yields a
 weak $L^2$ rotation derivative for positive rates. Covariance moves one
 derivative onto the density, leaving a vanishing $L^2$ commutator.
-Causal smoothing preserves the mollified launch. On one sequence for
-all six species and every prefix through $T$, the smooth profiles
-converge in $L^1$ and their classical residuals with the original
-flow, scattering and source vanish in $L^1$
-(\lean{MovingGraphRelColumnCausalApproximation}{Causal.approximation}).
+Causal smoothing preserves the mollified launch.
 
 \paragraph{Comparison with the winding.}
+For any oriented plane, translate position and apply the same proper
+rotation to position and momentum (\lean{MovingGraphRelColumnSheetCoordinates}{Coordinates.align}).
+This preserves volume and commutes with angular diffusion and the
+physical reaction (\lean{MovingGraphRelColumnSheetReactionLaw}{raw_law}).
+On each compact phase set away from zero momentum,
+\lean{MovingGraphRelColumnSheetApproximation}{Coordinates.approximation}
+and \lean{MovingGraphRelColumnSheetCompact}{Coordinates.localize}
+give smooth comparisons with common compact support. Along one sequence
+for all six species the launch and density errors, kinetic residual with
+the original source, and momentum derivative error relative to spatial
+smoothing vanish in $L^1$, with the time estimates on every prefix.
 Fix bounded nonnegative measurable comparators. On the capped slab,
 one subsequence for all species gives weak-star limits of the absolute
 errors dominating the absolute errors of the limits. The same holds
 for the centered samples on every shorter prefix
 (\lean{MovingGraphRelDiscrepancySample}{Sample.discrepancy},
 \lean{MovingGraphRelDiscrepancySample}{Weak.prefix}).
-For cells obeying the support, density and fuel bounds,
-\lean{MovingGraphRelColumnReactionCompare}{Comparison.raw} gives (M21),
-a weighted $L^1$ Lipschitz estimate for the reaction uniform in
-$\epsilon$. For regularized pulses, \lean{MovingGraphRelRetardedCompare}{Pulse.kato_general}
+Against any cell obeying the support, density and fuel bounds,
+\lean{MovingGraphRelColumnSheetCellsCompare}{Coordinates.comparison_any}
+gives (M21) for the rotated solution, a weighted $L^1$ reaction estimate
+uniform in $\epsilon$. For regularized pulses, \lean{MovingGraphRelRetardedCompare}{Pulse.kato_general}
 moves the jump operator onto nonnegative $C_c^1$ weights in the
 absolute error inequality against $C_c^1$ comparisons. On compact annuli
 the generator converges uniformly for $C^2$ weights under the inverse
