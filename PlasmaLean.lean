@@ -3671,6 +3671,8 @@ public import PlasmaLean.Design.CircularMovingGraphCutKineticCap
 public import PlasmaLean.Design.CircularMovingGraphCutKineticEnergy
 public import PlasmaLean.Design.CircularMovingGraphCutKineticSum
 public import PlasmaLean.Design.CircularMovingGraphCutKineticGrid
+public import PlasmaLean.Design.CircularMovingGraphRelKernelGaussian
+public import PlasmaLean.Design.CircularMovingGraphRelKernelCut
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
