@@ -4073,9 +4073,31 @@ at fixed step size for the exact inner extension and each outer
 approximation. Intervening velocity updates must preserve species masses
 and the charge moment and supply a nonnegative lower bound on free energy
 dissipated. At every step surviving mass plus cumulative loss equals
-initial mass per species. Remaining free energy plus accumulated wall
-terms and dissipation bounds is at most the initial free energy.
-Passage to continuous time is separate.
+initial mass per species. For the six rotations with measurable
+speed-dependent rates, \lean{MovingGraphGasPitch}{MeshDomain.pitch}
+gives equality at every prefix between initial free energy and the sum
+of remaining free energy, wall terms and angular losses. Each loss is
+$T$ times the mean relative entropy of the six rotated densities against
+their mixture, integrated over phase space.
+
+\paragraph{A conditional estimate for modal work.}
+For an invertible Gram matrix $G$ and absolutely continuous charge $Q$
+with $Q'=-J$, the field coordinates $e=G^{-1}Q$ satisfy
+$e'=-G^{-1}J$ almost everywhere (\lean{MovingGraphModalWorkGram}{gram_law}).
+Suppose an absolutely continuous moment $P$ satisfies $P(0)=0$ and
+$P'=Re+b+w$ with $\langle e,Re\rangle\ge a\|e\|^2$, $a>0$.
+Integrating the derivative of $\langle e,P\rangle$ and applying Young's
+inequality gives, on $[0,t]$,
+\[
+ a\|e\|_2^2\le 2\langle e(t),P(t)\rangle+
+ \|e'\|_2^2+\|P\|_2^2+a^{-1}\|b\|_2^2+2\|e\|_\infty\|w\|_1
+\]
+(\lean{MovingGraphModalWork}{ModalWork.integrated}).
+If the norms on the right and $\|P(t)\|$ are $O(\sqrt\Lambda)$ whenever
+$\|e\|_2^2\le M\Lambda$, with constants independent of $M$, continuity
+closes the bound for sufficiently large $M$
+(\lean{MovingGraphModalWorkBootstrap}{work_bootstrap}).
+The response and these estimates for kinetic solutions remain hypotheses.
 
 \paragraph{Absorption with self-consistent electric field (paper proofs).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/49e65ad8dd349cb310951fbafe6053ca22a3194d/notes/theory/circular-absorbing-vpfp.md}{N-459, Theorems 1--4}
