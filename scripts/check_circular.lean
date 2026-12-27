@@ -634,6 +634,13 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnRotationBound
 import PlasmaLean.Design.CircularMovingGraphRelColumnWeightIntegral
 import PlasmaLean.Design.CircularMovingGraphRelColumnAdjointSupport
 import PlasmaLean.Design.CircularMovingGraphRelColumnAverageTrace
+import PlasmaLean.Design.CircularMovingGraphRelColumnTimeChain
+import PlasmaLean.Design.CircularMovingGraphRelColumnTimeChainTest
+import PlasmaLean.Design.CircularMovingGraphRelColumnAverageRotate
+import PlasmaLean.Design.CircularMovingGraphRelColumnDivergence
+import PlasmaLean.Design.CircularMovingGraphRelColumnAngularMean
+import PlasmaLean.Design.CircularMovingGraphRelColumnAdjointFieldLaw
+import PlasmaLean.Design.CircularMovingGraphRelColumnTranslateDrift
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3726,3 +3733,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.sweep_deriv
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.sweep_second
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.local_trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.rep_lipschitz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Trace.pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Trace.entropy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Trace.square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.angular_sweep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.angular_rectangle
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.commutator_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.rectangle_angular_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.actual_adjoint
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Translate.drift

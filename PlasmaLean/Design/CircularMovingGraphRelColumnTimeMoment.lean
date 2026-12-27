@@ -56,28 +56,32 @@ theorem Moment.derivative (d : Moment T x f r) :
       (sectionMean r t) t :=
   rep_derivative _ d.nonneg d.source.integral_prod_left
 
-theorem Moment.lipschitz (d : Moment T x f r) :
-    ∃ K, LipschitzOnWith K (representative x (sectionMean r)) (Icc 0 T) := by
-  obtain ⟨C,c,b⟩ := d.bound
-  have j := ae_restrict_iff' measurableSet_Ioc |>.mp b
+theorem rep_lipschitz (x : ℝ) {r : ℝ → ℝ} (p : 0 ≤ T) (j : IntegrableOn r (Ioc 0 T))
+    (b : ∃ C : ℝ, 0 ≤ C ∧ ∀ᵐ t ∂volume.restrict (Ioc 0 T), ‖r t‖ ≤ C) :
+    ∃ K, LipschitzOnWith K (representative x r) (Icc 0 T) := by
+  obtain ⟨C,c,b⟩ := b
+  have u := ae_restrict_iff' measurableSet_Ioc |>.mp b
   refine ⟨⟨C,c⟩,LipschitzOnWith.of_dist_le_mul ?_⟩
   intro s hs t ht
-  have i := (intervalIntegrable_iff_integrableOn_Ioc_of_le d.nonneg).mpr d.source.integral_prod_left
-  change IntervalIntegrable (sectionMean r) volume 0 T at i
+  have i := (intervalIntegrable_iff_integrableOn_Ioc_of_le p).mpr j
   have st : Ι t s ⊆ Ioc 0 T := Ioc_subset_Ioc (le_min ht.1 hs.1) (max_le ht.2 hs.2)
-  have q : ‖∫ z in t..s, sectionMean r z‖ ≤ C * |s-t| :=
-    intervalIntegral.norm_integral_le_of_norm_le_const_ae (j.mono fun _ a h => a (st h))
+  have q : ‖∫ z in t..s, r z‖ ≤ C * |s-t| :=
+    intervalIntegral.norm_integral_le_of_norm_le_const_ae (u.mono fun _ a h => a (st h))
   have w := intervalIntegral.integral_add_adjacent_intervals
     (i.mono_set (show [[(0:ℝ),t]] ⊆ [[(0:ℝ),T]] by
-      rw [uIcc_of_le ht.1,uIcc_of_le d.nonneg]
+      rw [uIcc_of_le ht.1,uIcc_of_le p]
       exact Icc_subset_Icc_right ht.2))
     (i.mono_set (show [[t,s]] ⊆ [[(0:ℝ),T]] by
-      rw [uIcc_of_le d.nonneg]
+      rw [uIcc_of_le p]
       exact Icc_subset_Icc (le_min ht.1 hs.1) (max_le ht.2 hs.2)))
   rw [intervalIntegral.integral_of_le ht.1,intervalIntegral.integral_of_le hs.1] at w
   rw [dist_eq_norm,representative,representative,add_sub_add_left_eq_sub,
     prefixIntegral,prefixIntegral,← w,add_sub_cancel_left,Real.dist_eq]
   exact q
+
+theorem Moment.lipschitz (d : Moment T x f r) :
+    ∃ K, LipschitzOnWith K (representative x (sectionMean r)) (Icc 0 T) :=
+  rep_lipschitz x d.nonneg d.source.integral_prod_left d.bound
 
 variable {T e L C D : ℝ} {P : Parameters} {d : Calibrated}
     {ν : Fin 6 → Space → ℝ} {E B : ℝ × ℝ → Space} {u₀ : ℝ → Cell}
