@@ -552,6 +552,9 @@ import PlasmaLean.Design.CircularMovingGraphRelCapStopDilated
 import PlasmaLean.Design.CircularMovingGraphRelProductLimitCollision
 import PlasmaLean.Design.CircularMovingGraphRelConeWave
 import PlasmaLean.Design.CircularMovingGraphRelCapTransportBackground
+import PlasmaLean.Design.CircularMovingGraphRelProductLimitKineticLocal
+import PlasmaLean.Design.CircularMovingGraphRelCapTransportIncident
+import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffDual
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3452,3 +3455,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ConeGeometry.wave_cell
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.LinearGrowth.product
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.Background.pair_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.weak_angular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.weak_stream
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.kinetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.kinetic_ae
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.kinetic_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.Background.fixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kirchhoff.dual_odd
