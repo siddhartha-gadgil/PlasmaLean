@@ -4701,6 +4701,20 @@ At cap $K>P$ the field bound $C_K$ through first contact guarantees
 time $\min(T,(K-P)/(1+\|q\|_\infty C_K))>0$ uniformly for unit
 kernels of radius at most one and all positive angular steps.
 
+Translate $\chi\in C_c^1$ along the normal $n$ at speed $\sigma=\pm1$
+and test with weight $q_i v_j/(\sigma-v_n)$, or use $-q_i$ for the
+stationary normal mode. In the planar region the transverse term
+vanishes by differentiating a constant pairing under tangential shifts
+(\lean{MovingGraphRelColumnCancel}{Parallel.side}).
+The endpoint, source and force terms thus bound the time integral
+of the current paired with $\partial_n\chi$ by $C\|\chi\|_1$
+(\lean{MovingGraphRelColumnMomentIdentity}{current_identity},
+\lean{MovingGraphRelColumnCostCurrent}{Column.current_cost}).
+At fixed cap with bounded phase density, fields bounded on the moving
+support and inverse-cube rate control, this is uniform in jump step
+and smoothing, including the fourfold average
+(\lean{MovingGraphRelColumnMix}{four_average}).
+
 For the unsmoothed line, assume the physical weak kinetic tests on
 every prefix, phase and fuel bounds, capped neutral launch with
 charged kinetic energy plus count $\le A$ per unit length, and
@@ -4729,11 +4743,12 @@ Given the weighted phase tests, wedge support, momentum cutoff
 estimate and spherical retarded inequality, tangential integration
 and Osgood comparison give equality almost everywhere
 (\lean{MovingGraphConePhase}{spherical_phase}).
-For regularized pulses, angular dissipation bounds absolute and
-squared discrepancies from $C_c^1$ comparisons against nonnegative
-$C_c^1$ tests radial in momentum
-(\lean{MovingGraphRelRetardedTraceKato}{Pulse.kato},
-\lean{MovingGraphRelRetardedTraceSquare}{Pulse.square_balance}).
+For regularized pulses, project absolute and squared discrepancies
+from $C_c^1$ comparisons against nonnegative radial $C_c^1$ momentum
+weights. Angular dissipation and a nonnegative $C^1$ time factor
+vanishing at zero give cone balances with zero initial data
+(\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
+\lean{MovingGraphRelRetardedTraceCone}{Pulse.square_cone}).
 For (M27) assume uniform bulk $L^1$ convergence on cylinders.
 Compare the nonnegative error with zero-data balances of speed $v<1$
 and bounded source $B$, up to planar errors of $L^1$ norm $\eta$.
