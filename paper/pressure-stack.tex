@@ -3271,6 +3271,35 @@ At each fixed angle the measuring loop lies in a transverse disk in the closed t
 
 This verifies the current and transform requirement C1 on two embedded surfaces. The two magnetic tori are inside the first pressure interface. The small nonzero shell circulation measured at that interface and the exact exterior cancellation concern different loops. The theorem leaves open thermal transport (C2), finite-pressure MHD stability (C3) and the thermal performance of the same device (C5).
 
+\subsection{A finite pulse and ideal work in the two pressure regions}\label{coilpulse}
+There are two different partitions of interest. The magnetic tori of Theorem~\ref{nestedcoil} bound a solid torus and the open layer between the two tori. Both cells have closure inside the high-pressure core. The pressure interfaces themselves bound a larger core and a separate pressure shell. The theorem \lean{MovingGraphCoilPulse}{coil_equilibrium_pulse} gives particle estimates for the first pair of regions and an ideal work inequality for the second pair, on the same finite-coil equilibrium.
+
+\paragraph{First contact.}
+Write $B$ for the realized field. In either magnetic cell $U$ launch particles uniformly in position and independently in velocity with density proportional to $\exp(-\beta |v|^2)$ on all of $\mathbb R^3$. For a fixed charge to mass ratio $a\ne0$ consider
+\[
+ \dot x=v,\qquad \dot v=a v\times (LB(x)).
+\]
+Count a trajectory once if $x(t)\notin U$ for some $0\le t\le H$, including contact with the boundary. Weight the initial ensemble either by one or by $|v|^2$ and divide the weight of counted starts by the total initial weight in that cell. These are the fractions by number and by initial kinetic energy. The continuation used in each cell is bijective at every time and satisfies the Lorentz equation on the closed cell. Behaviour after first contact plays no role.
+
+For any finite family $(a_i,\beta_i)$ with $a_i\ne0$ and $\beta_i>0$, and any $\delta>0$, there is a common $c>0$ such that for all sufficiently large $L$ both fractions are less than $\delta$ in both cells for every species and every $0\le H\le cL$. Indeed the winding and radial bounds place both closed cells in a vacuum neighbourhood, with magnetic field tangent to each bounding torus. Thus \lean{MovingGraphInteriorConfinement}{thermal_pair} applies the estimate of Section~\ref{lorentzretention} to these interior boundaries independently of the choice of pressure surfaces there. Each fraction is bounded by $K_{i,U}(1+H)/L$. Take $D\ge1$ majorizing the finitely many constants, $c=\delta/(2D)$ and $L>1/c$. Then $D/L+Dc<\delta$. This is \lean{MovingGraphPulseTime}{linear_exit} and \lean{MovingGraphPulsePair}{ThermalPair.pulse}. The slope depends on the tolerance. The estimate gives no vanishing limit at a prescribed positive slope.
+
+\paragraph{Cost of amplification.}
+Multiply every winding amplitude by $L>0$. The winding density becomes $LJ$ with unchanged support and the volume field scales by $L$, by \lean{MovingGraphPulseScale}{scale_amplitudes} and \lean{MovingGraphPulseScale}{scale_volume}. On the complement of the same winding tubes the stress of $(LB,L^2P)$ is $L^2$ times the original stress, so weak equilibrium persists by \lean{MovingGraphPulseScale}{scale_equilibrium}. The two current-free transforms persist as well. This family changes both pressure jumps while keeping the launch distributions fixed. The particle calculation omits collisions and electric forces. A bound on losses from these initial populations leaves the radial fluxes, sources and heat budgets of C2 undetermined.
+
+\paragraph{Work in the bulk.}
+Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
+\[
+ \begin{aligned} F(V)&=\mu^{-1}(\nabla\times\nabla\times A)\times B
+          +\gamma p_*\nabla(\nabla\cdot V),\\
+ -\int V\cdot F(V)&=\mu^{-1}\int |\nabla\times A|^2+
+                \gamma p_*\int |\nabla\cdot V|^2\ge0 .\end{aligned}
+\]
+The triple product gives the sign of the magnetic term, and integration by parts moves one curl and the pressure gradient onto the test fields. Also, for every $W\in C_c^1(U,\mathbb R^3)$,
+\[
+ \int \bigl(|B+\nabla\times W|^2-|B|^2\bigr)=\int|\nabla\times W|^2
+\]
+since the cross term pairs $W$ with $\nabla\times B=0$. See \lean{MovingGraphLocalWork}{work}, \lean{MovingGraphLocalEnergy}{magnetic_excess} and \lean{MovingGraphBulkStability}{bulk_stability}. Compact support strictly inside a single region removes all surface terms. Stability under perturbations moving the interfaces remains open.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
