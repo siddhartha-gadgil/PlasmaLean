@@ -3083,6 +3083,14 @@ public import PlasmaLean.Design.CircularMovingGraphInteriorCurrent
 public import PlasmaLean.Design.CircularMovingGraphInteriorContract
 public import PlasmaLean.Design.CircularMovingGraphInteriorPhysical
 public import PlasmaLean.Design.CircularMovingGraphCoilTransform
+public import PlasmaLean.Design.CircularMovingGraphPulseScale
+public import PlasmaLean.Design.CircularMovingGraphInteriorConfinement
+public import PlasmaLean.Design.CircularMovingGraphPulseTime
+public import PlasmaLean.Design.CircularMovingGraphPulsePair
+public import PlasmaLean.Design.CircularMovingGraphLocalEnergy
+public import PlasmaLean.Design.CircularMovingGraphLocalWork
+public import PlasmaLean.Design.CircularMovingGraphBulkStability
+public import PlasmaLean.Design.CircularMovingGraphCoilPulse
 public import PlasmaLean.Design.CircularMovingGraphInteriorLift
 public import PlasmaLean.Design.CircularMovingGraphInteriorCone
 public import PlasmaLean.Design.CircularMovingGraphInteriorHit

@@ -334,6 +334,14 @@ import PlasmaLean.Design.CircularMovingGraphCoilHits
 import PlasmaLean.Design.CircularMovingGraphCoilStrength
 import PlasmaLean.Design.CircularMovingGraphCoilTori
 import PlasmaLean.Design.CircularMovingGraphCoilTransform
+import PlasmaLean.Design.CircularMovingGraphCoilPulse
+import PlasmaLean.Design.CircularMovingGraphPulseScale
+import PlasmaLean.Design.CircularMovingGraphPulseTime
+import PlasmaLean.Design.CircularMovingGraphPulsePair
+import PlasmaLean.Design.CircularMovingGraphInteriorConfinement
+import PlasmaLean.Design.CircularMovingGraphLocalEnergy
+import PlasmaLean.Design.CircularMovingGraphLocalWork
+import PlasmaLean.Design.CircularMovingGraphBulkStability
 import PlasmaLean.Design.CircularMovingGraphInteriorPhysical
 import PlasmaLean.Design.CircularMovingGraphInteriorContract
 import PlasmaLean.Design.CircularMovingGraphInteriorCurrent
@@ -2484,3 +2492,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.transfer_polar
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_radial_pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.track_near
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.scale_equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.scale_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.linear_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.ThermalPair.pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.thermal_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.magnetic_excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.TraceVacuum.bulk_stability
