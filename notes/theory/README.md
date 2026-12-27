@@ -268,6 +268,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Electrical work, first-exit heat and core temperatures](circular-projected-work.md) (N-460). Informal species estimates with a projected electric field, lower bounds in the angular core and a conditional peak incident heat estimate.
 
+- [Reacting angular kinetics with a common projected electric field](circular-reacting-kinetics.md) (N-461). Informal existence and perturbation estimates for fixed pulses with charge-conserving reaction and energy-transfer laws.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
