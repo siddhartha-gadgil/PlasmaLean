@@ -395,6 +395,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnSpatialLedger
 import PlasmaLean.Design.CircularMovingGraphBurnJoint
 import PlasmaLean.Design.CircularMovingGraphBurnBoschEvent
 import PlasmaLean.Design.CircularMovingGraphBurnHazardLaunch
+import PlasmaLean.Design.CircularMovingGraphBurnHazardDeposit
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2816,3 +2817,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.rate_floor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.survive_power
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.survive_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.alpha_availability
