@@ -3064,6 +3064,28 @@ is tangent on the outer face and vacuum on the exterior portion of $\operatornam
 
 Suppose the base jet satisfies $\ell j_0\in J$ and the inner face shell field is vacuum on a neighbourhood of that face. Under the fixed reference and jump hypotheses above, \lean{MovingGraphLoopPressure}{loop_pressure_paths} now constructs the four jointly differentiable maps with both pressure paths, the projected period variation for mixed periods and the incident derivative $P_w$ on the exterior side for every $w\in J$. The same maps realize the graphs for all nearby parameters. The reference equilibrium and its base jet matching are still inputs. Membership in the closed span alone does not realize that jet by finitely many coils.
 
+\subsection{Finite coils from a fixed reference stack}\label{fixedstackcoils}
+
+We can now dispense with the loop span and the moving trace maps as input data. The following theorem starts with the reference configuration. Its two pressure surfaces may move when the coils are installed.
+
+\begin{theorem}[Finite thickness windings for a fixed stack]\label{stackcoils}
+Take $\mu,\ell>0$ and pressures $p,q,0$. Assume the following fixed data.
+\begin{enumerate}
+\item Two outward oriented positive-radius faces $i,o$ satisfy the \texttt{CurvedFace} and stack domain hypotheses, with strictly nested compact core closures and the closed outer core in $\operatorname{int}K$ for compact $K$. In particular the analytic tangent traces on each face form a frame and the second trace has a positive analytic speed in an irrational direction. The shell trace on the outer face admits a \texttt{MarkedSeed} parametrization of the same image with irrational slope.
+\item The three regional reference fields are $C^{19}$ near their respective closed portions in $\operatorname{int}K$, vacuum on the corresponding regions there, and agree with all four prescribed traces. Assume the face vacuum conditions and the two reference jumps at scale $\ell$ for $p,q,0$. The prescribed shell field on the inner face is vacuum in a neighbourhood of that face.
+\item On the original closed exterior the reference field equals $I+\nabla a$ with $a$ a normalized harmonic correction of finite gradient energy. A third outward oriented positive-radius curved face encloses $K$ in its core. Its closed core is compact, lies at distance strictly less than one from the circular axis pointwise, and has a vacuum neighbourhood for $I$.
+\end{enumerate}
+Fix a finite jet order $n$. In any neighbourhood of zero displacements, zero shell parameter and incident jet $\ell\,j^n_K I$, there is a realization by finitely many winding tubes. More precisely, one can first choose the mounted centre lines. For every sufficiently small positive common radius the closed tubes are pairwise disjoint and avoid $K$. There are currents, two displacements of order nineteen and a shell parameter for which these parameters and the jet of the volume current field lie in the chosen neighbourhood. The displaced faces are exactly the prescribed meridional graphs. On the whole complement of the tubes the resulting field is weakly solenoidal and the total stress at pressures $p,q,0$ is divergence free in distributions.
+\end{theorem}
+
+\begin{proof}
+The enclosing face puts $j^n_K I$ in the closed span by \lean{MovingVacuumJet}{vacuum_jet_mem}. Use its multiple by $\ell$ as the base point in \lean{MovingGraphLoopPressure}{loop_pressure_paths}. The marked surface and the projected period calculation allow the shell field to have mixed periods. The distance assumption also permits the linked loop. Evaluating the incident derivatives on the outer surface gives the dipole and unit linked field variations (\lean{MovingGraphLoopDirections}{loop_directions}). In physical units the dipole correction is the harmonic correction multiplied by $\ell$, with finite gradient energy. The linked field likewise acquires a gradient.
+
+Now apply \lean{MovingGraphRegularEquilibrium}{regular_graph_equilibrium} at pressure order eighteen to the inverse image of the prescribed neighbourhood under inclusion of the closed span. This uses the two pressure paths, both incident variations and the projected period change on the same graph family. The resulting jet is exactly that of the Biot--Savart field of the volume current. Each disk integral gives its assigned current. The total current is integrable, weakly conserved and supported in the compact union of the tubes. Both the current density and its field are bounded, and the latter is vacuum off the tubes. In the exterior the equilibrium field includes the harmonic correction to this incident field. The assembled statement is \lean{MovingGraphStackCoils}{stack_coil_equilibrium}.
+\end{proof}
+
+The bounds may depend on the radius and the neighbourhood. The theorem supplies no lower engineering limit on the radius. It leaves the construction of simultaneous reference data, including the outer marking and the enclosing vacuum region, to be verified for the intended stellarator. It gives no force balance in the conductors or stability and transport conclusions for the displaced equilibrium.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
