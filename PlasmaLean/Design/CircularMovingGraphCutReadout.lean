@@ -27,14 +27,13 @@ open Burn.Operating Bath.Burn Bath.Burn.Retain
 variable {A O W B E : Set Space} {c C M L : ℝ} {U : ℝ → Set Space}
 
 open Metric
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-  {y : Retain.Layer T hT 0.009} {bad : Set Space} {h : PulseHistory 10}
+variable {x y : Retain.Reference} {bad : Set Space} {h : PulseHistory 10}
   {s : Signals} {f : Thermal} {V N D J R : ℝ} {k : Finset (Fin 3 → ℤ)}
 
 /-- Uncut input fields, densities and their weak laws throughout the
 vessel. These assumptions are the ones still to be supplied by a spatial
 kinetic solution. No balance or tolerance for a measured history occurs. -/
-structure SpatialData (x : Retain.Layer T hT 0.01) (y : Retain.Layer T hT 0.009)
+structure SpatialData (x y : Retain.Reference)
     (A O W E bad : Set Space) (R M : ℝ) (s : Signals) (f : Thermal) : Prop where
   laws : ∃ J, Laws A O E W J s
   timed : Spacetime E s.fusion ∧ Spacetime E s.alpha ∧ Spacetime E s.radiation ∧
@@ -46,8 +45,7 @@ structure SpatialData (x : Retain.Layer T hT 0.01) (y : Retain.Layer T hT 0.009)
 
 def Readout (n : Nested A O E B U) (k : Finset (Fin 3 → ℤ))
     (W bad : Set Space) (R M L : ℝ) : Prop :=
-  ∀ {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-    {y : Retain.Layer T hT 0.009} {s f},
+  ∀ {x y : Retain.Reference} {s f},
   SpatialData x y A O W E bad R M s f → ∀ electric : ℝ → ℝ → ℝ,
     ∀ {p : Plant}, p.Safe → ∃ h, Passed n s f k L electric h
 
@@ -57,7 +55,7 @@ theorem readout (pr : 0 ≤ R) (n : Observes A O W B c C L E U)
     (inside : cthickening R (Dilation.back L ⁻¹' O) ⊆ E)
     (tr : Transfers n.cuts bad M L) :
     Readout n.cuts k (Dilation.back L ⁻¹' W) bad R M L := by
-  intro T hT x y s f data electric p safe
+  intro x y s f data electric p safe
   obtain ⟨J,laws⟩ := data.laws
   obtain ⟨a,b,e,o,w⟩ := data.timed
   obtain ⟨D,V,N,inc,th,localData⟩ := data.readings

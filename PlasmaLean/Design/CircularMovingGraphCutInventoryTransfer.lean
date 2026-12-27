@@ -29,8 +29,7 @@ variable {A O W B E : Set Space} {c C M L : ℝ} {U : ℝ → Set Space}
 /-- A transfer statement on *given* cuts. In addition to the exact conservation
 and plant data, the hypotheses only involve densities, moments and readouts. -/
 def Transfers (n : Nested A O E B U) (bad : Set Space) (M L : ℝ) : Prop :=
-  ∀ {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-    {y : Retain.Layer T hT 0.009} {m h},
+  ∀ {x y : Retain.Reference} {m h},
   ProfileData x y M A O E bad m → ProfileReadout h U L m →
   InventoryData x y M A O E bad U h →
   SpatialLedger n.geometry (occupied O E) h →
@@ -45,7 +44,7 @@ theorem eventual_measured (a : Regular A) (o : Regular O) (pa : 0 < volume.real 
   filter_upwards [eventual_profiles (W := W) (B := B) (C := C) a o pa ma pc pm,
     eventual_small_layer (W := W) (B := B) (c := c) (C := C) a o pa
       (M := M) (by linarith only [pm]) pe] with L pro small
-  intro E U n bad mb fin size away T hT x y m h data read inv ledger
+  intro E U n bad mb fin size away x y m h data read inv ledger
   have p := pro E U n fin size data read
   exact Retain.spatial_transfer ledger (inventory_errors n.cuts (small E U n bad fin size away) mb p inv)
 

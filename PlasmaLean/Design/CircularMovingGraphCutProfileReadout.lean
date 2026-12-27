@@ -27,12 +27,11 @@ namespace Cuts
 
 open Burn.Operating Bath.Burn Bath.Burn.Retain
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {a : Retain.Layer T hT 0.01}
-    {b : Retain.Layer T hT 0.009} {h : PulseHistory 10}
+variable {a b : Retain.Reference} {h : PulseHistory 10}
     {A O E B bad : Set Space} {M L : ℝ} {U : ℝ → Set Space}
     {m : ℝ → PulseSpecies → Moment}
 
-structure ProfileData (a : Retain.Layer T hT 0.01) (b : Retain.Layer T hT 0.009)
+structure ProfileData (a b : Retain.Reference)
     (M : ℝ) (A O E bad : Set Space) (m : ℝ → PulseSpecies → Moment) : Prop where
   measurable : MeasurableSet bad
   bound : ∀ t ∈ Retain.I, ∀ i, MomentBound (m t i) E M
@@ -47,25 +46,22 @@ structure ProfileReadout (h : PulseHistory 10) (U : ℝ → Set Space) (L : ℝ)
   temperature : ∀ r ∈ Icc (0:ℝ) 1, ∀ t ∈ Retain.I, ∀ i,
     ((h.volume r).species i).temperature t = (m t i).temperature (annulus U L r)
 
-structure ProfileMargins (g : Geometry) (a : Retain.Layer T hT 0.01) (b : Retain.Layer T hT 0.009)
+structure ProfileMargins (g : Geometry) (a b : Retain.Reference)
     (h : PulseHistory 10) : Prop where
-  density : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ Retain.I, ∀ i, (Retain.species g a b r i).density t -
+  density : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ Retain.I, ∀ i, Retain.Reference.density g a b r i t -
     5*10^18 ≤ ((h.volume r).species i).density t
-  core : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ Retain.I, ∀ i, (Retain.species g a b r i).temperature t -
+  core : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ Retain.I, ∀ i, Retain.Reference.temperature g a b r i t -
     0.25 ≤ ((h.volume r).species i).temperature t
   edge : ∀ t ∈ Retain.I, ∀ i, ((h.volume 1).species i).temperature t ≤
-    (Retain.species g a b 1 i).temperature t + 3.5
+    Retain.Reference.temperature g a b 1 i t + 3.5
 
-private theorem reference {q t : ℝ} (a : Retain.Layer T hT q) (ht : t ∈ Retain.I) (i : PulseSpecies) :
+private theorem reference {t : ℝ} (a : Retain.Reference) (ht : t ∈ Retain.I)
+    (i : PulseSpecies) :
     a.count i t ∈ Icc 0.4 1 ∧ a.temp i t ∈ Icc 0 20 := by
   have z := a.temperature_margin ht i
-  refine ⟨?_,⟨by linarith [z.1],by linarith [z.2]⟩⟩
-  have ash := (a.cell.bounds t ht).ash
-  unfold Retain.Stock.ash at ash
-  have fast := (a.cell.bounds t ht).fast.1
-  cases i <;> norm_num [Retain.Layer.count,Retain.Stock.fuel] <;>
-    constructor <;> linarith [(a.cell.bounds t ht).burn]
-
+  refine ⟨⟨?_,a.number_le ht i⟩,⟨by linarith [z.1],by linarith [z.2]⟩⟩
+  have m := a.number_margin ht i
+  cases i <;> norm_num [charge] at m ⊢ <;> linarith
 
 theorem profile_margins (n : Nested A O E B U) (hl : 1 ≤ L)
     (pm : 20 ≤ M) (data : ProfileData a b M A O E bad m) (read : ProfileReadout h U L m)
@@ -92,8 +88,8 @@ theorem profile_margins (n : Nested A O E B U) (hl : 1 ≤ L)
         ((n.mono x (by simp : (1:ℝ) ∈ Icc 0 1) x.2).trans n.last.subset),
       (mul_pos d n.geometry.pos).trans_le (annulus_volume n hl hr)⟩
   have ineq (r) (hr : r ∈ Icc (0:ℝ) (n.geometry.θ/2)) (t) (ht : t ∈ Retain.I) (i) :
-      (Retain.species n.geometry a b r i).density t - 5*10^18 ≤ ((h.volume r).species i).density t ∧
-      (Retain.species n.geometry a b r i).temperature t - 0.25 ≤
+      Retain.Reference.density n.geometry a b r i t - 5*10^18 ≤ ((h.volume r).species i).density t ∧
+      Retain.Reference.temperature n.geometry a b r i t - 0.25 ≤
         ((h.volume r).species i).temperature t := by
     have x : r ≤ n.geometry.θ := by linarith [hr.2,n.geometry.inner]
     have y : r ∈ Icc (0:ℝ) 1 := ⟨hr.1,x.trans n.geometry.outer.le⟩
@@ -104,7 +100,7 @@ theorem profile_margins (n : Nested A O E B U) (hl : 1 ≤ L)
       ((data.first t ht i).filter_mono (ae_mono (Measure.restrict_mono
         (sdiff_subset_sdiff (core _ hr) subset_union_left) le_rfl))) (small r y)
     rw [read.density r y t ht,read.temperature r y t ht]
-    simpa only [Retain.species,ite_eq_left x] using And.intro z.1 z.2.1
+    simpa only [Retain.Reference.density,Retain.Reference.temperature,ite_eq_left x] using And.intro z.1 z.2.1
   refine ⟨fun r hr t ht i => (ineq r hr t ht i).1,fun r hr t ht i => (ineq r hr t ht i).2,?_⟩
   intro t ht i
   obtain ⟨md,bd,s,p⟩ := aux 1 (by simp)
@@ -114,7 +110,7 @@ theorem profile_margins (n : Nested A O E B U) (hl : 1 ≤ L)
     (show 0.9*b.count i t ∈ Icc (0.3:ℝ) 1 by constructor <;> linarith [pn.1,pn.2]) pt
     ((data.second t ht i).filter_mono (ae_mono (Measure.restrict_mono sub le_rfl))) (small _ (by simp))
   rw [read.temperature 1 (by simp) t ht]
-  simp only [Retain.species,ite_eq_right (not_le.mpr n.geometry.outer)]
+  simp only [Retain.Reference.temperature,ite_eq_right (not_le.mpr n.geometry.outer)]
   linarith [z.2.2]
 
 end Cuts

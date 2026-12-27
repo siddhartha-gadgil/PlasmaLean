@@ -21,8 +21,7 @@ open Operating hiding Layer I species history region limits performance local_pr
   SpatialErrors SpatialLedger spatial_transfer spatial_family
 open scoped NNReal
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {a : Layer T hT 0.01}
-    {b : Layer T hT 0.009} {g : Geometry} {h : PulseHistory 10} {ρ : ℝ}
+variable {T : ℝ} {hT : T ∈ Icc 15 15.01}
 
 /-- The ten-second spatial contract retains the zero auxiliary budget and asks
 for gain 16, leaving headroom below the homogeneous bound. -/
@@ -69,26 +68,89 @@ theorem Layer.temperature_margin {q : ℝ} (l : Layer T hT q) {t} (ht : t ∈ I)
       linarith [fuel_upper l.cell.depletion.flip l.cell.launch ht (p.trans_eq y.symm)]
   · exact ⟨low,high⟩
 
+
+/-- The observations used by the spatial comparison. The temperature and
+thermal inventory are physical velocity measurements. The output here
+is event-calibrated energy per initial electron, in keV. -/
+structure Reference where
+  count : PulseSpecies → ℝ → ℝ
+  temp : PulseSpecies → ℝ → ℝ
+  thermal : ℝ → ℝ
+  release : PulseRate 10
+  dep : PulseRate 10
+  number_margin : ∀ {t}, t ∈ I → ∀ i, charge i + 0.00225 < count i t
+  number_le : ∀ {t}, t ∈ I → ∀ i, count i t ≤ 1
+  temperature_margin : ∀ {t}, t ∈ I → ∀ i, temp i t ∈ Ioo 10.3 18.2
+  storage : ∀ {t}, t ∈ I → 38.95 < thermal t
+  available : ∀ {t}, t ∈ I → 0.00074*t ≤ 3500/17589*release.total t-dep.total t
+  output : 817 ≤ release.total 10
+
+/-- Extraction for the original retained-helium trajectory at either density. -/
+def Layer.reference {q : ℝ} (l : Layer T hT q) : Reference where
+  count := l.count
+  temp := l.temp
+  thermal := fun t => (l.x t).thermal
+  release := l.release
+  dep := l.dep
+  number_margin := fun ht => l.number_margin ht
+  number_le := by
+    intro t ht i
+    have a := (l.cell.bounds t ht).ash
+    unfold Stock.ash at a
+    cases i <;> norm_num [Layer.count,Stock.fuel] <;>
+      linarith only [a,(l.cell.bounds t ht).fast.1]
+  temperature_margin := fun ht => l.temperature_margin ht
+  storage := fun ht => (l.cell.bounds _ ht).storage
+  available := by
+    intro t ht
+    have m : 0.00074*t ≤ 3500*(l.x t).b-l.dep.total t := l.cell.available t ht
+    rw [l.fusion_total ht]
+    linarith only [m]
+  output := by
+    rw [l.fusion_total (by constructor <;> norm_num)]
+    linarith only [l.cell.gain]
+
+instance {q : ℝ} : CoeOut (Layer T hT q) Reference := ⟨Layer.reference⟩
+
+namespace Reference
+
+variable (g : Geometry) (a b : Reference)
+
+def heat (r t : ℝ) :=
+  Fusion.keV*g.core r*a.thermal t + Fusion.keV*g.shell r*b.thermal t
+
+def particles (r : ℝ) (i : PulseSpecies) (t : ℝ) := g.core r*a.count i t + g.shell r*b.count i t
+
+def density (r : ℝ) (i : PulseSpecies) (t : ℝ) :=
+  if r ≤ g.θ then 10^20*a.count i t else 9*10^19*b.count i t
+
+def temperature (r : ℝ) (i : PulseSpecies) :=
+  if r ≤ g.θ then a.temp i else b.temp i
+
+end Reference
+
+variable {a b : Reference} {g : Geometry} {h : PulseHistory 10} {ρ : ℝ}
+
 /-- All cut errors are relative to the full design, including any omitted collar.
 The two power errors compare to the occupied cells at radius ρ. Multiplication by
 elapsed time on integration preserves the alpha reserve on arbitrarily short prefixes.
 Quantities are in joules, watts, keV and particles per cubic metre. -/
-structure SpatialErrors (g : Geometry) (a : Layer T hT 0.01) (b : Layer T hT 0.009)
+structure SpatialErrors (g : Geometry) (a b : Reference)
     (ρ : ℝ) (h : PulseHistory 10) : Prop where
   occupied : ρ ∈ Ioc g.θ 1
-  heat : ∀ r ∈ Ioc (0:ℝ) 1, ∀ t ∈ I, (region g a b r).energy t -
+  heat : ∀ r ∈ Ioc (0:ℝ) 1, ∀ t ∈ I, Reference.heat g a b r t -
     0.9*Fusion.keV*g.count r ≤ (h.volume r).energy t
-  particles : ∀ r ∈ Ioc (0:ℝ) 1, ∀ t ∈ I, ∀ i, (species g a b r i).inventory t -
+  particles : ∀ r ∈ Ioc (0:ℝ) 1, ∀ t ∈ I, ∀ i, Reference.particles g a b r i t -
     0.002*g.count r ≤ ((h.volume r).species i).inventory t
-  density : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ I, ∀ i, (species g a b r i).density t -
+  density : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ I, ∀ i, Reference.density g a b r i t -
     5*10^18 ≤ ((h.volume r).species i).density t
-  core : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ I, ∀ i, (species g a b r i).temperature t -
+  core : ∀ r ∈ Icc (0:ℝ) (g.θ/2), ∀ t ∈ I, ∀ i, Reference.temperature g a b r i t -
     0.25 ≤ ((h.volume r).species i).temperature t
   edge : ∀ t ∈ I, ∀ i, ((h.volume 1).species i).temperature t ≤
-    (species g a b 1 i).temperature t + 3.5
-  birth : ∀ t ∈ I, (region g a b ρ).fusion.rate t -
+    Reference.temperature g a b 1 i t + 3.5
+  birth : ∀ t ∈ I, (power g ρ a.release b.release).rate t -
     0.002*Fusion.keV*g.count ρ ≤ h.fusion.rate t
-  dep : ∀ t ∈ I, (h.volume 1).alphaDep.rate t ≤ (region g a b ρ).alphaDep.rate t +
+  dep : ∀ t ∈ I, (h.volume 1).alphaDep.rate t ≤ (power g ρ a.dep b.dep).rate t +
     0.0003*Fusion.keV*g.count ρ
 
 /-- The occupied layers determine a valid positive cut. -/

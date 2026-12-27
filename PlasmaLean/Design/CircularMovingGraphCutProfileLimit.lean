@@ -59,8 +59,7 @@ theorem eventual_profiles (a : Regular A) (o : Regular O)
     (pa : 0 < volume.real A) (ma : volume.real A < volume.real O)
     (pc : 0 < c) (pm : 20 ≤ M) :
     ∀ᶠ L : ℝ in atTop, ∀ E U, ∀ n : Observes A O W B c C L E U,
-    ∀ {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-      {y : Retain.Layer T hT 0.009} {bad m h},
+    ∀ {x y : Retain.Reference} {bad m h},
     volume bad ≠ ⊤ → volume.real bad ≤ M*L^2 →
     ProfileData x y M (Dilation.back L ⁻¹' A) (Dilation.back L ⁻¹' O) E bad m →
     ProfileReadout h U L m → ProfileMargins n.cuts.geometry x y h := by
@@ -72,7 +71,7 @@ theorem eventual_profiles (a : Regular A) (o : Regular O)
         (by norm_num : (0:ℝ) < 1/12))).const_mul (2*M)
   filter_upwards [eventually_ge_atTop 1,resolved (W := W) (B := B) (C := C) a o pa ma pc 0,
     z.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 0.001))] with L hL res le
-  intro E U n T hT x y bad m h fin size data read
+  intro E U n x y bad m h fin size data read
   obtain ⟨_,core,edge,_⟩ := res E U n
   apply profile_margins n.cuts hL pm data read core edge
   intro r hr

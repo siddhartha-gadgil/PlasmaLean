@@ -66,8 +66,7 @@ def velocityScale (i : PulseSpecies) : ℝ :=
     | .tritium => Bosch.Tm
     | .electron => Bosch.electron)
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-  {y : Retain.Layer T hT 0.009} {bad : Set Space} {h : PulseHistory 10}
+variable {bad : Set Space} {h : PulseHistory 10}
   {s : Signals} {f : Thermal} {V N D J R : ℝ} {k : Finset (Fin 3 → ℤ)}
 
 /-- Counts, velocity moments, kinetic energy and currents must come from

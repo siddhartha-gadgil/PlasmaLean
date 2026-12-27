@@ -28,15 +28,14 @@ namespace Cuts
 open Burn.Operating Bath.Burn Bath.Burn.Retain
 variable {A O W B E : Set Space} {c C M L : ℝ} {U : ℝ → Set Space}
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-  {y : Retain.Layer T hT 0.009} {bad : Set Space} {h : PulseHistory 10}
+variable {x y : Retain.Reference} {bad : Set Space} {h : PulseHistory 10}
 
 /-- Measured density integrals. Energy and the two physical rates are
 in SI units. At any time all cuts use the same function of position. -/
-structure InventoryData (x : Retain.Layer T hT 0.01) (y : Retain.Layer T hT 0.009)
+structure InventoryData (x y : Retain.Reference)
     (M : ℝ) (A O E bad : Set Space) (U : ℝ → Set Space) (h : PulseHistory 10) : Prop where
   heat : ∀ t ∈ Retain.I, ∃ f, CellDensity A O E bad
-    (Fusion.keV*(x.x t).thermal) (Fusion.keV*(y.x t).thermal) M f ∧
+    (Fusion.keV*x.thermal t) (Fusion.keV*y.thermal t) M f ∧
     ∀ r ∈ Ioc (0:ℝ) 1, (h.volume r).energy t = ∫ z in U r, f z
   particles : ∀ t ∈ Retain.I, ∀ i, ∃ f, CellDensity A O E bad (x.count i t) (y.count i t) M f ∧
     ∀ r ∈ Ioc (0:ℝ) 1, ((h.volume r).species i).inventory t = ∫ z in U r, f z
@@ -56,13 +55,13 @@ theorem inventory_errors (n : Nested A O E B U)
     obtain ⟨f,u,v⟩ := d.heat t ht
     have z := (abs_le.mp ((u.count_error n mb (Ioc_subset_Icc_self hr)).trans (s.count r hr))).1
     rw [v r hr]
-    simp only [Retain.region]
+    simp only [Reference.heat]
     linarith only [z,mul_pos joule (design_count_pos n.geometry hr)]
   · intro r hr t ht i
     obtain ⟨f,u,v⟩ := d.particles t ht i
     have z := (abs_le.mp ((u.count_error n mb (Ioc_subset_Icc_self hr)).trans (s.count r hr))).1
     rw [v r hr]
-    simp only [Retain.species]
+    simp only [Reference.particles]
     unfold Fusion.keV at z
     linarith only [z,design_count_pos n.geometry hr]
   · intro t ht
@@ -70,14 +69,14 @@ theorem inventory_errors (n : Nested A O E B U)
     have z := (abs_le.mp ((u.power_error n mb).trans s.power)).1
     have eq := v 1 Retain.full_cut
     rw [n.last] at eq
-    simp only [Retain.region,power,pair,PulseHistory.fusion]
+    simp only [power,pair,PulseHistory.fusion]
     linarith only [z,eq,mul_pos joule (design_count_pos n.geometry
       ⟨n.geometry.inner.trans n.occupied_mem.1,n.occupied_mem.2⟩)]
   · intro t ht
     obtain ⟨f,u,v⟩ := d.dep t ht
     have z := (abs_le.mp ((u.power_error n mb).trans s.power)).2
     rw [v 1 Retain.full_cut,n.last]
-    simp only [Retain.region,power,pair]
+    simp only [power,pair]
     linarith only [z]
 
 end Cuts

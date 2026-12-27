@@ -46,8 +46,7 @@ def State.charge (z : State) := z.thermal.charge z.fast
 
 structure State.Admissible (z : State) (A O W E bad : Set Space) (R M ε : ℝ) : Prop where
   gauss : Gauss W 10 ε z.charge z.field
-  data : ∃ T, ∃ hT : T ∈ Icc (15:ℝ) 15.01, ∃ x : Retain.Layer T hT 0.01,
-    ∃ y : Retain.Layer T hT 0.009, SpatialData x y A O W E bad R M z.signals z.thermal
+  data : ∃ x y : Retain.Reference, SpatialData x y A O W E bad R M z.signals z.thermal
 
 /-- Fix the projection simultaneously for a whole class of solutions Z.
 The field law uses the weak normal trace of the actual electric field.
@@ -63,7 +62,7 @@ theorem Readout.project {n : Nested A O E B U} (a : Readout n k W bad R M L)
       o.kinetics.Matches (o.history z) := by
   have g (z : Z) : ∃ h, Passed n (state z).signals (state z).thermal k L
       (electric U ε (state z).charge) h := by
-    obtain ⟨T,b,x,y,data⟩ := (valid z).data
+    obtain ⟨x,y,data⟩ := (valid z).data
     exact a data _ safe
   choose H ok using g
   let o : Observation U W 10 ε Z := {

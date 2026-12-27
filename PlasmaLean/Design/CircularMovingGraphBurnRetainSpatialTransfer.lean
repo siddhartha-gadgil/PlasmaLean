@@ -21,8 +21,7 @@ open Operating hiding Layer I species history region limits performance local_pr
   SpatialErrors SpatialLedger spatial_transfer spatial_family
 open scoped NNReal
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {a : Layer T hT 0.01}
-    {b : Layer T hT 0.009} {g : Geometry} {h : PulseHistory 10} {ρ : ℝ}
+variable {a b : Reference} {g : Geometry} {h : PulseHistory 10} {ρ : ℝ}
 
 /-- The thermal floor still has a 0.05 keV margin per design electron on every cut. -/
 theorem SpatialErrors.thermal_floor (e : SpatialErrors g a b ρ h) {r t}
@@ -30,10 +29,10 @@ theorem SpatialErrors.thermal_floor (e : SpatialErrors g a b ρ h) {r t}
     38.05*Fusion.keV*g.count r ≤ (h.volume r).energy t := by
   obtain ⟨c,s⟩ := g.weights hr
   refine le_trans ?_ (e.heat r hr t ht)
-  simp only [region,Geometry.count]
+  simp only [Reference.heat,Geometry.count]
   linarith only
-    [mul_le_mul_of_nonneg_left (a.cell.bounds t ht).storage.le (mul_nonneg joule.le c.1),
-    mul_le_mul_of_nonneg_left (b.cell.bounds t ht).storage.le (mul_nonneg joule.le s.1)]
+    [mul_le_mul_of_nonneg_left (a.storage ht).le (mul_nonneg joule.le c.1),
+    mul_le_mul_of_nonneg_left (b.storage ht).le (mul_nonneg joule.le s.1)]
 
 /-- All three inventories retain a margin on every positive cut. -/
 theorem SpatialErrors.particle_floor (e : SpatialErrors g a b ρ h) {r t}
@@ -41,7 +40,7 @@ theorem SpatialErrors.particle_floor (e : SpatialErrors g a b ρ h) {r t}
     (charge i + 0.00025)*g.count r ≤ ((h.volume r).species i).inventory t := by
   obtain ⟨c,s⟩ := g.weights hr
   refine le_trans ?_ (e.particles r hr t ht i)
-  simp only [species,Geometry.count]
+  simp only [Reference.particles,Geometry.count]
   linarith only [mul_le_mul_of_nonneg_left (a.number_margin ht i).le c.1,
     mul_le_mul_of_nonneg_left (b.number_margin ht i).le s.1]
 
@@ -70,17 +69,17 @@ theorem SpatialErrors.core_floor (e : SpatialErrors g a b ρ h) {r t}
   constructor
   · refine lt_of_lt_of_le ?_ (e.density r hr t ht i)
     have u := a.number_margin ht i
-    simp only [species,ite_eq_left inside]
+    simp only [Reference.density,ite_eq_left inside]
     cases i <;> norm_num [floorDensity,charge] at u ⊢ <;> linarith
   · refine lt_of_lt_of_le ?_ (e.core r hr t ht i)
-    simp only [species,ite_eq_left inside]
+    simp only [Reference.temperature,ite_eq_left inside]
     linarith [(a.temperature_margin ht i).1]
 
 /-- The outer diagnostic has a 0.3 keV margin below the edge ceiling. -/
 theorem SpatialErrors.edge_ceiling (e : SpatialErrors g a b ρ h) {t}
     (ht : t ∈ I) (i : PulseSpecies) : ((h.volume 1).species i).temperature t < 21.7 := by
   refine lt_of_le_of_lt (e.edge t ht i) ?_
-  simp only [species,ite_eq_right (not_le.mpr g.outer)]
+  simp only [Reference.temperature,ite_eq_right (not_le.mpr g.outer)]
   linarith [(b.temperature_margin ht i).2]
 
 /-- All instantaneous limits and the deposited energy cap hold on this history. -/

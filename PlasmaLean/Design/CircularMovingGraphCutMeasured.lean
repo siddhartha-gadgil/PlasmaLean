@@ -27,16 +27,15 @@ namespace Cuts
 open Burn.Operating Bath.Burn Bath.Burn.Retain
 variable {A O W B E : Set Space} {c C M L : ℝ} {U : ℝ → Set Space}
 
-variable {T : ℝ} {hT : T ∈ Icc 15 15.01} {x : Retain.Layer T hT 0.01}
-  {y : Retain.Layer T hT 0.009} {bad K : Set Space} {h : PulseHistory 10}
+variable {x y : Retain.Reference} {bad K : Set Space} {h : PulseHistory 10}
   {ι : Type*} {u : Cube.Correction ι} {s : Signals} {V N D J : ℝ}
 
 /-- The energy entry here is the *uncentered* quadratic velocity density.
 The other entries are common physical count and source densities. -/
-structure LocalData (x : Retain.Layer T hT 0.01) (y : Retain.Layer T hT 0.009)
+structure LocalData (x y : Retain.Reference)
     (D : ℝ) (A O E bad : Set Space) (s : Signals) (X : ℝ → Space → ℝ) : Prop where
   heat : ∀ t ∈ Retain.I, CellDensity A O E bad
-    (Fusion.keV*(x.x t).thermal) (Fusion.keV*(y.x t).thermal) D
+    (Fusion.keV*x.thermal t) (Fusion.keV*y.thermal t) D
     (fun z => s.lab t z - X t z)
   particles : ∀ t ∈ Retain.I, ∀ i, CellDensity A O E bad (x.count i t) (y.count i t) D
     (s.count i t)
