@@ -422,6 +422,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialFamily
 import PlasmaLean.Design.CircularMovingGraphCutResolution
 import PlasmaLean.Design.CircularMovingGraphPlanar
 import PlasmaLean.Design.CircularMovingGraphCutFluxTrace
+import PlasmaLean.Design.CircularMovingGraphCone
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2955,3 +2956,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Balance.trace
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.cut_tests
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Balance.integrable_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.Comparison.vanish
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.Comparison.singular_vanish
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.Comparison.logarithmic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.osgood
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.angular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.singular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.singular_cut
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.gradient_cost

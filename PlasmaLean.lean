@@ -3567,6 +3567,12 @@ public import PlasmaLean.Design.CircularMovingGraphPlanar
 public import PlasmaLean.Design.CircularMovingGraphCutFlux
 public import PlasmaLean.Design.CircularMovingGraphCutFluxRate
 public import PlasmaLean.Design.CircularMovingGraphCutFluxTrace
+public import PlasmaLean.Design.CircularMovingGraphConeStep
+public import PlasmaLean.Design.CircularMovingGraphConeOsgood
+public import PlasmaLean.Design.CircularMovingGraphConeRadial
+public import PlasmaLean.Design.CircularMovingGraphConeAngular
+public import PlasmaLean.Design.CircularMovingGraphConeComparison
+public import PlasmaLean.Design.CircularMovingGraphCone
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
