@@ -4685,7 +4685,7 @@ Adding the free bound yields $F(t)\le C(1+\int_0^t F)$ for the
 observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 (\lean{MovingGraphRelRetardedField}{field_uniform}).
 
-For inverse-cube or bounded angular rates, N-471 obtains bounded
+For the angular laws of N-471, \S\S1,12, that note obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
 and translate to a sheet.
 
@@ -4775,8 +4775,9 @@ $e^{-3(t-s)}$ for fast helium and one for neutrons. Electrons and
 slow ash complete the compact radial $C^1$ profiles. Compact probes
 recover the quadratic rate and homogeneous equation at matching $c$,
 $q=0.01$ (\lean{MovingGraphRelColumnInventoryEvolution}{Inventory.ode}).
-Common bounds cover both inventories throughout, with fuel ceiling
-at least the density bound (\lean{MovingGraphRelColumnInterfaces}{shared}).
+The same phase and momentum bounds cover both inventories throughout
+and initialize the stopped winding runs before choosing their cap
+(\lean{MovingGraphRelColumnLaunchCommonStop}{ControlledBurn.shared_stopped}).
 
 Use one shrinking ball with decay $\alpha$ for speeds $0,\pm1$.
 Radial symmetry cancels magnetic and angular terms. For weighted phase
@@ -4787,6 +4788,39 @@ Thus $\alpha=K_G+\rho+1+10CT\|q\|_\infty$ forces agreement.
 Positive transverse disk area transfers it to the line
 (\lean{MovingGraphRelColumnAgreement}{Realization.agreement},
 \lean{MovingGraphRelColumnUntouched}{Realization.untouched}).
+
+\paragraph{Two-point variation (paper proof).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5d6f2946a69083eddaf26fb3b82b0c773eb18deb/notes/theory/circular-two-point-variation.md}{N-473, \S\S1--9}
+proves (M9) directly on the line with $a(t)=0$. Use the exterior
+agreement above with $Z>2S$, the fixed cap and the physical source
+estimates of \S4 there. Each rate is zero or positive $C^1$ with
+$c r^{-2}\le\nu(r)\le C r^{-3}$ and $|r\nu'|\le C\nu$ on the
+enlarged punctured ball. For $r=|p|$, put $w=(\epsilon^2+r^2)^{-1}$
+on scattering species and $w=1$ otherwise. For dyadic $0<\epsilon\le1$
+and almost every $t<S$,
+\[
+ \sum_i\int_{|z|<2S+1}\int w_i\,d|D_p F_i(t,z)|\,dz
+ \le C(1+\log(1/\epsilon)).
+\]
+Unit weights throughout remove the logarithm. The bounded positive
+rates of N-471, \S12, use its separate argument.
+
+On annuli mollify $z,p$ at widths $a\delta,\delta$. The jump
+commutator costs $O(a)$ as $\delta\downarrow0$, then let $a\downarrow0$.
+For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
+over pairs at distance $\le\eta$ for scattering slots. Joint rotations
+preserve the kernel. The second derivative in $d$ is at most $r$, so unequal
+rates cost the angular dissipation weighted by $w/r$. The first
+spherical harmonic controls the radial drift, leaving only the
+logarithmic integral of $w/r$. In each front strip the weighted
+space-time deviation from the exterior profile is $O(\eta^2)$ by
+strict subluminality. This pays for both inverse powers of $\eta$.
+Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
+Lean checks Lipschitz time representatives of tested moments,
+rotation identities and scalar absorption (\lean{MovingGraphRelColumnTimeMoment}{Change.moment},
+\lean{MovingGraphRelColumnRotation}{lap_sub},
+\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb}).
+The integrated estimate remains informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
