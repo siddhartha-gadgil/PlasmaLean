@@ -427,6 +427,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEventGain
 import PlasmaLean.Design.CircularMovingGraphRelThermalController
 import PlasmaLean.Design.CircularMovingGraphRelWall
 import PlasmaLean.Design.CircularMovingGraphCutProfileLimit
+import PlasmaLean.Design.CircularMovingGraphTransverse
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2982,3 +2983,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.cooling_margin
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_rel_wall
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.eventual_profiles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical
