@@ -4843,15 +4843,25 @@ weighted $L^1$ increment of length $\le\eta$ by a constant times its
 product-kernel average (\lean{MovingGraphRelColumnVariationDirection}{Slot.directional}).
 The same average controls the scaled kernel derivative
 (\lean{MovingGraphRelColumnVariationKernel}{derivative_control}).
-For positive inverse-cube scattering, smoothing the two free steps
-and the Lipschitz driven field approximates $q_iE$ with error
-$O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
-$\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
-the adjoint bound (10), now checked for the planar solution
-(\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-The reaction estimate and cutoff transport needed to apply Gr\"onwall
-and send $\eta$ to zero at fixed $\epsilon$ remain informal, as do
-the resulting (M9) and weak--strong uniqueness argument.
+In (10) smoothing the two free steps and Lipschitz driven field costs
+$O(\eta+I_\eta)$, with $I_\eta$ the front strip count. Joint rotations
+kill the kernel and radial cutoff in \lean{MovingGraphRelColumnMultiplierSplit}{Multiplier.split}.
+The drift difference costs the scaled derivative kernel times
+$O(1+I_\eta/\eta)$ (\lean{MovingGraphRelColumnMultiplierBall}{ball_flow}).
+For $\eta\le\epsilon^2/2$ cutoff transport costs $O(1+\log(1/\epsilon))$
+and one finite normal cutoff bounds the omitted increments uniformly
+in species and time (\lean{MovingGraphRelColumnRimJoint}{Rim.spacetime},
+\lean{MovingGraphRelColumnRimTerminal}{Rim.terminal}).
+
+\lean{MovingGraphRelColumnReactionActual}{Direct.realized} reduces the
+source estimate to the gated daughter gains. Bounding these in simultaneous
+charts and assembling the integrated inequality remain informal.
+Given that inequality, a backward exponential test gives the almost
+everywhere bound (\lean{MovingGraphRelColumnWindow}{TestBound.ae_le}).
+Sending $\eta$ to zero along a sequence yields one exceptional set for
+all shifts of length $\le\epsilon$
+(\lean{MovingGraphRelColumnChain}{Variation.translated_limit}).
+The full (M9) and weak--strong uniqueness arguments remain informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
