@@ -4585,29 +4585,33 @@ N-470 prescribes the equilibrium magnetic field throughout the pulse.
 \paragraph{Releasing the sheet currents (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5df2967b82c5fdb772283d05d2425d6fab9accd9/notes/theory/circular-maxwell-continuation.md}{N-471, \S\S1--12}
 releases both sheets at zero electric field, maintaining only the winding.
-After subtracting its vacuum field, the stepped field gives real
-solenoidal $L^2$ Maxwell data stationary on closed balls missing the
-sheets (\lean{MovingGraphMaxwellSmoothSolenoidal}{coil_initial}).
-At fixed smoothing \lean{MovingGraphRelMildEvolution}{Safe.coupled}
-constructs a real Maxwell history and six nonnegative mild densities
-on $[0,T]$. Take real $L^2$ fields, a $C_b^1$ background magnetic
-field and $0\le f_0\le M$ supported in $\overline B_R(a)\times\overline B_P(0)$.
-For $M>0$, $N,\rho\ge0$ set $b=M+tN$. On $0\le f\le b$ require
-joint continuity, uniform $L^1$ Lipschitz dependence on $f$ and
-$0\le F(t,f)\le\rho b+N$. The gain must preserve support in every
-closed spatial ball and every $\overline B_r(0)$ in momentum for $r\ge P$.
-Clipping its input allows delayed feedback and compactness.
-Duhamel's formula keeps $0\le f\le b$, so the source is exactly
-$F(t,f)-\rho f$. Support radii are bounded by $R+t$ and
-$P+\|q\|_\infty\int_0^t\|E_{\rm obs}(s)\|_\infty\,ds$.
+Subtracting the winding field leaves real solenoidal $L^2$ data
+stationary on closed balls missing the sheets
+(\lean{MovingGraphMaxwellSmoothSolenoidal}{coil_initial}).
+At every dilation the same kernel observes the actual coil state as
+a smooth static magnetic background with zero electric field
+(\lean{MovingGraphRelBackgroundFamily}{spatial_background}).
 
-One even kernel gives exact work balance. From neutral data and
-solenoidal fields, local charge conservation of the source on the box
-gives Gauss law with smoothed charge (\lean{MovingGraphRelMildGauss}{Evolution.gauss}).
-For prescribed fields, compatible globally Lipschitz continuous gains
-and common $L^1\cap L^2$ data give identical densities in both spaces
-(\lean{MovingGraphRelJumpPairFlight}{square_solution}). Uniqueness
-is for prescribed fields only (\lean{MovingGraphRelMildUnique}{Solves.unique}).
+At fixed smoothing \lean{MovingGraphRelMildEvolution}{Safe.coupled}
+gives a real Maxwell history and six nonnegative mild densities on
+$[0,T]$. Start with real $L^2$ fields, a $C_b^1$ magnetic background
+and $0\le f_0\le M$ supported in $\overline B_R(a)\times\overline B_P(0)$.
+Set $b=M+tN$ with $M>0$, $N,\rho\ge0$. On $0\le f\le b$ require
+joint continuity, uniform $L^1$ Lipschitz dependence on $f$ and
+$0\le F(t,f)\le\rho b+N$. The gain must preserve support in closed
+spatial balls and momentum balls $\overline B_r(0)$ for $r\ge P$.
+Clipping permits compactness of delayed feedback. Duhamel's formula
+keeps $f$ in the box, so the source is $F(t,f)-\rho f$. Support radii
+are bounded by $R+t$ and $P+\|q\|_\infty\int_0^t\|E_{\rm obs}(s)\|_\infty\,ds$.
+A fixed fuel cap $C\ge0$ persists if on capped inputs the fuel gain
+is at most $\rho C$ (\lean{MovingGraphRelMildFuel}{Evolution.fuel}).
+
+One even kernel gives exact work balance. Local charge conservation
+gives smoothed Gauss law from neutral, solenoidal data
+(\lean{MovingGraphRelMildGauss}{Evolution.gauss}).
+For prescribed fields only, uniqueness gives agreement for compatible
+continuous globally Lipschitz gains on $L^1$ and $L^2$ with common data
+(\lean{MovingGraphRelJumpPairFlight}{square_solution}).
 
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
@@ -4706,18 +4710,30 @@ $\le16.9\,C|q|AB$ and sup errors $U,V$ cost at most
 $16.9\,C|q|(UB+AV)$ (\lean{MovingGraphRelDaughterDensity}{gain_densities},
 \lean{MovingGraphRelDaughterLipschitz}{Compression.lipschitz_top}).
 
-Integrating out the missing momentum gives a marginal $M$ satisfying
-$\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$ for signed $C^1$ weights supported
-in the incident box (\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
+For signed $C^1$ weights in the incident box the daughter marginal
+satisfies $\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$
+(\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
+Clip both fuels at a fixed cap. Multiplying the collision source by
+a continuous, uniformly Lipschitz activation in $[0,1]$ and adding
+$\rho f$ gives a globally Lipschitz map fixing zero on the $L^1$ or
+$L^2$ momentum and species space
+(\lean{MovingGraphRelReactionActivation}{shifted_gain}).
+Applying it at each position preserves the Lipschitz bound
+(\lean{MovingGraphRelFiberLift}{lift_lip}). Box, charge and support
+conditions lift when verified locally (\lean{MovingGraphRelFiberSafe}{lift_safe}).
 
 For continuous fields bounded with their continuous spatial derivatives,
-Lorentz transport is causal and strongly continuous and isometric on $L^p$,
-$1\le p<\infty$, with $\|J\|_1\le\|q\|_\infty\|f\|_1$
+Lorentz transport gives causal strongly continuous $L^p$ isometries,
+$1\le p<\infty$, and $\|J\|_1\le\|q\|_\infty\|f\|_1$
 (\lean{MovingGraphRelSpecies}{transport_continuous},
 \lean{MovingGraphRelSpeciesCurrent}{current_norm}).
-The six radial rotations satisfy
+Adding the six-rotation average divided by $\delta>0$ to the gain
+and $1/\delta$ to the loss rate preserves both box and fuel bounds
+for measurable radial rates (\lean{MovingGraphRelMildScatter}{Safe.rotate},
+\lean{MovingGraphRelMildFuelRotate}{Consumes.rotate}).
+For bounded measurable invariant $w$ the generator satisfies
 $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
-for bounded measurable invariant $w$ (\lean{MovingGraphRelJumpLocal}{weighted}).
+(\lean{MovingGraphRelJumpLocal}{weighted}).
 
 \paragraph{One winding and two reacting cells.}
 \lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
