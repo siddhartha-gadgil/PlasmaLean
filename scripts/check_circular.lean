@@ -513,6 +513,9 @@ import PlasmaLean.Design.CircularMovingGraphRelMildUncontrolled
 import PlasmaLean.Design.CircularMovingGraphRelReactionShell
 import PlasmaLean.Design.CircularMovingGraphRelBudgetDerivative
 import PlasmaLean.Design.CircularMovingGraphRelGateNumber
+import PlasmaLean.Design.CircularMovingGraphRelGateControl
+import PlasmaLean.Design.CircularMovingGraphRelGateMoment
+import PlasmaLean.Design.CircularMovingGraphRelMildUniform
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3349,3 +3352,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.energy_budget
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.energy_derivative
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Transfer.Window.number_reg
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Transfer.Sensors.term
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Transfer.Window.net_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Transfer.Window.gate_physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_uniform
