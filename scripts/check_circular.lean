@@ -612,6 +612,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnKineticTested
 import PlasmaLean.Design.CircularMovingGraphRelColumnProjectTestContinue
 import PlasmaLean.Design.CircularMovingGraphRelColumnExtract
 import PlasmaLean.Design.CircularMovingGraphRelColumnProductLaw
+import PlasmaLean.Design.CircularMovingGraphRelColumnPreparePair
+import PlasmaLean.Design.CircularMovingGraphRelColumnPrepareWall
+import PlasmaLean.Design.CircularMovingGraphRelColumnExtractSupport
+import PlasmaLean.Design.CircularMovingGraphRelColumnRealize
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3636,3 +3640,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.streaming_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.passage
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.product_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.pair_parameters
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Initialized.wall_fits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.prepare
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.late_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.sample_product
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.realize
