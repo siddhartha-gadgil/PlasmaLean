@@ -332,6 +332,18 @@ import PlasmaLean.Design.CircularMovingGraphCoreKernel
 import PlasmaLean.Design.CircularMovingGraphCoilDynamics
 import PlasmaLean.Design.CircularMovingGraphCoilHits
 import PlasmaLean.Design.CircularMovingGraphCoilStrength
+import PlasmaLean.Design.CircularMovingGraphCoilTori
+import PlasmaLean.Design.CircularMovingGraphInteriorTori
+import PlasmaLean.Design.CircularMovingGraphInteriorKAM
+import PlasmaLean.Design.CircularMovingGraphInteriorReal
+import PlasmaLean.Design.CircularMovingGraphInteriorPatch
+import PlasmaLean.Design.CircularMovingGraphInteriorStep
+import PlasmaLean.Design.CircularMovingGraphInteriorTrial
+import PlasmaLean.Design.CircularMovingGraphInteriorThree
+import PlasmaLean.Design.CircularMovingGraphInteriorSuspend
+import PlasmaLean.Design.CircularMovingGraphInteriorExtract
+import PlasmaLean.Design.CircularMovingGraphInteriorExact
+import PlasmaLean.Design.CircularMovingGraphInteriorSolve
 import PlasmaLean.Design.CircularMovingGraphCoreStrength
 import PlasmaLean.Design.CircularMovingGraphInteriorLift
 import PlasmaLean.Design.CircularMovingGraphInteriorCone
@@ -2439,3 +2451,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.uniform_hit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.intersection_trial
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.perturbed_disks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_tori
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_tori
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.persistence
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.exact_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.patches
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.near_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.uniform_steps
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.perturb_trial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.strip_small
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.realized_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.extract_trial
