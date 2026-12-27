@@ -40,7 +40,7 @@ def check (i : ℕ) (p : Box) : Bool :=
   expOk i p.a p.b &&
   (Nat.ble p.l 0 || (plateau i && (Ratio.power (Bosch.digit p.l) 2).le (kernelLo i p.b))) &&
   (miss i || (kernelHi i p.a).le (Ratio.power (Bosch.digit p.u) 2)) &&
-  Nat.ble p.u 169000000000 &&
+  Nat.ble p.u 168999999999 &&
   (Ratio.power (Bosch.digit p.w) 2).le (weightLo i) &&
   (weightHi i).le (Ratio.power (Bosch.digit p.z) 2)
 
@@ -90,7 +90,7 @@ theorem check_sound (g : i ∈ grid) (ok : check i p = true) :
       split
       · exact t
       · exact Bosch.out_nn _
-  · have r : (p.u:ℝ) ≤ 169000000000 := by exact_mod_cast Nat.le_of_ble_eq_true peak
+  · have r : (p.u:ℝ) ≤ 168999999999 := by exact_mod_cast Nat.le_of_ble_eq_true peak
     rw [Bosch.out_eq]
     linarith only [r]
   · intro θ hθ E he
@@ -98,6 +98,16 @@ theorem check_sound (g : i ∈ grid) (ok : check i p = true) :
     have pt : 0 < θ := by linarith only [hθ.1]
     exact ⟨Bosch.out_le wl (weightLo_pos _) (by unfold gammaWeight; positivity) b.1,
       Bosch.le_out wu (weightHi_pos _) b.2⟩
+
+/-- Retaining one integer tick below the displayed threshold bounds the supremum
+strictly, even after taking a supremum over all relative energies. -/
+theorem check_peak {j : ℕ} {p : Box} (g : j ∈ grid) (ok : check j p = true) :
+    upper j ≤ 16.8999999999 := by
+  have b := (check_sound g ok).2.1
+  simp only [check,Bool.and_eq_true] at ok
+  have r : (p.u:ℝ) ≤ 168999999999 := by exact_mod_cast Nat.le_of_ble_eq_true ok.1.1.2
+  rw [Bosch.out_eq] at b
+  linarith only [r,b]
 
 /-- A complete family of passing panels implies all pointwise physical hypotheses
 on the accepted kernel needed by the depletion system. -/

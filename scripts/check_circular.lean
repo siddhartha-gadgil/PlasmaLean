@@ -442,6 +442,7 @@ import PlasmaLean.Design.CircularMovingGraphCutGauss
 import PlasmaLean.Design.CircularMovingGraphCutReadout
 import PlasmaLean.Design.CircularMovingGraphCutWallFamily
 import PlasmaLean.Design.CircularMovingGraphDriven
+import PlasmaLean.Design.CircularMovingGraphRelKernelMoments
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3070,3 +3071,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Driven.Retarded.growth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Driven.of_windows
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Driven.fixed_cap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.covered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.step_peak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.physical_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.averages

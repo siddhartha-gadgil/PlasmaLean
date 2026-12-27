@@ -3662,6 +3662,10 @@ public import PlasmaLean.Design.CircularMovingGraphDrivenUniform
 public import PlasmaLean.Design.CircularMovingGraphDrivenError
 public import PlasmaLean.Design.CircularMovingGraphDrivenStop
 public import PlasmaLean.Design.CircularMovingGraphDriven
+public import PlasmaLean.Design.CircularMovingGraphRelKernelBuilder
+public import PlasmaLean.Design.CircularMovingGraphRelKernelCertificate
+public import PlasmaLean.Design.CircularMovingGraphRelKernelSum
+public import PlasmaLean.Design.CircularMovingGraphRelKernelMoments
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
