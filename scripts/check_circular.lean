@@ -595,6 +595,9 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnMomentDerivative
 import PlasmaLean.Design.CircularMovingGraphRelColumnCostCurrent
 import PlasmaLean.Design.CircularMovingGraphRelColumnCancel
 import PlasmaLean.Design.CircularMovingGraphRelColumnMix
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceUniformCone
+import PlasmaLean.Design.CircularMovingGraphRelColumnIdentify
+import PlasmaLean.Design.CircularMovingGraphRelColumnControl
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3589,3 +3592,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.current_cost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Parallel.side
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.four_average
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.uniform_cone
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Slab.ray_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.compact_driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.identified_compact
