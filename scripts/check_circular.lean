@@ -398,6 +398,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnHazardLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnHazardDeposit
 import PlasmaLean.Design.CircularMovingGraphBurnCorrelationProject
 import PlasmaLean.Design.CircularMovingGraphBurnTaylorSphere
+import PlasmaLean.Design.CircularMovingGraphBurnCorrelationNominal
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2824,3 +2825,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.correlation_order_four
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.mixMean_quadratic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.centeredRadius_var
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.squares_accepted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.rate_radial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_squares
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_deposit_sharp
