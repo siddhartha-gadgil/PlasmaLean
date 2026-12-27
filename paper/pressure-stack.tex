@@ -3659,7 +3659,30 @@ Multiplication by $e^{-2\sqrt\lambda\,t}$ gives, for $0\le t\le T\le L\tau$,
  v(t)+\lambda m(t)\le e^{2\sqrt\Lambda\,\tau}
        \bigl(E+2\lambda m(0)\bigr)
 \]
-by \lean{MovingGraphPulseGrowth}{pulse_growth} and \lean{MovingGraphScaledControl}{control}. This estimate assumes the history and its conservation law. It leaves construction of the dynamics and bounds for the normal interface traces open. Its scale-independent factor applies over times proportional to $L$. The particle estimates above extend to times proportional to $L^2$ under separate assumptions.
+by \lean{MovingGraphPulseGrowth}{pulse_growth} and \lean{MovingGraphScaledControl}{control}. The estimate assumes the history and its conservation law. We now verify these hypotheses for finite-dimensional motions. Its scale-independent factor applies over times proportional to $L$. The particle estimates above extend to times proportional to $L^2$ under separate assumptions.
+
+\paragraph{Conservative Galerkin dynamics on the realized interfaces.}
+The same coil construction supports arbitrary finite sets of linearly independent pairs of periodic $C^1$ normal heights on the two moved faces
+(\lean{MovingGraphCoilGalerkin}{coil_equilibrium_galerkin}).
+Let $X$ be a finite-dimensional real normed space and $T$ an injective linear map from $X$ to such pairs. Lift the heights of each basis vector to an admissible motion, including a weak exterior response, and extend linearly to obtain $P$ with trace $T$
+(\lean{MovingGraphArbitraryHeight}{arbitrary_height} and \lean{MovingGraphTrial}{lift_trial}).
+The same lift works for every $L>0$. Let $Jx$ be the pair of interior displacement fields of $Px$ in the two fixed $L^2$ spaces, multiplied by $L^{3/2}$. Then $\|Jx\|^2$ is the scaled displacement mass by \lean{MovingGraphKineticMap}{kineticMap_norm}. If this vanishes, continuity gives zero displacements up to the corresponding faces, so $Tx=0$ by \lean{MovingGraphKineticTrace}{kinetic_trace_moved}. Thus $J$ is injective.
+
+In fact any finite trial map $P$ with injective $J$ suffices for the evolution. For every real $\gamma$, \lean{MovingGraphStiffness}{stiffness} gives a symmetric bilinear form $B$ with $B(x,x)=Q_{\gamma,L}(Px)$. Given $x,y\in X$, solve
+\[
+ u(0)=x,\qquad u'(0)=y,\qquad
+ \langle Ju''(t),Jz\rangle=-B(u(t),z)\quad(z\in X).
+\]
+Positive definiteness of the mass matrix determines a linear acceleration operator. Its first-order system on $X\times X$ has a solution for all real time
+(\lean{MovingGraphGalerkinAcceleration}{galerkin_acceleration} and
+\lean{MovingGraphGalerkinFlow}{galerkin_flow}).
+Testing with $u'(t)$ and differentiating the mass give
+\[
+ \|Ju'(t)\|^2+B(u(t),u(t))=\|Jy\|^2+B(x,x),\qquad
+ \left|\frac{d}{dt}\|Ju(t)\|^2\right|\le 2\|Ju(t)\|\,\|Ju'(t)\|.
+\]
+Thus \lean{MovingGraphGalerkinConservation}{galerkin_conservation} and
+\lean{MovingGraphGalerkin}{evolves} supply the histories above. For $\gamma\ge0$ the growth factor is uniform in the trial space, though the initial energy depends on the lift. The argument requires no minimization of the exterior response. Convergence to a full evolution, uniform control of interface traces and the sign of the ideal form remain open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
