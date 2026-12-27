@@ -3344,6 +3344,15 @@ public import PlasmaLean.Design.CircularMovingGraphBurnCost
 public import PlasmaLean.Design.CircularMovingGraphBurnCell
 public import PlasmaLean.Design.CircularMovingGraphBurnPerformance
 public import PlasmaLean.Design.CircularMovingGraphReactionCompare
+public import PlasmaLean.Design.CircularMovingGraphSerreBox
+public import PlasmaLean.Design.CircularMovingGraphSerreCovariance
+public import PlasmaLean.Design.CircularMovingGraphSerreTensor
+public import PlasmaLean.Design.CircularMovingGraphTailNormSplit
+public import PlasmaLean.Design.CircularMovingGraphTailNormPowers
+public import PlasmaLean.Design.CircularMovingGraphTailNormIntegrated
+public import PlasmaLean.Design.CircularMovingGraphWorkHolder
+public import PlasmaLean.Design.CircularMovingGraphWorkPower
+public import PlasmaLean.Design.CircularMovingGraphWorkShort
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

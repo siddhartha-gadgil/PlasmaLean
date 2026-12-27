@@ -372,6 +372,11 @@ import PlasmaLean.Design.CircularMovingGraphGasLaunchCoil
 import PlasmaLean.Design.CircularMovingGraphGasFloorLimit
 import PlasmaLean.Design.CircularMovingGraphBurnPerformance
 import PlasmaLean.Design.CircularMovingGraphReactionCompare
+import PlasmaLean.Design.CircularMovingGraphSerreTensor
+import PlasmaLean.Design.CircularMovingGraphTailNormIntegrated
+import PlasmaLean.Design.CircularMovingGraphWorkHolder
+import PlasmaLean.Design.CircularMovingGraphWorkPower
+import PlasmaLean.Design.CircularMovingGraphWorkShort
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2739,3 +2744,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.coupled_compare
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.inverse_size
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.gain_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Serre.tensor_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Serre.cap_density
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Tail.phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.spatial_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.work_holder
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.work_power
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.short_absorb
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.sum_short_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.short_negligible
