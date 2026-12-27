@@ -443,6 +443,7 @@ import PlasmaLean.Design.CircularMovingGraphCutReadout
 import PlasmaLean.Design.CircularMovingGraphCutWallFamily
 import PlasmaLean.Design.CircularMovingGraphDriven
 import PlasmaLean.Design.CircularMovingGraphRelKernelMoments
+import PlasmaLean.Design.CircularMovingGraphCutKineticGrid
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3075,3 +3076,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.step_peak
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.physical_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.averages
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.centered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.controlled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Capped.quiet_of_even
