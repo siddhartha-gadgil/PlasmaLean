@@ -4615,6 +4615,23 @@ $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
 of N-469 use a common switch in sources and accounts.
 
+For either dilated pressure sheet $\Gamma_L$, (M7) means that the
+pushforward of $dA/|y-X|$ by $y\mapsto |y-X|$ on $(0,S]$ has
+density bounded uniformly in $X$ and large $L$
+(\lean{MovingGraphRelConeWave}{wall_m7}). Lean handles tangency
+by convexity. Cover the parameter cell by small closed convex patches.
+Where the dilated sheet meets $B_S(X)$, immersion and the $C^2$ bound
+give strong convexity of $f=|LF-X|^2$ with modulus of order $L^2$
+(\lean{MovingGraphRelConePatch}{patch}). Thus $\{f\le b\}$ has
+parameter area $O((b-m)/L^2)$ for $b>m=\min f$. For $m<a<b$, contraction
+about a minimizer by $(a-m)/(b-m)$ maps this set into $\{f\le a\}$.
+Subtracting areas and restoring the surface Jacobian bounds the area
+of $a<f\le b$ by $O(b-a)$ (\lean{MovingGraphRelConeGeometry}{Curved.annulus}).
+Now $d(t^2)=2t\,dt$ cancels the wave factor $1/t$. \lean{MovingGraphMaxwellKirchhoffDual}{dual_odd}
+represents the odd part of free Maxwell evolution by a spherical
+average against generator tests. Applying (M7) to bound the free
+field remains a paper argument.
+
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
 and translate to a sheet. In \S3, \lean{MovingGraphPlanar}{Sources.pulse}
@@ -4851,20 +4868,43 @@ If $y_n/L_n\to z$ in the vacuum observation set the sampled winding
 field tends locally uniformly to $H(z)$
 (\lean{MovingGraphRelCapTraceBackground}{winding_limit}).
 
-Local field bounds and velocity averaging give almost everywhere
-convergence of all continuous momentum tests of all six species
-on $(0,S)\times\mathbb R^3$. This gives the limiting current directly
-(\lean{MovingGraphRelCapSample}{Sample.moments}).
-For $0<T<S$ the sampled Maxwell fields converge in $C([0,T];L^2(B_r))$
-to the response to the limiting launch and current, using only the
-current on $B_{r+T+2}$ (\lean{MovingGraphRelCapResponse}{Response}).
-On finite-measure patches of the open slab, integrals of $\theta C$
-and of the nonangular source against measurable tests continuous
-in momentum and uniformly bounded on balls converge to the corresponding
-cell integrals (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
+Local field bounds and velocity averaging yield almost everywhere
+convergence of all six species' continuous moments and hence the
+current (\lean{MovingGraphRelCapSample}{Sample.moments}).
+For $0<T<S$ the observed Maxwell fields converge in $C([0,T];L^2(B_r))$
+to the response to that launch and current
+(\lean{MovingGraphRelCapResponse}{Response}). Integrated loss and
+tested nonangular source converge on finite patches
+(\lean{MovingGraphRelProductLimitSample}{Sample.loss},
 \lean{MovingGraphRelProductLimitSource}{Sample.source}).
-A uniform positive stop time, removal of the stop, the full kinetic
-limit and SI conversion remain open in Lean.
+
+Now take $\delta_n\to0$ with $\nu_i(p)\le M_i/|p|^3$ for
+$0<|p|\le P+1$. On an observation ball assume the translated incident
+fields converge in $L^1_x$ at each time with uniformly bounded norms.
+For compact $C^2$ tests supported spatially there and vanishing at $T$,
+\lean{MovingGraphRelProductLimitKinetic}{Sample.kinetic} gives
+\[
+ 0=\langle f_0,\phi(0)\rangle+
+ \int_0^T\!\left[\langle f,(\partial_t+v\cdot\nabla_x+
+ q(E+v\times B)\cdot\nabla_p+\nu\Delta_{\mathbb S^2})\phi\rangle
+ +\langle\mathcal C(f),\phi\rangle\right]dt .
+\]
+Pairings sum over species. Here $B$ includes the incident field,
+$\Delta_{\mathbb S^2}$ sums the three second rotation derivatives
+and $\mathcal C$ includes reactions and transfers. Splitting the source
+before passage (\lean{MovingGraphRelProductLimitNet}{split_identity})
+uses the integrable angular majorant and strong field convergence
+(\lean{MovingGraphRelAngularLimitWeak}{weak_angular},
+\lean{MovingGraphRelCapTransportWeak}{weak_stream}).
+For general terminal values the right side gives the limiting test
+moment and, for almost every $T$, the moment of $f(T)$
+(\lean{MovingGraphRelProductLimitKineticLocal}{kinetic_ae}).
+With these field hypotheses on every ball one may enclose any
+compact test (\lean{MovingGraphRelProductLimitKineticLocal}{kinetic_local}).
+For an untranslated fixed $L^2$ background its mollifications meet
+the incident hypothesis (\lean{MovingGraphRelCapTransportIncident}{Background.fixed}).
+A uniform positive stop time, removal of the stop and SI conversion
+remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
