@@ -4080,6 +4080,18 @@ of remaining free energy, wall terms and angular losses. Each loss is
 $T$ times the mean relative entropy of the six rotated densities against
 their mixture, integrated over phase space.
 
+The launch can match the equilibrium pressure exactly.
+On a finite-volume vessel take bounded measurable pressure $P\ge0$ and
+nonnegative shares $r_s$ with $\sum_s r_s=1$ and $\sum_s q_s r_s=0$.
+For centered Maxwellians at common $T>0$ with densities $r_s P/T$,
+\lean{MovingGraphGasLaunchPressure}{pressure_launch} gives zero modal charge
+and total pressure tensor $P(x)I$. For the corrected coil equilibrium,
+\lean{MovingGraphGasLaunchCoil}{coil_dt_mesh} takes charges $(Z,Z,-Z)$
+and shares $(1/4,1/4,1/2)$ for deuterons, tritons and electrons.
+The same initial gas with the two pressure levels $p,q$ works for every
+outer field approximation and every angular step size. Pressure matching
+is an initial condition. The gas does not supply the equilibrium sheet currents.
+
 \paragraph{A conditional estimate for modal work.}
 For an invertible Gram matrix $G$ and absolutely continuous charge $Q$
 with $Q'=-J$, the field coordinates $e=G^{-1}Q$ satisfy
