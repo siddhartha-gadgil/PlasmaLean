@@ -4588,7 +4588,13 @@ starts with the same stepped field and zero electric field. The neutral
 radial launch carries no current. Both sheets are released at once.
 Only the winding current is maintained. Maxwell's equations use the
 actual particle current $\sum_s q_s\int \nabla K_s(p) f_s\,dp$ and full
-charge. With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
+charge. For prescribed continuous $L^2$ forcing $g$ on all of space,
+the Fourier Maxwell group gives a mild solution $F=(E,B)$ from $L^2$
+data. Lean verifies the equation against Schwartz tests and
+$(\|F\|_2^2)'=2\operatorname{Re}\langle F,g\rangle$
+(\lean{MovingGraphMaxwellGroup}{weak_schwartz},
+\lean{MovingGraphMaxwellGroup}{energy}).
+With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
 of N-469 use a common switch in sources and accounts.
@@ -4652,18 +4658,13 @@ records both rates. With the same material and storage assumptions the
 hybrid ten-second absorbed gain exceeds $16$.
 
 For N-469, \lean{MovingGraphCutWallFamily}{coil_tested_retained}
-selects one winding and conducting wall for the calibrated layers,
-ideal linear evolution, physical second variation and conditional
-ten-second test. Fix a signal range and a sufficiently large bound on
-the measurements. At every sufficiently large dilation the nested
-cuts and a grid of unit cubes inside the vessel are fixed before the
-spatial solution. The inputs are weak number, heat and moment laws,
-integrable powers, bounded speeds and densities, finite current reach
-and plant safety. Profiles and local densities must match the layers
-outside the $O(L^2)$ disturbed region, with vanishing momentum away
-from the sheets and empty inventories beyond the undisturbed plasma.
-
-\lean{MovingGraphCutReadout}{readout} constructs the passing history.
+combines ideal wall stability and the conditional ten-second test on
+one winding. Given signal and measurement bounds, large dilation fixes
+nested cuts and unit cubes before the spatial solution.
+\lean{MovingGraphCutReadout}{readout} assumes weak moment and heat
+laws, integrable powers, bounded densities and speeds, finite current
+reach and plant safety. Away from the $O(L^2)$ sheet layer the moments
+must match the radial states, including vacuum outside.
 The outer cut encloses the current support, permitting zero outward
 rates. On each clipped cube the directed correction
 $2\bar v\cdot p-n|\bar v|^2$ uses the full cube mean and the clipped
@@ -4676,30 +4677,27 @@ preparation per electron and no electrical credit, absorbed gain exceeds
 $16.33$ (\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
 N-471 supplies the kinetic argument on paper.
 
-\paragraph{Relativistic release (paper proof).}
+\paragraph{Relativistic release.}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
 uses $H=\sqrt{m^2+|p|^2}$ and $V=p/H$ throughout. Kinetic energy
 $H-m$, pressure moment $U=p\cdot V/2$ and the diagnostic $m|V|^2/2$
 now differ even at launch. At densities $10^{20}$ and $9\cdot10^{19}$
 per cubic metre the homogeneous charged stocks hold $48$ keV of $U$
 per initial electron, giving exactly $32$ keV times density in pressure.
-Lean fixes one winding and ideal wall for these pressures
-(\lean{MovingGraphRelWall}{coil_rel_wall}).
 To prescribe a mean, take smooth radial densities in two compact
 energy windows where the observable lies on opposite sides of its
 target. Weight each by the other's integrated absolute deviation
 and normalize (\lean{MovingGraphRelProfileMix}{calibrate}).
 This gives electron laws of mean $U=13,31$ below kinetic caps
-$24,55$ and slow helium of mean kinetic energy $22.5$ below $100$,
-all in keV (\lean{MovingGraphRelProfile}{actual_profiles}).
+$14,34$ and slow helium of mean kinetic energy $22.5$ below $100$,
+all in keV (\lean{MovingGraphRelSharp}{sharp_exists}).
 
-Given the weak kinetic equation on a fixed momentum ball with bounded
-phase density, sources and force, \lean{MovingGraphCutKineticCap}{balance}
-derives spatial moment balances allowing an inverse-square singularity
-in angular tests. For four thermal species with zero current away from
-the sheets, \lean{MovingGraphCutKineticGrid}{controlled} and
-\lean{MovingGraphCutKineticGrid}{centered} recover the correction and
-centred velocity energy on the grid.
+On a fixed momentum ball with bounded phase density, sources and
+force, the weak kinetic law yields moment balances even with
+inverse-square angular tests (\lean{MovingGraphCutKineticCap}{balance}).
+For four thermal species with currents confined to the sheet layer
+Lean recovers the centred grid energy
+(\lean{MovingGraphCutKineticGrid}{centered}).
 
 The gated Bosch--Hale kernel at invariant excess energy is smooth even
 at coincidence (\lean{MovingGraphRelKernelSmooth}{kernel_smooth}).
@@ -4721,12 +4719,17 @@ each daughter's absolute Jacobian in total laboratory momentum is at
 least $0.1985^3$ on the accepted support
 (\lean{MovingGraphRelCollisionJacobian}{daughter_jacobian}).
 
-\paragraph{Two homogeneous cells on one calibration.}
-\lean{MovingGraphRelPair}{paired} fixes one fuel launch and three
-profiles for the full coefficient interval. At each coefficient the
-two solutions maintain a pressure difference of $51269.652288$ Pa.
-Each satisfies \lean{MovingGraphRelPair}{Zone.performance} through
-ten seconds. For event rate $R$, counting fuel uses $17589R$ in keV
+\paragraph{One winding and two reacting cells.}
+\lean{MovingGraphRelDevice}{coil_reacting} chooses the fuel launch,
+three profiles, winding and ideal wall for the full coefficient
+interval. Throughout both ten-second homogeneous histories the five
+charged species together have zero charge and current and isotropic
+stress (\lean{MovingGraphRelRadialTotal}{physical_moments}).
+The tensor jumps match the magnetic pressure jumps at both faces,
+with inner jump $51269.652288$ Pa. At every dilation the pressure
+integral equals $32$ keV times the initial electron count.
+
+For event rate $R$, counting fuel uses $17589R$ in keV
 units. The physical balance includes the residual $(Q-17589)R$,
 where $Q=17589.24788799\ldots$ keV. Dividing physical release by
 $17589$ would overcount consumption.
@@ -4741,31 +4744,28 @@ Loss rates are $3\,{\rm s}^{-1}$ for fast helium and zero for neutrons.
 and the full pressure moment. Thermal, fast and neutron energies plus
 radiation, cooling and preparation loss sum to $50+Q\int_0^t R$
 per initial electron.
-The launch excess of angular mean alpha energy over $3500$ keV has
-event-weighted mean at most $90$ keV and second moment about a chosen
-pivot at most $350$ keV$^2$ (\lean{MovingGraphRelLaunchBudget}{alpha_budget}).
-The fast stock leaves at least $0.0111t$ keV per initial electron
-against the $3500$ keV deposition allowance per event at every prefix.
+The launch mean and second-moment estimates of
+\lean{MovingGraphRelLaunchBudget}{alpha_budget} give a reserve of
+$0.0111t$ keV per initial electron against the $3500$ keV allowance
+per event through every prefix.
 
 The electron mixture solves the relaxation equation pointwise.
-Its kinetic mean has slope $\ell>1$ in the required pressure moment.
-Subtracting its derivative and radiation from heating gives a cooling
-switch argument above $6.85$. After integration the fast pressure term
-has nonnegative sign since $\ell>1$. The sink must remove \emph{over $143.42$
-keV per initial electron} beyond radiation
+Subtracting its kinetic derivative and radiation from heating gives
+a cooling switch argument above $6.85$. The sink must remove
+\emph{over $143.42$ keV per initial electron} beyond radiation
 (\lean{MovingGraphRelCooling}{cooling_cost}).
-Each fuel retains more than $0.4348$ particles per initial electron.
-Rotational invariance gives zero mean velocity, hence centred fuel
-temperatures above $34/3$ keV
-(\lean{MovingGraphRelRadialTemperature}{physical_temperatures}).
-The electron temperature exceeds $10.43$ keV and the measured thermal
-inventory exceeds $38.35$ keV per initial electron.
+Each fuel retains over $0.4348$ particles per initial electron
+at centred temperature above $34/3$ keV. Fast helium limits the
+electron pressure moment to $u<26.035$ keV. The narrow profiles
+give $10.43<T_e<18.2$ keV and thermal inventory above $38.95$ keV
+per initial electron (\lean{MovingGraphRelSharp}{sharp}).
 
-The spatial argument on paper bounds the sheet error by $O(t/L)$,
-preserving the reserve and both gains above $16$ for large dilation.
-The result assumes cooling and isolated stores, with
-no auxiliary heating, electrical credit, post-release equilibrium or
-nonlinear stability conclusion.
+Thus \lean{MovingGraphRelReference}{reference} gives the same
+conditional spatial test as N-469 on the relativistic device.
+The coupled solution supplying these data remains a paper argument.
+Its $O(t/L)$ error preserves the reserve and both gains above $16$
+at large scale with cooling, isolated stores and no auxiliary heat.
+No electrical gain or post-release stability follows.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
