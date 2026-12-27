@@ -3943,10 +3943,17 @@ a weight to subregions is allowed. Dividing by the initial inventory
 of each subregion would require further lower bounds.
 
 \paragraph{Kinetic assumptions and related results.}
-For a unit-temperature Ornstein--Uhlenbeck bath the formal identity
-$j_{\rm p}=\int(vf+\nabla_v f)\,dv$ gives the required current bound by
-Cauchy--Schwarz with $D_{\rm loc}=\int |vf+\nabla_v f|^2/f\,dv$ under
-suitable decay and regularity. This calculation explains the hypothesis.
+For an Ornstein--Uhlenbeck bath with variance $\theta>0$, let $f$ be
+nonnegative and differentiable in velocity. Assume integrability of
+$f$, $vf$, $\nabla_v f$ and the dissipation integrand below.
+Integration by parts against constants gives $\int\nabla_v f\,dv=0$
+(\lean{MovingGraphBathOU}{gradient_total}). Thus
+\[
+ |j_{\rm p}|^2=\left|\int(vf+\theta\nabla_v f)\,dv\right|^2
+ \le n\int\frac{|vf+\theta\nabla_v f|^2}{f}\,dv
+\]
+by \lean{MovingGraphBathOU}{ou_current}. At a zero of $f$ the gradient
+vanishes by minimality, and we take the quotient there to be zero.
 Momentum-conserving Landau collisions admit a drifting Maxwellian with
 zero dissipation and nonzero current, so this step does not carry over.
 
@@ -3961,6 +3968,37 @@ The absorbing multispecies problem still needs an existence theorem
 with traces, the kinetic balances and uniform constants on the dilated
 domains. The conditional estimate does not construct this solution or
 couple it to the moving interfaces.
+
+\paragraph{Sharp loss of entropy in a Gaussian velocity update.}
+For $\theta>0$ write $G_a=N(a,\theta I)$ and $H_0(\nu)=H(\nu\mid G_0)$.
+Let $P_r\nu$ be the law of $rV+\sqrt{1-r^2}\,Z$ for independent
+$V\sim\nu$, $Z\sim G_0$, $|r|\le1$. If $\nu$ has mean $u$, then
+\[
+ H_0(P_r\nu)+\frac{1-r^2}{2\theta}|u|^2\le H_0(\nu).
+\]
+Indeed $P_r$ contracts relative entropy of the pair $(\nu,G_u)$ and
+sends $G_u$ to $G_{ru}$ (\lean{MovingGraphOUKick}{ouKick_kl} and
+\lean{MovingGraphOUKick}{ouKick_gaussian}). Apply
+$H_0(\nu)=H(\nu\mid G_u)+|u|^2/(2\theta)$ before and after the update.
+Equality holds for translated Maxwellians
+(\lean{MovingGraphOUKickDrop}{ouKick_drop} and
+\lean{MovingGraphOUKickCurrent}{ouKick_sharp}).
+For finite entropy and $|r|<1$ this gives the preceding current estimate
+for the incoming law with $j_{\rm p}=nu$ and
+$D_{\rm loc}=2\theta n[H_0(\nu)-H_0(P_r\nu)]/(1-r^2)$
+(\lean{MovingGraphOUKickCurrent}{ouKick_current}).
+For $r=e^{-\gamma h}$, $\gamma,h>0$, completing the square and using
+$1-r^2\ge2\gamma h/(1+2\gamma h)$ gives
+\[
+ h(2w\cdot j_{\rm p}-n|w|^2)\le
+ \frac{\theta}{\gamma}(1+2\gamma h)n[H_0(\nu)-H_0(P_r\nu)]
+\]
+for any test vector $w$ (\lean{MovingGraphOUKickDual}{ouKick_dual}).
+
+The draft research note \texttt{circular-absorbing-vpfp.md}
+proposes a construction of the absorbing multispecies evolution. That
+argument is under review. The checked estimates here leave the full
+kinetic existence proof open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
