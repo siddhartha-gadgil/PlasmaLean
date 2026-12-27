@@ -453,6 +453,7 @@ import PlasmaLean.Design.CircularMovingGraphRelRelax
 import PlasmaLean.Design.CircularMovingGraphRelLedger
 import PlasmaLean.Design.CircularMovingGraphRelSurviveBounds
 import PlasmaLean.Design.CircularMovingGraphRelPair
+import PlasmaLean.Design.CircularMovingGraphAngleTest
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3138,3 +3139,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.physical_temperatures
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.performance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.paired
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.AngleTest.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.AngleTest.annulus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.AngleTest.strong
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.AngleTest.weak_star
