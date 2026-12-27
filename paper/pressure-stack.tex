@@ -2789,6 +2789,9 @@ The change of variables preserves the gradient identity and finite energy for th
 
 For a fixed jet with value $I$ throughout $K$, \lean{MovingGraphIncident}{incident_graphs} therefore supplies the graph realization for all sufficiently small displacements of order $s\ge19$. This theorem requires the reference harmonic correction only on the original closed exterior. Its existence and the dependence of the traces on varying data remain separate issues.
 
+\paragraph{Interior convergence of vacuum jets.}
+Let $B$ be vacuum on an open set $U$ and $B_j$ vacuum on moving domains $D_j$ that eventually contain each compact subset of $U$. Suppose $B_j\to B$ locally uniformly on $U$. Then for every $k\ge0$ and every compact $L\subset U$, the spatial derivatives $D^k B_j$ converge uniformly to $D^k B$ on $L$ (\lean{MovingInteriorJets}{vacuum_jets_on_compacts}). Indeed, a sufficiently small closed thickening of $L$ is compact in $U$, so the fields are eventually harmonic on a common open neighborhood of $L$. There we apply \href{https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/InnerProductSpace/Harmonic/IteratedFDeriv.lean}{Tau Ceti's convergence theorem for derivatives of harmonic maps}. The initial field convergence remains a hypothesis. The argument gives no convergence at the moving faces.
+
 \paragraph{A criterion at the pressure order.}
 Consider one coordinate trace $T$ and a gradient $v$ in the reference region. Let $F_d(t)$ be the pullback of $v$ under a domain-preserving shift translating the face in direction $d$. Write $\delta_h F(t)=F(t+h)-F(t)$. Suppose that for each coordinate direction,
 \[
