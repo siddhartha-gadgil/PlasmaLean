@@ -4820,39 +4820,44 @@ temperatures above $34/3$ keV. The cap $u<26.035$ on the electron pressure momen
 $10.43<T_e<18.2$ keV and thermal inventory above $38.95$ keV per
 initial electron (\lean{MovingGraphRelSharp}{sharp}).
 
-For fixed range and bounds, large dilations admit common cuts, grid
-and electric projection for \lean{MovingGraphCutSITest}{Input.Valid}
-and a safe plant. Inputs include four capped thermal equations, Gauss
-law with fast helium, prescribed particle losses and thermal source
-(deposition less radiation and cooling), bounded powers and uniform
-population, release and deposition bounds. The launch is fixed.
-Off the interface strips, thermal phase measures, release and deposition
-match the cells and exterior vacuum. These data imply passing histories.
+For fixed bounds and range, large dilations admit common cuts, grid,
+electric projection and safe plant. \lean{MovingGraphCutSITest}{Input.Valid}
+requires the prescribed launch, four capped equations with particle
+losses and net thermal source, Gauss law including fast helium and
+bounds on powers, populations, release and deposition. Thermal phase
+measures, release and deposition match the cells and exterior vacuum
+off interface strips. These data imply passing histories.
 
-Fix a common momentum stop and density cap on $[0,T]$.
-For a fixed winding (\lean{MovingGraphRelCapFamily}{coil_local}), finite propagation and
-local current control bound $\int_{B_r(a)}(|E_{\rm obs}|^2+|B_{\rm obs}|^2)$
-uniformly in centre, time, dilation, angular step and nonnegative
-unit kernel of radius $h\le1$ (\lean{MovingGraphRelCapLaunch}{Bounds.observed}).
-Assume uniform nonangular gain bounds and fixed radial rates continuous
-and nonnegative off zero. Tau Ceti's weak compactness theorem applied
-to the closed convex density box in $L^2$ gives bounded nonnegative
-limits (\lean{MovingGraphRelSpectrumWeak}{weak_density}).
-Velocity averaging upgrades this on each compact interior region.
-Along one subsequence all continuous moments of all six species
-converge almost everywhere and strongly in $L^2$
-(\lean{MovingGraphRelSpectrumStopped}{Pulse.stopped_moments}).
-For cells satisfying the common support, density and fuel bounds
-with continuous windows, $\theta C$ and tested sources converge
-strongly in $L^1$ for measurable tests continuous in momentum and
-uniformly bounded on balls (\lean{MovingGraphRelProductLimitLoss}{removed},
+Fix a momentum stop, uniform density and nonangular gain bounds
+and radial rates continuous and nonnegative off zero. For a fixed
+winding local field energy is bounded uniformly in centre, time,
+dilation, angular step and nonnegative unit kernels of radius $h\le1$
+(\lean{MovingGraphRelCapLaunch}{Bounds.observed}). Weak compactness and
+velocity averaging give almost everywhere and strong $L^2$ convergence
+of all continuous moments on each compact interior region along
+one subsequence for all six species
+(\lean{MovingGraphRelSpectrumStopped}{stopped_moments}).
+Common fuel caps and continuous windows then give limit cells
+(\lean{MovingGraphRelProductLimitPulse}{Observations.of_pulse}) and
+strong $L^1$ convergence of $\theta C$ and sources tested against
+measurable functions continuous in momentum and uniformly bounded
+on balls (\lean{MovingGraphRelProductLimitLoss}{removed},
 \lean{MovingGraphRelProductLimitSpace}{RegionalLimit.law}).
 
-As $h\to0$, strong $L^1_tL^2_x$ current convergence on $B_{r+T+1}$
-passes to smoothed forcing on $B_{r+T}$. With strong $L^2$ convergence
-of initial data there, Maxwell fields converge in $C([0,T];L^2(B_r))$
-(\lean{MovingGraphMaxwellSmoothError}{source_limit},
-\lean{MovingGraphMaxwellSmoothStability}{local_history_limit}).
+For $L_n\to\infty$, centre at $L_n c_n+d_n$ with $c_n$ converging
+along either sheet and $d_n$ convergent. Almost everywhere the side
+indicators approach offset half-spaces (\lean{MovingGraphRelCapTraceFaces}{inner},
+\lean{MovingGraphRelCapTraceFaces}{outer}), yielding planar initial densities
+and field corrections in local $L^2$ by dominated convergence
+(\lean{MovingGraphRelCapTraceParticle}{particle_limit},
+\lean{MovingGraphRelCapTraceMag}{magnetic_limit}).
+Diverging boundary distance with fixed side gives a constant indicator
+(\lean{MovingGraphRelCapTraceFaces}{bulk}). By translation covariance
+(\lean{MovingGraphMaxwellSmoothMove}{moved_forced}),
+as $h\to0$ strong convergence of translated initial states in
+$L^2(B_{r+T+1})$ and currents in $L^1_tL^2(B_{r+T+2})$ gives
+convergence of sampled fields in $C([0,T];L^2(B_r))$
+(\lean{MovingGraphMaxwellSmoothUniform}{sampled_limit}).
 A momentum cap uniform in $h$ through the full pulse, the joint limit
 in smoothing and angular step and SI conversion remain open in Lean.
 With cooling and isolated storage
