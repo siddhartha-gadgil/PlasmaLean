@@ -298,6 +298,8 @@ import PlasmaLean.Design.CircularMovingGraphFixedIncident
 import PlasmaLean.Design.CircularMovingGraphMaterialPressure
 import PlasmaLean.Design.CircularMovingGraphIncidentPressure
 import PlasmaLean.Design.CircularMovingGraphJointControl
+import PlasmaLean.Design.CircularMovingGraphWeakOperator
+import PlasmaLean.Design.CircularMovingOrbitResponseOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorSum
 import PlasmaLean.Design.CircularMovingGraphShellPeriod
 import PlasmaLean.Design.CircularMovingGraphShellScale
@@ -2277,3 +2279,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_period
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_incident
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.scale_shell_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.weak_response_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Presented.response_operator
