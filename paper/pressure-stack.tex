@@ -2963,6 +2963,15 @@ Scaling the shell field and adding the exterior corrections preserves the graph 
 
 Along $j=h+sw$ the inner pair is constant and the exterior derivative is $T(0)w$ (\lean{MovingGraphShellPeriod}{shell_incident}, \lean{MovingGraphJointControl}{outer_incident}). Along the period path the core trace stays fixed and the shell trace on the inner face has derivative $cY_i$, where $Y_i$ is its reference value (\lean{MovingGraphShellPeriod}{shell_period}). Constructing the family $T$, identifying its prescribed incident responses and matching $cY_i$ to the required longitude form remain necessary.
 
+\paragraph{One neighbourhood for all incident increments.}
+The weak correction admits an operator version of the preceding inversion. Assume $J$ is Banach and the localized assignment $w\mapsto\mathbf 1_L F_w$ is bounded linear into $L^2(U)$ for compact $L$. Let $\iota:Z\to\mathcal G_U$ be a continuous linear injection of the regular Banach space into the gradient space. Take a $C^1$ lift $a(x)$ at zero of the metric difference, with $a(0)=0$ and coefficient fields supported in $L$. Require the projected action to preserve $\iota Z$ and the projected loads for all coefficients and increments to lie in $\iota Z$.
+
+Write $M(a)$ and $B(a)$ for the lifted action and load operators on these spaces. Then
+\[
+ v(x)=(1-M(a(x)))^{-1}B(a(x))\colon J\longrightarrow Z
+\]
+is $C^1$ at zero in operator norm and $v(0)=0$. Both the regular and ambient operators to be inverted equal the identity at zero. They remain invertible on one neighbourhood independent of $w$, and $\iota$ intertwines them (\lean{MovingOrbitResponseOperator}{Presented.response_operator}). Thus for every $x$ there and every $w$, the weak correction for $F_w$ is uniquely $\iota v(x)w$ (\lean{MovingGraphWeakOperator}{weak_response_operator}). Obtaining $T$ still requires suitable background fields and identification of the resulting physical exterior traces.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
