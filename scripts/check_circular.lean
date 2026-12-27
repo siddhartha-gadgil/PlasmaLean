@@ -609,6 +609,9 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnContinue
 import PlasmaLean.Design.CircularMovingGraphRelColumnProjectTestLine
 import PlasmaLean.Design.CircularMovingGraphRelColumnProjectTestExterior
 import PlasmaLean.Design.CircularMovingGraphRelColumnKineticTested
+import PlasmaLean.Design.CircularMovingGraphRelColumnProjectTestContinue
+import PlasmaLean.Design.CircularMovingGraphRelColumnExtract
+import PlasmaLean.Design.CircularMovingGraphRelColumnProductLaw
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3625,3 +3628,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Tested3.project
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.sample_off
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.ProductLaw.tested3
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.sample_continue
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.extract_sample
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.tensor_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.tensor_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.tensor_source
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.streaming_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.passage
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.product_law
