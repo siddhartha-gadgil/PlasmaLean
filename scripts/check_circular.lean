@@ -293,6 +293,9 @@ import PlasmaLean.Design.CircularMovingGraphNormalized
 import PlasmaLean.Design.CircularMovingGraphAction
 import PlasmaLean.Design.CircularMovingGraphActiveResponse
 import PlasmaLean.Design.CircularMovingInteriorJets
+import PlasmaLean.Design.CircularMovingGraphSmoothIncident
+import PlasmaLean.Design.CircularMovingOrbitModelJacobian
+import PlasmaLean.Design.CircularMovingOrbitDeterminant
 import PlasmaLean.Design.CircularMovingOrbitActiveLoad
 import PlasmaLean.Design.CircularMovingOrbitAlgebra
 import PlasmaLean.Design.CircularMovingGraphPressureComponent
@@ -2236,3 +2239,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.AmbientShift.RegularOrbit.active_mul
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.matrix_model
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.vacuum_jets_on_compacts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.smooth_incident_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.jacobian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.determinant
