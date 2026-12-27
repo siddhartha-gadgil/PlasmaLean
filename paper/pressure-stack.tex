@@ -4631,17 +4631,17 @@ $Q,B\ge0$ and persistent excess over $B$ yields the required
 translated comparisons. Extracting these and proving their bounds
 for the kinetic solutions remain paper arguments.
 
-At fixed momentum cap let $D_r(t)$ sum a bounded phase discrepancy
-and the $L^2$ field change on $B_{r-t}(a)$ inside a stationary patch
-$B_R(a)$. A nonnegative unit mollifier supported in $B_h$ controls
-the local $L^2$ forcing by the bounded velocity moment estimate at
-radius $r+h$ (\lean{MovingGraphWaveZoneCurrent}{bound_force}).
-For a continuous mild discrepancy transported by causal isometries,
-a locally contractive jump gain cancels the loss rate in the norm
-estimate. Only initial error and integrated residual remain, uniformly
-in the constant jump rate (\lean{MovingGraphWaveZoneMild}{Mild.control}).
-Given the resulting phase comparison and current bound with constant
-$K$, finite propagation gives $D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$.
+On a stationary patch $B_R(a)$ let $D_r(t)$ sum the phase and field
+$L^2$ errors on $B_{r-t}(a)$. Assume a continuous mild phase difference
+with causal isometries, contractive angular gain, phase norm bounded on
+$B_{R+1}$ and initial error $\le e$ on $B_R$. The loss cancels the jump
+rate (\lean{MovingGraphWaveZoneMild}{Mild.control}). At fixed momentum
+cap take the negative smoothed velocity moment as Maxwell forcing.
+If the remaining phase source is bounded locally by $K$ times the phase
+and observed field errors, with $K>0$ also bounding the moment operator,
+a common unit mollifier of radius $h\le1$ gives
+$D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$ for $r+h\le R$
+(\lean{MovingGraphWaveZoneResponse}{response}).
 Weighting by $\exp(-4Kt)$ halves the inherited bound at a cost of $h$
 in radius. As $e,h\to0$ this gives uniform decay on every strict
 subcone and identifies any corresponding weak $L^2$ phase trace
@@ -4689,18 +4689,23 @@ $\mathbb E k^2<25.511$ and $\mathbb E(kX)<181$, where
 $X=\sum_{i=D,T}|p_i|^2/(2m_i)$ in keV
 (\lean{MovingGraphRelKernelCut}{calibrated}).
 Boosting preserves four-momentum and gives $1700<K_\alpha<6100$ keV.
-At fixed relative momentum and emission direction the daughter
-Jacobian in total momentum has absolute value at least $0.1985^3$.
-Thus incident density bounds $A,B$ give each daughter a birth
-density bounded by $16.9\,C|q|AB$ for a common geometric constant
-(\lean{MovingGraphRelDaughterDensity}{gain_densities}).
+Fix relative momentum and emission direction. The massive daughter
+boost has a smooth inverse in total momentum and absolute Jacobian
+$\ge0.1985^3$ on the channel (\lean{MovingGraphRelDaughterInverse}{recover}).
+With compression constant $C$, input bounds $A,B$ give birth density
+$\le16.9\,C|q|AB$ and sup errors $U,V$ cost at most
+$16.9\,C|q|(UB+AV)$ (\lean{MovingGraphRelDaughterDensity}{gain_densities},
+\lean{MovingGraphRelDaughterLipschitz}{Compression.lipschitz_top}).
 
-For continuous time-dependent phase velocities with continuous
-bounded trace-free spatial derivative, Liouville's formula yields
-volume preservation (\lean{MovingGraphRelFlight}{preserves}).
-Pullback is isometric and jointly continuous in both times and the
-$L^p$ datum for $1\le p<\infty$
-(\lean{MovingGraphRelFlightLp}{transportLp_continuous}).
+For bounded continuous fields with bounded continuous spatial derivatives,
+six-species Lorentz transport gives causal, strongly continuous $L^p$
+isometries for $1\le p<\infty$ and $\|J\|_1\le\|q\|_\infty\|f\|_1$
+(\lean{MovingGraphRelSpecies}{transport_continuous},
+\lean{MovingGraphRelSpeciesCurrent}{current_norm}).
+The six radial rotations $Q_k$ preserve speed and species. For bounded
+measurable invariant $w$ their jump generator satisfies
+$-\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2/(12\delta)$
+(\lean{MovingGraphRelJumpLocal}{weighted}).
 
 \paragraph{One winding and two reacting cells.}
 \lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
@@ -4758,8 +4763,8 @@ moment tests. Bounded local masses give the same convergence for
 currents (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments}),
 accepted reaction rates and both daughter observables
 (\lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-The kinetic response, support and uniform estimates and the actual
-spatial limit with these traces remain paper arguments. With cooling and isolated storage
+Constructing the kinetic response, support bounds, uniform estimates and
+spatial limit with these traces remains open in Lean. With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
