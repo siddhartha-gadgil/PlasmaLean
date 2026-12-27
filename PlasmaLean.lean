@@ -3138,6 +3138,12 @@ public import PlasmaLean.Design.CircularMovingGraphTemperatureReference
 public import PlasmaLean.Design.CircularMovingGraphSignedRate
 public import PlasmaLean.Design.CircularMovingGraphThermalWindow
 public import PlasmaLean.Design.CircularMovingGraphCoilThermal
+public import PlasmaLean.Design.CircularMovingGraphLayerGrid
+public import PlasmaLean.Design.CircularMovingGraphLayerCover
+public import PlasmaLean.Design.CircularMovingGraphLayerCore
+public import PlasmaLean.Design.CircularMovingGraphLayerScaled
+public import PlasmaLean.Design.CircularMovingGraphProtectedCore
+public import PlasmaLean.Design.CircularMovingGraphCoilProtected
 public import PlasmaLean.Design.CircularMovingGraphBallLayer
 public import PlasmaLean.Design.CircularMovingGraphIdealProjection
 public import PlasmaLean.Design.CircularMovingGraphIdealDisplacement
