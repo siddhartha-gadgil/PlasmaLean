@@ -296,6 +296,9 @@ import PlasmaLean.Design.CircularMovingInteriorJets
 import PlasmaLean.Design.CircularMovingGraphSmoothIncident
 import PlasmaLean.Design.CircularMovingGraphFixedIncident
 import PlasmaLean.Design.CircularMovingGraphMaterialPressure
+import PlasmaLean.Design.CircularMovingGraphIncidentPressure
+import PlasmaLean.Design.CircularMovingGraphRayMotion
+import PlasmaLean.Design.CircularMovingGraphFaceVacuum
 import PlasmaLean.Design.CircularMovingGraphRealizedMaterial
 import PlasmaLean.Design.CircularMovingOrbitTraceRay
 import PlasmaLean.Design.CircularMovingGraphReferenceSupport
@@ -2258,3 +2261,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.material_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.realized_material
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.spectral_material
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_pressure_paths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.spectral_shape_matched
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ray_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LocalRegular.face_vacuum
