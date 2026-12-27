@@ -3684,6 +3684,52 @@ Testing with $u'(t)$ and differentiating the mass give
 Thus \lean{MovingGraphGalerkinConservation}{galerkin_conservation} and
 \lean{MovingGraphGalerkin}{evolves} supply the histories above. For $\gamma\ge0$ the growth factor is uniform in the trial space, though the initial energy depends on the lift. The argument requires no minimization of the exterior response. Convergence to a full evolution, uniform control of interface traces and the sign of the ideal form remain open.
 
+\paragraph{Direct convergence for an implicit skew equation.}
+A separate Hilbert space argument constructs a flow without choosing trial spaces.
+Let $K,B$ be bounded operators on a real Hilbert space, with $K$ injective and
+$\langle Kx,x\rangle=0$ for every $x$. Then
+\[
+ (Kw)'=w+KBw,\qquad w(0)=x,\qquad
+ \|w(t)\|\le e^{\|B\|t}\|x\|\quad(t\ge0)
+\]
+has a unique continuous solution on the half-line, with a right derivative of $Kw$ at zero
+(\lean{MovingGraphSkewEvolution}{evolution}). The equation differentiates only $Kw$.
+
+For $\epsilon>0$ coercivity of $\epsilon I-K$ gives $A_\epsilon=(K-\epsilon I)^{-1}$.
+Skewness implies $\|A_\epsilon K y\|\le\|y\|$ and
+$\langle z,A_\epsilon z\rangle=-\epsilon\|A_\epsilon z\|^2$.
+Consequently $w_\epsilon(t)=\exp(t(A_\epsilon+B))x$ obeys the displayed growth bound.
+For $x=Ky$, commuting the generator through its exponential also gives
+\[
+ \|A_\epsilon w_\epsilon(t)\|\le
+ e^{\|B\|t}(\|y\|+2\|B\|\,\|Ky\|).
+\]
+See \lean{MovingGraphSkewResolvent}{resolvent} and
+\lean{MovingGraphSkewFlow}{path_regular_bound}.
+To compare two such paths, put $a_\epsilon=A_\epsilon w_\epsilon$.
+In pairing $w_\epsilon-w_\delta$ with $a_\epsilon-a_\delta$ the term
+$K(a_\epsilon-a_\delta)$ drops out, leaving only
+$-\epsilon a_\epsilon+\delta a_\delta$ in the first slot. Integration of the
+resulting differential inequality bounds the squared distance on $[0,T]$
+by $C(y,T)(\epsilon+\delta)$
+(\lean{MovingGraphSkewCompare}{compare_point} and \lean{MovingGraphSkewCauchy}{regular_compare}).
+The range of $K$ is dense by skewness and injectivity.
+The growth bound on differences therefore gives strong convergence uniformly
+on compact time intervals for every initial value along any positive sequence
+$\epsilon_n\to0$ (\lean{MovingGraphSkewCauchy}{path_limit}).
+Likewise $\epsilon A_\epsilon w_\epsilon$ tends uniformly to zero there,
+so we can pass to the limit in the equation for $Kw_\epsilon$
+(\lean{MovingGraphSkewResidual}{residual_uniform} and \lean{MovingGraphSkewLimit}{limit_equation}).
+
+For uniqueness let $W$ be the primitive from zero of the difference of two solutions.
+Integration gives $W=K(W'-BW)$, hence
+$\langle W,W'\rangle=\langle W,BW\rangle$. Thus
+$e^{-2\|B\|t}\|W(t)\|^2$ is nonincreasing from zero, and $W'=0$
+(\lean{MovingGraphSkewUnique}{unique}).
+This proves convergence of the regularized flows. Application to a reduced
+wave equation for the ideal form and convergence of the preceding Galerkin
+motions are separate questions.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
