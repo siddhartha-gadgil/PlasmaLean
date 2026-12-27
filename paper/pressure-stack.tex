@@ -4820,22 +4820,25 @@ For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots.
 At fixed widths \lean{MovingGraphRelColumnPairedLawActual}{Change.realized_paired}
 integrates the paired balance including the mollified launch for
-terminal-zero tests away from both momentum cores. Joint rotations
-preserve the kernel. Since the second derivative in $d$ is at most
-$r$, Young's inequality (\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb})
-charges unequal rates to the $w/r$ dissipation before removing the
-widths, avoiding differentiation of the weak limit.
+terminal-zero tests away from both momentum cores. For bounded measurable
+electric fields \lean{MovingGraphRelColumnPairedFloorEnergy}{radius_floor}
+rewrites the drift of the $r^{-1}$ floor by angular integration by parts.
+With $0<\delta\le\eta$, $2\eta<r\le P$, $|r'-r|\le\eta$ and
+simultaneous rotation derivatives bounded by $Lr^2$ times the nonnegative
+test, \lean{MovingGraphRelColumnPairedUpper}{Absorption.upper_bound}
+controls unequal rates, the angular test derivative and floor pointwise
+by Young's inequality, retaining the adjoint and error terms.
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
 For $0<\eta\le c\epsilon$ strict subluminality bounds the weighted
 space-time deviation in each front strip of width $O(\eta)$ by
-$O(\eta^2)$, canceling both inverse powers. Given exterior agreement
-with a measurable profile, \lean{MovingGraphRelColumnFrontRealized}{Front.realized}
-and \lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}
-still require \lean{MovingGraphRelColumnFront}{Front.Kato}, the
-one-point absolute discrepancy inequality against nonnegative product
-tests radial in momentum, with bounded launch and residual terms.
+$O(\eta^2)$, canceling both inverse powers. \lean{MovingGraphRelColumnKatoFront}{Kato.front}
+compares the mollified density to a radial $C^1$ profile against
+nonnegative product tests radial in momentum away from the core.
+Passing to \lean{MovingGraphRelColumnFront}{Front.Kato} remains open.
+With exterior agreement this discrepancy inequality gives the strip bound
+(\lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}).
 Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
 Splitting a shift through a ball about its midpoint bounds each
 $w$-weighted $L^1$ increment of length $\le\eta\le\epsilon$ by
@@ -4847,7 +4850,7 @@ $O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
 $\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
 the adjoint bound (10), now checked for the planar solution
 (\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-The limiting variation estimate remains informal.
+Integrating the upper bound and passing to limiting variation remain informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
