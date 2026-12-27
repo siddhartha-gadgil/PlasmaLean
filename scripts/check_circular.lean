@@ -677,6 +677,11 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnMultiplierTime
 import PlasmaLean.Design.CircularMovingGraphRelColumnGainTime
 import PlasmaLean.Design.CircularMovingGraphRelColumnReactionCompare
 import PlasmaLean.Design.CircularMovingGraphRelColumnMultiplierInterfaces
+import PlasmaLean.Design.CircularMovingGraphRelColumnSpinBound
+import PlasmaLean.Design.CircularMovingGraphRelColumnWedgeLimitSequence
+import PlasmaLean.Design.CircularMovingGraphRelColumnWeakSpin
+import PlasmaLean.Design.CircularMovingGraphRelRetardedCompareLimit
+import PlasmaLean.Design.CircularMovingGraphConeGradientLaw
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3920,3 +3925,20 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Variation.compact_multiplier
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Multiplier.regular_plasma
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Multiplier.interfaces
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.WeakSpin.extract
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.spin_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.make
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.actual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.grad_weighted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.sandwich
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.value_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.lap_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.grad_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Setup.applied_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.control_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.control_of_translations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical_peak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical_smoothed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.kato_general
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.jump_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.jump_annulus
