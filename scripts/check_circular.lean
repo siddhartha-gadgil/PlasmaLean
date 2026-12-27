@@ -626,6 +626,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnDaughters
 import PlasmaLean.Design.CircularMovingGraphRelColumnFusionLaw
 import PlasmaLean.Design.CircularMovingGraphRelColumnInventoryProbe
 import PlasmaLean.Design.CircularMovingGraphRelColumnInterfaces
+import PlasmaLean.Design.CircularMovingGraphRelColumnLaunchCommonStop
+import PlasmaLean.Design.CircularMovingGraphRelColumnEntropyYoung
+import PlasmaLean.Design.CircularMovingGraphRelColumnRotationSmooth
+import PlasmaLean.Design.CircularMovingGraphRelColumnTimeMoment
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3691,3 +3695,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.right_plasma
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.shared
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Shared.interfaces
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.absorb
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.zero_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.lap_sub
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.trace_sub
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Dual.measurable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Moment.lipschitz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Moment.derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.moment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.enlarge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AmpleBurn.stopped
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.shared_stopped

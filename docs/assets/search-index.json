@@ -8364,6 +8364,246 @@
     "text": "27 december 2026 — scope of the maxwell approximation proof implementation plan"
   },
   {
+    "title": "27 December 2026 — Prove the coil equations inside the conductors and realize the six-species reaction gain",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-the-coil-equations-inside-the-conductors-and-realize-the-six-species-reaction-gain",
+    "text": "27 december 2026 — prove the coil equations inside the conductors and realize the six-species reaction gain implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Realize smoothed reacting pulses on every dilation of the common stellarator winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-realize-smoothed-reacting-pulses-on-every-dilation-of-the-common-stellarator-winding",
+    "text": "27 december 2026 — realize smoothed reacting pulses on every dilation of the common stellarator winding implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove coupled pulse energy and momentum balances and the electron transfer budget",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-coupled-pulse-energy-and-momentum-balances-and-the-electron-transfer-budget",
+    "text": "27 december 2026 — prove coupled pulse energy and momentum balances and the electron transfer budget implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the common pressure controller with uniform source bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-common-pressure-controller-with-uniform-source-bounds",
+    "text": "27 december 2026 — construct the common pressure controller with uniform source bounds implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Run the full normalized pressure controller on the common winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-run-the-full-normalized-pressure-controller-on-the-common-winding",
+    "text": "27 december 2026 — run the full normalized pressure controller on the common winding implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Identify the controlled energy loss and the first weak limit identities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-identify-the-controlled-energy-loss-and-the-first-weak-limit-identities",
+    "text": "27 december 2026 — identify the controlled energy loss and the first weak limit identities implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Remove the outer measurement cutoff for each regularized Maxwell pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-remove-the-outer-measurement-cutoff-for-each-regularized-maxwell-pulse",
+    "text": "27 december 2026 — remove the outer measurement cutoff for each regularized maxwell pulse implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Pass the full cell source through convergence of velocity moments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-pass-the-full-cell-source-through-convergence-of-velocity-moments",
+    "text": "27 december 2026 — pass the full cell source through convergence of velocity moments implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Extract compact velocity averages from local field energy on smoothed pulses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-extract-compact-velocity-averages-from-local-field-energy-on-smoothed-pulses",
+    "text": "27 december 2026 — extract compact velocity averages from local field energy on smoothed pulses implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Join uniform local field estimates to the winding and extract all six species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-join-uniform-local-field-estimates-to-the-winding-and-extract-all-six-species",
+    "text": "27 december 2026 — join uniform local field estimates to the winding and extract all six species implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct weak limits and prove local stability of the driven Maxwell flow",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-weak-limits-and-prove-local-stability-of-the-driven-maxwell-flow",
+    "text": "27 december 2026 — construct weak limits and prove local stability of the driven maxwell flow implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Translate the Maxwell flow and identify planar launch and sampled field limits",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-translate-the-maxwell-flow-and-identify-planar-launch-and-sampled-field-limits",
+    "text": "27 december 2026 — translate the maxwell flow and identify planar launch and sampled field limits implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Classify arbitrary translated launches and extract patch moments on the actual winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-classify-arbitrary-translated-launches-and-extract-patch-moments-on-the-actual-winding",
+    "text": "27 december 2026 — classify arbitrary translated launches and extract patch moments on the actual winding implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Exhaust the stopped pulse by one subsequence for all momentum tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-exhaust-the-stopped-pulse-by-one-subsequence-for-all-momentum-tests",
+    "text": "28 december 2026 — exhaust the stopped pulse by one subsequence for all momentum tests implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the electromagnetic response of actual stopped winding pulses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-electromagnetic-response-of-actual-stopped-winding-pulses",
+    "text": "28 december 2026 — identify the electromagnetic response of actual stopped winding pulses implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound the wave measure of both pressure sheets including tangential contact",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-the-wave-measure-of-both-pressure-sheets-including-tangential-contact",
+    "text": "28 december 2026 — bound the wave measure of both pressure sheets including tangential contact implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Pass the stopped six-species kinetic equation to the local Maxwell limit",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-pass-the-stopped-six-species-kinetic-equation-to-the-local-maxwell-limit",
+    "text": "28 december 2026 — pass the stopped six-species kinetic equation to the local maxwell limit implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct the local weak dynamics of fixed and dilated stopped windings",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-the-local-weak-dynamics-of-fixed-and-dilated-stopped-windings",
+    "text": "28 december 2026 — construct the local weak dynamics of fixed and dilated stopped windings implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound the smoothed free electric field and globalize the stopped kinetic equation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-the-smoothed-free-electric-field-and-globalize-the-stopped-kinetic-equation",
+    "text": "28 december 2026 — bound the smoothed free electric field and globalize the stopped kinetic equation implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive the driven Maxwell and kinetic cone identities for the stopped pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-the-driven-maxwell-and-kinetic-cone-identities-for-the-stopped-pulse",
+    "text": "28 december 2026 — derive the driven maxwell and kinetic cone identities for the stopped pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control both free fields and each remaining kinetic cone term",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-both-free-fields-and-each-remaining-kinetic-cone-term",
+    "text": "28 december 2026 — control both free fields and each remaining kinetic cone term implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove a uniform positive lifetime for the regularized six-species winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-a-uniform-positive-lifetime-for-the-regularized-six-species-winding",
+    "text": "28 december 2026 — prove a uniform positive lifetime for the regularized six-species winding implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct an unsmoothed weak six-species pulse on the calibrated coil family",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-an-unsmoothed-weak-six-species-pulse-on-the-calibrated-coil-family",
+    "text": "28 december 2026 — construct an unsmoothed weak six-species pulse on the calibrated coil family implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove the endpoint energy law and remove the sensors from the positive-time coil theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-the-endpoint-energy-law-and-remove-the-sensors-from-the-positive-time-coil-theorem",
+    "text": "28 december 2026 — prove the endpoint energy law and remove the sensors from the positive-time coil theorem implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound the planar driven field from local energy and signed charge triangles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-the-planar-driven-field-from-local-energy-and-signed-charge-triangles",
+    "text": "28 december 2026 — bound the planar driven field from local energy and signed charge triangles implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Include the imposed coil field in the endpoint energy balance",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-include-the-imposed-coil-field-in-the-endpoint-energy-balance",
+    "text": "28 december 2026 — include the imposed coil field in the endpoint energy balance implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove exact local planar feedback in the auxiliary regularized problem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-exact-local-planar-feedback-in-the-auxiliary-regularized-problem",
+    "text": "28 december 2026 — prove exact local planar feedback in the auxiliary regularized problem implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct planar launches and derive the local Maxwell wave formula",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-planar-launches-and-derive-the-local-maxwell-wave-formula",
+    "text": "28 december 2026 — construct planar launches and derive the local maxwell wave formula implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove a uniform positive planar lifetime and a conditional full field estimate",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-a-uniform-positive-planar-lifetime-and-a-conditional-full-field-estimate",
+    "text": "28 december 2026 — prove a uniform positive planar lifetime and a conditional full field estimate implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Cancel transverse kinetic derivatives and control null current moments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-cancel-transverse-kinetic-derivatives-and-control-null-current-moments",
+    "text": "28 december 2026 — cancel transverse kinetic derivatives and control null current moments implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove compactness of the driven planar fields up to moving stops",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-compactness-of-the-driven-planar-fields-up-to-moving-stops",
+    "text": "28 december 2026 — prove compactness of the driven planar fields up to moving stops implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Share the kinetic compactness proof and identify the planar current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-share-the-kinetic-compactness-proof-and-identify-the-planar-current",
+    "text": "28 december 2026 — share the kinetic compactness proof and identify the planar current implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify planar limits of the actual stopped auxiliary trajectories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-planar-limits-of-the-actual-stopped-auxiliary-trajectories",
+    "text": "28 december 2026 — identify planar limits of the actual stopped auxiliary trajectories implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove the limiting product equation along a common auxiliary sequence",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-the-limiting-product-equation-along-a-common-auxiliary-sequence",
+    "text": "28 december 2026 — prove the limiting product equation along a common auxiliary sequence implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct the finite-time planar Maxwell and kinetic reference",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-the-finite-time-planar-maxwell-and-kinetic-reference",
+    "text": "28 december 2026 — construct the finite-time planar maxwell and kinetic reference implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Complete the planar weak equation through the terminal time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-complete-the-planar-weak-equation-through-the-terminal-time",
+    "text": "28 december 2026 — complete the planar weak equation through the terminal time implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the exact plasma and field states in untouched planar cones",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-exact-plasma-and-field-states-in-untouched-planar-cones",
+    "text": "28 december 2026 — identify the exact plasma and field states in untouched planar cones implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the radial densities and physical reaction tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-radial-densities-and-physical-reaction-tests",
+    "text": "28 december 2026 — identify the radial densities and physical reaction tests implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Realize both planar pressure steps with the same calibrated populations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-realize-both-planar-pressure-steps-with-the-same-calibrated-populations",
+    "text": "28 december 2026 — realize both planar pressure steps with the same calibrated populations implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Put both pressure steps on the winding bounds and recover time traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-put-both-pressure-steps-on-the-winding-bounds-and-recover-time-traces",
+    "text": "28 december 2026 — put both pressure steps on the winding bounds and recover time traces implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8374,6 +8614,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#26-december-2026-shaped-wall-research-line-merged-into-main-its-colliding-identifiers-renumbered",
     "text": "26 december 2026 — shaped-wall research line merged into main; its colliding identifiers renumbered implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Two-point variation at a released sheet (N-473)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-two-point-variation-at-a-released-sheet-n-473",
+    "text": "28 december 2026 — two-point variation at a released sheet (n-473) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",

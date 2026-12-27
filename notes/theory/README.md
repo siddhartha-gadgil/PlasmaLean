@@ -291,6 +291,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). Lean constructs positive smoothed six-species evolution for bounded local gains. The argument controlling momenta at released sheets uniformly in the smoothing remains informal. Numerical transfer uses the hybrid dispersion.
 
 - [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). The joint Lean theorem gives both homogeneous solutions and absorbed gain above 16.398. A spatial solution satisfying the kinetic hypotheses gives gain above 16. Its existence is still informal.
+- [Two-point variation at a released planar sheet](circular-two-point-variation.md) (N-473). Conditional informal proof of the mixed-rate (M9) from the planar weak law, using simultaneous rotations and the actual radial exterior sectors.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
