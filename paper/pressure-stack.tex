@@ -4805,27 +4805,26 @@ and almost every $t<S$,
 Unit weights throughout remove the logarithm. The bounded positive
 rates of N-471, \S12, use its separate argument.
 
-Mollify $z,p$ at widths $a\delta,\delta$. For inverse-cube rates
-\lean{MovingGraphRelColumnIntegratedLaw}{Change.realized_square}
-integrates the planar square identity through $T$ with the actual
-launch and source, terminal-zero time test and compact radial cutoff
-in $|p|\ge2\delta$. On each compact annulus one sequence of widths
-for all six species kills the drift commutator in $L^1$ and the angular
-commutators in $L^2$, recovering bounded measurable data in both norms
-(\lean{MovingGraphRelColumnTranslateJoint}{Translate.commutators},
-\lean{MovingGraphRelColumnTranslateRecover}{ScalePath.recover}).
-For smooth inputs and positive scattering, the first spherical harmonic
-bounds radial drift by half the dissipation plus bulk and cutoff errors
-(\lean{MovingGraphRelColumnHarmonicDrift}{Harmonic.drift}).
+Mollify $z,p$ at widths $a\delta,\delta$. For rates $\alpha_i/r^3$,
+$\alpha_i\ge0$, the planar square law and first spherical harmonic
+estimate give \lean{MovingGraphRelColumnEnergyFinal}{Energy.uniform}.
+For each $0<\epsilon\le1$, finite normal interval and annulus
+$0<d_0\le r\le R$ ($R\ge1$), one cutoff equal to one there and
+one smoothing sequence work for all six species and both weights
+$w/r,1/r$. Along this sequence the drift and angular commutators
+vanish locally in $L^1$ and $L^2$ respectively. The integrated angular
+dissipation of the \emph{smoothed} densities is eventually bounded by
+$C_R(1+\log(1/\epsilon))$ independently of $d_0$ and the interval.
+
 For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
-over pairs at distance $\le\eta$ for scattering slots. Joint rotations
-preserve the kernel (\lean{MovingGraphRelColumnPairedKernel}{rectangle_fixed}),
-giving angular integration by parts for smooth inputs
-(\lean{MovingGraphRelColumnPairedIdentity}{paired_identity}).
-The second derivative in $d$ is at most $r$, so unequal
-rates cost the angular dissipation weighted by $w/r$
-(\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb} checks the
-scalar inequality).
+over pairs at distance $\le\eta$ for scattering slots.
+At fixed widths \lean{MovingGraphRelColumnPairedLawActual}{Change.realized_paired}
+integrates the paired balance including the mollified launch for
+terminal-zero tests away from both momentum cores. Joint rotations
+preserve the kernel. Since the second derivative in $d$ is at most
+$r$, Young's inequality (\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb})
+charges unequal rates to the $w/r$ dissipation before removing the
+widths, avoiding differentiation of the weak limit.
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
@@ -4848,7 +4847,7 @@ $O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
 $\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
 the adjoint bound (10), now checked for the planar solution
 (\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-The final weighted dissipation and variation estimates remain informal.
+The limiting variation estimate remains informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
