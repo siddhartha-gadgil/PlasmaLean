@@ -4644,7 +4644,33 @@ and (M7) bound the result almost everywhere in time. Continuity
 extends the bound to all $t\in[0,S]$, uniformly in observation point,
 kernel and sufficiently large dilation
 (\lean{MovingGraphMaxwellKirchhoffBound}{wall_electric}).
-Bounds for the free magnetic and driven fields remain open in Lean.
+For the smoothed pulse with solenoidal initial data, put $r=t-s$,
+$A_r=A(x-r\omega)$ for $A\in C_c^\infty$. Testing the driven electric
+and magnetic fields gives respectively the integrals of
+\[
+ -J\cdot(A_r-r\,DA_r\,\omega)+r\rho\,\operatorname{div}A_r,
+ \qquad rJ\cdot\operatorname{curl} A_r
+\]
+against $ds\,dx\,d\omega/(4\pi)$ for $0\le s\le t$. Integrated Gauss
+supplies the smoothed charge alongside the smoothed current
+(\lean{MovingGraphMaxwellKirchhoffPulse}{Pulse.retarded}).
+The free magnetic cosine formula uses $A_t-t\,DA_t\,\omega$
+(\lean{MovingGraphMaxwellCosineMagnetic}{magnetic_test}).
+
+For a smooth ray coefficient $b(\omega,p)$, subluminality makes
+$a=(b\cdot\omega)/(1+v\cdot\omega)$ regular and $b-a(\omega+v)$
+tangential. Testing transport with $rK(x-r\omega)a$ trades the
+normal derivative for Lorentz, net source and initial terms
+(\lean{MovingGraphRelRetardedBalance}{balance}).
+After time--angle interchange, rotation invariance transfers tangential
+derivatives to the coefficient. With density and momentum bounded,
+the angularly averaged tangential term is uniformly bounded for compact
+$C^1$ kernels $\|K\|_1\le1$
+(\lean{MovingGraphRelRetardedInterchange}{interchange},
+\lean{MovingGraphRelRetardedSphereParts}{sphere_parts},
+\lean{MovingGraphRelRetardedSphereBound}{tangent_uniform}).
+Transferring the convolution to these kinetic tests, estimating the
+remaining terms and bounding the free magnetic field remain open in Lean.
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
