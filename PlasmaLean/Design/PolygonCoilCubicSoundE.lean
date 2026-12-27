@@ -184,6 +184,7 @@ theorem lineGo4_sound (o : Offs) (nS : ℕ) (fils : List (ℤ × List (ℤ × �
         · simp at hl
         · exact ⟨r1, r2, rest, rfl⟩
       obtain ⟨r1, r2, rest, hrs⟩ := hlen
+      dsimp only
       rw [hrs] at q1 q2 ⊢
       refine ⟨⟨?_, q1⟩, ⟨?_, q2⟩⟩
       · intro hcw' hok

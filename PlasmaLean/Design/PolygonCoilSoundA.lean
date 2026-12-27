@@ -235,12 +235,16 @@ theorem vertStep_sound (Xt Yt Zt D : ℕ) (hD : 0 < D) {p : ℤ × ℤ × ℤ} (
   have hlam' : (0 : ℝ) < lam := by rw [hlam]; exact hlam_pos
   refine ⟨?_, ?_, h1'⟩
   · rw [hn'] at h2'
-    have hα0 : (0 : ℝ) ≤ ((r - KT : ℕ) : ℝ) := Nat.cast_nonneg _
-    nlinarith [sq_nonneg (((r - KT : ℕ) : ℝ) - lam * d), mul_nonneg hlam'.le hd0]
+    apply le_of_sq_le_sq _ (mul_nonneg hlam'.le hd0)
+    simpa only [pow_two] using h2'
   · rw [hn'] at h3'
     rw [hsub]
     have hr0 : (0 : ℝ) ≤ r + KT := add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    nlinarith [sq_nonneg (lam * d - (r + KT)), mul_nonneg hlam'.le hd0]
+    have he : (lam : ℝ) * d ≤ r + KT := by
+      apply le_of_sq_le_sq _ hr0
+      simpa only [pow_two] using h3'
+    convert he using 1
+    ring
 
 /-! ## The closed form at a corner, in integer weights -/
 
