@@ -3809,10 +3809,9 @@ gives constant energy. Passing to the limit $h\downarrow0$ by continuity yields
 (\lean{MovingGraphWaveConservation}{conservation},
 \lean{MovingGraphActiveDynamics}{dynamics} and
 \lean{MovingGraphWeakEvolution}{weak_evolution}).
-These results concern the unforced effective evolution with the whole
-exterior. They leave the fixed conducting wall, independent initial field
-data and forcing in the separate manuscript argument. Conservation alone
-does not give a uniform stability bound.
+This whole-exterior evolution has no uniform stability bound from
+conservation alone. Section~\ref{lineardynamics} gives the separate
+fixed-wall result.
 
 \paragraph{One pulse interval for both models.}
 Fix a time factor $\tau>0$. The dilated equilibrium of
@@ -4553,8 +4552,10 @@ choosing a positive winding thickness. \lean{MovingGraphWallBeta}{coil_wall_beta
 gives the fixed-wall bound for every $p>q>0$ with positive plasma ratio
 $\beta=2\mu\int_O P/\int_O |X|^2$, invariant under spatial dilation.
 No uniform lower bound across windings is asserted.
-At the operating pressures \lean{MovingGraphWallBeta}{coil_wall_retained_beta}
-retains both homogeneous histories on that family.
+\lean{MovingGraphWallEvolutionFamily}{coil_wall_evolution} proves
+unforced linear stability for every such pressure pair.
+At the operating pressures \lean{MovingGraphWallEvolutionFamily}{coil_wall_evolution_retained}
+includes both homogeneous histories on the same winding and wall.
 
 The remaining argument is on paper.
 Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.

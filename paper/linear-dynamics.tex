@@ -1,15 +1,16 @@
 \section{Linear evolution of the two pressure sheets}\label{lineardynamics}
 
-A nonnegative second variation by itself leaves two questions. Does the linearized problem have a unique evolution, and which motions can grow in time? We answer these questions in a finite energy space. The two normal displacements are controlled although the full displacement need not remain bounded. For background on the force operator and the distinction between evolution and normal modes see
+Fix a static finite-coil equilibrium of Theorem~\ref{twostep} with
+$C^4$ interfaces, the estimates of Lemma~\ref{stackgap} and positive
+constant mass densities $\rho_i$. At the conductor of Section~\ref{stackenergy}
+the normal field has zero variation. As in Section~\ref{alphacurrent}
+we omit fast particle and electric stresses. For background see
 \href{https://pos.sissa.it/031/017/pdf}{Goedbloed, \emph{Magnetohydrodynamic Spectral Theory of Laboratory and Astrophysical Plasmas}}.
 
-Fix a finite-coil equilibrium of Theorem~\ref{twostep} with the gap estimates of Lemma~\ref{stackgap}. Take the surfaces at least $C^4$ in the finite regularity construction. The argument also applies with the stationary conductor of
-Section~\ref{stackenergy}. The prescribed normal field then has zero
-variation, so the same projection below computes the response. Take positive constant mass densities $\rho_i$ in the two plasma regions, for example those of the prescribed thermal mixtures. We study the ideal adiabatic displacement law separately from the slow heat and particle models. The equilibrium flow is zero. In particular we use the same omission of fast particle and electric stresses as in Section~\ref{alphacurrent}.
-
-\paragraph{Scope of the formal proof.} For all $p_1>p_2>0$ Lean checks the fixed-wall quadratic bound
-after coil correction. Identification with the physical second variation
-and construction of the global fixed-wall evolution remain paper proofs.
+\paragraph{Scope of the formal proof.} Lean verifies unforced evolution for the fixed-wall quadratic form
+with displacement and velocity data. Identification with the path
+second variation, independent initial strain data and the forced
+evolution below remain paper arguments.
 
 \begin{theorem}\label{linearevolution}
 For arbitrary finite energy initial displacement and square integrable initial velocity there is a unique global weak displacement evolution in the class specified below. Its unforced energy is constant. The velocity, magnetic field variations in all three regions, plasma pressure variations and the two normal displacements are bounded uniformly in time, in volume $L^2$ for the first three quantities and surface $H^{1/2}$ for the last. An applied acceleration integrable in time in the mass norm adds at most its integrated norm to the square root of twice the energy. The same observable estimates hold for independent initial field, pressure and surface data satisfying the linear flux and vacuum constraints below.
@@ -82,6 +83,16 @@ from strong convergence of the three magnetic fields and two divergences,
 including decay of both half-order costs and the quadratic form.
 Use $\mathcal T$ for the closure and $\mathcal V$ for its domain with graph norm. The form $a$ extends by the same formula.
 
+For $\gamma>0$, \lean{MovingGraphWallEvolutionPhysical}{dynamic}
+completes compatible ambient motions in the shifted norm
+$\|u\|_V^2=a(u,u)+\|Ju\|_{\mathcal H}^2$. The mass map $J:V\to\mathcal H$
+is injective by closability and has dense range by interior tests.
+The unique continuous weak solutions of $(Ju)'=v$,
+$(J^*v)'=-u+J^*Ju$ form a strongly continuous group on $V\times\mathcal H$
+for all real times (\lean{MovingGraphWallEvolutionGroup}{group_exists}).
+Twice the conserved energy $\|v\|_{\mathcal H}^2+\|u\|_V^2-\|Ju\|_{\mathcal H}^2$
+controls the stated observables but allows neutral displacements.
+
 \input{linear-domain}
 
 \subsection{A unitary evolution for the physical variations}
@@ -137,6 +148,6 @@ The dilation of Section~\ref{dilation} conjugates the evolution to that of the b
 \]
 With $\rho_{i,s}=\rho_i/s^2$ each squared state norm acquires the factor $s^4$. In the surface term $k_{j,s}=k_j/s^4$ by curvature and field scaling. The vacuum response transforms by uniqueness of the least-norm variation, since the flux constraints transform by pullback and the squared magnetic norm scales by the same positive factor for every competitor. The displacement graph is carried onto the scaled graph by these formulas. In particular the state map carries $\mathcal T v$ to $s^2\mathcal T_s v_s$ in the variation component. Substitution in both weak equations now gives the claimed time change. Equivalently $N_s(t_s)=s^2N(t)$ and $\int_0^{t_s}\|g_s\|_{\mathcal H_s}\,\dd r_s=s^2\int_0^t\|g\|_{\mathcal H}\,\dd r$. The same bounds therefore apply after pulling back to base units, including the surface norm of $f_{j,s}/s^2$ in the base metric.
 
-For a direct check of the forced estimate, work on the symmetric spectral intervals $[-n,n]$ with continuous forcing projected to the same intervals. These projections preserve the two summands since conjugation by $(v,z)\mapsto(v,-z)$ sends $i\mathcal A$ to its negative. Write $v'=g-k$, $z'=r$, with $(v,k)_{\mathcal H}=(z,r)_{\mathcal Z}$ by adjointness. Differentiating $\sqrt{N^2+\epsilon}$ gives an upper bound $\|g\|_{\mathcal H}$ for its derivative even through zero energy. Integrate and let $\epsilon$ decrease to zero. Approximate any integrable forcing on a compact interval in $L^1$ by continuous forcings and project onto growing spectral intervals. The integral formula gives state convergence at both endpoints and convergence of the integrated forcing norms. Lean checks the regularized estimate in \lean{LinearEnergy}{forced}, its passage to limits in \lean{LinearEnergy}{forced_limit} and the observable bounds from the two surface inequalities in \lean{LinearEnergy}{observables}. The construction of the spaces and generator, the spectral argument and the identification with ideal MHD are proofs on paper.
+For a direct check of the forced estimate, work on the symmetric spectral intervals $[-n,n]$ with continuous forcing projected to the same intervals. These projections preserve the two summands since conjugation by $(v,z)\mapsto(v,-z)$ sends $i\mathcal A$ to its negative. Write $v'=g-k$, $z'=r$, with $(v,k)_{\mathcal H}=(z,r)_{\mathcal Z}$ by adjointness. Differentiating $\sqrt{N^2+\epsilon}$ gives an upper bound $\|g\|_{\mathcal H}$ for its derivative even through zero energy. Integrate and let $\epsilon$ decrease to zero. Approximate any integrable forcing on a compact interval in $L^1$ by continuous forcings and project onto growing spectral intervals. The integral formula gives state convergence at both endpoints and convergence of the integrated forcing norms. Lean checks the regularized estimate in \lean{LinearEnergy}{forced}, its passage to limits in \lean{LinearEnergy}{forced_limit} and the observable bounds from the two surface inequalities in \lean{LinearEnergy}{observables}. The skew-adjoint construction for independent data and forcing is a paper proof.
 
 The conclusion concerns linear evolution with fixed wall and prescribed vacuum fluxes. Surface $H^{1/2}$ control in two dimensions does not bound the largest pointwise displacement. The estimate alone cannot prevent nonlinear contact of the interfaces, or ensure stability under resistive evolution or a moving wall.
