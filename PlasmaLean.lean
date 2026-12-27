@@ -3268,6 +3268,13 @@ public import PlasmaLean.Design.CircularMovingGraphTerminalTime
 public import PlasmaLean.Design.CircularMovingGraphModalStep
 public import PlasmaLean.Design.CircularMovingGraphGrazing
 public import PlasmaLean.Design.CircularMovingGraphFlightStep
+public import PlasmaLean.Design.CircularMovingGraphJointODE
+public import PlasmaLean.Design.CircularMovingGraphAugmented
+public import PlasmaLean.Design.CircularMovingGraphModalFlow
+public import PlasmaLean.Design.CircularMovingGraphHaarFlow
+public import PlasmaLean.Design.CircularMovingGraphForceTrace
+public import PlasmaLean.Design.CircularMovingGraphForceTraceAll
+public import PlasmaLean.Design.CircularMovingGraphGroundedFlight
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

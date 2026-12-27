@@ -356,6 +356,7 @@ import PlasmaLean.Design.CircularMovingGraphBathControl
 import PlasmaLean.Design.CircularMovingGraphOUKickDual
 import PlasmaLean.Design.CircularMovingGraphModalStep
 import PlasmaLean.Design.CircularMovingGraphFlightStep
+import PlasmaLean.Design.CircularMovingGraphGroundedFlight
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2656,3 +2657,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.regular_ae
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.null_sheet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.grounded_flight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.modal_flow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.preserves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.all_times
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.force_trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.haar_flow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.joint_differentiable
