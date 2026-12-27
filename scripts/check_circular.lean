@@ -416,6 +416,7 @@ import PlasmaLean.Design.CircularMovingGraphWallEvolutionIsometry
 import PlasmaLean.Design.CircularMovingGraphWallSlide
 import PlasmaLean.Design.CircularMovingGraphWallSlipPath
 import PlasmaLean.Design.CircularMovingGraphWallCommon
+import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2909,3 +2910,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.slip_path_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.slip_material_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.slide_contraction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_variation_retained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_variation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.physical_variation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.drift_group
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.advect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.relative_core
