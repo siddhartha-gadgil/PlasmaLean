@@ -4321,11 +4321,13 @@ region under the joint moment continuity assumption of (D21), with or
 without gains born inside the region. Peak wall loads and pointwise
 core temperatures still require separate estimates.
 
-\paragraph{Conditional D--T cell performance.}
-In the normalized
-units of \lean{MovingGraphBurnCell}{Cell}, the two launch energies $K,J$
+\paragraph{Homogeneous D--T cell performance.}
+\lean{MovingGraphBurnBoschPulse}{pulse} constructs a single trajectory
+meeting the following bounds for the accepted channel.
+In the units of \lean{MovingGraphBurnCell}{Cell}, the two launch energies $K,J$
 in keV lie in $[0,200]$, each with mean $22.5$ and variance at most $340$.
-Under the product launch law assume
+Under the product launch law \lean{MovingGraphBurnBoschChannel}{moments}
+bounds the accepted rate $k$ in units of $10^{-22}$ cubic metres per second by
 \[
  0\le k\le16.9,\quad 2.54\le\mathbb E k<2.71,\quad
  \mathbb E k^2\le27,\quad \mathbb E[(K+J)k]\le191 .
@@ -4336,18 +4338,25 @@ and choosing its temperature in $[15,15.01]$ keV.
 Before truncation \lean{MovingGraphBurnGaussianMoments}{kernel_moments}
 reduces the three averages for a bounded relative-energy kernel to
 gamma expectations of $k$, $k^2$ and $(E+3T/2)k$ at relative energy $E$.
-\lean{MovingGraphBurnPanelLaunch}{panel_launch} transfers supplied
-pointwise and summed panel bounds on $[8,90]$ keV to the displayed
-inequalities after truncation for continuous kernels supported there
-and zero at the endpoints.
+For the restricted Bosch--Hale fit take $52000\le A_4\le52002$,
+a reduced mass in $[2001,2005]\times10^{-30}$ kg and a continuous
+gate in $[0,1]$, one on $[9,81]$ and zero outside $(8,90)$ keV.
+\lean{MovingGraphBurnBoschChannel}{accept_gate} supplies a smooth example.
+On each of $1312$ panels of width $1/16$ keV, Lean checks integer
+witnesses enclosing the rate and thermal weight
+(\lean{MovingGraphBurnBoschCheck}{check_sound}).
+\lean{MovingGraphBurnBoschSums}{scalar_sums} bounds the first average
+between $2.541$ and $2.701$ and the other two above by $26.96$ and
+$190.5$ before truncation. \lean{MovingGraphBurnPanelLaunch}{panel_launch}
+transfers these bounds to the displayed inequalities.
 
 For such measurable kernels and $0.009\le q\le0.01$,
 \lean{MovingGraphBurnFuel}{exists_depletion} constructs nonnegative
 survival weights through ten seconds, initially one, satisfying
 $\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$.
 The same pair weight $qkuv/4$ determines the event rate $R$, the
-reacting fuel energy loss $L_f$ and alpha birth power, with daughter
-energy a measurable function in $[3500,3900]$ keV.
+reacting fuel energy loss $L_f$ and alpha birth power, with mean alpha
+energy in $[3500,3900]$ keV.
 From these static data \lean{MovingGraphBurnEvolution}{exists_cell}
 constructs the homogeneous trajectory. Continuous event powers drive
 initially empty reservoirs with fast transfer at rate four and ash
@@ -4363,12 +4372,20 @@ With absorbed startup plus auxiliary input $I=50+\int_0^S H\,dt$,
 \]
 where $D$ is the conservative alpha deposition rate.
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/033c32fc30bc8a5a6da85153ae779250fad3151b/notes/theory/circular-isobaric-burn.md}{N-462}
-derives the velocity-selective rate from a restricted Bosch--Hale fit.
-Lean defines the raw kernel (\lean{MovingGraphBurnBoschFactors}{raw})
-and encloses exponentials and squared thermal weights
-(\lean{MovingGraphBurnBoschExp}{exp_interval},
-\lean{MovingGraphBurnBoschWeights}{weight_sq_bounds}).
-The cross-section bounds and numerical panel sums remain external to Lean.
+explains the fit and energy ledger.
+For masses satisfying \lean{MovingGraphBurnBirthMean}{BirthMass},
+\lean{MovingGraphBurnBirthLaunch}{launch} conserves momentum and energy
+in every accepted direction, with alpha energy between $1500$ and
+$6500$ keV. Its rate-weighted isotropic mean gives the alpha power
+(\lean{MovingGraphBurnBirthAverage}{power_eq}).
+\lean{MovingGraphBurnPlasma}{plasma_electrons} realizes the controller
+as a nonnegative mixture of three Maxwellians cut off between $100$ and
+$120$ keV and calibrated to means $22.5$, $40$ and $10$ keV.
+
+With the nominal masses in N-462, $A_4=52002$, the smooth gate and
+$q=0.01$, \lean{MovingGraphBurnBoschNominal}{nominal} proves both
+ratios and the electron realization for ten seconds with no additional
+hypotheses. The heat removal law is built into this model.
 Controlled cooling alone requires between $3$ and $27$ keV per initial
 electron per second throughout the volume. The model assumes these local
 sinks. Startup includes $45$ keV of charged kinetic energy and a $5$ keV
@@ -4383,7 +4400,7 @@ charged pressure tensor in normalized spatial $L^1$ differ from their
 cell values by $O_S(L^{-1/2})$. Consequently for sufficiently large $L$
 the two ratios exceed $13$ and $2.3$, respectively, throughout the stated
 range of end times. These are alternative comparisons for one burn under
-the same sink and numerical assumptions. This paper proof supplies no
+the same sink and rate model. This paper proof supplies no
 practical size or electrical output.
 
 \paragraph{Freezing the two fields at one point.}
