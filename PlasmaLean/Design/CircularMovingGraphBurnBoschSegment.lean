@@ -14,19 +14,24 @@ namespace PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch
 open Real Set
 
 
-/-- Four integer totals in the order mean lower, mean upper, second moment
-upper and fuel cost upper. Their denominators are fixed by the grid. -/
+/-- Integer totals for both mean bounds, the second moment and incident cost,
+then positive and negative parts of the signed relative-energy upper sum at
+48.5 keV. Their denominators are fixed by the grid. -/
 structure Totals where
   low : ℕ
   high : ℕ
   sq : ℕ
   fuel : ℕ
+  above : ℕ
+  below : ℕ
 
 def packet (i : ℕ) (p : Box) : Totals :=
-  ⟨p.w*p.l, p.z*p.u, p.z*p.u^2, p.z*p.u*(25*(i+1)+9006)⟩
+  ⟨p.w*p.l, p.z*p.u, p.z*p.u^2, p.z*p.u*(25*(i+1)+9006),
+    p.z*p.u*(i+1-776), p.w*p.l*(776-(i+1))⟩
 
 def combine (p q : Totals) : Totals :=
-  ⟨p.low+q.low, p.high+q.high, p.sq+q.sq, p.fuel+q.fuel⟩
+  ⟨p.low+q.low, p.high+q.high, p.sq+q.sq, p.fuel+q.fuel,
+    p.above+q.above, p.below+q.below⟩
 
 /-- A tiling with an integer sum for each additive statistic. -/
 def Segment (i j : ℕ) (t : Totals) : Prop :=

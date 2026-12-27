@@ -34,7 +34,7 @@ meta def point (p : Box) : Expr :=
   mkAppN (mkConst ``Box.mk) (#[p.a,p.b,p.l,p.u,p.w,p.z].map mkRawNatLit)
 
 meta def sums (s : Totals) : Expr :=
-  mkAppN (mkConst ``Totals.mk) (#[s.low,s.high,s.sq,s.fuel].map mkRawNatLit)
+  mkAppN (mkConst ``Totals.mk) (#[s.low,s.high,s.sq,s.fuel,s.above,s.below].map mkRawNatLit)
 
 meta def same (s : Totals) : Expr :=
   mkApp2 (mkConst ``Eq.refl [Level.one]) (mkConst ``Totals) (sums s)
