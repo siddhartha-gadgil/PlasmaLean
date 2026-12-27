@@ -4604,10 +4604,12 @@ the subluminal dispersion estimate, energy and charge budgets, transport
 of both transverse modes and the longitudinal Gauss and mean identities.
 The kinetic construction and continuation remain on paper.
 
-Integrating the retarded kernels in the two tangential directions
-leaves one logarithm. A separate low-momentum weight prevents a second
-logarithm from angular diffusion. Osgood comparison identifies the planar
-limit. On the stopped ball $1+\omega\cdot\nabla K$ is bounded away from
+Given the wedge support, kinetic and cutoff bounds and spherical
+retarded inequality of N-471 (M24)--(M25),
+\lean{MovingGraphTransverse}{spherical} proves coincidence almost
+everywhere. Weighted tangential integration leaves one logarithm.
+A low-momentum weight prevents a second from angular diffusion, allowing
+Osgood comparison (\lean{MovingGraphConeComparison}{Comparison.zero}). On the stopped ball $1+\omega\cdot\nabla K$ is bounded away from
 zero, so cone flux controls the discrepancy and yields local uniform
 control of the driven fields, excluding the stop.
 
@@ -4617,9 +4619,7 @@ miss the coils and wall. The affected volume is $O_S(L^2)$, giving
 $O_S(t/L)$ cumulative power error per initial electron. The thermal
 account subtracts $K-m|\nabla K|^2/2$ alongside directed energy and
 records both rates. With the same material and storage assumptions the
-ten-second absorbed gain exceeds $16$. This hybrid result gives no
-fully relativistic calibration, post-release equilibrium or nonlinear
-stability.
+hybrid ten-second absorbed gain exceeds $16$.
 
 For supplied retained-helium histories, exact signed cut balances,
 plant safety and the stated one-sided errors,
@@ -4630,8 +4630,47 @@ and inventories use design counts. With occupied count at least $cL^3$
 and uniformly vanishing diagnostic errors,
 \lean{MovingGraphBurnRetainSpatialFamily}{spatial_family_scaled}
 allows $O(L^{5/2})$ errors in fusion and deposition rates.
-N-471 gives $O(L^2)$ on paper. The kinetic solution and verification
-of the observation hypotheses remain outside Lean.
+\lean{MovingGraphCutProfileReadout}{profile_margins} gives core density
+and temperature floors and the edge temperature bound for bounded moments
+matching these histories outside a sufficiently small fraction of each
+measuring band. N-471 supplies the spatial estimates on paper.
+
+\paragraph{Relativistic release (paper proof).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
+uses $H=\sqrt{m^2+|p|^2}$ and $V=p/H$ throughout. Kinetic energy
+$H-m$, pressure moment $U=p\cdot V/2$ and the diagnostic $m|V|^2/2$
+now differ even at launch. At densities $10^{20}$ and $9\cdot10^{19}$
+per cubic metre the homogeneous charged stocks hold $48$ keV of $U$
+per initial electron, giving exactly $32$ keV times density in pressure.
+A mixture of two radial electron laws with means $13,31$ in $U$
+compensates changes in the ion inventory. Its kinetic mean is affine
+in its pressure moment, so the required cooling follows by subtracting
+its kinetic derivative and free--free loss from electron deposition.
+The common local switch acts on sources and accounts. For the stipulated
+stock and moment bounds Lean checks the diagnostic and cooling margins
+(\lean{MovingGraphRelThermalMixture}{diagnostics},
+\lean{MovingGraphRelThermalController}{cooling_margin}) and selects one
+winding and ideal wall for every such pair
+(\lean{MovingGraphRelWall}{coil_rel_wall}).
+
+The cut fuel laws use the gated Bosch--Hale fit at invariant excess
+energy with the laboratory collision flux. Boosting the two opposite
+daughter momenta conserves four-momentum. For event rate $R$ the
+count ledger must report $17589R$ in keV units. The physical ledger
+keeps $QR$ with $Q=17589.24788799\ldots$ keV from the nominal masses.
+Dividing this second power by $17589$ overcounts every positive burn
+(\lean{MovingGraphRelEventLedger}{reject_literal}).
+The \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/scripts/circular/check_rel_burn.py}{rational panel bounds}
+and survivor estimates give homogeneous gain above $16.398$ on $50$ keV
+absorbed preparation per electron. With helium retained and transfer at
+$3\,{\rm s}^{-1}$, the fast inventory covers excess alpha birth energy,
+leaving over $0.011t$ keV per initial electron against the $3500$ keV
+deposition allowance per event at every $0<t\le10$ seconds.
+The sheet error $O(t/L)$ preserves this reserve and both gains exceed
+$16$ for sufficiently large dilation. These numerical and kinetic steps
+are outside Lean. The result assumes cooling and isolated stores, with
+no auxiliary heating, electrical credit, post-release equilibrium or
+nonlinear stability conclusion.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
