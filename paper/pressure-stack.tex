@@ -4041,6 +4041,27 @@ lost launches, including terminal contacts
 Lean verifies the change of variables with Jacobian
 $J(v\cdot n)$ on this set, where $J$ is the surface area factor
 (\lean{MovingGraphExitChartFlux}{ModalFlow.lost_integral}).
+Both corrected pressure tori satisfy the grazing and outward chart
+hypotheses for their enclosed domains
+(\lean{MovingGraphCoilWallExists}{coil_equilibrium_wall}).
+The global field regularity required for flight is a separate hypothesis.
+
+For finitely many species at common $T>0$, set
+$M_s=b_s e^{-e_s/T}$, $b_s>0$, and $G_s(f)=T[h(f,M_s)-M_s]$.
+Assume nonnegative initial densities with finite mass and integrable
+$G_s$. Write $\mathcal E$ for summed bulk integrals of $G_s$ plus
+the squared charge moment norm divided by two.
+\lean{MovingGraphEntropyStep}{entropy_step} proves N-459 (13) for one
+flight in the form
+\[
+ \mathcal E_{\rm survivors}+
+ \sum_s\int_{\rm first\ exits} G_s(f_{\rm out})(v\cdot n)\,dt\,dS\,dv
+ =\mathcal E_{\rm initial}.
+\]
+The modal potential vanishes on exit, so escaped particles leave no
+terminal charge moment. The midpoint identity cancels kinetic work
+against the field energy change. The subtraction of $M_s$ accounts for
+the vacuum reference term at the wall.
 
 \paragraph{Absorption with self-consistent electric field (paper proofs).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/49e65ad8dd349cb310951fbafe6053ca22a3194d/notes/theory/circular-absorbing-vpfp.md}{N-459, Theorems 1--4}
@@ -4085,7 +4106,12 @@ entropy by at most $(\log 2)/3$ times the selected mass there
 \lean{MovingGraphTagLedger}{tag_cancel}).
 The limiting absorbing balance gives normalized first-exit count
 $O_A(a\sigma)$ at every prefix. Fractional bounds require positive initial
-inventory of order $L^3$.
+inventory of order $L^3$. Lean proves the $a\sigma$ count and $a^2\sigma$
+energy and dissipation bounds given the quantitative strip, cutoff,
+entropy and label inequalities
+(\lean{MovingGraphCellEstimateClose}{cell_close} and
+\lean{MovingGraphCellEstimatePulse}{cell_regime}).
+Deriving all these inputs for the continuum solutions remains a paper proof.
 
 \emph{Energy.} If also $\nu_s(r)=O(r)$ at infinity, a third-moment
 estimate justifies exact kinetic balances including internal exit energy.
