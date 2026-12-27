@@ -333,6 +333,18 @@ import PlasmaLean.Design.CircularMovingGraphCoilDynamics
 import PlasmaLean.Design.CircularMovingGraphCoilHits
 import PlasmaLean.Design.CircularMovingGraphCoilStrength
 import PlasmaLean.Design.CircularMovingGraphCoilTori
+import PlasmaLean.Design.CircularMovingGraphCoilTransform
+import PlasmaLean.Design.CircularMovingGraphInteriorPhysical
+import PlasmaLean.Design.CircularMovingGraphInteriorContract
+import PlasmaLean.Design.CircularMovingGraphInteriorCurrent
+import PlasmaLean.Design.CircularMovingGraphInteriorDot
+import PlasmaLean.Design.CircularMovingGraphInteriorNest
+import PlasmaLean.Design.CircularMovingGraphInteriorNested
+import PlasmaLean.Design.CircularMovingGraphInteriorPath
+import PlasmaLean.Design.CircularMovingGraphInteriorPolar
+import PlasmaLean.Design.CircularMovingGraphInteriorRadial
+import PlasmaLean.Design.CircularMovingGraphInteriorTrack
+import PlasmaLean.Design.CircularMovingGraphInteriorWind
 import PlasmaLean.Design.CircularMovingGraphInteriorTori
 import PlasmaLean.Design.CircularMovingGraphInteriorKAM
 import PlasmaLean.Design.CircularMovingGraphInteriorReal
@@ -2462,3 +2474,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.strip_small
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.realized_pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.extract_trial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_transform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.contract_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.current_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.polar_of_close
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.realized_nested_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.suspension_near
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.transfer_polar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_radial_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.track_near
