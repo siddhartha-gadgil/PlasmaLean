@@ -19,6 +19,8 @@
 
 [N-464, section 7](circular-poisson-work.md) improves the normalized power in (D5) from $-17/200$ to $-1/7$ for exact launch by localizing the tensor argument in time.
 
+[N-465](circular-buffered-core.md) obtains essential temperature estimates on buffered cores and controls kinetic wall incidence, with additional assumptions on the launch or on speed continuation.
+
 ## Purpose
 
 The electric field reacts to charge down to arbitrarily small spatial scales. We want control that survives removal of the projection in [N-461](circular-reacting-kinetics.md), including on data with pressure jumps. The two estimates play different roles. An energy comparison controls the total cost of the interface layers. A positive space-time tensor then bounds the absolute work of the individual species, which does not follow from the signed total work. Section 8 applies both estimates to a specified burn with prescribed cooling.
