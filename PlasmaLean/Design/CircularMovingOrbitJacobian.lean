@@ -41,10 +41,10 @@ def orbitJac (cu : ContDiff ℝ 1 U) (ku : HasCompactSupport U) (t : ℝ) :
 include cu ku
 
 private theorem orbitJac_diff (n j : ℕ) (t : ℝ) :
-    (fun x => (Δ_[dyStep j]^[n] (P.orbitJac cu ku) t) x) =ᵐ[volume]
+    (fun x => (Δ_[dyStep j] ^[n] (P.orbitJac cu ku) t) x) =ᵐ[volume]
       fderiv ℝ (shiftedMotion P U n j ∘ P.move t) := by
   have e (m) (z : ℝ) : shiftedMotion P U m j ∘ P.move z =
-      fun x => Δ_[dyStep j]^[m] (fun r => U (P.move r x)) z := by
+      fun x => Δ_[dyStep j] ^[m] (fun r => U (P.move r x)) z := by
     funext x
     simp only [Function.comp_apply,shiftedMotion,← P.add]
     rw [fwdDiff_iter_comp_add (f := fun t => U (P.move t x)),zero_add]
@@ -53,7 +53,7 @@ private theorem orbitJac_diff (n j : ℕ) (t : ℝ) :
   | zero => exact MemLp.coeFn_toLp (((cu.comp ((P.regular t).of_le (by simp))).continuous_fderiv one_ne_zero).memLp_of_hasCompactSupport
       ((ku.comp_homeomorph (P.homeomorph t)).fderiv ℝ))
   | succ n ih =>
-    have c (z : ℝ) : Differentiable ℝ (fun x => Δ_[dyStep j]^[n]
+    have c (z : ℝ) : Differentiable ℝ (fun x => Δ_[dyStep j] ^[n]
         (fun r => U (P.move r x)) z) := by
       rw [← e]
       exact ((shiftedMotion_smooth P cu _ _).differentiable one_ne_zero).comp
@@ -66,7 +66,7 @@ private theorem orbitJac_diff (n j : ℕ) (t : ℝ) :
 
 omit cu in
 private theorem shifted_compact (n j : ℕ) : HasCompactSupport (shiftedMotion P U n j) := by
-  suffices ∀ z, HasCompactSupport (fun x => Δ_[dyStep j]^[n] (fun r => U (P.move r x)) z)
+  suffices ∀ z, HasCompactSupport (fun x => Δ_[dyStep j] ^[n] (fun r => U (P.move r x)) z)
     from this 0
   induction n with
   | zero => exact fun z => ku.comp_homeomorph (P.homeomorph z)
@@ -77,7 +77,7 @@ private theorem shifted_compact (n j : ℕ) : HasCompactSupport (shiftedMotion P
 
 /-- Each dyadic increment is represented by the derivative of the transported increment. -/
 theorem orbitJac_mass (n j : ℕ) (t : ℝ) :
-    ‖Δ_[dyStep j]^[n] (P.orbitJac cu ku) t‖^2 =
+    ‖Δ_[dyStep j] ^[n] (P.orbitJac cu ku) t‖^2 =
       ∫ x, ‖fderiv ℝ (shiftedMotion P U n j ∘ P.move t) x‖^2 := by
   rw [lp_two_mass]
   apply integral_congr_ae
@@ -86,7 +86,7 @@ theorem orbitJac_mass (n j : ℕ) (t : ℝ) :
 
 theorem orbitJac_square {n : ℕ} (energy :
     Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) * motionEnergy (shiftedMotion P U (n+1) j))) :
-    SquareSteps n (fun j => Δ_[dyStep j]^[n+1] (P.orbitJac cu ku) 0) := by
+    SquareSteps n (fun j => Δ_[dyStep j] ^[n+1] (P.orbitJac cu ku) 0) := by
   apply energy.of_nonneg_of_le (fun j => by positivity)
   intro j
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -184,9 +184,9 @@ omit ku in
 /-- Differentiation commutes with translated differences of the displacement. -/
 theorem orbitJac_point (n j : ℕ) (t : ℝ) (x : Space) :
     fderiv ℝ (shiftedMotion P U n j ∘ P.move t) x =
-      Δ_[dyStep j]^[n] (fun z => fderiv ℝ (U ∘ P.move z) x) t := by
+      Δ_[dyStep j] ^[n] (fun z => fderiv ℝ (U ∘ P.move z) x) t := by
   have e (m) (z : ℝ) : shiftedMotion P U m j ∘ P.move z =
-      fun y => Δ_[dyStep j]^[m] (fun r => U (P.move r y)) z := by
+      fun y => Δ_[dyStep j] ^[m] (fun r => U (P.move r y)) z := by
     funext y
     simp only [Function.comp_apply,shiftedMotion,← P.add]
     rw [fwdDiff_iter_comp_add (f := fun r => U (P.move r y)),zero_add]
@@ -194,7 +194,7 @@ theorem orbitJac_point (n j : ℕ) (t : ℝ) (x : Space) :
   induction n generalizing t with
   | zero => rfl
   | succ n ih =>
-    have c (z : ℝ) : Differentiable ℝ (fun y => Δ_[dyStep j]^[n]
+    have c (z : ℝ) : Differentiable ℝ (fun y => Δ_[dyStep j] ^[n]
         (fun r => U (P.move r y)) z) := by
       rw [← e]
       exact ((shiftedMotion_smooth P cu _ _).differentiable one_ne_zero).comp
@@ -204,7 +204,7 @@ theorem orbitJac_point (n j : ℕ) (t : ℝ) (x : Space) :
     rfl
 
 theorem orbitJac_point_mass (n j : ℕ) (t : ℝ) :
-    ‖Δ_[dyStep j]^[n] (P.orbitJac cu ku) t‖^2 =
-      ∫ x, ‖Δ_[dyStep j]^[n] (fun z => fderiv ℝ (U ∘ P.move z) x) t‖^2 := by
+    ‖Δ_[dyStep j] ^[n] (P.orbitJac cu ku) t‖^2 =
+      ∫ x, ‖Δ_[dyStep j] ^[n] (fun z => fderiv ℝ (U ∘ P.move z) x) t‖^2 := by
   rw [P.orbitJac_mass cu ku]
   simp_rw [P.orbitJac_point cu]

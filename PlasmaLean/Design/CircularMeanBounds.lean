@@ -22,7 +22,7 @@ theorem mode_integral (q : ℕ) (hq : 0 < q) (a : ℂ) :
     have e : wave q (2*π) = 1 := by
       unfold wave
       push_cast
-      rw [mul_assoc,Complex.exp_nat_mul,Complex.exp_two_pi_mul_I,one_pow]
+      rw [mul_assoc,Complex.exp_natCast_mul,Complex.exp_two_pi_mul_I,one_pow]
     intro t
     simp only [F,wave_add,e,mul_one]
   let d := π/q

@@ -51,10 +51,10 @@ theorem lift_sub_eq_zero_of_notMem {c : ℝ → ℂ} {θ : ℝ → ℝ} (hc : Co
   have h1mem : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   let P : Path (c 0) (c 0) :=
     { toFun := fun t => c t
-      continuous_toFun := hc.continuous.comp continuous_subtype_val
+      continuous_toFun := hc.continuous.comp continuous_subtypeVal
       source' := by simp
       target' := by simp [hcl] }
-  have hθ₁ : Continuous fun t : unitInterval => θ t := hθc.comp continuous_subtype_val
+  have hθ₁ : Continuous fun t : unitInterval => θ t := hθc.comp continuous_subtypeVal
   let p : Path (Circle.exp (θ 0)) (Circle.exp (θ 0)) :=
     { toFun := fun t => Circle.exp (θ t)
       continuous_toFun := Circle.exp.continuous.comp hθ₁
@@ -66,29 +66,15 @@ theorem lift_sub_eq_zero_of_notMem {c : ℝ → ℂ} {θ : ℝ → ℝ} (hc : Co
   have hext : ∀ t ∈ Icc (0 : ℝ) 1, P.extend t = c t := fun t ht => by
     rw [Path.extend_apply P ht]
     rfl
-  have hPC1 : TauCeti.IsPiecewiseC1On P.extend 0 1 := by
-    refine TauCeti.isPiecewiseC1On_iff.mpr
-      ⟨P.continuous_extend.continuousOn, ∅, by simp, fun a b hab _ => ?_⟩
-    refine hc.contDiffOn.congr fun t ht => hext t ?_
-    have := hab ht
-    rwa [uIcc_of_le zero_le_one] at this
-  have havoid : ∀ t : unitInterval, P t ≠ 0 := fun t => hne t t.2
+  have hac : AbsolutelyContinuousOnInterval c 0 1 :=
+    hc.contDiffOn.absolutelyContinuousOnInterval
   have hp : ∀ t : unitInterval, (p t : ℂ) = (P t - 0) / (‖P t - 0‖ : ℂ) := fun t => by
     change (Circle.exp (θ t) : ℂ) = (c t - 0) / (‖c t - 0‖ : ℂ)
-    rw [sub_zero, Circle.coe_exp, hdir _ t.2]
-  have hdeg := windingNumber_eq_degree_of_eq_div_norm P p hPC1 havoid hp
+    rw [sub_zero, Circle.coe_exp, hdir _ t.property]
+  have hdeg := windingNumber_eq_degree_of_eq_div_norm P p
+    (hac.congr fun t ht => (hext t (by rwa [uIcc_of_le zero_le_one] at ht)).symm) hp
   have hsub := Circle.sub_eq_degree_mul p hθ₁ fun _ => rfl
   simp only [Set.Icc.coe_one, Set.Icc.coe_zero] at hsub
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (hc.continuous_deriv le_rfl).continuousOn (s := Icc (0 : ℝ) 1)
-  have hlip : LipschitzOnWith (Real.toNNReal C) c (uIcc 0 1) := by
-    refine Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le (convex_uIcc 0 1)
-      (fun t _ => ((hc.differentiable one_ne_zero) t).hasDerivAt.hasDerivWithinAt)
-      fun t ht => ?_
-    rw [← NNReal.coe_le_coe, coe_nnNorm]
-    rw [uIcc_of_le zero_le_one] at ht
-    exact (hC t ht).trans (Real.le_coe_toNNReal C)
-  have hac := hlip.absolutelyContinuousOnInterval
   have hw := hac.windingNumber_eq_zero_of_notMem_filledHull hcl.symm
     (by rwa [uIcc_of_le zero_le_one])
   have hcongr : windingNumber P.extend 0 1 0 = windingNumber c 0 1 0 :=
@@ -164,7 +150,7 @@ theorem cyl_polar (k x : P) :
   rw [norm_cyl, Complex.ofReal_exp, ← Complex.exp_add, cyl]
 
 theorem cyl_zsmul (k x : P) (n : ℤ) : cyl k ((n : ℝ) • x) = cyl k x ^ n := by
-  rw [cyl, cyl, ← Complex.exp_int_mul]
+  rw [cyl, cyl, ← Complex.exp_intCast_mul]
   congr 1
   simp only [cu, cv, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   push_cast

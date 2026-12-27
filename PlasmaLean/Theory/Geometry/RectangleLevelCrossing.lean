@@ -54,10 +54,10 @@ theorem parameter_fixed_points {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hD : IsCompact D := isCompact_Icc.prod hB
   let : CompactSpace D := isCompact_iff_compactSpace.mp hD
   let Z : Set D := {p | F p = p.val.2}
-  have hZ : IsClosed Z := isClosed_eq hF.domRestrict (continuous_snd.comp continuous_subtype_val)
+  have hZ : IsClosed Z := isClosed_eq hF.domRestrict (continuous_snd.comp continuous_subtypeVal)
   let : CompactSpace Z := isCompact_iff_compactSpace.mp hZ.isCompact
   let e : Z → ℝ × E := fun z ↦ z.val.val
-  have he : Continuous e := continuous_subtype_val.comp continuous_subtype_val
+  have he : Continuous e := continuous_subtypeVal.comp continuous_subtypeVal
   let L : Set Z := {z | (e z).1 = a}
   let R : Set Z := {z | (e z).1 = b}
   have hL : IsClosed L := isClosed_eq (continuous_fst.comp he) continuous_const

@@ -120,7 +120,7 @@ theorem cold_profile {y : ℝ} (hy : 1 ≤ y) (hmax : y ≤ 70) :
     have expBound : Real.exp (44.8 : ℝ) < 2.72 ^ 45 := by
       have h := pow_lt_pow_left₀ (by linarith only [Real.exp_one_lt_d9] : Real.exp 1 < 2.72)
         (Real.exp_pos _).le (by norm_num : (45 : ℕ) ≠ 0)
-      rw [← Real.exp_nat_mul] at h
+      rw [← Real.exp_natCast_mul] at h
       exact (Real.exp_lt_exp.mpr (by norm_num : (44.8 : ℝ) < (45 : ℕ) * 1)).trans h
     norm_num [profile, Real.exp_neg] at *
     field_simp
@@ -146,7 +146,7 @@ theorem shell_gain {s y E : ℝ} (density : 1 ≤ s) (pressure : 100 * y ≤ s)
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     exact Real.exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_right shell pos.le])
   apply (sq_le_sq₀ (by norm_num) (by positivity)).mp
-  rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_nat_mul]
+  rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul]
   have reduce : (2 : ℕ) * -(0.32 * y) = -(0.64 * y) := by norm_num; ring
   rw [reduce, mul_pow]
   by_cases warm : y ≤ 1

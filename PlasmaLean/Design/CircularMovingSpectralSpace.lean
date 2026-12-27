@@ -84,7 +84,7 @@ theorem loseOne_compact (finite : ∀ S : Finset FaceMode, (k ⁻¹' (S : Set Fa
     exact (cid.comp_clm (A i)).clm_comp (B i)
   have ev (x : E) (i : ι) : T x i = if i ∈ S then loseOne k x i else 0 := by
     unfold T
-    rw [sum_apply,lp.coeFn_sum,Finset.sum_apply]
+    rw [sum_apply,FunLike.coe_sum,Finset.sum_apply]
     exact Finset.sum_pi_single i (⇑(loseOne k x)) S
   rw [dist_eq_norm]
   apply lt_of_le_of_lt _ (half_lt_self pe)
@@ -93,11 +93,11 @@ theorem loseOne_compact (finite : ∀ S : Finset FaceMode, (k ⁻¹' (S : Set Fa
   rw [← abs_of_pos pd,← Real.norm_eq_abs,← norm_smul]
   apply lp.norm_mono (by norm_num)
   intro i
-  rw [sub_apply,lp.coeFn_sub,Pi.sub_apply,ev]
+  rw [sub_apply,FunLike.coe_sub,Pi.sub_apply,ev]
   by_cases hi : i ∈ S
-  · simp [hi]
+  · simp [hi]; positivity
   rw [ite_eq_right hi,sub_zero,loseOne_apply,norm_mul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (rp _)),
-    lp.coeFn_smul,Pi.smul_apply,norm_smul,Real.norm_eq_abs δ,abs_of_pos pd]
+    FunLike.coe_smul,Pi.smul_apply,norm_smul,Real.norm_eq_abs δ,abs_of_pos pd]
   exact mul_le_mul_of_nonneg_right (tail i hi) (norm_nonneg _)
 
 end
@@ -148,7 +148,7 @@ def readModes (s : ℕ) (S : Finset FaceMode) (x : Spectral) (j : TwoFaces S) :=
 theorem build_apply (s : ℕ) (S : Finset FaceMode) (z : TwoFaces S → ℝ)
     (b : Bool) (k : FaceMode) :
     build s S z (b,k) = R k 0 ^ s * onFace z b k := by
-  simp only [build,LinearMap.coe_mk,AddHom.coe_mk,lp.coeFn_sum,Finset.sum_apply,
+  simp only [build,LinearMap.coe_mk,AddHom.coe_mk,FunLike.coe_sum,Finset.sum_apply,
     lp.coeFn_single,Finset.sum_pi_single]
   by_cases hk : k ∈ S <;> simp [onFace,hk]
 

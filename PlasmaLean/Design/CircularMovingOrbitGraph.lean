@@ -41,14 +41,14 @@ theorem orbitJac_profile (cu : ContDiff ℝ (q+1) U)
   have sq := P.orbitJac_square d ku energy
   have st := P.orbitJac_shift d ku
   obtain ⟨C,p,b⟩ := st k a
-  let y (j : ℕ) (x : Space) := Δ_[dyStep j]^[k] (fun t => fderiv ℝ (U ∘ P.move t) x)
+  let y (j : ℕ) (x : Space) := Δ_[dyStep j] ^[k] (fun t => fderiv ℝ (U ∘ P.move t) x)
     (a • dyStep j)
-  have bound j : (∫ x in K, ‖y j x‖^2) ≤ C^2 * ‖Δ_[dyStep j]^[k] (P.orbitJac d ku) 0‖^2 := by
+  have bound j : (∫ x in K, ‖y j x‖^2) ≤ C^2 * ‖Δ_[dyStep j] ^[k] (P.orbitJac d ku) 0‖^2 := by
     have m := P.orbitJac_point_mass d ku k j (a • dyStep j)
     change _ = ∫ x, ‖y j x‖^2 at m
     refine le_trans (b := ∫ x, ‖y j x‖^2) ?_ ?_
     · apply setIntegral_le_integral _ (.of_forall fun _ => sq_nonneg _)
-      have i : ∀ t, HasCompactSupport (fun x => Δ_[dyStep j]^[k]
+      have i : ∀ t, HasCompactSupport (fun x => Δ_[dyStep j] ^[k]
           (fun z => fderiv ℝ (U ∘ P.move z) x) t) := by
         clear b m y hk0
         induction k with

@@ -54,8 +54,8 @@ variable [NormedSpace ℝ E]
 
 private theorem steps_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v : ℕ → ℝ → E)
     (p : ∀ a b : ℕ, a+b=m → SquareSteps n (fun j =>
-      (Δ_[dyStep j]^[a] (A j) 0) (Δ_[dyStep j]^[b] (v j) (a • dyStep j)))) :
-    SquareSteps n (fun j => Δ_[dyStep j]^[m] (fun t => A j t (v j t)) 0) := by
+      (Δ_[dyStep j] ^[a] (A j) 0) (Δ_[dyStep j] ^[b] (v j) (a • dyStep j)))) :
+    SquareSteps n (fun j => Δ_[dyStep j] ^[m] (fun t => A j t (v j t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>
@@ -77,14 +77,14 @@ private theorem steps_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v :
 
 
 private theorem diff_fixed (h : ℝ) (m : ℕ) (A : E →L[ℝ] F) (v : ℝ → E) (t : ℝ) :
-    Δ_[h]^[m] (fun y => A (v y)) t = A (Δ_[h]^[m] v t) := by
+    Δ_[h] ^[m] (fun y => A (v y)) t = A (Δ_[h] ^[m] v t) := by
   induction m generalizing t with
   | zero => rfl
   | succ m ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,map_sub]
 
 private theorem diff_sub {G : Type*} [AddCommGroup G]
     (h : ℝ) (m : ℕ) (v w : ℝ → G) (t : ℝ) :
-    Δ_[h]^[m] (fun y => v y - w y) t = Δ_[h]^[m] v t - Δ_[h]^[m] w t := by
+    Δ_[h] ^[m] (fun y => v y - w y) t = Δ_[h] ^[m] v t - Δ_[h] ^[m] w t := by
   induction m generalizing t with
   | zero => rfl
   | succ m ih =>
@@ -98,7 +98,7 @@ theorem half_orbit_solve (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
     {K : ℝ} (inverse : ∀ x, ‖x‖ ≤ K * ‖A 0 x‖)
     (load : HalfOrbit n (fun t => A t (v t)))
     (terms : ∀ a b : ℕ, 0 < a → a+b=n+1 → SquareSteps n (fun j =>
-      (Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] v (a • dyStep j)))) :
+      (Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] v (a • dyStep j)))) :
     HalfOrbit n v := by
   have small := steps_product (n := n) (n+1) (fun _ t => A t - A 0) (fun _ => v) (by
     intro a b h
@@ -109,8 +109,8 @@ theorem half_orbit_solve (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
         funext t
         simp [fwdDiff]
       simpa only [Function.iterate_succ_apply,c] using terms (a+1) b (Nat.succ_pos _) h)
-  have e : SquareSteps n (fun j => A 0 (Δ_[dyStep j]^[n+1] v 0)) := by
-    have p : SquareSteps n (fun j => Δ_[dyStep j]^[n+1] (fun t => A t (v t)) 0) := load
+  have e : SquareSteps n (fun j => A 0 (Δ_[dyStep j] ^[n+1] v 0)) := by
+    have p : SquareSteps n (fun j => Δ_[dyStep j] ^[n+1] (fun t => A t (v t)) 0) := load
     simpa only [sub_apply,diff_sub,diff_fixed,sub_sub_cancel] using p.sub small
   unfold SquareSteps at e
   apply (e.mul_left (K^2)).of_nonneg_of_le (fun j => by positivity)
@@ -124,9 +124,9 @@ and to bound mixed differences by their integer powers. -/
 theorem half_orbit_of_mixed (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
     {K : ℝ} (inverse : ∀ x, ‖x‖ ≤ K * ‖A 0 x‖)
     (load : HalfOrbit n (fun t => A t (v t)))
-    (top : SquareSteps n (fun j => (Δ_[dyStep j]^[n+1] A 0) (v ((n+1) • dyStep j))))
+    (top : SquareSteps n (fun j => (Δ_[dyStep j] ^[n+1] A 0) (v ((n+1) • dyStep j))))
     (mixed : ∀ a b : ℕ, 0 < a → 0 < b → a+b=n+1 → ∃ C : ℝ, ∀ j,
-      ‖(Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] v (a • dyStep j))‖ ≤
+      ‖(Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] v (a • dyStep j))‖ ≤
       C * dyStep j ^ (n+1)) : HalfOrbit n v := by
   apply half_orbit_solve A v inverse load
   intro a b ha h

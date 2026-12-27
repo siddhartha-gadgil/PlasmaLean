@@ -26,7 +26,7 @@ def jet (K : Set Space) (n : ℕ) (f : Space → Space) : Jet K n := by
   exact fun i => if h : ∀ x ∈ K, ContDiffAt ℝ (i.val : ℕ∞ω) f x then
     ⟨fun x => iteratedFDeriv ℝ i.val f x, continuous_iff_continuousAt.mpr fun x =>
       ((h x x.property).continuousAt_iteratedFDeriv le_rfl).comp
-        continuous_subtype_val.continuousAt⟩ else 0
+        continuous_subtypeVal.continuousAt⟩ else 0
 
 private theorem jet_at_order {K : Set Space} {n : ℕ} {f : Space → Space}
     (i : Fin (n+1)) (h : ∀ x ∈ K, ContDiffAt ℝ (i.val : ℕ∞ω) f x) (x : ↥K) :

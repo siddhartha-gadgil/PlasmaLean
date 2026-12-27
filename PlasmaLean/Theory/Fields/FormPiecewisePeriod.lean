@@ -125,7 +125,7 @@ noncomputable def arcPath (hab : a ≤ b) (hU : ∀ t ∈ Set.Icc a b, γ t ∈ 
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     exact hcont.comp_continuous
-      ((contDiff_smoothParam a b).continuous.comp continuous_subtype_val)
+      ((contDiff_smoothParam a b).continuous.comp continuous_subtypeVal)
       fun t => smoothParam_mem_Icc hab t
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simp)

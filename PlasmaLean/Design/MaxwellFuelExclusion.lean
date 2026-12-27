@@ -33,7 +33,7 @@ theorem gaussian_bounds : Real.sqrt (2 / Real.pi) * 5.2 * Real.exp (-12.5) < 0.0
   have hpow := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3.48)
     (show (3.48 : ℝ) ≤ Real.exp 1.25 by linarith only [h]) 10
   have he : Real.exp 12.5 = (Real.exp 1.25) ^ 10 := by
-    convert Real.exp_nat_mul (1.25 : ℝ) 10 using 1
+    convert Real.exp_natCast_mul 10 (1.25 : ℝ) using 1
     norm_num
   rw [← he] at hpow
   constructor
@@ -172,7 +172,7 @@ theorem earlier_cap_cycle {b net : ℝ}
     linarith only [Real.add_one_le_exp (-0.011 / 64)]
   have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1 - 0.011 / 64) step 64
   have he : Real.exp (-0.011) = (Real.exp (-0.011 / 64)) ^ 64 := by
-    convert Real.exp_nat_mul (-0.011 / 64 : ℝ) 64 using 1
+    convert Real.exp_natCast_mul 64 (-0.011 / 64 : ℝ) using 1
     norm_num
   rw [← he] at hp
   have floor : (0.989059 : ℝ) < (1 - 0.011 / 64) ^ 64 := by norm_num

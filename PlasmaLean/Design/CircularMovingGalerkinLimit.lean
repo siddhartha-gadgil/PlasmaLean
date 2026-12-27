@@ -39,7 +39,7 @@ theorem weak_cluster (u : ι → X) (F : Filter ι) [F.NeBot] {C : ℝ} (bd : �
   let x := R.symm (WeakDual.toStrongDual w)
   refine ⟨x,G,inferInstance,le,?_⟩
   intro f
-  have ev : Continuous (fun h : WeakDual ℝ X => h (R.symm f)) := WeakDual.eval_continuous _
+  have ev : Continuous (fun h : WeakDual ℝ X => h (R.symm f)) := WeakDual.continuous_eval continuous_id _
   have t := (ev.tendsto w).comp lim
   have e (y : X) : R y (R.symm f) = f y := by
     rw [show R y (R.symm f) = ⟪y,R.symm f⟫ from InnerProductSpace.toDual_apply_apply,real_inner_comm]

@@ -55,7 +55,7 @@ theorem weight_le_pow {ρ E : ℝ} (hE : Real.exp ρ ≤ E) (r : TRec) :
   have e : |((r.k : ℤ) : ℝ)| + |((r.m : ℤ) : ℝ)| = ((r.k.natAbs + r.m.natAbs : ℕ) : ℝ) := by
     push_cast; rw [natAbs_cast, natAbs_cast]
   simp only at e ⊢
-  rw [e, mul_comm, Real.exp_nat_mul]
+  rw [e, mul_comm, Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (Real.exp_pos _).le hE _
 
 theorem wsumN_cons (En Ed N : ℕ) (G : TRec → ℕ) (r : TRec) (rs : List TRec) :

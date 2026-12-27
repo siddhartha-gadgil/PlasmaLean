@@ -106,7 +106,7 @@ theorem norm_sub_le_exp_mul_of_lower {F : ℝ → E → E} {s : ℝ → Set E} {
       hpos ht
   have hsq : ‖e a‖ ^ 2 ≤ (exp (ℓ * (t - a)) * ‖e t‖) ^ 2 := by
     have hsplit : exp (2 * ℓ * t) = exp (2 * ℓ * a) * exp (ℓ * (t - a)) ^ 2 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       push_cast
       ring

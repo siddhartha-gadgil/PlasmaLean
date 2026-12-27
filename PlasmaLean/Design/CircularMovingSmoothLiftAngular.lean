@@ -26,20 +26,20 @@ namespace Frequency
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem weight_deriv (n : ℕ) {F G : ℝ → E} (d : ∀ t, HasDerivAt F (G t) t)
-    (t h : ℝ) : HasDerivAt (Δ_[h]^[n] F) (Δ_[h]^[n] G t) t := by
+    (t h : ℝ) : HasDerivAt (Δ_[h] ^[n] F) (Δ_[h] ^[n] G t) t := by
   induction n generalizing t with
   | zero => exact d t
   | succ n ih =>
     rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
-    have e : HasDerivAt (fun y => Δ_[h]^[n] F (y+h))
-        (Δ_[h]^[n] G (t+h)) t := by
+    have e : HasDerivAt (fun y => Δ_[h] ^[n] F (y+h))
+        (Δ_[h] ^[n] G (t+h)) t := by
       simpa [Function.comp_def] using (ih (t+h)).scomp t ((hasDerivAt_id' t).add_const h)
     exact e.sub (ih t)
 
 private theorem smooth_difference {m : Plane → E} (cm : ContDiff ℝ ∞ m)
     (e : Plane) (a : ℕ) (r : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q ∈ angularCell, ∀ t h : ℝ, 0 ≤ t → 0 ≤ h → t+a*h ≤ r →
-      ‖Δ_[h]^[a] (fun z => m (q+z • e)) t‖ ≤ C * h^a := by
+      ‖Δ_[h] ^[a] (fun z => m (q+z • e)) t‖ ≤ C * h^a := by
   induction a generalizing m with
   | zero =>
     have cp : IsCompact angularCell := isCompact_Icc.prod isCompact_Icc
@@ -65,7 +65,7 @@ private theorem smooth_difference {m : Plane → E} (cm : ContDiff ℝ ∞ m)
       have dz : HasDerivAt (fun u : ℝ => q + u • e) e z := by
         simpa using ((hasDerivAt_id' z).smul_const e).const_add q
       exact ((cm.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt z dz)
-    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h]^[a] G y‖ ≤ C * h^a :=
+    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h] ^[a] G y‖ ≤ C * h^a :=
       b q hq y h (ht.trans hy.1) hh (by linarith [hy.2])
     have le := le_add_of_nonneg_right (a := t) hh
     have res := (convex_Icc t (t+h)).norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -77,7 +77,7 @@ private theorem smooth_difference {m : Plane → E} (cm : ContDiff ℝ ∞ m)
 
 /-- Multipliers used by the finite-difference product rule. -/
 def angularWeight (m : Plane → E) (e : Plane) (h : ℝ) (a : ℕ) (t : ℝ) (q : Plane) :=
-  Δ_[h]^[a] (fun z => m (q+z • e)) t
+  Δ_[h] ^[a] (fun z => m (q+z • e)) t
 
 omit [NormedSpace ℝ E] in
 theorem angularWeight_succ (m : Plane → E) (e : Plane) (h : ℝ) (a : ℕ) (t : ℝ) :

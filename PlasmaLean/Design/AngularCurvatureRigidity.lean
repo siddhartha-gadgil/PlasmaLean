@@ -93,7 +93,7 @@ theorem finite_spectrum_rigidity (modes : Finset ℕ) (c : ℕ → ℝ) (samples
       using zero x hx))
   have entry := congrArg (fun p : ℝ[X] => p.coeff (opticalExponent j)) vanish
   simp only [P, finsetSum_coeff, coeff_monomial_apply, optical_exponents_injective.eq_iff,
-    Finset.sum_ite_eq', ite_eq_left active, coeff_zero] at entry
+    Finset.sum_ite_eq, ite_eq_left active, coeff_zero] at entry
   exact (mul_eq_zero.mp entry).resolve_right (curvature_mode_ne _)
 
 /-- The quadrupole and all faster angular modes occupy disjoint decay bands

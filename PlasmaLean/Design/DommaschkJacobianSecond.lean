@@ -127,7 +127,7 @@ def rowHessian (n : SP) (phase sign t : ℝ) (x : PhysicalPlane) :
 
 /-- A row placed in coordinate `i` of the plane, as a continuous linear map of the row. -/
 def embedRow (i : Fin 2) : (PhysicalPlane →L[ℝ] ℝ) →L[ℝ] PhysicalPlane →L[ℝ] PhysicalPlane :=
-  (ContinuousLinearMap.smulRightL ℝ PhysicalPlane PhysicalPlane).flip
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ PhysicalPlane PhysicalPlane).flip
     (EuclideanSpace.single i (1 : ℝ))
 
 /-- The derivative in position of the velocity Jacobian. -/

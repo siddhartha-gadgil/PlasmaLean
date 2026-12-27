@@ -68,11 +68,11 @@ theorem secant_log : 0 < Real.log (2 + Real.sqrt 3) ∧ Real.log (2 + Real.sqrt 
   apply (Real.log_lt_iff_lt_exp (by positivity)).mpr
   have el := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.718)
     (show 2.718 ≤ Real.exp 1 by linarith only [Real.exp_one_gt_d9]) 33
-  rw [← Real.exp_nat_mul] at el
+  rw [← Real.exp_natCast_mul] at el
   norm_num at el
   by_contra! hn
   have h := pow_le_pow_left₀ (Real.exp_pos _).le (hn.trans a) 25
-  rw [← Real.exp_nat_mul] at h
+  rw [← Real.exp_natCast_mul] at h
   norm_num at h
   linarith
 

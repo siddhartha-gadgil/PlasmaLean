@@ -18,8 +18,8 @@ open Real
 
 
 theorem mode_apply (j : ℤ) (x : ℝ) :
-    fourier j (x : AddCircle (2*π)) = Complex.exp (Complex.I*j*x) := by
-  rw [fourier_coe_apply,Complex.ofReal_mul,Complex.ofReal_ofNat]
+    AddCircle.fourier j (x : AddCircle (2*π)) = Complex.exp (Complex.I*j*x) := by
+  rw [AddCircle.fourier_coe_apply,Complex.ofReal_mul,Complex.ofReal_ofNat]
   congr 1
   have hn : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
   field_simp
@@ -30,9 +30,9 @@ theorem recover_one {f : ℝ → ℂ} (cf : Continuous f) (per : Function.Period
   let : Fact (0 < 2*π) := ⟨by positivity⟩
   let F : C(AddCircle (2*π),ℂ) := ⟨per.lift, by apply continuous_quot_lift; exact cf⟩
   have hf (t : ℝ) : F (t : AddCircle (2*π)) = f t := per.lift_coe t
-  have eq : fourierCoeff F = coeff1 f := by
+  have eq : AddCircle.fourierCoeff F = coeff1 f := by
     funext j
-    rw [fourierCoeff_eq_intervalIntegral F j 0,zero_add,Complex.real_smul,coeff1]
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral F j 0,zero_add,Complex.real_smul,coeff1]
     simp only [Complex.ofReal_inv,Complex.ofReal_mul,Complex.ofReal_ofNat,
       one_div]
     congr 1
@@ -41,7 +41,7 @@ theorem recover_one {f : ℝ → ℂ} (cf : Continuous f) (per : Function.Period
     simp only [hf,mode_apply,smul_eq_mul,Int.cast_neg,mul_neg,neg_mul]
     exact mul_comm _ _
   rw [← eq] at su
-  have sum := has_pointwise_sum_fourier_series_of_summable (f := F) su (x : AddCircle (2*π))
+  have sum := AddCircle.hasSum_fourier_series_apply_of_summable (f := F) su (x : AddCircle (2*π))
   simpa only [eq,hf,smul_eq_mul,mode_apply] using sum
 
 end PlasmaLean.Circular.CoilControl.Newton

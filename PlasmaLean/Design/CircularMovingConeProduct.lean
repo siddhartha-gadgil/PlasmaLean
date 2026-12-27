@@ -48,9 +48,9 @@ private theorem field_sq (v : ShellL2 U) :
 
 theorem compress_difference (M : ℝ → ShapeCoefficient) (U : Set Space)
     (h : ℝ) (n : ℕ) (t : ℝ) (v : gradientSpace U) :
-    (Δ_[h]^[n] (compress U M) t) v =
+    (Δ_[h] ^[n] (compress U M) t) v =
       (gradientSpace U).orthogonalProjectionOnto
-        (multiplier U (Δ_[h]^[n] M t) v.val) := by
+        (multiplier U (Δ_[h] ^[n] M t) v.val) := by
   induction n generalizing t with
   | zero => rfl
   | succ n ih => simp only [Function.iterate_succ_apply',fwdDiff,sub_apply,ih,map_sub]
@@ -59,13 +59,13 @@ theorem compress_difference (M : ℝ → ShapeCoefficient) (U : Set Space)
 is bounded. Each term uses one L² and one uniform estimate. -/
 theorem compress_split (mu : MeasurableSet U) (M : ℝ → ShapeCoefficient)
     (h : ℝ) (n : ℕ) (t : ℝ) (v : gradientSpace U) {C D : ℝ}
-    (im : IntegrableOn (fun x => ‖(Δ_[h]^[n] M t) x‖^2) U)
+    (im : IntegrableOn (fun x => ‖(Δ_[h] ^[n] M t) x‖^2) U)
     (near : ∀ᵐ x ∂volume.restrict U, x ∈ O → ‖v.val x‖ ≤ C)
-    (away : ∀ x ∈ U \ O, ‖(Δ_[h]^[n] M t) x‖ ≤ D) :
-    ‖(Δ_[h]^[n] (compress U M) t) v‖^2 ≤
-      C^2 * matrixMass U (Δ_[h]^[n] M t) + D^2 * ‖v‖^2 := by
+    (away : ∀ x ∈ U \ O, ‖(Δ_[h] ^[n] M t) x‖ ≤ D) :
+    ‖(Δ_[h] ^[n] (compress U M) t) v‖^2 ≤
+      C^2 * matrixMass U (Δ_[h] ^[n] M t) + D^2 * ‖v‖^2 := by
   rw [compress_difference]
-  let A := Δ_[h]^[n] M t
+  let A := Δ_[h] ^[n] M t
   refine (pow_le_pow_left₀ (norm_nonneg _)
     ((gradientSpace U).norm_orthogonalProjectionOnto_apply_le _) 2).trans ?_
   change ‖multiplier U A v.val‖^2 ≤ C^2 * matrixMass U A + D^2 * ‖v.val‖^2
@@ -89,10 +89,10 @@ theorem compress_split (mu : MeasurableSet U) (M : ℝ → ShapeCoefficient)
 
 /-- Away from the surface only ordinary uniform bounds are needed. -/
 structure CollarMatrix (U S : Set Space) (M : ℝ → ShapeCoefficient) (a : ℕ) : Prop where
-  finite : ∀ᶠ j in atTop, IntegrableOn (fun x => ‖(Δ_[dyStep j]^[a] M 0) x‖^2) U
+  finite : ∀ᶠ j in atTop, IntegrableOn (fun x => ‖(Δ_[dyStep j] ^[a] M 0) x‖^2) U
   away : ∀ O : Set Space, IsOpen O → S ⊆ O →
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ j in atTop, ∀ x ∈ U \ O,
-      ‖(Δ_[dyStep j]^[a] M 0) x‖ ≤ C * dyStep j^a
+      ‖(Δ_[dyStep j] ^[a] M 0) x‖ ≤ C * dyStep j^a
 
 /-- Bounds on a sequence of low-order differences near a fixed compact face. -/
 def CollarRate (U S : Set Space) (z : ℕ → gradientSpace U) (b : ℕ) :=
@@ -123,8 +123,8 @@ field and the L² matrix mass on the region. -/
 theorem CollarMatrix.mixed (h : CollarMatrix U S M a) (mu : MeasurableSet U)
     {z : ℕ → gradientSpace U} (rate : StepRate b z) (sup : CollarRate U S z b)
     (mass : ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ j in atTop,
-      matrixMass U (Δ_[dyStep j]^[a] M 0) ≤ B * (dyStep j^a)^2) :
-    StepRate (a+b) (fun j => (Δ_[dyStep j]^[a] (compress U M) 0) (z j)) := by
+      matrixMass U (Δ_[dyStep j] ^[a] M 0) ≤ B * (dyStep j^a)^2) :
+    StepRate (a+b) (fun j => (Δ_[dyStep j] ^[a] (compress U M) 0) (z j)) := by
   obtain ⟨A,pA,bA⟩ := rate
   obtain ⟨O,op,so,C,_,bc⟩ := sup
   obtain ⟨D,_,bd⟩ := h.away O op so
@@ -140,8 +140,8 @@ theorem CollarMatrix.mixed (h : CollarMatrix U S M a) (mu : MeasurableSet U)
 
 theorem CollarMatrix.endpoint (h : CollarMatrix U S M (n+1)) (mu : MeasurableSet U)
     {z : ℕ → gradientSpace U} (rate : StepRate 0 z) (sup : CollarRate U S z 0)
-    (mass : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j]^[n+1] M 0))) :
-    SquareSteps n (fun j => (Δ_[dyStep j]^[n+1] (compress U M) 0) (z j)) := by
+    (mass : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j] ^[n+1] M 0))) :
+    SquareSteps n (fun j => (Δ_[dyStep j] ^[n+1] (compress U M) 0) (z j)) := by
   obtain ⟨A,_,bA⟩ := rate
   obtain ⟨O,op,so,C,_,bc⟩ := sup
   obtain ⟨D,_,bd⟩ := h.away O op so
@@ -154,7 +154,7 @@ theorem CollarMatrix.endpoint (h : CollarMatrix U S M (n+1)) (mu : MeasurableSet
   filter_upwards [bc,bd,h.finite] with j cj dj ij
   simp only [pow_zero,mul_one] at cj bA
   rw [Real.norm_of_nonneg (by positivity : 0 ≤ ((2:ℝ)^j)^(2*n+1) *
-      ‖(Δ_[dyStep j]^[n+1] (compress U M) 0) (z j)‖^2),Real.norm_eq_abs,sq_abs]
+      ‖(Δ_[dyStep j] ^[n+1] (compress U M) 0) (z j)‖^2),Real.norm_eq_abs,sq_abs]
   have e := compress_split mu M _ _ _ _ ij cj dj
   refine (mul_le_mul_of_nonneg_left (e.trans
     (add_le_add le_rfl (mul_le_mul_of_nonneg_left (pow_le_pow_left₀

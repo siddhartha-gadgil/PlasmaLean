@@ -80,8 +80,8 @@ theorem UniformStep.bilinear {f : ℕ → Space → E} {g : ℕ → Space → F}
 theorem UniformStep.product (m : ℕ) (M : E →L[ℝ] F →L[ℝ] G)
     (A : ℕ → Space → ℝ → E) (v : ℕ → Space → ℝ → F)
     (p : ∀ a b : ℕ, a+b=m → UniformStep k K (fun j x =>
-      M (Δ_[dyStep j]^[a] (A j x) 0) (Δ_[dyStep j]^[b] (v j x) (a • dyStep j)))) :
-    UniformStep k K (fun j x => Δ_[dyStep j]^[m] (fun t => M (A j x t) (v j x t)) 0) := by
+      M (Δ_[dyStep j] ^[a] (A j x) 0) (Δ_[dyStep j] ^[b] (v j x) (a • dyStep j)))) :
+    UniformStep k K (fun j x => Δ_[dyStep j] ^[m] (fun t => M (A j x t) (v j x t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>
@@ -104,7 +104,7 @@ theorem UniformStep.product (m : ℕ) (M : E →L[ℝ] F →L[ℝ] G)
 
 def RegularPart (V : Set Space) (A : Space → ℝ → E) :=
   ∀ k r : ℕ, k+r ≤ 19 → UniformStep k V
-    (fun j x => Δ_[dyStep j]^[k] (A x) (r • dyStep j))
+    (fun j x => Δ_[dyStep j] ^[k] (A x) (r • dyStep j))
 
 theorem RegularPart.smooth (cp : IsCompact V) (c : ContDiff ℝ 19 (Function.uncurry A)) :
     RegularPart V A := by
@@ -121,8 +121,8 @@ theorem RegularPart.bilinear
     (fun j x t => A x (t+r • dyStep j)) (fun j x t => B x (t+r • dyStep j))
   simp only [fwdDiff_iter_comp_add,zero_add,← add_smul] at H
   have eq (x : Space) (z h : ℝ) :
-      Δ_[h]^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
-      Δ_[h]^[k] (fun t => M (A x t) (B x t)) z := by
+      Δ_[h] ^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
+      Δ_[h] ^[k] (fun t => M (A x t) (B x t)) z := by
     rw [fwdDiff_iter_comp_add (f := fun t => M (A x t) (B x t)),zero_add]
   simp_rw [eq] at H
   apply H

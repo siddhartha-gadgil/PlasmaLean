@@ -170,7 +170,7 @@ theorem exp_tail : exp (-50 : ℝ) < 3e-22 := by
   have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.7)
     (show 2.7 ≤ exp 1 by linarith [exp_one_gt_d9]) 50
   have he : exp (50 : ℝ) = (exp 1)^50 := by
-    rw [show (50 : ℝ) = (50 : ℕ) * (1 : ℝ) by norm_num, exp_nat_mul]
+    rw [show (50 : ℝ) = (50 : ℕ) * (1 : ℝ) by norm_num, exp_natCast_mul]
   rw [exp_neg, inv_lt_comm₀ (exp_pos _) (by norm_num), he]
   linarith only [h]
 

@@ -896,17 +896,21 @@ All planning and theory development is recorded in `notes/`, in a fixed structur
 
 ## Build and audit
 
-Lean is pinned to v4.36.0. The only direct dependency is
-[TauCeti](https://github.com/TauCetiProject/TauCeti) at tag `v4.36.0`; Mathlib comes in
+Lean is pinned to v4.37.0. The only direct dependency is
+[TauCeti](https://github.com/TauCetiProject/TauCeti) at tag `v4.37.0`; Mathlib comes in
 transitively, at the commit pinned by TauCeti. From the repository root:
 
 ```sh
-scripts/get_cache.sh   # prebuilt Mathlib and TauCeti outputs; skip and they build from source
+scripts/get_cache.sh   # download prebuilt Mathlib and TauCeti outputs
 lake build
 lake env lean scripts/check_axioms.lean
 node scripts/generate_handbook.mjs
 node scripts/check_site.mjs
 ```
+
+For a targeted build, run `scripts/get_cache.sh --mappings-only` first.
+This downloads the prebuilt Mathlib files and the index of TauCeti’s trusted cache.
+Lake then fetches the TauCeti modules needed by the requested target.
 
 Import `PlasmaLean` for the public library, or a specific module.
 Model laws are hypotheses, not new axioms. The audit rejects

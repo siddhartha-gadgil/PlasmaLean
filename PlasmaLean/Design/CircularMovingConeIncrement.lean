@@ -44,7 +44,7 @@ private theorem local_closed (U O : Set Space) (C : ℝ) : IsClosed (localBound 
   intro v hv
   obtain ⟨z,hz,hv⟩ := mem_closure_iff_seq_limit.mp hv
   obtain ⟨m,_,am⟩ := (tendstoInMeasure_of_tendsto_Lp
-    ((continuous_subtype_val.tendsto v).comp hv)).exists_seq_tendsto_ae
+    ((continuous_subtypeVal.tendsto v).comp hv)).exists_seq_tendsto_ae
   change ∀ j, ∀ᵐ x ∂volume.restrict U, x ∈ O → ‖(z j).val x‖ ≤ C at hz
   filter_upwards [am,ae_all_iff.mpr hz] with x a b hx
   exact le_of_tendsto a.norm (Eventually.of_forall fun j => b (m j) hx)
@@ -98,7 +98,7 @@ theorem collar_stencil {K S : Set Space}
     (jet : VectorH (U ∩ K) 2 (iteratedDeriv n (fun t => P.pullGradient U t v) 0)) :
     ∃ O : Set Space, IsOpen O ∧ S ⊆ O ∧ ∃ C : ℝ, 0 ≤ C ∧
       ∀ a : ℕ, ∀ᶠ j in atTop, ∀ᵐ x ∂volume.restrict U, x ∈ O →
-        ‖(Δ_[dyStep j]^[n] (fun t => P.pullGradient U t v) (a • dyStep j)).val x‖ ≤
+        ‖(Δ_[dyStep j] ^[n] (fun t => P.pullGradient U t v) (a • dyStep j)).val x‖ ≤
           C * dyStep j ^ n := by
   obtain ⟨W,op,sw,C,pc,b⟩ := GraphMetric.vector_collar_bound mu cp cs inside side le_rfl jet
   obtain ⟨O,oo,so,d⟩ := P.pull_sup mu inv cs op sw b
@@ -110,7 +110,7 @@ theorem collar_stencil {K S : Set Space}
     rw [P.derivative_shift mu inv c]
     exact ht
   filter_upwards [stencil_mem (local_convex _ _ _) (local_closed _ _ _) c h a] with j hj
-  let w := Δ_[dyStep j]^[n] (fun t => P.pullGradient U t v) (a • dyStep j)
+  let w := Δ_[dyStep j] ^[n] (fun t => P.pullGradient U t v) (a • dyStep j)
   change ∀ᵐ x ∂volume.restrict U, x ∈ O → ‖(((dyStep j)^n)⁻¹ • w.val) x‖ ≤ 2*C at hj
   filter_upwards [hj,Lp.coeFn_smul ((dyStep j)^n)⁻¹ w.val] with x hx ex m
   specialize hx m

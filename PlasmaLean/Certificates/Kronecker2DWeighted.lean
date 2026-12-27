@@ -251,7 +251,7 @@ theorem pow_div_mul_le (p e K s : ℕ) :
 theorem exp_mul_le_kwtS {r : ℝ} {p e : ℕ} (hq : Real.exp r ≤ p / 2 ^ e) (K s : ℕ) :
     Real.exp (r * s) * 2 ^ (e * K) ≤ (kwtS p e K s : ℝ) := by
   refine le_trans ?_ (pow_div_mul_le p e K s)
-  rw [mul_comm r, Real.exp_nat_mul]
+  rw [mul_comm r, Real.exp_natCast_mul]
   gcongr
 
 /-- The separable integer weight of Kronecker slot `n`, mode `(n % W − i₀, n / W − j₀)`:
@@ -374,7 +374,7 @@ theorem evalC_exp_eq_fourierSum {P : P2} {a J W S : ℕ} (hbox : InBox P a J) (h
       fourierMode ((A : ℤ) - i₀, (B : ℤ) - j₀) θ ψ =
         Complex.exp (θ * Complex.I) ^ A * Complex.exp (ψ * Complex.I) ^ B := by
     intro A B
-    simp only [fourierMode, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    simp only [fourierMode, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     push_cast
     ring

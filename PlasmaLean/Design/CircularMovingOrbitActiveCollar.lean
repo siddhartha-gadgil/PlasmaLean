@@ -44,14 +44,14 @@ open scoped ContDiff
 variable {q : ℕ} {K : Set Space}
 
 private theorem matrix_delta (M : ℝ → ShapeCoefficient) (x : Space) (t h : ℝ) (k : ℕ) :
-    (Δ_[h]^[k] M t) x = Δ_[h]^[k] (fun z => M z x) t := by
+    (Δ_[h] ^[k] M t) x = Δ_[h] ^[k] (fun z => M z x) t := by
   induction k generalizing t with
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',fwdDiff,sub_apply,ih]
 
 private theorem outside_delta (off : ∀ t x, x ∉ K → M t x = M 0 x)
     {x : Space} (hx : x ∉ K) (t h : ℝ) (k : ℕ) (p : 0 < k) :
-    (Δ_[h]^[k] M t) x = 0 := by
+    (Δ_[h] ^[k] M t) x = 0 := by
   rw [matrix_delta]
   have e : (fun z => M z x) = fun _ => M 0 x := funext fun t => off _ _ hx
   rw [e]
@@ -72,18 +72,18 @@ theorem CollarData.of_limited {V : Set Space} (hK : IsCompact K)
     (c : LimitedProfile K (fun x t => M t x)) :
     CollarData 14 18 U S M := by
   have data (k : ℕ) (hk : k ≤ 18+1) :
-      DyCost 18 k K (fun j x => (Δ_[dyStep j]^[k] M 0) x) := by
+      DyCost 18 k K (fun j x => (Δ_[dyStep j] ^[k] M 0) x) := by
     simpa only [matrix_delta,zero_smul] using c.cost k 0 (by omega)
   have fin (k j : ℕ) (pk : 0 < k) :
-      Integrable (fun x => ‖(Δ_[dyStep j]^[k] M 0) x‖^2) volume := by
+      Integrable (fun x => ‖(Δ_[dyStep j] ^[k] M 0) x‖^2) volume := by
     apply Continuous.integrable_of_hasCompactSupport
-    · exact (Δ_[dyStep j]^[k] M 0).continuous.norm.pow _
+    · exact (Δ_[dyStep j] ^[k] M 0).continuous.norm.pow _
     · apply HasCompactSupport.of_support_subset_isCompact hK
       intro x hx
       by_contra h
       exact hx (by simp [outside_delta off h _ _ k pk])
-  have b (k j : ℕ) (pk : 0 < k) : matrixMass U (Δ_[dyStep j]^[k] M 0) ≤
-      ∫ x in K, ‖(Δ_[dyStep j]^[k] M 0) x‖^2 := by
+  have b (k j : ℕ) (pk : 0 < k) : matrixMass U (Δ_[dyStep j] ^[k] M 0) ≤
+      ∫ x in K, ‖(Δ_[dyStep j] ^[k] M 0) x‖^2 := by
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx => by
       simp [outside_delta off hx _ _ k pk])]
     exact setIntegral_le_integral (fin k j pk) (.of_forall fun _ => sq_nonneg _)

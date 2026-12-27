@@ -519,7 +519,7 @@ theorem boozerGC_trapped_until (hm : 0 < m) (hq : q ≠ 0) (hG : F.G ≠ 0) (hμ
   set f : ℝ → ℝ := fun s => ψ (Set.projIcc 0 T hT s) with hfdef
   have hψc : ContinuousOn ψ (Set.Icc 0 T) :=
     fun s hs => (h.dψ s hs).continuousAt.continuousWithinAt
-  have hfc : Continuous f := hψc.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+  have hfc : Continuous f := hψc.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
     (fun s => Subtype.mem _)
   have hfeq : ∀ s ∈ Set.Icc 0 T, f s = ψ s := fun s hs => by
     simp only [hfdef, Set.projIcc_of_mem hT hs]

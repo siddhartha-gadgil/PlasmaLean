@@ -60,7 +60,7 @@ theorem family_of_paths {uC zC uA zA : FA}
       (univ ×ˢ Icc (-cap) cap) := fun q hq => ⟨mem_univ _,hq.2⟩
   have whole : CappedFamily (fun q : Domain => field (Y q.1)) (fun q => density (Y q.1))
       (fun q => (q.2 : ℝ)) cap :=
-    ⟨base.duration,continuous_subtype_val.comp continuous_snd,
+    ⟨base.duration,continuous_subtypeVal.comp continuous_snd,
       base.field.comp pull.continuousOn maps,base.weight.comp pull.continuousOn maps,
       fun q => (sign q.1 q.2).1,fun q => (sign q.1 q.2).2.1,fun q => (sign q.1 q.2).2.2⟩
   have identify (q : Domain) (l r : ℝ) (w : LaunchWell (field (Y q.1)) 0 q.2 l r) :
@@ -136,7 +136,7 @@ theorem crossing {uC zC uA zA : FA} (family : Family uC zC uA zA)
       (fun p => value p - j p.1) (cv.sub (cj.comp continuous_fst))
       (fun φ => sub_neg.mpr (signs φ).1) (fun φ => sub_pos.mpr (signs φ).2)
   have radial : Continuous fun p : Parameter => (p.2 : ℝ) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   obtain ⟨a,ha,least⟩ := compact.exists_isMinOn conn.nonempty radial.continuousOn
   obtain ⟨b,hb,most⟩ := compact.exists_isMaxOn conn.nonempty radial.continuousOn
   let margin : ℝ := min ((a.2 : ℝ)-47/100) (239/500-(b.2 : ℝ))

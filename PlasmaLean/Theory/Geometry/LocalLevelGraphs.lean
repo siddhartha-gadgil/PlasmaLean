@@ -46,7 +46,7 @@ theorem SecantBracket.exists_graph (B : SecantBracket J a b j m) :
     intro u hu v hv huv
     exact sub_pos.mp ((mul_pos B.positive (sub_pos.mpr huv)).trans_le (B.secant x u hu v hv huv.le))
   have joint : Continuous (fun p : X × Icc a b => J p.1 p.2) := B.continuous.comp_continuous
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) (fun p => ⟨trivial, p.2.2⟩)
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)) (fun p => ⟨trivial, p.2.2⟩)
   have root (x : X) : ∃! r : Icc a b, J x r = j := by
     have hc : ContinuousOn (J x) (Icc a b) := B.continuous.comp
       (continuous_const.prodMk continuous_id).continuousOn (fun _ hr => ⟨trivial, hr⟩)
@@ -55,7 +55,7 @@ theorem SecantBracket.exists_graph (B : SecantBracket J a b j m) :
     exact ⟨⟨r, hr⟩, e, fun q eq => Subtype.ext ((mono x).injOn q.2 hr (eq.trans e.symm))⟩
   obtain ⟨u, cu, hu⟩ := PeriodicLevelGraphs.exists_continuous_root_of_unique joint
     (continuous_const (y := j)) root
-  refine ⟨fun x => u x, continuous_subtype_val.comp cu, fun x => ?_⟩
+  refine ⟨fun x => u x, continuous_subtypeVal.comp cu, fun x => ?_⟩
   have he := (hu x (u x)).mpr rfl
   change J x (u x) = j at he
   refine ⟨⟨(u x).2.1.lt_of_ne (fun eq => (B.left x).ne (eq ▸ he)),

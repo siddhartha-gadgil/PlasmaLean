@@ -31,7 +31,8 @@ theorem implicit_step {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Com
     intro y
     change (y.1,y.2+y.1 • S x-y.1 • S x) = y
     simp
-  let i := ContinuousLinearEquiv.equivOfInverse L M left right
+  let i := ContinuousLinearEquiv.ofContinuousLinearMap L M
+    (ContinuousLinearMap.ext right) (ContinuousLinearMap.ext left)
   have s : AnalyticAt ℝ (S ∘ Prod.snd) ((0:ℝ),x) := h.comp analyticAt_snd
   have a : AnalyticAt ℝ F (0,x) :=
     analyticAt_fst.prod (analyticAt_snd.sub (analyticAt_fst.smul s))

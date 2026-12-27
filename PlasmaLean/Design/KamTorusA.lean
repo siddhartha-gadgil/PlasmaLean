@@ -297,7 +297,7 @@ theorem norm_ww (θ φ : ℝ) : ‖ww θ φ‖ = 1 := by simp [ww, norm_uu, norm
 
 theorem uv_pow (i j : ℕ) (θ φ : ℝ) :
     uu θ ^ i * vv φ ^ j = ww θ φ * Complex.exp (ang i j θ φ * Complex.I) := by
-  simp only [uu, vv, ww, ← Complex.exp_nat_mul, ← Complex.exp_add, ang]
+  simp only [uu, vv, ww, ← Complex.exp_natCast_mul, ← Complex.exp_add, ang]
   congr 1; push_cast; ring
 
 theorem evalC_gridPoly (g : ℕ → ℕ → ℤ) (θ φ : ℝ) :

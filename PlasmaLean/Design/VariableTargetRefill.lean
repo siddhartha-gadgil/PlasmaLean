@@ -84,7 +84,7 @@ private theorem exp_grid {y : ℝ} (n : ℕ) (pos : 0 < (n : ℝ)) (small : y �
     ring
   have nonneg : 0 ≤ 1 - y / n := sub_nonneg.mpr ((div_le_one pos).mpr small)
   have powered := pow_le_pow_left₀ nonneg bound n
-  rw [← Real.exp_nat_mul] at powered
+  rw [← Real.exp_natCast_mul] at powered
   rwa [show (n : ℝ) * (-y / n) = -y by field_simp] at powered
 
 private theorem warm_profile {x : ℝ} (lo : 1 ≤ x) (hi : x ≤ 4) :

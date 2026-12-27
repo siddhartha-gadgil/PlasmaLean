@@ -42,7 +42,7 @@ theorem separator {lo hi target : UnitAddCircle → ℝ} (cl : Continuous lo) (c
     (p.1, lo p.1 + (hi p.1 - lo p.1) * (p.2 : ℝ))
   have cLift : Continuous lift :=
     continuous_fst.prodMk ((cl.comp continuous_fst).add (((ch.comp continuous_fst).sub
-      (cl.comp continuous_fst)).mul (continuous_subtype_val.comp continuous_snd)))
+      (cl.comp continuous_fst)).mul (continuous_subtypeVal.comp continuous_snd)))
   have inside (p : UnitAddCircle × I) : lift p ∈ strip lo hi := by
     change lo p.1 ≤ _ ∧ _ ≤ hi p.1
     constructor
@@ -94,7 +94,7 @@ theorem separator {lo hi target : UnitAddCircle → ℝ} (cl : Continuous lo) (c
     ring
   · rintro ⟨L, hL⟩
     let inc : C(A, lift '' A) := ⟨fun a => ⟨lift a.val, mem_image_of_mem _ a.property⟩,
-      (cLift.comp continuous_subtype_val).subtype_mk _⟩
+      (cLift.comp continuous_subtypeVal).subtype_mk _⟩
     exact AnnularLevelSeparator.no_angular_lift compact separates
       ⟨L.comp inc, fun a => hL (inc a)⟩
 

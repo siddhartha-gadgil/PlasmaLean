@@ -79,7 +79,7 @@ theorem arg_polar {r : ℝ} (hr : 0 < r) (α : ℝ) :
   have e : (((r * cos α : ℝ) : ℂ) + ((r * sin α : ℝ) : ℂ) * Complex.I) =
       (r : ℂ) * Complex.exp ((α : ℂ) * Complex.I) := by
     rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]; push_cast; ring
-  rw [e, Complex.arg_real_mul _ hr, Complex.arg_exp_mul_I, ← self_sub_toIocDiv_zsmul]
+  rw [e, Complex.arg_ofReal_mul hr _, Complex.arg_exp_mul_I, ← self_sub_toIocDiv_zsmul]
   refine ⟨-toIocDiv two_pi_pos (-π) α, ?_⟩
   rw [zsmul_eq_mul]; push_cast; ring
 

@@ -87,7 +87,7 @@ def TorusLinesClassified (hΨ : SolidTorusMap Ψ) (D : Set Space) (B : Space →
         ∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = torusParam Ψ (p + L u)) ∧
           (∀ u, L (u + τ) = L u + ((k₁ : ℝ), (k₂ : ℝ))) ∧
           (∀ {y : Tset Ψ} (ℓ : Path y y), (∀ t : I, (ℓ t : Space) = δ (τ * t)) →
-            H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ) =
+            H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ)) (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ) =
               FramedBoundaryTorus.torusCurveClass hΨ.frame k₁ k₂) ∧
           (k₂ = 0 → ∀ ι, ¬ HasTransform L ι) ∧
           (k₁ + hΨ.framing * k₂ = 0 → HasTransform (shear (hΨ.framing : ℝ) L) 0)
@@ -121,7 +121,7 @@ theorem MagneticTorus.torus_classification (hΨ : SolidTorusMap Ψ)
         ∃ L : ℝ → P, Continuous L ∧ L 0 = 0 ∧ (∀ u, δ u = torusParam Ψ (p + L u)) ∧
           (∀ u, L (u + τ) = L u + ((k₁ : ℝ), (k₂ : ℝ))) ∧
           (∀ {y : Tset Ψ} (ℓ : Path y y), (∀ t : I, (ℓ t : Space) = δ (τ * t)) →
-            H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ) =
+            H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ)) (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ) =
               FramedBoundaryTorus.torusCurveClass hΨ.frame k₁ k₂) ∧
           (k₂ = 0 → ∀ ι, ¬ HasTransform L ι) ∧
           (k₁ + hΨ.framing * k₂ = 0 → HasTransform (shear (hΨ.framing : ℝ) L) 0) := by
@@ -139,13 +139,13 @@ theorem MagneticTorus.torus_classification (hΨ : SolidTorusMap Ψ)
   -- the class of a loop running once around a line
   have hclass : ∀ (Γ : C(I, P)), Γ 1 - Γ 0 = ((k₁ : ℝ), (k₂ : ℝ)) → ∀ {y : Tset Ψ}
       (ℓ : Path y y), (∀ t, (ℓ t : Space) = F (Γ t)) →
-      H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ) = cls :=
+      H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ)) (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ) = cls :=
     fun Γ hΓ _ ℓ hℓ => hΨ.class_eq_torusCurveClass ℓ Γ hΓ hℓ
   -- the innermost line
   obtain ⟨p₀, ι, γ, hι, hγ, hcl, hinj, hιγ, hout⟩ :=
     hT.exists_innermost hR (hV := hV) hA hk hkA hfix
   set Γ₀ : C(I, P) := ⟨fun t => flow hV (A * t) p₀,
-    (continuous_flow_time hV p₀).comp (continuous_const.mul continuous_subtype_val)⟩
+    (continuous_flow_time hV p₀).comp (continuous_const.mul continuous_subtypeVal)⟩
   have hΓ₀ : Γ₀ 1 - Γ₀ 0 = ((k₁ : ℝ), (k₂ : ℝ)) := by
     simp [Γ₀, hkA]
   have hf1 : (fun t : I => (⟨F (Γ₀ t), hmem _⟩ : Tset Ψ)) 1 =
@@ -274,10 +274,12 @@ theorem MagneticTorus.preferred_coord_eq_zero (hΨ : SolidTorusMap Ψ)
     (ℓ : Path y y) (hℓ : ∀ t : I, (ℓ t : Space) = δ (τ * t)) :
     ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
         isZero_H₂_space).coord
-      (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ))).1 = 0 ∨
+      (H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+        (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ))).1 = 0 ∨
     ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
         isZero_H₂_space).coord
-      (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ))).2 = 0 := by
+      (H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+        (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ))).2 = 0 := by
   obtain ⟨k₁, k₂, hcase, -, hlines⟩ := hT.torus_classification hΨ hR
   obtain ⟨τ₀, hτ₀, δ₀, hδ₀0, -, -, hret₀, huniq, L, hL, hL0, hδL, hLτ, -, -, -⟩ := hlines x
   have hδe : δ = δ₀ := huniq δ hδ0 hδ

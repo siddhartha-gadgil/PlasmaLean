@@ -146,7 +146,7 @@ theorem pow_mul_exp_neg_le {x δ : ℝ} (hx : 0 ≤ x) (hδ : 0 < δ) (τ : ℕ)
     rw [e1, e2]
     exact mul_le_mul_of_nonneg_left h2 (by positivity)
   have hsplit : Real.exp (-δ * x) = Real.exp (-δ * x / τ) ^ τ := by
-    rw [← Real.exp_nat_mul]; congr 1; field_simp
+    rw [← Real.exp_natCast_mul]; congr 1; field_simp
   rw [hsplit, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) hone τ
 

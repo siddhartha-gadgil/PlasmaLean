@@ -63,7 +63,7 @@ theorem crossing_of_sector_profile {uC zC uA zA : FA} {j : Phase → ℝ} (conti
       (fun p => J p - j p.1) (cj.sub (continuous.comp continuous_fst))
       (fun φ => sub_neg.mpr (oriented φ).1) (fun φ => sub_pos.mpr (oriented φ).2)
   have radius : Continuous fun p : Parameter => (p.2 : ℝ) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   obtain ⟨a, ha, least⟩ := compact.exists_isMinOn connected.nonempty radius.continuousOn
   obtain ⟨b, hb, most⟩ := compact.exists_isMaxOn connected.nonempty radius.continuousOn
   let δ : ℝ := min ((a.2 : ℝ) - 47 / 100) (239 / 500 - (b.2 : ℝ))

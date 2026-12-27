@@ -125,13 +125,13 @@ theorem liftInner_comm (F G : LiftForm 2) : liftInner F G = liftInner G F := by
 /-- The inner product is additive in its first argument. -/
 theorem liftInner_add_left (F F' G : LiftForm 2) :
     liftInner (F + F') G = liftInner F G + liftInner F' G := by
-  simp only [liftInner_eq, ContinuousAlternatingMap.add_apply]
+  simp only [liftInner_eq, add_apply]
   ring
 
 /-- The inner product is homogeneous in its first argument. -/
 theorem liftInner_smul_left (c : ℝ) (F G : LiftForm 2) :
     liftInner (c • F) G = c * liftInner F G := by
-  simp only [liftInner_eq, ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+  simp only [liftInner_eq, smul_apply, smul_eq_mul]
   ring
 
 /-- The inner product is additive in its second argument. -/
@@ -229,7 +229,8 @@ theorem liftStar_sdPart (F : LiftForm 2) : liftStar (sdPart F) = sdPart F := by
 
 /-- The anti-self-dual part is anti-self-dual. -/
 theorem liftStar_asdPart (F : LiftForm 2) : liftStar (asdPart F) = -asdPart F := by
-  rw [asdPart, map_smul, map_sub, liftStar_liftStar, ← smul_neg, neg_sub]
+  rw [asdPart, map_smul, map_sub, liftStar_liftStar]
+  module
 
 /-- The self-dual part lies in the `+1` eigenspace of the star. -/
 theorem sdPart_mem_selfDualForms (F : LiftForm 2) : sdPart F ∈ selfDualForms :=
@@ -246,8 +247,8 @@ theorem sdPart_add_asdPart (F : LiftForm 2) : sdPart F + asdPart F = F := by
 
 /-- **`⋆F = F⁺ - F⁻`.** -/
 theorem sdPart_sub_asdPart (F : LiftForm 2) : sdPart F - asdPart F = liftStar F := by
-  rw [sdPart, asdPart, ← smul_sub, add_sub_sub_cancel, ← two_smul ℝ (liftStar F), smul_smul]
-  norm_num
+  rw [sdPart, asdPart]
+  module
 
 /-- The self-dual part vanishes exactly for anti-self-dual forms. -/
 theorem sdPart_eq_zero_iff (F : LiftForm 2) : sdPart F = 0 ↔ liftStar F = -F := by
@@ -745,7 +746,8 @@ theorem extDeriv_liftStar_eq_zero_of_antiSelfDual (hasd : ∀ q, liftStar (G q) 
     {p : LiftSpace} (hcl : extDeriv G p = 0) : extDeriv (fun q => liftStar (G q)) p = 0 := by
   have e : (fun q => liftStar (G q)) = (-1 : ℝ) • G := by
     funext q
-    rw [hasd q, Pi.smul_apply, neg_one_smul]
+    rw [hasd q, Pi.smul_apply]
+    module
   rw [e, extDeriv_smul, hcl, smul_zero]
 
 /-- A closed self-dual field of 2-forms is co-closed. -/

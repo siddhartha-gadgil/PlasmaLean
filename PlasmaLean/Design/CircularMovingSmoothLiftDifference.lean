@@ -19,7 +19,7 @@ open scoped ContDiff fwdDiff
 
 /-- Finite differences under angular translation of a collar function. -/
 def angularDifference (F : ℝ → Plane → ℂ) (d : Plane) (h : ℝ) (n : ℕ) (t : ℝ) (q : Plane) :=
-  Δ_[h]^[n] (fun z => F t (q + z • d)) 0
+  Δ_[h] ^[n] (fun z => F t (q + z • d)) 0
 
 private theorem translate_faceWave (k : FaceMode) (q d : Plane) (t : ℝ) :
     faceWave k (q+t • d) = faceWave k q *
@@ -46,7 +46,7 @@ theorem angularDifference_collar (S : Finset FaceMode) (a : FaceMode → ℂ)
     angularDifference (collar S a b) d h n =
       collar S (fun k => a k * differenceFactor d h k ^ n) b := by
   have e (r : ℝ) (q : Plane) (z : ℝ) :
-      Δ_[h]^[n] (fun t => collar S a b r (q+t • d)) z =
+      Δ_[h] ^[n] (fun t => collar S a b r (q+t • d)) z =
         collar S (fun k => a k * differenceFactor d h k ^ n) b r (q+z • d) := by
     induction n generalizing z with
     | zero => simp

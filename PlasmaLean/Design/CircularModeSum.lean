@@ -29,13 +29,13 @@ theorem mode_sum_one {σ : ℝ} (hs : 0 < σ) :
   apply HasSum.of_nat_of_neg_add_one
   · apply geo.congr_fun
     intro n
-    simp only [Int.cast_natCast, Nat.abs_cast, ← exp_nat_mul]
+    simp only [Int.cast_natCast, Nat.abs_cast, ← exp_natCast_mul]
     congr 1
     ring
   · apply (geo.mul_right (exp (-σ))).congr_fun
     intro n
     simp only [Int.cast_neg, Int.cast_add, Int.cast_natCast, Int.cast_one, abs_neg,
-      abs_of_nonneg (show (0:ℝ) ≤ n + 1 by positivity), ← exp_nat_mul, ← exp_add]
+      abs_of_nonneg (show (0:ℝ) ≤ n + 1 by positivity), ← exp_natCast_mul, ← exp_add]
     congr 1
     ring
 

@@ -19,8 +19,8 @@ open Real
 theorem extract_one {c : ℤ → ℂ} (sc : Summable c) (j : ℤ) :
     coeff1 (fun x => ∑' i, c i * Complex.exp (Complex.I * i * x)) j = c j := by
   let : Fact (0 < 2*π) := ⟨by positivity⟩
-  have h := congrFun (fourierCoeff_tsum_fourier_smul (T := 2*π) sc.norm) j
-  rw [fourierCoeff_eq_intervalIntegral _ j 0, zero_add, Complex.real_smul] at h
+  have h := congrFun (AddCircle.fourierCoeff_tsum_fourier_smul (T := 2*π) sc.norm) j
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ j 0, zero_add, Complex.real_smul] at h
   refine Eq.trans ?_ h
   simp only [coeff1, one_div, Complex.ofReal_inv, Complex.ofReal_mul, Complex.ofReal_ofNat]
   congr 1

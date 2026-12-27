@@ -26,7 +26,7 @@ open scoped RealInnerProductSpace Classical
 def squareMeasure : Measure ↥angularCell := Measure.comap Subtype.val volume
 
 instance squareFinite : IsFiniteMeasure squareMeasure := by
-  have me := MeasurableEmbedding.subtype_coe
+  have me := MeasurableEmbedding.subtypeVal
     (show MeasurableSet angularCell from measurableSet_Icc.prod measurableSet_Icc)
   constructor
   rw [squareMeasure, Measure.comap_apply _ me.injective me.measurableSet_image'

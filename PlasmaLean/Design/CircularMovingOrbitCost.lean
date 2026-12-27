@@ -102,8 +102,8 @@ variable [NormedSpace ℝ E] [NormedSpace ℝ F] [NormedSpace ℝ G]
 theorem DyCost.product (hK : IsCompact K) (m : ℕ) (M : E →L[ℝ] F →L[ℝ] G)
     (A : ℕ → Space → ℝ → E) (v : ℕ → Space → ℝ → F)
     (p : ∀ a b : ℕ, a+b=m → DyCost n k K (fun j x =>
-      M (Δ_[dyStep j]^[a] (A j x) 0) (Δ_[dyStep j]^[b] (v j x) (a • dyStep j)))) :
-    DyCost n k K (fun j x => Δ_[dyStep j]^[m] (fun t => M (A j x t) (v j x t)) 0) := by
+      M (Δ_[dyStep j] ^[a] (A j x) 0) (Δ_[dyStep j] ^[b] (v j x) (a • dyStep j)))) :
+    DyCost n k K (fun j x => Δ_[dyStep j] ^[m] (fun t => M (A j x t) (v j x t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>

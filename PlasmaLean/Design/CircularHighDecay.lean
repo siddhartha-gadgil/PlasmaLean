@@ -13,7 +13,7 @@ noncomputable section
 namespace PlasmaLean.Circular.Construction.Flow.CircleEquation
 open Real MeasureTheory AddCircle
 
-local notation "fc" => fourierCoeffOn Real.two_pi_pos
+local notation "fc" => AddCircle.fourierCoeffOn Real.two_pi_pos
 
 /-- Integration by parts once per available derivative bounds every
 nonzero Fourier coefficient with a common constant. -/

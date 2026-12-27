@@ -32,10 +32,10 @@ theorem exponential_band : 7.9e-6 < 3.6 * (Real.exp (-13) - Real.exp (-17)) := b
   have pos₁ : 0 < Real.exp 1 ^ 13 := by positivity
   have pos₂ : 0 < Real.exp 1 ^ 4 := by positivity
   have a : 1 / (2.72 : ℝ)^13 ≤ Real.exp (-13) := by
-    rw [Real.exp_neg, ← one_div, show (13 : ℝ) = (13 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+    rw [Real.exp_neg, ← one_div, show (13 : ℝ) = (13 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
     exact one_div_le_one_div_of_le pos₁ p₁
   have b : Real.exp (-4) ≤ (0.02 : ℝ) := by
-    rw [Real.exp_neg, ← one_div, show (4 : ℝ) = (4 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+    rw [Real.exp_neg, ← one_div, show (4 : ℝ) = (4 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
     exact (div_le_iff₀ pos₂).mpr (by linarith only [p₂])
   have h := mul_le_mul a (by linarith only [b] : (0.98 : ℝ) ≤ 1 - Real.exp (-4))
     (by norm_num) (Real.exp_pos _).le

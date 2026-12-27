@@ -118,7 +118,7 @@ theorem finite_gate_survival {a : ℝ} (clock : a ≤ 0.751) : 0.47 < exp (-a) :
   have one : (0.99249 : ℝ) ≤ exp (-0.751 / 100) := by
     linarith only [add_one_le_exp (-0.751 / 100 : ℝ)]
   have many := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 0.99249) one 100
-  rw [← exp_nat_mul] at many
+  rw [← exp_natCast_mul] at many
   calc (0.47 : ℝ) < 0.99249 ^ 100 := by norm_num
        _ ≤ exp (-0.751) := by
          convert many using 2

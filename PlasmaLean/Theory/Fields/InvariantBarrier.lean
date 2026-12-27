@@ -120,7 +120,7 @@ theorem abs_bounds_of_abs_deriv_le {g g' : ℝ → ℝ} {L a b : ℝ} (hab : a �
   constructor
   · -- `(|g a| e^{-L(b-a)})² ≤ g b²`
     have hsq : (|g a| * exp (-(L * (b - a)))) ^ 2 ≤ |g b| ^ 2 := by
-      rw [mul_pow, sq_abs, sq_abs, ← exp_nat_mul]
+      rw [mul_pow, sq_abs, sq_abs, ← exp_natCast_mul]
       have e1 : exp ((2 * L) * a) = exp ((2 * L) * b) * exp ((2 : ℕ) * -(L * (b - a))) := by
         rw [← exp_add]; congr 1; push_cast; ring
       rw [e1] at hlo
@@ -128,7 +128,7 @@ theorem abs_bounds_of_abs_deriv_le {g g' : ℝ → ℝ} {L a b : ℝ} (hab : a �
       nlinarith
     exact (pow_le_pow_iff_left₀ (by positivity) (abs_nonneg _) two_ne_zero).mp hsq
   · have hsq : |g b| ^ 2 ≤ (|g a| * exp (L * (b - a))) ^ 2 := by
-      rw [mul_pow, sq_abs, sq_abs, ← exp_nat_mul]
+      rw [mul_pow, sq_abs, sq_abs, ← exp_natCast_mul]
       have e1 : exp (-(2 * L) * a) = exp (-(2 * L) * b) * exp ((2 : ℕ) * (L * (b - a))) := by
         rw [← exp_add]; congr 1; push_cast; ring
       rw [e1] at hup

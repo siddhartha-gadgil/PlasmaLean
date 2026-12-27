@@ -118,7 +118,7 @@ theorem stopping_time_credit_fails {flight length horizon energy : ℝ}
     linarith only [Real.add_one_le_exp (807 / 102400)]
   have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1 + 807 / 102400) hb 32
   have hexp : Real.exp (807 / 3200) = Real.exp (807 / 102400) ^ 32 := by
-    convert Real.exp_nat_mul (807 / 102400 : ℝ) 32 using 1
+    convert Real.exp_natCast_mul 32 (807 / 102400 : ℝ) using 1
     norm_num
   have hratio : (14.65 / 11.4 : ℝ) < Real.exp (flight / length) := by
     apply lt_of_lt_of_le _ (Real.exp_le_exp.mpr hr)
@@ -139,7 +139,7 @@ theorem survival_at_eighty {flight length : ℝ} (hf : 80 ≤ flight)
   have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 34 / 33) hb 16
   have hmul : Real.exp (16 / 33) = Real.exp (1 / 33) ^ 16 := by
     simpa only [Nat.cast_ofNat, ← div_eq_mul_inv, one_div] using
-      Real.exp_nat_mul (1 / 33) 16
+      Real.exp_natCast_mul 16 (1 / 33)
   have he : (8 / 5 : ℝ) < Real.exp (16 / 33) := by
     rw [hmul]
     exact lt_of_lt_of_le (by norm_num) hp

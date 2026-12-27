@@ -64,8 +64,8 @@ theorem Enclosed.mono {y : ℝ → Plane} {a b A B : ℝ} (e : Enclosed y A B)
 theorem continuous_birth (uC zC uA zA : FA) (φ : ℝ) :
     Continuous (fun u : Radius => location uC zC uA zA u φ) := by
   have blendR (A C : ℝ) : Continuous fun u : Radius => blend u A C :=
-    ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-      (continuous_subtype_val.mul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+      (continuous_subtypeVal.mul continuous_const)
   exact continuous_cylinder (blendR _ _) continuous_const (blendR _ _)
 
 set_option maxRecDepth 12000 in

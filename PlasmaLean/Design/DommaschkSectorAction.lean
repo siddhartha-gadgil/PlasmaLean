@@ -29,14 +29,14 @@ theorem continuous_sector_birth {uC zC uA zA : FA}
     (ec : EmbeddedTorus (RofC uC) (Zof zC)) (ea : EmbeddedTorus (RofC uA) (Zof zA)) :
     Continuous fun p : Parameter => location uC zC uA zA p.2 p.1 := by
   have phase : Continuous (fun p : Parameter => ((0 : ℝ), (p.1 : ℝ))) :=
-    continuous_const.prodMk (continuous_subtype_val.comp continuous_fst)
-  have u : Continuous (fun p : Parameter => (p.2 : ℝ)) := continuous_subtype_val.comp continuous_snd
+    continuous_const.prodMk (continuous_subtypeVal.comp continuous_fst)
+  have u : Continuous (fun p : Parameter => (p.2 : ℝ)) := continuous_subtypeVal.comp continuous_snd
   have combine {f g : Parameter → ℝ} (cf : Continuous f) (cg : Continuous g) :
       Continuous fun p : Parameter => blend p.2 (f p) (g p) :=
     ((continuous_const.sub u).mul cf).add (u.mul cg)
   exact continuous_cylinder
     (combine (ec.contDiff_R.continuous.comp phase) (ea.contDiff_R.continuous.comp phase))
-    (continuous_subtype_val.comp continuous_fst)
+    (continuous_subtypeVal.comp continuous_fst)
     (combine (ec.contDiff_z.continuous.comp phase) (ea.contDiff_z.continuous.comp phase))
 
 set_option maxRecDepth 12000 in
@@ -54,7 +54,7 @@ theorem capped_sector {uC zC uA zA : FA} {Y : Parameter → ℝ → Plane}
       rfl
   have joint := TrajectoryFamily.continuousOn_of_moving_birth (V := velocity)
     (compact_window (-cap) cap) (fun _ hx => velocity_smooth (window_regular hx))
-    (continuous_subtype_val.comp continuous_fst : Continuous (fun p : Parameter => (p.1 : ℝ)))
+    (continuous_subtypeVal.comp continuous_fst : Continuous (fun p : Parameter => (p.1 : ℝ)))
     (fun p => Icc_subset_Icc (by norm_num [cap]) (by norm_num [cap]) p.1.property) cb
     (fun p t ht => (paths p).cartesian ht) (fun p t ht => point_mem ht ((paths p).region t ht))
   have reg (q : Parameter × ℝ) (hq : q ∈ (univ : Set Parameter) ×ˢ Icc (-cap) cap) :

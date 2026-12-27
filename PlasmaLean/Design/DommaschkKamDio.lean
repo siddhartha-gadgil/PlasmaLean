@@ -7,6 +7,7 @@ module
 
 public import PlasmaLean.Theory.KAM.CohomologicalLow
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Tactic.IntervalCases
 
 /-!
 # Small divisors of the Dommaschk torus A

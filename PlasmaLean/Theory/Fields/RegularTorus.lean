@@ -403,23 +403,25 @@ section Inversion
 
 /-- The derivative `v ↦ (L v, v.2)` of `p ↦ (θ p, p.2)`, invertible when `L (1, 0) ≠ 0`. -/
 def angleDerivEquiv (L : ℝ × ℝ →L[ℝ] ℝ) (hL : L (1, 0) ≠ 0) : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ) :=
-  ContinuousLinearEquiv.equivOfInverse (L.prod (ContinuousLinearMap.snd ℝ ℝ ℝ))
+  ContinuousLinearEquiv.ofContinuousLinearMap (L.prod (ContinuousLinearMap.snd ℝ ℝ ℝ))
     (((L (1, 0))⁻¹ •
       (ContinuousLinearMap.fst ℝ ℝ ℝ - L (0, 1) • ContinuousLinearMap.snd ℝ ℝ ℝ)).prod
         (ContinuousLinearMap.snd ℝ ℝ ℝ))
-    (fun v => by
-      obtain ⟨a, b⟩ := v
+    (by
+      apply ContinuousLinearMap.ext
+      rintro ⟨a, b⟩
+      ext
+      · simp [clm_pair_apply L _ b]
+        field_simp
+        ring
+      · simp)
+    (by
+      apply ContinuousLinearMap.ext
+      rintro ⟨a, b⟩
       have h := clm_pair_apply L a b
       simp only [smul_eq_mul] at h
       ext
       · simp [h]
-        field_simp
-        ring
-      · simp)
-    (fun v => by
-      obtain ⟨a, b⟩ := v
-      ext
-      · simp [clm_pair_apply L _ b]
         field_simp
         ring
       · simp)

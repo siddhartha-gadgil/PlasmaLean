@@ -83,10 +83,8 @@ theorem coeff1_psi (s t : ℂ) (c : AB) :
     (psi s t c).coeff 1 = s * c.coeff (Finsupp.single 0 1) + t * c.coeff (Finsupp.single 1 1) := by
   induction c using MvPolynomial.induction_on with
   | C a =>
-    have h0 : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 0 1 := (Finsupp.single_ne_zero.mpr one_ne_zero).symm
-    have h1 : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 1 1 := (Finsupp.single_ne_zero.mpr one_ne_zero).symm
     rw [psi_C, Polynomial.coeff_C, MvPolynomial.coeff_C, MvPolynomial.coeff_C]
-    simp [h0, h1]
+    simp
   | add p q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq]; simp; ring
   | mul_X p i _ =>
     rw [map_mul, psi_X, ← mul_assoc, Polynomial.coeff_mul_X, Polynomial.coeff_mul_C,

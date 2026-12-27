@@ -432,7 +432,7 @@ theorem ext_coeff {x y : WEll1Z2 r} (h : ∀ n, coeff x n = coeff y n) : x = y :
 /-- Coefficients of a sum. -/
 @[simp] theorem coeff_add (x y : WEll1Z2 r) (n : ℤ × ℤ) :
     coeff (x + y) n = coeff x n + coeff y n := by
-  simp only [coeff, toEll_add, lp.coeFn_add, Pi.add_apply, add_div]
+  simp only [coeff, toEll_add, FunLike.coe_add, Pi.add_apply, add_div]
 
 /-- Coefficients of zero. -/
 @[simp] theorem coeff_zero (n : ℤ × ℤ) : coeff (0 : WEll1Z2 r) n = 0 := by
@@ -441,16 +441,16 @@ theorem ext_coeff {x y : WEll1Z2 r} (h : ∀ n, coeff x n = coeff y n) : x = y :
 /-- Coefficients of a scalar multiple. -/
 @[simp] theorem coeff_smul (c : ℂ) (x : WEll1Z2 r) (n : ℤ × ℤ) :
     coeff (c • x) n = c * coeff x n := by
-  simp only [coeff, toEll_smul, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_div_assoc]
+  simp only [coeff, toEll_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_div_assoc]
 
 /-- Coefficients of a negation. -/
 @[simp] theorem coeff_neg (x : WEll1Z2 r) (n : ℤ × ℤ) : coeff (-x) n = -coeff x n := by
-  simp only [coeff, toEll_neg, lp.coeFn_neg, Pi.neg_apply, neg_div]
+  simp only [coeff, toEll_neg, FunLike.coe_neg, Pi.neg_apply, neg_div]
 
 /-- Coefficients of a difference. -/
 @[simp] theorem coeff_sub (x y : WEll1Z2 r) (n : ℤ × ℤ) :
     coeff (x - y) n = coeff x n - coeff y n := by
-  simp only [coeff, toEll_sub, lp.coeFn_sub, Pi.sub_apply, sub_div]
+  simp only [coeff, toEll_sub, FunLike.coe_sub, Pi.sub_apply, sub_div]
 
 /-- **The norm is the weighted norm of `Cohomological.lean`:** `‖x‖ = ∑ |f_n| e^{r(|k|+|m|)}`. -/
 theorem norm_eq_wnorm (x : WEll1Z2 r) : ‖x‖ = wnorm r (coeff x) := by

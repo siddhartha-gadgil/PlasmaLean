@@ -65,9 +65,9 @@ theorem restrict_gradient {S : Set Space} (sub : S ⊆ U) (v : gradientSpace U) 
   refine ⟨T v,?_⟩
   obtain ⟨z,hz,hv⟩ := mem_closure_iff_seq_limit.mp (testMap_dense U v)
   choose u hu using hz
-  have a := (continuous_subtype_val.tendsto v).comp hv
+  have a := (continuous_subtypeVal.tendsto v).comp hv
   obtain ⟨m,hm,am⟩ := (tendstoInMeasure_of_tendsto_Lp a).exists_seq_tendsto_ae
-  have b := (continuous_subtype_val.tendsto (T v)).comp
+  have b := (continuous_subtypeVal.tendsto (T v)).comp
     ((T.continuous.tendsto v).comp (hv.comp hm.tendsto_atTop))
   obtain ⟨n,hn,bn⟩ := (tendstoInMeasure_of_tendsto_Lp b).exists_seq_tendsto_ae
   have e (j : ℕ) : (T (z j)).val =ᵐ[volume.restrict S] (z j).val := by

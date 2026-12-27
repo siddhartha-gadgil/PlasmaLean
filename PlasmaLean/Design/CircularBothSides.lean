@@ -99,7 +99,7 @@ private theorem trace (conn : IsPreconnected S) (op : IsOpen U) (ne : U.Nonempty
     · filter_upwards [e.open_source.mem_nhds hx,eventually_eventually_nhds.mpr neg] with y hy h
       exact fun ys => side_closure e hy ((eq _ hy).mp ys) negative_small h
   have f : (frontier U).Nonempty := by
-    rw [nonempty_iff_ne_empty, ne_eq, frontier_eq_empty_iff]
+    rw [← ne_empty_iff_nonempty, ne_eq, frontier_eq_empty_iff]
     exact not_or.mpr ⟨ne.ne_empty,fun h => by simp [h] at notall⟩
   obtain ⟨z,hz⟩ := f
   intro x hx

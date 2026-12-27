@@ -672,7 +672,7 @@ theorem ball_estimate {B : Space → Space} {x₀ : Space} {r : ℝ} (hr : 0 < r
     have h2 : ⟪v, v⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hξ0]; norm_num
     have h3 := (abs_le.mp (abs_real_inner_le_norm v (ξ y - v))).1
     rw [hξ0, one_mul, ← dist_eq_norm] at h3
-    have h4 : (L : ℝ) * dist y x₀ ≤ L * r := mul_le_mul_of_nonneg_left hyr L.2
+    have h4 : (L : ℝ) * dist y x₀ ≤ L * r := mul_le_mul_of_nonneg_left hyr L.val_nonneg
     linarith
   have hχint : ∫ y, χ y * (1 - L * r) = 1 - L * r := by
     rw [integral_mul_const, φ.integral_normed, one_mul]

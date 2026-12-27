@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     (lt : t+n*h < r) (d : ∀ y ∈ ball (0:ℝ) r, DifferentiableAt ℝ F y) :
-    HasDerivAt (Δ_[h]^[n] F) (Δ_[h]^[n] (deriv F) t) t := by
+    HasDerivAt (Δ_[h] ^[n] F) (Δ_[h] ^[n] (deriv F) t) t := by
   induction n generalizing t with
   | zero =>
     simp only [Nat.cast_zero,zero_mul,add_zero] at lt
@@ -32,8 +32,8 @@ private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     simp only [Nat.cast_add,Nat.cast_one] at lt
     have a := ih (t := t+h) (add_nonneg ht hh) (by linarith)
     have b := ih ht (by linarith)
-    have e : HasDerivAt (fun y => Δ_[h]^[n] F (y+h))
-        (Δ_[h]^[n] (deriv F) (t+h)) t := by
+    have e : HasDerivAt (fun y => Δ_[h] ^[n] F (y+h))
+        (Δ_[h] ^[n] (deriv F) (t+h)) t := by
       simpa [Function.comp_def] using a.scomp t ((hasDerivAt_id' t).add_const h)
     exact e.sub b
 
@@ -41,7 +41,7 @@ private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
 private theorem scalar_stencil (c : ContDiffAt ℝ n F 0) :
     ∃ r : ℝ, 0 < r ∧ ∀ t h : ℝ, 0 ≤ t → 0 < h → t+n*h < r →
       ∀ L : E →L[ℝ] ℝ, ∃ u ∈ Icc t (t+n*h),
-      L (Δ_[h]^[n] F t) = h^n * L (iteratedDeriv n F u) := by
+      L (Δ_[h] ^[n] F t) = h^n * L (iteratedDeriv n F u) := by
   induction n generalizing F with
   | zero => exact ⟨1,one_pos,fun t _ _ _ _ _ => ⟨t,by simp,by simp⟩⟩
   | succ n ih =>
@@ -51,11 +51,11 @@ private theorem scalar_stencil (c : ContDiffAt ℝ n F 0) :
     intro t h ht hh lt L
     simp only [Nat.cast_add,Nat.cast_one,lt_min_iff] at lt ⊢
     have df (y : ℝ) (hy : y ∈ Icc t (t+h)) :
-        HasDerivAt (L ∘ Δ_[h]^[n] F) (L (Δ_[h]^[n] (deriv F) y)) y :=
+        HasDerivAt (L ∘ Δ_[h] ^[n] F) (L (Δ_[h] ^[n] (deriv F) y)) y :=
       L.hasFDerivAt.comp_hasDerivAt y (diff_deriv n (ht.trans hy.1) hh.le
         (show y+n*h < r by linarith [hy.2])
         (fun _ m => (show ContDiffAt ℝ (↑(n+1 : ℕ)) F _ from d m).differentiableAt (by simp)))
-    obtain ⟨y,hy,e⟩ := exists_hasDerivAt_eq_slope _ (fun z => L (Δ_[h]^[n] (deriv F) z))
+    obtain ⟨y,hy,e⟩ := exists_hasDerivAt_eq_slope _ (fun z => L (Δ_[h] ^[n] (deriv F) z))
       (lt_add_of_pos_right t hh) (fun y m => (df y m).continuousAt.continuousWithinAt)
       (fun y m => df y (Ioo_subset_Icc_self m))
     obtain ⟨u,hu,a⟩ := b y h (ht.trans hy.1.le) hh (by linarith [hy.2]) L
@@ -69,7 +69,7 @@ private theorem scalar_stencil (c : ContDiffAt ℝ n F 0) :
 holding for the top derivative near zero. The time stencil may be shifted. -/
 theorem stencil_mem {S : Set E} (cv : Convex ℝ S) (cl : IsClosed S)
     (c : ContDiffAt ℝ n F 0) (bd : ∀ᶠ t in 𝓝 (0:ℝ), iteratedDeriv n F t ∈ S) (a : ℕ) :
-    ∀ᶠ j in atTop, ((dyStep j)^n)⁻¹ • Δ_[dyStep j]^[n] F (a • dyStep j) ∈ S := by
+    ∀ᶠ j in atTop, ((dyStep j)^n)⁻¹ • Δ_[dyStep j] ^[n] F (a • dyStep j) ∈ S := by
   obtain ⟨r,pr,b⟩ := scalar_stencil c
   obtain ⟨s,ps,d⟩ := Metric.mem_nhds_iff.mp bd
   have t := dyStep_zero.const_mul ((a:ℝ)+n)

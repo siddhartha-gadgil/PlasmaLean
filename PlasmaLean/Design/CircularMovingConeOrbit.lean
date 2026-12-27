@@ -40,7 +40,7 @@ variable {U O S : Set Space} {M : ℝ → ShapeCoefficient} {a b n : ℕ}
 /-- The low-order translated increments on a set of interfaces. -/
 def CollarJet (P : AmbientShift) (U S : Set Space) (v : gradientSpace U) (b : ℕ) :=
   ∀ a : ℕ, CollarRate U S (fun j =>
-    Δ_[dyStep j]^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) b
+    Δ_[dyStep j] ^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) b
 
 theorem CollarJet.union {P : AmbientShift} {T : Set Space} {v : gradientSpace U}
     (first : CollarJet P U S v b) (second : CollarJet P U T v b) :
@@ -79,8 +79,8 @@ theorem collar_half {q : ℕ} (hq : q ≤ n)
     (low : ∀ a : ℕ, 0 < a → a ≤ q → AtOrder a (compress U M))
     (collar : ∀ a : ℕ, q < a → a ≤ n+1 → CollarMatrix U S M a)
     (mass : ∀ a : ℕ, q < a → a ≤ n → ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ j in atTop,
-      matrixMass U (Δ_[dyStep j]^[a] M 0) ≤ B * (dyStep j^a)^2)
-    (top : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j]^[n+1] M 0)))
+      matrixMass U (Δ_[dyStep j] ^[a] M 0) ≤ B * (dyStep j^a)^2)
+    (top : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j] ^[n+1] M 0)))
     (jets : ∀ b ≤ n-q, CollarJet P U S v b) :
     HalfOrbit n (fun t => P.pullGradient U t v) := by
   apply pull_half_recurrence P mu inv v (compress U M) inverse load endLoad

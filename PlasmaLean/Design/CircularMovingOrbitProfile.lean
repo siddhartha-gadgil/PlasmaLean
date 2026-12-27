@@ -28,11 +28,11 @@ structure DyProfile (q n : ℕ) (K : Set Space) (A : Space → ℝ → E) : Prop
   cont : ∀ t, Continuous (fun z => A z t)
   reg : ∀ z ∈ K, ContDiffAt ℝ q (Function.uncurry A) (z,0)
   cost : ∀ k ≤ n+1, ∀ a : ℕ, DyCost n k K
-    (fun j x => Δ_[dyStep j]^[k] (A x) (a • dyStep j))
+    (fun j x => Δ_[dyStep j] ^[k] (A x) (a • dyStep j))
 
 theorem DyProfile.low (hK : IsCompact K) (a : DyProfile q n K A)
     (hk : k ≤ q) (r : ℕ) :
-    UniformStep k K (fun j x => Δ_[dyStep j]^[k] (A x) (r • dyStep j)) :=
+    UniformStep k K (fun j x => Δ_[dyStep j] ^[k] (A x) (r • dyStep j)) :=
   uniform_delta hK a.cont (fun x hx => (a.reg x hx).of_le (by exact_mod_cast hk)) r
 
 theorem DyProfile.smooth (hK : IsCompact K) (ca : ∀ t, Continuous (fun z => A z t))
@@ -57,8 +57,8 @@ theorem DyProfile.linear (hK : IsCompact K) (M : E →L[ℝ] F)
     (a : DyProfile q n K A) : DyProfile q n K (fun x t => M (A x t)) := by
   refine ⟨fun t => M.continuous.comp (a.cont t),
     fun z hz => M.contDiff.contDiffAt.comp _ (a.reg z hz),fun k hk r => ?_⟩
-  have eq (x : Space) (h t : ℝ) : Δ_[h]^[k] (fun z => M (A x z)) t =
-      M (Δ_[h]^[k] (A x) t) := by
+  have eq (x : Space) (h t : ℝ) : Δ_[h] ^[k] (fun z => M (A x z)) t =
+      M (Δ_[h] ^[k] (A x) t) := by
     clear hk
     induction k generalizing t with
     | zero => rfl
@@ -77,8 +77,8 @@ theorem DyProfile.bilinear (hK : IsCompact K) (p : n ≤ 2*q)
     (fun j x t => A x (t+r • dyStep j)) (fun j x t => B x (t+r • dyStep j))
   simp only [fwdDiff_iter_comp_add,zero_add,← add_smul] at H
   have eq (x : Space) (z h : ℝ) :
-      Δ_[h]^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
-      Δ_[h]^[k] (fun t => M (A x t) (B x t)) z := by
+      Δ_[h] ^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
+      Δ_[h] ^[k] (fun t => M (A x t) (B x t)) z := by
     rw [fwdDiff_iter_comp_add (f := fun t => M (A x t) (B x t)),zero_add]
   simp_rw [eq] at H
   apply H
@@ -91,14 +91,14 @@ theorem DyProfile.bilinear (hK : IsCompact K) (p : n ≤ 2*q)
 
 omit [NormedSpace ℝ E] in
 private theorem delta_sub_const (v : ℝ → E) (h t : ℝ) (z : E) (k : ℕ) :
-    Δ_[h]^[k+1] (fun u => v u - z) t = Δ_[h]^[k+1] v t := by
+    Δ_[h] ^[k+1] (fun u => v u - z) t = Δ_[h] ^[k+1] v t := by
   rw [Function.iterate_succ_apply,Function.iterate_succ_apply (x := v)]
   have e : Δ_[h] (fun u => v u - z) = Δ_[h] v := by funext u; simp [fwdDiff]
   rw [e]
 
 omit [NormedSpace ℝ E] in
 private theorem delta_const_sub (v : ℝ → E) (h t : ℝ) (z : E) (k : ℕ) :
-    Δ_[h]^[k+1] (fun u => z - v u) t = -Δ_[h]^[k+1] v t := by
+    Δ_[h] ^[k+1] (fun u => z - v u) t = -Δ_[h] ^[k+1] v t := by
   induction k generalizing t with
   | zero => simp [fwdDiff]
   | succ k ih =>
@@ -107,7 +107,7 @@ private theorem delta_const_sub (v : ℝ → E) (h t : ℝ) (z : E) (k : ℕ) :
     abel
 
 private theorem delta_linear (M : E →L[ℝ] F) (v : ℝ → E) (h t : ℝ) (k : ℕ) :
-    Δ_[h]^[k] (fun u => M (v u)) t = M (Δ_[h]^[k] v t) := by
+    Δ_[h] ^[k] (fun u => M (v u)) t = M (Δ_[h] ^[k] v t) := by
   induction k generalizing t with
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,map_sub]
@@ -134,7 +134,7 @@ theorem DyProfile.solve (hK : IsCompact K) (p : n ≤ 2*q)
       let z j := r • dyStep j
       have H := DyCost.product (n := n) (k := k+1) hK (k+1) M
         (fun j x t => A x (t+z j) - A x (z j)) (fun j x t => B x (t+z j))
-      have hs : DyCost n (k+1) K (fun j x => Δ_[dyStep j]^[k+1] (fun t =>
+      have hs : DyCost n (k+1) K (fun j x => Δ_[dyStep j] ^[k+1] (fun t =>
           M (A x (t+z j) - A x (z j)) (B x (t+z j))) 0) := by
         apply H
         intro i l e

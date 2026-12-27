@@ -43,7 +43,8 @@ theorem analytic_label_inverse {X A : Label} (cx : AnalyticOnNhd ℝ X Set.univ)
     have h := d.comp z m
     rw [show e ∘ e.symm = id from funext e.apply_symm_apply] at h
     exact fun v => DFunLike.congr_fun (h.unique (hasFDerivAt_id _)) v
-  let i := ContinuousLinearEquiv.equivOfInverse L M left right
+  let i := ContinuousLinearEquiv.ofContinuousLinearMap L M
+    (ContinuousLinearMap.ext right) (ContinuousLinearMap.ext left)
   have inv : AnalyticAt ℝ e.symm z :=
     e.toOpenPartialHomeomorph.analyticAt_symm (a := z) (i := i) (Set.mem_univ _) (an _) rfl
   exact analyticAt_fst.comp inv

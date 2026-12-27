@@ -62,7 +62,7 @@ theorem triton_band : 0.30 < exp (-1 : ℝ) - exp (-3 : ℝ) := by
   have hi : exp (1 : ℝ) < 2.72 := by linarith only [exp_one_lt_d9]
   have lo : 2.7 < exp (1 : ℝ) := by linarith only [exp_one_gt_d9]
   have cube : (2.7 : ℝ) ^ 3 < exp (3 : ℝ) := by
-    rw [show (3 : ℝ) = (3 : ℕ) * (1 : ℝ) by norm_num, exp_nat_mul]
+    rw [show (3 : ℝ) = (3 : ℕ) * (1 : ℝ) by norm_num, exp_natCast_mul]
     exact pow_lt_pow_left₀ lo (by norm_num) (by norm_num)
   rw [exp_neg, exp_neg]
   have a : 0.36 < (exp (1 : ℝ))⁻¹ := (lt_inv_comm₀ (by norm_num) (exp_pos _)).mpr (by

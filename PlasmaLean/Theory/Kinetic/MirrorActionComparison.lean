@@ -35,8 +35,8 @@ theorem continuousOn_action_family {X : Type*} [TopologicalSpace X] {U : Set X} 
     ContinuousOn (fun x => action (f x) (w x) a b (g x)) U := by
   rw [continuousOn_iff_continuous_domRestrict]
   let trace : U × ℝ → X × ℝ := fun p => (p.1, projIcc a b hab p.2)
-  have ct : Continuous trace := (continuous_subtype_val.comp continuous_fst).prodMk
-    (continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd))
+  have ct : Continuous trace := (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_snd))
   have ht (p : U × ℝ) : trace p ∈ U ×ˢ Icc a b := ⟨p.1.2, (projIcc a b hab p.2).2⟩
   let density := fun (x : U) (t : ℝ) =>
     w x (projIcc a b hab t) * √(2 * (g x - f x (projIcc a b hab t)))
@@ -76,7 +76,7 @@ theorem exists_continuous_fixed_action_height {X : Type*} [TopologicalSpace X]
     hc.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd).continuousOn
       fun _ ht => ⟨trivial, ht.2⟩
   have cF : Continuous F := continuousOn_univ.mp (continuousOn_action_family hab.le
-    (continuous_subtype_val.comp continuous_snd).continuousOn (lift hf) (lift hw))
+    (continuous_subtypeVal.comp continuous_snd).continuousOn (lift hf) (lift hw))
   have roots (x : X) : ∃! h : Icc low high, F (x, h) = j := by
     obtain ⟨h, ⟨hr, he⟩, _⟩ := unique_height hab hh (restrict x hf) (restrict x hw)
       (hn x) (accessible x) (left x) (right x)
@@ -85,7 +85,7 @@ theorem exists_continuous_fixed_action_height {X : Type*} [TopologicalSpace X]
       Subtype.ext (mono.injOn k.2.1 hr.1.le (ek.trans he.symm))⟩
   obtain ⟨u, cu, hu⟩ :=
     PeriodicLevelGraphs.exists_continuous_root_of_unique cF continuous_const roots
-  refine ⟨fun x => u x, continuous_subtype_val.comp cu, fun x => ?_⟩
+  refine ⟨fun x => u x, continuous_subtypeVal.comp cu, fun x => ?_⟩
   have he := (hu x (u x)).mpr rfl
   change action (f x) (w x) a b (u x) = j at he
   refine ⟨⟨(u x).2.1.lt_of_ne (fun eq => (left x).ne (eq ▸ he)),

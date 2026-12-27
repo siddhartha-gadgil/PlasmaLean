@@ -56,7 +56,7 @@ theorem isOpen_flowBracketIn {U : Set E} (openU : IsOpen U) {V : E → E} {F : E
     ((sol p (near p)).2 t (Ioo_subset_Icc_self (room t ht))).hasDerivAt
       (Icc_mem_nhds (room t ht).1 (room t ht).2)
   have cy : ContinuousOn (fun z : P × ℝ => Y z.1 z.2) (univ ×ˢ Icc a b) :=
-    joint.comp (continuous_subtype_val.comp continuous_fst |>.prodMk continuous_snd).continuousOn
+    joint.comp (continuous_subtypeVal.comp continuous_fst |>.prodMk continuous_snd).continuousOn
       fun z hz => ⟨near z.1, Ioo_subset_Icc_self (room z.2 hz.2)⟩
   have chain {Z : ℝ → E} {t : ℝ} (hz : HasDerivAt Z (V (Z t)) t) :
       deriv (F ∘ Z) t = fderiv ℝ F (Z t) (V (Z t)) :=
@@ -87,7 +87,7 @@ theorem isOpen_flowBracketIn {U : Set E} (openU : IsOpen U) {V : E → E} {F : E
     ⟨bracket.congrOn hac.le hcb.le (fun _ ht => profile _ ht) (fun _ ht => slopes _ ht),
       fun _ ht => eq ht ▸ inside ht⟩
   let insert : P × ℝ → E × ℝ := Prod.map Subtype.val id
-  have mapping : IsOpenMap insert := isOpen_ball.isOpenMap_subtype_val.prodMap IsOpenMap.id
+  have mapping : IsOpenMap insert := isOpen_ball.isOpenMap_subtypeVal.prodMap IsOpenMap.id
   refine ⟨insert '' S, ?_, mapping _ op, ⟨(p, h), here, rfl⟩⟩
   rintro _ ⟨⟨q, k⟩, good, rfl⟩
   exact ⟨Y q, initial q, d q, good⟩

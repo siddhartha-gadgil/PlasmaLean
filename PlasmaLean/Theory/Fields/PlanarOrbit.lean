@@ -255,7 +255,7 @@ theorem exists_closed_orbit (hV : ContDiff ℝ 1 V) (hVc : HasCompactSupport V)
   have hγF : ∀ s ∈ Icc 0 L, F (γ s) = 0 := fun s hs => hF0 _ (hγC s hs)
   set tj : Fin (N + 1) → ℝ := fun j => E + (j : ℕ) * h with htj
   have htj_mem : ∀ j : Fin (N + 1), tj j ∈ Icc 0 L := fun j => by
-    have hj : ((j : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.lt_succ_iff.mp j.2
+    have hj : ((j : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.lt_succ_iff.mp j.isLt
     refine ⟨by positivity, ?_⟩
     simp only [htj, hL]
     nlinarith [show 0 ≤ h by positivity]
@@ -271,7 +271,7 @@ theorem exists_closed_orbit (hV : ContDiff ℝ 1 V) (hVc : HasCompactSupport V)
     have hqt : q ∈ t := hgt j
     have hηq := hηE q hqt
     have hjk' : ((j : ℕ) : ℝ) + 1 ≤ (k : ℕ) := by exact_mod_cast hjk
-    have hkN : ((k : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.lt_succ_iff.mp k.2
+    have hkN : ((k : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.lt_succ_iff.mp k.isLt
     have hj0 : (0 : ℝ) ≤ (j : ℕ) := by positivity
     have hh0 : 0 ≤ h := by positivity
     obtain ⟨τ₁, hτ₁, hγτ₁⟩ := hret q (htC q hqt) L γ hγ hγF (tj j)

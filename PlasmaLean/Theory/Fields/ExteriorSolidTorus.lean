@@ -221,12 +221,12 @@ theorem continuous_solidMap : Continuous (solidMap Ψ) := by
   have : solidMap Ψ ∘ Prod.map id turn = fun x : closedBall (0 : ℂ) 1 × ℝ => Ψ ((x.1 : ℂ), x.2) :=
     funext fun x => hΨ.solidMap_turn x.1 x.2
   rw [this]
-  exact hΨ.continuous.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  exact hΨ.continuous.comp ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 theorem injective_solidMap : Function.Injective (solidMap Ψ) := by
   rintro ⟨u, z⟩ ⟨u', z'⟩ h
-  obtain ⟨h1, n, hn⟩ := hΨ.inj _ _ (mem_closedBall_zero_iff.mp u.2)
-    (mem_closedBall_zero_iff.mp u'.2) h
+  obtain ⟨h1, n, hn⟩ := hΨ.inj _ _ (mem_closedBall_zero_iff.mp u.property)
+    (mem_closedBall_zero_iff.mp u'.property) h
   refine Prod.ext (Subtype.ext h1) ?_
   rw [← turn_turnLift z, ← turn_turnLift z']
   dsimp only at hn

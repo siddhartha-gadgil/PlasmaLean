@@ -371,7 +371,7 @@ theorem common_period {U : P → ℝ} {ω : P → P →L[ℝ] ℝ} (hU : ∀ p, 
     (hs₀ : s₀ ≠ 0) (hp₀ : p₀ ∈ Fix hV s₀) :
     ∃ A > 0, ∀ s p, p ∈ Fix hV s ↔ ∃ n : ℤ, s = n * A := by
   have huniv : ∀ s p, p ∈ Fix hV s → Fix hV s = univ := fun s p hp =>
-    (fix_eq_empty_or_univ hV (hopen s)).resolve_left (Set.nonempty_iff_ne_empty.mp ⟨p, hp⟩)
+    (fix_eq_empty_or_univ hV (hopen s)).resolve_left (Set.ne_empty_iff_nonempty.mpr ⟨p, hp⟩)
   let S : AddSubgroup ℝ :=
     { carrier := {s | Fix hV s = univ}
       zero_mem' := by

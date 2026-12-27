@@ -50,7 +50,7 @@ theorem series_period (a : ℕ → ℂ) : Function.Periodic (series a) (2*π) :=
   have e : wave (i+1) (2*π) = 1 := by
     unfold wave
     push_cast
-    rw [mul_assoc,← Nat.cast_add_one,Complex.exp_nat_mul]
+    rw [mul_assoc,← Nat.cast_add_one,Complex.exp_natCast_mul]
     simp [Complex.exp_two_pi_mul_I]
   rw [wave_add,e,mul_one]
 

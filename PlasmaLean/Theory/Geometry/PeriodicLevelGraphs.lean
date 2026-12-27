@@ -51,7 +51,7 @@ theorem Bracketed.exists_level_graph (h : Bracketed J lo hi turn target) :
   have unique (s : ℝ) {r : ℝ} (hr : r ∈ Icc lo hi) (he : J s r = target) : r = u s :=
     (h.monotone s).injOn hr (u s).2 (he.trans (hu s).symm)
   have hc : Continuous (fun p : ℝ × Icc lo hi => J p.1 p.2) := h.continuous.comp_continuous
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
     (fun p => ⟨trivial, p.2.2⟩)
   have cont : Continuous u := by
     apply continuous_of_isClosed_graph
@@ -64,7 +64,7 @@ theorem Bracketed.exists_level_graph (h : Bracketed J lo hi turn target) :
       · exact fun he => Subtype.ext (unique s r.2 he).symm
     rw [hg]
     exact isClosed_eq hc continuous_const
-  refine ⟨(fun s => (u s : ℝ)), continuous_subtype_val.comp cont, ?_, ?_⟩
+  refine ⟨(fun s => (u s : ℝ)), continuous_subtypeVal.comp cont, ?_, ?_⟩
   · intro s
     apply unique s (u (s + turn)).2
     exact (h.periodic _ (u (s + turn)).2 s).symm.trans (hu _)

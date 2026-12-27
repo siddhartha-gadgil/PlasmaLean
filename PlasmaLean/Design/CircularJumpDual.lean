@@ -31,7 +31,7 @@ theorem dual_lift {K : Map3} (ak : AnalyticOnNhd ℝ K univ)
     (imm : ∀ z, Function.Injective (fderiv ℝ K z)) :
     ∃ L : Plane → Momentum →L[ℝ] Space, Continuous L ∧
       ∀ (F : Label) z, L z (fderiv ℝ F z) = surfaceGrad K F z := by
-  let J := fun v : Plane => ContinuousLinearMap.smulRightL ℝ Momentum Space
+  let J := fun v : Plane => ContinuousLinearMap.smulRightL ℝ ℝ ℝ Momentum Space
     (ContinuousLinearMap.apply ℝ ℝ v)
   have cx : Continuous (surfaceGrad K Prod.fst) := continuous_iff_continuousAt.mpr
     fun z => (gradient_analytic ak (fun _ _ => analyticAt_fst) imm z trivial).continuousAt

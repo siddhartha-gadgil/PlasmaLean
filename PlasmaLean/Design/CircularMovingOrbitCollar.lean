@@ -48,18 +48,18 @@ structure CollarData (q n : ℕ) (U S : Set Space) (M : ℝ → ShapeCoefficient
   low : ∀ a : ℕ, 0 < a → a ≤ q → AtOrder a (compress U M)
   collar : ∀ a : ℕ, q < a → a ≤ n+1 → CollarMatrix U S M a
   mass : ∀ a : ℕ, q < a → a ≤ n → ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ j in atTop,
-      matrixMass U (Δ_[dyStep j]^[a] M 0) ≤ B * (dyStep j^a)^2
-  top : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j]^[n+1] M 0))
+      matrixMass U (Δ_[dyStep j] ^[a] M 0) ≤ B * (dyStep j^a)^2
+  top : Summable (fun j => ((2:ℝ)^j)^(2*n+1) * matrixMass U (Δ_[dyStep j] ^[n+1] M 0))
 
 private theorem matrix_delta (M : ℝ → ShapeCoefficient) (x : Space) (t h : ℝ) (k : ℕ) :
-    (Δ_[h]^[k] M t) x = Δ_[h]^[k] (fun z => M z x) t := by
+    (Δ_[h] ^[k] M t) x = Δ_[h] ^[k] (fun z => M z x) t := by
   induction k generalizing t with
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',fwdDiff,sub_apply,ih]
 
 private theorem outside_delta (off : ∀ t x, x ∉ K → M t x = M 0 x)
     {x : Space} (hx : x ∉ K) (t h : ℝ) (k : ℕ) (p : 0 < k) :
-    (Δ_[h]^[k] M t) x = 0 := by
+    (Δ_[h] ^[k] M t) x = 0 := by
   rw [matrix_delta]
   have e : (fun z => M z x) = fun _ => M 0 x := funext fun t => off _ _ hx
   rw [e]
@@ -80,18 +80,18 @@ theorem CollarData.of_profile (hK : IsCompact K)
     (c : DyProfile q n K (fun x t => M t x)) :
     CollarData q n U S M := by
   have data (k : ℕ) (hk : k ≤ n+1) :
-      DyCost n k K (fun j x => (Δ_[dyStep j]^[k] M 0) x) := by
+      DyCost n k K (fun j x => (Δ_[dyStep j] ^[k] M 0) x) := by
     simpa only [matrix_delta,zero_smul] using c.cost _ hk 0
   have fin (k j : ℕ) (pk : 0 < k) :
-      Integrable (fun x => ‖(Δ_[dyStep j]^[k] M 0) x‖^2) volume := by
+      Integrable (fun x => ‖(Δ_[dyStep j] ^[k] M 0) x‖^2) volume := by
     apply Continuous.integrable_of_hasCompactSupport
-    · exact (Δ_[dyStep j]^[k] M 0).continuous.norm.pow _
+    · exact (Δ_[dyStep j] ^[k] M 0).continuous.norm.pow _
     · apply HasCompactSupport.of_support_subset_isCompact hK
       intro x hx
       by_contra h
       exact hx (by simp [outside_delta off h _ _ k pk])
-  have b (k j : ℕ) (pk : 0 < k) : matrixMass U (Δ_[dyStep j]^[k] M 0) ≤
-      ∫ x in K, ‖(Δ_[dyStep j]^[k] M 0) x‖^2 := by
+  have b (k j : ℕ) (pk : 0 < k) : matrixMass U (Δ_[dyStep j] ^[k] M 0) ≤
+      ∫ x in K, ‖(Δ_[dyStep j] ^[k] M 0) x‖^2 := by
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx => by
       simp [outside_delta off hx _ _ k pk])]
     exact setIntegral_le_integral (fin k j pk) (.of_forall fun _ => sq_nonneg _)

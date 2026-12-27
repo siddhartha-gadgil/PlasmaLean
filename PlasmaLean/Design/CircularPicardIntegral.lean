@@ -28,7 +28,7 @@ theorem integration (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
   have cg (f : C(I,E)) : Continuous (G f) :=
     continuous_iff_continuousAt.mpr fun t => (d f t).continuousAt
   let J : C(I,E) →ₗ[ℝ] C(I,E) := {
-    toFun := fun f => ⟨fun u => G f u,(cg f).comp continuous_subtype_val⟩
+    toFun := fun f => ⟨fun u => G f u,(cg f).comp continuous_subtypeVal⟩
     map_add' := by
       intro f g
       apply ContinuousMap.ext

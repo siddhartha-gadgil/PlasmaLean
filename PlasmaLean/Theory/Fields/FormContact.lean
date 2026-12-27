@@ -71,8 +71,8 @@ theorem wedge12_eq_wedge (a : Form 1) (b : Form 2) :
   rw [hf, hf, hf]
   conv_rhs => rw [hp]
   simp only [map_add, map_smul, ContinuousAlternatingMap.wedge_add_left,
-    ContinuousAlternatingMap.wedge_smul_left, ContinuousAlternatingMap.add_apply,
-    ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+    ContinuousAlternatingMap.wedge_smul_left, add_apply,
+    smul_apply, smul_eq_mul]
   rw [e0, form3_swap01 _ (coordVec 0) (coordVec 1) (coordVec 2), e1,
     form3_swap12 _ (coordVec 0) (coordVec 1) (coordVec 2),
     form3_swap01 _ (coordVec 0) (coordVec 2) (coordVec 1), e2]

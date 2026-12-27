@@ -100,7 +100,7 @@ theorem family {n : ℕ} {fs bs : State} {fr br : List Step} {x : Plane} {y : �
   refine ⟨p, m, ?_, ?_, expressed⟩
   · rw [fixed]
     exact (Kinetic.MirrorHeightAction.continuous_action (by norm_num [b]) cf cw).comp
-      continuous_subtype_val
+      continuous_subtypeVal
   · rw [fixed]
     intro h j hj
     exact Kinetic.MirrorHeightAction.strictMonoOn_action (by norm_num [b]) cf cw

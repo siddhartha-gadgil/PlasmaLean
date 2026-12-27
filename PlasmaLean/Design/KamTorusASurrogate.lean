@@ -151,7 +151,7 @@ theorem coeff_gridPolyG (A B : ℕ) (g : ℕ → ℕ → ℤ) (i j : ℕ) :
   simp only [gridPolyG, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   simp only [apply_ite (fun p : Polynomial ℤ => p.coeff i), Polynomial.coeff_monomial_apply,
     Polynomial.coeff_zero]
-  simp [Finset.sum_ite_eq']
+  simp
   grind
 
 /-- Fourier coefficients of a grid polynomial. -/

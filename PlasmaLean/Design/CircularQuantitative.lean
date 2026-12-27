@@ -56,7 +56,7 @@ theorem quantitative_solver {τ : ℝ} (ht : τ ≠ 0) :
   let g := fun x => (f x : ℂ)
   have hg : ContDiff ℝ 3 g := Complex.ofRealCLM.contDiff.comp h
   have pg : Function.Periodic g (2*π) := fun x => congrArg Complex.ofReal (per x)
-  let b := fourierCoeffOn Real.two_pi_pos g
+  let b := AddCircle.fourierCoeffOn Real.two_pi_pos g
   have bd (n : ℤ) (hn : n ≠ 0) : ‖b n‖ ≤ ε / |(n:ℝ)|^3 :=
     (coeff_decay hg pg n hn).trans (div_le_div_of_nonneg_right (avg_bound h he) (by positivity))
   obtain ⟨hb,hb₁,hb₂,comb⟩ := summable_folded τ bd

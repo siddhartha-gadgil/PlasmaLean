@@ -376,7 +376,7 @@ theorem circ_mem {x : Space} (hx : x ∈ S₀) (θ : ℝ) : F.circ c (F.proj c x
       fun θ hθ => harc ⟨θ, hθ, rfl⟩
   obtain ⟨θ₀, hθ₀⟩ := F.exists_angle c x
   have hA : A = univ := (isClopen_iff.mp ⟨hclosed, hopen⟩).resolve_left
-    (Set.nonempty_iff_ne_empty.mp ⟨θ₀, by
+    (Set.ne_empty_iff_nonempty.mpr ⟨θ₀, by
       change F.circ c w θ₀ ∈ S₀
       rw [hθ₀]; exact hx⟩)
   have hθ : θ ∈ A := hA ▸ mem_univ θ

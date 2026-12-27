@@ -55,7 +55,7 @@ theorem Data.major (h : Data A f x r M) (n : ℕ) (p : U × ℂ)
   have pm := zero_lt_one.trans_le h.one
   have pr := h.rad
   have exp := Real.pow_div_factorial_le_exp n (by positivity) n
-  rw [show Real.exp n = Real.exp 1 ^ n by rw [← Real.exp_nat_mul,mul_one] ] at exp
+  rw [show Real.exp n = Real.exp 1 ^ n by rw [← Real.exp_natCast_mul,mul_one] ] at exp
   rw [term,norm_smul,norm_div,norm_pow,Complex.norm_natCast]
   refine (mul_le_mul_of_nonneg_left (h.inner_bound n y) (by positivity :
     0 ≤ ‖p.2‖^n / (n.factorial : ℝ))).trans ?_

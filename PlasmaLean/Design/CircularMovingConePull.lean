@@ -71,9 +71,9 @@ theorem pull_ae (t : ℝ) (v : gradientSpace U) :
       (P.jac t x).adjoint (v.val (P.move t x)) := by
   obtain ⟨z,hz,hv⟩ := mem_closure_iff_seq_limit.mp (testMap_dense U v)
   choose u hu using hz
-  have a := (continuous_subtype_val.tendsto v).comp hv
+  have a := (continuous_subtypeVal.tendsto v).comp hv
   obtain ⟨m,hm,am⟩ := (tendstoInMeasure_of_tendsto_Lp a).exists_seq_tendsto_ae
-  have b := (continuous_subtype_val.tendsto (P.pullGradient U t v)).comp
+  have b := (continuous_subtypeVal.tendsto (P.pullGradient U t v)).comp
     (((P.pullGradient U t).continuous.tendsto v).comp (hv.comp hm.tendsto_atTop))
   obtain ⟨n,hn,bn⟩ := (tendstoInMeasure_of_tendsto_Lp b).exists_seq_tendsto_ae
   have e (j : ℕ) : ∀ᵐ x ∂volume.restrict U, (P.pullGradient U t (z j)).val x =

@@ -56,7 +56,7 @@ open PlasmaLean.Fields PlasmaLean.Fields.Loop ContinuousLinearMap
 
 /-- `w ↦ (u ↦ ⟪w, u⟫ v)`. -/
 @[expose] def S1 (v : Space) : Space →L[ℝ] Space →L[ℝ] Space :=
-  ((smulRightL ℝ Space Space).flip v).comp (innerSL ℝ)
+  ((smulRightL ℝ ℝ ℝ Space Space).flip v).comp (innerSL ℝ)
 
 /-- `w ↦ ⟪w, v⟫ y`. -/
 @[expose] def S2 (v y : Space) : Space →L[ℝ] Space := (innerSL ℝ v).smulRight y
@@ -83,13 +83,13 @@ theorem norm_S2_le (v y : Space) : ‖S2 v y‖ ≤ ‖v‖ * ‖y‖ := by
   rw [S2, norm_smulRight_apply, innerSL_apply_norm]
 
 theorem continuous_S0 : Continuous S0 :=
-  (smulRightL ℝ ℝ Space (ContinuousLinearMap.id ℝ ℝ)).continuous
+  (smulRightL ℝ ℝ ℝ ℝ Space (ContinuousLinearMap.id ℝ ℝ)).continuous
 
 theorem continuous_S1 : Continuous S1 :=
-  (continuous_id.clm_comp continuous_const).comp (smulRightL ℝ Space Space).flip.continuous
+  (continuous_id.clm_comp continuous_const).comp (smulRightL ℝ ℝ ℝ Space Space).flip.continuous
 
 theorem continuous_S2 : Continuous fun p : Space × Space => S2 p.1 p.2 :=
-  (smulRightL ℝ Space Space).continuous₂.comp
+  (smulRightL ℝ ℝ ℝ Space Space).continuous₂.comp
     (((innerSL ℝ).continuous.comp continuous_fst).prodMk continuous_snd)
 
 /-- The Newton kernel `|r|⁻¹`. -/

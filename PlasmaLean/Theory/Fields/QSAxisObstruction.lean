@@ -216,8 +216,9 @@ theorem hessian_rank_le_one {B ξ K : Space → Space} {ψ : Space → ℝ} {T :
     rw [hev.fderiv_eq]
     exact (hcd.hasFDerivAt.smul hNd.hasFDerivAt).fderiv
   rw [hD, hc0]
-  simp only [add_apply, smul_apply, zero_smul, zero_add]
-  simp only [ContinuousLinearMap.smulRight_apply]
+  change cross ((0 : ℝ) • fderiv ℝ N x₀ v + fderiv ℝ c x₀ v • N x₀)
+    ((0 : ℝ) • fderiv ℝ N x₀ w + fderiv ℝ c x₀ w • N x₀) = 0
+  simp only [zero_smul, zero_add]
   exact cross_smul_smul_self _ _ _
 
 end PlasmaLean.Fields.QSRank

@@ -130,7 +130,7 @@ theorem first_refresh_fraction {age : ℝ} (upper : age ≤ 1.5) :
   have h3 : Real.exp 1 ^ 3 < (2.72 : ℝ) ^ 3 := by
     apply pow_lt_pow_left₀ (by linarith only [Real.exp_one_lt_d9]) (Real.exp_pos _).le (by norm_num)
   have eq : Real.exp 1.5 ^ 2 = Real.exp 1 ^ 3 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     norm_num
   have small : Real.exp age ≤ 5 := by
     apply (Real.exp_le_exp.mpr upper).trans

@@ -243,7 +243,7 @@ theorem coil_stellarator_confined_one {a η : ℝ} (ha1 : 1 / 10 < a) (ha2 : a �
 theorem vacuumField_zero {U : Set Space} (hU : IsOpen U) : VacuumField U (fun _ => 0) := by
   refine ⟨hU, contDiffOn_const, fun x _ => ?_, fun x _ => ?_⟩
   · simp [fieldDiv, divOp]
-  · simp only [fieldCurl, fderiv_fun_const, Pi.zero_apply]
+  · simp only [fieldCurl, fderiv_fun_const]
     ext i; fin_cases i <;> simp [curlOp]
 
 /-- **Finite families of closed `C¹` filaments** avoiding an open set `U` give a vacuum field on

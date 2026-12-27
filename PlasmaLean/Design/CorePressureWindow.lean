@@ -44,14 +44,14 @@ theorem gamma_density_square {z : ℝ} (hz : 0 ≤ z) :
   have tangent : 2 * z / 3 ≤ Real.exp x := by
     linarith only [Real.add_one_le_exp x, show x = 2 * z / 3 - 1 from rfl]
   have cube := pow_le_pow_left₀ (show 0 ≤ 2 * z / 3 by positivity) tangent 3
-  rw [← Real.exp_nat_mul] at cube
+  rw [← Real.exp_natCast_mul] at cube
   have weight := mul_le_mul_of_nonneg_right cube (Real.exp_pos (-2 * z)).le
   rw [← Real.exp_add] at weight
   norm_num at weight
   rw [show (3 : ℝ) * x + -(2 * z) = -3 by dsimp [x]; ring] at weight
   have low : (20.06 : ℝ) < Real.exp 3 := by
     have h := pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num : 3 ≠ 0)
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     norm_num at h ⊢
     linarith
   have inv : Real.exp (-3) < (1 : ℝ) / 20.06 := by
@@ -77,7 +77,7 @@ theorem gamma_density_tail {a z : ℝ} (warm : 1.5 ≤ a) (order : a ≤ z) :
   have tan : z / a ≤ Real.exp (z / a - 1) := by
     linarith only [Real.add_one_le_exp (z / a - 1)]
   have cube := pow_le_pow_left₀ (by linarith : 0 ≤ z / a) tan 3
-  rw [← Real.exp_nat_mul] at cube
+  rw [← Real.exp_natCast_mul] at cube
   have trim : 3 * (z / a - 1) ≤ 2 * z - 2 * a := by
     have cancel : a * (z / a) = z := by field_simp
     nlinarith only [mul_nonneg (show 0 ≤ 2 * a - 3 by linarith) (sub_nonneg.mpr ratio), cancel]

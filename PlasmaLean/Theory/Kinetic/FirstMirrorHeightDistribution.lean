@@ -37,7 +37,7 @@ theorem measurable_good_heights {f g : ℝ → ℝ} {a b c d L U : ℝ}
     · rintro ⟨h,ok,eq⟩
       exact ⟨h,eq,ok⟩
   rw [equal]
-  exact (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image' ms
+  exact (MeasurableEmbedding.subtypeVal measurableSet_Icc).measurableSet_image' ms
 
 /-- Lebesgue measure conditioned on the closed height band. -/
 def uniformHeight (L U : ℝ) : Measure ℝ := ProbabilityTheory.cond volume (Icc L U)

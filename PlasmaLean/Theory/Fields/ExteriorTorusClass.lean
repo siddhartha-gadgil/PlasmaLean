@@ -63,17 +63,17 @@ def loopI {X : Type*} [TopologicalSpace X] (f : I → X) (hf : Continuous f) (h 
 
 /-- In a simply connected space every loop is null-homologous. -/
 theorem loopClass_eq_zero {X : Type} [TopologicalSpace X] [SimplyConnectedSpace X] {x : X}
-    (γ : Path x x) : loopClass (X := TopCat.of X) γ = 0 := by
+    (γ : Path x x) : loopClass ℤ (X := TopCat.of X) γ = 0 := by
   have h := SimplyConnectedSpace.paths_homotopic γ (Path.refl x)
-  rw [← loopClass_refl (X := TopCat.of X) x]
+  rw [← loopClass_refl ℤ (X := TopCat.of X) x]
   exact (loopClass_eq_iff (X := TopCat.of X) _ _).2
-    (pathChain_sub_mem_boundaries₁_of_homotopy h.some)
+    (pathChain_sub_mem_boundaries₁_of_homotopy ℤ h.some)
 
 /-- A loop that factors through a simply connected space is null-homologous. -/
 theorem homology_loopClass_eq_zero {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [SimplyConnectedSpace X] (g : C(X, Y)) {x : X} (γ : Path x x) {y : Y} (ℓ : Path y y)
     (h : ∀ t, ℓ t = g (γ t)) :
-    H₁AddEquivHomology (TopCat.of Y) (loopClass (X := TopCat.of Y) ℓ) = 0 := by
+    H₁AddEquivHomology ℤ (TopCat.of Y) (loopClass ℤ (X := TopCat.of Y) ℓ) = 0 := by
   rw [loopClass_eq_of_apply_eq (X := TopCat.of Y) ℓ (γ.map g.continuous) h,
     ← singularHomologyMap_loopClass, loopClass_eq_zero, map_zero, map_zero]
 
@@ -93,9 +93,9 @@ instance : DiscreteTopology lattice := by
     simp only [mem_singleton_iff, mem_preimage, mem_ball_zero_iff]
     constructor
     · rintro rfl; simp
-    · intro hx; exact Subtype.ext (latt_eq_zero x.2 hx)
+    · intro hx; exact Subtype.ext (latt_eq_zero x.property hx)
   rw [this]
-  exact isOpen_ball.preimage continuous_subtype_val
+  exact isOpen_ball.preimage continuous_subtypeVal
 
 /-- The parameter torus `ℝ² / ℤ²`. -/
 abbrev TorusQ : Type := AddAction.orbitRel.Quotient lattice P
@@ -116,8 +116,8 @@ theorem loopClass_eq_of_lift {Y : Type} [TopologicalSpace Y] (h : C(TorusQ, Y)) 
     (ℓ : Path y y) (ℓ' : Path y' y') (Γ Γ' : C(I, P)) (hd : Γ 1 - Γ 0 ∈ latt)
     (hd' : Γ 1 - Γ 0 = Γ' 1 - Γ' 0) (hℓ : ∀ t, ℓ t = h (tq (Γ t)))
     (hℓ' : ∀ t, ℓ' t = h (tq (Γ' t))) :
-    H₁AddEquivHomology (TopCat.of Y) (loopClass (X := TopCat.of Y) ℓ) =
-      H₁AddEquivHomology (TopCat.of Y) (loopClass (X := TopCat.of Y) ℓ') := by
+    H₁AddEquivHomology ℤ (TopCat.of Y) (loopClass ℤ (X := TopCat.of Y) ℓ) =
+      H₁AddEquivHomology ℤ (TopCat.of Y) (loopClass ℤ (X := TopCat.of Y) ℓ') := by
   have hd2 : Γ' 1 - Γ' 0 ∈ latt := hd' ▸ hd
   set γ := loopI (fun t => tq (Γ t)) (continuous_tq.comp Γ.continuous) (tq_eq hd)
   set γ' := loopI (fun t => tq (Γ' t)) (continuous_tq.comp Γ'.continuous) (tq_eq hd2)
@@ -170,7 +170,7 @@ noncomputable def torusQMap : C(TorusQ, Tset Ψ) where
     rw [← hg]
     change torusParam Ψ ((g : P) + y) = torusParam Ψ y
     rw [add_comm]
-    exact hΨ.periodic_torusParam y g g.2)
+    exact hΨ.periodic_torusParam y g g.property)
   continuous_toFun := Continuous.quotient_lift
     (Continuous.subtype_mk hΨ.contDiff_torusParam.continuous _) _
 
@@ -181,7 +181,7 @@ theorem torusQMap_tq (x : P) :
 displacement `(k₁, k₂)` has the class of the `(k₁, k₂)` curve of the framing. -/
 theorem class_eq_torusCurveClass {y : Tset Ψ} (ℓ : Path y y) (Γ : C(I, P)) {k₁ k₂ : ℤ}
     (hd : Γ 1 - Γ 0 = ((k₁ : ℝ), (k₂ : ℝ))) (hℓ : ∀ t, (ℓ t : Space) = torusParam Ψ (Γ t)) :
-    H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ) =
+    H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ)) (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ) =
       FramedBoundaryTorus.torusCurveClass hΨ.frame k₁ k₂ := by
   rw [FramedBoundaryTorus.torusCurveClass_def]
   refine loopClass_eq_of_lift hΨ.torusQMap ℓ _ Γ
@@ -224,7 +224,7 @@ theorem coreProj_torusCurveClass (p q : ℤ) :
   change hΨ.coreProj ⟨(hΨ.frame (torusCurve p q t) : Space), _⟩ = torusCurve 0 q t
   have h := IsSolidTorusNeighborhood.coe_exteriorFrontierHomeomorph_apply
     hΨ.isSolidTorusNeighborhood (torusCurve p q t)
-  have : (⟨(hΨ.frame (torusCurve p q t) : Space), hΨ.T_subset_V (hΨ.frame _).2⟩ : Vset Ψ) =
+  have : (⟨(hΨ.frame (torusCurve p q t) : Space), hΨ.T_subset_V (hΨ.frame _).property⟩ : Vset Ψ) =
       ⟨solidMap Ψ (SolidTorus.boundaryInclusion (torusCurve p q t)), mem_range_self _⟩ :=
     Subtype.ext h
   rw [this, coreProj_solidMap, SolidTorus.boundaryInclusion_snd]
@@ -342,9 +342,11 @@ theorem disc_cases {γ : ℝ → ℂ} {ι : ℂ → Space} (hγ : Continuous γ)
     (hout : ∀ z ∈ filledHull (γ '' Icc 0 1), z ∉ γ '' Icc 0 1 → ι z ∉ Tset Ψ)
     {y : Tset Ψ} (ℓ : Path y y) (hℓ : ∀ t : I, (ℓ t : Space) = ι (γ t)) :
     singularHomologyMap ℤ 1 hΨ.inclTV
-        (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ)) = 0 ∨
+        (H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+          (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ)) = 0 ∨
       singularHomologyMap ℤ 1 hΨ.inclTE
-        (H₁AddEquivHomology (TopCat.of (Tset Ψ)) (loopClass (X := TopCat.of (Tset Ψ)) ℓ)) = 0 := by
+        (H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+          (loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ)) = 0 := by
   set C := γ '' Icc 0 1
   have hJ : IsJordanCurve C := isJordanCurve_image_Icc zero_lt_one hγ.continuousOn hcl.symm hinj
   have : SimplyConnectedSpace (filledHull C) := by
@@ -355,9 +357,9 @@ theorem disc_cases {γ : ℝ → ℂ} {ι : ℂ → Space} (hγ : Continuous γ)
     have := eB.symm.contractibleSpace
     infer_instance
   have hγC : ∀ t : I, γ t ∈ filledHull C := fun t =>
-    subset_filledHull ⟨t, ⟨t.2.1, t.2.2⟩, rfl⟩
+    subset_filledHull ⟨t, t.property, rfl⟩
   let f : I → filledHull C := fun t => ⟨γ t, hγC t⟩
-  have hf : Continuous f := (hγ.comp continuous_subtype_val).subtype_mk _
+  have hf : Continuous f := (hγ.comp continuous_subtypeVal).subtype_mk _
   have hf1 : f 1 = f 0 := Subtype.ext (by simpa [f] using hcl)
   set U := openSolid Ψ
   have hUo : IsOpen U := hΨ.isSolidTorusNeighborhood.isOpen_image
@@ -368,9 +370,9 @@ theorem disc_cases {γ : ℝ → ℂ} {ι : ℂ → Space} (hγ : Continuous γ)
     · rw [h1, hcl]
       have := hℓ 0
       simp only [Set.Icc.coe_zero] at this
-      rw [← this]; exact (ℓ 0).2
+      rw [← this]; exact (ℓ 0).property
     · have := hℓ ⟨s, hs.1, hs.2⟩
-      rw [← this]; exact (ℓ _).2
+      rw [← this]; exact (ℓ _).property
   set S := ι '' (filledHull C \ C)
   have hS : IsPreconnected S := hJ.isConnected_filledHull_sdiff.isPreconnected.image ι
     hι.continuousOn
@@ -389,7 +391,7 @@ theorem disc_cases {γ : ℝ → ℂ} {ι : ℂ → Space} (hγ : Continuous γ)
       · exact hΨ.T_subset_V (hιC z hzC)
       · obtain ⟨x, -, hx⟩ := hSU ⟨z, ⟨hz, hzC⟩, rfl⟩
         exact ⟨x, hx⟩
-    let j : C(filledHull C, Vset Ψ) := ⟨fun z => ⟨ι z, hV z z.2⟩, by fun_prop⟩
+    let j : C(filledHull C, Vset Ψ) := ⟨fun z => ⟨ι z, hV z z.property⟩, by fun_prop⟩
     rw [singularHomologyMap_loopClass]
     exact homology_loopClass_eq_zero j (loopI f hf hf1) _ fun t => Subtype.ext (hℓ t)
   · right
@@ -397,7 +399,7 @@ theorem disc_cases {γ : ℝ → ℂ} {ι : ℂ → Space} (hγ : Continuous γ)
       by_cases hzC : z ∈ C
       · exact hΨ.T_subset_E (hιC z hzC)
       · exact fun hU => hSE ⟨z, ⟨hz, hzC⟩, rfl⟩ (subset_closure hU)
-    let j : C(filledHull C, Eset Ψ) := ⟨fun z => ⟨ι z, hE z z.2⟩, by fun_prop⟩
+    let j : C(filledHull C, Eset Ψ) := ⟨fun z => ⟨ι z, hE z z.property⟩, by fun_prop⟩
     rw [singularHomologyMap_loopClass]
     exact homology_loopClass_eq_zero j (loopI f hf hf1) _ fun t => Subtype.ext (hℓ t)
 

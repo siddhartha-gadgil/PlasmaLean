@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     (lt : t+n*h < r) (d : ∀ y ∈ ball (0:ℝ) r, DifferentiableAt ℝ F y) :
-    HasDerivAt (Δ_[h]^[n] F) (Δ_[h]^[n] (deriv F) t) t := by
+    HasDerivAt (Δ_[h] ^[n] F) (Δ_[h] ^[n] (deriv F) t) t := by
   induction n generalizing t with
   | zero =>
     simp only [Nat.cast_zero,zero_mul,add_zero] at lt
@@ -32,15 +32,15 @@ private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     simp only [Nat.cast_add,Nat.cast_one] at lt
     have a := ih (t := t+h) (add_nonneg ht hh) (by linarith)
     have b := ih ht (by linarith)
-    have e : HasDerivAt (fun y => Δ_[h]^[n] F (y+h))
-        (Δ_[h]^[n] (deriv F) (t+h)) t := by
+    have e : HasDerivAt (fun y => Δ_[h] ^[n] F (y+h))
+        (Δ_[h] ^[n] (deriv F) (t+h)) t := by
       simpa [Function.comp_def] using a.scomp t ((hasDerivAt_id' t).add_const h)
     exact e.sub b
 
 /-- A bound uniform over all stencils to the right of zero within a fixed interval. -/
 theorem local_difference (c : ContDiffAt ℝ n F 0) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ ∀ t h : ℝ, 0 ≤ t → 0 ≤ h → t+n*h < r →
-      ‖Δ_[h]^[n] F t‖ ≤ C * h^n := by
+      ‖Δ_[h] ^[n] F t‖ ≤ C * h^n := by
   induction n generalizing F with
   | zero =>
     obtain ⟨r,pr,b⟩ := Metric.mem_nhds_iff.mp (c.continuousAt.norm.eventually
@@ -57,10 +57,10 @@ theorem local_difference (c : ContDiffAt ℝ n F 0) :
     intro t h ht hh lt
     simp only [Nat.cast_add,Nat.cast_one,lt_min_iff] at lt
     have df (y : ℝ) (hy : y ∈ Icc t (t+h)) :
-        HasDerivWithinAt (Δ_[h]^[n] F) (Δ_[h]^[n] (deriv F) y) (Icc t (t+h)) y :=
+        HasDerivWithinAt (Δ_[h] ^[n] F) (Δ_[h] ^[n] (deriv F) y) (Icc t (t+h)) y :=
       (diff_deriv n (ht.trans hy.1) hh (show y+n*h < r by linarith [hy.2])
         (fun _ m => (show ContDiffAt ℝ (↑(n+1 : ℕ)) F _ from d m).differentiableAt (by simp))).hasDerivWithinAt
-    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h]^[n] (deriv F) y‖ ≤ C * h^n :=
+    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h] ^[n] (deriv F) y‖ ≤ C * h^n :=
       b y h (ht.trans hy.1) hh (by linarith [hy.2])
     have le := le_add_of_nonneg_right (a := t) hh
     have a := (convex_Icc t (t+h)).norm_image_sub_le_of_norm_hasDerivWithin_le df bd
@@ -81,12 +81,12 @@ theorem dyStep_zero : Tendsto dyStep atTop (𝓝 0) := by
 The finitely many stencils outside the regularity neighborhood are absorbed
 in the constant. -/
 theorem dyadic_difference (c : ContDiffAt ℝ n F 0) (a : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j, ‖Δ_[dyStep j]^[n] F (a • dyStep j)‖ ≤ C * dyStep j ^ n := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j, ‖Δ_[dyStep j] ^[n] F (a • dyStep j)‖ ≤ C * dyStep j ^ n := by
   obtain ⟨r,C,pr,pc,b⟩ := local_difference c
   have t := (dyStep_zero.const_mul ((a:ℝ)+n))
   rw [mul_zero] at t
   obtain ⟨N,hN⟩ := eventually_atTop.1 (t.eventually (gt_mem_nhds pr))
-  let y (j : ℕ) := ‖Δ_[dyStep j]^[n] F (a • dyStep j)‖ / dyStep j ^ n
+  let y (j : ℕ) := ‖Δ_[dyStep j] ^[n] F (a • dyStep j)‖ / dyStep j ^ n
   let M := ∑ j ∈ Finset.range N, y j
   refine ⟨max C M,pc.trans (le_max_left _ _),?_⟩
   intro j
@@ -103,7 +103,7 @@ theorem dyadic_difference (c : ContDiffAt ℝ n F 0) (a : ℕ) :
 theorem half_orbit_smooth (c : ContDiffAt ℝ (↑(n+1 : ℕ)) F 0) : HalfOrbit n F := by
   obtain ⟨C,_,h⟩ := dyadic_difference c 0
   simp only [zero_smul] at h
-  exact SquareSteps.of_power (x := fun j => Δ_[dyStep j]^[n+1] F 0) h
+  exact SquareSteps.of_power (x := fun j => Δ_[dyStep j] ^[n+1] F 0) h
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
@@ -112,11 +112,11 @@ derivatives on each factor. -/
 theorem dyadic_product {a b : ℕ} {A : ℝ → E →L[ℝ] G}
     (dA : ContDiffAt ℝ a A 0) (dv : ContDiffAt ℝ b F 0) :
     ∃ C : ℝ, ∀ j,
-      ‖(Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] F (a • dyStep j))‖ ≤ C * dyStep j ^ (a+b) := by
+      ‖(Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] F (a • dyStep j))‖ ≤ C * dyStep j ^ (a+b) := by
   obtain ⟨C,pc,x⟩ := dyadic_difference dA 0
   obtain ⟨D,_,y⟩ := dyadic_difference dv a
   simp only [zero_smul] at x
-  refine ⟨C*D,fun j => ((Δ_[dyStep j]^[a] A 0).le_opNorm _).trans ?_⟩
+  refine ⟨C*D,fun j => ((Δ_[dyStep j] ^[a] A 0).le_opNorm _).trans ?_⟩
   have p := dyStep_pos j
   rw [pow_add,mul_mul_mul_comm]
   exact mul_le_mul (x j) (y j) (norm_nonneg _) (by positivity)

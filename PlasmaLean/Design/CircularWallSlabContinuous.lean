@@ -35,7 +35,7 @@ theorem slab_continuous {δ : ℝ} (pd : 0 < δ) {F : BoxPoint → ℝ}
     exact fun p => ⟨⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩, p.1.property⟩
   rw [continuousOn_iff_continuous_domRestrict]
   convert intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-    (a₀ := 0) (μ := volume) cg (ch.comp continuous_subtype_val) using 1
+    (a₀ := 0) (μ := volume) cg (ch.comp continuous_subtypeVal) using 1
   funext q
   apply intervalIntegral.integral_congr
   intro t ht

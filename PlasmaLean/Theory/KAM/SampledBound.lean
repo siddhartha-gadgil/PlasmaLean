@@ -61,7 +61,7 @@ theorem weight_le_box {r E : ℝ} (hr : 0 ≤ r) (hE : Real.exp r ≤ E) {K₁ K
     push_cast; linarith
   calc Real.exp (r * (|(n.1 : ℝ)| + |(n.2 : ℝ)|)) ≤ Real.exp (r * ((K₁ + K₂ : ℕ) : ℝ)) :=
         Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left h1 hr)
-    _ = Real.exp r ^ (K₁ + K₂) := by rw [mul_comm, Real.exp_nat_mul]
+    _ = Real.exp r ^ (K₁ + K₂) := by rw [mul_comm, Real.exp_natCast_mul]
     _ ≤ E ^ (K₁ + K₂) := pow_le_pow_left₀ (Real.exp_pos r).le hE _
 
 theorem card_box (K₁ K₂ : ℕ) : (box K₁ K₂).card = (2 * K₁ + 1) * (2 * K₂ + 1) := by

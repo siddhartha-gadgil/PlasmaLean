@@ -7,7 +7,7 @@ module
 
 public import PlasmaLean.Theory.Fields.RegularTorus
 public import PlasmaLean.Theory.Fields.PlaneAngleLift
-public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan
+public import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Jordan.Basic
 public import TauCeti.Analysis.Contour.Winding.Number.Degree
 
 /-!
@@ -70,11 +70,11 @@ theorem lift_sub_eq_of_simple {γ : ℝ → ℂ} {z : ℂ} {θ : ℝ → ℝ} (h
   have h2mem : 2 * π ∈ Icc 0 (2 * π) := ⟨hpi.le, le_rfl⟩
   let P : Path (γ 0) (γ 0) :=
     { toFun := fun t => c₁ t
-      continuous_toFun := hc₁d.continuous.comp continuous_subtype_val
+      continuous_toFun := hc₁d.continuous.comp continuous_subtypeVal
       source' := by simp [hc₁]
       target' := by simp [hc₁, hcl] }
   have hθ₁ : Continuous fun t : unitInterval => θ (2 * π * t) :=
-    hθc.comp (continuous_const.mul continuous_subtype_val)
+    hθc.comp (continuous_const.mul continuous_subtypeVal)
   let p : Path (Circle.exp (θ 0)) (Circle.exp (θ 0)) :=
     { toFun := fun t => Circle.exp (θ (2 * π * t))
       continuous_toFun := Circle.exp.continuous.comp hθ₁
@@ -86,31 +86,16 @@ theorem lift_sub_eq_of_simple {γ : ℝ → ℂ} {z : ℂ} {θ : ℝ → ℝ} (h
   have hext : ∀ t ∈ Icc (0 : ℝ) 1, P.extend t = c₁ t := fun t ht => by
     rw [Path.extend_apply P ht]
     rfl
-  have hPC1 : TauCeti.IsPiecewiseC1On P.extend 0 1 := by
-    refine TauCeti.isPiecewiseC1On_iff.mpr
-      ⟨P.continuous_extend.continuousOn, ∅, by simp, fun c d hcd _ => ?_⟩
-    refine hc₁d.contDiffOn.congr fun t ht => hext t ?_
-    have := hcd ht
-    rwa [uIcc_of_le zero_le_one] at this
-  have havoid : ∀ t : unitInterval, P t ≠ z := fun t h =>
-    hz ⟨_, hmap t t.2, h⟩
+  have hac : AbsolutelyContinuousOnInterval c₁ 0 1 :=
+    hc₁d.contDiffOn.absolutelyContinuousOnInterval
   have hp : ∀ t : unitInterval, (p t : ℂ) = (P t - z) / (‖P t - z‖ : ℂ) := fun t => by
     change (Circle.exp (θ (2 * π * t)) : ℂ) = (c₁ t - z) / (‖c₁ t - z‖ : ℂ)
-    rw [Circle.coe_exp, hdir _ (hmap t t.2)]
-  have hdeg := windingNumber_eq_degree_of_eq_div_norm P p hPC1 havoid hp
+    rw [Circle.coe_exp, hdir _ (hmap t t.property)]
+  have hdeg := windingNumber_eq_degree_of_eq_div_norm P p
+    (hac.congr fun t ht => (hext t (by rwa [uIcc_of_le zero_le_one] at ht)).symm) hp
   have hsub := Circle.sub_eq_degree_mul p hθ₁ fun _ => rfl
   simp only [Set.Icc.coe_one, Set.Icc.coe_zero, mul_one, mul_zero] at hsub
   -- the Jordan index theorem for `c₁`
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (hc₁d.continuous_deriv le_rfl).continuousOn (s := Icc (0 : ℝ) 1)
-  have hlip : LipschitzOnWith (Real.toNNReal C) c₁ (uIcc 0 1) := by
-    refine Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le (convex_uIcc 0 1)
-      (fun t _ => ((hc₁d.differentiable one_ne_zero) t).hasDerivAt.hasDerivWithinAt)
-      fun t ht => ?_
-    rw [← NNReal.coe_le_coe, coe_nnNorm]
-    rw [uIcc_of_le zero_le_one] at ht
-    exact (hC t ht).trans (Real.le_coe_toNNReal C)
-  have hac := hlip.absolutelyContinuousOnInterval
   have hcl₁ : c₁ 0 = c₁ 1 := by simp [hc₁, hcl]
   have hinj₁ : InjOn c₁ (Ico 0 1) := fun s hs t ht h => by
     have hs' : 2 * π * s ∈ Ico 0 (2 * π) := ⟨by nlinarith [hs.1], by nlinarith [hs.2]⟩

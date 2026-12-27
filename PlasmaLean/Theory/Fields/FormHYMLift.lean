@@ -113,14 +113,14 @@ theorem hymLiftAt_apply (b : Form 2) (u v : Space) (s t : ℝ) :
 theorem hymLiftAt_add (a b : Form 2) : hymLiftAt (a + b) = hymLiftAt a + hymLiftAt b := by
   apply liftForm2_ext
   intro u v s t
-  simp only [ContinuousAlternatingMap.add_apply, hymLiftAt_apply, map_add]
+  simp only [add_apply, hymLiftAt_apply, map_add]
   ring
 
 /-- The lift at one point commutes with scalar multiplication. -/
 theorem hymLiftAt_smul (c : ℝ) (b : Form 2) : hymLiftAt (c • b) = c • hymLiftAt b := by
   apply liftForm2_ext
   intro u v s t
-  simp only [ContinuousAlternatingMap.smul_apply, hymLiftAt_apply, map_smul, smul_eq_mul]
+  simp only [smul_apply, hymLiftAt_apply, map_smul, smul_eq_mul]
   ring
 
 /-- The lift at one point as a continuous linear map `Form 2 →L[ℝ] LiftForm 2`. -/

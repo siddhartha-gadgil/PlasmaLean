@@ -63,8 +63,8 @@ private theorem product_component {n : ℕ} (hs : 5 ≤ n+1)
 private theorem product_rule {n : ℕ} {r : ℝ} (s : ℕ)
     (v : ℕ → BoxPoint → ℝ → ℝ) (w : ℕ → BoxPoint → ℝ → Space)
     (p : ∀ a b : ℕ, a+b=s → BoxSquare n r (fun j q =>
-      (Δ_[dyStep j]^[b] (v j q) 0) • (Δ_[dyStep j]^[a] (w j q) (b • dyStep j)))) :
-    BoxSquare n r (fun j q => Δ_[dyStep j]^[s] (fun t => v j q t • w j q t) 0) := by
+      (Δ_[dyStep j] ^[b] (v j q) 0) • (Δ_[dyStep j] ^[a] (w j q) (b • dyStep j)))) :
+    BoxSquare n r (fun j q => Δ_[dyStep j] ^[s] (fun t => v j q t • w j q t) 0) := by
   induction s generalizing v w with
   | zero => simpa using p 0 0 rfl
   | succ s ih =>
@@ -85,7 +85,7 @@ private theorem product_rule {n : ℕ} {r : ℝ} (s : ℕ)
     exact x.add y
 
 private theorem real_diff (F : ℝ → ℂ) (h : ℝ) (n : ℕ) (t : ℝ) :
-    Δ_[h]^[n] (fun z => (F z).re) t = (Δ_[h]^[n] F t).re := by
+    Δ_[h] ^[n] (fun z => (F z).re) t = (Δ_[h] ^[n] F t).re := by
   induction n generalizing t with
   | zero => rfl
   | succ n ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,Complex.sub_re]
@@ -95,7 +95,7 @@ theorem translated_box_square {n : ℕ} (hs : 5 ≤ n+1)
     {β : ℝ → ℝ} (cb : ContDiff ℝ ∞ β) (kb : HasCompactSupport β)
     (x : ScalarModes) {e : Plane} (he : ∀ k, |angularRate k e| ≤ R k 0)
     {m : Plane → Space} (cm : ContDiff ℝ ∞ m) (r : ℝ) :
-    BoxSquare n r (fun j p => Δ_[dyStep j]^[n+1] (fun t =>
+    BoxSquare n r (fun j p => Δ_[dyStep j] ^[n+1] (fun t =>
       (damped (n+1) β x p.1 (p.2+t • e)).re • m (p.2+t • e)) 0) := by
   apply product_rule (n+1) (fun _ p t => (damped (n+1) β x p.1 (p.2+t • e)).re)
     (fun _ p t => m (p.2+t • e))

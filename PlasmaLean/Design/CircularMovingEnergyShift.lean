@@ -27,7 +27,7 @@ theorem energy_solution (J : X →ₗ[ℝ] H) (inj : Function.Injective J)
   have bound : ∀ u, ‖g u‖ ≤ C * ‖u‖ := by
     intro u
     obtain ⟨x,rfl⟩ := e.surjective u
-    simpa only [g,LinearMap.comp_apply,LinearEquiv.coe_coe,LinearEquiv.symm_apply_apply] using
+    simpa only [g,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,LinearEquiv.symm_apply_apply] using
       (show ‖f x‖ ≤ C * ‖e x‖ from bd x)
   obtain ⟨a,ha,_⟩ := exists_extension_norm_eq J.range (g.mkContinuous C bound)
   let v := (InnerProductSpace.toDual ℝ H).symm a

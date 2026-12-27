@@ -132,7 +132,7 @@ theorem trigR_eq (cosine : Bool) (m : ℕ) (y : Space) :
     rw [cylR, Complex.norm_eq_sqrt_sq_add_sq]; rfl
   have hw : cplx y ^ m = (cylR y : ℂ) ^ m * Complex.exp ((m * cylPhi y : ℝ) * Complex.I) := by
     conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I (cplx y)]
-    rw [mul_pow, ← Complex.exp_nat_mul, hR, cylPhi]
+    rw [mul_pow, ← Complex.exp_natCast_mul, hR, cylPhi]
     congr 2
     unfold cplx; push_cast; ring
   have hre : (cplx y ^ m).re = cylR y ^ m * Real.cos (m * cylPhi y) := by

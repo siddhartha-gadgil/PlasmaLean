@@ -39,7 +39,7 @@ theorem lp_domain {ι : Type} (L : ι → E →L[ℝ] F) (p : ENNReal) [Fact (1 
     · exact fun h => ⟨⟨_,h⟩,fun _ => rfl⟩
     · rintro ⟨v,h⟩
       simp_rw [h]
-      exact v.property
+      exact v.memℓp
   rw [e]
   exact matching L (lp.evalCLM ℝ (fun _ : ι => F) p)
 
@@ -80,7 +80,7 @@ open scoped fwdDiff
 
 omit [CompleteSpace E] [CompleteSpace F] in
 theorem delta_apply (A : ℝ → E →L[ℝ] F) (h t : ℝ) (k : ℕ) (x : E) :
-    (Δ_[h]^[k] A t) x = Δ_[h]^[k] (fun z => A z x) t := by
+    (Δ_[h] ^[k] A t) x = Δ_[h] ^[k] (fun z => A z x) t := by
   induction k generalizing t with
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply',fwdDiff,sub_apply,ih]
@@ -89,16 +89,16 @@ theorem delta_apply (A : ℝ → E →L[ℝ] F) (h t : ℝ) (k : ℕ) (x : E) :
 theorem half_domain (A : ℝ → E →L[ℝ] F) (n : ℕ) :
     Presented (fun x => HalfOrbit n (fun t => A t x)) := by
   simpa only [HalfOrbit,delta_apply] using square_domain
-    (fun j : ℕ => Δ_[((2:ℝ)^j)⁻¹]^[n+1] A 0)
+    (fun j : ℕ => Δ_[((2:ℝ)^j)⁻¹] ^[n+1] A 0)
     (fun j => ((2:ℝ)^j)^(2*n+1)) (fun _ => by positivity)
 
 /-- The full collection of shifts appearing in the low-order Leibniz formula
 is finite. Each individual shifted rate has a Banach presentation. -/
 theorem shifted_domain (A : ℝ → E →L[ℝ] F) (k a : ℕ) :
     Presented (fun x => StepRate k (fun j =>
-      Δ_[dyStep j]^[k] (fun t => A t x) (a • dyStep j))) := by
+      Δ_[dyStep j] ^[k] (fun t => A t x) (a • dyStep j))) := by
   simpa only [delta_apply] using rate_domain
-    (fun j : ℕ => Δ_[dyStep j]^[k] A (a • dyStep j)) k
+    (fun j : ℕ => Δ_[dyStep j] ^[k] A (a • dyStep j)) k
 
 end Presented
 

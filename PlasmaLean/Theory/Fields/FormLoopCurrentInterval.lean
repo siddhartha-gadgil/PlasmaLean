@@ -167,7 +167,7 @@ noncomputable def intervalPath (hab : a ≤ b) (hU : ∀ t ∈ Set.Icc a b, γ t
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     exact hcont.comp_continuous
-      ((contDiff_smoothParam a b).continuous.comp continuous_subtype_val)
+      ((contDiff_smoothParam a b).continuous.comp continuous_subtypeVal)
       fun t => smoothParam_mem_Icc hab t
   source' := rfl
   target' := by simpa using intervalCurve_one hab hU hclosed
@@ -206,7 +206,7 @@ theorem intervalPath_homotopic (hab : a ≤ b) (hU : ∀ t, γ t ∈ U) (hcont :
   let f : unitInterval → unitInterval := fun t =>
     ⟨Real.smoothTransition t, Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
   have hf : Continuous f :=
-    (Real.smoothTransition.continuous.comp continuous_subtype_val).subtype_mk _
+    (Real.smoothTransition.continuous.comp continuous_subtypeVal).subtype_mk _
   have hf0 : f 0 = 0 := Subtype.ext (by simp [f])
   have hf1 : f 1 = 1 := Subtype.ext (by simp [f])
   have heq : intervalPath hab (fun t _ => hU t) hcont.continuousOn hclosed

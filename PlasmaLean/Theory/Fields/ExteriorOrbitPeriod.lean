@@ -722,7 +722,7 @@ theorem orbit_class {A : ℝ} (hA : 0 < A) (hfix : ∀ p, p ∈ Fix hV A) :
     have := latt_eq_zero hd (by rwa [← dist_eq_norm])
     change g x = g 0
     rw [← hp]; exact sub_eq_zero.mp this
-  have hall := (isClopen_iff.mp hS).resolve_left (Set.nonempty_iff_ne_empty.mp ⟨0, rfl⟩)
+  have hall := (isClopen_iff.mp hS).resolve_left (Set.ne_empty_iff_nonempty.mpr ⟨0, rfl⟩)
   refine ⟨g 0, hfix 0, fun h0 => ?_, fun p => ?_⟩
   · have h1 := add_of_fderiv_eq_one hV hU (hT.betaT_wX) 0 A
     have : flow hV A 0 = 0 := by simpa [g] using h0

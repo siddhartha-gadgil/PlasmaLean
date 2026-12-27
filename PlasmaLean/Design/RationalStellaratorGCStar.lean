@@ -78,7 +78,7 @@ theorem eval_phiK_X (θ ψ : ℝ) :
 /-- `e^{−i(Nθ + Mψ)} = (uᴺ vᴹ)⁻¹`. -/
 theorem fourierMode_neg (N M : ℕ) (θ ψ : ℝ) :
     fourierMode (-(N : ℤ), -(M : ℤ)) θ ψ = (uu θ ^ N * vψ ψ ^ M)⁻¹ := by
-  simp only [fourierMode, uu, vψ, ← Complex.exp_nat_mul, ← Complex.exp_add, ← Complex.exp_neg]
+  simp only [fourierMode, uu, vψ, ← Complex.exp_natCast_mul, ← Complex.exp_add, ← Complex.exp_neg]
   congr 1
   push_cast; ring
 

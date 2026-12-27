@@ -56,9 +56,9 @@ theorem stack_dipole_pressure {Z : Type*} [MeasurableSpace Z] {ν : Measure Z}
   let p := fun i => dipoleJet incl (frame i)
   have total : ∀ q : traceSpan p →L[ℝ] ℝ, q 0 = 0 → (∀ z, q (traceGen p z) = 0) →
       ∃ t : traceSpan p, 0 ≤ q t ∧ (q t = 0 → q = 0) ∧ q + (0 : traceSpan p →L[ℝ] ℝ) = 0 := by
-    intro q _ ann
+    intro q q0 ann
     have e := traceGen_total p q ann
-    exact ⟨0,by simp,fun _ => e,by simp [e]⟩
+    exact ⟨0,le_of_eq q0.symm,fun _ => e,(add_zero q).trans e⟩
   obtain ⟨N,m,ok,ev⟩ := cartesian_pressure (p := traceGen p)
     (Λ := fun _ => 0) incl cl tor thin small hp frame hf base df
     (augment_fredholm fred P) layer (fun _ => le_rfl) total

@@ -49,7 +49,7 @@ open scoped fwdDiff
 /-- The endpoint square-function condition uses order n+1 differences
 to measure n+1/2 derivatives of a Hilbert-valued curve. -/
 def HalfOrbit {E : Type*} [NormedAddCommGroup E] (n : ℕ) (F : ℝ → E) : Prop :=
-  Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) * ‖Δ_[((2:ℝ)^j)⁻¹]^[n+1] F 0‖^2)
+  Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) * ‖Δ_[((2:ℝ)^j)⁻¹] ^[n+1] F 0‖^2)
 
 namespace TangentialTrace
 variable {e d : Plane} {P Q : AmbientShift} {n : ℕ} {v : gradientSpace U}
@@ -57,7 +57,7 @@ variable {e d : Plane} {P Q : AmbientShift} {n : ℕ} {v : gradientSpace U}
 
 private theorem translated_diff (mu : MeasurableSet U) (inv : ∀ t, P.move t '' U = U)
     (sh : P.Translates i d) (v : gradientSpace U) (h : ℝ) (n : ℕ) (k : FaceMode) (t : ℝ) :
-    let F := Δ_[h]^[n] (fun s => P.pullGradient U s v)
+    let F := Δ_[h] ^[n] (fun s => P.pullGradient U s v)
     T.coeff k (F (t+h)) = cos (angularRate k d*h) * T.coeff k (F t) +
       sin (angularRate k d*h) * T.coeff (-k) (F t) := by
   induction n generalizing t with
@@ -83,7 +83,7 @@ private theorem rotation_step {x y z θ : ℝ} {n : ℕ} (ih : x^2 + y^2 = (2-2*
 /-- Exact finite-difference weight, with no differentiability required. -/
 theorem difference_energy (mu : MeasurableSet U) (inv : ∀ t, P.move t '' U = U)
     (sh : P.Translates i d) (v : gradientSpace U) (h : ℝ) (n : ℕ) (k : FaceMode) :
-    let w := Δ_[h]^[n] (fun s => P.pullGradient U s v) 0
+    let w := Δ_[h] ^[n] (fun s => P.pullGradient U s v) 0
     (T.coeff k w)^2 + (T.coeff (-k) w)^2 =
       (2-2*cos (angularRate k d*h))^n * ((T.coeff k v)^2 + (T.coeff (-k) v)^2) := by
   induction n with
@@ -138,7 +138,7 @@ set_option maxHeartbeats 800000 in
 theorem half_axis (mu : MeasurableSet U) (inv : ∀ t, P.move t '' U = U)
     (sh : P.Translates i d) (c : HalfOrbit n (fun t => P.pullGradient U t v)) :
     Summable (fun k => |angularRate k d|^(2*n+1) * (T.coeff k v)^2 / R k 0) := by
-  let w := fun j : ℕ => Δ_[((2:ℝ)^j)⁻¹]^[n+1] (fun t => P.pullGradient U t v) 0
+  let w := fun j : ℕ => Δ_[((2:ℝ)^j)⁻¹] ^[n+1] (fun t => P.pullGradient U t v) 0
   let g := fun x : ℕ × FaceMode => ((2:ℝ)^x.1)^(2*n+1) * ((T.coeff x.2 (w x.1))^2 / R x.2 0)
   have pos : 0 ≤ g := fun x => mul_nonneg (by positivity)
     (div_nonneg (sq_nonneg _) (zero_le_one.trans (one_le x.2 0)))

@@ -274,7 +274,7 @@ theorem liftConnection_sub_apply (A₁ A₂ : Space → Form 1) (φ₁ φ₂ : S
     (τ s : ℝ) :
     (liftConnection A₁ φ₁ (x, τ) - liftConnection A₂ φ₂ (x, τ)) ![(u, s)] =
       (A₁ x - A₂ x) ![u] - (φ₁ x - φ₂ x) * s := by
-  simp only [ContinuousAlternatingMap.sub_apply, liftConnection_apply]
+  simp only [sub_apply, liftConnection_apply]
   ring
 
 /-- **The transition potential** `h(x, τ) = lam x - c τ` of two local connections whose vector
@@ -568,7 +568,7 @@ theorem IsPeriodic.fibreIntegral_sub {L : LiftBundleData ι Ω F} {ℓ : ℝ} (h
   obtain ⟨n, hn⟩ := Circle.exp_eq_one.1 hexp
   refine ⟨-n, ?_⟩
   have hsub : L.fibreIntegral i ℓ x - L.fibreIntegral j ℓ x = H ℓ := by
-    simp only [fibreIntegral, hH_def, hu_def, ContinuousAlternatingMap.sub_apply]
+    simp only [fibreIntegral, hH_def, hu_def, sub_apply]
     rw [intervalIntegral.integral_sub
       ((L.continuous_conn_fibre_apply hx.1 _).intervalIntegrable _ _)
       ((L.continuous_conn_fibre_apply hx.2 _).intervalIntegrable _ _)]
@@ -713,7 +713,7 @@ theorem IsPeriodic.torusPeriod_mem {L : LiftBundleData ι Ω F} {ℓ : ℝ} (hpe
     ∃ n : ℤ, torusPeriod F γ a b ℓ = 2 * Real.pi * n := by
   let c : ι → Set (Set.Icc a b) := fun i => {s | γ s ∈ L.base i}
   have hc₁ : ∀ i, IsOpen (c i) := fun i =>
-    (L.isOpen_base i).preimage (hγ.continuous.comp continuous_subtype_val)
+    (L.isOpen_base i).preimage (hγ.continuous.comp continuous_subtypeVal)
   have hc₂ : (Set.univ : Set (Set.Icc a b)) ⊆ ⋃ i, c i := fun s _ => by
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (L.cover (hΩ s s.2))
     exact Set.mem_iUnion.2 ⟨i, hi⟩

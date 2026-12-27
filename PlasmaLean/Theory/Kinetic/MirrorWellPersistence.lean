@@ -62,7 +62,7 @@ theorem isOpen_stays {P E : Type*} [TopologicalSpace P] [TopologicalSpace E] {a 
     (hy : ContinuousOn (fun z : P × ℝ => Y z.1 z.2) (univ ×ˢ Icc a b)) :
     IsOpen {p | ∀ t ∈ Icc a b, Y p t ∈ U} := by
   have joint : Continuous (fun z : P × Icc a b => Y z.1 z.2) :=
-    hy.comp_continuous (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    hy.comp_continuous (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       fun z => ⟨mem_univ _, z.2.property⟩
   have keep := open_forall_compact (op.preimage joint)
   convert keep using 1
@@ -82,7 +82,7 @@ theorem isOpen_bracket (hac : a ≤ c) (hcb : c ≤ b)
   have onHalf {i j : ℝ} (sub : Icc i j ⊆ Icc a b)
       {G : P → ℝ → ℝ} (hg : ContinuousOn (fun z : P × ℝ => G z.1 z.2) (univ ×ˢ Icc a b)) :
       Continuous (fun z : (P × ℝ) × Icc i j => G z.1.1 z.2) :=
-    hg.comp_continuous (continuous_fst.fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    hg.comp_continuous (continuous_fst.fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       fun z => ⟨mem_univ _, sub z.2.property⟩
   have side {i j : ℝ} (sub : Icc i j ⊆ Icc a b) {s : Set ℝ} (hs : IsOpen s) :
       IsOpen {z : P × ℝ | ∀ t ∈ Icc i j, F z.1 t = z.2 → deriv (F z.1) t ∈ s} := by

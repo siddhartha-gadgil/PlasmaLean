@@ -69,7 +69,7 @@ theorem jet_support (f g : Plane K) (n : ℕ) (m : Fin 2 →₀ ℕ)
     unfold bound at h
     omega
   | more n ih _ =>
-    rw [jet, coeff_C_mul, lap, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    rw [jet, coeff_C_mul, lap, AddMonoidAlgebra.coeff_add, add_apply]
     simp only [coeff_pderiv]
     rw [ih _ (by simp; omega), ih _ (by simp; omega)]
     simp
@@ -81,7 +81,7 @@ def extend (f g : Plane K) : Polynomial (Plane K) :=
 /-- No terms are discarded by the finite cutoff. -/
 theorem coeff_extend (f g : Plane K) (n : ℕ) : (extend f g).coeff n = jet f g n := by
   rw [extend, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+  simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
     Finset.mem_range]
   split
   · rfl

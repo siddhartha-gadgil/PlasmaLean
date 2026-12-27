@@ -82,12 +82,12 @@ theorem radial_penalty {m r u logRatio : ℝ} (hm : 0 < m)
 theorem trial_log {z : ℝ} (hz : 0 < z) (upper : z ≤ 8e11) : Real.log z < 27.5 := by
   have e := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.71)
     (show 2.71 ≤ Real.exp 1 by linarith only [Real.exp_one_gt_d9]) 55
-  rw [← Real.exp_nat_mul] at e
+  rw [← Real.exp_natCast_mul] at e
   norm_num at e
   apply (Real.log_lt_iff_lt_exp hz).mpr
   by_contra! h
   have sq := pow_le_pow_left₀ (Real.exp_pos _).le (h.trans upper) 2
-  rw [← Real.exp_nat_mul] at sq
+  rw [← Real.exp_natCast_mul] at sq
   norm_num at sq
   linarith
 

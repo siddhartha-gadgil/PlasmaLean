@@ -264,7 +264,7 @@ theorem coeff_fst (m : Fin 3 →₀ ℕ) (F : CQ) : (fst F).coeff m = (F.coeff m
 theorem coeff_snd (m : Fin 3 →₀ ℕ) (F : CQ) : (snd F).coeff m = (F.coeff m).coeff 1 := by
   rw [snd, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [MvPolynomial.notMem_support_iff.mp h, Polynomial.coeff_zero]
@@ -891,7 +891,8 @@ theorem sv_vField {L j k : ℕ} {H0a ha Sa : CP} (h : Init L j k H0a ha Sa) :
     rw [snd_mul, snd_map, snd_add, snd_CC]; simp [snd_map]
   have hG' (a b : CP) : snd (MvPolynomial.map Polynomial.C Sa * (MvPolynomial.map Polynomial.C a -
       CIq * MvPolynomial.map Polynomial.C b)) = 0 := by
-    rw [sub_eq_add_neg, ← neg_mul CIq _, ← map_neg, ← Polynomial.C_neg, snd_mul, snd_map, snd_add, snd_CC]
+    rw [sub_eq_add_neg, ← neg_mul CIq _, ← map_neg, ← Polynomial.C_neg, snd_mul,
+      snd_map, snd_add, snd_CC]
     simp [snd_map]
   have hF (i : Fin 3) : fst (hgradR (2 * (L + j) + 1)
       (C Polynomial.X * MvPolynomial.map Polynomial.C ha) i) = 0 := by

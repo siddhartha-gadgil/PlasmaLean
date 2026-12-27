@@ -44,10 +44,10 @@ theorem pull_norm (t : ℝ) (v : gradientSpace U) :
   exact P.pullTest_bound mu inv t u
 
 theorem pull_stencil (v : gradientSpace U) (n : ℕ) (t h : ℝ) :
-    Δ_[h]^[n] (fun z => P.pullGradient U z v) t =
-      P.pullGradient U t (Δ_[h]^[n] (fun z => P.pullGradient U z v) 0) := by
-  have e (r) : Δ_[h]^[n] (fun z => P.pullGradient U z v) (r+t) =
-      P.pullGradient U t (Δ_[h]^[n] (fun z => P.pullGradient U z v) r) := by
+    Δ_[h] ^[n] (fun z => P.pullGradient U z v) t =
+      P.pullGradient U t (Δ_[h] ^[n] (fun z => P.pullGradient U z v) 0) := by
+  have e (r) : Δ_[h] ^[n] (fun z => P.pullGradient U z v) (r+t) =
+      P.pullGradient U t (Δ_[h] ^[n] (fun z => P.pullGradient U z v) r) := by
     induction n generalizing r with
     | zero => exact P.pullGradient_add mu inv r t v
     | succ n ih =>
@@ -59,7 +59,7 @@ half_orbit_recurrence follows from the group law and metric bound. -/
 theorem pull_shift_rate {v : gradientSpace U} (a b : ℕ)
     (r : AtOrder b (fun t => P.pullGradient U t v)) :
     StepRate b (fun j =>
-      Δ_[dyStep j]^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) := by
+      Δ_[dyStep j] ^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) := by
   have c : Continuous (fun t : ℝ => P.metricOperator U (-t)) :=
     (P.metricOperator_smooth U).continuous.comp continuous_neg
   obtain ⟨M,bd⟩ := clm_bound (f := fun t => P.metricOperator U (-t)) c a
@@ -83,11 +83,11 @@ theorem pull_half_recurrence (v : gradientSpace U)
     (load : ∀ m ≤ n, AtOrder m (fun t => A t (P.pullGradient U t v)))
     (endLoad : HalfOrbit n (fun t => A t (P.pullGradient U t v)))
     (terms : ∀ a b : ℕ, 0 < a → a ≤ n → a+b ≤ n+1 →
-      StepRate b (fun j => Δ_[dyStep j]^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) →
-      StepRate (a+b) (fun j => (Δ_[dyStep j]^[a] A 0)
-        (Δ_[dyStep j]^[b] (fun t => P.pullGradient U t v) (a • dyStep j))))
+      StepRate b (fun j => Δ_[dyStep j] ^[b] (fun t => P.pullGradient U t v) (a • dyStep j)) →
+      StepRate (a+b) (fun j => (Δ_[dyStep j] ^[a] A 0)
+        (Δ_[dyStep j] ^[b] (fun t => P.pullGradient U t v) (a • dyStep j))))
     (top : SquareSteps n (fun j =>
-      (Δ_[dyStep j]^[n+1] A 0) (P.pullGradient U ((n+1) • dyStep j) v))) :
+      (Δ_[dyStep j] ^[n+1] A 0) (P.pullGradient U ((n+1) • dyStep j) v))) :
     HalfOrbit n (fun t => P.pullGradient U t v) :=
   half_orbit_recurrence A _ inverse load endLoad (fun a b _ => pull_shift_rate P mu inv a b)
     terms top

@@ -78,7 +78,7 @@ theorem truncation_tendsto (s : ℕ) (x : Spectral) :
   apply h.congr'
   filter_upwards with n
   ext ⟨b,k⟩
-  simp only [Function.comp_apply,lp.coeFn_sum,Finset.sum_apply,lp.coeFn_single,Finset.sum_pi_single,build_read_apply]
+  simp only [Function.comp_apply,FunLike.coe_sum,Finset.sum_apply,lp.coeFn_single,Finset.sum_pi_single,build_read_apply]
   simp [T]
 
 theorem trials_dense (s : ℕ) : Dense (⋃ n, (trials s n : Set Spectral)) := by

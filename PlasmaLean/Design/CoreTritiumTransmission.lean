@@ -106,7 +106,7 @@ theorem launch_bands {low high : ℝ}
     (show Real.exp 1 ≤ 2.719 by linarith [Real.exp_one_lt_d9]) 2
   have exp₁₄ := pow_le_pow_left₀ (Real.exp_pos _).le
     (show Real.exp 1 ≤ 2.719 by linarith [Real.exp_one_lt_d9]) 14
-  rw [← Real.exp_nat_mul] at exp₂ exp₁₄
+  rw [← Real.exp_natCast_mul] at exp₂ exp₁₄
   norm_num at exp₂ exp₁₄
   have lo := one_div_le_one_div_of_le (Real.exp_pos _) exp₂
   have hi := one_div_le_one_div_of_le (Real.exp_pos _) exp₁₄

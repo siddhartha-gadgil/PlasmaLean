@@ -151,11 +151,11 @@ theorem _root_.PlasmaLean.Vacuum.VacuumField.rank_dense_of_mixed_class
     (hret : δ τ = δ 0) {y : Tset Ψ} (ℓ : Path y y)
     (hℓ : ∀ t : unitInterval, (ℓ t : Space) = δ (τ * t))
     (hp : ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
-        isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology (TopCat.of (Tset Ψ))
-          (TauCeti.HurewiczOne.loopClass (X := TopCat.of (Tset Ψ)) ℓ))).1 ≠ 0)
+        isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+          (TauCeti.HurewiczOne.loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ))).1 ≠ 0)
     (hq : ((hΨ.isSolidTorusNeighborhood.preferredFramedBoundaryTorus isZero_H₁_space
-        isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology (TopCat.of (Tset Ψ))
-          (TauCeti.HurewiczOne.loopClass (X := TopCat.of (Tset Ψ)) ℓ))).2 ≠ 0) :
+        isZero_H₂_space).coord (TauCeti.HurewiczOne.H₁AddEquivHomology ℤ (TopCat.of (Tset Ψ))
+          (TauCeti.HurewiczOne.loopClass ℤ (X := TopCat.of (Tset Ψ)) ℓ))).2 ≠ 0) :
     IsOpen {x ∈ D | rankForm B x ≠ 0} ∧ D ⊆ closure {x ∈ D | rankForm B x ≠ 0} := by
   have hT := hΨ.magneticTorus hTD hne htan
   have hcont : ContinuousOn (rankForm B) D :=

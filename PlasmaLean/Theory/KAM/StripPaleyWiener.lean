@@ -316,7 +316,7 @@ theorem hasSum_tailZ {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (K : ℕ) :
 /-- `e^{-a(|k|+|m|)} = (e^{-a})^{|k|} (e^{-a})^{|m|}`. -/
 theorem exp_neg_modeSize (a : ℝ) (p : ℤ × ℤ) :
     Real.exp (-a * modeSize p) = Real.exp (-a) ^ p.1.natAbs * Real.exp (-a) ^ p.2.natAbs := by
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   unfold modeSize
   have h1 : ((p.1.natAbs : ℕ) : ℝ) = |(p.1 : ℝ)| := by
@@ -392,7 +392,7 @@ theorem sum_roots_of_unity {N : ℕ} (hN : 0 < N) (l : ℤ) :
   have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
   have hterm : ∀ j : ℕ, Complex.exp (((l * (2 * Real.pi * j / N) : ℝ) : ℂ) * I) = ζ ^ j := by
     intro j
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1; push_cast; field_simp
   simp_rw [hterm]
   split_ifs with hd
@@ -412,7 +412,7 @@ theorem sum_roots_of_unity {N : ℕ} (hN : 0 < N) (l : ℤ) :
         linear_combination hn
       exact_mod_cast this
     have hζN : ζ ^ N = 1 := by
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       have e : (N : ℂ) * (2 * Real.pi * I * l / N) = (l : ℂ) * (2 * Real.pi * I) := by
         field_simp
       rw [e, Complex.exp_int_mul_two_pi_mul_I]

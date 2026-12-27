@@ -59,15 +59,15 @@ variable {L V : Set Space} {P : AmbientShift}
 structure ActiveField (L V : Set Space) (P : AmbientShift) (f : AmbientField E) : Prop where
   base : FiniteField L 14 f
   cost : ∀ k r : ℕ, k+r ≤ 19 → DyCost 18 k L (fun j x =>
-    Δ_[dyStep j]^[k] (fun t => f (P.move t x)) (r • dyStep j))
+    Δ_[dyStep j] ^[k] (fun t => f (P.move t x)) (r • dyStep j))
   away : ∀ k r : ℕ, k+r ≤ 19 → UniformStep k V (fun j x =>
-    Δ_[dyStep j]^[k] (fun t => f (P.move t x)) (r • dyStep j))
+    Δ_[dyStep j] ^[k] (fun t => f (P.move t x)) (r • dyStep j))
 
 structure LimitedProfile (K : Set Space) (A : Space → ℝ → E) : Prop where
   cont : ∀ t, Continuous (fun z => A z t)
   reg : ∀ z ∈ K, ContDiffAt ℝ 14 (Function.uncurry A) (z,0)
   cost : ∀ k r : ℕ, k+r ≤ 19 → DyCost 18 k K
-    (fun j x => Δ_[dyStep j]^[k] (A x) (r • dyStep j))
+    (fun j x => Δ_[dyStep j] ^[k] (A x) (r • dyStep j))
 
 theorem DyProfile.limit (a : DyProfile 14 18 K A) : LimitedProfile K A :=
   ⟨a.cont,fun x hx => by simpa using a.reg x hx,fun k r h => a.cost k (by omega) r⟩
@@ -89,7 +89,7 @@ theorem LimitedProfile.smooth (hK : IsCompact K) (c : ContDiff ℝ 19 (Function.
 
 theorem LimitedProfile.low (hK : IsCompact K) (a : LimitedProfile K A)
     {k : ℕ} (hk : k ≤ 14) (r : ℕ) :
-    UniformStep k K (fun j x => Δ_[dyStep j]^[k] (A x) (r • dyStep j)) :=
+    UniformStep k K (fun j x => Δ_[dyStep j] ^[k] (A x) (r • dyStep j)) :=
   uniform_delta hK a.cont (fun x hx => (a.reg x hx).of_le (by exact_mod_cast hk)) r
 
 theorem LimitedProfile.bilinear (hK : IsCompact K)
@@ -102,8 +102,8 @@ theorem LimitedProfile.bilinear (hK : IsCompact K)
     (fun j x t => A x (t+r • dyStep j)) (fun j x t => B x (t+r • dyStep j))
   simp only [fwdDiff_iter_comp_add,zero_add,← add_smul] at H
   have eq (x : Space) (z h : ℝ) :
-      Δ_[h]^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
-      Δ_[h]^[k] (fun t => M (A x t) (B x t)) z := by
+      Δ_[h] ^[k] (fun t => M (A x (t+z)) (B x (t+z))) 0 =
+      Δ_[h] ^[k] (fun t => M (A x t) (B x t)) z := by
     rw [fwdDiff_iter_comp_add (f := fun t => M (A x t) (B x t)),zero_add]
   simp_rw [eq] at H
   apply H

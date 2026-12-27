@@ -106,7 +106,7 @@ theorem continuous_action (hf : ContinuousOn (fun z : P × ℝ => f z.1 z.2) (un
   let clock (t : ℝ) := (projIcc 0 b hb t : ℝ)
   let density := fun (q : P) (t : ℝ) => w q (clock t) * Real.sqrt (2 * (h q - f q (clock t)))
   have ct : Continuous fun z : P × ℝ => (z.1, clock z.2) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd))
+    continuous_fst.prodMk (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_snd))
   have valid (z : P × ℝ) : (z.1, clock z.2) ∈ univ ×ˢ Icc 0 b :=
     ⟨mem_univ _, (projIcc 0 b hb z.2).property⟩
   have cd : Continuous density.uncurry := (hw.comp_continuous ct valid).mul

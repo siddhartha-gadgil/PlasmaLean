@@ -39,7 +39,7 @@ theorem translatedLoad_regular {f : gradientSpace U} {F : Space → Space}
   obtain ⟨K,ck,fk⟩ := P.compact
   let W := tsupport F ∪ K
   have cw : IsCompact W := k.union ck
-  let R := ContinuousLinearMap.smulRightL ℝ Space Space (EuclideanSpace.proj 0)
+  let R := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (EuclideanSpace.proj 0)
   let e : Space := EuclideanSpace.single 0 1
   have re (y : Space) : R y e = y := by
     change (e 0) • y = y

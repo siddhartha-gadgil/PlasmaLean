@@ -157,9 +157,9 @@ theorem RegularMove.transport_ae (v : gradientSpace U) :
       transported Ψ v.val y := by
   obtain ⟨z,hz,hv⟩ := mem_closure_iff_seq_limit.mp (testMap_dense U v)
   choose u hu using hz
-  have a := (continuous_subtype_val.tendsto v).comp hv
+  have a := (continuous_subtypeVal.tendsto v).comp hv
   obtain ⟨m,hm,am⟩ := (tendstoInMeasure_of_tendsto_Lp a).exists_seq_tendsto_ae
-  have b := (continuous_subtype_val.tendsto (h.transportGradient U v)).comp
+  have b := (continuous_subtypeVal.tendsto (h.transportGradient U v)).comp
     (((h.transportGradient U).continuous.tendsto v).comp (hv.comp hm.tendsto_atTop))
   obtain ⟨n,hn,bn⟩ := (tendstoInMeasure_of_tendsto_Lp b).exists_seq_tendsto_ae
   have e (j : ℕ) : ∀ᵐ y ∂volume.restrict (Ψ '' U), (h.transportGradient U (z j)).val y =

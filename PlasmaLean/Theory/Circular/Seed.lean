@@ -43,7 +43,7 @@ theorem seed : ∃ p : Polynomial (Plane ℝ), IsHarmonic p ∧ Fits p := by
       (if i = 0 then -1 else 0) + (if i = 2 then -1/4 else 0) := by
     unfold traceSine
     rw [ite_eq_left rfl, coeff_add, coeff_C, coeff_monomial]
-    simp [eq_comm, Finsupp.single_apply]
+    simp [Finsupp.single_apply]
   simp only [Finset.sum_insert (by norm_num : (1:ℕ) ∉ ({5,6,7} : Finset ℕ)), z]
   norm_num [Finset.sum_insert, traceSine, normalCosine, coeff_monomial, coeff_C]
   rw [show 5*t = 6*t-t by ring, show 7*t = 6*t+t by ring,

@@ -63,7 +63,7 @@ private theorem exp_negative_lower (x : ℝ) (n : ℕ) (hn : 0 < n)
   calc
     _ ≤ Real.exp (-x / n) ^ n := pow_le_pow_left₀ hbase
       (by simpa [neg_div, sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-x / n)) n
-    _ = _ := by rw [← Real.exp_nat_mul, show (n : ℝ) * (-x / n) = -x by field_simp]
+    _ = _ := by rw [← Real.exp_natCast_mul, show (n : ℝ) * (-x / n) = -x by field_simp]
 
 private theorem exp_negative_upper {x : ℝ} (hx : 0 ≤ x) :
     Real.exp (-x) ≤ 1 / (1 + x) := by

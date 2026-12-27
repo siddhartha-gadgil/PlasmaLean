@@ -55,7 +55,8 @@ theorem compose_angle (g : InvariantGraph τ s r E) (an : AnalyticOnNhd ℝ g.X 
     intro z
     change z * d⁻¹ * d = z
     exact inv_mul_cancel_right₀ nz z
-  let i := ContinuousLinearEquiv.equivOfInverse D M left right
+  let i := ContinuousLinearEquiv.ofContinuousLinearMap D M
+    (ContinuousLinearMap.ext right) (ContinuousLinearMap.ext left)
   have eq : fderiv ℝ L.toHomeomorph u = i.toContinuousLinearMap := by
     apply ContinuousLinearMap.ext_ring
     rw [fderiv_apply_one_eq_deriv]

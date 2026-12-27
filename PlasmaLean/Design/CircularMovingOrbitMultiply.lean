@@ -58,8 +58,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
 
 private theorem steps_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v : ℕ → ℝ → E)
     (p : ∀ a b : ℕ, a+b=m → SquareSteps n (fun j =>
-      (Δ_[dyStep j]^[a] (A j) 0) (Δ_[dyStep j]^[b] (v j) (a • dyStep j)))) :
-    SquareSteps n (fun j => Δ_[dyStep j]^[m] (fun t => A j t (v j t)) 0) := by
+      (Δ_[dyStep j] ^[a] (A j) 0) (Δ_[dyStep j] ^[b] (v j) (a • dyStep j)))) :
+    SquareSteps n (fun j => Δ_[dyStep j] ^[m] (fun t => A j t (v j t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>
@@ -82,8 +82,8 @@ private theorem steps_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v :
 
 private theorem rate_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v : ℕ → ℝ → E)
     (p : ∀ a b : ℕ, a+b=m → StepRate n (fun j =>
-      (Δ_[dyStep j]^[a] (A j) 0) (Δ_[dyStep j]^[b] (v j) (a • dyStep j)))) :
-    StepRate n (fun j => Δ_[dyStep j]^[m] (fun t => A j t (v j t)) 0) := by
+      (Δ_[dyStep j] ^[a] (A j) 0) (Δ_[dyStep j] ^[b] (v j) (a • dyStep j)))) :
+    StepRate n (fun j => Δ_[dyStep j] ^[m] (fun t => A j t (v j t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>
@@ -145,8 +145,8 @@ theorem product_orbit {M : ℝ → ShapeCoefficient}
       HalfOrbit 18 (fun t => compress U M t (P.pullGradient U t v)) := by
   have mixed (i b : ℕ) (hi : i ≤ 18) (hb : b ≤ 18) (hs : i+b ≤ 19) :
       StepRate (i+b) (fun j =>
-        (Δ_[dyStep j]^[i] (compress U M) 0)
-          (Δ_[dyStep j]^[b] (fun t => P.pullGradient U t v) (i • dyStep j))) := by
+        (Δ_[dyStep j] ^[i] (compress U M) 0)
+          (Δ_[dyStep j] ^[b] (fun t => P.pullGradient U t v) (i • dyStep j))) := by
     have r := pull_shift_rate P mu inv i b (pull_integer mu inv h hb)
     rcases le_or_gt i 14 with l|l
     · have y : AtOrder i (compress U M) := by
@@ -174,7 +174,7 @@ theorem product_orbit {M : ℝ → ShapeCoefficient}
       rw [zero_add] at e
       subst b
       simp only [zero_smul,Function.iterate_zero_apply]
-      exact fixed_steps (x := fun j => Δ_[dyStep j]^[19] (fun t => P.pullGradient U t v) 0)
+      exact fixed_steps (x := fun j => Δ_[dyStep j] ^[19] (fun t => P.pullGradient U t v) 0)
         h (compress U M 0)
     have r := mixed i b (by omega) (by omega) e.le
     rw [e] at r

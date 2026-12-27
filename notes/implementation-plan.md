@@ -7157,6 +7157,16 @@ The targeted rebuild checked 5 modules with warnings treated as errors. The axio
 
 The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 20,222 project declarations across 2,723 modules.
 
+### 27 December 2026 — Lean and Tau Ceti 4.37.0
+
+The circular dependency graph rebuilt with the stable Tau Ceti tag at
+`8da081f38942c3b2b4930ac863f772106d6ef9d8` and Mathlib at
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The 324 roots covered 2,725
+project modules. Both worktrees passed the axiom audit for 20,271 project
+declarations. The new count includes compiler-generated declarations.
+The theory executables and certificate evaluator also built. These checks
+cover the circular results independently of the larger library build.
+
 ### 27 December 2026 — A common neighborhood for weak incident responses
 
 [The operator theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphWeakOperator.lean) gives a differentiable family of solution operators on one graph neighborhood for a Banach space of incident increments. It uses the [regular subspace inverse](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingOrbitResponseOperator.lean) and proves uniqueness in the ambient gradient space. The bounded localized field assignment, regular action and range of the load remain hypotheses.

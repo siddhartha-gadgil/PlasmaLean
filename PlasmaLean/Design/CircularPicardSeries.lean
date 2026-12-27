@@ -38,14 +38,14 @@ private def pointwise : MultilinearMap (RingHom.id ℝ) (fun _ : Fin n => C(Path
     intro t
     change p (fun j => Function.update m i (x+y) j t) =
       p (fun j => Function.update m i x j t) + p (fun j => Function.update m i y j t)
-    rw [update_eval,update_eval,update_eval,ContinuousMap.add_apply,p.map_update_add]
+    rw [update_eval,update_eval,update_eval,add_apply,p.map_update_add]
   map_update_smul' := by
     intro _ m i c x
     apply ContinuousMap.ext
     intro t
     change p (fun j => Function.update m i (c • x) j t) =
       c • p (fun j => Function.update m i x j t)
-    rw [update_eval,update_eval,ContinuousMap.smul_apply,p.map_update_smul]
+    rw [update_eval,update_eval,smul_apply,p.map_update_smul]
 
 private theorem pointwise_bound (m : Fin n → C(PathTime,E)) :
     ‖pointwise p m‖ ≤ ‖p‖ * ∏ i, ‖m i‖ := by

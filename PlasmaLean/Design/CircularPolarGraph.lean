@@ -37,7 +37,7 @@ private theorem scaled_mul (A B r : ℝ) (z : Plane) :
 
 private theorem scaled_angle {A B : ℝ} (ha : A ≠ 0) (hb : B ≠ 0)
     (α r : ℝ) (hr : 0 < r) : ((scaled A B (r • ellipse A B α)).arg : Real.Angle) = α := by
-  rw [scaled_mul,Complex.arg_real_mul _ hr]
+  rw [scaled_mul,Complex.arg_ofReal_mul hr _]
   have he : scaled A B (ellipse A B α) = (cos α : ℂ) + (sin α : ℂ)*Complex.I := by
     unfold scaled ellipse ellipseX ellipseY
     simp only [mul_div_cancel_left₀ _ ha,neg_mul,neg_div,mul_div_cancel_left₀ _ hb]
@@ -86,7 +86,7 @@ theorem polar_graph {A B l u : ℝ} (ha : 0 < A) (hb : 0 < B) (hab : A*B=2) (hl 
     exact ⟨hm' _ ht,(le_abs_self _).trans (hM _ ht)⟩
   have s (a : ℝ) (h : 0 < a) (z : Plane) (_ : z ≠ 0) : ρ (a • z) = ρ z := by
     unfold ρ
-    rw [scaled_mul,Complex.arg_real_mul _ h]
+    rw [scaled_mul,Complex.arg_ofReal_mul h _]
   obtain ⟨region,front⟩ := radial_graph hm b c s
   refine ⟨_,region,front.trans ?_⟩
   ext z

@@ -38,7 +38,7 @@ omit [MeasurableSpace X] [BorelSpace X] in
 theorem closed_hits {d : X → ℝ → ℝ} {H : ℝ}
     (h : Continuous (fun p : X × ℝ => d p.1 p.2)) : IsClosed (hits d H) := by
   have c : Continuous (fun p : X × Icc 0 H => d p.1 p.2) :=
-    h.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    h.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   have e : hits d H = Prod.fst '' {p : X × Icc 0 H | d p.1 p.2 ≤ 0} := by
     ext x
     constructor

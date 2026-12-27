@@ -28,7 +28,7 @@ theorem continuous_currents {ι : Type*} [Fintype ι] :
   unfold currents
   apply continuous_finsetSum
   intro i _
-  exact ((ContinuousLinearMap.smulRightL ℝ (ι → ℝ) H)
+  exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ι → ℝ) H)
     (ContinuousLinearMap.proj i)).continuous.comp (continuous_apply i)
 
 /-- The same selected controls work when each field is perturbed. -/

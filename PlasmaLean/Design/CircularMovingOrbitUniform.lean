@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     (lt : t+n*h < r) (d : ∀ y ∈ ball (0:ℝ) r, DifferentiableAt ℝ F y) :
-    HasDerivAt (Δ_[h]^[n] F) (Δ_[h]^[n] (deriv F) t) t := by
+    HasDerivAt (Δ_[h] ^[n] F) (Δ_[h] ^[n] (deriv F) t) t := by
   induction n generalizing t with
   | zero =>
     simp only [Nat.cast_zero,zero_mul,add_zero] at lt
@@ -32,8 +32,8 @@ private theorem diff_deriv (n : ℕ) {r t h : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     simp only [Nat.cast_add,Nat.cast_one] at lt
     have a := ih (t := t+h) (add_nonneg ht hh) (by linarith)
     have b := ih ht (by linarith)
-    have e : HasDerivAt (fun y => Δ_[h]^[n] F (y+h))
-        (Δ_[h]^[n] (deriv F) (t+h)) t := by
+    have e : HasDerivAt (fun y => Δ_[h] ^[n] F (y+h))
+        (Δ_[h] ^[n] (deriv F) (t+h)) t := by
       simpa [Function.comp_def] using a.scomp t ((hasDerivAt_id' t).add_const h)
     exact e.sub b
 
@@ -43,7 +43,7 @@ variable {A : Space → ℝ → E} {K : Set Space}
 private theorem nearby_difference {x : Space}
     (c : ContDiffAt ℝ n (Function.uncurry A) (x,0)) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ ∀ z ∈ ball x r, ∀ t h : ℝ, 0 ≤ t → 0 ≤ h → t+n*h < r →
-      ‖Δ_[h]^[n] (A z) t‖ ≤ C * h^n := by
+      ‖Δ_[h] ^[n] (A z) t‖ ≤ C * h^n := by
   induction n generalizing A with
   | zero =>
     obtain ⟨r,pr,b⟩ := Metric.mem_nhds_iff.mp (c.continuousAt.norm.eventually
@@ -75,9 +75,9 @@ private theorem nearby_difference {x : Space}
       exact (q.differentiableAt (by simp)).comp y
         (differentiableAt_const _ |>.prodMk differentiableAt_id)
     have df (y : ℝ) (hy : y ∈ Icc t (t+h)) :
-        HasDerivWithinAt (Δ_[h]^[n] (A z)) (Δ_[h]^[n] (deriv (A z)) y) (Icc t (t+h)) y :=
+        HasDerivWithinAt (Δ_[h] ^[n] (A z)) (Δ_[h] ^[n] (deriv (A z)) y) (Icc t (t+h)) y :=
       (diff_deriv n (ht.trans hy.1) hh (show y+n*h < r by linarith [hy.2]) dz).hasDerivWithinAt
-    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h]^[n] (deriv (A z)) y‖ ≤ C * h^n :=
+    have bd (y : ℝ) (hy : y ∈ Icc t (t+h)) : ‖Δ_[h] ^[n] (deriv (A z)) y‖ ≤ C * h^n :=
       b z (mem_ball.mpr hz.2) y h (ht.trans hy.1) hh (by linarith [hy.2])
     have le := le_add_of_nonneg_right (a := t) hh
     have a := (convex_Icc t (t+h)).norm_image_sub_le_of_norm_hasDerivWithin_le df bd
@@ -90,7 +90,7 @@ private theorem nearby_difference {x : Space}
 omit [NormedSpace ℝ E] in
 /-- Pointwise increments are continuous functions of the spatial variable. -/
 theorem continuous_delta (ca : ∀ t, Continuous (fun z => A z t)) (h t : ℝ) (k : ℕ) :
-    Continuous (fun z => Δ_[h]^[k] (A z) t) := by
+    Continuous (fun z => Δ_[h] ^[k] (A z) t) := by
   induction k generalizing t with
   | zero => exact ca t
   | succ k ih =>
@@ -100,11 +100,11 @@ theorem continuous_delta (ca : ∀ t, Continuous (fun z => A z t)) (h t : ℝ) (
 /-- Joint local regularity near a compact set suffices to control every shifted stencil. -/
 theorem uniform_delta (hK : IsCompact K) (ca : ∀ t, Continuous (fun z => A z t))
     (c : ∀ x ∈ K, ContDiffAt ℝ n (Function.uncurry A) (x,0)) (a : ℕ) :
-    UniformStep n K (fun j x => Δ_[dyStep j]^[n] (A x) (a • dyStep j)) := by
+    UniformStep n K (fun j x => Δ_[dyStep j] ^[n] (A x) (a • dyStep j)) := by
   have H : ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ j in atTop, ∀ z ∈ K,
-      ‖Δ_[dyStep j]^[n] (A z) (a • dyStep j)‖ ≤ C * dyStep j ^ n := by
+      ‖Δ_[dyStep j] ^[n] (A z) (a • dyStep j)‖ ≤ C * dyStep j ^ n := by
     refine hK.induction_on (p := fun S => ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ j in atTop, ∀ z ∈ S,
-      ‖Δ_[dyStep j]^[n] (A z) (a • dyStep j)‖ ≤ C * dyStep j ^ n) ?_ ?_ ?_ ?_
+      ‖Δ_[dyStep j] ^[n] (A z) (a • dyStep j)‖ ≤ C * dyStep j ^ n) ?_ ?_ ?_ ?_
     · exact ⟨0,le_rfl,by simp⟩
     · intro S T sub ih
       obtain ⟨C,p,b⟩ := ih

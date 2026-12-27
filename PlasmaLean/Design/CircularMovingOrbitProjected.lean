@@ -43,7 +43,7 @@ private theorem local_projected_bound (hK : IsCompact K) (c : ∀ t, Continuous 
     (off : ∀ x, x ∉ K → ∀ t, F x t = 0)
     (rep : ∀ t, ∀ u : potentials, ⟪f t,testMap U u⟫ =
       ∫ x in U, ⟪F x t,gradient u.val x⟫) (k : ℕ) (h : ℝ) :
-    ‖Δ_[h]^[k] f 0‖^2 ≤ ∫ x in K, ‖Δ_[h]^[k] (F x) 0‖^2 := by
+    ‖Δ_[h] ^[k] f 0‖^2 ≤ ∫ x in K, ‖Δ_[h] ^[k] (F x) 0‖^2 := by
   have mem (t : ℝ) : MemLp (fun x => F x t) 2 (volume.restrict U) :=
     (c t).memLp_of_hasCompactSupport (HasCompactSupport.of_support_subset_isCompact hK
       (fun x hx => by by_contra e; exact hx (off x e t)))
@@ -57,24 +57,24 @@ private theorem local_projected_bound (hK : IsCompact K) (c : ∀ t, Continuous 
     filter_upwards [(mem t).coeFn_toLp,testVector_ae U u] with x hx hy
     rw [show v t x = F x t from hx,← hy]
     rfl
-  have proj (m : ℕ) (t : ℝ) : Δ_[h]^[m] f t =
-      (gradientSpace U).orthogonalProjectionOnto (Δ_[h]^[m] v t) := by
+  have proj (m : ℕ) (t : ℝ) : Δ_[h] ^[m] f t =
+      (gradientSpace U).orthogonalProjectionOnto (Δ_[h] ^[m] v t) := by
     induction m generalizing t with
     | zero => rw [e]; rfl
     | succ m ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,map_sub]
   have ae (m : ℕ) (t : ℝ) :
-      ∀ᵐ x ∂volume.restrict U, (Δ_[h]^[m] v t) x = Δ_[h]^[m] (F x) t := by
+      ∀ᵐ x ∂volume.restrict U, (Δ_[h] ^[m] v t) x = Δ_[h] ^[m] (F x) t := by
     induction m generalizing t with
     | zero => exact (mem t).coeFn_toLp
     | succ m ih =>
       simp only [Function.iterate_succ_apply',fwdDiff]
-      filter_upwards [Lp.coeFn_sub (Δ_[h]^[m] v (t+h)) (Δ_[h]^[m] v t),
+      filter_upwards [Lp.coeFn_sub (Δ_[h] ^[m] v (t+h)) (Δ_[h] ^[m] v t),
         ih (t+h),ih t] with x hx ha hb
       rw [hx,Pi.sub_apply,ha,hb]
-  have outside (x) (hx : x ∉ K) : ‖Δ_[h]^[k] (F x) 0‖^2 = 0 := by
+  have outside (x) (hx : x ∉ K) : ‖Δ_[h] ^[k] (F x) 0‖^2 = 0 := by
     have z : F x = 0 := funext (off x hx)
     rw [z]
-    have a (m : ℕ) : Δ_[h]^[m] (0 : ℝ → Space) = 0 := by
+    have a (m : ℕ) : Δ_[h] ^[m] (0 : ℝ → Space) = 0 := by
       induction m with
       | zero => rfl
       | succ m ih => rw [Function.iterate_succ_apply',ih]; ext; simp [fwdDiff]
@@ -83,7 +83,7 @@ private theorem local_projected_bound (hK : IsCompact K) (c : ∀ t, Continuous 
   refine (pow_le_pow_left₀ (norm_nonneg _)
     ((gradientSpace U).norm_orthogonalProjectionOnto_apply_le _) 2).trans ?_
   rw [lp_two_mass,setIntegral_eq_integral_of_forall_compl_eq_zero outside]
-  refine le_trans (b := ∫ x in U, ‖Δ_[h]^[k] (F x) 0‖^2) ?_ ?_
+  refine le_trans (b := ∫ x in U, ‖Δ_[h] ^[k] (F x) 0‖^2) ?_ ?_
   · exact le_of_eq (integral_congr_ae ((ae k 0).mono (fun x hx => congrArg (fun y : Space => ‖y‖^2) hx)))
   · apply setIntegral_le_integral _ (.of_forall fun _ => sq_nonneg _)
     apply Continuous.integrable_of_hasCompactSupport ((continuous_delta c _ _ _).norm.pow _)
@@ -93,14 +93,14 @@ private theorem local_projected_bound (hK : IsCompact K) (c : ∀ t, Continuous 
 /-- Transferring the profile to the gradient-space Riesz representative
 does not cost derivatives. -/
 theorem local_load_profile (hK : IsCompact K) (cont : ∀ t, Continuous (fun x => F x t))
-    (cost : ∀ k ≤ n+1, DyCost n k K (fun j x => Δ_[dyStep j]^[k] (F x) 0))
+    (cost : ∀ k ≤ n+1, DyCost n k K (fun j x => Δ_[dyStep j] ^[k] (F x) 0))
     (off : ∀ x, x ∉ K → ∀ t, F x t = 0)
     (rep : ∀ t, ∀ u : potentials, ⟪f t,testMap U u⟫ =
       ∫ x in U, ⟪F x t,gradient u.val x⟫) :
     (∀ k ≤ n, AtOrder k f) ∧ HalfOrbit n f := by
   have b := local_projected_bound hK cont off rep
   have d (k) (hk : k ≤ n+1) :
-      DyCost n k K (fun j x => Δ_[dyStep j]^[k] (F x) 0) := by
+      DyCost n k K (fun j x => Δ_[dyStep j] ^[k] (F x) 0) := by
     exact cost k hk
   constructor
   · intro k hk

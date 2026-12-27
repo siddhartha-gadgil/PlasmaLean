@@ -105,7 +105,7 @@ theorem juttner_band_mass {τ : ℝ} (ht : 0 ≤ τ) :
     linarith only [Real.add_one_le_exp (-(1 / 5 : ℝ))]
   have powStep := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 4 / 5) expStep 6
   have expLower : (1 / 4 : ℝ) ≤ Real.exp (-(6 / 5)) := by
-    rw [show -(6 / 5 : ℝ) = (6 : ℕ) * (-(1 / 5 : ℝ)) by norm_num, Real.exp_nat_mul]
+    rw [show -(6 / 5 : ℝ) = (6 : ℕ) * (-(1 / 5 : ℝ)) by norm_num, Real.exp_natCast_mul]
     exact (by norm_num : (1 / 4 : ℝ) ≤ (4 / 5) ^ 6).trans powStep
   have bound := intervalIntegral.integral_mono_on (μ := volume) (by norm_num : (1 : ℝ) ≤ 6 / 5)
     (f := fun _ : ℝ => (1 / 4 : ℝ))

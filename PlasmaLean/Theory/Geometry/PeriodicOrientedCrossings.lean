@@ -72,14 +72,14 @@ theorem UpwardCrossings.exists_level_graph (h : UpwardCrossings J lo hi turn tar
     · exact False.elim ((after s r ⟨hh, hr.2⟩).ne he.symm)
   have hc : Continuous (fun p : ℝ × Icc lo hi => J p.1 p.2) :=
     h.continuous.comp_continuous
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       (fun p => ⟨trivial, p.2.2⟩)
   obtain ⟨u, cu, hu⟩ := exists_continuous_root_of_unique hc (continuous_const (y := target))
     fun s => ⟨⟨v s, Ioo_subset_Icc_self (hv s)⟩, ev s, fun r he => Subtype.ext (unique s r r.2 he)⟩
   have ident : (fun s => (u s : ℝ)) = v := by
     funext s
     exact unique s (u s) (u s).2 ((hu s (u s)).mpr rfl)
-  refine ⟨v, ident ▸ continuous_subtype_val.comp cu, ?_,
+  refine ⟨v, ident ▸ continuous_subtypeVal.comp cu, ?_,
     fun s => ⟨hv s, ev s, dv s, before s, after s⟩⟩
   intro s
   have hr := Ioo_subset_Icc_self (hv (s + turn))

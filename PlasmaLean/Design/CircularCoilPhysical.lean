@@ -30,7 +30,7 @@ theorem jet_sum {ι : Type*} [Fintype ι] (n : ℕ) (f : ι → Space → Space)
   intro x
   have d (y) (hy : y ∈ K) : ContDiffAt ℝ ∞ (fun z => ∑ i, f i z) y :=
     ContDiffAt.sum fun i _ => h i y hy
-  rw [jet_apply d, Finset.sum_apply, ContinuousMap.sum_apply,
+  rw [jet_apply d, Finset.sum_apply, sum_apply,
     iteratedFDeriv_fun_sum_apply (fun i _ => (h i x x.property).of_le (by simp))]
   exact Finset.sum_congr rfl fun i _ => (jet_apply (h i) j x).symm
 

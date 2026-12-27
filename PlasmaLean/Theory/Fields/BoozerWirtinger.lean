@@ -647,10 +647,10 @@ weight `w = J` this is the `L²(J dθ dφ)` pairing `⟨u, e⟩ = ⟨u e* J⟩`)
   map_add' u u' := by
     have h1 : Continuous fun p => u p * (w p : ℂ) := by fun_prop
     have h2 : Continuous fun p => u' p * (w p : ℂ) := by fun_prop
-    simp only [torusAvg, ContinuousMap.add_apply, add_mul]
+    simp only [torusAvg, add_apply, add_mul]
     rw [integral_add (integrableOn_torusBox h1) (integrableOn_torusBox h2), mul_add]
   map_smul' c u := by
-    simp only [torusAvg, ContinuousMap.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc,
+    simp only [torusAvg, smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc,
       integral_const_mul]
     ring
 
@@ -835,7 +835,7 @@ theorem BoozerChartHyp.sum_normSq_coeff_defect_le (H : BoozerChartHyp N ι v f)
     have e : ∀ p, (E i * star (E j)) p * (w p : ℂ) =
         ((chartJac ι v p : ℝ) : ℂ) * boozerMode N ι v (i.1 - j.1) (i.2 - j.2) p := by
       intro p
-      simp only [ContinuousMap.mul_apply, ContinuousMap.star_apply, ContinuousMap.coe_mk, E, w,
+      simp only [mul_apply, ContinuousMap.star_apply, ContinuousMap.coe_mk, E, w,
         star_def, conj_boozerMode, boozerMode_mul, sub_eq_add_neg]
       ring
     rw [weightedAvg_apply]
@@ -848,14 +848,14 @@ theorem BoozerChartHyp.sum_normSq_coeff_defect_le (H : BoozerChartHyp N ι v f)
   have e1 : ∀ q : ℤ × ℤ, weightedAvg N w (G * star (E q)) =
       boozerCoeff N ι v (chartDefect ι v f) q.1 q.2 := by
     intro q
-    simp only [weightedAvg_apply, boozerCoeff, ContinuousMap.mul_apply, ContinuousMap.star_apply,
+    simp only [weightedAvg_apply, boozerCoeff, mul_apply, ContinuousMap.star_apply,
       ContinuousMap.coe_mk, E, G, w, star_def]
     congr 1; funext p; push_cast; ring
   have e2 : (weightedAvg N w (G * star G)).re = weightedL2Sq N ι v (chartDefect ι v f) := by
     have : ∀ p, (G * star G) p * (w p : ℂ) =
         ((chartDefect ι v f p ^ 2 * chartJac ι v p : ℝ) : ℂ) := by
       intro p
-      simp only [ContinuousMap.mul_apply, ContinuousMap.star_apply, ContinuousMap.coe_mk, G, w,
+      simp only [mul_apply, ContinuousMap.star_apply, ContinuousMap.coe_mk, G, w,
         star_def, conj_ofReal]
       push_cast; ring
     simp only [weightedAvg_apply, torusAvg, this, integral_complex_ofReal]

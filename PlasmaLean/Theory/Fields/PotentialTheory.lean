@@ -161,7 +161,7 @@ theorem harmonicOnNhd_ball_of_punctured {v : E3 → ℝ}
   -- the Dirichlet solution with the boundary values of `v`
   set g : sphere (0 : E3) 1 → ℝ := fun z => v z with hg
   have hgc : Continuous g :=
-    hc.comp_continuous continuous_subtype_val fun z => sphere_subset_closedBall z.2
+    hc.comp_continuous continuous_subtypeVal fun z => sphere_subset_closedBall z.property
   obtain ⟨u, hu, huc, hub, -⟩ := TauCeti.exists_harmonicOnNhd_ball_continuousOn_closedBall_eq hgc
   set w : E3 → ℝ := fun y => v y - u y with hw
   have hwc : ContinuousOn w (closedBall 0 1) := hc.sub huc

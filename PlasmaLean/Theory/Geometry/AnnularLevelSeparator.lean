@@ -92,13 +92,13 @@ theorem cylinder_separator [CompactSpace X] [T2Space X] [PathConnectedSpace X]
   let hit (g : Passage X) : Set (ConnectedComponents Z) := comp '' (Subtype.val ⁻¹' range g.val)
   have closed_hit (g : Passage X) : IsClosed (hit g) := by
     have hc := (isCompact_range g.val.continuous).isClosed.preimage
-      (continuous_subtype_val (p := (· ∈ Z)))
+      (continuous_subtypeVal (p := (· ∈ Z)))
     exact (hc.isCompact.image ccomp).isClosed
   have finite_hit (s : Finset (Passage X)) : (⋂ g ∈ s, hit g).Nonempty := by
     obtain ⟨family, visits_all⟩ := visits s
     let ev (q : I × I) := (family q.1).val q.2
     have cev : Continuous ev := continuous_eval.comp
-      ((continuous_subtype_val.comp (family.continuous.comp continuous_fst)).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp (family.continuous.comp continuous_fst)).prodMk continuous_snd)
     have lower (r : I) : f (ev (r,0)) < target := by
       change f (((family r).val 0).1, ((family r).val 0).2) < target
       rw [(family r).property.1]
@@ -111,7 +111,7 @@ theorem cylinder_separator [CompactSpace X] [T2Space X] [PathConnectedSpace X]
       zero_le_one zero_le_one (f ∘ ev) (hf.comp cev) lower upper
     let : ConnectedSpace A := isConnected_iff_connectedSpace.mp hA
     let lift (q : A) : Z := ⟨ev q, (levelA q q.property).2⟩
-    have clift : Continuous lift := (cev.comp continuous_subtype_val).subtype_mk _
+    have clift : Continuous lift := (cev.comp continuous_subtypeVal).subtype_mk _
     let q₀ := Classical.arbitrary A
     have one := (isPreconnected_range (ccomp.comp clift)).subsingleton
     refine ⟨comp (lift q₀), mem_iInter₂.mpr ?_⟩
@@ -128,8 +128,8 @@ theorem cylinder_separator [CompactSpace X] [T2Space X] [PathConnectedSpace X]
   have meets (g : Passage X) : ∃ s, g.val s ∈ K := by
     obtain ⟨w, ⟨t, ht⟩, hw⟩ := mem_iInter.mp hi g
     exact ⟨t, w, ConnectedComponents.coe_eq_coe'.mp (hw.trans hz.symm), ht.symm⟩
-  refine ⟨K, isClosed_connectedComponent.isCompact.image continuous_subtype_val,
-    isConnected_connectedComponent.image _ continuous_subtype_val.continuousOn, ?_, meets,
+  refine ⟨K, isClosed_connectedComponent.isCompact.image continuous_subtypeVal,
+    isConnected_connectedComponent.image _ continuous_subtypeVal.continuousOn, ?_, meets,
     eq_univ_of_forall ?_⟩
   · rintro _ ⟨w, _, rfl⟩
     have hw : f w.val = target := w.property
@@ -152,7 +152,7 @@ theorem different_complement_components [T2Space X] [LocallyPathConnectedSpace (
   let : LocallyPathConnectedSpace (↥Kᶜ) := hK.isClosed.isOpen_compl.locallyPathConnectedSpace
   intro eq
   obtain ⟨path⟩ := (connectedComponent_eq_iff_joined u v).mp eq
-  let g : Passage X := ⟨⟨fun t ↦ (path t).val, continuous_subtype_val.comp path.continuous⟩,
+  let g : Passage X := ⟨⟨fun t ↦ (path t).val, continuous_subtypeVal.comp path.continuous⟩,
     by simpa using hu, by simpa using hv⟩
   obtain ⟨s, hs⟩ := meets g
   exact (path s).property hs
@@ -210,9 +210,9 @@ theorem no_angular_lift {K : Set (UnitAddCircle × I)} (hK : IsCompact K)
   let R := Icc (lo-1) (hi+1)
   let down (q : I × R) : UnitAddCircle × I := (↑(q.2 : ℝ), q.1)
   have cd : Continuous down := ((AddCircle.continuous_mk' (1 : ℝ)).comp
-    (continuous_subtype_val.comp continuous_snd)).prodMk continuous_fst
+    (continuous_subtypeVal.comp continuous_snd)).prodMk continuous_fst
   let H (q : I × R) := (q.2 : ℝ) - F (down q)
-  have cH : Continuous H := (continuous_subtype_val.comp continuous_snd).sub (F.continuous.comp cd)
+  have cH : Continuous H := (continuous_subtypeVal.comp continuous_snd).sub (F.continuous.comp cd)
   have wide : lo-1 ≤ hi+1 := by linarith
   have low (x : I) : H (x, ⟨lo-1, left_mem_Icc.mpr wide⟩) < 1/2 := by
     let r : R := ⟨lo-1, left_mem_Icc.mpr wide⟩
@@ -239,7 +239,7 @@ theorem no_angular_lift {K : Set (UnitAddCircle × I)} (hK : IsCompact K)
       have hhalf' : (1/2 : ℝ) ∈ Ico 0 1 := by constructor <;> norm_num
       exact (by norm_num : (1/2 : ℝ) ≠ 0) ((AddCircle.coe_eq_zero_iff_of_mem_Ico hhalf').mp hz)
     let into (q : A) : ↥Kᶜ := ⟨down q, avoid q⟩
-    have cinto : Continuous into := (cd.comp continuous_subtype_val).subtype_mk _
+    have cinto : Continuous into := (cd.comp continuous_subtypeVal).subtype_mk _
     let : ConnectedSpace A := isConnected_iff_connectedSpace.mp conn
     have cr := isConnected_range cinto
     obtain ⟨a, ha, ha0⟩ := eq_univ_iff_forall.mp proj (0 : I)

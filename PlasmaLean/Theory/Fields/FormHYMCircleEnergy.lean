@@ -254,7 +254,8 @@ theorem integral_tauCutoff_periodic {ℓ : ℝ} (hℓ : 0 < ℓ) {f g : ℝ → 
 `d(χ(τ) a) = χ da + χ' dτ ∧ a`. -/
 noncomputable def tauWedge : LiftForm 1 →L[ℝ] LiftForm 2 :=
   (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ LiftSpace ℝ).comp
-    (ContinuousLinearMap.smulRightL ℝ LiftSpace (LiftForm 1) (ContinuousLinearMap.snd ℝ Space ℝ))
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ LiftSpace (LiftForm 1)
+      (ContinuousLinearMap.snd ℝ Space ℝ))
 
 /-- `tauWedge α` is the alternatization of `v ↦ dτ(v) α`. -/
 theorem tauWedge_apply (α : LiftForm 1) :
@@ -784,7 +785,7 @@ theorem liftCover_circleSection (q : Space × AddCircle ℓ) :
 
 /-- The section is a measurable embedding. -/
 theorem measurableEmbedding_circleSection : MeasurableEmbedding (circleSection ℓ) :=
-  MeasurableEmbedding.id.prodMap ((MeasurableEmbedding.subtype_coe measurableSet_Ioc).comp
+  MeasurableEmbedding.id.prodMap ((MeasurableEmbedding.subtypeVal measurableSet_Ioc).comp
     (AddCircle.measurableEquivIoc ℓ 0).measurableEmbedding)
 
 /-- **The section is measure preserving** from `ℝ³ × (ℝ/ℓℤ)`, with the product of Lebesgue
@@ -796,7 +797,7 @@ theorem measurePreserving_circleSection :
   have h2 : MeasurePreserving (fun θ : AddCircle ℓ =>
       ((AddCircle.equivIoc ℓ 0 θ : Ioc (0 : ℝ) (0 + ℓ)) : ℝ)) volume
       (volume.restrict (Ioc (0 : ℝ) (0 + ℓ))) :=
-    (measurePreserving_subtype_coe measurableSet_Ioc).comp
+    (measurePreserving_subtypeVal measurableSet_Ioc).comp
       (AddCircle.measurePreserving_equivIoc ℓ)
   have h := (MeasurePreserving.id (volume : Measure Space)).prod h2
   have e : (volume : Measure LiftSpace).restrict ((univ : Set Space) ×ˢ Ioc (0 : ℝ) ℓ) =

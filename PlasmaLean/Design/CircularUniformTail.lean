@@ -14,7 +14,7 @@ noncomputable section
 namespace PlasmaLean.Circular.Construction.Flow.CircleEquation
 open Real MeasureTheory AddCircle
 
-local notation "fc" => fourierCoeffOn Real.two_pi_pos
+local notation "fc" => AddCircle.fourierCoeffOn Real.two_pi_pos
 
 /-- Integration by parts preserves the constant in the uniform bound. -/
 theorem coeff_power_uniform (k : ℕ) {g : ℝ → ℂ} {M : ℝ} (cg : ContDiff ℝ k g)

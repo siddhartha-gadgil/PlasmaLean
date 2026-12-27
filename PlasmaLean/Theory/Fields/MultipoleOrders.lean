@@ -84,7 +84,7 @@ theorem clm_mpole_eq_zero {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     ∃ ρ : ℝ, ∀ x : Space, ρ < ‖x‖ → L (fderiv ℝ (mpole p n) x) = 0 := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-  choose ρ hρ using fun k : Fin n => ih k k.2
+  choose ρ hρ using fun k : Fin n => ih k k.isLt
   obtain ⟨s₀, hs0, hsr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
   have ha0 : 0 < (s₀ : ℝ) := by exact_mod_cast hs0
   set ρ' : ℝ := max (max ρ₀ (s₀ : ℝ)⁻¹) (∑ k : Fin n, |ρ k|) with hρ'

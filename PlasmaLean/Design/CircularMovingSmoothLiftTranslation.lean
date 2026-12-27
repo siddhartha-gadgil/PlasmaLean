@@ -22,11 +22,11 @@ open Frequency CurvedFace
 
 /-- Dyadic differences of an ambient field pulled back as a function. -/
 def shiftedMotion (P : AmbientShift) (U : Space → Space) (s j : ℕ) (y : Space) : Space :=
-  Δ_[dyStep j]^[s] (fun t => U (P.move t y)) 0
+  Δ_[dyStep j] ^[s] (fun t => U (P.move t y)) 0
 
 theorem shiftedMotion_smooth (P : AmbientShift) {U : Space → Space}
     (cu : ContDiff ℝ 1 U) (s j : ℕ) : ContDiff ℝ 1 (shiftedMotion P U s j) := by
-  suffices ∀ z, ContDiff ℝ 1 (fun y => Δ_[dyStep j]^[s] (fun t => U (P.move t y)) z)
+  suffices ∀ z, ContDiff ℝ 1 (fun y => Δ_[dyStep j] ^[s] (fun t => U (P.move t y)) z)
     from this 0
   induction s with
   | zero =>
@@ -51,7 +51,7 @@ theorem shiftedMotion_outside (i : CurvedFace) {P : AmbientShift} {d : ℝ} {e :
     apply hy
     refine ⟨(r,p),⟨hr.1,hp⟩,?_⟩
     rw [hq,← sh (-t) r hd q,he,P.inverse]
-  suffices ∀ z, Δ_[dyStep j]^[s] (fun t => U (P.move t y)) z = 0 from this 0
+  suffices ∀ z, Δ_[dyStep j] ^[s] (fun t => U (P.move t y)) z = 0 from this 0
   induction s with
   | zero => exact eq
   | succ s ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,sub_zero,forall_const]

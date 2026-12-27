@@ -88,7 +88,7 @@ theorem bound {u : Space → ℝ} {x : Space} {R M : ℝ}
   norm_num [Space] at est
   have power : (k:ℝ)^k/(k.factorial:ℝ) ≤ 3^k := by
     refine (Real.pow_div_factorial_le_exp _ (Nat.cast_nonneg k) k).trans ?_
-    rw [show (k:ℝ) = k * (1:ℝ) by simp, Real.exp_nat_mul]
+    rw [show (k:ℝ) = k * (1:ℝ) by simp, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Real.exp_pos _).le (by linarith [Real.exp_one_lt_d9]) _
   calc
     _ ≤ 3^k * ‖(k.factorial : ℝ)⁻¹ • iteratedFDeriv ℝ k u x‖ * (R/500)^k :=

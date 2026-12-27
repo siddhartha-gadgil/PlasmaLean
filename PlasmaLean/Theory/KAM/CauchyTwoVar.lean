@@ -232,20 +232,21 @@ theorem eq_zero_of_coeff_zero {g : ℝ → ℂ} (hc : Continuous g) (hp : ∀ x,
   let F : C(AddCircle (2 * Real.pi), ℂ) :=
     ⟨AddCircle.liftIco (2 * Real.pi) 0 g,
       AddCircle.liftIco_continuous (by rw [zero_add]; simpa using (hp 0).symm) hc.continuousOn⟩
-  have hcoef : ∀ n, fourierCoeff F n = 0 := by
+  have hcoef : ∀ n, AddCircle.fourierCoeff F n = 0 := by
     intro n
-    change fourierCoeff (AddCircle.liftIco (2 * Real.pi) 0 g) n = 0
-    rw [fourierCoeff_liftIco_eq, fourierCoeffOn_eq_integral]
-    have e : ∀ x : ℝ, fourier (-n) (x : AddCircle (0 + 2 * Real.pi - 0)) • g x = g x * em n x := by
+    change AddCircle.fourierCoeff (AddCircle.liftIco (2 * Real.pi) 0 g) n = 0
+    rw [AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeffOn_eq_integral]
+    have e : ∀ x : ℝ, AddCircle.fourier (-n) (x : AddCircle (0 + 2 * Real.pi - 0)) • g x =
+        g x * em n x := by
       intro x
-      rw [fourier_coe_apply, smul_eq_mul, mul_comm, em]
+      rw [AddCircle.fourier_coe_apply, smul_eq_mul, mul_comm, em]
       congr 1; congr 1
       have := Real.pi_pos
       field_simp
       push_cast; ring
     simp_rw [e]
     simp [h n]
-  have hsum := hasSum_fourier_series_of_summable (f := F)
+  have hsum := AddCircle.hasSum_fourier_series_of_summable (f := F)
     (by convert (summable_zero : Summable fun _ : ℤ => (0 : ℂ)) with n; exact hcoef n)
   have hF : F = 0 := hsum.unique (by
     convert (hasSum_zero : HasSum (fun _ : ℤ => (0 : C(AddCircle (2 * Real.pi), ℂ))) 0) with n
@@ -348,7 +349,7 @@ theorem hasSum_ckern {R : ℝ} (hR : 0 < R) {w : ℂ} (hw : ‖w‖ < R) (s : �
     funext n
     simp only [ξ, mul_pow, em]
     congr 1
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1; push_cast; ring
   have e2 : ckern R w s = (1 - ξ)⁻¹ := by
     have hE : Complex.exp (s * I) ≠ 0 := Complex.exp_ne_zero _

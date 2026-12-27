@@ -39,7 +39,7 @@ theorem lift_matrix {B : Plane → Space →L[ℝ] Space} {x : Plane}
   have e (i : Fin 3) := lift_vector
     (((ContinuousLinearMap.apply ℝ Space (EuclideanSpace.single i 1)).analyticAt _).comp h)
   choose F a b using e
-  let col (i : Fin 3) := ContinuousLinearMap.smulRightL ℂ Vector3 Vector3
+  let col (i : Fin 3) := ContinuousLinearMap.smulRightL ℂ ℂ ℂ Vector3 Vector3
     (ContinuousLinearMap.proj i)
   refine ⟨fun z => ∑ i, col i (F i z),?_,?_⟩
   · simp only [Fin.sum_univ_three]

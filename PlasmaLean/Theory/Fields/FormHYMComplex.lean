@@ -299,12 +299,12 @@ theorem isType11_iff {n : Space} (hn : ‖n‖ = 1) (F : LiftForm 2) :
     intro u v s t
     have k := liftForm2_liftJ_apply n F (u, s) (v, t)
     rw [h, hn, one_pow, one_mul] at k
-    simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+    simp only [add_apply, smul_apply,
       smul_eq_mul]
     linarith
   · intro h p q
     have k := congrArg (fun G : LiftForm 2 => G ![p, q]) h
-    simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+    simp only [add_apply, smul_apply,
       smul_eq_mul] at k
     rw [liftForm2_liftJ_apply, hn, one_pow, one_mul]
     linarith
@@ -326,7 +326,7 @@ theorem liftStar_eq_neg_iff_isType11_and_isPrimitive {n : Space} (hn : ‖n‖ =
     intro u v s t
     have k := liftForm2_liftJ_apply n F (u, s) (v, t)
     rw [h1, h2, hn] at k
-    simp only [ContinuousAlternatingMap.neg_apply]
+    simp only [neg_apply]
     linarith
 
 /-- The same statement for the component definition `IsAntiSelfDual` of `FormHYMLift`. -/
@@ -615,7 +615,7 @@ theorem inChartAt_hymLiftRegionForm_eventuallyEq (U : TopologicalSpace.Opens Spa
   have hs : ((extChartAt (𝓘(ℝ, Space).prod 𝓘(ℝ)) p.1).symm : LiftSpace → _) =ᶠ[nhds
       (extChartAt (𝓘(ℝ, Space).prod 𝓘(ℝ)) p p)]
       Subtype.val ∘ (extChartAt (𝓘(ℝ, Space).prod 𝓘(ℝ)) p).symm := by
-    have h0 := TopologicalSpace.Opens.chartAt_subtype_val_symm_eventuallyEq
+    have h0 := TopologicalSpace.Opens.chartAt_subtypeVal_symm_eventuallyEq
       (H := ModelProd Space ℝ) (circleRegion ℓ U) (x := p)
     exact h0
   have ht := extChartAt_target_mem_nhds (I := 𝓘(ℝ, Space).prod 𝓘(ℝ)) p
@@ -638,7 +638,7 @@ theorem inChartAt_hymLiftRegionForm_eventuallyEq (U : TopologicalSpace.Opens Spa
   have hval : (Subtype.val ((extChartAt (𝓘(ℝ, Space).prod 𝓘(ℝ)) p).symm z) :
       Space × AddCircle ℓ) = liftCover ℓ z := hev.self_of_nhds
   rw [hymLiftRegionForm, RoughForm.inChartAt_mpullback _ _ p hz0.1.2
-    (contMDiff_subtype_val.contMDiffAt.mdifferentiableAt one_ne_zero)]
+    (contMDiff_subtypeVal.contMDiffAt.mdifferentiableAt one_ne_zero)]
   ext v
   rw [ContinuousAlternatingMap.compContinuousLinearMap_apply]
   change hymLiftCircle ℓ w (Subtype.val ((extChartAt (𝓘(ℝ, Space).prod 𝓘(ℝ)) p).symm z))

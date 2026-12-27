@@ -286,12 +286,12 @@ theorem conv_add_left {ν : ℝ} (x y z : WeightedEll1 ν) :
     conv ν (x + y) z = conv ν x z + conv ν y z := by
   by_cases hν : 1 ≤ ν
   · ext k
-    rw [lp.coeFn_add, Pi.add_apply, conv_apply hν, conv_apply hν, conv_apply hν]
+    rw [FunLike.coe_add, Pi.add_apply, conv_apply hν, conv_apply hν, conv_apply hν]
     unfold convFun
     rw [← mul_add, ← (summable_conv_summand hν x z k).tsum_add
       (summable_conv_summand hν y z k)]
     congr 2; funext j
-    rw [lp.coeFn_add, Pi.add_apply]; ring
+    rw [FunLike.coe_add, Pi.add_apply]; ring
   · simp [conv, hν]
 
 /-- Convolution is additive in the second argument. -/
@@ -401,7 +401,7 @@ theorem evalCos_sub (x y : Ell1Z) (θ : ℝ) :
   unfold evalCos
   rw [← (summable_evalCos x θ).tsum_sub (summable_evalCos y θ)]
   congr 1; funext k
-  rw [lp.coeFn_sub, Pi.sub_apply]; ring
+  rw [FunLike.coe_sub, Pi.sub_apply]; ring
 
 /-! ### Reflection `k ↦ -k` -/
 

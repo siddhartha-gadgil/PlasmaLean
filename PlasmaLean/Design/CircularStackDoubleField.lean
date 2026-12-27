@@ -38,9 +38,9 @@ theorem double_layer (i : CurvedFace) {K : Set Space} (sub : K ⊆ core i.R i.z)
   let F : ↥angularCell → Frame K := fun q => ⟨i.toTestFace.map q, u q, v q,
     fun hq => disjoint_left.mp i.core_off (sub hq) (mem_range_self _), ind q⟩
   let c : ↥angularCell → ℝ := fun q => 4 / (μ * Newtonian.mass) * w q
-  have cc : Continuous c := continuous_const.mul (cw.comp continuous_subtype_val)
-  refine ⟨F,c,i.ak.continuous.comp continuous_subtype_val,cu.comp continuous_subtype_val,
-    cv.comp continuous_subtype_val,cc,?_⟩
+  have cc : Continuous c := continuous_const.mul (cw.comp continuous_subtypeVal)
+  refine ⟨F,c,i.ak.continuous.comp continuous_subtypeVal,cu.comp continuous_subtypeVal,
+    cv.comp continuous_subtypeVal,cc,?_⟩
   intro y hy
   have off (q : ↥angularCell) : i.toTestFace.map q ≠ y :=
     fun e => disjoint_left.mp i.core_off hy ⟨q,e⟩
@@ -57,10 +57,10 @@ theorem double_layer (i : CurvedFace) {K : Set Space} (sub : K ⊆ core i.R i.z)
       have df := (inverseCube_contDiffOn.contDiffAt
         (isOpen_ne.mem_nhds (sub_ne_zero.mpr (off q).symm))).continuousAt_fderiv (by simp)
       exact df.comp (f := fun q : ↥angularCell => y-i.toTestFace.map q)
-        ((continuous_const.sub (i.ak.continuous.comp continuous_subtype_val)).continuousAt)
+        ((continuous_const.sub (i.ak.continuous.comp continuous_subtypeVal)).continuousAt)
     have ca : Continuous i.area := jac_cont i.toClockFace
     rw [funext form]
-    exact cc.smul ((continuous_const (y := -μ/4)).smul (cf.clm_apply ((ca.smul i.cn).comp continuous_subtype_val)))
+    exact cc.smul ((continuous_const (y := -μ/4)).smul (cf.clm_apply ((ca.smul i.cn).comp continuous_subtypeVal)))
   have : CompactSpace ↥angularCell :=
     isCompact_iff_compactSpace.mp (isCompact_Icc.prod isCompact_Icc)
   have ig : Integrable G squareMeasure := cg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

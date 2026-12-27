@@ -55,12 +55,12 @@ theorem moment_frames (i : CurvedFace) {K : Set Space} (sub : K ⊆ core i.R i.z
       fun hq => disjoint_left.mp i.core_off (sub hq) (mem_range_self _), ind q.1⟩
   let c : Fin 3 × ↥angularCell → ℝ := fun q => (-μ/4)⁻¹ * w q.2 q.1
   have ce : Continuous (fun q => (F q).centre) :=
-    (i.ak.continuous.comp continuous_subtype_val).comp continuous_snd
+    (i.ak.continuous.comp continuous_subtypeVal).comp continuous_snd
   have cc : Continuous c := by
     apply continuous_const.mul
     have ck : Continuous (fun k : Fin 3 => (EuclideanSpace.proj (𝕜 := ℝ) k : Space →L[ℝ] ℝ)) :=
       continuous_of_discreteTopology
-    exact (ck.comp continuous_fst).clm_apply ((cw.comp continuous_subtype_val).comp continuous_snd)
+    exact (ck.comp continuous_fst).clm_apply ((cw.comp continuous_subtypeVal).comp continuous_snd)
   refine ⟨F,c,ce,(continuous_of_discreteTopology (f := u)).comp continuous_fst,
     (continuous_of_discreteTopology (f := v)).comp continuous_fst,cc,?_⟩
   intro y hy

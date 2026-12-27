@@ -132,7 +132,7 @@ theorem truncated_tail :
   have h := Real.exp_one_gt_d9
   have hp := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.7)
     (show (2.7 : ℝ) ≤ Real.exp 1 by linarith) 10
-  rw [← Real.exp_nat_mul] at hp
+  rw [← Real.exp_natCast_mul] at hp
   norm_num at hp
   linarith
 
@@ -166,7 +166,7 @@ theorem gate_exposure :
   have hi : Real.exp 1.5 < 5 := by
     have base : Real.exp 1 < 2.8 := by linarith only [Real.exp_one_lt_d9]
     have cube := pow_le_pow_left₀ (Real.exp_pos 1).le base.le 3
-    rw [← Real.exp_nat_mul] at cube
+    rw [← Real.exp_natCast_mul] at cube
     have sq : Real.exp 1.5 ^ 2 = Real.exp (3 * 1) := by
       rw [sq, ← Real.exp_add]
       norm_num

@@ -18,13 +18,13 @@ namespace PlasmaLean.Circular.Construction.Flow.CircleEquation
 open Real MeasureTheory AddCircle
 open scoped ComplexConjugate
 
-local notation "fc" => fourierCoeffOn Real.two_pi_pos
+local notation "fc" => AddCircle.fourierCoeffOn Real.two_pi_pos
 
 theorem coeff_step {g : ℝ → ℂ} (hg : ContDiff ℝ 1 g)
     (pg : Function.Periodic g (2*π)) {n : ℤ} (hn : n ≠ 0) :
     ‖fc g n‖ = ‖fc (deriv g) n‖ / |(n:ℝ)| := by
   have e : g (2*π) = g 0 := by simpa using pg 0
-  rw [fourierCoeffOn_of_hasDerivAt Real.two_pi_pos hn
+  rw [AddCircle.fourierCoeffOn_of_hasDerivAt Real.two_pi_pos hn
     (fun x _ => (hg.differentiable one_ne_zero x).hasDerivAt)
     ((hg.continuous_deriv le_rfl).intervalIntegrable _ _),e,sub_self,mul_zero,zero_sub]
   simp only [norm_mul,norm_div,norm_one,norm_neg,Complex.norm_intCast,
@@ -38,14 +38,14 @@ theorem coeff_step {g : ℝ → ℂ} (hg : ContDiff ℝ 1 g)
 theorem coeff_bounded (g : ℝ → ℂ) :
     ∀ n : ℤ, ‖fc g n‖ ≤ ‖1/(2*π)‖ * ∫ x in (0:ℝ)..2*π, ‖g x‖ := by
   intro n
-  rw [fourierCoeffOn_eq_integral,sub_zero,norm_smul]
+  rw [AddCircle.fourierCoeffOn_eq_integral,sub_zero,norm_smul]
   apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
   refine (intervalIntegral.norm_integral_le_integral_norm two_pi_pos.le).trans ?_
   apply le_of_eq
   apply intervalIntegral.integral_congr
   intro x _
   dsimp only
-  rw [norm_smul,fourier_apply,Circle.norm_coe,one_mul]
+  rw [norm_smul,AddCircle.fourier_apply,Circle.norm_coe,one_mul]
 
 theorem period_deriv {g : ℝ → ℂ} (pg : Function.Periodic g (2*π)) :
     Function.Periodic (deriv g) (2*π) := by
@@ -110,8 +110,8 @@ theorem summable_folded (τ : ℝ) {b : ℤ → ℂ} {M : ℝ}
   · simpa [cost,div_mul_eq_mul_div] using w.div_const (|τ|/(4*π))
 
 private theorem wave_fourier (q : ℕ) (x : ℝ) :
-    fourier q (x : AddCircle (2*π)) = wave q x := by
-  rw [fourier_coe_apply,wave]
+    AddCircle.fourier q (x : AddCircle (2*π)) = wave q x := by
+  rw [AddCircle.fourier_coe_apply,wave]
   congr 1
   push_cast
   have hp : (π : ℂ) ≠ 0 := by exact_mod_cast pi_pos.ne'
@@ -122,22 +122,22 @@ theorem folded_eval {g : ℝ → ℂ} (cg : Continuous g)
     (g x).re = (fc g 0).re + series (folded (fc g)) x := by
   have : Fact (0 < 2*π) := ⟨two_pi_pos⟩
   let F : C(AddCircle (2*π),ℂ) := ⟨pg.lift,cg.quotient_liftOn' _⟩
-  have h : fourierCoeff F = fc g := by
+  have h : AddCircle.fourierCoeff F = fc g := by
     funext n
-    rw [fourierCoeff_eq_intervalIntegral _ _ 0,fourierCoeffOn_eq_integral,zero_add,sub_zero]
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0,AddCircle.fourierCoeffOn_eq_integral,zero_add,sub_zero]
     rfl
-  have sum := has_pointwise_sum_fourier_series_of_summable (f := F) (h.symm ▸ hb)
+  have sum := AddCircle.hasSum_fourier_series_apply_of_summable (f := F) (h.symm ▸ hb)
     (x : AddCircle (2*π))
   rw [h] at sum
-  let T := fun n : ℤ => (fc g n * fourier n (x : AddCircle (2*π))).re
+  let T := fun n : ℤ => (fc g n * AddCircle.fourier n (x : AddCircle (2*π))).re
   have hs : HasSum T (g x).re := Complex.hasSum_re sum
   have zero : T 0 = (fc g 0).re := by
     unfold T
-    rw [fourier_zero,mul_one]
+    rw [AddCircle.fourier_zero,mul_one]
   have eq (j : ℕ) :
       T j + T (-j) = (folded (fc g) j * wave j x).re := by
     unfold T folded
-    rw [fourier_neg,wave_fourier,add_mul,Complex.add_re]
+    rw [AddCircle.fourier_neg,wave_fourier,add_mul,Complex.add_re]
     simp only [Complex.mul_re,Complex.conj_re,Complex.conj_im]
     ring
   have ht := hs.nat_add_neg

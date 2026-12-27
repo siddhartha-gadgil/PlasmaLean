@@ -58,7 +58,8 @@ theorem boltzmann_factor : Real.exp (-36) < 2.32e-16 := by
   calc
     (2.32e-16 : ℝ)⁻¹ ≤ 2.7182818283 ^ 36 := by norm_num
     _ < Real.exp 1 ^ 36 := hp
-    _ = Real.exp 36 := by simpa only [Nat.cast_ofNat, mul_one] using (Real.exp_nat_mul 1 36).symm
+    _ = Real.exp 36 := by
+      simpa only [Nat.cast_ofNat, mul_one] using (Real.exp_natCast_mul 36 1).symm
 
 /-- Over the full gate the homogeneous yield is below 4.35e10 per cubic metre. -/
 theorem homogeneous_yield {b : ℝ}

@@ -138,9 +138,9 @@ theorem contDiff_evalP : ∀ (n : ℕ) {x : FA}, Ana x → ContDiff ℝ n (evalP
     refine ⟨fun p => (hasFDerivAt_evalP hx p).differentiableAt, fun h => by simp at h, ?_⟩
     rw [hfd]
     have e : derivP x = fun p =>
-        ContinuousLinearMap.smulRightL ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.fst ℝ ℝ ℝ)
+        ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.fst ℝ ℝ ℝ)
             (evalP (dS 1 0 x) p) +
-          ContinuousLinearMap.smulRightL ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.snd ℝ ℝ ℝ)
+          ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.snd ℝ ℝ ℝ)
             (evalP (dS 0 1 x) p) := by
       funext p; rfl
     rw [e]

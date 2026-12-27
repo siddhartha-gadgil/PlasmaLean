@@ -27,7 +27,7 @@ def StepRate (n : ℕ) (x : ℕ → E) : Prop :=
 
 /-- Difference bound of order n at the origin. -/
 def AtOrder (n : ℕ) (v : ℝ → E) : Prop :=
-  StepRate n (fun j => Δ_[dyStep j]^[n] v 0)
+  StepRate n (fun j => Δ_[dyStep j] ^[n] v 0)
 
 theorem StepRate.add {x y : ℕ → E} (a : StepRate n x) (b : StepRate n y) :
     StepRate n (fun j => x j + y j) := by
@@ -80,8 +80,8 @@ theorem StepRate.apply {x : ℕ → E →L[ℝ] F} {y : ℕ → E}
 
 private theorem rate_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v : ℕ → ℝ → E)
     (p : ∀ a b : ℕ, a+b=m → StepRate n (fun j =>
-      (Δ_[dyStep j]^[a] (A j) 0) (Δ_[dyStep j]^[b] (v j) (a • dyStep j)))) :
-    StepRate n (fun j => Δ_[dyStep j]^[m] (fun t => A j t (v j t)) 0) := by
+      (Δ_[dyStep j] ^[a] (A j) 0) (Δ_[dyStep j] ^[b] (v j) (a • dyStep j)))) :
+    StepRate n (fun j => Δ_[dyStep j] ^[m] (fun t => A j t (v j t)) 0) := by
   induction m generalizing A v with
   | zero => simpa using p 0 0 rfl
   | succ m ih =>
@@ -103,14 +103,14 @@ private theorem rate_product (m : ℕ) (A : ℕ → ℝ → E →L[ℝ] F) (v : 
 
 
 private theorem diff_fixed (h : ℝ) (m : ℕ) (A : E →L[ℝ] F) (v : ℝ → E) (t : ℝ) :
-    Δ_[h]^[m] (fun y => A (v y)) t = A (Δ_[h]^[m] v t) := by
+    Δ_[h] ^[m] (fun y => A (v y)) t = A (Δ_[h] ^[m] v t) := by
   induction m generalizing t with
   | zero => rfl
   | succ m ih => simp only [Function.iterate_succ_apply',fwdDiff,ih,map_sub]
 
 private theorem diff_sub {G : Type*} [AddCommGroup G]
     (h : ℝ) (m : ℕ) (v w : ℝ → G) (t : ℝ) :
-    Δ_[h]^[m] (fun y => v y - w y) t = Δ_[h]^[m] v t - Δ_[h]^[m] w t := by
+    Δ_[h] ^[m] (fun y => v y - w y) t = Δ_[h] ^[m] v t - Δ_[h] ^[m] w t := by
   induction m generalizing t with
   | zero => rfl
   | succ m ih =>
@@ -123,7 +123,7 @@ theorem AtOrder.solve (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
     {K : ℝ} (inverse : ∀ x, ‖x‖ ≤ K * ‖A 0 x‖)
     (load : AtOrder n (fun t => A t (v t)))
     (terms : ∀ a b : ℕ, 0 < a → a+b=n → StepRate n (fun j =>
-      (Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] v (a • dyStep j)))) :
+      (Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] v (a • dyStep j)))) :
     AtOrder n v := by
   have small := rate_product (n := n) n (fun _ t => A t - A 0) (fun _ => v) (by
     intro a b h
@@ -136,7 +136,7 @@ theorem AtOrder.solve (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
         funext t
         simp [fwdDiff]
       simpa only [Function.iterate_succ_apply,c] using terms (a+1) b (Nat.succ_pos _) h)
-  have e : StepRate n (fun j => A 0 (Δ_[dyStep j]^[n] v 0)) := by
+  have e : StepRate n (fun j => A 0 (Δ_[dyStep j] ^[n] v 0)) := by
     unfold AtOrder at load
     simpa only [sub_apply,diff_sub,diff_fixed,sub_sub_cancel] using load.sub small
   exact e.of_le (K := K) fun _ => inverse _
@@ -149,11 +149,11 @@ theorem AtOrder.recursion (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
     {K : ℝ} (inverse : ∀ x, ‖x‖ ≤ K * ‖A 0 x‖)
     (load : ∀ m ≤ n, AtOrder m (fun t => A t (v t)))
     (shift : ∀ a b : ℕ, a+b ≤ n → AtOrder b v →
-      StepRate b (fun j => Δ_[dyStep j]^[b] v (a • dyStep j)))
+      StepRate b (fun j => Δ_[dyStep j] ^[b] v (a • dyStep j)))
     (terms : ∀ a b : ℕ, 0 < a → a+b ≤ n →
-      StepRate b (fun j => Δ_[dyStep j]^[b] v (a • dyStep j)) →
+      StepRate b (fun j => Δ_[dyStep j] ^[b] v (a • dyStep j)) →
       StepRate (a+b) (fun j =>
-        (Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] v (a • dyStep j)))) :
+        (Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] v (a • dyStep j)))) :
     ∀ m ≤ n, AtOrder m v := by
   intro m
   induction m using Nat.strong_induction_on with
@@ -171,12 +171,12 @@ theorem half_orbit_recurrence (A : ℝ → E →L[ℝ] F) (v : ℝ → E)
     (load : ∀ m ≤ n, AtOrder m (fun t => A t (v t)))
     (endLoad : HalfOrbit n (fun t => A t (v t)))
     (shift : ∀ a b : ℕ, a+b ≤ n+1 → AtOrder b v →
-      StepRate b (fun j => Δ_[dyStep j]^[b] v (a • dyStep j)))
+      StepRate b (fun j => Δ_[dyStep j] ^[b] v (a • dyStep j)))
     (terms : ∀ a b : ℕ, 0 < a → a ≤ n → a+b ≤ n+1 →
-      StepRate b (fun j => Δ_[dyStep j]^[b] v (a • dyStep j)) →
+      StepRate b (fun j => Δ_[dyStep j] ^[b] v (a • dyStep j)) →
       StepRate (a+b) (fun j =>
-        (Δ_[dyStep j]^[a] A 0) (Δ_[dyStep j]^[b] v (a • dyStep j))))
-    (top : SquareSteps n (fun j => (Δ_[dyStep j]^[n+1] A 0) (v ((n+1) • dyStep j)))) :
+        (Δ_[dyStep j] ^[a] A 0) (Δ_[dyStep j] ^[b] v (a • dyStep j))))
+    (top : SquareSteps n (fun j => (Δ_[dyStep j] ^[n+1] A 0) (v ((n+1) • dyStep j)))) :
     HalfOrbit n v := by
   have lower := AtOrder.recursion A v inverse load
     (fun a b h => shift a b (by omega)) (fun a b ha h => terms a b ha (by omega) (by omega))

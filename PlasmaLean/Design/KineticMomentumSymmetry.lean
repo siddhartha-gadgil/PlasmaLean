@@ -7,6 +7,7 @@ module
 
 public import PlasmaLean.Theory.Kinetic.AffineMomentum
 public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Tactic
 
 /-!

@@ -47,7 +47,8 @@ theorem spectral_unit {s : ℕ} (hs : 4 ≤ s) (d u : ScalarModes)
     funext q
     change evaluate hs q (spectral_mul hs d (spectral_mul hs u x)) = evaluate hs q x
     rw [spectral_mul_apply,spectral_mul_apply,← mul_assoc,h,one_mul]
-  exact ⟨ContinuousLinearEquiv.equivOfInverse (M d) (M u) l r,rfl⟩
+  exact ⟨ContinuousLinearEquiv.ofContinuousLinearMap (M d) (M u)
+    (ContinuousLinearMap.ext r) (ContinuousLinearMap.ext l),rfl⟩
 
 theorem gram_unit (i : CurvedFace) {s : ℕ} (hs : 4 ≤ s) (d : ScalarModes)
     (h : ∀ q, evaluate hs q d = i.area q ^ 2) : (spectral_mul hs d).IsInvertible := by

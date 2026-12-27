@@ -296,7 +296,7 @@ theorem sig1_eq : (sig1 : ℂ) = 2 * 2 ^ pS := by simp [sig1, pow_succ]; ring
 theorem uv_pow1 (i j : ℕ) (θ φ : ℝ) :
     uu θ ^ i * vv φ ^ j =
       w1 θ φ * Complex.exp (ang (i + (N - n1)) (j + (M - m1)) θ φ * Complex.I) := by
-  simp only [uu, vv, w1, ← Complex.exp_nat_mul, ← Complex.exp_add, ang]
+  simp only [uu, vv, w1, ← Complex.exp_natCast_mul, ← Complex.exp_add, ang]
   congr 1
   simp only [N, M, n1, m1]
   push_cast

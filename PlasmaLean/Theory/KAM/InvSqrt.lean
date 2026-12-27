@@ -787,9 +787,9 @@ theorem algHom_invSqrt {𝕜 : Type*} [RCLike 𝕜] {A : Type*} [NormedCommRing 
     (φ : A →ₐ[𝕜] 𝕜) {r : ℝ} (hr : φ a = r) :
     0 < r ∧ φ (invSqrt 𝕜 c a) = (((Real.sqrt r)⁻¹ : ℝ) : 𝕜) := by
   have hφ : Continuous φ := AddMonoidHomClass.continuous_of_bound φ 1 fun x => by
-    rw [one_mul]; exact AlgHom.norm_apply_le_self φ x
+    rw [one_mul]; exact NonUnitalAlgHom.norm_apply_le_self φ x
   have hrc : |r - c| < c := by
-    have h1 := AlgHom.norm_apply_le_self φ (a - algebraMap 𝕜 A (c : 𝕜))
+    have h1 := NonUnitalAlgHom.norm_apply_le_self φ (a - algebraMap 𝕜 A (c : 𝕜))
     rw [map_sub, AlgHom.commutes, hr, Algebra.algebraMap_self, RingHom.id_apply,
       ← RCLike.ofReal_sub, RCLike.norm_ofReal] at h1
     exact h1.trans_lt h

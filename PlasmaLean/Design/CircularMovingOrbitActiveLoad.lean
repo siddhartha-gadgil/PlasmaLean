@@ -60,7 +60,7 @@ theorem projected_half (mu : MeasurableSet U) (inv : ∀ t, P.move t '' U = U)
   let G := fun x t => P.piolaMatrix t x (A (P.move t x) (Y (P.move t x)))
   have c : LimitedProfile S G := p.bilinear hs J (a.limit.bilinear hs J b)
   have cost (k) (hk : k ≤ 18+1) :
-      DyCost 18 k S (fun j x => Δ_[dyStep j]^[k] (G x) 0) := by
+      DyCost 18 k S (fun j x => Δ_[dyStep j] ^[k] (G x) 0) := by
     simpa only [zero_smul] using c.cost k 0 (by omega)
   have z (x) (hx : x ∉ S) (t) : G x t = 0 := by simp [G,off x hx t]
   have e (t : ℝ) (u : potentials) :

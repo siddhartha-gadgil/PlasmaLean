@@ -42,7 +42,7 @@ theorem coeff_lin1 (m : Fin 3 →₀ ℕ) (D : MvPolynomial (Fin 3) (Polynomial 
     (lin1 D).coeff m = (D.coeff m).coeff 1 := by
   rw [lin1, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [MvPolynomial.notMem_support_iff.mp h, Polynomial.coeff_zero]

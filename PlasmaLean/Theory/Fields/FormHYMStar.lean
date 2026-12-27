@@ -153,7 +153,7 @@ theorem hymLiftAt_eq_ofParts (b : Form 2) : hymLiftAt b = ofParts b (-hodge b) :
   apply liftForm2_ext
   intro u v s t
   rw [hymLiftAt_apply, ofParts_apply]
-  simp only [ContinuousAlternatingMap.neg_apply]
+  simp only [neg_apply]
   ring
 
 /-- **The spatial part** of a 2-form on the lift space: its restriction to a slice
@@ -543,7 +543,8 @@ theorem isCompl_selfDualForms_antiSelfDualForms : IsCompl selfDualForms antiSelf
   · refine (Submodule.eq_top_iff').2 fun F => Submodule.mem_sup.2
       ⟨(1 / 2 : ℝ) • (F + liftStar F), ?_, (1 / 2 : ℝ) • (F - liftStar F), ?_, ?_⟩
     · rw [mem_selfDualForms, map_smul, map_add, liftStar_liftStar, add_comm]
-    · rw [mem_antiSelfDualForms, map_smul, map_sub, liftStar_liftStar, ← smul_neg, neg_sub]
+    · rw [mem_antiSelfDualForms, map_smul, map_sub, liftStar_liftStar]
+      module
     · rw [← smul_add, add_add_sub_cancel, ← two_smul ℝ F, smul_smul]
       norm_num
 

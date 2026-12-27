@@ -155,14 +155,14 @@ theorem active_presented (cp : IsCompact L) (V : Set Space) (P : AmbientShift) :
     Presented (ActiveField (E := E) L V P) := by
   let A (t : ℝ) : AmbientField E →L[ℝ] AmbientField E :=
     compContinuousCLM E ℝ ⟨P.move t,(P.regular t).continuous⟩
-  let B (k r j : ℕ) := Δ_[dyStep j]^[k] A (r • dyStep j)
+  let B (k r j : ℕ) := Δ_[dyStep j] ^[k] A (r • dyStep j)
   have b (k r j : ℕ) (f : AmbientField E) : ⇑(B k r j f) =
-      fun x => Δ_[dyStep j]^[k] (fun t => f (P.move t x)) (r • dyStep j) := by
+      fun x => Δ_[dyStep j] ^[k] (fun t => f (P.move t x)) (r • dyStep j) := by
     funext x
     unfold B
     rw [Presented.delta_apply]
-    suffices ∀ z, (Δ_[dyStep j]^[k] (fun t => A t f) z) x =
-        Δ_[dyStep j]^[k] (fun t => f (P.move t x)) z from this _
+    suffices ∀ z, (Δ_[dyStep j] ^[k] (fun t => A t f) z) x =
+        Δ_[dyStep j] ^[k] (fun t => f (P.move t x)) z from this _
     induction k with
     | zero => exact fun _ => rfl
     | succ k ih =>

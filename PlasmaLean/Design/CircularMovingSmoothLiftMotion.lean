@@ -24,7 +24,7 @@ theorem Frequency.angularDifference_smooth {F : ℝ → Plane → ℂ}
     (cf : ContDiff ℝ 1 (Function.uncurry F)) (e : Plane) (h : ℝ) (s : ℕ) :
     ContDiff ℝ 1 (Function.uncurry (angularDifference F e h s)) := by
   suffices ∀ z : ℝ, ContDiff ℝ 1 (fun p : BoxPoint =>
-      Δ_[h]^[s] (fun t => F p.1 (p.2+t • e)) z) from this 0
+      Δ_[h] ^[s] (fun t => F p.1 (p.2+t • e)) z) from this 0
   induction s with
   | zero =>
     intro z

@@ -45,7 +45,7 @@ theorem gain_product (norm γ rest K tilt T : ℝ) :
     gain norm γ rest K tilt T * gain norm γ rest K (-tilt) T =
       (gain norm γ rest K 0 T) ^ 2 := by
   unfold gain
-  rw [mul_mul_mul_comm, ← Real.exp_add, mul_pow, ← Real.exp_nat_mul]
+  rw [mul_mul_mul_comm, ← Real.exp_add, mul_pow, ← Real.exp_natCast_mul]
   congr 1
   · ring
   · congr 1
@@ -145,7 +145,7 @@ theorem entire_flux_trial {d Q radial : ℝ} (debit : 30.67 ≤ d)
   have e1 : (2.718 : ℝ) < Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
   have e30 := pow_lt_pow_left₀ e1 (by norm_num : (0 : ℝ) ≤ 2.718)
     (by norm_num : (30 : ℕ) ≠ 0)
-  rw [← Real.exp_nat_mul] at e30
+  rw [← Real.exp_natCast_mul] at e30
   norm_num at e30
   have part : (1.67 : ℝ) ≤ Real.exp 0.67 := by linarith [Real.add_one_le_exp (0.67 : ℝ)]
   have exp_split : Real.exp (30.67 : ℝ) = Real.exp 30 * Real.exp 0.67 := by

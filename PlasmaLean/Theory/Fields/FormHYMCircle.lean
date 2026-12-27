@@ -376,7 +376,7 @@ theorem mextDeriv_hymLiftRegionForm (U : TopologicalSpace.Opens Space) {w : Spac
     mextDeriv (hymLiftRegionForm ℓ U w) p = mextDeriv (hymLiftCircleForm ℓ w) p := by
   have h := mpullback_mextDeriv_at (f := (Subtype.val : circleRegion ℓ U → Space × AddCircle ℓ))
     (x := p) (I := 𝓘(ℝ, Space).prod 𝓘(ℝ)) (I' := 𝓘(ℝ, Space).prod 𝓘(ℝ))
-    contMDiff_subtype_val.contMDiffAt (φ := hymLiftCircleForm ℓ w)
+    contMDiff_subtypeVal.contMDiffAt (φ := hymLiftCircleForm ℓ w)
     ((contMDiffAt_hymLiftCircleForm_iff ℓ w p.1.1 p.1.2).2 hw)
   rw [mpullback_subtype_val_apply] at h
   exact h.symm

@@ -181,7 +181,7 @@ theorem boozer_bootstrap {F : BoozerField} {m q μ c ψ₀ D D' : ℝ}
   have hαc : ContinuousOn α (Icc 0 c) := fun s hs => (hα s hs).continuousAt.continuousWithinAt
   have hfc : Continuous f :=
     continuous_abs.comp ((continuous_fst.comp (hαc.comp_continuous
-      (continuous_subtype_val.comp continuous_projIcc) (fun s => Subtype.mem _))).sub
+      (continuous_subtypeVal.comp continuous_projIcc) (fun s => Subtype.mem _))).sub
       continuous_const)
   have hfeq : ∀ s ∈ Icc 0 c, f s = |(α s).1 - ψ₀| := fun s hs => by
     simp only [hfdef, projIcc_of_mem hc hs]
