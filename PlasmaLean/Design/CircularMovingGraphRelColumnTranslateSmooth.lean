@@ -32,17 +32,19 @@ theorem driven_increment {k : ℝ≥0} (h : LipschitzWith k r.Y) (z : ℝ × Y) 
   rw [Prod.dist_eq,dist_self,dist_eq_norm,sub_sub_cancel]
   exact max_le (norm_nonneg _) (norm_fst_le _)
 
-theorem remainder_bound (i : Fin 6) (k : IsCompact K) (t : ∀ z ∈ K, z.1 ∈ Icc 0 T) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ K, ∀ u : Y, ‖u‖ ≤ 1 → ‖remainder r i z u‖ ≤ C * ‖u‖ := by
-  obtain ⟨A,p,j⟩ := speed_increment k i
+theorem remainder_uniform (i : Fin 6) (R : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℝ × Y, z.1 ∈ Icc 0 T → ‖z.2.2‖ ≤ R → ∀ u : Y, ‖u‖ ≤ 1 → ‖remainder r i z u‖ ≤ C * ‖u‖ := by
+  obtain ⟨A,p,j⟩ := speed_increment
+    ((isCompact_singleton (x:=(0:ℝ))).prod
+      ((isCompact_singleton (x:=(0:ℝ))).prod (isCompact_closedBall (0:Space) R))) i
   obtain ⟨w,l⟩ := r.solution.lipschitz
   let B := D+drivenEnvelope e M P D T par
   let G := ‖charges e i‖ * ((w:ℝ) + A*B + w)
   refine ⟨max A G,le_max_of_le_left p,?_⟩
-  intro z hz u hu
-  have a := j z hz u hu
+  intro z ht hz u hu
+  have a := j (0,0,z.2.2) ⟨rfl,rfl,mem_closedBall_zero_iff.mpr hz⟩ u hu
   have h := driven_increment r l z u
-  have b : ‖signalB r (z.1,z.2.1)‖ ≤ B := (signal_bound r _ (t _ hz) z.2.1).2
+  have b : ‖signalB r (z.1,z.2.1)‖ ≤ B := (signal_bound r _ ht z.2.1).2
   rw [Prod.norm_def,max_mul_of_nonneg _ _ (norm_nonneg _)]
   apply max_le_max
   · have c := (PiLp.norm_apply_le _ 2).trans a
@@ -59,6 +61,13 @@ theorem remainder_bound (i : Fin 6) (k : IsCompact K) (t : ∀ z ∈ K, z.1 ∈ 
   · exact (norm_cross_le _ _).trans (mul_le_mul a b (norm_nonneg _) (by positivity))
   exact (norm_cross_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _)
     (Average.V_bound (masses_pos i) _)).trans ((norm_snd_le _).trans h))
+
+theorem remainder_bound (i : Fin 6) (k : IsCompact K) (t : ∀ z ∈ K, z.1 ∈ Icc 0 T) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ K, ∀ u : Y, ‖u‖ ≤ 1 → ‖remainder r i z u‖ ≤ C * ‖u‖ := by
+  obtain ⟨R,m⟩ := k.exists_bound_of_continuousOn
+    ((continuous_snd.comp continuous_snd).continuousOn)
+  obtain ⟨C,b,f⟩ := remainder_uniform r i R
+  exact ⟨C,b,fun z hz => f z (t z hz) (m z hz)⟩
 
 theorem regular (i : Fin 6) (k : IsCompact K) (t : ∀ z ∈ K, z.1 ∈ Icc 0 T)
     {I : Set ℝ} {N a : ℝ} (m : MeasurableSet I) (u : ∀ z ∈ K, z.1 ∈ I)
