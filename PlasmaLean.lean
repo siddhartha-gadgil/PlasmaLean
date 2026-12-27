@@ -3261,6 +3261,11 @@ public import PlasmaLean.Design.CircularMovingGraphOUKickDrop
 public import PlasmaLean.Design.CircularMovingGraphOUKickCurrent
 public import PlasmaLean.Design.CircularMovingGraphBathOU
 public import PlasmaLean.Design.CircularMovingGraphOUKickDual
+public import PlasmaLean.Design.CircularMovingGraphModalFixed
+public import PlasmaLean.Design.CircularMovingGraphKilledMoment
+public import PlasmaLean.Design.CircularMovingGraphModalEnergy
+public import PlasmaLean.Design.CircularMovingGraphTerminalTime
+public import PlasmaLean.Design.CircularMovingGraphModalStep
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
