@@ -5,8 +5,8 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphRelRetardedLifetime
-public import PlasmaLean.Design.CircularMovingGraphRelCapGlobalFixed
-public import PlasmaLean.Design.CircularMovingGraphRelCapGlobalRaw
+public import PlasmaLean.Design.CircularMovingGraphRelGlobalEnergyFixed
+public import PlasmaLean.Design.CircularMovingGraphRelRetardedEnergy
 public import PlasmaLean.Design.CircularMovingGraphRelBackgroundScaled
 
 /-! # Local weak solutions on the actual scaled winding -/
@@ -50,6 +50,10 @@ def ShortBurn (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9)
       ∃ w U g J, Initialized v H x y e 1 P.A P₀ R Λ w U ∧
         GlobalDynamics s a.p P masses (charges e) rate S L (Λ*R+S) g w U
           (H ∘ Dilation.back Λ) J ∧
+        WholePulse a.p P masses (charges e) rate S L (Λ*R+S) (P.A+T*N) g w U
+          (H ∘ Dilation.back Λ) J ∧
+        GlobalEnergy s a.p P S L g w U J ∧
+        RawEnergy a.p P S L g w U J ∧
         ∀ᵐ t ∂volume.restrict (Ioc 0 S), ∀ᵐ z : Space,
           let u := Transport.stateAt L g t z
           (∀ᵐ y ∂Species.μ, s.law a.p P u y = Rel.Transfer.rawLaw a.p P u y) ∧
@@ -80,8 +84,9 @@ theorem ControlledBurn.short (b : ControlledBurn x y v H e T p) (pt : 0 < T)
   have cs : Measurable (H ∘ Dilation.back Λ) :=
     hH.comp (show Measurable (Dilation.back Λ) from
       ((continuous_const (y:=Λ⁻¹)).smul (continuous_id (X:=Space))).measurable)
-  obtain ⟨Y,z,g,J,_,law⟩ := StoppedRun.global_solution (RelBackground.scaled_mem pΛ m)
+  obtain ⟨Y,z,g,J,sample,law,energy⟩ := StoppedRun.global_energy_solution (RelBackground.scaled_mem pΛ m)
     cs thin bd run unit ph ct pr pe (lt_of_le_of_lt (h0.le.trans hQ) pl) ps reach sg thin
-  exact ⟨(run 0).w,(run 0).u₀,g,J,(run 0).initial,law,law.dynamics.raw l⟩
+  exact ⟨(run 0).w,(run 0).u₀,g,J,(run 0).initial,law,law.whole l,energy,
+    sample.raw_energy law energy ps.le l,law.dynamics.raw l⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
