@@ -457,6 +457,7 @@ import PlasmaLean.Design.CircularMovingGraphAngleTest
 import PlasmaLean.Design.CircularMovingGraphRelProduct
 import PlasmaLean.Design.CircularMovingGraphRelReference
 import PlasmaLean.Design.CircularMovingGraphRelDevice
+import PlasmaLean.Design.CircularMovingGraphMaxwellGroup
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3159,3 +3160,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Tested.pair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AtPressure.reacting
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_reacting
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.weak_schwartz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.free_cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.duhamel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.energy_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.energy

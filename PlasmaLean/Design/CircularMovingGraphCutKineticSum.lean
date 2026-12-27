@@ -84,11 +84,11 @@ private theorem pair_add {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
   simp_rw [map_add]
   exact integral_add (pair_int mw c k sub m b) (pair_int mw c k sub n a)
 
-theorem Cube.Weak.add (mw : MeasurableSet W) (a : Cube.Weak W d) (b : Cube.Weak W e) :
-    Cube.Weak W (d + e) := by
-  obtain ⟨M,s,j,a⟩ := a
-  obtain ⟨N,w,l,b⟩ := b
-  refine ⟨M+N,s+w,j+l,a.duration,add_nonneg a.pos b.pos,a.measurable.add b.measurable,
+/-- Addition preserves the actual source and the current. -/
+theorem Balance.add (mw : MeasurableSet W) (a : Balance W 10 M d s j)
+    (b : Balance W 10 N e w l) :
+    Balance W 10 (M+N) (d+e) (s+w) (j+l) := by
+  refine ⟨a.duration,add_nonneg a.pos b.pos,a.measurable.add b.measurable,
     a.current.add b.current,?_,?_,?_,?_⟩
   · intro t ht
     refine ⟨(a.density t ht).1.add (b.density t ht).1,?_⟩
@@ -133,6 +133,30 @@ theorem Cube.Weak.add (mw : MeasurableSet W) (a : Cube.Weak W d) (b : Cube.Weak 
     intervalIntegral.integral_add (rate_int mw a cg kg sg hu hv) (rate_int mw b cg kg sg hu hv),
     intervalIntegral.integral_add (i.mono_set sub') (o.mono_set sub')]
   linarith only [y u hu v hv,z u hu v hv]
+
+theorem Cube.Weak.add (mw : MeasurableSet W) (a : Cube.Weak W d) (b : Cube.Weak W e) :
+    Cube.Weak W (d + e) := by
+  obtain ⟨M,s,j,a⟩ := a
+  obtain ⟨N,w,l,b⟩ := b
+  exact ⟨_,_,_,a.add mw b⟩
+
+theorem Balance.grow (a : Balance W 10 M d s j) (p : M ≤ N) :
+    Balance W 10 N d s j where
+  duration := a.duration
+  pos := a.pos.trans p
+  measurable := a.measurable
+  current := a.current
+  density t ht := ⟨(a.density t ht).1,(a.density t ht).2.mono fun _ e => e.trans p⟩
+  source t ht := (a.source t ht).mono fun _ e => e.trans p
+  flux t ht := (a.flux t ht).mono fun _ e => e.trans p
+  weak := a.weak
+
+theorem Balance.four (mw : MeasurableSet W) {f S : Fin 4 → ℝ → Space → ℝ}
+    {J : Fin 4 → ℝ → Space → Space} (a : ∀ i, ∃ M, Balance W 10 M (f i) (S i) (J i)) :
+    ∃ M, Balance W 10 M (∑ i, f i) (∑ i, S i) (∑ i, J i) := by
+  choose m v using a
+  simp only [Fin.sum_univ_four]
+  exact ⟨_,Balance.add mw (Balance.add mw (Balance.add mw (v _) (v _)) (v _)) (v _)⟩
 
 theorem Cube.Weak.four (mw : MeasurableSet W) {f : Fin 4 → ℝ → Space → ℝ}
     (a : ∀ i, Cube.Weak W (f i)) : Cube.Weak W (∑ i, f i) := by
