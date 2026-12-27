@@ -1655,7 +1655,7 @@ The annular geometry in the test can also be recovered directly. For nested outw
 \paragraph{Scope of the two-interface proof in Lean.}
 The theorem \lean{StackPressure}{stack_pressure} uses the preceding reduction with the Cartesian windings of Section~\ref{windings}. Given a neighbourhood of the base solution it selects finitely many circular centre lines. For every sufficiently small common thickness the tubes are disjoint and clear of the compact region. Both shapes, the scalar and the cut currents can be chosen so that both residuals vanish in that neighbourhood. The incident jet is that of the bounded Cartesian winding field.
 
-The inputs include a $C^1$ pressure map with a base zero and the stated derivative, Fredholmness of $L$ with index zero, the layer and dipole identities of Section~\ref{coilcontrol} and the data of \lean{StackPairing}{StackData}. These data include a nondegenerate bilinear pairing for which $L$ is symmetric, the irrational windings, the outer pressure tests and the middle variation with its trace, Neumann and longitude pairing identities. Theorem~\ref{coilsexist} derives the finite-coil equilibrium using the pressure estimates below. Persistence of the interior tori and stability after coil correction remain separate. The initial equilibrium is Theorem~\ref{cancelverified}.
+The inputs include a $C^1$ pressure map with a base zero and the stated derivative, Fredholmness of $L$ with index zero, the layer and dipole identities of Section~\ref{coilcontrol} and the data of \lean{StackPairing}{StackData}. These data include a nondegenerate bilinear pairing for which $L$ is symmetric, the irrational windings, the outer pressure tests and the middle variation with its trace, Neumann and longitude pairing identities. Theorem~\ref{coilsexist} derives the finite-coil equilibrium using the pressure estimates below. Theorem~\ref{coilmagnetic} constructs interior magnetic tori for the realized equilibrium. Stability after coil correction remains separate. The initial equilibrium is Theorem~\ref{cancelverified}.
 
 Alternatively \lean{StackSmoothDipole}{stack_dipole_pressure} gives the same finite winding conclusion with the dipole tests above. One still needs the $C^1$ pressure map on the shape, longitude and incident jet spaces, its base zero and derivative, the Fredholm and pairing hypotheses, the incident layer representation by linked and dipole jets, the thin torus and compact control geometry, the stated physical response identities and the Green hypotheses. In particular the sign and trace identities for $N,\Lambda$ are inputs. Proving them and identifying the responses for the moving physical domains are separate from the checked elimination of the obstruction.
 
@@ -3126,7 +3126,7 @@ The incident coil field is vacuum throughout $\operatorname{int}K$, so its merid
 Extend both displacements together with compact support avoiding $Z$ and the chosen axis point. Smallness of the displacement gives an invertible derivative with positive determinant and a global homeomorphism (\lean{MovingGraphCompactMotion}{ReferenceStack.graph_motion}). Fixing the axis point identifies the corresponding path components of the complements (\lean{MovingGraphCompactMotion}{carry_graph_core}). Restrict the parameter neighbourhood to ensure both this construction and the meridian homotopy apply. Applying \lean{MovingGraphReferenceCoils}{ReferenceStack.realize} for the chosen jet order and neighbourhood proves \lean{MovingGraphCoilExistence}{coil_equilibrium_exists}.
 \end{proof}
 
-Exterior cancellation in Theorem~\ref{coilsexist} concerns the total exterior field, including the coil field and its harmonic correction. We may take $Z$ to contain the two interior reference tori. Fixing their points preserves their location in the core but gives no identity between the two magnetic fields there. Invariance of those tori for the realized field, force balance inside the conductors, and stability and transport remain separate questions.
+Exterior cancellation in Theorem~\ref{coilsexist} concerns the total exterior field, including the coil field and its harmonic correction. We may take $Z$ to contain the two interior reference tori. Fixing their points preserves their location in the core but gives no identity between the two magnetic fields there. Instead we find invariant tori in disjoint collars below. Force balance inside the conductors, stability and transport require separate arguments.
 
 \subsection{Interior approximation and two return maps}\label{coilreturns}
 
@@ -3198,7 +3198,53 @@ For a fixed reference section one can also control the complex neighbourhoods us
 \]
 (\lean{MovingGraphInteriorDisks}{perturbed_disks}).
 
-Under the disk return and band hypotheses, the positivity of the first coordinate derivatives persists uniformly for sufficiently $C^1$-close degree-one trial curves (\lean{MovingGraphInteriorCone}{uniform_hit}). For analytic trials real on the real axis, \lean{MovingGraphInteriorHit}{intersection_trial} supplies one closeness threshold and one graph slope bound for the intersection estimate in the correction argument, uniformly in the trial rotation. These are estimates for perturbations. They do not yet give an invariant circle for the realized return.
+Under the disk return and band hypotheses, the positivity of the first coordinate derivatives persists uniformly for sufficiently $C^1$-close degree-one trial curves (\lean{MovingGraphInteriorCone}{uniform_hit}). For analytic trials real on the real axis, \lean{MovingGraphInteriorHit}{intersection_trial} supplies one closeness threshold and one graph slope bound for the intersection estimate in the correction argument, uniformly in the trial rotation. We now use these estimates on every corrected trial curve.
+
+\subsection{Two magnetic tori of the finite-coil equilibrium}\label{coiltori}
+
+\begin{theorem}[Irrational tori in the realized core]\label{coilmagnetic}
+For every $\mu>0$, $p>q>0$, $\tau>0$ and $M\in\mathbb R$, the windings in Theorem~\ref{coilsexist} can be chosen with the conclusions of Theorems~\ref{coildynamics} and~\ref{coilhits}, the strength and angular speed bounds above, and two disjoint real analytic embedded magnetic tori in the open displaced core. Each lies in its prescribed seed collar and carries the irrational rotational transform of that seed. The field on both tori is the physical piecewise equilibrium field.
+\end{theorem}
+
+\begin{proof}
+Fix one of the two sections. Write $P_0$ for the reference return lift, $P$ for the return of the nearby normalized vacuum field and $X_0=(H,I)$ for the analytic reference curve in strip coordinates. Its first component has degree one and $1/2\le H'\le3/2$. Its second component is periodic. We have
+\[
+ P_0(X_0(t))=X_0(t+\Omega),\qquad
+ \Omega=2\pi(k_0-\iota),\quad k_0\in\mathbb Z.
+\]
+The retained frequency estimate for the seed implies
+\[
+ |j\Omega/(2\pi)-m|\ge 2\gamma j^{-6}
+ \quad (j\ge1,\ m\in\mathbb Z)
+\]
+because integer translation and sign reversal preserve the distance to the integers, and $j^{-1}\ge j^{-6}$ (\lean{MovingGraphInteriorKAM}{InteriorSeed.rotation_retained}). We keep this rotation fixed.
+
+\emph{Uniform analytic neighbourhoods.}
+On a compact period of the reference profile the lifted returns approach $P_0$ uniformly. Hence $P(X_0(t))$ lies near the profile, although equality with $X_0(t+\Omega)$ is known only for $P_0$. Compactness gives a common disk radius and bound for the lift and area density. Periodicity extends them along the profile. The local holomorphic extensions agree on overlaps by uniqueness from the real points. The margin in the radius allows evaluation of the area density at the returned points as well (\lean{MovingGraphInteriorPatch}{near_patch}, \lean{MovingGraphInteriorReal}{InteriorSeed.patches}). The twist, positive density and Cauchy estimates then give common constants for the linearized correction on curves in a fixed neighbourhood of $X_0$ (\lean{MovingGraphInteriorStep}{InteriorSeed.uniform_steps}).
+
+\emph{The initial defect.}
+Extend $X_0$ to a complex strip. Choose $\sigma>0$ so that the curve and its derivative on $|\operatorname{Im}t|<32\sigma$ stay within the analytic estimates about their real values. The residual
+\[
+ E_0(t)=P(X_0(t))-X_0(t+\Omega)
+\]
+is uniformly bounded there and arbitrarily small on the real line for sufficiently close vacuum fields (\lean{MovingGraphInteriorReal}{InteriorSeed.return_near}). The three-lines estimate on the two sides of the real axis makes it arbitrarily small on $|\operatorname{Im}t|<7\sigma$, with this width fixed in advance (\lean{MovingGraphInteriorThree}{strip_small}, \lean{MovingGraphInteriorTrial}{perturb_trial}).
+
+\emph{Correction and intersection.}
+At each step we solve the two scalar difference equations along the rotation using the divisor bound. The twist controls the constant adjustment in the transverse coordinate. To control the remaining constant obstruction one needs the intersection estimate for the \emph{corrected} curve. The disk action calculation above applies throughout a fixed real $C^1$ neighbourhood. There both first derivatives remain positive, and both curves stay in the section band. Thus the same graph slope bound controls the constant error at every step. No invariance of a trial graph is assumed.
+
+More explicitly, put $s_j=2^{-j}s_0$ and $b_j=s_j^4/10^4$. The step loses $3s_j$ of strip width. For residual bound $e_j$ the new bound is at most $C e_j^2/b_j^8$, while the changes of the curve and its derivative are bounded by $C'e_j/b_j^4$ and $C'e_j/b_j^5$, respectively. The constants are common to the nearby returns. The schedule $e_j=e_0\,2^{-34j}$ works if $C e_0\le b_0^8/2^{34}$, since $b_j^8=2^{-32j}b_0^8$. The derivative changes are summable. Choose $6s_0<7\sigma$ and reduce $e_0$ to stay within the analytic and intersection neighbourhoods. The curves converge on a strip of positive width to a real analytic degree-one lift $X$, arbitrarily close in real $C^1$ to $X_0$, with
+\[
+ P(X(t))=X(t+\Omega)
+\]
+(\lean{MovingGraphInteriorSolve}{solve_six_uniform_fixed}, \lean{MovingGraphInteriorExact}{exact_for_small_trial}, \lean{MovingGraphInteriorKAM}{InteriorSeed.exact_graph}).
+
+\emph{Suspension and simultaneous realization.}
+Positivity of the first derivative and the section chart give an injective launch curve modulo the period (\lean{MovingGraphInteriorExtract}{extract_trial}). Sweep it through one turn. The conjugacy identifies the two ends after a phase shift, so the analytic flow gives a periodic parametrization after compensating for this shift. Uniqueness of field lines and injectivity on the section give an embedding. The chart winding restores the transform $k_0-\Omega/(2\pi)=\iota$ (\lean{MovingGraphInteriorSuspend}{InteriorSeed.suspend_curve}).
+
+Take the intersection of the two perturbation neighbourhoods and the disk return neighbourhood. A common compact subset of the reference core and one positive tolerance for the field and first derivative suffice (\lean{MovingGraphInteriorTori}{interior_tori}). Enlarge the compact approximation set by this subset and impose also the error bound $\ell/4$ on the reference circle. The resulting coil equilibrium therefore admits both suspensions at once. Their collars are disjoint and lie in the displaced core. Multiplying the field by $\ell>0$ preserves its oriented lines, and on these collars the core representative agrees with the piecewise field (\lean{MovingGraphInteriorSuspend}{InteriorSeed.realized_pair}). This proves \lean{MovingGraphCoilTori}{coil_equilibrium_tori}.
+\end{proof}
+
+The theorem gives disjointness of the realized tori. Strict nesting of their enclosed regions is a further geometric assertion. Neither the flow argument nor the invariant curves give a confinement time for charged particles in this equilibrium.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
