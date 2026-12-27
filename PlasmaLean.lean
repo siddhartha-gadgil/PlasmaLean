@@ -3396,6 +3396,8 @@ public import PlasmaLean.Design.CircularMovingGraphBurnCoil
 public import PlasmaLean.Design.CircularMovingGraphBurnSpatial
 public import PlasmaLean.Design.CircularMovingGraphBurnSpatialTransfer
 public import PlasmaLean.Design.CircularMovingGraphBurnSpatialLedger
+public import PlasmaLean.Design.CircularMovingGraphBurnJointFamily
+public import PlasmaLean.Design.CircularMovingGraphBurnJoint
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
