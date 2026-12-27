@@ -3010,6 +3010,7 @@ public import PlasmaLean.Design.CircularMovingGraphExteriorRecovery
 public import PlasmaLean.Design.CircularMovingGraphIncidentRealization
 public import PlasmaLean.Design.CircularMovingGraphIncidentBounds
 public import PlasmaLean.Design.CircularMovingGraphPointwiseIncident
+public import PlasmaLean.Design.CircularMovingGraphJointPressure
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected

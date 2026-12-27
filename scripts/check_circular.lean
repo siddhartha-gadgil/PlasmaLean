@@ -305,6 +305,7 @@ import PlasmaLean.Design.CircularMovingGraphIncidentFamily
 import PlasmaLean.Design.CircularMovingGraphIncidentRealization
 import PlasmaLean.Design.CircularMovingGraphIncidentBounds
 import PlasmaLean.Design.CircularMovingGraphPointwiseIncident
+import PlasmaLean.Design.CircularMovingGraphJointPressure
 import PlasmaLean.Design.CircularMovingGraphExteriorCurrent
 import PlasmaLean.Design.CircularMovingGraphExteriorNoFlux
 import PlasmaLean.Design.CircularMovingGraphExteriorRecovery
@@ -2314,3 +2315,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_local_operator
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_bounds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.pointwise_incident_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.joint_pressure_paths
