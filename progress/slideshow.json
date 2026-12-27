@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "A full Poisson argument controls cumulative losses for reacting pressure cells. Lean verifies compact thermal launch data and conditional burn estimates. A single device meeting all five conditions remains open.",
+ "status": "Lean constructs a controlled ten-second burn from a microscopic law. A full Poisson argument controls cumulative transport. The five requirements on one device remain open.",
  "slides": [
   {
    "id": "full-field-work",
@@ -55,9 +55,9 @@
    "id": "kinetic-pressure-burn",
    "eyebrow": "Thermal performance",
    "title": "A pressure-matched launch and a controlled burn",
-   "lead": "The initial plasma pressure agrees with the two-cell magnetic equilibrium. The reacting cell calculation makes additional assumptions.",
-   "progress": "Lean proves the gain inequalities from the launch moments, differential equations and local control laws.",
-   "boundary": "External interval checks supply the reaction moments. Cooling and exhaust are prescribed. Net electric output remains open.",
+   "lead": "Lean constructs a ten-second trajectory from the specified reaction law with compact acceptance windows.",
+   "progress": "The proof checks all 1,312 energy panels and constructs the fuel and electron profiles. It verifies the pressure, thermal margins and gain comparisons on one trajectory.",
+   "boundary": "The model prescribes heat removal and charge-balanced exhaust. Physical implementation, operating costs and electricity generation remain open.",
    "metrics": [
     {
      "value": "9.75–10 s",
@@ -74,8 +74,8 @@
    ],
    "cards": [
     {
-     "title": "Initial pressure",
-     "text": "Three neutralizing species have the prescribed pressure tensor.",
+     "title": "Reaction law",
+     "text": "The integer certificate covers the entire accepted energy interval.",
      "kind": "checked",
      "status": "Lean"
     },
@@ -83,7 +83,7 @@
      "title": "Fuel",
      "text": "Both fuel temperatures exceed 11.4 keV on the supplied trajectory.",
      "kind": "checked",
-     "status": "Conditional theorem"
+     "status": "Lean"
     },
     {
      "title": "Heat removal",

@@ -270,7 +270,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Reacting angular kinetics with a common projected electric field](circular-reacting-kinetics.md) (N-461). Informal existence and perturbation estimates for fixed pulses with charge-conserving reaction and energy-transfer laws.
 
-- [Selective depletion and delayed alpha deposition](circular-isobaric-burn.md) (N-462). One reacting cell solution, conditional gain theorem and reproducible interval checks.
+- [Selective depletion and delayed alpha deposition](circular-isobaric-burn.md) (N-462). A constructed burn with verified microscopic panels, thermal profiles, event kinematics and two absorbed-input comparisons.
 
 - [Reacting cells with full Poisson feedback](circular-reacting-poisson.md) (N-463). Full Dirichlet field, discontinuous pressures, cumulative losses and a conditional burn comparison.
 

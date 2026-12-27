@@ -3,9 +3,9 @@
   "report": "2026-12-27-progress-137.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "A full Poisson argument controls cumulative losses for reacting pressure cells. Lean verifies compact thermal launch data and conditional burn estimates. A single device meeting all five conditions remains open."
+    "headline": "Lean constructs a controlled ten-second burn from a microscopic law. A full Poisson argument controls cumulative transport. The five requirements on one device remain open."
   },
-  "summary": "A mathematical comparison gives small normalized work and first-exit heat under dilation. Lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. Physical heat removal and a complete stability proof remain open.",
+  "summary": "Lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. The model prescribes heat and ash sinks. The spatial evolution is informal, and the design size and magnetic stability remain open.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

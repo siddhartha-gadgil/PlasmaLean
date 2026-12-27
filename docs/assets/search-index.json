@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · A mathematical comparison gives small normalized work and first-exit heat under dilation. Lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. Physical heat removal and a complete stability proof remain open.",
+    "section": "Evidence updated 2026-12-27 · Lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. The model prescribes heat and ash sinks. The spatial evolution is informal, and the design size and magnetic stability remain open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -15,7 +15,7 @@
     "title": "A pressure-matched launch and a controlled burn",
     "section": "Progress slideshow",
     "url": "slides.html#kinetic-pressure-burn",
-    "text": "a pressure-matched launch and a controlled burn the initial plasma pressure agrees with the two-cell magnetic equilibrium. the reacting cell calculation makes additional assumptions. lean proves the gain inequalities from the launch moments, differential equations and local control laws."
+    "text": "a pressure-matched launch and a controlled burn lean constructs a ten-second trajectory from the specified reaction law with compact acceptance windows. the proof checks all 1,312 energy panels and constructs the fuel and electron profiles. it verifies the pressure, thermal margins and gain comparisons on one trajectory."
   },
   {
     "title": "From a vacuum field to an incident dipole layer",
@@ -7854,6 +7854,30 @@
     "text": "27 december 2026 — absolute work and internal first-exit heat for growing pulses implementation plan"
   },
   {
+    "title": "27 December 2026 — Construct both velocity-selective fuel populations on the full pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-both-velocity-selective-fuel-populations-on-the-full-pulse",
+    "text": "27 december 2026 — construct both velocity-selective fuel populations on the full pulse implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the homogeneous burn from static data and enclose thermal weights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-homogeneous-burn-from-static-data-and-enclose-thermal-weights",
+    "text": "27 december 2026 — construct the homogeneous burn from static data and enclose thermal weights implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Certify all 1312 reaction panels and the daughter and electron energy identities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-certify-all-1312-reaction-panels-and-the-daughter-and-electron-energy-identities",
+    "text": "27 december 2026 — certify all 1312 reaction panels and the daughter and electron energy identities implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove a concrete controlled ten-second burn from the accepted microscopic law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-a-concrete-controlled-ten-second-burn-from-the-accepted-microscopic-law",
+    "text": "27 december 2026 — prove a concrete controlled ten-second burn from the accepted microscopic law implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8047,9 +8071,9 @@
   },
   {
     "title": "Verified progress",
-    "section": "A mathematical comparison gives small normalized work and first-exit heat under dilation. Lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. Physical heat removal and a complete stability proof remain open.",
+    "section": "Lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. The model prescribes heat and ash sinks. The spatial evolution is informal, and the design size and magnetic stability remain open.",
     "url": "progress.html",
-    "text": "verified progress a mathematical comparison gives small normalized work and first-exit heat under dilation. lean verifies the calibrated fuel launch and a reduction of the rate hypotheses to interval bounds and sums. physical heat removal and a complete stability proof remain open."
+    "text": "verified progress lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. the model prescribes heat and ash sinks. the spatial evolution is informal, and the design size and magnetic stability remain open."
   },
   {
     "title": "Coil pressure and the initial distribution",
