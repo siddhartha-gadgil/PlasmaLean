@@ -4391,7 +4391,7 @@ volumes of a finite winding equilibrium. For its nested plasma regions
 $A\Subset O$, the volume is $|O|$ and $\theta=|A|/|O|$.
 \lean{MovingGraphBurnJoint}{coil_joint_performance} retains both magnetic
 tori and the weak ideal evolution on this same family. The sign of
-the finite stability form remains open. The homogeneous pressures $480652.9902$ and
+the whole-exterior stability form remains open. The homogeneous pressures $480652.9902$ and
 $432587.69118$ Pa satisfy both magnetic jump identities throughout.
 The absorbed gain goal $13$ uses externally supplied safe wall histories
 (\lean{MovingGraphBurnContract}{Plant.Safe}) and credits neither electrical
@@ -4517,17 +4517,40 @@ $W'=Y-4W$, $W(0)=0$. Lean checks the relative-gate Maxwellian event
 energy bound $48.5$ keV by a signed panel sum and proves log-convexity of $R$
 (\lean{MovingGraphBurnBoschEvent}{event_energy},
 \lean{MovingGraphBurnHazardComparison}{log_convex}).
-Given initial logarithmic decay at most $0.043$ per second, mean alpha
-birth energy per pair in $[3540,3900]$ keV and launch event mean and
-variance at most $3569.1$ keV and $300$ keV$^2$ respectively, \lean{MovingGraphBurnHazardDeposit}{alpha_availability} gives
-$3500\int_0^t R-\int_0^t 4W\ge0.00074t$ through ten seconds.
-Indeed, the stock exceeds $88.4tR(t)$ for $t>0$, while integrating
-survival weights bounds $\int_0^t(Y-3500R)$ by $88.2tR(t)$. The Gaussian correlation estimates supplying the decay bound remain
-on paper. Under the spatial and plant assumptions of N-468 the integrated
+Fourth-order cancellation after quadratic projection gives the Gaussian
+correlation estimate (\lean{MovingGraphBurnTaylorSphere}{correlation_order_four},
+\lean{MovingGraphBurnCorrelationBound}{correlation_pair}). Applying it
+to the nominal cut launch bounds the initial logarithmic decay by
+$0.043$ per second. For $T\in[15,15.01]$ keV, given depletion and the
+stock equation above, \lean{MovingGraphBurnCorrelationNominal}{nominal_deposit_sharp}
+proves $3500\int_0^t R-\int_0^t 4W\ge0.00074t$ on every pulse prefix.
+The stock exceeds $88.4tR(t)$ for $t>0$, while integrating survival
+weights bounds $\int_0^t(Y-3500R)$ by $88.2tR(t)$. Under the spatial and plant assumptions of N-468 the integrated
 rate errors cost $O(tL^{-1/2})$ per initial electron, preserving the
 margin even near zero. With $50$ keV startup the absorbed gain exceeds $16.34$ in
 the homogeneous model and $16$ for sufficiently large dilations.
 These comparisons give no electrical credit.
+
+\paragraph{Common choices for the two tests (paper proof).}
+N-470, \S\S6--7, uses the conductor of Section~\ref{stackenergy}.
+Restrict the return neighbourhood before selecting the second pressure
+face, then fix a parallel wall gap $b>0$ inside the protected region.
+Require $C^3$ accuracy of the outer face to control the parallel wall
+in $C^2$. Intersect the trace neighbourhood for stability with that for
+the two invariant tori before choosing one positive winding thickness.
+Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.
+Section~\ref{lineardynamics} therefore gives bounded unforced ideal
+evolution at each scale. This argument leaves the whole-exterior sign
+test open.
+
+For sufficiently large $L$, the same gap $Lb$ exceeds the measuring
+collar and even the ten-second photon flight distance. The model stores
+extracted heat in isolated distributed reservoirs. An insulated lossless
+wall initially at $300$ K then stays there with zero heat flux.
+The kinetic test prescribes the magnetic field of the initial equilibrium,
+including sheet currents absent from the radial kinetic launch. The
+proof gives neither magnetic feedback during burn nor a way to cool
+the stores between pulses.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials

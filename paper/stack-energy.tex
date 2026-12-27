@@ -74,7 +74,36 @@ For the energy, repeat the subtraction in \eqref{wallvariation} in each region. 
  +\sum_{j=1}^2\int_{\Sigma_j}
  \big(\mathrm{II}_j(Y_{j-1},Y_{j-1})-\mathrm{II}_j(Y_j,Y_j)\big) f_j^2\,\dd S .
 \]
-The second fundamental forms use the indicated outward normals. Let $K$ bound the absolute values of the two surface coefficients. Such a bound can be taken before choosing the first gap when the second surface and its two traces stay bounded in $C^2$ and $C^0$, respectively, in regular charts converging to the first surface. Increase it to allow small perturbations. Taking $\epsilon$ with $K\epsilon<1/2$ gives $2\mu_0\delta W\ge E/2$, retaining also the compression terms. The form controls both normal displacements in $H^{1/2}$. There is no claim of a gap uniform in the layer widths, or of positivity on neutral interior motions.
+The second fundamental forms use the indicated outward normals. One can absorb these coefficients without a curvature bound uniform
+in the first gap. Put $D_j=\|f_j\|_2^2$. At each reference face choose
+$a_j\ge1$ exceeding twice the supremum of the absolute surface coefficient.
+Choose $a_1$ before the first gap, using $\epsilon=1/a_1$ in the
+one-face estimate. Fix that gap and then choose $a_2$.
+The same compactness proof gives $a_1D_1+a_2D_2\le E/4$ for close
+walls. Indeed normalization to one with $E<4$ forces $D_2\to0$,
+hence $1\le4/8$. For fixed gaps this persists with $E/2$ under small
+perturbations. In the pulled-back surface integral the field becomes
+$J_{\Sigma_j}\Psi\,(D\Psi)^{-1}(Y_i^{\rm mov}\circ\Psi)$ under the
+ambient map $\Psi$. Thus $C^2$ map and $C^1$ trace control suffice.
+This gives $2\mu_0\delta W\ge E/2$ with compression terms retained,
+controlling both heights in $H^{1/2}$ while allowing neutral motions.
+
+\paragraph{A fixed conductor carrying the initial normal flux.}
+The magnetic walls constructed below have $Y_2\cdot n_W=0$.
+For the corrected coils we may instead fix $g=Y_2\cdot n_W$ at its
+actual value on a parallel wall $W$. Keep the vacuum lift pointwise
+fixed near $W$. Faraday's law preserves the two cut fluxes of the
+\emph{difference} between pulled-back and initial flux, since the
+tangential electric field vanishes in the wall frame and in the moving
+plasma frame. Absolute cut fluxes may depend on cut angle.
+The difference annihilates closed forms by the two periods and its
+zero normal trace. Under pullback a closed test changes by $\dd h$
+with $h=0$ on $W$ by homotopy. Thus $\int_W hg=0$, giving
+\eqref{stackflux} unchanged. The wall sweeps no volume. Thus the
+same second variation applies, even though induced currents can screen
+the perturbation outside the conductor.
+For details see
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7dfc912d65c87488f7a7be2fb7951ef8d07c9113/notes/theory/circular-fixed-wall-performance.md}{N-470, \S\S2--5}.
 
 \subsection{A sufficient criterion using finitely many low modes}\label{wallfourier}
 
