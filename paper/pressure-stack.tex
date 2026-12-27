@@ -3302,6 +3302,33 @@ To see the time scale, take a trajectory $(x,v)$ for the amplified field $LB$ on
 \]
 Both initial measures acquire the same spatial Jacobian $L^3$ in the numerator and denominator of each fraction. Velocities and Maxwellian temperatures are unchanged. The first-contact event through time $H$ corresponds exactly to the event through $LH$ in the enlarged cell. This conjugation is \lean{MovingGraphPulseDilationExit}{ExitBelow.dilate}. Taking $H=cL$ gives, for any fixed finite family and tolerance as above, an exit fraction below $\delta$ through every time up to $cL^2$ for all sufficiently large $L$, simultaneously in both cells and for both weights. See \lean{MovingGraphPulseQuadratic}{dilate_exit} and \lean{MovingGraphPulseSpatial}{PulsePair.spatial}. The estimate requires a family of increasing device sizes and winding currents.
 
+\paragraph{Repeated changes of direction.}
+The same family admits a second quadratic time estimate under a specified elastic scattering rule. This time any finite list of nonempty open cells $U_i$ contained in a common compact subset $K$ of the open pressure core will do. No magnetic tangency on their boundaries is required. In \lean{MovingGraphCoilScattering}{coil_equilibrium_scattering} we may prescribe any charge to mass ratios $a_i$ (even zero), inverse temperature parameters $\beta_i>0$ and leg durations $h_i>0$. For every $\delta>0$ there is a common $c>0$ such that for all sufficiently large $L$ the following estimate holds in each $LU_i$ for every integer $n$ with $nh_i\le cL^2$.
+
+Suppress the index. A reference sample $(x,v)$ gives the physical starting point $Lx$ and the speed $|v|$. At the start of every leg, including the first, choose an axis and launch with equal probabilities at velocities $u$ and $-u$ along it, $|u|=|v|$. Follow the exact Lorentz equation with field $B_L$ for time $h$. The next axis can depend on the preceding outcomes. Allow finite mixtures of these rules at every stage. Count contact with the complement of $LU$ at any time during a leg, including an excursion followed by return. The exit probabilities of all such finite trees admit a common measurable upper bound whose normalized integral is less than $\delta$ for both reference measures
+\[
+ {\bf1}_{U}(x)\,|v|^{2j}\exp(-\beta|v|^2)\,dx\,dv,\qquad j=0,1.
+\]
+This formulation avoids a measurability assumption on the supremum over choices of axes. A $C^1$ extension supplies speed-preserving flights, and the bound holds for every such continuation satisfying the equations on $LK$ by \lean{MovingGraphFlightExist}{flight_exists_dilate} and \lean{MovingGraphFlightWindow}{window}.
+
+\paragraph{A bound on the mean squared displacement.}
+Choose a compact $S\subset U$ and a speed cap $V>0$ so the discarded starts have fraction below $\delta/2$ for both measures, by \lean{MovingGraphFlightCutoff}{flight_cutoff}. Choose $d>0$ so that for $x\in S$ the ball of radius $2R$ about $z=Lx$ lies in $LU$, where $R=Ld$. For large $L$, $Vh\le R$. A leg beginning within distance $R$ of $z$ therefore stays in $LU$. If $k$ is a Lipschitz constant for $B$ on $K$, that for $B_L$ on $LK$ is $k/L$.
+
+Write $x_\pm,v_\pm$ for the two flights from $y$ in opposite directions. Their distance is at most $2Vt$. With $w=v_++v_-$,
+\[
+ \dot w=a w\times B_L(x_+)
+       +a v_-\times\bigl(B_L(x_-)-B_L(x_+)\bigr).
+\]
+The first term contributes zero to the derivative of $|w|^2$. Since $w(0)=0$, the second term gives a bound of order $h^2/L$ for $|w|$ on the leg. Thus the displacements $\Delta_\pm=x_\pm(h)-y$ satisfy
+\[
+ |\Delta_++\Delta_-|\le A=4|a|(k/L)V^2 h^3
+\]
+by \lean{MovingGraphFlightOpposite}{flight_opposite}. Expanding the two squared distances from $z$ shows that their average is at most $|y-z|^2+C$, where $C=(Vh)^2+RA$ is independent of $L$.
+
+Induct on the tree. With $m$ legs left the risk $p$ from $y$ satisfies $R^2p\le |y-z|^2+mC$. Outside the radius $R$ this follows from $p\le1$. Inside it follows by averaging the two inductive bounds, since neither leg can exit during that step. Convex mixtures preserve the inequality. At $z$ this gives $p\le nC/(L^2d^2)$ by \lean{MovingGraphFlightRisk}{Risk.bound} and \lean{MovingGraphFlightBound}{physical_bound}. Choose $c$ so $cC/(hd^2)\le\delta/2$. Use the bound $\min(1,\delta/2)$ on the retained starts and one elsewhere, then shrink $c$ for the finite list. See \lean{MovingGraphFlightCompact}{compact_risk} and \lean{MovingGraphFlightWeight}{retention}.
+
+The fair sign at each launch is essential to this proof. The result describes prescribed redirections at fixed time intervals and involves no exchange of energy between particles or Landau collision operator. It gives a finite-time probability estimate. A distinct question is the invariance principle for motion among random scatterers, studied for a planar magnetic Lorentz gas by Lutsko and T\'oth \cite{LT}.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
