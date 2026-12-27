@@ -438,6 +438,8 @@ import PlasmaLean.Design.CircularMovingGraphCutGrid
 import PlasmaLean.Design.CircularMovingGraphCutMeasured
 import PlasmaLean.Design.CircularMovingGraphLateralWindow
 import PlasmaLean.Design.CircularMovingGraphRelKernelSegment
+import PlasmaLean.Design.CircularMovingGraphCutGauss
+import PlasmaLean.Design.CircularMovingGraphCutReadout
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3051,3 +3053,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.check_sound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.checked_kernel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Segment.join
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.gauss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Observation.matches_history
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Observation.normal_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Grid.controlled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Grid.centered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.centered_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.readout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_tested
