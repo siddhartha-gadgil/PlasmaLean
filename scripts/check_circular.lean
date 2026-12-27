@@ -466,6 +466,11 @@ import PlasmaLean.Design.CircularMovingGraphVelocityAverageCompact
 import PlasmaLean.Design.CircularMovingGraphCutSIPhase
 import PlasmaLean.Design.CircularMovingGraphRelStationaryEnergy
 import PlasmaLean.Design.CircularMovingGraphCutSISpatial
+import PlasmaLean.Design.CircularMovingGraphMaxwellGroupPropagation
+import PlasmaLean.Design.CircularMovingGraphVelocityAverageWeak
+import PlasmaLean.Design.CircularMovingGraphRelLocalKernel
+import PlasmaLean.Design.CircularMovingGraphRelKineticWall
+import PlasmaLean.Design.CircularMovingGraphMaxwellGroupForcedCone
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3204,3 +3209,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.profile_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Locality.readings
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.finite_speed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.jump_compact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.accepted_momenta
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.accepted_range
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_kinetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.localized_int
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.finite_speed_forced
