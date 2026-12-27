@@ -2,6 +2,8 @@
 
 There is a way to retain the angle between the two fields at each interface while making the total toroidal plasma current zero. We put the return current on a second pressure surface. The issue is that its shape must be an invariant torus for the field created at the first step. Moreover the pressure on it has already been prescribed. We use the spacing between the surfaces as a parameter. This is a version of the gluing problem of \cite{ELP} with two additional circulation requirements.
 
+\paragraph{Scope of the formal proof.} Lean verifies the cancelling reference equilibrium, its fixed-wall coercivity at zero exterior pressure, and the finite-coil equilibrium with two interior magnetic tori. The assertion below combining the moved equilibrium with a close exterior magnetic wall and a coercive second variation uses a further manuscript argument. The verified estimate after correction in Section~\ref{coilpulse} allows a finite-dimensional negative family and uses the full exterior.
+
 \begin{theorem}\label{twostep}
 Fix $p_1>p_2>0$ and a positive current tolerance. For arbitrarily large $L$ there are nested plasma interfaces $\Sigma_1,\Sigma_2$ separating pressures $p_1,p_2,0$, with vacuum magnetic fields in the core, the plasma annulus and the exterior up to the wall. The two sheets carry opposite nonzero net toroidal currents, each smaller in magnitude than the tolerance. Thus a meridian in the intervening annulus detects a small current and one outside the plasma detects zero. The fields on either side of each sheet are independent everywhere.
 

@@ -2,6 +2,8 @@
 
 Can the energy estimate, particle bounds and a thermal balance hold for the same fields? We answer this question in a specified two-volume model. The field calculation supplies a drift bound. Converting a drift into a heat loss requires further physics. We separate the assumptions about transport, sources and cooling from the estimates. In particular, the model below is a test of consistency and gives no validated operating point.
 
+\paragraph{Scope of the formal proof.} Lean checks pressure equality, the power margins and the steady balance under the stated inputs. Realization of the geometric and transport inputs together with the stability conclusion uses the manuscript arguments.
+
 \begin{theorem}\label{thermaljoint}
 Under the laws in this section, fix any positive net toroidal current tolerance and any finite operating interval. One can choose the circular geometry and then take every sufficiently large $L$ with the exterior and wall of Theorem~\ref{stablewall}. The same equilibrium admits a steady state with a $10$ keV core, a $0.1$ keV edge and thermal pressure equal to the force-balance pressure. Both auxiliary inputs are positive and their sum is less than a fifth of core bremsstrahlung. The model wall load is below $1$ MW per square metre and its temperature below $600$ K. For any prescribed positive drift tolerance in metres per second and any fixed finite thermal energy window the bound holds on every simple trapped bounce on the designated interior magnetic surfaces. The collisionless loss fractions of Theorem~\ref{lorentzloss} can simultaneously be made arbitrarily small for the stated time.
 \end{theorem}

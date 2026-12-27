@@ -2,6 +2,8 @@
 
 At zero poloidal circulation the two fields can point along the same line. We now use the freedom in the winding a second time. A small change of winding turns the exterior field across the interior field everywhere. This gives two independent tangential derivatives of the normal displacement. A thin vacuum layer then controls the low frequencies, including a mean which would be missed by using single-valued test potentials alone. The role of noncollinearity in local well-posedness is familiar from \cite{ST}. The question here is the sign of the energy.
 
+\paragraph{Scope of the formal proof.} The single-interface stability and finite displacement arguments below are manuscript proofs. The two-interface reference equilibrium has a separate Lean proof of fixed-wall coercivity in \lean{MovingCoercive}{cancelling_coercive_shells}.
+
 \begin{theorem}\label{stablewall}
 Fix the outer plasma interface of Corollary~\ref{oneamplitude}, a pressure difference $p_i>0$ against vacuum, a positive upper bound $I_{\max}$ on the magnitude of the net toroidal plasma current, and the particle data there. For every sufficiently large $L$ there is a choice of the vacuum field outside the same plasma such that
 \begin{enumerate}

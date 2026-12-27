@@ -2,6 +2,8 @@
 
 Approximating a magnetic field at a fixed surface does not preserve the pressure equation there. We shall let the surface move. The two independent tangent fields used in the energy estimate have another consequence. The linear equation for the motion of the surface is elliptic. There can still be a finite number of unsatisfied equations. We use adjustable external currents to satisfy them.
 
+\paragraph{Scope of the formal proof.} This single-interface result is a manuscript construction. Lean verifies a correction criterion given the differentiability, Fredholm, control and approximation inputs. The two-interface theorem \lean{MovingGraphCoilExistence}{coil_equilibrium_exists} supplies an unconditional coil equilibrium in a different setting. It does not establish the single-interface current constraint or persistence of the passive wall here.
+
 \begin{theorem}\label{finitecoiltheorem}
 Fix a sufficiently large amplitude in the small-current branch of Theorem~\ref{stablewall}, and fix its pressure and its net toroidal plasma current. There are equilibria arbitrarily close to this one near the plasma, with these same two numbers, for which the only currents in space are the plasma interface current and finitely many disjoint external coils. The coils can have smooth current densities in disjoint tubes of positive thickness. The field decays at infinity. The interface is allowed to move by an arbitrarily small amount in any prescribed finite $C^k$ norm.
 
