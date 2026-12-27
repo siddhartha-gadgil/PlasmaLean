@@ -3027,6 +3027,9 @@ public import PlasmaLean.Design.CircularMovingGraphVacuumLimit
 public import PlasmaLean.Design.CircularMovingGraphLoopVacuum
 public import PlasmaLean.Design.CircularMovingGraphIncidentBackground
 public import PlasmaLean.Design.CircularMovingGraphLoopPressure
+public import PlasmaLean.Design.CircularMovingGraphLoopDirections
+public import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
+public import PlasmaLean.Design.CircularMovingGraphStackCoils
 public import PlasmaLean.Design.CircularMovingGraphIncidentHarmonic
 public import PlasmaLean.Design.CircularMovingGraphIncidentEvaluation
 public import PlasmaLean.Design.CircularMovingGraphShellControl
