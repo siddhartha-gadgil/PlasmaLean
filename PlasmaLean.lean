@@ -3564,6 +3564,9 @@ public import PlasmaLean.Design.CircularMovingGraphPlanarTransport
 public import PlasmaLean.Design.CircularMovingGraphPlanarMaxwell
 public import PlasmaLean.Design.CircularMovingGraphPlanarSources
 public import PlasmaLean.Design.CircularMovingGraphPlanar
+public import PlasmaLean.Design.CircularMovingGraphCutFlux
+public import PlasmaLean.Design.CircularMovingGraphCutFluxRate
+public import PlasmaLean.Design.CircularMovingGraphCutFluxTrace
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy

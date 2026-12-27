@@ -421,6 +421,7 @@ import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialFamily
 import PlasmaLean.Design.CircularMovingGraphCutResolution
 import PlasmaLean.Design.CircularMovingGraphPlanar
+import PlasmaLean.Design.CircularMovingGraphCutFluxTrace
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2949,3 +2950,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.maxwell_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.driven
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.longitudinal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Observes.rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Balance.rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Balance.trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.cut_tests
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Balance.integrable_test
