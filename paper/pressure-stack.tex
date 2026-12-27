@@ -4588,21 +4588,21 @@ starts with the same stepped field and zero electric field. The neutral
 radial launch carries no current. Both sheets are released at once.
 Only the winding current is maintained. Maxwell's equations use the
 actual particle current $\sum_s q_s\int \nabla K_s(p) f_s\,dp$ and full
-charge. For prescribed continuous $L^2$ forcing $g$ on all of space,
-the Fourier Maxwell group gives a mild solution $F=(E,B)$ from $L^2$
-data. Lean verifies the equation against Schwartz tests and
-$(\|F\|_2^2)'=2\operatorname{Re}\langle F,g\rangle$
-(\lean{MovingGraphMaxwellGroup}{weak_schwartz},
-\lean{MovingGraphMaxwellGroup}{energy}).
+charge. Given $L^2$ data and prescribed $g\in L^1_tL^2_x$,
+the whole-space Maxwell group gives a weak solution $F=(E,B)$
+with $\|F(t)\|_2^2-\|F(0)\|_2^2=2\operatorname{Re}
+\int_0^t\langle F,g\rangle\,ds$
+(\lean{MovingGraphMaxwellGroupEnergy}{energy_int}).
+Integrated charge continuity propagates both initial divergence
+constraints (\lean{MovingGraphMaxwellGroupDivergence}{propagate}).
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
 of N-469 use a common switch in sources and accounts.
 
-For fixed duration and sufficiently large $L$ the proof constructs a
-weak solution with bounded fields and a momentum bound independent of
-$L$. It allows inverse-cube angular scattering and, under \S12, bounded
-rates including zero. Stop at a momentum cap and translate to a sheet.
+At fixed duration N-471 obtains bounded fields and a common momentum
+cap for large $L$, allowing inverse-cube or bounded angular rates
+(including zero). Stop at a trial cap and translate to a sheet.
 For the planar comparison in \S3, \lean{MovingGraphPlanar}{Sources.pulse}
 bounds the driven fields independently of the cap. Averaged backward
 triangles bound transverse currents by the weak energy flux. This uses
@@ -4649,13 +4649,11 @@ above $B$ on earlier intervals yields such a translated comparison. Extracting
 the translates and verifying the error decomposition and retarded
 inequality for the kinetic solutions remain paper arguments.
 
-At time $t$ the fields and populations agree with the initial fields and
-homogeneous histories beyond distance $t$ from both sheets. The waves
-miss the coils and wall. The affected volume is $O_S(L^2)$, giving
-$O_S(t/L)$ cumulative power error per initial electron. The thermal
-account subtracts $K-m|\nabla K|^2/2$ alongside directed energy and
-records both rates. With the same material and storage assumptions the
-hybrid ten-second absorbed gain exceeds $16$.
+Beyond distance $t$ from both sheets the fields stay fixed and the
+populations follow their homogeneous histories. The waves miss the
+coils and wall. The affected volume $O_S(L^2)$ gives cumulative error
+$O_S(t/L)$ per initial electron. Subtracting directed energy and
+$K-m|\nabla K|^2/2$ gives the measured heat.
 
 For N-469, \lean{MovingGraphCutWallFamily}{coil_tested_retained}
 combines ideal wall stability and the conditional ten-second test on
@@ -4679,25 +4677,22 @@ N-471 supplies the kinetic argument on paper.
 
 \paragraph{Relativistic release.}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
-uses $H=\sqrt{m^2+|p|^2}$ and $V=p/H$ throughout. Kinetic energy
-$H-m$, pressure moment $U=p\cdot V/2$ and the diagnostic $m|V|^2/2$
-now differ even at launch. At densities $10^{20}$ and $9\cdot10^{19}$
-per cubic metre the homogeneous charged stocks hold $48$ keV of $U$
-per initial electron, giving exactly $32$ keV times density in pressure.
-To prescribe a mean, take smooth radial densities in two compact
-energy windows where the observable lies on opposite sides of its
-target. Weight each by the other's integrated absolute deviation
-and normalize (\lean{MovingGraphRelProfileMix}{calibrate}).
-This gives electron laws of mean $U=13,31$ below kinetic caps
-$14,34$ and slow helium of mean kinetic energy $22.5$ below $100$,
-all in keV (\lean{MovingGraphRelSharp}{sharp_exists}).
+uses $H=\sqrt{m^2+|p|^2}$ and $V=p/H$. Energy $H-m$, pressure
+moment $U=p\cdot V/2$ and diagnostic $m|V|^2/2$ differ. At densities
+$10^{20},9\cdot10^{19}\,{\rm m}^{-3}$ each cell has $48$ keV of $U$
+per initial electron. To prescribe a mean, balance two smooth radial
+windows bracketing it and normalize
+(\lean{MovingGraphRelProfileMix}{calibrate}). The electron laws have
+$U$ means $13,31$ and kinetic caps $14,34$ keV. Slow helium has kinetic
+mean $22.5$ and cap $100$ keV (\lean{MovingGraphRelSharp}{sharp_exists}).
 
-On a fixed momentum ball with bounded phase density, sources and
-force, the weak kinetic law yields moment balances even with
-inverse-square angular tests (\lean{MovingGraphCutKineticCap}{balance}).
-For four thermal species with currents confined to the sheet layer
-Lean recovers the centred grid energy
-(\lean{MovingGraphCutKineticGrid}{centered}).
+For the four thermal species with bounded phase densities, sources
+and forces on momentum balls, only $qE\cdot v$ contributes field work.
+The SI balances follow from the weak equations, source moments,
+bounded powers and launch data (\lean{MovingGraphCutSISources}{local_laws}).
+Where phase measures match the scaled homogeneous laws,
+\lean{MovingGraphCutSIPhase}{Fixed.observed} recovers density,
+zero current and the temperature moment.
 
 The gated Bosch--Hale kernel at invariant excess energy is smooth even
 at coincidence (\lean{MovingGraphRelKernelSmooth}{kernel_smooth}).
@@ -4729,21 +4724,20 @@ The tensor jumps match the magnetic pressure jumps at both faces,
 with inner jump $51269.652288$ Pa. At every dilation the pressure
 integral equals $32$ keV times the initial electron count.
 
-For event rate $R$, counting fuel uses $17589R$ in keV
-units. The physical balance includes the residual $(Q-17589)R$,
-where $Q=17589.24788799\ldots$ keV. Dividing physical release by
-$17589$ would overcount consumption.
-
-An initial effective hazard below $0.043$ gives
-$R(t)\ge(0.009)(2.549)e^{-0.043t}/4$ and ten-second event gain
+Fuel counts use $17589$ keV per event. The energy balance retains
+the full $Q=17589.24788799\ldots$ keV. The rate bound
+$R(t)\ge(0.009)(2.549)e^{-0.043t}/4$ gives ten-second event gain
 above $16.398$ on $50$ keV preparation per initial electron.
-The accepted pairs and normalized solid angle induce radial daughter
-measures solving the birth equations against bounded measurable tests.
-Loss rates are $3\,{\rm s}^{-1}$ for fast helium and zero for neutrons.
-\lean{MovingGraphRelProduct}{Zone.emissions} recovers both counts
-and the full pressure moment. Thermal, fast and neutron energies plus
-radiation, cooling and preparation loss sum to $50+Q\int_0^t R$
-per initial electron.
+The two fuels, fast and slow helium, electrons and neutrons satisfy
+homogeneous weak equations with shared reaction sources and zero net
+charge production (\lean{MovingGraphRelStationarySystem}{species_equations}).
+By radiality the magnetic and angular terms vanish separately on
+$C^2$ tests, even for radial inverse-cube scattering
+(\lean{MovingGraphRelStationaryPrefix}{SpeciesEquation.weak}).
+Isotropic births and transfer at $3\,{\rm s}^{-1}$ give the product
+inventories. Thermal, fast and neutron energies plus radiation, cooling
+and preparation loss sum to $50+Q\int_0^t R$ per initial electron
+(\lean{MovingGraphRelProduct}{Zone.emissions}).
 The launch mean and second-moment estimates of
 \lean{MovingGraphRelLaunchBudget}{alpha_budget} give a reserve of
 $0.0111t$ keV per initial electron against the $3500$ keV allowance
@@ -4760,11 +4754,15 @@ electron pressure moment to $u<26.035$ keV. The narrow profiles
 give $10.43<T_e<18.2$ keV and thermal inventory above $38.95$ keV
 per initial electron (\lean{MovingGraphRelSharp}{sharp}).
 
-Thus \lean{MovingGraphRelReference}{reference} gives the same
-conditional spatial test as N-469 on the relativistic device.
-The coupled solution supplying these data remains a paper argument.
-Its $O(t/L)$ error preserves the reserve and both gains above $16$
-at large scale with cooling, isolated stores and no auxiliary heat.
+These margins give the conditional spatial test of N-469
+(\lean{MovingGraphRelReference}{reference}).
+For a fixed smooth velocity test, \lean{MovingGraphVelocityAverageCompact}{Average.compact}
+gives subsequential strong $L^2$ convergence of its averages. It assumes
+compact localization, a momentum cap, uniform $L^1,L^2$ bounds and
+a Fourier streaming identity with finitely many $L^2$-bounded sources
+of order at most two. The coupled spatial solution and uniform
+estimates remain paper arguments. With cooling and isolated stores
+the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
 \paragraph{Freezing the two fields at one point.}
