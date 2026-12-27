@@ -278,6 +278,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Essential core estimates for a buffered reacting pulse](circular-buffered-core.md) (N-465). Full electrostatic feedback and essential interior estimates. Fixed-width transitions and a precise sufficient condition for stepped launch.
 
+- [Planar comparison at a pressure interface](circular-planar-continuation.md) (N-466). Fixed-duration speed estimate for true steps and inverse-cube scattering. Includes the velocity variation and infinite-plane field arguments.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
