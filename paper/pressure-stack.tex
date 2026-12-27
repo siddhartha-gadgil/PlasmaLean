@@ -3859,6 +3859,109 @@ there. Particles follow the prescribed equilibrium field. Feedback from
 the interface motion, self-consistent electric fields and nonlinear
 stability lie outside this comparison.
 
+\paragraph{A conditional electrostatic bath estimate.}
+A different argument allows electric work in a supplied kinetic entropy
+balance. We give the assumptions since they are stronger than the conclusions
+of the prescribed-field calculation. On a pulse of order $L$, divide the
+outgoing particle count $N$, outgoing energy moment $Q$, final bulk relative
+entropy $H$, final electric energy $E$ and accumulated velocity dissipation
+$D$ by $L^3$. All five are nonnegative. We use the same letters for these
+normalized quantities, and put $A=Q+H+E+D$. A constant $C\ge0$ is to be
+uniform in $L$ and in the observation time if one wants the result throughout
+the pulse. Lean treats the measures and the balances as inputs.
+
+Write $h(f,m)=f\log(f/m)-f+m$ for $f\ge0$, $m>0$, with $h(0,m)=m$.
+Let $d\nu$ denote the outgoing boundary measure, including the time integral,
+normal speed and normalization. With $w$ the particle energy divided by twice
+the bath temperature in energy units, assume
+\[
+ N=\int f\,d\nu,\qquad Q=\int wf\,d\nu,\qquad
+ \int e^w m\,d\nu\le C .
+\]
+In particular $Q$ measures escaped kinetic energy in these units.
+The subtraction of $m$ in the next inequality accounts for the vacuum
+entropy on the incoming side in the absorbing model. Assume
+\[
+ H+D+\int (h(f,m)-m)\,d\nu
+ \le \int_0^T\langle j(t),J\phi(t)\rangle\,dt .
+\]
+Here the abstract potential space carries the field energy inner product,
+$J$ is a bounded map to the current space, and $j$ is continuous. Assume
+the weak Poisson and charge identities with zero initial charge,
+\[
+ \langle\phi(t),y\rangle=\rho(t)y
+ =-\left\langle\int_0^t j(s)\,ds,Jy\right\rangle .
+\]
+Thus $\phi=-J^*\int_0^t j$, and the work is $-E=-\|\phi(T)\|^2/2$
+(\lean{MovingGraphBathElectric}{electric_work}).
+The scalar bound $bf\le h(f,m)+(e^b-1)m$ follows from
+$\log z\le z-1$ applied to $z=e^bm/f$ for $f>0$, with zero handled separately.
+Taking $b=w-a$ gives
+\[
+ A\le aN+Ce^{-a}\qquad(a\ge0)
+\]
+by \lean{MovingGraphEntropyFlux}{flux} and
+\lean{MovingGraphBathControl}{boundary_of_poisson}.
+
+\paragraph{From a boundary strip to explicit rates.}
+For the continuity test use unnormalized space-time integrals. Suppose
+$\int n\le CL^4$, $\int D_{\rm loc}\le DL^3$ and
+$|j_{\rm p}|^2\le nD_{\rm loc}$ for the particle current.
+For every $0<\alpha\le1$ assume a cutoff with gradient $g$ of norm at most
+$(\alpha L)^{-1}$ for which the tested initial minus final mass equals
+$-\int g\cdot j_{\rm p}$ and bounds the loss $NL^3$ up to an initial
+strip allowance $C\alpha L^3$. Cauchy--Schwarz yields
+\[
+ N\le C\alpha+R,\qquad
+ R^2\le\frac{CD}{\alpha^2 L},\qquad R=-L^{-3}\int g\cdot j_{\rm p}
+\]
+(\lean{MovingGraphBathCurrent}{current_sq} and
+\lean{MovingGraphBathControl}{strip_of_continuity}).
+Take $a\ge1$ with $e^{-a}\le\alpha$ and $L\ge a/\alpha^3$.
+Substituting $D\le A\le a(2C\alpha+R)$ gives
+$R^2\le C\alpha(2C\alpha+R)$, whence $R\le2C\alpha$.
+Thus $N\le3C\alpha$ and $A\le4Ca\alpha$
+(\lean{MovingGraphBathStrip}{bootstrap}).
+
+For a nonnegative bulk weight $W$ use the entropy dual with
+$b=\pm rW$ according to the sign of $f-m$. The exponential remainder
+for $0<r\le1$ gives \lean{MovingGraphBathMoment}{moment},
+\[
+ r\int W|f-m|\,d\lambda\le
+ \int h(f,m)\,d\lambda+\tfrac12 r^2\int e^W W^2m\,d\lambda .
+\]
+Require these last two integrals to be bounded by $H$ and $C$ respectively,
+with the indicated measurability and integrability in all balances.
+For $0<d\le1$ take $\alpha=d^4$, $a=2/d^2$, $r=d$. Then
+\lean{MovingGraphBathControl}{retention} gives
+\[
+ L\ge2d^{-14}\quad\Longrightarrow\quad
+ N\le3Cd^4,\qquad A\le8Cd^2,\qquad \int W|f-m|\,d\lambda\le9Cd .
+\]
+These are absolute bounds in the chosen normalization. Restriction of
+a weight to subregions is allowed. Dividing by the initial inventory
+of each subregion would require further lower bounds.
+
+\paragraph{Kinetic assumptions and related results.}
+For a unit-temperature Ornstein--Uhlenbeck bath the formal identity
+$j_{\rm p}=\int(vf+\nabla_v f)\,dv$ gives the required current bound by
+Cauchy--Schwarz with $D_{\rm loc}=\int |vf+\nabla_v f|^2/f\,dv$ under
+suitable decay and regularity. This calculation explains the hypothesis.
+Momentum-conserving Landau collisions admit a drifting Maxwellian with
+zero dissipation and nonzero current, so this step does not carry over.
+
+For the bounded-domain entropy inequality with incoming data see
+\href{https://www.ceremade.dauphine.fr/~dolbeaul/Preprints/Fichiers/article-17-11-01.pdf}{Ben Abdallah and Dolbeault, \S3.2}.
+\href{https://arxiv.org/pdf/1504.08139}{Herda, (3.8)--(3.9)}
+bounds the electron current and dissipation in a whole-space magnetic
+model with collisionless ions.
+\href{https://arxiv.org/pdf/1306.3053}{Wu, Lin and Liu, \S2.1}
+study multiple species with mass-preserving reflection.
+The absorbing multispecies problem still needs an existence theorem
+with traces, the kinetic balances and uniform constants on the dilated
+domains. The conditional estimate does not construct this solution or
+couple it to the moving interfaces.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
