@@ -391,6 +391,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnBoschSums
 import PlasmaLean.Design.CircularMovingGraphBurnBoschNominal
 import PlasmaLean.Design.CircularMovingGraphBurnContractPulse
 import PlasmaLean.Design.CircularMovingGraphBurnCoil
+import PlasmaLean.Design.CircularMovingGraphBurnSpatialLedger
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2797,3 +2798,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.nominal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.homogeneous_performance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_homogeneous_performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.spatial_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.spatial_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.fast_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.thermal_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Operating.number_prefix
