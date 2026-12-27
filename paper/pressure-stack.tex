@@ -4318,8 +4318,7 @@ $O_S(L^{-1/7})$ (N-464, \S7). The high-speed test misses the reaction
 windows. This argument keeps $S$ fixed. The same rate holds for cumulative
 first-exit count and kinetic energy from a fixed dilated smooth internal
 region under the joint moment continuity assumption of (D21), with or
-without gains born inside the region. Peak wall loads and pointwise
-core temperatures still require separate estimates.
+without gains born inside the region.
 
 \paragraph{Homogeneous D--T cell performance.}
 \lean{MovingGraphBurnBoschPulse}{pulse} constructs a single trajectory
@@ -4382,26 +4381,62 @@ $6500$ keV. Its rate-weighted isotropic mean gives the alpha power
 as a nonnegative mixture of three Maxwellians cut off between $100$ and
 $120$ keV and calibrated to means $22.5$, $40$ and $10$ keV.
 
-With the nominal masses in N-462, $A_4=52002$, the smooth gate and
-$q=0.01$, \lean{MovingGraphBurnBoschNominal}{nominal} proves both
-ratios and the electron realization for ten seconds with no additional
-hypotheses. The heat removal law is built into this model.
+For the nominal masses in N-462, $A_4=52002$ and the smooth gate,
+\lean{MovingGraphBurnBoschNominal}{nominal} gives a ten-second example.
+\lean{MovingGraphBurnContractPulse}{homogeneous_performance} constructs
+two homogeneous histories, $q=0.01$ and $0.009$, for initial electron
+densities $n_*=10^{20}\,\mathrm{m}^{-3}$ and $0.9n_*$. The same pair
+meets the finite pulse contract with absorbed gain goal $13$ for every
+positive volume and every core volume fraction in $(0,1)$. This uses
+externally supplied wall histories within the temperature and flux limits
+(\lean{MovingGraphBurnContract}{Plant.Safe}) and credits neither electrical
+output nor prompt neutron collection.
 Controlled cooling alone requires between $3$ and $27$ keV per initial
 electron per second throughout the volume. The model assumes these local
 sinks. Startup includes $45$ keV of charged kinetic energy and a $5$ keV
 allowance per initial electron. Neither ratio accounts for plant costs
 or establishes electrical export or magnetic force balance during burn.
 
+\paragraph{Spatial burn and pressure jumps (paper proof).}
 For the two populated cells and vacuum,
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3d9b089f985ebab855879546cbc9dbfacee0a3f/notes/theory/circular-reacting-poisson.md#8-the-controlled-burn-with-the-full-field}{N-463, \S8}
-applies the full-field theorem with the same velocity windows in all
-source and controller inputs. The normalized integrated rates and the
-charged pressure tensor in normalized spatial $L^1$ differ from their
-cell values by $O_S(L^{-1/2})$. Consequently for sufficiently large $L$
-the two ratios exceed $13$ and $2.3$, respectively, throughout the stated
-range of end times. These are alternative comparisons for one burn under
-the same sink and rate model. This paper proof supplies no
-practical size or electrical output.
+uses fixed source and controller windows. The normalized integrated rates
+and pressure tensor in normalized spatial $L^1$ differ from their cell
+values by $O_S(L^{-1/2})$. The two ratios exceed $13$ and $2.3$ for
+sufficiently large $L$ and $9.75\le S\le10$ seconds.
+
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9098afb9bbf9b215a3cbf4f49fc6b676c5e43f93/notes/theory/circular-buffered-core.md}{N-465, \S\S1--5}
+uses the local reaction law with bounded Lipschitz cooling schedules.
+For transitions of sufficiently large physical width $W=o(L)$ it controls
+the field and phase discrepancy from local homogeneous evolution in
+essential supremum by $O_{S,p}(W^{(1-p)/2})$, $2<p<3$.
+For true steps the argument needs a speed bound independent of $L$.
+
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/59dde2bbd90ff8c5b4443be2c7b563368d524955/notes/theory/circular-planar-continuation.md}{N-466, \S\S1--6}
+proves this bound at fixed $S$ for inverse-cube angular scattering
+(more generally (A1)), allowing ballistic neutrons. Assume disjoint
+interior $C^2$ interfaces and uniformly bounded static fields admitting
+subsequential local $L^1$ limits on recentering at interface points,
+constant on each side of the tangent plane. To handle simultaneous jumps
+in pressure and field, differentiate the planar problem in time and by
+$v\cdot\nabla_v$, avoiding derivatives of the magnetic jump. A convex
+correction uses angular diffusion to control the singular low-speed
+term and yields time-integrable local velocity variation.
+The near Coulomb kernel against this planar variation costs a logarithm.
+Charge continuity controls the far kernel, giving an Osgood comparison
+of translated limits with the planar solution. Its field bound is
+independent of the stopping speed, excluding a first stop above
+$V_0+C_q S C_{\rm plane}(S)$.
+
+At distance at least $cL$ inside either plateau the essential phase error
+is $O_{S,p,c}(L^{(2-p)/2})$ at every time. Bounded speeds transfer this
+to centered moments. In the core the two fuel temperatures exceed $11$ keV
+and the electron temperature exceeds $10$ keV, with respective densities
+above $0.43n_*$ and $0.86n_*$ (multiply density floors by $0.9$ in the
+shell). First-exit heat from fixed dilated smooth subregions is $O_S(L^2)$.
+The same gain comparisons hold (N-466, \S7). A macroscopic empty buffer
+excludes all kinetic wall incidence by finite travel. This gives neither
+wall safety nor a practical size or a magnetic equilibrium during burn.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
