@@ -2974,7 +2974,18 @@ is $C^1$ at zero in operator norm and $v(0)=0$. Both the regular and ambient ope
 
 For the closed exterior of the outer face, the angular estimates give the two range conditions. Assume the faces are outward oriented and strictly nested, and the linear displacement extension is jointly $C^{15}$, supported in $L$ and satisfies the order nineteen shift energy estimates. Require each $F_w$ to be $C^{19}$ near the intersection of the exterior with $L$, retaining the bounded linear assignment of localized $L^2$ fields. The same two angular shifts and compact sets work for every $w$. The projected product and load estimates therefore apply in one regular space (\lean{MovingGraphActiveOperator}{active_operator}).
 
-Consequently \lean{MovingGraphExteriorOperator}{ShiftEnergy.exterior_operator} supplies a common Banach space $Z$, a bounded map $\iota$ into the exterior gradient space and the operator family $v$ above. Every $\iota z$ has angular coordinate traces of spectral order eighteen on the outer face. Obtaining $T$ still requires the background fields for the controls and recovery of the physical exterior trace as an operator on the increments.
+Consequently \lean{MovingGraphExteriorOperator}{ShiftEnergy.exterior_operator} supplies a common Banach space $Z$, a bounded map $\iota$ into the exterior gradient space and the operator family $v$ above. Every $\iota z$ has angular coordinate traces of spectral order eighteen on the outer face.
+
+\paragraph{Cartesian observations of the exterior response.}
+Assume the stack domain hypotheses, positive outer radius and containment of $L$ and the closed outer core in $\operatorname{int}K$. Require $F_w$ to be $C^{19}$ near the part of the closed exterior in $\operatorname{int}K$, curl-free on that part and tangent to the reference outer face. In addition to the localized $L^2$ bound, assume that for each face point $q$ the map $w\mapsto F_w(\kappa(q))$ is bounded linear.
+
+For each angular coordinate vector $e$ the reference pairing $F_w(\kappa(q))\cdot D\kappa(q)e$ then has an order eighteen spectral representative given by a bounded operator $R_e$ on increments (\lean{MovingGraphTangentOperator}{tangent_operator}). Adding the weak coordinate trace gives
+\[
+ A_e(x)=R_e+L_e\circ v(x),
+\]
+where $L_e$ is the bounded observation on $Z$. This operator measures the pairing with the moved chart column whenever the transported field has a compatible physical representative (\lean{MovingGraphMeasurementOperator}{measurement_operator}). Combining the two measurements in the moving dual frame gives a Cartesian operator $T(x)$ of spectral order eighteen, $C^1$ at zero in operator norm (\lean{MovingGraphRebuildOperator}{rebuild_operator}, \lean{MovingGraphTraceOperator}{trace_operator}).
+
+Thus \lean{MovingGraphExteriorObservation}{ShiftEnergy.exterior_observation} gives $T(0)w=F_w\circ\kappa$ after evaluation. On one neighbourhood for all increments, $T(x)w$ agrees with any compatible tangent classical representative on the prescribed moved face. To use this observation in the control construction we still need backgrounds satisfying the stated bounds and classical realizations for all increments on a common neighbourhood, including the exterior correction for the incident jet.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
