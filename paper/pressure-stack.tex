@@ -4834,19 +4834,25 @@ For a fixed winding (\lean{MovingGraphRelCapFamily}{coil_local}), finite propaga
 local current control bound $\int_{B_r(a)}(|E_{\rm obs}|^2+|B_{\rm obs}|^2)$
 uniformly in centre, time, dilation, angular step and nonnegative
 unit kernel of radius $h\le1$ (\lean{MovingGraphRelCapLaunch}{Bounds.observed}).
-With uniform nonangular gain bounds and fixed radial rates continuous
-and nonnegative off zero, smooth moments are locally $L^2$ compact
-(\lean{MovingGraphRelSpectrumCompact}{compact_moment}).
-Given bounded weak moment limits on a compact interior region,
-one subsequence works almost everywhere and strongly in $L^2$
-for all continuous moments of all six species
-(\lean{MovingGraphRelSpectrumAll}{all_species}).
-For measurable cells with the same support and density caps, fuel
-caps and continuous windows, tested physical sources converge strongly
-in $L^1$ for measurable tests continuous in momentum and uniformly
-bounded on momentum balls (\lean{MovingGraphRelProductLimitSpace}{RegionalLimit.law}).
-Strong $L^2$ convergence on $B_{r+1}$ passes to smoothed Maxwell
-data on $B_r$ as $h\to0$ (\lean{MovingGraphMaxwellSmoothRestrict}{local_tendsto}).
+Assume uniform nonangular gain bounds and fixed radial rates continuous
+and nonnegative off zero. Tau Ceti's weak compactness theorem applied
+to the closed convex density box in $L^2$ gives bounded nonnegative
+limits (\lean{MovingGraphRelSpectrumWeak}{weak_density}).
+Velocity averaging upgrades this on each compact interior region.
+Along one subsequence all continuous moments of all six species
+converge almost everywhere and strongly in $L^2$
+(\lean{MovingGraphRelSpectrumStopped}{Pulse.stopped_moments}).
+For cells satisfying the common support, density and fuel bounds
+with continuous windows, $\theta C$ and tested sources converge
+strongly in $L^1$ for measurable tests continuous in momentum and
+uniformly bounded on balls (\lean{MovingGraphRelProductLimitLoss}{removed},
+\lean{MovingGraphRelProductLimitSpace}{RegionalLimit.law}).
+
+As $h\to0$, strong $L^1_tL^2_x$ current convergence on $B_{r+T+1}$
+passes to smoothed forcing on $B_{r+T}$. With strong $L^2$ convergence
+of initial data there, Maxwell fields converge in $C([0,T];L^2(B_r))$
+(\lean{MovingGraphMaxwellSmoothError}{source_limit},
+\lean{MovingGraphMaxwellSmoothStability}{local_history_limit}).
 A momentum cap uniform in $h$ through the full pulse, the joint limit
 in smoothing and angular step and SI conversion remain open in Lean.
 With cooling and isolated storage
