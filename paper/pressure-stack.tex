@@ -4275,9 +4275,42 @@ and kinetic energy from a fixed smooth internal region $LA$ are
 $O_S(L^{-1})$ at every prefix by the bounded travel distance.
 The two-body example (R19)--(R22) permits positive fuel consumption and
 electron heating when the reaction windows overlap the relevant profiles.
-Cell pressure can change. Lean checks the source-free angular mesh above.
-The reacting construction does not establish magnetic force balance
-during burn or a gain threshold.
+Cell pressure can change. For this fixed-mode model with prescribed
+angular scattering, \lean{MovingGraphReactionCompare}{coupled_compare}
+checks the Gronwall step given the coupled comparison inequalities.
+Their derivation and the reacting continuum construction remain informal.
+
+\paragraph{Conditional D--T cell performance.}
+A separate Lean result uses a supplied burn trajectory. In the normalized
+units of \lean{MovingGraphBurnCell}{Cell}, the two launch energies $K,J$
+in keV lie in $[0,200]$, each with mean $22.5$ and variance at most $340$.
+Under the product launch law assume
+\[
+ 0\le k\le16.9,\quad 2.54\le\mathbb E k<2.71,\quad
+ \mathbb E k^2\le27,\quad \mathbb E[(K+J)k]\le191 .
+\]
+The nonnegative survival weights start at one and satisfy
+$\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$,
+with $0.009\le q\le0.01$
+(\lean{MovingGraphBurnDepletion}{Depletion}).
+The same pair weight $qkuv/4$ determines the event rate $R$, the
+reacting fuel energy loss $L_f$ and alpha birth power, with daughter
+energy in $[3500,3900]$ keV. The cell prescribes initially empty product
+stocks, fast transfer at rate four and ash exhaust at rate one per second.
+
+For $9.75\le S\le10$ seconds \lean{MovingGraphBurnPerformance}{performance}
+gives normalized pressure $30$, both surviving fuel temperatures above
+$11.4$ keV and electron temperature above $10.4$ keV throughout.
+With absorbed startup plus auxiliary input $I=50+\int_0^S H\,dt$,
+\[
+ \frac{17589\int_0^S R\,dt}{I}>13.08,\qquad
+ \frac{\int_0^S(D-L_f)\,dt}{I}>2.33 ,
+\]
+where $D$ is the conservative alpha deposition rate. These ratios
+assume the specified energy transfers and available local heat sinks.
+The theorem leaves kernel calibration, trajectory existence, sink
+realization and maintenance of magnetic equilibrium open. The denominator
+excludes plant power costs and neither ratio establishes electrical gain.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
