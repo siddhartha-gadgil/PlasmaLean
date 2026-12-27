@@ -2972,6 +2972,10 @@ public import PlasmaLean.Design.CircularMovingGraphSmoothTrace
 public import PlasmaLean.Design.CircularMovingGraphRegularResponse
 public import PlasmaLean.Design.CircularMovingGraphSubspace
 public import PlasmaLean.Design.CircularMovingGraphAction
+public import PlasmaLean.Design.CircularMovingGraphSupported
+public import PlasmaLean.Design.CircularMovingOrbitActiveCollar
+public import PlasmaLean.Design.CircularMovingOrbitMatrixModel
+public import PlasmaLean.Design.CircularMovingGraphActiveResponse
 public import PlasmaLean.Design.CircularMovingOrbitProjected
 public import PlasmaLean.Design.CircularMovingOrbitClass
 public import PlasmaLean.Design.CircularMovingOrbitActive
