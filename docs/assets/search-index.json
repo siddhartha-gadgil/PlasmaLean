@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.",
+    "section": "Evidence updated 2026-12-27 · A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -8100,6 +8100,90 @@
     "text": "27 december 2026 — relativistic pressure and release implementation plan"
   },
   {
+    "title": "27 December 2026 — Recover measured densities and centered temperatures uniformly from bounded profiles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-recover-measured-densities-and-centered-temperatures-uniformly-from-bounded-profiles",
+    "text": "27 december 2026 — recover measured densities and centered temperatures uniformly from bounded profiles implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive almost everywhere coincidence through the transverse Maxwell integral",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-almost-everywhere-coincidence-through-the-transverse-maxwell-integral",
+    "text": "27 december 2026 — derive almost everywhere coincidence through the transverse maxwell integral implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Transfer the ten-second test from measured densities on a dilated wall device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-transfer-the-ten-second-test-from-measured-densities-on-a-dilated-wall-device",
+    "text": "27 december 2026 — transfer the ten-second test from measured densities on a dilated wall device implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Assemble the spatial ledger from weak laws, calibrated profiles and sealed support",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-assemble-the-spatial-ledger-from-weak-laws-calibrated-profiles-and-sealed-support",
+    "text": "27 december 2026 — assemble the spatial ledger from weak laws, calibrated profiles and sealed support implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove relativistic event kinematics and the lab density Jacobian bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-relativistic-event-kinematics-and-the-lab-density-jacobian-bound",
+    "text": "27 december 2026 — prove relativistic event kinematics and the lab density jacobian bound implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive both phase estimates for spherical Maxwell comparison from weak tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-both-phase-estimates-for-spherical-maxwell-comparison-from-weak-tests",
+    "text": "27 december 2026 — derive both phase estimates for spherical maxwell comparison from weak tests implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the complete measured pulse history from weak spatial signals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-complete-measured-pulse-history-from-weak-spatial-signals",
+    "text": "27 december 2026 — construct the complete measured pulse history from weak spatial signals implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive the signed correction rate on clipped cubes even through vacuum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-the-signed-correction-rate-on-clipped-cubes-even-through-vacuum",
+    "text": "27 december 2026 — derive the signed correction rate on clipped cubes even through vacuum implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct a passing pulse history from local balances on the measured cuts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-a-passing-pulse-history-from-local-balances-on-the-measured-cuts",
+    "text": "27 december 2026 — construct a passing pulse history from local balances on the measured cuts implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Control discrepancy on backward light cones by initial and source errors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-control-discrepancy-on-backward-light-cones-by-initial-and-source-errors",
+    "text": "27 december 2026 — control discrepancy on backward light cones by initial and source errors implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Enclose the smooth relativistic reaction kernel on every accepted energy panel",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-enclose-the-smooth-relativistic-reaction-kernel-on-every-accepted-energy-panel",
+    "text": "27 december 2026 — enclose the smooth relativistic reaction kernel on every accepted energy panel implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Fix the physical measuring grid and recover centered energy and electric fluxes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-fix-the-physical-measuring-grid-and-recover-centered-energy-and-electric-fluxes",
+    "text": "27 december 2026 — fix the physical measuring grid and recover centered energy and electric fluxes implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Join the spatial readout and electric probes to the stable retained-helium winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-join-the-spatial-readout-and-electric-probes-to-the-stable-retained-helium-winding",
+    "text": "27 december 2026 — join the spatial readout and electric probes to the stable retained-helium winding implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive the uniform driven field and exclude late hits on the momentum cap",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-the-uniform-driven-field-and-exclude-late-hits-on-the-momentum-cap",
+    "text": "27 december 2026 — derive the uniform driven field and exclude late hits on the momentum cap implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8293,9 +8377,15 @@
   },
   {
     "title": "Verified progress",
-    "section": "The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.",
+    "section": "A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.",
     "url": "progress.html",
-    "text": "verified progress the proof identifies the second variation for moving interfaces. it supplies an energy-conserving linear evolution and scales the stability bound at positive beta. the spatial argument assumes a prescribed magnetic field, a large dilation and heat removal."
+    "text": "verified progress a fixed ideal conductor gives linear stability at launch. weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. the paper constructs the spatial solution with maxwell feedback under specified cooling. its existence remains open in lean."
+  },
+  {
+    "title": "What is established for a spatial pulse",
+    "section": "Verified progress",
+    "url": "progress.html#what-is-established-for-a-spatial-pulse",
+    "text": "what is established for a spatial pulse verified progress"
   },
   {
     "title": "A conducting wall and one winding",
@@ -8326,6 +8416,12 @@
     "section": "Verified progress",
     "url": "progress.html#pressure-steps-and-the-ten-second-operating-limits",
     "text": "pressure steps and the ten-second operating limits verified progress"
+  },
+  {
+    "title": "Energy and event counts",
+    "section": "Verified progress",
+    "url": "progress.html#energy-and-event-counts",
+    "text": "energy and event counts verified progress"
   },
   {
     "title": "Scope of the current audit",

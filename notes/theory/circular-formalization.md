@@ -24,7 +24,7 @@ The [joint theorem](../../PlasmaLean/Design/CircularMovingGraphCutWallFamily.lea
 
 ## Fix the physical measuring grid and recover centered energy and electric fluxes
 
-The [wall readout](../../PlasmaLean/Design/CircularMovingGraphCutReadout.lean) fixes the cuts, protected set, signal tube and unit cubes before the input data. The [temperature and energy theorem](../../PlasmaLean/Design/CircularMovingGraphCutThermal.lean) uses one set of four species moments for all measurements. The [electric probes](../../PlasmaLean/Design/CircularMovingGraphCutGauss.lean) recover the normal electric field divided by the distributional perimeter in the integrated flux convention. A spatial solution satisfying the stated weak laws and bounds is still required.
+The [wall readout](../../PlasmaLean/Design/CircularMovingGraphCutReadout.lean) fixes the cuts, protected set, signal tube and unit cubes before the input data. The [temperature and energy theorem](../../PlasmaLean/Design/CircularMovingGraphCutThermal.lean) uses one set of four species moments for all measurements. The [electric probes](../../PlasmaLean/Design/CircularMovingGraphCutGauss.lean) recover the average normal electric field as the integrated flux divided by the distributional perimeter. A spatial solution satisfying the stated weak laws and bounds is still required.
 
 ## Enclose the smooth relativistic reaction kernel on every accepted energy panel
 

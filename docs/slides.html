@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.">
+  <meta name="description" content="A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.">
   <title>Progress slideshow · PlasmaLean</title>
   <link rel="stylesheet" href="assets/slides.css"><script defer src="assets/slides.js"></script>
 </head><body>
@@ -13,10 +13,10 @@
       <dl class="slide-metrics"><div><dt>surface modes included</dt><dd>All</dd></div><div><dt>homogeneous absorbed gain threshold</dt><dd>16.34</dd></div></dl>
       <div class="slide-content"><div class="slide-cards cards-3"><article class="slide-card"><span class="card-status checked">Lean</span><h3>Vacuum</h3><p>A unique response minimizes the energy at fixed moments.</p></article>
 <article class="slide-card"><span class="card-status checked">Lean</span><h3>Pressure</h3><p>Any two ordered positive steps admit a wall estimate.</p></article>
-<article class="slide-card"><span class="card-status checked">Mathematical argument</span><h3>Spatial pulse</h3><p>A large dilation gives an absorbed gain threshold of 16 with the stated cooling.</p></article></div></div>
+<article class="slide-card"><span class="card-status checked">Conditional Lean theorem</span><h3>Spatial pulse</h3><p>The measured history passes at large scale under explicit conditions on the moments, balances and plant.</p></article></div></div>
       <div class="slide-progress"><h3>Progress so far</h3><p>The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.</p></div>
-      <p class="slide-boundary"><strong>Claim boundary.</strong> The free exterior has a separate sign test. The spatial burn remains to be formalized.</p>
-      <footer class="slide-evidence"><span>Evidence · 2026-12-27</span><a href="progress.html#a-conducting-wall-and-one-winding">The common winding <span aria-hidden="true">↗</span></a><a href="progress.html#scope-of-the-current-audit">Formalization boundary <span aria-hidden="true">↗</span></a></footer>
+      <p class="slide-boundary"><strong>Claim boundary.</strong> The reacting solution and physical cooling system still need separate justification.</p>
+      <footer class="slide-evidence"><span>Evidence · 2026-12-27</span><a href="progress.html#a-conducting-wall-and-one-winding">The common winding <span aria-hidden="true">↗</span></a><a href="progress.html#what-is-established-for-a-spatial-pulse">Spatial measurements <span aria-hidden="true">↗</span></a><a href="progress.html#scope-of-the-current-audit">Formalization boundary <span aria-hidden="true">↗</span></a></footer>
     </section>
 <section id="pressure-operating" class="slide" aria-labelledby="pressure-operating-title" tabindex="-1" data-slide>
       <div class="slide-topline"><p class="eyebrow">Measured transport</p><span class="slide-number">02 / 120</span></div>
@@ -1520,5 +1520,5 @@
     <p class="keyboard-hint">← → / Space to move · Home / End to jump · No autoplay</p>
   </nav>
   <noscript><p class="no-script">All slides are shown below each other. Enable JavaScript for presentation controls, or use your browser's Print command to print the full deck.</p></noscript>
-  <footer class="deck-footer">Lean verifies linear ideal stability with a fixed conductor and a ten-second homogeneous burn on the same winding. <a href="roadmap.html#milestones-and-evidence-gates">What the milestones mean</a><br>AI tokens: Emergence (commits by sidd-gadgil, 12 Oct &ndash; 3 Nov 2026); an IISc Claude Code subscription and Codex tokens funded by a Renaissance Philanthropy grant (commits by siddhartha-gadgil, and workstation runs after 3 Nov 2026 on an IISc workstation bought with that grant).</footer>
+  <footer class="deck-footer">Lean links ideal stability at launch to a ten-second pulse test on the same winding. <a href="roadmap.html#milestones-and-evidence-gates">What the milestones mean</a><br>AI tokens: Emergence (commits by sidd-gadgil, 12 Oct &ndash; 3 Nov 2026); an IISc Claude Code subscription and Codex tokens funded by a Renaissance Philanthropy grant (commits by siddhartha-gadgil, and workstation runs after 3 Nov 2026 on an IISc workstation bought with that grant).</footer>
 </body></html>

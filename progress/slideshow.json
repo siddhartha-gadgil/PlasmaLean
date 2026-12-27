@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean verifies linear ideal stability with a fixed conductor and a ten-second homogeneous burn on the same winding.",
+ "status": "Lean links ideal stability at launch to a ten-second pulse test on the same winding.",
  "slides": [
   {
    "id": "wall-motion",
@@ -9,7 +9,7 @@
    "title": "A fixed conducting wall",
    "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
    "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
-   "boundary": "The free exterior has a separate sign test. The spatial burn remains to be formalized.",
+   "boundary": "The reacting solution and physical cooling system still need separate justification.",
    "metrics": [
     {
      "value": "All",
@@ -35,15 +35,19 @@
     },
     {
      "title": "Spatial pulse",
-     "text": "A large dilation gives an absorbed gain threshold of 16 with the stated cooling.",
+     "text": "The measured history passes at large scale under explicit conditions on the moments, balances and plant.",
      "kind": "checked",
-     "status": "Mathematical argument"
+     "status": "Conditional Lean theorem"
     }
    ],
    "evidence": [
     {
      "label": "The common winding",
      "href": "progress.html#a-conducting-wall-and-one-winding"
+    },
+    {
+     "label": "Spatial measurements",
+     "href": "progress.html#what-is-established-for-a-spatial-pulse"
     },
     {
      "label": "Formalization boundary",

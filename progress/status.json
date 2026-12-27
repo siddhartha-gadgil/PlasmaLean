@@ -3,9 +3,9 @@
   "report": "2026-12-27-progress-137.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Lean verifies linear ideal stability with a fixed conductor and a ten-second homogeneous burn on the same winding."
+    "headline": "Lean links ideal stability at launch to a ten-second pulse test on the same winding."
   },
-  "summary": "The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.",
+  "summary": "A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
