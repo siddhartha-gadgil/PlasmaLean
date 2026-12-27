@@ -288,7 +288,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [A common winding for the ideal wall and transport problems](circular-fixed-wall-performance.md) (N-470). Lean checks the physical second variation, energy evolution, dilation of the bound and the homogeneous retained burn on the same winding. The spatial application uses a prescribed magnetic field.
 
-- [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). An informal finite-pulse argument controls momenta near released sheets. The two fields evolve with the kinetic current. Numerical transfer uses the hybrid dispersion.
+- [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). Lean constructs positive smoothed six-species evolution for bounded local gains. The argument controlling momenta at released sheets uniformly in the smoothing remains informal. Numerical transfer uses the hybrid dispersion.
 
 - [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). The joint Lean theorem gives both homogeneous solutions and absorbed gain above 16.398. A spatial solution satisfying the kinetic hypotheses gives gain above 16. Its existence is still informal.
 
