@@ -571,6 +571,8 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellCosineLaunch
 import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffScalar
 import PlasmaLean.Design.CircularMovingGraphRelRetardedCaps
 import PlasmaLean.Design.CircularMovingGraphRelRetardedLifetime
+import PlasmaLean.Design.CircularMovingGraphRelRetardedStripInitial
+import PlasmaLean.Design.CircularMovingGraphRelRetardedCoil
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3514,3 +3516,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.field_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.stop_lower
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.lifetime
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.sphere_strip
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.front_bands
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.initial_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.short
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_short
