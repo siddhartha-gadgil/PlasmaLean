@@ -408,6 +408,7 @@ import PlasmaLean.Design.CircularMovingGraphWallWeight
 import PlasmaLean.Design.CircularMovingGraphWallCloseStrain
 import PlasmaLean.Design.CircularMovingGraphWallDefect
 import PlasmaLean.Design.CircularMovingGraphWallBeta
+import PlasmaLean.Design.CircularMovingGraphWallEvolutionFamily
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2880,3 +2881,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.volumeBeta_dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_beta
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_retained_beta
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_evolution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_evolution_retained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.dynamic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.energy_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.kinetic_norm
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.dense
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.height_sum
