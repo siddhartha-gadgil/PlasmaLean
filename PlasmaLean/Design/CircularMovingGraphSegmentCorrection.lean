@@ -108,20 +108,19 @@ private theorem small_collar (c : Continuous (fun p : X × Space => D p.1 p.2))
     change (t,x) ∈ {p : X × Space | ‖D p.1 p.2‖ < δ}
     exact sub (show (t,x) ∈ V ×ˢ T from ⟨ht,n hx⟩)
 
-theorem eventual_transport_primitive (cp : IsCompact L)
+theorem uniform_transport_primitive (cp : IsCompact L)
     (c : Continuous (fun p : X × Space => D p.1 p.2)) (fix : ∀ t y, y ∉ L → D t y = 0)
     (cl : IsClosed C)
-    (h : ∃ Ω : Set Space, IsOpen Ω ∧ C ∩ L ⊆ Ω ∧ ContDiffOn ℝ 2 H Ω ∧
-      ∀ x ∈ Ω, fieldCurl H x = 0) :
+    {Ω : Set Space} (op : IsOpen Ω) (inc : C ∩ L ⊆ Ω) :
     ∀ᶠ t in 𝓝 (0 : X), ∀ Ψ : Space ≃ₜ Space, (∀ y, Ψ y = y + D t y) → RegularMove Ψ →
+      ∀ H : Space → Space, ContDiffOn ℝ 2 H Ω → (∀ x ∈ Ω, fieldCurl H x = 0) →
       ∃ ζ : Space → ℝ, ContDiff ℝ 2 ζ ∧ HasCompactSupport ζ ∧
         ∀ y ∈ Ψ '' C, HasFDerivAt ζ (innerSL ℝ (transported Ψ H y - H y)) y := by
-  obtain ⟨Ω,op,inc,ch,curl⟩ := h
   have a : IsCompact (C ∩ L) := cp.inter_left cl
   obtain ⟨δ,pδ,b⟩ := a.exists_cthickening_subset_open op inc
-  obtain ⟨W,cw,_,eq⟩ := cut_regular (a.cthickening (r := δ)) op b le_rfl ch
   have small := small_collar D c a pδ
-  filter_upwards [small] with t ht Ψ e r
+  filter_upwards [small] with t ht Ψ e r H ch curl
+  obtain ⟨W,cw,_,eq⟩ := cut_regular (a.cthickening (r := δ)) op b le_rfl ch
   have off (y) (m : y ∉ L) : Ψ.symm y = y := by
     apply Ψ.injective
     rw [Ψ.apply_symm_apply,e y,fix t y m,add_zero]
@@ -155,6 +154,18 @@ theorem eventual_transport_primitive (cp : IsCompact L)
     rw [ContinuousLinearMap.adjoint_inner_left]
     rfl
   simpa [ai] using (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x).congr_of_eventuallyEq f
+
+theorem eventual_transport_primitive (cp : IsCompact L)
+    (c : Continuous (fun p : X × Space => D p.1 p.2)) (fix : ∀ t y, y ∉ L → D t y = 0)
+    (cl : IsClosed C)
+    (h : ∃ Ω : Set Space, IsOpen Ω ∧ C ∩ L ⊆ Ω ∧ ContDiffOn ℝ 2 H Ω ∧
+      ∀ x ∈ Ω, fieldCurl H x = 0) :
+    ∀ᶠ t in 𝓝 (0 : X), ∀ Ψ : Space ≃ₜ Space, (∀ y, Ψ y = y + D t y) → RegularMove Ψ →
+      ∃ ζ : Space → ℝ, ContDiff ℝ 2 ζ ∧ HasCompactSupport ζ ∧
+        ∀ y ∈ Ψ '' C, HasFDerivAt ζ (innerSL ℝ (transported Ψ H y - H y)) y := by
+  obtain ⟨Ω,op,inc,ch,curl⟩ := h
+  filter_upwards [uniform_transport_primitive D cp c fix cl op inc] with t ht Ψ e r
+  exact ht Ψ e r H ch curl
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

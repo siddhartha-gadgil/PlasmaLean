@@ -301,6 +301,8 @@ import PlasmaLean.Design.CircularMovingGraphJointControl
 import PlasmaLean.Design.CircularMovingGraphWeakOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorObservation
+import PlasmaLean.Design.CircularMovingGraphIncidentFamily
+import PlasmaLean.Design.CircularMovingGraphExteriorIncrement
 import PlasmaLean.Design.CircularMovingGraphTraceOperator
 import PlasmaLean.Design.CircularMovingGraphMeasurementOperator
 import PlasmaLean.Design.CircularMovingGraphTangentOperator
@@ -2295,3 +2297,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.measurement_operator
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.tangent_operator
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.rebuild_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.incident_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_increment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.uniform_transport_primitive
