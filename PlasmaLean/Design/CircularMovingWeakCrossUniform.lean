@@ -66,17 +66,15 @@ private theorem product_estimate {r : Plane → ℝ} (cr : ContDiff ℝ 1 r) {M 
 
 /-- Uniform extension for all periodic multipliers, with cost quadratic in
 the angular first derivative bound. -/
-theorem CurvedFace.uniform_fourier_lift (i j : CurvedFace)
-    (off : Disjoint (range j.toTestFace.map) (range i.toTestFace.map)) :
+theorem CurvedFace.uniform_fourier_cutoff (i : CurvedFace) {K : Set Space} (ck : IsClosed K)
+    (off : Disjoint K (range i.toTestFace.map)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Finset FaceMode) (a : FaceMode → ℂ)
       (r : Plane → ℝ) (M : ℝ), ContDiff ℝ 2 r → Periodic r →
       (∀ q ∈ angularCell, ‖r q‖ ≤ M ∧ ‖fderiv ℝ r q‖ ≤ M) →
       ∃ f : Space → ℝ, ContDiff ℝ 2 f ∧ HasCompactSupport f ∧
-        (∀ q, f (j.toTestFace.map q) = 0) ∧
+        (∀ x ∈ K, f x = 0) ∧
         (∀ q, f (i.toTestFace.map q) = r q * (facePoly S a q).re) ∧
         dirichlet f ≤ C * M^2 * modeMass S a := by
-  have ck : IsClosed (range j.toTestFace.map) :=
-    j.emb.periodicTorus.isCompact_range_torusMap.isClosed
   obtain ⟨ρ,A,pρ,pA,ext⟩ := i.tube_dirichlet ck off
   obtain ⟨B,pB,flat⟩ := Frequency.flat_collar pρ
   refine ⟨A * (6 * ((2*π)^2 * B)),by positivity,?_⟩
@@ -95,7 +93,7 @@ theorem CurvedFace.uniform_fourier_lift (i j : CurvedFace)
     · intro x y
       simp only [u,pr.second,(per t).2]
   obtain ⟨f,cf,kf,zf,ef,b⟩ := ext u cu pu (fun t ht q => by simp [u,van t ht])
-  refine ⟨f,cf,kf,fun q => zf _ (mem_range_self q),fun q => by rw [ef]; simp [u,e,L],b.trans ?_⟩
+  refine ⟨f,cf,kf,zf,fun q => by rw [ef]; simp [u,e,L],b.trans ?_⟩
   have cf₁ : ContDiff ℝ 1 (Function.uncurry F) := c.of_le (by simp)
   have cp := compact_cellBand ρ
   have est : (∫ p in cellBand ρ, angularDensity u p) ≤
@@ -109,6 +107,25 @@ theorem CurvedFace.uniform_fourier_lift (i j : CurvedFace)
       A * (D * ((2*π)^2 * (B * modeMass S a))) by unfold D; ring]
   exact mul_le_mul_of_nonneg_left (est.trans (mul_le_mul_of_nonneg_left
     ((box_cylinder_le cf₁ ig ρ).trans (mul_le_mul_of_nonneg_left h (sq_nonneg _))) pD)) pA.le
+
+/-- Uniform extension for all periodic multipliers, with cost quadratic in
+the angular first derivative bound. -/
+theorem CurvedFace.uniform_fourier_lift (i j : CurvedFace)
+    (off : Disjoint (range j.toTestFace.map) (range i.toTestFace.map)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Finset FaceMode) (a : FaceMode → ℂ)
+      (r : Plane → ℝ) (M : ℝ), ContDiff ℝ 2 r → Periodic r →
+      (∀ q ∈ angularCell, ‖r q‖ ≤ M ∧ ‖fderiv ℝ r q‖ ≤ M) →
+      ∃ f : Space → ℝ, ContDiff ℝ 2 f ∧ HasCompactSupport f ∧
+        (∀ q, f (j.toTestFace.map q) = 0) ∧
+        (∀ q, f (i.toTestFace.map q) = r q * (facePoly S a q).re) ∧
+        dirichlet f ≤ C * M^2 * modeMass S a := by
+  have ck : IsClosed (range j.toTestFace.map) :=
+    j.emb.periodicTorus.isCompact_range_torusMap.isClosed
+  obtain ⟨C,p,h⟩ := i.uniform_fourier_cutoff ck off
+  refine ⟨C,p,?_⟩
+  intro S a r M cr pr bd
+  obtain ⟨f,cf,kf,z,e,b⟩ := h S a r M cr pr bd
+  exact ⟨f,cf,kf,fun q => z _ (mem_range_self q),e,b⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist
 
