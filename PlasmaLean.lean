@@ -3023,6 +3023,10 @@ public import PlasmaLean.Design.CircularMovingGraphIndicatorPower
 public import PlasmaLean.Design.CircularMovingGraphPoissonOrder
 public import PlasmaLean.Design.CircularMovingGraphRecoverGreenOrder
 public import PlasmaLean.Design.CircularMovingGraphIncidentClassical
+public import PlasmaLean.Design.CircularMovingGraphVacuumLimit
+public import PlasmaLean.Design.CircularMovingGraphLoopVacuum
+public import PlasmaLean.Design.CircularMovingGraphIncidentBackground
+public import PlasmaLean.Design.CircularMovingGraphLoopPressure
 public import PlasmaLean.Design.CircularMovingGraphIncidentHarmonic
 public import PlasmaLean.Design.CircularMovingGraphIncidentEvaluation
 public import PlasmaLean.Design.CircularMovingGraphShellControl

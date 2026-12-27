@@ -314,6 +314,10 @@ import PlasmaLean.Design.CircularMovingGraphIncidentEvaluation
 import PlasmaLean.Design.CircularMovingGraphIncidentGreen
 import PlasmaLean.Design.CircularMovingGraphIncidentRegular
 import PlasmaLean.Design.CircularMovingGraphIncidentClassical
+import PlasmaLean.Design.CircularMovingGraphLoopPressure
+import PlasmaLean.Design.CircularMovingGraphIncidentBackground
+import PlasmaLean.Design.CircularMovingGraphLoopVacuum
+import PlasmaLean.Design.CircularMovingGraphVacuumLimit
 import PlasmaLean.Design.CircularMovingGraphIndicatorPower
 import PlasmaLean.Design.CircularMovingGraphNormalOrder
 import PlasmaLean.Design.CircularMovingGraphRecoverGreenOrder
@@ -2351,3 +2355,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.indicator_power
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.normal_trace_order
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.recover_green_order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.vacuum_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.loop_field_vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_background
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.loop_pressure_paths
