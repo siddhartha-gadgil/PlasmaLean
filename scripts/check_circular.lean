@@ -437,6 +437,7 @@ import PlasmaLean.Design.CircularMovingGraphCutCubeSum
 import PlasmaLean.Design.CircularMovingGraphCutGrid
 import PlasmaLean.Design.CircularMovingGraphCutMeasured
 import PlasmaLean.Design.CircularMovingGraphLateralWindow
+import PlasmaLean.Design.CircularMovingGraphRelKernelSegment
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3042,3 +3043,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Lateral.replacement
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Lateral.Inputs.full
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Lateral.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.weighted_sandwich
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.calibrated_sandwich
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.coincident
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.kernel_smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.kernel_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.check_sound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.checked_kernel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Segment.join
