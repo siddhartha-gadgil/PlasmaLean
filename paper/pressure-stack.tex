@@ -4714,15 +4714,20 @@ At fixed cap under inverse-cube rate control, the fourfold average
 thus gives uniform bounds on the projected current and spatial slopes
 of all five driven modes, independent of smoothing and jump step
 (\lean{MovingGraphRelColumnControl}{Model.control}).
-Freeze the fields at stops $S_j\to S$. The mode equations give
-equicontinuity in time, so the driven fields converge along a subsequence
-locally uniformly to a Lipschitz pair, including at $(S_j,x_j)\to(S,x)$
-(\lean{MovingGraphRelColumnCompact}{compact_driven}).
-Identification almost everywhere with the line formulas requires
-weak current convergence to a bounded measurable profile against
-$C_c^1$ tests on every shorter interval
-(\lean{MovingGraphRelColumnIdentify}{identified_compact}).
-This convergence remains open.
+Let kernel radii and positive jump steps tend to zero with stops
+$S_j\to S>0$. For rates continuous and nonnegative off zero,
+velocity averaging gives a kinetic subsequence at common cap
+(\lean{MovingGraphRelColumnStopped}{stopped_sample}).
+With sufficient slab margins, transverse averaging identifies the
+weak signal on shorter intervals as the current of the planar phase
+limit (\lean{MovingGraphRelColumnWeak}{weak_signal}).
+Along a further subsequence the driven fields, frozen at the stops,
+converge locally uniformly to its Lipschitz line fields, including
+at $(S_j,x_j)\to(S,x)$ (\lean{MovingGraphRelColumnLimit}{sample_limit}).
+For a step profile the free waves converge locally in $L^2$ and
+the full observations almost everywhere on shorter cylinders
+(\lean{MovingGraphRelColumnFreeSquare}{incoming_square},
+\lean{MovingGraphRelColumnLift}{lifted_fields}).
 
 For the unsmoothed line, assume the physical weak kinetic tests on
 every prefix, phase and fuel bounds, capped neutral launch with
@@ -4738,7 +4743,21 @@ at every time almost everywhere in space, independently of $K$
 (\lean{MovingGraphPlanarTested}{Tested},
 \lean{MovingGraphPlanarFieldEnergy}{maxwell_balance},
 \lean{MovingGraphPlanarAllFields}{Planar.Kinetic.fields}).
-Passing to these tests and removing the stop remain open in Lean.
+Write $B_*$ for this bound. If the line tests and bounds hold
+on every shorter positive prefix, continuity extends the driven
+estimate to $S$. For $K>P+\|q\|_\infty(B_*+1)T$ the extracted
+runs eventually reach $T$ strictly below the cap
+(\lean{MovingGraphRelColumnContinue}{kinetic_continue}).
+
+To obtain the line tests it suffices to pass to the local kinetic
+identity for products of momentum probes and compact $C^2$ spacetime
+tests vanishing at the terminal time. Given the cell bounds, matching
+planar fields and launch, transverse symmetry and a vacuum margin,
+localization and transverse integration give the reduction
+(\lean{MovingGraphRelColumnKineticTested}{ProductLaw.tested3},
+\lean{MovingGraphRelColumnProjectTestLine}{Tested3.project}).
+Passing to \lean{MovingGraphRelColumnKinetic}{ProductLaw} for these
+limits and continuing the winding pulse remain open in Lean.
 
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
 off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
