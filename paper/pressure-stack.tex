@@ -4170,27 +4170,30 @@ over internal regions and time subintervals. Lean derives the cutoff
 limit and bound in (E8) given the source-free weak balance, entropy,
 field energy, reference moment and launch bounds
 (\lean{MovingGraphCellFluxEnergy}{signed_flux}). The signed flux allows
-cancellation. The fixed-time first-exit bound below does not cover
-these growing pulse durations.
+cancellation.
 
-\paragraph{Estimates for the full field.}
-For $0\le f\le F$ with finite second moment, set $n=\int f\,dv$ and
-$z=(1,v/R)$ with $F,R>0$. Lean proves
-\[
- \det\!\int zz^\top f\,dv\ \ge\ \frac{n^6}{55296 R^6 F^2}
-\]
-(\lean{MovingGraphSerreTensor}{tensor_lower}).
-With integrable total second moment, the spatial density, absolute first
-moment and mass above speed $R$ have respective $L^{5/3},L^{5/4},L^{6/5}$
-bounds (\lean{MovingGraphTailNormIntegrated}{phase}).
-Lean also checks the field-current H\"older estimate and the scalar
-implication
-$0\le W\le C S[L^2(\log L)^2 S^{4/5}]^{10/7}
-\Rightarrow W=o(L^3)$ for $S=\tau L^p$, $p<1/15$
-(\lean{MovingGraphWorkHolder}{work_holder} and
-\lean{MovingGraphWorkShort}{short_negligible}).
-The kinetic and elliptic estimates supplying work bounds, including the
-use of Serre's compensated integrability theorem, remain outside Lean.
+\paragraph{Full Poisson feedback without reactions.}
+For the neutral Gaussian cells above, take uniformly bounded magnetic
+fields and angular rates at most linear at high speed. Write $M\ge1$
+for a phase density cap and $A=L^2a^2\max(1,S)^\kappa$.
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/30adc14d72ab4949b5af474e5ff1906fcc7f5e02/notes/theory/circular-poisson-work.md}{N-464, (G1)--(G17)}
+estimates absolute work, even before velocity averaging, by
+$CSM^{5/7}A^{10/7}$ for $S$ bounded below and $A=o(L^3)$.
+Work and cumulative internal first-exit heat divided by $L^3$ vanish
+for purely angular scattering when $S=\tau L^p$, $0<p<1/15$
+($p<1/12$ with $\kappa=1/2$ for uniformly positive rates).
+With Ornstein--Uhlenbeck species one may take $S=\tau\log L$ if
+$15\gamma_{\max}\tau<1$.
+
+For $0\le f\le M$ with finite second moment and $z=(1,v/R)$,
+Lean proves $\det\int zz^\top f\,dv\ge(\int f\,dv)^6/(55296R^6M^2)$
+and velocity moment estimates
+(\lean{MovingGraphSerreTensor}{tensor_lower}, \lean{MovingGraphTailNormIntegrated}{phase}).
+The paper proof balances Serre's compensated integrability and elliptic
+estimates at speed $R=M^{1/7}A^{2/7}$ on intervals of length comparable
+to $M^{-5/7}A^{-3/7}$. Lean checks the H\"older estimate and final
+$1/15$ power comparison given their inputs
+(\lean{MovingGraphWorkHolder}{work_holder}, \lean{MovingGraphWorkShort}{short_negligible}).
 
 \paragraph{Fixed electric modes (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/74ff1e4418637054c915a5e792104c8d576e4f90/notes/theory/circular-projected-work.md}{N-460, (W1)--(W2), (P1)--(P13) and (H1)--(H3)}
@@ -4309,18 +4312,17 @@ near the interfaces. After division by $L^3$, cumulative wall count and
 kinetic energy are $O_S(L^{-1})$ and the bulk error in $L^1$ weighted by
 $1+|v|^2$ is $O_S(L^{-1/2})$, uniformly through $S$.
 
-If $\nu_s(r)=O(1+r)$ at high speed, Serre's compensated integrability
-estimate on a high-speed tensor and elliptic estimates give a work bound
-$O_S((L^2)^{583/400})$ before normalization. Lean checks the scalar step
-(\lean{MovingGraphWorkPower}{work_power}). Thus normalized absolute
-species work is $O_S(L^{-17/200})$. The same rate holds for cumulative
+For angular rates at most linear at high speed, the same subdivision
+with $A=L^2$ improves (D5) to normalized absolute species work
+$O_S(L^{-1/7})$ (N-464, \S7). The high-speed test misses the reaction
+windows. This argument keeps $S$ fixed. The same rate holds for cumulative
 first-exit count and kinetic energy from a fixed dilated smooth internal
 region under the joint moment continuity assumption of (D21), with or
 without gains born inside the region. Peak wall loads and pointwise
 core temperatures still require separate estimates.
 
 \paragraph{Conditional D--T cell performance.}
-A separate Lean result uses a supplied burn trajectory. In the normalized
+In the normalized
 units of \lean{MovingGraphBurnCell}{Cell}, the two launch energies $K,J$
 in keV lie in $[0,200]$, each with mean $22.5$ and variance at most $340$.
 Under the product launch law assume
@@ -4334,16 +4336,15 @@ and choosing its temperature in $[15,15.01]$ keV.
 Before truncation \lean{MovingGraphBurnGaussianMoments}{kernel_moments}
 reduces the three averages for a bounded relative-energy kernel to
 gamma expectations of $k$, $k^2$ and $(E+3T/2)k$ at relative energy $E$.
-Lean integrates supplied pointwise bounds on panels from $8$ to $90$ keV
-for a continuous kernel vanishing outside this window and transfers
-sufficiently tight bounds through the cutoffs
-(\lean{MovingGraphBurnPanel}{panel_moments} and
-\lean{MovingGraphBurnTruncate}{Cutoff.moments}).
+\lean{MovingGraphBurnPanelLaunch}{panel_launch} transfers supplied
+pointwise and summed panel bounds on $[8,90]$ keV to the displayed
+inequalities after truncation for continuous kernels supported there
+and zero at the endpoints.
 
-The nonnegative survival weights start at one and satisfy
-$\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$,
-with $0.009\le q\le0.01$
-(\lean{MovingGraphBurnDepletion}{Depletion}).
+For such measurable kernels and $0.009\le q\le0.01$,
+\lean{MovingGraphBurnFuel}{exists_depletion} constructs nonnegative
+survival weights through ten seconds, initially one, satisfying
+$\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$.
 The same pair weight $qkuv/4$ determines the event rate $R$, the
 reacting fuel energy loss $L_f$ and alpha birth power, with daughter
 energy in $[3500,3900]$ keV. The cell prescribes initially empty product
