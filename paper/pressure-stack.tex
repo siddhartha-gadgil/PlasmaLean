@@ -4173,6 +4173,25 @@ field energy, reference moment and launch bounds
 cancellation. For full Poisson feedback a small bound on nonnegative
 internal first-exit energy remains open.
 
+\paragraph{Estimates for the full field.}
+For $0\le f\le F$ with finite second moment, set $n=\int f\,dv$ and
+$z=(1,v/R)$ with $F,R>0$. Lean proves
+\[
+ \det\!\int zz^\top f\,dv\ \ge\ \frac{n^6}{55296 R^6 F^2}
+\]
+(\lean{MovingGraphSerreTensor}{tensor_lower}).
+With integrable total second moment, the spatial density, absolute first
+moment and mass above speed $R$ have respective $L^{5/3},L^{5/4},L^{6/5}$
+bounds (\lean{MovingGraphTailNormIntegrated}{phase}).
+Lean also checks the field-current H\"older estimate and the scalar
+implication
+$0\le W\le C S[L^2(\log L)^2 S^{4/5}]^{10/7}
+\Rightarrow W=o(L^3)$ for $S=\tau L^p$, $p<1/15$
+(\lean{MovingGraphWorkHolder}{work_holder} and
+\lean{MovingGraphWorkShort}{short_negligible}).
+The kinetic and elliptic estimates supplying work bounds, including the
+use of Serre's compensated integrability theorem, remain outside Lean.
+
 \paragraph{Fixed electric modes (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/74ff1e4418637054c915a5e792104c8d576e4f90/notes/theory/circular-projected-work.md}{N-460, (W1)--(W2), (P1)--(P13) and (H1)--(H3)}
 treats the joint splitting solutions above with uniformly bounded $B_L$
@@ -4306,11 +4325,16 @@ With absorbed startup plus auxiliary input $I=50+\int_0^S H\,dt$,
  \frac{17589\int_0^S R\,dt}{I}>13.08,\qquad
  \frac{\int_0^S(D-L_f)\,dt}{I}>2.33 ,
 \]
-where $D$ is the conservative alpha deposition rate. These ratios
-assume the specified energy transfers and available local heat sinks.
-The theorem leaves kernel calibration, trajectory existence, sink
-realization and maintenance of magnetic equilibrium open. The denominator
-excludes plant power costs and neither ratio establishes electrical gain.
+where $D$ is the conservative alpha deposition rate.
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/033c32fc30bc8a5a6da85153ae779250fad3151b/notes/theory/circular-isobaric-burn.md}{N-462}
+derives the velocity-selective rate from a restricted Bosch--Hale fit
+and constructs the homogeneous comparison trajectory on paper.
+Its rational interval checks of microscopic moments are external to Lean.
+Controlled cooling alone requires between $3$ and $27$ keV per initial
+electron per second throughout the volume. The model assumes these local
+sinks. Startup includes $45$ keV of charged kinetic energy and a $5$ keV
+allowance per initial electron. Neither ratio accounts for plant costs
+or establishes electrical export or magnetic force balance during burn.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
