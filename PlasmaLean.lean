@@ -2989,6 +2989,10 @@ public import PlasmaLean.Design.CircularMovingGraphMaterialPressure
 public import PlasmaLean.Design.CircularMovingGraphFaceVacuum
 public import PlasmaLean.Design.CircularMovingGraphRayMotion
 public import PlasmaLean.Design.CircularMovingGraphIncidentPressure
+public import PlasmaLean.Design.CircularMovingGraphShellPeriod
+public import PlasmaLean.Design.CircularMovingGraphShellScale
+public import PlasmaLean.Design.CircularMovingGraphExteriorSum
+public import PlasmaLean.Design.CircularMovingGraphJointControl
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected

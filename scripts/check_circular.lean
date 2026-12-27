@@ -297,6 +297,10 @@ import PlasmaLean.Design.CircularMovingGraphSmoothIncident
 import PlasmaLean.Design.CircularMovingGraphFixedIncident
 import PlasmaLean.Design.CircularMovingGraphMaterialPressure
 import PlasmaLean.Design.CircularMovingGraphIncidentPressure
+import PlasmaLean.Design.CircularMovingGraphJointControl
+import PlasmaLean.Design.CircularMovingGraphExteriorSum
+import PlasmaLean.Design.CircularMovingGraphShellPeriod
+import PlasmaLean.Design.CircularMovingGraphShellScale
 import PlasmaLean.Design.CircularMovingGraphRayMotion
 import PlasmaLean.Design.CircularMovingGraphFaceVacuum
 import PlasmaLean.Design.CircularMovingGraphRealizedMaterial
@@ -2265,3 +2269,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.spectral_shape_matched
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ray_motion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LocalRegular.face_vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.control_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.control_graphs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.smooth_controls
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.outer_incident
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_superposition
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_incident
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.scale_shell_graphs
