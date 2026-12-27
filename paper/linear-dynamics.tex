@@ -7,7 +7,9 @@ Fix a finite-coil equilibrium of Theorem~\ref{twostep} with the gap estimates of
 Section~\ref{stackenergy}. The prescribed normal field then has zero
 variation, so the same projection below computes the response. Take positive constant mass densities $\rho_i$ in the two plasma regions, for example those of the prescribed thermal mixtures. We study the ideal adiabatic displacement law separately from the slow heat and particle models. The equilibrium flow is zero. In particular we use the same omission of fast particle and electric stresses as in Section~\ref{alphacurrent}.
 
-\paragraph{Scope of the formal proof.} The argument below assumes the fixed-wall estimate after coil correction. Lean checks energy estimates on differentiable approximants, passage to the limit given convergence and bounds on the observables given the geometric inequalities. Construction and uniqueness of the global evolution for general finite-energy data remain manuscript proofs.
+\paragraph{Scope of the formal proof.} For all $p_1>p_2>0$ Lean checks the fixed-wall quadratic bound
+after coil correction. Identification with the physical second variation
+and construction of the global fixed-wall evolution remain paper proofs.
 
 \begin{theorem}\label{linearevolution}
 For arbitrary finite energy initial displacement and square integrable initial velocity there is a unique global weak displacement evolution in the class specified below. Its unforced energy is constant. The velocity, magnetic field variations in all three regions, plasma pressure variations and the two normal displacements are bounded uniformly in time, in volume $L^2$ for the first three quantities and surface $H^{1/2}$ for the last. An applied acceleration integrable in time in the mass norm adds at most its integrated norm to the square root of twice the energy. The same observable estimates hold for independent initial field, pressure and surface data satisfying the linear flux and vacuum constraints below.
@@ -31,6 +33,17 @@ For the vacuum let $P$ denote orthogonal projection in $L^2(\Omega_2)$ onto the 
 \]
 Integration by parts gives \eqref{stackflux} before projection, so projection leaves the prescribed pairings unchanged. It gives the unique least-norm field satisfying them, independently of the lift. It is curl free in distributions, and exact tests impose divergence and the prescribed normal field. In particular
 $\|Q_2\|_2\le C\|f_2\|_{H^{1/2}}$ for the fixed geometry. This is the vacuum derivative used in the second variation. Indeed the derivative of the pulled back vacuum dual form is closed, and the change from the Eulerian derivative is the Lie derivative of a closed form, hence exact. More explicitly, pull back the minimizing dual form by a smooth deformation. The minimization preceding \eqref{wallflux} puts this pullback in the range of $P$ for every parameter, with an $L^2$ derivative. The Lie derivative term is $\dd(Y_2\cdot w)$ for a smooth lift. Subtracting it leaves the Eulerian derivative in the same closed subspace, where its pairings determine it.
+
+For ambient $C^1$ plasma displacements with matching internal normal
+components and arbitrary tangential slip, a cutoff supplies a lift
+supported inside the vessel. \lean{MovingGraphWallPhysicalMinimum}{wall_minimum}
+gives the unique minimizing $L^2$ response. The closed-test identities follow by integration by parts
+(\lean{MovingGraphWallPhysical}{wall_physical}).
+\lean{MovingGraphWallIdeal}{wall_stable} bounds twice the ideal energy
+below by half the magnetic term plus the full compression term
+for every $\gamma\ge0$, with no frequency restriction. Zero energy forces both heights, the magnetic variations
+and the compression energy to vanish. The half-order estimate uses
+weighted Fourier coefficients in the reference labels.
 
 Collect the variations $z=(Q,\delta p,f)$ in a space $\mathcal Z$. Require the three $Q_i$ and two $\delta p_i$ in $L^2$, the $f_j$ in $H^{1/2}$, the identities \eqref{stackflux} and the vacuum response just defined. These are closed linear constraints in the product space. Put
 \[

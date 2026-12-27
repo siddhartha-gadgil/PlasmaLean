@@ -4542,17 +4542,19 @@ $O(tL^{-1/2})$ per initial electron, preserving the margin near zero.
 Absorbed gain exceeds $16$ for sufficiently large dilations.
 Neither comparison credits electrical output.
 
-\paragraph{Common choices for the two tests (paper proof).}
-N-470, \S\S6--7, uses the conductor of Section~\ref{stackenergy}.
-Restrict the return neighbourhood before selecting the second pressure
-face, then fix a parallel wall gap $b>0$ inside the protected region.
-Require $C^3$ accuracy of the outer face to control the parallel wall
-in $C^2$. Intersect the trace neighbourhood for stability with that for
-the two invariant tori before choosing one positive winding thickness.
-Lean verifies this order for open restrictions on the return, both
-graphs and four traces (\lean{MovingGraphBurnJoint}{coil_joint_select},
-\lean{MovingGraphBurnRetainJoint}{coil_retained_select}). The stability
-estimate for the corrected wall remains a paper proof.
+\paragraph{Common choices for the two tests.}
+Lean makes the choices in N-470, \S7, with one geometric simplification.
+Restrict the return neighbourhood before choosing the second face.
+Fix the wall at an arbitrarily small positive offset $b$ from the
+\emph{reference} outer face inside the coil-free region. One ambient map
+moves both interfaces while fixing the wall. Intersect the graph and
+four-trace restrictions with those for the two invariant tori before
+choosing a positive winding thickness. \lean{MovingGraphWallFamily}{coil_wall}
+gives the fixed-wall quadratic bound for every $p>q>0$.
+At the operating pressures \lean{MovingGraphWallFamily}{coil_wall_retained}
+also retains the two homogeneous histories on that family.
+
+The remaining argument is on paper.
 Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.
 Section~\ref{lineardynamics} therefore gives bounded unforced ideal
 evolution at each scale. This argument leaves the whole-exterior sign

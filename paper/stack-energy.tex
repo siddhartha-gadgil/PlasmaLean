@@ -55,16 +55,26 @@ Indeed take $\alpha=\dd\psi$ in \eqref{stackflux} with support in a fixed tubula
 
 Second, suppose that the region outside the last interface shrinks to that interface while the interface and its outer field are fixed. For bounded $E$ the integral on the left of \eqref{stackflux} there tends to zero for every fixed smooth closed form on the collar by Cauchy--Schwarz. In straight angles $(a,u)$ let the outer field times surface density be $q(\omega,1)$ with $q>0$. For a limiting displacement $f$ the exact forms give $D_\omega(q f)=0$ in distributions. Irrationality kills every nonconstant Fourier mode. The form $\dd u$ kills the mean, so $f=0$.
 
-Apply these observations first to the problem with only $\Sigma_1$ moving and $\Sigma_2$ serving as fixed wall. In this problem we use just the first two regions and omit $f_2$ from the identities. The tube for \eqref{stackhalf} now has no second moving surface to avoid. For all sufficiently small first gaps,
-\[
- \|f_1\|_{L^2}^2\le(\epsilon/8)
-      \big(\|Q_0\|_{L^2}^2+\|Q_1\|_{L^2}^2\big).
-\]
-Otherwise normalize the left side to one along a sequence of gaps tending to zero. Compactness gives a limit of norm one, whereas the shrinking annulus forces that limit to vanish.
+Write $D_j=\|f_j\|_2^2$. Choose $a_1\ge\max(1,1/\epsilon)$ first.
+With $\Sigma_2$ fixed, use only the first two regions. Then
+$8a_1D_1\le\|Q_0\|_2^2+\|Q_1\|_2^2$ for small gaps. Otherwise
+normalize $D_1=1$ along shrinking gaps. The two observations give a
+strong $L^2$ limit of norm one which must vanish.
 
-Fix such a first gap. If $D\le(\epsilon/2)E$ fails for arbitrarily close outer walls, normalize $D=1$ along a sequence of such walls approaching $\Sigma_2$. Now \eqref{stackhalf} applies at both interfaces, with constants possibly depending on the first gap. The second observation gives $f_2\to0$ along a subsequence, while $f_1$ tends strongly to a limit of norm one. The variations $Q_0,Q_1$ have weak limits on the two fixed regions. Passing to the limit in their identities gives exactly the first problem with fixed outer face, since the $f_2$ term disappears. By weak lower semicontinuity the limiting magnetic cost is at most $2/\epsilon$. The first-gap estimate gives $1\le1/4$, a contradiction.
+Fix this gap and choose $a_2\ge\max(1,1/\epsilon)$. For close walls
+$A=a_1D_1+a_2D_2\le E/4$. Otherwise take $A=1$, $E<4$ along shrinking
+wall gaps. By \eqref{stackhalf} both heights converge strongly in $L^2$
+on a subsequence, and the second tends to zero. The weak limits of
+$Q_0,Q_1$ solve the first problem, so $8=8a_1D_1\le4$ in the limit.
 
-Finally fix both gaps. For a sequence of configurations converging through two derivatives, identify the regions by diffeomorphisms tending to the identity through two derivatives and suppose $D=1$, $E<1/\epsilon$. The bounds in \eqref{stackhalf} are uniform by independence and positive separation. Pull back the displacements as scalars and the variations as fluxes, using the Jacobian times the inverse differential. Test with transported closed forms. Strong convergence on the surfaces and weak convergence of the fluxes give \eqref{stackflux} in the limiting domains, with $D=1$ and $E\le1/\epsilon$. This contradicts the bound with constant $\epsilon/2$. The second estimate follows from \eqref{stackhalf}.
+For fixed gaps $A\le E/2$ persists under small perturbations.
+Pull back heights as scalars, variations as fluxes and tests as covectors.
+The surface field becomes $J_{\Sigma_j}\Psi\,(D\Psi)^{-1}
+(Y_i^{\rm mov}\circ\Psi)$ under the ambient map $\Psi$.
+With $C^2$ map and $C^1$ trace convergence, \eqref{stackhalf} is uniform
+by independence. A violating sequence with $A=1$, $E<2$ yields by the
+same compactness a reference solution of \eqref{stackflux} with
+$A=1$, $E\le2$, impossible. Now apply \eqref{stackhalf}.
 \end{proof}
 
 For the energy, repeat the subtraction in \eqref{wallvariation} in each region. The pressure is constant in each plasma component, and the two tractions cancel separately at each moving surface. Thus for smooth ideal variations with plasma displacements $\xi_0,\xi_1$,
@@ -74,19 +84,17 @@ For the energy, repeat the subtraction in \eqref{wallvariation} in each region. 
  +\sum_{j=1}^2\int_{\Sigma_j}
  \big(\mathrm{II}_j(Y_{j-1},Y_{j-1})-\mathrm{II}_j(Y_j,Y_j)\big) f_j^2\,\dd S .
 \]
-The second fundamental forms use the indicated outward normals. One can absorb these coefficients without a curvature bound uniform
-in the first gap. Put $D_j=\|f_j\|_2^2$. At each reference face choose
-$a_j\ge1$ exceeding twice the supremum of the absolute surface coefficient.
-Choose $a_1$ before the first gap, using $\epsilon=1/a_1$ in the
-one-face estimate. Fix that gap and then choose $a_2$.
-The same compactness proof gives $a_1D_1+a_2D_2\le E/4$ for close
-walls. Indeed normalization to one with $E<4$ forces $D_2\to0$,
-hence $1\le4/8$. For fixed gaps this persists with $E/2$ under small
-perturbations. In the pulled-back surface integral the field becomes
-$J_{\Sigma_j}\Psi\,(D\Psi)^{-1}(Y_i^{\rm mov}\circ\Psi)$ under the
-ambient map $\Psi$. Thus $C^2$ map and $C^1$ trace control suffice.
-This gives $2\mu_0\delta W\ge E/2$ with compression terms retained,
-controlling both heights in $H^{1/2}$ while allowing neutral motions.
+Use outward normals and choose each $a_j$ above twice the absolute
+surface coefficient at its reference face. This leaves room for small
+perturbations and gives $2\mu_0\delta W\ge E/2$ with compression retained.
+
+Lean obtains the two-gap estimate by closed tests
+(\lean{WallLoadGap}{loadGap}). For the corrected interfaces it controls
+the errors in the four transported tangential traces by Fourier lifting
+and Stokes' formula. Their squared contribution is bounded by the squared
+$C^1$ error times the half-order height cost, so small errors can be
+absorbed (\lean{MovingGraphWallWork}{LoadStokes.work},
+\lean{MovingGraphWallSign}{StableLoads.lower}).
 
 \paragraph{A fixed conductor carrying the initial normal flux.}
 The magnetic walls constructed below have $Y_2\cdot n_W=0$.
