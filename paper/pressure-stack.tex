@@ -4687,29 +4687,35 @@ observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
-and translate to a sheet. \lean{MovingGraphRelColumnModel}{Column.model}
-solves an auxiliary regularization with admissible local gain, extending
-the smoothed current sampled on the normal axis across a ball. Launch two bounded seeds
-of capped momentum in a truncated slab with bounded measurable
-magnetic profile (\lean{MovingGraphRelColumnLaunch}{Column.launch},
-\lean{MovingGraphRelColumnTrace}{Column.slab}).
-With planar incident field and sufficient margin, symmetry restores
-ordinary convolution centrally. Slab half-width $Z+1+t$ contains
-particles and current for initial width $2Z$
-(\lean{MovingGraphRelColumnSlab}{Slab.local_drive},
-\lean{MovingGraphRelColumnBand}{Model.normal}).
+and translate to a sheet. For two bounded seeds of momentum
+$\le P$, bounded measurable tangential magnetic profile, admissible
+local gain and measurable rates, \lean{MovingGraphRelColumnReference}{Column.reference}
+constructs a regularized planar comparison. With sufficient margins,
+particles and current from a truncated slab of half-width $Z$ stay
+within $Z+1+t$. The projected current gives the line formulas on
+the reachable ball, with ordinary convolution in the central cylinder
+(\lean{MovingGraphRelColumnBand}{Model.normal},
+\lean{MovingGraphRelColumnWave}{Model.planar},
+\lean{MovingGraphRelColumnSlab}{Slab.local_drive}).
+At cap $K>P$ the field bound $C_K$ through first contact guarantees
+time $\min(T,(K-P)/(1+\|q\|_\infty C_K))>0$ uniformly for unit
+kernels of radius at most one and all positive angular steps.
 
-With continuous current forcing and zero initial electric and normal
-magnetic components, planar observations obey the line formulas
-(\lean{MovingGraphRelColumnDAlembert}{Column.dalembert}).
-Their field energy law allows bounded measurable data
-(\lean{MovingGraphPlanarFieldEnergy}{maxwell_balance}).
-Under density, fuel and momentum caps the raw source conserves charge
-and adds at most $3899$ times the rate parameter to charged count
-plus charged kinetic energy (\lean{MovingGraphPlanarRaw}{Packed.source}).
-Given local energy bounds, initially neutral charge continuity and
-Maxwell transport with zero driven normal magnetic field, triangle
-tests give cap-independent (M6) (\lean{MovingGraphPlanarKinetic}{Planar.Kinetic.field}).
+For the unsmoothed line, assume the physical weak kinetic tests on
+every prefix, phase and fuel bounds, capped neutral launch with
+charged kinetic energy plus count $\le A$ per unit length, and
+magnetic profile bounded by $D$. The raw source conserves charge
+and contributes at most $M=3899\,r$ for rate parameter $r$ (\lean{MovingGraphPlanarRaw}{Packed.source}).
+Combining kinetic and Maxwell balances on triangles gives (M6)
+at every time almost everywhere in space, independently of $K$
+\[
+ \max\{\|E\|,\|B\|\}\le D+\tfrac32\|q\|_\infty
+ \bigl((2A+D^2)T+MT^2\bigr)
+\]
+(\lean{MovingGraphPlanarTested}{Tested},
+\lean{MovingGraphPlanarFieldEnergy}{maxwell_balance},
+\lean{MovingGraphPlanarAllFields}{Planar.Kinetic.fields}).
+Passing to these tests and removing the stop remain open in Lean.
 
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
 off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
