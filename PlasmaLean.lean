@@ -3538,6 +3538,11 @@ public import PlasmaLean.Design.CircularMovingGraphWallMaterialRates
 public import PlasmaLean.Design.CircularMovingGraphWallMaterialUniform
 public import PlasmaLean.Design.CircularMovingGraphWallVariation
 public import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
+public import PlasmaLean.Design.CircularMovingGraphWallScale
+public import PlasmaLean.Design.CircularMovingGraphWallScaleForm
+public import PlasmaLean.Design.CircularMovingGraphWallScaleStable
+public import PlasmaLean.Design.CircularMovingGraphWallScaleFlux
+public import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

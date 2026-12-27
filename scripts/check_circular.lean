@@ -417,6 +417,7 @@ import PlasmaLean.Design.CircularMovingGraphWallSlide
 import PlasmaLean.Design.CircularMovingGraphWallSlipPath
 import PlasmaLean.Design.CircularMovingGraphWallCommon
 import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
+import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2916,3 +2917,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.drift_group
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.advect
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.relative_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.variational_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.retained_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.wall_scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.quadratic_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.scaled_sides
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.flux_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.least_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.scale_solution_iff
