@@ -351,6 +351,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilGrowth
 import PlasmaLean.Design.CircularMovingGraphCoilGalerkin
 import PlasmaLean.Design.CircularMovingGraphSkewEvolution
 import PlasmaLean.Design.CircularMovingGraphCoilWeak
+import PlasmaLean.Design.CircularMovingGraphCoilCommon
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2626,3 +2627,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shift_completion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.EnergyWave.evolution
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.EnergyWave.conservation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_common
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WeakEvolution.pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Active.pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.EnergyWave.ScaledSolution.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.LinearPair.thermal

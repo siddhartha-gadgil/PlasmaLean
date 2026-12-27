@@ -3244,6 +3244,12 @@ public import PlasmaLean.Design.CircularMovingGraphCompletionTrace
 public import PlasmaLean.Design.CircularMovingGraphActiveHeights
 public import PlasmaLean.Design.CircularMovingGraphWeakEvolution
 public import PlasmaLean.Design.CircularMovingGraphCoilWeak
+public import PlasmaLean.Design.CircularMovingGraphScaledWave
+public import PlasmaLean.Design.CircularMovingGraphActivePulse
+public import PlasmaLean.Design.CircularMovingGraphPulseControl
+public import PlasmaLean.Design.CircularMovingGraphLinearWindow
+public import PlasmaLean.Design.CircularMovingGraphLinearWindowThermal
+public import PlasmaLean.Design.CircularMovingGraphCoilCommon
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
