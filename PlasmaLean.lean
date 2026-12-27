@@ -3311,6 +3311,13 @@ public import PlasmaLean.Design.CircularMovingGraphCoilMesh
 public import PlasmaLean.Design.CircularMovingGraphCellFluxWeight
 public import PlasmaLean.Design.CircularMovingGraphCellFluxRegion
 public import PlasmaLean.Design.CircularMovingGraphCellFluxEnergy
+public import PlasmaLean.Design.CircularMovingGraphGasAngularPolar
+public import PlasmaLean.Design.CircularMovingGraphGasAngularThermal
+public import PlasmaLean.Design.CircularMovingGraphGasAngularUpdate
+public import PlasmaLean.Design.CircularMovingGraphGasPitch
+public import PlasmaLean.Design.CircularMovingGraphModalWork
+public import PlasmaLean.Design.CircularMovingGraphModalWorkBootstrap
+public import PlasmaLean.Design.CircularMovingGraphModalWorkGram
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

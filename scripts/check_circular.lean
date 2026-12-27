@@ -366,6 +366,8 @@ import PlasmaLean.Design.CircularMovingGraphCellEstimateCurrent
 import PlasmaLean.Design.CircularMovingGraphEntropyStep
 import PlasmaLean.Design.CircularMovingGraphCoilMesh
 import PlasmaLean.Design.CircularMovingGraphCellFluxEnergy
+import PlasmaLean.Design.CircularMovingGraphGasPitch
+import PlasmaLean.Design.CircularMovingGraphModalWorkGram
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2708,3 +2710,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.signed_flux
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.weak_flux
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.transfer_linear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MeshDomain.pitch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.pitchUpdate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalWork.integrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalWork.bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.gram_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.response_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.work_bootstrap
