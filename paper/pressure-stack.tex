@@ -3392,6 +3392,19 @@ To see this, compare two times $s,t$ on the same leg. A particle counted at $s$ 
 
 The proof requires no pointwise sign for $-g_j'(s)$. The small fraction bound controls net change from time zero. It gives no comparable small fraction bound on gross crossings or total variation. The second inventory uses the raw kinetic energy weight, including mean motion. These identities do not identify a boundary trace of a kinetic flux. They use elastic velocity reversal in a prescribed magnetic field with no self-consistent electric field.
 
+\paragraph{One observation window for all interior toroidal volumes.}
+Let $S$ now be the closure of the solid torus bounded by the outer of the two invariant magnetic tori. It is compact and lies strictly inside the open high-pressure core $W$. Choose an open thickening $U$ of $S$ with $\overline U\subset W$, by \lean{MovingGraphProtectedCore}{protected_compact}. Use $LU$ as the common absorbing cell for the Maxwellian launches with fair velocity reversals. Thus both magnetic tori are inside the region of observation. Crossing either one does not kill a particle.
+
+For each finite collection of species and $0<\delta<1/2$, \lean{MovingGraphCoilProtected}{coil_equilibrium_protected} gives a single $c>0$ such that at every sufficiently large scale $L$ the thermal estimates hold on all of $LS$ through time $cL^2$. For the same flows and the same time window the signed inventory identities and bounds hold simultaneously for
+\[
+ D=L\,\operatorname{core}(R,z)
+ \quad\text{whenever}\quad
+ \operatorname{core}(R,z)\subseteq S
+\]
+for every embedded torus in the periodic $C^2$ class used here. This includes the two magnetic cores themselves. No finite list of control volumes has to be selected in advance. The layer constant $A$ in the Lipschitz estimate can depend on the individual volume and scale.
+
+Indeed, the frontier of each such core lies in the image of a Lipschitz map from the angular square by \lean{MovingGraphLayerCore}{core_square}. After dilation write $K$ for its Lipschitz constant. For $0<r\le1$, a grid covers the image by at most $(2\pi+1)^2/r^2$ balls of radius $(K+1)r$, by \lean{MovingGraphLayerGrid}{layer_grid}. Increasing the radii to $(K+2)r$ covers the inner layer of width $r$. Summing the ball volumes gives a bound proportional to $r$, and for $r>1$ the volume of $D$ suffices. See \lean{MovingGraphLayerCover}{layer_of_square} and \lean{MovingGraphLayerScaled}{scaled_core_layer}. The common thermal history therefore applies to every such $D$ by \lean{MovingGraphLayerScaled}{ThermalHistory.core_rates}. These tests require no field tangency on the control surfaces. They yield neither a foliation by magnetic tori nor a pointwise normal flux.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
