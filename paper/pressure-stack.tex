@@ -4865,18 +4865,22 @@ for all dyadic $\epsilon$, momentum widths $0<h\le\epsilon$ and
 normal widths in $[0,1]$. Compact strips admit $L^1$ time multipliers
 (\lean{MovingGraphRelColumnGradientCompact}{compact_multiplier}).
 
-On compact annuli \lean{MovingGraphRelColumnWeakSpinEquation}{WeakSpin.approximation}
-gives vanishing space-time $L^1$ residual for the spatial mollifications
-on one sequence for all six species, retaining the physical flow,
-angular operator and original source. For positive rates, absorption on
-a larger annulus gives a weak $L^2$ rotation derivative. Covariance moves
-one derivative onto the density, leaving a vanishing $L^2$ commutator.
-Causal time smoothing preserves the mollified launch. At fixed widths
-and annular center, these smooth profiles recover both value and time
-derivative in $L^1(0,T)$
-(\lean{MovingGraphRelColumnCausalProfile}{Causal.profile_recovery}).
+On compact annuli, angular absorption on a larger annulus yields a
+weak $L^2$ rotation derivative for positive rates. Covariance moves one
+derivative onto the density, leaving a vanishing $L^2$ commutator.
+Causal smoothing preserves the mollified launch. On one sequence for
+all six species and every prefix through $T$, the smooth profiles
+converge in $L^1$ and their classical residuals with the original
+flow, scattering and source vanish in $L^1$
+(\lean{MovingGraphRelColumnCausalApproximation}{Causal.approximation}).
 
 \paragraph{Comparison with the winding.}
+Fix bounded nonnegative measurable comparators. On the capped slab,
+one subsequence for all species gives weak-star limits of the absolute
+errors dominating the absolute errors of the limits. The same holds
+for the centered samples on every shorter prefix
+(\lean{MovingGraphRelDiscrepancySample}{Sample.discrepancy},
+\lean{MovingGraphRelDiscrepancySample}{Weak.prefix}).
 For cells obeying the support, density and fuel bounds,
 \lean{MovingGraphRelColumnReactionCompare}{Comparison.raw} gives (M21),
 a weighted $L^1$ Lipschitz estimate for the reaction uniform in
@@ -4899,8 +4903,11 @@ the mollified gradients against the peak in the normal direction,
 dispensing with sliced derivative measures. Tangential integration and
 Osgood comparison give equality almost everywhere conditional on the
 ordinary and dyadic local inequalities, wedge support, cutoff comparison
-and retarded field bound. Establishing these for the three-dimensional
-comparison remains open in Lean.
+and retarded field bound. For the local inequalities a radial mask
+commutes with rotations and the force error is $O(b^2)$ at inner radius
+$b$ under the boundedness and integrability hypotheses of
+\lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
+The masked inequalities and full three-dimensional comparison remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
