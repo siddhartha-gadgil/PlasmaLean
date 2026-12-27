@@ -3179,6 +3179,27 @@ The displaced core contains the reference axis point at angle zero. Tangency giv
 
 The parameters $t$ and $u$ may differ, and an intersection does not establish an invariant graph. Field-line confinement concerns $\dot x=B(x)$. Charged-particle trajectories obey a different equation and require their own estimates.
 
+\paragraph{Strength and angular speed in the displaced core.}
+Write $B$ for the physical field of Theorem~\ref{coilhits} divided by $\ell$ and $\Gamma(t)$ for the reference unit circle. We can require, simultaneously with that theorem,
+\[
+ \bigl||B(\Gamma(t))|-(2-\cos t)\bigr|<\tfrac14,\qquad
+ |B(\Gamma(0))|+1<|B(\Gamma(\pi))|.
+\]
+Indeed, include the circle in the compact approximation set and require physical field error less than $\ell/4$. The reference field on this circle points along the positive unit tangent with normalized speed $2-\cos t$. By continuity and compactness there is a closed tube of positive radius about the circle, contained in the open displaced core, on which
+\[
+ |B|>\tfrac12,\qquad \nabla\phi\cdot B>\tfrac12
+\]
+for the toroidal angle $\phi$ (\lean{MovingGraphCoreStrength}{core_strength}, \lean{MovingGraphCoilStrength}{coil_equilibrium_strength}). Rotation by $\pi$ about the vertical axis interchanges the two displayed points, so the field strength fails this rotational symmetry (\lean{MovingGraphCoreStrength}{CoreStrength.not_axisymmetric}). The circle serves as an observation curve. It need not be an orbit of $B$.
+
+\paragraph{Uniform estimates for nearby returns.}
+For a fixed reference section one can also control the complex neighbourhoods used to correct trial graphs. The lifted return and its first derivative converge jointly as the field approaches the seed in the vacuum neighbourhood and the section point approaches the reference graph (\lean{MovingGraphInteriorLift}{return_lift_c1}). For sufficiently close fields satisfying the twist hypothesis on the band, there are common $r,M>0$ on one period of the reference profile. At each point $x$ of that profile the return $P$ and area density $\rho$ admit holomorphic extensions to the complex ball of radius $r$ about $x$, with
+\[
+ |P(z)-P(x)|\le M,\qquad |\rho(z)|\le M,\qquad \rho(x)\ge r
+\]
+(\lean{MovingGraphInteriorDisks}{perturbed_disks}).
+
+Under the disk return and band hypotheses, the positivity of the first coordinate derivatives persists uniformly for sufficiently $C^1$-close degree-one trial curves (\lean{MovingGraphInteriorCone}{uniform_hit}). For analytic trials real on the real axis, \lean{MovingGraphInteriorHit}{intersection_trial} supplies one closeness threshold and one graph slope bound for the intersection estimate in the correction argument, uniformly in the trial rotation. These are estimates for perturbations. They do not yet give an invariant circle for the realized return.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
