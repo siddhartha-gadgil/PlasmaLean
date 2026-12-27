@@ -4627,10 +4627,19 @@ parameter area $O((b-m)/L^2)$ for $b>m=\min f$. For $m<a<b$, contraction
 about a minimizer by $(a-m)/(b-m)$ maps this set into $\{f\le a\}$.
 Subtracting areas and restoring the surface Jacobian bounds the area
 of $a<f\le b$ by $O(b-a)$ (\lean{MovingGraphRelConeGeometry}{Curved.annulus}).
-Now $d(t^2)=2t\,dt$ cancels the wave factor $1/t$. \lean{MovingGraphMaxwellKirchhoffDual}{dual_odd}
-represents the odd part of free Maxwell evolution by a spherical
-average against generator tests. Applying (M7) to bound the free
-field remains a paper argument.
+Now $d(t^2)=2t\,dt$ cancels the wave factor $1/t$.
+
+The curl of the initial magnetic correction consists of two continuous
+surface densities $J_j$ (\lean{MovingGraphMaxwellKirchhoffSheet}{Sheet.wall}).
+For $A\in C_c^1$, the free electric field therefore satisfies
+\[
+ \langle E_{\rm free}(t),A\rangle=\frac{t}{4\pi}
+ \int_{\mathbb S^2}\sum_j\int_{\Gamma_{j,L}}
+ J_j(y)\cdot A(y-t\omega)\,dA_y\,d\omega
+\]
+by \lean{MovingGraphMaxwellKirchhoffTest}{electric_test} and
+\lean{MovingGraphMaxwellKirchhoffScale}{Represents.electric}.
+Deriving the free-field bound from (M7) remains a paper argument.
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -4856,53 +4865,52 @@ the momentum bound $P$ and the physical source law
 (\lean{MovingGraphRelCapStopHit}{Pulse.stop},
 \lean{MovingGraphRelCapStopControlled}{ControlledBurn.stopped}).
 
-Let $L_n\to\infty$, $1\ge h_n\to0$ for nonnegative unit kernels,
-and $\delta_n>0$, with fixed radial rates continuous and nonnegative
-off zero. If $\liminf\tau_n\ge S>0$, for any translations $y_n$
-\lean{MovingGraphRelCapStopDilated}{StoppedRun.dilated} gives a common subsequence.
-Launch densities and field corrections converge in local $L^2$ to
-constant or planar profiles, both zero if $|y_n|/L_n\to\infty$.
-Near a sheet, passing to the tangent half-space retains its limiting
-offset (\lean{MovingGraphRelCapTraceCases}{launch_limits}).
-If $y_n/L_n\to z$ in the vacuum observation set the sampled winding
-field tends locally uniformly to $H(z)$
-(\lean{MovingGraphRelCapTraceBackground}{winding_limit}).
+Take nonnegative unit kernels of radii $h_n\le1$ with $h_n\to0$
+and positive angular steps $\delta_n\to0$. Fix radial rates continuous
+and nonnegative off zero with $\nu_i(p)\le M_i/|p|^3$ for
+$0<|p|\le P+1$. Assume $\liminf\tau_n\ge S>0$.
+At fixed dilation \lean{MovingGraphRelCapDynamicsFixed}{StoppedRun.fixed}
+gives a subsequential limit with the original launch and winding.
+For $L_n\to\infty$ and arbitrary translations $y_n$,
+\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup} gives
+a subsequence with $y_n/L_n\to z$ or $|y_n|/L_n\to\infty$.
+In the first case the limiting launch is constant or planar with
+constant incident field $H(z)$. In the second both vanish.
+The finite winding field is continuous and decays at infinity
+(\lean{MovingGraphRelBackgroundContinuous}{finite_cont},
+\lean{MovingGraphRelBackgroundContinuous}{finite_decay}).
 
-Local field bounds and velocity averaging yield almost everywhere
-convergence of all six species' continuous moments and hence the
-current (\lean{MovingGraphRelCapSample}{Sample.moments}).
-For $0<T<S$ the observed Maxwell fields converge in $C([0,T];L^2(B_r))$
-to the response to that launch and current
-(\lean{MovingGraphRelCapResponse}{Response}). Integrated loss and
-tested nonangular source converge on finite patches
+Velocity averaging gives almost everywhere convergence of all
+continuous moments of all six species. On finite patches the integrated
+loss and tested nonangular source converge
 (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
-\lean{MovingGraphRelProductLimitSource}{Sample.source}).
-
-Now take $\delta_n\to0$ with $\nu_i(p)\le M_i/|p|^3$ for
-$0<|p|\le P+1$. On an observation ball assume the translated incident
-fields converge in $L^1_x$ at each time with uniformly bounded norms.
-For compact $C^2$ tests supported spatially there and vanishing at $T$,
-\lean{MovingGraphRelProductLimitKinetic}{Sample.kinetic} gives
+\lean{MovingGraphRelProductLimitSource}{Sample.source}). The six species drive the
+limiting Maxwell evolution. For a ball $B_r$ observed up to
+$0<T<S$, use launch data on $B_{r+T+1}$ and current on $B_{r+T+2}$.
+Finite propagation makes the fields agree almost everywhere on
+overlaps at each common time
+(\lean{MovingGraphRelProductLimitFieldOverlap}{FieldData.overlap}).
+For compact $C^2$ tests supported spatially in the ball and vanishing
+at $T$, \lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
 \[
  0=\langle f_0,\phi(0)\rangle+
  \int_0^T\!\left[\langle f,(\partial_t+v\cdot\nabla_x+
  q(E+v\times B)\cdot\nabla_p+\nu\Delta_{\mathbb S^2})\phi\rangle
  +\langle\mathcal C(f),\phi\rangle\right]dt .
 \]
-Pairings sum over species. Here $B$ includes the incident field,
-$\Delta_{\mathbb S^2}$ sums the three second rotation derivatives
-and $\mathcal C$ includes reactions and transfers. Splitting the source
-before passage (\lean{MovingGraphRelProductLimitNet}{split_identity})
-uses the integrable angular majorant and strong field convergence
+Pairings sum over species, $B$ includes the incident field and
+$\mathcal C$ includes reactions and transfers. Opposite rotations
+give the spherical Laplacian with an integrable majorant at zero.
+Strong local field convergence controls the Lorentz term
 (\lean{MovingGraphRelAngularLimitWeak}{weak_angular},
 \lean{MovingGraphRelCapTransportWeak}{weak_stream}).
-For general terminal values the right side gives the limiting test
-moment and, for almost every $T$, the moment of $f(T)$
-(\lean{MovingGraphRelProductLimitKineticLocal}{kinetic_ae}).
-With these field hypotheses on every ball one may enclose any
-compact test (\lean{MovingGraphRelProductLimitKineticLocal}{kinetic_local}).
-For an untranslated fixed $L^2$ background its mollifications meet
-the incident hypothesis (\lean{MovingGraphRelCapTransportIncident}{Background.fixed}).
+The angular and source moments are absolutely integrable in momentum
+almost everywhere, and the tested streaming term is time integrable
+(\lean{MovingGraphRelProductLimitAbsolute}{angular_integrable},
+\lean{MovingGraphRelProductLimitAbsolute}{law_slot_integrable},
+\lean{MovingGraphRelProductLimitForce}{stream_integrable}).
+For almost every $T$ general tests give the same formula with
+$\langle f(T),\phi(T)\rangle$ on the left.
 A uniform positive stop time, removal of the stop and SI conversion
 remain open in Lean.
 With cooling and isolated storage
