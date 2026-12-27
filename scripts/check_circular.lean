@@ -588,6 +588,8 @@ import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceSquare
 import PlasmaLean.Design.CircularMovingGraphRelColumnBand
 import PlasmaLean.Design.CircularMovingGraphRelColumnDAlembert
 import PlasmaLean.Design.CircularMovingGraphRelColumnTrace
+import PlasmaLean.Design.CircularMovingGraphPlanarAllFields
+import PlasmaLean.Design.CircularMovingGraphRelColumnReference
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3568,3 +3570,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.normal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.dalembert
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.slab
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.Tested.driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.planar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.signal_off
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.reference
