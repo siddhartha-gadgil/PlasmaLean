@@ -336,6 +336,15 @@ import PlasmaLean.Design.CircularMovingGraphCoilTori
 import PlasmaLean.Design.CircularMovingGraphCoilTransform
 import PlasmaLean.Design.CircularMovingGraphCoilPulse
 import PlasmaLean.Design.CircularMovingGraphCoilSpatial
+import PlasmaLean.Design.CircularMovingGraphCoilScattering
+import PlasmaLean.Design.CircularMovingGraphFlightBound
+import PlasmaLean.Design.CircularMovingGraphFlightCompact
+import PlasmaLean.Design.CircularMovingGraphFlightCutoff
+import PlasmaLean.Design.CircularMovingGraphFlightExist
+import PlasmaLean.Design.CircularMovingGraphFlightOpposite
+import PlasmaLean.Design.CircularMovingGraphFlightRisk
+import PlasmaLean.Design.CircularMovingGraphFlightWeight
+import PlasmaLean.Design.CircularMovingGraphFlightWindow
 import PlasmaLean.Design.CircularMovingGraphPulseSpace
 import PlasmaLean.Design.CircularMovingGraphPulseDilation
 import PlasmaLean.Design.CircularMovingGraphPulseDilationExit
@@ -2523,3 +2532,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.PulsePair.spatial
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.Variations.split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.LocalEnergy.Displacement.lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_scattering
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.retention
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.compact_risk
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.physical_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.Risk.bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.flight_exists_dilate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.flight_opposite
