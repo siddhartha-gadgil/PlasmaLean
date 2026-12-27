@@ -555,6 +555,10 @@ import PlasmaLean.Design.CircularMovingGraphRelCapTransportBackground
 import PlasmaLean.Design.CircularMovingGraphRelProductLimitKineticLocal
 import PlasmaLean.Design.CircularMovingGraphRelCapTransportIncident
 import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffDual
+import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffScale
+import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffPolar
+import PlasmaLean.Design.CircularMovingGraphRelProductLimitFieldOverlap
+import PlasmaLean.Design.CircularMovingGraphRelCapDynamicsBlowup
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3462,3 +3466,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.kinetic_local
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.Background.fixed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kirchhoff.dual_odd
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kirchhoff.electric_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Sheet.wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Sheet.Represents.electric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.angular_integrable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.FieldData.overlap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelBackground.finite_cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Transport.Background.escaping
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.fixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.blowup
