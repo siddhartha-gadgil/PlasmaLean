@@ -4023,6 +4023,9 @@ public import PlasmaLean.Design.CircularMovingGraphRelReactionFastBounds
 public import PlasmaLean.Design.CircularMovingGraphRelGateControl
 public import PlasmaLean.Design.CircularMovingGraphRelGateMoment
 public import PlasmaLean.Design.CircularMovingGraphRelMildUniform
+public import PlasmaLean.Design.CircularMovingGraphRelGatePhysical
+public import PlasmaLean.Design.CircularMovingGraphRelGateLaw
+public import PlasmaLean.Design.CircularMovingGraphRelGatePulse
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
