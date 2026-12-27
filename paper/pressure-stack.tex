@@ -4588,26 +4588,30 @@ releases both sheets at zero electric field, maintaining only the winding.
 After subtracting its vacuum field, the stepped field gives real
 solenoidal $L^2$ Maxwell data stationary on closed balls missing the
 sheets (\lean{MovingGraphMaxwellSmoothSolenoidal}{coil_initial}).
-At fixed smoothing, delay and compactness give real Maxwell feedback
-assuming a continuous causal map on real field histories with
-continuous $L^1_x$ currents of common compact support and bounded norm.
-Using one even kernel preserves work balance and, given compatible
-initial data and charge continuity, smoothed Gauss law
-(\lean{MovingGraphMaxwellSmoothReal}{solve}).
+At fixed smoothing \lean{MovingGraphRelMildFeedback}{Mild.coupled}
+constructs a real Maxwell history and six-species mild solution on
+$[0,T]$ from spatially compact $L^1$ phase data and real $L^2$ fields.
+Take a $C_b^1$ background magnetic field, constant loss $\rho\ge0$
+and continuous gain uniformly Lipschitz on $L^1$ preserving support
+in each spatial ball. For prescribed fields the solution is unique
+(\lean{MovingGraphRelMildUnique}{Solves.unique}). The continuous causal
+current stays in $B_{R+t}$ for data in $B_R$, enabling compactness
+of delayed feedback. One even kernel gives exact work balance and,
+with charge continuity and compatible data, smoothed Gauss law
+(\lean{MovingGraphMaxwellSmoothReal}{solve}). Coupled uniqueness and
+positivity are unproved.
 
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
 of N-469 use a common switch in sources and accounts.
 
-At fixed duration N-471 obtains bounded fields and a common momentum
-cap for large $L$, allowing inverse-cube or bounded angular rates
-(including zero). Stop at a trial cap and translate to a sheet.
-For the planar comparison in \S3, \lean{MovingGraphPlanar}{Sources.pulse}
-bounds the driven fields independently of the cap. Averaged backward
-triangles bound transverse currents by the weak energy flux. This uses
-the subluminal dispersion estimate, energy and charge budgets, transport
-of both transverse modes and the longitudinal Gauss and mean identities.
+For inverse-cube or bounded angular rates, N-471 obtains bounded
+fields and momentum at fixed duration for large $L$. Stop at a trial cap
+and translate to a sheet. In \S3, \lean{MovingGraphPlanar}{Sources.pulse}
+bounds planar fields independently of the cap by averaging weak energy
+flux on backward triangles. This uses subluminality, energy and charge
+budgets, transverse transport and longitudinal Gauss and mean identities.
 
 For measurable $0\le\nu(p)\le M/|p|^3$ off zero, opposite rotations
 on $C^2$ tests give an integrable $O(|p|^{-2})$ majorant and permit
@@ -4642,14 +4646,11 @@ and observed field errors, with $K>0$ also bounding the moment operator,
 a common unit mollifier of radius $h\le1$ gives
 $D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$ for $r+h\le R$
 (\lean{MovingGraphWaveZoneResponse}{response}).
-Weighting by $\exp(-4Kt)$ halves the inherited bound at a cost of $h$
-in radius. As $e,h\to0$ this gives uniform decay on every strict
-subcone and identifies any corresponding weak $L^2$ phase trace
-(\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
-
-In N-471 disturbances stay within distance $t$ of the sheets,
-missing coils and wall. Their $O_S(L^2)$ volume gives cumulative
-error $O_S(t/L)$ per initial electron.
+Weighting by $e^{-4Kt}$ halves the bound per radius step $h$.
+As $e,h\to0$ this identifies weak $L^2$ phase traces by uniform
+decay on strict subcones (\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
+In N-471 disturbances remain within $t$ of the sheets, missing coils
+and wall. This $O_S(L^2)$ volume costs $O_S(t/L)$ per initial electron.
 
 For N-469, \lean{MovingGraphCutWallFamily}{coil_tested_retained}
 combines wall stability and the conditional test on one winding.
@@ -4697,15 +4698,18 @@ $\le16.9\,C|q|AB$ and sup errors $U,V$ cost at most
 $16.9\,C|q|(UB+AV)$ (\lean{MovingGraphRelDaughterDensity}{gain_densities},
 \lean{MovingGraphRelDaughterLipschitz}{Compression.lipschitz_top}).
 
-For bounded continuous fields with bounded continuous spatial derivatives,
-six-species Lorentz transport gives causal, strongly continuous $L^p$
-isometries for $1\le p<\infty$ and $\|J\|_1\le\|q\|_\infty\|f\|_1$
+Integrating out the missing momentum gives a marginal $M$ satisfying
+$\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$ for signed $C^1$ weights supported
+in the incident box (\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
+
+For continuous fields bounded with their continuous spatial derivatives,
+Lorentz transport is causal and strongly continuous and isometric on $L^p$,
+$1\le p<\infty$, with $\|J\|_1\le\|q\|_\infty\|f\|_1$
 (\lean{MovingGraphRelSpecies}{transport_continuous},
 \lean{MovingGraphRelSpeciesCurrent}{current_norm}).
-The six radial rotations $Q_k$ preserve speed and species. For bounded
-measurable invariant $w$ their jump generator satisfies
-$-\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2/(12\delta)$
-(\lean{MovingGraphRelJumpLocal}{weighted}).
+The six radial rotations satisfy
+$-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
+for bounded measurable invariant $w$ (\lean{MovingGraphRelJumpLocal}{weighted}).
 
 \paragraph{One winding and two reacting cells.}
 \lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
@@ -4755,16 +4759,15 @@ population, release and deposition bounds. The launch is fixed.
 Off the interface strips, thermal phase measures, release and deposition
 match the cells and exterior vacuum. These data imply passing histories.
 
-Under the localized weak jump law on a momentum ball, uniform
-phase and source bounds and weak moment convergence,
-\lean{MovingGraphVelocityAverageMoments}{kinetic_moments} gives a common
-subsequence with strong local $L^2$ convergence for all continuous
-moment tests. Bounded local masses give the same convergence for
-currents (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments}),
-accepted reaction rates and both daughter observables
-(\lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-Constructing the kinetic response, support bounds, uniform estimates and
-spatial limit with these traces remains open in Lean. With cooling and isolated storage
+With the localized weak jump law on a momentum ball, uniform phase
+and source bounds and weak moment convergence, continuous moments
+converge strongly in $L^2_{\rm loc}$ along one subsequence
+(\lean{MovingGraphVelocityAverageMoments}{kinetic_moments}).
+Bounded local masses extend this to currents, reaction rates and
+daughter observables (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments},
+\lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
+The physical gain, uniform support and solution bounds and unsmoothed
+spatial limit with these traces remain open in Lean. With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
