@@ -56,6 +56,7 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
           ∃ (r : ℝ) (i : CurvedFace), 0 < r ∧ i.X = target p ∧ i.Y = V ∧ i.ω = x ∧ i.lower = r ∧
           i.Outward (core S w) ∧ range i.toTestFace.map = range T ∧
           (∀ a u, 0 < i.R a u) ∧ i.BaseJump L μ P Q ∧
+          (∀ φ, meridional i.toTestFace.map (L • i.Y) φ = L*(2*π*β)) ∧
           WallFrame T (target p ∘ T) (V ∘ T) ∧
           ∀ σ : ℝ, 0 < σ → ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ a' v : ℝ,
           |a'-x| < h ∧ |v-y| < h ∧ a' ≠ x ∧ Irrational a' ∧ Irrational v ∧
@@ -95,7 +96,7 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   have fi := inner_frame o ak dom trace val gap
   have ax : AnalyticOnNhd ℝ (target p ∘ torusMap S w) univ :=
     fun q hq => (target_analytic p (dom (mem_range_self q))).comp (ak q hq)
-  obtain ⟨f,hx,hy,hw,hl,hr,rad,_⟩ := matched_face o.2.2.2.2.1 ak ax trace pr ix val fi
+  obtain ⟨f,hx,hy,hw,hl,hr,rad,⟨matched,meq⟩⟩ := matched_face o.2.2.2.2.1 ak ax trace pr ix val fi
   have co := (cores 1 one_pos).outer
   obtain ⟨face,eq,side⟩ := f.oriented o.2.2.2.2.1 hr co.connected.nonempty co.compact
   have e := congrArg ClockFace.toTestFace eq
@@ -109,7 +110,12 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     V,sv,vv,bv,zero,per,r,face,pr,(congrArg TestFace.X e).trans hx,
     (congrArg TestFace.Y e).trans hy,(congrArg TestFace.ω e).trans hw,
     (congrArg ClockFace.lower eq).trans hl,side,hr',positive,
-    face.baseJump_of_trace hx' hy' hr' trace val scale,fi,?_⟩
+    face.baseJump_of_trace hx' hy' hr' trace val scale,?_,fi,?_⟩
+  · intro φ
+    rw [hy',e]
+    unfold meridional
+    simp_rw [Pi.smul_apply,meq]
+    exact matched.period L φ
   intro σ pσ
   have ej : core face.R face.z = core S w := by unfold core; rw [← hr']; rfl
   have oj : face.Outward (core face.R face.z) := by rwa [ej]

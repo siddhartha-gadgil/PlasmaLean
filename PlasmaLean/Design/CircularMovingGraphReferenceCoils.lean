@@ -61,19 +61,25 @@ theorem ReferenceStack.realize {i o : CurvedFace} {l μ p q : ℝ} {U V D : Set 
     (thin : ∀ x ∈ closure (core s.R s.z), Metric.infDist x mirrorAxis < 1)
     (sc : closure (core s.R s.z) ⊆ O) (vac : VacuumField O I)
     (inc : K ⊆ core s.R s.z)
-    {W : Set ((SurfacePair × ℝ) × Jet K n)} (nw : W ∈ 𝓝 (0,l • jet K n I)) :
+    {W : Set ((SurfacePair × ℝ) × Jet K n)} (nw : W ∈ 𝓝 (0,l • jet K n I))
+    {E : Set TraceTuple} (near : NearTraces i o E) :
     ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
       ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
         Pairwise (fun i j => Disjoint ((m i).tube ρ) ((m j).tube ρ)) ∧
         ∃ (amps : Fin N → ℝ) (x₁ : ScalarModes) (x₂ : ScalarModes) (s : ℝ) (z : loopSpan K n μ),
           (((x₁,x₂),s),z.val) ∈ W ∧
           (∀ i, (∫ p in Metric.closedBall (0 : DiskPoint) ρ, (m i).density ρ (amps i) p) = amps i) ∧
+          (0 < N ∧ amps ≠ 0 ∧ totalCurrent m ρ amps ≠ 0) ∧
+          (0 < volume (Function.support (totalCurrent m ρ amps))) ∧
           BoundedWinding μ (totalCurrent m ρ amps) ∧
           let C := ⋃ i, (m i).tube ρ
           let J := totalCurrent m ρ amps
           IsCompact C ∧ K ⊆ Cᶜ ∧ (∀ x ∉ C, J x = 0) ∧ VacuumField Cᶜ (volumeField μ J) ∧
           (z : Jet K n) = jet K n (volumeField μ J) ∧
-          ∃ (A B D E : Plane → Space) (v : TraceVacuum l (z : Jet K n) A B D E),
+          ∃ A B D F : VectorModes, ((x₁,x₂),A,B,D,F) ∈ E ∧
+            (∀ r, ‖evaluated B r‖^2 - ‖evaluated A r‖^2 = 2*(μ*(p-q)/l^2)) ∧
+            (∀ r, ‖evaluated F r‖^2 - ‖evaluated D r‖^2 = 2*(μ*(q-0)/l^2)) ∧
+            ∃ v : TraceVacuum l (z : Jet K n) (evaluated A) (evaluated B) (evaluated D) (evaluated F),
             Forms.torusMap v.R v.z = i.chart (synthesis 19 x₁) ∧
             Forms.torusMap v.S v.w = o.chart (synthesis 19 x₂) ∧
             Stress.Equilibrium Cᶜ μ (v.pressure p q) (v.field (volumeField μ J)) := by
@@ -102,7 +108,7 @@ theorem ReferenceStack.realize {i o : CurvedFace} {l μ p q : ℝ} {U V D : Set 
     (trace_vacuum_of_open (r.same.symm ▸ r.vg) (fun _ h => (dom.outside h).1))
     (trace_vacuum_of_open (r.unscaled_vac pl) (fun _ h => (r.dom.outside h).2))
     r.vg (fun q => (dom.inside (mem_range_self q)).2) s out cp radius thin sc vac inc
-    mark irr ran nw
+    mark irr ran nw near
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

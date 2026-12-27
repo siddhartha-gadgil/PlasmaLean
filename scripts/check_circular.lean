@@ -316,6 +316,9 @@ import PlasmaLean.Design.CircularMovingGraphIncidentRegular
 import PlasmaLean.Design.CircularMovingGraphIncidentClassical
 import PlasmaLean.Design.CircularMovingGraphLoopPressure
 import PlasmaLean.Design.CircularMovingGraphStackCoils
+import PlasmaLean.Design.CircularMovingGraphNearTraces
+import PlasmaLean.Design.CircularMovingGraphCurrentPersistence
+import PlasmaLean.Design.CircularMovingGraphNonzeroCurrent
 import PlasmaLean.Design.CircularMovingGraphReferenceStack
 import PlasmaLean.Design.CircularMovingGraphReferenceUnscale
 import PlasmaLean.Design.CircularMovingGraphReferenceExistence
@@ -2376,3 +2379,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.realize
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_exterior
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NearTraces.pull
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.current_persistence
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_jet_ne
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.winding_nonzero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.winding_positive_volume

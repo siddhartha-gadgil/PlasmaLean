@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularMovingGraphReferenceCoils
+public import PlasmaLean.Design.CircularMovingGraphCurrentPersistence
 public import PlasmaLean.Design.CircularMovingGraphReferenceExistence
 public import PlasmaLean.Design.CircularMovingGraphReferenceExterior
 
@@ -39,8 +40,8 @@ open Stress Fields.CylAlgebra
 
 open TraceProduct
 
-/-- The tori and meridional bound in ReferenceInterior refer to the limiting
-reference field. The winding-tube conclusion gives the realized equilibrium. -/
+/-- The irrational tori refer to the limiting reference field. The shell
+circulation estimate holds on the realized inner surface. -/
 theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
     (qh : 0 < q) (pt : 0 < τ) :
     ∃ l : ℝ, 0 < l ∧ M < l ∧ ∃ i o U V D, ReferenceStack i o l μ p q U V D ∧
@@ -50,21 +51,27 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
         (∀ x ∈ K, Metric.infDist x mirrorAxis < 1) ∧
         (∃ O : Set Space, K ⊆ O ∧ VacuumField O I) ∧
         ∀ [CompactSpace ↥K] (n : ℕ) (W : Set ((SurfacePair × ℝ) × Jet K n)),
-          W ∈ 𝓝 (0,l • jet K n I) →
+          W ∈ 𝓝 (0,l • jet K n I) → ∀ E : Set TraceTuple, NearTraces i o E →
           ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
             ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
               Pairwise (fun i j => Disjoint ((m i).tube ρ) ((m j).tube ρ)) ∧
               ∃ (amps : Fin N → ℝ) (x₁ : ScalarModes) (x₂ : ScalarModes) (s : ℝ) (z : loopSpan K n μ),
                 (((x₁,x₂),s),z.val) ∈ W ∧
                 (∀ i, (∫ p in Metric.closedBall (0 : DiskPoint) ρ, (m i).density ρ (amps i) p) = amps i) ∧
+                (0 < N ∧ amps ≠ 0 ∧ totalCurrent m ρ amps ≠ 0) ∧
+                (0 < volume (Function.support (totalCurrent m ρ amps))) ∧
                 BoundedWinding μ (totalCurrent m ρ amps) ∧
                 let C := ⋃ i, (m i).tube ρ
                 let J := totalCurrent m ρ amps
                 IsCompact C ∧ K ⊆ Cᶜ ∧ (∀ x ∉ C, J x = 0) ∧ VacuumField Cᶜ (volumeField μ J) ∧
                 (z : Jet K n) = jet K n (volumeField μ J) ∧
-                ∃ (A B D E : Plane → Space) (v : TraceVacuum l (z : Jet K n) A B D E),
+                ∃ A B D F : VectorModes, ((x₁,x₂),A,B,D,F) ∈ E ∧
+                  (∀ r, ‖evaluated B r‖^2 - ‖evaluated A r‖^2 = 2*(μ*(p-q)/l^2)) ∧
+                  (∀ r, ‖evaluated F r‖^2 - ‖evaluated D r‖^2 = 2*(μ*(q-0)/l^2)) ∧
+                  ∃ v : TraceVacuum l (z : Jet K n) (evaluated A) (evaluated B) (evaluated D) (evaluated F),
                   Forms.torusMap v.R v.z = i.chart (synthesis 19 x₁) ∧
                   Forms.torusMap v.S v.w = o.chart (synthesis 19 x₂) ∧
+                  (∀ φ, |Stress.meridional (Forms.torusMap v.R v.z) v.G φ / μ| ∈ Ioo 0 τ) ∧
                   Stress.Equilibrium Cᶜ μ (v.pressure p q) (v.field (volumeField μ J)) := by
   obtain ⟨l,pl,big,i,o,U,V,D,r,ctrl,extra⟩ :=
     reference_stack μ p q τ M 1 hp pq qh pt one_pos
@@ -73,8 +80,24 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
       (r.dom.outside.trans inter_subset_right) (r.unscaled_period pl) ctrl
   refine ⟨l,pl,big,i,o,U,V,D,r,extra,K,I,cp,inside,
     fun x hx => thin x (subset_closure (inc hx)),⟨O,inc.trans (subset_closure.trans sc),vac⟩,?_⟩
-  intro inst n W nw
-  exact r.realize hp pl inside ch a ma base vh ho s out cs radius thin sc vac inc nw
+  intro inst n W nw E near
+  let P : Set TraceTuple := {x | ∀ (T : Map3) (G : Space → Space),
+    T = i.chart (synthesis 19 x.1.1) →
+    (∀ q, G (T q) = l • evaluated x.2.2.1 q) →
+    ∀ v, |Stress.meridional T G v / μ| ∈ Ioo 0 τ}
+  have good : NearTraces i o (E ∩ P) := by
+    intro A B C D ha hb hc hd
+    apply inter_mem (near A B C D ha hb hc hd)
+    exact current_persistence i r.pi (x₀ := ((0,A,B,C,D) : TraceTuple))
+      (H := fun x => x.1.1) (B := fun x => x.2.2.1)
+      continuousAt_fst.fst continuousAt_snd.snd.fst rfl hb extra.1
+  obtain ⟨N,m,ok,go⟩ := r.realize hp pl inside ch a ma base vh ho s out cs radius thin sc vac inc nw good
+  refine ⟨N,m,ok,?_⟩
+  filter_upwards [go] with ρ h
+  obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,⟨e,pr⟩,
+    ji,jo,v,inn,outer,bal⟩ := h
+  exact ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,e,
+    ji,jo,v,inn,outer,pr _ _ inn v.trace₂,bal⟩
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

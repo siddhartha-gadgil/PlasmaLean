@@ -3030,6 +3030,9 @@ public import PlasmaLean.Design.CircularMovingGraphLoopPressure
 public import PlasmaLean.Design.CircularMovingGraphLoopDirections
 public import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
 public import PlasmaLean.Design.CircularMovingGraphStackCoils
+public import PlasmaLean.Design.CircularMovingGraphNearTraces
+public import PlasmaLean.Design.CircularMovingGraphNonzeroCurrent
+public import PlasmaLean.Design.CircularMovingGraphCurrentPersistence
 public import PlasmaLean.Design.CircularMovingGraphReferenceStack
 public import PlasmaLean.Design.CircularMovingGraphReferenceUnscale
 public import PlasmaLean.Design.CircularMovingGraphReferenceExistence

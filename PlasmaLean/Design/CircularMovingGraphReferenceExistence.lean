@@ -28,6 +28,7 @@ namespace Persist.GraphMetric
 /-- A small nonzero meridional current, together with two nested field tori in
 the plasma, for the same pair of faces used by the pressure estimates. -/
 def ReferenceInterior (i o : CurvedFace) (l μ τ : ℝ) : Prop :=
+  (∀ φ, |meridional i.toTestFace.map (l • i.Y) φ / μ| ∈ Ioo 0 τ) ∧
   (∃ T : Map3, range o.toTestFace.map = range T ∧
     ∀ φ, |meridional T (l • o.X) φ / μ| ∈ Ioo 0 τ) ∧
   ∃ (A h R z : ℝ → ℝ → ℝ) (ω ι : ℝ),
@@ -46,7 +47,7 @@ theorem reference_stack (μ p q τ M σ : ℝ) (hp : 0 < μ) (pq : q < p) (qh : 
   obtain ⟨P,ι,κ,η,R,z,S,w,a,b,δ,N,_,_,vac,_,_,_,_,_,_,_,_,_,_,_,⟨γ,pγ,mι⟩,_,inner,get⟩ :=
     cancelling_coercive_jumps (1/2) (by norm_num) (by norm_num)
   obtain ⟨A,h,ω,r,_,_,pr,_,mω,_,cl,_,strict,dis,sub,inc,fields⟩ := inner
-  obtain ⟨l,pl,big,u,t,_,_,_,_,x,_,y,_,_,_,_,_,β,_,cur,F,_,vf,_,_,_,s,i,_,ix,iy,_,_,oi,ri,pi,ji,_,nxt⟩ :=
+  obtain ⟨l,pl,big,u,t,_,_,_,_,x,_,y,_,_,_,_,_,β,_,cur,F,_,vf,_,_,_,s,i,_,ix,iy,_,_,oi,ri,pi,ji,iper,_,nxt⟩ :=
     get μ p q τ M hp pq qh pt
   obtain ⟨_,ξ,v,_,_,_,irr,_,_,B,c,_,_,nest,_,_,seed,per,thin,V,sv,stack,_,o,D,ox,_,ro,eo,
     jo,oo,po,_,out,vo,zero,_,ctrl⟩ := (nxt σ ps).exists
@@ -66,7 +67,7 @@ theorem reference_stack (μ p q τ M σ : ℝ) (hp : 0 < μ) (pq : q < p) (qh : 
     · change range o.toTestFace.map ⊆ _
       rw [ro] at out ⊢
       exact subset_inter (dom.outside.trans inter_subset_left) out
-  refine ⟨l,pl,big,i,o,domain,V,D,?_,ctrl,?_,?_⟩
+  refine ⟨l,pl,big,i,o,domain,V,D,?_,ctrl,?_,?_,?_⟩
   · refine ⟨pi,po,?_,oo,?_,?_,d,?_,?_,ox.trans iy.symm,vo,zero,ji,jo,torusMap B c,ξ,β,?_,irr,ro⟩
     · rw [ei]; exact oi
     · rw [ei,eo]; exact nest
@@ -74,6 +75,7 @@ theorem reference_stack (μ p q τ M σ : ℝ) (hp : 0 < μ) (pq : q < p) (qh : 
     · rw [ix]; exact vac
     · rw [iy]; exact vf.mono vv.isOpen sv
     · rw [ox]; exact seed
+  · exact fun φ => by rw [iper]; exact cur
   · exact ⟨torusMap B c,ro,fun φ => by rw [ox,per]; exact cur⟩
   · refine ⟨A,h,R,z,ω,ι,retained_irrational (by positivity) mω,retained_irrational pγ mι,
       cl,strict,dis,?_,?_,?_⟩

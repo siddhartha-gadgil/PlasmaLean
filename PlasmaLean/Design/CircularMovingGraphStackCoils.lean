@@ -5,7 +5,8 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularMovingGraphLoopPressure
+public import PlasmaLean.Design.CircularMovingGraphNearTraces
+public import PlasmaLean.Design.CircularMovingGraphNonzeroCurrent
 public import PlasmaLean.Design.CircularMovingGraphLoopDirections
 public import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
 public import PlasmaLean.Design.CircularMovingVacuumJet
@@ -74,19 +75,25 @@ theorem stack_coil_equilibrium (i o : CurvedFace) (pi : ∀ a b, 0 < i.R a b)
     (inc : K ⊆ core s.R s.z)
     {T : Map3} {ξ β : ℝ} (mark : MarkedSeed T (o.X ∘ T) ξ β) (irr : Irrational ξ)
     (ran : range o.toTestFace.map = range T)
-    {W : Set ((SurfacePair × ℝ) × Jet K n)} (nw : W ∈ 𝓝 (0,l • jet K n I)) :
+    {W : Set ((SurfacePair × ℝ) × Jet K n)} (nw : W ∈ 𝓝 (0,l • jet K n I))
+    {E : Set TraceTuple} (near : NearTraces i o E) :
     ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
       ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
         Pairwise (fun i j => Disjoint ((m i).tube ρ) ((m j).tube ρ)) ∧
         ∃ (amps : Fin N → ℝ) (x₁ : ScalarModes) (x₂ : ScalarModes) (s : ℝ) (z : loopSpan K n μ),
           (((x₁,x₂),s),z.val) ∈ W ∧
           (∀ i, (∫ p in Metric.closedBall (0 : DiskPoint) ρ, (m i).density ρ (amps i) p) = amps i) ∧
+          (0 < N ∧ amps ≠ 0 ∧ totalCurrent m ρ amps ≠ 0) ∧
+          (0 < volume (Function.support (totalCurrent m ρ amps))) ∧
           BoundedWinding μ (totalCurrent m ρ amps) ∧
           let C := ⋃ i, (m i).tube ρ
           let J := totalCurrent m ρ amps
           IsCompact C ∧ K ⊆ Cᶜ ∧ (∀ x ∉ C, J x = 0) ∧ VacuumField Cᶜ (volumeField μ J) ∧
           (z : Jet K n) = jet K n (volumeField μ J) ∧
-          ∃ (A B D E : Plane → Space) (v : TraceVacuum l (z : Jet K n) A B D E),
+          ∃ A B D F : VectorModes, ((x₁,x₂),A,B,D,F) ∈ E ∧
+            (∀ r, ‖evaluated B r‖^2 - ‖evaluated A r‖^2 = 2*(μ*(p-q)/l^2)) ∧
+            (∀ r, ‖evaluated F r‖^2 - ‖evaluated D r‖^2 = 2*(μ*(q-0)/l^2)) ∧
+            ∃ v : TraceVacuum l (z : Jet K n) (evaluated A) (evaluated B) (evaluated D) (evaluated F),
             Forms.torusMap v.R v.z = i.chart (synthesis 19 x₁) ∧
             Forms.torusMap v.S v.w = o.chart (synthesis 19 x₂) ∧
             Stress.Equilibrium Cᶜ μ (v.pressure p q) (v.field (volumeField μ J)) := by
@@ -111,15 +118,23 @@ theorem stack_coil_equilibrium (i o : CurvedFace) (pi : ∀ a b, 0 < i.R a b)
   have nh : P ⁻¹' W ∈ 𝓝 (0,h) :=
     (show Continuous P from continuous_fst.prodMk
       (continuous_subtypeVal.comp continuous_snd)).continuousAt nw
+  have nz : ∀ᶠ w : (SurfacePair × ℝ) × loopSpan K n μ in 𝓝 (0,h), w.2.val ≠ 0 :=
+    (show ContinuousAt (fun w : (SurfacePair × ℝ) × loopSpan K n μ => w.2.val) (0,h) from
+      (continuous_subtypeVal.comp continuous_snd).continuousAt).eventually
+      (eventually_ne_nhds (reference_jet_ne o n pl inside oo vac sub a base ho))
+  have keep := near.pull ca cb cc cd ri ro
   obtain ⟨N,m,ok,go'⟩ := i.regular_graph_equilibrium (r := 18) le_rfl le_rfl
     isClosed_closure hp pl A B C D ca cb cc cd hh s out cp radius thin sc (vac.smul l) inc
     o mark irr oi oo nest ran pi (fun x => (cf'.of_le (by norm_num)).contDiffAt)
     ji jo ri ro (subset_closure.trans (inside.trans interior_subset))
-    (fun x => (paths x).1) (fun x => (paths x).2) po graphs nh per dip unit
+    (fun x => (paths x).1) (fun x => (paths x).2) po graphs
+      (inter_mem nh (inter_mem nz keep)) per dip unit
   refine ⟨N,m,ok,?_⟩
   filter_upwards [go'] with ρ good
-  obtain ⟨clear,dis,b,x,y,t,z,w,_,dens,bnd,cp',away,supp,vac',eq,v,inn,outer,bal⟩ := good
-  exact ⟨clear,dis,b,x,y,t,z,w,dens,bnd,cp',away,supp,vac',eq,_,_,_,_,v,inn,outer,bal⟩
+  obtain ⟨clear,dis,b,x,y,t,z,⟨w,nz',pres⟩,jumps,dens,bnd,cp',away,supp,vac',eq,v,inn,outer,bal⟩ := good
+  have ne : jet K n (volumeField μ (totalCurrent m ρ b)) ≠ 0 := by rw [← eq]; exact nz'
+  exact ⟨clear,dis,b,x,y,t,z,w,dens,winding_nonzero ne,winding_positive_volume ne,bnd,
+    cp',away,supp,vac',eq,_,_,_,_,pres,jumps.1,jumps.2,v,inn,outer,bal⟩
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow
