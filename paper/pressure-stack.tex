@@ -4790,7 +4790,7 @@ Positive transverse disk area transfers it to the line
 \lean{MovingGraphRelColumnUntouched}{Realization.untouched}).
 
 \paragraph{Two-point variation (paper proof).}
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5d6f2946a69083eddaf26fb3b82b0c773eb18deb/notes/theory/circular-two-point-variation.md}{N-473, \S\S1--9}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/f361e730a014c314d7c6ca653e070f527a5a4f04/notes/theory/circular-two-point-variation.md}{N-473, \S\S1--9}
 proves (M9) directly on the line with $a(t)=0$. Use the exterior
 agreement above with $Z>2S$, the fixed cap and the physical source
 estimates of \S4 there. Each rate is zero or positive $C^1$ with
@@ -4805,21 +4805,31 @@ and almost every $t<S$,
 Unit weights throughout remove the logarithm. The bounded positive
 rates of N-471, \S12, use its separate argument.
 
-On annuli mollify $z,p$ at widths $a\delta,\delta$. The jump
-commutator costs $O(a)$ as $\delta\downarrow0$, then let $a\downarrow0$.
+Mollify $z,p$ at widths $a\delta,\delta$. At every center Lean gives
+the average a Lipschitz time representative with the prescribed launch
+and source (\lean{MovingGraphRelColumnAverageTrace}{local_trace}).
+On annuli the jump commutator costs $O(a)$ as $\delta\downarrow0$.
+Then let $a\downarrow0$.
 For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots. Joint rotations
 preserve the kernel. The second derivative in $d$ is at most $r$, so unequal
-rates cost the angular dissipation weighted by $w/r$. The first
-spherical harmonic controls the radial drift, leaving only the
-logarithmic integral of $w/r$. In each front strip the weighted
+rates cost the angular dissipation weighted by $w/r$
+(\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb} checks the
+scalar inequality). The first spherical harmonic controls radial drift.
+The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
+$\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
+(\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
+In each front strip the weighted
 space-time deviation from the exterior profile is $O(\eta^2)$ by
 strict subluminality. This pays for both inverse powers of $\eta$.
 Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
-Lean checks Lipschitz time representatives of tested moments,
-rotation identities and scalar absorption (\lean{MovingGraphRelColumnTimeMoment}{Change.moment},
-\lean{MovingGraphRelColumnRotation}{lap_sub},
-\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb}).
+Splitting a shift through a ball about its midpoint bounds each
+$w$-weighted $L^1$ increment of length $\le\eta\le\epsilon$ by
+a constant times its product-kernel average
+(\lean{MovingGraphRelColumnModulusProduct}{productKernel_control}).
+For positive inverse-cube scattering, Lean also verifies (10) of
+N-473 given a smooth field approximation with the stated derivative
+and front error bounds (\lean{MovingGraphRelColumnAdjointLine}{Corrector.lorentz}).
 The integrated estimate remains informal.
 
 \paragraph{Comparison with the winding.}
