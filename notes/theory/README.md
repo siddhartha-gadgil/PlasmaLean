@@ -266,6 +266,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Absorbing kinetic evolution with grounded electric feedback](circular-absorbing-vpfp.md) (N-459). Weak solutions with initial pressure jumps, first exits from an internal torus and signed energy transport on growing time intervals. The continuum arguments are informal.
 
+- [Electrical work, first-exit heat and core temperatures](circular-projected-work.md) (N-460). Informal species estimates with a projected electric field, lower bounds in the angular core and a conditional peak incident heat estimate.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.

@@ -17,6 +17,8 @@
 | Audit evidence | Independent mathematical check of the initial existence argument. Local Lean axiom audit at 0a269b2f covers the named components. |
 | Last updated | 2026-12-27, pressure cells, selected populations and local energy |
 
+Follow-up [N-460](circular-projected-work.md) bounds absolute electrical work and first-exit heat in the fixed-mode model and derives local core and incident heat estimates for angular species.
+
 ## Purpose and scope
 
 Can thermal particles interact through their own electric field and still have small loss to an absorbing wall on a long, finite pulse? We answer this question for two specified collision laws. We count all particles lost from the vessel and their kinetic energy at exit. A particle need not stay on its original magnetic surface. For particles launched inside an internal torus, we also estimate first exits while allowing all particles to continue generating the field. A separate local energy identity controls the net transport of kinetic plus electric energy when collisions preserve speed.
