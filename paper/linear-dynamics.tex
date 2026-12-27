@@ -32,7 +32,19 @@ For the vacuum let $P$ denote orthogonal projection in $L^2(\Omega_2)$ onto the 
  Q_2=P\nabla\times(w\times Y_2).
 \]
 Integration by parts gives \eqref{stackflux} before projection, so projection leaves the prescribed pairings unchanged. It gives the unique least-norm field satisfying them, independently of the lift. It is curl free in distributions, and exact tests impose divergence and the prescribed normal field. In particular
-$\|Q_2\|_2\le C\|f_2\|_{H^{1/2}}$ for the fixed geometry. This is the vacuum derivative used in the second variation. Indeed the derivative of the pulled back vacuum dual form is closed, and the change from the Eulerian derivative is the Lie derivative of a closed form, hence exact. More explicitly, pull back the minimizing dual form by a smooth deformation. The minimization preceding \eqref{wallflux} puts this pullback in the range of $P$ for every parameter, with an $L^2$ derivative. The Lie derivative term is $\dd(Y_2\cdot w)$ for a smooth lift. Subtracting it leaves the Eulerian derivative in the same closed subspace, where its pairings determine it.
+$\|Q_2\|_2\le C\|f_2\|_{H^{1/2}}$ for the fixed geometry.
+
+For a compactly supported $C^2$ lift $w$ put $\Phi_s=I+sw$,
+$M_s=D\Phi_s^\top D\Phi_s/\det D\Phi_s$ and $q=\nabla\times(w\times Y_2)$.
+For small $s$ the flux pullback $u_s$ minimizes the $M_s$ norm on $Y_2+\ker P$.
+Lean proves $u'_0=-(I-P)q$, giving $Q_2=Pq$ after transport correction
+(\lean{MovingGraphWallWeight}{wall_weight}). Weighted orthogonality gives
+$\|Y_2\|_{M_s}^2-\|u_s\|_{M_s}^2=\|u_s-Y_2\|_{M_s}^2$.
+After division by $s^2$ this saving tends to $\|(I-P)q\|_2^2$.
+The squared discrepancy of the pushed minimizer from the extended
+field on the moved region, divided by $s^2$, tends to $\|Q_2\|_2^2$
+(\lean{MovingGraphWallDefectMotion}{motion_loss},
+\lean{MovingGraphWallDefect}{wall_defect}).
 
 For ambient $C^1$ plasma displacements with matching internal normal
 components and arbitrary tangential slip, a cutoff supplies a lift
@@ -56,16 +68,19 @@ and use the quadratic expression
  M=\mu_0^{-1}\sum_{i=0}^2\|Q_i\|_2^2,\quad
  C_p=\sum_{i=0}^1\frac{\|\delta p_i\|_2^2}{\gamma p_{i+1}} .
 \]
-By Lemma~\ref{stackgap}, in the units used here we have
+The weighted estimate in Lemma~\ref{stackgap} gives
 \[
- D=\sum_j\|f_j\|_2^2\le\epsilon M,\quad
- \epsilon\max_j\|k_j\|_\infty\le1/2,\quad
+ \sum_j\|k_j\|_\infty\|f_j\|_2^2\le M/2,\qquad
  \sum_j\|f_j\|_{H^{1/2}}^2\le L M
 \]
 for some finite $L$. Thus $\|z\|_{\mathcal Z}^2\ge M/2+C_p$, and polarization gives a Hilbert norm equivalent to the product norm. It is important here that the gap estimate was proved for all fields satisfying the flux identities.
 
 Write $\mathcal T\xi$ for the induced data in $\mathcal Z$. On $\mathcal D$ set
-$a(\xi,\eta)=(\mathcal T\xi,\mathcal T\eta)_{\mathcal Z}$, so that $a(\xi,\xi)=2\delta W$ by Section~\ref{stackenergy}. The operator $\mathcal T$ is closable. Indeed if $\xi^n\to0$ in $\mathcal H$ and $\mathcal T\xi^n\to z$, the plasma variations vanish in distributions and hence in the limit. Since both pressures are positive the divergences converge to zero in $L^2$. The normal traces converge to zero in $H^{-1/2}$ by Green's formula and trace lifting, so their $H^{1/2}$ limits vanish. The vacuum variation then vanishes by continuity. Use $\mathcal T$ for the closure and $\mathcal V$ for its domain with graph norm. The form $a$ extends by the same formula.
+$a(\xi,\eta)=(\mathcal T\xi,\mathcal T\eta)_{\mathcal Z}$, so that $a(\xi,\xi)=2\delta W$ by Section~\ref{stackenergy}. The operator $\mathcal T$ is closable. Indeed if $\xi^n\to0$ in $\mathcal H$ and $\mathcal T\xi^n\to z$, the plasma variations vanish in distributions and hence in the limit. Since both pressures are positive the divergences converge to zero in $L^2$. The normal traces converge to zero in $H^{-1/2}$ by Green's formula and trace lifting, so their $H^{1/2}$ limits vanish. The vacuum variation then vanishes by continuity.
+\lean{MovingGraphWallCloseStrain}{closable} verifies this implication
+from strong convergence of the three magnetic fields and two divergences,
+including decay of both half-order costs and the quadratic form.
+Use $\mathcal T$ for the closure and $\mathcal V$ for its domain with graph norm. The form $a$ extends by the same formula.
 
 \input{linear-domain}
 
