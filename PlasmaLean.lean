@@ -3653,6 +3653,8 @@ public import PlasmaLean.Design.CircularMovingGraphCutGridThermal
 public import PlasmaLean.Design.CircularMovingGraphCutGridThermalEnergy
 public import PlasmaLean.Design.CircularMovingGraphCutThermal
 public import PlasmaLean.Design.CircularMovingGraphCutReadout
+public import PlasmaLean.Design.CircularMovingGraphCutProjection
+public import PlasmaLean.Design.CircularMovingGraphCutWallFamily
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy

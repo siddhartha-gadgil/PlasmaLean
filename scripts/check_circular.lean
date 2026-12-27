@@ -440,6 +440,7 @@ import PlasmaLean.Design.CircularMovingGraphLateralWindow
 import PlasmaLean.Design.CircularMovingGraphRelKernelSegment
 import PlasmaLean.Design.CircularMovingGraphCutGauss
 import PlasmaLean.Design.CircularMovingGraphCutReadout
+import PlasmaLean.Design.CircularMovingGraphCutWallFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3061,3 +3062,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.centered_energy
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.readout
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_tested
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Readout.project
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_tested_retained
