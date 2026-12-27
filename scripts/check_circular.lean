@@ -464,6 +464,8 @@ import PlasmaLean.Design.CircularMovingGraphRelStationarySystem
 import PlasmaLean.Design.CircularMovingGraphVelocityAverageStream
 import PlasmaLean.Design.CircularMovingGraphVelocityAverageCompact
 import PlasmaLean.Design.CircularMovingGraphCutSIPhase
+import PlasmaLean.Design.CircularMovingGraphRelStationaryEnergy
+import PlasmaLean.Design.CircularMovingGraphCutSISpatial
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3195,3 +3197,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.pop_temp
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Fixed.observed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Fixed.sum_raw
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.vlasov
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.source_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.source_stress
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Initial.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.profile_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Locality.readings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.spatial
