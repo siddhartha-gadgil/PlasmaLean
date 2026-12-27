@@ -4740,44 +4740,48 @@ $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
 (\lean{MovingGraphRelJumpLocal}{weighted}).
 
 \paragraph{One winding for the reacting cells and spatial pulses.}
-\lean{MovingGraphRelMildFamily}{coil_smoothed} retains the launch,
+\lean{MovingGraphRelGatePulse}{coil_controlled} retains the launch,
 profiles and ideal wall of \lean{MovingGraphRelKineticWall}{coil_kinetic}.
-For every $L>0$ the neutral launch samples both zones at factors
-$d,0.9d$ ($d>0$), with vacuum outside, common density and momentum
-caps and spatial radius $LR_0$ (\lean{MovingGraphRelLaunchTori}{torus_launch}).
-For each smoothing kernel, measurable radial rates and $\delta>0$,
-the same data admit a self-consistent spatial pulse on every prescribed
-finite interval. The net source combines angular jumps, exact D--T
-reactions with continuous uniformly Lipschitz activation in $[0,1]$
-and any admissible auxiliary term (\lean{MovingGraphRelMildPrepared}{Runs}).
-The auxiliary gain fixes zero, is continuous and uniformly Lipschitz,
-and satisfies the shifted box, fuel, charge and support bounds
-(\lean{MovingGraphRelMildTerm}{SourceTerm}).
+At every dilation $L>0$ it gives ten model time units of self-consistent
+evolution with initial densities $1,0.9$ and vacuum outside, reaction
+multiplier $0.01$ and symbolic charge unit $e$. The density cap and
+source momentum radius are chosen before the outer momentum window
+$F\ge m_\alpha+7000$, dilation, Maxwell kernel, measurable radial
+rates and angular step $\delta>0$
+(\lean{MovingGraphRelGatePulse}{ControlledBurn}).
+For general admissible auxiliary laws the smoothed construction also
+allows arbitrary finite duration (\lean{MovingGraphRelMildFamily}{coil_smoothed}).
 
-For each smoothed pulse let $H_i=\sqrt{m_i^2+|p|^2}$,
-$u$ denote the evolving Maxwell field and $S$ the net source
-excluding angular jumps. Testing along flights gives particle momentum
-change from Lorentz force and the full source, including jumps
-(\lean{MovingGraphRelBudgetWork}{momentum_budget}). The jumps preserve
-$H_i$ and the electric work cancels, giving
-$\frac d{dt}(\|u\|_2^2/2+\sum_i\int H_i f_i)=\sum_i\int H_i S_i$
-(\lean{MovingGraphRelBudgetDerivative}{energy_derivative}).
-The reaction contributes zero including rest energy
-(\lean{MovingGraphRelReactionConservation}{activated_energy}).
-For any positive multiplier \lean{MovingGraphRelMildUncontrolled}{SmoothedBurn.full}
-uses full activation and zero auxiliary terms for ten model time units.
-This gives no SI gain estimate.
+The common activation $\theta$ vanishes for windowed charged count
+$\ge4$, electron count $n\le0.6$ or electron mean kinetic energy $E$
+outside $(E_{\rm low}+1,E_{\rm high}-0.3)$ keV
+(\lean{MovingGraphRelGatePhysical}{physicalGate}).
+It multiplies the reaction, windowed fast helium transfer to ash at
+rate three and two electron resets. The helium window equals one
+on $[1500,6500]$ keV (\lean{MovingGraphRelGateWindows}{fast_plateau}).
+On the active set the unscaled reset rates are
+$C/[n(E-E_{\rm low})]$ and $D/[n(E_{\rm high}-E)]$.
+Here $D$ is the energy deposited by transfer after reserving
+$22.5$ keV per ash particle. The withdrawal $C$ combines radiation
+with cooling driven by the reaction and transfer pressure moments
+(\lean{MovingGraphRelGateLaw}{Sensors.law},
+\lean{MovingGraphRelGatePhysical}{removed}).
 
-Windowed helium transfer and two electron resets qualify for bounded
-continuous uniformly Lipschitz rates with bounded activated counts
-(\lean{MovingGraphRelTransferIntrinsic}{triple}). On the prescribed
-density box, the resets supply net electron power $\theta(D-C)$
-for activation $\theta$ and bounded nonnegative continuous heating $D$
-and cooling $C$ uniformly Lipschitz in the
-density, provided wherever $\theta\ne0$ the windowed electron count
-is bounded below by a positive constant and its mean kinetic energy
-lies in $[E_{\rm low}+1,E_{\rm high}-0.3]$ keV
-(\lean{MovingGraphRelTransferPhysical}{budget}).
+Testing along flights gives particle momentum change from Lorentz force
+and the full source including angular jumps
+(\lean{MovingGraphRelBudgetWork}{momentum_budget}).
+The jumps preserve $H_i=\sqrt{m_i^2+|p|^2}$, reactions conserve energy
+including rest mass, and electric work cancels. With $u$ the evolving
+Maxwell field, deposition cancels between helium and electron terms,
+giving
+\[
+ \frac d{dt}\left(\tfrac12\|u\|_2^2+\sum_i\int H_i f_i\right)
+ =-\int\theta C\,dx\le0 .
+\]
+The integrated identity holds on every prefix
+(\lean{MovingGraphRelGateBudgetSpace}{controlled_derivative},
+\lean{MovingGraphRelGateBudgetSpace}{controlled_balance}).
+These model units give no SI gain estimate.
 
 Throughout both ten-second homogeneous histories the five
 charged species together have zero charge and current and isotropic
@@ -4824,6 +4828,13 @@ population, release and deposition bounds. The launch is fixed.
 Off the interface strips, thermal phase measures, release and deposition
 match the cells and exterior vacuum. These data imply passing histories.
 
+Each smoothed pulse satisfies the interior weak equation on compact
+$C^1$ product tests $b(t,x)\psi(p)$
+(\lean{MovingGraphRelSpectrumReal}{real_slices}).
+In one cell, narrow convergence of both capped fuels on a momentum
+ball of radius $\ge62000$ and convergence of activation suffice to
+pass continuous momentum tests through the reaction
+(\lean{MovingGraphRelProductLimitSigned}{Narrow.activated_test}).
 With the localized weak jump law on a momentum ball, uniform phase
 and source bounds and weak moment convergence, continuous moments
 converge strongly in $L^2_{\rm loc}$ along one subsequence
@@ -4831,8 +4842,9 @@ converge strongly in $L^2_{\rm loc}$ along one subsequence
 Bounded local masses extend this to currents, reaction rates and
 daughter observables (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments},
 \lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-The calibrated controller, caps uniform in smoothing and $L$, and the
-unsmoothed spatial limit with these traces remain open in Lean.
+Lean still requires uniform momentum bounds, passage to the limit
+in the outer window, Maxwell smoothing and angular step, and a
+conversion to SI data.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
