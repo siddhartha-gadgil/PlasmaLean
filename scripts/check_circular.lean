@@ -309,6 +309,17 @@ import PlasmaLean.Design.CircularMovingGraphJointPressure
 import PlasmaLean.Design.CircularMovingGraphIncidentLoad
 import PlasmaLean.Design.CircularMovingGraphIncidentNeumannOperator
 import PlasmaLean.Design.CircularMovingGraphShellDirection
+import PlasmaLean.Design.CircularMovingGraphIncidentHarmonic
+import PlasmaLean.Design.CircularMovingGraphIncidentEvaluation
+import PlasmaLean.Design.CircularMovingGraphIncidentGreen
+import PlasmaLean.Design.CircularMovingGraphIncidentRegular
+import PlasmaLean.Design.CircularMovingGraphIncidentClassical
+import PlasmaLean.Design.CircularMovingGraphIndicatorPower
+import PlasmaLean.Design.CircularMovingGraphNormalOrder
+import PlasmaLean.Design.CircularMovingGraphRecoverGreenOrder
+import PlasmaLean.Design.CircularMovingGraphJetOrder
+import PlasmaLean.Design.CircularMovingGraphJetPower
+import PlasmaLean.Design.CircularMovingGraphPoissonOrder
 import PlasmaLean.Design.CircularMovingGraphShellControl
 import PlasmaLean.Design.CircularMovingGraphExteriorCurrent
 import PlasmaLean.Design.CircularMovingGraphExteriorNoFlux
@@ -2331,3 +2342,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_projected_change
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.FieldChange.projected
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.control_equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_harmonic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_evaluation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_classical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_green_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphJet.correct_order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.indicator_power
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.normal_trace_order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.recover_green_order
