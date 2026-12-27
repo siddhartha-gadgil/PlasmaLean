@@ -3617,6 +3617,7 @@ public import PlasmaLean.Design.CircularMovingGraphConePhaseVariation
 public import PlasmaLean.Design.CircularMovingGraphConePhaseCut
 public import PlasmaLean.Design.CircularMovingGraphConePhaseLimit
 public import PlasmaLean.Design.CircularMovingGraphConePhase
+public import PlasmaLean.Design.CircularMovingGraphCutRecord
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
