@@ -459,6 +459,9 @@ import PlasmaLean.Design.CircularMovingGraphRelReference
 import PlasmaLean.Design.CircularMovingGraphRelDevice
 import PlasmaLean.Design.CircularMovingGraphMaxwellGroup
 import PlasmaLean.Design.CircularMovingGraphCutSISources
+import PlasmaLean.Design.CircularMovingGraphMaxwellGroupEnergy
+import PlasmaLean.Design.CircularMovingGraphRelStationarySystem
+import PlasmaLean.Design.CircularMovingGraphVelocityAverageStream
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3173,3 +3176,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.balances
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.thermal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.local_laws
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.free_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.forced_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.propagate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.energy_int
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.weak_int
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.AngularRate.inverse_cube
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.RotationLaw.combined
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.SpeciesEquation.weak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.species_equations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.source_charge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.streaming_averaging
