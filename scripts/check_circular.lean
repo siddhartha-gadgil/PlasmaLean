@@ -501,6 +501,9 @@ import PlasmaLean.Design.CircularMovingGraphRelJumpQuotient
 import PlasmaLean.Design.CircularMovingGraphRelMildFeedback
 import PlasmaLean.Design.CircularMovingGraphRelJumpPairMix
 import PlasmaLean.Design.CircularMovingGraphRelMildGauss
+import PlasmaLean.Design.CircularMovingGraphRelBackgroundFamily
+import PlasmaLean.Design.CircularMovingGraphRelReactionActivation
+import PlasmaLean.Design.CircularMovingGraphRelMildFiber
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3311,3 +3314,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Evolution.gauss
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Species.momentum_history
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Species.charge_continuity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelBackground.spatial_background
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.Reaction.shifted_gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Conserves.rotate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Evolution.fuel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelFiber.lift_safe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelFiber.local_lip
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.FiberConsumes.lift
