@@ -4820,36 +4820,38 @@ For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots.
 Angular integration by parts rewrites the drift of the $r^{-1}$ floor.
 Young's inequality controls this term, unequal rates and angular test
-derivatives before removing the smoothing. For $\alpha_i>0$ and fixed
-$0<\eta\le1$, \lean{MovingGraphRelColumnPairedRecover}{Absorption.both_bounds}
-then gives the integrated inequality on the original density, source
-and launch. It transfers the logarithmic dissipation budget to each
-admissible pair test (\texttt{Test}) dominated by the product kernel
-envelope with either radial weight (\texttt{Dominated}).
+derivatives before removing the smoothing. For $C^1$ seeds and
+$0<\eta\le\epsilon\le1$, \lean{MovingGraphRelColumnMultiplierIssued}{Multiplier.issued}
+gives the integrated test inequality on the original density with the
+physical source and all three launch jumps. Positive rates admit the
+smoothed electric correction and either weight. Zero rates use the
+plain unit weight.
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
 For $0<\eta\le c\epsilon$ strict subluminality bounds the weighted
 space-time deviation in each front strip of width $O(\eta)$ by
 $O(\eta^2)$, canceling both inverse powers.
-\lean{MovingGraphRelColumnKatoLaw}{Kato.exists_law} removes smoothing
-and restores the omitted momentum ball for radial $C^1$ comparators
-compactly supported in momentum, including collisionless slots.
-With exterior agreement the discrepancy inequality gives the strip
-bound (\lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}).
-Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
+For the two pressure steps with $T=10$, $Z>20$ and the common
+momentum cap, \lean{MovingGraphRelColumnKatoInventoryInterfaces}{Kato.interfaces}
+uses the actual exterior inventories and vacuum in this comparison.
+On the same planar solutions \lean{MovingGraphRelColumnStripInterfaces}{FrontPair.interfaces}
+gives (11) for both fronts and all six species, with constant cost
+for the unit weight and logarithmic cost for the inverse quadratic weight.
 Splitting a shift through a ball about its midpoint bounds each
-$w$-weighted $L^1$ increment of length $\le\eta\le\epsilon$ by
-a constant times its product-kernel average
-(\lean{MovingGraphRelColumnModulusProduct}{productKernel_control}).
+weighted $L^1$ increment of length $\le\eta$ by a constant times its
+product-kernel average (\lean{MovingGraphRelColumnVariationDirection}{Slot.directional}).
+The same average controls the scaled kernel derivative
+(\lean{MovingGraphRelColumnVariationKernel}{derivative_control}).
 For positive inverse-cube scattering, smoothing the two free steps
 and the Lipschitz driven field approximates $q_iE$ with error
 $O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
 $\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
 the adjoint bound (10), now checked for the planar solution
 (\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-Fitting the adjoint to the pair test hypotheses, supplying the physical
-comparators and closing the source and variation estimates remain informal.
+The reaction estimate and cutoff transport needed to apply Gr\"onwall
+and send $\eta$ to zero at fixed $\epsilon$ remain informal, as do
+the resulting (M9) and weak--strong uniqueness argument.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
