@@ -58,7 +58,7 @@ theorem Depletion.continuous_eventRate (d : Depletion μ ν q S k u v) :
 
 /-- The clamped forcing gives two-sided derivatives at the pulse endpoints.
 On the pulse the convolution solves the original scalar inventory equation. -/
-private theorem reservoir (a : ℝ) (p : 0 ≤ S) {F : ℝ → ℝ}
+theorem reservoir_exists (a : ℝ) (p : 0 ≤ S) {F : ℝ → ℝ}
     (c : ContinuousOn F (Icc 0 S)) :
     ∃ f : ℝ → ℝ, f 0 = 0 ∧ Continuous f ∧
       ∀ t ∈ Icc 0 S, HasDerivAt f (F t - a * f t) t := by
@@ -99,11 +99,11 @@ theorem Depletion.exists_cell (d : Depletion μ ν q S k u v)
     (fun z => by
       rw [Real.norm_eq_abs, abs_of_nonneg (by linarith [(birth z).1] : 0 ≤ H z)]
       exact (birth z).2)
-  obtain ⟨b,b0,_,db⟩ := reservoir 0 d.duration.1 cR
-  obtain ⟨lost,l0,_,dl⟩ := reservoir 0 d.duration.1 cL
-  obtain ⟨fast,f0,cf,df⟩ := reservoir 4 d.duration.1 cR
-  obtain ⟨stock,s0,_,ds⟩ := reservoir 4 d.duration.1 cP
-  obtain ⟨ash,a0,_,da⟩ := reservoir 1 d.duration.1
+  obtain ⟨b,b0,_,db⟩ := reservoir_exists 0 d.duration.1 cR
+  obtain ⟨lost,l0,_,dl⟩ := reservoir_exists 0 d.duration.1 cL
+  obtain ⟨fast,f0,cf,df⟩ := reservoir_exists 4 d.duration.1 cR
+  obtain ⟨stock,s0,_,ds⟩ := reservoir_exists 4 d.duration.1 cP
+  obtain ⟨ash,a0,_,da⟩ := reservoir_exists 1 d.duration.1
     (show ContinuousOn (fun t => 4*fast t) (Icc 0 S) from (continuous_const.mul cf).continuousOn)
   let x := fun t => State.mk (b t) (fast t) (ash t) (stock t) (lost t) (R t) (P t) (L t) (100*q)
   refine ⟨x,d,first,second,cost,daughter,birth,fun _ _ => rfl,fun _ _ => rfl,fun _ _ => rfl,

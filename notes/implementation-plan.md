@@ -7856,6 +7856,12 @@ The [Gaussian change of variables](https://github.com/siddhartha-gadgil/PlasmaLe
 
 The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 28,822 project declarations across 3,432 modules.
 
+### 27 December 2026 — Construct the relativistic fast energy stock with an all-prefix deposit reserve
+
+The [rescaling](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelReserve.lean) by 0.767 applies the survival estimate to the excess of relativistic alpha birth energy over 3500 keV. The [stock and power proof](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelReservePower.lean) constructs the rate-three energy reservoir and bounds the difference between 3500 times the event count and cumulative deposition below by 0.0111 times elapsed seconds, conditional on launch moments and hazard bounds.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 28,828 project declarations across 3,434 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
