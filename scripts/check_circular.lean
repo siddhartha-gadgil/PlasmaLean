@@ -423,6 +423,8 @@ import PlasmaLean.Design.CircularMovingGraphCutResolution
 import PlasmaLean.Design.CircularMovingGraphPlanar
 import PlasmaLean.Design.CircularMovingGraphCutFluxTrace
 import PlasmaLean.Design.CircularMovingGraphCone
+import PlasmaLean.Design.CircularMovingGraphRelEventGain
+import PlasmaLean.Design.CircularMovingGraphRelThermalController
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2964,3 +2966,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.singular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.singular_cut
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.gradient_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Q_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.release_gap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.EventLedger.reject_literal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.EventLedger.energy_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.EventLedger.alpha_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.EventLedger.performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.EventLedger.physical_gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.sharp_diagnostics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.PressureStock.pressure_gap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.KineticProfile.strict
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.PressureStock.preparation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.cooling_margin
