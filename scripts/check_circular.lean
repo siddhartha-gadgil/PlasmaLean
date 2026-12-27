@@ -419,6 +419,7 @@ import PlasmaLean.Design.CircularMovingGraphWallCommon
 import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
 import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialFamily
+import PlasmaLean.Design.CircularMovingGraphCutResolution
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2935,3 +2936,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.SpatialErrors.absorbed_gain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.reference_transfer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.reject_zero_release
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_observations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.resolved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.positive_input
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.design_counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.occupied_counts
