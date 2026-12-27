@@ -300,6 +300,11 @@ import PlasmaLean.Design.CircularMovingGraphIncidentPressure
 import PlasmaLean.Design.CircularMovingGraphJointControl
 import PlasmaLean.Design.CircularMovingGraphWeakOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorOperator
+import PlasmaLean.Design.CircularMovingGraphExteriorObservation
+import PlasmaLean.Design.CircularMovingGraphTraceOperator
+import PlasmaLean.Design.CircularMovingGraphMeasurementOperator
+import PlasmaLean.Design.CircularMovingGraphTangentOperator
+import PlasmaLean.Design.CircularMovingGraphRebuildOperator
 import PlasmaLean.Design.CircularMovingGraphActiveOperator
 import PlasmaLean.Design.CircularMovingOrbitResponseOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorSum
@@ -2285,3 +2290,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Presented.response_operator
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.exterior_operator
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.active_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.exterior_observation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.trace_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.measurement_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.tangent_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.rebuild_operator
