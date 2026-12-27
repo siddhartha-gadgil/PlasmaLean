@@ -4588,13 +4588,18 @@ starts with the same stepped field and zero electric field. The neutral
 radial launch carries no current. Both sheets are released at once.
 Only the winding current is maintained. Maxwell's equations use the
 actual particle current $\sum_s q_s\int \nabla K_s(p) f_s\,dp$ and full
-charge. For $L^2$ data and $g\in L^1_tL^2_x$ the whole-space Maxwell
-field satisfies work balance (\lean{MovingGraphMaxwellGroupEnergy}{energy_int})
-and preserves both divergence constraints under charge continuity
-(\lean{MovingGraphMaxwellGroupDivergence}{propagate}).
-On concentric balls shrinking at unit speed its $L^2$ norm is at most
-the initial local norm plus the time integral of the local norm of $g$
-(\lean{MovingGraphMaxwellGroupForcedCone}{finite_speed_forced}).
+charge. For $L^2$ data and $L^1_tL^2_x$ forcing, Maxwell evolution
+satisfies work balance and propagates the constraints under charge
+continuity. At fixed smoothing, \lean{MovingGraphMaxwellSmoothCoupled}{Kernel.coupled}
+closes the field equation given a continuous causal response from
+smoothed field histories to continuous $L^1_x$ current histories
+with uniform norm bound and common compact support. Delay gives
+successive solutions and compactness gives a fixed point. The same
+even smooth kernel acts on field and current, preserving the work
+pairing and, under compatible initial data and continuity, smoothed
+Gauss law (\lean{MovingGraphMaxwellSmoothGradient}{coupled_gauss}).
+Constructing this kinetic response remains open in Lean.
+
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
@@ -4609,69 +4614,59 @@ triangles bound transverse currents by the weak energy flux. This uses
 the subluminal dispersion estimate, energy and charge budgets, transport
 of both transverse modes and the longitudinal Gauss and mean identities.
 
-For bounded rates the six-rotation generator on $C^2$ tests tends
-locally uniformly to $\nu\Delta_\omega$
-(\lean{MovingGraphAngleTestUniform}{uniform}). For measurable
-$0\le\nu(p)\le M/|p|^3$ off zero, opposite rotations give an
-$O(|p|^{-2})$ majorant, yielding $L^1$ convergence on balls and
-passage against bounded weak-star convergent densities
-(\lean{MovingGraphAngleTestWeak}{strong}, \lean{MovingGraphAngleTest}{weak_star}).
-For inverse-cube angular scattering, multiply
-$w=(\epsilon^2+|p|^2)^{-1}$ by $1-\chi q w\,p\cdot E^*/\nu$
-with $\chi=1$ near zero. The angular generator on the linear harmonic
-cancels the singular electric drift. For differentiable paths under
-the cutoff and coefficient bounds, \lean{MovingGraphCompensatedGenerator}{generator_bound} gives
-the pointwise estimate (M23) and \lean{MovingGraphCompensated}{integrated}
-bounds the gradient cost on a fixed momentum ball with bounded density
-by $O(1+|\log\epsilon|)$.
+For measurable $0\le\nu(p)\le M/|p|^3$ off zero, opposite rotations
+on $C^2$ tests give an integrable $O(|p|^{-2})$ majorant and permit
+weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
+For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
+the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
+Angular diffusion cancels the singular electric drift. Under the
+bounds of (M23) the gradient cost against bounded densities grows
+only logarithmically (\lean{MovingGraphCompensated}{integrated}).
 
-From ordinary and singular weighted weak tests, wedge support,
-the momentum cutoff bound and the spherical retarded inequality,
-\lean{MovingGraphConePhase}{spherical_phase} derives both phase
-estimates of N-471 (M24) and proves coincidence almost everywhere.
-Tangential integration leaves one logarithm, allowing Osgood comparison.
-For discrepancies dominated by a weak balance with
-$|F|\le vU$, $v<1$, plus planar and uniform errors,
-\lean{MovingGraphLateralWindow}{Lateral.uniform} proves (M27).
-The backward cone integrals tend to zero in essential supremum if
-the initial and source $L^1$ errors, planar $L^1$ error and uniform
-remainder vanish uniformly over centres.
-For a retarded inequality with bounded-range absolutely continuous
-probability kernels, an exponential spatial weight and Gr\"onwall's
-inequality transfer local uniform smallness of a globally bounded
-error to the driven field in essential supremum
-(\lean{MovingGraphDrivenUniform}{local_limit}).
-For stopping times $t_j\le S$, uniformly bounded field estimates
-$e_j$ and $P>P_0+QSB$ with $Q,B\ge0$,
-\lean{MovingGraphDriven}{fixed_cap} gives
-$P_0+Q\int_0^{t_j}e_j(s)\,ds<P$ eventually, provided persistent excess
-above $B$ on earlier intervals yields such a translated comparison. Extracting
-the translates and verifying the error decomposition and retarded
-inequality for the kinetic solutions remain paper arguments.
+Given the weighted phase tests, wedge support, momentum cutoff
+estimate and spherical retarded inequality, tangential integration
+and Osgood comparison give equality almost everywhere
+(\lean{MovingGraphConePhase}{spherical_phase}).
+Subluminal flux control with uniformly vanishing cone errors gives
+(M27) (\lean{MovingGraphLateralWindow}{uniform}). A spatial weight
+and Gr\"onwall then control the driven field. For bounded stopped
+estimates $e_j$ with $t_j\le S$, \lean{MovingGraphDriven}{fixed_cap}
+gives $P_0+Q\int_0^{t_j}e_j<P$ eventually if $P>P_0+QSB$,
+$Q,B\ge0$ and persistent excess over $B$ yields the required
+translated comparisons. Extracting these and proving their bounds
+for the kinetic solutions remain paper arguments.
 
-Beyond distance $t$ from both sheets the fields stay fixed and the
-populations follow their homogeneous histories. The waves miss the
-coils and wall. The affected volume $O_S(L^2)$ gives cumulative error
-$O_S(t/L)$ per initial electron. Subtracting directed energy and
-$K-m|\nabla K|^2/2$ gives the measured heat.
+At fixed momentum cap take an initially stationary Maxwell patch
+$B_R(a)$. On $B_{r-t}(a)$ let $D_r(t)$ be the sum of a bounded phase
+discrepancy and the $L^2$ norm of the field change. Assume the local
+forcing norm is bounded by $K$ times the phase discrepancy at radius
+$r+h$, and the phase discrepancy by
+$e+K\int_0^t D_{r+h}(s)\,ds$. Finite propagation gives
+$D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$
+(\lean{MovingGraphWaveZoneCoupled}{Coupled.estimate}).
+Weighting by $\exp(-4Kt)$ halves the inherited bound at each step,
+costing $h$ in radius. Thus $D_r\to0$ uniformly in time for $r<R$
+as $e,h\to0$ with fixed bounds. A weak $L^2$ phase trace controlled
+by the same discrepancy then equals the reference almost everywhere
+(\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
+
+In N-471 disturbances stay within distance $t$ of the sheets,
+missing coils and wall. Their $O_S(L^2)$ volume gives cumulative
+error $O_S(t/L)$ per initial electron.
 
 For N-469, \lean{MovingGraphCutWallFamily}{coil_tested_retained}
 combines wall stability and the conditional test on one winding.
-At large scale, \lean{MovingGraphCutReadout}{readout} uses fixed cuts
-and unit cubes, weak balance laws, bounded densities and speeds,
-integrable powers, plant safety and matching to the homogeneous
-states away from the sheets.
-The outer cut encloses the current support, permitting zero outward
-rates. On each clipped cube the directed correction
-$2\bar v\cdot p-n|\bar v|^2$ uses the full cube mean and the clipped
-moments $p,n$. Its variation remains controlled through vacuum, giving
-centred energy and a signed correction rate. Under weak Gauss law,
-\lean{MovingGraphCutProjection}{Readout.project} also identifies the
-electric diagnostic as weak normal flux per unit perimeter, namely
-enclosed charge divided by permittivity and perimeter. With $50$ keV
-preparation per electron and no electrical credit, absorbed gain exceeds
-$16.33$ (\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
-N-471 supplies the kinetic argument on paper.
+Given bounded densities and speeds, weak balances, integrable powers,
+plant safety and matching away from the sheets, fixed cuts and cubes
+give the readings. The outer cut encloses the current support.
+On each clipped cube the directed correction
+$2\bar v\cdot p-n|\bar v|^2$ uses the full mean and clipped moments.
+Its variation stays controlled through vacuum. Under Gauss law the
+electric reading is weak normal flux per unit perimeter
+(\lean{MovingGraphCutProjection}{Readout.project}).
+With $50$ keV preparation per electron and zero electrical credit,
+absorbed gain exceeds $16.33$
+(\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
 
 \paragraph{Relativistic release.}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
@@ -4753,13 +4748,17 @@ population, release and deposition bounds. The launch is fixed.
 Off the interface strips, thermal phase measures, release and deposition
 match the cells and exterior vacuum. These data imply passing histories.
 
-For smooth tests away from zero,
-\lean{MovingGraphVelocityAverageWeak}{jump_compact} gives strong
-$L^2$ subsequential compactness of averages under the localized weak
-jump law, compact support, momentum cap and uniform $L^1,L^2$ density
-and $L^2$ source bounds. Spatial existence and these estimates remain
-paper arguments. With cooling and isolated storage the $O(t/L)$
-error preserves both gains above $16$ for large $L$.
+Under the localized weak jump law on a momentum ball, uniform
+phase and source bounds and weak moment convergence,
+\lean{MovingGraphVelocityAverageMoments}{kinetic_moments} gives a common
+subsequence with strong local $L^2$ convergence for all continuous
+moment tests. Bounded local masses give the same convergence for
+currents (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments}),
+accepted reaction rates and both daughter observables
+(\lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
+Spatial existence and verification of these bounds, comparisons and
+traces remain paper arguments. With cooling and isolated storage
+the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
 \paragraph{Freezing the two fields at one point.}
