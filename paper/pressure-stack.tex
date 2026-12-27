@@ -3995,6 +3995,23 @@ $1-r^2\ge2\gamma h/(1+2\gamma h)$ gives
 \]
 for any test vector $w$ (\lean{MovingGraphOUKickDual}{ouKick_dual}).
 
+At fixed speed, average the six rotations through $\pm b$ about the three
+coordinate axes. For a nonnegative angular density $f$ of finite entropy
+$H(f)=\int h(f,1)\,d\omega$, mass $0<n<\infty$ and moment
+$j=\int\omega f\,d\omega$, the mixture $P_b f$ satisfies
+\[
+ H(f)-H(P_b f)\ge (1-\alpha^2)|j|^2/(2n),\qquad
+ \alpha=(1+2\cos b)/3 .
+\]
+Indeed the drop averages the relative entropies of the rotated densities
+against the mixture. Pinsker bounds the variance of their moments, whose
+mean is $\alpha j$ and whose lengths are $|j|$
+(\lean{MovingGraphAngularPinsker}{angular_pinsker} and
+\lean{MovingGraphAngularSphere}{sphere_drop}).
+For $b=\min(1,\sqrt{6\nu h})$, $\nu\ge0$, the coefficient
+$(1-\alpha^2)/(2h)$ tends to $2\nu$ as $h\downarrow0$
+(\lean{MovingGraphAngularStep}{angular_limit}).
+
 \paragraph{One absorbing flight with electric feedback.}
 Take countably many positive-mass species starting in an open vessel with
 the wall charts of \lean{MovingGraphGrazing}{regular_ae}. Assume integrable
