@@ -3057,6 +3057,12 @@ public import PlasmaLean.Design.CircularMovingGraphInteriorLaunch
 public import PlasmaLean.Design.CircularMovingGraphInteriorHits
 public import PlasmaLean.Design.CircularMovingGraphCoreFlow
 public import PlasmaLean.Design.CircularMovingGraphCoilHits
+public import PlasmaLean.Design.CircularMovingGraphCoreStrength
+public import PlasmaLean.Design.CircularMovingGraphCoilStrength
+public import PlasmaLean.Design.CircularMovingGraphInteriorLift
+public import PlasmaLean.Design.CircularMovingGraphInteriorCone
+public import PlasmaLean.Design.CircularMovingGraphInteriorHit
+public import PlasmaLean.Design.CircularMovingGraphInteriorDisks
 public import PlasmaLean.Design.CircularMovingGraphVacuumInterior
 public import PlasmaLean.Design.CircularMovingGraphInteriorTwist
 public import PlasmaLean.Design.CircularMovingGraphIncidentHarmonic

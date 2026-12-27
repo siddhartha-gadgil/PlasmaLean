@@ -331,6 +331,12 @@ import PlasmaLean.Design.CircularMovingGraphCoreRepresentation
 import PlasmaLean.Design.CircularMovingGraphCoreKernel
 import PlasmaLean.Design.CircularMovingGraphCoilDynamics
 import PlasmaLean.Design.CircularMovingGraphCoilHits
+import PlasmaLean.Design.CircularMovingGraphCoilStrength
+import PlasmaLean.Design.CircularMovingGraphCoreStrength
+import PlasmaLean.Design.CircularMovingGraphInteriorLift
+import PlasmaLean.Design.CircularMovingGraphInteriorCone
+import PlasmaLean.Design.CircularMovingGraphInteriorHit
+import PlasmaLean.Design.CircularMovingGraphInteriorDisks
 import PlasmaLean.Design.CircularMovingGraphCoreFlow
 import PlasmaLean.Design.CircularMovingGraphDiskReturn
 import PlasmaLean.Design.CircularMovingGraphInteriorAction
@@ -2426,3 +2432,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_hits
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.disk_intersection
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_launch_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_strength
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.core_strength
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CoreStrength.not_axisymmetric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.return_lift_c1
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.uniform_hit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.intersection_trial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.perturbed_disks
