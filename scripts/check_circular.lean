@@ -385,6 +385,9 @@ import PlasmaLean.Design.CircularMovingGraphBurnPanelLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnFuel
 import PlasmaLean.Design.CircularMovingGraphBurnEvolution
 import PlasmaLean.Design.CircularMovingGraphBurnBoschFactors
+import PlasmaLean.Design.CircularMovingGraphBurnBirthLaunch
+import PlasmaLean.Design.CircularMovingGraphBurnElectron
+import PlasmaLean.Design.CircularMovingGraphBurnBoschSums
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2777,3 +2780,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.exp_interval
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.weight_sq_bounds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.prefK_mono
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.BirthMass.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.BirthMass.power_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Cell.electrons
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.check_sound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.covered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.scalar_sums
