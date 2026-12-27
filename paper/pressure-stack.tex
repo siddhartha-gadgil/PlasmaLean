@@ -4498,7 +4498,7 @@ Together these measurements give absorbed gain at least $13$ for one
 spatial history. The kinetic construction and its identification with
 the Lean inputs remain informal.
 
-\paragraph{Retaining helium (paper proof).}
+\paragraph{Retaining helium.}
 For $0.9n_*\le n\le n_*$, \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/87ab15672de029a2d695d73e77e7f50bb73820bc/notes/theory/circular-retained-helium.md}{N-469, \S\S1--5}
 replaces the cooling schedule by a
 local law. All helium stays, all transferred kinetic
@@ -4507,10 +4507,13 @@ extraction vanish. Write $Y$ for local alpha birth power and $B$ for
 gross free-free radiation. With $P=Y-L_f$, set the additional cooling
 to $C=(P-B)s(P-B)$, where the smooth switch rises from zero to one on
 $[0,1]$ in the normalized units. On the homogeneous histories it is fully
-on. The ten-second heat removal $B+C$ integrated per initial electron
-exceeds $159.65$ keV at fixed pressure, of which free-free radiation
-removes less than $16.2$ keV. The additional sink is indispensable
-under this energy balance. Its realization and electrical cost are open.
+on. \lean{MovingGraphBurnRetainPulse}{nominal_pulse} constructs the
+ten-second homogeneous solution at each density with a common launch
+temperature. \lean{MovingGraphBurnRetainCooling}{cooling_required}
+proves that total heat removal exceeds $159.65$ keV per initial electron.
+Free-free radiation accounts for at most $16.2$ keV, leaving over
+$143.45$ keV for the stipulated sink. Its realization and electrical
+cost are open.
 
 In the homogeneous calculation the fast stock satisfies
 $W'=Y-4W$, $W(0)=0$. Lean checks the relative-gate Maxwellian event
@@ -4525,11 +4528,19 @@ $0.043$ per second. For $T\in[15,15.01]$ keV, given depletion and the
 stock equation above, \lean{MovingGraphBurnCorrelationNominal}{nominal_deposit_sharp}
 proves $3500\int_0^t R-\int_0^t 4W\ge0.00074t$ on every pulse prefix.
 The stock exceeds $88.4tR(t)$ for $t>0$, while integrating survival
-weights bounds $\int_0^t(Y-3500R)$ by $88.2tR(t)$. Under the spatial and plant assumptions of N-468 the integrated
-rate errors cost $O(tL^{-1/2})$ per initial electron, preserving the
-margin even near zero. With $50$ keV startup the absorbed gain exceeds $16.34$ in
-the homogeneous model and $16$ for sufficiently large dilations.
-These comparisons give no electrical credit.
+weights bounds $\int_0^t(Y-3500R)$ by $88.2tR(t)$.
+
+Using the three electron profiles,
+\lean{MovingGraphBurnRetainPerformance}{homogeneous_retained}
+checks the two-layer performance target with zero auxiliary power
+and absorbed gain $16.34$ for $50$ keV startup per initial electron.
+\lean{MovingGraphBurnRetainJoint}{coil_retained} matches both pressure
+jumps and the measured volumes on one equilibrium. Plant safety remains
+an independent hypothesis. For the spatial pulse the paper argument
+of N-469 uses the assumptions of N-468. The integrated rate errors cost
+$O(tL^{-1/2})$ per initial electron, preserving the margin near zero.
+Absorbed gain exceeds $16$ for sufficiently large dilations.
+Neither comparison credits electrical output.
 
 \paragraph{Common choices for the two tests (paper proof).}
 N-470, \S\S6--7, uses the conductor of Section~\ref{stackenergy}.
@@ -4538,6 +4549,10 @@ face, then fix a parallel wall gap $b>0$ inside the protected region.
 Require $C^3$ accuracy of the outer face to control the parallel wall
 in $C^2$. Intersect the trace neighbourhood for stability with that for
 the two invariant tori before choosing one positive winding thickness.
+Lean verifies this order for open restrictions on the return, both
+graphs and four traces (\lean{MovingGraphBurnJoint}{coil_joint_select},
+\lean{MovingGraphBurnRetainJoint}{coil_retained_select}). The stability
+estimate for the corrected wall remains a paper proof.
 Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.
 Section~\ref{lineardynamics} therefore gives bounded unforced ideal
 evolution at each scale. This argument leaves the whole-exterior sign
