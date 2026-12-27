@@ -381,6 +381,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnGaussianMoments
 import PlasmaLean.Design.CircularMovingGraphBurnTruncate
 import PlasmaLean.Design.CircularMovingGraphBurnCalibrateSmooth
 import PlasmaLean.Design.CircularMovingGraphBurnPanel
+import PlasmaLean.Design.CircularMovingGraphBurnPanelLaunch
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2767,3 +2768,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.window_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.panel_moments
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.accepted_panels
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.panel_launch
