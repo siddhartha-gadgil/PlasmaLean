@@ -4706,14 +4706,15 @@ Given the weighted phase tests, wedge support, momentum cutoff
 estimate and spherical retarded inequality, tangential integration
 and Osgood comparison give equality almost everywhere
 (\lean{MovingGraphConePhase}{spherical_phase}).
-Subluminal flux control with uniformly vanishing cone errors gives
-(M27) (\lean{MovingGraphLateralWindow}{uniform}). A spatial weight
-and Gr\"onwall then control the driven field. For bounded stopped
-estimates $e_j$ with $t_j\le S$, \lean{MovingGraphDriven}{fixed_cap}
-gives $P_0+Q\int_0^{t_j}e_j<P$ eventually if $P>P_0+QSB$,
-$Q,B\ge0$ and persistent excess over $B$ yields the required
-translated comparisons. Extracting these and proving their bounds
-for the kinetic solutions remain paper arguments.
+For (M27) assume uniform bulk $L^1$ convergence on cylinders.
+Compare the nonnegative error with zero-data balances of speed $v<1$
+and bounded source $B$, up to planar errors of $L^1$ norm $\eta$.
+The lateral integral is $O((\text{bulk}/h+\eta+hB)/(1-v))$
+(\lean{MovingGraphRelRetardedTraceUniform}{Lateral.thin_uniform}).
+Choose $\eta$, then slab width $h$ given $B(\eta)$, then bulk tolerance.
+For $P>P_0+QSB_0$, \lean{MovingGraphDriven}{fixed_cap} requires
+translated comparisons at persistent excess over $B_0$. These
+comparisons remain informal.
 
 On a stationary patch $B_R(a)$ let $D_r(t)$ sum the phase and field
 $L^2$ errors on $B_{r-t}(a)$. Assume a continuous mild phase difference
@@ -4917,14 +4918,16 @@ By (M8) the field bound $B_P$ ensures every run reaches
 $S=\min\{10,(P-P_*)/(1+\|q\|_\infty B_P)\}>0$
 (\lean{MovingGraphRelRetardedLifetime}{StoppedRun.lifetime},
 \lean{MovingGraphRelRetardedShort}{ControlledBurn.short}).
-At fixed $L$, particles stay within $LR_0+S$ for launch radius
-$LR_0$. Their $L^1_tL^2_x$ current drives a continuous $L^2$ Maxwell
-history $U$. Strong convergence on interior prefixes
-(\lean{MovingGraphRelGlobalEnergyFixed}{StoppedRun.global_energy_solution})
-makes $W(t)+\|U(t)\|_2^2/2+\int_0^t D(s)\,ds$ constant on $[0,S]$
-for a continuous representative $W$ of particle energy and nonnegative
-integrable whole-space cooling $D$. The field energy omits the winding
-and its cross term (\lean{MovingGraphRelRetardedEnergy}{RawEnergy}).
+At fixed $L$, let $U$ be the continuous $L^2$ Maxwell history,
+$W$ the continuous scalar representative of particle energy including
+rest energy and $D\ge0$ the integrable whole-space cooling.
+Then $W(t)+\|V(t)\|_2^2/2+\int_0^t D(s)\,ds$ is constant on $[0,S]$
+for both $V=U$ and $V=U+(0,H_L)$
+(\lean{MovingGraphRelRetardedEnergy}{RawEnergy},
+\lean{MovingGraphRelRetardedCoilEnergy}{CoilEnergy}).
+At large dilation the launch cone stays clear of the conductors.
+Finite propagation and $\operatorname{curl}H_L=0$ there preserve
+the winding cross term (\lean{MovingGraphRelGlobalEnergyTotal}{WallData.total_energy}).
 
 For $L_n\to\infty$, translation by $y_n$ with $y_n/L_n\to z$
 gives a subsequential constant or planar launch with incident field
@@ -4955,8 +4958,7 @@ Strong local field convergence controls the Lorentz term
 \lean{MovingGraphRelCapTransportWeak}{weak_stream}).
 For almost every $T$ general tests give the same formula with
 $\langle f(T),\phi(T)\rangle$ on the left
-(\lean{MovingGraphRelRetardedWhole}{WholePulse}). The endpoint
-energy identity concerns the scalar representative alone.
+(\lean{MovingGraphRelRetardedWhole}{WholePulse}).
 At fixed cap a bounded launch discrepancy in a strip of width $d$
 costs $O(d+h)$ at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
 Identifying the planar comparison, ten-unit survival and spatial
