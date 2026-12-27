@@ -3385,6 +3385,11 @@ public import PlasmaLean.Design.CircularMovingGraphBurnBoschChannel
 public import PlasmaLean.Design.CircularMovingGraphBurnBoschPulse
 public import PlasmaLean.Design.CircularMovingGraphBurnPlasma
 public import PlasmaLean.Design.CircularMovingGraphBurnBoschNominal
+public import PlasmaLean.Design.CircularMovingGraphBurnContract
+public import PlasmaLean.Design.CircularMovingGraphBurnContractHistory
+public import PlasmaLean.Design.CircularMovingGraphBurnContractLimits
+public import PlasmaLean.Design.CircularMovingGraphBurnContractLayer
+public import PlasmaLean.Design.CircularMovingGraphBurnContractPulse
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
