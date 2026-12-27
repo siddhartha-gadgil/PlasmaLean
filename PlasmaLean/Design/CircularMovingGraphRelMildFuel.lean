@@ -35,7 +35,8 @@ variable {m q pm k p D}
   {ρ M N C : ℝ} {S : Set (Fin 6)} {F : ℝ → Total → Total} {K : ℝ≥0}
   {f : ℝ → Total} {x₀ : Total} {u : History T} {u₀ : MaxwellGroup.State}
 
-theorem Evolution.fuel (e : Evolution m q pm k p D ρ M N F x₀ u₀ u f)
+theorem fuel_extended (e : Solves (flights m q pm k p D 1 u) ρ (extendGain p M N F) x₀ T f)
+    (i : Box M x₀)
     (b : Safe F K T ρ M N) (w : Consumes S C T ρ M N F)
     (c : 0 ≤ C) (a : Capped S C x₀) (t : ℝ) (ht : t ∈ Icc 0 T) :
     Capped S C (f t) := by
@@ -43,8 +44,6 @@ theorem Evolution.fuel (e : Evolution m q pm k p D ρ M N F x₀ u₀ u f)
   have G := b.extend p
   have H := G.clipOnly S C
   obtain ⟨v,r⟩ := solve H g p ρ x₀
-  have i := e.box 0 ⟨le_rfl,p⟩
-  rw [e.equation.initial g p,zero_mul,add_zero] at i
   have l (s : ℝ) (hs : s ∈ Icc 0 T) : Box (M+s*N) (v s) :=
     r.box g (preserves_box m q pm k p D 1 u) H i
       (fun _ hj => b.bounded p hj _) hs
@@ -63,7 +62,17 @@ theorem Evolution.fuel (e : Evolution m q pm k p D ρ M N F x₀ u₀ u f)
     intro j hj
     dsimp only
     rw [(y j (uIcc_subset_Icc ⟨le_rfl,p⟩ hs hj)).fix]
-  rw [e.extended.unique G g j ht]
+  rw [e.unique G g j ht]
   exact y t ht
+
+theorem Evolution.fuel (e : Evolution m q pm k p D ρ M N F x₀ u₀ u f)
+    (b : Safe F K T ρ M N) (w : Consumes S C T ρ M N F)
+    (c : 0 ≤ C) (a : Capped S C x₀) (t : ℝ) (ht : t ∈ Icc 0 T) :
+    Capped S C (f t) := by
+  have g := streams m q pm k p D 1 ENNReal.one_ne_top u
+  have i := e.box 0 ⟨le_rfl,p⟩
+  rw [e.equation.initial g p,zero_mul,add_zero] at i
+  exact fuel_extended (m:=m) (q:=q) (pm:=pm) (k:=k) (p:=p) (D:=D) (u:=u)
+    e.extended i b w c a t ht
 
 end PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild

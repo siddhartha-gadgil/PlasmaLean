@@ -20,12 +20,23 @@ variable {q m : Fin 6 → ℝ} {T ρ M N P R δ : ℝ} {G : ℝ → Cell → Cel
     {x₀ : Total} {u₀ : MaxwellGroup.State} {u : History T} {f : ℝ → Total}
     (r : Pulse a h m pm k p D δ R x₀ u₀ u f)
 
+section
+variable {Q₁ Q₂ : Flight.Field} (w₀ : KineticPath a h m pm p Q₁ Q₂ δ x₀ f)
+
+include w₀
+
+theorem KineticPath.spatial_cont :
+    Continuous (fun t => a.spatial t (f t) - ρ • f t) := by
+  have l := RelFiber.lift_gain ENNReal.one_ne_top a.joint a.lip a.zero T
+  exact (l.along w₀.cont).sub (w₀.cont.const_smul ρ)
+
+end
+
 include r
 
 theorem spatial_cont :
-    Continuous (fun t => a.spatial t (f t) - ρ • f t) := by
-  have l := RelFiber.lift_gain ENNReal.one_ne_top a.joint a.lip a.zero T
-  exact (l.along r.evolution.equation.cont).sub (r.evolution.equation.cont.const_smul ρ)
+    Continuous (fun t => a.spatial t (f t) - ρ • f t) :=
+  r.kineticPath.spatial_cont
 
 /-- Every smoothed pulse realizes the localized velocity-averaging equation,
 with the signed net reaction and all three force channels on a common time slab. -/

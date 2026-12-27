@@ -22,15 +22,18 @@ variable {q m : Fin 6 → ℝ} {T ρ M N P R δ : ℝ} {G : ℝ → Cell → Cel
 
 open Average (Spacetime jumps)
 
-include r in
-theorem joint_real (i : Fin 6) {F A : XP → ℝ}
+section
+variable {Q₁ Q₂ : Flight.Field} (w₀ : KineticPath a h m pm p Q₁ Q₂ δ x₀ f)
+
+include w₀ in
+theorem KineticPath.joint_real (i : Fin 6) {F A : XP → ℝ}
     (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
     (fi : Integrable F volume) (ai : Integrable A volume)
     {b : Spacetime → ℝ} {ψ : Space → ℝ} (c : ContDiff ℝ 1 b) (d : ContDiff ℝ 1 ψ)
     (cb : HasCompactSupport b) (cp : HasCompactSupport ψ) (sub : tsupport b ⊆ slab T) :
     ((∫ z : XP, A z * (b z.1 * ψ z.2)) +
      (∫ z : XP, F z * (b z.1 * jumps (rate i) δ ψ z.2))) +
-     (∫ z : XP, F z * streamWeight (m i) (q i) (E k p u) (B k p D u) b ψ z) = 0 := by
+     (∫ z : XP, F z * streamWeight (m i) (q i) Q₁ Q₂ b ψ z) = 0 := by
   have off (z : XP) (h : z.1 ∉ slab T) : b z.1 = 0 :=
     image_eq_zero_of_notMem_tsupport (fun j => h (sub j))
   obtain ⟨u₁,v₁⟩ := ra.fubini p (fun z h => by rw [off z h,zero_mul])
@@ -40,9 +43,22 @@ theorem joint_real (i : Fin 6) {F A : XP → ℝ}
   have l (z : XP) (h : z.1 ∉ slab T) : fderiv ℝ b z.1 = 0 :=
     image_eq_zero_of_notMem_tsupport (fun j => h (sub (tsupport_fderiv_subset ℝ j)))
   obtain ⟨u₃,v₃⟩ := ri.fubini p (fun z h => by simp [streamWeight,off z h,l z h])
-    (stream_int fi (pm i) (q i) (E k p u) (B k p D u) c d cb cp)
+    (stream_int fi (pm i) (q i) Q₁ Q₂ c d cb cp)
   rw [← v₁,← v₂,← v₃,← intervalIntegral.integral_add u₁ u₂,
     ← intervalIntegral.integral_add (u₁.add u₂) u₃]
-  exact r.real_slices i c d cb cp sub
+  exact w₀.real_slices i c d cb cp sub
+
+end
+
+include r in
+theorem joint_real (i : Fin 6) {F A : XP → ℝ}
+    (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
+    (fi : Integrable F volume) (ai : Integrable A volume)
+    {b : Spacetime → ℝ} {ψ : Space → ℝ} (c : ContDiff ℝ 1 b) (d : ContDiff ℝ 1 ψ)
+    (cb : HasCompactSupport b) (cp : HasCompactSupport ψ) (sub : tsupport b ⊆ slab T) :
+    ((∫ z : XP, A z * (b z.1 * ψ z.2)) +
+     (∫ z : XP, F z * (b z.1 * jumps (rate i) δ ψ z.2))) +
+     (∫ z : XP, F z * streamWeight (m i) (q i) (E k p u) (B k p D u) b ψ z) = 0 :=
+  r.kineticPath.joint_real i ri ra fi ai c d cb cp sub
 
 end PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse

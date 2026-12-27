@@ -598,6 +598,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnMix
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceUniformCone
 import PlasmaLean.Design.CircularMovingGraphRelColumnIdentify
 import PlasmaLean.Design.CircularMovingGraphRelColumnControl
+import PlasmaLean.Design.CircularMovingGraphRelColumnPath
+import PlasmaLean.Design.CircularMovingGraphRelColumnDescentStopped
+import PlasmaLean.Design.CircularMovingGraphRelColumnFreeSquare
+import PlasmaLean.Design.CircularMovingGraphRelColumnWeak
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3597,3 +3601,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.control
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.compact_driven
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.identified_compact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.KineticPath.run_extract
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.KineticPath.throughout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.KineticPath.sample
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.fuel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.path
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.field_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.FlatDensity.descend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Symmetric.of_stops
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.incoming_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.weak_signal

@@ -49,9 +49,9 @@ variable {K : Set Spacetime} {S L C : ℝ} {T : ℕ → ℝ} {s : Sensors} {P : 
 /-- Bounds and all tested limits on the entire exhausted slab. Each
 density is defined by zero after its own endpoint, and the limit uses
 the common momentum stop. -/
-theorem Observations.throughout
-    (r : ∀ n, Mild.Pulse (a n) h m pm (k n) (p n) (D n) (δ n) (R n) (x₀ n) (u₀ n) (u n) (f n))
-    (box : ∀ n, M n + T n*N n ≤ s.v.M) (fuel : ∀ n, M n ≤ P.A)
+theorem Observations.throughout_of_caps
+    (bound : ∀ n t, t ∈ Icc 0 (T n) → Box s.v.M (f n t))
+    (fuel : ∀ n t, t ∈ Icc 0 (T n) → Capped fuels P.A (f n t))
     (reach : ∀ d < S, ∀ᶠ n in atTop, d ≤ T n) (hz : StrictMono z)
     (mf : ∀ i n, Measurable (Function.uncurry (F i n)))
     (ri : ∀ i n, Mild.Pulse.Represents (T n) i (f n) (Function.uncurry (F i n)))
@@ -76,22 +76,37 @@ theorem Observations.throughout
   · intro i n
     apply b i n s.v.mp
     intro t d
-    have l := ((r (z n)).evolution.box t d).mono
-      ((add_le_add_right (mul_le_mul_of_nonneg_right d.2 (a (z n)).safe.growth) _).trans
-        (box (z n)))
+    have l := bound (z n) t d
     filter_upwards [Measure.ae_ae_of_ae_prod l] with x y
     exact species_ae y i
   · intro i e n
     apply b i n P.hA
     intro t d
-    filter_upwards [Measure.ae_ae_of_ae_prod ((r (z n)).fuel t d)] with x y
+    filter_upwards [Measure.ae_ae_of_ae_prod (fuel (z n) t d)] with x y
     filter_upwards [species_ae y i] with l m
-    exact ⟨(m e).1,(m e).2.trans (fuel (z n))⟩
+    exact m e
   intro i
   filter_upwards with y
   have d := (v i).2 y.1 y.2
   rw [Real.norm_of_nonneg d.1]
   exact d.2
+
+theorem Observations.throughout
+    (r : ∀ n, Mild.Pulse (a n) h m pm (k n) (p n) (D n) (δ n) (R n) (x₀ n) (u₀ n) (u n) (f n))
+    (box : ∀ n, M n + T n*N n ≤ s.v.M) (fuel : ∀ n, M n ≤ P.A)
+    (reach : ∀ d < S, ∀ᶠ n in atTop, d ≤ T n) (hz : StrictMono z)
+    (mf : ∀ i n, Measurable (Function.uncurry (F i n)))
+    (ri : ∀ i n, Mild.Pulse.Represents (T n) i (f n) (Function.uncurry (F i n)))
+    (v : ∀ i, Mild.Pulse.LimitBox C (g i))
+    (w : ∀ᵐ x ∂volume.restrict (Mild.Pulse.slab S), Mild.Pulse.TestsAt L (centered F c z) g x) :
+    Observations (volume.restrict (Mild.Pulse.slab S)) P s L C (aligned T F c z) g := by
+  apply Observations.throughout_of_caps _ _ reach hz mf ri v w
+  · intro n t ht
+    exact ((r n).evolution.box t ht).mono
+      ((add_le_add_right (mul_le_mul_of_nonneg_right ht.2 (a n).safe.growth) _).trans (box n))
+  intro n t ht
+  filter_upwards [(r n).fuel t ht] with y b i
+  exact ⟨(b i).1,(b i).2.trans (fuel n)⟩
 
 end Reaction
 

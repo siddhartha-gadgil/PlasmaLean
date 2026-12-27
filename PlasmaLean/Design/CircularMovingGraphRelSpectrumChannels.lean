@@ -98,18 +98,21 @@ variable {q m : Fin 6 → ℝ} {T ρ M N P R δ : ℝ} {G : ℝ → Cell → Cel
     {x₀ : Total} {u₀ : MaxwellGroup.State} {u : History T} {f : ℝ → Total}
     (r : Pulse a h m pm k p D δ R x₀ u₀ u f)
 
-include r in
-theorem real_channels (i : Fin 6)
+section
+variable {Q₁ Q₂ : Flight.Field} (w₀ : KineticPath a h m pm p Q₁ Q₂ δ x₀ f)
+
+include w₀ in
+theorem KineticPath.real_channels (i : Fin 6)
     (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
     (fi : Integrable F volume) (ai : Integrable A volume)
     (c : ContDiff ℝ 1 b) (d : ContDiff ℝ 1 ψ)
     (cb : HasCompactSupport b) (cp : HasCompactSupport ψ) (sub : tsupport b ⊆ slab T) :
     (∫ z, lhs (m i) F b ψ z) =
-    ∑ j, ∫ z, rhs F A (phaseForce (m i) (q i) (E k p u) (B k p D u)) (rate i) δ b ψ j z := by
-  have eq := r.joint_real i ri ra fi ai c d cb cp sub
+    ∑ j, ∫ z, rhs F A (phaseForce (m i) (q i) Q₁ Q₂) (rate i) δ b ψ j z := by
+  have eq := w₀.joint_real i ri ra fi ai c d cb cp sub
   rw [← integral_finsetSum _ (fun j _ => rhs_int fi ai (pm i) _ _ _ (h i) δ c d cb cp j)]
   apply sub_eq_zero.mp
-  rw [← integral_sub (lhs_int fi (pm i) D c d cb cp)
+  rw [← integral_sub (lhs_int fi (pm i) Q₁ c d cb cp)
     (integrable_finsetSum _ (fun j _ => rhs_int fi ai (pm i) _ _ _ (h i) δ c d cb cp j))]
   have la := product_int ai c.continuous d.continuous cb cp
   have lb := jumps_int fi c.continuous d.continuous cb cp (h i) δ
@@ -119,5 +122,17 @@ theorem real_channels (i : Fin 6)
   filter_upwards with z
   simp only [rhs_sum,lhs,streamWeight,Pi.add_apply]
   ring
+
+end
+
+include r in
+theorem real_channels (i : Fin 6)
+    (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
+    (fi : Integrable F volume) (ai : Integrable A volume)
+    (c : ContDiff ℝ 1 b) (d : ContDiff ℝ 1 ψ)
+    (cb : HasCompactSupport b) (cp : HasCompactSupport ψ) (sub : tsupport b ⊆ slab T) :
+    (∫ z, lhs (m i) F b ψ z) =
+    ∑ j, ∫ z, rhs F A (phaseForce (m i) (q i) (E k p u) (B k p D u)) (rate i) δ b ψ j z :=
+  r.kineticPath.real_channels i ri ra fi ai c d cb cp sub
 
 end PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse

@@ -57,8 +57,11 @@ variable {q m : Fin 6 → ℝ} {T ρ M N P R δ : ℝ} {G : ℝ → Cell → Cel
     {x₀ : Total} {u₀ : MaxwellGroup.State} {u : History T} {f : ℝ → Total}
     (r : Pulse a h m pm k p D δ R x₀ u₀ u f)
 
-include r in
-theorem density_bounds (i : Fin 6) {F A : XP → ℝ}
+section
+variable {Q₁ Q₂ : Flight.Field} (w₀ : KineticPath a h m pm p Q₁ Q₂ δ x₀ f)
+
+include w₀ in
+theorem KineticPath.density_bounds (i : Fin 6) {F A : XP → ℝ}
     (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
     (mf : Measurable F) (ma : Measurable A)
     {χ : Spacetime → ℂ} (sub : tsupport χ ⊆ slab T) (L : ℝ)
@@ -66,13 +69,13 @@ theorem density_bounds (i : Fin 6) {F A : XP → ℝ}
     BoundedBox χ L C (fun z => F z) ∧
     ∀ Y ch, BoundedBox χ L C
       (clippedChannels (fun j z => (coefficient F A Y j z : ℂ)) ch) := by
-  have bf := ri.box mf (C:=C) (fun t ht => Eventually.mono (r.evolution.box t ht) (fun _ hz => by
+  have bf := ri.box mf (C:=C) (fun t ht => Eventually.mono (w₀.box t ht) (fun _ hz => by
     rw [Real.norm_of_nonneg hz.1]
     exact hz.2.trans ((add_le_add_right (mul_le_mul_of_nonneg_right ht.2 a.safe.growth) M).trans j))) sub L
   have ba : BoundedBox χ L C (fun z => A z) := by
     apply ra.box ma _ sub
     intro t ht
-    have d := r.evolution.box t ht
+    have d := w₀.box t ht
     have b := (RelFiber.lift_safe ENNReal.one_ne_top a.joint a.lip a.zero a.safe).gain t ht _ d
     filter_upwards [d,b,Lp.coeFn_sub (a.spatial t (f t)) (ρ • f t),Lp.coeFn_smul ρ (f t)]
       with z h₁ h₂ d₁ d₂
@@ -92,5 +95,18 @@ theorem density_bounds (i : Fin 6) {F A : XP → ℝ}
   · exact neg bf
   exact ⟨measurable_const,Eventually.of_forall fun _ _ => by
     change ‖(0:ℂ)‖ ≤ C; rw [norm_zero]; exact (add_nonneg a.safe.start.le (mul_nonneg p a.safe.growth)).trans j⟩
+
+end
+
+include r in
+theorem density_bounds (i : Fin 6) {F A : XP → ℝ}
+    (ri : Represents T i f F) (ra : Represents T i (fun t => a.spatial t (f t) - ρ • f t) A)
+    (mf : Measurable F) (ma : Measurable A)
+    {χ : Spacetime → ℂ} (sub : tsupport χ ⊆ slab T) (L : ℝ)
+    {C : ℝ} (j : M+T*N ≤ C) (l : ρ*(M+T*N)+N ≤ C) :
+    BoundedBox χ L C (fun z => F z) ∧
+    ∀ Y ch, BoundedBox χ L C
+      (clippedChannels (fun j z => (coefficient F A Y j z : ℂ)) ch) :=
+  r.kineticPath.density_bounds i ri ra mf ma sub L j l
 
 end PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse
