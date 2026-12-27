@@ -368,6 +368,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilMesh
 import PlasmaLean.Design.CircularMovingGraphCellFluxEnergy
 import PlasmaLean.Design.CircularMovingGraphGasPitch
 import PlasmaLean.Design.CircularMovingGraphModalWorkGram
+import PlasmaLean.Design.CircularMovingGraphGasLaunchCoil
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2717,3 +2718,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.gram_law
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.response_lower
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.work_bootstrap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.gasMax_tensor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cellGas_finite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.gasLaunch_neutral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.pressure_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.TraceVacuum.pressure_mesh
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_dt_mesh
