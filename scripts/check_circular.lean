@@ -581,6 +581,13 @@ import PlasmaLean.Design.CircularMovingGraphPlanarFieldEnergy
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceBalance
 import PlasmaLean.Design.CircularMovingGraphRelColumnMomentum
 import PlasmaLean.Design.CircularMovingGraphRelColumnSlab
+import PlasmaLean.Design.CircularMovingGraphPlanarRaw
+import PlasmaLean.Design.CircularMovingGraphPlanarProbe
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceKato
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceSquare
+import PlasmaLean.Design.CircularMovingGraphRelColumnBand
+import PlasmaLean.Design.CircularMovingGraphRelColumnDAlembert
+import PlasmaLean.Design.CircularMovingGraphRelColumnTrace
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3552,3 +3559,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.momentum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Slab.transverse
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Slab.local_drive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.Packed.source
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.raw_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.weight_action
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.kato
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.square_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Model.normal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.dalembert
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.slab
