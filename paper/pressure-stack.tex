@@ -3433,6 +3433,35 @@ For a common control volume $D_0$ satisfying the layer bound, let $N_i(T)$ denot
 \]
 Indeed the electron deficit and the combined ion deficit both lie between zero and the same upper bound. Their difference gives the estimate of \lean{MovingGraphChargeTriple}{charge_budget}. This controls net charge from time zero. Instantaneous ambipolarity and a self-consistent electric field remain open.
 
+\paragraph{The contribution of mean motion to the energy balance.}
+Take an energy budget on a control volume $D$ over $[0,H]$ as above and normalize to an initial raw energy density $e_0\ge0$. Set $E_0=e_0|D|$. At a turn time use the distribution just after the kick. With the local moments $E,m,N$ defined above put
+\[
+ J(T)=\frac{e_0}{M_1}\int_D\frac{|m|^2}{N}\,dx,\qquad
+ W(T)=\frac{e_0}{M_1}\int_D\left(E-\frac{|m|^2}{N}\right)\,dx .
+\]
+Here $J$ measures the energy in the mean motion and $W$ the centered thermal energy. Write $R(T)$ for the signed cumulative outward change in raw energy with the same normalization. Then
+\[
+ W(T)+J(T)+R(T)=E_0,\qquad
+ 0\le J(T)\le\frac{\delta^2}{1-\delta}E_0,\qquad
+ 0\le E_0-W(T)\le\frac{\delta}{1-\delta}E_0 .
+\]
+Indeed the missing momentum bound gives the middle estimate after integration. Splitting the raw inventory into its local moments and using $0\le R(T)\le\delta E_0$ proves the rest. See \lean{MovingGraphBulkEnergy}{MomentFloors.bulk_integral}, \lean{MovingGraphBulkIntegral}{forward_local} and \lean{MovingGraphBulkPulse}{FlightBudget.thermal_balance}.
+
+There is a regularity issue in differentiating this identity. At each kick the surviving fraction $f(v)$ is replaced by $(f(v)+f(-v))/2$. Number and raw energy are unchanged, momentum becomes zero and, wherever the incoming number is positive, centered energy increases by the former energy in the mean motion. This is \lean{MovingGraphKickEnergy}{kick_energy}. Thus one must allow for jumps in $J$. Under the additional assumption that $J$ is absolutely continuous on $[0,H]$, the raw outward rate plus $J'$ gives a centered pulse rate with integral $E_0-W(T)$ by \lean{MovingGraphBulkRate}{FlightBudget.thermal_rate}, since $J(0)=0$. Absolute continuity of $J$ has not been proved for the reversal process.
+
+\paragraph{A rate for the time average.}
+Without that extra assumption, choose any $w>0$ and $P\ge0$ with $P+w\le H$. Define
+\[
+ \overline W_w(T)=\frac1w\int_T^{T+w}W(s)\,ds,\qquad
+ r_w(t)=\frac{W(t)-W(t+w)}{w}.
+\]
+The survival fraction is jointly measurable in time and phase space, and \lean{MovingGraphJointTime}{energy_measurable} gives measurability of $W$. Since $W$ is bounded, translation of the integral gives for $0\le T\le P$
+\[
+ \int_0^T r_w(t)\,dt=\overline W_w(0)-\overline W_w(T),\qquad
+ \left|\int_0^T r_w(t)\,dt\right|\le\frac{\delta}{1-\delta}E_0 .
+\]
+Both averages belong to $[(1-\delta/(1-\delta))E_0,E_0]$. See \lean{MovingGraphAverageRate}{average_rate} and \lean{MovingGraphAverageThermal}{FlightBudget.average_thermal}. The comparison starts with the first window average. The rate uses the future value at $t+w$, so the last possible time for its argument is $H-w$. This gives an averaged inventory balance without identifying a microscopic heat flux.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
@@ -3463,6 +3492,15 @@ Take real trigonometric polynomial heights $h,k$ with coefficients $a_m,b_m$. Pu
  \sum_m r_m s_m\le C\mu\mathcal Q+N\sum_{r_m<N}s_m .
 \]
 Indeed the shifted half-order bound controls the left side by the negative pressure pairing plus a multiple of $\sum_m s_m$. The extra term comes from replacing normal work by weighted mass. Its coefficient is bounded by compactness and Parseval, by \lean{MovingGraphIdealTrace}{shift_bound}. Choose $N$ large enough to absorb the part with $r_m\ge N$ into half the left side. This gives \lean{MovingGraphIdealTrace}{trace_garding}. Polynomial traces admit harmonic shape fields, so the projection inequality gives \lean{MovingGraphIdealTrace}{ideal_garding}. In particular, if both traces vanish on a common finite band of modes, the exact quadratic energy is nonnegative and controls their squared half-order norms by \lean{MovingGraphIdealTrace}{ideal_high}. Coupling to the low modes and transfer of the estimate to the displaced interfaces of the finite-coil equilibrium remain open.
+
+\paragraph{Uniform independence on the realized interfaces.}
+One geometric ingredient does pass to the moving interfaces. In \lean{MovingGraphCoilTransverse}{coil_equilibrium_transverse} the same finite-coil equilibrium has the protected interior inventories and a constant $b>0$ such that, on each pressure interface, the normalized fields $A,B$ on its two sides satisfy
+\[
+ b\|u\|\le\|u_1A(q)+u_2B(q)\|\qquad(q,u\in\mathbb R^2).
+\]
+At the reference surfaces the minimum for unit $u$ on the compact angular cell is positive by independence. Uniform perturbations preserve a positive lower bound. Thus \lean{MovingGraphIdealTraceGap}{near_trace_gap} provides an admissible trace neighbourhood for the coil construction. The same $b$ works for every sufficiently small tube radius in the construction. With amplitude $\ell$ the physical bound is $\ell b$ by \lean{MovingGraphIdealTraceSymbol}{physical_gaps}.
+
+For a periodic $C^2$ parametrization $X$, write $DX(q)U=A(q)$ and $DX(q)V=B(q)$. The uniform upper bound on $\|DX\|$ gives a lower bound on the map with columns $U,V$. By duality $|p(U)|+|p(V)|\ge C\|p\|$ for every angular covector $p$, with $C>0$ uniform in $q$, by \lean{MovingGraphIdealTraceSymbol}{TraceGap.uniform_symbol}. This controls the two tangential directions. The high-frequency energy inequality above remains a result on the reference pair.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
