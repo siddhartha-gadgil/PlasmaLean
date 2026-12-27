@@ -3004,6 +3004,10 @@ public import PlasmaLean.Design.CircularMovingGraphTangentOperator
 public import PlasmaLean.Design.CircularMovingGraphExteriorObservation
 public import PlasmaLean.Design.CircularMovingGraphExteriorIncrement
 public import PlasmaLean.Design.CircularMovingGraphIncidentFamily
+public import PlasmaLean.Design.CircularMovingGraphExteriorCurrent
+public import PlasmaLean.Design.CircularMovingGraphExteriorNoFlux
+public import PlasmaLean.Design.CircularMovingGraphExteriorRecovery
+public import PlasmaLean.Design.CircularMovingGraphIncidentRealization
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected

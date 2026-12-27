@@ -149,6 +149,19 @@ private theorem pair_limit (J : BoundaryCurrent m i) {g : ℕ → Space → Spac
   · filter_upwards with q
     exact (lim _).inner tendsto_const_nhds
 
+/-- Exterior currents against twice differentiable tests. -/
+theorem BoundaryCurrent.Represents.exterior_two {v : gradientSpace (core i.R i.z)ᶜ}
+    {J : BoundaryCurrent m i} (r : J.Represents v)
+    (oi : i.Outward (core i.R i.z)) (axis : circle 0 ∈ core i.R i.z)
+    (ci : IsCompact (closure (core i.R i.z)))
+    {A : Space → Space} (ca : ContDiff ℝ 2 A) (ka : HasCompactSupport A) :
+    (∫ x in (core i.R i.z)ᶜ, ⟪fieldCurl A x,v.val x⟫) = J.pair A := by
+  obtain ⟨g,B,M,ib,hg,lim,der⟩ := mollify_vector ca ka
+  have vol := curl_limit v ib (fun n => (hg n).1) (fun n => (hg n).2.2.2) der
+  have surf := pair_limit J (fun n => (hg n).1) (fun n => (hg n).2.2.1) lim
+  exact tendsto_nhds_unique vol (surf.congr' (Eventually.of_forall fun n =>
+    (r.exterior oi axis ci (hg n).1 (hg n).2.1).symm))
+
 /-- Four oriented surface currents represent the three volume gradients
 against all compactly supported C² vector tests. -/
 theorem angular_currents_two

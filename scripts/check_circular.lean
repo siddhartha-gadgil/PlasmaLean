@@ -302,6 +302,10 @@ import PlasmaLean.Design.CircularMovingGraphWeakOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorOperator
 import PlasmaLean.Design.CircularMovingGraphExteriorObservation
 import PlasmaLean.Design.CircularMovingGraphIncidentFamily
+import PlasmaLean.Design.CircularMovingGraphIncidentRealization
+import PlasmaLean.Design.CircularMovingGraphExteriorCurrent
+import PlasmaLean.Design.CircularMovingGraphExteriorNoFlux
+import PlasmaLean.Design.CircularMovingGraphExteriorRecovery
 import PlasmaLean.Design.CircularMovingGraphExteriorIncrement
 import PlasmaLean.Design.CircularMovingGraphTraceOperator
 import PlasmaLean.Design.CircularMovingGraphMeasurementOperator
@@ -2300,3 +2304,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.incident_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_increment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.uniform_transport_primitive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.realized_incident_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SharpCoordinates.moved_exterior_current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_no_flux_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.RegularMove.recover_exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.BoundaryCurrent.Represents.exterior_two

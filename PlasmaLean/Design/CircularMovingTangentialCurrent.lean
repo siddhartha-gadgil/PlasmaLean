@@ -117,7 +117,7 @@ private theorem tangent_flux {σ : ℝ} (hσ : |σ| = 1)
     ori,real_inner_smul_right,← mul_assoc,← mul_assoc,← sq,← sq_abs,hσ]
   ring
 
-private theorem make_current (i : CurvedFace) {f g : Label}
+theorem make_current (i : CurvedFace) {f g : Label}
     (cf : ContDiff ℝ m f) (pf : Periodic f) (cg : ContDiff ℝ m g) (pg : Periodic g)
     (tf : TangentialTrace U (coordinate i (1,0))) (tg : TangentialTrace U (coordinate i (0,1)))
     (ef : ∀ k, realLoad f k = tf.coeff k v) (eg : ∀ k, realLoad g k = tg.coeff k v) :
