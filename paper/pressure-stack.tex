@@ -4805,16 +4805,16 @@ and almost every $t<S$,
 Unit weights throughout remove the logarithm. The bounded positive
 rates of N-471, \S12, use its separate argument.
 
-Mollify $z,p$ at widths $a\delta,\delta$. Lean gives Lipschitz
-time representatives and the chain rule for two such moments even
-when their exceptional sets differ
-(\lean{MovingGraphRelColumnAverageTrace}{local_trace},
-\lean{MovingGraphRelColumnTimeChainTest}{Trace.entropy}).
-On annuli the transport and rotation kernel differences have zero
-mean (\lean{MovingGraphRelColumnDivergence}{commutator_zero},
-\lean{MovingGraphRelColumnAngularMean}{rectangle_angular_mean}).
-The paper bounds the jump commutator by $O(a)$ as $\delta\downarrow0$,
-then lets $a\downarrow0$.
+Mollify $z,p$ at widths $a\delta,\delta$. For inverse-cube rates
+Lean gives the planar time trace with its launch and source at every
+center $|p|\ge2\delta$ (\lean{MovingGraphRelColumnConvectionTrace}{Change.signal_trace}).
+Two traces may have different exceptional sets
+(\lean{MovingGraphRelColumnTimeChainTest}{Trace.entropy}).
+On compact annuli the angular commutator vanishes in $L^2$ at fixed
+$0<a\le1$ (\lean{MovingGraphRelColumnTranslateAngular}{Translate.angular_cube}).
+For the localized smoothed equation, \lean{MovingGraphRelColumnSquareParts}{Change.square_parts}
+integrates the square identity by parts at fixed time. The paper bounds
+the drift jump error by $O(a)$ as $\delta\downarrow0$, then lets $a\downarrow0$.
 For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots. Joint rotations
 preserve the kernel. The second derivative in $d$ is at most $r$, so unequal
@@ -4824,9 +4824,14 @@ scalar inequality). The first spherical harmonic controls radial drift.
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
-In each front strip the weighted
-space-time deviation from the exterior profile is $O(\eta^2)$ by
-strict subluminality. This pays for both inverse powers of $\eta$.
+For $0<\eta\le c\epsilon$ strict subluminality bounds the weighted
+space-time deviation in each front strip of width $O(\eta)$ by
+$O(\eta^2)$, canceling both inverse powers. Given exterior agreement
+with a measurable profile, \lean{MovingGraphRelColumnFrontRealized}{Front.realized}
+and \lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}
+still require \lean{MovingGraphRelColumnFront}{Front.Kato}, the
+one-point absolute discrepancy inequality against nonnegative product
+tests radial in momentum, with bounded launch and residual terms.
 Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
 Splitting a shift through a ball about its midpoint bounds each
 $w$-weighted $L^1$ increment of length $\le\eta\le\epsilon$ by
