@@ -167,7 +167,8 @@ scripts/setup.sh --no-build        # elan if missing, the pinned toolchain, the 
 lake build PlasmaLean.Kernel.Equilibrium PlasmaLean.Sanity.Equilibrium
 ```
 
-For an integrated change, the standard checks are:
+Run the following checks locally for an integrated change. GitHub Actions does not build
+the Lean project or run the axiom audit because the build exceeds runner capacity.
 
 ```sh
 lake build
