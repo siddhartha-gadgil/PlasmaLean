@@ -4097,7 +4097,7 @@ If the norms on the right and $\|P(t)\|$ are $O(\sqrt\Lambda)$ whenever
 $\|e\|_2^2\le M\Lambda$, with constants independent of $M$, continuity
 closes the bound for sufficiently large $M$
 (\lean{MovingGraphModalWorkBootstrap}{work_bootstrap}).
-The response and these estimates for kinetic solutions remain hypotheses.
+Lean treats the kinetic response and the bounds on these norms as hypotheses.
 
 \paragraph{Absorption with self-consistent electric field (paper proofs).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/49e65ad8dd349cb310951fbafe6053ca22a3194d/notes/theory/circular-absorbing-vpfp.md}{N-459, Theorems 1--4}
@@ -4158,8 +4158,54 @@ over internal regions and time subintervals. Lean derives the cutoff
 limit and bound in (E8) given the source-free weak balance, entropy,
 field energy, reference moment and launch bounds
 (\lean{MovingGraphCellFluxEnergy}{signed_flux}). The signed flux allows
-cancellation and leaves smallness of internal first-exit energy open.
-The estimates require no magnetic geometry. They establish neither magnetic
+cancellation. For full Poisson feedback a small bound on nonnegative
+internal first-exit energy remains open.
+
+\paragraph{Fixed electric modes (paper proof).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/74ff1e4418637054c915a5e792104c8d576e4f90/notes/theory/circular-projected-work.md}{N-460, (W1)--(W2), (P1)--(P13) and (H1)--(H3)}
+treats the joint splitting solutions above with uniformly bounded $B_L$
+and fixed smooth grounded modes $\psi_i(x/L)$. Require every nonzero mode
+combination to have nonzero gradient on a set of positive measure occupied
+initially by charged species. With the neutral cell launch and collision
+lower bounds above, for either law or mixtures take $0<p<2$ and now set
+$\sigma=\sqrt S/L$, $\Lambda=a^2\sigma$. Then
+\[
+ \int_0^S\|E\|_\infty^2\,dt
+ + L^{-3}\sum_s\left(
+ \int_0^S\!\!\int_{LD}|q_s E|(|j_s[f_s]|+|j_s[g_s]|)\,dx\,dt
+ +\int e_s\,dG_s\right)=O(\Lambda).
+\]
+Here $g_s$ is the selected population and $G_s$ its first-exit measure.
+Thus even the unsigned heat at first exit is small at every prefix.
+Normalized wall and first-exit counts are $O(a\sigma)$.
+The mode condition makes the launch response positive definite.
+Entropy controls its perturbation, and testing momentum against the mode
+gradients closes the modal work estimate above. This kinetic argument
+and the following limits are informal. Constants depend on the mode space.
+
+For an angular species and $p<2/3$, the speed error is
+$O(\sqrt{S\Lambda})=o(1)$. Reversing the flights gives convergence to the
+cell Maxwellian in polynomially weighted essential supremum a distance
+$dL$ inside a cell, $d>0$. For the longer range $p<2$ assume
+$\nu\in C^1(0,\infty)$ and uniformly $C^1$ scaled magnetic fields in the
+buffered cell. At clearance $d_L$ with $d_L/\sqrt S\to\infty$,
+a backward corrector sums future electric coefficients against powers
+of the frozen mean velocity map. Its contraction on compact positive
+speed bands controls displacement and speed change without differentiating
+the electric field in time. Density and centered temperature in populated
+cores stay above their initial values minus $o(1)$ almost everywhere,
+uniformly in time. Two-sided bounds at fixed tolerance hold outside sets
+of stretched-exponentially small relative volume.
+
+For two-sided convergence throughout the buffered core in essential
+supremum, assume also $\nu\le C(1+r^{-3})$,
+$|\nu'|\le C(1+r)^k\nu^2$ for $k\ge0$ and uniform scaled $C^1$ magnetic bounds near
+the mode-gradient supports. Exponential estimates for crossing speed
+bands then control every polynomial velocity tail. With an initially
+empty collar of width $dL$ and the same magnetic regularity near the wall,
+peak incident kinetic heat flux of this species is $O_N(L^{-N})$ for
+every $N$ almost everywhere. For $p<2/3$ the empty collar and the speed
+estimate alone suffice under (W2). These results imply neither a magnetic
 advantage nor coupling to interface motion.
 
 \paragraph{Freezing the two fields at one point.}
