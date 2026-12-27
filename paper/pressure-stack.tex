@@ -4204,9 +4204,20 @@ buffered cell. At clearance $d_L$ with $d_L/\sqrt S\to\infty$,
 a backward corrector sums future electric coefficients against powers
 of the frozen mean velocity map. Its contraction on compact positive
 speed bands controls displacement and speed change without differentiating
-the electric field in time. Density and centered temperature in populated
-cores stay above their initial values minus $o(1)$ almost everywhere,
-uniformly in time. Two-sided bounds at fixed tolerance hold outside sets
+the electric field in time. The resulting convergence to the launch
+Maxwellian in $L^1$ on each fixed velocity ball (P11) is a paper proof.
+
+Lean checks the implication from (P11) to the floors (P2) for nonnegative
+uniformly bounded velocity densities of finite mass and second moment.
+For $0<\varepsilon<T$ compare the integral of
+$(|v-u|^2-3(T-\varepsilon)/m_s)f_s$ with its Maxwellian value.
+The density cap controls the negative part on the ball about $u$.
+The integral is nonnegative for all centers simultaneously, including
+the actual mean (\lean{MovingGraphGasFloorBound}{AngularSlice.all_centers}).
+Thus density and centered temperature in populated cores stay above
+their initial values minus $o(1)$ almost everywhere, uniformly in time
+(\lean{MovingGraphGasFloorLimit}{angular_floor_limit}).
+N-460 also gives two-sided bounds at fixed tolerance outside sets
 of stretched-exponentially small relative volume.
 
 For two-sided convergence throughout the buffered core in essential
@@ -4217,7 +4228,15 @@ bands then control every polynomial velocity tail. With an initially
 empty collar of width $dL$ and the same magnetic regularity near the wall,
 peak incident kinetic heat flux of this species is $O_N(L^{-N})$ for
 every $N$ almost everywhere. For $p<2/3$ the empty collar and the speed
-estimate alone suffice under (W2). These results imply neither a magnetic
+estimate alone suffice under (W2).
+
+The magnetic regularity here concerns the prescribed field. Smoothing
+after zero extension can create steep gradients at the wall. N-460
+freezes the prescribed field and integrates the approximation error
+along live reverse paths. The first-exit Jacobian and disjointness of
+different first hits bound this error in wall flux measure on bounded
+velocity sets by $C_L\|B^{(\ell)}-B_L\|_1$. One removes the approximation
+at fixed $L$ before dilation. These estimates imply neither a magnetic
 advantage nor coupling to interface motion.
 
 \paragraph{Freezing the two fields at one point.}
