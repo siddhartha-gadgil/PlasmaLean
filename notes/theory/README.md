@@ -264,6 +264,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Pressure-bearing stable core on the prescribed wall](../reasoning/2026-12-10-shaped-wall-equilibrium/README.md) (N-458). All-period ideal stability with a current sheet, pressure and current bounds, two winding surfaces and thermal operating limits.
 
+- [Absorbing kinetic evolution with grounded electric feedback](circular-absorbing-vpfp.md) (N-459). Weak solutions with initial pressure jumps, first exits from an internal torus and signed energy transport on growing time intervals. The continuum arguments are informal.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.

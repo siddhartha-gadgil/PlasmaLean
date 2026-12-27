@@ -7038,6 +7038,708 @@
     "text": "22 december 2026 — from a vacuum field to an incident dipole layer implementation plan"
   },
   {
+    "title": "26 December 2026 — Removing the solid chart from the pressure theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-removing-the-solid-chart-from-the-pressure-theorem",
+    "text": "26 december 2026 — removing the solid chart from the pressure theorem implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Recovering the vacuum collar from two surface currents",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-recovering-the-vacuum-collar-from-two-surface-currents",
+    "text": "26 december 2026 — recovering the vacuum collar from two surface currents implementation plan"
+  },
+  {
+    "title": "26 December 2026 — The incident field of the pressure stack",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-the-incident-field-of-the-pressure-stack",
+    "text": "26 december 2026 — the incident field of the pressure stack implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Removing the auxiliary Neumann problem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-removing-the-auxiliary-neumann-problem",
+    "text": "26 december 2026 — removing the auxiliary neumann problem implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Shape fields, symmetry and the energy solution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-shape-fields-symmetry-and-the-energy-solution",
+    "text": "26 december 2026 — shape fields, symmetry and the energy solution implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Testing pressure with weak dipole corrections",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-testing-pressure-with-weak-dipole-corrections",
+    "text": "26 december 2026 — testing pressure with weak dipole corrections implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Pointwise pressure equations from the moving magnetic traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-pointwise-pressure-equations-from-the-moving-magnetic-traces",
+    "text": "26 december 2026 — pointwise pressure equations from the moving magnetic traces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Equilibrium on the complement of the conductor tubes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-equilibrium-on-the-complement-of-the-conductor-tubes",
+    "text": "26 december 2026 — equilibrium on the complement of the conductor tubes implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Index zero from analytic estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-index-zero-from-analytic-estimates",
+    "text": "26 december 2026 — index zero from analytic estimates implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Pressure responses from control derivatives",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-pressure-responses-from-control-derivatives",
+    "text": "26 december 2026 — pressure responses from control derivatives implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Tests for the surface pressure pairing",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-tests-for-the-surface-pressure-pairing",
+    "text": "26 december 2026 — tests for the surface pressure pairing implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Frozen pressure modes and the variational criterion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-frozen-pressure-modes-and-the-variational-criterion",
+    "text": "26 december 2026 — frozen pressure modes and the variational criterion implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Energy of the shifted pressure operator",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-energy-of-the-shifted-pressure-operator",
+    "text": "26 december 2026 — energy of the shifted pressure operator implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Compact inclusion and the pressure multiplier",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-compact-inclusion-and-the-pressure-multiplier",
+    "text": "26 december 2026 — compact inclusion and the pressure multiplier implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Galerkin criterion for pressure regularity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-galerkin-criterion-for-pressure-regularity",
+    "text": "26 december 2026 — galerkin criterion for pressure regularity implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Derivative tests for the Galerkin bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-derivative-tests-for-the-galerkin-bound",
+    "text": "26 december 2026 — derivative tests for the galerkin bound implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Fourier estimates for the derivative tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-fourier-estimates-for-the-derivative-tests",
+    "text": "26 december 2026 — fourier estimates for the derivative tests implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Matrix decay from translated energy operators",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-matrix-decay-from-translated-energy-operators",
+    "text": "26 december 2026 — matrix decay from translated energy operators implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Control of angular derivatives by magnetic energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-control-of-angular-derivatives-by-magnetic-energy",
+    "text": "26 december 2026 — control of angular derivatives by magnetic energy implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Dual tests and the half-order energy bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-dual-tests-and-the-half-order-energy-bound",
+    "text": "26 december 2026 — dual tests and the half-order energy bound implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Smooth two-sided extensions of Fourier sums",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-smooth-two-sided-extensions-of-fourier-sums",
+    "text": "26 december 2026 — smooth two-sided extensions of fourier sums implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Uniform lifts on curved faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-uniform-lifts-on-curved-faces",
+    "text": "26 december 2026 — uniform lifts on curved faces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Uniform half-order coercivity on both curved faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-uniform-half-order-coercivity-on-both-curved-faces",
+    "text": "26 december 2026 — uniform half-order coercivity on both curved faces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Real trial coordinates and pressure loads",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-real-trial-coordinates-and-pressure-loads",
+    "text": "26 december 2026 — real trial coordinates and pressure loads implementation plan"
+  },
+  {
+    "title": "26 December 2026 — The Hilbert scale and its angular traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-the-hilbert-scale-and-its-angular-traces",
+    "text": "26 december 2026 — the hilbert scale and its angular traces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Separate surface spaces and coefficient recovery",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-separate-surface-spaces-and-coefficient-recovery",
+    "text": "26 december 2026 — separate surface spaces and coefficient recovery implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Equilibrium from spectral energy decay",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-equilibrium-from-spectral-energy-decay",
+    "text": "26 december 2026 — equilibrium from spectral energy decay implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Cartesian traces at the pressure order",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-cartesian-traces-at-the-pressure-order",
+    "text": "26 december 2026 — cartesian traces at the pressure order implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Two-sided control of the total energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-two-sided-control-of-the-total-energy",
+    "text": "26 december 2026 — two-sided control of the total energy implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Single modes, weak loads and angular translations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-single-modes-weak-loads-and-angular-translations",
+    "text": "26 december 2026 — single modes, weak loads and angular translations implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Real angular orbits and pulled energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-real-angular-orbits-and-pulled-energy",
+    "text": "26 december 2026 — real angular orbits and pulled energy implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Smooth loads in the completed gradient spaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-smooth-loads-in-the-completed-gradient-spaces",
+    "text": "26 december 2026 — smooth loads in the completed gradient spaces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Pressure estimates from the moving vacuum data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-pressure-estimates-from-the-moving-vacuum-data",
+    "text": "26 december 2026 — pressure estimates from the moving vacuum data implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Pressure differences under moving surface labels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-pressure-differences-under-moving-surface-labels",
+    "text": "26 december 2026 — pressure differences under moving surface labels implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Equilibrium on prescribed meridional graphs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-equilibrium-on-prescribed-meridional-graphs",
+    "text": "26 december 2026 — equilibrium on prescribed meridional graphs implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Simultaneous ambient deformation of the nested graphs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-simultaneous-ambient-deformation-of-the-nested-graphs",
+    "text": "26 december 2026 — simultaneous ambient deformation of the nested graphs implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Differentiating the weak correction for the actual graph metric",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-differentiating-the-weak-correction-for-the-actual-graph-metric",
+    "text": "26 december 2026 — differentiating the weak correction for the actual graph metric implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Tangential regularity of weak solutions under ambient translations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-tangential-regularity-of-weak-solutions-under-ambient-translations",
+    "text": "26 december 2026 — tangential regularity of weak solutions under ambient translations implementation plan"
+  },
+  {
+    "title": "26 December 2026 — The three weak Eulerian responses on the same moving graphs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-the-three-weak-eulerian-responses-on-the-same-moving-graphs",
+    "text": "26 december 2026 — the three weak eulerian responses on the same moving graphs implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Weak derivatives up to the interfaces and recovery of the four normal traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-weak-derivatives-up-to-the-interfaces-and-recovery-of-the-four-normal-traces",
+    "text": "26 december 2026 — weak derivatives up to the interfaces and recovery of the four normal traces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Linearized weak fields from face data and first Cartesian derivatives on all four sides",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-linearized-weak-fields-from-face-data-and-first-cartesian-derivatives-on-all-four-sides",
+    "text": "26 december 2026 — linearized weak fields from face data and first cartesian derivatives on all four sides implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Interior regularity by compact Newtonian tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-interior-regularity-by-compact-newtonian-tests",
+    "text": "26 december 2026 — interior regularity by compact newtonian tests implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Second Cartesian derivatives and boundary currents for weak shape fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-second-cartesian-derivatives-and-boundary-currents-for-weak-shape-fields",
+    "text": "26 december 2026 — second cartesian derivatives and boundary currents for weak shape fields implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Classical vector representatives through the boundary for all three weak shape fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-classical-vector-representatives-through-the-boundary-for-all-three-weak-shape-fields",
+    "text": "26 december 2026 — classical vector representatives through the boundary for all three weak shape fields implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Classical linearized vacuum response from the geometry of two faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-classical-linearized-vacuum-response-from-the-geometry-of-two-faces",
+    "text": "26 december 2026 — classical linearized vacuum response from the geometry of two faces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Construct the regular shell response in the equilibrium theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-construct-the-regular-shell-response-in-the-equilibrium-theorem",
+    "text": "26 december 2026 — construct the regular shell response in the equilibrium theorem implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Tangential currents for the nonlinear corrections",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-tangential-currents-for-the-nonlinear-corrections",
+    "text": "26 december 2026 — tangential currents for the nonlinear corrections implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Curl tests on displaced domains and smooth collar extensions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-curl-tests-on-displaced-domains-and-smooth-collar-extensions",
+    "text": "26 december 2026 — curl tests on displaced domains and smooth collar extensions implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Orientation and curl pairings for the actual small graphs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-orientation-and-curl-pairings-for-the-actual-small-graphs",
+    "text": "26 december 2026 — orientation and curl pairings for the actual small graphs implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Zero weak flux of the full fields on the displaced domains",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-zero-weak-flux-of-the-full-fields-on-the-displaced-domains",
+    "text": "26 december 2026 — zero weak flux of the full fields on the displaced domains implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Both weak vacuum identities for the full transported fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-both-weak-vacuum-identities-for-the-full-transported-fields",
+    "text": "26 december 2026 — both weak vacuum identities for the full transported fields implementation plan"
+  },
+  {
+    "title": "26 December 2026 — The physical weak solution uses the damped displacement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-the-physical-weak-solution-uses-the-damped-displacement",
+    "text": "26 december 2026 — the physical weak solution uses the damped displacement implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Matching the full current on a displaced interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-matching-the-full-current-on-a-displaced-interface",
+    "text": "26 december 2026 — matching the full current on a displaced interface implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Four angular derivatives with two weak Cartesian derivatives",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-four-angular-derivatives-with-two-weak-cartesian-derivatives",
+    "text": "26 december 2026 — four angular derivatives with two weak cartesian derivatives implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Classical representatives on compact physical windows",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-classical-representatives-on-compact-physical-windows",
+    "text": "26 december 2026 — classical representatives on compact physical windows implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Local classical vacuum fields tangent to both displaced interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-local-classical-vacuum-fields-tangent-to-both-displaced-interfaces",
+    "text": "26 december 2026 — local classical vacuum fields tangent to both displaced interfaces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Local stress balance and the exterior trace condition",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-local-stress-balance-and-the-exterior-trace-condition",
+    "text": "26 december 2026 — local stress balance and the exterior trace condition implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Finite energy transport and the exterior primitive",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-finite-energy-transport-and-the-exterior-primitive",
+    "text": "26 december 2026 — finite energy transport and the exterior primitive implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Global exterior realization for a fixed incident field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-global-exterior-realization-for-a-fixed-incident-field",
+    "text": "26 december 2026 — global exterior realization for a fixed incident field implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Reference corrections on a collar and order eighteen angular traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-reference-corrections-on-a-collar-and-order-eighteen-angular-traces",
+    "text": "26 december 2026 — reference corrections on a collar and order eighteen angular traces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Exterior realization without harmonic continuation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-exterior-realization-without-harmonic-continuation",
+    "text": "26 december 2026 — exterior realization without harmonic continuation implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Sharp angular traces on the same realized graphs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-sharp-angular-traces-on-the-same-realized-graphs",
+    "text": "26 december 2026 — sharp angular traces on the same realized graphs implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Cartesian spectral traces on both displaced interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-cartesian-spectral-traces-on-both-displaced-interfaces",
+    "text": "26 december 2026 — cartesian spectral traces on both displaced interfaces implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Normalized traces and pressure from tangential measurements",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-normalized-traces-and-pressure-from-tangential-measurements",
+    "text": "26 december 2026 — normalized traces and pressure from tangential measurements implementation plan"
+  },
+  {
+    "title": "26 December 2026 — Differentiability on a regular gradient space",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#26-december-2026-differentiability-on-a-regular-gradient-space",
+    "text": "26 december 2026 — differentiability on a regular gradient space implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Regular response for the projected graph metric",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-regular-response-for-the-projected-graph-metric",
+    "text": "27 december 2026 — regular response for the projected graph metric implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Interior derivative convergence on moving vacuum domains",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-interior-derivative-convergence-on-moving-vacuum-domains",
+    "text": "27 december 2026 — interior derivative convergence on moving vacuum domains implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Smooth trace selection under the regular response condition",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-smooth-trace-selection-under-the-regular-response-condition",
+    "text": "27 december 2026 — smooth trace selection under the regular response condition implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Differentiable traces for a fixed incident field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-differentiable-traces-for-a-fixed-incident-field",
+    "text": "27 december 2026 — differentiable traces for a fixed incident field implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Pressure variation along graph rays",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-pressure-variation-along-graph-rays",
+    "text": "27 december 2026 — pressure variation along graph rays implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Simultaneous inner and outer pressure paths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-simultaneous-inner-and-outer-pressure-paths",
+    "text": "27 december 2026 — simultaneous inner and outer pressure paths implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Joint traces from shell scaling and incident superposition",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-joint-traces-from-shell-scaling-and-incident-superposition",
+    "text": "27 december 2026 — joint traces from shell scaling and incident superposition implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Lean and Tau Ceti 4.37.0",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-lean-and-tau-ceti-4370",
+    "text": "27 december 2026 — lean and tau ceti 4.37.0 implementation plan"
+  },
+  {
+    "title": "27 December 2026 — A common neighborhood for weak incident responses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-a-common-neighborhood-for-weak-incident-responses",
+    "text": "27 december 2026 — a common neighborhood for weak incident responses implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Uniform exterior solutions on the displaced shell",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-uniform-exterior-solutions-on-the-displaced-shell",
+    "text": "27 december 2026 — uniform exterior solutions on the displaced shell implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Cartesian observations of all incident increments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-cartesian-observations-of-all-incident-increments",
+    "text": "27 december 2026 — cartesian observations of all incident increments implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Uniform realization of exterior incident increments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-uniform-realization-of-exterior-incident-increments",
+    "text": "27 december 2026 — uniform realization of exterior incident increments implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Classical exterior fields for the entire incident family",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-classical-exterior-fields-for-the-entire-incident-family",
+    "text": "27 december 2026 — classical exterior fields for the entire incident family implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Pointwise bounds suffice for exterior response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-pointwise-bounds-suffice-for-exterior-response",
+    "text": "27 december 2026 — pointwise bounds suffice for exterior response implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Joint traces with both pressure derivatives",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-joint-traces-with-both-pressure-derivatives",
+    "text": "27 december 2026 — joint traces with both pressure derivatives implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Weak incident correction and a sufficient shell period test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-weak-incident-correction-and-a-sufficient-shell-period-test",
+    "text": "27 december 2026 — weak incident correction and a sufficient shell period test implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Mixed periods suffice for the pressure equation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-mixed-periods-suffice-for-the-pressure-equation",
+    "text": "27 december 2026 — mixed periods suffice for the pressure equation implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Classical harmonic Neumann correction up to the outer face",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-classical-harmonic-neumann-correction-up-to-the-outer-face",
+    "text": "27 december 2026 — classical harmonic neumann correction up to the outer face implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Joint pressure paths for the closed span of coil jets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-joint-pressure-paths-for-the-closed-span-of-coil-jets",
+    "text": "27 december 2026 — joint pressure paths for the closed span of coil jets implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Finite-thickness coil equilibrium from a fixed reference stack",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-finite-thickness-coil-equilibrium-from-a-fixed-reference-stack",
+    "text": "27 december 2026 — finite-thickness coil equilibrium from a fixed reference stack implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Existence of two-interface weak pressure equilibria with finite winding tubes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-existence-of-two-interface-weak-pressure-equilibria-with-finite-winding-tubes",
+    "text": "27 december 2026 — existence of two-interface weak pressure equilibria with finite winding tubes implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Positive-volume current and the displaced inner meridian",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-positive-volume-current-and-the-displaced-inner-meridian",
+    "text": "27 december 2026 — positive-volume current and the displaced inner meridian implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Exterior cancellation and preservation of both pressure domains",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-exterior-cancellation-and-preservation-of-both-pressure-domains",
+    "text": "27 december 2026 — exterior cancellation and preservation of both pressure domains implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Two twisting return maps inside one coil equilibrium",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-two-twisting-return-maps-inside-one-coil-equilibrium",
+    "text": "27 december 2026 — two twisting return maps inside one coil equilibrium implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Global core field lines and two intersection bands",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-global-core-field-lines-and-two-intersection-bands",
+    "text": "27 december 2026 — global core field lines and two intersection bands implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Strength variation and positive angular speed in the realized core",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-strength-variation-and-positive-angular-speed-in-the-realized-core",
+    "text": "27 december 2026 — strength variation and positive angular speed in the realized core implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Two analytic irrational field tori in the realized coil equilibrium",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-two-analytic-irrational-field-tori-in-the-realized-coil-equilibrium",
+    "text": "27 december 2026 — two analytic irrational field tori in the realized coil equilibrium implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Strict nesting and embedded current-free transform for the realized field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-strict-nesting-and-embedded-current-free-transform-for-the-realized-field",
+    "text": "27 december 2026 — strict nesting and embedded current-free transform for the realized field implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Collisionless retention on a linear time window and ideal work in the bulk",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-collisionless-retention-on-a-linear-time-window-and-ideal-work-in-the-bulk",
+    "text": "27 december 2026 — collisionless retention on a linear time window and ideal work in the bulk implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Fixed-pressure spatial dilation and quadratic retention times",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-fixed-pressure-spatial-dilation-and-quadratic-retention-times",
+    "text": "27 december 2026 — fixed-pressure spatial dilation and quadratic retention times implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Quadratic retention with repeated symmetric velocity redirections",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-quadratic-retention-with-repeated-symmetric-velocity-redirections",
+    "text": "27 december 2026 — quadratic retention with repeated symmetric velocity redirections implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Interior Maxwellian inventories through every partial flight",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-interior-maxwellian-inventories-through-every-partial-flight",
+    "text": "27 december 2026 — interior maxwellian inventories through every partial flight implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Mean-subtracted temperatures and integrated signed inventory rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-mean-subtracted-temperatures-and-integrated-signed-inventory-rates",
+    "text": "27 december 2026 — mean-subtracted temperatures and integrated signed inventory rates implementation plan"
+  },
+  {
+    "title": "27 December 2026 — One protected region for both invariant magnetic tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-one-protected-region-for-both-invariant-magnetic-tori",
+    "text": "27 december 2026 — one protected region for both invariant magnetic tori implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Weak particle continuity, charge residuals and reference stability at high frequency",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-weak-particle-continuity-charge-residuals-and-reference-stability-at-high-frequency",
+    "text": "27 december 2026 — weak particle continuity, charge residuals and reference stability at high frequency implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Uniform trace independence and time-averaged centered energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-uniform-trace-independence-and-time-averaged-centered-energy",
+    "text": "27 december 2026 — uniform trace independence and time-averaged centered energy implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Half-order control on the two realized pressure interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-half-order-control-on-the-two-realized-pressure-interfaces",
+    "text": "27 december 2026 — half-order control on the two realized pressure interfaces implementation plan"
+  },
+  {
+    "title": "27 December 2026 — High-frequency ideal energy on the realized equilibrium",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-high-frequency-ideal-energy-on-the-realized-equilibrium",
+    "text": "27 december 2026 — high-frequency ideal energy on the realized equilibrium implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Minimum exterior response and finite negative index",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-minimum-exterior-response-and-finite-negative-index",
+    "text": "27 december 2026 — minimum exterior response and finite negative index implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Exact finite-dimensional reduction of the realized ideal action",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-exact-finite-dimensional-reduction-of-the-realized-ideal-action",
+    "text": "27 december 2026 — exact finite-dimensional reduction of the realized ideal action implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Displacement mass bound and conditional pulse growth",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-displacement-mass-bound-and-conditional-pulse-growth",
+    "text": "27 december 2026 — displacement mass bound and conditional pulse growth implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Global Galerkin motions for arbitrary finite interface families",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-global-galerkin-motions-for-arbitrary-finite-interface-families",
+    "text": "27 december 2026 — global galerkin motions for arbitrary finite interface families implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Strong limit construction for an implicit skew evolution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-strong-limit-construction-for-an-implicit-skew-evolution",
+    "text": "27 december 2026 — strong limit construction for an implicit skew evolution implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Conservative weak linear evolution on the effective energy domain",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-conservative-weak-linear-evolution-on-the-effective-energy-domain",
+    "text": "27 december 2026 — conservative weak linear evolution on the effective energy domain implementation plan"
+  },
+  {
+    "title": "27 December 2026 — A common finite interval for weak ideal motion and particle retention",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-a-common-finite-interval-for-weak-ideal-motion-and-particle-retention",
+    "text": "27 december 2026 — a common finite interval for weak ideal motion and particle retention implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Conditional retention with a common electrostatic field and bath collisions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-conditional-retention-with-a-common-electrostatic-field-and-bath-collisions",
+    "text": "27 december 2026 — conditional retention with a common electrostatic field and bath collisions implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Gaussian velocity refresh and current dissipation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-gaussian-velocity-refresh-and-current-dissipation",
+    "text": "27 december 2026 — gaussian velocity refresh and current dissipation implementation plan"
+  },
+  {
+    "title": "27 December 2026 — A self-consistent voltage step with absorption",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-a-self-consistent-voltage-step-with-absorption",
+    "text": "27 december 2026 — a self-consistent voltage step with absorption implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Grazing contacts and a countable mixture of species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-grazing-contacts-and-a-countable-mixture-of-species",
+    "text": "27 december 2026 — grazing contacts and a countable mixture of species implementation plan"
+  },
+  {
+    "title": "27 December 2026 — A complete volume-preserving family for grounded absorbing flights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-a-complete-volume-preserving-family-for-grounded-absorbing-flights",
+    "text": "27 december 2026 — a complete volume-preserving family for grounded absorbing flights implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Angular entropy loss for the six-rotation update",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-angular-entropy-loss-for-the-six-rotation-update",
+    "text": "27 december 2026 — angular entropy loss for the six-rotation update implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Grounded kinetic feedback and internal first exits",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-grounded-kinetic-feedback-and-internal-first-exits",
+    "text": "27 december 2026 — grounded kinetic feedback and internal first exits implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
