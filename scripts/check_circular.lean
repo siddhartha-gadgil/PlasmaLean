@@ -431,6 +431,7 @@ import PlasmaLean.Design.CircularMovingGraphTransverse
 import PlasmaLean.Design.CircularMovingGraphCutInventoryTransfer
 import PlasmaLean.Design.CircularMovingGraphCutLedgerSeal
 import PlasmaLean.Design.CircularMovingGraphRelCollisionJacobian
+import PlasmaLean.Design.CircularMovingGraphConePhase
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3015,3 +3016,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.smooth_toLab
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.incoming_jacobian
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.products_regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.PhaseLaw.of_compact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical_phase
