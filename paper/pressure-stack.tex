@@ -4654,8 +4654,11 @@ and magnetic fields gives respectively the integrals of
 against $ds\,dx\,d\omega/(4\pi)$ for $0\le s\le t$. Integrated Gauss
 supplies the smoothed charge alongside the smoothed current
 (\lean{MovingGraphMaxwellKirchhoffPulse}{Pulse.retarded}).
-The free magnetic cosine formula uses $A_t-t\,DA_t\,\omega$
-(\lean{MovingGraphMaxwellCosineMagnetic}{magnetic_test}).
+In the free magnetic formula with $A_t-t\,DA_t\,\omega$, integration
+by parts gives bounded bulk derivatives and two jumps controlled
+by (M7). Thus both free observations obey the same uniform estimate
+(\lean{MovingGraphMaxwellCosineMagnetic}{magnetic_test},
+\lean{MovingGraphMaxwellCosineLaunch}{wall_free}).
 
 For a smooth ray coefficient $b(\omega,p)$, subluminality makes
 $a=(b\cdot\omega)/(1+v\cdot\omega)$ regular and $b-a(\omega+v)$
@@ -4669,8 +4672,15 @@ $C^1$ kernels $\|K\|_1\le1$
 (\lean{MovingGraphRelRetardedInterchange}{interchange},
 \lean{MovingGraphRelRetardedSphereParts}{sphere_parts},
 \lean{MovingGraphRelRetardedSphereBound}{tangent_uniform}).
-Transferring the convolution to these kinetic tests, estimating the
-remaining terms and bounding the free magnetic field remain open in Lean.
+The launch term is bounded and the work estimate costs the instantaneous
+field supremum (\lean{MovingGraphRelRetardedWork}{work_uniform}).
+With gain and winding also bounded, one separates signed reaction from
+rotations. Opposite jumps reduce the inverse cube to an integrable
+$O(|p|^{-2})$ uniformly in the positive step
+(\lean{MovingGraphRelRetardedCaps}{Caps.net},
+\lean{MovingGraphRelRetardedAngularBound}{angular_uniform}).
+Joining these estimates to \lean{MovingGraphMaxwellKirchhoffScalar}{Pulse.scalar_retarded}
+by convolution and closing the driven bound in time remain open in Lean.
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -4679,9 +4689,8 @@ bounds planar fields independently of the cap by averaging weak energy
 flux on backward triangles. This uses subluminality, energy and charge
 budgets, transverse transport and longitudinal Gauss and mean identities.
 
-For measurable $0\le\nu(p)\le M/|p|^3$ off zero, opposite rotations
-on $C^2$ tests give an integrable $O(|p|^{-2})$ majorant and permit
-weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
+The same cancellation on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
+off zero permits weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
 For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
 the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
 Angular diffusion cancels the singular electric drift. Under the
