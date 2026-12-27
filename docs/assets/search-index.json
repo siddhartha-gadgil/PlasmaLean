@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.",
+    "section": "Evidence updated 2026-12-27 · Each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. Lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. Coupled spatial existence remains open in Lean.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -8184,6 +8184,120 @@
     "text": "27 december 2026 — derive the uniform driven field and exclude late hits on the momentum cap implementation plan"
   },
   {
+    "title": "27 December 2026 — Certify all 2368 relativistic energy panels and five weighted integral bounds in Lean",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-certify-all-2368-relativistic-energy-panels-and-five-weighted-integral-bounds-in-lean",
+    "text": "27 december 2026 — certify all 2368 relativistic energy panels and five weighted integral bounds in lean implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive grid and energy balances from capped kinetic weak tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-grid-and-energy-balances-from-capped-kinetic-weak-tests",
+    "text": "27 december 2026 — derive grid and energy balances from capped kinetic weak tests implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Transfer the relativistic kernel bounds to the full Gaussian pair and cut fuel launches",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-transfer-the-relativistic-kernel-bounds-to-the-full-gaussian-pair-and-cut-fuel-launches",
+    "text": "27 december 2026 — transfer the relativistic kernel bounds to the full gaussian pair and cut fuel launches implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the relativistic fast energy stock with an all-prefix deposit reserve",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-relativistic-fast-energy-stock-with-an-all-prefix-deposit-reserve",
+    "text": "27 december 2026 — construct the relativistic fast energy stock with an all-prefix deposit reserve implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Control the corrected momentum weight for inverse-cube angular scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-control-the-corrected-momentum-weight-for-inverse-cube-angular-scattering",
+    "text": "27 december 2026 — control the corrected momentum weight for inverse-cube angular scattering implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove ten-second homogeneous gain and all-prefix heating reserve for one relativistic kernel",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-ten-second-homogeneous-gain-and-all-prefix-heating-reserve-for-one-relativistic-kernel",
+    "text": "27 december 2026 — prove ten-second homogeneous gain and all-prefix heating reserve for one relativistic kernel implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive the charged pressure inventories from isotropic relativistic births",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-the-charged-pressure-inventories-from-isotropic-relativistic-births",
+    "text": "27 december 2026 — derive the charged pressure inventories from isotropic relativistic births implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Solve two-profile electron relaxation and derive physical energy and fuel balances",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-solve-two-profile-electron-relaxation-and-derive-physical-energy-and-fuel-balances",
+    "text": "27 december 2026 — solve two-profile electron relaxation and derive physical energy and fuel balances implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Realize both relativistic cells with one calibration and quantify the required heat removal",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-realize-both-relativistic-cells-with-one-calibration-and-quantify-the-required-heat-removal",
+    "text": "27 december 2026 — realize both relativistic cells with one calibration and quantify the required heat removal implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Pass six signed rotations to the angular Laplacian on momentum tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-pass-six-signed-rotations-to-the-angular-laplacian-on-momentum-tests",
+    "text": "27 december 2026 — pass six signed rotations to the angular laplacian on momentum tests implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Realize product energy and pressure by weak momentum distributions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-realize-product-energy-and-pressure-by-weak-momentum-distributions",
+    "text": "27 december 2026 — realize product energy and pressure by weak momentum distributions implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Connect both reacting models to one spatial comparison using exact velocity moments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-connect-both-reacting-models-to-one-spatial-comparison-using-exact-velocity-moments",
+    "text": "27 december 2026 — connect both reacting models to one spatial comparison using exact velocity moments implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Match the relativistic pressure tensor and thermal comparison to the same ideal wall and winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-match-the-relativistic-pressure-tensor-and-thermal-comparison-to-the-same-ideal-wall-and-winding",
+    "text": "27 december 2026 — match the relativistic pressure tensor and thermal comparison to the same ideal wall and winding implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the free Maxwell group and prove Duhamel work balance for continuous forcing",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-free-maxwell-group-and-prove-duhamel-work-balance-for-continuous-forcing",
+    "text": "27 december 2026 — construct the free maxwell group and prove duhamel work balance for continuous forcing implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive the measured thermal and fuel balances in SI units from the phase equations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-the-measured-thermal-and-fuel-balances-in-si-units-from-the-phase-equations",
+    "text": "27 december 2026 — derive the measured thermal and fuel balances in si units from the phase equations implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove six homogeneous species equations, Maxwell constraint propagation and localized velocity averaging",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-six-homogeneous-species-equations-maxwell-constraint-propagation-and-localized-velocity-averaging",
+    "text": "27 december 2026 — prove six homogeneous species equations, maxwell constraint propagation and localized velocity averaging implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Extract compact velocity averages and identify measured moments from physical phase laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-extract-compact-velocity-averages-and-identify-measured-moments-from-physical-phase-laws",
+    "text": "27 december 2026 — extract compact velocity averages and identify measured moments from physical phase laws implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Derive the spatial pulse hypotheses from phase locality and prove the six weak laws with time tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-derive-the-spatial-pulse-hypotheses-from-phase-locality-and-prove-the-six-weak-laws-with-time-tests",
+    "text": "27 december 2026 — derive the spatial pulse hypotheses from phase locality and prove the six weak laws with time tests implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Match the six weak equations and the kinetic test to one winding and prove finite Maxwell propagation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-match-the-six-weak-equations-and-the-kinetic-test-to-one-winding-and-prove-finite-maxwell-propagation",
+    "text": "27 december 2026 — match the six weak equations and the kinetic test to one winding and prove finite maxwell propagation implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8377,9 +8491,9 @@
   },
   {
     "title": "Verified progress",
-    "section": "A fixed ideal conductor gives linear stability at launch. Weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. The paper constructs the spatial solution with Maxwell feedback under specified cooling. Its existence remains open in Lean.",
+    "section": "Each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. Lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. Coupled spatial existence remains open in Lean.",
     "url": "progress.html",
-    "text": "verified progress a fixed ideal conductor gives linear stability at launch. weak balance laws, bounded spatial moments and a safe plant yield a passing history with gain above 16. the paper constructs the spatial solution with maxwell feedback under specified cooling. its existence remains open in lean."
+    "text": "verified progress each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. coupled spatial existence remains open in lean."
   },
   {
     "title": "What is established for a spatial pulse",

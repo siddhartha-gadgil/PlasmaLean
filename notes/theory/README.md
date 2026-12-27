@@ -290,7 +290,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). An informal finite-pulse argument controls momenta near released sheets. The two fields evolve with the kinetic current. Numerical transfer uses the hybrid dispersion.
 
-- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). A 50 keV preparation charge, an exact pressure mixture and a slower transfer clock give gain above 16 in the specified model. The event calibration and physical energy ledger are distinguished.
+- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). The joint Lean theorem gives both homogeneous solutions and absorbed gain above 16.398. A spatial solution satisfying the kinetic hypotheses gives gain above 16. Its existence is still informal.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

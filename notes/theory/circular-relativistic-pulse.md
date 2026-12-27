@@ -12,8 +12,8 @@
 | Dependency requirement | Large-dilation Maxwell comparison with the modified accepted channel and scalar controls of this note |
 | Produces | True relativistic kinematics and energy release on the ten-second model with retained helium and an absorbed gain threshold of 16 |
 | Difficulty | Research. Relativistic collision kinematics, a time-dependent electron pressure controller and the power margin at every prefix |
-| Status | Informal mathematical theorem for the specified model |
-| Lean evidence | [One winding](../../PlasmaLean/Design/CircularMovingGraphRelWall.lean), [the two energy ledgers](../../PlasmaLean/Design/CircularMovingGraphRelEventLedger.lean), [thermal margins](../../PlasmaLean/Design/CircularMovingGraphRelThermalMixture.lean) under stock bounds, [collision kinematics and Jacobians](../../PlasmaLean/Design/CircularMovingGraphRelCollisionJacobian.lean), [kernel enclosure](../../PlasmaLean/Design/CircularMovingGraphRelKernelCheck.lean). The full relativistic burn and spatial solution are informal. |
+| Status | Lean proof for the homogeneous solutions, winding, launch stability and conditional spatial transfer. Spatial existence remains an informal result. |
+| Lean evidence | [Both kinetic cells, winding and wall](../../PlasmaLean/Design/CircularMovingGraphRelKineticWall.lean), [source energies](../../PlasmaLean/Design/CircularMovingGraphRelStationaryEnergy.lean), [uniform thermal bounds](../../PlasmaLean/Design/CircularMovingGraphRelSharp.lean) and [spatial implication](../../PlasmaLean/Design/CircularMovingGraphCutSITest.lean). The coupled spatial solution is open in Lean. |
 | Audit evidence | [Rational enclosure](../../scripts/circular/check_rel_burn.py), independently checked with different exponential bounds. An independent review supplied the joint thermal estimate and the distinction between physical release and the fixed event unit. |
 | Last updated | 2026-12-27 |
 
@@ -168,17 +168,13 @@ $$
 Therefore
 $$
  3500b(t)-\int_0^t P_{\rm tr}(s)\,ds
- =W_F(t)-\int_0^t(Y-3500R)>3tR(t)>0.011t .\tag{K4}
+ =W_F(t)-\int_0^t(Y-3500R)>3tR(t)>0.0111t .\tag{K4}
 $$
 Equality holds at zero between the two inventories. Each event can release more than 3500 keV to the alpha. Part of this energy remains in flight until after the pulse. Depletion gives $Y\le Y(0)<3590(0.00652)$ and hence $W_F<7.81$.
 
 ## 6. The pressure controller
 
-Choose a smooth radial slow-helium probability of mean $K=22.5$ supported in $K\le100$. Denote its mean $U$ by $U_A\le22.5$. Take two smooth radial electron probabilities $M_-,M_+$ of mean $U=13,31$ with $K\le24,55$ respectively. To obtain them tilt a smooth approximation to the momentum ball by $\exp(-x/\vartheta)$. The cold limit has mean zero. For cutoff energy $k$ the uniform momentum ball has mean $U$ at least
-$$
- \frac35 k\,\frac{1+k/(2m_e)}{1+k/m_e}.
-$$
-At 24 and 55 these lower bounds exceed the required means. A sufficiently close smooth cutoff preserves these strict inequalities. The same reasoning works for slow helium since $K\ge U$ and its mass is larger.
+Choose a smooth radial slow-helium probability of mean $K=22.5$ supported in $K\le100$. Denote its mean $U$ by $U_A\le22.5$. For electrons choose two smooth radial probabilities $M_-,M_+$ of mean $U=13,31$ supported in $K<14,34$ respectively. A [direct calibration](../../PlasmaLean/Design/CircularMovingGraphRelProfileMix.lean) works for all three profiles. Put one nonnegative smooth bump near momentum zero and another on a thin spherical shell where the observable exceeds its target. Normalize and mix them to get the exact target. For electrons $U(K)=K(2m_e+K)/(2m_e+2K)$ exceeds the respective target already at $K=13.8,33$. The same argument for slow helium uses $K$ itself. The [chosen preparation](../../PlasmaLean/Design/CircularMovingGraphRelSharp.lean) therefore also obeys the looser electron cutoffs 24 and 55 used in the controller estimates.
 
 Write $k_\pm$ for the two electron means of $K$. Then
 $$
@@ -186,7 +182,7 @@ $$
 $$
 Indeed $K-U=K^2/(2(m_e+K))$ has mean at least $31^2/(2\cdot566)$ on the upper profile, exceeding the bound $24^2/(2\cdot510)$ on the lower one. Also $k_+\le31(1+55/1075)$ and $k_-\ge13$. On each mixture the kinetic mean is $k_-+\ell(u-13)$ where $u$ denotes the electron mean of $U$.
 
-The combined launch fuel moment $U_f(0)$ per initial electron lies in $(22.49,22.5]$. Launch the unique electron mixture with $u_0=48-U_f(0)\in[25.5,25.51)$. The charged pressure is exactly $32J_0 n$. The true initial kinetic energy per electron is bounded by $22.5+25.51(1+55/1075)<50$. Charge 50 for absorbed preparation and record the difference as preparation loss.
+The combined launch fuel moment $U_f(0)$ per initial electron lies in $(22.49,22.5]$. Launch the unique electron mixture with $u_0=48-U_f(0)\in[25.5,25.51)$. The charged pressure is exactly $32J_0 n$. The true initial kinetic energy per electron is bounded by $22.5+25.51(1+55/1075)<49.316$. Charge 50 for absorbed preparation and record the difference as preparation loss.
 
 Use $Y_U$ for the incoming event integral of the actual daughter $U$, including the angular average. Use $w$ for the fast $U$ inventory and $P_U=3w$ for its transfer rate. Thus $w'=Y_U-P_U$. For electrons set
 $$
@@ -222,26 +218,28 @@ $$
 $$
 The denominators use **true kinetic means**. This expression conserves number and has kinetic moment $D_e-B_{\rm rad}-C=\ell G_U$ on the proposed trajectory. It lies in the span of the same two profiles. Number and energy on this span determine its coefficients, so the specified mixture solves the full electron equation. There is no assumption about pressure closure for arbitrary distributions.
 
+The [ten-second homogeneous ledger](../../PlasmaLean/Design/CircularMovingGraphRelPair.lean) quantifies the burden on the controller. Even before any cost of power conversion the [cooling integral](../../PlasmaLean/Design/CircularMovingGraphRelCooling.lean) satisfies $\int_0^{10} C(t)\,dt>143.42$ keV per initial electron in each region. This is an energy removal requirement. No equipment to carry it out is constructed here.
+
 For the spatial problem compute all these moments locally before applying a single common activation to the entire vector and ledger. Retain the charged count and electron density conditions of [N-465, §2](circular-buffered-core.md). Replace the kinetic mean plateau by $k_-+2\le k_e\le k_+-0.6$, with support inside $(k_-+1,k_+-0.3)$. The reference lies strictly in the plateau since $k_e-k_->3.74$ and $k_+-k_e>0.9$. Its charged count is $N(2-b)$ and electron count is $N$. Use smooth extensions on inactive sets. The gain and all local coefficients are bounded where active, independently of the prospective outer momentum window.
 
 Use the same multiplier $\chi(K)$ as in N-465 on the fast loss and on all fast transfer moments with rate 3, so $D_e\ge0$ also off the reference. Use the same outer cutoff on $g,e,k_e$ and the same preactivation data for $G_U$ and all powers. Gains have fixed intrinsic windows, and the kinetic moment in the controller is bounded on the active range. The positive production estimate in N-471 therefore holds before choosing the final outer window. Choose it equal to one through the proved cap. The charged count loss is $\Lambda R$ with zero net change of charge. The support and regularity arguments of §3 give the required compact product estimates. Here $|V|/\sqrt{1-|V|^2}=|p|/m$ and $DV$ is positive definite on every finite ball. All the conditions of N-471 hold, including for the inverse-cube angular law. The pressure controller uses only local data on the resulting solution. Its exact pressure identity was needed only on the homogeneous states.
 
 ## 7. Measurements, physical release and event counts
 
-**Thermal floor.** Use the original velocity-based measurement in [N-468, §1](circular-spatial-performance.md). It is a temperature diagnostic. Pressure and true energy have their own equations. In each homogeneous region the fuel temperatures lie between $2\cdot17/3$ and $15/(1-0.1304)<17.25$. For each species the deficit between $U$ and $m|V|^2/2$ is $UK/(m+K)$. For the thermal ions taken together it is bounded per initial electron by $48\cdot200/1875000$. For the electron mixture put
+**Thermal floor.** Use the original velocity-based measurement in [N-468, §1](circular-spatial-performance.md). It is a temperature diagnostic. Pressure and true energy have their own equations. In each homogeneous region the fuel temperatures lie between $2\cdot17/3$ and $15/(1-0.1304)<17.25$. For each species the deficit between $U$ and $m|V|^2/2$ is $UK/(m+K)$. For the thermal ions taken together it is bounded per initial electron by $48\cdot200/1875000$. For the two electron profiles use the actual upper cutoffs and put
 $$
- d_-=\frac{13\cdot24}{510+24},\quad d_+=\frac{31\cdot55}{510+55},\qquad
+ d_-=\frac{13\cdot14}{510+14},\quad d_+=\frac{31\cdot34}{510+34},\qquad
  d(u)=d_-+(d_+-d_-)(u-13)/18 .
 $$
-The bound on the electron deficit is $d(u)$ by mixing, with $0<d'<1$. The same fast inventory $w$ reduces both the thermal inventory and the upper bound on $u$ in (K5). Keeping that dependence gives
+Mixing gives the electron deficit bound $d(u)$ with $0<d'<1$. The same fast inventory $w$ reduces both the thermal inventory and the upper bound on $u$ in (K5). Keeping that dependence gives
 $$
  \begin{aligned}
  T_e&\ge\tfrac23(u-d(u))>\tfrac23(16.74-d(16.74))>10.43,\\
  W_{\rm vel}&\ge48-w-d(30.035-w)-48\cdot 200/1875000\\
- &>48-7.81-d(30.035-7.81)-48\cdot 200/1875000>38.35 .
+ &>48-7.81-d(30.035-7.81)-48\cdot 200/1875000>38.95 .
  \end{aligned}\tag{K6}
 $$
-We also have $T_e<2(30.1)/3$. The measured thermal inventory includes both fuels, electrons and slow helium. The neutral launch gives fuel counts above $0.4348$ per initial electron through ten seconds, and electron count one.
+There is also a tighter upper bound. On $[0,10]$ we have $0.4+1.2t<3556(0.0037)\le Y_U$, so $0.4t$ is a subsolution for $w$. The accumulated loss of $U$ is at most $181t/400$. Hence $u<25.51+(181/400-0.4)t\le26.035$ and $T_e\le2u/3<18.2$. The measured thermal inventory includes both fuels, electrons and slow helium. The neutral launch gives fuel counts above $0.4348$ per initial electron through ten seconds, and electron count one.
 
 **Release and number balance.** [The kernel](../../PlasmaLean/Kernel/Fusion.lean) uses exactly 17589 keV per event. [The contract](../../PlasmaLean/Theory/Contract/FinitePulse.lean) divides reported release by this value to recover both fuel losses. Hence feeding the true $Q$ into this field would overcount consumption by a factor $Q/17589$. Positive burn makes the resulting equality false at every scale.
 
@@ -268,7 +266,7 @@ $$
 $$
 After restoring the corrections, including Maxwell energy and summing, the full-device total increases at rate $[Q R-B_{\rm rad}-C]_1$. The coil work vanishes by causal separation. The signed thermal and species fluxes arise from the same Maxwell solution, with all prefix equations as in N-471. Free neutrons, removed heat and the preparation loss receive no electrical credit.
 
-**Spatial comparison.** Use N-471 on the common winding with these data. In units $c=1$ the disturbed region at time $t$ lies within distance $t$ of a sheet. Its volume, even enlarged by a fixed cube diameter, is $O_S(L^2)$. Uniform phase and momentum bounds control the discrepancy on that entire set. Elsewhere the occupied plasma agrees exactly with the radial states. The error in each of the occupied source powers is therefore at most $C_S L^2$ uniformly in time. With $C_0$ the actual enclosing initial electron count, (K4) gives a deposition reserve of at least $J_0 C_0 t(0.011-C_S'/L)$ on every prefix. The gain error in (K3) is $O_S(L^{-1})$. Thus the calibrated gain and the larger physical gain both exceed 16 eventually.
+**Spatial comparison.** Use N-471 on the common winding with these data. In units $c=1$ the disturbed region at time $t$ lies within distance $t$ of a sheet. Its volume, even enlarged by a fixed cube diameter, is $O_S(L^2)$. Uniform phase and momentum bounds control the discrepancy on that entire set. Elsewhere the occupied plasma agrees exactly with the radial states. The error in each of the occupied source powers is therefore at most $C_S L^2$ uniformly in time. With $C_0$ the actual enclosing initial electron count, (K4) gives a deposition reserve of at least $J_0 C_0 t(0.0111-C_S'/L)$ on every prefix. The gain error in (K3) is $O_S(L^{-1})$. Thus the calibrated gain and the larger physical gain both exceed 16 eventually.
 
 For the remaining comparisons charge the empty measuring extension of volume $O(L^{8/3})$. The core cuts up to half the inner volume and their cubes are untouched for all large $L$. Beyond that threshold the design count is bounded below by a fixed positive multiple of $L^3$. Thus (K6) and the count margins prove the floors on every cut. On the annular observations the minimum volume has order $L^{11/4}$ and both errors divided by volume vanish uniformly. The ideal means are zero and the limiting mixtures have particle-weighted temperatures. The positive lower bounds on density permit centering and division without losing the strict temperature margins at the edge or in the core. With the prescribed thermal isolation, no incident particle or wave can reach the ideal wall in the stipulated time. As in N-470 this realizes the formal operating limits only under the assumed cooling and material model.
 
@@ -283,4 +281,6 @@ python3 -B scripts/circular/check_rel_burn.py
 For (K2) it uses exact fractions, outward rounding of square roots and reciprocal Taylor bounds on the exponential. It refuses to run if assertions are disabled. An independent check with 64 and 128 panels per keV and directed repeated squaring of the elementary exponential bounds gave stronger margins. The stated theorem uses only the 32-panel certificate.
 
 
-Lean checks the [rest energy conversion](../../PlasmaLean/Design/CircularMovingGraphRelEvent.lean), the [relation of both gain measurements to counts](../../PlasmaLean/Design/CircularMovingGraphRelEventGain.lean), the [pressure and velocity inequalities](../../PlasmaLean/Design/CircularMovingGraphRelThermalMixture.lean), the [controller bounds](../../PlasmaLean/Design/CircularMovingGraphRelThermalController.lean) and the [same-winding selection](../../PlasmaLean/Design/CircularMovingGraphRelWall.lean). These results use explicit hypotheses on the stocks and moments. Lean also verifies the [boost and product energies](../../PlasmaLean/Design/CircularMovingGraphRelCollisionWindow.lean), [coordinate regularity](../../PlasmaLean/Design/CircularMovingGraphRelCollisionJacobian.lean), [smoothness of the accepted kernel](../../PlasmaLean/Design/CircularMovingGraphRelKernelSmooth.lean) and [pointwise bounds](../../PlasmaLean/Design/CircularMovingGraphRelKernelSandwich.lean). The complete calculation still needs depletion, evolution of the products and spatial existence. The rational calculation supports the informal proof. A Lean derivation of the spatial result from the initial data remains open.
+**Scope of the Lean proof.** The [joint theorem](../../PlasmaLean/Design/CircularMovingGraphRelKineticWall.lean) chooses one preparation, the winding and wall and both homogeneous solutions for every coefficient in $[52000,52002]$. The [six weak equations](../../PlasmaLean/Design/CircularMovingGraphRelStationaryVlasov.lean) use one magnetic field and allow separate angular rates. The fuel losses, outgoing products, transfer and control use one event process. [Charge](../../PlasmaLean/Design/CircularMovingGraphRelStationarySystem.lean), [stress](../../PlasmaLean/Design/CircularMovingGraphRelStationaryStress.lean) and [source energy](../../PlasmaLean/Design/CircularMovingGraphRelStationaryEnergy.lean) are checked on that process. The [calibrated event count](../../PlasmaLean/Design/CircularMovingGraphRelEventGain.lean) and physical energy release have different roles.
+
+For the spatial implication, [the test](../../PlasmaLean/Design/CircularMovingGraphCutSITest.lean) fixes one family of measurement regions before choosing a solution. The [reduction](../../PlasmaLean/Design/CircularMovingGraphCutSISpatial.lean) uses the SI kinetic laws for the four thermal species, bounded source powers, the source moments, a common cap bound, the Gauss law including fast helium, initial agreement, and homogeneous phase laws and release and transfer rates away from the sheets with exterior vacuum. It yields the measured history on every sufficiently large dilation under the plant assumption. A proof in Lean of existence of the spatial solution with these properties still requires the nonlinear part of N-471.

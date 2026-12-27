@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean links ideal stability at launch to a ten-second pulse test on the same winding.",
+ "status": "Lean constructs two relativistic plasma states matched to one winding and wall.",
  "slides": [
   {
    "id": "wall-motion",
@@ -9,7 +9,7 @@
    "title": "A fixed conducting wall",
    "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
    "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
-   "boundary": "The reacting solution and physical cooling system still need separate justification.",
+   "boundary": "The coupled spatial solution and physical heat sink still require separate justification.",
    "metrics": [
     {
      "value": "All",
@@ -35,9 +35,9 @@
     },
     {
      "title": "Spatial pulse",
-     "text": "The measured history passes at large scale under explicit conditions on the moments, balances and plant.",
+     "text": "Both homogeneous solutions meet the gain target. The spatial pulse test still assumes a solution with uniform bounds.",
      "kind": "checked",
-     "status": "Conditional Lean theorem"
+     "status": "Spatial result conditional"
     }
    ],
    "evidence": [
