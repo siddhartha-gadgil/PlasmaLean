@@ -496,6 +496,9 @@ import PlasmaLean.Design.CircularMovingGraphWaveZoneResponse
 import PlasmaLean.Design.CircularMovingGraphRelDaughterSource
 import PlasmaLean.Design.CircularMovingGraphRelSpeciesPropagate
 import PlasmaLean.Design.CircularMovingGraphRelMildUnique
+import PlasmaLean.Design.CircularMovingGraphRelDaughterVariation
+import PlasmaLean.Design.CircularMovingGraphRelJumpQuotient
+import PlasmaLean.Design.CircularMovingGraphRelMildFeedback
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3292,3 +3295,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.solve
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Path.compare
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Solves.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.ProductChart.source_gradient
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelJump.integrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Species.mild_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.continuous_tracks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Solves.size
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.response_causal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.coupled
