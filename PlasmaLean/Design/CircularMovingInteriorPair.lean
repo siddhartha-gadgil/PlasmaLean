@@ -33,7 +33,7 @@ theorem SmallInterior.inside (sm : SmallInterior p) (hh : IsHarmonic p)
   have pr : 0 < r := lt_min (half_pos ap) (by norm_num)
   have ra : r < a := (min_le_left _ _).trans_lt (half_lt_self ap)
   have rl : r < 1 := (min_le_right _ _).trans_lt (by norm_num)
-  obtain ⟨A,h,ω,γ,tor,an,pg,lg,ret,rad⟩ := sm r pr
+  obtain ⟨A,h,ω,γ,tor,an,pg,lg,ret,_,rad⟩ := sm r pr
   obtain ⟨m,pm,lo⟩ := attained_radius tor rad
   have cf := confining_core hh tor pm lo (fun q => (rad q).2) rl one_pos
   have cl : closure (core A h) ⊆ {x | Metric.infDist x mirrorAxis ≤ r} :=

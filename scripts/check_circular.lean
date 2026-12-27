@@ -327,6 +327,16 @@ import PlasmaLean.Design.CircularMovingGraphReferenceExterior
 import PlasmaLean.Design.CircularMovingGraphCoilExistence
 import PlasmaLean.Design.CircularMovingGraphCurrentExterior
 import PlasmaLean.Design.CircularMovingGraphCompactMotion
+import PlasmaLean.Design.CircularMovingGraphCoreRepresentation
+import PlasmaLean.Design.CircularMovingGraphCoreKernel
+import PlasmaLean.Design.CircularMovingGraphCoilDynamics
+import PlasmaLean.Design.CircularMovingGraphCoreAccuracy
+import PlasmaLean.Design.CircularMovingGraphCoreClose
+import PlasmaLean.Design.CircularMovingGraphCoreJets
+import PlasmaLean.Design.CircularMovingGraphInteriorSeeds
+import PlasmaLean.Design.CircularMovingGraphInteriorDynamics
+import PlasmaLean.Design.CircularMovingGraphVacuumInterior
+import PlasmaLean.Design.CircularMovingGraphInteriorTwist
 import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
 import PlasmaLean.Design.CircularMovingGraphLoopDirections
 import PlasmaLean.Design.CircularMovingGraphIncidentBackground
@@ -2389,3 +2399,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_cancellation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.graph_motion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.carry_graph_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.core_representation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_representation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coreKernel_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.vacuum_interior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_twist
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_dynamics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.prepare_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.near_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.core_jets
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.core_first
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_seed_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.interior_dynamics

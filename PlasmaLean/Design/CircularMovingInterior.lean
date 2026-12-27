@@ -25,6 +25,7 @@ def SmallInterior (p : Poly) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ (R z : ℝ → ℝ → ℝ) (ι γ : ℝ),
     IrrationalTorus p R z ι ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
     0 < γ ∧ γ ≤ 1 ∧ ι ∈ CoilControl.retained (2*γ) 1 ∧
+    (∃ (F : Flow p (2*π)) (d : SectionWitness F R z ι), ∀ t, d.Z t ∈ F.LaunchDomain) ∧
     ∀ q, torusRadius R z q ∈ Ioo 0 ε
 
 theorem interior_flow_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
@@ -60,6 +61,6 @@ theorem interior_flow_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   intro ξ pξ
   obtain ⟨A',c,ω',η',h,rad,pos,le,ret,l,sub⟩ :=
     (all F).1.small_section hh hp hA hB ha hb hd nz pξ F.launch_domain
-  exact ⟨A',c,ω',η',h,l.upgrade sub F.flow_analytic l.has_competitor,pos,le,ret,rad⟩
+  exact ⟨A',c,ω',η',h,l.upgrade sub F.flow_analytic l.has_competitor,pos,le,ret,⟨F,l,sub⟩,rad⟩
 
 end PlasmaLean.Circular.Construction.Flow
