@@ -347,6 +347,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilHigh
 import PlasmaLean.Design.CircularMovingGraphCoilIdealHigh
 import PlasmaLean.Design.CircularMovingGraphCoilResponse
 import PlasmaLean.Design.CircularMovingGraphCoilReduction
+import PlasmaLean.Design.CircularMovingGraphCoilGrowth
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2597,3 +2598,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Reduction.matrix_psd_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exact_reduction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.action_garding
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_growth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.action_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.work_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExactReduction.matrix_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorTest.dilate
