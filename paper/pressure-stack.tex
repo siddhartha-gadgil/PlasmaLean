@@ -4828,44 +4828,43 @@ bounds on powers, populations, release and deposition. Thermal phase
 measures, release and deposition match the cells and exterior vacuum
 off interface strips. These data imply passing histories.
 
-For $L_n\to\infty$ translate by arbitrary $y_n$. On one subsequence
-the launch densities and field corrections converge in $L^2$ on
-every spatial ball to constant or planar profiles. Near a sheet,
-resolve $y_n$ into a dilated sheet point and a bounded offset,
-then pass to the tangent half-space. If $|y_n|/L_n\to\infty$ both
-limits vanish (\lean{MovingGraphRelCapTraceCases}{launch_limits}).
-If $y_n/L_n\to z$ in the vacuum observation set and $h_n\to0$,
-the sampled winding field tends locally uniformly to $H(z)$
+\paragraph{A common limit up to the first momentum stop.}
+Choose $P>P_*$ before dilation and smoothing, and place the outer
+measurement window beyond both $P$ and $m_\alpha+7000$.
+Stop at the first time
+$P_*+\|q\|_\infty\int_0^t\|E_{\rm obs}(s)\|_\infty\,ds=P$,
+or at the end of the pulse. This gives a positive time $\tau$ for
+each run. The restricted solution retains the Maxwell history,
+the momentum bound $P$ and the physical source law
+(\lean{MovingGraphRelCapStopHit}{Pulse.stop},
+\lean{MovingGraphRelCapStopControlled}{ControlledBurn.stopped}).
+
+Let $L_n\to\infty$, $1\ge h_n\to0$ for nonnegative unit kernels,
+and $\delta_n>0$, with fixed radial rates continuous and nonnegative
+off zero. If $\liminf\tau_n\ge S>0$, for any translations $y_n$
+\lean{MovingGraphRelCapStopDilated}{StoppedRun.dilated} gives a common subsequence.
+Launch densities and field corrections converge in local $L^2$ to
+constant or planar profiles, both zero if $|y_n|/L_n\to\infty$.
+Near a sheet, passing to the tangent half-space retains its limiting
+offset (\lean{MovingGraphRelCapTraceCases}{launch_limits}).
+If $y_n/L_n\to z$ in the vacuum observation set the sampled winding
+field tends locally uniformly to $H(z)$
 (\lean{MovingGraphRelCapTraceBackground}{winding_limit}).
 
-Fix a common momentum stop, uniform density and nonangular gain
-bounds, radial rates continuous and nonnegative off zero, and unit
-kernels of radius $h_n\le1$. On the winding, local field energy
-bounds and velocity averaging give strong $L^2$ convergence of all
-continuous moments on a translated compact interior patch along one
-subsequence (\lean{MovingGraphRelSpectrumPatchBudget}{winding_moments}).
-For bounded durations eventually reaching each $s<S$, a diagonal
-subsequence gives almost everywhere convergence for every such
-test and all six species throughout $(0,S)\times\mathbb R^3$
-(\lean{MovingGraphRelSpectrumWinding}{winding_throughout}).
-With common fuel caps and continuous windows the resulting cells
-give local $L^1$ convergence of $\theta C$ and sources tested against
-measurable functions continuous in momentum and uniformly bounded
-on balls (\lean{MovingGraphRelProductLimitStopped}{stopped_regional},
-\lean{MovingGraphRelProductLimitLoss}{removed},
-\lean{MovingGraphRelProductLimitSpace}{RegionalLimit.law}).
-Matching these cells to translated phase densities gives almost
-everywhere convergence of currents
-(\lean{MovingGraphRelProductLimitCurrent}{pulse_current}).
-
-For $T<S$ the common caps bound currents on $[0,T]\times B_{r+T+2}$.
-Thus as $h_n\to0$, almost everywhere current convergence and strong
-$L^2$ convergence of initial states on $B_{r+T+1}$ give convergence
-of sampled Maxwell fields in $C([0,T];L^2(B_r))$
-(\lean{MovingGraphMaxwellSmoothCurrentLimit}{sampled_of_ae},
-\lean{MovingGraphRelCapField}{sampled_fields}).
-A uniform momentum cap through the full pulse, the joint limit in
-smoothing and angular step and SI conversion remain open in Lean.
+Local field bounds and velocity averaging give almost everywhere
+convergence of all continuous momentum tests of all six species
+on $(0,S)\times\mathbb R^3$. This gives the limiting current directly
+(\lean{MovingGraphRelCapSample}{Sample.moments}).
+For $0<T<S$ the sampled Maxwell fields converge in $C([0,T];L^2(B_r))$
+to the response to the limiting launch and current, using only the
+current on $B_{r+T+2}$ (\lean{MovingGraphRelCapResponse}{Response}).
+On finite-measure patches of the open slab, integrals of $\theta C$
+and of the nonangular source against measurable tests continuous
+in momentum and uniformly bounded on balls converge to the corresponding
+cell integrals (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
+\lean{MovingGraphRelProductLimitSource}{Sample.source}).
+A uniform positive stop time, removal of the stop, the full kinetic
+limit and SI conversion remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
