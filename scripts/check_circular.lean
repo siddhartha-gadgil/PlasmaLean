@@ -575,6 +575,8 @@ import PlasmaLean.Design.CircularMovingGraphRelRetardedStripInitial
 import PlasmaLean.Design.CircularMovingGraphRelRetardedCoil
 import PlasmaLean.Design.CircularMovingGraphRelRetardedCubic
 import PlasmaLean.Design.CircularMovingGraphPlanarWindow
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceUniform
+import PlasmaLean.Design.CircularMovingGraphRelRetardedCoilEnergy
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3532,3 +3534,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.ChargeLaw.vertical
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.field
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Line.energy_ray
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_clearance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.total_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.RawEnergy.complete
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Lateral.thin_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShortBurn.inverse_cube

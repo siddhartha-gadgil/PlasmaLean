@@ -40,7 +40,8 @@ theorem ShortBurn.inverse_cube (b : ShortBurn x y v H e T)
       ∀ L > Q, ∃ S ∈ Ioc 0 T, ∀ᶠ Λ : ℝ in atTop,
       ∃ w U g J, Initialized v H x y e 1 P.A P₀ R Λ w U ∧
         WholePulse a.p P masses (charges e) (fun i r => α i / r^3) S L (Λ*R+S)
-          (P.A+T*N) g w U (H ∘ Dilation.back Λ) J ∧ RawEnergy a.p P S L g w U J := by
+          (P.A+T*N) g w U (H ∘ Dilation.back Λ) J ∧ RawEnergy a.p P S L g w U J ∧
+        CoilEnergy a.p P S L g w U (H ∘ Dilation.back Λ) J := by
   obtain ⟨P,P₀,R,N,Q,hc,hq,hp,h0,hr,hn,hQ,d,j⟩ := b
   refine ⟨P,P₀,R,N,Q,hc,hq,hp,h0,hr,hn,hQ,?_⟩
   intro L pl
@@ -53,8 +54,8 @@ theorem ShortBurn.inverse_cube (b : ShortBurn x y v H e T)
     (fun i => ⟨α i,Bath.AngleTest.inverse_cube _ (pos i)⟩)
   refine ⟨S,ps,?_⟩
   filter_upwards [h] with Λ law
-  obtain ⟨w,U,g,J,init,_,whole,_,energy,_⟩ :=
+  obtain ⟨w,U,g,J,init,_,whole,_,energy,total,_⟩ :=
     law (max L (Rel.Collision.A+7000)) (le_max_left _ _) (le_max_right _ _)
-  exact ⟨w,U,g,J,init,whole,energy⟩
+  exact ⟨w,U,g,J,init,whole,energy,total⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

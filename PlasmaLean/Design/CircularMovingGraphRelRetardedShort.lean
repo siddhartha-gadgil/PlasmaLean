@@ -6,7 +6,7 @@ Authors: PlasmaLean contributors
 module
 public import PlasmaLean.Design.CircularMovingGraphRelRetardedLifetime
 public import PlasmaLean.Design.CircularMovingGraphRelGlobalEnergyFixed
-public import PlasmaLean.Design.CircularMovingGraphRelRetardedEnergy
+public import PlasmaLean.Design.CircularMovingGraphRelRetardedCoilEnergy
 public import PlasmaLean.Design.CircularMovingGraphRelBackgroundScaled
 
 /-! # Local weak solutions on the actual scaled winding -/
@@ -54,6 +54,7 @@ def ShortBurn (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9)
           (H ∘ Dilation.back Λ) J ∧
         GlobalEnergy s a.p P S L g w U J ∧
         RawEnergy a.p P S L g w U J ∧
+        CoilEnergy a.p P S L g w U (H ∘ Dilation.back Λ) J ∧
         ∀ᵐ t ∂volume.restrict (Ioc 0 S), ∀ᵐ z : Space,
           let u := Transport.stateAt L g t z
           (∀ᵐ y ∂Species.μ, s.law a.p P u y = Rel.Transfer.rawLaw a.p P u y) ∧
@@ -68,7 +69,7 @@ theorem ControlledBurn.short (b : ControlledBurn x y v H e T p) (pt : 0 < T)
   intro L pl rate h ct pr sg
   obtain ⟨B,S,_,ps,st,life⟩ := StoppedRun.lifetime bd w pt pl h sg P N e
   refine ⟨S,⟨ps,st⟩,?_⟩
-  filter_upwards [life,eventually_gt_atTop (0:ℝ)] with Λ span pΛ F l hi s
+  filter_upwards [life,eventually_gt_atTop (0:ℝ),coil_clearance v S] with Λ span pΛ clear F l hi s
   let ε (n : ℕ) : ℝ := 1/(n+1:ℝ)
   have pe (n : ℕ) : 0 < ε n := by unfold ε; positivity
   have ph (n : ℕ) : ε n ≤ 1 := by
@@ -86,7 +87,10 @@ theorem ControlledBurn.short (b : ControlledBurn x y v H e T p) (pt : 0 < T)
       ((continuous_const (y:=Λ⁻¹)).smul (continuous_id (X:=Space))).measurable)
   obtain ⟨Y,z,g,J,sample,law,energy⟩ := StoppedRun.global_energy_solution (RelBackground.scaled_mem pΛ m)
     cs thin bd run unit ph ct pr pe (lt_of_le_of_lt (h0.le.trans hQ) pl) ps reach sg thin
+  have raw := sample.raw_energy law energy ps.le l
+  have total := raw.complete (RelBackground.scaled_mem pΛ m)
+    (fun _ ht => w.coil_change _ run sample law pe pΛ clear ht)
   exact ⟨(run 0).w,(run 0).u₀,g,J,(run 0).initial,law,law.whole l,energy,
-    sample.raw_energy law energy ps.le l,law.dynamics.raw l⟩
+    raw,total,law.dynamics.raw l⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
