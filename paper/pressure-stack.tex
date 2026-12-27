@@ -4603,8 +4603,8 @@ triangles bound transverse currents by the weak energy flux. This uses
 the subluminal dispersion estimate, energy and charge budgets, transport
 of both transverse modes and the longitudinal Gauss and mean identities.
 
-For $C^2$ tests the six-rotation generator converges to
-$\nu\Delta_\omega$ uniformly on compact sets for bounded rates
+For bounded rates the six-rotation generator on $C^2$ tests tends
+locally uniformly to $\nu\Delta_\omega$
 (\lean{MovingGraphAngleTestUniform}{uniform}). For measurable
 $0\le\nu(p)\le M/|p|^3$ off zero, opposite rotations give an
 $O(|p|^{-2})$ majorant, yielding $L^1$ convergence on balls and
@@ -4747,14 +4747,12 @@ pivot at most $350$ keV$^2$ (\lean{MovingGraphRelLaunchBudget}{alpha_budget}).
 The fast stock leaves at least $0.0111t$ keV per initial electron
 against the $3500$ keV deposition allowance per event at every prefix.
 
-The two electron laws supply the remaining pressure moment $u$.
-Their mixture solves the relaxation equation at every momentum.
-Its kinetic mean has slope $\ell>1$ in $u$. Subtracting its derivative
-and free--free loss from electron heating gives the cooling demand.
-The switch argument exceeds $6.85$. Integrating and retaining the
-nonnegative contribution $(\ell-1)w(t)$ from the fast $U$ inventory
-shows that the stipulated sink must remove \emph{over $143.42$ keV
-per initial electron} in addition to radiation
+The electron mixture solves the relaxation equation pointwise.
+Its kinetic mean has slope $\ell>1$ in the required pressure moment.
+Subtracting its derivative and radiation from heating gives a cooling
+switch argument above $6.85$. After integration the fast pressure term
+has nonnegative sign since $\ell>1$. The sink must remove \emph{over $143.42$
+keV per initial electron} beyond radiation
 (\lean{MovingGraphRelCooling}{cooling_cost}).
 Each fuel retains more than $0.4348$ particles per initial electron.
 Rotational invariance gives zero mean velocity, hence centred fuel
