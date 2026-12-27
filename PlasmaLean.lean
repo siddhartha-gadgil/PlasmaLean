@@ -3555,6 +3555,15 @@ public import PlasmaLean.Design.CircularMovingGraphCutChain
 public import PlasmaLean.Design.CircularMovingGraphCutScale
 public import PlasmaLean.Design.CircularMovingGraphCutWall
 public import PlasmaLean.Design.CircularMovingGraphCutResolution
+public import PlasmaLean.Design.CircularMovingGraphPlanarTriangle
+public import PlasmaLean.Design.CircularMovingGraphPlanarWeak
+public import PlasmaLean.Design.CircularMovingGraphPlanarEssential
+public import PlasmaLean.Design.CircularMovingGraphPlanarCurrent
+public import PlasmaLean.Design.CircularMovingGraphPlanarNormal
+public import PlasmaLean.Design.CircularMovingGraphPlanarTransport
+public import PlasmaLean.Design.CircularMovingGraphPlanarMaxwell
+public import PlasmaLean.Design.CircularMovingGraphPlanarSources
+public import PlasmaLean.Design.CircularMovingGraphPlanar
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy

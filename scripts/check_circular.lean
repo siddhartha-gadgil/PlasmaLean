@@ -420,6 +420,7 @@ import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
 import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialFamily
 import PlasmaLean.Design.CircularMovingGraphCutResolution
+import PlasmaLean.Design.CircularMovingGraphPlanar
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2941,3 +2942,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.positive_input
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.design_counts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.occupied_counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Sources.pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.null_current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.null_triangle
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.current_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.maxwell_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.longitudinal
