@@ -449,6 +449,9 @@ import PlasmaLean.Design.CircularMovingGraphRelReservePower
 import PlasmaLean.Design.CircularMovingGraphCompensated
 import PlasmaLean.Design.CircularMovingGraphRelKernelReserve
 import PlasmaLean.Design.CircularMovingGraphRelIsotropic
+import PlasmaLean.Design.CircularMovingGraphRelRelax
+import PlasmaLean.Design.CircularMovingGraphRelLedger
+import PlasmaLean.Design.CircularMovingGraphRelSurviveBounds
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3116,3 +3119,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.isotropic_center
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.deposits
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.isotropic_stocks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.actual_profiles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.switch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.cooling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.electron_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.integrals
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.ledger
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.launch_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.fuel_residual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.survivor_bounds
