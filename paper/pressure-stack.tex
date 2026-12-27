@@ -4710,13 +4710,13 @@ $16.9\,C|q|(UB+AV)$ (\lean{MovingGraphRelDaughterDensity}{gain_densities},
 For signed $C^1$ weights in the incident box the daughter marginal
 satisfies $\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$
 (\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
-Clipping D and T at $A$ and using a continuous uniformly Lipschitz
-activation in $[0,1]$ gives a charge-conserving collision term.
-A constant loss shift yields a Lipschitz gain with the box and
-momentum bounds (\lean{MovingGraphRelMildReaction}{reaction_term}).
-For fuel densities in $[0,A]$ subtracting the shift gives exactly
-the activated removal of D and T and birth of fast helium and neutrons
-(\lean{MovingGraphRelMildReaction}{reaction_exact}).
+Clipping D and T at $A$ and shifting the loss gives a Lipschitz gain
+(\lean{MovingGraphRelMildReaction}{reaction_term}). Within this cap
+the net term removes both fuels and creates fast helium and neutrons
+by the physical kernel (\lean{MovingGraphRelMildReaction}{reaction_exact}).
+Locally the activated reaction conserves momentum and releases kinetic
+energy $Q$ per event (\lean{MovingGraphRelReactionConservation}{activated_momentum},
+\lean{MovingGraphRelReactionConservation}{activated_kinetic}).
 
 Lorentz transport in bounded continuous fields with bounded continuous
 spatial derivatives gives causal strongly continuous $L^p$ isometries,
@@ -4733,14 +4733,30 @@ For bounded measurable invariant $w$ the generator satisfies
 $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
 (\lean{MovingGraphRelJumpLocal}{weighted}).
 
-\paragraph{One winding and two reacting cells.}
-\lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
-three profiles, winding and ideal wall for the full coefficient
-interval. At every dilation neutral initial data realize the two
-zones' momentum laws with factors $d$ and $0.9d$ ($d>0$), vacuum
-outside, common density and momentum caps and spatial radius $LR_0$
-(\lean{MovingGraphRelLaunchTori}{torus_launch},
-\lean{MovingGraphRelLaunchBall}{Agrees.profile}). Throughout both ten-second homogeneous histories the five
+\paragraph{One winding for the reacting cells and spatial pulses.}
+\lean{MovingGraphRelMildFamily}{coil_smoothed} retains the launch,
+profiles and ideal wall of \lean{MovingGraphRelKineticWall}{coil_kinetic}.
+For every $L>0$ the neutral launch samples both zones at factors
+$d,0.9d$ ($d>0$), with vacuum outside, common density and momentum
+caps and spatial radius $LR_0$ (\lean{MovingGraphRelLaunchTori}{torus_launch}).
+For each smoothing kernel, measurable radial rates and $\delta>0$,
+the same data admit a self-consistent spatial pulse on every prescribed
+finite interval. The net source combines angular jumps, exact D--T
+reactions with continuous uniformly Lipschitz activation in $[0,1]$
+and any admissible auxiliary term (\lean{MovingGraphRelMildPrepared}{Runs}).
+The auxiliary gain fixes zero, is continuous and uniformly Lipschitz,
+and satisfies the shifted box, fuel, charge and support
+bounds (\lean{MovingGraphRelMildTerm}{SourceTerm}). Windowed transfer
+of fast helium to ash and two electron resets qualify for bounded
+continuous uniformly Lipschitz rates with bounded activated counts
+(\lean{MovingGraphRelTransferIntrinsic}{triple}).
+
+For every positive reaction multiplier
+\lean{MovingGraphRelMildUncontrolled}{SmoothedBurn.full} takes full
+activation and zero auxiliary terms for ten model time units.
+This spatial existence result gives no SI gain estimate.
+
+Throughout both ten-second homogeneous histories the five
 charged species together have zero charge and current and isotropic
 stress (\lean{MovingGraphRelRadialTotal}{physical_moments}).
 The tensor jumps match the magnetic pressure jumps at both faces,
@@ -4792,7 +4808,7 @@ converge strongly in $L^2_{\rm loc}$ along one subsequence
 Bounded local masses extend this to currents, reaction rates and
 daughter observables (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments},
 \lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-The full combined source, caps uniform in smoothing and $L$, and the
+The calibrated controller, caps uniform in smoothing and $L$, and the
 unsmoothed spatial limit with these traces remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
