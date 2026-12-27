@@ -567,6 +567,9 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellCosineMagnetic
 import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffPulse
 import PlasmaLean.Design.CircularMovingGraphRelRetardedSphereBound
 import PlasmaLean.Design.CircularMovingGraphRelRetardedBalance
+import PlasmaLean.Design.CircularMovingGraphMaxwellCosineLaunch
+import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffScalar
+import PlasmaLean.Design.CircularMovingGraphRelRetardedCaps
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3496,3 +3499,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.tangent_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.interchange
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LaunchCap.wall_free
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.scalar_retarded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.angular_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.work_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.ray_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Caps.net
