@@ -3474,7 +3474,7 @@ The triple product gives the sign of the magnetic term, and integration by parts
 \[
  \int \bigl(|B+\nabla\times W|^2-|B|^2\bigr)=\int|\nabla\times W|^2
 \]
-since the cross term pairs $W$ with $\nabla\times B=0$. See \lean{MovingGraphLocalWork}{work}, \lean{MovingGraphLocalEnergy}{magnetic_excess} and \lean{MovingGraphBulkStability}{bulk_stability}. Compact support strictly inside a single region removes all surface terms. Stability under perturbations moving the interfaces remains open.
+since the cross term pairs $W$ with $\nabla\times B=0$. See \lean{MovingGraphLocalWork}{work}, \lean{MovingGraphLocalEnergy}{magnetic_excess} and \lean{MovingGraphBulkStability}{bulk_stability}. Compact support strictly inside a single region removes all surface terms. Perturbations moving the interfaces require the additional estimates below.
 
 \paragraph{A separate projection argument on the reference surfaces.}
 Return to the smooth reference pair $i,o$ and normal velocities $h,k$. Write $a$ for a shape derivative, $Y_a$ for its three harmonic fields, and $\mathcal P_a(h,k)$ for its pressure pairing in the inward normal convention. Let $Q$ be a triple of finite-energy variations with the same pairings against gradients of compactly supported $C^2$ tests in each of the three regions. Each component of $Y_a$ belongs to the corresponding closed gradient space. Hence $Q-Y_a$ is orthogonal to $Y_a$ region by region, by \lean{MovingGraphIdealProjection}{project_cost}. Summing and applying the shape work identity gives
@@ -3519,7 +3519,48 @@ for every $u\in C_c^2(\mathbb R^3)$ vanishing on the other interface. Require th
 
 To prove this, write $DK\,U=j_K A$, $DK\,V=j_K B$. The trace gap gives periodic $C^2$ coefficients expressing either constant angular direction as $rU+sV$, by \lean{MovingGraphMovedFrame}{TraceGap.moved_frame} and \lean{MovingGraphMovedFramePair}{moved_frames}. Pull tests back by the common regular deformation $\Psi$. Since it is the identity outside a ball, $|\det D\Psi|\,\|(D\Psi)^{-1}\|^2$ is bounded. The change of variables and Cauchy--Schwarz bound each squared load by a constant times the variation energy times the Dirichlet integral of the reference test, by \lean{MovingGraphMovedCost}{RegularMove.test_cost}. The collar lifts provide tests with angular values $rw,sw$ vanishing on the other face. Adding the two loads recovers the derivative in the chosen direction, up to terms in which derivatives hit $r,s$. Those terms cost only a weighted mass bound. Periodic integration by parts and Fourier duality now give half-order control with that mass added, by \lean{MovingGraphLoadParts}{load_identity} and \lean{MovingGraphLoadBound}{poly_bound}.
 
-Replacing the mass by the chosen continuous potential costs at most a constant times the squared $L^2$ norm. Absorb this error outside a finite band by \lean{MovingGraphLoadShift}{load_high}. The single-interface estimate \lean{MovingGraphLoadPhysical}{side_high} uses half of each adjacent bulk energy. Taking the union of the two exceptional sets and adding the bounds thus counts the middle energy once, giving \lean{MovingGraphLoadPair}{pair_high}. The four weak identities remain assumptions on the variations. Full ideal stability requires identifying the physical variation and surface terms and controlling the low modes together with their coupling to the high modes.
+Replacing the mass by the chosen continuous potential costs at most a constant times the squared $L^2$ norm. Absorb this error outside a finite band by \lean{MovingGraphLoadShift}{load_high}. The single-interface estimate \lean{MovingGraphLoadPhysical}{side_high} uses half of each adjacent bulk energy. Taking the union of the two exceptional sets and adding the bounds thus counts the middle energy once, giving \lean{MovingGraphLoadPair}{pair_high}. In this general estimate the four weak identities are hypotheses. We now derive the three interior identities for the realized fields and specify the exterior hypothesis.
+
+\paragraph{The ideal quadratic form on the realized equilibrium.}
+Write $I,O$ for the two moved cores and $B_1,B_2,B_3$ for the core, shell and exterior fields, with the coil field included in $B_3$. Denote the parametrizations by $K_1,K_2$ and the transported inward unit normals by $N_1,N_2$. For the same finite-coil equilibrium with the protected interior, \lean{MovingGraphCoilIdealHigh}{coil_equilibrium_ideal_high} supplies a finite exceptional set $Z$ and a constant $C>0$. Take periodic $C^1$ heights $h_1,h_2$ with $\widehat h_i(m)=0$ for $m\in Z$. For $C^1$ displacements $V_1,V_2$ impose
+\[
+ (V_1\circ K_1)\cdot N_1=(V_2\circ K_1)\cdot N_1=h_1,\qquad
+ (V_2\circ K_2)\cdot N_2=h_2 .
+\]
+Thus tangential slip at the inner interface is allowed. Set $X_i=\nabla\times(V_i\times B_i)$ for $i=1,2$. The exterior variation must satisfy $X_3\in L^2(O^c)$ and
+\[
+ \int_{O^c} X_3\cdot\nabla u\,dx
+ =-\int_Q h_2(q)\,j_{K_2}(q)\,\nabla u(K_2(q))\cdot B_3(K_2(q))\,dq
+ \qquad (u\in C_c^2(\mathbb R^3)).
+\]
+This signed identity on the whole exterior is the assumption \lean{MovingGraphIdealMoved}{ExteriorTest}.
+
+Use $\Omega_1=I$, $\Omega_2=O\setminus I$, $\Omega_3=O^c$ and take the actual area-weighted derivatives
+\[
+ J_i(q)=j_{K_i}(q)\,\partial_{N_i(q)}
+   \left(\frac{|B_i|^2-|B_{i+1}|^2}{2}\right)(K_i(q)).
+\]
+Here the derivatives use the separate extensions on the two sides. These coefficients are continuous by \lean{MovingGraphMovedJump}{moved_jumps}. With $\mathcal H$ as above, define
+\[
+ \mathcal Q_{\rm mov}=\mu^{-1}\mathcal H+
+ \gamma p\int_I|\nabla\cdot V_1|^2+
+ \gamma q\int_{O\setminus I}|\nabla\cdot V_2|^2 .
+\]
+For every $\gamma\ge0$ the form is nonnegative, and for arbitrary finite frequency sets $S_1,S_2$,
+\[
+ \sum_{i=1}^2\sum_{m\in S_i}r_m|\widehat h_i(m)|^2
+ \le C\mathcal Q_{\rm mov}.
+\]
+
+For the interior tests integrate the divergence of $(V_i\times B_i)\times\nabla u$. Its volume term is $X_i\cdot\nabla u$. Tangency leaves just the normal displacement in the boundary term by \lean{MovingGraphMovedFrozen}{RegularMove.frozen_flux}. A test vanishing on the other face has zero derivative there in the field direction. This separates the two shell identities by \lean{MovingGraphMovedFrozenSides}{RegularMove.frozen_shell}. Extensions agreeing near the relevant closed regions preserve the curls there, giving all three interior identities by \lean{MovingGraphMovedExtend}{moved_extensions} and \lean{MovingGraphMovedActual}{moved_actual}.
+
+For a general periodic $C^1$ height $h$, integrate by parts against the finite dual test with coefficients $\mathrm i m_j\widehat h(m)/r_m$. The angular pairing is exactly
+\[
+ (2\pi)^2\sum_{m\in S}\frac{m_j^2}{r_m}|\widehat h(m)|^2
+\]
+by \lean{MovingGraphLoadFourier}{partial_test}. No truncation of the height itself is needed. Parseval gives the full squared mass by \lean{MovingGraphLoadMass}{trace_sum}, so the low-order shift can be absorbed uniformly in the partial sums by \lean{MovingGraphLoadPartial}{full_high}. Applying \lean{MovingGraphLoadSmooth}{smooth_pair} with the actual $J_i$ and adding the nonnegative compressional terms gives \lean{MovingGraphIdealMoved}{ideal_high_moved}.
+
+The exceptional set may depend on the realized equilibrium. This leaves the low modes and their coupling to the other modes open. The exterior test is imposed on the variation, and identifying this quadratic form with an energy principle for the physical plasma and coil dynamics remains a separate problem.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
