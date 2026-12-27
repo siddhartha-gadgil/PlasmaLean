@@ -630,6 +630,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnLaunchCommonStop
 import PlasmaLean.Design.CircularMovingGraphRelColumnEntropyYoung
 import PlasmaLean.Design.CircularMovingGraphRelColumnRotationSmooth
 import PlasmaLean.Design.CircularMovingGraphRelColumnTimeMoment
+import PlasmaLean.Design.CircularMovingGraphRelColumnRotationBound
+import PlasmaLean.Design.CircularMovingGraphRelColumnWeightIntegral
+import PlasmaLean.Design.CircularMovingGraphRelColumnAdjointSupport
+import PlasmaLean.Design.CircularMovingGraphRelColumnAverageTrace
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3706,3 +3710,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.enlarge
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AmpleBurn.stopped
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.shared_stopped
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.noise_sub
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.diagonal_trace_sub
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.lap_sub_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.productKernel_control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.rectangle_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.rate_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.weight_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.cost_exact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.cost_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Corrector.exists_cut
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Corrector.lorentz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Corrector.sandwich
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.source_rep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.sweep_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.sweep_second
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.local_trace
