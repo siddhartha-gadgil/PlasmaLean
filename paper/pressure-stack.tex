@@ -4806,21 +4806,26 @@ Unit weights throughout remove the logarithm. The bounded positive
 rates of N-471, \S12, use its separate argument.
 
 Mollify $z,p$ at widths $a\delta,\delta$. For inverse-cube rates
-Lean gives the planar time trace with its launch and source at every
-center $|p|\ge2\delta$ (\lean{MovingGraphRelColumnConvectionTrace}{Change.signal_trace}).
-Two traces may have different exceptional sets
-(\lean{MovingGraphRelColumnTimeChainTest}{Trace.entropy}).
-On compact annuli the angular commutator vanishes in $L^2$ at fixed
-$0<a\le1$ (\lean{MovingGraphRelColumnTranslateAngular}{Translate.angular_cube}).
-For the localized smoothed equation, \lean{MovingGraphRelColumnSquareParts}{Change.square_parts}
-integrates the square identity by parts at fixed time. The paper bounds
-the drift jump error by $O(a)$ as $\delta\downarrow0$, then lets $a\downarrow0$.
+\lean{MovingGraphRelColumnIntegratedLaw}{Change.realized_square}
+integrates the planar square identity through $T$ with the actual
+launch and source, terminal-zero time test and compact radial cutoff
+in $|p|\ge2\delta$. On each compact annulus one sequence of widths
+for all six species kills the drift commutator in $L^1$ and the angular
+commutators in $L^2$, recovering bounded measurable data in both norms
+(\lean{MovingGraphRelColumnTranslateJoint}{Translate.commutators},
+\lean{MovingGraphRelColumnTranslateRecover}{ScalePath.recover}).
+For smooth inputs and positive scattering, the first spherical harmonic
+bounds radial drift by half the dissipation plus bulk and cutoff errors
+(\lean{MovingGraphRelColumnHarmonicDrift}{Harmonic.drift}).
 For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots. Joint rotations
-preserve the kernel. The second derivative in $d$ is at most $r$, so unequal
+preserve the kernel (\lean{MovingGraphRelColumnPairedKernel}{rectangle_fixed}),
+giving angular integration by parts for smooth inputs
+(\lean{MovingGraphRelColumnPairedIdentity}{paired_identity}).
+The second derivative in $d$ is at most $r$, so unequal
 rates cost the angular dissipation weighted by $w/r$
 (\lean{MovingGraphRelColumnEntropyYoung}{Change.absorb} checks the
-scalar inequality). The first spherical harmonic controls radial drift.
+scalar inequality).
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
@@ -4843,7 +4848,7 @@ $O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
 $\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
 the adjoint bound (10), now checked for the planar solution
 (\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-The integrated variation estimate remains informal.
+The final weighted dissipation and variation estimates remain informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
