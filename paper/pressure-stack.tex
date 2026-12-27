@@ -3286,6 +3286,22 @@ For any finite family $(a_i,\beta_i)$ with $a_i\ne0$ and $\beta_i>0$, and any $\
 \paragraph{Cost of amplification.}
 Multiply every winding amplitude by $L>0$. The winding density becomes $LJ$ with unchanged support and the volume field scales by $L$, by \lean{MovingGraphPulseScale}{scale_amplitudes} and \lean{MovingGraphPulseScale}{scale_volume}. On the complement of the same winding tubes the stress of $(LB,L^2P)$ is $L^2$ times the original stress, so weak equilibrium persists by \lean{MovingGraphPulseScale}{scale_equilibrium}. The two current-free transforms persist as well. This family changes both pressure jumps while keeping the launch distributions fixed. The particle calculation omits collisions and electric forces. A bound on losses from these initial populations leaves the radial fluxes, sources and heat budgets of C2 undetermined.
 
+\paragraph{Keeping the pressures and temperatures fixed.}
+There is a second way to realize the same small exit fractions. Start with any prescribed $p>q>0$, permeability $\mu>0$ and tolerance $\tau>0$ for the base shell current. For the resulting finite-coil equilibrium of \lean{MovingGraphCoilSpatial}{coil_equilibrium_spatial}, dilate the whole device by $D_Lx=Lx$, $L>0$. Then
+\[
+ B_L(Lx)=B(x),\qquad P_L(Lx)=P(x),\qquad J_L(Lx)=L^{-1}J(x).
+\]
+The tube radii become $L\rho$ and the winding currents become $LI_i$. In particular, the pressure levels and field strengths at corresponding points stay fixed. A nonzero circulation scales by $L$, so the original bound $\tau$ on the shell current is a condition on the starting device.
+
+Here the enlarged current is realized by the dilated mounts. The cross-sectional density scales inversely with length, while the disk area scales by $L^2$. The resulting Cartesian current satisfies the displayed law by \lean{MovingGraphPulseCurrent}{totalCurrent_dilate}. Disjointness, clearance from the dilated observation set and positive volume of the current support follow in \lean{MovingGraphPulseMounts}{mounts_dilate}. The Biot--Savart kernel contributes $L^{-2}$ against the volume factor $L^3$, cancelling the factor $L^{-1}$ in the current. Testing the stress against a rescaled test field contributes the same overall factor $L^2$ to the magnetic and pressure terms. Thus weak equilibrium holds outside the dilated tubes by \lean{MovingGraphPulseSpace}{dilate_equilibrium} and \lean{MovingGraphPulseFamily}{spatial_family}. The two magnetic cells dilate with the device. Their bounding magnetic tori retain zero poloidal current and the same transforms by \lean{MovingGraphPulseTransform}{dilate_transform}.
+
+To see the time scale, take a trajectory $(x,v)$ for the amplified field $LB$ on the original cell. Then
+\[
+ (x_L(t),v_L(t))=(Lx(t/L),v(t/L)),\qquad
+ \dot v_L(t)=a v_L(t)\times B_L(x_L(t)).
+\]
+Both initial measures acquire the same spatial Jacobian $L^3$ in the numerator and denominator of each fraction. Velocities and Maxwellian temperatures are unchanged. The first-contact event through time $H$ corresponds exactly to the event through $LH$ in the enlarged cell. This conjugation is \lean{MovingGraphPulseDilationExit}{ExitBelow.dilate}. Taking $H=cL$ gives, for any fixed finite family and tolerance as above, an exit fraction below $\delta$ through every time up to $cL^2$ for all sufficiently large $L$, simultaneously in both cells and for both weights. See \lean{MovingGraphPulseQuadratic}{dilate_exit} and \lean{MovingGraphPulseSpatial}{PulsePair.spatial}. The estimate requires a family of increasing device sizes and winding currents.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
@@ -3299,6 +3315,16 @@ The triple product gives the sign of the magnetic term, and integration by parts
  \int \bigl(|B+\nabla\times W|^2-|B|^2\bigr)=\int|\nabla\times W|^2
 \]
 since the cross term pairs $W$ with $\nabla\times B=0$. See \lean{MovingGraphLocalWork}{work}, \lean{MovingGraphLocalEnergy}{magnetic_excess} and \lean{MovingGraphBulkStability}{bulk_stability}. Compact support strictly inside a single region removes all surface terms. Stability under perturbations moving the interfaces remains open.
+
+\paragraph{A separate projection argument on the reference surfaces.}
+Return to the smooth reference pair $i,o$ and normal velocities $h,k$. Write $a$ for a shape derivative, $Y_a$ for its three harmonic fields, and $\mathcal P_a(h,k)$ for its pressure pairing in the inward normal convention. Let $Q$ be a triple of finite-energy variations with the same pairings against gradients of compactly supported $C^2$ tests in each of the three regions. Each component of $Y_a$ belongs to the corresponding closed gradient space. Hence $Q-Y_a$ is orthogonal to $Y_a$ region by region, by \lean{MovingGraphIdealProjection}{project_cost}. Summing and applying the shape work identity gives
+\[
+ \|Q\|_2^2+N_i(h,h)+N_o(k,k)
+   =-\mathcal P_a(h,k)+\|Q-Y_a\|_2^2 ,
+\]
+where the norm sums the three squared bulk norms and $N_i,N_o$ denote the normal work terms. This is \lean{MovingGraphIdealProjection}{Variations.split}.
+
+In the core and shell take $Q$ to be the curls of $V\times F$ and $W\times G$, respectively, for compactly supported $C^2$ displacements and $C^2$ backgrounds matching the reference traces. The inner normal velocities must agree, but tangential slip is allowed. The outer normal velocity is $k$. The exterior variation must be square integrable and satisfy the exterior gradient tests. The two interior tests follow from the flux identities in \lean{MovingGraphIdealDisplacement}{Displacement.variations}. Multiply the preceding identity by $\mu^{-1}$ and add the two nonnegative compressional terms with coefficients $\gamma p,\gamma q$. The resulting ideal quadratic form, in the convention of twice the energy variation, is bounded below by $-\mathcal P_a(h,k)/\mu$ by \lean{MovingGraphIdealDisplacement}{Displacement.lower}. Nonpositivity of this pairing for all admissible data would suffice. Its sign and the corresponding moving-interface estimate for the realized coil equilibrium remain to be established.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
