@@ -434,6 +434,8 @@ import PlasmaLean.Design.CircularMovingGraphRelCollisionJacobian
 import PlasmaLean.Design.CircularMovingGraphConePhase
 import PlasmaLean.Design.CircularMovingGraphCutRecord
 import PlasmaLean.Design.CircularMovingGraphCutCubeSum
+import PlasmaLean.Design.CircularMovingGraphCutGrid
+import PlasmaLean.Design.CircularMovingGraphCutMeasured
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3031,3 +3033,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.primitive
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.maximum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.thermal_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.grid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Controlled.correct
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.measured_performance
