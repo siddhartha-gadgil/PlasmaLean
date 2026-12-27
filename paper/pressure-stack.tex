@@ -4711,12 +4711,18 @@ For signed $C^1$ weights in the incident box the daughter marginal
 satisfies $\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$
 (\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
 Clipping D and T at $A$ and shifting the loss gives a Lipschitz gain
-(\lean{MovingGraphRelMildReaction}{reaction_term}). Within this cap
-the net term removes both fuels and creates fast helium and neutrons
-by the physical kernel (\lean{MovingGraphRelMildReaction}{reaction_exact}).
-Locally the activated reaction conserves momentum and releases kinetic
-energy $Q$ per event (\lean{MovingGraphRelReactionConservation}{activated_momentum},
-\lean{MovingGraphRelReactionConservation}{activated_kinetic}).
+preserving momentum balls of radius $\ge215000$
+(\lean{MovingGraphRelMildReaction}{reaction_term},
+\lean{MovingGraphRelReactionShell}{shifted_radius}).
+Within the fuel cap the physical reaction is exact
+(\lean{MovingGraphRelMildReaction}{reaction_exact}).
+It conserves momentum, releases kinetic energy $Q$ and adds
+$3156$--$3900$ keV to the charged $p\cdot v/2$ moment per event,
+with the same activation throughout
+(\lean{MovingGraphRelReactionConservation}{activated_momentum},
+\lean{MovingGraphRelReactionConservation}{activated_kinetic},
+\lean{MovingGraphRelReactionPressureLaw}{activated_pressure},
+\lean{MovingGraphRelReactionPressure}{pressure_margin}).
 
 Lorentz transport in bounded continuous fields with bounded continuous
 spatial derivatives gives causal strongly continuous $L^p$ isometries,
@@ -4745,16 +4751,33 @@ finite interval. The net source combines angular jumps, exact D--T
 reactions with continuous uniformly Lipschitz activation in $[0,1]$
 and any admissible auxiliary term (\lean{MovingGraphRelMildPrepared}{Runs}).
 The auxiliary gain fixes zero, is continuous and uniformly Lipschitz,
-and satisfies the shifted box, fuel, charge and support
-bounds (\lean{MovingGraphRelMildTerm}{SourceTerm}). Windowed transfer
-of fast helium to ash and two electron resets qualify for bounded
-continuous uniformly Lipschitz rates with bounded activated counts
-(\lean{MovingGraphRelTransferIntrinsic}{triple}).
+and satisfies the shifted box, fuel, charge and support bounds
+(\lean{MovingGraphRelMildTerm}{SourceTerm}).
 
-For every positive reaction multiplier
-\lean{MovingGraphRelMildUncontrolled}{SmoothedBurn.full} takes full
-activation and zero auxiliary terms for ten model time units.
-This spatial existence result gives no SI gain estimate.
+For each smoothed pulse let $H_i=\sqrt{m_i^2+|p|^2}$,
+$u$ denote the evolving Maxwell field and $S$ the net source
+excluding angular jumps. Testing along flights gives particle momentum
+change from Lorentz force and the full source, including jumps
+(\lean{MovingGraphRelBudgetWork}{momentum_budget}). The jumps preserve
+$H_i$ and the electric work cancels, giving
+$\frac d{dt}(\|u\|_2^2/2+\sum_i\int H_i f_i)=\sum_i\int H_i S_i$
+(\lean{MovingGraphRelBudgetDerivative}{energy_derivative}).
+The reaction contributes zero including rest energy
+(\lean{MovingGraphRelReactionConservation}{activated_energy}).
+For any positive multiplier \lean{MovingGraphRelMildUncontrolled}{SmoothedBurn.full}
+uses full activation and zero auxiliary terms for ten model time units.
+This gives no SI gain estimate.
+
+Windowed helium transfer and two electron resets qualify for bounded
+continuous uniformly Lipschitz rates with bounded activated counts
+(\lean{MovingGraphRelTransferIntrinsic}{triple}). On the prescribed
+density box, the resets supply net electron power $\theta(D-C)$
+for activation $\theta$ and bounded nonnegative continuous heating $D$
+and cooling $C$ uniformly Lipschitz in the
+density, provided wherever $\theta\ne0$ the windowed electron count
+is bounded below by a positive constant and its mean kinetic energy
+lies in $[E_{\rm low}+1,E_{\rm high}-0.3]$ keV
+(\lean{MovingGraphRelTransferPhysical}{budget}).
 
 Throughout both ten-second homogeneous histories the five
 charged species together have zero charge and current and isotropic
