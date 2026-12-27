@@ -2830,3 +2830,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_excess
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_squares
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.nominal_deposit_sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_stack_narrow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_pulse_narrow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_weak_select
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_joint_select

@@ -24,6 +24,8 @@ open PhaseData Stress Metric Persist
 open CoilControl
 open scoped Classical
 
+/-- Choose the second face in any prescribed neighbourhood of the first,
+after the amplitude and the inner reference traces have been fixed. -/
 theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     ∃ (p : Poly) (ι κ η : ℝ) (R z S w : ℝ → ℝ → ℝ) (a b δ N : ℝ),
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧
@@ -58,7 +60,8 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
           (∀ a u, 0 < i.R a u) ∧ i.BaseJump L μ P Q ∧
           (∀ φ, meridional i.toTestFace.map (L • i.Y) φ = L*(2*π*β)) ∧
           WallFrame T (target p ∘ T) (V ∘ T) ∧
-          ∀ σ : ℝ, 0 < σ → ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ a' v : ℝ,
+          ∀ σ : ℝ, 0 < σ → ∀ W : Set Space,
+          IsOpen W → range i.toTestFace.map ⊆ W → ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ a' v : ℝ,
           |a'-x| < h ∧ |v-y| < h ∧ a' ≠ x ∧ Irrational a' ∧ Irrational v ∧
           (∃ γ : ℝ, 0 < γ ∧ a' ∈ retained γ 3 ∧ v ∈ retained γ 3) ∧
           ∃ A c : ℝ → ℝ → ℝ, EmbeddedTorus A c ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
@@ -79,7 +82,8 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
                 ((core S w).piecewise (fun _ => P) ((core A c).piecewise (fun _ => Q) (fun _ => 0)))
                 ((core S w).piecewise (L • target p)
                   ((core A c).piecewise (L • V) (L • j.Y))) ∧
-              CoerciveShells i P Q μ L j D σ := by
+              CoerciveShells i P Q μ L j D σ ∧
+              closure (core j.R j.z) \ core i.R i.z ⊆ W := by
   obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,get⟩ :=
     cancelling_return_construction ε he small
   refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,?_,?_⟩
@@ -116,7 +120,8 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     unfold meridional
     simp_rw [Pi.smul_apply,meq]
     exact matched.period L φ
-  intro σ pσ
+  intro σ pσ Z opz sz
+  rw [hr'] at sz
   have ej : core face.R face.z = core S w := by unfold core; rw [← hr']; rfl
   have oj : face.Outward (core face.R face.z) := by rwa [ej]
   obtain ⟨O,op,sub,ctrl⟩ := face.inner_estimate oj (lt_min (half_pos pσ) (by norm_num : (0:ℝ)<1/4))
@@ -134,15 +139,17 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     rw [← ej] at cd
     exact (show range face.toTestFace.map ⊆ closure (core face.R face.z) by
       rw [face.closure_core_eq oj]; exact subset_union_right).trans cd
-  filter_upwards [(sol (O ∩ D) (op.inter od) (subset_inter sub sd)).curve] with h result
+  filter_upwards [(sol ((O ∩ D) ∩ Z) ((op.inter od).inter opz)
+    (subset_inter (subset_inter sub sd) sz)).curve] with h result
   obtain ⟨a',v,da,dv,ne,ia,iv,⟨γ,pg,ma,mv⟩,A,c,emb,az,sh,dis,tor,seed,mo,s⟩ := result
   have near := s.choose_spec.choose_spec.2.1.middle
-  have near' : closure (core A c) \ core S w ⊆ O := near.trans (inter_subset_right.trans inter_subset_left)
+  have near' : closure (core A c) \ core S w ⊆ O := near.trans
+    (inter_subset_right.trans (inter_subset_left.trans inter_subset_left))
   have radius : closure (core A c) ⊆ D := by
     intro y hy
     by_cases m : y ∈ core S w
     · exact cd (subset_closure m)
-    · exact (near ⟨hy,m⟩).2.2
+    · exact (near ⟨hy,m⟩).2.1.2
   have ret := show ∃ γ : ℝ, 0 < γ ∧ v ∈ retained γ 3 from ⟨γ,pg,mv⟩
   specialize tor L pos
   have orient := s.oriented_graph az pos co.connected.nonempty
@@ -159,7 +166,9 @@ theorem cancelling_coercive_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
   obtain ⟨δ',W,_,_,_,_,equil,_,_,_,_,j,jx,jy,jw,_,ran,jump,ej',oj',pj,_,vj,zero',op',sub',shells⟩ :=
     stack.observation_jump tor.R_pos (fun _ hy => radius hy)
   rw [← jy] at equil
-  exact ⟨a',v,da,dv,ne,ia,iv,⟨γ,pg,ma,mv⟩,A,c,emb,az,sh,dis,tor,seed,mo,fun _ hy => radius hy,
-    _,inter_subset_left,s,stack,j,_,jx,jw,ran,ej',jump,oj',pj,op',sub',vj,zero',equil,shells⟩
+  refine ⟨a',v,da,dv,ne,ia,iv,⟨γ,pg,ma,mv⟩,A,c,emb,az,sh,dis,tor,seed,mo,fun _ hy => radius hy,
+    _,inter_subset_left,s,stack,j,_,jx,jw,ran,ej',jump,oj',pj,op',sub',vj,zero',equil,shells,?_⟩
+  rw [ej',ej]
+  exact near.trans (inter_subset_right.trans inter_subset_right)
 
 end PlasmaLean.Circular.Construction.Flow

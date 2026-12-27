@@ -45,6 +45,23 @@ theorem AtPressure.measured {μ : ℝ} {a b : Layer}
   exact ⟨v.charged_jumps pl vac away eq ji jo a b,fun t _ => v.burn_pressure a b t,
     g,hg,v.pressure_integral hg,perf g⟩
 
+/-- Further open trace conditions and an arbitrarily thin reference
+annulus are compatible with the same homogeneous pulse. -/
+theorem coil_joint_select (μ τ : ℝ) (hp : 0 < μ) (pt : 0 < τ)
+    {C : CurvedFace → CurvedFace → ℝ → Prop} (hc : ByNarrowing C)
+    {req : CoilRequirement} (hd : ByTracing μ 480652.9902 432587.69118 C req) :
+    ∃ a b : Layer, Nominal 0.01 a ∧ Nominal 0.009 b ∧
+      (∀ i, a.temp i 0 = 15 ∧ b.temp i 0 = 15) ∧
+      WeakCoilFamily μ 480652.9902 432587.69118 τ (fun v H =>
+        req v H ∧ AtPressure μ 480652.9902 432587.69118 v H ∧ MeasuredPulse μ a b v H) := by
+  obtain ⟨a,b,ha,hb,perf⟩ := homogeneous_performance
+  refine ⟨a,b,ha,hb,fun i => ⟨ha.launch i,hb.launch i⟩,
+    coil_weak_select μ _ _ τ hp (by norm_num) (by norm_num) pt hc
+      (hd.and_pressure (extra := fun v H =>
+        AtPressure μ 480652.9902 432587.69118 v H ∧ MeasuredPulse μ a b v H) ?_)⟩
+  intro K l j A B D E v H h
+  exact ⟨h,AtPressure.measured perf v H h⟩
+
 /-- A single family with all conclusions of the weak ideal evolution theorem,
 the pressure equations, and the nominal ten-second homogeneous comparison.
 No estimate on a spatially evolving kinetic pressure is asserted. -/

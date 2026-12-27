@@ -96,19 +96,51 @@ def WeakCoilFamily (μ p q τ : ℝ) (extra : CoilRequirement) : Prop :=
             SpatialFamily m ρ μ amps K (v.pressure p q) X ∧
             extra v (volumeField μ J)
 
-/-- Keep any consequence of the two pressure equations through the weak
-evolution construction. This retains the full regular move and both tori. -/
-theorem coil_weak_extend (μ p q τ : ℝ) (hp : 0 < μ) (pq : q < p)
-    (qh : 0 < q) (pt : 0 < τ) (req : CoilRequirement)
+/-- Once the reference and the protected compact region are fixed, an
+open requirement on the two graphs and four normalized traces suffices.
+The tolerance may depend on both gaps and on the reference fields. -/
+def ByTracing (μ p q : ℝ) (C : CurvedFace → CurvedFace → ℝ → Prop)
+    (req : CoilRequirement) : Prop :=
+  ∀ {i o : CurvedFace} {l : ℝ} {U V D K : Set Space}, 0 < l →
+    ReferenceStack i o l μ p q U V D → C i o l → IsCompact K →
+    closure (core o.R o.z) ⊆ interior K →
+    ∃ E : Set TraceTuple, NearTraces i o E ∧
+    ∀ {j : Jet K 0} {x y : ScalarModes} {A B G F : VectorModes}
+      (v : TraceVacuum l j (evaluated A) (evaluated B) (evaluated G) (evaluated F))
+      (H : Space → Space),
+      ((x,y),A,B,G,F) ∈ E →
+      Forms.torusMap v.R v.z = i.chart (synthesis 19 x) →
+      Forms.torusMap v.S v.w = o.chart (synthesis 19 y) →
+      AtPressure μ p q v H → req v H
+
+theorem ByTracing.and_pressure {μ p q : ℝ} {C : CurvedFace → CurvedFace → ℝ → Prop}
+    {req extra : CoilRequirement} (h : ByTracing μ p q C req)
     (derive : ∀ {K : Set Space} {l : ℝ} {j : Jet K 0} {A B D E : AnglePoint → Space}
       (v : TraceVacuum l j A B D E) (H : Space → Space),
-      AtPressure μ p q v H → req v H) :
+      AtPressure μ p q v H → extra v H) :
+    ByTracing μ p q C (fun v H => req v H ∧ extra v H) := by
+  intro i o l U V D K pl r c cp inside
+  obtain ⟨E,near,ok⟩ := h pl r c cp inside
+  refine ⟨E,near,?_⟩
+  intro j x y A B G F v H e xi yo p
+  exact ⟨ok v H e xi yo p,derive v H p⟩
+
+/-- Satisfy the neighbourhood requirement first and then impose trace
+accuracy without losing any part of the weak coil theorem. -/
+theorem coil_weak_select (μ p q τ : ℝ) (hp : 0 < μ) (pq : q < p)
+    (qh : 0 < q) (pt : 0 < τ) {C : CurvedFace → CurvedFace → ℝ → Prop}
+    (hc : ByNarrowing C) {req : CoilRequirement} (hd : ByTracing μ p q C req) :
     WeakCoilFamily μ p q τ req := by
-  obtain ⟨l,pl,_,i,o,U,V,D,r,extra,P,hx,hh,fit,H,u₁,u₂,r₁,r₂,ch,sh,s₁,s₂,sep,inc,nest,
+  obtain ⟨l,pl,_,i,o,U,V,D,r,selected,extra,P,hx,hh,fit,H,u₁,u₂,r₁,r₂,ch,sh,s₁,s₂,sep,inc,nest,
     strict,out,pr,ri,ps,so,K,I,cp,inside,thin,vac,go⟩ :=
-    coil_equilibrium_pulse μ p q τ 0 hp pq qh pt
+    coil_equilibrium_pulse_narrow hc μ p q τ 0 hp pq qh pt
   let _ : CompactSpace ↥K := isCompact_iff_compactSpace.mp cp
   obtain ⟨c,pc,near⟩ := near_trace_gap i o
+  obtain ⟨E,close,derive⟩ := hd pl r selected cp inside
+  have both : NearTraces i o ({t : TraceTuple |
+      TraceGap (evaluated t.2.1) (evaluated t.2.2.1) c ∧
+      TraceGap (evaluated t.2.2.2.1) (evaluated t.2.2.2.2) c} ∩ E) :=
+    fun A B G F a b g f => inter_mem (near A B G F a b g f) (close A B G F a b g f)
   have off : Disjoint (range i.toTestFace.map) (range o.toTestFace.map) := by
     have h : range i.toTestFace.map ⊆ closure (core i.R i.z) := by
       rw [i.closure_core_eq r.oi]
@@ -117,12 +149,12 @@ theorem coil_weak_extend (μ p q τ : ℝ) (hp : 0 < μ) (pq : q < p)
   have faces : IsCompact (range i.toTestFace.map ∪ range o.toTestFace.map) :=
     i.emb.periodicTorus.isCompact_range_torusMap.union o.emb.periodicTorus.isCompact_range_torusMap
   obtain ⟨R,_,ball⟩ := faces.isBounded.subset_ball_lt 0 0
-  obtain ⟨N,m,ok,coils⟩ := go 0 univ univ_mem _ near (Metric.ball 0 R)ᶜ isOpen_ball.isClosed_compl
+  obtain ⟨N,m,ok,coils⟩ := go 0 univ univ_mem _ both (Metric.ball 0 R)ᶜ isOpen_ball.isClosed_compl
     (disjoint_left.mpr fun _ h g => h (ball (.inl g)))
     (disjoint_left.mpr fun _ h g => h (ball (.inr g))) ∅ isCompact_empty (empty_subset _) 0 1 one_pos
   refine ⟨l,P,u₁,u₂,K,pl,hh,fit,cp,i,o,⟨U,V,D,r⟩,off,c,pc,N,m,ok,?_⟩
   filter_upwards [coils,self_mem_nhdsWithin] with ρ h pos
-  obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,e,
+  obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,G,F,⟨e,trace⟩,
     ji,jo,v,inn,outer,mer,zero,moved,sc,vf,acc,d₁,d₂,f₁,f₂,ctr,flow,strong,pair,_,_,bal⟩ := h
   have coreVac := v.vacuum_field_core (volumeField μ (totalCurrent m ρ b)) vf
   obtain ⟨g₁,g₂⟩ := physical_gaps v pl e.1 e.2 vac' away eq
@@ -156,7 +188,21 @@ theorem coil_weak_extend (μ p q τ : ℝ) (hp : 0 < μ) (pq : q < p)
         cj cl,fun γ hγ => exact_reduction v _ _ _ μ γ p q hc L cj cl (bound γ hγ)⟩,
     bal,mer,zero,strong,pair.protected_pair coreVac,pair,pair.spatial,coreVac,
     fun _ cp' sub => ⟨Flights.window coreVac cp' sub,Flights.thermal_window (Flights.interior_window coreVac cp' sub)⟩,spatial_family pos ok clear dis nz.2.1 pv bal,
-    derive v _ ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩⟩
+    derive v _ trace inn outer ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩⟩
+
+/-- Keep any consequence of the two pressure equations through the weak
+evolution construction. This retains the full regular move and both tori. -/
+theorem coil_weak_extend (μ p q τ : ℝ) (hp : 0 < μ) (pq : q < p)
+    (qh : 0 < q) (pt : 0 < τ) (req : CoilRequirement)
+    (derive : ∀ {K : Set Space} {l : ℝ} {j : Jet K 0} {A B D E : AnglePoint → Space}
+      (v : TraceVacuum l j A B D E) (H : Space → Space),
+      AtPressure μ p q v H → req v H) :
+    WeakCoilFamily μ p q τ req := by
+  apply coil_weak_select μ p q τ hp pq qh pt ByNarrowing.trivial
+  intro i o l U V D K _ _ _ _ _
+  refine ⟨univ,fun _ _ _ _ _ _ _ _ => univ_mem,?_⟩
+  intro j x y A B G F v H _ _ _ p
+  exact derive v H p
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow
