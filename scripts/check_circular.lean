@@ -433,6 +433,7 @@ import PlasmaLean.Design.CircularMovingGraphCutLedgerSeal
 import PlasmaLean.Design.CircularMovingGraphRelCollisionJacobian
 import PlasmaLean.Design.CircularMovingGraphConePhase
 import PlasmaLean.Design.CircularMovingGraphCutRecord
+import PlasmaLean.Design.CircularMovingGraphCutCubeSum
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3021,3 +3022,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical_phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.record
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Timed.of_spacetime
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Sample.Capped.weighted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Sample.Capped.difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.drift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.mass_varies
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Moments.track
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Cell.Valid.integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.primitive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.maximum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Cube.Correction.Valid.thermal_integral

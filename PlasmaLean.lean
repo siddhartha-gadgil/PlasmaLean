@@ -3618,6 +3618,11 @@ public import PlasmaLean.Design.CircularMovingGraphConePhaseCut
 public import PlasmaLean.Design.CircularMovingGraphConePhaseLimit
 public import PlasmaLean.Design.CircularMovingGraphConePhase
 public import PlasmaLean.Design.CircularMovingGraphCutRecord
+public import PlasmaLean.Design.CircularMovingGraphCutCube
+public import PlasmaLean.Design.CircularMovingGraphCutCubeRate
+public import PlasmaLean.Design.CircularMovingGraphCutCubeMass
+public import PlasmaLean.Design.CircularMovingGraphCutCubeDensity
+public import PlasmaLean.Design.CircularMovingGraphCutCubeSum
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
