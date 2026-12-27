@@ -563,6 +563,10 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffBound
 import PlasmaLean.Design.CircularMovingGraphRelCapGlobalRaw
 import PlasmaLean.Design.CircularMovingGraphRelCapGlobalFixed
 import PlasmaLean.Design.CircularMovingGraphRelRetardedSplit
+import PlasmaLean.Design.CircularMovingGraphMaxwellCosineMagnetic
+import PlasmaLean.Design.CircularMovingGraphMaxwellKirchhoffPulse
+import PlasmaLean.Design.CircularMovingGraphRelRetardedSphereBound
+import PlasmaLean.Design.CircularMovingGraphRelRetardedBalance
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3486,3 +3490,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.LocalDynamics.global_trace
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Sample.escaping
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.global_solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kirchhoff.magnetic_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.retarded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.decomposition
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.tangent_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.interchange
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.balance
