@@ -4744,15 +4744,13 @@ $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
 profiles and ideal wall of \lean{MovingGraphRelKineticWall}{coil_kinetic}.
 At every dilation $L>0$ it gives ten model time units of self-consistent
 evolution with initial densities $1,0.9$ and vacuum outside, reaction
-multiplier $0.01$ and symbolic charge unit $e$. The density cap and
-source momentum radius are chosen before the outer momentum window
-$F\ge m_\alpha+7000$, dilation, Maxwell kernel, measurable radial
-rates and angular step $\delta>0$
-(\lean{MovingGraphRelGatePulse}{ControlledBurn}).
+multiplier $0.01$ and symbolic charge unit $e$. At each dilation one
+launch works for every Maxwell kernel $k$, measurable radial rates
+and angular step $\delta>0$ (\lean{MovingGraphRelGateReleased}{ControlledBurn.uncut}).
 For general admissible auxiliary laws the smoothed construction also
 allows arbitrary finite duration (\lean{MovingGraphRelMildFamily}{coil_smoothed}).
 
-The common activation $\theta$ vanishes for windowed charged count
+The common activation $\theta$ vanishes for charged count
 $\ge4$, electron count $n\le0.6$ or electron mean kinetic energy $E$
 outside $(E_{\rm low}+1,E_{\rm high}-0.3)$ keV
 (\lean{MovingGraphRelGatePhysical}{physicalGate}).
@@ -4764,8 +4762,7 @@ $C/[n(E-E_{\rm low})]$ and $D/[n(E_{\rm high}-E)]$.
 Here $D$ is the energy deposited by transfer after reserving
 $22.5$ keV per ash particle. The withdrawal $C$ combines radiation
 with cooling driven by the reaction and transfer pressure moments
-(\lean{MovingGraphRelGateLaw}{Sensors.law},
-\lean{MovingGraphRelGatePhysical}{removed}).
+(\lean{MovingGraphRelGateRaw}{rawLaw}, \lean{MovingGraphRelGateRaw}{rawRemoved}).
 
 Testing along flights gives particle momentum change from Lorentz force
 and the full source including angular jumps
@@ -4778,10 +4775,19 @@ giving
  \frac d{dt}\left(\tfrac12\|u\|_2^2+\sum_i\int H_i f_i\right)
  =-\int\theta C\,dx\le0 .
 \]
-The integrated identity holds on every prefix
-(\lean{MovingGraphRelGateBudgetSpace}{controlled_derivative},
-\lean{MovingGraphRelGateBudgetSpace}{controlled_balance}).
-These model units give no SI gain estimate.
+First prove this with the outer measurement window
+(\lean{MovingGraphRelGateBudgetSpace}{controlled_derivative}).
+Then $\|u\|_2\le\sqrt{2\mathcal E_0}$ for launch energy $\mathcal E_0$.
+By Cauchy--Schwarz, momentum stays within radius
+$P_*+T\|q\|_\infty\|\pi_E\|\|k\|_2\sqrt{2\mathcal E_0}$
+for common source radius $P_*$, charge vector $q$ and electric projection $\pi_E$
+(\lean{MovingGraphRelGateBound}{acceleration}).
+Taking the window identically one there gives the unrestricted law
+and integrated energy identity on every prefix
+(\lean{MovingGraphRelGateUncut}{Uncut}). The helium transfer band remains.
+This bound is uniform in $\delta$ but depends on the dilation and
+$\|k\|_2$, which diverges for unit mass in shrinking balls. These
+model units give no SI gain estimate.
 
 Throughout both ten-second homogeneous histories the five
 charged species together have zero charge and current and isotropic
@@ -4828,13 +4834,16 @@ population, release and deposition bounds. The launch is fixed.
 Off the interface strips, thermal phase measures, release and deposition
 match the cells and exterior vacuum. These data imply passing histories.
 
-Each smoothed pulse satisfies the interior weak equation on compact
-$C^1$ product tests $b(t,x)\psi(p)$
-(\lean{MovingGraphRelSpectrumReal}{real_slices}).
-In one cell, narrow convergence of both capped fuels on a momentum
-ball of radius $\ge62000$ and convergence of activation suffice to
-pass continuous momentum tests through the reaction
-(\lean{MovingGraphRelProductLimitSigned}{Narrow.activated_test}).
+For each species \lean{MovingGraphRelSpectrumPulse}{Pulse.spectrum}
+gives integrable spacetime representatives satisfying the interior
+weak equation used in velocity averaging. At one cell suppose the
+sequence and limit satisfy the density and fuel caps on a common
+momentum support ball. For continuous sensor windows, convergence
+of all six species against continuous momentum tests gives convergence
+of the controller coefficients, shifted gain and physical source
+against such tests (\lean{MovingGraphRelProductLimitControl}{coldRate},
+\lean{MovingGraphRelProductLimitLaw}{CellLimit.combined},
+\lean{MovingGraphRelProductLimitLaw}{CellLimit.law}).
 With the localized weak jump law on a momentum ball, uniform phase
 and source bounds and weak moment convergence, continuous moments
 converge strongly in $L^2_{\rm loc}$ along one subsequence
@@ -4842,9 +4851,10 @@ converge strongly in $L^2_{\rm loc}$ along one subsequence
 Bounded local masses extend this to currents, reaction rates and
 daughter observables (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments},
 \lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-Lean still requires uniform momentum bounds, passage to the limit
-in the outer window, Maxwell smoothing and angular step, and a
-conversion to SI data.
+Nonnegative unit kernels of shrinking support preserve strong $L^2$
+convergence of Maxwell data (\lean{MovingGraphMaxwellSmoothStrong}{blend_tendsto}).
+Bounds uniform in Maxwell smoothing, passage to zero smoothing and
+angular step, and conversion to SI data remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
