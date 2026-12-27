@@ -489,6 +489,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDaughterInverse
 import PlasmaLean.Design.CircularMovingGraphRelFlightCone
 import PlasmaLean.Design.CircularMovingGraphRelJumpSpecies
 import PlasmaLean.Design.CircularMovingGraphWaveZoneLorentz
+import PlasmaLean.Design.CircularMovingGraphRelJumpLocal
+import PlasmaLean.Design.CircularMovingGraphRelSpeciesCurrent
+import PlasmaLean.Design.CircularMovingGraphRelSpeciesLimit
+import PlasmaLean.Design.CircularMovingGraphWaveZoneResponse
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3274,3 +3278,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.cone_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelJump.multi_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.motion_estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.RelJump.Law.weighted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Species.current_norm
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Flight.Species.limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.response
