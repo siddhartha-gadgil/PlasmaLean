@@ -404,6 +404,8 @@ import PlasmaLean.Design.CircularMovingGraphWallPullMotion
 import PlasmaLean.Design.CircularMovingGraphWallGap
 import PlasmaLean.Design.CircularMovingGraphWallSelect
 import PlasmaLean.Design.CircularMovingGraphWallFamily
+import PlasmaLean.Design.CircularMovingGraphWallWeight
+import PlasmaLean.Design.CircularMovingGraphWallCloseStrain
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2865,3 +2867,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.Solves.unique
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.Solves.minimum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.Solves.independent
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.wall_weight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallVacuum.Weighted.formula
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallClose.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallClose.closable
