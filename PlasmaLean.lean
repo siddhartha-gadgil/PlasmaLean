@@ -3365,6 +3365,10 @@ public import PlasmaLean.Design.CircularMovingGraphBurnCalibrateSmooth
 public import PlasmaLean.Design.CircularMovingGraphBurnPanel
 public import PlasmaLean.Design.CircularMovingGraphBurnPanelLaunch
 public import PlasmaLean.Design.CircularMovingGraphBurnFuel
+public import PlasmaLean.Design.CircularMovingGraphBurnEvolution
+public import PlasmaLean.Design.CircularMovingGraphBurnBoschExp
+public import PlasmaLean.Design.CircularMovingGraphBurnBoschWeights
+public import PlasmaLean.Design.CircularMovingGraphBurnBoschFactors
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse

@@ -383,6 +383,8 @@ import PlasmaLean.Design.CircularMovingGraphBurnCalibrateSmooth
 import PlasmaLean.Design.CircularMovingGraphBurnPanel
 import PlasmaLean.Design.CircularMovingGraphBurnPanelLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnFuel
+import PlasmaLean.Design.CircularMovingGraphBurnEvolution
+import PlasmaLean.Design.CircularMovingGraphBurnBoschFactors
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2771,3 +2773,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.accepted_panels
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.panel_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.exists_depletion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.exists_cell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.exp_interval
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.weight_sq_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Bosch.prefK_mono
