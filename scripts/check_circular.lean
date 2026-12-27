@@ -338,6 +338,8 @@ import PlasmaLean.Design.CircularMovingGraphCoilPulse
 import PlasmaLean.Design.CircularMovingGraphCoilSpatial
 import PlasmaLean.Design.CircularMovingGraphCoilScattering
 import PlasmaLean.Design.CircularMovingGraphCoilInventory
+import PlasmaLean.Design.CircularMovingGraphCoilThermal
+import PlasmaLean.Design.CircularMovingGraphBallLayer
 import PlasmaLean.Design.CircularMovingGraphFlightBound
 import PlasmaLean.Design.CircularMovingGraphFlightCompact
 import PlasmaLean.Design.CircularMovingGraphFlightCutoff
@@ -2545,3 +2547,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.inventory_dual
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.interior_window
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.flight_moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.signed_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.temperature_observed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.ball_layer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.thermal_window
