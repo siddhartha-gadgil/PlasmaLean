@@ -3682,7 +3682,7 @@ Testing with $u'(t)$ and differentiating the mass give
  \left|\frac{d}{dt}\|Ju(t)\|^2\right|\le 2\|Ju(t)\|\,\|Ju'(t)\|.
 \]
 Thus \lean{MovingGraphGalerkinConservation}{galerkin_conservation} and
-\lean{MovingGraphGalerkin}{evolves} supply the histories above. For $\gamma\ge0$ the growth factor is uniform in the trial space, though the initial energy depends on the lift. The argument requires no minimization of the exterior response. Convergence to a full evolution, uniform control of interface traces and the sign of the ideal form remain open.
+\lean{MovingGraphGalerkin}{evolves} supply the histories above. For $\gamma\ge0$ the growth factor is uniform in the trial space, though the initial energy depends on the lift. The argument requires no minimization of the exterior response. The existence proof below follows a different route. Convergence of these trials and the sign of the ideal form remain open.
 
 \paragraph{Direct convergence for an implicit skew equation.}
 A separate Hilbert space argument constructs a flow without choosing trial spaces.
@@ -3726,9 +3726,93 @@ Integration gives $W=K(W'-BW)$, hence
 $\langle W,W'\rangle=\langle W,BW\rangle$. Thus
 $e^{-2\|B\|t}\|W(t)\|^2$ is nonincreasing from zero, and $W'=0$
 (\lean{MovingGraphSkewUnique}{unique}).
-This proves convergence of the regularized flows. Application to a reduced
-wave equation for the ideal form and convergence of the preceding Galerkin
-motions are separate questions.
+This proves convergence of the regularized flows. We apply the result to a reduced wave equation without taking a limit of the preceding Galerkin motions.
+
+\paragraph{Global weak evolution for the effective whole-exterior form.}
+For the realized coils, \lean{MovingGraphCoilWeak}{coil_equilibrium_weak}
+supplies a single equilibrium with the finite sign reduction, the trial
+motions and the following dynamics. Work at the original scale $L=1$.
+For each $\gamma\ge0$ write $Q$ for the admissible action with the weak
+flux constraint on the whole exterior, and $J_0$ for the kinetic map.
+There are $c,C>0$ independent of $\gamma$ such that
+\[
+ \|J_0 z\|^2\le Q(z)+c\|J_0 z\|^2=:\|i z\|_{\mathcal V}^2.
+\]
+Complete the motion space in this seminorm after identifying vectors at
+zero distance. The map $i$ into $\mathcal V$ has dense range and $J_0$
+extends through $i$ to a contraction $j$
+(\lean{MovingGraphShiftCompletion}{shift_completion} and
+\lean{MovingGraphActionCompletion}{completion}).
+
+There can still be completed states of zero inertia. Put
+\[
+ V=(\ker j)^\perp,\qquad H=\overline{\operatorname{ran}j},\qquad
+ J=j|_V:V\longrightarrow H,\qquad
+ Q_{\rm eff}(x)=\|x\|_V^2-c\|Jx\|_H^2 .
+\]
+Orthogonal projection $P$ onto $V$ preserves the kinetic image, so $J$
+is injective with dense range (\lean{MovingGraphActive}{same_mass}).
+In particular no closability assumption on the original action as a
+form on the kinetic space is needed. The identity
+\[
+ Q(z)=Q_{\rm eff}(Piz)+\|iz-Piz\|_{\mathcal V}^2
+\]
+and continuity of the shifted expression on the completion show that
+$Q_{\rm eff}\ge0$ on $V$ if and only if $Q\ge0$ on all admissible motions
+(\lean{MovingGraphActiveSign}{split} and \lean{MovingGraphActiveSign}{sign}).
+The same finite matrix test therefore decides the sign in principle.
+
+\paragraph{Why the two normal traces survive projection.}
+Write $a_k,b_k$ for the inner and outer height coefficients. For arbitrary
+finite mode sets $S,T$ we have
+\[
+ \sum_{k\in S}r_k|a_k|^2+\sum_{k\in T}r_k|b_k|^2
+ \le C\|iz\|_{\mathcal V}^2,\qquad r_k=1+|k_1|+|k_2|.
+\]
+The coefficients extend continuously to $\mathcal V$
+(\lean{MovingGraphTraceMass}{trace_mass} and
+\lean{MovingGraphCompletionTrace}{completion_trace}).
+For each fixed finite set the unweighted sum of squares is also bounded by
+$\epsilon\|iz\|_{\mathcal V}^2+D_\epsilon\|J_0 z\|^2$ for every $\epsilon>0$
+(\lean{MovingGraphActiveTraceSmall}{action_trace_small}).
+Pass to the completion and let $\epsilon$ tend to zero on $\ker j$.
+Each coefficient vanishes there, so on $Piz$ it still gives the original
+coefficient. The displayed bound holds on $V$ with the squared $V$ norm
+(\lean{MovingGraphActiveKernel}{kernel_zero} and
+\lean{MovingGraphActiveHeights}{active_heights}).
+This controls both traces at half order through their Fourier coefficients.
+
+\paragraph{Evolution and conservation.}
+On $V\oplus H$ take $K(u,v)=(-J^*v,Ju)$ and $B(u,v)=(0,cJu)$.
+The block $K$ is skew and injective. For every $(x,y)\in V\oplus H$
+the preceding theorem gives a unique continuous pair on $[0,\infty)$
+starting at $(x,y)$ with
+\[
+ (Ju)'=v,\qquad (J^*v)'=-u+cJ^*Ju .
+\]
+The derivatives are taken from the right at zero.
+Since $\|J\|\le1$, \lean{MovingGraphEnergyWave}{evolution} gives
+\[
+ \|u(t)\|_V^2+\|v(t)\|_H^2\le
+ e^{2ct}\bigl(\|x\|_V^2+\|y\|_H^2\bigr).
+\]
+In particular the two trace bounds apply at every time.
+To prove exact conservation, average $u,v$ over $[t,t+h]$.
+The averages are differentiable in $V,H$ and satisfy the same equations
+by integration. For the averaged pair the identity
+$\langle v,v'\rangle=\langle u',J^*v'\rangle
+=-\langle u',u\rangle+c\langle Ju',Ju\rangle$
+gives constant energy. Passing to the limit $h\downarrow0$ by continuity yields
+\[
+ \|v(t)\|_H^2+Q_{\rm eff}(u(t))=\|y\|_H^2+Q_{\rm eff}(x)
+\]
+(\lean{MovingGraphWaveConservation}{conservation},
+\lean{MovingGraphActiveDynamics}{dynamics} and
+\lean{MovingGraphWeakEvolution}{weak_evolution}).
+These results concern the unforced effective evolution with the whole
+exterior. They leave the fixed conducting wall, independent initial field
+data and forcing in the separate manuscript argument. Conservation alone
+does not give a uniform stability bound.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
