@@ -239,7 +239,7 @@ theorem exp_enclosure {x : Ell1Z} {P : ℕ → Ell1Z} {m ρ : ℝ} (N : ℕ) (hm
 /-- `P₀ = 1` in the convolution algebra. -/
 theorem Pv_zero : Pv 0 = 1 := by
   ext k
-  rw [Pv_apply, one_apply]
+  rw [Pv_apply, ConvAlgebra.one_apply]
   by_cases hk : k ∈ blkK
   · rw [check_P0 k hk, dq]; split_ifs <;> simp
   · have hk0 : k ≠ 0 := by rintro rfl; simp [blkK] at hk
@@ -249,7 +249,7 @@ theorem Pv_zero : Pv 0 = 1 := by
 /-- `∑ₙ Pₙ = Ē`. -/
 theorem sum_Pv : ∑ n ∈ Finset.range 17, Pv n = Ebar := by
   ext k
-  rw [lp.coeFn_sum, Finset.sum_apply, Ebar_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply, Ebar_apply]
   simp only [Pv_apply]
   by_cases hk : k ∈ blkK
   · rw [check_Ebar k hk]; push_cast; rfl
@@ -269,7 +269,7 @@ theorem taylor_step (n : ℕ) (hn : n < 16) :
   have hsupp : ∀ k ∉ blk2, (((n : ℝ) + 1)⁻¹ • (ubar * Pv n) - Pv (n + 1)) k = 0 := by
     intro k hk
     rw [mem_blk2] at hk
-    rw [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, Pv_apply,
+    rw [FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply, Pv_apply,
       Pq_eq_zero _ (by omega), mul_def,
       conv_support (N := 10) (M := 16) ubar (Pv n)
         (fun j hj => by rw [ubar_apply, ubarq_eq_zero hj]; simp)
@@ -279,9 +279,9 @@ theorem taylor_step (n : ℕ) (hn : n < 16) :
   have := ValidatedBVP.ratCast_le (check_taylor n (Finset.mem_range.2 hn))
   push_cast at this
   convert this using 2 with k
-  rw [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, Pv_apply,
+  rw [FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply, Pv_apply,
     ubar_mul_Pv_apply, smul_eq_mul]
-  push_cast; rw [div_eq_inv_mul]
+  rw [div_eq_inv_mul]
 
 /-- The enclosure radius `δ = 8·10⁻¹⁴`. -/
 theorem delta_bound : ((16 : ℕ) + 1 : ℝ) * ((2 / 10 ^ 15) / (1 - 572 / 1000)) +
@@ -312,7 +312,7 @@ theorem lamOp_apply (x : Ell1Z) (k : ℤ) : lamOp x k = (lamq k : ℝ) * x k := 
 
 /-- `Λ` commutes with scalars. -/
 theorem lamOp_smul (c : ℝ) (x : Ell1Z) : lamOp (c • x) = c • lamOp x := by
-  ext k; simp only [lamOp_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]; ring
+  ext k; simp only [lamOp_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]; ring
 
 /-- `0 < λₖ`. -/
 theorem lamq_pos' (k : ℤ) : (0 : ℝ) < (lamq k : ℝ) := by
@@ -344,7 +344,7 @@ tail. -/
 /-- Coordinates of `A x`. -/
 theorem Afun_apply (x : Ell1Z) (k : ℤ) :
     Afun x k = if k ∈ blk then ∑ l ∈ blk, ((Aq k l : ℚ) : ℝ) * x l else -x k := by
-  rw [Afun, lp.coeFn_add, Pi.add_apply, ValidatedBVP.sum_single_apply, lp.coeFn_neg,
+  rw [Afun, FunLike.coe_add, Pi.add_apply, ValidatedBVP.sum_single_apply, FunLike.coe_neg,
     Pi.neg_apply]
   split_ifs <;> ring
 
@@ -354,7 +354,7 @@ theorem Afun_apply (x : Ell1Z) (k : ℤ) :
   map_zero' := by ext k; simp [Afun_apply]
   map_add' x y := by
     ext k
-    simp only [Afun_apply, lp.coeFn_add, Pi.add_apply]
+    simp only [Afun_apply, FunLike.coe_add, Pi.add_apply]
     split_ifs
     · rw [← Finset.sum_add_distrib]; simp [mul_add]
     · ring
@@ -367,7 +367,7 @@ theorem Aop_apply (x : Ell1Z) (k : ℤ) :
 /-- `A` commutes with scalars. -/
 theorem Aop_smul (c : ℝ) (x : Ell1Z) : Aop (c • x) = c • Aop x := by
   ext k
-  simp only [Aop_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [Aop_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   split_ifs
   · rw [Finset.mul_sum]; congr 1; funext l; ring
   · ring
@@ -382,8 +382,8 @@ theorem Aop_smul (c : ℝ) (x : Ell1Z) : Aop (c • x) = c • Aop x := by
 theorem Fmap_apply (φ : Ell1Z) (k : ℤ) :
     Fmap φ k = -φ k + (lamq k : ℝ) *
       (φ k + aR * (NormedSpace.exp φ k - if k = 0 then 1 else 0)) := by
-  simp only [Fmap, lp.coeFn_add, lp.coeFn_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
-    lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sub, Pi.sub_apply, smul_eq_mul, one_apply]
+  simp only [Fmap, FunLike.coe_add, FunLike.coe_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
+    FunLike.coe_smul, Pi.smul_apply, FunLike.coe_sub, Pi.sub_apply, smul_eq_mul, ConvAlgebra.one_apply]
 
 /-! ### The linear part `I - A DF̃(ū)` -/
 
@@ -452,8 +452,8 @@ theorem inner_apply_blk (h : Ell1Z) {l : ℤ} (hl : l ∈ blk) :
     intro m; simp only [Jq, aR]; push_cast; ring
   simp only [hpt, Finset.sum_add_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum,
     sum_dq_mul h hl2, sum_dq_neg_mul h hl2', ← Ebar_mul_evenPart_apply h hl]
-  simp only [lp.coeFn_add, lp.coeFn_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
-    lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, evenPart_apply]
+  simp only [FunLike.coe_add, FunLike.coe_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
+    FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, evenPart_apply]
   ring
 
 /-- On the block, `Lbar` is the rational matrix `C = I - A J`. -/
@@ -462,7 +462,7 @@ theorem Lbar_apply_blk (h : Ell1Z) {k : ℤ} (hk : k ∈ blk) :
   have hk2 : k ∈ blk2 := by rw [mem_blk] at hk; rw [mem_blk2]; omega
   have hL : Lbar h k = h k - ∑ l ∈ blk, ((Aq k l : ℚ) : ℝ) *
       ∑ m ∈ blk2, ((Jq l m : ℚ) : ℝ) * h m := by
-    simp only [Lbar, lp.coeFn_sub, Pi.sub_apply, Aop_apply, hk, ite_true]
+    simp only [Lbar, FunLike.coe_sub, Pi.sub_apply, Aop_apply, hk, ite_true]
     congr 1
     exact Finset.sum_congr rfl fun l hl => by rw [inner_apply_blk h hl]
   rw [hL, ← sum_dq_mul h hk2]
@@ -475,8 +475,8 @@ theorem Lbar_apply_blk (h : Ell1Z) {k : ℤ} (hk : k ∈ blk) :
 /-- Off the block, `Lbar h = Λ(P_e h + a Ē ⋆ P_e h)`. -/
 theorem Lbar_apply_tail (h : Ell1Z) {k : ℤ} (hk : k ∉ blk) :
     Lbar h k = (lamq k : ℝ) * (evenPart h + aR • (Ebar * evenPart h)) k := by
-  simp only [Lbar, lp.coeFn_sub, Pi.sub_apply, Aop_apply, hk, ite_false, lp.coeFn_add,
-    lp.coeFn_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply]
+  simp only [Lbar, FunLike.coe_sub, Pi.sub_apply, Aop_apply, hk, ite_false, FunLike.coe_add,
+    FunLike.coe_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply]
   ring
 
 /-- **Block-plus-tail bound** `‖Lbar h‖ ≤ (31/10⁴ + (1 + a·1.571)/122) ‖h‖`. -/
@@ -592,8 +592,8 @@ theorem norm_Lin_le (h : Ell1Z) : ‖Lin h‖ ≤ 245 / 10000 * ‖h‖ := by
 
 /-- Coordinates of `F̄`. -/
 theorem Fbar_apply (k : ℤ) : Fbar k = Fbarq k := by
-  simp only [Fbar, lp.coeFn_add, lp.coeFn_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
-    lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sub, Pi.sub_apply, smul_eq_mul, one_apply,
+  simp only [Fbar, FunLike.coe_add, FunLike.coe_neg, Pi.add_apply, Pi.neg_apply, lamOp_apply,
+    FunLike.coe_smul, Pi.smul_apply, FunLike.coe_sub, Pi.sub_apply, smul_eq_mul, ConvAlgebra.one_apply,
     ubar_apply, Ebar_apply, Fbarq, dq, aR]
   by_cases hk : k = 0 <;> simp [hk]
 
@@ -738,7 +738,7 @@ theorem Aop_injective : Function.Injective Aop := by
     have := Finset.sum_nonneg (s := blk) fun k _ => abs_nonneg (x k)
     linarith
   ext k
-  rw [lp.coeFn_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   by_cases hk : k ∈ blk
   · exact abs_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun k _ => abs_nonneg (x k)).1
       hS0 k hk)
@@ -800,12 +800,12 @@ theorem Ftil_zero {u : Ell1Z} (h : Ftil u = 0) : (∀ k, u (-k) = u k) ∧ Fmap 
 theorem coeff_of_Fmap {u : Ell1Z} (h : Fmap u = 0) (k : ℤ) :
     -((k : ℝ) ^ 2 * u k) = (-aR • (NormedSpace.exp u - 1)) k := by
   have hk := congrArg (fun z : Ell1Z => z k) h
-  simp only [Fmap_apply, lp.coeFn_zero, Pi.zero_apply] at hk
+  simp only [Fmap_apply, FunLike.coe_zero, Pi.zero_apply] at hk
   have hl : (lamq k : ℝ) = 1 / (1 + (k : ℝ) ^ 2) := by
     simp [lamq, ValidatedBVP.lamq]
   rw [hl] at hk
   have hpos : (0 : ℝ) < 1 + (k : ℝ) ^ 2 := by positivity
-  simp only [lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sub, Pi.sub_apply, one_apply, smul_eq_mul]
+  simp only [FunLike.coe_smul, Pi.smul_apply, FunLike.coe_sub, Pi.sub_apply, ConvAlgebra.one_apply, smul_eq_mul]
   field_simp at hk
   linarith
 

@@ -70,7 +70,7 @@ theorem validated_bvp_classical :
   have hcoef' : ∀ k : ℤ, -((k : ℝ) ^ 2 * u k) = g k := by
     intro k
     have := hcoef k
-    rw [hg, lp.coeFn_sub, lp.coeFn_add, Pi.sub_apply, Pi.add_apply, forcing_apply]
+    rw [hg, FunLike.coe_sub, FunLike.coe_add, Pi.sub_apply, Pi.add_apply, forcing_apply]
     linarith
   obtain ⟨hC2, hper, -, -, hdd⟩ := classical_of_coeff u g hcoef'
   refine ⟨evalCos u, hC2, hper, fun θ => ?_, fun θ => ?_, fun θ => hunif θ⟩
