@@ -2995,6 +2995,8 @@ public import PlasmaLean.Design.CircularMovingGraphExteriorSum
 public import PlasmaLean.Design.CircularMovingGraphJointControl
 public import PlasmaLean.Design.CircularMovingOrbitResponseOperator
 public import PlasmaLean.Design.CircularMovingGraphWeakOperator
+public import PlasmaLean.Design.CircularMovingGraphActiveOperator
+public import PlasmaLean.Design.CircularMovingGraphExteriorOperator
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected
