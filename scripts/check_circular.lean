@@ -370,6 +370,8 @@ import PlasmaLean.Design.CircularMovingGraphGasPitch
 import PlasmaLean.Design.CircularMovingGraphModalWorkGram
 import PlasmaLean.Design.CircularMovingGraphGasLaunchCoil
 import PlasmaLean.Design.CircularMovingGraphGasFloorLimit
+import PlasmaLean.Design.CircularMovingGraphBurnPerformance
+import PlasmaLean.Design.CircularMovingGraphReactionCompare
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2727,3 +2729,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_dt_mesh
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_ball_floor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_floor_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.rate_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.fuel_temperature
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Depletion.rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Depletion.energy_in
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Cell.performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Source.pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Pulse.availability
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.coupled_compare
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.inverse_size
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.gain_transfer
