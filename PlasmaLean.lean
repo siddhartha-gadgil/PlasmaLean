@@ -3039,6 +3039,8 @@ public import PlasmaLean.Design.CircularMovingGraphReferenceExistence
 public import PlasmaLean.Design.CircularMovingGraphReferenceCoils
 public import PlasmaLean.Design.CircularMovingGraphReferenceExterior
 public import PlasmaLean.Design.CircularMovingGraphCoilExistence
+public import PlasmaLean.Design.CircularMovingGraphCurrentExterior
+public import PlasmaLean.Design.CircularMovingGraphCompactMotion
 public import PlasmaLean.Design.CircularMovingGraphIncidentHarmonic
 public import PlasmaLean.Design.CircularMovingGraphIncidentEvaluation
 public import PlasmaLean.Design.CircularMovingGraphShellControl

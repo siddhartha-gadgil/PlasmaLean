@@ -7,6 +7,8 @@ module
 
 public import PlasmaLean.Design.CircularMovingGraphReferenceCoils
 public import PlasmaLean.Design.CircularMovingGraphCurrentPersistence
+public import PlasmaLean.Design.CircularMovingGraphCurrentExterior
+public import PlasmaLean.Design.CircularMovingGraphCompactMotion
 public import PlasmaLean.Design.CircularMovingGraphReferenceExistence
 public import PlasmaLean.Design.CircularMovingGraphReferenceExterior
 
@@ -52,6 +54,8 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
         (∃ O : Set Space, K ⊆ O ∧ VacuumField O I) ∧
         ∀ [CompactSpace ↥K] (n : ℕ) (W : Set ((SurfacePair × ℝ) × Jet K n)),
           W ∈ 𝓝 (0,l • jet K n I) → ∀ E : Set TraceTuple, NearTraces i o E →
+          ∀ Z : Set Space, IsClosed Z → Disjoint Z (range i.toTestFace.map) →
+            Disjoint Z (range o.toTestFace.map) →
           ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
             ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
               Pairwise (fun i j => Disjoint ((m i).tube ρ) ((m j).tube ρ)) ∧
@@ -72,6 +76,11 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
                   Forms.torusMap v.R v.z = i.chart (synthesis 19 x₁) ∧
                   Forms.torusMap v.S v.w = o.chart (synthesis 19 x₂) ∧
                   (∀ φ, |Stress.meridional (Forms.torusMap v.R v.z) v.G φ / μ| ∈ Ioo 0 τ) ∧
+                  Stress.ZeroPeriod (Forms.torusMap v.S v.w) (volumeField μ J + v.correction.Y) ∧
+                  (∃ Ψ : Space ≃ₜ Space, RegularMove Ψ ∧ EqOn Ψ id Z ∧ Ψ (circle 0) = circle 0 ∧
+                    (∀ u, Ψ (i.toTestFace.map u) = Forms.torusMap v.R v.z u) ∧
+                    (∀ u, Ψ (o.toTestFace.map u) = Forms.torusMap v.S v.w u) ∧
+                    Ψ '' core i.R i.z = core v.R v.z ∧ Ψ '' core o.R o.z = core v.S v.w) ∧
                   Stress.Equilibrium Cᶜ μ (v.pressure p q) (v.field (volumeField μ J)) := by
   obtain ⟨l,pl,big,i,o,U,V,D,r,ctrl,extra⟩ :=
     reference_stack μ p q τ M 1 hp pq qh pt one_pos
@@ -80,7 +89,7 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
       (r.dom.outside.trans inter_subset_right) (r.unscaled_period pl) ctrl
   refine ⟨l,pl,big,i,o,U,V,D,r,extra,K,I,cp,inside,
     fun x hx => thin x (subset_closure (inc hx)),⟨O,inc.trans (subset_closure.trans sc),vac⟩,?_⟩
-  intro inst n W nw E near
+  intro inst n W nw E near Z cz zi zo
   let P : Set TraceTuple := {x | ∀ (T : Map3) (G : Space → Space),
     T = i.chart (synthesis 19 x.1.1) →
     (∀ q, G (T q) = l • evaluated x.2.2.1 q) →
@@ -91,13 +100,24 @@ theorem coil_equilibrium_exists (μ p q τ M : ℝ) (hp : 0 < μ) (pq : q < p)
     exact current_persistence i r.pi (x₀ := ((0,A,B,C,D) : TraceTuple))
       (H := fun x => x.1.1) (B := fun x => x.2.2.1)
       continuousAt_fst.fst continuousAt_snd.snd.fst rfl hb extra.1
-  obtain ⟨N,m,ok,go⟩ := r.realize hp pl inside ch a ma base vh ho s out cs radius thin sc vac inc nw good
+  have motion := r.graph_motion cz zi zo
+  have cancel := exterior_cancellation o r.oo r.po r.dom.co r.thin inside
+  let f := fun w : (SurfacePair × ℝ) × Jet K n => w.1.1
+  have ct : Tendsto f (𝓝 (0,l • jet K n I)) (𝓝 0) := continuous_fst.fst.tendsto _
+  have both := ct.eventually (motion.and ((continuous_snd.tendsto (0 : SurfacePair)).eventually cancel))
+  obtain ⟨N,m,ok,go⟩ := r.realize hp pl inside ch a ma base vh ho s out cs radius thin sc vac inc
+    (inter_mem nw both) good
   refine ⟨N,m,ok,?_⟩
   filter_upwards [go] with ρ h
   obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,⟨e,pr⟩,
     ji,jo,v,inn,outer,bal⟩ := h
-  exact ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,e,
-    ji,jo,v,inn,outer,pr _ _ inn v.trace₂,bal⟩
+  obtain ⟨nw',⟨Ψ,reg,fixed,axis,fi,fo⟩,zero⟩ := w
+  have i' (u) : Ψ (i.toTestFace.map u) = Forms.torusMap v.R v.z u := by rw [inn]; exact fi u
+  have o' (u) : Ψ (o.toTestFace.map u) = Forms.torusMap v.S v.w u := by rw [outer]; exact fo u
+  exact ⟨clear,dis,b,x,y,t,z,nw',dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,C,F,e,
+    ji,jo,v,inn,outer,pr _ _ inn v.trace₂,
+    zero v.dom.outer outer (vac'.mono isOpen_interior (interior_subset.trans away)) v.correction,
+    ⟨Ψ,reg,fixed,axis,i',o',(carry_graph_core i Ψ axis i').1,(carry_graph_core o Ψ axis o').1⟩,bal⟩
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

@@ -325,6 +325,8 @@ import PlasmaLean.Design.CircularMovingGraphReferenceExistence
 import PlasmaLean.Design.CircularMovingGraphReferenceCoils
 import PlasmaLean.Design.CircularMovingGraphReferenceExterior
 import PlasmaLean.Design.CircularMovingGraphCoilExistence
+import PlasmaLean.Design.CircularMovingGraphCurrentExterior
+import PlasmaLean.Design.CircularMovingGraphCompactMotion
 import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
 import PlasmaLean.Design.CircularMovingGraphLoopDirections
 import PlasmaLean.Design.CircularMovingGraphIncidentBackground
@@ -2384,3 +2386,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_jet_ne
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.winding_nonzero
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.winding_positive_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.exterior_cancellation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.graph_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.carry_graph_core
