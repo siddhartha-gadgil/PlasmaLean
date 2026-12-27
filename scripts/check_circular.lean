@@ -621,6 +621,10 @@ import PlasmaLean.Design.CircularMovingGraphRelColumnDeviationStrip
 import PlasmaLean.Design.CircularMovingGraphRelExteriorWeighted
 import PlasmaLean.Design.CircularMovingGraphRelColumnRaysCurrent
 import PlasmaLean.Design.CircularMovingGraphRelColumnUntouchedSide
+import PlasmaLean.Design.CircularMovingGraphRelColumnThermalPaths
+import PlasmaLean.Design.CircularMovingGraphRelColumnDaughters
+import PlasmaLean.Design.CircularMovingGraphRelColumnFusionLaw
+import PlasmaLean.Design.CircularMovingGraphRelColumnInventoryProbe
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3663,3 +3667,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.untouched
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.side
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.right_vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.PacketPath.slope_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Inventory.initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Inventory.continuous
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Inventory.rawScore
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Inventory.derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.electronPath
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.slowPath
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.heliumPath_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.neutronPath_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.fusion_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Inventory.fusion_law
