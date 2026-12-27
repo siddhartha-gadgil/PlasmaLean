@@ -4693,27 +4693,25 @@ and translate to a sheet.
 Take neutral seeds on $[-Z,0)$ and $[0,Z]$, $Z\ge0$, vacuum outside,
 and a bounded tangential magnetic step. For any $T>0$,
 \lean{MovingGraphRelColumnRealize}{Column.realize} gives a solution
-on the whole normal line for six species with the calibrated source. It satisfies
-the kinetic tests on every prefix $0<t<T$ and has a bounded Lipschitz
-driven field through $T$. This uses compact normal launch support.
+on the whole normal line for six species with the calibrated source
+and a bounded Lipschitz driven field. The same solution satisfies
+the weak equation on every $[0,t]$, $0\le t\le T$, for tests
+vanishing at $t$. This includes $\nu_i(p)=\alpha_i/|p|^3$ with
+arbitrary $\alpha_i\ge0$ (\lean{MovingGraphRelColumnEndpointCube}{realize_inverse_cube}).
 
-Use a common positive density bound within the fuel ceiling and
-a common momentum bound for both physical seeds and vacuum
-(\lean{MovingGraphRelColumnPrepareWall}{Initialized.wall_fits}).
-Take $P\ge215000$ covering launch and source reach. The physical gain has
-growth independent of the stop, with only the outer sensor enlarged
+Use common density and momentum bounds for both physical seeds and
+vacuum, within the fuel ceiling and with $P\ge215000$ covering
+source reach (\lean{MovingGraphRelColumnPrepareWall}{Initialized.wall_fits}).
+Only the outer sensor grows with the stop
 (\lean{MovingGraphRelColumnPrepare}{Column.prepare}).
-\lean{MovingGraphRelColumnReference}{Column.reference}
-constructs a regularized comparison. With sufficient margins,
-particles and current from a truncated slab of half-width $Z$ stay
-within $Z+1+t$. The projected current gives the line formulas on
-the reachable ball, with ordinary convolution in the central cylinder
+With sufficient margins the regularized comparison has support
+$|z|\le Z+1+t$ and uses ordinary convolution centrally
 (\lean{MovingGraphRelColumnBand}{Model.normal},
-\lean{MovingGraphRelColumnWave}{Model.planar},
 \lean{MovingGraphRelColumnSlab}{Slab.local_drive}).
-At cap $K>P$ the field bound $C_K$ through first contact guarantees
-time $\min(T,(K-P)/(1+\|q\|_\infty C_K))>0$ uniformly for unit
-kernels of radius at most one and all positive angular steps.
+At cap $K>P$ the projected line formulas give a field bound $C_K$
+and lifetime $\min(T,(K-P)/(1+\|q\|_\infty C_K))$ uniformly in
+unit kernels of radius at most one and positive angular steps
+(\lean{MovingGraphRelColumnReference}{Column.reference}).
 
 Translate $\chi\in C_c^1$ along the normal $n$ at speed $\sigma=\pm1$
 and test with weight $q_i v_j/(\sigma-v_n)$, or use $-q_i$ for the
@@ -4731,29 +4729,21 @@ of all five driven modes, independent of smoothing and jump step
 Assume measurable radial rates continuous and nonnegative off zero
 with $\nu_i(p)\le M_i/|p|^3$ for $0<|p|\le K+1$.
 Send both regularizations to zero with stops $S_j\to S>0$.
-Velocity averaging gives a kinetic subsequence at common cap
-(\lean{MovingGraphRelColumnStopped}{stopped_sample}).
-With sufficient slab margins, transverse averaging identifies the
-weak signal on shorter intervals as the current of the planar phase
-limit (\lean{MovingGraphRelColumnWeak}{weak_signal}).
-Along a further subsequence the driven fields, frozen at the stops,
-converge locally uniformly to its Lipschitz line fields, including
-at $(S_j,x_j)\to(S,x)$ (\lean{MovingGraphRelColumnLimit}{sample_limit}).
-For a step profile the free waves converge locally in $L^2$ and
-the full observations almost everywhere on shorter cylinders
-(\lean{MovingGraphRelColumnFreeSquare}{incoming_square},
-\lean{MovingGraphRelColumnLift}{lifted_fields}).
+Velocity averaging and transverse projection identify the weak current
+(\lean{MovingGraphRelColumnWeak}{weak_signal}).
+The stopped driven fields converge subsequentially, locally uniformly,
+to its Lipschitz line fields even at $(S_j,x_j)\to(S,x)$
+(\lean{MovingGraphRelColumnLimit}{sample_limit}).
+For a step, free waves converge locally in $L^2$ and full observations
+almost everywhere on shorter cylinders
+(\lean{MovingGraphRelColumnLift}{lifted_fields}).
 
-Use this same subsequence for products of momentum probes and compact
-$C^2$ spacetime tests vanishing at the terminal time. On each shorter
-cylinder the Lorentz term converges by pairing the bounded fields
-with convergent velocity moments. The outer window equals one on
-the momentum support, giving the unrestricted reaction, angular
-operator and original launch
-(\lean{MovingGraphRelColumnProductLaw}{product_law},
-\lean{MovingGraphRelColumnProduct}{sample_product}).
-A vacuum margin permits localization. Transverse integration then
-gives the kinetic tests on the line
+Test this subsequence against products of momentum probes and
+terminal-zero $C_c^2$ spacetime functions. Pairing bounded fields with
+convergent moments gives the Lorentz term. The sensor equals one on
+the support, giving the physical reaction and original launch
+(\lean{MovingGraphRelColumnProduct}{sample_product}).
+A vacuum margin permits localization and transverse integration
 (\lean{MovingGraphRelColumnKineticTested}{ProductLaw.tested3},
 \lean{MovingGraphRelColumnProjectTestLine}{Tested3.project}).
 
@@ -4776,9 +4766,31 @@ reach $T$ strictly below the cap
 \lean{MovingGraphRelColumnExtractEnvelope}{referenceCap} chooses $K$
 uniformly over seed pairs with the stated bounds and all slab widths.
 \lean{MovingGraphRelColumnSolution}{Realization} retains both
-regularizations and the common subsequence. Removing the normal cuts,
-matching the homogeneous exterior and continuing the curved winding
-remain separate problems.
+regularizations and the common subsequence. Bounded probe moments
+allow a terminal cutoff to tend to one since the test vanishes at $T$
+(\lean{MovingGraphRelColumnEndpoint}{kinetic_endpoint},
+\lean{MovingGraphRelColumnEndpointSolution}{Solution.throughout}).
+This yields no pointwise terminal phase trace.
+
+On $t<z<Z-t$ and its reflection, $E=0$, $B=H(z)$ and the phase
+equals the homogeneous path $V$ almost everywhere, given a compact
+radial $C^1$ solution of the same source equation from the matching
+seed (\lean{MovingGraphRelColumnMeasured}{RadialPath},
+\lean{MovingGraphRelColumnUntouchedSide}{Realization.side}).
+Zero suffices for right vacuum
+(\lean{MovingGraphRelColumnUntouchedSide}{right_vacuum}).
+Constructing such paths for the plasma seeds remains open in Lean.
+
+Use one shrinking ball with decay rate $\alpha$ for speeds $0,\pm1$.
+Radial symmetry cancels angular and magnetic terms. Lower semicontinuity
+passes the Kato estimate to weighted phase and driven field integrals
+$X,Y$ (\lean{MovingGraphRelColumnMeasured}{Realization.measured}).
+For gain Lipschitz constant $K_G$ and loss $\rho$,
+$(\alpha-K_G-\rho)X\le CY$. As $V$ carries no current, rays give
+$Y\le10T\|q\|_\infty X$. Taking $\alpha=K_G+\rho+1+10CT\|q\|_\infty$
+forces $X=Y=0$. Positive transverse disk area gives the line assertion
+(\lean{MovingGraphRelColumnAgreement}{Realization.agreement},
+\lean{MovingGraphRelColumnUntouched}{Realization.untouched}).
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
