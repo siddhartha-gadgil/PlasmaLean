@@ -29,7 +29,7 @@ Distinguish published theorem, formal asymptotic calculation, numerical result, 
 6. When the statement introduces a new hypothesis, structure field or contract clause, challenge it adversarially as soon as it is introduced, preferably with a fresh sub-agent using `plasmalean-examples-counterexamples`: can a degenerate or unrelated object satisfy it, and does the intended object satisfy it? Check satisfiability on concrete cases computed from the Lean definitions themselves (for example with `plasmalean-evaluate-on-server`) before building proofs on it.
 7. List missing mathematical lemmas as a dependency graph. Keep mathematical infrastructure in reusable modules rather than embedding it inside one design proof. When a missing lemma has no proof in the sources, work out its argument first with `plasmalean-try-to-prove` (choosing techniques with `plasmalean-proof-techniques`) rather than searching for one inside Lean.
 
-Use Euclidean domains first when differential geometry would delay a useful result. Introduce a manifold bridge through a theorem when needed. Do not assume that anticipated Sobolev, trace, differential-form, spectral, or PDE APIs already exist in Mathlib or TauCeti.
+Use Euclidean domains first when differential geometry would delay a useful result. Introduce a manifold bridge through a theorem when needed. Search the pinned Tau Ceti (`.lake/packages/TauCeti/TauCeti`) and Mathlib sources for existing results before designing new definitions or lemmas. In particular, check the Sobolev, trace, differential-form, spectral and PDE APIs. Verify the exact hypotheses in Lean and use matching results. Include this search in delegated proof tasks.
 
 ## Build and verify incrementally
 

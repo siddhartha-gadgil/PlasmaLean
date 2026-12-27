@@ -20,11 +20,11 @@ in the trace.
   the laptop budget: at most 12 GB of Lean memory at a time, a draft that imports a heavy
   certificate module checked alone, and heavy checks sent to the workstation (`Workstation.md`).
 - Write the step as a self-contained file in `<task>/lean/`, for example `Step03.lean`, importing
-  `Mathlib` or the project modules it needs (`import PlasmaLean.Kernel.Equilibrium`). State the
+  the specific Tau Ceti, Mathlib or project modules it needs (`import PlasmaLean.Kernel.Equilibrium`). State the
   lemma exactly as in the trace. Prefer declarative proofs (`have`, `show`, `calc`) so that the
   Lean proof follows the written argument, and follow `plasmalean-lean-proofs` and the project policies: no
   `decide` of any kind, and no `sorry`, `admit` or `axiom` in a step reported as checked.
-- Use the existing definitions of Mathlib and the project rather than local copies, so that drafts
+- Use the existing definitions and results of Tau Ceti, Mathlib and the project rather than local copies, so that drafts
   can be promoted unchanged: for example `Even n`, which Mathlib defines as `∃ r, n = r + r`, rather
   than a private evenness predicate.
 - Check it with `lake env lean <task>/lean/Step03.lean`, ending the file with `#print axioms` for

@@ -9,7 +9,7 @@ current target.
    counterexamples.
 2. **Select techniques** with `plasmalean-proof-techniques`: match the problem against its registry and read
    the matching `TECHNIQUE.md` files. Check also which verified declarations of the project and
-   which Mathlib results can be used directly.
+   which Tau Ceti and Mathlib results can be used directly.
 3. **Synthesize reasoning:**
    - forward reasoning: three to five deductions from the hypotheses;
    - backward reasoning: two or three conditions implying the goal;

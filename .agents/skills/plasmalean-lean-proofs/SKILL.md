@@ -9,12 +9,25 @@ Toolchain: Lean `v4.36.0`; the direct dependency is TauCeti `v4.36.0`, and Mathl
 
 **New libraries and the task executables.** New modules go in the `PlasmaLean` library and are imported by the root module `PlasmaLean.lean`; the executables `theory_loop` and `theory_server` load the built `PlasmaLean` at run time and then see them (after the root is rebuilt; `scripts/theory_server/ensure_server.sh` refuses a stale library). The executables import only `PlasmaLean.TaskHandlers` at the top, so building them never rebuilds the library. When you add a new `[[lean_lib]]` to `lakefile.toml`, add its root module to the `importModules` list of `main` in both `theory_loop.lean` and `theory_server.lean`, build the library by frontier, and rebuild both executables (`lake build theory_loop theory_server`). For many quick checks of snippets or candidates, the running server (`plasmalean-check-compilation`, `plasmalean-evaluate-on-server`) avoids re-importing Mathlib for each file, but it holds about 9 GB resident: count it in the budget.
 
+## Reuse Tau Ceti results
+
+Before writing a new proof, search the pinned Tau Ceti sources alongside PlasmaLean and Mathlib. Use matching definitions and theorems directly. Give agents working on Lean proofs the same instruction.
+
+Search by topic and declaration name. For example, for boundary regularity try
+
+```sh
+rg --files .lake/packages/TauCeti/TauCeti | rg 'Sobolev/Trace|ContDiff/OperatorFamily'
+rg -n 'TangentialTrace|hyperplaneTrace|normalEpigraphTrace' PlasmaLean .lake/packages/TauCeti/TauCeti .lake/packages/mathlib/Mathlib
+```
+
+Read the declaration and its surrounding namespace, variables and hypotheses. Import the specific module that provides it. The source path `.lake/packages/TauCeti/TauCeti/Analysis/Calculus/ContDiff/OperatorFamily.lean` corresponds to `TauCeti.Analysis.Calculus.ContDiff.OperatorFamily`. Check the statement with `#check` in a scratch file and verify its application with the pinned Lean toolchain. If the result applies after a change of representation, prove the connecting lemma and reuse the library theorem. Keep the project's axiom checks in place.
+
 ## 1. Prefer automation that gives short, clean proofs
 
 - **`grind`** is the default finisher for goals that follow from hypotheses by equalities, linear arithmetic, case splits and constructor/injectivity reasoning. Pass definitions to unfold, and lemmas to use, as hints: `grind [subsetSum]`, `grind [List.mem_cons]`. It often closes all the cases of an induction at once: `induction h <;> grind`.
 - **`fun_induction f args`** is the right induction whenever the goal mentions a recursive function `f`. It produces one case per branch of `f` (including `if`/`match` branches) with the branch hypotheses and induction hypotheses already in place. Name the cases with `with | case1 … | case2 x xs ih => …`, or use `rename_i`. Combine it with `grind`/`simp [f]` per case.
 - Other standard tactics: `simp`/`simp only [...]`, `norm_num [defs]`, `positivity`, `linarith`/`nlinarith [hints]`, `gcongr`, `field_simp`, `ring`, `bound`, `fun_prop` (continuity and differentiability), `exact?`/`apply?` for searching.
-- Before unfolding definitions by brute force, search for a conceptual lemma (`rg` in `.lake/packages/mathlib`, `exact?`). Keep proofs readable: a short `have` chain is better than a long opaque `simp` call that breaks easily.
+- Before unfolding definitions by brute force, search for a conceptual lemma (`rg` in `.lake/packages/TauCeti/TauCeti` and `.lake/packages/mathlib/Mathlib`, `exact?`). Keep proofs readable: a short `have` chain is better than a long opaque `simp` call that breaks easily.
 - When a proof is stuck because the mathematical argument is missing or unclear, rather than because of tactics or API, stop searching for tactics. Work out the argument with `plasmalean-try-to-prove` or pick a technique from `plasmalean-proof-techniques`, and test a doubtful intermediate claim with `plasmalean-examples-counterexamples`; a statement that is false in a small case cannot be proved in Lean.
 
 Worked example (`PlasmaLean/SubsetSum.lean`):
