@@ -4868,33 +4868,43 @@ $0<h\le\epsilon$ and normal widths in $[0,1]$
 (\lean{MovingGraphRelColumnGradientUniform}{Variation.gradient_estimate}). On compact strips
 one may integrate against any $L^1$ time multiplier
 (\lean{MovingGraphRelColumnGradientCompact}{compact_multiplier}).
-Passage to sliced derivative measures remains informal.
+For positive rates the smoothed angular derivatives also stay bounded
+in $L^2$ along a common sequence on compact annuli
+(\lean{MovingGraphRelColumnSpinBound}{Change.spin_bound}).
 
 \paragraph{Comparison with the winding.}
 For cells obeying the support, density and fuel bounds,
 \lean{MovingGraphRelColumnReactionCompare}{Comparison.raw} gives (M21),
 a weighted $L^1$ Lipschitz estimate for the reaction uniform in
-$\epsilon$. The full weak--strong uniqueness argument remains informal.
-Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
-off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
-For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
-the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
-Angular diffusion cancels the singular electric drift. Under the
-bounds of (M23) the gradient cost against bounded densities grows
-only logarithmically (\lean{MovingGraphCompensated}{integrated}).
+$\epsilon$. For regularized pulses, \lean{MovingGraphRelRetardedCompare}{Pulse.kato_general}
+moves the jump operator onto nonnegative $C_c^1$ weights in the
+absolute error inequality against $C_c^1$ comparisons. On compact annuli
+the generator converges uniformly for $C^2$ weights under the inverse
+cube bound (\lean{MovingGraphRelRetardedCompareLimit}{Pulse.jump_annulus}).
+For positive inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$
+by the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
+Angular diffusion cancels the singular electric drift. Inside $|z|<t$
+the physical planar operator applied to this probe is $O(w)$ for
+field smoothing widths $0\le h\le\epsilon$ on the prescribed punctured
+ball (\lean{MovingGraphRelColumnWedgeLaw}{Wedge.Setup.actual}).
+Under (M23) the gradient cost against bounded densities grows only
+logarithmically (\lean{MovingGraphCompensated}{integrated}).
 
-Given the weighted phase tests, wedge support, momentum cutoff
-estimate and spherical retarded inequality, tangential integration
-and Osgood comparison give equality almost everywhere
-(\lean{MovingGraphConePhase}{spherical_phase}).
-Project absolute and squared errors of regularized pulses against
-nonnegative radial $C_c^1$ momentum weights. For $C_c^1$ comparisons
-a nonnegative $C^1$ time factor vanishing at zero gives cone balances
-with zero data (\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
+\lean{MovingGraphConeGradientLaw}{Cone.spherical_smoothed} integrates
+the mollified gradients against the peak in the normal direction,
+dispensing with sliced derivative measures. Tangential integration and
+Osgood comparison give equality almost everywhere conditional on the
+ordinary and dyadic local inequalities, wedge support, cutoff comparison
+and retarded field bound. Establishing these for the three-dimensional
+comparison remains open in Lean.
+
+Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
+vanishing at zero also give absolute and squared cone balances
+(\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
 \lean{MovingGraphRelRetardedTraceCone}{Pulse.square_cone}).
-For fixed $C_c^2$ comparisons and weights supported away from zero
-on a fixed annulus, local field and inverse-cube rate bounds control
-the absolute-error source uniformly in smoothing and jump step
+For fixed $C_c^2$ comparisons and weights on a fixed annulus, local
+field and inverse-cube rate bounds control the absolute-error source
+uniformly in smoothing and jump step
 (\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
 For (M27) assume uniform bulk $L^1$ convergence on cylinders.
 Compare the nonnegative error with zero-data balances of speed $v<1$
