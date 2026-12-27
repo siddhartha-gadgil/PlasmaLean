@@ -448,6 +448,7 @@ import PlasmaLean.Design.CircularMovingGraphRelKernelCut
 import PlasmaLean.Design.CircularMovingGraphRelReservePower
 import PlasmaLean.Design.CircularMovingGraphCompensated
 import PlasmaLean.Design.CircularMovingGraphRelKernelReserve
+import PlasmaLean.Design.CircularMovingGraphRelIsotropic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3105,3 +3106,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.burn_lt
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.gain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.K4
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.directional_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.hαU_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.angular_fluxes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.stocks_exist
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Stocks.counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Stocks.transferred
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Stocks.lost_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.isotropic_center
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.deposits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.isotropic_stocks
