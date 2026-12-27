@@ -4789,9 +4789,9 @@ Positive transverse disk area transfers it to the line
 (\lean{MovingGraphRelColumnAgreement}{Realization.agreement},
 \lean{MovingGraphRelColumnUntouched}{Realization.untouched}).
 
-\paragraph{Two-point variation (paper proof).}
+\paragraph{Two-point variation.}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/f361e730a014c314d7c6ca653e070f527a5a4f04/notes/theory/circular-two-point-variation.md}{N-473, \S\S1--9}
-proves (M9) directly on the line with $a(t)=0$. Use the exterior
+gives a paper proof of (M9) on the line with $a(t)=0$. Use the exterior
 agreement above with $Z>2S$, the fixed cap and the physical source
 estimates of \S4 there. Each rate is zero or positive $C^1$ with
 $c r^{-2}\le\nu(r)\le C r^{-3}$ and $|r\nu'|\le C\nu$ on the
@@ -4853,17 +4853,28 @@ and one finite normal cutoff bounds the omitted increments uniformly
 in species and time (\lean{MovingGraphRelColumnRimJoint}{Rim.spacetime},
 \lean{MovingGraphRelColumnRimTerminal}{Rim.terminal}).
 
-\lean{MovingGraphRelColumnReactionActual}{Direct.realized} reduces the
-source estimate to the gated daughter gains. Bounding these in simultaneous
-charts and assembling the integrated inequality remain informal.
-Given that inequality, a backward exponential test gives the almost
-everywhere bound (\lean{MovingGraphRelColumnWindow}{TestBound.ae_le}).
-Sending $\eta$ to zero along a sequence yields one exceptional set for
-all shifts of length $\le\epsilon$
-(\lean{MovingGraphRelColumnChain}{Variation.translated_limit}).
-The full (M9) and weak--strong uniqueness arguments remain informal.
+Product charts and translation along segments control both moving
+daughter distributions. Thus \lean{MovingGraphRelColumnGainActual}{Gain.realized}
+bounds the pair average of the full source by $C$ times one plus
+that of the densities, as in (7), on one set of full time measure
+for all scales and weight choices. Integrate the six probe inequalities,
+use a backward exponential time test and send $\eta$ to zero along
+a sequence. On both interface solutions
+\lean{MovingGraphRelColumnMultiplierInterfaces}{Multiplier.interfaces}
+gives (4) for all shifts of length $\le\epsilon$ and (13) on one
+full-measure set of times. In the displayed bound replace $d|D_p F_i|$
+by $|\nabla_p F_{i,h}|\,dp$ for all dyadic $\epsilon$, momentum widths
+$0<h\le\epsilon$ and normal widths in $[0,1]$
+(\lean{MovingGraphRelColumnGradientUniform}{Variation.gradient_estimate}). On compact strips
+one may integrate against any $L^1$ time multiplier
+(\lean{MovingGraphRelColumnGradientCompact}{compact_multiplier}).
+Passage to sliced derivative measures remains informal.
 
 \paragraph{Comparison with the winding.}
+For cells obeying the support, density and fuel bounds,
+\lean{MovingGraphRelColumnReactionCompare}{Comparison.raw} gives (M21),
+a weighted $L^1$ Lipschitz estimate for the reaction uniform in
+$\epsilon$. The full weak--strong uniqueness argument remains informal.
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
 off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
 For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
