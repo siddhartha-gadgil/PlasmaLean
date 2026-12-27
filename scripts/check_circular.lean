@@ -418,6 +418,8 @@ import PlasmaLean.Design.CircularMovingGraphWallSlipPath
 import PlasmaLean.Design.CircularMovingGraphWallCommon
 import PlasmaLean.Design.CircularMovingGraphWallVariationFamily
 import PlasmaLean.Design.CircularMovingGraphWallScaleBurn
+import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialFamily
+import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2925,3 +2927,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.flux_scale
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.least_scale
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilation.scale_solution_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.spatial_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.spatial_family_scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.CutBalances.of_lab
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.SpatialLedger.counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.SpatialErrors.reserve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.SpatialErrors.absorbed_gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.reference_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.reject_zero_release
