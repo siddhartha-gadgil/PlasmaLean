@@ -3814,6 +3814,51 @@ exterior. They leave the fixed conducting wall, independent initial field
 data and forcing in the separate manuscript argument. Conservation alone
 does not give a uniform stability bound.
 
+\paragraph{One pulse interval for both models.}
+Fix a time factor $\tau>0$. The dilated equilibrium of
+\lean{MovingGraphCoilCommon}{coil_equilibrium_common}
+supports both the effective wave estimate and the prescribed-field particle
+estimates on $0\le t\le L\tau$ for all sufficiently large $L$.
+The time factor is independent of the tolerance on meridional circulation.
+
+In reference coordinates, solve the unit-scale wave with data $(x,Ly)$
+and set $u_L(t)=u(t/L)$, $v_L(t)=L^{-1}v(t/L)$.
+Then $(Ju_L)'=v_L$ and
+$L^2(J^*v_L)'=-u_L+cJ^*Ju_L$. Reversing the substitution gives uniqueness
+(\lean{MovingGraphScaledWave}{Solution.scale} and
+\lean{MovingGraphScaledWave}{ScaledSolution.unique}).
+By \lean{MovingGraphActivePulse}{pulse},
+\[
+ \begin{aligned}
+ L^3\|v_L(t)\|^2+LQ_{\rm eff}(u_L(t))
+   &= L^3\|y\|^2+LQ_{\rm eff}(x),\\
+ \|u_L(t)\|^2+L^2\|v_L(t)\|^2
+   &\le e^{2c\tau}\bigl(\|x\|^2+L^2\|y\|^2\bigr).
+ \end{aligned}
+\]
+For any $\delta>0$, assume
+$\|x\|^2+L^2\|y\|^2<\delta e^{-2c\tau}/(1+C)$.
+Throughout the pulse the second left side is below $\delta$, as is the
+combined weighted sum of squared height coefficients on any two finite
+mode sets (\lean{MovingGraphPulseControl}{WeakEvolution.pulse}).
+This threshold works for every $\gamma\ge0$ and $L>0$.
+In particular the allowed initial velocity norm shrinks like $L^{-1}$.
+
+For a fixed finite family of species the earlier quadratic particle
+windows contain this interval once $L$ is large enough.
+\lean{MovingGraphLinearWindow}{SpatialPair.linear} gives the prescribed
+Maxwellian first-exit tolerances for the inner magnetic cell and the
+region between the two magnetic tori. With fixed positive kick intervals
+and thermal tolerance $0<d<1/2$,
+\lean{MovingGraphLinearWindowThermal}{LinearPair.thermal} uses the same
+pair of tori and a common field extension for the fair velocity reversals.
+The thermal histories are killed at the boundary of an enclosing open set.
+They control the closed outer magnetic core and give the signed inventory
+balances at every time prefix for all embedded toroidal control volumes
+there. Particles follow the prescribed equilibrium field. Feedback from
+the interface motion, self-consistent electric fields and nonlinear
+stability lie outside this comparison.
+
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
 \[
