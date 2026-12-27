@@ -475,6 +475,10 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothFeedback
 import PlasmaLean.Design.CircularMovingGraphRelLocalGain
 import PlasmaLean.Design.CircularMovingGraphVelocityAverageAlmost
 import PlasmaLean.Design.CircularMovingGraphWaveZoneSequence
+import PlasmaLean.Design.CircularMovingGraphMaxwellSmoothSpatial
+import PlasmaLean.Design.CircularMovingGraphRelLocalLimitSquare
+import PlasmaLean.Design.CircularMovingGraphVelocityAverageCurrent
+import PlasmaLean.Design.CircularMovingGraphWaveZoneTrace
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3231,3 +3235,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Coupled.estimate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Sequence.phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Sequence.field
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.coupled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.coupled_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.coupled_gauss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.source_ae
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Kernel.slope_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.cell_sources
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Local.StrongMoments.products
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.kinetic_moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Average.maxwell_moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.WaveZone.Sequence.identify
