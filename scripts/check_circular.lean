@@ -316,6 +316,12 @@ import PlasmaLean.Design.CircularMovingGraphIncidentRegular
 import PlasmaLean.Design.CircularMovingGraphIncidentClassical
 import PlasmaLean.Design.CircularMovingGraphLoopPressure
 import PlasmaLean.Design.CircularMovingGraphStackCoils
+import PlasmaLean.Design.CircularMovingGraphReferenceStack
+import PlasmaLean.Design.CircularMovingGraphReferenceUnscale
+import PlasmaLean.Design.CircularMovingGraphReferenceExistence
+import PlasmaLean.Design.CircularMovingGraphReferenceCoils
+import PlasmaLean.Design.CircularMovingGraphReferenceExterior
+import PlasmaLean.Design.CircularMovingGraphCoilExistence
 import PlasmaLean.Design.CircularMovingGraphRegularEquilibrium
 import PlasmaLean.Design.CircularMovingGraphLoopDirections
 import PlasmaLean.Design.CircularMovingGraphIncidentBackground
@@ -2365,3 +2371,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.stack_coil_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.regular_graph_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.loop_directions
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_stack
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.unscaled_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.reference_exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_exists
