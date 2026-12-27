@@ -4687,10 +4687,24 @@ observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 
 For inverse-cube or bounded angular rates, N-471 obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
-and translate to a sheet. For two bounded seeds of momentum
-$\le P$, bounded measurable tangential magnetic profile, admissible
-local gain and measurable rates, \lean{MovingGraphRelColumnReference}{Column.reference}
-constructs a regularized planar comparison. With sufficient margins,
+and translate to a sheet.
+
+\paragraph{A planar solution for any finite duration.}
+Take neutral seeds on $[-Z,0)$ and $[0,Z]$, $Z\ge0$, vacuum outside,
+and a bounded tangential magnetic step. For any $T>0$,
+\lean{MovingGraphRelColumnRealize}{Column.realize} gives a solution
+on the whole normal line for six species with the calibrated source. It satisfies
+the kinetic tests on every prefix $0<t<T$ and has a bounded Lipschitz
+driven field through $T$. This uses compact normal launch support.
+
+Use a common positive density bound within the fuel ceiling and
+a common momentum bound for both physical seeds and vacuum
+(\lean{MovingGraphRelColumnPrepareWall}{Initialized.wall_fits}).
+Take $P\ge215000$ covering launch and source reach. The physical gain has
+growth independent of the stop, with only the outer sensor enlarged
+(\lean{MovingGraphRelColumnPrepare}{Column.prepare}).
+\lean{MovingGraphRelColumnReference}{Column.reference}
+constructs a regularized comparison. With sufficient margins,
 particles and current from a truncated slab of half-width $Z$ stay
 within $Z+1+t$. The projected current gives the line formulas on
 the reachable ball, with ordinary convolution in the central cylinder
@@ -4714,9 +4728,10 @@ At fixed cap under inverse-cube rate control, the fourfold average
 thus gives uniform bounds on the projected current and spatial slopes
 of all five driven modes, independent of smoothing and jump step
 (\lean{MovingGraphRelColumnControl}{Model.control}).
-Let kernel radii and positive jump steps tend to zero with stops
-$S_j\to S>0$. For rates continuous and nonnegative off zero,
-velocity averaging gives a kinetic subsequence at common cap
+Assume measurable radial rates continuous and nonnegative off zero
+with $\nu_i(p)\le M_i/|p|^3$ for $0<|p|\le K+1$.
+Send both regularizations to zero with stops $S_j\to S>0$.
+Velocity averaging gives a kinetic subsequence at common cap
 (\lean{MovingGraphRelColumnStopped}{stopped_sample}).
 With sufficient slab margins, transverse averaging identifies the
 weak signal on shorter intervals as the current of the planar phase
@@ -4729,36 +4744,43 @@ the full observations almost everywhere on shorter cylinders
 (\lean{MovingGraphRelColumnFreeSquare}{incoming_square},
 \lean{MovingGraphRelColumnLift}{lifted_fields}).
 
-For the unsmoothed line, assume the physical weak kinetic tests on
-every prefix, phase and fuel bounds, capped neutral launch with
-charged kinetic energy plus count $\le A$ per unit length, and
-magnetic profile bounded by $D$. The raw source conserves charge
-and contributes at most $M=3899\,r$ for rate parameter $r$ (\lean{MovingGraphPlanarRaw}{Packed.source}).
-Combining kinetic and Maxwell balances on triangles gives (M6)
-at every time almost everywhere in space, independently of $K$
-\[
- \max\{\|E\|,\|B\|\}\le D+\tfrac32\|q\|_\infty
- \bigl((2A+D^2)T+MT^2\bigr)
-\]
-(\lean{MovingGraphPlanarTested}{Tested},
-\lean{MovingGraphPlanarFieldEnergy}{maxwell_balance},
-\lean{MovingGraphPlanarAllFields}{Planar.Kinetic.fields}).
-Write $B_*$ for this bound. If the line tests and bounds hold
-on every shorter positive prefix, continuity extends the driven
-estimate to $S$. For $K>P+\|q\|_\infty(B_*+1)T$ the extracted
-runs eventually reach $T$ strictly below the cap
-(\lean{MovingGraphRelColumnContinue}{kinetic_continue}).
-
-To obtain the line tests it suffices to pass to the local kinetic
-identity for products of momentum probes and compact $C^2$ spacetime
-tests vanishing at the terminal time. Given the cell bounds, matching
-planar fields and launch, transverse symmetry and a vacuum margin,
-localization and transverse integration give the reduction
+Use this same subsequence for products of momentum probes and compact
+$C^2$ spacetime tests vanishing at the terminal time. On each shorter
+cylinder the Lorentz term converges by pairing the bounded fields
+with convergent velocity moments. The outer window equals one on
+the momentum support, giving the unrestricted reaction, angular
+operator and original launch
+(\lean{MovingGraphRelColumnProductLaw}{product_law},
+\lean{MovingGraphRelColumnProduct}{sample_product}).
+A vacuum margin permits localization. Transverse integration then
+gives the kinetic tests on the line
 (\lean{MovingGraphRelColumnKineticTested}{ProductLaw.tested3},
 \lean{MovingGraphRelColumnProjectTestLine}{Tested3.project}).
-Passing to \lean{MovingGraphRelColumnKinetic}{ProductLaw} for these
-limits and continuing the winding pulse remain open in Lean.
 
+Let $A$ bound the initial charged kinetic energy plus charged count
+per unit length and $D$ the magnetic profile. For neutral launch,
+the raw source preserves charge and contributes at most $3899\,r$
+to this inventory for rate parameter $r$
+(\lean{MovingGraphPlanarRaw}{Packed.source}).
+Kinetic and Maxwell balances on triangles give (M6)
+\[
+ \max\{\|E\|,\|B\|\}\le B_*:=D+\tfrac32\|q\|_\infty
+ \bigl((2A+D^2)T+3899\,rT^2\bigr)
+\]
+at each interior time almost everywhere, independently of $K$
+(\lean{MovingGraphPlanarAllFields}{Planar.Kinetic.fields}).
+Continuity extends the driven estimate to $S$.
+For $K>P+\|q\|_\infty(B_*+1)T$ the extracted runs eventually
+reach $T$ strictly below the cap
+(\lean{MovingGraphRelColumnProjectTestContinue}{sample_continue}).
+\lean{MovingGraphRelColumnExtractEnvelope}{referenceCap} chooses $K$
+uniformly over seed pairs with the stated bounds and all slab widths.
+\lean{MovingGraphRelColumnSolution}{Realization} retains both
+regularizations and the common subsequence. Removing the normal cuts,
+matching the homogeneous exterior and continuing the curved winding
+remain separate problems.
+
+\paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
 off zero permit weak-star passage on momentum balls (\lean{MovingGraphAngleTest}{weak_star}).
 For inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$ by
@@ -5032,8 +5054,8 @@ $\langle f(T),\phi(T)\rangle$ on the left
 (\lean{MovingGraphRelRetardedWhole}{WholePulse}).
 At fixed cap a bounded launch discrepancy in a strip of width $d$
 costs $O(d+h)$ at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
-Identifying the planar comparison, ten-unit survival and spatial
-performance in SI remain open in Lean.
+Identifying translated winding limits with the planar solution,
+ten-unit survival and spatial performance in SI remain open in Lean.
 With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
