@@ -4585,17 +4585,19 @@ N-470 prescribes the equilibrium magnetic field throughout the pulse.
 \paragraph{Releasing the sheet currents (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5df2967b82c5fdb772283d05d2425d6fab9accd9/notes/theory/circular-maxwell-continuation.md}{N-471, \S\S1--12}
 releases both sheets at zero electric field, maintaining only the winding.
-Subtracting the winding field leaves real solenoidal $L^2$ data
-stationary on closed balls missing the sheets
-(\lean{MovingGraphMaxwellSmoothSolenoidal}{coil_initial}).
-At every dilation the same kernel observes the actual coil state as
-a smooth static magnetic background with zero electric field
-(\lean{MovingGraphRelBackgroundFamily}{spatial_background}).
+The winding field obeys weak $\operatorname{div}H=0$ and
+$\operatorname{curl}H=\kappa J$ even through conductors. Convolution
+gives these identities pointwise for the smoothed background and current
+(\lean{MovingGraphRelBackgroundAmpere}{ampere},
+\lean{MovingGraphRelBackgroundSmooth}{curl_incident}).
+At each dilation subtracting the winding field leaves real solenoidal
+$L^2$ data stationary on closed balls missing the sheets
+(\lean{MovingGraphRelBackgroundScaled}{scaled_initial}).
 
 At fixed smoothing \lean{MovingGraphRelMildEvolution}{Safe.coupled}
 gives a real Maxwell history and six nonnegative mild densities on
 $[0,T]$. Start with real $L^2$ fields, a $C_b^1$ magnetic background
-and $0\le f_0\le M$ supported in $\overline B_R(a)\times\overline B_P(0)$.
+and $0\le f_0\le M$ supported in $\overline B_R(0)\times\overline B_P(0)$.
 Set $b=M+tN$ with $M>0$, $N,\rho\ge0$. On $0\le f\le b$ require
 joint continuity, uniform $L^1$ Lipschitz dependence on $f$ and
 $0\le F(t,f)\le\rho b+N$. The gain must preserve support in closed
@@ -4603,14 +4605,9 @@ spatial balls and momentum balls $\overline B_r(0)$ for $r\ge P$.
 Clipping permits compactness of delayed feedback. Duhamel's formula
 keeps $f$ in the box, so the source is $F(t,f)-\rho f$. Support radii
 are bounded by $R+t$ and $P+\|q\|_\infty\int_0^t\|E_{\rm obs}(s)\|_\infty\,ds$.
-A fixed fuel cap $C\ge0$ persists if on capped inputs the fuel gain
-is at most $\rho C$ (\lean{MovingGraphRelMildFuel}{Evolution.fuel}).
-
-One even kernel gives exact work balance. Local charge conservation
-gives smoothed Gauss law from neutral, solenoidal data
-(\lean{MovingGraphRelMildGauss}{Evolution.gauss}).
-For prescribed fields only, uniqueness gives agreement for compatible
-continuous globally Lipschitz gains on $L^1$ and $L^2$ with common data
+One even kernel gives exact work balance. For prescribed fields,
+compatible continuous globally Lipschitz gains give unique agreeing
+solutions for common $L^1\cap L^2$ data
 (\lean{MovingGraphRelJumpPairFlight}{square_solution}).
 
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
@@ -4713,24 +4710,25 @@ $16.9\,C|q|(UB+AV)$ (\lean{MovingGraphRelDaughterDensity}{gain_densities},
 For signed $C^1$ weights in the incident box the daughter marginal
 satisfies $\|\nabla MW\|_1\le C\|W\|_{W^{1,1}}$
 (\lean{MovingGraphRelDaughterGradient}{integrated_gradient}).
-Clip both fuels at a fixed cap. Multiplying the collision source by
-a continuous, uniformly Lipschitz activation in $[0,1]$ and adding
-$\rho f$ gives a globally Lipschitz map fixing zero on the $L^1$ or
-$L^2$ momentum and species space
-(\lean{MovingGraphRelReactionActivation}{shifted_gain}).
-Applying it at each position preserves the Lipschitz bound
-(\lean{MovingGraphRelFiberLift}{lift_lip}). Box, charge and support
-conditions lift when verified locally (\lean{MovingGraphRelFiberSafe}{lift_safe}).
+Clipping D and T at $A$ and using a continuous uniformly Lipschitz
+activation in $[0,1]$ gives a charge-conserving collision term.
+A constant loss shift yields a Lipschitz gain with the box and
+momentum bounds (\lean{MovingGraphRelMildReaction}{reaction_term}).
+For fuel densities in $[0,A]$ subtracting the shift gives exactly
+the activated removal of D and T and birth of fast helium and neutrons
+(\lean{MovingGraphRelMildReaction}{reaction_exact}).
 
-For continuous fields bounded with their continuous spatial derivatives,
-Lorentz transport gives causal strongly continuous $L^p$ isometries,
+Lorentz transport in bounded continuous fields with bounded continuous
+spatial derivatives gives causal strongly continuous $L^p$ isometries,
 $1\le p<\infty$, and $\|J\|_1\le\|q\|_\infty\|f\|_1$
 (\lean{MovingGraphRelSpecies}{transport_continuous},
 \lean{MovingGraphRelSpeciesCurrent}{current_norm}).
-Adding the six-rotation average divided by $\delta>0$ to the gain
-and $1/\delta$ to the loss rate preserves both box and fuel bounds
-for measurable radial rates (\lean{MovingGraphRelMildScatter}{Safe.rotate},
-\lean{MovingGraphRelMildFuelRotate}{Consumes.rotate}).
+\lean{MovingGraphRelMildPulse}{Source.pulse} lifts a continuous uniformly
+Lipschitz momentum gain fixing zero with the above bounds, local charge
+balance and fuel gain $\le\rho M$ when fuels are capped at $M$.
+It adds the six-rotation average divided by $\delta>0$ for measurable
+radial rates and increases loss by $1/\delta$. Fuel stays at most $M$, so $M\le A$ suffices for exact reactions.
+Neutral data and solenoidal fields give Gauss law with smoothed charge.
 For bounded measurable invariant $w$ the generator satisfies
 $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
 (\lean{MovingGraphRelJumpLocal}{weighted}).
@@ -4738,7 +4736,11 @@ $-12\delta\langle w^2 f,G_\delta f\rangle=\sum_k\|w(Q_k f-f)\|_2^2$
 \paragraph{One winding and two reacting cells.}
 \lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
 three profiles, winding and ideal wall for the full coefficient
-interval. Throughout both ten-second homogeneous histories the five
+interval. At every dilation neutral initial data realize the two
+zones' momentum laws with factors $d$ and $0.9d$ ($d>0$), vacuum
+outside, common density and momentum caps and spatial radius $LR_0$
+(\lean{MovingGraphRelLaunchTori}{torus_launch},
+\lean{MovingGraphRelLaunchBall}{Agrees.profile}). Throughout both ten-second homogeneous histories the five
 charged species together have zero charge and current and isotropic
 stress (\lean{MovingGraphRelRadialTotal}{physical_moments}).
 The tensor jumps match the magnetic pressure jumps at both faces,
@@ -4790,8 +4792,9 @@ converge strongly in $L^2_{\rm loc}$ along one subsequence
 Bounded local masses extend this to currents, reaction rates and
 daughter observables (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments},
 \lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-The physical source, caps uniform in smoothing and $L$, and the
-unsmoothed spatial limit with these traces remain open in Lean. With cooling and isolated storage
+The full combined source, caps uniform in smoothing and $L$, and the
+unsmoothed spatial limit with these traces remain open in Lean.
+With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
