@@ -4347,8 +4347,11 @@ survival weights through ten seconds, initially one, satisfying
 $\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$.
 The same pair weight $qkuv/4$ determines the event rate $R$, the
 reacting fuel energy loss $L_f$ and alpha birth power, with daughter
-energy in $[3500,3900]$ keV. The cell prescribes initially empty product
-stocks, fast transfer at rate four and ash exhaust at rate one per second.
+energy a measurable function in $[3500,3900]$ keV.
+From these static data \lean{MovingGraphBurnEvolution}{exists_cell}
+constructs the homogeneous trajectory. Continuous event powers drive
+initially empty reservoirs with fast transfer at rate four and ash
+exhaust at rate one per second.
 
 For $9.75\le S\le10$ seconds \lean{MovingGraphBurnPerformance}{performance}
 gives normalized pressure $30$, both surviving fuel temperatures above
@@ -4360,9 +4363,12 @@ With absorbed startup plus auxiliary input $I=50+\int_0^S H\,dt$,
 \]
 where $D$ is the conservative alpha deposition rate.
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/033c32fc30bc8a5a6da85153ae779250fad3151b/notes/theory/circular-isobaric-burn.md}{N-462}
-derives the velocity-selective rate from a restricted Bosch--Hale fit
-and constructs the homogeneous comparison trajectory on paper.
-The particular cross-section bounds and numerical panel sums remain external to Lean.
+derives the velocity-selective rate from a restricted Bosch--Hale fit.
+Lean defines the raw kernel (\lean{MovingGraphBurnBoschFactors}{raw})
+and encloses exponentials and squared thermal weights
+(\lean{MovingGraphBurnBoschExp}{exp_interval},
+\lean{MovingGraphBurnBoschWeights}{weight_sq_bounds}).
+The cross-section bounds and numerical panel sums remain external to Lean.
 Controlled cooling alone requires between $3$ and $27$ keV per initial
 electron per second throughout the volume. The model assumes these local
 sinks. Startup includes $45$ keV of charged kinetic energy and a $5$ keV
