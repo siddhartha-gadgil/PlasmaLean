@@ -4710,10 +4710,19 @@ The endpoint, source and force terms thus bound the time integral
 of the current paired with $\partial_n\chi$ by $C\|\chi\|_1$
 (\lean{MovingGraphRelColumnMomentIdentity}{current_identity},
 \lean{MovingGraphRelColumnCostCurrent}{Column.current_cost}).
-At fixed cap with bounded phase density, fields bounded on the moving
-support and inverse-cube rate control, this is uniform in jump step
-and smoothing, including the fourfold average
-(\lean{MovingGraphRelColumnMix}{four_average}).
+At fixed cap under inverse-cube rate control, the fourfold average
+thus gives uniform bounds on the projected current and spatial slopes
+of all five driven modes, independent of smoothing and jump step
+(\lean{MovingGraphRelColumnControl}{Model.control}).
+Freeze the fields at stops $S_j\to S$. The mode equations give
+equicontinuity in time, so the driven fields converge along a subsequence
+locally uniformly to a Lipschitz pair, including at $(S_j,x_j)\to(S,x)$
+(\lean{MovingGraphRelColumnCompact}{compact_driven}).
+Identification almost everywhere with the line formulas requires
+weak current convergence to a bounded measurable profile against
+$C_c^1$ tests on every shorter interval
+(\lean{MovingGraphRelColumnIdentify}{identified_compact}).
+This convergence remains open.
 
 For the unsmoothed line, assume the physical weak kinetic tests on
 every prefix, phase and fuel bounds, capped neutral launch with
@@ -4743,12 +4752,15 @@ Given the weighted phase tests, wedge support, momentum cutoff
 estimate and spherical retarded inequality, tangential integration
 and Osgood comparison give equality almost everywhere
 (\lean{MovingGraphConePhase}{spherical_phase}).
-For regularized pulses, project absolute and squared discrepancies
-from $C_c^1$ comparisons against nonnegative radial $C_c^1$ momentum
-weights. Angular dissipation and a nonnegative $C^1$ time factor
-vanishing at zero give cone balances with zero initial data
-(\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
+Project absolute and squared errors of regularized pulses against
+nonnegative radial $C_c^1$ momentum weights. For $C_c^1$ comparisons
+a nonnegative $C^1$ time factor vanishing at zero gives cone balances
+with zero data (\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
 \lean{MovingGraphRelRetardedTraceCone}{Pulse.square_cone}).
+For fixed $C_c^2$ comparisons and weights supported away from zero
+on a fixed annulus, local field and inverse-cube rate bounds control
+the absolute-error source uniformly in smoothing and jump step
+(\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
 For (M27) assume uniform bulk $L^1$ convergence on cylinders.
 Compare the nonnegative error with zero-data balances of speed $v<1$
 and bounded source $B$, up to planar errors of $L^1$ norm $\eta$.
