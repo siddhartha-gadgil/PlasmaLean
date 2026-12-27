@@ -54,24 +54,25 @@ theorem Solution.centered_history (r : k.Solution p U A u) (c : Space) {t : ℝ}
   rw [map_neg]
   exact congrArg Neg.neg (k.moved_source (-c) j)
 
+variable {τ : ℕ → ℝ} {p₀ : ∀ n, 0 ≤ τ n}
 variable {K : ℕ → Kernel} {h : ℕ → ℝ} {c : ℕ → Space}
-    {Y : ℕ → State} {F : ℕ → History S → Currents S} {w : ℕ → History S}
+    {Y : ℕ → State} {F : ∀ n, History (τ n) → Currents (τ n)} {w : ∀ n, History (τ n)}
     {Z : ℕ → ℝ → State} {J : ℝ → State} {V : State} {a : Space} {R : ℝ}
 
-theorem centered_limit (x : ∀ n, (K n).Solution p (Y n) (F n) (w n))
-    (pt : 0 ≤ T) (s : T ≤ S)
+theorem centered_limit (x : ∀ n, (K n).Solution (p₀ n) (Y n) (F n) (w n))
+    (pt : 0 ≤ T) (s : ∀ᶠ n in atTop, T ≤ τ n)
     (m : ∀ n, (K n).UnitAt (h n)) (d : Tendsto h atTop (𝓝 0))
     (i : Tendsto (fun n => localization a (R+T) (moved (-c n) (Y n))) atTop
       (𝓝 (localization a (R+T) V)))
     (q : IntegrableOn J (Ioc 0 T))
     (l : ∀ n, IntegrableOn (fun t => ‖Z n t - J t‖) (Ioc 0 T))
     (r : ∀ n, ∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ᵐ y, y ∈ ball a (R+T+1) →
-      F n (w n) (projIcc 0 S p t) (c n+y) = Z n t y)
+      F n (w n) (projIcc 0 (τ n) (p₀ n) t) (c n+y) = Z n t y)
     (e : Tendsto (fun n => ∫ t in Ioc 0 T, ‖Z n t - J t‖) atTop (𝓝 0)) :
-    TendstoUniformlyOn (fun n t => localization a R (moved (-c n) (extend p (w n) t)))
+    TendstoUniformlyOn (fun n t => localization a R (moved (-c n) (extend (p₀ n) (w n) t)))
       (fun t => localization a R (forced V (fun s => -J s) t)) atTop (Icc 0 T) := by
 
-  let G := fun n => centered (c n) p (K n) (F n (w n))
+  let G := fun n => centered (c n) (p₀ n) (K n) (F n (w n))
   have j := (intervalIntegrable_iff_integrableOn_Ioc_of_le pt).mpr q
   have a₀ : Tendsto (fun n => ∫ t in (0:ℝ)..T,
       ‖localization a (R+T) (G n t - -J t)‖) atTop (𝓝 0) := by
@@ -80,18 +81,18 @@ theorem centered_limit (x : ∀ n, (K n).Solution p (Y n) (F n) (w n))
     simp only [G,centered,eq,
       intervalIntegral.integral_of_le pt]
     refine source_limit (a:=a) (R:=R+T)
-      (J:=fun n t => relocated (-c n) (F n (w n) (projIcc 0 S p t))) m d q l ?_ e
+      (J:=fun n t => relocated (-c n) (F n (w n) (projIcc 0 (τ n) (p₀ n) t))) m d q l ?_ e
     intro n
     filter_upwards [r n] with t u
-    filter_upwards [u,relocated_ae (-c n) (F n (w n) (projIcc 0 S p t))] with y f b z
+    filter_upwards [u,relocated_ae (-c n) (F n (w n) (projIcc 0 (τ n) (p₀ n) t))] with y f b z
     rw [b,sub_neg_eq_add,add_comm y]
     exact f z
-  have v := local_history_limit (fun n => (centered_cont (c n) p (K n) (F n (w n))).intervalIntegrable 0 T)
+  have v := local_history_limit (fun n => (centered_cont (c n) (p₀ n) (K n) (F n (w n))).intervalIntegrable 0 T)
     j.neg i a₀
   rw [Metric.tendstoUniformlyOn_iff] at v ⊢
   intro ε hε
-  filter_upwards [v ε hε] with n y t ht
-  rw [(x n).centered_history (c n) (Icc_subset_Icc_right s ht)]
+  filter_upwards [v ε hε,s] with n y g t ht
+  rw [(x n).centered_history (c n) (Icc_subset_Icc_right g ht)]
   exact y t ht
 
 end Kernel

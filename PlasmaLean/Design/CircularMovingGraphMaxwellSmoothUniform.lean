@@ -68,26 +68,27 @@ theorem uniform_blend {K : ℕ → Kernel} {h : ℕ → ℝ} {a : Space} {R : �
   obtain ⟨i,g⟩ := (l₀.eventually (gt_mem_nhds pε)).exists
   exact (he (z i)).not_gt g
 
+variable {τ : ℕ → ℝ} {p₀ : ∀ n, 0 ≤ τ n}
 variable {K : ℕ → Kernel} {h : ℕ → ℝ} {c : ℕ → Space}
-    {Y : ℕ → State} {F : ℕ → History S → Currents S} {w : ℕ → History S}
+    {Y : ℕ → State} {F : ∀ n, History (τ n) → Currents (τ n)} {w : ∀ n, History (τ n)}
     {Z : ℕ → ℝ → State} {J : ℝ → State} {V : State} {a : Space} {R : ℝ}
 
-theorem sampled_limit (x : ∀ n, (K n).Solution p (Y n) (F n) (w n))
-    (pt : 0 ≤ T) (s : T ≤ S)
+theorem sampled_limit (x : ∀ n, (K n).Solution (p₀ n) (Y n) (F n) (w n))
+    (pt : 0 ≤ T) (s : ∀ᶠ n in atTop, T ≤ τ n)
     (m : ∀ n, (K n).UnitAt (h n)) (d : Tendsto h atTop (𝓝 0))
     (i : Tendsto (fun n => localization a (R+1+T) (moved (-c n) (Y n))) atTop
       (𝓝 (localization a (R+1+T) V)))
     (q : IntegrableOn J (Ioc 0 T))
     (l : ∀ n, IntegrableOn (fun t => ‖Z n t - J t‖) (Ioc 0 T))
     (r : ∀ n, ∀ᵐ t ∂volume.restrict (Ioc 0 T), ∀ᵐ y, y ∈ ball a (R+1+T+1) →
-      F n (w n) (projIcc 0 S p t) (c n+y) = Z n t y)
+      F n (w n) (projIcc 0 (τ n) (p₀ n) t) (c n+y) = Z n t y)
     (e : Tendsto (fun n => ∫ t in Ioc 0 T, ‖Z n t - J t‖) atTop (𝓝 0)) :
 
     ∃ W : ℕ → ℝ → State,
-      (∀ n t, ∀ᵐ y, W n t y = (K n).observe (extend p (w n) t) (c n+y)) ∧
+      (∀ n t, ∀ᵐ y, W n t y = (K n).observe (extend (p₀ n) (w n) t) (c n+y)) ∧
       TendstoUniformlyOn (fun n t => localization a R (W n t))
         (fun t => localization a R (forced V (fun s => -J s) t)) atTop (Icc 0 T) := by
-  let W := fun n t => moved (-c n) (extend p (w n) t)
+  let W := fun n t => moved (-c n) (extend (p₀ n) (w n) t)
   have u := centered_limit (R:=R+1) x pt s m d i q l r e
   refine ⟨fun n t => (K n).blend (W n t),?_,uniform_blend m d ?_ u⟩
   · intro n t
@@ -96,7 +97,7 @@ theorem sampled_limit (x : ∀ n, (K n).Solution p (Y n) (F n) (w n))
   apply u.continuousOn
   refine (Eventually.of_forall (fun n => ?_)).frequently
   exact ((localization a (R+1)).continuous.comp
-    ((slide (-c n)).continuous.comp (extend_cont p (w n)))).continuousOn
+    ((slide (-c n)).continuous.comp (extend_cont (p₀ n) (w n)))).continuousOn
 
 end Kernel
 
