@@ -3012,6 +3012,8 @@ public import PlasmaLean.Design.CircularMovingGraphIncidentBounds
 public import PlasmaLean.Design.CircularMovingGraphPointwiseIncident
 public import PlasmaLean.Design.CircularMovingGraphJointPressure
 public import PlasmaLean.Design.CircularMovingGraphIncidentLoad
+public import PlasmaLean.Design.CircularMovingGraphIncidentNeumannOperator
+public import PlasmaLean.Design.CircularMovingGraphShellDirection
 public import PlasmaLean.Design.CircularMovingGraphShellControl
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant

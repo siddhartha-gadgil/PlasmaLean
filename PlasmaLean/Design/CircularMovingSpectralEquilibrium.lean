@@ -83,7 +83,7 @@ theorem spectral_equilibrium {r : ℕ} (hr : 5 ≤ r) {E₁ E₂ : Type*}
       R (tag (square n) j) (tag (square n) k) ^ (r+1+4) ≤
       C * min (R (tag (square n) j) 0) (R (tag (square n) k) 0))
     {W : Set (((ScalarModes × ScalarModes) × ℝ) × V)} (nw : W ∈ 𝓝 (0,h)) :
-    i.FieldChange t a b (periodPath (ScalarModes × ScalarModes) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange t a b (periodPath (ScalarModes × ScalarModes) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange t a b (incidentPath (ScalarModes × ScalarModes) h w) 0 ∧
       o.FieldChange u d e (incidentPath (ScalarModes × ScalarModes) h w) (l⁻¹ • A)

@@ -106,7 +106,7 @@ theorem compact_equilibrium {E₁ E₂ : Type*}
     (∀ x, (fun z => t.row z (M x).1) = massShift i (val₁ x.1) ∧
       (fun z => u.row z (M x).2) = massShift o (val₂ x.2)) →
     ∀ y, EnergyRegular (pressureForm B L M) (fun x => B x y)) →
-    i.FieldChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange t a b (incidentPath (X₁ × X₂) h w) 0 ∧
       o.FieldChange u d e (incidentPath (X₁ × X₂) h w) (l⁻¹ • A)

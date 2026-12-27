@@ -50,6 +50,21 @@ def FieldChange {E Y P : Type*}
   (∀ z, HasDerivAt (fun s => t.field z (a (r s))) ((0 : Space → Space) (i.toTestFace.map z)) 0) ∧
   (∀ z, HasDerivAt (fun s => t.field z (b (r s))) (A (i.toTestFace.map z)) 0)
 
+/-- A derivative with the prescribed projection onto the reference field suffices
+for the pressure row. -/
+def ProjectedChange {E Y P : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (t : TraceProduct E Y) (a b : P → E) (r : ℝ → P) (A : Space → Space) :=
+  ∃ B : Space → Space, i.FieldChange t a b r B ∧
+    ∀ z, ⟪B (i.toTestFace.map z),i.Y (i.toTestFace.map z)⟫ =
+      ⟪A (i.toTestFace.map z),i.Y (i.toTestFace.map z)⟫
+
+theorem FieldChange.projected {E Y P : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {t : TraceProduct E Y} {a b : P → E} {r : ℝ → P} {A : Space → Space}
+    (h : i.FieldChange t a b r A) : i.ProjectedChange t a b r A :=
+  ⟨A,h,fun _ => rfl⟩
+
 theorem control_equilibrium {E₁ E₂ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     (incl : loopSpan K n μ ≤ V) (cl : IsClosed (V : Set (Jet K n)))
@@ -104,7 +119,7 @@ theorem control_equilibrium {E₁ E₂ : Type*}
     let F := fun w => (t.residual (μ*(p-q)/l^2) a b w,u.residual (μ*(q-0)/l^2) d e w)
     let L := shapePart F h
     PressureEstimates L B →
-    i.FieldChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange t a b (incidentPath (X₁ × X₂) h w) 0 ∧
       o.FieldChange u d e (incidentPath (X₁ × X₂) h w) (l⁻¹ • A)
@@ -156,9 +171,12 @@ theorem control_equilibrium {E₁ E₂ : Type*}
   · intro x
     rw [area]
     simp only [atZero,show ∀ r, weightedRow o 0 r = 0 from fun _ => by simp [weightedRow],add_zero]
-    exact i.control_response (reg₁ x).1.continuous (ct _) pl _
-      (period_row F h t i a b (μ*(p-q)/l^2) (ContinuousLinearMap.fst ℝ Y₁ Y₂)
-        hf (fun _ => rfl) ref₁ (X := 0) (Y := l⁻¹ • (longitudeField + gradient f)) lon.1 lon.2)
+    obtain ⟨Y,dy,eq⟩ := lon
+    apply i.control_response (reg₁ x).1.continuous (ct _) pl
+    intro z
+    refine (period_row F h t i a b (μ*(p-q)/l^2) (ContinuousLinearMap.fst ℝ Y₁ Y₂)
+      hf (fun _ => rfl) ref₁ (X := 0) (Y := Y) dy.1 dy.2 z).trans ?_
+    rw [eq z]
   · intro z b' hb x _
     obtain ⟨g,mg,hg,tan⟩ := test z
     have ck : IsCompact K := isCompact_iff_compactSpace.mpr inferInstance

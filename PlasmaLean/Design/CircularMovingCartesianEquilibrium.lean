@@ -78,7 +78,7 @@ theorem cartesian_equilibrium {r : ℕ} (hr : 5 ≤ r)
       R (tag (square n) j) (tag (square n) k) ^ (r+1+4) ≤
       C * min (R (tag (square n) j) 0) (R (tag (square n) k) 0))
     {W : Set (((SurfacePair) × ℝ) × V)} (nw : W ∈ 𝓝 (0,h)) :
-    i.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange (spectralTrace (Nat.le_of_succ_le hr)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) a b (incidentPath (SurfacePair) h w) 0 ∧
       o.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) d e (incidentPath (SurfacePair) h w) (l⁻¹ • A)

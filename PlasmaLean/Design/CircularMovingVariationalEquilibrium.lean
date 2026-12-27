@@ -100,7 +100,7 @@ theorem variational_equilibrium {E₁ E₂ : Type*}
       (fun z => u.row z (M x).2) = massShift o (val₂ x.2)) →
     M ∈ closure {G : (X₁ × X₂) →L[ℝ] (Y₁ × Y₂) | FiniteDimensional ℝ G.range} →
     (∀ y, EnergyRegular (pressureForm B L M) (fun x => B x y)) →
-    i.FieldChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange t a b (incidentPath (X₁ × X₂) h w) 0 ∧
       o.FieldChange u d e (incidentPath (X₁ × X₂) h w) (l⁻¹ • A)

@@ -97,7 +97,7 @@ theorem paired_equilibrium {E₁ E₂ : Type*}
     let B := pairingProduct i o val₁ val₂ t.row u.row
       (fun x => (reg₁ x).1.continuous) (fun x => (reg₂ x).1.continuous) ct cu l
     PressureEstimates L B →
-    i.FieldChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange t a b (periodPath (X₁ × X₂) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange t a b (incidentPath (X₁ × X₂) h w) 0 ∧
       o.FieldChange u d e (incidentPath (X₁ × X₂) h w) (l⁻¹ • A)

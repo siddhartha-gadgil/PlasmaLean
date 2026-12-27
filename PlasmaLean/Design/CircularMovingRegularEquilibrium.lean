@@ -82,7 +82,7 @@ theorem regular_equilibrium {r : ℕ} (high : 18 ≤ r)
         (fun pt => (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)).field pt (a w)) (fun pt => (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)).field pt (b w))
         (fun pt => (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)).field pt (d w)) (fun pt => (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)).field pt (e w))))
     {W : Set (((SurfacePair) × ℝ) × V)} (nw : W ∈ 𝓝 (0,h)) :
-    i.FieldChange (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)) a b (incidentPath (SurfacePair) h w) 0 ∧
       o.FieldChange (spectralTrace (Nat.le_trans (by norm_num : 4 ≤ 18) high)) d e (incidentPath (SurfacePair) h w) (l⁻¹ • A)

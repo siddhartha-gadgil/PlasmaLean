@@ -307,6 +307,8 @@ import PlasmaLean.Design.CircularMovingGraphIncidentBounds
 import PlasmaLean.Design.CircularMovingGraphPointwiseIncident
 import PlasmaLean.Design.CircularMovingGraphJointPressure
 import PlasmaLean.Design.CircularMovingGraphIncidentLoad
+import PlasmaLean.Design.CircularMovingGraphIncidentNeumannOperator
+import PlasmaLean.Design.CircularMovingGraphShellDirection
 import PlasmaLean.Design.CircularMovingGraphShellControl
 import PlasmaLean.Design.CircularMovingGraphExteriorCurrent
 import PlasmaLean.Design.CircularMovingGraphExteriorNoFlux
@@ -2324,3 +2326,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.normal_repair
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_longitude
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.incident_neumann_operator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_direction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.shell_projected_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.FieldChange.projected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.control_equilibrium

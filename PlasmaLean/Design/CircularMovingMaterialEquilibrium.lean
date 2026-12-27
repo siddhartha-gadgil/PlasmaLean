@@ -86,7 +86,7 @@ theorem material_equilibrium {r : ℕ} (hr : 5 ≤ r)
         (fun r => (spectralTrace (Nat.le_of_succ_le hr)).field r (a w)) (fun r => (spectralTrace (Nat.le_of_succ_le hr)).field r (b w))
         (fun r => (spectralTrace (Nat.le_of_succ_le hr)).field r (d w)) (fun r => (spectralTrace (Nat.le_of_succ_le hr)).field r (e w)))
     {W : Set (((SurfacePair) × ℝ) × V)} (nw : W ∈ 𝓝 (0,h)) :
-    i.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
+    i.ProjectedChange (spectralTrace (Nat.le_of_succ_le hr)) a b (periodPath (SurfacePair) h) (l⁻¹ • (longitudeField + gradient f)) →
     let change := fun (w : V) (A : Space → Space) =>
       i.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) a b (incidentPath (SurfacePair) h w) 0 ∧
       o.FieldChange (spectralTrace (Nat.le_of_succ_le hr)) d e (incidentPath (SurfacePair) h w) (l⁻¹ • A)
