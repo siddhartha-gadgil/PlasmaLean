@@ -4818,27 +4818,25 @@ $C_R(1+\log(1/\epsilon))$ independently of $d_0$ and the interval.
 
 For $d=(F(y')-F(y))/\eta$, $y=(z,p)$, average $\sqrt{d^2+r^{-2}}$
 over pairs at distance $\le\eta$ for scattering slots.
-At fixed widths \lean{MovingGraphRelColumnPairedLawActual}{Change.realized_paired}
-integrates the paired balance including the mollified launch for
-terminal-zero tests away from both momentum cores. For bounded measurable
-electric fields \lean{MovingGraphRelColumnPairedFloorEnergy}{radius_floor}
-rewrites the drift of the $r^{-1}$ floor by angular integration by parts.
-With $0<\delta\le\eta$, $2\eta<r\le P$, $|r'-r|\le\eta$ and
-simultaneous rotation derivatives bounded by $Lr^2$ times the nonnegative
-test, \lean{MovingGraphRelColumnPairedUpper}{Absorption.upper_bound}
-controls unequal rates, the angular test derivative and floor pointwise
-by Young's inequality, retaining the adjoint and error terms.
+Angular integration by parts rewrites the drift of the $r^{-1}$ floor.
+Young's inequality controls this term, unequal rates and angular test
+derivatives before removing the smoothing. For $\alpha_i>0$ and fixed
+$0<\eta\le1$, \lean{MovingGraphRelColumnPairedRecover}{Absorption.both_bounds}
+then gives the integrated inequality on the original density, source
+and launch. It transfers the logarithmic dissipation budget to each
+admissible pair test (\texttt{Test}) dominated by the product kernel
+envelope with either radial weight (\texttt{Dominated}).
 The remaining integral $\int_{|p|<P}(w/r)\,dp$ equals
 $\tfrac12|\mathbb S^2|\log(1+P^2/\epsilon^2)$
 (\lean{MovingGraphRelColumnWeightIntegral}{cost_exact}).
 For $0<\eta\le c\epsilon$ strict subluminality bounds the weighted
 space-time deviation in each front strip of width $O(\eta)$ by
-$O(\eta^2)$, canceling both inverse powers. \lean{MovingGraphRelColumnKatoFront}{Kato.front}
-compares the mollified density to a radial $C^1$ profile against
-nonnegative product tests radial in momentum away from the core.
-Passing to \lean{MovingGraphRelColumnFront}{Front.Kato} remains open.
-With exterior agreement this discrepancy inequality gives the strip bound
-(\lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}).
+$O(\eta^2)$, canceling both inverse powers.
+\lean{MovingGraphRelColumnKatoLaw}{Kato.exists_law} removes smoothing
+and restores the omitted momentum ball for radial $C^1$ comparators
+compactly supported in momentum, including collisionless slots.
+With exterior agreement the discrepancy inequality gives the strip
+bound (\lean{MovingGraphRelColumnFrontEstimate}{Data.inverse_strip}).
 Apply Gr\"onwall, then send $\eta$ to zero at fixed $\epsilon$.
 Splitting a shift through a ball about its midpoint bounds each
 $w$-weighted $L^1$ increment of length $\le\eta\le\epsilon$ by
@@ -4850,7 +4848,8 @@ $O(\eta+I_\eta)$, where $I_\eta$ counts the front strips of half-width
 $\eta$. Since $\eta\le\epsilon$, the extra $O(\eta)$ is harmless in
 the adjoint bound (10), now checked for the planar solution
 (\lean{MovingGraphRelColumnAdjointFieldLaw}{actual_adjoint}).
-Integrating the upper bound and passing to limiting variation remain informal.
+Fitting the adjoint to the pair test hypotheses, supplying the physical
+comparators and closing the source and variation estimates remain informal.
 
 \paragraph{Comparison with the winding.}
 Opposite rotations on $C^2$ tests for measurable $0\le\nu(p)\le M/|p|^3$
