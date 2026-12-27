@@ -430,6 +430,7 @@ import PlasmaLean.Design.CircularMovingGraphCutProfileLimit
 import PlasmaLean.Design.CircularMovingGraphTransverse
 import PlasmaLean.Design.CircularMovingGraphCutInventoryTransfer
 import PlasmaLean.Design.CircularMovingGraphCutLedgerSeal
+import PlasmaLean.Design.CircularMovingGraphRelCollisionJacobian
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2998,3 +2999,19 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_performance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.ledger
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.ledger_of_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.energy_ratio
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.comparison
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.flux_ratio
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Frame.inverse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.shells
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.four_momentum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.kinetic_sum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.mean_identity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.alpha_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.neutron_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.incomingEquiv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.smooth_toCenter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.smooth_toLab
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.incoming_jacobian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Collision.Incident.products_regular
