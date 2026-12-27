@@ -286,6 +286,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Retained helium and the minimum cooling requirement](circular-retained-helium.md) (N-469). A local energy law removes the need to prescribe two time schedules. No helium exhaust or auxiliary heating is used during operation.
 
+- [A common winding for the ideal wall and transport problems](circular-fixed-wall-performance.md) (N-470). Frozen normal field at a rigid wall allows the stability and prescribed-field transport proofs to use the same finite winding.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
