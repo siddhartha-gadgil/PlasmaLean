@@ -363,6 +363,7 @@ import PlasmaLean.Design.CircularMovingGraphTagLedger
 import PlasmaLean.Design.CircularMovingGraphTorusWallExists
 import PlasmaLean.Design.CircularMovingGraphCoilWallExists
 import PlasmaLean.Design.CircularMovingGraphCellEstimateCurrent
+import PlasmaLean.Design.CircularMovingGraphEntropyStep
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2692,3 +2693,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_scale_decay
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.strip_integral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.cell_reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.entropy_step
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.free_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.mass_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.moment_survivors
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.moment_response
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.exit_transport

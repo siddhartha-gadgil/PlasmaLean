@@ -3296,6 +3296,14 @@ public import PlasmaLean.Design.CircularMovingGraphCellEstimateMoment
 public import PlasmaLean.Design.CircularMovingGraphCellEstimatePulse
 public import PlasmaLean.Design.CircularMovingGraphCellEstimateClose
 public import PlasmaLean.Design.CircularMovingGraphCellEstimateCurrent
+public import PlasmaLean.Design.CircularMovingGraphCharged
+public import PlasmaLean.Design.CircularMovingGraphExitTransport
+public import PlasmaLean.Design.CircularMovingGraphSurvivors
+public import PlasmaLean.Design.CircularMovingGraphChargedSplit
+public import PlasmaLean.Design.CircularMovingGraphSurvivorCharge
+public import PlasmaLean.Design.CircularMovingGraphFreeSplit
+public import PlasmaLean.Design.CircularMovingGraphMomentResponse
+public import PlasmaLean.Design.CircularMovingGraphEntropyStep
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
