@@ -4853,24 +4853,28 @@ and one finite normal cutoff bounds the omitted increments uniformly
 in species and time (\lean{MovingGraphRelColumnRimJoint}{Rim.spacetime},
 \lean{MovingGraphRelColumnRimTerminal}{Rim.terminal}).
 
-Product charts and translation along segments control both moving
-daughter distributions. Thus \lean{MovingGraphRelColumnGainActual}{Gain.realized}
-bounds the pair average of the full source by $C$ times one plus
-that of the densities, as in (7), on one set of full time measure
-for all scales and weight choices. Integrate the six probe inequalities,
-use a backward exponential time test and send $\eta$ to zero along
-a sequence. On both interface solutions
+Segment translations in product charts control both daughter gains,
+giving (7) simultaneously for all scales and weights
+(\lean{MovingGraphRelColumnGainActual}{Gain.realized}).
+Integrate the six inequalities, test backward exponentially and let
+$\eta\downarrow0$ along a sequence. On both interfaces
 \lean{MovingGraphRelColumnMultiplierInterfaces}{Multiplier.interfaces}
-gives (4) for all shifts of length $\le\epsilon$ and (13) on one
-full-measure set of times. In the displayed bound replace $d|D_p F_i|$
-by $|\nabla_p F_{i,h}|\,dp$ for all dyadic $\epsilon$, momentum widths
-$0<h\le\epsilon$ and normal widths in $[0,1]$
-(\lean{MovingGraphRelColumnGradientUniform}{Variation.gradient_estimate}). On compact strips
-one may integrate against any $L^1$ time multiplier
+gives (4) for shifts up to $\epsilon$ and (13) on one full-measure
+set of times. Replace $d|D_p F_i|$ above by $|\nabla_p F_{i,h}|\,dp$
+for all dyadic $\epsilon$, momentum widths $0<h\le\epsilon$ and
+normal widths in $[0,1]$. Compact strips admit $L^1$ time multipliers
 (\lean{MovingGraphRelColumnGradientCompact}{compact_multiplier}).
-For positive rates the smoothed angular derivatives also stay bounded
-in $L^2$ along a common sequence on compact annuli
-(\lean{MovingGraphRelColumnSpinBound}{Change.spin_bound}).
+
+On compact annuli \lean{MovingGraphRelColumnWeakSpinEquation}{WeakSpin.approximation}
+gives vanishing space-time $L^1$ residual for the spatial mollifications
+on one sequence for all six species, retaining the physical flow,
+angular operator and original source. For positive rates, absorption on
+a larger annulus gives a weak $L^2$ rotation derivative. Covariance moves
+one derivative onto the density, leaving a vanishing $L^2$ commutator.
+Causal time smoothing preserves the mollified launch. At fixed widths
+and annular center, these smooth profiles recover both value and time
+derivative in $L^1(0,T)$
+(\lean{MovingGraphRelColumnCausalProfile}{Causal.profile_recovery}).
 
 \paragraph{Comparison with the winding.}
 For cells obeying the support, density and fuel bounds,
