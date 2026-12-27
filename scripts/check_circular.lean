@@ -447,6 +447,7 @@ import PlasmaLean.Design.CircularMovingGraphCutKineticGrid
 import PlasmaLean.Design.CircularMovingGraphRelKernelCut
 import PlasmaLean.Design.CircularMovingGraphRelReservePower
 import PlasmaLean.Design.CircularMovingGraphCompensated
+import PlasmaLean.Design.CircularMovingGraphRelKernelReserve
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3098,3 +3099,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Compensated.generator_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Compensated.integrated
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Compensated.equivalent
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.alpha_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.calibrated_K3
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.hazard_lt
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.burn_lt
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.K4
