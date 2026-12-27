@@ -343,6 +343,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilProtected
 import PlasmaLean.Design.CircularMovingGraphWeakContinuity
 import PlasmaLean.Design.CircularMovingGraphIdealTrace
 import PlasmaLean.Design.CircularMovingGraphCoilTransverse
+import PlasmaLean.Design.CircularMovingGraphCoilHigh
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2574,3 +2575,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.kick_energy
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.FlightBudget.thermal_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.FlightBudget.average_thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Load.pair_high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Load.side_high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Load.poly_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.graph_distortion

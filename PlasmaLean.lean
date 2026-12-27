@@ -3156,6 +3156,17 @@ public import PlasmaLean.Design.CircularMovingGraphIdealTrace
 public import PlasmaLean.Design.CircularMovingGraphIdealTraceGap
 public import PlasmaLean.Design.CircularMovingGraphIdealTraceSymbol
 public import PlasmaLean.Design.CircularMovingGraphCoilTransverse
+public import PlasmaLean.Design.CircularMovingGraphMovedFrame
+public import PlasmaLean.Design.CircularMovingGraphMovedFramePair
+public import PlasmaLean.Design.CircularMovingGraphCoilFrames
+public import PlasmaLean.Design.CircularMovingGraphLoadParts
+public import PlasmaLean.Design.CircularMovingGraphLoadBound
+public import PlasmaLean.Design.CircularMovingGraphMovedCost
+public import PlasmaLean.Design.CircularMovingGraphLoadShift
+public import PlasmaLean.Design.CircularMovingGraphMovedCostSmall
+public import PlasmaLean.Design.CircularMovingGraphLoadPhysical
+public import PlasmaLean.Design.CircularMovingGraphLoadPair
+public import PlasmaLean.Design.CircularMovingGraphCoilHigh
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
