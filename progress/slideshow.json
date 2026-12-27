@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean constructs a controlled ten-second burn from a microscopic law. A full Poisson argument controls cumulative transport. The five requirements on one device remain open.",
+ "status": "Lean connects one finite winding to two controlled pressure cells. A separate spatial proof allows transport during the ten-second pulse. Full magnetic stability and plant feasibility remain open.",
  "slides": [
+  {
+   "id": "pressure-operating",
+   "eyebrow": "Measured transport",
+   "title": "Pressure and ten seconds of operation",
+   "lead": "Two cells start at 15 keV. The same winding supplies the toroidal geometry and pressure jumps.",
+   "progress": "A signed heat budget includes transport, electric work and directed motion on every positive control volume.",
+   "boundary": "The kinetic proof uses a large dilation, a prescribed magnetic field, heat removal and a safe plant. The gain counts absorbed input only.",
+   "metrics": [
+    {
+     "value": "13",
+     "label": "target ratio of fusion release to absorbed input"
+    },
+    {
+     "value": "10 keV",
+     "label": "core temperature floor"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Equilibrium",
+     "text": "The measured volumes match the two homogeneous cells.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Operating budgets",
+     "text": "Explicit error limits transfer performance to a new history.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Spatial estimates",
+     "text": "The electrostatic field and reactions evolve with the particles.",
+     "kind": "checked",
+     "status": "Mathematical argument"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Every control volume",
+     "href": "progress.html#pressure-steps-and-the-ten-second-operating-limits"
+    },
+    {
+     "label": "Formalization boundary",
+     "href": "progress.html#scope-of-the-current-audit"
+    }
+   ]
+  },
   {
    "id": "full-field-work",
    "eyebrow": "Collective electric field",

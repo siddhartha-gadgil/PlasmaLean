@@ -13,7 +13,7 @@
 | Produces | A common equilibrium and kinetic launch, nested control tori and a necessary restriction on the profile floors |
 | Difficulty | Research. Pressure interfaces, planar limits, uniformity at arbitrarily small radii and the physical vacuum step |
 | Status | Informal mathematical theorem for the specified model |
-| Lean evidence | [GraphMetric.coil_equilibrium_weak](../../PlasmaLean/Design/CircularMovingGraphCoilWeak.lean), [SpatialFamily](../../PlasmaLean/Design/CircularMovingGraphPulseFamily.lean), [Bosch.pulse](../../PlasmaLean/Design/CircularMovingGraphBurnBoschPulse.lean), [Operating.spec](../../PlasmaLean/Design/CircularMovingGraphBurnContract.lean). The spatial implication and obstruction are informal. |
+| Lean evidence | [GraphMetric.coil_joint_performance](../../PlasmaLean/Design/CircularMovingGraphBurnJoint.lean), [GraphMetric.coil_equilibrium_weak](../../PlasmaLean/Design/CircularMovingGraphCoilWeak.lean), [SpatialFamily](../../PlasmaLean/Design/CircularMovingGraphPulseFamily.lean), [Bosch.pulse](../../PlasmaLean/Design/CircularMovingGraphBurnBoschPulse.lean), [Operating.spec](../../PlasmaLean/Design/CircularMovingGraphBurnContract.lean). The spatial implication and obstruction are informal. |
 | Audit evidence | Checked the side representatives, common deformation, pressure normalization, period scaling and scope of the operating specification. The harmonic cuts use the two-dimensional Dirichlet results linked in §2. |
 | Last updated | 2026-12-27 |
 
@@ -28,7 +28,7 @@ $$
  p=30J_0n_*=480652.9902\ {\rm Pa},\qquad
  q=0.9p=432587.69118\ {\rm Pa}.
 $$
-Choose any reference meridional bound $\tau>0$. Apply [the weak coil theorem](../../PlasmaLean/Design/CircularMovingGraphCoilWeak.lean) at $\mu,p,q,\tau$. Fix a positive thickness $\rho$ from its punctured right neighborhood of zero and take the amplitudes, geometry, traces and fields given together there. No uniform estimate in $\rho$ is required.
+Choose any reference meridional bound $\tau>0$. Apply the [joint theorem](../../PlasmaLean/Design/CircularMovingGraphBurnJoint.lean) at $\mu,\tau$. Its [full family](../../PlasmaLean/Design/CircularMovingGraphBurnJointFamily.lean) retains the [weak coil theorem](../../PlasmaLean/Design/CircularMovingGraphCoilWeak.lean) at $\mu,p,q,\tau$ and the two nominal homogeneous layers with those exact pressures. Fix a positive thickness $\rho$ from its punctured right neighborhood of zero and take the amplitudes, geometry, traces and fields given together there. No uniform estimate in $\rho$ is required.
 
 Write $C$ for the union of the winding tubes, $J$ for their current density, $H$ for their Biot–Savart field and $v$ for the trace data. The two corrected interiors are $A$ and $O$ in order of inclusion. By [the actual definitions](../../PlasmaLean/Design/CircularMovingTraceBalance.lean) the field $X$ and pressure $P$ are
 $$
@@ -97,11 +97,11 @@ Use the smooth [incident window](../../PlasmaLean/Design/CircularMovingGraphBurn
 
 On the homogeneous curves activation is one. The fast products stay within the transfer plateau by the directionwise energy bounds and the homogeneous loss law. Their mean while present is at least 3500 keV, so the minimum in the deposited power selects $3400J_{\rm tr}$. The bounded fuel equations and scalar reservoirs have unique solutions on their operating range by the integral Lipschitz estimate. Radiality removes the angular and magnetic terms, and the calibrated electron mixtures realize the two moment relaxations. This identifies the homogeneous comparison with the one used for the checked burn. The same launch calibration can be used in both layers since the mean energy of the cut Gaussian is strictly increasing in its temperature parameter.
 
-The [homogeneous coil theorem](../../PlasmaLean/Design/CircularMovingGraphBurnCoil.lean) separately verifies the measured cell volumes, pressure integral, jumps and homogeneous performance on a finite winding for a supplied safe plant. For the spatial argument we use the geometry and fields from §1 throughout. On that witness the pressure integral follows directly from its piecewise definition,
+The joint theorem verifies the measured cell volumes, jumps and homogeneous performance on the witness in §1 for a supplied safe plant. Its pressure integral scales by the volume factor, giving
 $$
  \int P_L\,dx=30J_0 n_* \big(|A_L|+0.9(|O_L|-|A_L|)\big).
 $$
-No identification of the outputs of two existential theorems is needed.
+The tori, high-frequency stability estimate and finite stability reduction in the same witness do not imply a sign for the remaining finite form.
 
 For the angular laws of N-466, including $\nu_s=c_s/|v|^3$ with fixed $c_s>0$, its conclusion now applies for every sufficiently large dilation at fixed duration $S$ with the specified schedules. The result is a reacting solution with full Dirichlet electrostatics and prescribed magnetic field. The wall gap $Lb$ eventually exceeds $Q_*S$ for the common speed cap $Q_*$. Kinetic incidence vanishes. For the stepped reference $F$, uniformly through the pulse,
 $$

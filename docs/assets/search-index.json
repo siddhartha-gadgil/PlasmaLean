@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · Lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. The model prescribes heat and ash sinks. The spatial evolution is informal, and the design size and magnetic stability remain open.",
+    "section": "Evidence updated 2026-12-27 · Lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. The kinetic estimates are informal. The model assumes prescribed magnetic fields, cooling and wall limits.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Pressure and ten seconds of operation",
+    "section": "Progress slideshow",
+    "url": "slides.html#pressure-operating",
+    "text": "pressure and ten seconds of operation two cells start at 15 kev. the same winding supplies the toroidal geometry and pressure jumps. a signed heat budget includes transport, electric work and directed motion on every positive control volume."
   },
   {
     "title": "Work and heat at first exit",
@@ -7920,6 +7926,12 @@
     "text": "27 december 2026 — ten seconds with measured spatial transport implementation plan"
   },
   {
+    "title": "27 December 2026 — Keep the magnetic surfaces and measured pulse in one equilibrium theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-keep-the-magnetic-surfaces-and-measured-pulse-in-one-equilibrium-theorem",
+    "text": "27 december 2026 — keep the magnetic surfaces and measured pulse in one equilibrium theorem implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8113,9 +8125,9 @@
   },
   {
     "title": "Verified progress",
-    "section": "Lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. The model prescribes heat and ash sinks. The spatial evolution is informal, and the design size and magnetic stability remain open.",
+    "section": "Lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. The kinetic estimates are informal. The model assumes prescribed magnetic fields, cooling and wall limits.",
     "url": "progress.html",
-    "text": "verified progress lean verifies 1,312 reaction panels, both depleted fuel profiles and a positive electron distribution on a controlled trajectory. the model prescribes heat and ash sinks. the spatial evolution is informal, and the design size and magnetic stability remain open."
+    "text": "verified progress lean verifies the homogeneous burn on the measured equilibrium volumes and the transfer to a history with signed flux under explicit error bounds. the kinetic estimates are informal. the model assumes prescribed magnetic fields, cooling and wall limits."
   },
   {
     "title": "Coil pressure and the initial distribution",
@@ -8134,6 +8146,12 @@
     "section": "Verified progress",
     "url": "progress.html#work-with-the-full-electric-field",
     "text": "work with the full electric field verified progress"
+  },
+  {
+    "title": "Pressure steps and the ten-second operating limits",
+    "section": "Verified progress",
+    "url": "progress.html#pressure-steps-and-the-ten-second-operating-limits",
+    "text": "pressure steps and the ten-second operating limits verified progress"
   },
   {
     "title": "Scope of the current audit",
