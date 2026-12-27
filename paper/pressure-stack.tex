@@ -3357,6 +3357,41 @@ This is \lean{MovingGraphDualIterate}{ReversibleFlow.dual_partial} and \lean{Mov
 \paragraph{Uniformity in observation time.}
 Reversing time and velocity changes $a$ to $-a$ by \lean{MovingGraphReversePhysical}{ReversibleFlow.reversed_flow}. Thus the backward deficit has the flight risk representation of \lean{MovingGraphBackward}{deficit_risk}. Choose $V$ so the tails above $V$ carry less than $\delta/2$ of both velocity measures. The initial backward leg, even with prescribed direction, travels at most $Vh$ for these bounded speeds. For large $L$ its entire path stays in a dilated compact thickening of $S$ inside $LU$. Apply the preceding risk bound on that thickening at tolerance $\delta/2$ for the remaining steps, as in \lean{MovingGraphFlightPrefix}{compact_prefix}. Integrating over velocity proves both inequalities by \lean{MovingGraphMomentFloors}{flight_moments} and \lean{MovingGraphInventory}{interior_inventory}. This argument allows arbitrary observation times between turns. It gives no uniform floor up to the absorbing boundary. The local moments describe a prescribed test population. Their evolution does not determine the equilibrium pressure, a self-consistent collision operator or the radial heat flux.
 
+\paragraph{Temperature after subtracting the mean motion.}
+For $0<\delta<1/2$, \lean{MovingGraphCoilThermal}{coil_equilibrium_thermal} gives the following additional conclusions for the same fair reversals, throughout the common interval $[0,cL^2]$. Fix $T$ in this interval and $x\in LS$. Write $f(v)=1-d_T(x,v)$, and put
+\[
+ N=\int f\,d\nu_0,\quad m=\int vf\,d\nu_0,\quad E=\int |v|^2 f\,d\nu_0,\quad
+ u=m/N,\quad \theta=\frac{1}{3N}\int |v-u|^2 f\,d\nu_0 .
+\]
+Here $\theta$ is temperature in squared speed units. Radial integration gives $\theta_0=M_1/(3M_0)=1/(2\beta)$ by \lean{MovingGraphTemperatureReference}{referenceTemp_eq}. The thermal history of \lean{MovingGraphThermalWindow}{ThermalHistory} satisfies
+\[
+ (1-2\delta)\theta_0\le\theta\le\frac{\theta_0}{1-\delta},
+ \qquad |u|^2\le 3\theta_0\left(\frac{\delta}{1-\delta}\right)^2 .
+\]
+Indeed the full Maxwellian has zero mean, so the missing particles have momentum $-m$. Applying Cauchy--Schwarz to their distribution gives
+$|m|^2\le(M_0-N)(M_1-E)\le\delta^2M_0M_1$.
+This proves the drift bound since $N\ge(1-\delta)M_0$. For the lower temperature bound use
+\[
+ 3N\theta=E-|m|^2/N
+ \ge (1-\delta-\delta^2/(1-\delta))M_1\ge (1-2\delta)M_1
+\]
+and $N\le M_0$. The upper bound follows from $E\le M_1$. See \lean{MovingGraphTemperatureMoments}{FiniteMoments.centered}, \lean{MovingGraphTemperature}{MomentFloors.squared_momentum} and \lean{MovingGraphTemperature}{MomentFloors.temperature}.
+
+\paragraph{Signed changes of inventory.}
+Let $D\subset LS$ be measurable. To control the rate of change assume that for some $A\ge0$ and every $r\ge0$,
+\[
+ |\{x\in D:\operatorname{dist}(x,D^c)\le r\}|\le Ar .
+\]
+In particular a ball of radius $R$ has this property with $A=4\pi R^2$ by \lean{MovingGraphBallLayer}{ball_layer}. For either $j=0,1$ let $g_j$ be the forward inventory in $D$, obtained by testing the surviving ensemble against its spatial indicator. Its initial value is $|D|M_j$. For every $0\le T\le cL^2$,
+\[
+ 0\le\int_0^T -g_j'(s)\,ds=g_j(0)-g_j(T)\le\delta g_j(0).
+\]
+Here the derivative is understood almost everywhere. The equality holds at every upper limit, including turn times.
+
+To see this, compare two times $s,t$ on the same leg. A particle counted at $s$ and absent at $t$ must at $s$ be within $|v||s-t|$ of $D^c$, by constant speed and continuity, even if the absence is caused by killing. By \lean{MovingGraphCrossed}{live_bound} and \lean{MovingGraphVariationTime}{forward_change} the excess is bounded by the full Maxwellian measure of this layer, since the surviving fraction is at most one. Interchanging the times and integrating the layer estimate over velocities gives a Lipschitz constant $A\int|v|\,d\nu_j$ by \lean{MovingGraphLayerBound}{layer_bound} and \lean{MovingGraphVariationTime}{forward_lip}. The spatial inventories agree across each kick by \lean{MovingGraphForwardJoin}{forward_join}. The same Lipschitz constant therefore applies on the whole positive time axis. Absolute continuity gives the integral identity, and the subvolume bounds give its two inequalities by \lean{MovingGraphSignedRate}{signed_rate}.
+
+The proof requires no pointwise sign for $-g_j'(s)$. The small fraction bound controls net change from time zero. It gives no comparable small fraction bound on gross crossings or total variation. The second inventory uses the raw kinetic energy weight, including mean motion. These identities do not identify a boundary trace of a kinetic flux. They use elastic velocity reversal in a prescribed magnetic field with no self-consistent electric field.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
