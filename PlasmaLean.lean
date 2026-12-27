@@ -3597,6 +3597,8 @@ public import PlasmaLean.Design.CircularMovingGraphCutInventorySmall
 public import PlasmaLean.Design.CircularMovingGraphCutTube
 public import PlasmaLean.Design.CircularMovingGraphCutInventoryReadout
 public import PlasmaLean.Design.CircularMovingGraphCutInventoryTransfer
+public import PlasmaLean.Design.CircularMovingGraphCutLedger
+public import PlasmaLean.Design.CircularMovingGraphCutLedgerSeal
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy

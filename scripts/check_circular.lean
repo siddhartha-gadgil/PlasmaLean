@@ -429,6 +429,7 @@ import PlasmaLean.Design.CircularMovingGraphRelWall
 import PlasmaLean.Design.CircularMovingGraphCutProfileLimit
 import PlasmaLean.Design.CircularMovingGraphTransverse
 import PlasmaLean.Design.CircularMovingGraphCutInventoryTransfer
+import PlasmaLean.Design.CircularMovingGraphCutLedgerSeal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2995,3 +2996,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.eventual_measured
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.performance_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.ledger
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.ledger_of_support
