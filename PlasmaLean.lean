@@ -3753,6 +3753,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelRadialPopulation
 public import PlasmaLean.Design.CircularMovingGraphRelRadialTotal
 public import PlasmaLean.Design.CircularMovingGraphRelRadialPair
 public import PlasmaLean.Design.CircularMovingGraphRelReference
+public import PlasmaLean.Design.CircularMovingGraphRelDevice
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
