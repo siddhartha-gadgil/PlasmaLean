@@ -626,7 +626,8 @@ theorem eval_eV_ptC {a : Fin 6 → ℝ} {u z c s : ℝ} (hx : ∀ i, ‖ptC u z 
     Real.sqrt_mul hq0, Real.sqrt_sq hP.le, Wr]
   push_cast
   field_simp
-  rfl
+  exact div_self (mul_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hq).ne')
+    (Complex.ofReal_ne_zero.mpr hP.ne'))
 
 /-- Unfolds the flow-form expressions at a real point. -/
 theorem eval_parts_ptC (u z c s : ℝ) :

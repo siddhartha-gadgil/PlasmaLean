@@ -108,7 +108,7 @@ theorem exp_quarter (m : ℤ) : Complex.exp (((m * (Real.pi / 2) : ℝ) : ℂ) *
     simp
   have h2 : (((m * (Real.pi / 2) : ℝ) : ℂ) * I) = (m : ℂ) * (((Real.pi / 2 : ℝ) : ℂ) * I) := by
     push_cast; ring
-  rw [h2, Complex.exp_int_mul, h1]
+  rw [h2, Complex.exp_intCast_mul, h1]
 
 /-- **The function of `rotψ x`**: the rotation by a quarter turn in `ψ`. -/
 theorem eval_rotψ (x : FA) (θ ψ : ℝ) : eval (rotψ x) θ ψ = eval x θ (ψ + Real.pi / 2) := by

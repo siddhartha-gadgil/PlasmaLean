@@ -197,7 +197,7 @@ theorem lamq_le_tail {k : ℤ} (hk : 3 < k.natAbs) : lamq k ≤ 1 / 17 := by
 /-- Coordinates of a finite sum of `lp.single`s. -/
 theorem sum_single_apply (s : Finset ℤ) (c : ℤ → ℝ) (k : ℤ) :
     (∑ i ∈ s, lp.single 1 i (c i) : Ell1Z) k = if k ∈ s then c k else 0 := by
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   simp only [lp.single_apply, Pi.single_apply]
   rw [Finset.sum_ite_eq]
 
@@ -250,7 +250,7 @@ theorem lamOp_apply (x : Ell1Z) (k : ℤ) : lamOp x k = (lamq k : ℝ) * x k := 
 /-- Coordinates of `A x`. -/
 theorem Afun_apply (x : Ell1Z) (k : ℤ) :
     Afun x k = if k ∈ blk then ∑ l ∈ blk, ((Aq k l : ℚ) : ℝ) * x l else x k := by
-  rw [Afun, lp.coeFn_add, Pi.add_apply, sum_single_apply]
+  rw [Afun, FunLike.coe_add, Pi.add_apply, sum_single_apply]
   split_ifs <;> ring
 
 /-- `A` as an additive map. -/
@@ -259,7 +259,7 @@ theorem Afun_apply (x : Ell1Z) (k : ℤ) :
   map_zero' := by ext k; simp [Afun_apply]
   map_add' x y := by
     ext k
-    simp only [Afun_apply, lp.coeFn_add, Pi.add_apply]
+    simp only [Afun_apply, FunLike.coe_add, Pi.add_apply]
     split_ifs
     · rw [← Finset.sum_add_distrib]; simp [mul_add]
     · rfl
@@ -278,19 +278,19 @@ theorem Fmap_eq_zero_iff (u : Ell1Z) :
     Fmap u = 0 ↔ ∀ k : ℤ, -(1 + (k : ℝ) ^ 2) * u k + conv 1 u u k - fq k = 0 := by
   have hcoord : ∀ k, Fmap u k = u k - (1 / (1 + (k : ℝ) ^ 2)) * (conv 1 u u k - fq k) := by
     intro k
-    simp only [Fmap, lp.coeFn_sub, Pi.sub_apply, lamOp_apply, forcing_apply, lamq]
+    simp only [Fmap, FunLike.coe_sub, Pi.sub_apply, lamOp_apply, forcing_apply, lamq]
     push_cast; ring
   constructor
   · intro h k
     have := hcoord k
     rw [h] at this
     have hpos : (0 : ℝ) < 1 + (k : ℝ) ^ 2 := by positivity
-    simp only [lp.coeFn_zero, Pi.zero_apply] at this
+    simp only [FunLike.coe_zero, Pi.zero_apply] at this
     field_simp at this
     linarith
   · intro h
     ext k
-    rw [hcoord k, lp.coeFn_zero, Pi.zero_apply]
+    rw [hcoord k, FunLike.coe_zero, Pi.zero_apply]
     have hpos : (0 : ℝ) < 1 + (k : ℝ) ^ 2 := by positivity
     have := h k
     field_simp
@@ -320,7 +320,7 @@ theorem conv_abar_abar_apply (k : ℤ) : conv 1 abar abar k = convq k := by
 
 /-- `F(ū)ₖ` is the exact rational `Fq k`. -/
 theorem Fmap_abar_apply (k : ℤ) : Fmap abar k = Fq k := by
-  simp only [Fmap, lp.coeFn_sub, Pi.sub_apply, lamOp_apply, conv_abar_abar_apply,
+  simp only [Fmap, FunLike.coe_sub, Pi.sub_apply, lamOp_apply, conv_abar_abar_apply,
     forcing_apply, abar_apply, Fq]
   push_cast; ring
 
@@ -375,7 +375,7 @@ theorem Lin_apply_blk (h : Ell1Z) {k : ℤ} (hk : k ∈ blk) :
     rw [Finset.sum_ite_eq, ite_eq_left (blk_subset_blk2 hl)]
   have hL : Lin h k = h k - ∑ l ∈ blk, ((Aq k l : ℚ) : ℝ) *
       (h l - 2 * ((lamq l : ℚ) : ℝ) * ∑ m ∈ blk2, h m * ((abarq (l - m) : ℚ) : ℝ)) := by
-    simp only [Lin, lp.coeFn_sub, Pi.sub_apply, Aop_apply, hk, ite_true, lamOp_apply]
+    simp only [Lin, FunLike.coe_sub, Pi.sub_apply, Aop_apply, hk, ite_true, lamOp_apply]
     congr 1
     refine Finset.sum_congr rfl fun l hl => ?_
     rw [conv_abar_apply h hl]; ring
@@ -399,7 +399,7 @@ theorem Lin_apply_blk (h : Ell1Z) {k : ℤ} (hk : k ∈ blk) :
 /-- Off the block, the linear defect is `2 λₖ (ū ⋆ h)ₖ`. -/
 theorem Lin_apply_tail (h : Ell1Z) {k : ℤ} (hk : k ∉ blk) :
     Lin h k = 2 * ((lamq k : ℚ) : ℝ) * conv 1 abar h k := by
-  simp only [Lin, lp.coeFn_sub, Pi.sub_apply, Aop_apply, hk, ite_false, lamOp_apply]
+  simp only [Lin, FunLike.coe_sub, Pi.sub_apply, Aop_apply, hk, ite_false, lamOp_apply]
   ring
 
 /-- **`Z₀` bound**: `‖(I - A DF(ū)) h‖ ≤ (1/7) ‖h‖`. -/
@@ -551,7 +551,7 @@ theorem Aop_injective : Function.Injective Aop := by
     have := Finset.sum_nonneg (s := blk) fun k _ => abs_nonneg (x k)
     linarith
   ext k
-  rw [lp.coeFn_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   by_cases hk : k ∈ blk
   · exact abs_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun k _ => abs_nonneg (x k)).1
       hS0 k hk)
@@ -603,7 +603,7 @@ theorem lamOp_refl (x : Ell1Z) :
 theorem Fmap_refl (u : Ell1Z) :
     Fmap (Certificates.refl u) = Certificates.refl (Fmap u) := by
   ext k
-  simp only [Fmap, lp.coeFn_sub, Pi.sub_apply, lamOp_apply, conv_refl, refl_apply,
+  simp only [Fmap, FunLike.coe_sub, Pi.sub_apply, lamOp_apply, conv_refl, refl_apply,
     forcing_apply]
   simp [lamq, fq]
 
