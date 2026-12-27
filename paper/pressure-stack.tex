@@ -3964,10 +3964,8 @@ bounds the electron current and dissipation in a whole-space magnetic
 model with collisionless ions.
 \href{https://arxiv.org/pdf/1306.3053}{Wu, Lin and Liu, \S2.1}
 study multiple species with mass-preserving reflection.
-The absorbing multispecies problem still needs an existence theorem
-with traces, the kinetic balances and uniform constants on the dilated
-domains. The conditional estimate does not construct this solution or
-couple it to the moving interfaces.
+Lean checks the conditional estimates above and the discrete steps below.
+The continuum limits and pulse estimates in N-459 are paper proofs.
 
 \paragraph{Sharp loss of entropy in a Gaussian velocity update.}
 For $\theta>0$ write $G_a=N(a,\theta I)$ and $H_0(\nu)=H(\nu\mid G_0)$.
@@ -4036,6 +4034,55 @@ gives one common voltage $z=(a+b(z))/2$. For any flight duration,
 \lean{MovingGraphGroundedFlight}{grounded_flight} gives integrated kinetic
 gain $\langle z,a-b(z)\rangle=(\|a\|^2-\|b(z)\|^2)/2$, counting each
 particle through first exit or flight end.
+
+\paragraph{Absorption with self-consistent electric field (paper proofs).}
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/49e65ad8dd349cb310951fbafe6053ca22a3194d/notes/theory/circular-absorbing-vpfp.md}{N-459, Theorems 1--4}
+gives the detailed arguments. Take finitely many species in a bounded
+$C^2$ vessel with prescribed bounded static magnetic field and grounded
+Poisson equation, projected or full. At common temperature $T$, each
+species has either Ornstein--Uhlenbeck friction $\gamma_s>0$ with
+variance $T/m_s$, or angular diffusion $\nu_s(r)\Delta_{\mathbb S^2}$
+at speed $r$, with continuous positive rate for $r>0$ of order at most
+$r^{-3}$ near zero.
+
+\emph{Existence.} For bounded nonnegative data of finite mass and energy,
+the splitting above yields distributional solutions on every finite
+interval with outgoing flux measures and a current dissipation inequality.
+Accounting for field work before taking limits avoids multiplying weakly
+converging factors. Outgoing entropy controls the exit measures.
+
+\emph{Inventories.} In $LD$ launch neutral Maxwellians with fixed densities
+on finitely many $C^2$ cells, allowing jumps and vacuum. Require
+$\nu_s(r)\ge c_s(1+r)^{-3}$ for angular species, $c_s>0$.
+Set $S=\tau L^p$, $\sigma=S^\kappa/L$, $a=3\log L$, with fixed $\tau>0$.
+Use $\kappa=1/2$, $0<p<2$ for pure Ornstein--Uhlenbeck collisions
+and $\kappa=4/5$, $0<p<5/4$ otherwise.
+Testing continuity in strips of relative width proportional to $a\sigma$
+bounds wall losses and net inventory changes. Uniformly for $t\le S$,
+after division by $L^3$, cumulative wall count and changes in species
+counts per cell are $O(a\sigma)$, wall kinetic loss, electric energy
+and integrated current dissipation are $O(a^2\sigma)$, and
+\[
+ L^{-3}\sum_s\int (1+e_s)|f_s(t)-f_s(0)|\,dx\,dv=O(a\sqrt\sigma),
+ \qquad e_s=m_s|v|^2/2 .
+\]
+The same rate controls spatially integrated centered thermal energy changes.
+
+\emph{First exits.} Kill a labelled population on leaving $LA$ for fixed
+$C^2$ region $A\Subset D$, using the entire vessel population in the field equation.
+The limiting absorbing balance gives normalized first-exit count
+$O_A(a\sigma)$ at every prefix. Fractional bounds require positive initial
+inventory of order $L^3$.
+
+\emph{Energy.} If also $\nu_s(r)=O(r)$ at infinity, a third-moment
+estimate justifies exact kinetic balances including internal exit energy.
+For full Poisson feedback, local total energy includes the electric field
+and the bath exchange term. With only angular scattering this source
+vanishes, giving normalized signed total flux $O(a\sqrt\sigma)$ uniformly
+over internal regions and time subintervals. This allows cancellation
+and leaves smallness of internal first-exit energy open.
+The estimates require no magnetic geometry. They establish neither magnetic
+advantage nor coupling to interface motion.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
