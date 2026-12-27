@@ -3760,6 +3760,10 @@ public import PlasmaLean.Design.CircularMovingGraphMaxwellGroupFree
 public import PlasmaLean.Design.CircularMovingGraphMaxwellGroupDerivative
 public import PlasmaLean.Design.CircularMovingGraphMaxwellGroupDuhamel
 public import PlasmaLean.Design.CircularMovingGraphMaxwellGroup
+public import PlasmaLean.Design.CircularMovingGraphCutSI
+public import PlasmaLean.Design.CircularMovingGraphCutSIBalance
+public import PlasmaLean.Design.CircularMovingGraphCutSIGrid
+public import PlasmaLean.Design.CircularMovingGraphCutSISources
 public import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy

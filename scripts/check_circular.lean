@@ -458,6 +458,7 @@ import PlasmaLean.Design.CircularMovingGraphRelProduct
 import PlasmaLean.Design.CircularMovingGraphRelReference
 import PlasmaLean.Design.CircularMovingGraphRelDevice
 import PlasmaLean.Design.CircularMovingGraphMaxwellGroup
+import PlasmaLean.Design.CircularMovingGraphCutSISources
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -3166,3 +3167,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.estimate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.energy_deriv
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.raw_si
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.electric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.balances
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.local_laws
