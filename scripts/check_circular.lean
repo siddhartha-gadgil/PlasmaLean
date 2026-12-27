@@ -295,6 +295,9 @@ import PlasmaLean.Design.CircularMovingGraphActiveResponse
 import PlasmaLean.Design.CircularMovingInteriorJets
 import PlasmaLean.Design.CircularMovingGraphSmoothIncident
 import PlasmaLean.Design.CircularMovingGraphFixedIncident
+import PlasmaLean.Design.CircularMovingGraphMaterialPressure
+import PlasmaLean.Design.CircularMovingGraphRealizedMaterial
+import PlasmaLean.Design.CircularMovingOrbitTraceRay
 import PlasmaLean.Design.CircularMovingGraphReferenceSupport
 import PlasmaLean.Design.CircularMovingGraphShiftResponse
 import PlasmaLean.Design.CircularMovingGraphActiveWindows
@@ -2252,3 +2255,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.regular_stack
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.active_windows
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Frequency.MatrixModel.metric_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.material_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.realized_material
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Responds.spectral_material

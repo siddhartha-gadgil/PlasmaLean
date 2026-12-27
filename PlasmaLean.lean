@@ -2983,6 +2983,9 @@ public import PlasmaLean.Design.CircularMovingGraphActiveWindows
 public import PlasmaLean.Design.CircularMovingOrbitModelMetric
 public import PlasmaLean.Design.CircularMovingGraphShiftResponse
 public import PlasmaLean.Design.CircularMovingGraphFixedIncident
+public import PlasmaLean.Design.CircularMovingOrbitTraceRay
+public import PlasmaLean.Design.CircularMovingGraphRealizedMaterial
+public import PlasmaLean.Design.CircularMovingGraphMaterialPressure
 public import PlasmaLean.Design.CircularMovingOrbitModelJacobian
 public import PlasmaLean.Design.CircularMovingOrbitDeterminant
 public import PlasmaLean.Design.CircularMovingOrbitProjected
