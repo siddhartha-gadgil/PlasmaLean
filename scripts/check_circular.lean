@@ -337,6 +337,7 @@ import PlasmaLean.Design.CircularMovingGraphCoilTransform
 import PlasmaLean.Design.CircularMovingGraphCoilPulse
 import PlasmaLean.Design.CircularMovingGraphCoilSpatial
 import PlasmaLean.Design.CircularMovingGraphCoilScattering
+import PlasmaLean.Design.CircularMovingGraphCoilInventory
 import PlasmaLean.Design.CircularMovingGraphFlightBound
 import PlasmaLean.Design.CircularMovingGraphFlightCompact
 import PlasmaLean.Design.CircularMovingGraphFlightCutoff
@@ -2540,3 +2541,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.Risk.bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.flight_exists_dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.flight_opposite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_inventory
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.inventory_dual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.interior_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Flights.flight_moments
