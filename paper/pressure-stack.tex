@@ -4551,17 +4551,20 @@ four-trace restrictions with those for the two invariant tori before
 choosing a positive winding thickness. \lean{MovingGraphWallVariationFamily}{coil_wall_variation}
 gives positive plasma ratio $\beta=2\mu\int_O P/\int_O |X|^2$,
 physical energy paths and unforced linear stability on one family
-for every $p>q>0$. The ratio is invariant under spatial dilation
-(\lean{MovingGraphWallBeta}{volumeBeta_dilate}), with no uniform lower
-bound asserted across windings. At the operating pressures
+for every $p>q>0$. At the operating pressures
 \lean{MovingGraphWallVariationFamily}{coil_wall_variation_retained}
 includes both homogeneous histories.
 
-The remaining argument is on paper.
-Under $x'=Lx$, $\xi'=L\xi$, the ideal form scales by $L^3$.
-Section~\ref{lineardynamics} therefore gives bounded unforced ideal
-evolution at each scale. This argument leaves the whole-exterior sign
-test open.
+For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
+$L^3$ for the quadratic form including the vacuum minimum
+(\lean{MovingGraphWallScaleForm}{quadratic_scale}).
+The bound holds for every compatible ambient $C^1$ pair on the dilated
+device, with $\beta$ unchanged (\lean{MovingGraphWallScaleBurn}{variational_scale}).
+The measured launch counts and pressure integral scale by $L^3$ at
+unchanged core fraction (\lean{MovingGraphWallScaleBurn}{retained_scale}).
+The checked evolution and isometries use the original displacement space.
+Their extension by scaling is a paper argument. The whole-exterior sign
+test remains open.
 
 For sufficiently large $L$, the same gap $Lb$ exceeds the measuring
 collar and even the ten-second photon flight distance. The model stores
