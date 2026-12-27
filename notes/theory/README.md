@@ -286,7 +286,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Retained helium and the minimum cooling requirement](circular-retained-helium.md) (N-469). A local energy law removes the need to prescribe two time schedules. No helium exhaust or auxiliary heating is used during operation.
 
-- [A common winding for the ideal wall and transport problems](circular-fixed-wall-performance.md) (N-470). Lean checks the energy bound for every compatible displacement and the homogeneous retained burn on the same winding. The spatial application uses a prescribed magnetic field.
+- [A common winding for the ideal wall and transport problems](circular-fixed-wall-performance.md) (N-470). Lean checks the physical second variation, energy evolution, dilation of the bound and the homogeneous retained burn on the same winding. The spatial application uses a prescribed magnetic field.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

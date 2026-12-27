@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-27",
  "report": "2026-12-27-progress-137.md",
- "status": "Lean verifies all-mode energy control with a fixed conducting wall and a ten-second homogeneous burn on the same winding.",
+ "status": "Lean verifies linear ideal stability with a fixed conductor and a ten-second homogeneous burn on the same winding.",
  "slides": [
   {
    "id": "wall-motion",
    "eyebrow": "Ideal stability",
    "title": "A fixed conducting wall",
    "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
-   "progress": "The ideal quadratic form controls both normal displacements, magnetic variations and compression. The same winding supports two homogeneous cells with retained helium.",
-   "boundary": "The free exterior has a separate sign test. The path derivation, fixed-wall evolution and spatial burn remain to be fully formalized.",
+   "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
+   "boundary": "The free exterior has a separate sign test. The spatial burn remains to be formalized.",
    "metrics": [
     {
      "value": "All",

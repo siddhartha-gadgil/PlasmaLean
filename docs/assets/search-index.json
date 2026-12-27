@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · The proof controls both pressure surfaces and the least-energy vacuum response. A separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. The engineering requirements remain open.",
+    "section": "Evidence updated 2026-12-27 · The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -9,7 +9,7 @@
     "title": "A fixed conducting wall",
     "section": "Progress slideshow",
     "url": "slides.html#wall-motion",
-    "text": "a fixed conducting wall the two pressure surfaces may move and the plasma can slip tangentially. the initial flux at the wall stays fixed. the ideal quadratic form controls both normal displacements, magnetic variations and compression. the same winding supports two homogeneous cells with retained helium."
+    "text": "a fixed conducting wall the two pressure surfaces may move and the plasma can slip tangentially. the initial flux at the wall stays fixed. the physical energy has a nonnegative second variation. the linear evolution conserves energy. the bound holds at every positive scale, with the same beta."
   },
   {
     "title": "Pressure and ten seconds of operation",
@@ -8004,6 +8004,48 @@
     "text": "27 december 2026 — prove all-mode positivity for a conducting wall on the retained winding implementation plan"
   },
   {
+    "title": "27 December 2026 — Differentiate the weighted vacuum minimizer and close the physical strain graph",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-differentiate-the-weighted-vacuum-minimizer-and-close-the-physical-strain-graph",
+    "text": "27 december 2026 — differentiate the weighted vacuum minimizer and close the physical strain graph implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Prove positive plasma beta and the exact vacuum energy decrement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-prove-positive-plasma-beta-and-the-exact-vacuum-energy-decrement",
+    "text": "27 december 2026 — prove positive plasma beta and the exact vacuum energy decrement implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Construct the two-sided linear energy evolution for the fixed-wall winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-construct-the-two-sided-linear-energy-evolution-for-the-fixed-wall-winding",
+    "text": "27 december 2026 — construct the two-sided linear energy evolution for the fixed-wall winding implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Compute the two variations and pressure-face terms without second field derivatives",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-compute-the-two-variations-and-pressure-face-terms-without-second-field-derivatives",
+    "text": "27 december 2026 — compute the two variations and pressure-face terms without second field derivatives implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Identify the physical second coefficient for common motions and the energy isometry",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-identify-the-physical-second-coefficient-for-common-motions-and-the-energy-isometry",
+    "text": "27 december 2026 — identify the physical second coefficient for common motions and the energy isometry implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Realize every compatible pair of plasma velocities by a physical energy path",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-realize-every-compatible-pair-of-plasma-velocities-by-a-physical-energy-path",
+    "text": "27 december 2026 — realize every compatible pair of plasma velocities by a physical energy path implementation plan"
+  },
+  {
+    "title": "27 December 2026 — Scale the conducting-wall energy and the measured plasma volumes together",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#27-december-2026-scale-the-conducting-wall-energy-and-the-measured-plasma-volumes-together",
+    "text": "27 december 2026 — scale the conducting-wall energy and the measured plasma volumes together implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8197,9 +8239,9 @@
   },
   {
     "title": "Verified progress",
-    "section": "The proof controls both pressure surfaces and the least-energy vacuum response. A separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. The engineering requirements remain open.",
+    "section": "The proof identifies the second variation for moving interfaces. It supplies an energy-conserving linear evolution and scales the stability bound at positive beta. The spatial argument assumes a prescribed magnetic field, a large dilation and heat removal.",
     "url": "progress.html",
-    "text": "verified progress the proof controls both pressure surfaces and the least-energy vacuum response. a separate spatial argument assumes a prescribed magnetic field, a large dilation and heat removal. the engineering requirements remain open."
+    "text": "verified progress the proof identifies the second variation for moving interfaces. it supplies an energy-conserving linear evolution and scales the stability bound at positive beta. the spatial argument assumes a prescribed magnetic field, a large dilation and heat removal."
   },
   {
     "title": "A conducting wall and one winding",
