@@ -3179,6 +3179,10 @@ public import PlasmaLean.Design.CircularMovingGraphMovedExtend
 public import PlasmaLean.Design.CircularMovingGraphMovedActual
 public import PlasmaLean.Design.CircularMovingGraphIdealMoved
 public import PlasmaLean.Design.CircularMovingGraphCoilIdealHigh
+public import PlasmaLean.Design.CircularMovingGraphIdealIndex
+public import PlasmaLean.Design.CircularMovingGraphExteriorFrozen
+public import PlasmaLean.Design.CircularMovingGraphExteriorMinimum
+public import PlasmaLean.Design.CircularMovingGraphCoilResponse
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
