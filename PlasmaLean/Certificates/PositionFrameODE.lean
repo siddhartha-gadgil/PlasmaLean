@@ -86,8 +86,9 @@ theorem mutual_inverse (l r : Frame) (u : ℝ) (h : affineDet l r u ≠ 0) :
 At a singular time outside the checked cell we use the identity. -/
 def frameEquiv (l r : Frame) (u : ℝ) : Plane ≃L[ℝ] Plane :=
   if h : affineDet l r u ≠ 0 then
-    ContinuousLinearEquiv.equivOfInverse (forward l r u) (backward l r u)
-      (mutual_inverse l r u h).1 (mutual_inverse l r u h).2
+    ContinuousLinearEquiv.ofContinuousLinearMap (forward l r u) (backward l r u)
+      (ContinuousLinearMap.ext (mutual_inverse l r u h).2)
+      (ContinuousLinearMap.ext (mutual_inverse l r u h).1)
   else ContinuousLinearEquiv.refl ℝ Plane
 
 theorem frameEquiv_forward {l r : Frame} {u : ℝ} (h : affineDet l r u ≠ 0) :
