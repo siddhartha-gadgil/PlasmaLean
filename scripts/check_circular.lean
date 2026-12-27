@@ -358,6 +358,8 @@ import PlasmaLean.Design.CircularMovingGraphModalStep
 import PlasmaLean.Design.CircularMovingGraphFlightStep
 import PlasmaLean.Design.CircularMovingGraphGroundedFlight
 import PlasmaLean.Design.CircularMovingGraphAngularSphere
+import PlasmaLean.Design.CircularMovingGraphExitChartFlux
+import PlasmaLean.Design.CircularMovingGraphTagLedger
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2670,3 +2672,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.turn_variance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.turnLinear
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_pinsker
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.lost_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.exit_image
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.fromWall_det
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ModalFlow.det_run
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.ExitChart.Outward.outgoing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.tag_ledger
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.tag_cancel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.TagData.destinations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.tag_reset
