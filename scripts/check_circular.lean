@@ -428,6 +428,7 @@ import PlasmaLean.Design.CircularMovingGraphRelThermalController
 import PlasmaLean.Design.CircularMovingGraphRelWall
 import PlasmaLean.Design.CircularMovingGraphCutProfileLimit
 import PlasmaLean.Design.CircularMovingGraphTransverse
+import PlasmaLean.Design.CircularMovingGraphCutInventoryTransfer
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -2984,3 +2985,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_rel_wall
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.eventual_profiles
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Cone.spherical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.common_tube
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Tube.cube
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Nested.nominal_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.CellDensity.count_error
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.CellDensity.power_error
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.eventual_small_layer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.inventory_errors
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.eventual_measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.performance_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.wall_performance
