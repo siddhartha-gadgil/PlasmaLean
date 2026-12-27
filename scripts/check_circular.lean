@@ -399,6 +399,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnHazardDeposit
 import PlasmaLean.Design.CircularMovingGraphBurnCorrelationProject
 import PlasmaLean.Design.CircularMovingGraphBurnTaylorSphere
 import PlasmaLean.Design.CircularMovingGraphBurnCorrelationNominal
+import PlasmaLean.Design.CircularMovingGraphBurnRetainJoint
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2834,3 +2835,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_equilibrium_pulse_narrow
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_weak_select
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_joint_select
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.nominal_pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.Pulse.electrons
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.Pulse.cooling_required
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Retain.homogeneous_retained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_retained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_retained_select
