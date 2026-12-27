@@ -402,6 +402,7 @@ import PlasmaLean.Design.CircularMovingGraphBurnCorrelationNominal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainJoint
 import PlasmaLean.Design.CircularMovingGraphWallPullMotion
 import PlasmaLean.Design.CircularMovingGraphWallGap
+import PlasmaLean.Design.CircularMovingGraphWallSelect
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2849,3 +2850,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.CurvedFace.LoadStokes.work
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.narrow_wall
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceStack.wall_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.conducting_choice
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.conducting_retained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallGap.buffer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.curvature_weights
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StableLoads.lower
