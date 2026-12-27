@@ -4584,21 +4584,16 @@ N-470 prescribes the equilibrium magnetic field throughout the pulse.
 
 \paragraph{Releasing the sheet currents (paper proof).}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5df2967b82c5fdb772283d05d2425d6fab9accd9/notes/theory/circular-maxwell-continuation.md}{N-471, \S\S1--12}
-starts with the same stepped field and zero electric field. The neutral
-radial launch carries no current. Both sheets are released at once.
-Only the winding current is maintained. Maxwell's equations use the
-actual particle current $\sum_s q_s\int \nabla K_s(p) f_s\,dp$ and full
-charge. For $L^2$ data and $L^1_tL^2_x$ forcing, Maxwell evolution
-satisfies work balance and propagates the constraints under charge
-continuity. At fixed smoothing, \lean{MovingGraphMaxwellSmoothCoupled}{Kernel.coupled}
-closes the field equation given a continuous causal response from
-smoothed field histories to continuous $L^1_x$ current histories
-with uniform norm bound and common compact support. Delay gives
-successive solutions and compactness gives a fixed point. The same
-even smooth kernel acts on field and current, preserving the work
-pairing and, under compatible initial data and continuity, smoothed
-Gauss law (\lean{MovingGraphMaxwellSmoothGradient}{coupled_gauss}).
-Constructing this kinetic response remains open in Lean.
+releases both sheets at zero electric field, maintaining only the winding.
+After subtracting its vacuum field, the stepped field gives real
+solenoidal $L^2$ Maxwell data stationary on closed balls missing the
+sheets (\lean{MovingGraphMaxwellSmoothSolenoidal}{coil_initial}).
+At fixed smoothing, delay and compactness give real Maxwell feedback
+assuming a continuous causal map on real field histories with
+continuous $L^1_x$ currents of common compact support and bounded norm.
+Using one even kernel preserves work balance and, given compatible
+initial data and charge continuity, smoothed Gauss law
+(\lean{MovingGraphMaxwellSmoothReal}{solve}).
 
 With $c=1$ the hybrid energy equals $|p|^2/(2m)$ through
 $|p|=0.8m$, covering the calibrated windows. Its tail keeps
@@ -4636,18 +4631,20 @@ $Q,B\ge0$ and persistent excess over $B$ yields the required
 translated comparisons. Extracting these and proving their bounds
 for the kinetic solutions remain paper arguments.
 
-At fixed momentum cap take an initially stationary Maxwell patch
-$B_R(a)$. On $B_{r-t}(a)$ let $D_r(t)$ be the sum of a bounded phase
-discrepancy and the $L^2$ norm of the field change. Assume the local
-forcing norm is bounded by $K$ times the phase discrepancy at radius
-$r+h$, and the phase discrepancy by
-$e+K\int_0^t D_{r+h}(s)\,ds$. Finite propagation gives
-$D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$
-(\lean{MovingGraphWaveZoneCoupled}{Coupled.estimate}).
-Weighting by $\exp(-4Kt)$ halves the inherited bound at each step,
-costing $h$ in radius. Thus $D_r\to0$ uniformly in time for $r<R$
-as $e,h\to0$ with fixed bounds. A weak $L^2$ phase trace controlled
-by the same discrepancy then equals the reference almost everywhere
+At fixed momentum cap let $D_r(t)$ sum a bounded phase discrepancy
+and the $L^2$ field change on $B_{r-t}(a)$ inside a stationary patch
+$B_R(a)$. A nonnegative unit mollifier supported in $B_h$ controls
+the local $L^2$ forcing by the bounded velocity moment estimate at
+radius $r+h$ (\lean{MovingGraphWaveZoneCurrent}{bound_force}).
+For a continuous mild discrepancy transported by causal isometries,
+a locally contractive jump gain cancels the loss rate in the norm
+estimate. Only initial error and integrated residual remain, uniformly
+in the constant jump rate (\lean{MovingGraphWaveZoneMild}{Mild.control}).
+Given the resulting phase comparison and current bound with constant
+$K$, finite propagation gives $D_r(t)\le e+2K\int_0^t D_{r+h}(s)\,ds$.
+Weighting by $\exp(-4Kt)$ halves the inherited bound at a cost of $h$
+in radius. As $e,h\to0$ this gives uniform decay on every strict
+subcone and identifies any corresponding weak $L^2$ phase trace
 (\lean{MovingGraphWaveZoneTrace}{Sequence.identify}).
 
 In N-471 disturbances stay within distance $t$ of the sheets,
@@ -4691,14 +4688,19 @@ $0\le k\le16.9$, $2.549<\mathbb E k<2.607$,
 $\mathbb E k^2<25.511$ and $\mathbb E(kX)<181$, where
 $X=\sum_{i=D,T}|p_i|^2/(2m_i)$ in keV
 (\lean{MovingGraphRelKernelCut}{calibrated}).
-The boost conserves four-momentum and gives
-$1700<K_\alpha<6100$ keV
-(\lean{MovingGraphRelCollisionLab}{four_momentum},
-\lean{MovingGraphRelCollisionWindow}{alpha_window}).
-At fixed centre-of-mass deuteron momentum and emission direction,
-each daughter's absolute Jacobian in total laboratory momentum is at
-least $0.1985^3$ on the accepted support
-(\lean{MovingGraphRelCollisionJacobian}{daughter_jacobian}).
+Boosting preserves four-momentum and gives $1700<K_\alpha<6100$ keV.
+At fixed relative momentum and emission direction the daughter
+Jacobian in total momentum has absolute value at least $0.1985^3$.
+Thus incident density bounds $A,B$ give each daughter a birth
+density bounded by $16.9\,C|q|AB$ for a common geometric constant
+(\lean{MovingGraphRelDaughterDensity}{gain_densities}).
+
+For continuous time-dependent phase velocities with continuous
+bounded trace-free spatial derivative, Liouville's formula yields
+volume preservation (\lean{MovingGraphRelFlight}{preserves}).
+Pullback is isometric and jointly continuous in both times and the
+$L^p$ datum for $1\le p<\infty$
+(\lean{MovingGraphRelFlightLp}{transportLp_continuous}).
 
 \paragraph{One winding and two reacting cells.}
 \lean{MovingGraphRelKineticWall}{coil_kinetic} chooses the fuel launch,
@@ -4756,8 +4758,8 @@ moment tests. Bounded local masses give the same convergence for
 currents (\lean{MovingGraphVelocityAverageCurrent}{maxwell_moments}),
 accepted reaction rates and both daughter observables
 (\lean{MovingGraphRelLocalLimitSquare}{StrongMoments.products}).
-Spatial existence and verification of these bounds, comparisons and
-traces remain paper arguments. With cooling and isolated storage
+The kinetic response, support and uniform estimates and the actual
+spatial limit with these traces remain paper arguments. With cooling and isolated storage
 the $O(t/L)$ error preserves both gains above $16$ for large $L$.
 No electrical gain or post-release stability follows.
 
