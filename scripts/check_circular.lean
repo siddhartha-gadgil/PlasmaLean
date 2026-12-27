@@ -357,6 +357,7 @@ import PlasmaLean.Design.CircularMovingGraphOUKickDual
 import PlasmaLean.Design.CircularMovingGraphModalStep
 import PlasmaLean.Design.CircularMovingGraphFlightStep
 import PlasmaLean.Design.CircularMovingGraphGroundedFlight
+import PlasmaLean.Design.CircularMovingGraphAngularSphere
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2664,3 +2665,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.force_trace
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.haar_flow
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.joint_differentiable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.sphere_drop
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.turn_variance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.turnLinear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.angular_pinsker

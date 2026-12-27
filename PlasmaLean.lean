@@ -3275,6 +3275,10 @@ public import PlasmaLean.Design.CircularMovingGraphHaarFlow
 public import PlasmaLean.Design.CircularMovingGraphForceTrace
 public import PlasmaLean.Design.CircularMovingGraphForceTraceAll
 public import PlasmaLean.Design.CircularMovingGraphGroundedFlight
+public import PlasmaLean.Design.CircularMovingGraphAngularStep
+public import PlasmaLean.Design.CircularMovingGraphAngularPinsker
+public import PlasmaLean.Design.CircularMovingGraphAngularDrop
+public import PlasmaLean.Design.CircularMovingGraphAngularSphere
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
