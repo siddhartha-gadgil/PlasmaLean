@@ -377,6 +377,8 @@ import PlasmaLean.Design.CircularMovingGraphTailNormIntegrated
 import PlasmaLean.Design.CircularMovingGraphWorkHolder
 import PlasmaLean.Design.CircularMovingGraphWorkPower
 import PlasmaLean.Design.CircularMovingGraphWorkShort
+import PlasmaLean.Design.CircularMovingGraphBurnGaussianMoments
+import PlasmaLean.Design.CircularMovingGraphBurnTruncate
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
 import PlasmaLean.Design.CircularMovingGraphBallLayer
@@ -2753,3 +2755,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.short_absorb
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.sum_short_work
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Reaction.short_negligible
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.physical_density
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.kernel_moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Cutoff.probability
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Cutoff.moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Burn.Cutoff.launch

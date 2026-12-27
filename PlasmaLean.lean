@@ -3353,6 +3353,10 @@ public import PlasmaLean.Design.CircularMovingGraphTailNormIntegrated
 public import PlasmaLean.Design.CircularMovingGraphWorkHolder
 public import PlasmaLean.Design.CircularMovingGraphWorkPower
 public import PlasmaLean.Design.CircularMovingGraphWorkShort
+public import PlasmaLean.Design.CircularMovingGraphBurnGaussianRadial
+public import PlasmaLean.Design.CircularMovingGraphBurnGaussianPair
+public import PlasmaLean.Design.CircularMovingGraphBurnGaussianMoments
+public import PlasmaLean.Design.CircularMovingGraphBurnTruncate
 public import PlasmaLean.Design.CircularMovingGraphBulkIntegral
 public import PlasmaLean.Design.CircularMovingGraphBulkEnergy
 public import PlasmaLean.Design.CircularMovingGraphBulkPulse
