@@ -4677,16 +4677,16 @@ $H-m$, pressure moment $U=p\cdot V/2$ and the diagnostic $m|V|^2/2$
 now differ even at launch. At densities $10^{20}$ and $9\cdot10^{19}$
 per cubic metre the homogeneous charged stocks hold $48$ keV of $U$
 per initial electron, giving exactly $32$ keV times density in pressure.
-A mixture of two radial electron laws with means $13,31$ in $U$
-compensates changes in the ion inventory. Its kinetic mean is affine
-in its pressure moment, so the required cooling follows by subtracting
-its kinetic derivative and free--free loss from electron deposition.
-The common local switch acts on sources and accounts. For the stipulated
-stock and moment bounds Lean checks the diagnostic and cooling margins
-(\lean{MovingGraphRelThermalMixture}{diagnostics},
-\lean{MovingGraphRelThermalController}{cooling_margin}) and selects one
-winding and ideal wall for every such pair
+Lean fixes one winding and ideal wall for these pressures
 (\lean{MovingGraphRelWall}{coil_rel_wall}).
+To prescribe a mean, take smooth radial densities in two compact
+energy windows where the observable lies on opposite sides of its
+target. Weight each by the other's integrated absolute deviation
+and normalize (\lean{MovingGraphRelProfileMix}{calibrate}).
+This gives electron laws of mean $U=13,31$ below kinetic caps
+$24,55$ and slow helium of mean kinetic energy $22.5$ below $100$,
+all in keV (\lean{MovingGraphRelProfile}{actual_profiles}).
+
 Given the weak kinetic equation on a fixed momentum ball with bounded
 phase density, sources and force, \lean{MovingGraphCutKineticCap}{balance}
 derives spatial moment balances allowing an inverse-square singularity
@@ -4723,24 +4723,43 @@ count ledger must report $17589R$ in keV units. The physical ledger
 keeps $QR$ with $Q=17589.24788799\ldots$ keV from the nominal masses.
 Dividing this second power by $17589$ overcounts every positive burn
 (\lean{MovingGraphRelEventLedger}{reject_literal}).
-For the homogeneous depletion law with activation one,
-\lean{MovingGraphRelHazardRate}{calibrated_K3} constructs survivors
-for $0.009\le q\le0.01$. The initial effective hazard is below $0.043$,
-so $R(t)\ge(0.009)(2.549)e^{-0.043t}/4$. The ten-second event gain on
-$50$ keV absorbed preparation exceeds $16.398$.
+With activation one and $0.009\le q\le0.01$, the homogeneous
+depletion law has initial effective hazard below $0.043$, giving
+$R(t)\ge(0.009)(2.549)e^{-0.043t}/4$
+(\lean{MovingGraphRelHazardRate}{calibrated_K3}).
+Average the boosted births over normalized solid angle. The same
+kernel drives the reaction count, fast helium count, fast energy and
+$U$ inventories and the fuel $U$ loss
+(\lean{MovingGraphRelIsotropic}{rates}).
+The launch excess of angular mean alpha energy over $3500$ keV has
+event-weighted mean at most $90$ keV and second moment about a chosen
+pivot at most $350$ keV$^2$ (\lean{MovingGraphRelLaunchBudget}{alpha_budget}).
+With transfer at $3\,{\rm s}^{-1}$,
+\lean{MovingGraphRelIsotropic}{isotropic_stocks} gives on one trajectory
+ten-second gain above $16.398$ on $50$ keV preparation, a reserve of
+at least $0.0111t$ keV per initial electron against the $3500$ keV
+allowance per event through ten seconds, and
+$16.74<u\le30.035-w$ for electron mean $u$ and fast inventory $w$ of
+$U$, given launch fuel and slow helium moments in $(22.49,22.5]$
+and $[0,22.5]$ respectively.
 
-At launch the angular mean alpha birth energy exceeds $3500$ keV
-by a quantity with event-weighted mean at most $90$ keV and second
-moment about the chosen pivot at most $350$ keV$^2$
-(\lean{MovingGraphRelLaunchBudget}{alpha_budget}).
-\lean{MovingGraphRelReservePower}{reserve_exists} constructs the fast
-energy stock. For this same event law,
-\lean{MovingGraphRelKernelReserve}{K4} shows that any initially empty
-stock with transfer at $3\,{\rm s}^{-1}$ leaves at least
-$0.0111t$ keV per initial electron against the $3500$ keV allowance
-per event through ten seconds. On paper the controller sustains
-activation and the sheet error $O(t/L)$ preserves this reserve and
-both gains above $16$ at sufficiently large dilation.
+Mix the two electron laws to supply the remaining $u$. The kinetic
+mean is affine in $u$, so its derivative and the free--free loss
+subtracted from electron deposition give the cooling demand.
+\lean{MovingGraphRelControl}{Control.switch} puts the normalized
+switch argument above $6.85$, ensuring full cooling.
+Dividing the heating and loss rates by the respective kinetic mean
+gaps yields nonnegative relaxation rates toward the two profiles.
+Their mixture solves the electron equation at every momentum
+(\lean{MovingGraphRelRelax}{Control.equation}).
+Each fuel retains more than $0.4348$ particles per initial electron
+and velocity temperature above $34/3$ keV
+(\lean{MovingGraphRelSurviveBounds}{survivor_bounds}).
+Given matching rates and the electron balance on a common trajectory,
+\lean{MovingGraphRelLedger}{Kernel.ledger} derives neutron power and
+the physical energy balance, including the residual $Q-17589$ per event.
+The spatial argument on paper bounds the sheet error by $O(t/L)$,
+preserving the reserve and both gains above $16$ for large dilation.
 The result assumes cooling and isolated stores, with
 no auxiliary heating, electrical credit, post-release equilibrium or
 nonlinear stability conclusion.
