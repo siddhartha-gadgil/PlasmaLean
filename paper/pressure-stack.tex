@@ -3329,6 +3329,34 @@ Induct on the tree. With $m$ legs left the risk $p$ from $y$ satisfies $R^2p\le 
 
 The fair sign at each launch is essential to this proof. The result describes prescribed redirections at fixed time intervals and involves no exchange of energy between particles or Landau collision operator. It gives a finite-time probability estimate. A distinct question is the invariance principle for motion among random scatterers, studied for a planar magnetic Lorentz gas by Lutsko and T\'oth \cite{LT}.
 
+\paragraph{How much remains at a given position?}
+A small exit fraction averaged over launches could conceal a large local depletion. For a particular scattering law we can also estimate the surviving number and kinetic energy at every point of a prescribed compact interior. Take the same finite collection of cells and species, and prescribe compact sets $S_i\subset U_i$. Launch uniformly in each $LU_i$ with its full Maxwellian velocity. At each positive multiple of $h_i$, keep or reverse the incoming velocity with equal probabilities, without changing its speed. Remove particles on first contact with the complement of $LU_i$. The initial velocity now determines the whole first flight. The successive axes are fixed by the incoming velocities.
+
+For every $\delta>0$ there is a common $c>0$ such that for all sufficiently large $L$ and every observation time $0\le T\le cL^2$ the following holds for each species. Write $d\nu_j(v)=|v|^{2j}e^{-\beta|v|^2}\,dv$, $M_j=\nu_j(\mathbb R^3)$ for $j=0,1$. There is an explicit measurable deficit $d_T(x,v)$ in $[0,1]$ such that the surviving density relative to the initial Maxwellian in the cell is represented by $1-d_T$. For every $x\in LS$,
+\[
+ \int d_T(x,v)\,d\nu_j(v)<\delta M_j,\qquad
+ \int (1-d_T(x,v))\,d\nu_j(v)>(1-\delta) M_j.
+\]
+For every measurable $D\subset LS$ the corresponding integrals over $D$ satisfy the weak inequalities with right sides multiplied by $|D|$. This includes the entire chosen bulk $LS$, and gives fractions for every subvolume of positive volume. The measurements count all survivors present in $D$, including those that entered it from elsewhere in the cell. See \lean{MovingGraphCoilInventory}{coil_equilibrium_inventory} and \lean{MovingGraphInteriorWindow}{interior_window}.
+
+\paragraph{Backward calculation and its forward meaning.}
+At each scale one common $C^1$ field extension agreeing with $B_L$ on $LK$ gives complete Lorentz flows $\phi_s$ for all the species by \lean{MovingGraphReverseExtension}{reversible_extension}. Each preserves $d\lambda=dx\,w(|v|^2)\,dv$ for every nonnegative measurable radial weight by \lean{MovingGraphReverseFlow}{reversible_flow}. Let $E_s$ consist of starts whose positions stay in $LU$ throughout $[0,s]$. Define
+\[
+ K_s g(z)={\bf1}_{E_s}(z)g(\phi_s z),\quad
+ B_s f(z)={\bf1}_{E_s}(\phi_{-s}z) f(\phi_{-s}z),\quad
+ Af(x,v)=\tfrac12(f(x,v)+f(x,-v)).
+\]
+Here $B_s$ denotes a transport operator. Changing variables by $\phi_s$ makes $B_s$ adjoint to $K_s$. Velocity reversal is a measure preserving involution, so $A$ is self-adjoint by \lean{MovingGraphReverseFlip}{flip_preserves} and \lean{MovingGraphDualFlight}{dual_flip}.
+
+Write $T=nh+t$ with $0\le t<h$. Compute the probability of a missed leg backwards, first over $t$ and then over $n$ full steps with fair signs. Its complement is $1-d_T=B_t(AB_h)^n1$. For every nonnegative measurable $g$ we have
+\[
+ \int g(1-d_T)\,d\lambda=\int (K_h A)^n K_t g\,d\lambda .
+\]
+This is \lean{MovingGraphDualIterate}{ReversibleFlow.dual_partial} and \lean{MovingGraphInventoryDual}{inventory_dual}. The right side evaluates $g$ under the forward flights with killing, including the kick at an observation exactly on a turn. Taking $g$ to test a spatial region gives the inventory interpretation. The number and energy laws factor on rectangles by \lean{MovingGraphMomentLaw}{velocity_rectangle}.
+
+\paragraph{Uniformity in observation time.}
+Reversing time and velocity changes $a$ to $-a$ by \lean{MovingGraphReversePhysical}{ReversibleFlow.reversed_flow}. Thus the backward deficit has the flight risk representation of \lean{MovingGraphBackward}{deficit_risk}. Choose $V$ so the tails above $V$ carry less than $\delta/2$ of both velocity measures. The initial backward leg, even with prescribed direction, travels at most $Vh$ for these bounded speeds. For large $L$ its entire path stays in a dilated compact thickening of $S$ inside $LU$. Apply the preceding risk bound on that thickening at tolerance $\delta/2$ for the remaining steps, as in \lean{MovingGraphFlightPrefix}{compact_prefix}. Integrating over velocity proves both inequalities by \lean{MovingGraphMomentFloors}{flight_moments} and \lean{MovingGraphInventory}{interior_inventory}. This argument allows arbitrary observation times between turns. It gives no uniform floor up to the absorbing boundary. The local moments describe a prescribed test population. Their evolution does not determine the equilibrium pressure, a self-consistent collision operator or the radial heat flux.
+
 \paragraph{Work in the bulk.}
 Let $U$ now denote either open pressure region with constant pressure $p_*$ and take $V\in C_c^2(U,\mathbb R^3)$. Put $A=V\times B$. For $\gamma\ge0$ the ideal force in this vacuum region satisfies
 \[
