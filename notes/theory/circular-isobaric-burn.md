@@ -17,6 +17,8 @@
 | Audit evidence | Independent review of the model, two rational panel runs and the local Lean axiom audit at `487f3582`. |
 | Last updated | 2026-12-27 |
 
+[N-463, section 8](circular-reacting-poisson.md) transfers the absorbed-input ratios to the full Dirichlet field using fixed compact windows on the local interactions. The kinetic populations themselves have no velocity restriction in that proof.
+
 ## Question
 
 Can a specified evolution account for the velocities of disappearing fuel ions and their products while keeping a chosen pressure and obtaining more fusion energy than the absorbed startup and auxiliary heat? This tests the finite-duration objective. The model assumes controlled removal of charged energy, including a local sink that must work throughout the volume. A proof of electrical export would require a different account.
