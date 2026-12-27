@@ -3159,7 +3159,25 @@ The core vacuum equations give harmonicity (\lean{MovingGraphVacuumInterior}{vac
 The reference field $X_i$ is the target of a harmonic polynomial. Choose the two seed collars and their section bands before applying the approximation (\lean{MovingGraphInteriorSeeds}{interior_seed_pair}, \lean{MovingGraphInteriorTwist}{interior_twist}). The return estimates give one positive $C^1$ tolerance on their union. Intersect the trace conditions with those for this tolerance and the prescribed accuracy on $S$ and both collars. After dividing by $\ell$, trajectories from each band stay in its open collar for one turn, and both returns have the asserted twist and area laws (\lean{MovingGraphInteriorDynamics}{interior_dynamics}). This proves \lean{MovingGraphCoilDynamics}{coil_equilibrium_dynamics}.
 \end{proof}
 
-Area preservation here relates the band to its image. An invariant circle in each band, and hence an invariant torus of the displaced field, still requires a separate argument.
+Area preservation here relates the band to its image. To rule out a drift that separates a graph from its return, we also use a disk in the section.
+
+\begin{theorem}[Intersection and confinement of field lines]\label{coilhits}
+The conclusion of Theorem~\ref{coildynamics} holds with a smaller band of positive width in each section on which the following intersection property holds. Let $Y:\mathbb R\to\mathbb R^2$ be $C^2$ with $Y(t+2\pi)=Y(t)+(2\pi,0)$. If $Y$ and $P\circ Y$ both lie in that smaller band and both first coordinates have strictly positive derivative, then
+\[
+ P(Y(t))=Y(u)\qquad\text{for some }t,u\in\mathbb R.
+\]
+Moreover, through every point of the nonempty open displaced core there is a unique field line of the physical equilibrium field defined for all real times. It stays in that core.
+\end{theorem}
+
+\begin{proof}
+Choose a disk about the reference axis in a transverse section on which the nearby fields have a one-turn return (\lean{MovingGraphDiskReturn}{disk_return}). Choose the two reference sections with their launch curves inside this disk (\lean{MovingGraphInteriorLaunch}{interior_launch_pair}). By reducing each band width we keep its image under the section chart in the disk.
+
+On the disk take a primitive of the signed flux density. Its action on any closed $C^2$ parametrized curve in the disk agrees with the action on its return (\lean{MovingGraphInteriorDisk}{ReturnDisk.potential}). Pulling back to the annular chart gives equality of the two graph actions. Indeed, the difference of the two primitive forms is closed, and its integral is the same along the two degree-one curves (\lean{MovingGraphInteriorAction}{chart_action_transfer}). Disjoint graphs with strictly increasing first coordinates would be strictly ordered. The area density has constant nonzero sign between them, contradicting equality of the actions (\lean{MovingGraphInteriorIntersection}{InteriorSeed.disk_intersection}). Choose the compact set for interior approximation to cover the disk trajectories and both collars. The same tolerance then works in both sections (\lean{MovingGraphInteriorHits}{interior_hits}).
+
+The displaced core contains the reference axis point at angle zero. Tangency gives local solutions of the core field equation on its boundary. Local uniqueness prevents an interior solution from meeting one of these boundary solutions in finite time, in either time direction. The core field is regular near the compact core closure, so continuation gives a global trajectory. The piecewise equilibrium field agrees locally with the core field at every interior point, which gives uniqueness and confinement for the physical field (\lean{MovingGraphCoreFlow}{TraceVacuum.realized_flow}). Both conclusions hold for the same coils and pressure surfaces by \lean{MovingGraphCoilHits}{coil_equilibrium_hits}.
+\end{proof}
+
+The parameters $t$ and $u$ may differ, and an intersection does not establish an invariant graph. Field-line confinement concerns $\dot x=B(x)$. Charged-particle trajectories obey a different equation and require their own estimates.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
