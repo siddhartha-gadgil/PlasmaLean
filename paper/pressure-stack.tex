@@ -3244,7 +3244,32 @@ Positivity of the first derivative and the section chart give an injective launc
 Take the intersection of the two perturbation neighbourhoods and the disk return neighbourhood. A common compact subset of the reference core and one positive tolerance for the field and first derivative suffice (\lean{MovingGraphInteriorTori}{interior_tori}). Enlarge the compact approximation set by this subset and impose also the error bound $\ell/4$ on the reference circle. The resulting coil equilibrium therefore admits both suspensions at once. Their collars are disjoint and lie in the displaced core. Multiplying the field by $\ell>0$ preserves its oriented lines, and on these collars the core representative agrees with the piecewise field (\lean{MovingGraphInteriorSuspend}{InteriorSeed.realized_pair}). This proves \lean{MovingGraphCoilTori}{coil_equilibrium_tori}.
 \end{proof}
 
-The theorem gives disjointness of the realized tori. Strict nesting of their enclosed regions is a further geometric assertion. Neither the flow argument nor the invariant curves give a confinement time for charged particles in this equilibrium.
+\subsection{Strict nesting and geometric rotational transform}\label{coiltransform}
+
+\begin{theorem}[Two nested current-free magnetic tori]\label{nestedcoil}
+The tori of Theorem~\ref{coilmagnetic} can be chosen with strictly nested cores $U_1\subsetneq U_2$ satisfying
+\[
+ \overline{U_1}\subset U_2,\qquad \overline{U_2}\subset U_{\rm plasma},
+ \qquad |\iota_1|,|\iota_2|\ge\tfrac13 ,
+\]
+where $U_{\rm plasma}$ is the open displaced core. Both transforms use the physical poloidal angle about the reference circle. For every pair of independently chosen toroidal angles $\phi_1,\phi_2$, the poloidal loops $\gamma_{j,\phi_j}$ on the respective magnetic tori satisfy
+\[
+ \frac1\mu\oint_{\gamma_{j,\phi_j}}B_{\rm phys}\cdot\dd x=0,\qquad j=1,2.
+\]
+Here $B_{\rm phys}$ is the same piecewise field as in the pressure equilibrium.
+\end{theorem}
+
+\begin{proof}
+Let $d$ be distance from the reference circle. Choose the two seed collars in the respective bands $e_0<d<e_1$ and $e_1<d<e_2$ with $0<e_0<e_1<e_2<1$ (\lean{MovingGraphInteriorRadial}{interior_radial_pair}). Include the closed tube $d\le e_2$ in the compact set kept inside the displaced core.
+
+The analytic conjugacy fixes a rotation in section coordinates. To identify its geometric meaning, control the entire suspended curve. Continuous dependence of the angular trajectories over a full turn, uniform over the compact launch curve, gives closeness to a phase translate of the seed suspension (\lean{MovingGraphInteriorTrack}{track_near}, \lean{MovingGraphInteriorPath}{suspension_near}). Make the error in each of the transverse coordinates $(R-1,z)$ less than $e_0/4$. The old and new transverse vectors then have positive dot product. Their relative angle can be chosen continuously in $(-\pi/2,\pi/2)$ and is periodic in both variables. Adding this bounded correction to the reference angle preserves its unit poloidal winding and zero toroidal winding (\lean{MovingGraphInteriorPolar}{transfer_polar}, \lean{MovingGraphInteriorDot}{polar_of_close}). The transforms are therefore the irrational seed labels with the same lower bounds. Both angle estimates can be enforced with one interior approximation tolerance (\lean{MovingGraphInteriorPhysical}{interior_physical}).
+
+To see nesting, deform each section curve from the reference graph inside its band, avoiding the centre, and use the angular sweep to transfer its nonzero winding to every section (\lean{MovingGraphInteriorWind}{curve_winds}, \lean{MovingGraphInteriorNest}{section_winds}). A path in the core from the circle cannot cross to radii larger than the whole section curve. Along such a path the winding about the moving point would change from nonzero to zero without crossing the surface. Thus $\overline{U_1}$ lies in $d\le e_1$ and $\overline{U_2}$ in $d\le e_2$ (\lean{MovingGraphInteriorNest}{wound_closure}). The closed tube $d\le e_1$ lies inside $U_2$, since the second surface stays strictly beyond it (\lean{MovingGraphInteriorNest}{closed_core_inner}). The first surface itself lies in $U_2$ and outside $U_1$, giving strict inclusion (\lean{MovingGraphInteriorNested}{realized_nested_pair}).
+
+At each fixed angle the measuring loop lies in a transverse disk in the closed tube. A convex vacuum neighbourhood of the disk admits a potential for the physical field, so the line integral vanishes (\lean{MovingGraphInteriorCurrent}{RealizedTorus.loop}). This works independently on the two tori. The theorem \lean{MovingGraphInteriorContract}{contract_pair} gives \texttt{EmbeddedCurrentFreeTransform} with current allowance zero and minimum transform $1/3$. Combining these choices with the coil construction proves \lean{MovingGraphCoilTransform}{coil_equilibrium_transform}.
+\end{proof}
+
+This verifies the current and transform requirement C1 on two embedded surfaces. The two magnetic tori are inside the first pressure interface. The small nonzero shell circulation measured at that interface and the exact exterior cancellation concern different loops. The theorem leaves open thermal transport (C2), finite-pressure MHD stability (C3) and the thermal performance of the same device (C5).
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
