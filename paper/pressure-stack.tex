@@ -5358,7 +5358,9 @@ energy results. To recover the measurements below we localize the
 perturbations as in Theorem~\ref{collarscenarios}.
 
 \paragraph{From the solution to measurements.}
-Return to the original radial launch data. At fixed cap and
+First take the original radial data. The diagnostics below also apply
+to the measured runs of Theorem~\ref{collarscenarios}, as explained
+on p.~\pageref{collarproof}. At fixed cap and
 sufficiently large dilation,
 \lean{MovingGraphRelSpatialMeasured}{CompleteRun.observed} gives
 uniformly bounded field representatives agreeing almost everywhere in
@@ -5517,18 +5519,53 @@ are uniformly bounded inside
 \lean{MovingGraphRelSpatialAfterReleaseForce}{MeteredRun.uniform_force}).
 This is a weak estimate on each time slice.
 
-One may also compare two runs with the same dilated interfaces
-and homogeneous inventories, even with different scattering laws.
-Off $D_{13}$ their six distributions agree almost everywhere.
-Inside, each momentum $L^1$ norm summed over species is bounded by the
-phase ceiling times the measure of the momentum support. Thus
+\begin{proposition}[Six-species comparison]\label{popgap}
+Take any two measured runs on the same dilated device with the same
+two homogeneous histories. Use physical position, density in units of
+$10^{20}\,{\rm m}^{-3}$ and the $L^1$ norm in position and momentum,
+summed over all six species. Let $V_1,V_2$ be the reference volumes
+inside the inner and outer interfaces, respectively. For every
+sufficiently large $\ell$ and every $0\le t\le10$,
 \[
- \ell^{-3}\int_{\R^3}\|f(t,x)-\widetilde f(t,x)\|_{L^1_p}^2\,dx
- \le C/\ell
+ \|f_t\|_1=\|\widetilde f_t\|_1=\ell^3 N_*,
+ \quad N_*=0.2V_1+1.8V_2,\qquad
+ \frac{\|f_t-\widetilde f_t\|_1}{\|f_t\|_1}
+ \le\frac{4M}{N_*\ell},
 \]
-uniformly in time at fixed caps
-(\lean{MovingGraphRelSpatialAfterReleasePhase}{MeteredRun.uniform_phase}).
-This comparison allows distinct weak solutions.
+where $|D_{13}|\le M\ell^2$. The constant is geometric.
+Scattering coefficients, momentum caps, sensors, launch profiles
+and choices of weak limit can differ.
+\end{proposition}
+\begin{proof}
+Test the kinetic laws with either unit weights or absolute charges
+in units of the elementary charge, cutting off beyond the phase
+support. Each D--T event exchanges two particles for two, counting
+the neutron. It also preserves the sum of absolute charges, as
+does helium thermalization. The angular and transport terms vanish
+(\lean{MovingGraphRelPopulationWeight}{Conduction.total_law},
+\lean{MovingGraphRelSpatialConductionCarriers}{Conduction.carrier_law},
+\lean{MovingGraphRelSpatialConductionConservation}{Conduction.count_conserved}).
+For either weight the initial densities are $2$ in the core and
+$1.8$ in the shell. This gives the total. Outside $D_{13}$ both
+weighted counts stay at their initial values. Subtract from the
+total to bound each collar inventory by $2|D_{13}|$ at every time
+(\lean{MovingGraphRelPopulationInventory}{Conduction.population_exact},
+\lean{MovingGraphRelSpatialConductionInventory}{Conduction.count_collar}).
+The distributions agree off the collar. The triangle inequality
+inside gives the numerator at most $4|D_{13}|$
+(\lean{MovingGraphRelPopulationComparison}{Conduction.population_pair},
+\lean{MovingGraphRelPopulationUniform}{Conduction.compare_relative}).
+For the uniform choice see
+\lean{MovingGraphRelPopulationUniform}{GraphMetric.ten_second_population}.
+\end{proof}
+
+At fixed caps the phase ceiling times the momentum support volume
+bounds the momentum norm pointwise. Thus
+\[
+ \ell^{-3}\int\|f(t,x)-\widetilde f(t,x)\|_{L^1_p}^2\,dx\le C/\ell
+\]
+by \lean{MovingGraphRelSpatialAfterReleasePhase}{MeteredRun.uniform_phase}.
+Neither comparison gives uniqueness at a fixed scale.
 
 \begin{corollary}\label{persistentpair}
 At sufficiently large dilation both marked analytic magnetic tori
@@ -5614,67 +5651,118 @@ allow arbitrarily small normalized errors even though the launch field
 cannot stay fixed. An externally sustained sheet current falls outside
 the assumed source class.
 
-\begin{proposition}[The scalar pressure must change]\label{scalarrelease}
-For a measured pulse of Theorem~\ref{tenseconddevice}, let $D$ be
-the closed region inside the initial outer pressure
-interface and $P_t=\operatorname{tr}\Pi_t/3$ the scalar pressure of
-the five charged populations, before subtraction of bulk flow.
-Fix $0\le a<b\le10$. It is impossible for $P_t$ to have a positive
-lower bound on $D$ and vanish in $W_\ell\setminus D$ almost everywhere
-in space and time over $[a,b]$. In particular the initial
-pressure steps cannot persist, even with evolving fields and
-anisotropic momentum flux. Every such interval contains a nonempty
-open subinterval on which some $\eta,V>0$ satisfy
+\begin{proposition}[Pressure changes along the entire outer face]\label{scalarrelease}
+For any measured run of Theorems~\ref{tenseconddevice}
+and~\ref{collarscenarios} let $D$ be the closed region inside the
+initial outer pressure interface. Put $P_t=\operatorname{tr}\Pi_t/3$
+before subtraction of bulk flow. No interval of positive duration
+admits a positive lower bound for $P_t$ on $D$ and zero pressure
+on $W_\ell\setminus D$ almost everywhere in space and time.
+
+For some $\eta>0$, at almost every $t\in[0,10]$ and for every $r>0$
+there is $m(t,r)>0$ such that for every $z\in\partial D$
 \[
- \left|\{x\in W_\ell\cap D_{13}:|P_t(x)-P_0(x)|>\eta\}\right|\ge V .
+ \left|B_r(z)\cap W_\ell\cap D_{13}\cap
+ \{x:|P_t(x)-P_0(x)|>\eta\}\right|\ge m(t,r).
 \]
+On a dense $G_\delta$ of times, for each $r>0$ one can choose
+positive thresholds for pressure and volume valid throughout a
+neighbourhood of the time, simultaneously for all $z$.
 \end{proposition}
 \begin{proof}
-Fix a unit vector $X$. A positive lower bound for $P_t$ gives
-$\Pi_t(X,X)\ge\delta>0$ on $D$. Indeed the weight
-$(X\cdot p)^2/H_i$ is positive off a null plane. For each unit basis
-vector $Y$ the positive part of
-$((Y\cdot p)^2-n(X\cdot p)^2)/H_i$ tends to zero in $L^1$ on the
-momentum ball. The phase density bound makes the comparison uniform
-over cells. Sum over axes and species
-(\lean{MovingGraphRelStressObstructionBasis}{StressObstruction.coercive}).
-Where $P_t=0$ the entire row $\Pi_t(X,\cdot)$ vanishes by positivity.
-
-Rescale the charged momentum balance to
+Fix a unit vector $X$. Rescale the charged momentum balance to
 $\partial_t\rho+\operatorname{div}J=S$, with $J=\Pi_t(X,\cdot)$
-and $|\rho|,|S|\le M$
+and $|\rho|,|J|,|S|\le M$
 (\lean{MovingGraphRelStressObstructionMomentum}{StressObstruction.momentum_balance}).
-Take $g\ge0$ equal to $e^{kX\cdot x}$ near $D$, cutting it off smoothly inside
-$W_\ell$. For each $k>0$ shrink its support toward $D$ until
-$\int g\le2\int_D g$. Derivatives of the cutoff contribute nothing
-since $J=0$ outside $D$
-(\lean{MovingGraphRelStressObstructionProbe}{StressObstruction.probe}).
-With $h=b-a>0$, testing the balance gives
+For each $p>0$ there is $\delta>0$ such that
 \[
- kh\delta\int_D g\le\int_a^b\int J\cdot\nabla g
- \le (2+h)M\int g\le 2(2+h)M\int_D g .
+ P_t\ge p\ \Longrightarrow\ X\cdot J\ge\delta,\qquad |J|\le 3P_t .
 \]
-Cancel $\int_D g>0$ and let $k\to\infty$
-(\lean{MovingGraphRelStressObstructionScalar}{StressObstruction.no_scalar_floor}).
+Indeed for each coordinate vector $Y$ the positive part of
+$((Y\cdot q)^2-n(X\cdot q)^2)/H_i(q)$ tends to zero in $L^1$
+on the momentum ball. Use the phase density bound and sum over
+axes and species. Positivity of the tensor gives the second estimate
+(\lean{MovingGraphRelStressObstructionBasis}{StressObstruction.coercive},
+\lean{MovingGraphRelStressObstructionEdgeCurrent}{StressObstruction.exterior_row}).
+Suppose $P_t\ge p$ on $D$ and $P_t=0$ outside for an interval of
+length $s>0$. Test with $g=e^{kX\cdot x}$ near $D$, smoothly cut off
+in $W_\ell$ so $\int g\le2\int_D g$. Since $J=0$ off $D$ we get
+$ks\delta\int_D g\le(2+s)M\int g$, impossible for large $k$
+(\lean{MovingGraphRelStressObstructionProbe}{StressObstruction.probe},
+\lean{MovingGraphRelStressObstructionScalar}{StressObstruction.no_scalar_floor}).
 
-The launch pressure is at least $461\,426.870592$ Pa almost
-everywhere on $D$ and zero outside. At some interior
-time a smooth compactly supported test therefore separates $P_t$
-from $P_0$. The diagonal kinetic moments themselves obey bounded
-balances, so this reading is continuous in time and stays separated
-on an open interval
+Now take $2p=461\,426.870592$ Pa, the launch floor on $D$.
+For $H_X=\{y:X\cdot y\le0\}$ choose $g\ge0$ smooth in the unit
+ball with compact support there, $\int_{H_X}g>0$ and
+\[
+ \nabla g(y)\cdot V\ge\tfrac12\delta g(y)\quad
+ (y\in H_X,\ |V|\le M,\ X\cdot V\ge\delta).
+\]
+Indeed apply a smooth function vanishing on $(-\infty,0]$ with
+$F'\ge F>0$ on $(0,\infty)$ to
+$X\cdot y-|y|^2+R^2/4$. On $H_X$ this is active only for $|y|<R$.
+Take $2RM<\delta/2$ and cut off outside that ball
+(\lean{MovingGraphRelStressObstructionEdgeShape}{StressObstruction.shape},
+\lean{MovingGraphRelStressObstructionAeProbe}{StressObstruction.tangent_probe}).
+
+At $z\in\partial D$ the inverse transverse chart, transported by
+the coil correction and dilation, gives a local defining function
+with nonzero differential. Thus $\mathbf1_D(z+hy)$ tends to
+$\mathbf1_{H_Y}(y)$ off the tangent plane as $h\downarrow0$,
+where $Y$ is the outer unit normal
+(\lean{MovingGraphRelStressObstructionAeChart}{StressObstruction.face_coordinate},
+\lean{MovingGraphRelStressObstructionAeTangent}{StressObstruction.physical_tangent}).
+Test the balance with $h g((x-z)/h)$ and divide by $h^3$. Then
+\[
+ F_h(t)=\int\nabla g(y)\cdot J(t,z+hy)\,dy,\qquad
+ |F_h|\le M\int|\nabla g|=:B,\qquad
+ \int_a^b F_h(t)\,dt\le12hM\int g
+\]
+for every pulse interval and all small $h$
+(\lean{MovingGraphRelStressObstructionAeBudget}{StressObstruction.scaled_cost}).
+
+Fix an open patch about $z$. If $|P_t-P_0|\le\eta\le p$ almost
+everywhere there, the interior contributes the gain
+$(\delta/2)\int_{H_X}g$ up to the error from replacing the dilated
+set by $H_X$. The exterior costs at most $3\eta\int|\nabla g|$.
+The replacement error is bounded by a constant times the volume of
+the symmetric difference on the support. By dominated convergence
+we can make it small for all $Y$ near $X$ and then all sufficiently
+small $h$ at each contact. Hence for some $\eta,d>0$ independent
+of the patch and time, such agreement forces $F_h(t)\ge d$
+(\lean{MovingGraphRelStressObstructionAeMasks}{StressObstruction.nearby_normals},
+\lean{MovingGraphRelStressObstructionAeGain}{StressObstruction.normalized_gain}).
+
+For a sequence of such scales tending to zero put
+$A=\bigcap_n\{t:F_{h_n}(t)\ge d\}$. The function
+$d\mathbf1_A-B\mathbf1_{A^c}$ lies below each $F_{h_n}$. Its
+integral on every interval is nonpositive, so differentiating
+its primitive gives $|A|=0$
+(\lean{MovingGraphRelStressObstructionAeNull}{StressObstruction.time_null}).
+A finite cover of the unit sphere gives one $\eta$. Use a countable
+base of patches to exclude one null set of times. At each remaining
+time a finite cover of $\partial D$ by balls of radius $r/2$ gives
+a common positive volume bound. The pressure is unchanged off $D_{13}$
+(\lean{MovingGraphRelStressObstructionAePatches}{StressObstruction.volume_floor},
+\lean{MovingGraphRelStressObstructionAe}{Record.ae_active_boundary}).
+
+For the neighbourhood assertion a smooth test on each patch separates
+the pressures whenever they differ there on positive volume. Its
+reading is continuous by the scalar balance. A persistent gap and the
+pressure bound give positive thresholds on an open interval
 (\lean{MovingGraphRelStressObstructionBalance}{StressObstruction.scalar_balance}).
-Split its integral where $|P_t-P_0|\le\eta$ and on the complement.
-For small $\eta$ the first part costs at most half the gap. The
-uniform pressure bound forces the second to occupy positive volume
-uniformly over the interval. The difference vanishes almost everywhere
-off $D_{13}$
-(\lean{MovingGraphRelStressObstructionSustained}{StressObstruction.sustained},
-\lean{MovingGraphRelStressObstruction}{Record.pressure_change}).
+Intersect the resulting dense open sets for the countable base and
+again use a finite cover at fixed $r$. The formal proof obtains
+local intervals directly with the quadratic test at a point of
+exterior contact
+(\lean{MovingGraphRelStressObstructionEdgeProbe}{StressObstruction.edge_probe},
+\lean{MovingGraphRelStressObstructionEdgeLocal}{StressObstruction.local_change},
+\lean{MovingGraphRelStressObstructionEdge}{Record.active_boundary}).
 \end{proof}
 
-These lower bounds may depend on the run and interval. They are
-compatible with the normalized upper bound in \eqref{pulseerrors}.
+The almost-everywhere threshold may depend on the run. No volume
+fraction independent of $r$ or $\ell$ follows. Thus this local
+departure is compatible with \eqref{pulseerrors}.
 
 \paragraph{Measured operation on the same winding.}
 \begin{corollary}\label{measuredpulse}
@@ -5776,19 +5864,53 @@ The electric reading is the weak normal flux per unit perimeter
 These bounds on signed totals are independent of any division
 into neoclassical and other fluxes.
 
+\paragraph{A uniform bound over all cuts.}
+Fix the caps. In the balances $\partial_t\rho+\operatorname{div}J=S$
+for particle number and laboratory kinetic energy take $Y_*$ bounding
+the absolute values of both $\rho$ and $S$. For the energy source
+include electric work as well as deposition, radiation and cooling
+(\lean{MovingGraphRelSpatialNetSource}{Net.heating}).
+All four fluxes vanish off $D_{13}$ almost everywhere on each slice
+by momentum symmetry (\lean{MovingGraphRelSpatialNetSupport}{Net.off_energy}).
+Multiply each interior test $0\le g\le1$ for the trace by a smooth
+cutoff equal to one near $D_{13}$ and supported inside $D_{23}$.
+The flux pairing is unchanged. The weak balance for this product
+bounds the integrated pairing by the cost of two endpoints and
+at most ten seconds of source. Passing to the trace gives
+\[
+ |J_i|,\ |J_H|\le (2+10)Y_* |D_{23}|\le 12Y_* M\ell^2
+\]
+with $M$ from the tube estimate and no factor for the area of the cut
+(\lean{MovingGraphRelSpatialNetTrace}{Net.interval},
+\lean{MovingGraphRelSpatialNetAbsolute}{Net.absolute}).
+
+If $r|E|\le |A|/2$, the cut lies inside the buffer, away from
+$D_{13}$, and both exports vanish. Otherwise the actual initial
+electron count in the cut is at least $10^{20}|A|/2$, with
+$|A|=\ell^3 V_1$. In either case it is positive and each fuel
+starts at half this count
+(\lean{MovingGraphRelSpatialNetInventory}{Net.stock},
+\lean{MovingGraphRelSpatialNetRelative}{Net.relative}).
+Hence the ratios in \eqref{netexport} are $O(1/\ell)$ uniformly
+in the cut and time interval. This also bounds the inventory
+change after subtracting consumption
+(\lean{MovingGraphRelSpatialNetUniform}{Device.net_transport},
+\lean{MovingGraphRelSpatialNetHistory}{Net.Report},
+\lean{MovingGraphRelSpatialNetRecord}{Record.net_report}).
+
 \begin{corollary}[Core, layers and exterior]\label{threereadings}
-The run in Theorem~\ref{tenseconddevice} may be chosen with the following
-simultaneous readings. On every cut $0<r\le |Y|/|E|$, including $X$ and
+The measured families of Theorems~\ref{tenseconddevice}
+and~\ref{collarscenarios} may be chosen with these simultaneous readings. On every cut $0<r\le |Y|/|E|$, including $X$ and
 $Y$, every interval gives
 \[
  J_i=J_H=P=0,\qquad
  \Delta M_i=-\eta_i\Delta n_r,\qquad \Delta(W+K)=A-R-S .
 \]
 The flux rates vanish almost everywhere in time and the normal electric
-reading vanishes at every time. In every $(0,T)$, $0<T\le10$, the
-pressure departure in Proposition~\ref{scalarrelease} and a magnetic
-change on positive volume in $W_\ell\cap D_{23}$ hold throughout a
-common open subinterval. The two spatial sets may differ. On a band
+reading vanishes at every time. Fix any spatial resolution $h>0$.
+In every $(0,T)$, $0<T\le10$, there is an open interval with both
+the neighbourhood conclusion of Proposition~\ref{scalarrelease}
+at radius $h$ and magnetic change on positive volume in $W_\ell\cap D_{23}$. The two spatial sets may differ. On a band
 of tori enclosing the plasma inside the vessel every meridian $\gamma$
 satisfies
 \[
@@ -5813,7 +5935,7 @@ Take the magnetic interval from Proposition~\ref{obstructfixed}.
 The field is unchanged off $D_{23}$
 (\lean{MovingGraphRelSpatialDiagnostics}{Record.layer}).
 Apply Proposition~\ref{scalarrelease} within this interval
-(\lean{MovingGraphRelStressObstruction}{Record.changing_layers}).
+(\lean{MovingGraphRelStressObstructionEdge}{Record.edge_layers}).
 
 Carry a small outward normal collar of the reference outer face
 through the coil correction. For some $\delta>0$ the offsets in
@@ -5832,7 +5954,8 @@ field there agrees pointwise and has the same periods
 (\lean{MovingGraphRelSpatialExteriorPeriodDevice}{Record.exterior}).
 We choose the band before the kinetic parameters and impose its
 clearance by increasing the dilation threshold
-(\lean{MovingGraphRelSpatialDiagnostics}{Device.diagnostics}).
+(\lean{MovingGraphRelSpatialDiagnostics}{Device.diagnostics},
+\lean{MovingGraphRelPerturbDiagnostics}{Device.robust_diagnostics}).
 \end{proof}
 
 The signed fluxes allow individual crossings and give no first-exit
@@ -5842,7 +5965,7 @@ we use parallel meridional sections.
 
 \begin{proposition}[Conduction through the plasma]\label{meridianflow}
 In Cartesian coordinates put $H_s=\{(x,s,z):x>0\}$ with normal
-$e_y$. For the measured runs of Theorem~\ref{tenseconddevice} write
+$e_y$. For either measured family write
 \[
  I_s(t)=\int_{H_s} j_t\cdot e_y\,dA,\qquad
  \Phi_s(t)=\int_{H_s\cap W_\ell}\varepsilon E_t\cdot e_y\,dA ,
@@ -5864,9 +5987,21 @@ $A_*=\pi(h\ell)^2$. One section meeting all the requirements satisfies
  \le 5C\ell/h,\qquad
  \frac{\mathcal A(s)}{A_*}\le\frac{5C}{\pi h^3\ell},
 \]
-where $C$ is independent of scale at fixed caps. For any $k>0$
-the offsets in the band with $\mathcal A(s)\ge k\ell^2$ have total
-length at most $10C/k$.
+where $C=2c_*M$, $c_*=10^{20}(1.602176634\times10^{-19})c_0$
+and $M$ is as in Proposition~\ref{popgap}. For $k>0$ the offsets
+with $\mathcal A(s)\ge k\ell^2$ have total length at most $10C/k$.
+
+Let brackets denote the mean over this band. For each nonzero
+reference winding current $I_i$ and every time $t$,
+\[
+ \max\!\left\{\langle |I_\cdot(t)|\rangle,
+                 \frac{\mathcal A(s)}{10}\right\}
+ \le \frac{c_* M d}{h|I_i|}\left|\frac{\ell}{d}I_i\right|,
+ \qquad
+ \int_a^b\langle I_\cdot(t)\rangle\,dt
+ =\langle\Phi_\cdot(a)\rangle-\langle\Phi_\cdot(b)\rangle .
+\]
+The same selected $s$ works for every winding.
 \end{proposition}
 \begin{proof}
 The closed initial plasma misses the vertical axis. Thus for small
@@ -5896,16 +6031,78 @@ $h\ell$ lie in the core off $D_{23}$. At the scheduled times the
 fields there retain their launch values and $j_t=0$ almost everywhere
 on each disk for almost every offset
 (\lean{MovingGraphRelSpatialConductionDisk}{Conduction.frozen_disks}).
-Since $j_t$ is bounded and supported up to null sets in $D_{13}$,
-$\int |I_s(t)|\,ds\le C\ell^2$ at each time. Integrate over ten
-seconds, then average over the band or apply Markov's inequality
-(\lean{MovingGraphRelSpatialConductionEstimate}{Conduction.exceptional_cuts},
+The speed bound gives $|j_t|$ at most $c_*$ times the absolute charge
+count density of Proposition~\ref{popgap}. Since $j_t=0$ off $D_{13}$
+almost everywhere, $\int|I_s(t)|\,ds\le 2c_*|D_{13}|\le C\ell^2$
+at each time (\lean{MovingGraphRelSpatialConductionAbsolute}{Conduction.absolute_amperes}).
+Integrate over ten seconds and use Markov's inequality for the
+exceptional set. Averaging over the band of width $2h\ell$ gives
+the two bounds with right side $c_* M\ell/h$
+(\lean{MovingGraphRelSpatialConductionRatio}{Conduction.fixed_ratio},
 \lean{MovingGraphRelSpatialConductionDevice}{Device.conduction}).
+Fubini gives the signed identity
+(\lean{MovingGraphRelSpatialConductionBand}{Conduction.band_balance}).
+At least one winding has nonzero current. Its physical current is
+$(\ell/d)I_i$, giving the stated comparison
+(\lean{MovingGraphRelSpatialConductionRelative}{Device.conduction_ratio}).
 \end{proof}
 
+At fixed physical constants dilation alone leaves the relative bound
+unchanged. The relative bound tends to zero as $\varepsilon\to\infty$, which
+also changes $\mu_{\rm SI}$
+(\lean{MovingGraphRelSpatialConductionBand}{Conduction.ratio_permittivity_limit}).
 The area normalizes the current through the entire half-plane.
 Oppositely directed currents can cancel within a section. A prescribed
 plane can be exceptional.
+
+\begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
+Fix $\varepsilon,\delta>0$ before choosing the reference winding.
+Let $I_{\rm link}$ be the toroidal circulation of its physical
+field on the outer pressure face divided by $\mu_{\rm SI}$.
+One can choose the device so that at all sufficiently large scales
+the following three magnitudes are less than $\delta|I_{\rm link}|$.
+They are the nonzero current enclosed by any meridian of the inner
+face at launch, $\langle|I_\cdot(t)|\rangle$ at each time, and
+$\mathcal A(s)/10$ on one section as in Proposition~\ref{meridianflow}.
+\end{corollary}
+\begin{proof}
+Vary the reference field amplitude $\lambda$ while keeping the
+pressures and kinetic preparation fixed. The corrected faces are images of a fixed square
+under maps with a common Lipschitz bound. Indeed
+a sufficiently small $C^1$ move induces a map of Lipschitz constant
+at most two on the original image. The required smallness may
+depend on the parametrization
+(\lean{MovingGraphRelSpatialConductionCoverage}{Covered.near},
+\lean{MovingGraphRelSpatialConductionHigh}{Conduction.high_devices}).
+The covers give a common $M$ in the collar estimate. Clearance of
+the inner face from the centre circle and of the outer face from
+the vertical axis gives a common $h>0$
+(\lean{MovingGraphRelSpatialConductionUniform}{Conduction.uniform_band}).
+
+Write $I_{\rm link}=(\ell/d)I_*$, using the actual winding field
+(\lean{MovingGraphRelSpatialConductionLinkedSI}{Conduction.linkedSI_eq}).
+On the outer face the total exterior field $B$ in reference units
+has tangential form $df+(\mu_* I_*/2\pi)\,d\phi$ with periodic $f$.
+Indeed the correction is exact and the meridional period vanishes.
+At a maximum of $f$, testing on $B$ gives $R|B|\le\mu_*|I_*|/(2\pi)$,
+where $R$ is cylindrical radius. The pressure jump gives
+$|B|\ge\lambda r_0$, with $r_0>0$ a common lower bound for $R$
+and the normalized shell trace. Hence
+\[
+ |I_*|\ge 2\pi r_0^2\lambda/\mu_*
+\]
+by \lean{MovingGraphRelSpatialConductionLinked}{Conduction.linked_lower}
+and \lean{MovingGraphRelSpatialConductionHigh}{Conduction.linked_amplitude}.
+Choose $\lambda$ large enough that $\delta|I_*|$ exceeds both $\tau$
+and $c_*Md/h$. Apply Proposition~\ref{meridianflow}
+(\lean{MovingGraphRelSpatialConductionFraction}{Conduction.arbitrarily_small}).
+The selected wall supplies the same launch families by
+\lean{MovingGraphRelPerturbDevice}{Device.robust_burn} and
+\lean{MovingGraphRelSpatialNetScenarios}{Scenarios.with_transport}.
+\end{proof}
+
+This comparison allows unbounded fields and ampere-turns. It gives
+no uniform lower bound on $\beta$ across the reference devices.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
@@ -6051,9 +6248,11 @@ cells for every such run
 (\lean{MovingGraphRelPerturbRecords}{Device.CollarRecords},
 \lean{MovingGraphRelPerturbOperating}{Device.robust_operation}).
 First intersect the finitely many allowed amplitude intervals at
-zero, then the tails of scales meeting the four tolerances
+zero, then the tails of scales meeting the four tolerances, the exterior
+clearance and \eqref{netexport}
 (\lean{MovingGraphRelPerturbScale}{Device.ready_for},
-\lean{MovingGraphRelPerturbScenarios}{Device.scenarios}).
+\lean{MovingGraphRelPerturbScenarios}{Device.scenarios},
+\lean{MovingGraphRelSpatialNetScenarios}{Device.net_ready_for}).
 The common $\varepsilon$ and $\ell$ give the same winding currents.
 Sensors and observers may vary with the setting.
 \end{proof}
