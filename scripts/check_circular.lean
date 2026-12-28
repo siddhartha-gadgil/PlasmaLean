@@ -844,6 +844,7 @@ import PlasmaLean.Design.CircularMovingGraphRelCrossScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarProbeLimit
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossCurrentAlive
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4909,3 +4910,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Expanding.inner_probe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Expanding.outer_probe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.current_measures
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.fractional
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Observed.performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.observe
