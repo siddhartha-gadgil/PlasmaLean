@@ -928,6 +928,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSimultaneousDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakResolved
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingIndexed
 import PlasmaLean.Design.CircularMovingGraphRelUnifiedExistence
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingClockExact
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5248,3 +5249,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_unified
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Unified.witnesses
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_witnesses
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Conditional.clock
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Conditional.time_windows
