@@ -720,6 +720,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyIdentify
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorGap
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyPlaneMaxwellLine
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyTwoProbes
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorCover
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedCropped
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyPlaneMaxwellSolution
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyMaxwellPair
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4123,3 +4127,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Laws.electric_probe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Laws.magnetic_probe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Laws.both
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Exterior.outside
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.planar_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.cropped_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Solution.difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Solution.both
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Plane.solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Plane.terminal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.witness_ae
