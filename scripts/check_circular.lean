@@ -934,6 +934,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakExtract
 import PlasmaLean.Design.CircularMovingGraphRelAnnuliWave
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakMeters
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpHeatTraceDevices
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5263,3 +5265,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.WorkLaw.complete
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.peak_control
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.continuous_sections_eventually
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_grid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Grid.martingale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.peak_device
