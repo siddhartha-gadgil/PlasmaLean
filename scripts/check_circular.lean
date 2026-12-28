@@ -901,6 +901,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupUniversal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupAllSweeps
 import PlasmaLean.Design.CircularMovingGraphRelTangentFluxExpanding
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeRegularPaths
+import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpAbsolute
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5135,3 +5136,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.TrackedLimit.regular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.TrackedLimit.smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.regular_paths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.prefix_lowerSemicontinuous
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.sharp_frequently
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.sharp_absolute
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.sharp_ten
