@@ -5353,9 +5353,9 @@ For the joint choice see
 \lean{MovingGraphRelPerturbDevice}{GraphMetric.ten_second_robust}.
 \end{proof}
 
-This gives existence for a restricted class of changes. Uniqueness,
-continuous dependence and the performance estimates below for general
-perturbed data remain open.
+For perturbations throughout the plasma these are existence and
+energy results. To recover the measurements below we localize the
+perturbations as in Theorem~\ref{collarscenarios}.
 
 \paragraph{From the solution to measurements.}
 Return to the original radial launch data. At fixed cap and
@@ -6018,6 +6018,44 @@ balance for every positive storage margin
 (\lean{MovingGraphRelSpatialDeviceRecord}{Device.observe},
 \lean{MovingGraphRelSpatialDeviceHeat}{Device.heat}).
 The family is nonempty, so any one such run proves existence.
+\end{proof}
+
+\phantomsection
+\begin{proof}[Proof of Theorem~\ref{collarscenarios}]\label{collarproof}
+For each $A_4$ choose the two homogeneous histories. Fix a setting,
+then $L$ and $F$ as in Proposition~\ref{angularlaunch}. That proof
+gives a positive tolerance before we choose $\Lambda$. A complete
+run carries the regularized sequence, its limit and the weak laws
+above (\lean{MovingGraphRelRetardedCompleteRun}{CompleteRun}).
+Use the same profile at every stage
+(\lean{MovingGraphRelPerturbLocal}{CompleteRun.Modulated}).
+
+In units with light speed one, a ball of radius $12$ centred off
+$D_{13}$ misses $D_1$. Thus every approximant starts with the
+original data there (\lean{MovingGraphRelPerturbCollar}{Near.ball}).
+The shrinking-ball argument and a countable cover recover the
+homogeneous or vacuum histories almost everywhere off $D_{13}$
+on each time slice. Inside $D_{13}$ the reflection argument still
+gives the initial moments
+(\lean{MovingGraphRelPerturbLocal}{CompleteRun.modulated_local}).
+These are the local hypotheses used for the common cuts
+(\lean{MovingGraphRelPerturbMeasured}{Device.collar_pulse}).
+
+The proof for the radial launch now applies with error constants
+independent of the profile. Choosing the field representative
+preserves the kinetic cells
+(\lean{MovingGraphRelSpatialDeviceRecord}{Device.record_family}).
+The resulting observer for each draw gives the gain estimates of
+Corollary~\ref{measuredpulse} and the energy identities on the actual
+cells for every such run
+(\lean{MovingGraphRelPerturbRecords}{Device.CollarRecords},
+\lean{MovingGraphRelPerturbOperating}{Device.robust_operation}).
+First intersect the finitely many allowed amplitude intervals at
+zero, then the tails of scales meeting the four tolerances
+(\lean{MovingGraphRelPerturbScale}{Device.ready_for},
+\lean{MovingGraphRelPerturbScenarios}{Device.scenarios}).
+The common $\varepsilon$ and $\ell$ give the same winding currents.
+Sensors and observers may vary with the setting.
 \end{proof}
 
 \paragraph{Freezing the two fields at one point.}
