@@ -1,5 +1,7 @@
 # A uniform momentum bound from the high part of the light cone
 
+**Update of 28 December.** [N-475](circular-ten-second-device.md) proves the spatial measurement and gain conclusions on the same Maxwell solution. It supersedes the open status of this step below.
+
 ## Metadata
 
 | Field | Value |
@@ -12,7 +14,7 @@
 | Dependency requirement | The actual stepped winding, relativistic cell law, six nonnegative inverse-cube coefficients, physical planar references, local comparison and the fixed-cap retarded estimate |
 | Produces | A full-duration weak pulse and two global energy identities on every sufficiently large dilation of the calibrated winding |
 | Difficulty | Research. The retarded force is sampled on a null surface, the pressure steps radiate moving jumps and the angular rate can be singular at zero. |
-| Status | Verified for the specified equation, coefficients and launch. Spatial operating measurements remain separate. |
+| Status | Verified for the specified equation, coefficients and launch. For spatial operating measurements see [N-475](circular-ten-second-device.md). |
 | Lean evidence | [`coil_full`](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCoil.lean), [`CompleteBurn.inverse_cube`](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCubic.lean), [`CompleteRun`](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteRun.lean), all in the default import graph |
 | Audit evidence | `e63860a0`, Lean 4.37.0. Targeted build with warnings as errors and axiom check on 44,478 circular declarations. Full library axiom check on 109,059 declarations. |
 | Last updated | 2026-12-28 |

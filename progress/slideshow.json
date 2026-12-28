@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-28",
  "report": "2026-12-28-progress-138.md",
- "status": "Lean proves ten seconds of coupled transport on the winding at sufficiently large scale.",
+ "status": "One large winding sustains a ten-second model pulse with calibrated absorbed gain of at least 16.3396.",
  "slides": [
   {
    "id": "wall-motion",
@@ -9,15 +9,15 @@
    "title": "A fixed conducting wall",
    "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
    "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
-   "boundary": "Spatial operating measurements and the physical heat sink still require separate justification.",
+   "boundary": "The ideal stability proof concerns the launch. The pressure layers evolve after release.",
    "metrics": [
     {
      "value": "All",
      "label": "surface modes included"
     },
     {
-     "value": "16.34",
-     "label": "homogeneous absorbed gain threshold"
+     "value": "1/3",
+     "label": "lower bound on the magnitude of the transform on both tori"
     }
    ],
    "cards": [
@@ -35,7 +35,7 @@
     },
     {
      "title": "Spatial pulse",
-     "text": "A six-species weak solution lasts ten seconds. It satisfies both global energy laws.",
+     "text": "Two nested magnetic tori remain in the undisturbed core for all ten seconds.",
      "kind": "checked",
      "status": "Lean"
     }
@@ -47,7 +47,7 @@
     },
     {
      "label": "Spatial measurements",
-     "href": "progress.html#what-is-established-for-a-spatial-pulse"
+     "href": "progress.html#where-the-field-changes"
     },
     {
      "label": "Formalization boundary",
@@ -58,14 +58,14 @@
   {
    "id": "pressure-operating",
    "eyebrow": "Measured transport",
-   "title": "Pressure and ten seconds of operation",
-   "lead": "Two cells start at 15 keV. The same winding supplies the toroidal geometry and pressure jumps.",
-   "progress": "A signed heat budget includes transport, electric work and directed motion on every positive control volume.",
-   "boundary": "The kinetic proof uses a large dilation, a prescribed magnetic field, heat removal and a safe plant. The gain counts absorbed input only.",
+   "title": "The measured ten-second pulse",
+   "lead": "At least 816.98 keV of calibrated fusion energy per initial electron on 50 keV absorbed input.",
+   "progress": "Signed transport of thermal particles and energy vanishes in the marked core. Each cut has a measured budget.",
+   "boundary": "The wall is beyond causal reach. Ideal heat storage leaves the cost of physical cooling open.",
    "metrics": [
     {
-     "value": "13",
-     "label": "target ratio of fusion release to absorbed input"
+     "value": "16.3396",
+     "label": "minimum calibrated absorbed gain"
     },
     {
      "value": "10 keV",
@@ -75,27 +75,27 @@
    "cards": [
     {
      "title": "Equilibrium",
-     "text": "The measured volumes match the two homogeneous cells.",
+     "text": "Both magnetic tori remain in force balance in the protected core.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Operating budgets",
-     "text": "Explicit error limits transfer performance to a new history.",
+     "text": "The same trajectory supplies all time windows and all nested cuts.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Spatial estimates",
-     "text": "The electrostatic field and reactions evolve with the particles.",
+     "text": "The electromagnetic field and six species evolve together. Magnetic changes start in the pressure layers.",
      "kind": "checked",
-     "status": "Mathematical argument"
+     "status": "Lean"
     }
    ],
    "evidence": [
     {
      "label": "Every control volume",
-     "href": "progress.html#pressure-steps-and-the-ten-second-operating-limits"
+     "href": "progress.html#what-has-changed"
     },
     {
      "label": "Formalization boundary",

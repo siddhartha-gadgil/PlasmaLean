@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-28 · The six-species weak solution obeys both energy laws. The spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant.",
+    "section": "Evidence updated 2026-12-28 · The six-species Maxwell solution preserves the two magnetic tori and exact core force balance. The pressure layers evolve. Safety of the insulated wall uses a gap of more than ten light-seconds.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -12,10 +12,10 @@
     "text": "a fixed conducting wall the two pressure surfaces may move and the plasma can slip tangentially. the initial flux at the wall stays fixed. the physical energy has a nonnegative second variation. the linear evolution conserves energy. the bound holds at every positive scale, with the same beta."
   },
   {
-    "title": "Pressure and ten seconds of operation",
+    "title": "The measured ten-second pulse",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-operating",
-    "text": "pressure and ten seconds of operation two cells start at 15 kev. the same winding supplies the toroidal geometry and pressure jumps. a signed heat budget includes transport, electric work and directed motion on every positive control volume."
+    "text": "the measured ten-second pulse at least 816.98 kev of calibrated fusion energy per initial electron on 50 kev absorbed input. signed transport of thermal particles and energy vanishes in the marked core. each cut has a measured budget."
   },
   {
     "title": "Work and heat at first exit",
@@ -8784,6 +8784,84 @@
     "text": "28 december 2026 — recover every time slice and test the spatial moment equations implementation plan"
   },
   {
+    "title": "28 December 2026 — Recover the SI Gauss law and uniform fields on the full pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-the-si-gauss-law-and-uniform-fields-on-the-full-pulse",
+    "text": "28 december 2026 — recover the si gauss law and uniform fields on the full pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove exact locality at each time on a fixed winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-exact-locality-at-each-time-on-a-fixed-winding",
+    "text": "28 december 2026 — prove exact locality at each time on a fixed winding implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove ten-second spatial performance on the pressure-matched winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-ten-second-spatial-performance-on-the-pressure-matched-winding",
+    "text": "28 december 2026 — prove ten-second spatial performance on the pressure-matched winding implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Measure the gain and alpha reserve on the same physical pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-measure-the-gain-and-alpha-reserve-on-the-same-physical-pulse",
+    "text": "28 december 2026 — measure the gain and alpha reserve on the same physical pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover the pointwise magnetic launch and exact energy at every observed time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-the-pointwise-magnetic-launch-and-exact-energy-at-every-observed-time",
+    "text": "28 december 2026 — recover the pointwise magnetic launch and exact energy at every observed time implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control measured transport on every time window and scale the ideal wall dynamics",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-measured-transport-on-every-time-window-and-scale-the-ideal-wall-dynamics",
+    "text": "28 december 2026 — control measured transport on every time window and scale the ideal wall dynamics implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Preserve both current-free tori and exact core force balance during the pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-preserve-both-current-free-tori-and-exact-core-force-balance-during-the-pulse",
+    "text": "28 december 2026 — preserve both current-free tori and exact core force balance during the pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive passive wall readings and a finite local heat budget on the measured pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-passive-wall-readings-and-a-finite-local-heat-budget-on-the-measured-pulse",
+    "text": "28 december 2026 — derive passive wall readings and a finite local heat budget on the measured pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Join the protected kinetic pulse and all measured cuts on a single device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-join-the-protected-kinetic-pulse-and-all-measured-cuts-on-a-single-device",
+    "text": "28 december 2026 — join the protected kinetic pulse and all measured cuts on a single device implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove that the magnetic field must change when the pressure sheets are released",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-that-the-magnetic-field-must-change-when-the-pressure-sheets-are-released",
+    "text": "28 december 2026 — prove that the magnetic field must change when the pressure sheets are released implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove zero signed transport in the marked core and enclose the moving layers by vacuum probes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-zero-signed-transport-in-the-marked-core-and-enclose-the-moving-layers-by-vacuum-probes",
+    "text": "28 december 2026 — prove zero signed transport in the marked core and enclose the moving layers by vacuum probes implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct anisotropic kinetic perturbations preserving current and every stress component",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-anisotropic-kinetic-perturbations-preserving-current-and-every-stress-component",
+    "text": "28 december 2026 — construct anisotropic kinetic perturbations preserving current and every stress component implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Choose launch bounds before the angular perturbation and recover the SI counts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-choose-launch-bounds-before-the-angular-perturbation-and-recover-the-si-counts",
+    "text": "28 december 2026 — choose launch bounds before the angular perturbation and recover the si counts implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8800,6 +8878,12 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-two-point-variation-at-a-released-sheet-n-473",
     "text": "28 december 2026 — two-point variation at a released sheet (n-473) implementation plan"
+  },
+  {
+    "title": "28 December 2026 — A common ten-second experiment (N-475)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-a-common-ten-second-experiment-n-475",
+    "text": "28 december 2026 — a common ten-second experiment (n-475) implementation plan"
   },
   {
     "title": "M0 · Exact symmetric equilibria: slab, screw pinch, Solov'ev, helical",
@@ -8983,15 +9067,21 @@
   },
   {
     "title": "Verified progress",
-    "section": "The six-species weak solution obeys both energy laws. The spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant.",
+    "section": "The six-species Maxwell solution preserves the two magnetic tori and exact core force balance. The pressure layers evolve. Safety of the insulated wall uses a gap of more than ten light-seconds.",
     "url": "progress.html",
-    "text": "verified progress the six-species weak solution obeys both energy laws. the spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant."
+    "text": "verified progress the six-species maxwell solution preserves the two magnetic tori and exact core force balance. the pressure layers evolve. safety of the insulated wall uses a gap of more than ten light-seconds."
   },
   {
     "title": "What has changed",
     "section": "Verified progress",
     "url": "progress.html#what-has-changed",
     "text": "what has changed verified progress"
+  },
+  {
+    "title": "Where the field changes",
+    "section": "Verified progress",
+    "url": "progress.html#where-the-field-changes",
+    "text": "where the field changes verified progress"
   },
   {
     "title": "What still has to be shown",

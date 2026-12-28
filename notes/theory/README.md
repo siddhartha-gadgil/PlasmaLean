@@ -290,9 +290,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). Lean proves the ten-unit evolution in the relativistic inverse-cube case via N-474. The hybrid transfer and other frequencies have separate hypotheses.
 
-- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). Lean proves both homogeneous zones, the common winding and the ten-second weak solution via N-474. Prove the hypotheses for spatial gain above 16 on this solution.
+- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). Lean proves both homogeneous zones, the common winding and the ten-second weak solution via N-474. N-475 verifies the measured gain on that solution.
 - [Two-point variation at a released planar sheet](circular-two-point-variation.md) (N-473). Lean proves the integrated translation bounds used in N-474 for inverse-cube coefficients, including zero. The wider class of rates has separate hypotheses.
 - [A uniform momentum bound from the high part of the light cone](circular-momentum-tail.md) (N-474). A fixed momentum threshold and small lateral integrals remove the stop in the full pulse. Both global energy identities are proved in Lean.
+- [Ten seconds on one winding with measured transport and moving pressure layers](circular-ten-second-device.md) (N-475). Lean proves calibrated gain at least 16.3396, zero signed transport in the protected cells and immediate magnetic change in the pressure layers.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

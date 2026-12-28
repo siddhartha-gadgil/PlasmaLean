@@ -2,6 +2,8 @@
 
 Alternative method in [N-474](circular-momentum-tail.md).
 
+**Update of 28 December.** [N-475](circular-ten-second-device.md) proves the spatial measurement and gain conclusions on the same Maxwell solution. It supersedes the open status of this step below.
+
 ## Metadata
 
 | Field | Value |
@@ -14,8 +16,8 @@ Alternative method in [N-474](circular-momentum-tail.md).
 | Dependency requirement | Large-dilation Maxwell comparison with the modified accepted channel and scalar controls of this note |
 | Produces | True relativistic kinematics and energy release on the ten-second model with retained helium and an absorbed gain threshold of 16 |
 | Difficulty | Research. Relativistic collision kinematics, a time-dependent electron pressure controller and the power margin at every prefix |
-| Status | Partial Lean proof. Both homogeneous zones, the winding, launch stability, full spatial kinetic existence by N-474 and conditional spatial transfer are proved. |
-| Lean evidence | [Both kinetic cells, winding and wall](../../PlasmaLean/Design/CircularMovingGraphRelKineticWall.lean), [source energies](../../PlasmaLean/Design/CircularMovingGraphRelStationaryEnergy.lean), [uniform thermal bounds](../../PlasmaLean/Design/CircularMovingGraphRelSharp.lean) and [spatial implication](../../PlasmaLean/Design/CircularMovingGraphCutSITest.lean). [`CompleteBurn.inverse_cube`](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCubic.lean) supplies the full weak pulse. The measured SI comparison remains separate. |
+| Status | Lean verifies the homogeneous and spatial conclusions for the inverse-cube law via N-474 and N-475. |
+| Lean evidence | [Both kinetic cells, winding and wall](../../PlasmaLean/Design/CircularMovingGraphRelKineticWall.lean), [source energies](../../PlasmaLean/Design/CircularMovingGraphRelStationaryEnergy.lean), [uniform thermal bounds](../../PlasmaLean/Design/CircularMovingGraphRelSharp.lean) and [spatial implication](../../PlasmaLean/Design/CircularMovingGraphCutSITest.lean). [`CompleteBurn.inverse_cube`](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCubic.lean) supplies the full weak pulse. The measured SI comparison is proved in [N-475](circular-ten-second-device.md). |
 | Audit evidence | [Rational enclosure](../../scripts/circular/check_rel_burn.py), independently checked with different exponential bounds. An independent review supplied the joint thermal estimate and the distinction between physical release and the fixed event unit. |
 | Last updated | 2026-12-28. Lean evidence and alternative method |
 | Alternatives | [N-474](circular-momentum-tail.md) |
