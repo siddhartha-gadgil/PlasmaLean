@@ -910,6 +910,7 @@ import PlasmaLean.Design.CircularMovingGraphRelBandsDevice
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpLocal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeGeneratorExpected
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSensor
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5173,3 +5174,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Sheet.Coordinates.jump_phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.kinetic_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.trace_quantitative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.trace_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.scan_path
