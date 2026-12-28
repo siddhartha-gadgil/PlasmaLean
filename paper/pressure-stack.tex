@@ -5573,13 +5573,12 @@ error estimates with extra slack thus preserve the profile bounds
 \paragraph{Fixing all cuts before the perturbation.}
 One can choose a reference device so that at each sufficiently
 large scale and for each sweep we may fix the refinement and one
-center in the core in advance. The same
-measured tests then hold if on the ball of radius $12$ light-seconds
-about that center the perturbed launch agrees almost everywhere
-with the initial data of an admissible homogeneous radial evolution.
-Keeping the nominal launch there suffices. The radius is fixed,
-about $3.60\cdot10^9$ metres, while the volume of the cut at
-$\lambda$ grows without bound
+center in the core in advance. The same measured tests hold if the
+perturbed launch on the ball of radius $12$ light-seconds about
+that center agrees almost everywhere with the initial data of an
+admissible homogeneous radial evolution. The radius is fixed, about
+$3.60\cdot10^9$ metres, while the cut at $\lambda$ grows without
+bound in volume
 (\lean{MovingGraphRelSpatialStabilityPreassigned}{GraphMetric.ten_second_neutral_preassigned},
 \lean{MovingGraphRelSpatialStabilityPlateau}{Stability.plateau_of_fixed}).
 
@@ -5596,6 +5595,27 @@ cut is filled the whole-cut estimate suffices
 \lean{MovingGraphRelSpatialStabilityPlateau}{Plateau.flat},
 \lean{MovingGraphRelSpatialStabilityCenterMean}{Layout.mean},
 \lean{MovingGraphRelSpatialStabilityCentered}{Planned.performance}).
+
+The fixed survey allows changes throughout the plasma. For
+$0\le a\le\sigma$ it suffices to have $f'_{i,0}=(1-\delta)f_{i,0}$
+on this ball with $0\le\delta\le a$ common to all species. Outside
+it any neutral perturbation of relative size at most $a$ works,
+including the same decrease everywhere
+(\lean{MovingGraphRelSpatialStabilityCentral}{GraphMetric.ten_second_neutral_centered}).
+Indeed the radial solution at density $1-\delta$ has the required
+initial law. A short forward Euler step preserves the expanding
+density box, fuel bound and momentum cutoff. The uniform first-order
+remainder and a Lipschitz estimate give convergence of the iterates,
+so the radial solution obeys these closed constraints and solves
+the operating cell equation
+(\lean{MovingGraphRelSpatialStabilityCapStep}{Invariance.propagate},
+\lean{MovingGraphRelSpatialStabilityRadialReference}{Invariance.radial_reference},
+\lean{MovingGraphRelSpatialStabilityDensityPlateau}{Stability.plateau_of_density}).
+Leaving the ball unchanged and multiplying the launch
+elsewhere by $1+a$ for small $a>0$ violates the earlier protection
+condition on the cut at $\lambda$ while passing all measured tests
+(\lean{MovingGraphRelSpatialStabilityMasked}{Stability.masked},
+\lean{MovingGraphRelSpatialStabilityEscape}{Preassigned.escape}).
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6561,19 +6581,6 @@ velocity is within $2\delta$ of $\dot X$
 (\lean{MovingGraphRelSpatialGrossWindowsResolved}{Record.resolved},
 \lean{MovingGraphRelSpatialGrossWindowsMotion}{Around.follows}).
 
-Write $L$ for the weighted species measure, $\rho$ for its mass and $\mathcal A_u$ for
-the integrated squared speed of the segments in window $u$.
-The missing action is the sum of the within-window variances.
-Bounding each by the second moment about its center gives
-\[
- 0\le \int_{I\times E}\!\int |v_i(p)|^2\,\dd L_{t,x}\,\dd t\,\dd x
-       -\sum_u\mathcal A_u
- \le \delta^2\int_{I\times E}\rho\,\dd t\,\dd x .
-\]
-Thus the actions approach the microscopic second moment along
-any sequence $\delta\to0$
-(\lean{MovingGraphRelSpatialGrossWindowsApproximation}{Resolution.approximation},
-\lean{MovingGraphRelSpatialGrossWindowsSequence}{Record.microscopic_limit}).
 The positive and negative source densities each acquire the same
 excess $(\sum_u |S_u|-|\sum_u S_u|)/2$ from the window sources $S_u$
 (\lean{MovingGraphRelSpatialGrossWindowsRejoin}{Resolution.gains},
@@ -6610,14 +6617,32 @@ Apply this with spacetime endpoints and the excess above.
 For each velocity resolution and weighted species this gives
 $c_0$-Lipschitz paths with the original start and stop measures.
 The excess has no atom at a fixed time, so almost surely a live
-path then uses a unique segment. The stock and joint observations
-are exact at every time. Almost everywhere along almost every live
-path the derivative is the mean velocity in the active window,
-within $2\delta$ of almost every conditional microscopic velocity
+path then uses a unique segment
 (\lean{MovingGraphRelSpatialGrossJoinPulse}{Splice.avoid},
-\lean{MovingGraphRelSpatialGrossJoinRegular}{Splice.Reading},
 \lean{MovingGraphRelSpatialGrossJoinRecord}{Record.joined}).
-These observations do not specify a microscopic momentum trajectory.
+
+On each active path take the conditional mark law of that segment.
+At every time this recovers the measured joint law of position,
+species and momentum. Integrating in time gives a coupling $\pi$
+of path velocities and phase marks at the same spacetime point.
+The conditional mean velocity is $\dot X$, so the paths realize
+the vector current. Almost surely $|v_i(p)-\dot X|\le2\delta$.
+Write $L_{t,x}$ for the weighted mark measure, $\rho$ for its mass
+and $\mathcal A$ for the integrated squared speed of the joined paths.
+Expanding the square and bounding each variance by the second
+moment about its window center gives
+\[
+ \int |v_i(p)-\dot X|^2\,\dd\pi
+ =\int_{I\times E}\!\int |v_i(p)|^2\,\dd L_{t,x}\,\dd t\,\dd x
+       -\mathcal A
+ \le \delta^2\int_{I\times E}\rho\,\dd t\,\dd x .
+\]
+Thus the squared error tends to zero with the window radius
+(\lean{MovingGraphRelSpatialGrossJoinAction}{Splice.pathAction_gap},
+\lean{MovingGraphRelSpatialGrossJoinCommon}{Complete.comparison_cost},
+\lean{MovingGraphRelSpatialGrossJoinPaired}{Record.paired_limit}).
+The coupling specifies single-time observations. A joint law for
+momentum histories remains open.
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -6995,6 +7020,38 @@ claim for the finitely many windings
 \lean{MovingGraphRelSpatialConductionPlanarWeakSI}{Opening.weak_ratio_eq},
 \lean{MovingGraphRelSpatialConductionPlanarWeakLaw}{Prepared.weak_precision}).
 
+\paragraph{A fixed angular aperture.}
+The same signed coefficient $k_i$ is obtained in an arbitrarily
+narrow fixed sector. Center it at $\theta$ and choose a nonnegative
+$C^3$ weight $w(\phi)=f(\cos(\phi-\theta))$ of integral one,
+positive at the center and supported inside the sector. With a
+common spatial cutoff $m=1$ near the plasma set
+\[
+ U=mw\nabla\phi,\qquad V=U-\nabla(mw\chi).
+\]
+Both vanish outside the sector at every dilation. The launch
+preparation precedes the choice of aperture and direction. The
+thresholds on $h$, preparation error and scale may depend on
+the chosen probe
+(\lean{MovingGraphRelSpatialConductionPlanarSectorSupport}{BodyMask.outside_scaled},
+\lean{MovingGraphRelSpatialConductionPlanarSectorDevice}{Opening.device_sector_meridian}).
+
+Use $V$ in place of $A/(2\pi)$. Since $\chi$ vanishes on both faces,
+$V=wA$ there. In the angular parameters the two weights may
+be shifted, but each still integrates to one. Thus the shell periods cancel after
+integration and the core coefficient is unchanged
+(\lean{MovingGraphRelSpatialConductionPlanarSectorReference}{BodyMask.traces},
+\lean{MovingGraphRelSpatialConductionPlanarSectorPeriod}{Opening.sector_period}).
+For the same winding normalization write $R_U,R_V$ for integrated
+currents and $D_{U-V}$ for the electric displacement pairing.
+The exact identity
+\[
+ R_U(t)=R_V(t)-D_{U-V}(t),\qquad |D_{U-V}(t)|\le Ct
+\]
+isolates the normal correction. This estimate alone cannot transfer
+the cubic lower bound to $U$
+(\lean{MovingGraphRelSpatialConductionPlanarSectorCost}{BodyMask.sector_difference}).
+
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
 Let $I_{\rm link}$ be the toroidal circulation of its physical
@@ -7160,8 +7217,7 @@ zero. For every such $s$ and $0\le t\le u\le10$,
    =\Phi^\sharp_s(t)-\Phi^\sharp_s(u),\qquad
  |\Phi^\sharp_s(t)-\Phi^\sharp_s(u)|<\eta |I_{\rm link}|.
 \]
-Here we integrate in time before taking the width to zero.
-An instantaneous current on every prescribed plane remains open
+Here we integrate in time before taking the width to zero
 (\lean{MovingGraphRelPlaneTransfer}{Conduction.sharp_limit},
 \lean{MovingGraphRelPlaneReading}{PolarShape.sharp_sections}).
 
@@ -7184,6 +7240,52 @@ mean by at most $4q$. The mean changes by at most $10q$, giving
 the bound
 (\lean{MovingGraphRelPlaneVariation}{Conduction.offset_variation},
 \lean{MovingGraphRelPlaneAverage}{Conduction.sharp_uniform}).
+
+\paragraph{Instantaneous and filtered currents.}
+At every prescribed $|s|<c_0$ the flux $\Phi^\sharp_s$ is
+Lipschitz in time. Its negative derivative $J_s$, set to zero
+where undefined, satisfies
+\[
+ \int_t^u J_s(a)\,\dd a=\Phi^\sharp_s(t)-\Phi^\sharp_s(u),
+ \qquad |J_s(t)|\le M=C\ell K_L\quad(0<t<10),
+\]
+where $K_L$ bounds the SI current density at the chosen kinetic
+cutoff. Indeed project the preceding $O(\ell)$ covering points onto
+the central plane. Throughout the offset band each collar slice
+projects into disks of bounded radius about these points. Its area
+is at most $C\ell$, giving the current bound at each time for almost
+every offset. Apply this bound before the zero-width limit to get
+the Lipschitz estimate at every offset
+(\lean{MovingGraphRelSectionArea}{Sections.area},
+\lean{MovingGraphRelSectionOscillation}{Ceiling.oscillation},
+\lean{MovingGraphRelSectionLaw}{TimeControl.law}).
+
+For almost every offset $\Phi^\sharp_s$ and $Q_s$ of
+Proposition~\ref{meridianflow} agree on a countable dense set of
+times, hence everywhere by continuity. Thus
+$J_s(t)=I_s(t)$ for almost every $s$ and almost every $t$.
+A sufficient amplitude for $M<\delta|I_{\rm link}|$ is
+$\lambda>C K_Ld\mu_* /(2\pi r_0^2\delta)$ in the notation of
+Corollary~\ref{linkedcurrent}. This is conditional since the
+required $L$ can itself depend on $\lambda$
+(\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
+\lean{MovingGraphRelSectionThreshold}{Sections.currents}).
+
+For time averages the transfer bound $Q=\eta|I_{\rm link}|$ works
+independently of the cutoff. On any pulse interval $[a,b]$ with
+$a<b$, the mean of $J_s$ has magnitude less than $Q/(b-a)$.
+For every absolutely continuous weight $w$, integration by parts
+against $\Phi^\sharp_s(t)-\Phi^\sharp_s(b)$ gives
+\[
+ \left|\int_a^b w(t)J_s(t)\,\dd t\right|
+ \le Q\left(|w(a)|+\int_a^b|w'(t)|\,\dd t\right).
+\]
+In particular $y(t)=\int_a^t k e^{k(u-t)}J_s(u)\,\dd u$ for
+$k\ge0$ satisfies $y(a)=0$ and $y'=k(J_s-y)$ almost everywhere.
+The weight increases to $k$, so $|y(t)|\le kQ$
+(\lean{MovingGraphRelTemporalWindow}{Sections.window_bound},
+\lean{MovingGraphRelTemporalResponse}{Sections.response},
+\lean{MovingGraphRelTemporalDevice}{Sections.responses}).
 
 At vacuum permittivity the same device admits both neutral
 refinements and the grey radiation tests. For each corrected form
