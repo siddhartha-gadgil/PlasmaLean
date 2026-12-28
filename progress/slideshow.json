@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-28",
- "report": "2026-12-28-progress-139.md",
- "status": "Gross crossings are small on two magnetic tori. Extra radiation imposes a new startup condition.",
+ "report": "2026-12-28-progress-140.md",
+ "status": "With a specified absorption law a paid photon field can close the heat budget in the core.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,19 +105,19 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "Radiation at startup",
-   "title": "How much heat must return?",
-   "lead": "A small current ratio can require large fields. We test the same electron distribution with classical cyclotron emission.",
-   "progress": "On a high-field tube, the same stocks need extra heat or returning radiation immediately after launch.",
-   "boundary": "The actual opacity and energy cost of a nonzero photon field at launch remain open.",
+   "eyebrow": "A radiation budget",
+   "title": "Can absorption cover the loss?",
+   "lead": "An empty radiation field cannot return enough power at launch. A prefilled field can, with a specified grey absorption law.",
+   "progress": "For a growing region around the axis, the signed energy exported per unit volume falls as inverse size.",
+   "boundary": "The absorption rate remains a free parameter. Radiation in the interface layers and a physical heat sink remain open.",
    "metrics": [
     {
-     "value": "2 T",
-     "label": "field floor used in the test"
+     "value": "≤ 0.1 keV",
+     "label": "initial radiation per core electron"
     },
     {
-     "value": "> 1.345",
-     "label": "keV per initial electron per second required near launch"
+     "value": "> 16.30698",
+     "label": "absorbed gain after the extra charge"
     }
    ],
    "cards": [
@@ -135,19 +135,19 @@
     },
     {
      "title": "Heat return",
-     "text": "Initially empty rays with bounded return rates cannot cover the initial deficit.",
+     "text": "Reabsorption leaves a positive residual cooling budget on the inner tube throughout the pulse.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Section currents",
-     "href": "progress.html#the-price-of-small-currents"
+     "label": "Startup cost",
+     "href": "progress.html#a-funded-radiation-field"
     },
     {
-     "label": "Startup budget",
-     "href": "progress.html#a-test-at-two-tesla"
+     "label": "Transport",
+     "href": "progress.html#energy-at-the-boundary"
     },
     {
      "label": "Verification",

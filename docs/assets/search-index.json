@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-28 · The ten-second gain of at least 16.3396 uses prescribed free–free losses. Adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history.",
+    "section": "Evidence updated 2026-12-28 · The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "How much heat must return?",
+    "title": "Can absorption cover the loss?",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "how much heat must return? a small current ratio can require large fields. we test the same electron distribution with classical cyclotron emission. on a high-field tube, the same stocks need extra heat or returning radiation immediately after launch."
+    "text": "can absorption cover the loss? an empty radiation field cannot return enough power at launch. a prefilled field can, with a specified grey absorption law. for a growing region around the axis, the signed energy exported per unit volume falls as inverse size."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,10 +9018,88 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "28 December 2026 — Radiation on a protected volume (N-478)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-radiation-on-a-protected-volume-n-478",
+    "text": "28 december 2026 — radiation on a protected volume (n-478) implementation plan"
+  },
+  {
     "title": "28 December 2026 — A measured transport comparison and a photon startup test (N-476 and N-477)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-a-measured-transport-comparison-and-a-photon-startup-test-n-476-and-n-477",
     "text": "28 december 2026 — a measured transport comparison and a photon startup test (n-476 and n-477) implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Localize the physical field on full backward light cones in the protected tube",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-localize-the-physical-field-on-full-backward-light-cones-in-the-protected-tube",
+    "text": "28 december 2026 — localize the physical field on full backward light cones in the protected tube implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Match the signed periods in the frozen response of the corrected launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-match-the-signed-periods-in-the-frozen-response-of-the-corrected-launch",
+    "text": "28 december 2026 — match the signed periods in the frozen response of the corrected launch implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove causal inventory survival and separate cubic planar feedback",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-causal-inventory-survival-and-separate-cubic-planar-feedback",
+    "text": "28 december 2026 — prove causal inventory survival and separate cubic planar feedback implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Count initial radiation on the measured six-species pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-count-initial-radiation-on-the-measured-six-species-pulse",
+    "text": "28 december 2026 — count initial radiation on the measured six-species pulse implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove funded causal grey transfer on the protected magnetic tube",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-funded-causal-grey-transfer-on-the-protected-magnetic-tube",
+    "text": "28 december 2026 — prove funded causal grey transfer on the protected magnetic tube implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control overshoot in the singular planar opening problem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-overshoot-in-the-singular-planar-opening-problem",
+    "text": "28 december 2026 — control overshoot in the singular planar opening problem implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Continue relative neutral perturbations throughout the plasma",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-continue-relative-neutral-perturbations-throughout-the-plasma",
+    "text": "28 december 2026 — continue relative neutral perturbations throughout the plasma implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify stored light and net boundary transport on each measured subvolume",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-stored-light-and-net-boundary-transport-on-each-measured-subvolume",
+    "text": "28 december 2026 — identify stored light and net boundary transport on each measured subvolume implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Couple compact causal inventories with birth and removal measures",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-couple-compact-causal-inventories-with-birth-and-removal-measures",
+    "text": "28 december 2026 — couple compact causal inventories with birth and removal measures implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound nonlinear phase and field errors in both pressure regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-nonlinear-phase-and-field-errors-in-both-pressure-regions",
+    "text": "28 december 2026 — bound nonlinear phase and field errors in both pressure regions implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound net light transport by area on an interior control volume",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-net-light-transport-by-area-on-an-interior-control-volume",
+    "text": "28 december 2026 — bound net light transport by area on an interior control volume implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the leading nonlinear planar force at a corrected cut",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-leading-nonlinear-planar-force-at-a-corrected-cut",
+    "text": "28 december 2026 — identify the leading nonlinear planar force at a corrected cut implementation plan"
   },
   {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
@@ -9229,9 +9307,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The ten-second gain of at least 16.3396 uses prescribed free–free losses. Adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history.",
+    "section": "The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
     "url": "progress.html",
-    "text": "verified progress the ten-second gain of at least 16.3396 uses prescribed free–free losses. adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history."
+    "text": "verified progress the initial radiation charge preserves an absorbed gain above 16.30698. the radiation model applies on a protected tube. a separate stability estimate controls bulk perturbations."
+  },
+  {
+    "title": "A funded radiation field",
+    "section": "Verified progress",
+    "url": "progress.html#a-funded-radiation-field",
+    "text": "a funded radiation field verified progress"
+  },
+  {
+    "title": "Energy at the boundary",
+    "section": "Verified progress",
+    "url": "progress.html#energy-at-the-boundary",
+    "text": "energy at the boundary verified progress"
+  },
+  {
+    "title": "Perturbations throughout the bulk",
+    "section": "Verified progress",
+    "url": "progress.html#perturbations-throughout-the-bulk",
+    "text": "perturbations throughout the bulk verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Which losses fit the ten-second pulse, 28 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#which-losses-fit-the-ten-second-pulse-28-december-2026",
+    "text": "which losses fit the ten-second pulse, 28 december 2026 verified progress"
   },
   {
     "title": "What the new tests show",
@@ -9260,13 +9374,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {

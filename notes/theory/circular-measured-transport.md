@@ -17,6 +17,8 @@
 | Audit evidence | Circular and full declaration checks at [13cce11a](https://github.com/siddhartha-gadgil/PlasmaLean/tree/13cce11a), covering 48,114 and 112,695 project declarations respectively. |
 | Last updated | 2026-12-28 |
 
+The added results on survival, regional stability and the nonlinear planar limit passed both audits at [dae02717](https://github.com/siddhartha-gadgil/PlasmaLean/tree/dae02717). [N-478](circular-grey-radiation.md) treats the energy exported by a photon field.
+
 ## What is measured
 
 A particle that leaves a cell and comes back once contributes zero to its net export, two to its gross crossing count and one to its count of first exits. The question for C2 is which of these quantities is small over the ten seconds of [N-475](circular-ten-second-device.md). The answer depends on the cell.
@@ -56,6 +58,18 @@ Two realizations on the same zones at the same scale agree outside the moving co
 
 A local check makes the limitation precise. The uncentred charged momentum trace has a [positive threshold for change](../../PlasmaLean/Design/CircularMovingGraphRelStressObstructionAe.lean) depending on the run. At almost every time, for **every** radius $h>0$, each ball of radius $h$ centred on the outer pressure boundary contains a set on which the scalar change exceeds the threshold. Its volume has a common positive lower bound for that time and radius across all centres. This result is compatible with a small volume-normalized global error.
 
+### From inventory bounds to paths
+
+**Compiled Lean extensions.** For a regular domain $V$ strictly inside the wall, set $V_t=\{x\in V:\mathrm{dist}(x,V^c)>c_{\rm light}(b-t)\}$. The [survival bound](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossConeRecord.lean) gives
+$$
+ \int_{V_a}\rho(a)+\int_a^b\int_{V_s} S(s)\,ds\ \le\ \int_V\rho(b).
+$$
+The source is signed and can include electric work in the energy case. The argument uses the static weak balance, including in transition layers. For a closed observation window [the joint clock measure](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossClockMonotone.lean) adjoins past removals and future births at their frozen event times. A [compact representation argument](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossClockChain.lean) gives all one-time laws on one space of causally ordered paths. A path law for the microscopic scattering process would require additional information beyond these marginals.
+
+### Relative perturbations in both pressure regions
+
+[Neutral continuation](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityDevice.lean) allows small, measurable, pointwise relative changes throughout the occupied plasma with zero local charge density and fixed initial field. Initially vacant phase cells remain vacant. On unit balls in light-second coordinates whose centres are farther than thirteen light-seconds from both pressure sheets, [the regional estimate](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityRegional.lean) bounds the squared $L^2$ field error from launch and squared $L^2$ distribution error from the homogeneous reference by $K\delta^2$ for relative amplitude $\delta$. It holds at every time for fields and at almost every time for each species. The constants and permitted radius are fixed before the dilation. This concerns the constructed class of weak solutions. The measured-gain conclusion for odd collar perturbations has stronger hypotheses.
+
 ## Which current is controlled
 
 Maxwell circulation includes displacement current. The [relative estimate](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionFraction.lean) uses the absolute value of the particle current through a meridional section and a nonzero linked winding current $I$. For any requested ratio $\eta>0$ and fixed permittivity, a suitable winding gives a band average below $\eta|I|$ at each time. One section also has pulse-averaged absolute current below this bound. The [mean displacement charge](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionDisplacement.lean) has Lipschitz constant $\eta|I|$. On the selected section its absolutely continuous representative has increments smaller than $10\,{\rm s}\,\eta|I|$ on the pulse. Actual readings agree with this representative on a prescribed countable schedule. This leaves the instantaneous particle current on individual sections open.
@@ -73,7 +87,7 @@ On a [subfamily with close pressure faces](../../PlasmaLean/Design/CircularMovin
 
 ### An auxiliary calculation
 
-With the six launch distributions, free streaming and the source-free planar Maxwell fan, [PlanarResponse.remaining](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarPeriods.lean) gives a nonzero first impulse $t^2 M_{\rm core} I_{\rm shell}/4$ if the two signed intermediate periods agree and are nonzero and the two remaining periods vanish. The weight $M_{\rm core}$ is a positive inverse-energy moment with squared charge weights. This is a **compiled theorem about the auxiliary problem**. Passing it to the curved kinetic release requires period matching and a bound on the nonlinear error.
+With the six launch distributions, free streaming and the source-free planar Maxwell fan, [PlanarResponse.remaining](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarPeriods.lean) gives a nonzero first impulse $t^2 M_{\rm core} I_{\rm shell}/4$ if the two signed intermediate periods agree and are nonzero and the two remaining periods vanish. The weight $M_{\rm core}$ is a positive inverse-energy moment with squared charge weights. This is a **compiled theorem about the auxiliary problem**. [The corrected periods](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarLaunch.lean) now give those cancellations. For a pair of nonlinear planar columns the [strong limit](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarLimit.lean) controls the integrated phase discrepancy from free streaming by $o(t^2)$. The [Lorentz contribution](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarCut.lean), divided by $t^2$, has a right limit at each point of the cut. The integral of these limits recovers the same coefficient and is nonzero. This order of operations avoids an exchange of integration and the limit. The other current moments and passage to the curved release remain open.
 
 ## Scope
 

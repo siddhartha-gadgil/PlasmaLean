@@ -25,7 +25,7 @@ A new constraint appears immediately after launch. At fields above two tesla, th
 
 ## Physical assumptions and prior work
 
-We adopt the **classical single-electron power law** as an additional model assumption. [Condon and Ransom, Essential Radio Astronomy, `5.2, equations 5.37–5.42](https://www.cv.nrao.edu/../../PlasmaLean/Design/CircularMovingGraphRelsransom/web/Ch5.html) give the pitch-angle dependence and its isotropic average. We use [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) central values for the Thomson cross section and vacuum permittivity. The [unit conversion](../../PlasmaLean/Design/CircularMovingGraphRelGyroPower.lean) treats the selected decimal inputs as exact parameters. The algebraic family permits arbitrarily large fields. The classical formula has no claim to validity at every such field.
+We adopt the **classical single-electron power law** as an additional model assumption. [Condon and Ransom, Essential Radio Astronomy, §5.2, equations 5.37–5.42](https://www.cv.nrao.edu/~sransom/web/Ch5.html) give the pitch-angle dependence and its isotropic average. We use [CODATA 2022](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) central values for the Thomson cross section and vacuum permittivity. The [unit conversion](../../PlasmaLean/Design/CircularMovingGraphRelGyroPower.lean) treats the selected decimal inputs as exact parameters. The algebraic family permits arbitrarily large fields. The classical formula has no claim to validity at every such field.
 
 Gross emission and net energy loss differ in the presence of absorption. [Albajar, Bornatici and Engelmann, Nuclear Fusion 42 (2002), 670, DOI 10.1088/0029-5515/42/6/305](https://iopscience.iop.org/article/10.1088/0029-5515/42/6/305) analyze nonlocal transfer, including reabsorption and wall reflectivity, in a different geometry and closure. [N-261](shaped-wall-radiative-pulse.md) tests first scattering on a known electron column. A bound on the chance of scattering supplies no lower bound on heat returned locally. These are motivations for a time-dependent test. We use no escape fraction or absorption coefficient inferred from those studies.
 
@@ -82,6 +82,8 @@ $$
 $$
 There is no term for photons already present. Assume $|K|\le k(\xi)$ with $k$ integrable. A smaller ball inside the open tube has early backward cones contained in a larger ball with $|j|\le J$. Thus [the return bound](../../PlasmaLean/Design/CircularMovingGraphRelPhotonRays.lean) is $|D|\le t J\int k\,d\nu$. On some open interval this is below 0.345. Even allowing $H\le1$ leaves an incompatible energy law. No uniform duration of this deficit over arbitrarily large kernels is asserted.
 
-### Open question Q-44
+### Status of Q-44
 
 Can the pulse support a transfer equation with a nonzero initial photon distribution at a cost included in the initial energy, or can it accommodate a brief change of the thermal trajectory? The obstruction assumes the original trajectory and an initially empty, integrably bounded ray representation. It makes no claim about singular instantaneous responses, general scattering, an externally illuminated plasma or nonlinear stability.
+
+[N-478](circular-grey-radiation.md) constructs a field with nonzero initial energy on the protected tube. It charges that stock and verifies the heat balance for a freely chosen grey absorption law. The question about a physically derived coefficient remains open.

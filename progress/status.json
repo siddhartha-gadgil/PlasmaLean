@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-28",
-  "report": "2026-12-28-progress-139.md",
+  "report": "2026-12-28-progress-140.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Gross crossings are small on two magnetic tori. Extra radiation imposes a new startup condition."
+    "headline": "With a specified absorption law a paid photon field can close the heat budget in the core."
   },
-  "summary": "The ten-second gain of at least 16.3396 uses prescribed free–free losses. Adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history.",
+  "summary": "The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

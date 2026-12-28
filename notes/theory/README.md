@@ -296,6 +296,7 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Ten seconds on one winding with measured transport and moving pressure layers](circular-ten-second-device.md) (N-475). Lean proves calibrated gain at least 16.3396, zero signed transport in the protected cells and immediate magnetic change in the pressure layers.
 - [Transport, perturbations and section currents on the ten-second pulse](circular-measured-transport.md) (N-476). Controls gross crossings on two invariant surfaces and on measured bands. Arbitrarily small cuts rule out a uniform fraction. The conduction estimate uses section averages.
 - [Cyclotron power and radiation at startup](circular-cyclotron-startup.md) (N-477). The pitch-dependent emission law gives an immediate heat requirement above two tesla. An initially dark field with bounded causal return cannot supply it.
+- [Charging the initial light and measuring its escape](circular-grey-radiation.md) (N-478). A paid grey photon field closes the specified heat budget locally. The signed boundary transport per electron falls as inverse size.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
