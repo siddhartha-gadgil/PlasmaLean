@@ -974,6 +974,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakBoxDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterial
 import PlasmaLean.Design.CircularMovingGraphWallFiniteGapMinimum
 import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterialWork
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakZoneDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5406,3 +5407,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.Jdot_div
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.piola_integrable
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.spatial_integrable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_all_zones
