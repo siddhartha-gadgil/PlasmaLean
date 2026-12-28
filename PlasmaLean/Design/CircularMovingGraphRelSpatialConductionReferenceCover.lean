@@ -32,8 +32,8 @@ open scoped Classical
 /-- Data for both the perturbed volume estimate and a lower bound
 on the net winding current. -/
 structure ReferenceCover (K : ℝ≥0) (ρ : ℝ) (i o : CurvedFace) : Prop where
-  inner : Covered K (range i.toTestFace.map)
-  outer : Covered (2*K) (range o.toTestFace.map)
+  inner : PolarCover K (range i.toTestFace.map)
+  outer : PolarCover (2*K) (range o.toTestFace.map)
   clear : ∀ y ∈ range i.toTestFace.map, 3*ρ < dist y (circle 0)
   radial : ∀ y ∈ range o.toTestFace.map, 3*ρ < √(r2 y)
   field : ∀ y ∈ range o.toTestFace.map, 2*ρ < ‖o.X y‖

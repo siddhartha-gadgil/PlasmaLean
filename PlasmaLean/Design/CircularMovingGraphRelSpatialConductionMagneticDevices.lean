@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionScenarios
+public import PlasmaLean.Design.CircularMovingGraphRelPolarCoils
 
 /-! # Retaining the quantitative core field in the covered coil family -/
 
@@ -42,10 +43,10 @@ variable {τ b : ℝ}
 /-- Retain the normalized-field estimate on the axis from the same
 coil realization used to control the conduction ratio. The two geometric
 constants and kinetic preparation are independent of the minimum amplitude. -/
-theorem high_strength_devices (pt : 0 < τ) (pb : 0 < b) :
+theorem polar_devices (pt : 0 < τ) (pb : 0 < b) :
     ∃ (a : Preparation) (K : ℝ≥0) (r : ℝ), 0 < r ∧
       ∀ M : ℝ, ∃ d : Device τ b, d.a = a ∧ CompleteWall d.a pulsePermeability b d.v d.H ∧
-        Shape K r d.v d.H ∧
+        PolarShape K r d.v d.H ∧
         CoreStrength (core d.v.R d.v.z) (d.l⁻¹ • d.v.field d.H) ∧ M < d.l := by
   obtain ⟨a,ha⟩ := sharp_exists
   have zones : ∀ c ∈ Icc (52000:ℝ) 52002, ∃ x : Zone a c 1, ∃ y : Zone a c 0.9,
@@ -56,7 +57,7 @@ theorem high_strength_devices (pt : 0 < τ) (pb : 0 < b) :
     exact ⟨x,y,⟨x.performance,x.vlasov⟩,y.performance,y.vlasov⟩
   obtain ⟨C,hc,hd⟩ := variational_wall_choice pulsePermeability_pos
     (p := 512696.52288) (q := 461426.870592) (by norm_num) (by norm_num) pb
-  obtain ⟨K₀,r,pr,run⟩ := covered_coils pulsePermeability_pos
+  obtain ⟨K₀,r,pr,run⟩ := polar_coils pulsePermeability_pos
     (p := 512696.52288) (q := 461426.870592) (by norm_num) (by norm_num) pt hc hd
   refine ⟨a,K₀,r,pr,?_⟩
   intro M
@@ -73,6 +74,17 @@ theorem high_strength_devices (pt : 0 < τ) (pb : 0 < b) :
   exact ⟨⟨a,ha,zones,K,cp,n,m,ρ,amps,pr,loops,_,rfl,core.2.2.1,l,j,A,B,D,F,v,
     core.2.2.2.2.1,fam,inner,outer,P,u₁,u₂,mk,co.connected.nonempty,
     ⟨e₀,e₁,e₂,pe,e,fst,u,co,co'⟩,vac,i,o,U,V,T,W,Ψ,C,wall,β,var,tr⟩,rfl,core,shape,strength,large⟩
+
+theorem high_strength_devices (pt : 0 < τ) (pb : 0 < b) :
+    ∃ (a : Preparation) (K : ℝ≥0) (r : ℝ), 0 < r ∧
+      ∀ M : ℝ, ∃ d : Device τ b, d.a = a ∧ CompleteWall d.a pulsePermeability b d.v d.H ∧
+        Shape K r d.v d.H ∧
+        CoreStrength (core d.v.R d.v.z) (d.l⁻¹ • d.v.field d.H) ∧ M < d.l := by
+  obtain ⟨a,K,r,pr,h⟩ := polar_devices pt pb
+  refine ⟨a,K,r,pr,?_⟩
+  intro M
+  obtain ⟨d,e,full,p,strength,big⟩ := h M
+  exact ⟨d,e,full,p.1,strength,big⟩
 
 end Conduction
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

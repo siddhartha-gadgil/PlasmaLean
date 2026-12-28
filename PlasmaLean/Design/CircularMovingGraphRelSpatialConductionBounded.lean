@@ -5,7 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 
-public import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionCoverage
+public import PlasmaLean.Design.CircularMovingGraphRelPolarCover
 
 /-! # A cancelling return with a uniform cover carried through the choice of period -/
 
@@ -30,7 +30,7 @@ open Flights
 /-- A realization retaining the chosen physical image. -/
 def BoundedRealization (K : ℝ≥0) {t m M β : ℝ} (S : MetricSheet t m M β)
     (R z : ℝ → ℝ → ℝ) (V : Set Space) (G : Space → Space) (x : ℝ) :=
-  ∃ A c : ℝ → ℝ → ℝ, EmbeddedTorus A c ∧ Covered K (range (torusMap A c)) ∧
+  ∃ A c : ℝ → ℝ → ℝ, EmbeddedTorus A c ∧ PolarCover K (range (torusMap A c)) ∧
     Nonempty (MarkedSeed (torusMap A c) (G ∘ torusMap A c) x β) ∧
     closure (core R z) ⊆ core A c ∧
     Disjoint (range (torusMap A c)) (closure (core R z)) ∧
@@ -43,7 +43,7 @@ def BoundedReturn (K : ℝ≥0) (R z : ℝ → ℝ → ℝ) (V : Set Space) (F G
   ∀ᶠ h : ℝ in 𝓝[>] 0, ∃ x y : ℝ, |x-a| < h ∧ |y-b| < h ∧ x ≠ a ∧
     Irrational x ∧ Irrational y ∧
     (∃ γ : ℝ, 0 < γ ∧ x ∈ retained γ 3 ∧ y ∈ retained γ 3) ∧ ∃ A c : ℝ → ℝ → ℝ,
-    EmbeddedTorus A c ∧ Covered K (range (torusMap A c)) ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
+    EmbeddedTorus A c ∧ PolarCover K (range (torusMap A c)) ∧ AnalyticOnNhd ℝ (torusMap A c) univ ∧
     closure (core R z) ⊆ core A c ∧
     Disjoint (range (torusMap A c)) (closure (core R z)) ∧
     (∀ l : ℝ, 0 < l → FieldTorus (l • G) A c x) ∧

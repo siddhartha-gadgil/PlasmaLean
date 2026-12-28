@@ -86,6 +86,20 @@ def Shape (K : ℝ≥0) (ρ : ℝ) : CoilRequirement :=
     (∀ y ∈ range (torusMap v.S v.w), ρ < √(r2 y)) ∧
     (∀ q, ρ ≤ ‖G q‖)
 
+/-- Both square charts carry the physical azimuth, with a common
+constant chosen independently of the winding strength. -/
+def PolarShape (K : ℝ≥0) (ρ : ℝ) : CoilRequirement :=
+  fun {_} {_} {_} {_ _ _ _} v H => Shape K ρ v H ∧
+    PolarCover (2*K) (range (torusMap v.R v.z)) ∧
+    PolarCover (2*(2*K)) (range (torusMap v.S v.w))
+
+private theorem positive_domain {R z : ℝ → ℝ → ℝ} (pos : ∀ a b, 0 < R a b) :
+    range (torusMap R z) ⊆ domain := by
+  rintro _ ⟨q,rfl⟩
+  change 0 < r2 (torusMap R z q)
+  simpa [r2,Forms.torusMap,cylPoint,mul_pow,← mul_add,cos_sq_add_sin_sq] using
+    sq_pos_of_pos (pos q.1 q.2)
+
 private theorem move_uniform (ref : ReferenceStack i o l μ p q U V D)
     (pρ : 0 < ρ) (cov : ReferenceCover K ρ i o) :
     ∀ᶠ x in 𝓝 (0 : SurfacePair), ∃ Ψ : Space ≃ₜ Space,
@@ -126,10 +140,10 @@ private theorem move_uniform (ref : ReferenceStack i o l μ p q U V D)
 /-- Select the uniform bounds simultaneously with an arbitrary existing
 trace requirement. Nothing about the winding support or its thickness
 is changed after solving the trace equations. -/
-theorem trace_shape {C : CurvedFace → CurvedFace → ℝ → Prop}
+theorem trace_polar {C : CurvedFace → CurvedFace → ℝ → Prop}
     {req : CoilRequirement} (h : ByTracing μ p q C req) (K : ℝ≥0) (pρ : 0 < ρ) (M : ℝ) :
     ByTracing μ p q (fun i o l => C i o l ∧ ReferenceCover K ρ i o ∧ M < l)
-      (fun {_} {l} {_} {_ _ _ _} v H => req v H ∧ Shape K ρ v H ∧ M < l) := by
+      (fun {_} {l} {_} {_ _ _ _} v H => req v H ∧ PolarShape K ρ v H ∧ M < l) := by
   intro i o l U V D T pl ref sel cp inside
   obtain ⟨E,near,ok⟩ := h pl ref sel.1 cp inside
   have cov := sel.2.1
@@ -156,14 +170,29 @@ theorem trace_shape {C : CurvedFace → CurvedFace → ℝ → Prop}
     rw [← range_comp,fi,show Ψ ∘ i.toTestFace.map = _ from funext m₁]
   have a₂ : Ψ '' range o.toTestFace.map = range (torusMap v.S v.w) := by
     rw [← range_comp,fo,show Ψ ∘ o.toTestFace.map = _ from funext m₂]
-  refine ⟨ok v I e fi fo a,?_,sel.2.2⟩
-  unfold Shape
-  rw [← a₁,← a₂]
-  refine ⟨cov.inner.map lip.lipschitzOnWith,cov.outer.map lip.lipschitzOnWith,?_,?_,b⟩
-  · rintro _ ⟨u,hu,rfl⟩
+  have t₁ := cov.inner.relabel (positive_domain ref.pi) lip.lipschitzOnWith
+    ((show Ψ ∘ i.toTestFace.map = _ from funext m₁).trans fi.symm)
+  have t₂ := cov.outer.relabel (positive_domain ref.po) lip.lipschitzOnWith
+    ((show Ψ ∘ o.toTestFace.map = _ from funext m₂).trans fo.symm)
+  refine ⟨ok v I e fi fo a,⟨?_,t₁,t₂⟩,sel.2.2⟩
+  refine ⟨t₁.covered,t₂.covered,?_,?_,b⟩
+  · rw [← a₁]
+    rintro _ ⟨u,hu,rfl⟩
     exact dist u hu
+  rw [← a₂]
   rintro _ ⟨u,hu,rfl⟩
   exact rad u hu
+
+theorem trace_shape {C : CurvedFace → CurvedFace → ℝ → Prop}
+    {req : CoilRequirement} (h : ByTracing μ p q C req) (K : ℝ≥0) (pρ : 0 < ρ) (M : ℝ) :
+    ByTracing μ p q (fun i o l => C i o l ∧ ReferenceCover K ρ i o ∧ M < l)
+      (fun {_} {l} {_} {_ _ _ _} v H => req v H ∧ Shape K ρ v H ∧ M < l) := by
+  intro i o l U V D T pl ref sel cp inside
+  obtain ⟨E,near,ok⟩ := trace_polar h K pρ M pl ref sel cp inside
+  refine ⟨E,near,?_⟩
+  intro j x y A B G H v I e fi fo a
+  obtain ⟨u,b,g⟩ := ok v I e fi fo a
+  exact ⟨u,b.1,g⟩
 
 end Persist.GraphMetric.Conduction
 end PlasmaLean.Circular.Construction.Flow

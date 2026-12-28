@@ -48,11 +48,11 @@ theorem torus_covered {R z : ℝ → ℝ → ℝ} (i : EmbeddedTorus R z) :
 parametrization. The final Lipschitz constant depends only on a cover of
 the central image. This distinction matters when the central coordinates
 depend on the amplitude. -/
-theorem Covered.near {K : ℝ≥0} {R z : ℝ → ℝ → ℝ} (i : EmbeddedTorus R z)
-    (cov : Covered K (range (torusMap R z))) :
+theorem surface_move {R z : ℝ → ℝ → ℝ} (i : EmbeddedTorus R z) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {S w : ℝ → ℝ → ℝ}, EmbeddedTorus S w →
       C1Move (torusMap R z) (torusMap S w) δ →
-      Covered (2*K) (range (torusMap S w)) := by
+      ∃ g : Space → Space, LipschitzOnWith 2 g (range (torusMap R z)) ∧
+        g ∘ torusMap R z = torusMap S w := by
   obtain ⟨δ,pδ,bd⟩ := embedded_bound i one_pos
   refine ⟨δ,pδ,?_⟩
   intro S w o close
@@ -77,9 +77,19 @@ theorem Covered.near {K : ℝ≥0} {R z : ℝ → ℝ → ℝ} (i : EmbeddedToru
     intro x hx y hy
     have d : dist (f x) (f y) ≤ 1 * dist x y := bd f small (x,y) ⟨hx,hy⟩
     exact (dist_add_add_le x (f x) y (f y)).trans (by norm_num; linarith)
+  exact ⟨_,lip,by funext p; simp [hf]⟩
+
+theorem Covered.near {K : ℝ≥0} {R z : ℝ → ℝ → ℝ} (i : EmbeddedTorus R z)
+    (cov : Covered K (range (torusMap R z))) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {S w : ℝ → ℝ → ℝ}, EmbeddedTorus S w →
+      C1Move (torusMap R z) (torusMap S w) δ →
+      Covered (2*K) (range (torusMap S w)) := by
+  obtain ⟨δ,pδ,k⟩ := surface_move i
+  refine ⟨δ,pδ,?_⟩
+  intro S w o close
+  obtain ⟨g,lip,e⟩ := k o close
   have h := cov.map lip
-  rw [← range_comp] at h
-  simpa [Function.comp_def,hf,add_sub_cancel] using h
+  rwa [← range_comp,e] at h
 
 end Persist.GraphMetric.Conduction
 end PlasmaLean.Circular.Construction.Flow

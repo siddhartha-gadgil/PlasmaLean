@@ -38,7 +38,7 @@ theorem Persist.GraphMetric.Conduction.covered_returns (ε : ℝ) (he : 0 < ε) 
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
       SmallInterior p ∧ (∃ θ, WidthPair p θ a) ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
       (∃ γ : ℝ, 0 < γ ∧ ι ∈ retained γ 1) ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      ∃ K₀ : ℝ≥0, Covered K₀ (range (torusMap S w)) ∧
+      ∃ K₀ : ℝ≥0, PolarCover K₀ (range (torusMap S w)) ∧
       ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
       ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
         L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
@@ -58,7 +58,7 @@ theorem Persist.GraphMetric.Conduction.covered_returns (ε : ℝ) (he : 0 < ε) 
   obtain ⟨p,θ,a,b,ι,κ,γ,η,R,z,S,w,hh,hp,vac,ap,i,o,pair,cores,interior,width,in1,in2,ar,as',
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     centered_return_radius ε he small
-  obtain ⟨K₀,cover⟩ := torus_covered o.2.2.2.2.1
+  obtain ⟨K₀,cover⟩ := torus_polar o.2.2.2.2.1
   refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,interior,⟨θ,width⟩,ar,
     ⟨2*γ,by linarith only [in1.1],in1.2.2⟩,as',K₀,cover,?_⟩
   have inside (x) : d.Z x ∈ F.LaunchDomain := sub (self_subset_cthickening _ (mem_range_self x))
@@ -119,14 +119,17 @@ theorem Persist.GraphMetric.Conduction.covered_returns (ε : ℝ) (he : 0 < ε) 
   rw [ax,align] at central
   intro O op inc
   have val' : ∀ q, V (torusMap S w q) = a'.X q := by rw [same]; exact val
-  have basecov : Covered K₀ (range (stripSurface d V Y x)) := by
+  have base : range (stripSurface d V Y x) = range (torusMap S w) := by
     rw [ax,align,range_comp,show range (relabel Z) = univ by
       apply Set.eq_univ_of_forall
       intro q
       exact ⟨(a'.A q,q.2),Prod.ext (left q) rfl⟩,image_univ]
-    exact cover
+  have basecov : PolarCover K₀ (range (stripSurface d V Y x)) := by rwa [base]
+  have bd₀ : range (stripSurface d V Y x) ⊆ domain := by
+    rw [base]
+    exact fun _ h => o.in_domain h
   have ctr := ((pin.2 1 one_pos).self_of_nhds ma).1.1.2.2.2.2.1
-  obtain ⟨ξ,pξ,up⟩ := Covered.near ctr basecov
+  obtain ⟨ξ,pξ,up⟩ := PolarCover.near ctr basecov bd₀
   refine bounded_stack T in2.1 mx my gap pos bd pδ' pD sm (by linarith only [widthD,cap])
     pm' pM' pair' as' o.2.2.2.2.1 a' (by rw [sub_add_cancel]; exact a₂) val' az right left
     rr central sv.1 (sv.2.1.mono (isOpen_thickening.inter op) inter_subset_left)
