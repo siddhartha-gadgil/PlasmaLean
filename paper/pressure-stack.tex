@@ -4969,7 +4969,7 @@ For speed $v<1$, source bound $B$ and planar error $\eta$, the cost
 $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$, then
 width $h$ given $B(\eta)$, then bulk tolerance.
 
-An alternative to (M28) uses only the high momentum mass. The planar
+The Lean proof replaces (M28) by a bound on high momentum mass. The planar
 support radius $P_*$ is independent of $L$ and $Z$
 (\lean{MovingGraphRelDiscrepancyLowPhase}{Coordinates.low_phase}).
 Fix $L\ge P_*$ and a threshold $A\ge P_*$. On each strict prefix
@@ -4988,8 +4988,20 @@ on the tail, with an additional field factor for work
 \lean{MovingGraphRelRetardedTailWork}{work_uniform}).
 Above the source support threshold the source tail is controlled by
 the density tail (\lean{MovingGraphRelRetardedTailSourceUniform}{source_uniform}).
-Combining the directional estimates into (M29) and removing the
-three-dimensional stop remain open in Lean.
+Choose $A$ above the launch, source and planar support radii.
+The low momentum integrals are finite since the species have positive
+mass and hence speed strictly below one on this ball. For each fixed
+$L$, use the preliminary field bound $B_L$ in the high momentum work
+term. Choose the cone mass tolerance so that even after multiplication
+by $B_L$ and the cap-dependent coefficients the tail costs at most one.
+Continuity removes the exceptional times separately at each center.
+The directional estimates and free field bound now control the
+observed field size $D(t)$ by $C(1+\int_0^t D(s)\,ds)$ with $C$
+independent of $L$. Thus Gr\"onwall gives the bound needed in (M29)
+on every strict prefix (\lean{MovingGraphRelRetardedTailField}{Tail.field_uniform},
+\lean{MovingGraphRelRetardedTailPrior}{StoppedRun.prior}).
+The bound $X$ is chosen before $L$, although the index from which
+it holds may depend on $L$ and the prefix.
 
 On a stationary patch sum phase and field $L^2$ errors on
 $B_{r-t}(a)$ as $D_r(t)$. Assume continuous mild differences,
@@ -5174,38 +5186,46 @@ bounds on powers, populations, release and deposition. Thermal phase
 measures, release and deposition match the cells and exterior vacuum
 off interface strips. These data imply passing histories.
 
-\paragraph{A weak pulse on the calibrated winding.}
-For this same coil family, \lean{MovingGraphRelRetardedCoil}{coil_short}
-gives an unsmoothed six-species solution on $[0,S]$, $0<S\le10$.
-Choose $P>P_*$ and measurable radial rates continuous and nonnegative
-off zero with $\nu_i(p)\le M_i/|p|^3$ for $0<|p|\le P+1$.
-One $S$ works for all sufficiently large dilations and every sensor
-radius at least $\max(P,m_\alpha+7000)$
-(\lean{MovingGraphRelRetardedShort}{ShortBurn}). This includes
-$\nu_i(p)=\alpha_i/|p|^3$ with six independent $\alpha_i\ge0$
-(\lean{MovingGraphRelRetardedCubic}{ShortBurn.inverse_cube}).
+\paragraph{A full weak pulse on the calibrated winding.}
+For this same coil family, \lean{MovingGraphRelRetardedCompleteCoil}{GraphMetric.coil_full}
+gives unsmoothed self-consistent six-species transport through $S=10$
+model time units. Fix any six coefficients $\alpha_i\ge0$ for
+$\nu_i(p)=\alpha_i/|p|^3$. For every sufficiently large momentum cap
+$L$, every sensor radius $F\ge\max(L,m_\alpha+7000)$ and then every
+sufficiently large dilation $\Lambda$, the solution exists
+(\lean{MovingGraphRelRetardedCompleteBurn}{CompleteBurn},
+\lean{MovingGraphRelRetardedCompleteCubic}{CompleteBurn.inverse_cube}).
+For general continuous nonnegative rates off zero bounded by
+$M_i/|p|^3$ on the capped ball enlarged by one, the earlier
+\lean{MovingGraphRelRetardedCoil}{coil_short} gives a positive prefix.
 
-Set the kernel radius and angular step to $1/(n+1)$. Stop at ten or
-first contact $P_*+\|q\|_\infty\int_0^t\|E_{\rm obs}\|_\infty=P$
-(\lean{MovingGraphRelCapStopControlled}{ControlledBurn.stopped}).
-By (M8) the field bound $B_P$ ensures every run reaches
-$S=\min\{10,(P-P_*)/(1+\|q\|_\infty B_P)\}>0$
-(\lean{MovingGraphRelRetardedLifetime}{StoppedRun.lifetime},
-\lean{MovingGraphRelRetardedShort}{ControlledBurn.short}).
-At fixed $L$, let $U$ be the continuous $L^2$ Maxwell history,
+Stop the regularized runs at $S$ or first contact
+$Q+\|q\|_\infty\int_0^t\|E_{\rm obs}\|_\infty=L$, with $Q$ the
+initial support allowance. Choose $L>Q+S\|q\|_\infty X$.
+If premature stops persisted at arbitrarily large dilations and
+arbitrarily fine regularizations, extract a sequence of stopping times
+converging to $s>0$ by (M8). On each prefix ending at $t<s$ use $X$,
+then $B_L$ until contact. Passing to the limit gives
+$L\le Q+\|q\|_\infty(tX+(s-t)B_L)$, impossible as $t\uparrow s$.
+Thus at each sufficiently large fixed dilation the approximants
+eventually reach $S$ (\lean{MovingGraphRelRetardedTailFixed}{Prior.survives}).
+Taking a subsequence gives the physical source and both energy laws
+(\lean{MovingGraphRelRetardedCompleteRun}{CompleteRun}).
+
+At fixed dilation $\Lambda$, let $U$ be the continuous $L^2$ Maxwell history,
 $W$ the continuous scalar representative of particle energy including
-rest energy and $D\ge0$ the integrable whole-space cooling.
+rest energy (equal to the phase moment almost everywhere) and $D\ge0$ the integrable whole-space cooling.
 Then $W(t)+\|V(t)\|_2^2/2+\int_0^t D(s)\,ds$ is constant on $[0,S]$
-for both $V=U$ and $V=U+(0,H_L)$
+for both $V=U$ and $V=U+(0,H_\Lambda)$
 (\lean{MovingGraphRelRetardedEnergy}{RawEnergy},
 \lean{MovingGraphRelRetardedCoilEnergy}{CoilEnergy}).
 At large dilation the launch cone stays clear of the conductors.
-Finite propagation and $\operatorname{curl}H_L=0$ there preserve
+Finite propagation and $\operatorname{curl}H_\Lambda=0$ there preserve
 the winding cross term (\lean{MovingGraphRelGlobalEnergyTotal}{WallData.total_energy}).
 
-For $L_n\to\infty$ and translations $y_n/L_n\to z$ a subsequential
+For $\Lambda_n\to\infty$ and $y_n/\Lambda_n\to z$ a subsequential
 launch limit is constant or planar with incident field $H(z)$. Both
-vanish if $|y_n|/L_n$ tends to infinity
+vanish if $|y_n|/\Lambda_n$ tends to infinity
 (\lean{MovingGraphRelCapDynamicsBlowup}{StoppedRun.blowup}).
 Averaging gives local convergence of loss and tested source
 (\lean{MovingGraphRelProductLimitSample}{Sample.loss},
@@ -5233,11 +5253,11 @@ $\langle f(T),\phi(T)\rangle$ on the left
 (\lean{MovingGraphRelRetardedWhole}{WholePulse}).
 At fixed cap a bounded launch discrepancy in a strip of width $d$
 costs $O(d+h)$ at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
-Identifying translated winding limits with the planar solution,
-ten-unit survival and spatial performance in SI remain open in Lean.
-With cooling and isolated storage
-the $O(t/L)$ error preserves both gains above $16$ for large $L$.
-No electrical gain or post-release stability follows.
+The spatial performance transfer in SI units remains open in Lean.
+In the separate paper model with cooling and isolated storage the
+$O(t/\Lambda)$ error preserves both gains above $16$ for large $\Lambda$.
+The weak solution alone implies neither electrical gain nor stability
+of the evolving plasma after release.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
