@@ -7,6 +7,7 @@ module
 public import PlasmaLean.Design.CircularMovingGraphRelWindowCoexist
 public import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
 public import PlasmaLean.Design.CircularMovingGraphRelPlaneCommon
+public import PlasmaLean.Design.CircularMovingGraphRelTemporalDevice
 
 /-! # Simultaneous fixed-resolution transport, current and light estimates -/
 
@@ -47,7 +48,8 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
           ∃ F : ℝ, 4 ≤ F ∧
             ∃ (D : Set Space) (A : ℝ), Grey.ControlVolume σ D A ∧
               ∀ᶠ χ : ℝ in 𝓝[>] 0, 0 < χ ∧ 64*F*χ < 0.1 ∧
-                ∀ᶠ Λ in atTop, Sections.Currents d κ ρ Gyro.epsVac Λ ∧
+                ∀ᶠ Λ in atTop, Sections.Responses d Gyro.epsVac η Λ ∧
+                  Sections.Currents d κ ρ Gyro.epsVac Λ ∧
                   d.MeasuredAt h ρ U Gyro.epsVac η width Λ ∧
                   d.Radiant σ Λ F ∧ d.Assisted σ Λ F ∧ d.Accounted σ Λ F χ A D := by
   obtain ⟨a,κ,ρ,h,U,pr,ph,pu,choose⟩ := fixed_width_family pt pb
@@ -62,6 +64,8 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
   have law : ∀ᶠ Λ in atTop, Sections.Currents d κ ρ Gyro.epsVac Λ := by
     filter_upwards [get] with Λ z using z.2.2.1
   have r := get.mono fun _ z => z.2.2.2
+  have resp : ∀ᶠ Λ in atTop, Sections.Responses d Gyro.epsVac η Λ := by
+    filter_upwards [law,r] with Λ a b using Sections.responses a b.sharp
   obtain ⟨F,pF,_,runs⟩ := Device.radiant_family target (get.mono fun _ z => z.2.1)
   obtain ⟨D,A,w⟩ := Grey.control_volume pσ
   refine ⟨d,ea,big,large,target,full,ten,neutral,neutral.profiles,neutral.performance,neutral.preassigned,burn,n,g,g.with_envelope d,sync,
@@ -74,6 +78,6 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
       (nhdsWithin_le_nhds (s:=Ioi (0:ℝ)))
   filter_upwards [self_mem_nhdsWithin, a.eventually (gt_mem_nhds (by norm_num :
     (0:ℝ) < 0.1))] with χ h k
-  exact ⟨h,k,law.and (r.and (Device.gross_family pσ w (runs.mono fun _ t => ⟨t,t.assisted⟩) h k))⟩
+  exact ⟨h,k,resp.and (law.and (r.and (Device.gross_family pσ w (runs.mono fun _ t => ⟨t,t.assisted⟩) h k)))⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

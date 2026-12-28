@@ -880,6 +880,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSectionThreshold
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorRealize
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinPaired
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityCentral
+import PlasmaLean.Design.CircularMovingGraphRelTemporalDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5050,3 +5051,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Central
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.plateau_of_density
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral_centered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.responses
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.windows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.response
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.window_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.memory_cost
