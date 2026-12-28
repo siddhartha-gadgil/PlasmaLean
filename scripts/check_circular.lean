@@ -945,6 +945,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakFirstColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakPressure
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakExistence
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5289,3 +5290,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.controlled_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.priced_devices
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_ledger
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.priced_peak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_supported
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.SupportedWitnesses.witnesses
