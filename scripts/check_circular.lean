@@ -834,6 +834,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSelected
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarAveraged
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityResolved
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityYield
+import PlasmaLean.Design.CircularMovingGraphRelOnsetScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4860,3 +4861,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.observable
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.events
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.yield_error
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Medium.mean_gap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.boost_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.with_boost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.boost_performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.cold_intensity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Medium.boost_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Medium.boost_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.boost_meter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Radiant.assisted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_assisted

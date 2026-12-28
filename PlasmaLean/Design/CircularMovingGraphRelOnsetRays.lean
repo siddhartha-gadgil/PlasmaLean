@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PlasmaLean contributors
+-/
+module
+public import PlasmaLean.Design.CircularMovingGraphRelOnsetGain
+
+/-! # Empty initial intensity on the actual measured backward cone -/
+
+@[expose] public section
+noncomputable section
+namespace PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
+open Bath.Burn Bath.Burn.Rel Rel.Mild CoilControl
+open Rel.Kernel.Local.Reaction (Parameters)
+open Rel.Transfer (Sensors)
+open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
+open Pulse Cuts PhaseData
+open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
+
+
+open Spatial Stress Forms Contract Design.RationalStellarator PolynomialField
+open Rel.Kernel Vacuum Bath.Burn.Retain MeteredRun
+open scoped NNReal RealInnerProductSpace
+open scoped ContDiff ENNReal
+
+
+namespace Grey
+
+
+/-- The measured source is continued along the particle-free light
+ray with a zero integration constant. -/
+def coldIntensity {W : Set Space} {a : Preparation} {c : ℝ}
+    (r : SI.System W) (x : Zone a c 1) (b t : ℝ) (z v : Space) :=
+  let f := fun s => Device.emitted r x s (z-(t-s) • v)
+  along (fun s => f s / Grey.source x.control b s) f 0 t
+
+end Grey
+
+namespace Device
+
+
+variable {tol : ℝ}
+
+variable {τ b c ε : ℝ} {d : Device τ b}
+
+variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
+    {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
+
+variable {B : Set Space} {lo hi E₀ B₀ Z F : ℝ}
+    {p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B lo hi C Λ}
+    {o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' d.W) 10 ε
+      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol)}
+    {draw : ℝ≥0}
+
+open Conduction
+
+open Grey Bath
+variable {ρ M t χ : ℝ} {G : Space → ℝ}
+
+
+
+/-- Each characteristic from the inner tube encounters exactly the
+measured squared magnetic field throughout its history. Extending
+the field or the initial intensity outside the large tube has no
+effect on these values. -/
+theorem Record.cold_intensity (rec : d.Record p o draw E₀ B₀ Z F r)
+    (env : MagneticEnvelope d ε ρ Λ M G) (pχ : 0 < χ)
+    (ht : t ∈ Icc (0:ℝ) 10) {z : Space} (hz : z ∈ axisTube (ρ/2) Λ)
+    {v : Space} (hv : ‖v‖ ≤ SI.light) :
+    (medium x.control pχ env.continuous).intensity 0 t z v =
+      coldIntensity r.system x χ t z v := by
+  have eq (s) (hs : s ∈ Icc 0 t) :
+      (medium x.control pχ env.continuous).emission s (z - t • v + s • v) =
+        emitted r.system x s (z-(t-s) • v) := by
+    rw [Grey.emitted x.control pχ env.continuous ⟨hs.1,hs.2.trans ht.2⟩,ray_point,emitted,
+      env.agrees r rec.protected_core.undisturbed 0 (by norm_num) _
+        (env.cone.ray t ht s hs z hz v hv)]
+  unfold Medium.intensity Medium.beam coldIntensity
+  apply along_congr ht.1 _ (fun {s} hs => eq s hs)
+  intro s hs
+  dsimp only
+  rw [Grey.rate x.control pχ env.continuous ⟨hs.1,hs.2.trans ht.2⟩,← eq s hs,
+    Grey.emitted x.control pχ env.continuous ⟨hs.1,hs.2.trans ht.2⟩,Grey.source]
+
+end Device
+
+end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
