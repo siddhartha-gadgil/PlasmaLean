@@ -4778,6 +4778,20 @@ same shell state, rates and cap above the common threshold
 tangential magnetic steps. On $t<|z|<Z-t$ the phase is the homogeneous
 state almost everywhere and $E=0$, $B=H(z)$.
 
+For an existing planar realization the field and momentum support
+estimates sharpen if $|H(z)-b|\le D'$ for a constant tangential $b$.
+Subtracting $b$ in the Maxwell energy leaves $E$ and its work
+unchanged. Thus (M6) holds for $E,B-b$ with $D'$ replacing $D$,
+while the particle equation retains the full magnetic field
+(\lean{MovingGraphRelSpatialStabilityPeakCenter}{Tested.offset_energy},
+\lean{MovingGraphRelSpatialStabilityPeakFields}{Kinetic.offset_fields}).
+For a step from $X$ to $Y$ choose their midpoint, so $D'=|X-Y|/2$.
+Only the electric field changes the momentum norm. The corresponding
+reference cap at ten seconds with $D'$ bounds the momentum support
+of each species almost everywhere for $T\le10$
+(\lean{MovingGraphRelSpatialStabilityPeakDriven}{Realization.offset_driven},
+\lean{MovingGraphRelSpatialStabilityPeakColumn}{Coordinates.jump_phase}).
+
 Multiply fuel densities by survival probabilities from integrated
 partner hazards (\lean{MovingGraphRelColumnCellSurvival}{fraction_eq}). Integrate boosted daughter sources with survival
 $e^{-3(t-s)}$ for fast helium and one for neutrons. Electrons and
@@ -6584,8 +6598,8 @@ there, and at interior pulse times the path is then almost surely
 differentiable. Jumps at path-dependent times remain possible
 (\lean{MovingGraphRelSpatialGrossTreeCadlagHistories}{Record.cadlag_histories}).
 \end{proposition}
-The action includes the velocity variance. The result prescribes
-neither pathwise acceleration nor a generator of scattering transitions.
+The action includes the velocity variance. We give the corresponding
+balance in expectation below.
 
 \paragraph{Resolving velocities.}
 For $\delta>0$ cover the closed velocity ball by finitely many
@@ -6739,6 +6753,29 @@ of closed rectangles to identify the Borel measures
 \lean{MovingGraphRelSpatialGrossTreeFrameContinuity}{RegularPaths.continuous_frame},
 \lean{MovingGraphRelSpatialGrossTreeProduct}{RegularPaths.product},
 \lean{MovingGraphRelSpatialGrossTreeFullSlice}{RegularPaths.all_slices}).
+
+\paragraph{Kinetic balance in expectation.}
+For $w=1$ one law per species works for every smooth product
+$G(x,p)=\phi(x)\psi(p)$. Write $\langle G\rangle_t$ for its
+integral over live paths. For any $0\le a\le b\le10$,
+\[
+ \langle G\rangle_b-\langle G\rangle_a
+ =\int_a^b\left(\langle\mathcal L_t G\rangle_t+
+ \int_{E\times B_i} G(x,p)S_i(t,x,p)\,\dd x\,\dd p\right)\dd t .
+\]
+Here $B_i$ is the momentum ball, $S_i$ the signed phase source,
+and $\mathcal L_t G=v_i\cdot\nabla_x G+
+ F_i\cdot\nabla_p G+\nu_i(|p|)\Delta_{\mathbb S^2}G$ uses the
+Lorentz force in momentum units and angular diffusion at fixed radius
+(\lean{MovingGraphRelSpatialGrossTreeGeneratorOperator}{generator_si},
+\lean{MovingGraphRelSpatialGrossTreeGeneratorExpected}{Record.kinetic_balance}).
+Indeed the phase marginals give the drift integral at each time.
+Apply the measured balance first to nonnegative $\psi$, then subtract
+the tests with momentum factors $\psi+\psi^2+1$ and $\psi^2+1$.
+This identity is unconditional. A martingale identity tested against
+the past of the same trajectory remains open
+(\lean{MovingGraphRelSpatialGrossTreeGeneratorPositive}{CadlagHistories.positive_balance},
+\lean{MovingGraphRelSpatialGrossTreeGeneratorExpected}{CadlagHistories.balance}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7465,41 +7502,90 @@ the remaining interval, uniformly in width
 \lean{MovingGraphRelMeridionalBand}{Growing.shifted_inventory},
 \lean{MovingGraphRelMeridionalTail}{passage_tail}).
 
-\paragraph{From a full slab to a sharp section.}
-For $|z|<1$ a separate implication holds. If the displayed average
-with $q=0$ and the ball replaced by all space is at most $B$ along
-widths tending to zero, then
-$\int_0^{10}|J_{c_0z}(t)|\,\dd t\le c_0^2 B$.
-Indeed this integral is lower semicontinuous in the offset.
-Absolute time difference quotients of displacement integrated on
-shorter prefixes give continuous lower bounds converging to the
-integral. Average nearby offsets and use the kinetic formula almost
-everywhere. The factor $c_0^2$ converts transverse area.
-The local estimate alone supplies no uniform full-slab bound
-(\lean{MovingGraphRelMeridianSharpSemicontinuity}{TimeControl.prefix_lowerSemicontinuous},
-\lean{MovingGraphRelMeridianSharpAbsolute}{TimeControl.sharp_frequently}).
-
-\emph{Conditional consequence for every offset.}
-Suppose that for each polar cover bound and clearance $r_0>0$
-one constant $B_0>0$ gives the full-slab bound $B=B_0\Lambda$
-for every prepared device and setting. Require this at sufficiently
-small preparation error and large dilation, for all sufficiently
-small widths per run uniformly over $|z|\le1$
-(\lean{MovingGraphRelMeridianSharpInterface}{Opening.GlobalSlabs}).
-At vacuum permittivity prescribe $\gamma>0$ seconds before choosing
-the winding. Taking
-$\lambda>B_0c_0 d\mu_* /(2\pi r_0^2\gamma)$ gives simultaneously
+\paragraph{Absolute transfer at every fixed offset.}\label{absolutesections}
+At vacuum permittivity fix $\gamma>0$ seconds before choosing
+the winding. For each preparation as on p.~\pageref{weakmeridian}
+there is a positive tolerance such that at all sufficiently large
+scales every metered run within it satisfies
 \[
- \int_0^{10}|J_s(t)|\,\dd t\le c_0^2 B_0\Lambda
- <\gamma|I_{\rm link}|\qquad (|s|<c_0)
+ \int_0^{10}|J_s(t)|\,\dd t<\gamma|I_{\rm link}|
+ \qquad (|s|<c_0).
 \]
-by Corollary~\ref{linkedcurrent}. This would coexist with the
-fixed-width readings and the signed short-time signals on the
-same prepared runs, with the probe-dependent order of choices on
-p.~\pageref{weakmeridian}
-(\lean{MovingGraphRelMeridianSharpBudget}{TimeControl.small_budget},
-\lean{MovingGraphRelMeridianSharpPrepared}{Opening.Prescribed},
-\lean{MovingGraphRelMeridianSharpScenarios}{GraphMetric.ten_second_prescribed_of_slabs}).
+This controls every measurable modulation of magnitude at most one
+and, for $H>0$, bounds the time above current magnitude $H$ by
+$\gamma|I_{\rm link}|/H$. The absolute value is taken after spatial
+integration. The offset is fixed through time. The same device
+admits the neutral surveys on p.~\pageref{neutralrefinement} and
+the grey radiation tests. The prepared runs can retain the
+fixed-width readings and signed cubic signals, with the
+probe-dependent thresholds on p.~\pageref{weakmeridian}
+(\lean{MovingGraphRelBandsDevice}{GraphMetric.ten_second_prescribed},
+\lean{MovingGraphRelBandsDevice}{Device.NeutralTransport.all_surveys},
+\lean{MovingGraphRelMeridianSharpPrepared}{Opening.Prescribed}).
+
+To prove this, fix the polar cover bound and clearance $r_0>0$.
+A constant $B_0$ depending only on these bounds gives
+\[
+ \frac1{2u}\int_0^{10}\int_{|y-z|\le u}
+ |j_{t,y}(c_0x)|\,\dd x\,\dd t \le B_0\Lambda
+ \qquad (|z|\le1).
+\]
+Here $y$ is the second coordinate of $x$. The preparation tolerance
+and a positive upper limit on $u$ precede the dilation threshold
+(\lean{MovingGraphRelBandsGlobal}{Prepared.uniform_slabs},
+\lean{MovingGraphRelBandsGlobal}{Opening.global_slabs}).
+
+Indeed the current is supported in the two pressure collars of
+radius $13$ in model units. On each face the polar cover gives
+four curves of patch centers in $y=0$. For $u\le1$ each point in
+the strip and collar lies in a fixed-radius patch for a set of
+curve parameters of length at least $1/\Lambda$. Project to a
+central meridian and vary the other angular parameter by $1/\Lambda$.
+Fubini bounds the slab average by $\Lambda$ times the sum of the
+integrated patch averages
+(\lean{MovingGraphRelBandsSheets}{Bands.cover},
+\lean{MovingGraphRelBandsScan}{Bands.seen},
+\lean{MovingGraphRelBandsBoth}{full_slab}).
+
+For any sequence with $\Lambda\to\infty$, preparation error
+and $u$ tending to zero and arbitrary offsets in the band, each
+patch eventually satisfies the local bound above. Its positive
+excess tends to zero in integral by dominated convergence. The
+cap-dependent rate bound serves only for domination. Failure of
+uniformity would give a violating sequence with width and error
+at most $1/n$ and $\Lambda\ge n$
+(\lean{MovingGraphRelBandsMean}{Bands.eventual_mean},
+\lean{MovingGraphRelBandsGeometric}{Growing.global_passage},
+\lean{MovingGraphRelBandsUniform}{uniform_strips}).
+
+The integral of $|J_s|$ is lower semicontinuous in $s$.
+Integrated absolute difference quotients of displacement on
+shorter prefixes give continuous lower bounds approaching this
+integral. Average nearby offsets and apply the kinetic formula
+almost everywhere. Converting transverse area gives an upper bound
+$c_0^2 B_0\Lambda$. Thus it suffices in Corollary~\ref{linkedcurrent}
+to take $\lambda>B_0c_0 d\mu_* /(2\pi r_0^2\gamma)$
+(\lean{MovingGraphRelMeridianSharpSemicontinuity}{TimeControl.prefix_lowerSemicontinuous},
+\lean{MovingGraphRelMeridianSharpAbsolute}{TimeControl.sharp_frequently},
+\lean{MovingGraphRelMeridianSharpBudget}{TimeControl.small_budget}).
+
+\emph{Peak criterion.}
+For $|J_s(t)|\le K$ on $0<t<10$, $K\ge0$, the following is
+necessary and sufficient. For almost every $t$ and each $\xi>0$
+there must be arbitrarily close $v>t$, and for each such $v$
+arbitrarily small $b>0$, with
+\[
+ \left|\frac1{2b}\int_{s-b}^{s+b}\int_t^v I_y(a)\,\dd a\,\dd y\right|
+ \le(K+\xi)(v-t).
+\]
+Pass first to zero width and then differentiate the displacement.
+An almost everywhere bound makes the primitive $K$-Lipschitz,
+giving the bound wherever differentiable. The converse uses the
+slack $\xi$. A sufficient absolute slab bound on these intervals
+is $K(v-t)/c_0^2$ in model coordinates. The full-pulse estimate
+gives no such time factor
+(\lean{MovingGraphRelMeridianSharpPeak}{Law.peak_iff},
+\lean{MovingGraphRelMeridianSharpLocal}{peak_from_slabs}).
 
 \paragraph{Time averages and filters.}
 The transfer bound $Q=\eta|I_{\rm link}|$ works
@@ -7518,32 +7604,16 @@ The weight increases to $k$, so $|y(t)|\le kQ$
 \lean{MovingGraphRelTemporalResponse}{Sections.response},
 \lean{MovingGraphRelTemporalDevice}{Sections.responses}).
 
-For any list of $n$ metered runs at the same scale and permittivity
-and any $T>5nQ/9$, one common offset $|s|<c_0$ satisfies, for every run,
-\[
- \int_0^{10}|I_s(t)|\,\dd t=\int_0^{10}|J_s(t)|\,\dd t<T .
-\]
-Indeed the centered slab estimate and Fubini give an offset mean
-at most $5Q/9$. The union of bad sets occupies at most $5nQ/(9T)$
-of the band. This also controls integration against any measurable
-weight of magnitude at most one. The offset can depend on the list.
-The parallel sections here use $|I_{\rm link}|$ and the rotating
-sections above use the individual winding currents
+For the broader class of metered runs at common scale and
+permittivity one offset can serve any finite list of $n$ runs.
+The centered slab estimate and Fubini give offset mean at most
+$5Q/9$ for $\int_0^{10}|I_s|$. For $T>5nQ/9$ the union of bad
+sets occupies at most $5nQ/(9T)$ of the band, leaving a common
+offset where $\int|I_s|=\int|J_s|<T$ for every run
 (\lean{MovingGraphRelSurveyAbsolute}{TimeControl.mass},
 \lean{MovingGraphRelSurveyCommon}{Typical.common}).
-
-At vacuum permittivity the same device admits the neutral surveys
-on p.~\pageref{neutralrefinement} and the grey radiation tests
-(\lean{MovingGraphRelSpatialStabilitySupAllSurveys}{Controlled.all_surveys}).
-For each corrected form
-and each sufficiently short initial interval, canonical runs at
-all sufficiently large scales satisfy the sharp transfer bounds
-and the signed response on p.~\pageref{weakmeridian} for all
-active windings. The local probes on p.~\pageref{pairprobe} also
-coexist with the fixed-width bounds
-(\lean{MovingGraphRelPlaneCommon}{Opening.common_readings},
-\lean{MovingGraphRelWindowCoexist}{Opening.coexist},
-\lean{MovingGraphRelWindowScenarios}{GraphMetric.ten_second_fixed_width}).
+The parallel sections use $|I_{\rm link}|$ and the rotating
+sections use the individual winding currents.
 
 \paragraph{A necessary launch field.}
 Independently of our sufficient choice of $\lambda$, suppose
