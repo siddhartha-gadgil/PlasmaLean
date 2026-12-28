@@ -4893,17 +4893,20 @@ For positive jump steps and sensors covering the momentum cap,
 gives the translated absolute error inequality eventually on each
 shorter prefix. It supplies the physical source for $C_c^1$ comparisons
 and moves jumps onto nonnegative terminal-zero $C_c^2$ tests.
-At fixed comparison smoothing, \lean{MovingGraphRelDiscrepancyFirst}{Prefix.fixed}
-passes this inequality to the limit for admissibly bounded tests as
-the jumps shrink, assuming local $L^1$ field convergence and convergence
-of the launch term. The weighted reaction estimate (M21) is uniform
-in masks and approximants. For matching seeds and uniformly bounded
-launches converging locally in $L^2$, \lean{MovingGraphRelDiscrepancyLaunch}{launch_iterated}
-also shows that the limiting launch cost vanishes as smoothing shrinks.
-For bounded field discrepancy and bounded nonnegative tests on compact
-windows, replacing the comparison gradient by the spatially smoothed
-gradient costs $o(1)$ in the integral
-(\lean{MovingGraphRelDiscrepancyGradient}{gradient_replace}).
+Under the background and response convergence hypotheses,
+\lean{MovingGraphRelDiscrepancyFieldRun}{StoppedRun.bounded_limit}
+gives local $L^1$ convergence of the observed fields to a bounded pair.
+First shrink the jump step at fixed comparison smoothing, using (M21)
+uniformly in masks and approximants. For matching seeds and uniformly
+bounded launches converging locally in $L^2$, the limiting launch cost
+vanishes as smoothing shrinks
+(\lean{MovingGraphRelDiscrepancyLaunch}{launch_iterated}).
+For inverse-cube rates and bounded limiting fields,
+\lean{MovingGraphRelDiscrepancyAbsolute}{Prefix.absolute} gives the
+resulting absolute inequality for each admissible annular test to any
+positive tolerance. The field term retains the spatially mollified
+momentum gradient along arbitrarily fine scales, without assuming
+convergence of the weighted gradients.
 For positive inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$
 by the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
 Angular diffusion cancels the singular electric drift. Inside $|z|<t$
@@ -4925,9 +4928,12 @@ Given exterior vanishing, the ordinary and dyadic mass inequalities
 including the extra cost in (M20), and the retarded field bound (M25),
 \lean{MovingGraphRelColumnWedgePacketSpherical}{Wedge.Packet.spherical_plus}
 gives equality almost everywhere by tangential integration and Osgood
-comparison. Removing the remaining comparison smoothing, establishing
-the mass inequalities, proving exterior vanishing and deriving (M25)
-remain open in Lean.
+comparison. For the exterior comparison with a compact $C^1$ profile
+solving the homogeneous equation, the localized squared source residual
+is bounded by $K\|U-V\|_2^2+C\|E\|^2$ for confined cells under the
+gain estimate (\lean{MovingGraphRelDiscrepancyExteriorCost}{residual_cost}).
+Deriving the mass inequalities from the annular tests, proving exterior
+vanishing and establishing (M25) remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
