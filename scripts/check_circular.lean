@@ -810,6 +810,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticRequirem
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTinyLabels
 import PlasmaLean.Design.CircularMovingGraphRelPhotonEmpty
 import PlasmaLean.Design.CircularMovingGraphRelPhotonDark
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossRoundExposure
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarPeriods
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4741,3 +4743,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.emitted_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Radiation.early
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.dark
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.ball_exposure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.round_exposure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.fan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.impulse_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.remaining
