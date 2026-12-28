@@ -5407,6 +5407,24 @@ identifies the weak limit, so lower semicontinuity gives the claim
 (\lean{MovingGraphRelSpatialStabilityAtTime}{Squared.every},
 \lean{MovingGraphRelSpatialStabilityResolved}{Through.both}).
 
+For the regularized kinetic equation one can also separate the
+electric input. Compare with a homogeneous radial solution $V$ of
+the reaction and controller equation with a compactly supported
+$C^1$ profile. Assume common density and momentum caps. In model
+units, if the initial essential supremum error on $B(b,R)$ is at
+most $a$ and $|E(t,x)|\le e_*e^{\gamma t}$ on $B(b,R-t)$, then
+at every time on this cone the phase error in essential supremum
+is at most $(a+e_*)e^{\gamma t}$ for $\gamma>K+W$.
+Here $K$ bounds the reaction, controller and loss Lipschitz costs
+at the caps and $W$ bounds the charge-weighted momentum derivative of $V$.
+The magnetic force is tangent to the radial profile. Angular mixing
+preserves it and contracts errors, so comparison along flights
+closes the exponential bound for every positive mesh, without
+magnetic smallness. This requires the stated electric envelope
+(\lean{MovingGraphRelSpatialStabilitySupTransfer}{combined_stable},
+\lean{MovingGraphRelSpatialStabilitySupSensitivity}{Benchmark.sensitivity},
+\lean{MovingGraphRelSpatialStabilitySupKinetic}{Sensitivity.kinetic}).
+
 Let $V_i$ be the reference volumes of the two zones, $n_i=1,0.9$
 their densities and $b_i(t)$ their homogeneous cumulative event
 counts per initial electron. Write $Y(t)$ for the integrated event
@@ -6641,8 +6659,37 @@ Thus the squared error tends to zero with the window radius
 (\lean{MovingGraphRelSpatialGrossJoinAction}{Splice.pathAction_gap},
 \lean{MovingGraphRelSpatialGrossJoinCommon}{Complete.comparison_cost},
 \lean{MovingGraphRelSpatialGrossJoinPaired}{Record.paired_limit}).
-The coupling specifies single-time observations. A joint law for
-momentum histories remains open.
+
+Fix any observation time $t$, including either endpoint, and
+positive resolutions $\delta_j\to0$. Couple the active paths $X_j$ using
+one draw of the measured phase mark at $t$. Since joins have no
+atom there, choose radii $r_j\to0$ so that except on mass at most
+$2^{-j}$ the path stays on one live segment within $r_j$ of $t$
+in the pulse. All its chords there have velocity within $2\delta_j$
+of $v_i(p)$. Summability gives almost sure convergence simultaneously
+for all such chord choices. The radii depend on the observation
+time and refinement
+(\lean{MovingGraphRelSpatialGrossJoinTimed}{Splice.timed},
+\lean{MovingGraphRelSpatialGrossJoinSampled}{Record.sampled_limit}).
+
+A separate construction controls fixed time steps across refinements.
+Split the weights recursively into velocity windows to depth $n$
+and glue upwards. For a bounded continuous test $F(t,x,v)$ with
+velocity Lipschitz constant $L$, compare its integral on live paths
+using forward $h$-secants (held position after stopping) with its
+integral against the measured spacetime velocity law. At every
+level $k<n$ the error is at most
+\[
+ 2L\delta_k\int_{I\times E}\rho\,\dd t\,\dd x+
+ 2\|F\|_\infty h C_k .
+\]
+Compare both velocities to the coarse window center, allowing
+the last $h$ of each segment as error. The bound $C_k$ sums segment
+masses through level $k$ with multiplicity, independently of deeper refinements
+(\lean{MovingGraphRelSpatialGrossTreeNarrow}{Basic.narrow},
+\lean{MovingGraphRelSpatialGrossTreeInherit}{Family.inherit},
+\lean{MovingGraphRelSpatialGrossTreeDepth}{Tree.prepare}).
+A joint law for momentum histories remains open.
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7042,15 +7089,66 @@ be shifted, but each still integrates to one. Thus the shell periods cancel afte
 integration and the core coefficient is unchanged
 (\lean{MovingGraphRelSpatialConductionPlanarSectorReference}{BodyMask.traces},
 \lean{MovingGraphRelSpatialConductionPlanarSectorPeriod}{Opening.sector_period}).
-For the same winding normalization write $R_U,R_V$ for integrated
-currents and $D_{U-V}$ for the electric displacement pairing.
-The exact identity
+With the same winding normalization let $R_U,R_V$ be the integrated
+currents and $D_{U-V}$ the displacement pairing. For each $\xi>0$,
+after choosing a sufficiently small preparation tolerance and
+sufficiently large scale, throughout the pulse
 \[
- R_U(t)=R_V(t)-D_{U-V}(t),\qquad |D_{U-V}(t)|\le Ct
+ R_U=R_V-D_{U-V},\qquad
+ |D_{U-V}(t)|\le\int_0^t |R'_U(s)-R'_V(s)|\,\dd s
+ \le |P_*/I_i|(Ct^2+\xi).
 \]
-isolates the normal correction. This estimate alone cannot transfer
-the cubic lower bound to $U$
-(\lean{MovingGraphRelSpatialConductionPlanarSectorCost}{BodyMask.sector_difference}).
+The normal current is bounded on an expanding fan of width $O(t)$.
+This quadratic estimate leaves the cubic signal for an uncorrected
+sector undecided
+(\lean{MovingGraphRelSpatialConductionPlanarSectorCost}{BodyMask.sector_difference},
+\lean{MovingGraphRelSpatialConductionPlanarSectorQuadratic}{Prepared.angular_cost}).
+
+\paragraph{Sharp angular sections.}
+For the full angular mean the normal contribution cancels to leading
+order. Write $e_r=(\cos\theta,\sin\theta,0)$,
+$e_\theta=(-\sin\theta,\cos\theta,0)$ and let $j$ denote the SI
+conduction density. Put
+\[
+ C_\theta(t)=\int_0^\infty\int_{\mathbb R}
+ j(t,re_r+ze_3)\cdot e_\theta\,\dd z\,\dd r,\qquad
+ R_{i,\theta}(h)=\frac{\int_0^h C_\theta(t)\,\dd t}{(\ell/d)I_i}.
+\]
+The cylindrical Jacobian cancels the $1/r$ in $\nabla\phi$.
+Thus the mean of $C_\theta$ over $(-\pi,\pi)$ equals the current
+tested by $m\nabla\phi/(2\pi)$ at every time, with $m$ dilated
+to the device. Dropping $m$ leaves the current unchanged.
+Joint integrability gives the same identity after time integration
+(\lean{MovingGraphRelSpatialConductionPlanarSectorHalf}{Meridian.exact_mean},
+\lean{MovingGraphRelSpatialConductionPlanarSectorMeridian}{Meridian.MeanSignal}).
+
+With the quantifiers on p.~\pageref{weakmeridian} the angular mean
+of $R_{i,\theta}(h)$ satisfies all three estimates for $R_i(h)$.
+Consequently on a set of angles of positive measure
+\[
+ k_i R_{i,\theta}(h)>0,\qquad
+ |R_{i,\theta}(h)|>\tfrac12|k_i|h^3 ,
+\]
+since otherwise the signed mean would miss its strict lower bound.
+This set may depend on the run, $i$ and $h$. The displacement
+identity applies to the compact mean probe only
+(\lean{MovingGraphRelSpatialConductionPlanarSectorSharp}{Meridian.sharp},
+\lean{MovingGraphRelSpatialConductionPlanarSectorMeridian}{Opening.device_mean_meridian}).
+
+To see the cancellation, compare two planar limits on the same face.
+Their radial launches and undisturbed exteriors agree. In the fan
+the incident electric field has no normal component. The leading
+normal response is odd under a half-turn in tangential momentum
+(\lean{MovingGraphRelSpatialConductionPlanarSectorMagnetic}{normalResponse_odd}).
+The induced field is
+$O(t)$, and truncating the integrable scattering tail gives a
+difference of normal column currents $o(t^2)$
+(\lean{MovingGraphRelSpatialConductionPlanarSectorAgreement}{CommonExterior.normal_agreement}).
+Subtract one such column on each face. Its coefficient is the flux
+of $\nabla\phi$ through that face, zero by the divergence theorem
+away from the axis. Hence the uncorrected mean retains $k_i$
+(\lean{MovingGraphRelSpatialConductionPlanarSectorZero}{normal_flux_zero},
+\lean{MovingGraphRelSpatialConductionPlanarSectorRaw}{Growing.raw_reading}).
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -7286,6 +7384,20 @@ The weight increases to $k$, so $|y(t)|\le kQ$
 (\lean{MovingGraphRelTemporalWindow}{Sections.window_bound},
 \lean{MovingGraphRelTemporalResponse}{Sections.response},
 \lean{MovingGraphRelTemporalDevice}{Sections.responses}).
+
+For any list of $n$ metered runs at the same scale and permittivity
+and any $T>5nQ/9$, one common offset $|s|<c_0$ satisfies, for every run,
+\[
+ \int_0^{10}|I_s(t)|\,\dd t=\int_0^{10}|J_s(t)|\,\dd t<T .
+\]
+Indeed the centered slab estimate and Fubini give an offset mean
+at most $5Q/9$. The union of bad sets occupies at most $5nQ/(9T)$
+of the band. This also controls integration against any measurable
+weight of magnitude at most one. The offset can depend on the list.
+The parallel sections here use $|I_{\rm link}|$ and the rotating
+sections above use the individual winding currents
+(\lean{MovingGraphRelSurveyAbsolute}{TimeControl.mass},
+\lean{MovingGraphRelSurveyCommon}{Typical.common}).
 
 At vacuum permittivity the same device admits both neutral
 refinements and the grey radiation tests. For each corrected form
