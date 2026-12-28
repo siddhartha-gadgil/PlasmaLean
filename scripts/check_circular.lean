@@ -771,6 +771,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialCoreBalance
 import PlasmaLean.Design.CircularMovingGraphRelSpatialWallExample
 import PlasmaLean.Design.CircularMovingGraphRelHeatUniform
 import PlasmaLean.Design.CircularMovingGraphRelSpatialTenSeconds
+import PlasmaLean.Design.CircularMovingGraphRelSpatialObstruction
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4469,3 +4470,20 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.anchored_plans
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.ten_seconds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_device
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.pair_ac
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.pair_drift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.electric_part
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.fixed_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.sinc_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.average_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.static_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.static_magnetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.local_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.MaxwellGroup.Obstruction.stationary_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Obstruction.correction_ne
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Obstruction.no_fixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.source_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.orbit_real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.projection
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.projection_of_fixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.magnetic_change
