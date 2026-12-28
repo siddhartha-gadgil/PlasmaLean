@@ -2,7 +2,14 @@
 
 There is a way to retain the angle between the two fields at each interface while making the total toroidal plasma current zero. We put the return current on a second pressure surface. The issue is that its shape must be an invariant torus for the field created at the first step. Moreover the pressure on it has already been prescribed. We use the spacing between the surfaces as a parameter. This is a version of the gluing problem of \cite{ELP} with two additional circulation requirements.
 
-\paragraph{Scope of the formal proof.} Lean verifies the cancelling reference equilibrium, its fixed-wall coercivity at zero exterior pressure, and the finite-coil equilibrium with two interior magnetic tori. The assertion below combining the moved equilibrium with a close exterior magnetic wall and a coercive second variation uses a further manuscript argument. The verified estimate after correction in Section~\ref{coilpulse} allows a finite-dimensional negative family and uses the full exterior.
+\paragraph{Two choices of wall.}
+The proof below follows a magnetic wall through the coil correction.
+That persistence argument is a manuscript proof. Theorem~\ref{tenseconddevice}
+uses a different wall. Lean fixes a conducting surface around the
+reference plasma and proves the ideal estimate for every mode after
+correction (\lean{MovingGraphWallVariationFamily}{coil_wall_variation}).
+The finite negative index of Section~\ref{coilpulse} concerns the
+separate problem on the whole exterior.
 
 \begin{theorem}\label{twostep}
 Fix $p_1>p_2>0$ and a positive current tolerance. For arbitrarily large $L$ there are nested plasma interfaces $\Sigma_1,\Sigma_2$ separating pressures $p_1,p_2,0$, with vacuum magnetic fields in the core, the plasma annulus and the exterior up to the wall. The two sheets carry opposite nonzero net toroidal currents, each smaller in magnitude than the tolerance. Thus a meridian in the intervening annulus detects a small current and one outside the plasma detects zero. The fields on either side of each sheet are independent everywhere.
@@ -4572,9 +4579,8 @@ The bound holds for every compatible ambient $C^1$ pair on the dilated
 device, with $\beta$ unchanged (\lean{MovingGraphWallScaleBurn}{variational_scale}).
 The measured launch counts and pressure integral scale by $L^3$ at
 unchanged core fraction (\lean{MovingGraphWallScaleBurn}{retained_scale}).
-The checked evolution and isometries use the original displacement space.
-Their extension by scaling is a paper argument. The whole-exterior sign
-test remains open.
+For the pulse pressures the scaled linear group on the physical
+domains is verified below. The whole-exterior sign test remains open.
 
 For sufficiently large $L$, the same gap $Lb$ exceeds the measuring
 collar and even the ten-second photon flight distance. The model stores
@@ -4582,7 +4588,10 @@ extracted heat in isolated distributed reservoirs. An insulated lossless
 wall initially at $300$ K then stays there with zero heat flux.
 N-470 prescribes the equilibrium magnetic field throughout the pulse.
 
-\paragraph{Releasing the sheet currents (paper proof).}
+\paragraph{Releasing the sheet currents.}
+We first describe the continuation argument of N-471. The verified
+six-species version below uses the inverse-cube law and the
+calibrated local source.
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5df2967b82c5fdb772283d05d2425d6fab9accd9/notes/theory/circular-maxwell-continuation.md}{N-471, \S\S1--12}
 releases both sheets at zero electric field, maintaining only the winding.
 The winding field obeys weak $\operatorname{div}H=0$ and
@@ -5034,7 +5043,7 @@ With $50$ keV preparation per electron and zero electrical credit,
 absorbed gain exceeds $16.33$
 (\lean{MovingGraphBurnRetainSpatialTransfer}{absorbed_gain}).
 
-\paragraph{Relativistic release.}
+\paragraph{Relativistic release.}\label{relativisticrelease}
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/8525c8e89ff4230c0b1797d071b4d045a886f12d/notes/theory/circular-relativistic-pulse.md}{N-472, \S\S1--8}
 uses $H=\sqrt{m^2+|p|^2}$ and $V=p/H$. Energy $H-m$, pressure
 moment $U=p\cdot V/2$ and diagnostic $m|V|^2/2$ differ. At densities
@@ -5395,9 +5404,9 @@ almost everywhere on $W_\ell\setminus D_{13+t}$
 At fixed momentum cap, let $F_t$ be $E_t$ or $B_t-B_0$ on
 $G=W_\ell$, or $(\Pi_t-\Pi_0)(X,Y)$ on $G=\R^3$ for
 $|X|,|Y|\le1$. In each case
-\[
+\begin{equation}\label{pulseerrors}
  \sup_{0\le t\le10}\ell^{-3}\int_G |F_t|^2\,dx\le C_F/\ell .
-\]
+\end{equation}
 Indeed $|D_{23}|\le M\ell^2$ by the tube estimate. Apply the
 uniform field and momentum bounds there. The constants precede the
 choice of sensors, trajectory and dilation, and the last bound is
@@ -5405,6 +5414,39 @@ uniform in $X,Y$ (\lean{MovingGraphRelSpatialAfterReleaseTube}{MeteredRun.square
 \lean{MovingGraphRelSpatialAfterRelease}{MeteredRun.uniform}).
 This estimates departure from launch during the burn. Continuous
 dependence on perturbed initial data remains open.
+
+The weak force estimate uses the signed momentum flux tensor
+\[
+ \mathcal T_t=\Pi_t+\varepsilon L(E_t)+\mu_{\rm SI}^{-1}L(B_t),
+ \qquad L(Z)=\tfrac12|Z|^2 I-Z\otimes Z
+\]
+(\lean{MovingGraphRelSpatialAfterReleaseFlux}{MeteredRun.fluxSI}).
+It includes both helium populations and excludes free neutrons.
+For $|X|\le1$ and $\psi\in C_c^1(W_\ell)$ with
+$\|\nabla\psi\|_\infty\le1$ in physical coordinates,
+\begin{equation}\label{pulseforce}
+ \ell^{-3}\left|\int_{W_\ell}\mathcal T_t(X,\nabla\psi)\,dx\right|
+ \le C_{\rm f}/\ell .
+\end{equation}
+The integral at launch vanishes by weak equilibrium. Subtract it.
+The integrands agree almost everywhere outside $D_{13+t}$ and
+are uniformly bounded inside
+(\lean{MovingGraphRelSpatialAfterReleaseBalance}{MeteredRun.weak_initial},
+\lean{MovingGraphRelSpatialAfterReleaseForce}{MeteredRun.uniform_force}).
+This is a weak estimate on each time slice.
+
+One may also compare two runs with the same dilated interfaces
+and homogeneous inventories, even with different scattering laws.
+Off $D_{13}$ their six distributions agree almost everywhere.
+Inside, each momentum $L^1$ norm summed over species is bounded by the
+phase ceiling times the measure of the momentum support. Thus
+\[
+ \ell^{-3}\int_{\R^3}\|f(t,x)-\widetilde f(t,x)\|_{L^1_p}^2\,dx
+ \le C/\ell
+\]
+uniformly in time at fixed caps
+(\lean{MovingGraphRelSpatialAfterReleasePhase}{MeteredRun.uniform_phase}).
+This comparison allows distinct weak solutions.
 
 \begin{corollary}\label{persistentpair}
 At sufficiently large dilation both marked analytic magnetic tori
@@ -5488,6 +5530,26 @@ positive surplus $(Q-17589)n(10)$ to the numerator
 \end{proof}
 
 \paragraph{Signed transport between observations.}
+The family of cuts can retain the magnetic surfaces themselves.
+Let $X,Y$ be the dilated cells enclosed by the marked tori,
+$A,O$ the regions enclosed by the pressure faces and $E$ the
+measurement volume including the empty collar. The strict interior
+inclusions give
+\[
+ 0<|X|<|Y|<|A|<|O|<|E| .
+\]
+Choose a regular buffer containing $\overline Y$ with closure in
+$A$ and volume greater than $|A|/2$
+(\lean{MovingGraphRelSpatialAnchoredBuffer}{Markers.buffer}).
+Join successive sweeps from the empty set through $X,Y$, the buffer,
+$A,O$ and $E$. Selecting a cut $U_r$ of volume $r|E|$ along this
+chain can prescribe each of $X,Y,A,O$ exactly at its own label,
+since the four labels are distinct
+(\lean{MovingGraphRelSpatialAnchoredSelector}{Chain.select},
+\lean{MovingGraphRelSpatialAnchoredChain}{nested_anchors}).
+The same grid then works for all the cuts
+(\lean{MovingGraphRelSpatialAnchoredPlans}{Device.anchored_plans}).
+
 In any cut $0<r\le1$ take two times $0\le a\le b\le10$ and
 write $\Delta X=X(b)-X(a)$. Let $J_i$ and $J_H$ be the outward
 number and laboratory energy fluxes integrated over this interval.
@@ -5593,6 +5655,39 @@ for either convention for $V$
 This counts photons at emission. The store assumes local interception
 of the controller output. How to achieve that interception and reset
 the store remains open.
+
+\phantomsection
+\begin{proof}[Proof of Theorem~\ref{tenseconddevice}]\label{deviceproof}
+Select a winding of positive thickness from
+\lean{MovingGraphRelSpatialCanonicalWall}{GraphMetric.coil_canonical}.
+Keep the corrected interfaces, fixed wall and both marked tori
+(\lean{MovingGraphRelSpatialDevice}{device_exists}).
+This gives the ideal evolution at every scale for all positive
+mass densities and pressure-law coefficient
+(\lean{MovingGraphRelSpatialDeviceLaunch}{Device.ideal}).
+
+Fix $A_4$, the two homogeneous histories and $\varepsilon$ in that
+order. After specifying the six diffusion coefficients choose a
+sufficiently large momentum cap $L$. The bounds for
+\eqref{pulseerrors} and \eqref{pulseforce} now have fixed constants.
+Take a sensor radius at least $\max(L,m_\alpha+7000)$.
+For all sufficiently large $\ell$ the marked cuts, the solution
+and the wall separation are available together
+(\lean{MovingGraphRelSpatialDeviceOperating}{Device.operating}).
+Choose $\ell$ above the requested lower bound and large enough
+that all four constants divided by $\ell$ are below the given
+tolerances (\lean{MovingGraphRelSpatialDeviceExperiment}{Device.experiment}).
+
+The plan precedes the choice of electrical draw, and for each draw
+one observer covers every complete run. Choosing the representative
+from Corollary~\ref{persistentpair} retains the kinetic cells.
+The same observation now gives Corollary~\ref{measuredpulse},
+the signed budgets, the insulated wall readings and the energy
+balance for every positive storage margin
+(\lean{MovingGraphRelSpatialDeviceRecord}{Device.observe},
+\lean{MovingGraphRelSpatialDeviceHeat}{Device.heat}).
+The family is nonempty, so any one such run proves existence.
+\end{proof}
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
