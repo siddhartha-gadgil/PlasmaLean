@@ -853,6 +853,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossActionSuperposition
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityControlled
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossMarksRecord
+import PlasmaLean.Design.CircularMovingGraphRelWindowScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4942,3 +4943,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.guard_of_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.phase_observations
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Marks.Law.incompatible
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.count_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.stock_geometry
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.locate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.fixed_width
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.fixed_width_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.coexist
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_fixed_width
