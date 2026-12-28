@@ -25,6 +25,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -41,7 +43,7 @@ open Pulse SheetRun
 
 namespace CompleteRun
 
-variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ)
+variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ tol)
     (g : Every.Traces a.p P masses (charges e) rate 10 L (Λ*R+10) (P.A+10*N)
       d.g (d.run 0).w (d.run 0).u₀ (H ∘ Dilation.back Λ) d.J u)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
@@ -49,7 +51,7 @@ variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s
     (pm : 0 ≤ P.A+10*N) (s₀ : Settings s P M P' L c) (pair : Column.Shared x y M P')
 
 include g wall ch sg pl pm s₀ pair in
-theorem regions (a : b ∉ cthickening 13 (frontier (scaledInner v Λ)))
+theorem regions (start : d.LocalChange) (a : b ∉ cthickening 13 (frontier (scaledInner v Λ)))
     (c : b ∉ cthickening 13 (frontier (scaledOuter v Λ))) (t : ℝ) (ht : t ∈ Icc 0 10) :
     ∀ᵐ w ∂volume.restrict (ball b 1),
       Operation.LocalPiece u x y (scaledInner v Λ) (scaledOuter v Λ) t w := by
@@ -58,7 +60,7 @@ theorem regions (a : b ∉ cthickening 13 (frontier (scaledInner v Λ)))
   have sub : scaledInner v Λ ⊆ scaledOuter v Λ := preimage_mono v.dom.nested
   by_cases i : b ∈ scaledInner v Λ
   · have si : ball b 12 ⊆ scaledInner v Λ := fun w hw => (same_side a w hw).mpr i
-    have l := d.agreement g ch sg pm (s₀.ref pair.inner le_rfl) (inventory x).continuous
+    have l := d.agreement start g ch sg pm (s₀.ref pair.inner le_rfl) (inventory x).continuous
       pair.start.le pair.inner.density (inner_start _ si) j t ht
     filter_upwards [l,ae_restrict_mem measurableSet_ball] with w h hw
     exact ⟨fun _ => h,fun _ n => (n (si (k hw))).elim,fun n => (n (sub (si (k hw)))).elim⟩
@@ -66,7 +68,7 @@ theorem regions (a : b ∉ cthickening 13 (frontier (scaledInner v Λ)))
     disjoint_left.mpr fun w hw r => i ((same_side a w hw).mp r)
   by_cases o : b ∈ scaledOuter v Λ
   · have so : ball b 12 ⊆ scaledOuter v Λ := fun w hw => (same_side c w hw).mpr o
-    have l := d.agreement g ch sg pm (s₀.ref pair.outer le_rfl) (inventory y).continuous
+    have l := d.agreement start g ch sg pm (s₀.ref pair.outer le_rfl) (inventory y).continuous
       pair.start.le pair.outer.density (middle_start _ ni so) j t ht
     filter_upwards [l,ae_restrict_mem measurableSet_ball] with w h hw
     exact ⟨fun m => (disjoint_left.mp ni (k hw) m).elim,fun _ _ => h,
@@ -75,7 +77,7 @@ theorem regions (a : b ∉ cthickening 13 (frontier (scaledInner v Λ)))
     disjoint_left.mpr fun w hw r => o ((same_side c w hw).mp r)
   have r : ReferenceCell _ s P 10 L 0 0 := ReferenceCell.vacuum
     (n:=0) (Λ:=fun _ => Λ) (δ:=d.ε) (k:=d.k) (d.run 0)
-  have l := d.agreement g ch sg pm r continuous_const pair.start.le
+  have l := d.agreement start g ch sg pm r continuous_const pair.start.le
     (fun _ _ _ => ⟨le_rfl,pair.start.le⟩) (vacuum_start ni no) j t ht
   filter_upwards [l,ae_restrict_mem measurableSet_ball] with w h hw
   exact ⟨fun m => (disjoint_left.mp ni (k hw) m).elim,

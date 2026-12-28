@@ -25,6 +25,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -41,7 +43,7 @@ open Pulse SheetRun
 
 namespace CompleteRun
 
-variable (d : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ)
+variable (d : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ tol)
 
 def onPulse (T : ℝ) (Y : Pulse.Exterior.Profile) (i : Fin 6)
     (x : Spacetime) (z : Space) : ℝ :=

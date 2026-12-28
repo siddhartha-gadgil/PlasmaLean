@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 public import PlasmaLean.Design.CircularMovingGraphRelOperationPatchCells
 public import PlasmaLean.Design.CircularMovingGraphRelEveryLocal
+public import PlasmaLean.Design.CircularMovingGraphRelPerturbCollar
 
 /-! # Finite propagation for one fixed winding -/
 
@@ -24,6 +25,8 @@ open Pulse.Discrepancy Pulse.Transport Column.Sheet Planar
 open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
+
+variable {tol : ℝ}
 
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
@@ -47,11 +50,11 @@ abbrev scaledOuter (v : TraceVacuum l j A₀ B₀ D₀ E₀) (Λ : ℝ) :=
 
 namespace CompleteRun
 
-variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ)
+variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ tol)
 
-theorem at_launch (n : ℕ) :
-    ⇑(d.run n).w =ᵐ[ν] particles x y 1 (scaledInner v Λ) (scaledOuter v Λ) := by
-  filter_upwards [(d.run n).initial.2.1] with z h
+theorem base_at_launch (n : ℕ) :
+    ⇑(d.run n).base =ᵐ[ν] particles x y 1 (scaledInner v Λ) (scaledOuter v Λ) := by
+  filter_upwards [(d.run n).nominal.2.1] with z h
   rw [particles]
   split
   · exact h.1 ‹_›
@@ -59,18 +62,33 @@ theorem at_launch (n : ℕ) :
   · exact h.2.1 ⟨‹_›,‹_›⟩
   exact h.2.2 ‹_›
 
-theorem initial_distance
+theorem at_launch (r : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ) (n : ℕ) :
+    ⇑(r.run n).w =ᵐ[ν] particles x y 1 (scaledInner v Λ) (scaledOuter v Λ) :=
+  (r.run n).relative.zero_ae.trans (r.base_at_launch n)
+
+/-- Only a unit collar around either pressure interface can be changed. -/
+def LocalChange : Prop :=
+  ∀ n, Perturb.Near (Perturb.collar v Λ) tol (d.run n).base (d.run n).w
+
+theorem unchanged (r : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ) :
+    r.LocalChange := by
+  intro n
+  rw [(r.run n).relative.zero]
+  exact Perturb.Near.refl _ _ le_rfl
+
+theorem initial_distance (start : d.LocalChange)
+    (clear : closedBall b 13 ⊆ Dilation.back Λ ⁻¹' away v)
     (hit : ∀ z : Phase, z.1 ∈ ball b 12 →
       particles x y 1 (scaledInner v Λ) (scaledOuter v Λ) z = value Y 0 z.2) (n : ℕ) :
     phaseDistance 0 b 12 (d.run n).w Y 0 = 0 := by
   rw [phaseDistance_eq,zero_add]
   apply integral_eq_zero_of_ae
-  filter_upwards [ae_restrict_of_ae (d.at_launch n),
+  filter_upwards [((start n).ball clear).trans (ae_restrict_of_ae (d.base_at_launch n)),
     ae_restrict_mem (measurableSet_ball.prod MeasurableSet.univ)] with z h a
   simp [h,hit z a.1]
 
 /-- No choice of the dilation is made after taking the thin-kernel limit. -/
-theorem agreement
+theorem agreement (start : d.LocalChange)
     (g : Every.Traces a.p P masses (charges e) rate 10 L (Λ*R+10) (P.A+10*N)
       d.g (d.run 0).w (d.run 0).u₀ (H ∘ Dilation.back Λ) d.J u)
     (ch : Continuous H) (sg : Sample.Singular L rate)
@@ -85,8 +103,8 @@ theorem agreement
     exact Eventually.of_forall fun n => (closedBall_subset_closedBall
       (show 12+d.ε n ≤ 13 by linarith [d.le n])).trans clear
   have init : Tendsto (fun n => phaseDistance 0 b 12 (d.run n).w Y 0) atTop (𝓝 0) :=
-    tendsto_const_nhds.congr fun n => (d.initial_distance hit n).symm
-  obtain ⟨Z,lim,close⟩ := StoppedRun.exterior_cone (Λ:=fun _ => Λ) (b:=fun _ => 0)
+    tendsto_const_nhds.congr fun n => (d.initial_distance start clear hit n).symm
+  obtain ⟨Z,lim,close⟩ := StoppedRun.exterior_cone (amp:=fun _ => tol) (Λ:=fun _ => Λ) (b:=fun _ => 0)
     (J:=12) (d:=1) d.run r (by norm_num) le_rfl (d.full.mono fun _ h => h.ge)
     (by norm_num) zero_le_one d.unit d.pos d.thin d.pos a init
   have h : Continuous (H ∘ Dilation.back Λ) := ch.comp (by unfold Dilation.back; fun_prop)

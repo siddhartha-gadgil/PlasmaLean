@@ -786,6 +786,7 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbAmplitude
 import PlasmaLean.Design.CircularMovingGraphRelPerturbDevice
 import PlasmaLean.Design.CircularMovingGraphRelStressObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionDevice
+import PlasmaLean.Design.CircularMovingGraphRelPerturbMeasured
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4591,3 +4592,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.protected_cut
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.controls
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.conduction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.modulated_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.operation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.canonical_operation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.charged_same
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.stress_initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.collar_pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_collar

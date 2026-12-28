@@ -40,8 +40,8 @@ theorem operation (b : LaunchCap.Bounds v H C₀)
     (sg : ∀ d, Sample.Singular d rate) (P : Parameters) (N : ℝ)
     (pm : 0 ≤ P.A+10*N) (he : 0 < ε) (hc : P.c = c) (hq : P.q = 0.01)
     (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9) :
-    ∃ B : ℝ, ∀ᶠ Λ : ℝ in atTop, ∀ {P₀ R : ℝ} {s : Sensors}
-      (r : CompleteRun v H x y (chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ),
+    ∃ B : ℝ, ∀ᶠ Λ : ℝ in atTop, ∀ {P₀ R tol : ℝ} {s : Sensors}
+      (r : CompleteRun v H x y (chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ tol),
       ∃ u : ℝ → Space → Cell,
         Every.Traces a.p P masses (charges (chargeUnit ε)) rate 10 L (Λ*R+10) (P.A+10*N)
           r.g (r.run 0).w (r.run 0).u₀ (H ∘ Dilation.back Λ) r.J u ∧
@@ -54,7 +54,7 @@ theorem operation (b : LaunchCap.Bounds v H C₀)
   obtain ⟨K₀,_,observations⟩ := observed b wall mh pl h (sg L) P N (chargeUnit ε)
   obtain ⟨G,D,_,_,pd,representatives⟩ := Spatial.profiles a.p P L pm
   refine ⟨Operation.ceiling P (P.A+10*N) G K₀ (chargeUnit ε) D,?_⟩
-  filter_upwards [observations] with Λ observedΛ P₀ R s r
+  filter_upwards [observations] with Λ observedΛ P₀ R tol s r
   have m : Measurable (H ∘ Dilation.back Λ) :=
     mh.comp (show Measurable (Dilation.back Λ) by unfold Dilation.back; fun_prop)
   have i : IntegrableOn (H ∘ Dilation.back Λ) (ball 0 (Λ*R+10+1)) :=

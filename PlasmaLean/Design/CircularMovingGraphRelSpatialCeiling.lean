@@ -42,14 +42,14 @@ theorem CompleteRun.field_ceiling (b : LaunchCap.Bounds v H C₀)
     (sg : Pulse.Sample.Singular L rate) (P : Parameters) (N e : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {a : Rel.Kernel.Preparation} {c : ℝ} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
-        {P₀ R : ℝ} {s : Sensors} (r : CompleteRun v H x y e T pt.le P P₀ R N Q L s rate Λ)
+        {P₀ R tol : ℝ} {s : Sensors} (r : CompleteRun v H x y e T pt.le P P₀ R N Q L s rate Λ tol)
         (D : Set Space), ∀ᵐ t ∂volume.restrict (Ioc 0 T),
           Observed.Bound D (H ∘ Dilation.back Λ) K
             (forced (r.run 0).u₀ (fun τ => -r.J τ) t) := by
   obtain ⟨B,_,pb,_,_,k⟩ := StoppedRun.lifetime b wall pt pl h sg P N e
   have pc := b.pos
   refine ⟨max (‖readE‖ * B) (‖readB‖ * B + C₀), by positivity,?_⟩
-  filter_upwards [k] with Λ z a c x y P₀ R s r D
+  filter_upwards [k] with Λ z a c x y P₀ R tol s r D
   rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc.symm]
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
   have m (n : ℕ) (t : ℝ) (ht : t ∈ Icc 0 (r.run n).time) (y : Space) :

@@ -29,8 +29,8 @@ measured thermal system all describe the same pulse. -/
 structure MeteredRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → Space)
     (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9)
     (ε : ℝ) (P : Parameters) (P₀ R N Q L : ℝ) (s : Sensors)
-    (rate : Fin 6 → ℝ → ℝ) (W : Set Space) (C Λ : ℝ) where
-  run : CompleteRun v H x y (Spatial.chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ
+    (rate : Fin 6 → ℝ → ℝ) (W : Set Space) (C Λ : ℝ) (tol : ℝ := 0) where
+  run : CompleteRun v H x y (Spatial.chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ tol
   cells : ℝ → Space → Cell
   traces : Every.Traces a.p P masses (charges (Spatial.chargeUnit ε)) rate 10 L (Λ*R+10)
     (P.A+10*N) run.g (run.run 0).w (run.run 0).u₀ (H ∘ Dilation.back Λ) run.J cells
@@ -45,25 +45,29 @@ structure MeteredRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → Sp
 variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
   {rate : Fin 6 → ℝ → ℝ} {W B : Set Space} {lo hi : ℝ}
 
-def MeteredRun.input (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) :=
+def MeteredRun.input {tol : ℝ} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) :=
   Operation.input r.system a.p P r.cells
 
 /-- A single observation on the full family of certified kinetic trajectories.
 In particular the measurement is independent of any selected witness. -/
 def PulsePlan.Serves (p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ)
     (H : Space → Space) (ε : ℝ) (P : Parameters) (P₀ R N Q L : ℝ)
-    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) : Prop :=
+    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) (tol : ℝ := 0) : Prop :=
   ∀ plant : Plant, plant.Safe →
     ∃ o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' W) 10 ε
-      (MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ), ∀ r,
+      (MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol), ∀ r,
       o.solves r ∧ o.charge r = r.input.state.charge ∧ o.field r = r.system.E ∧
       Passed p.labels.cuts r.input.state.signals r.system.meter p.grid (SI.light*Λ)
         (Cuts.electric p.U ε r.input.state.charge) (o.history r) ∧
       o.kinetics.Matches (o.history r) ∧ Operation.PlantReadings plant (o.history r)
 
+theorem PulsePlan.serves_amplitude (tol : ℝ) (p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ) :
+    p.Serves (v := v) H ε P P₀ R N Q L s rate tol :=
+  p.plant (ε := ε) (fun r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol => r.input)
+    (fun r => r.valid)
+
 theorem PulsePlan.serves (p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ) :
     p.Serves (v := v) H ε P P₀ R N Q L s rate :=
-  p.plant (ε := ε) (fun r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ => r.input)
-    (fun r => r.valid)
+  p.serves_amplitude 0
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

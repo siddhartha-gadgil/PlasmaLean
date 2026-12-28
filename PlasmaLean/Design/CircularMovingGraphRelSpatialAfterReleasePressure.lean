@@ -104,11 +104,26 @@ theorem stress_piece {t : ℝ} (ht : t ∈ Icc 0 10) {z : Space}
     ring
   rw [h.outside o,charged_zero,piecewise_eq_of_notMem _ _ _ o,zero_mul]
 
+theorem charged_same {u v : Cell} (h : Perturb.Same u v) (X Y : Space) :
+    charged u X Y = charged v X Y := by
+  simp only [charged,component_eq,h.stress]
+
 theorem stress_initial :
     ∀ᵐ z ∂volume, ∀ X Y, r.stressSI 0 X Y z = equilibriumStress v (SI.light*Λ) X Y z := by
   have h := r.clear.si.initial
   rw [CompleteRun.scale_preimage,CompleteRun.scale_preimage] at h
-  exact h.mono fun _ hz => r.stress_piece (by constructor <;> norm_num) hz
+  classical
+  have ht : (0:ℝ) ∈ Icc 0 10 := by constructor <;> norm_num
+  filter_upwards [h] with z hz X Y
+  change charged (Operation.restore r.cells 0 z) X Y = _
+  unfold equilibriumStress TraceVacuum.pressure
+  by_cases e : Dilation.back (SI.light*Λ) z ∈ core v.R v.z
+  · rw [charged_same (hz.first e),charged_inventory _ ht,piecewise_eq_of_mem _ _ _ e,mul_one]
+  rw [piecewise_eq_of_notMem _ _ _ e]
+  by_cases o : Dilation.back (SI.light*Λ) z ∈ core v.S v.w
+  · rw [charged_same (hz.second o e),charged_inventory _ ht,piecewise_eq_of_mem _ _ _ o]
+    ring
+  rw [hz.outside o,charged_zero,piecewise_eq_of_notMem _ _ _ o,zero_mul]
 
 theorem stress_off_collar {t : ℝ} (ht : t ∈ Icc 0 10) :
     ∀ᵐ z ∂volume, z ∉ collar v (SI.light*Λ) (SI.light*13) →

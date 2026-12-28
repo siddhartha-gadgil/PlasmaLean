@@ -24,6 +24,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -40,7 +42,7 @@ open Pulse SheetRun
 
 namespace CompleteRun
 
-variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ)
+variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ tol)
     (g : Every.Traces a.p P masses (charges e) rate 10 L (Λ*R+10) (P.A+10*N)
       d.g (d.run 0).w (d.run 0).u₀ (H ∘ Dilation.back Λ) d.J u)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
@@ -48,7 +50,9 @@ variable {pt : (0:ℝ) ≤ 10} (d : CompleteRun v H x y e 10 pt P P₀ R N Q L s
     (pm : 0 ≤ P.A+10*N) (s₀ : Settings s P M P' L c) (pair : Column.Shared x y M P')
 
 include g wall ch sg pl pm s₀ pair in
-theorem microscopic_local : Operation.Local u x y (scaledInner v Λ) (scaledOuter v Λ) 13 := by
+theorem microscopic_local (start : d.LocalChange)
+    (initial : ∀ᵐ z ∂volume, Perturb.InitialPiece (u 0 z) x y
+      (scaledInner v Λ) (scaledOuter v Λ) z) : Operation.Local u x y (scaledInner v Λ) (scaledOuter v Λ) 13 := by
   have cl (t : ℝ) (ht : t ∈ Icc 0 10) : ∀ᵐ w ∂volume,
       w ∉ cthickening 13 (frontier (scaledInner v Λ)) →
       w ∉ cthickening 13 (frontier (scaledOuter v Λ)) →
@@ -57,9 +61,9 @@ theorem microscopic_local : Operation.Local u x y (scaledInner v Λ) (scaledOute
       b ∉ cthickening 13 (frontier (scaledOuter v Λ))}
     have h := patch_cover (D:=D)
       (q:=Operation.LocalPiece u x y (scaledInner v Λ) (scaledOuter v Λ) t)
-      (fun _ m => d.regions g wall ch sg pl pm s₀ pair m.1 m.2 t ht)
+      (fun _ m => d.regions g wall ch sg pl pm s₀ pair start m.1 m.2 t ht)
     exact h.mono fun _ e a c => e ⟨a,c⟩
-  refine ⟨d.initial_piece g,?_,cl⟩
+  refine ⟨initial,?_,cl⟩
   intro t ht
   filter_upwards [cl t ht] with w e h
   exact (e (far_frontier (preimage_mono v.dom.nested) h) (far_frontier (Subset.refl _) h)).outside
@@ -78,6 +82,10 @@ theorem microscopic (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
       fun z hz => Transfer.Window.outer_plateau _ pN F z
         ((mem_closedBall_zero_iff.mp hz).trans fl)⟩
   have sg := (cube_rates pos rfl L).2.2
-  exact Eventually.of_forall fun _ pl r _ g => r.microscopic_local g wall ch sg pl pN s₀ pair
+  refine Eventually.of_forall fun _ pl r _ g =>
+    r.microscopic_local g wall ch sg pl pN s₀ pair r.unchanged ?_
+  filter_upwards [r.initial_piece g] with z hz
+  exact ⟨fun h => by rw [hz.first h]; exact Perturb.Same.refl _,
+    fun h j => by rw [hz.second h j]; exact Perturb.Same.refl _,hz.outside⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

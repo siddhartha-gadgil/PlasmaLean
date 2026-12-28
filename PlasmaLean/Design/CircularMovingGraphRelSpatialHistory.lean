@@ -20,6 +20,8 @@ open Average (Spacetime)
 open Rel.Kernel.Local.Reaction (Parameters)
 open Rel.Transfer (Sensors)
 open scoped ENNReal ContDiff RealInnerProductSpace
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -34,7 +36,7 @@ variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
 
 
 variable {s : Sensors} {Λ : ℝ}
-    (r : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ)
+    (r : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ tol)
 
 namespace CompleteRun
 
@@ -48,7 +50,7 @@ theorem field_history {t : ℝ} (ht : t ∈ Ico 0 T) :
     add_le_add_right (mul_le_mul_of_nonneg_right (r.run n).le (r.run n).source.safe.growth) _
   have init : Tendsto (fun n => (r.run n).u₀) atTop (𝓝 (r.run 0).u₀) :=
     tendsto_const_nhds.congr' (Eventually.of_forall fun n =>
-      (common_launch (P := P) (r.run 0).initial (r.run n).initial).2)
+      (common_launch (P := P) (r.run 0).nominal (r.run n).nominal).2)
   have j := r.sample.global_fields (src := fun n => (r.run n).source.prefix (r.run n).le)
     (M := fun _ => P.A) (N := fun _ => N) (R₀ := Λ * R)
     (δ := r.ε) (p := fun n => (r.run n).pos.le) (D := fun n => (r.run n).D)

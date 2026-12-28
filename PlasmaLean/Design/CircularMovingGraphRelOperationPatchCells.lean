@@ -24,6 +24,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -61,7 +63,7 @@ theorem identify (r : ReferenceCell a s P T L Y V')
   rw [cellsOf,cellOf,dite_eq_left j]
   exact Lp.ext (j.coeFn_toL1.trans a)
 
-variable (d : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ)
+variable (d : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ tol)
 
 /-- The weak limit agrees with the given radial cell on a unit ball if
 all the approximations converge there in the local square integral. -/

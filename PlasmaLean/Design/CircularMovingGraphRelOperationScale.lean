@@ -53,7 +53,7 @@ theorem Local.si (h : Local u z w A O R) :
   have e (t : ℝ) (x : Space) (m : LocalPiece u z w A O t (Dilation.back SI.light x)) :
       LocalPiece (restore u) z w (Dilation.back SI.light ⁻¹' A)
         (Dilation.back SI.light ⁻¹' O) t x := ⟨m.first,m.second,m.outside⟩
-  refine ⟨(j.ae h.initial).mono (e 0),?_,?_⟩
+  refine ⟨(j.ae h.initial).mono (fun _ m => ⟨m.first,m.second,m.outside⟩),?_,?_⟩
   · intro t ht
     rw [closed_scale p]
     exact j.ae (h.exterior t ht)

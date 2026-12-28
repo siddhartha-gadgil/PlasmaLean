@@ -42,12 +42,12 @@ theorem CompleteRun.observed (b : LaunchCap.Bounds v H C₀)
     (sg : Pulse.Sample.Singular L rate) (P : Parameters) (N e : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {a : Rel.Kernel.Preparation} {c : ℝ} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
-        {P₀ R : ℝ} {s : Sensors} (r : CompleteRun v H x y e 10 (by norm_num) P P₀ R N Q L s rate Λ)
+        {P₀ R tol : ℝ} {s : Sensors} (r : CompleteRun v H x y e 10 (by norm_num) P P₀ R N Q L s rate Λ tol)
         (D : Set Space), ∃ d : Observed D (r.run 0).u₀ (H ∘ Dilation.back Λ) r.J K,
           d.Every := by
   obtain ⟨K,pk,m⟩ := CompleteRun.field_ceiling b wall (by norm_num : (0:ℝ) < 10) pl h sg P N e
   refine ⟨K,pk,?_⟩
-  filter_upwards [m] with Λ z a c x y P₀ R s r D
+  filter_upwards [m] with Λ z a c x y P₀ R tol s r D
   exact Observed.of_bound (mh.comp (show Measurable (Dilation.back Λ) by
     unfold Dilation.back; fun_prop)) pk r.whole.continuous (z r D)
 

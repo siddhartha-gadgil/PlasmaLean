@@ -19,6 +19,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -29,7 +31,7 @@ variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
 
 /-- An unsmoothed complete pulse with the simultaneous traces satisfies the
 energy identities with and without the static winding field on the closed interval. -/
-theorem CompleteRun.energy_balance (r : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ)
+theorem CompleteRun.energy_balance (r : CompleteRun v H x y e 10 pt P P₀ R N Q L s rate Λ tol)
     (g : Every.Traces a.p P masses (charges e) rate 10 L (Λ*R+10) (P.A+10*N) r.g
       (r.run 0).w (r.run 0).u₀ (H ∘ Dilation.back Λ) r.J u)
     (ch : Continuous H) (sg : Sample.Singular L rate) :

@@ -33,9 +33,9 @@ open PulseEvents
 
 /-- Measurements refer to the accepted events of this run at every cut
 and time. The mass defect is used only for the literal energy. -/
-structure PulsePlan.Readings
+structure PulsePlan.Readings {tol : ℝ}
     (p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ)
-    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (h : PulseHistory 10) : Prop where
   passed : Passed p.labels.cuts r.input.state.signals r.system.meter p.grid (SI.light*Λ)
     (Cuts.electric p.U ε r.input.state.charge) h
@@ -49,18 +49,18 @@ structure PulsePlan.Readings
 
 def PulsePlan.Quantified (p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ)
     (H : Space → Space) (ε : ℝ) (P : Parameters) (P₀ R N Q L : ℝ)
-    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) : Prop :=
+    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) (tol : ℝ := 0) : Prop :=
   ∀ plant : Plant, plant.Safe →
     ∃ o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' W) 10 ε
-      (MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ), ∀ r,
+      (MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol), ∀ r,
       o.solves r ∧ o.charge r = r.input.state.charge ∧ o.field r = r.system.E ∧
       p.Readings r (o.history r) ∧
       o.kinetics.Matches (o.history r) ∧ Operation.PlantReadings plant (o.history r)
 
-theorem PulsePlan.Accurate.quantified
+theorem PulsePlan.Accurate.quantified {tol : ℝ}
     {p : PulsePlan x y (core v.R v.z) (core v.S v.w) W B lo hi C Λ} {ha : a.Sharp}
-    (m : p.Accurate ha) (z : p.Serves (v:=v) H ε P P₀ R N Q L s rate) :
-    p.Quantified (v:=v) H ε P P₀ R N Q L s rate := by
+    (m : p.Accurate ha) (z : p.Serves (v:=v) H ε P P₀ R N Q L s rate tol) :
+    p.Quantified (v:=v) H ε P P₀ R N Q L s rate tol := by
   intro plant safe
   obtain ⟨o,q⟩ := z plant safe
   refine ⟨o,fun r => ?_⟩

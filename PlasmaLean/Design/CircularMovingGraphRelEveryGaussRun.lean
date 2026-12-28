@@ -22,6 +22,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -40,7 +42,7 @@ variable {s : Sensors} {ε Λ D G K₀ : ℝ} {u : ℝ → Space → Cell}
 /-- Charge from all five charged populations, including fast helium,
 measured by the total electric field on every cut. -/
 theorem CompleteRun.system_gauss
-    (w : CompleteRun v H x y (chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ)
+    (w : CompleteRun v H x y (chargeUnit ε) 10 (by norm_num) P P₀ R N Q L s rate Λ tol)
     (p : Every.Traces a.p P masses (charges (chargeUnit ε)) rate 10 L (Λ*R+10) (P.A+10*N)
       w.g (w.run 0).w (w.run 0).u₀ (H ∘ Dilation.back Λ) w.J u)
     (pm : 0 ≤ P.A+10*N) (sg : Sample.Singular L rate)
@@ -49,7 +51,7 @@ theorem CompleteRun.system_gauss
     (pd : 0 < D) (sd : Sample.Singular D rate) :
     Cuts.Gauss W 10 ε (Operation.input (system o f pd sd p) a.p P u).state.charge
       (system o f pd sd p).E :=
-  Every.si_gauss w.whole p (w.run 0).initial.1 pm w.meas sg he (thermal o f pd sd p)
+  Every.si_gauss w.whole p (w.run 0).prepared pm w.meas sg he (thermal o f pd sd p)
     o ho (system_E o f pd sd p)
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

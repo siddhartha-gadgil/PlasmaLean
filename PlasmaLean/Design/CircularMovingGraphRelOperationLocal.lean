@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 public import PlasmaLean.Design.CircularMovingGraphRelOperationSI
 public import PlasmaLean.Design.CircularMovingGraphRelColumnInventoryBounds
+public import PlasmaLean.Design.CircularMovingGraphRelPerturbInitial
 
 /-! # Microscopic locality for normalized lengths -/
 
@@ -33,7 +34,9 @@ def LocalPiece (u : ℝ → Space → Cell) (z : Zone a c 1) (w : Zone a c 0.9)
 statement applies in metres after restoring the spatial coordinates. -/
 structure Local (u : ℝ → Space → Cell) (z : Zone a c 1) (w : Zone a c 0.9)
     (A O : Set Space) (R : ℝ) : Prop where
-  initial : ∀ᵐ x ∂volume, LocalPiece u z w A O 0 x
+  /-- All six species agree in the number, energy, velocity, momentum and
+  stress readings at launch. The distributions may differ in the collar. -/
+  initial : ∀ᵐ x ∂volume, GraphMetric.Perturb.InitialPiece (u 0 x) z w A O x
   exterior : ∀ t ∈ Icc (0:ℝ) 10, ∀ᵐ x ∂volume, x ∉ cthickening R O → u t x = 0
   clear : ∀ t ∈ Icc (0:ℝ) 10, ∀ᵐ x ∂volume, x ∉ cthickening R (frontier A) →
     x ∉ cthickening R (frontier O) → LocalPiece u z w A O t x

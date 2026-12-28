@@ -19,6 +19,8 @@ open Rel.Transfer (Sensors)
 open scoped NNReal ENNReal RealInnerProductSpace ContDiff
 open Pulse Pulse.Spatial Cuts
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -32,7 +34,7 @@ variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
 namespace CompleteRun
 
 variable {D : Set Space} {duration : (0:ℝ) ≤ 10}
-    (r : CompleteRun v H x y (chargeUnit ε) 10 duration P P₀ R N Q L s rate Λ)
+    (r : CompleteRun v H x y (chargeUnit ε) 10 duration P P₀ R N Q L s rate Λ tol)
     (b : LaunchCap.Bounds v H C₀) (mh : Measurable H)
     (d : Observed D (r.run 0).u₀ (H ∘ Dilation.back Λ) r.J C₁)
 
@@ -63,7 +65,7 @@ theorem canonical_every (h : d.Every) : (r.canonical b mh d).Every := by
   intro t ht
   by_cases n : t = 0
   · subst t
-    filter_upwards [(r.run 0).initial.2.2.1] with z e _
+    filter_upwards [(r.run 0).nominal.2.2.1] with z e _
     simp only [canonical,ite_true,MaxwellGroup.initial,e,Function.comp_apply,
       RelBackground.read_magnetic,RelBackground.read_electric,Pi.sub_apply,sub_add_cancel,and_self]
   simpa only [canonical,ite_eq_right n] using h t ht

@@ -89,7 +89,7 @@ theorem spatial (e : s.Locality p z w A O R) (u : s.Uniform p H) (j : s.Sources 
     (b : Cover A O bad R) (m : envelope H ≤ M) :
     SpatialData (z.reference ha) (w.reference ha) A O W E bad R M (s.signals p) s.meter := by
   obtain ⟨l,r⟩ := max_le_iff.mp m
-  refine ⟨s.local_laws p mw fin j (e.initial.launch E),⟨j.nuclear.timed fin,
+  refine ⟨s.local_laws p mw fin j (e.initial E),⟨j.nuclear.timed fin,
     j.heat.timed fin,j.lightLoss.timed fin,j.other.timed fin,(s.bounded_work p).timed fin⟩,
     ?_,e.profiles b u ha ma mo sub l,densityLimit H,maxSpeed,s.maxCount,?_,
     s.thermal p mw fin ?_,e.readings b u j ha E⟩

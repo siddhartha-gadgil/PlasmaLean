@@ -109,7 +109,9 @@ theorem Initial.launch (e : s.Initial z w A O) (E : Set Space) : s.Launch A O E 
 /-- Finite propagation for the three homogeneous regions. -/
 structure Locality (s : System W) (p : Powers) (z : Zone a c 1) (w : Zone a c 0.9)
     (A O : Set Space) (R : ℝ) : Prop where
-  initial : s.Initial z w A O
+  /-- The SI test needs the measured inventory at launch. Exact homogeneous
+  distributions imply this through `Initial.launch`. -/
+  initial : ∀ E, s.Launch A O E
   exterior : ∀ t ∈ I, ∀ᵐ x ∂volume, x ∉ cthickening R O → s.Vacant t x
   clear : ∀ t, ∀ h : t ∈ I, ∀ᵐ x ∂volume,
     x ∉ cthickening R (frontier A) → x ∉ cthickening R (frontier O) →

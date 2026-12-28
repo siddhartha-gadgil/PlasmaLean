@@ -47,10 +47,7 @@ theorem interior {v : Zone a c N} (h : t ∈ Icc (0:ℝ) 10)
 theorem locality (l : Local (restore u) z w A O R) :
     s.Locality (powers a.p P u) z w A O R := by
   refine ⟨?_,?_,?_⟩
-  · filter_upwards [l.initial] with x h
-    have t : (0:ℝ) ∈ Icc 0 10 := by simp
-    exact ⟨fun m => fixed d t (h.first m),fun m n => fixed d t (h.second m n),
-      fun m => vacant d (h.outside m)⟩
+  · exact GraphMetric.Perturb.launch d l.initial
   · intro t ht
     filter_upwards [l.exterior t ht] with x h m
     exact vacant d (h m)
