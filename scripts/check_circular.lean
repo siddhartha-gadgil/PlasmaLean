@@ -976,6 +976,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteGapMinimum
 import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterialWork
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakZoneDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakCommonFamily
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingPathControlRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5411,3 +5412,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_all_zones
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_common_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.common_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_lorentz
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_controlled
