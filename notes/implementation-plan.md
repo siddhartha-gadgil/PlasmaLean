@@ -8977,6 +8977,12 @@ For a [closed meridional probe](https://github.com/siddhartha-gadgil/PlasmaLean/
 
 The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 52,337 project declarations across 5,967 modules.
 
+### 29 December 2026 — Split a regular control volume with uniform time error in its heat and particle signals
+
+The [partition estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPartition.lean) uses fourth moments of a finite coloring and time regularity of cell integrals. For each measured trajectory and prescribed fraction, a regular subset approximates that fraction of the volume, all three particle counts and [the centered heat](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialStabilitySignalsSI.lean) throughout the pulse. The subset is chosen using the trajectory. A single split does not supply a nested family or an advance choice of the fine cuts.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 52,425 project declarations across 5,978 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
