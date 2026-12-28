@@ -957,6 +957,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakAccuracy
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridPath
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakMatched
 import PlasmaLean.Design.CircularMovingGraphWallFiniteNoExit
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEuler
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5332,3 +5333,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Coercive.exit_price
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Coercive.no_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.fifth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.reference_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_domains
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.MaterialPath.physical
