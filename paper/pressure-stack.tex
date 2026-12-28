@@ -5299,6 +5299,11 @@ The launch fields are unchanged. If each $h_i$ is odd under each
 single momentum coordinate reflection, the launch counts, currents,
 energy, momentum and full stress tensor also agree locally almost
 everywhere.
+
+The evolution can be chosen so that the initial kinetic energy is
+below $50$ keV per initial electron and the calibrated fusion energy
+released inside the original core and shell exceeds $16.398$ times
+that $50$ keV allowance, using the actual electron count.
 \end{proposition}
 \begin{proof}
 Neutrality gives the initial Gauss constraint. The bound
@@ -5364,10 +5369,10 @@ The joint choice is
 \lean{MovingGraphRelSpatialStabilityDevice}{GraphMetric.ten_second_neutral}.
 For the odd case see
 \lean{MovingGraphRelPerturbDevice}{GraphMetric.ten_second_robust}.
-\end{proof}
 
-\paragraph{Uniform estimates for neutral launches.}\label{neutralbounds}
-In Proposition~\ref{angularlaunch} let $|h_i|\le\delta\le\sigma$.
+\smallskip\noindent
+\textit{Uniform estimates and gain.}\label{neutralbounds}
+Let $|h_i|\le\delta\le\sigma$.
 Use light-seconds and consider the initial core and shell separately.
 Measure the squared $L^2$ errors of the electromagnetic field from
 its launch value at every time, and of each of the six distributions
@@ -5391,9 +5396,52 @@ A cover uses $O(\Lambda^3)$ unit balls in the bulk and
 $O(\Lambda^2)$ near the faces, where only a uniform bound is needed
 (\lean{MovingGraphRelSpatialStabilityGeometry}{Stability.geometry},
 \lean{MovingGraphRelSpatialStabilityThrough}{Stability.through}).
-At fixed $\Lambda$ this bound allows error even for $\delta=0$.
-For the gain and transport conclusions below we impose both
-oddness and the support restriction of Theorem~\ref{collarscenarios}.
+For every kinetic trace of this run the sum of the six normalized
+phase errors on either region is at most $6(K\delta^2+M/\Lambda)$
+at \emph{every} time. Approach any time through good times and
+use the common $L^2$ bound. Continuity of the tested moments
+identifies the weak limit, so lower semicontinuity gives the claim
+(\lean{MovingGraphRelSpatialStabilityAtTime}{Squared.every},
+\lean{MovingGraphRelSpatialStabilityResolved}{Through.both}).
+
+Let $V_i$ be the reference volumes of the two zones, $n_i=1,0.9$
+their densities and $b_i(t)$ their homogeneous cumulative event
+counts per initial electron. Write $Y(t)$ for the integrated event
+count through $t$ in the two fixed dilated zones divided by
+$\Lambda^3$, in model units. Uniformly for $0\le t\le10$,
+\[
+ \left|Y(t)-Y_*(t)\right|
+ \le C\sqrt{K\delta^2+M/\Lambda},\qquad
+ Y_*(t)=\sum_i V_i n_i b_i(t).
+\]
+Indeed the gated event rate is Lipschitz in the cell $L^1$ norm
+on the allowed states. Apply Cauchy--Schwarz in capped momentum
+and species, then in space, and integrate in time
+(\lean{MovingGraphRelSpatialStabilityReading}{Stability.reading_lip},
+\lean{MovingGraphRelSpatialStabilityYield}{Stability.yield_error},
+\lean{MovingGraphRelSpatialStabilityRelease}{Both.release}).
+
+Normalize the actual whole-space initial electron count $N$ and
+kinetic energy $H_0$ in keV by the same factor. Both lie within
+relative error $\delta$ of their reference values, with
+$N_*=\sum_i V_i n_i$ and $0<H_{0,*}\le49.316N_*$. Thus for
+$\sigma\le0.001$ we have $0<H_0<50N$. The strict homogeneous
+margin $17589Y_*(10)>16.398\cdot50N_*$ persists upon taking
+$\sigma$ sufficiently small and then $\Lambda$ sufficiently large.
+Consequently
+\[
+ \frac{17589Y(10)}{H_0}>\frac{17589Y(10)}{50N}>16.398 .
+\]
+See \lean{MovingGraphRelSpatialStabilityStartup}{Stability.startup},
+\lean{MovingGraphRelSpatialStabilityRelease}{Stability.target_strict},
+\lean{MovingGraphRelSpatialStabilityAbsorbed}{Yield.absorbed} and
+\lean{MovingGraphRelSpatialStabilityRobust}{GraphMetric.ten_second_neutral_gain}.
+\end{proof}
+
+The finite-size term allows error even for $\delta=0$. This gain
+comparison does not construct the energy supply. The operating and
+transport claims below still use the oddness and support hypotheses
+of Theorem~\ref{collarscenarios}.
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6422,14 +6470,51 @@ on the tail
 (\lean{MovingGraphRelSpatialConductionPlanarReaction}{Opening.reaction_limit},
 \lean{MovingGraphRelSpatialConductionPlanarScatter}{Opening.scatter_limit},
 \lean{MovingGraphRelSpatialConductionPlanarDrive}{Opening.drive_limit}).
-For the two corrected faces, integrating the pointwise right limits
-of the scaled Lorentz terms in meridional arclength gives
-$A_{\rm core}p/4\ne0$
-(\lean{MovingGraphRelSpatialConductionPlanarCut}{Opening.cut_limit},
-\lean{MovingGraphRelSpatialConductionPlanarCut}{Opening.nonzero}).
-This order of operations requires no interchange of limit and
-integration and gives no lower bound for the three-dimensional
-current of Proposition~\ref{meridianflow}.
+
+This coefficient also governs the transverse conduction current.
+At fixed toroidal angle let $J(s,t)$ be the sum for the two faces
+of $\int_{-t}^t j_2(t,x_3)\,\dd x_3$, each weighted by its meridional
+arclength density at poloidal angle $s$. Take a planar launch extending
+at least $22$ units on either side and a sufficiently large momentum
+cap. Test the transverse velocity with a spatial cutoff equal to one
+on $[-11,11]$ and zero outside $[-12,12]$. Outside the fan on this
+support finite speed gives the radial state with vanishing transverse
+moments, including the spatial flux. Thus the integrated source
+gives a continuous representative $J_c(s,t)$ of $J(s,t)$ in time
+(\lean{MovingGraphRelSpatialConductionPlanarLocal}{Opening.local_state},
+\lean{MovingGraphRelSpatialConductionPlanarSignal}{Opening.current_trace},
+\lean{MovingGraphRelSpatialConductionPlanarCurrentPair}{Pair.trace_spec}).
+For nonzero charge,
+\[
+ \lim_{t\downarrow0} J_c(s,t)/t^2=d(s),\qquad
+ \int_0^{2\pi}d(s)\,\dd s=A_{\rm core}p/4=:d_*\ne0 ,
+\]
+by the preceding calculation
+(\lean{MovingGraphRelSpatialConductionPlanarCurrentPair}{Pair.trace_limit},
+\lean{MovingGraphRelSpatialConductionPlanarCut}{Opening.cut_limit}).
+Consequently on each meridian one can select $s$ where every such
+realization satisfies $|J_c(s,t)|>A_{\rm core}|p|t^2/(32\pi)$
+for sufficiently small $t>0$
+(\lean{MovingGraphRelSpatialConductionPlanarSelected}{Opening.current_nonzero}).
+
+One can realize all angles with a common phase bound. Assume in
+addition that the resulting $J$ is jointly measurable up to null
+sets. The integrated current then has a continuous representative
+$\mathcal J$ on $(0,10)$ satisfying
+\[
+ \lim_{t\downarrow0}\mathcal J(t)/t^2=d_*,
+ \qquad \lim_{t\downarrow0}t^{-3}
+ \int_0^{2\pi}\!\int_0^t J(s,u)\,\dd u\,\dd s=d_*/3 .
+\]
+Recover the time representatives by right averages. The common
+bounds on the integrated sources give $|J_c(s,t)|\le Ct^2$,
+so Fubini and dominated convergence apply
+(\lean{MovingGraphRelSpatialConductionPlanarCapped}{Opening.capped_exists},
+\lean{MovingGraphRelSpatialConductionPlanarInstant}{Opening.recovered_bound},
+\lean{MovingGraphRelSpatialConductionPlanarMeridian}{Opening.meridional_current}).
+Existence of a jointly measurable selection remains open, as does
+a lower bound on the three-dimensional current of
+Proposition~\ref{meridianflow}.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6807,10 +6892,45 @@ test but violates the old fixed-price startup identity
 \lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_performance},
 \lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_ne_ledger}).
 
+\paragraph{Starting empty with auxiliary heat.}\label{assistpulse}
+Keep the same opacity and put $q=S(0)$. Write $I_b,L_b$ for the
+intensity and net loss from initial stock $b=0,q$. Keep controlled
+cooling at $C_{\rm ctl}-L_q$. Since the intensity difference along
+a ray is $I_q-I_0=q\exp(-\int_0^t a)$, the heat needed to offset
+the missing return on $V=\ell U'$ is
+\[
+ H=L_0-L_q=a\langle I_q-I_0\rangle_n,\qquad
+ 0\le H\le32M e^{-t/(2\chi)},\qquad
+ \int_0^t H\,\dd s\le64M\chi .
+\]
+These bounds use $q\le32\chi$ and the two bounds on $a$.
+At launch $H=j_e\ge27.6$ keV/s per initial electron almost
+everywhere on $V$
+(\lean{MovingGraphRelOnsetDecay}{Medium.missing},
+\lean{MovingGraphRelOnsetPrice}{Grey.boost_rate},
+\lean{MovingGraphRelOnsetPrice}{Grey.boost_cost},
+\lean{MovingGraphRelOnsetReturn}{Record.boost_launch}).
+
+Take $64M\chi\le0.1$ and raise the auxiliary power cap from zero
+to $10^{20}j\,32M|V|$ watts. Meter the heat on each cut $D$ at
+$10^{20}j\int_{D\cap V} H(t,x)\,\dd x$ watts. Adding equal rates to
+the auxiliary input and loss preserves the thermal balance, and
+the auxiliary energy counts in the gain denominator. The revised
+history satisfies the performance test and the same lower gain
+bound $816.98/50.1$, strict for the full mass defect
+(\lean{MovingGraphRelOnsetLedger}{Booster.transport},
+\lean{MovingGraphRelOnsetSupply}{Booster.price},
+\lean{MovingGraphRelOnsetGain}{Record.boost_performance}).
+The same device admits both preparations
+(\lean{MovingGraphRelOnsetScenarios}{GraphMetric.ten_second_assisted}).
+Shrinking $\chi$ reduces the energy bound while leaving the launch
+power unchanged. Delivery of this heat is assumed.
+
 \paragraph{Stored radiation and signed export.}\label{greyflux}
 For any bounded measurable $D\subset\ell U'$ and
 $0\le u\le t\le10$ put $v=c_0n$,
-$P_n(x)=\int_u^t I(s,x,n)\,\dd s$ and $D_h=D+hv$.
+$P_n(x)=\int_u^t I(s,x,n)\,\dd s$ and $D_h=D+hv$, for either
+initial stock with its corresponding $I,L$.
 The signed outward transfer over the interval is
 \[
  \Phi_D(u,t)=\lim_{h\to0}\frac1h\left\langle
@@ -6844,15 +6964,37 @@ at every point of $D$ the derivative uses only rays of the recorded
 system. Thus the limit is independent of the extension
 (\lean{MovingGraphRelFluxPhysical}{Illuminated.outflow_eq}).
 
-For $u=0$ the sum of the final photon stock, signed export and
-integrated residual cooling $C_{\rm ctl}-L$ is therefore exactly
-$|D|(S(0)+\int_0^t C_{\rm ctl}(s)\,\dd s)$. Adding the homogeneous core
-material energy and free--free emission recovers both preparation
-identities with the photon stock counted once
-(\lean{MovingGraphRelFluxHistory}{Record.radiation_history}).
+We can check both preparations directly against the six species.
+Intersect a measured cut with $\ell U'$ and call the intersection
+$D$. Let $n_D(t)$ count the actual D--T reactions there up to $t$.
+For each positive label the measured count on the cut is $n_D$
+plus the nonnegative count on the remainder
+(\lean{MovingGraphRelStockEvents}{Record.reactions},
+\lean{MovingGraphRelStockEvents}{Record.partition}).
+In joules let $\mathcal E_b$ sum the six kinetic energies at $t$,
+cumulative free--free emission, integrated residual cooling
+$C_{\rm ctl}-L_q$, stored photons and signed export from $0$ to $t$.
+Then with $Q=17589.24788799\ldots$ keV the full mass defect,
+\[
+ \mathcal E_b+10^{20}j|D|(50-k_{\rm th}(0))
+ =10^{20}j|D|\,50+jQn_D(t)+10^{20}j
+ \begin{cases}
+ |D|q,& b=q,\\
+ \displaystyle\int_D\int_0^t H(s,x)\,\dd s\,\dd x,& b=0 .
+ \end{cases}
+\]
+Here $k_{\rm th}(0)$ is the initial total kinetic energy per
+electron in keV. Indeed the protected kinetic moments and reaction
+rates equal the homogeneous ones. Add the radiation identity above
+to their energy balance. The remaining loss difference is zero or
+exactly the metered heating
+(\lean{MovingGraphRelStockBalance}{PhotonCost.kinetic_balance},
+\lean{MovingGraphRelStockCompensation}{PhotonCost.observed_balance}).
+For both preparations see
+\lean{MovingGraphRelStockMeter}{PhotonCost.both_launches}.
 
-Choose a regular reference volume $D$ containing the tube of radius
-$r/4$, with $\overline D\subset U'$ and boundary layer of volume
+For the initially filled case, choose a regular reference volume
+$D$ containing the tube of radius $r/4$, with $\overline D\subset U'$ and boundary layer of volume
 at most $As$ at thickness $0<s\le1$. For $V=\ell D$ and $\ell\ge1$,
 \[
  \frac{|\Phi_V(0,t)|}{|V|}\le
