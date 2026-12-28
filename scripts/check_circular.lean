@@ -950,6 +950,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteIntegral
 import PlasmaLean.Design.CircularMovingGraphWallFiniteLift
 import PlasmaLean.Design.CircularMovingGraphWallFiniteAdvection
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCoercive
+import PlasmaLean.Design.CircularMovingGraphWallFiniteAdmissible
+import PlasmaLean.Design.CircularMovingGraphWallFiniteDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5307,3 +5309,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.charts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.lifts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.coercive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.attained
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.coercive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_minimum
