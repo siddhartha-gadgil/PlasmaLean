@@ -4888,34 +4888,39 @@ errors dominating the absolute errors of the limits. The same holds
 for the centered samples on every shorter prefix
 (\lean{MovingGraphRelDiscrepancySample}{Sample.discrepancy},
 \lean{MovingGraphRelDiscrepancySample}{Weak.prefix}).
-Against any cell obeying the support, density and fuel bounds,
-\lean{MovingGraphRelColumnSheetCellsCompare}{Coordinates.comparison_any}
-gives (M21) for the rotated solution, a weighted $L^1$ reaction estimate
-uniform in $\epsilon$. For a regularized pulse with positive jump step,
-\lean{MovingGraphRelDiscrepancyComparison}{Comparison.actual}
-gives the absolute error inequality at every translated center on
-each prefix satisfying the density and fuel bounds, momentum cap,
-sensor plateau and prescribed alpha gate. It supplies the physical
-source for all $C_c^1$ comparisons and moves the jumps onto nonnegative
-$C_c^2$ tests vanishing from the terminal time onward, without radial
-symmetry. On shorter prefixes, local $L^1$ field convergence and the
-inverse-cube rate bound give convergence of the drift and jump pairings
-as the step vanishes (\lean{MovingGraphRelDiscrepancyAction}{Weak.centered_action}).
+For positive jump steps and sensors covering the momentum cap,
+\lean{MovingGraphRelDiscrepancyRun}{StoppedRun.eventually_comparison}
+gives the translated absolute error inequality eventually on each
+shorter prefix. It supplies the physical source for $C_c^1$ comparisons
+and moves jumps onto nonnegative terminal-zero $C_c^2$ tests.
+By (M21) the weighted reaction error is controlled by the phase error
+uniformly in masks and approximants
+(\lean{MovingGraphRelDiscrepancyReactionSample}{sample_bound}).
+Local $L^1$ field convergence and the inverse-cube bound give convergence
+of the drift and jump pairings
+(\lean{MovingGraphRelDiscrepancyAction}{Weak.centered_action}).
+For bounded field discrepancy and bounded nonnegative tests on compact
+windows, replacing the comparison gradient by the spatially smoothed
+gradient costs $o(1)$ in the integral
+(\lean{MovingGraphRelDiscrepancyGradient}{gradient_replace}).
 For positive inverse-cube scattering correct $w=(\epsilon^2+|p|^2)^{-1}$
 by the factor $1-\chi q w\,p\cdot E^*/\nu$, with $\chi=1$ near zero.
 Angular diffusion cancels the singular electric drift. Inside $|z|<t$
 the physical planar operator applied to this probe is $O(w)$ for
 field smoothing widths $0\le h\le\epsilon$ on the prescribed punctured
 ball (\lean{MovingGraphRelColumnWedgeLaw}{Wedge.Setup.actual}).
-Under (M23) the gradient cost against bounded densities grows only
-logarithmically (\lean{MovingGraphCompensated}{integrated}).
+Under the bounds of (M23), differentiating the corrected test $\zeta_\epsilon$ also costs
+$A\int|\nabla_p\zeta_\epsilon|m_s\,dp\le C A(1+\log(1/\epsilon))$
+for field discrepancy $A$ and bounded phase error $m_s$
+(\lean{MovingGraphCompensated}{integrated}). This is the extra
+$A\ell_\epsilon$ term in (M20).
 
-\lean{MovingGraphConeGradientLaw}{Cone.spherical_smoothed} integrates
-the mollified gradients against the peak in the normal direction,
-dispensing with sliced derivative measures. Tangential integration and
-Osgood comparison give equality almost everywhere conditional on the
-ordinary and dyadic local inequalities, wedge support, cutoff comparison
-and retarded field bound. For the local inequalities a radial mask
+\lean{MovingGraphRelColumnWedgePacketCone}{Wedge.Packet.spherical}
+gives equality almost everywhere by tangential integration and Osgood
+comparison given wedge support, the ordinary and dyadic mass inequalities
+and a retarded field bound. Its current gradient budget covers the
+mollified density derivative. Applying it here requires extending the
+dyadic law to include the extra test derivative cost. For the local inequalities a radial mask
 commutes with rotations and the force error is $O(b^2)$ at inner radius
 $b$ under the boundedness and integrability hypotheses of
 \lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
