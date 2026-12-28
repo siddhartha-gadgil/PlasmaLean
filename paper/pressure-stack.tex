@@ -4735,9 +4735,21 @@ $[0,\tau]\times B(\gamma(0),2\tau+3)$. With free electric field
 bounded by $V$, the cone estimate gives a work budget
 $B_0+\tau(2V+Z)+1$. The error threshold may depend on $v$,
 the winding and stopping cap, while $Z$ is independent of all
-three. Finding the translates and controlling $V$ uniformly remain
-open (\lean{MovingGraphRelRetardedTailBudget}{Tail.Budget},
+three (\lean{MovingGraphRelRetardedTailBudget}{Tail.Budget},
 \lean{MovingGraphRelSpatialStabilityPeakIntegrated}{path_price}).
+
+The translates exist under a compactness hypothesis. Let durations
+approach $S$ from below. On each proper prefix, along every subsequence
+and after arbitrary spatial translations, assume further local
+$L^1$ convergence of the fields and phase density with limiting
+electric field bounded by $B$ and limiting momentum support inside
+the comparison radius. Translation continuity and averaging over a
+small ball then give a translate with $B_0=\tau B+1$. Use the field
+cap on the short final interval. The resulting eventual budget is
+$S(B+2V+Z)+3$. The local convergence and free field hypotheses
+still have to be checked for this application
+(\lean{MovingGraphRelSpatialStabilityPeakNearby}{Resolved.nearby},
+\lean{MovingGraphRelSpatialStabilityPeakResolved}{resolved_price}).
 
 For the angular laws of N-471, \S\S1,12, that note obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -5539,7 +5551,7 @@ and species, then in space, and integrate in time
 \lean{MovingGraphRelSpatialStabilityYield}{Stability.yield_error},
 \lean{MovingGraphRelSpatialStabilityRelease}{Both.release}).
 
-Normalize the actual whole-space initial electron count $N$ and
+\label{yieldratio}Normalize the actual whole-space initial electron count $N$ and
 kinetic energy $H_0$ in keV by the same factor. Both lie within
 relative error $\delta$ of their reference values, with
 $N_*=\sum_i V_i n_i$ and $0<H_{0,*}\le49.316N_*$. Thus for
@@ -6857,11 +6869,33 @@ be initial stock plus births, $B$ final stock plus removals and
 $M$ occupation in time, position and momentum. Splitting the
 source into positive and negative parts gives the forward equation
 above for smooth tensor tests. One pair $P,Q$ works for all tests
-and input weights on that interval. A common path law realizing
-these conditional balances across intervals remains open
+and input weights on that interval
 (\lean{MovingGraphRelSpatialGrossTreeCouplingSources}{Kinetic.incoming},
 \lean{MovingGraphRelSpatialGrossTreeCouplingMeasured}{Kinetic.forward},
 \lean{MovingGraphRelSpatialGrossTreeCouplingRecord}{Record.kinetic_slab}).
+
+Disintegrate $P,Q$ over $A$ into a terminal probability $K_x$
+and finite occupation measure $H_x$. For each smooth tensor test
+the generator identity holds for almost every input $x$, with a
+possibly test-dependent exception. Both measures lie in the future
+light cone of $x$. Indeed for spatial directions $v$ the functions
+$\exp(\lambda(v\cdot X-(c_0|v|+1)t))$, $\lambda\ge1$, have
+generator at most their negative. Let $\lambda$ grow and use a
+countable dense family of $v$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingIndexed}{Record.kinetic_kernels},
+\lean{MovingGraphRelSpatialGrossTreeCouplingConditional}{Conditional.dynkin},
+\lean{MovingGraphRelSpatialGrossTreeCouplingFibre}{Conditional.support}).
+
+Writing $t_x$ for input time, for almost every $x$ simultaneously
+for all Borel time sets $U$,
+\[
+ H_x\{y:t_y\in U\}=\int |U\cap(t_x,t_y]|\,\dd K_x(y).
+\]
+Test with primitives of the time monomials. The moments determine
+the measure on the compact interval by
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Probability/Moments/CompactDeterminacy.lean}{Tau Ceti's moment determinacy theorem}.
+Consistency on one path space across intervals remains open
+(\lean{MovingGraphRelSpatialGrossTreeCouplingClockExact}{Conditional.time_windows}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7732,29 +7766,31 @@ everywhere outside both $13c_0$ collars at each time
 (\lean{MovingGraphRelSpatialConductionPlanarPrepared}{Opening.Prepared},
 \lean{MovingGraphRelSpatialMeter}{MeteredRun}).
 
-\emph{One run for currents and surveys.}\label{jointcurrent}
-Choose the probes and a sufficiently short sampling time as on
-p.~\pageref{weakmeridian}. One positive launch tolerance then works
-at all sufficiently large scales. Throughout the relative neutral
-ball one run per launch and one SI system per trace serve all
-surveys on p.~\pageref{neutralrefinement}. For the original launch
-and changes confined to the two one-light-second layers preserving
-each species' local number, both energy moments, momentum, velocity
-and stress, these same data also give the current bounds and
-short-time signals. Every allowed positive tolerance admits a
-distinct launch
-(\lean{MovingGraphRelSimultaneousDevice}{GraphMetric.ten_second_combined},
-\lean{MovingGraphRelSimultaneousReport}{Stability.Combined},
-\lean{MovingGraphRelSimultaneousCollar}{changed_launch}).
+\emph{One field for currents and surveys.}\label{jointcurrent}
+After choosing probes and a short sampling time as on
+p.~\pageref{weakmeridian}, take the minimum of the launch tolerances
+and the maximum of the scale thresholds. Throughout the relative
+neutral ball one run per launch and one SI system per trace serve
+all surveys on p.~\pageref{neutralrefinement}. The original launch
+and all changes confined to the two one-light-second layers that
+preserve each species' local number, both energy moments, momentum,
+velocity and stress also give the current bounds and short-time
+signals. Each allowed positive tolerance admits a launch distinct from the original
+(\lean{MovingGraphRelSimultaneousCollar}{changed_launch},
+\lean{MovingGraphRelUnifiedReport}{Stability.Unified},
+\lean{MovingGraphRelUnifiedDevice}{GraphMetric.ten_second_unified}).
 
-Indeed finite propagation restores the required bulk histories.
-The survey trace and instruments thus define a metered run.
-Intersect the three tolerances for surveys, currents and signals.
-The pointwise launch field representative and grey radiation tests
-remain separate conclusions on this device
+For these launches finite propagation gives the required bulk
+histories. Keeping the complete run and phase trace, choose the
+pointwise launch field and the stationary representative outside
+the $23c_0$ collars. This gives the marked record. Use this
+representative to form the survey instruments and verify each
+survey anew. The same field thus realizes both transforms and
+the measured currents. The grey radiation tests are separate
 (\lean{MovingGraphRelSimultaneousLocal}{CollarLaunch.metered},
-\lean{MovingGraphRelSimultaneousProof}{SurveyPerformance.combined},
-\lean{MovingGraphRelPeaksCanonical}{PeakPrescribed}).
+\lean{MovingGraphRelUnifiedUniform}{uniform_marked},
+\lean{MovingGraphRelUnifiedInstruments}{instruments_of_metered},
+\lean{MovingGraphRelUnifiedProof}{SurveyPerformance.unified}).
 
 \emph{Passing from one width to every smaller width.}
 It suffices to prove the instantaneous inventory estimate for

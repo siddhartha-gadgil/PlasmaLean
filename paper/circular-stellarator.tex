@@ -37,7 +37,7 @@
 \allowdisplaybreaks[1]
 \title[Magnetic tori, trapped particles and pressure]{Magnetic tori, trapped particles and pressure\\ near a circular magnetic axis}
 \author{PlasmaLean working manuscript}
-\date{28 December 2026}
+\date{29 December 2026}
 \thanks{AI-generated research draft for review. Links in the text point to formal proofs. Authorship and scientific review are pending.}
 \keywords{Vacuum magnetic fields, stellarators, invariant curves, guiding centres, Hamilton--Jacobi equation, formal verification}
 \begin{document}
@@ -64,10 +64,11 @@ initial fuel and electron counts and in joules of laboratory kinetic
 energy per initial electron. On both magnetic tori the bounds hold
 even when crossings in both directions count positively.
 These results persist under small relative changes near the sheets
-that are odd in each momentum coordinate. With strictly positive
-angular diffusion we can keep the magnitude of the canonical
-current below a prescribed fraction of the linked ampere-turns
-on every forward section in a central band throughout the pulse.
+that are odd in each momentum coordinate. With strictly positive angular diffusion a single physical
+field per run realizes the launch equilibrium, both magnetic
+tori and all admissible transport surveys. On every forward
+section in a central band the magnitude of the canonical current
+stays below a prescribed fraction of the linked ampere-turns.
 At almost every time the pressure differs from launch on positive
 volume near every point of the outer interface. Finite propagation protects
 the core and prevents wall heating by the pulse. We bound the capacity
@@ -127,15 +128,38 @@ at emission and omits net cyclotron escape.
 \end{enumerate}
 \end{theorem}
 
-The Lean statement is
-\lean{MovingGraphRelSpatialTenSeconds}{GraphMetric.ten_second_device}.
-For the common choice of data see the proof on
-p.~\pageref{deviceproof}. The sheet currents describe magnetic jumps
-in the launch equilibrium. The kinetic data supply the pressure
-and have zero initial current. No sheet source is imposed during
-release. In the separate linearized ideal problem the full
-displacement can grow linearly while both interfaces stay fixed
-(Section~\ref{lineardynamics}).
+See \lean{MovingGraphRelSpatialTenSeconds}{GraphMetric.ten_second_device}
+and the proof on p.~\pageref{deviceproof}. The launch sheet currents
+describe magnetic jumps. The kinetic data supply the pressure and
+have zero initial current. No sheet source is imposed during release.
+The ideal stability test concerns the linearization at launch.
+Nonlinear stability remains open. Even in the linear problem the
+full displacement can grow linearly with both interfaces fixed (Section~\ref{lineardynamics}).
+
+\paragraph{One physical field for all measurements.}
+At vacuum permittivity prescribe a current fraction $\delta>0$,
+a time $\gamma>0$ in seconds and a detector half-width
+$0<w\le20c_0$. Choose the winding before $A_4$ and the six
+$\alpha_i>0$. For any positive tolerances on the four errors
+and normalized cumulative yield, a positive launch tolerance
+works at every sufficiently large dilation. This holds for the
+original launch and all allowed neutral changes in the two launch
+layers preserving the moments on p.~\pageref{jointcurrent}.
+
+For each such launch, one run gives all four conclusions of
+Theorem~\ref{tenseconddevice}. The winding produces the prescribed
+incident field. The total launch field has positive volume $\beta$
+and is in weak equilibrium outside the conductors. One SI system
+fixes the magnetic field pointwise on both tori throughout the pulse,
+gives the current bounds below and serves every admissible nested
+survey (p.~\pageref{neutralrefinement}). Each nonnegative external
+draw gives a marked record for that run. Counting events in the
+two pressure regions gives gain above $16.398$ on $50$ keV per
+initial electron (p.~\pageref{yieldratio}). This is a plasma gain.
+Net electrical output remains open
+(\lean{MovingGraphRelUnifiedExistence}{GraphMetric.ten_second_witnesses},
+\lean{MovingGraphRelUnifiedWitnesses}{Device.Witnesses},
+\lean{MovingGraphRelUnifiedMarked}{Device.Marked}).
 
 The magnetic field must change on positive volume near the sheets
 arbitrarily soon after release (Proposition~\ref{obstructfixed}).
@@ -152,16 +176,14 @@ At fixed positive width this smallness holds for the mean of the
 full current norm in slabs about every meridian, at every pulse time
 (p.~\pageref{fixedwindow}). After integration in time, signed
 charge transfer has a zero-width limit on every forward half-plane
-in a prescribed band. At vacuum permittivity prescribe any
-$\gamma>0$ seconds and $\delta>0$ before choosing the winding.
-In sufficiently large, well-prepared runs the time integral of
-absolute section current is below $\gamma|I_{\rm link}|$ on
-every such section. With all six scattering coefficients positive,
-$|J_s(t)|<\delta|I_{\rm link}|$ holds for every central offset
-and every pulse time, endpoints included. Here $J_s$ is the
-negative displacement flux derivative, set to zero where undefined.
-At each fixed time the kinetic section current obeys the same
-bound at almost every offset (p.~\pageref{sharppeak}).
+in a prescribed band. With positive scattering and vacuum permittivity each central
+section of the joint construction satisfies
+$\int_0^{10}|J_s(t)|\,\dd t<\gamma|I_{\rm link}|$ and
+$|J_s(t)|<\delta|I_{\rm link}|$ at every pulse time.
+Here $J_s$ is the negative displacement flux derivative, set to
+zero where undefined. At each fixed time the kinetic section
+current obeys the same bound at almost every offset
+(p.~\pageref{sharppeak}).
 A nonzero signed cubic
 response to a closed form of unit period persists in the angular
 mean and gives a lower bound on a set of meridian angles of positive
@@ -232,10 +254,7 @@ density and isotope ratio. At a fixed positive perturbation radius
 one run per launch meets the full operating and transport tests
 on every admissible nested survey, with the same instrument
 system per trace. The cuts can be fixed before the perturbation
-(p.~\pageref{neutralrefinement}). With positive scattering at
-vacuum permittivity this same system also gives the instantaneous
-current bounds for the original launch and the moment-preserving
-perturbations in the two launch layers (p.~\pageref{jointcurrent}).
+(p.~\pageref{neutralrefinement}).
 
 Fix the permittivity and the current ratio of
 Corollary~\ref{linkedcurrent} before choosing the device. We can
@@ -953,7 +972,7 @@ For Theorem~\ref{collarscenarios} see
 which includes the signed bounds of
 \lean{MovingGraphRelSpatialNetScenarios}{Device.NetScenarios}.
 The mathematical assumptions include an ideal local heat store and an
-isolated wall. Physical realization and electrical power accounting remain open. For the realized two-interface equilibrium see \lean{MovingGraphCoilResponse}{coil_equilibrium_response} for the minimum over weak exterior variations and \lean{MovingGraphIdealIndex}{IdealHigh.finite_index} for the index estimate. The exact sign criterion is \lean{MovingGraphCoilReduction}{coil_equilibrium_reduction} together with \lean{MovingGraphReductionMatrix}{matrix_psd_iff}. For the fair reversals see \lean{MovingGraphCoilProtected}{coil_equilibrium_protected}, \lean{MovingGraphWeakContinuity}{weak_continuity} and \lean{MovingGraphAverageThermal}{FlightBudget.average_thermal}. Earlier entry points include \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{NestedExit}{maxwellian_construction}, \lean{WireRound}{azimuthal_wires}, \lean{CartesianPressure}{cartesian_pressure}, \lean{ModeCohomology}{cohomology}, \lean{TransportNext}{Regular.next_error}, \lean{GermSelection}{ImmersedSeed.selection}, \lean{GermConstruction}{diophantine_construction}, \lean{ExactGerm}{exact_germ_reduction}, \lean{RotationInverse}{RotationSeries.cohomology}, \lean{SmoothConstruction}{analytic_interface_construction}, \lean{CollarConstruction}{vacuum_collar_construction}, \lean{StressConstruction}{sheet_construction}, \lean{WindingConstruction}{current_construction}, \lean{CurrentConstruction}{small_current_construction}, \lean{CoincidentConstruction}{coincident_construction}, \lean{UniformWinding}{Cauchy.uniform_winding}, \lean{ScaledConstruction}{uniform_current_construction}, \lean{AngleConstruction}{separated_trace_construction}, \lean{PersistConstruction}{stable_return_construction}, \lean{PersistTwisting}{twisting_return_construction}, \lean{PersistAnnulus}{annular_return_construction}, \lean{PersistDynamics}{central_return_construction}, \lean{PersistExact}{marked_return_construction}, \lean{PersistComplex}{prepared_return_construction}, \lean{PersistIntersection}{intersecting_return_construction}, \lean{SixStep}{RotationSeries.step_six}, \lean{SixConstruction}{persistent_return_construction}, \lean{SixLipschitz}{strip_lipschitz}, \lean{SixDependenceConstruction}{lipschitz_return_construction}, \lean{SixOrdered}{flanked_return_construction}, \lean{SweepConstruction}{swept_return_construction}, \lean{SweepConserved}{period_return_construction}, \lean{SweepConstructionOuter}{exterior_return_construction}, \lean{ShellConstruction}{shell_return_construction}, \lean{ShellTrialConstruction}{trial_return_construction}, \lean{ShellBalanceConstruction}{solenoidal_return_construction}, \lean{JumpConstruction}{drop_return_construction}, \lean{BadConstruction}{zero_stack_construction}, \lean{BadEndpoints}{endpoint_construction}, \lean{BadAlignment}{alignment_construction}, \lean{JumpOpposedConstruction}{opposed_construction}, \lean{JumpAngleConstruction}{angled_construction}, \lean{JumpEndpoints}{angled_endpoints}, \lean{WallEndpoints}{framed_endpoints}, \lean{WallEnergy}{paired_energy}, \lean{WallCylinder}{cylinder_extension}, \lean{WallFrameExtension}{WallFrame.extensions}, \lean{WallCriterion}{collar_energy}, \lean{WallStraightEndpoints}{straight_endpoints}, \lean{WallClockTest}{clock_low}, \lean{WallClockEnergy}{clock_energy}, \lean{WallThinEnergy}{thin_energy}, \lean{WallDensityEnergy}{density_energy}, \lean{WallPairingEnergy}{pairing_energy}, \lean{WallCurvedEnergy}{curved_energy}, \lean{WallCurvedEndpoints}{curved_endpoints}, \lean{WallMotionEnergy}{motion_energy}, \lean{WallPathEnergy}{path_energy}, \lean{WallFrozen}{CurvedStack.conserves}, \lean{WallVacuumPair}{CurvedStack.vacuum_pairing}, \lean{WallSweepRadius}{sweep_radius}, \lean{WallGraphPair}{CurvedStack.graph_pair}, \lean{WallOrientedEndpoints}{oriented_endpoints}, \lean{WallDomainComparison}{ThreeRegions.domain_comparison}, \lean{WallGraphComparison}{ThreeRegions.graph_comparison}, \lean{WallTranslations}{translated_wall}, \lean{WallTranslatedStep}{translated_step}, \lean{WallSolve}{wall_solve}, \lean{WallUnique}{wall_unique}, \lean{WallInvariant}{wall_invariant}, \lean{WallAccumulation}{CanonicalTube.accumulation}, \lean{WallAnalyticAccumulation}{analytic_accumulation}, \lean{WallWeightedAccumulation}{weighted_accumulation}, \lean{WallBarrierEndpoints}{barrier_endpoints}, \lean{WallShellEndpoints}{shell_endpoints}, \lean{WallGraphShellEndpoints}{graph_shell_endpoints}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}, \lean{StressStack}{nested_balance}, \lean{GapSelection}{select_stack}, \lean{StackPressure}{stack_pressure}, \lean{StackSmoothDipole}{stack_dipole_pressure}, \lean{MovingAnnularPressure}{annular_pressure}, \lean{MovingExteriorPressure}{exterior_pressure}, \lean{MovingLayerPressure}{layer_pressure}, \leantext{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. The project moved to Lean and Tau Ceti 4.37.0 at \texttt{ba1e7693}. The targeted build at \texttt{90e3bd6a} covered 6,578 project modules across 1043 roots and the axiom audit accepted 57,063 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
+isolated wall. Physical realization and electrical power accounting remain open. For the realized two-interface equilibrium see \lean{MovingGraphCoilResponse}{coil_equilibrium_response} for the minimum over weak exterior variations and \lean{MovingGraphIdealIndex}{IdealHigh.finite_index} for the index estimate. The exact sign criterion is \lean{MovingGraphCoilReduction}{coil_equilibrium_reduction} together with \lean{MovingGraphReductionMatrix}{matrix_psd_iff}. For the fair reversals see \lean{MovingGraphCoilProtected}{coil_equilibrium_protected}, \lean{MovingGraphWeakContinuity}{weak_continuity} and \lean{MovingGraphAverageThermal}{FlightBudget.average_thermal}. Earlier entry points include \lean{StableConstruction}{stable_axis_construction}, \lean{ConfinedConstruction}{confined_construction}, \lean{NestedExit}{maxwellian_construction}, \lean{WireRound}{azimuthal_wires}, \lean{CartesianPressure}{cartesian_pressure}, \lean{ModeCohomology}{cohomology}, \lean{TransportNext}{Regular.next_error}, \lean{GermSelection}{ImmersedSeed.selection}, \lean{GermConstruction}{diophantine_construction}, \lean{ExactGerm}{exact_germ_reduction}, \lean{RotationInverse}{RotationSeries.cohomology}, \lean{SmoothConstruction}{analytic_interface_construction}, \lean{CollarConstruction}{vacuum_collar_construction}, \lean{StressConstruction}{sheet_construction}, \lean{WindingConstruction}{current_construction}, \lean{CurrentConstruction}{small_current_construction}, \lean{CoincidentConstruction}{coincident_construction}, \lean{UniformWinding}{Cauchy.uniform_winding}, \lean{ScaledConstruction}{uniform_current_construction}, \lean{AngleConstruction}{separated_trace_construction}, \lean{PersistConstruction}{stable_return_construction}, \lean{PersistTwisting}{twisting_return_construction}, \lean{PersistAnnulus}{annular_return_construction}, \lean{PersistDynamics}{central_return_construction}, \lean{PersistExact}{marked_return_construction}, \lean{PersistComplex}{prepared_return_construction}, \lean{PersistIntersection}{intersecting_return_construction}, \lean{SixStep}{RotationSeries.step_six}, \lean{SixConstruction}{persistent_return_construction}, \lean{SixLipschitz}{strip_lipschitz}, \lean{SixDependenceConstruction}{lipschitz_return_construction}, \lean{SixOrdered}{flanked_return_construction}, \lean{SweepConstruction}{swept_return_construction}, \lean{SweepConserved}{period_return_construction}, \lean{SweepConstructionOuter}{exterior_return_construction}, \lean{ShellConstruction}{shell_return_construction}, \lean{ShellTrialConstruction}{trial_return_construction}, \lean{ShellBalanceConstruction}{solenoidal_return_construction}, \lean{JumpConstruction}{drop_return_construction}, \lean{BadConstruction}{zero_stack_construction}, \lean{BadEndpoints}{endpoint_construction}, \lean{BadAlignment}{alignment_construction}, \lean{JumpOpposedConstruction}{opposed_construction}, \lean{JumpAngleConstruction}{angled_construction}, \lean{JumpEndpoints}{angled_endpoints}, \lean{WallEndpoints}{framed_endpoints}, \lean{WallEnergy}{paired_energy}, \lean{WallCylinder}{cylinder_extension}, \lean{WallFrameExtension}{WallFrame.extensions}, \lean{WallCriterion}{collar_energy}, \lean{WallStraightEndpoints}{straight_endpoints}, \lean{WallClockTest}{clock_low}, \lean{WallClockEnergy}{clock_energy}, \lean{WallThinEnergy}{thin_energy}, \lean{WallDensityEnergy}{density_energy}, \lean{WallPairingEnergy}{pairing_energy}, \lean{WallCurvedEnergy}{curved_energy}, \lean{WallCurvedEndpoints}{curved_endpoints}, \lean{WallMotionEnergy}{motion_energy}, \lean{WallPathEnergy}{path_energy}, \lean{WallFrozen}{CurvedStack.conserves}, \lean{WallVacuumPair}{CurvedStack.vacuum_pairing}, \lean{WallSweepRadius}{sweep_radius}, \lean{WallGraphPair}{CurvedStack.graph_pair}, \lean{WallOrientedEndpoints}{oriented_endpoints}, \lean{WallDomainComparison}{ThreeRegions.domain_comparison}, \lean{WallGraphComparison}{ThreeRegions.graph_comparison}, \lean{WallTranslations}{translated_wall}, \lean{WallTranslatedStep}{translated_step}, \lean{WallSolve}{wall_solve}, \lean{WallUnique}{wall_unique}, \lean{WallInvariant}{wall_invariant}, \lean{WallAccumulation}{CanonicalTube.accumulation}, \lean{WallAnalyticAccumulation}{analytic_accumulation}, \lean{WallWeightedAccumulation}{weighted_accumulation}, \lean{WallBarrierEndpoints}{barrier_endpoints}, \lean{WallShellEndpoints}{shell_endpoints}, \lean{WallGraphShellEndpoints}{graph_shell_endpoints}, \lean{WallCoveredShellEndpoints}{covered_shell_endpoints}, \lean{StressStack}{nested_balance}, \lean{GapSelection}{select_stack}, \lean{StackPressure}{stack_pressure}, \lean{StackSmoothDipole}{stack_dipole_pressure}, \lean{MovingAnnularPressure}{annular_pressure}, \lean{MovingExteriorPressure}{exterior_pressure}, \lean{MovingLayerPressure}{layer_pressure}, \leantext{BalancedTraces}{the two-sided traces}, \lean{CriticalExpansion}{critical_expansion_jet}, \lean{StrongResponse}{strong_response} and \lean{PressureRegularity}{pressure_regularity}. For the dependency roots and the command to audit their axioms see the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/notes/theory/circular-formalization.md}{reproduction notes} and the \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/scripts/check_circular.lean}{audit script}. The base proofs through regularity were checked with Lean 4.36.0 at commit \texttt{33c2d158}. The project moved to Lean and Tau Ceti 4.37.0 at \texttt{ba1e7693}. The targeted build at \texttt{531c0da9} covered 6,612 project modules across 1047 roots and the axiom audit accepted 57,243 project declarations using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The links follow the main branch.
 
 \begin{thebibliography}{99}
 \bibitem{ABE}
