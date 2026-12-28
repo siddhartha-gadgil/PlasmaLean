@@ -915,6 +915,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpHeatBound
 import PlasmaLean.Design.CircularMovingGraphRelSnapshotsUniform
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakMomentum
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingStep
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingSlab
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5191,3 +5192,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.PathCap.Moves.propagate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Transition.Ordered.couple
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Transition.Ordered.unit_couple
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Transition.Closed.maximum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Transition.Forward.ordered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Transition.Forward.slab
