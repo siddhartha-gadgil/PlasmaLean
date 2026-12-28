@@ -5421,8 +5421,7 @@ is at most $a$, then for each integer $n\ge0$, throughout the pulse,
  \le C(a+2^{-n})\quad\text{on } B(b,R-t-2n\epsilon).
 \]
 Here $\epsilon$ is the spatial smoothing radius. The constant is
-uniform in both meshes and $R$. Passage of this bound to measured
-weak traces remains open
+uniform in both meshes and $R$
 (\lean{MovingGraphRelSpatialStabilitySupResponse}{Background},
 \lean{MovingGraphRelSpatialStabilitySupInterior}{uniform_interior}).
 
@@ -5449,6 +5448,20 @@ Choose $\gamma\ge2Z$ and iterate from the global field bound
 \lean{MovingGraphRelSpatialStabilitySupRayBalance}{Signed.balance},
 \lean{MovingGraphRelSpatialStabilitySupElectric}{electric_response},
 \lean{MovingGraphRelSpatialStabilitySupIterate}{Responds.iterate}).
+
+For measured runs suppose the unperturbed launch equals the reference
+cell on $B(b,R)$ and the closed ball of radius $R+1$ misses both sheets.
+For $d+10<R$ at large dilation, every trace satisfies
+$\|f(t,x,\cdot)-V(t)\|_\infty\le C'\delta$ almost everywhere in
+$B(b,d)$ at each $0\le t\le10$. Multiply by $6|B_L|$ for the cell
+$L^1$ bound. Clearance gives zero observed free electric field.
+For fixed $n$, eventually $2n\epsilon<R-d-10$. Pass the bound
+by weak closure in $L^2$ to almost every time and by continuity
+of tested moments to every time. Then let $n\to\infty$
+(\lean{MovingGraphRelSpatialStabilitySupActual}{Supremum.actual},
+\lean{MovingGraphRelSpatialStabilitySupWeak}{Paired.essential},
+\lean{MovingGraphRelSpatialStabilitySupTrace}{Sampled.trace},
+\lean{MovingGraphRelSpatialStabilitySupStrong}{Supremum.strong}).
 
 Let $V_i$ be the reference volumes of the two zones, $n_i=1,0.9$
 their densities and $b_i(t)$ their homogeneous cumulative event
@@ -5515,20 +5528,36 @@ No common positive design count can give both as exact halves
 \lean{MovingGraphRelSpatialStabilityLedger}{Stability.ledger_obstruction},
 \lean{MovingGraphRelSpatialStabilityObstruction}{Robust.obstruction}).
 
-\paragraph{Transport after a neutral perturbation.}
-Use the measured inventories in place of the equal launch counts
-(\lean{MovingGraphRelSpatialStabilityMeasured}{Stability.MeasuredLedger}).
-Write $N_z$ for the design count at label $z$ and $N_o$ for its
-value at the outer pressure face. Interpolate between the nested
-regions by expanding balls. Set $\lambda=\ell^{-1/4}$, where
-$\ell=c_0\Lambda$ is the SI dilation. One sufficiently small
-positive perturbation radius works at all sufficiently large scales.
-For every trace of the chosen run and every such sweep the following
-bounds hold throughout the pulse
-(\lean{MovingGraphRelSpatialStabilitySurveyed}{GraphMetric.ten_second_neutral_profiles}).
+\paragraph{All swept surveys after a neutral perturbation.}\label{neutralrefinement}
+Use the measured inventories in place of equal launch counts.
+Write $N_z$ for the design count at volume fraction $z$ and $N_o$
+for its value at the outer pressure face. In a sweep interpolate
+between successive regions
+$\varnothing\subset B\subset A\subset O\subset E$ by adding the
+part of the next region inside a growing ball about the origin.
+Here $B$ is the dilated interior buffer, $A,O$ the two pressure
+regions and $E$ an admissible control volume. Put $\ell=c_0\Lambda$
+and $\lambda=\ell^{-1/4}$. A refinement keeps $E$, the heat grid
+and every cut at $z\ge\lambda$, with any admissible nested cuts below
+(\lean{MovingGraphRelSpatialStabilitySurvey}{Stability.Survey},
+\lean{MovingGraphRelSpatialStabilityRadial}{Stability.Swept},
+\lean{MovingGraphRelSpatialStabilityRefinement}{Stability.Refines}).
+
+Fix the rates, sufficiently large caps and a positive tolerance
+for the cumulative yield. One positive perturbation radius in
+Proposition~\ref{angularlaunch} works at all sufficiently large
+dilations. For each allowed neutral perturbation one complete run
+suffices. Each kinetic trace admits a single instrument system for
+every sweep and every refinement, including the original cuts.
+For each survey and safe plant input the resulting record meets the
+full transport and operating tests. Thus the entire survey can be
+fixed before the perturbation, including arbitrarily small cuts
+(\lean{MovingGraphRelSpatialStabilitySupUniversal}{GraphMetric.ten_second_neutral_unrestricted},
+\lean{MovingGraphRelSpatialStabilitySupAllSweeps}{GraphMetric.ten_second_neutral_all_sweeps},
+\lean{MovingGraphRelSpatialStabilityPerformance}{Stability.Successful}).
 
 Relative to the homogeneous references, the centered heat and each
-D, T and electron inventory on every $z\ge\lambda$ have deficits at
+D, T and electron inventory on every $0<z\le1$ have deficits at
 most $0.9jN_z$ joules and $0.002N_z$ respectively. On the core
 bands (labels up to half the core volume fraction) the density and
 temperature deficits are at most $5\cdot10^{18}\,\mathrm m^{-3}$
@@ -5553,112 +5582,37 @@ cost at most $\epsilon |Z|$ at large scale
 (\lean{MovingGraphRelSpatialStabilityResolvable}{Stability.resolvable},
 \lean{MovingGraphRelSpatialStabilityVerified}{Stability.verification}).
 
-If the launch agrees with the original one within $12$ light-seconds
-of the cut at $\lambda$, finite speed gives the exact core evolution
-there. Nesting gives the full operating test on the original cuts
-(\lean{MovingGraphRelSpatialStabilityGuard}{Stability.guard_of_launch},
-\lean{MovingGraphRelSpatialStabilityShrinking}{Stability.diagnosed_of_adequate}).
-The strict gain above needs none of these local bounds. Safe
-wall readings and electrical draw enter separately, with zero
+The cut at $\lambda$ lies in $B$, eventually more than $13$
+light-seconds from both faces. At each point of the cut apply the
+measured interior bound with $R=12$, $d=1$. A finite subcover
+bounds the cell error almost everywhere on the whole cut at each
+time. Every smaller cut is a subset, so the integrated error there
+is at most $C'\delta$ times its own volume, with the momentum factor
+absorbed into $C'$. This removes the area term precisely where it
+would dominate. A refined band has its original volume and lies
+in the union of the original band and the cut at $\lambda$. The
+same estimates with slack give the profile margins
+(\lean{MovingGraphRelSpatialStabilitySupCenter}{Stability.center_control},
+\lean{MovingGraphRelSpatialStabilityLatitude}{Latitude.refined},
+\lean{MovingGraphRelSpatialStabilitySupSweepMean}{Refines.performance}).
+Safe wall readings and electrical draw enter separately, with zero
 credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
 
-\paragraph{A nested refinement for the whole pulse.}\label{neutralrefinement}
-Without the extra launch condition one can meet the full measured
-transport and operating tests on all positive cuts of a refined
-survey. For each kinetic trace of the chosen run and each prescribed
-sweep keep the control volume, the heat grid and every cut at
-$z\ge\lambda$. Choose the smaller cuts once using the entire trace.
-The choice works for all times, species and safe plant readings.
-It need not be causal
-(\lean{MovingGraphRelSpatialStabilityAdaptive}{GraphMetric.ten_second_neutral_performance},
-\lean{MovingGraphRelSpatialStabilityRefinement}{Stability.Refines},
-\lean{MovingGraphRelSpatialStabilityPerformance}{Latitude.performance}).
-
-First fix a measured trajectory, a regular control volume $D$ and
-$0\le p\le1$. A regular $Z\subseteq D$ can match the fraction $p$
-of the volume, each D, T and electron count and the centered heat
-within any prescribed positive absolute errors, uniformly in time
+An independent splitting lemma approximates any fixed proportion
+of volume, D, T and electron counts and centered heat uniformly
+in time by one regular subset
 (\lean{MovingGraphRelSpatialStabilityPartition}{Balancing.partition},
-\lean{MovingGraphRelSpatialStabilitySignalsSI}{Balancing.particles},
 \lean{MovingGraphRelSpatialStabilitySignalsSI}{Balancing.thermal}).
-Indeed the bounded cell means in the heat correction reduce the
-problem to finitely many linear readings. On pieces cut out by
-cubes of side $r$ their integrals are $O(r^3)$ and uniformly
-Lipschitz in time by weak balance and the boundary tube bounds
-(\lean{MovingGraphRelSpatialStabilityBank}{Balancing.linear_of_weak}).
-Select from $O(r^{-3})$ pieces on a time mesh of step $r^4$.
-Fourth-moment rounding bounds the sum of fourth powers of the
-errors by $O(r^{-4}(r^{-3}r^6)^2)=O(r^2)$.
-Between mesh points the cost is $O(r^{-3}r^4)=O(r)$
-(\lean{MovingGraphRelSpatialStabilityQuartic}{Balancing.rounded},
-\lean{MovingGraphRelSpatialStabilityColor}{Balancing.color}).
-
-Start at the cut $z=\lambda$. For each inventory subtract half its
-allowed deficit per volume from the reference density minus the
-measured density. Each resulting function has strictly negative
-integral there, uniformly in time, by taking the initial tolerance
-small enough. Repeatedly split, retaining these strict inequalities
-and keeping successive volume ratios in $[\alpha,\beta]\subset(0,1)$
-(\lean{MovingGraphRelSpatialStabilitySafety}{Balancing.strict_inner},
-\lean{MovingGraphRelSpatialStabilityNestedStep}{Balancing.iterate}).
-The volumes tend to zero. Fill between successive cuts by expanding
-balls. Each added layer takes up at most fraction $1-\alpha$ of
-the filled cut. A common upper bound on the four functions lets
-us choose $\alpha$ close enough to one to spend at most the remaining
-half of each allowance
+The linear readings on $O(r^{-3})$ pieces of side $r$ are $O(r^3)$
+and uniformly Lipschitz in time. On a time mesh of step $r^4$,
+fourth-moment rounding costs $O(r^{-4}(r^{-3}r^6)^2)=O(r^2)$ in
+summed fourth powers, with $O(r)$ error between samples
+(\lean{MovingGraphRelSpatialStabilityBank}{Balancing.linear_of_weak},
+\lean{MovingGraphRelSpatialStabilityQuartic}{Balancing.rounded}).
+Iteration with volume ratios close to one preserves strict margins
+and gives a refinement from the trace
 (\lean{MovingGraphRelSpatialStabilityDeficit}{Balancing.nested_selection},
-\lean{MovingGraphRelSpatialStabilityChoose}{Latitude.choose}).
-Each refined band has its former volume and lies in the union of
-the original band and the cut at $\lambda$. The preceding mean
-error estimates with extra slack thus preserve the profile bounds
-(\lean{MovingGraphRelSpatialStabilityLatitude}{Latitude.refined}).
-
-\paragraph{Fixing all cuts before the perturbation.}
-One can choose a reference device so that at each sufficiently
-large scale and for each sweep we may fix the refinement and one
-center in the core in advance. The same measured tests hold if the
-perturbed launch on the ball of radius $12$ light-seconds about
-that center agrees almost everywhere with the initial data of an
-admissible homogeneous radial evolution. The radius is fixed, about
-$3.60\cdot10^9$ metres, while the cut at $\lambda$ grows without
-bound in volume
-(\lean{MovingGraphRelSpatialStabilityPreassigned}{GraphMetric.ten_second_neutral_preassigned},
-\lean{MovingGraphRelSpatialStabilityPlateau}{Stability.plateau_of_fixed}).
-
-In light-seconds, cover at least half the cut at $\lambda$ by
-interior unit balls whose concentric quarter balls are disjoint.
-This is possible by the boundary tube estimate. Fill the balls
-one at a time. Finite speed keeps the first ball spatially
-homogeneous, so its mean error bound applies to every subset.
-Thereafter the unit-ball estimates bound the total error while
-the disjoint quarter balls in the completed part bound its volume
-below. Each step adds part of just one ball. Once half the
-cut is filled the whole-cut estimate suffices
-(\lean{MovingGraphRelSpatialStabilityPlanned}{Stability.planning},
-\lean{MovingGraphRelSpatialStabilityPlateau}{Plateau.flat},
-\lean{MovingGraphRelSpatialStabilityCenterMean}{Layout.mean},
-\lean{MovingGraphRelSpatialStabilityCentered}{Planned.performance}).
-
-The fixed survey allows changes throughout the plasma. For
-$0\le a\le\sigma$ it suffices to have $f'_{i,0}=(1-\delta)f_{i,0}$
-on this ball with $0\le\delta\le a$ common to all species. Outside
-it any neutral perturbation of relative size at most $a$ works,
-including the same decrease everywhere
-(\lean{MovingGraphRelSpatialStabilityCentral}{GraphMetric.ten_second_neutral_centered}).
-Indeed the radial solution at density $1-\delta$ has the required
-initial law. A short forward Euler step preserves the expanding
-density box, fuel bound and momentum cutoff. The uniform first-order
-remainder and a Lipschitz estimate give convergence of the iterates,
-so the radial solution obeys these closed constraints and solves
-the operating cell equation
-(\lean{MovingGraphRelSpatialStabilityCapStep}{Invariance.propagate},
-\lean{MovingGraphRelSpatialStabilityRadialReference}{Invariance.radial_reference},
-\lean{MovingGraphRelSpatialStabilityDensityPlateau}{Stability.plateau_of_density}).
-Leaving the ball unchanged and multiplying the launch
-elsewhere by $1+a$ for small $a>0$ violates the earlier protection
-condition on the cut at $\lambda$ while passing all measured tests
-(\lean{MovingGraphRelSpatialStabilityMasked}{Stability.masked},
-\lean{MovingGraphRelSpatialStabilityEscape}{Preassigned.escape}).
+\lean{MovingGraphRelSpatialStabilityAdaptive}{GraphMetric.ten_second_neutral_performance}).
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -7428,18 +7382,33 @@ required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
 
-Two estimates bear on this dependence. In model units the absolute
-charge inventory in a ball of fixed radius is bounded independently
-of center and kinetic cap. For a bounded nonnegative planar profile
-$G(t,x\cdot n)$, its integral on $B_R\cap\{|y-s|\le h\}$ through
-time $T$ is at most $2h$ times that on $B_{R+K}$. Indeed average
-translations by $uv$, $0\le u\le1$, where $v\perp n$, $v_y=1$,
-$|v|\le K$. A projected secant gives such a tangent on either face
-at the central meridian. Transferring this strip estimate to the
-actual current remains open
+For the metered sequences on p.~\pageref{weakmeridian} fix a
+point $q$ on either reference face with a tangent $v$ satisfying
+$v_y=1$, $|v|\le K$. A projected secant supplies one at the central
+meridian. For $0<T<10$, $h>0$ and $U=B_R\cap\{|y-s|\le h\}$ fixed
+in model coordinates, eventually
+\[
+ \int_0^T\!\!\int_U
+ |j_{t,y}(\ell q+c_0 x)|\,\dd x\,\dd t\le C(R+K)h .
+\]
+The bound for this transverse SI current component is independent
+of field amplitude and kinetic cap
+(\lean{MovingGraphRelTangentAdmits}{Transit.admits},
+\lean{MovingGraphRelColumnarLocal}{Growing.local_passage}).
+
+Indeed the absolute charge inventory on a ball of radius $R+K$
+is bounded independently of center and cap. Its integral in time on
+each compact patch converges to that of a planar profile $G(t,x\cdot n)$
+with $n$ the face normal. Average translations by $uv$, $0\le u\le1$.
+They preserve $G$ and spend at most $2h$ in the strip. This bounds
+the limiting inventory there by $2h$ times the larger ball estimate.
+The speed bound controls the current. This planar argument allows
+the scale threshold to depend on $h$
 (\lean{MovingGraphRelTangentBall}{ball_control},
-\lean{MovingGraphRelTangentAdmits}{Transit.admits},
-\lean{MovingGraphRelTangentColumn}{column_bound}).
+\lean{MovingGraphRelColumnarFlattened}{Growing.flattened},
+\lean{MovingGraphRelTangentColumn}{column_bound},
+\lean{MovingGraphRelColumnarTransverse}{Growing.transverse},
+\lean{MovingGraphRelColumnarPassage}{passage_bound}).
 
 For time averages the transfer bound $Q=\eta|I_{\rm link}|$ works
 independently of the cutoff. On any pulse interval $[a,b]$ with
@@ -7471,8 +7440,10 @@ sections above use the individual winding currents
 (\lean{MovingGraphRelSurveyAbsolute}{TimeControl.mass},
 \lean{MovingGraphRelSurveyCommon}{Typical.common}).
 
-At vacuum permittivity the same device admits both neutral
-refinements and the grey radiation tests. For each corrected form
+At vacuum permittivity the same device admits the neutral surveys
+on p.~\pageref{neutralrefinement} and the grey radiation tests
+(\lean{MovingGraphRelSpatialStabilitySupAllSweeps}{Controlled.all_sweeps}).
+For each corrected form
 and each sufficiently short initial interval, canonical runs at
 all sufficiently large scales satisfy the sharp transfer bounds
 and the signed response on p.~\pageref{weakmeridian} for all
