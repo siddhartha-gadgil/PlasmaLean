@@ -918,6 +918,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingStep
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingSlab
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSharp
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpHeatLaunch
+import PlasmaLean.Design.CircularMovingGraphRelPeaksReduction
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5203,3 +5204,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.comparison
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.launched
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.launch_majorant
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Prepared.simultaneous_rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.Peak.closed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.kinetic_from_rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.NarrowStock.rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_ranges
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_peak_of_narrow
