@@ -5503,10 +5503,18 @@ gives the full transport test
 \lean{MovingGraphRelSpatialStabilityGuarded}{Guard.exact},
 \lean{MovingGraphRelSpatialStabilityBudgeted}{Stability.Budgeted}).
 
-The full operating test additionally requires the core density
-and temperature bounds and the edge temperature bound. With
-the spatial bounds, a relative launch error at most $0.021$
-suffices (\lean{MovingGraphRelSpatialStabilityObserved}{Observed.performance}).
+The core density and temperature bounds and the edge temperature
+bound follow if the core and edge annuli are correctly located
+and on every diagnostic annulus at every time the mean cell error
+(counting the exterior at unit weight) is at most
+$0.001/\operatorname{bandCost}(F)$, with $F$ at least the prescribed
+SI density bound $\texttt{maxCount}$
+(\lean{MovingGraphRelSpatialStabilityBand}{Stability.bandCost}).
+This condition remains open. Together with the unchanged
+launch near the chosen cut it suffices for the full operating test
+at relative launch error at most $0.021$
+(\lean{MovingGraphRelSpatialStabilityDiagnostics}{Stability.Bands},
+\lean{MovingGraphRelSpatialStabilityMargins}{Budgeted.diagnosed}).
 The strict gain above needs none of these local bounds. Safe
 wall readings and electrical draw enter separately, with zero
 credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
@@ -6301,8 +6309,7 @@ The same law can satisfy the action bound
 \]
 taking $J/\rho=0$ on vacuum
 (\lean{MovingGraphRelSpatialGrossActionRecord}{Record.sharp_paths}).
-Each quantity can use its own law. This prescribes no microscopic
-momentum.
+Each quantity can use its own law.
 
 Put the stock at time $t$ on $\{t\}\times E$ and add past removals
 and future births at their spacetime points to obtain $m_t$ of
@@ -6430,8 +6437,41 @@ almost every live path. On each such path,
 $X(t)-X(s)=\int_s^t v(u,X(u))\,\dd u$ for every $B\le s\le t\le F$
 (\lean{MovingGraphRelSpatialGrossActionSuperposition}{Data.superposition},
 \lean{MovingGraphRelSpatialGrossActionSuperposition}{Record.drift_paths}).
-This is the mean velocity of the chosen channel.
 
+\paragraph{Momentum observations along the paths.}
+For each channel let $L_{t,x}$ be its measure on pairs $(i,p)$
+of thermal species and physical momentum. Use the measured phase
+density of species $i$ for number, multiply it by the laboratory
+kinetic energy for that energy channel, and sum the tagged energy
+measures for total thermal energy. The mass is $\rho(t,x)$ and
+the first velocity moment is $J(t,x)$
+(\lean{MovingGraphRelSpatialGrossMarksMixture}{Marks.weighted_law},
+\lean{MovingGraphRelSpatialGrossMarksMixture}{Marks.laboratory_law}).
+At positive density set $K_{t,x}=L_{t,x}/\rho(t,x)$, taking the
+zero measure elsewhere. The active marginal gives, at every time,
+\[
+ \int_{B\le t\le F}\delta_{X(t)}\otimes K_{t,X(t)}\,\dd\mu
+ =\int_E \delta_x\otimes L_{t,x}\,\dd x
+\]
+as measures on position, species and momentum
+(\lean{MovingGraphRelSpatialGrossMarksObservation}{Law.samples},
+\lean{MovingGraphRelSpatialGrossMarksRecord}{Record.phase_observations}).
+
+For almost every active path and time the conditional mean velocity
+is $\dot X(t)$, yet the conditional velocity variance is positive.
+Indeed the momentum law has a density, and for each species the
+relativistic velocity map is injective. Thus any single velocity
+has zero conditional mass. At almost every time with positive stock,
+the graph of $x\mapsto J(t,x)/\rho(t,x)$ carries the entire active
+path velocity measure and zero microscopic mass. Hence no path law
+with these marginals, flux and action bound can use its own
+derivatives to reproduce the microscopic velocity distribution
+(\lean{MovingGraphRelSpatialGrossMarksSpeed}{Marks.speed_injective},
+\lean{MovingGraphRelSpatialGrossMarksSpread}{Law.reading},
+\lean{MovingGraphRelSpatialGrossMarksObstruction}{Law.incompatible}).
+The conditional observations do not specify a momentum history.
+
+\paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
 on a countable dense set of times. For every such law the bounds
 on p.~\pageref{exitexposure} apply to the mass in the cut at any
@@ -6855,11 +6895,62 @@ $\delta|I_{\rm link}|$
 (\lean{MovingGraphRelToroidalClosed}{Shape.all_closed},
 \lean{MovingGraphRelToroidalResponse}{Conduction.response},
 \lean{MovingGraphRelToroidalFamily}{Conduction.toroidal_family}).
-At vacuum permittivity one device also admits the neutral
-measurements and grey radiation tests
-(\lean{MovingGraphRelToroidalScenarios}{GraphMetric.ten_second_toroidal}).
-This bound concerns the closed forms above. The early response
-on p.~\pageref{pairprobe} uses localized moving averages.
+
+\paragraph{A detector of fixed physical width.}\label{fixedwindow}
+Fix $\varepsilon,\delta>0$ and a minimum physical half-width
+$0<w\le20c_0$ before choosing the device. At each sufficiently
+large scale there is a center $y_0$ in the meridional band such
+that for \emph{all} metered runs, $0\le t\le10$ and
+$w\le b\le20c_0$,
+\[
+ \left|\overline I_b(t)\right|\le
+ \frac1{2b}\int_{y_0-b}^{y_0+b}|I_s(t)|\,\dd s
+ <\delta|I_{\rm link}|,\qquad
+ \int_t^u\overline I_b(s)\,\dd s=\overline\Phi_b(t)-\overline\Phi_b(u)
+ \quad(t\le u\le10).
+\]
+Bars denote signed means over this same interval. The displacement
+reading starts at zero and is $\delta|I_{\rm link}|$-Lipschitz
+(\lean{MovingGraphRelWindowBalance}{Conduction.detector},
+\lean{MovingGraphRelWindowFamily}{GraphMetric.fixed_width_family}).
+Cancellation within a single section remains possible.
+
+To choose the center before the run, use the weight
+$\psi_a(y)=(1+((y-a)/20)^2)^{-1}$ in light-seconds. Its integral
+in $a$ is $20\pi$. Averaging over a central band of length
+$h\Lambda$ gives a center $a$ with
+\[
+ \int_{D_{13}}\psi_a(y/c_0)\,\dd x
+ \le 20\pi |D_{13}|/(h\Lambda)\le20\pi c_0 M\ell/h ,
+\]
+where $y$ is the physical second coordinate and $h$ may be
+reduced to fit the band (\lean{MovingGraphRelWindowLocation}{Conduction.locate}).
+Let $S(t)$ be this weighted integral of absolute charge count.
+The reactions conserve this count. Off $D_{13}$ the count is
+unchanged and its flux vanishes. Testing the balance and using
+$|\psi'_a|\le\psi_a/20$ and speed at most one gives
+\[
+ S(t)\le S(0)+\tfrac1{20}\int_0^t S(u)\,\dd u ,
+ \qquad \sup_{[0,10]}S\le2S(0).
+\]
+The initial count density in model units is at most two
+(\lean{MovingGraphRelWindowStock}{Conduction.stock_eq},
+\lean{MovingGraphRelWindowGeometry}{Conduction.stock_geometry}).
+On the physical strip centered at $y_0=c_0a$ the weight is at
+least $1/2$. Integrating the absolute current density and dividing
+by $2b$ gives the bound
+$(80\pi c_0/b)c_* M\ell/h$. Increase the reference amplitude
+as in Corollary~\ref{linkedcurrent}, now allowing the factor
+$80\pi c_0/w$ (\lean{MovingGraphRelWindowReading}{Conduction.reading_ratio},
+\lean{MovingGraphRelWindowFixed}{Shape.fixed_width}).
+
+At vacuum permittivity the same device admits the neutral launches
+and grey radiation tests. For each active winding, fixed longitude
+and sufficiently short initial interval, canonical runs at all
+sufficiently large scales simultaneously satisfy the detector and
+angular bounds and the cubic lower bound on p.~\pageref{pairprobe}
+(\lean{MovingGraphRelWindowCoexist}{Opening.coexist},
+\lean{MovingGraphRelWindowScenarios}{GraphMetric.ten_second_fixed_width}).
 
 \paragraph{A necessary launch field.}
 Independently of our sufficient choice of $\lambda$, suppose
