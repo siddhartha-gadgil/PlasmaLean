@@ -5570,6 +5570,33 @@ the original band and the cut at $\lambda$. The preceding mean
 error estimates with extra slack thus preserve the profile bounds
 (\lean{MovingGraphRelSpatialStabilityLatitude}{Latitude.refined}).
 
+\paragraph{Fixing all cuts before the perturbation.}
+One can choose a reference device so that at each sufficiently
+large scale and for each sweep we may fix the refinement and one
+center in the core in advance. The same
+measured tests then hold if on the ball of radius $12$ light-seconds
+about that center the perturbed launch agrees almost everywhere
+with the initial data of an admissible homogeneous radial evolution.
+Keeping the nominal launch there suffices. The radius is fixed,
+about $3.60\cdot10^9$ metres, while the volume of the cut at
+$\lambda$ grows without bound
+(\lean{MovingGraphRelSpatialStabilityPreassigned}{GraphMetric.ten_second_neutral_preassigned},
+\lean{MovingGraphRelSpatialStabilityPlateau}{Stability.plateau_of_fixed}).
+
+In light-seconds, cover at least half the cut at $\lambda$ by
+interior unit balls whose concentric quarter balls are disjoint.
+This is possible by the boundary tube estimate. Fill the balls
+one at a time. Finite speed keeps the first ball spatially
+homogeneous, so its mean error bound applies to every subset.
+Thereafter the unit-ball estimates bound the total error while
+the disjoint quarter balls in the completed part bound its volume
+below. Each step adds part of just one ball. Once half the
+cut is filled the whole-cut estimate suffices
+(\lean{MovingGraphRelSpatialStabilityPlanned}{Stability.planning},
+\lean{MovingGraphRelSpatialStabilityPlateau}{Plateau.flat},
+\lean{MovingGraphRelSpatialStabilityCenterMean}{Layout.mean},
+\lean{MovingGraphRelSpatialStabilityCentered}{Planned.performance}).
+
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
 to the measured runs of Theorem~\ref{collarscenarios}, as explained
@@ -6551,13 +6578,52 @@ The positive and negative source densities each acquire the same
 excess $(\sum_u |S_u|-|\sum_u S_u|)/2$ from the window sources $S_u$
 (\lean{MovingGraphRelSpatialGrossWindowsRejoin}{Resolution.gains},
 \lean{MovingGraphRelSpatialGrossWindowsRejoin}{Resolution.losses}).
-Gluing the corresponding starts and stops into momentum histories
-remains open.
+
+\paragraph{Joining the segments.}
+Let $\mu$ be a finite measure on a nonempty standard Borel space
+of segments with measurable endpoints $s,e$ in a space with
+measurable diagonal. Suppose
+\[
+ s_*\mu=\alpha+\chi,\qquad e_*\mu=\beta+\chi,\qquad
+ T(s(y))<T(e(y))\quad\text{for }\mu\text{-a.e. }y
+\]
+for a measurable real clock $T$. There is a finite measure on
+nonempty finite chains with matching endpoints, initial and terminal
+measures $\alpha,\beta$, and internal join measure $\chi$. Counting
+every segment with multiplicity recovers $\mu$
+(\lean{MovingGraphRelSpatialGrossJoinTheorem}{Join.glue},
+\lean{MovingGraphRelSpatialGrossJoinInterior}{Joined.interior}).
+
+Indeed mark ends as terminal or continuing according to the split
+$\beta+\chi$ and disintegrate the marked segments over their starts.
+Iterate this kernel from $\alpha$. The sum of the successive start
+measures is bounded by $\alpha+\chi$, and the remainder is
+stationary. A nonzero finite stationary remainder would preserve
+the time distribution while strictly increasing time. Thus all
+segments are accounted for, and finiteness of the sum excludes
+infinite chains up to a null set, even for arbitrarily short segments
+(\lean{MovingGraphRelSpatialGrossJoinStage}{Join.stage},
+\lean{MovingGraphRelSpatialGrossJoinRenewal}{Stage.stationary},
+\lean{MovingGraphRelSpatialGrossJoinExhaust}{Stage.exhaust}).
+
+Apply this with spacetime endpoints and the excess above.
+For each velocity resolution and weighted species this gives
+$c_0$-Lipschitz paths with the original start and stop measures.
+The excess has no atom at a fixed time, so almost surely a live
+path then uses a unique segment. The stock and joint observations
+are exact at every time. Almost everywhere along almost every live
+path the derivative is the mean velocity in the active window,
+within $2\delta$ of almost every conditional microscopic velocity
+(\lean{MovingGraphRelSpatialGrossJoinPulse}{Splice.avoid},
+\lean{MovingGraphRelSpatialGrossJoinRegular}{Splice.Reading},
+\lean{MovingGraphRelSpatialGrossJoinRecord}{Record.joined}).
+These observations do not specify a microscopic momentum trajectory.
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
-on a countable dense set of times. For every such law the bounds
-on p.~\pageref{exitexposure} apply to the mass in the cut at any
+on a countable dense set of times. For the channel laws on
+p.~\pageref{spatialpaths} the bounds on p.~\pageref{exitexposure}
+apply to the mass in the cut at any
 active time and to births there in any measurable set of times.
 Indeed the respective starting densities are spatially constant
 on each protected cut. An exit counts once even after a return
@@ -6845,8 +6911,7 @@ For each such $h$ one can choose a positive preparation tolerance
 and then a scale threshold so this holds for all metered runs within
 the tolerance above that scale. Canonical runs exist there
 (\lean{MovingGraphRelSpatialConductionPlanarDevice}{Opening.device_nonzero}).
-These local averages do not give the current through a sharp
-meridional section.
+These averages are local to the interfaces.
 
 Indeed, along any sequence with $\Lambda\to\infty$ and preparation
 error tending to zero, approximate each fixed probe by regularized
@@ -6900,7 +6965,7 @@ Moreover $Q_A(t)=-\int_0^t I_A(s)\,\dd s$ throughout the pulse
 \lean{MovingGraphRelSpatialConductionPlanarWeakSignal}{Opening.WeakSignal},
 \lean{MovingGraphRelSpatialConductionPlanarWeakDevice}{Opening.device_weak_meridian}).
 This measures a volume pairing with the gradient correction.
-The current on a prescribed sharp plane remains open.
+For prescribed half-planes see p.~\pageref{sharptransfer}.
 
 To prove the limit, in model units smooth $j$ with a unit-mass
 bump on the unit ball. Integrate the transverse component over
@@ -7078,17 +7143,57 @@ $S(t)\le S(0)+\int_0^t S(u)\,\dd u/20$, hence $S(t)\le2S(0)=O(\ell)$
 (\lean{MovingGraphRelAxialBeam}{Conduction.beam_slow},
 \lean{MovingGraphRelWindowGeometry}{Conduction.stock_geometry}).
 On the slab $\psi\ge1/4$, so the current mean is $O(\ell/w)$.
-The additional amplitude threshold scales as $1/(\delta w)$,
-leaving zero width open
+The amplitude threshold for this
+absolute bound scales as $1/(\delta w)$
 (\lean{MovingGraphRelAxialDensity}{Conduction.meridional_density},
 \lean{MovingGraphRelAxialEstimate}{Conduction.meridional_small}).
 
-At vacuum permittivity the same device admits the neutral profile
-bounds and grey radiation tests. For each active winding, fixed
-longitude and sufficiently short initial interval, canonical runs
-at all sufficiently large scales satisfy the detector and angular
-bounds and the cubic lower bound on p.~\pageref{pairprobe}
-(\lean{MovingGraphRelWindowCoexist}{Opening.coexist},
+\paragraph{Signed transfer on a prescribed half-plane.}\label{sharptransfer}
+Fix also $\eta>0$ in seconds before choosing the device.
+For every metered run at sufficiently large scale there is a
+representative $\Phi^\sharp_s(t)$ of the displacement flux,
+continuous in the offset $|s|<c_0$ at each pulse time, initially
+zero. For every such $s$ and $0\le t\le u\le10$,
+\[
+ \lim_{b\downarrow0}\frac1{2b}\int_{s-b}^{s+b}
+      \int_t^u I_y(a)\,\dd a\,\dd y
+   =\Phi^\sharp_s(t)-\Phi^\sharp_s(u),\qquad
+ |\Phi^\sharp_s(t)-\Phi^\sharp_s(u)|<\eta |I_{\rm link}|.
+\]
+Here we integrate in time before taking the width to zero.
+An instantaneous current on every prescribed plane remains open
+(\lean{MovingGraphRelPlaneTransfer}{Conduction.sharp_limit},
+\lean{MovingGraphRelPlaneReading}{PolarShape.sharp_sections}).
+
+Indeed let $n_s(t)$ be the integral of net charge density over
+$H_s$. Test charge continuity with a function of the offset times
+a smoothed forward half-space indicator. The transition misses
+the active region in this band. The meridional Maxwell balance gives
+$\partial_s\Phi_s(t)=n_s(t)-n_s(0)$ in distributions. Its right
+side is integrable, giving the continuous representative. Averaging
+the interval balance of Proposition~\ref{meridianflow} now gives
+the limit at every offset
+(\lean{MovingGraphRelPlaneOffset}{Conduction.offset_gauss},
+\lean{MovingGraphRelPlaneFlux}{Conduction.regular_flux}).
+
+In numerical SI units take the centered detector at half-width
+$c_0$ with current bound $q=\eta|I_{\rm link}|/18$. The same
+weighted count estimate bounds $\int_{-c_0}^{c_0}|n_s(t)|\,\dd s$
+by $2q$. Thus at either endpoint the flux differs from its offset
+mean by at most $4q$. The mean changes by at most $10q$, giving
+the bound
+(\lean{MovingGraphRelPlaneVariation}{Conduction.offset_variation},
+\lean{MovingGraphRelPlaneAverage}{Conduction.sharp_uniform}).
+
+At vacuum permittivity the same device admits both neutral
+refinements and the grey radiation tests. For each corrected form
+and each sufficiently short initial interval, canonical runs at
+all sufficiently large scales satisfy the sharp transfer bounds
+and the signed response on p.~\pageref{weakmeridian} for all
+active windings. The local probes on p.~\pageref{pairprobe} also
+coexist with the fixed-width bounds
+(\lean{MovingGraphRelPlaneCommon}{Opening.common_readings},
+\lean{MovingGraphRelWindowCoexist}{Opening.coexist},
 \lean{MovingGraphRelWindowScenarios}{GraphMetric.ten_second_fixed_width}).
 
 \paragraph{A necessary launch field.}
