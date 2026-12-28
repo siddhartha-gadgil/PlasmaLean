@@ -883,6 +883,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityCentral
 import PlasmaLean.Design.CircularMovingGraphRelTemporalDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorFlat
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinSampled
+import PlasmaLean.Design.CircularMovingGraphRelSurveyCommon
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5062,3 +5063,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.normal_flux_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.pinned_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.sampled_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.typical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.Typical.common
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.Typical.select
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.Typical.exclude
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.small

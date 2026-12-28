@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
 module
-public import PlasmaLean.Design.CircularMovingGraphRelSectionThreshold
+public import PlasmaLean.Design.CircularMovingGraphRelSurveyCommon
 public import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityControlled
 public import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarDevice
 
@@ -73,7 +73,8 @@ theorem fixed_width_family {τ b : ℝ} (pt : 0 < τ) (pb : 0 < b) :
         d.TenSeconds ∧ d.NeutralTransport ∧ d.RobustBurn ∧ d.NetScenarios ∧ Synchronized d h U ε η ∧
         ∃ r : ℝ, 0 < r ∧ ∀ᶠ Λ : ℝ in atTop,
           MagneticBall d ρ Λ ∧ MagneticTube d r Λ ∧
-          Sections.Currents d κ ρ ε Λ ∧ d.MeasuredAt h ρ U ε η w Λ := by
+          Sections.Currents d κ ρ ε Λ ∧ Sections.Typical d ε η Λ ∧
+          d.MeasuredAt h ρ U ε η w Λ := by
   obtain ⟨a,K,ρ,h,U,pr,ph,pu,choose⟩ := Conduction.polar_family pt pb
   refine ⟨a,K,ρ,h,U,pr,ph,pu,?_⟩
   intro ε η he pη w pw M
@@ -87,7 +88,8 @@ theorem fixed_width_family {τ b : ℝ} (pt : 0 < τ) (pb : 0 < b) :
   have f := PolarShape.centered d pr sh (lt_min ph pr) (min_le_right _ _) he pη pw.1 b
   refine ⟨d,ea,big,large,full,sh.1,ten,Device.NeutralRecords.transport (d:=d) (d.neutral_records full),
     burn,n,sync,σ,pσ,?_⟩
-  filter_upwards [eventually_gt_atTop 0,get,sh.1.responses d pt pr he pη a,f,s₀,Sections.currents d sh pr he pη k] with Λ pl q r s tr law
-  exact ⟨q.1,q.2.1,law,⟨q.2.2.1,q.2.2.2,r,s.fixed (lt_min ph pr) pl,s,tr⟩⟩
+  filter_upwards [eventually_gt_atTop 0,get,sh.1.responses d pt pr he pη a,f,s₀,Sections.currents d sh pr he pη k,
+    Sections.typical d sh pr he pη k] with Λ pl q r s tr law samples
+  exact ⟨q.1,q.2.1,law,samples,⟨q.2.2.1,q.2.2.2,r,s.fixed (lt_min ph pr) pl,s,tr⟩⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
