@@ -762,6 +762,9 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialOperating
 import PlasmaLean.Design.CircularMovingGraphRelSpatialQuantified
 import PlasmaLean.Design.CircularMovingGraphRelEveryEnergyRegular
 import PlasmaLean.Design.CircularMovingGraphRelSpatialCanonicalWall
+import PlasmaLean.Design.CircularMovingGraphRelSpatialBudget
+import PlasmaLean.Design.CircularMovingGraphRelSpatialCanonicalSynchronized
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDynamic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4326,3 +4329,33 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalWall.quantified
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.QuantifiedWall.canonical
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_canonical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Passed.particle_flow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Passed.thermal_flow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.Readings.budgets
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.integrate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.moment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.meter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.charge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.signals
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Same.passed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Meter.congr_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Passed.congr_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalTransfer.preserve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalTransfer.observe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalTransfer.eventually
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalTransfer.synchronized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.solve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.velocity_sq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.field_ae
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.represents_stretch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.represents
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.conservation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.increment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.isometric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.weak_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.unique_weak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.stable
