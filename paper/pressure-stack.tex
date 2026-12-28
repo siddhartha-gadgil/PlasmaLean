@@ -4893,12 +4893,13 @@ For positive jump steps and sensors covering the momentum cap,
 gives the translated absolute error inequality eventually on each
 shorter prefix. It supplies the physical source for $C_c^1$ comparisons
 and moves jumps onto nonnegative terminal-zero $C_c^2$ tests.
-By (M21) the weighted reaction error is controlled by the phase error
-uniformly in masks and approximants
-(\lean{MovingGraphRelDiscrepancyReactionSample}{sample_bound}).
-Local $L^1$ field convergence and the inverse-cube bound give convergence
-of the drift and jump pairings
-(\lean{MovingGraphRelDiscrepancyAction}{Weak.centered_action}).
+At fixed comparison smoothing, \lean{MovingGraphRelDiscrepancyFirst}{Prefix.fixed}
+passes this inequality to the limit for admissibly bounded tests as
+the jumps shrink, assuming local $L^1$ field convergence and convergence
+of the launch term. The weighted reaction estimate (M21) is uniform
+in masks and approximants. For matching seeds and uniformly bounded
+launches converging locally in $L^2$, \lean{MovingGraphRelDiscrepancyLaunch}{launch_iterated}
+also shows that the limiting launch cost vanishes as smoothing shrinks.
 For bounded field discrepancy and bounded nonnegative tests on compact
 windows, replacing the comparison gradient by the spatially smoothed
 gradient costs $o(1)$ in the integral
@@ -4915,17 +4916,18 @@ for field discrepancy $A$ and bounded phase error $m_s$
 (\lean{MovingGraphCompensated}{integrated}). This is the extra
 $A\ell_\epsilon$ term in (M20).
 
-\lean{MovingGraphRelColumnWedgePacketCone}{Wedge.Packet.spherical}
-gives equality almost everywhere by tangential integration and Osgood
-comparison given wedge support, the ordinary and dyadic mass inequalities
-and a retarded field bound. Its current gradient budget covers the
-mollified density derivative. Applying it here requires extending the
-dyadic law to include the extra test derivative cost. For the local inequalities a radial mask
-commutes with rotations and the force error is $O(b^2)$ at inner radius
-$b$ under the boundedness and integrability hypotheses of
+Rotation transfers the annular test to planar coordinates with a
+field error (\lean{MovingGraphRelDiscrepancyRotateStage}{Rotate.total_le}).
+A radial mask commutes with rotations and the force error is $O(b^2)$
+at inner radius $b$ under the hypotheses of
 \lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
-Passing the full masked inequality to the limit and deriving the
-retarded field bound remain open in Lean.
+Given exterior vanishing, the ordinary and dyadic mass inequalities
+including the extra cost in (M20), and the retarded field bound (M25),
+\lean{MovingGraphRelColumnWedgePacketSpherical}{Wedge.Packet.spherical_plus}
+gives equality almost everywhere by tangential integration and Osgood
+comparison. Removing the remaining comparison smoothing, establishing
+the mass inequalities, proving exterior vanishing and deriving (M25)
+remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
