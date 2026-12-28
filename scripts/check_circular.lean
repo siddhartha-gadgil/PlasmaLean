@@ -888,6 +888,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupTransfer
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorRaw
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeDepth
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupKinetic
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorMeridian
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5079,3 +5080,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Growing.raw_reading
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.prepare
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.Sensitivity.kinetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.device_mean_meridian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Meridian.mean_SI
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Meridian.net_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Meridian.sharp
