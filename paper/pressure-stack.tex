@@ -5407,23 +5407,48 @@ identifies the weak limit, so lower semicontinuity gives the claim
 (\lean{MovingGraphRelSpatialStabilityAtTime}{Squared.every},
 \lean{MovingGraphRelSpatialStabilityResolved}{Through.both}).
 
-For the regularized kinetic equation one can also separate the
-electric input. Compare with a homogeneous radial solution $V$ of
-the reaction and controller equation with a compactly supported
-$C^1$ profile. Assume common density and momentum caps. In model
-units, if the initial essential supremum error on $B(b,R)$ is at
-most $a$ and $|E(t,x)|\le e_*e^{\gamma t}$ on $B(b,R-t)$, then
-at every time on this cone the phase error in essential supremum
-is at most $(a+e_*)e^{\gamma t}$ for $\gamma>K+W$.
-Here $K$ bounds the reaction, controller and loss Lipschitz costs
-at the caps and $W$ bounds the charge-weighted momentum derivative of $V$.
-The magnetic force is tangent to the radial profile. Angular mixing
-preserves it and contracts errors, so comparison along flights
-closes the exponential bound for every positive mesh, without
-magnetic smallness. This requires the stated electric envelope
+\textit{Interior supremum estimate for the regularizations.}
+In model units compare the smoothed system with a homogeneous
+radial solution $V$ of the reaction and controller equation having
+a compactly supported $C^1$ profile. Fix the horizon, phase and
+momentum caps (including source reach), angular laws as above,
+and bounds on the observed fields and winding. Assume the homogeneous
+initial divergence constraints and zero observed free electric field
+on $B(b,R-t)$. If the initial essential phase error on $B(b,R)$
+is at most $a$, then for each integer $n\ge0$, throughout the pulse,
+\[
+ \max\{\|f(t)-V(t)\|_{L^\infty},\|E(t)\|_{\sup}\}
+ \le C(a+2^{-n})\quad\text{on } B(b,R-t-2n\epsilon).
+\]
+Here $\epsilon$ is the spatial smoothing radius. The constant is
+uniform in both meshes and $R$. Passage of this bound to measured
+weak traces remains open
+(\lean{MovingGraphRelSpatialStabilitySupResponse}{Background},
+\lean{MovingGraphRelSpatialStabilitySupInterior}{uniform_interior}).
+
+Indeed if $|E(t,x)|\le e_*e^{\gamma t}$ on the cone then the phase
+error there is at most $(a+e_*)e^{\gamma t}$ for $\gamma>K+W$.
+Here $K$ bounds reaction, controller and loss Lipschitz costs
+and $W$ the charge-weighted momentum derivative of $V$.
+The magnetic force is tangent to the radial profile and angular
+mixing contracts errors, giving the estimate along flights
 (\lean{MovingGraphRelSpatialStabilitySupTransfer}{combined_stable},
 \lean{MovingGraphRelSpatialStabilitySupSensitivity}{Benchmark.sensitivity},
 \lean{MovingGraphRelSpatialStabilitySupKinetic}{Sensitivity.kinetic}).
+
+For the converse estimate shrink the radius by $2\epsilon$ so that
+the doubled kernel stays inside. In the retarded electric formula
+replace $f$ by $f-V$ there. The spatial derivative of the kernel
+integrates to zero and the remaining comparator term is odd in
+momentum. Apply the ray balance to this signed difference, retaining
+both tangential and source terms. Time integration of the exponential
+costs $1/\gamma$, so we may replace $e_*$ on the smaller cone by
+$Z(a+(a+e_*)/\gamma)$, with $Z$ independent of $\gamma$.
+Choose $\gamma\ge2Z$ and iterate from the global field bound
+(\lean{MovingGraphRelSpatialStabilitySupDriven}{Window.driven},
+\lean{MovingGraphRelSpatialStabilitySupRayBalance}{Signed.balance},
+\lean{MovingGraphRelSpatialStabilitySupElectric}{electric_response},
+\lean{MovingGraphRelSpatialStabilitySupIterate}{Responds.iterate}).
 
 Let $V_i$ be the reference volumes of the two zones, $n_i=1,0.9$
 their densities and $b_i(t)$ their homogeneous cumulative event
@@ -6586,6 +6611,31 @@ derivatives to reproduce the microscopic velocity distribution
 \lean{MovingGraphRelSpatialGrossMarksSpread}{Law.reading},
 \lean{MovingGraphRelSpatialGrossMarksObstruction}{Law.incompatible}).
 
+\begin{proposition}[Microscopic velocities]\label{microscopicpaths}
+Fix a thermal species $i$ and a smooth nonnegative weight $w(p)$.
+A finite measure on $c_0$-Lipschitz paths realizes the spatial
+marginals at every time and the birth and removal measures on
+p.~\pageref{spatialpaths} for this weight. Lifetimes are positive
+almost surely.
+Its source includes transfer due to acceleration and scattering
+(\lean{MovingGraphRelSpatialGrossWindowsChannel}{Windows.transfer}).
+There is a jointly Borel momentum $P(t,X)$ with
+$\dot X(t)=v_i(P(t,X))$ almost everywhere during almost every
+lifetime. For all bounded Borel $G$,
+\[
+ \int\!\int_B^F G(t,X(t),P(t,X))\,\dd t\,\dd\mu
+ =\int_{I\times E}\!\int G(t,x,p)\,\dd L_{t,x}(p)\,\dd t\,\dd x ,
+\]
+where $L_{t,x}$ is the measured momentum law weighted by $w$.
+Outside one null set of times for $i,w$, all Borel observations
+of position and momentum or velocity agree at once
+(\lean{MovingGraphRelSpatialGrossTreeMicroscopic}{Record.microscopic_paths},
+\lean{MovingGraphRelSpatialGrossTreeSimultaneous}{Record.simultaneous_paths}).
+\end{proposition}
+The action now includes the velocity variance. The conclusion is
+kinematic. It prescribes neither a pathwise acceleration nor a
+generator of scattering transitions.
+
 \paragraph{Resolving velocities.}
 For $\delta>0$ cover the closed velocity ball by finitely many
 $\delta$-balls. Pull a smooth partition of unity back by the
@@ -6639,40 +6689,23 @@ path then uses a unique segment
 (\lean{MovingGraphRelSpatialGrossJoinPulse}{Splice.avoid},
 \lean{MovingGraphRelSpatialGrossJoinRecord}{Record.joined}).
 
-On each active path take the conditional mark law of that segment.
-At every time this recovers the measured joint law of position,
-species and momentum. Integrating in time gives a coupling $\pi$
-of path velocities and phase marks at the same spacetime point.
-The conditional mean velocity is $\dot X$, so the paths realize
-the vector current. Almost surely $|v_i(p)-\dot X|\le2\delta$.
-Write $L_{t,x}$ for the weighted mark measure, $\rho$ for its mass
-and $\mathcal A$ for the integrated squared speed of the joined paths.
-Expanding the square and bounding each variance by the second
-moment about its window center gives
-\[
- \int |v_i(p)-\dot X|^2\,\dd\pi
- =\int_{I\times E}\!\int |v_i(p)|^2\,\dd L_{t,x}\,\dd t\,\dd x
-       -\mathcal A
- \le \delta^2\int_{I\times E}\rho\,\dd t\,\dd x .
-\]
-Thus the squared error tends to zero with the window radius
+The conditional marks on these segments recover the phase law at
+each time. Their velocity error in integrated mean square equals
+the deficit of path action from the measured squared speed and
+is at most $\delta^2\int_{I\times E}\rho$, by expanding the variance
+about each window center
 (\lean{MovingGraphRelSpatialGrossJoinAction}{Splice.pathAction_gap},
 \lean{MovingGraphRelSpatialGrossJoinCommon}{Complete.comparison_cost},
 \lean{MovingGraphRelSpatialGrossJoinPaired}{Record.paired_limit}).
-
-Fix any observation time $t$, including either endpoint, and
-positive resolutions $\delta_j\to0$. Couple the active paths $X_j$ using
-one draw of the measured phase mark at $t$. Since joins have no
-atom there, choose radii $r_j\to0$ so that except on mass at most
-$2^{-j}$ the path stays on one live segment within $r_j$ of $t$
-in the pulse. All its chords there have velocity within $2\delta_j$
-of $v_i(p)$. Summability gives almost sure convergence simultaneously
-for all such chord choices. The radii depend on the observation
-time and refinement
+At a prescribed time, even an endpoint, a separate coupling uses
+one sampled mark for all refinements $\delta_j\to0$. Choose radii
+$r_j\to0$ so that except on mass $2^{-j}$ the pulse within $r_j$
+of that time lies in one live segment. Almost surely all chords
+there eventually approximate the sampled velocity to within $2\delta_j$
 (\lean{MovingGraphRelSpatialGrossJoinTimed}{Splice.timed},
 \lean{MovingGraphRelSpatialGrossJoinSampled}{Record.sampled_limit}).
 
-A separate construction controls fixed time steps across refinements.
+\paragraph{Passing to one law.}
 Split the weights recursively into velocity windows to depth $n$
 and glue upwards. For a bounded continuous test $F(t,x,v)$ with
 velocity Lipschitz constant $L$, compare its integral on live paths
@@ -6689,7 +6722,33 @@ masses through level $k$ with multiplicity, independently of deeper refinements
 (\lean{MovingGraphRelSpatialGrossTreeNarrow}{Basic.narrow},
 \lean{MovingGraphRelSpatialGrossTreeInherit}{Family.inherit},
 \lean{MovingGraphRelSpatialGrossTreeDepth}{Tree.prepare}).
-A joint law for momentum histories remains open.
+
+Take a weak cluster point as $n\to\infty$. The paths lie in a
+compact family by Arzel\`a--Ascoli and the endpoint measures are
+fixed. At any time evaluation of the held position is continuous.
+Subtract the known past stops and future starts to obtain the
+exact active marginal, even at the pulse endpoints
+(\lean{MovingGraphRelSpatialGrossTreeCluster}{Tree.cluster},
+\lean{MovingGraphRelSpatialGrossTreeActive}{Sequence.active},
+\lean{MovingGraphRelSpatialGrossTreeSpatial}{Sequence.spatial}).
+
+At fixed $h>0$ the integrated secant test is continuous and bounded
+on these paths. Thus the estimate survives for each $k$. First
+let $h\downarrow0$ by almost everywhere differentiability and
+dominated convergence, then $k\to\infty$. The tests determine the
+Borel spacetime velocity measure
+(\lean{MovingGraphRelSpatialGrossTreeWeak}{Sequence.all},
+\lean{MovingGraphRelSpatialGrossTreeIdentity}{Sequence.identity},
+\lean{MovingGraphRelSpatialGrossTreeBorel}{Sequence.borel}).
+Invert the injective velocity map measurably on its image to obtain
+$P$ from $\dot X$. Finally test on time intervals and a countable
+generating family in phase space. Off a single null set the finite
+measures agree on the generators, hence everywhere. Fubini gives
+the kinematic identity on almost every such slice
+(\lean{MovingGraphRelSpatialGrossTreeMomentum}{Sequence.marked},
+\lean{MovingGraphRelSpatialGrossTreeKinematics}{Sequence.kinematics},
+\lean{MovingGraphRelSpatialGrossTreeBox}{Microscopic.snapshot},
+\lean{MovingGraphRelSpatialGrossTreeInstant}{Microscopic.byTime}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7368,6 +7427,19 @@ Corollary~\ref{linkedcurrent}. This is conditional since the
 required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
+
+Two estimates bear on this dependence. In model units the absolute
+charge inventory in a ball of fixed radius is bounded independently
+of center and kinetic cap. For a bounded nonnegative planar profile
+$G(t,x\cdot n)$, its integral on $B_R\cap\{|y-s|\le h\}$ through
+time $T$ is at most $2h$ times that on $B_{R+K}$. Indeed average
+translations by $uv$, $0\le u\le1$, where $v\perp n$, $v_y=1$,
+$|v|\le K$. A projected secant gives such a tangent on either face
+at the central meridian. Transferring this strip estimate to the
+actual current remains open
+(\lean{MovingGraphRelTangentBall}{ball_control},
+\lean{MovingGraphRelTangentAdmits}{Transit.admits},
+\lean{MovingGraphRelTangentColumn}{column_bound}).
 
 For time averages the transfer bound $Q=\eta|I_{\rm link}|$ works
 independently of the cutoff. On any pulse interval $[a,b]$ with
