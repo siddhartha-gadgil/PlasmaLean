@@ -874,6 +874,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinInterior
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPreassigned
 import PlasmaLean.Design.CircularMovingGraphRelPlaneCommon
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorSupport
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5026,3 +5027,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.preassigned
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Splice.complete
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.joined
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.device_sector_meridian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.BodyMask.outside_scaled
