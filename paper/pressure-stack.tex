@@ -4355,7 +4355,7 @@ $\dot u=-(q/2)u\int kv\,d\nu$ and the symmetric equation for $v$.
 The same pair weight $qkuv/4$ determines the event rate $R$, the
 reacting fuel energy loss $L_f$ and alpha birth power, with mean alpha
 energy in $[3500,3900]$ keV.
-From these static data \lean{MovingGraphBurnEvolution}{exists_cell}
+From these static data \lean{MovingGraphBurnEvolution}{Burn.exists_cell}
 constructs the homogeneous trajectory. Continuous event powers drive
 initially empty reservoirs with fast transfer at rate four and ash
 exhaust at rate one per second.
@@ -5210,11 +5210,8 @@ eventually reach $S$ (\lean{MovingGraphRelRetardedTailFixed}{Prior.survives}).
 Taking a subsequence gives the physical source and both energy laws
 (\lean{MovingGraphRelRetardedCompleteRun}{CompleteRun}).
 
-At fixed dilation $\Lambda$, let $U$ be the continuous $L^2$ Maxwell history,
-$W$ the continuous scalar representative of particle energy including
-rest energy (equal to the phase moment almost everywhere) and $D\ge0$ the integrable whole-space cooling.
-Then $W(t)+\|V(t)\|_2^2/2+\int_0^t D(s)\,ds$ is constant on $[0,S]$
-for both $V=U$ and $V=U+(0,H_\Lambda)$
+At fixed dilation $\Lambda$ let $U$ be the continuous $L^2$ Maxwell
+history. Use $V=U$ or $V=U+(0,H_\Lambda)$
 (\lean{MovingGraphRelRetardedEnergy}{RawEnergy},
 \lean{MovingGraphRelRetardedCoilEnergy}{CoilEnergy}).
 At large dilation the launch cone stays clear of the conductors.
@@ -5250,6 +5247,26 @@ Strong local field convergence controls the Lorentz term
 (\lean{MovingGraphRelAngularLimitWeak}{weak_angular},
 \lean{MovingGraphRelCapTransportWeak}{weak_stream}).
 
+These same cells determine the particle energy, including rest mass,
+at \emph{every} time. For the continuous incident field of the winding,
+use a compact test equal to $H_i$ on the common phase support.
+Its pairing is continuous. Agreement almost everywhere therefore
+identifies both continuous energy representatives even at the endpoints
+(\lean{MovingGraphRelEveryEnergy}{Every.particle_eq}).
+The loss $D$ from radiation and controlled cooling agrees with the
+original rate almost everywhere, hence has the same integral on
+every interval. For either $V$ above,
+\[
+ \mathcal E_V(t)=\tfrac12\|V(t)\|_2^2+\sum_i\int H_i f_i(t)\,dx\,dp,
+ \qquad \mathcal E_V(t)+\int_s^t D(r)\,dr=\mathcal E_V(s)
+ \quad (0\le s\le t\le10)
+\]
+by \lean{MovingGraphRelEveryEnergyRun}{MeteredRun.energy_balance}
+and \lean{MovingGraphRelEveryEnergyWindow}{EnergyBalance.window}.
+Both energies are nonincreasing and absolutely continuous with
+derivative $-D$ almost everywhere
+(\lean{MovingGraphRelEveryEnergyRegular}{EnergyBalance.regularity}).
+
 \paragraph{From the solution to measurements.}
 At fixed cap and sufficiently large dilation,
 \lean{MovingGraphRelSpatialMeasured}{CompleteRun.observed} gives
@@ -5273,22 +5290,167 @@ The comparison buffer is $13$ light-seconds, or $3\,897\,301\,954$ m
 (\lean{MovingGraphRelOperationScale}{Local.si}). Further size
 conditions enter the existential dilation threshold.
 
-\paragraph{Measured operation on the same winding.}
-For every positive permittivity, \lean{MovingGraphRelSpatialOperating}{GraphMetric.coil_operating}
-uses the SI conversion of the magnetic field to match the launch
-stress jumps $51\,269.652288$ and $461\,426.870592$ Pa
-(\lean{MovingGraphRelSpatialLaunch}{launch_jumps}).
-At base scale the enclosed current on the shell side of the inner
-interface is nonzero and arbitrarily small. The meridional periods
-on both protected interior tori and just outside the outer interface vanish.
+\paragraph{The winding in SI units.}
+Let $c_0$ denote the speed of light, $j$ the energy of one keV in
+joules and $P_*=10^{20}j$ the unit of pressure in pascals.
+For permittivity $\varepsilon>0$ set
+\[
+ \ell=c_0\Lambda,\qquad d=\frac{\sqrt{P_*/\varepsilon}}{c_0},
+ \qquad \mu_*=\frac1{P_*},\qquad
+ \mu_{\rm SI}=\frac1{\varepsilon c_0^2}=d^2\mu_* .
+\]
+Enlarge the winding tubes by $\ell$ and change their section currents
+from $I_i$ to $(\ell/d)I_i$. At $\ell x$ the incident field is then
+$dH(x)$, even in the conductors. Indeed, the spatial dilation alone
+requires section currents $\ell I_i$. The remaining factor $1/d$
+in the current and $d^2$ in the permeability multiply the
+Biot--Savart integral by $d$
+(\lean{MovingGraphRelSpatialWinding}{Amplitude.family}).
+The volume current is bounded and has support of positive volume.
 
-With the cap, sensor and dilation chosen in the order above,
-\lean{MovingGraphRelSpatialPassed}{CompleteBurn.operating}
-gives common cuts and observations for the measured runs, covering
-every complete run. Over ten seconds the absorbed gain is at least
-$16$ with stipulated cooling and zero gross electrical credit.
-The plant supplies safe wall temperatures and heat fluxes. The
-theorem leaves material heat transport, an independent diagnosis
+For the full initial magnetic field take $B_{\rm SI}(\ell x)=dB(x)$.
+The Maxwell stress is unchanged
+(\lean{MovingGraphRelSpatialAmplitude}{Amplitude.equilibrium}).
+This gives weak equilibrium off the conductors with launch pressure
+drops $51\,269.652288$ and $461\,426.870592$ Pa
+(\lean{MovingGraphRelSpatialLaunch}{launch_jumps}).
+The enclosed current $\mu^{-1}\oint B\cdot dx$ scales by $\ell/d$.
+Thus the arbitrarily small nonzero bound on the shell side of the
+inner face refers to the reference scale. Zero current persists on
+both protected tori and outside the outer face.
+
+Agreement almost everywhere in the vessel
+(\lean{MovingGraphRelSpatialLaunchSI}{MeteredRun.magnetic_launch})
+does not determine the field on a torus.
+Enlarge the uniform bound to include the prescribed initial field
+and set $E(0)=0$, $B(0)=B_{\rm SI}$ pointwise. This changes neither
+the weak trajectory nor its phase cells
+(\lean{MovingGraphRelSpatialCanonicalTransfer}{CanonicalAt.observation}).
+The same change can be made for all runs while retaining the original
+cuts, grid, charge and recorded histories
+(\lean{MovingGraphRelSpatialCanonicalSynchronized}{CanonicalTransfer.synchronized},
+\lean{MovingGraphRelSpatialCanonicalHistory}{CanonicalTransfer.preserve}).
+The measured field now restricts to both magnetic tori with the
+original transforms
+(\lean{MovingGraphRelSpatialCanonicalLaunch}{MeteredRun.Canonical.magnetic_launch}).
+
+The conversion preserves the fixed-wall quadratic form at each
+dilation. Multiplication by $d$ takes the vacuum constraint to the
+physical one, and division by $d$ takes any competitor back.
+Hence the unique minimum scales by $d$ in field and $d^2$ in squared
+norm (\lean{MovingGraphRelSpatialMagnetic}{Amplitude.least}).
+Both frozen variations scale by $d$ and both interface terms by $d^2$.
+Division by $\mu_{\rm SI}$ cancels the common square and the compression
+term is unchanged. This proves the physical lower bound, including
+control of both normal traces, for every compatible motion and
+$\gamma\ge0$ (\lean{MovingGraphRelSpatialVariation}{Amplitude.quadratic_eq},
+\lean{MovingGraphRelSpatialStability}{Amplitude.wall}).
+
+For positive $\gamma$ and positive mass densities this also identifies
+the linear group on the dilated regions. Write $T_\ell w(\ell x)=w(x)$
+in the two mass-weighted velocity spaces. The map is onto and
+$\|T_\ell w\|^2=\ell^3\|w\|^2$
+(\lean{MovingGraphRelSpatialDynamicMass}{Dilated.velocity_sq}).
+If $u,w$ denote reference displacement and velocity, the physical pair
+at time $\ell t$ is
+\[
+ \ell T_\ell u(t),\qquad T_\ell w(t).
+\]
+The quadratic potential scales by $\ell^3$ with this displacement.
+Testing against dilated classical motions gives the polarized weak
+equation. Pulling back and using density proves uniqueness
+(\lean{MovingGraphRelSpatialDynamicWeak}{Dilated.weak_iff},
+\lean{MovingGraphRelSpatialDynamic}{Dilated.unique_weak}).
+The conserved doubled energy $\mathcal E$ controls squared speed,
+magnetic and compression energies and both normal traces.
+Between times $s,t$ the mass norm of the displacement change is at
+most $\sqrt{\mathcal E}\,|t-s|$
+(\lean{MovingGraphRelSpatialDynamic}{WallLinear.Dilated.scaled}).
+This group concerns the unforced ideal equilibrium at launch.
+
+\paragraph{Measured operation on the same winding.}
+\begin{corollary}\label{measuredpulse}
+For the choices above and any prescribed safe plant readings, one
+observation on common cuts covers every complete run of the nonempty
+family. Write $N$ for the initial electron count, $n_r(t)$ for the
+accepted reaction count in cut $r$ up to time $t$ and $n=n_1$.
+In keV the absorbed input $I$ and mass defect $Q$ per reaction give
+\[
+ I=50N>0,\qquad
+ \frac{Q n(10)}{I}>\frac{17589 n(10)}{I}\ge16.3396 .
+\]
+Deposited alpha heat $A(t)$ satisfies
+$3500 n(t)-A(t)\ge0.00004\,Nt$ for $0\le t\le10$ seconds.
+\end{corollary}
+\begin{proof}
+Use \lean{MovingGraphRelSpatialCanonicalWall}{GraphMetric.coil_canonical},
+which refines \lean{MovingGraphRelSpatialQuantified}{GraphMetric.coil_quantified}.
+The recorded fusion power divided by $17589j$ gives exactly the
+event rate
+\[
+ \int_{U_r}10^{20}\mathcal R(f(t,x,\cdot))\,dx
+ \qquad (0<r\le1,\ 0\le t\le10)
+\]
+where $\mathcal R$ is the accepted reaction law on the restored cells
+(\lean{MovingGraphRelSpatialEvents}{PulseEvents.measured}).
+Integration gives $n_r(t)$. In each cut one reaction consumes one
+D and one T and leaves the electron count unchanged apart from
+transport. The outer cut is sealed, so the fuel inventories are
+both $N/2-n(t)$ and the electron inventory is $N$
+(\lean{MovingGraphRelSpatialEvents}{PulseEvents.balance},
+\lean{MovingGraphRelSpatialRelease}{PulseEvents.fuel}).
+
+The spatial estimates apply to this same history
+(\lean{MovingGraphRelSpatialAccuracy}{accurate_plans}).
+Per initial electron the occupied reference zones supply at least
+$817$ keV in ten seconds and a reserve of $0.00074t$ keV.
+The errors in release and deposition rates cost at most $0.002$
+and $0.0003$ keV per second, respectively. Thus
+\[
+ 17589 n(10)\ge(817-10\cdot0.002)N=816.98N,\qquad
+ 0.00074-\frac{3500}{17589}\,0.002-0.0003\ge0.00004 .
+\]
+Use the second bound on every prefix
+(\lean{MovingGraphBurnRetainSpatialReserve}{SpatialErrors.reserve},
+\lean{MovingGraphRelSpatialRelease}{PulseEvents.alpha}).
+Preparation costs $50$ keV per electron in the occupied volume.
+Auxiliary power vanishes (\lean{MovingGraphRelSpatialMargins}{measured_margins}).
+Since $n(10)>0$, using the full mass defect adds the strictly
+positive surplus $(Q-17589)n(10)$ to the numerator
+(\lean{MovingGraphRelSpatialRelease}{PulseEvents.literal_split},
+\lean{MovingGraphRelSpatialRelease}{PulseEvents.gain}).
+\end{proof}
+
+\paragraph{Signed transport between observations.}
+In any cut $0<r\le1$ take two times $0\le a\le b\le10$ and
+write $\Delta X=X(b)-X(a)$. Let $J_i$ and $J_H$ be the outward
+number and laboratory energy fluxes integrated over this interval.
+These weak traces use smooth interior approximations to the indicator
+of the cut, with integrated flux error uniform in the endpoints
+(\lean{MovingGraphCutFluxTrace}{Trace}).
+Write $M_i$ for the inventory, $K$ for directed energy and $W$ for
+thermal energy, obtained by subtracting $K$ from laboratory energy.
+Denote integrated deposition, radiation, other sinks and electric
+work in the cut by $A,R,S,P$, respectively. Subtraction of the two
+prefix balances gives
+\[
+ J_i=-\Delta M_i-\eta_i\Delta n_r,\qquad
+ J_H+S-P+\Delta K=A-R-\Delta W,
+ \qquad (\eta_D,\eta_T,\eta_e)=(1,1,0)
+\]
+(\lean{MovingGraphRelSpatialFlow}{Cuts.Passed.particle_flow},
+\lean{MovingGraphRelSpatialFlow}{Cuts.Passed.thermal_flow}).
+For upper bounds on the left replace $M_i(b)$ and $W(b)$ by their
+floors. Per design electron in the cut these are $0.43$ for each
+fuel, $0.86$ for electrons and $38$ keV for energy.
+The electric reading is the weak normal flux per unit perimeter
+(\lean{MovingGraphRelSpatialBudget}{PulsePlan.Readings.budgets}).
+These bounds on signed totals are independent of any division
+into neoclassical and other fluxes.
+
+The observation uses stipulated cooling and zero gross electrical
+credit. Wall temperature and heat flux are supplied by the plant.
+The calculation leaves material heat transport, a separate diagnosis
 of turbulent flux and stability after release open.
 
 \paragraph{Freezing the two fields at one point.}
