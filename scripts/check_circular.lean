@@ -836,6 +836,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityResolved
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityYield
 import PlasmaLean.Design.CircularMovingGraphRelOnsetScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityFusing
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarMeridian
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4874,3 +4875,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_assisted
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.fusing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_fusing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.capped_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.cut_converges
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.meridional_current
