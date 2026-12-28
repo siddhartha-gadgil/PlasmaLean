@@ -5528,34 +5528,31 @@ No common positive design count can give both as exact halves
 \lean{MovingGraphRelSpatialStabilityLedger}{Stability.ledger_obstruction},
 \lean{MovingGraphRelSpatialStabilityObstruction}{Robust.obstruction}).
 
-\paragraph{All swept surveys after a neutral perturbation.}\label{neutralrefinement}
-Use the measured inventories in place of equal launch counts.
-Write $N_z$ for the design count at volume fraction $z$ and $N_o$
-for its value at the outer pressure face. In a sweep interpolate
-between successive regions
-$\varnothing\subset B\subset A\subset O\subset E$ by adding the
-part of the next region inside a growing ball about the origin.
-Here $B$ is the dilated interior buffer, $A,O$ the two pressure
-regions and $E$ an admissible control volume. Put $\ell=c_0\Lambda$
-and $\lambda=\ell^{-1/4}$. A refinement keeps $E$, the heat grid
-and every cut at $z\ge\lambda$, with any admissible nested cuts below
-(\lean{MovingGraphRelSpatialStabilitySurvey}{Stability.Survey},
-\lean{MovingGraphRelSpatialStabilityRadial}{Stability.Swept},
-\lean{MovingGraphRelSpatialStabilityRefinement}{Stability.Refines}).
+\paragraph{All surveys after a neutral perturbation.}\label{neutralrefinement}
+Let $A\subset O$ be the dilated pressure regions, $\ell=c_0\Lambda$.
+An admissible survey uses nested regular cuts of volume $z|E|$
+from $\varnothing$ to $E$, including $A,O$. Cuts up to half the volume
+of $A$ lie in a fixed dilated buffer compactly inside $A$. The control
+volume $E$ has volume $(1+\ell^{-1/3})|O|$ and lies between prescribed
+collars of $O$ of thickness comparable to $\ell^{2/3}$ inside the vessel.
+We retain the heat grid and $13$ light-second clearance requirements
+(\lean{MovingGraphCutChain}{Cuts.Nested},
+\lean{MovingGraphCutScale}{Cuts.Observes},
+\lean{MovingGraphRelSpatialStabilitySurvey}{Stability.Survey}).
 
 Fix the rates, sufficiently large caps and a positive tolerance
 for the cumulative yield. One positive perturbation radius in
 Proposition~\ref{angularlaunch} works at all sufficiently large
 dilations. For each allowed neutral perturbation one complete run
 suffices. Each kinetic trace admits a single instrument system for
-every sweep and every refinement, including the original cuts.
-For each survey and safe plant input the resulting record meets the
-full transport and operating tests. Thus the entire survey can be
-fixed before the perturbation, including arbitrarily small cuts
-(\lean{MovingGraphRelSpatialStabilitySupUniversal}{GraphMetric.ten_second_neutral_unrestricted},
-\lean{MovingGraphRelSpatialStabilitySupAllSweeps}{GraphMetric.ten_second_neutral_all_sweeps},
+all admissible surveys. For each survey and safe plant input the
+record meets the full transport and operating tests. In particular
+the cuts may be fixed before launch
+(\lean{MovingGraphRelSpatialStabilitySupAllSurveys}{GraphMetric.ten_second_neutral_all_surveys},
+\lean{MovingGraphRelSpatialStabilitySupSurveys}{Stability.SurveyPerformance},
 \lean{MovingGraphRelSpatialStabilityPerformance}{Stability.Successful}).
 
+Write $N_z$ for the design count at label $z$ and $N_o$ for its value at $O$.
 Relative to the homogeneous references, the centered heat and each
 D, T and electron inventory on every $0<z\le1$ have deficits at
 most $0.9jN_z$ joules and $0.002N_z$ respectively. On the core
@@ -5568,32 +5565,29 @@ of alpha energy in reserve through time $t$
 (\lean{MovingGraphRelSpatialStabilityDiagnostics}{Bands.diagnostics},
 \lean{MovingGraphRelSpatialStabilityReserve}{Powers.reserve}).
 
-Indeed the cuts and their clipped bands of half-width $\lambda$
-have uniform boundary tube estimates inside the plasma. The local
-squared error estimate and Young's inequality bound the integrated
-cell $L^1$ error there by $\epsilon |Z|+C_\epsilon\ell^2$ for each
-region $Z$, upon reducing the perturbation radius
-(\lean{MovingGraphRelSpatialStabilityShapeBands}{Stability.swept_bands},
-\lean{MovingGraphRelSpatialStabilityYoung}{CellsClose.young},
-\lean{MovingGraphRelSpatialStabilityVariationBoth}{Stability.variation_both}).
-Every band and every resolved cut has volume at least
-$\lambda |E|$, with $E$ the outermost volume. Thus the area term and the exterior volume each
-cost at most $\epsilon |Z|$ at large scale
-(\lean{MovingGraphRelSpatialStabilityResolvable}{Stability.resolvable},
-\lean{MovingGraphRelSpatialStabilityVerified}{Stability.verification}).
-
-The cut at $\lambda$ lies in $B$, eventually more than $13$
-light-seconds from both faces. At each point of the cut apply the
-measured interior bound with $R=12$, $d=1$. A finite subcover
-bounds the cell error almost everywhere on the whole cut at each
-time. Every smaller cut is a subset, so the integrated error there
-is at most $C'\delta$ times its own volume, with the momentum factor
-absorbed into $C'$. This removes the area term precisely where it
-would dominate. A refined band has its original volume and lies
-in the union of the original band and the cut at $\lambda$. The
-same estimates with slack give the profile margins
+The error estimate depends on the two pressure sheets alone.
+At each time let $g$ be the cell $L^1$ error from the corresponding
+homogeneous law on $O$, set equal to one outside. For any $\xi>0$
+reduce the launch tolerance. On every cut or band $Z$,
+\[
+ \int_Z g\le \xi |Z|+C\ell^2+|Z\setminus O|.
+\]
+Indeed the measured interior estimate with $R=12$, $d=1$ bounds
+$g$ by $\xi$ almost everywhere in the core and shell outside
+the $14$ light-second collars. There a finite cover by unit balls
+suffices. In the collars use the phase cap and their $O(\ell^2)$
+volume. No boundary estimate for the individual cuts enters
 (\lean{MovingGraphRelSpatialStabilitySupCenter}{Stability.center_control},
-\lean{MovingGraphRelSpatialStabilityLatitude}{Latitude.refined},
+\lean{MovingGraphRelSpatialStabilitySupMantle}{Stability.mantle_control},
+\lean{MovingGraphRelSpatialStabilitySupSheets}{Stability.sheets_cost},
+\lean{MovingGraphRelSpatialStabilitySupArea}{Stability.any_detector}).
+
+Put $\lambda=\ell^{-1/4}$. Clipped bands of half-width $\lambda$
+and cuts at $z\ge\lambda$ have volume at least $\lambda|E|$,
+so both remainder terms are $o(|Z|)$ uniformly. All smaller
+cuts lie in the buffer for large scale, giving $\int_Z g\le\xi|Z|$
+directly
+(\lean{MovingGraphRelSpatialStabilitySupLatitude}{Stability.any_latitude},
 \lean{MovingGraphRelSpatialStabilitySupSweepMean}{Refines.performance}).
 Safe wall readings and electrical draw enter separately, with zero
 credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
@@ -6585,6 +6579,12 @@ Outside one null set of times for $i,w$, all Borel observations
 of position and momentum or velocity agree at once
 (\lean{MovingGraphRelSpatialGrossTreeMicroscopic}{Record.microscopic_paths},
 \lean{MovingGraphRelSpatialGrossTreeSimultaneous}{Record.simultaneous_paths}).
+Almost every path has both one-sided derivatives everywhere. Its
+right derivative is right-continuous with left limits equal to the
+left derivative. At each prescribed $0<t<10$ almost every path is
+differentiable with velocity continuous there. The exceptional
+paths may depend on $t$
+(\lean{MovingGraphRelSpatialGrossTreeRegularPaths}{Tree.regular_paths}).
 \end{proposition}
 The action now includes the velocity variance. The conclusion is
 kinematic. It prescribes neither a pathwise acceleration nor a
@@ -6677,6 +6677,15 @@ masses through level $k$ with multiplicity, independently of deeper refinements
 \lean{MovingGraphRelSpatialGrossTreeInherit}{Family.inherit},
 \lean{MovingGraphRelSpatialGrossTreeDepth}{Tree.prepare}).
 
+At level $k$ also count disjoint open time intervals each containing
+a lifetime endpoint or two chords with slopes differing by more
+than $2\delta_k$. Such an interval must meet a window endpoint.
+On any Borel time set the integrated count is therefore bounded
+by the finite sum of level-$k$ endpoint measures there, uniformly
+in deeper refinements
+(\lean{MovingGraphRelSpatialGrossTreeCount}{Family.count_join},
+\lean{MovingGraphRelSpatialGrossTreeTracked}{Tree.trackCluster}).
+
 Take a weak cluster point as $n\to\infty$. The paths lie in a
 compact family by Arzel\`a--Ascoli and the endpoint measures are
 fixed. At any time evaluation of the held position is continuous.
@@ -6703,6 +6712,21 @@ the kinematic identity on almost every such slice
 \lean{MovingGraphRelSpatialGrossTreeKinematics}{Sequence.kinematics},
 \lean{MovingGraphRelSpatialGrossTreeBox}{Microscopic.snapshot},
 \lean{MovingGraphRelSpatialGrossTreeInstant}{Microscopic.byTime}).
+
+Existence of any prescribed number of such intervals is open in
+path space with lifetime endpoints. Thus the truncated maximal
+counts are lower semicontinuous. Their integral bounds pass to the
+limit by
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Measure/LowerSemicontinuousLintegral.lean}{Tau Ceti's lower semicontinuity theorem}
+(\lean{MovingGraphRelSpatialGrossTreeTransferCount}{TrackedLimit.count}).
+Almost surely each level admits only finitely many disjoint
+oscillations. Thus chord slopes are Cauchy on each side of every
+time, giving the one-sided derivatives and
+their limits. At a prescribed interior time the endpoint measures
+have no atom, so shrinking neighborhoods give the two-sided conclusion
+(\lean{MovingGraphRelSpatialGrossTreeTiming}{timing_singleton},
+\lean{MovingGraphRelSpatialGrossTreeQuiet}{TrackedLimit.quiet},
+\lean{MovingGraphRelSpatialGrossTreeCadlag}{TrackedLimit.smooth}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7382,35 +7406,69 @@ required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
 
-For the metered sequences on p.~\pageref{weakmeridian} fix a
-point $q$ on either reference face with a tangent $v$ satisfying
-$v_y=1$, $|v|\le K$. A projected secant supplies one at the central
-meridian. For $0<T<10$, $h>0$ and $U=B_R\cap\{|y-s|\le h\}$ fixed
-in model coordinates, eventually
+\paragraph{Absolute current on a local patch.}
+Along the metered sequences on p.~\pageref{weakmeridian} fix
+$R>0$ and a point $q$ of either reference face with a tangent $v$
+satisfying $v_y=1$, $|v|\le K$. A projected secant supplies one
+at the central meridian. Write $U_R(z,u)=B_R\cap\{|y-z|\le u\}$
+in model coordinates. There exists $h_0>0$ such that eventually,
+simultaneously for $|z|\le1$ and $0<u\le h_0$,
 \[
- \int_0^T\!\!\int_U
- |j_{t,y}(\ell q+c_0 x)|\,\dd x\,\dd t\le C(R+K)h .
+ \frac1{2u}\int_0^{10}\!\!\int_{U_R(z,u)}
+ |j_{t,y}(\ell q+c_0x)|\,\dd x\,\dd t\le C(R,K).
 \]
-The bound for this transverse SI current component is independent
-of field amplitude and kinetic cap
+The bound for this transverse SI current is independent of field
+amplitude and kinetic cap. The width and scale thresholds may depend
+on them and on the patch
 (\lean{MovingGraphRelTangentAdmits}{Transit.admits},
-\lean{MovingGraphRelColumnarLocal}{Growing.local_passage}).
+\lean{MovingGraphRelMeridionalWidths}{Growing.all_widths},
+\lean{MovingGraphRelMeridionalClosing}{Growing.closing}).
 
-Indeed the absolute charge inventory on a ball of radius $R+K$
-is bounded independently of center and cap. Its integral in time on
-each compact patch converges to that of a planar profile $G(t,x\cdot n)$
-with $n$ the face normal. Average translations by $uv$, $0\le u\le1$.
-They preserve $G$ and spend at most $2h$ in the strip. This bounds
-the limiting inventory there by $2h$ times the larger ball estimate.
-The speed bound controls the current. This planar argument allows
-the scale threshold to depend on $h$
+First stop at $0<T<10$. Compare the average through width $2u$
+with the average absolute charge inventory through width $2h$
+on the larger ball of radius $R+1$, where $u\le h\le1$.
+Use a smooth approximation to the transverse velocity sign times
+the difference of primitives of two normalized strip cutoffs.
+Streaming differentiates the primitives. The loss at grazing
+velocities can be made less than any $\xi>0$. The local field energy bound
+and the $O(h)$ volume of the enlarged strip give a further
+$C_\xi\sqrt h$ by Cauchy--Schwarz. Passage to measured moments
+gives the wider inventory times a fixed conversion factor plus
+$\xi+C_\xi\sqrt h$ as an upper bound
+(\lean{MovingGraphRelTangentFluxExpanding}{thin_cut},
+\lean{MovingGraphRelMeridionalMeter}{meter_comparison},
+\lean{MovingGraphRelMeridionalUniform}{Growing.thin_passage}).
+
+Choose $\xi$ and then fix $h$ to bound both errors by one.
+On compact patches the inventory converges to a planar profile
+$G(t,x\cdot n)$ with normal $n$. Translations by $av$, $0\le a\le1$,
+preserve $G$ and spend at most $2h$ in the strip. The cap-independent
+ball estimate controls the average. A finite cover of the offsets
+uses strips of twice the width. Finally choose $T$ close enough
+to ten that the cap-dependent rate bound costs at most one on
+the remaining interval, uniformly in width
 (\lean{MovingGraphRelTangentBall}{ball_control},
 \lean{MovingGraphRelColumnarFlattened}{Growing.flattened},
 \lean{MovingGraphRelTangentColumn}{column_bound},
-\lean{MovingGraphRelColumnarTransverse}{Growing.transverse},
-\lean{MovingGraphRelColumnarPassage}{passage_bound}).
+\lean{MovingGraphRelMeridionalBand}{Growing.shifted_inventory},
+\lean{MovingGraphRelMeridionalTail}{passage_tail}).
 
-For time averages the transfer bound $Q=\eta|I_{\rm link}|$ works
+\paragraph{From a full slab to a sharp section.}
+For $|z|<1$ a separate implication holds. If the displayed average
+with $q=0$ and the ball replaced by all space is at most $B$ along
+widths tending to zero, then
+$\int_0^{10}|J_{c_0z}(t)|\,\dd t\le c_0^2 B$.
+Indeed this integral is lower semicontinuous in the offset.
+Absolute time difference quotients of displacement integrated on
+shorter prefixes give continuous lower bounds converging to the
+integral. Average nearby offsets and use the kinetic formula almost
+everywhere. The factor $c_0^2$ converts transverse area.
+The local estimate alone supplies no uniform full-slab bound
+(\lean{MovingGraphRelMeridianSharpSemicontinuity}{TimeControl.prefix_lowerSemicontinuous},
+\lean{MovingGraphRelMeridianSharpAbsolute}{TimeControl.sharp_frequently}).
+
+\paragraph{Time averages and filters.}
+The transfer bound $Q=\eta|I_{\rm link}|$ works
 independently of the cutoff. On any pulse interval $[a,b]$ with
 $a<b$, the mean of $J_s$ has magnitude less than $Q/(b-a)$.
 For every absolutely continuous weight $w$, integration by parts
@@ -7442,7 +7500,7 @@ sections above use the individual winding currents
 
 At vacuum permittivity the same device admits the neutral surveys
 on p.~\pageref{neutralrefinement} and the grey radiation tests
-(\lean{MovingGraphRelSpatialStabilitySupAllSweeps}{Controlled.all_sweeps}).
+(\lean{MovingGraphRelSpatialStabilitySupAllSurveys}{Controlled.all_surveys}).
 For each corrected form
 and each sufficiently short initial interval, canonical runs at
 all sufficiently large scales satisfy the sharp transfer bounds
