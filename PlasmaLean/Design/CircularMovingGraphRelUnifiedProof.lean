@@ -75,8 +75,9 @@ theorem SurveyPerformance.unified
   obtain ⟨d₂,p₂,lower⟩ := good
   refine ⟨min σ (min d₃ (min d₁ d₂)),⟨lt_min pσ.1 (lt_min p₃ (lt_min p₁ p₂)),(min_le_left ..).trans pσ.2⟩,?_⟩
   intro A
-  filter_upwards [hσ A,upper,lower,eventually_gt_atTop 0,marked,log]
-    with Λ surv hiL loL pl planΛ logs
+  filter_upwards [hσ A,upper,lower,eventually_gt_atTop 0,marked,log,
+    Conduction.Sections.continuous_sections_eventually dev.cap he d ql active]
+    with Λ surv hiL loL pl planΛ logs instant
   obtain ⟨q,plan,w,u₀,init,go⟩ := surv
   have tiny : min σ (min d₃ (min d₁ d₂)) ≤ 1 := (min_le_left ..).trans (pσ.2.trans (by norm_num))
   obtain ⟨A₀,lo,hi',p,gp,mark⟩ := planΛ
@@ -103,8 +104,10 @@ theorem SurveyPerformance.unified
   unfold SurveyLog at final
   rw [eq,eq'] at ready final
   have h : |amp| ≤ min d₁ d₂ := (abs_of_nonneg ha.1).trans_le (le_min_iff.mp small.2).2
+  have read := hiL amp (le_min_iff.mp h).1 C z
   exact ⟨z.system,.inl ready,final,fun _ =>
-    ⟨z,eq,eq',rfl,record,hiL amp (le_min_iff.mp h).1 C z,loL amp (le_min_iff.mp h).2 C z⟩⟩
+    ⟨z,eq,eq',rfl,record,read,(instant z).points he pl read,
+      loL amp (le_min_iff.mp h).2 C z⟩⟩
 
 end Stability
 

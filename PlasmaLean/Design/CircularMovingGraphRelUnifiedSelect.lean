@@ -65,8 +65,8 @@ theorem Unified.witnesses (h : Unified dev x y ε θ width ξ γ)
   intro amp w' lim data
   obtain ⟨r,same,_,⟨g,tr⟩,kin⟩ := live lim data.neutral
   obtain ⟨_,acc,_,_,_,gain,sys,_,logged,rec⟩ := kin g tr
-  obtain ⟨v,m,n,k,prot,current,_⟩ := rec data
-  refine ⟨v,?_,prot,current,?_,?_,?_⟩
+  obtain ⟨v,m,n,k,prot,current,point,_⟩ := rec data
+  refine ⟨v,?_,prot,current,point,?_,?_,?_⟩
   · rwa [m]
   · unfold SurveyLog
     rwa [m,n,k]

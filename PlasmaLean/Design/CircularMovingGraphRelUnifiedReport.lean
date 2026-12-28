@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphRelUnifiedUniform
+public import PlasmaLean.Design.CircularMovingGraphRelUnifiedPoint
 
 /-! # A common magnetic field for the transform and all survey tests -/
 
@@ -82,6 +83,7 @@ def Unified (dev : Device τ β)
               (fun i s => α i/s^3) dev.W C Λ amp,
               z.run = u ∧ z.cells = f ∧ z.system = σ ∧
               dev.Marked plan E₀ B₀ Z F₁ z ∧ AllReadings z width ξ γ ∧
+              Conduction.Sections.PointReadings z ξ γ ∧
               Conduction.PlanarResponse.Opening.Signals z m p φ a δ T)
 
 end Stability

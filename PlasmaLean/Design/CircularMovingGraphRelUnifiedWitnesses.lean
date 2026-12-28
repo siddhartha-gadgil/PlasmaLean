@@ -34,6 +34,7 @@ open Conduction Conduction.PlanarResponse.Opening
 /-- Realizations at one scale. The initial datum, winding, marked
 measurement plan, allowed changes and phase bounds precede the perturbed
 pulse. The draw, survey and plant are chosen after the solution.
+The same current is observed as a limit in space and a time derivative.
 The four error goals are supplied in their respective physical units. -/
 def Witnesses (x : Zone d.a c 1) (y : Zone d.a c 0.9)
     (ε θ width ξ γ : ℝ) (α : Fin 6 → ℝ)
@@ -55,6 +56,7 @@ def Witnesses (x : Zone d.a c 1) (y : Zone d.a c 0.9)
     ∃ r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ a,
       (∀ n, (r.run.run n).w = w') ∧
       d.Marked plan E₀ B₀ Z F r ∧ AllReadings r width ξ γ ∧
+      Conduction.Sections.PointReadings r ξ γ ∧
       Stability.SurveyLog r B' l u θ d.sharp ∧
       (∀ t ∈ Icc (0:ℝ) 10,
         |Stability.released d.v Λ d.a.p P r.cells t - Stability.target d.v x y t| < η) ∧
