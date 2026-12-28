@@ -5476,6 +5476,62 @@ divergence free
 (\lean{MovingGraphRelSpatialCoreBalance}{MeteredRun.Undisturbed.core_balance}).
 \end{proof}
 
+\begin{proposition}[Release changes the magnetic field]\label{obstructfixed}
+For every measured run with a strict inner pressure drop and every
+$0<T\le10$ there is a nonempty open interval $I\subset(0,T)$ such that
+\[
+ \big|\{x\in W_\ell:B_t(x)\ne B_0(x)\}\big|>0
+ \qquad(t\in I).
+\]
+\end{proposition}
+\begin{proof}
+Use units with light speed one and subtract the fixed winding field.
+Write $w(t)$ for the resulting Maxwell state on $\R^3$, $u=w(0)=(0,b)$
+and $R(E,B)=(E,-B)$. Choose $0<s<T$ so the light cone of the compact
+initial plasma stays inside the vessel up to $s$. Outside this cone
+the state remains $u$ by finite propagation
+(\lean{MovingGraphRelSpatialWallWave}{CompleteRun.exterior_wave}).
+Thus at any such time equality of the vessel magnetic fields almost
+everywhere implies $w(t)-Rw(t)=2u$
+(\lean{MovingGraphRelSpatialObstruction}{MeteredRun.projection_of_fixed}).
+
+Suppose this identity holds throughout $[0,s]$. Test the weak Maxwell
+equation with $\varphi+R\varphi$ for Schwartz $\varphi$ and integrate
+in time. The free generator $A$ anticommutes with $R$, so the identity
+fixes the pairing with $A(\varphi+R\varphi)$. With source
+$g\in L^1_tL^2_x$ we obtain
+\[
+ u\in D(A),\qquad Au=\frac{1+R}{2s}
+ \left(w(s)-u-\int_0^s g(t)\,\dd t\right)
+\]
+(\lean{MovingGraphRelSpatialObstructionGraph}{Obstruction.fixed_graph}).
+The electric field was free to vary.
+
+On each ball avoiding the sheets the free evolution of $u$ is briefly
+stationary on the concentric ball of half the radius. Differentiating at zero gives
+$Au=0$ there. Since the sheets have zero volume and $Au\in L^2$, this
+holds globally
+(\lean{MovingGraphRelSpatialObstructionLocal}{Obstruction.stationary_graph}).
+Now $b$ is solenoidal, curl free and in $L^2(\R^3)$, so its Fourier
+transform vanishes off the origin and $b=0$
+(\lean{MovingGraphRelSpatialObstructionStatic}{Obstruction.static_magnetic}).
+Both continuous traces at the inner sheet would therefore equal the
+winding field, contradicting the jump $2\mu(p-q)>0$ in squared strength
+(\lean{MovingGraphRelSpatialObstructionJump}{Obstruction.no_fixed}).
+
+Thus the identity fails at some time in $(0,s]$ and by $L^2$ continuity
+on a nonempty open subinterval
+(\lean{MovingGraphRelSpatialObstruction}{MeteredRun.magnetic_change}).
+\end{proof}
+
+The interval need not exhaust $(0,T)$. The changed set can depend on
+time and lies in $D_{13+t}$ up to a null set. The argument gives no
+uniform lower bound on its volume or the
+amplitude of the change. Thus \eqref{pulseerrors} and \eqref{pulseforce}
+allow arbitrarily small normalized errors even though the launch field
+cannot stay fixed. An externally sustained sheet current falls outside
+the assumed source class.
+
 \paragraph{Measured operation on the same winding.}
 \begin{corollary}\label{measuredpulse}
 For the choices above and any prescribed safe plant readings, one
