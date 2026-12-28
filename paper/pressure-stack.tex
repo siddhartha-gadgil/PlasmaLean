@@ -4919,36 +4919,41 @@ for field discrepancy $A$ and bounded phase error $m_s$
 (\lean{MovingGraphCompensated}{integrated}). This is the extra
 $A\ell_\epsilon$ term in (M20).
 
-Assume wedge support and agreement of the measured phase and field errors with the
-planar representatives on every compact tube in $|z|\le T+2$ with
-common bounds. The ordinary and dyadic tests then give (M20).
-Radial masks commute with rotations and cost $O(b^2)$ in force error
-at radius $b$. With the translation estimates and (M25),
-Osgood comparison forces both errors to vanish almost everywhere
-(\lean{MovingGraphRelColumnWedgePacketVanish}{Packet.vanish_of_inputs}).
+At either pressure step, assume the wall and launch hypotheses,
+aligned plane and magnetic traces, inventory and sensor bounds and
+local convergence data. The shrinking-ball estimate gives zero field
+and phase discrepancies almost everywhere on the observed patch
+where $t<|z|<Z-t$ for pulses through ten model units
+(\lean{MovingGraphRelDiscrepancyExteriorActual}{Data.inner_sheet},
+\lean{MovingGraphRelDiscrepancyExteriorActual}{Data.outer_sheet}).
+If on each compact tube the measured phase discrepancy and field gap
+equal the corresponding planar representatives after rotation,
+\lean{MovingGraphRelDiscrepancyExteriorAcross}{SheetRun.across}
+uses one reaction constant throughout. The annular tests yield (M20)
+under wedge support. Radial masks commute with rotations and cost
+$O(b^2)$ in force error at radius $b$.
 
-On compact three-dimensional domains the oriented planar solution
-satisfies the Maxwell laws through $T$ and the kinetic identity at
-interior times with rotated launch and capped source
+The lifted planar solution satisfies both weak laws
 (\lean{MovingGraphRelDiscrepancyPlaneMaxwellSolution}{Plane.solution},
 \lean{MovingGraphRelDiscrepancyRetardedSheet}{Rays.planar_law}).
-For two local solutions with matching launches and agreement where
-the cutoff varies, subtract the equations and test backward. The wave
-remainder averages to zero on the sphere, giving both field probes
-from the same signed density. With uniform discrepancy, source and
-force bounds and terminal field domination on each ball,
-\lean{MovingGraphRelDiscrepancyMaxwellPair}{Maxwell.witness_ae}
-supplies the hypotheses for (M25), hence conditional rigidity and
-strong local $L^1$ convergence along the selected subsequence
+For the extracted density, compatible local field extensions and
+\texttt{LocalDynamics} yield the kinetic tensor identity with raw source
+and matching launch under the cap and sensor hypotheses
+(\lean{MovingGraphRelDiscrepancyLabKinetic}{Lab.physical}).
+Under uniform field and discrepancy bounds,
+\lean{MovingGraphRelDiscrepancyRetardedMaskedData}{Rays.masked_data}
+controls the masked phase, reaction and force errors.
+
+Given matching Maxwell data and agreement where the cutoff varies,
+subtract the equations and test backward. The wave remainder averages
+to zero on the sphere. With terminal field domination the resulting
+probes give (M25) (\lean{MovingGraphRelDiscrepancyMaxwellPair}{Maxwell.witness_ae}).
+Osgood comparison then gives rigidity and strong local $L^1$ convergence
+along the selected subsequence
 (\lean{MovingGraphRelDiscrepancyRigidity}{Rotate.Across.vanish},
 \lean{MovingGraphRelDiscrepancyIdentify}{Prefix.identify}).
-
-For capped pulses with locally stationary magnetic data, a radial
-compact $C^1$ homogeneous comparator and the quadratic source bound,
-\lean{MovingGraphRelDiscrepancyExteriorPulse}{Exterior.phase_cone}
-controls squared phase error by initial and boundary layer costs.
-Exterior vanishing, tube agreement and verification of the paired
-hypotheses for the extracted three-dimensional limit remain open in Lean.
+The physical weak Maxwell laws and compatible wedge representatives
+for the extracted limit remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
