@@ -905,6 +905,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpAbsolute
 import PlasmaLean.Design.CircularMovingGraphRelMeridionalClosing
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupAllSurveys
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCadlagHistories
+import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5153,3 +5154,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.RegularPaths.all_slices
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.cadlag_histories
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.cadlag_histories
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.GlobalSlabs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_prescribed_of_slabs
