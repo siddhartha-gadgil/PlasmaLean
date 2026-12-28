@@ -818,6 +818,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarLaunch
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossConeRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialPhotonCostPrefix
+import PlasmaLean.Design.CircularMovingGraphRelGreyScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4776,3 +4777,16 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.revised_gain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.revised_performance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.prefix_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.track
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Medium.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Medium.conservation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.Regime.net
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.debit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Grey.budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.local_grey
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.with_grey
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.charged
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.illuminated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.radiant_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_grey
