@@ -820,6 +820,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossConeRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialPhotonCostPrefix
 import PlasmaLean.Design.CircularMovingGraphRelGreyScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarExcess
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4793,3 +4794,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_grey
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.trace_cancel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.overshoot
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.ripple
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.neutral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.neutral_burn
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral
