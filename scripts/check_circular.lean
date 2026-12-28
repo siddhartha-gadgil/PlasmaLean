@@ -793,6 +793,7 @@ import PlasmaLean.Design.CircularMovingGraphRelStressObstructionEdge
 import PlasmaLean.Design.CircularMovingGraphRelPerturbDiagnostics
 import PlasmaLean.Design.CircularMovingGraphRelPopulationUniform
 import PlasmaLean.Design.CircularMovingGraphRelStressObstructionAe
+import PlasmaLean.Design.CircularMovingGraphRelSpatialNetScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4642,3 +4643,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.cone_change
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.ae_edge
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.ae_active_boundary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Net.interval
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Net.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Net.absolute
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Net.stock
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Net.relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.net_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.net_small
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.net_report
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Scenarios.with_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_net_transport
