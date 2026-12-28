@@ -743,6 +743,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyFlatTrace
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformFlatHigh
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformSheetHigh
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancySheetObserve
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyHighScan
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTailWork
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTailAngular
+import PlasmaLean.Design.CircularMovingGraphRelRetardedTailPass
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4210,3 +4214,16 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Bulk.lateral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Bulk.high
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.flat_high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Sheet.Coordinates.low_phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Sheet.Coordinates.low_section
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.source_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.probe_cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.split_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.work_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.angular_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.tangent_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.ray_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.pass_cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.high_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.high_extract
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.high_scan
