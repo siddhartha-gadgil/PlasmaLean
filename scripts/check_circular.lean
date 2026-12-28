@@ -731,6 +731,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedMaskedData
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorAcross
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedAgreement
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyLabKinetic
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformTrace
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyActualMaxwellEvolution
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancySheetAcross
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyCommonInput
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4156,3 +4160,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Data.outer_sheet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.realize
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.across
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Uniform.trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Actual.Represents.evolution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.shield_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.phase_discrepancy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.not_characteristic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.glue
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.Family.choose
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.Family.patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.Fits.last
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Common.Input.tensor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.pattern_reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Ready.family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Selected.across
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.calibration
