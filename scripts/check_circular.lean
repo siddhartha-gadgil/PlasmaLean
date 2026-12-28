@@ -796,6 +796,7 @@ import PlasmaLean.Design.CircularMovingGraphRelStressObstructionAe
 import PlasmaLean.Design.CircularMovingGraphRelSpatialNetScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionFraction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4665,3 +4666,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Fraction.from_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Fraction.fixed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_conduction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.surface
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Flat.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.exact_totals
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gross_limited
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_gross_transport
