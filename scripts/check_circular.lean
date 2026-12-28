@@ -806,6 +806,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossFamily
 import PlasmaLean.Design.CircularMovingGraphRelGyroScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossRoundScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticRequirement
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTinyLabels
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4724,3 +4726,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.round_plans
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.round_limited
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_round_scenarios
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.linked_exact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.necessary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.launch_requirement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.core_requirement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.tiny_labels
