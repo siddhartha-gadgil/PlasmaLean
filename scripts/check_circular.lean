@@ -943,6 +943,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUniversal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUnique
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakFirstColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakPressure
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5285,3 +5286,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.universal_peak
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.TraceRigidity.unique
 #print axioms PlasmaLean.Circular.CoilControl.Newton.MetricSheet.controlled_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.priced_devices
