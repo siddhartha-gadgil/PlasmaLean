@@ -5441,7 +5441,18 @@ See \lean{MovingGraphRelSpatialStabilityStartup}{Stability.startup},
 The finite-size term allows error even for $\delta=0$. This gain
 comparison does not construct the energy supply. The operating and
 transport claims below still use the oddness and support hypotheses
-of Theorem~\ref{collarscenarios}.
+of Theorem~\ref{collarscenarios}. In fact the exact initial isotope
+condition fails for arbitrarily small neutral changes. Multiply D
+by $1+\delta$ and T by $1-\delta$, keeping electrons unchanged.
+Their equal initial counts preserve neutrality. For any prescribed
+event accuracy take $\delta>0$ small and then $\Lambda$ large.
+The preceding gain and accuracy hold, yet on every positive label
+any compatible record must have D and T inventories equal to
+$(1+\delta)/2$ and $(1-\delta)/2$ times the electron count.
+No common positive design count can give both as exact halves
+(\lean{MovingGraphRelSpatialStabilityTilt}{Stability.tilt},
+\lean{MovingGraphRelSpatialStabilityLedger}{Stability.ledger_obstruction},
+\lean{MovingGraphRelSpatialStabilityObstruction}{Robust.obstruction}).
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6218,34 +6229,66 @@ On $I\times E$ the laws of $(B,X(B))$ and $(F,X(F))$ are respectively
 with $S_\pm=\max(\pm S,0)$
 (\lean{MovingGraphRelSpatialGrossClockRecord}{Record.histories},
 \lean{MovingGraphRelSpatialGrossClockLaw}{Admitted.realize}).
-These marginals prescribe neither microscopic momenta nor the current
-carried by the paths. The different quantities can use different laws.
-
-To construct the measure, put the stock at time $t$ on the slice
-$\{t\}\times E$ and add past removals and future births at their
-own spacetime points. The augmented mass is constant. Its integral
-against each continuous function increasing in the causal order
-is nondecreasing, by smoothing and the weak balance with
-$|J|\le c_0\rho$. Here $J$ vanishes near the boundary of $E$
-(\lean{MovingGraphRelSpatialGrossClockMonotone}{Window.chain}).
-On the compact space of ordered histories in $I\times\overline E$,
-a nonnegative sum of one-time tests thus has nonnegative prescribed
-integral. Indeed, first require strict positivity. Move the last
-test $g$ to the preceding time by replacing it with
+We can also prescribe the vector flux $J$ of this same density.
+For every Borel spacetime set $C$,
 \[
- \inf_{(v,y)\in I\times\overline E}
- \bigl[g(v,y)+L\bigl(|y-x|-c_0(v-u)\bigr)_+\bigr]
- \quad\text{at }(u,x).
+ \int\!\int_B^F {\bf1}_C(t,X(t))\dot X(t)\,\dd t\,\dd\mu
+ =\int_I\int_E {\bf1}_C(t,x)J(t,x)\,\dd x\,\dd t
 \]
-This increasing minorant preserves strict positivity of the shorter
-sum for large $L$ by compactness, and can only reduce its integral.
-Induct and remove the strict margin
-(\lean{MovingGraphRelSpatialGrossClockDual}{Ordered.dual}).
+(\lean{MovingGraphRelSpatialGrossCurrentAlive}{Record.current_measures}).
+Different quantities can use different laws. This specifies no
+microscopic momentum along a path.
+
+Put the stock at time $t$ on $\{t\}\times E$ and add past removals
+and future births at their spacetime points to obtain $m_t$ of
+constant mass. For $z=(u,x)$, $w=(v,y)$ write $z\preceq w$ when
+$|y-x|\le c_0(v-u)$. For a Lipschitz vector field $f$ put
+$W(z,w)=f(x)\cdot(y-x)$ and $P_{st}(f)=\int_s^t\int_E f\cdot J$.
+The key inequality is
+\[
+ g(z)\le g(w)+W(z,w)\quad(z\preceq w)
+ \quad\Longrightarrow\quad m_s(g)\le m_t(g)+P_{st}(f)
+ \quad(s\le t).
+\]
+Indeed the differential inequality along causal directions applies
+to $(\rho,J)$ since $|J|\le c_0\rho$. The weak balance cancels the
+source against the added masses and $J$ vanishes near $\partial E$.
+For continuous $g$, mollify at radius $\epsilon$ and add
+$\epsilon c_0\operatorname{Lip}(f)u$ to cover the change in $f$
+(\lean{MovingGraphRelSpatialGrossCurrentSmooth}{Evolution.improve},
+\lean{MovingGraphRelSpatialGrossCurrentPriced}{Evolution.priced}).
+
+On the compact space of ordered histories prescribe the marginals
+$m_t$. For each $(s,t,f)$ adjoin a coordinate $\lambda\in[-1,1]$ and
+prescribe integral $P_{st}(f)$ for the test $(W+\lambda R)(z_s,z_t)$,
+where $z_t=(u_t,x_t)$ and $R(z,w)=\operatorname{Lip}(f)c_0^2(v-u)^2$.
+To see that every nonnegative finite sum of tests has nonnegative
+prescribed integral, minimize over these coordinates and absorb
+scalar multipliers into $f$. The lower estimate $W-R$ can only increase
+under subdivision, by the Lipschitz bound. Split at all test times
+and eliminate the last time successively. For the final test $g$
+use the continuous minorant
+\[
+ \inf_{w\in I\times\overline E}
+ \bigl[g(w)+W(z,w)-R(z,w)
+ +(L+c_0\operatorname{Lip}(f)(24-2(v-u)))
+ (|y-x|-c_0(v-u))_+\bigr].
+\]
+The last term enforces causality as $L\to\infty$. On moving $z$
+forward by a causal step of duration $a$, the positive part can
+only increase. Its coefficient grows by $2ac_0\operatorname{Lip}(f)$,
+covering the error in splitting $W-R$ even when $w$ lies outside
+the future cone. Thus the minorant satisfies the key inequality.
+Elimination can only lower
+the prescribed integral and, by compactness, preserves strict
+positivity for large $L$. Remove the strict margin after induction
+(\lean{MovingGraphRelSpatialGrossCurrentGuard}{Current.fare_le},
+\lean{MovingGraphRelSpatialGrossCurrentEnvelope}{Current.envelope},
+\lean{MovingGraphRelSpatialGrossCurrentDual}{Priced.dual}).
 Positive extension and
 \href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Compact.lean}{Tau Ceti's Riesz--Markov--Kakutani theorem}
 give the coupling
-(\lean{MovingGraphRelSpatialGrossClockExtend}{Clock.represent},
-\lean{MovingGraphRelSpatialGrossClockChain}{Chain.realize}).
+(\lean{MovingGraphRelSpatialGrossCurrentExtend}{Priced.measure}).
 
 The endpoint time coordinates give $B,F$. Comparing the positive
 and negative parts of the time offset from $t$ with those at the
@@ -6263,6 +6306,20 @@ seconds and earlier fuel removals have the burn distribution.
 Slow helium enters at the transfer rate after launch and persists
 to the end (\lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.participants},
 \lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.helium}).
+
+Since $u_t-u_s\le t-s$, the error in the integrated increment
+is $O((t-s)^2)$. Replacing the increment by
+$\int_s^t f(X)\cdot\dot X$ costs the same order. The new discrepancy
+is additive, so dyadic subdivision makes it zero
+(\lean{MovingGraphRelSpatialGrossCurrentEstimate}{Evolution.accurate},
+\lean{MovingGraphRelSpatialGrossCurrentMatch}{Evolution.matches_current}).
+Approximate closed-set indicators by Lipschitz distance cutoffs
+in each coordinate. Equality on time intervals times closed sets
+determines both vector measures. The derivative vanishes off the
+active interval almost everywhere
+(\lean{MovingGraphRelSpatialGrossCurrentClosed}{Current.closed_agree},
+\lean{MovingGraphRelSpatialGrossCurrentGenerate}{Current.ext_spacetime},
+\lean{MovingGraphRelSpatialGrossCurrentAlive}{Evolution.represents}).
 
 An exit is measurable by testing the distance to the complement
 on a countable dense set of times. For every such law the bounds
@@ -6512,8 +6569,39 @@ so Fubini and dominated convergence apply
 (\lean{MovingGraphRelSpatialConductionPlanarCapped}{Opening.capped_exists},
 \lean{MovingGraphRelSpatialConductionPlanarInstant}{Opening.recovered_bound},
 \lean{MovingGraphRelSpatialConductionPlanarMeridian}{Opening.meridional_current}).
-Existence of a jointly measurable selection remains open, as does
-a lower bound on the three-dimensional current of
+
+\paragraph{A three-dimensional measurement at one interface point.}
+Fix a point $p_0$ on either corrected face. In light-seconds center
+the regularized stopped runs at $\Lambda_n p_0$. Let $\Lambda_n\to\infty$
+while the kernel radius, angular step and relative preparation
+error tend to zero, at fixed admissible caps and rates. Let $T\le10$
+be strictly below the limiting lower bound on stopping times.
+Take the corresponding nonlinear planar solution with launch
+half-width $Z\ge2T+2$. On $0<t<T$ and each compact set of offsets
+with $|x\cdot e_3|+T\le Z$,
+\[
+ j_n(t,\Lambda_n p_0+x)\cdot e_2
+ \longrightarrow j_2(t,x\cdot e_3)
+ \quad\text{in }L^1(\dd t\,\dd x).
+\]
+Indeed the local comparison with this prescribed planar solution
+gives a strongly converging phase subsequence from every subsequence.
+Bound each current error by the sum of the phase errors weighted
+by absolute charge, using speed at most one
+(\lean{MovingGraphRelSpatialConductionPlanarBulk}{Expanding.bulk},
+\lean{MovingGraphRelSpatialConductionPlanarVector}{Opening.vector_limit},
+\lean{MovingGraphRelSpatialConductionPlanarProjected}{Expanding.inner_gap},
+\lean{MovingGraphRelSpatialConductionPlanarProjected}{Expanding.outer_gap}).
+
+Use a smooth unit-mass weight on the tangent unit disk and integrate over
+$|x\cdot e_3|<t$. This bounded weight is supported in $|x|\le1+T$,
+so the result converges in $L^1(0,T)$ to
+$\int_{-t}^t j_2(t,z)\,\dd z$
+(\lean{MovingGraphRelSpatialConductionPlanarDisk}{Opening.disk_reduces},
+\lean{MovingGraphRelSpatialConductionPlanarProbeLimit}{Expanding.inner_probe},
+\lean{MovingGraphRelSpatialConductionPlanarProbeLimit}{Expanding.outer_probe}).
+Convergence at each fixed point leaves open a jointly measurable
+selection around a meridian and a lower bound on the full current of
 Proposition~\ref{meridianflow}.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
@@ -6993,21 +7081,64 @@ exactly the metered heating
 For both preparations see
 \lean{MovingGraphRelStockMeter}{PhotonCost.both_launches}.
 
-For the initially filled case, choose a regular reference volume
-$D$ containing the tube of radius $r/4$, with $\overline D\subset U'$ and boundary layer of volume
-at most $As$ at thickness $0<s\le1$. For $V=\ell D$ and $\ell\ge1$,
+\paragraph{Counting incident light.}\label{grosslight}
+Choose a regular reference volume $D$ containing the tube of radius
+$r/4$, with $\overline D\subset U'$ and boundary layer of volume
+at most $As$ at thickness $0<s\le1$. Put $T=\ell D$, $\ell\ge1$.
+For either photon preparation, let $\Phi^\pm$ denote the separate
+limits for $h\downarrow0$ of the two strip integrals defining
+$\Phi_T(0,t)$, each divided by $h$ and averaged in direction.
+Then $\Phi^+-\Phi^-=\Phi_T(0,t)$ and
 \[
- \frac{|\Phi_V(0,t)|}{|V|}\le
- \frac{208A\chi^2 t}{|D|\Lambda}
- \quad\text{in keV per initial electron}.
+ 0\le\frac{\Phi^\pm}{|T|}
+ \le B(t):=\frac{2A(32\chi+52\chi^2)t}{|D|\Lambda}.
 \]
-Indeed the strips have equal volume, so subtract the spatial constant
-$\int_0^t S(s)\,\dd s$ from $P_n$. The remainder is bounded by
-$52\chi^2t$. Each strip lies within $2c_0|h|$ of the boundary and
-has volume at most $2Ac_0|h|\ell^2$ for small $|h|$. This controls
-signed export, allowing cancellation
+Indeed $0\le P_n\le(32\chi+52\chi^2)t$ and each strip lies
+within $2c_0 h$ of the boundary, giving volume at most
+$2Ac_0h\ell^2$ for small $h$. For the filled case subtracting
+the spatial constant $\int_0^t S$ from $P_n$ in both equal-volume
+strips bounds $|\Phi_T(0,t)|/|T|$ by $208A\chi^2t/(|D|\Lambda)$
 (\lean{MovingGraphRelStripControl}{Grey.control_volume},
 \lean{MovingGraphRelStripHistory}{Record.radiation_export}).
+
+To see why each limit exists, fix a direction and write $f(h)$
+for either strip integral. Then $0\le f(h)\le Kh$ near zero.
+Splitting a translation and using uniform continuity of $P_n$
+on a compact neighbourhood gives
+$f(a+b)\le f(a)+f(b)+\epsilon b$ for all sufficiently small
+$a,b\ge0$. The error comes from translating the second strip.
+Divide $h$ into pieces of length $u<h$ and a remainder to get
+\[
+ f(h)/h\le f(u)/u+\epsilon+Ku/h .
+\]
+Take the lower limit as $u\downarrow0$, then the upper limit as
+$h\downarrow0$. Let $\epsilon\downarrow0$ and apply dominated
+convergence in direction
+(\lean{MovingGraphRelCrossRefine}{Aperture.sample_refines},
+\lean{MovingGraphRelCrossPieces}{Refines.bound},
+\lean{MovingGraphRelCrossOneWay}{Aperture.oneWay_limit},
+\lean{MovingGraphRelCrossTraffic}{Record.two_sided}).
+
+For the empty start, place every incident crossing, including
+returns, on the input side of the local energy balance. In keV,
+\[
+ I_T(t)=10^{20}\left(50|T|+\int_T\int_0^t H(s,x)\,\dd s\,\dd x+
+ \Phi^-\right).
+\]
+Choose $64M\chi<0.1$, then $\Lambda$ large enough that
+$B(10)<0.1-64M\chi$. At every time,
+$50\le I_T(t)/(10^{20}|T|)<50.1$ in keV per initial electron.
+Only reactions
+in $T$ enter the numerator. The protected core yield gives
+\[
+ \frac{819.9}{50.1}<\frac{17589 n_T(10)}{I_T(10)}
+ <\frac{Q n_T(10)}{I_T(10)}
+\]
+(\lean{MovingGraphRelCrossBudget}{Record.import_balance},
+\lean{MovingGraphRelCrossGain}{Record.gain_with_inward_light}).
+The joint theorem
+\lean{MovingGraphRelCrossScenarios}{GraphMetric.ten_second_gross_light}
+uses the opacity and raised power cap on p.~\pageref{assistpulse}.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
