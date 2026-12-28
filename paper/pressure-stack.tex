@@ -4919,21 +4919,30 @@ for field discrepancy $A$ and bounded phase error $m_s$
 (\lean{MovingGraphCompensated}{integrated}). This is the extra
 $A\ell_\epsilon$ term in (M20).
 
-Rotation transfers the annular test to planar coordinates with a
-field error (\lean{MovingGraphRelDiscrepancyRotateStage}{Rotate.total_le}).
-A radial mask commutes with rotations and the force error is $O(b^2)$
-at inner radius $b$ under the hypotheses of
-\lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
-Given exterior vanishing, the ordinary and dyadic mass inequalities
-including the extra cost in (M20), and the retarded field bound (M25),
-\lean{MovingGraphRelColumnWedgePacketSpherical}{Wedge.Packet.spherical_plus}
-gives equality almost everywhere by tangential integration and Osgood
-comparison. For the exterior comparison with a compact $C^1$ profile
-solving the homogeneous equation, the localized squared source residual
-is bounded by $K\|U-V\|_2^2+C\|E\|^2$ for confined cells under the
-gain estimate (\lean{MovingGraphRelDiscrepancyExteriorCost}{residual_cost}).
-Deriving the mass inequalities from the annular tests, proving exterior
-vanishing and establishing (M25) remain open in Lean.
+With matching launches and bounded limiting fields,
+\lean{MovingGraphRelDiscrepancyTubePrefix}{Prefix.tube} transfers the
+measured comparison to planar coordinates if the phase discrepancy and
+field gap agree there almost everywhere. Given this on every compact
+tube in $|z|\le T+2$ with common bounds, wedge support and admissible
+corrected weights, \lean{MovingGraphRelDiscrepancyTubeInputs}{Across.inputs}
+gives both ordinary and dyadic annular tests. Radial masks commute
+with rotations and cost $O(b^2)$ in force error at inner radius $b$
+under \lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
+The resulting mass laws with the extra cost in (M20), wedge support
+and (M25) suffice for equality almost everywhere by Osgood comparison
+(\lean{MovingGraphRelColumnWedgePacketSpherical}{Wedge.Packet.spherical_plus}).
+\lean{MovingGraphRelDiscrepancyRetardedVertex}{Rays.vertex} bounds
+almost every cone vertex given the signed Maxwell probe identity,
+kinetic balances and moment bounds.
+
+For confined cells and a radial compact $C^1$ homogeneous comparator,
+the quadratic source estimate gives a decaying test balance controlled
+by initial error and local electric energy
+(\lean{MovingGraphRelDiscrepancyExteriorBalance}{Exterior.balance}).
+Smoothing source or field costs one kernel radius in local $L^2$
+(\lean{MovingGraphRelDiscrepancyExteriorKernel}{observed_local}).
+Exterior vanishing, agreement on tubes, recovery of the mass laws
+and verification of the physical inputs for (M25) remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
