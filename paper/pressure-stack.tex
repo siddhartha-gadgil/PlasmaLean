@@ -4661,40 +4661,78 @@ small bounds the error cost by $M/4+D/2$
 \lean{MovingGraphWallFiniteCoercive}{Nonlinear.coercive}).
 \end{proof}
 
-The reference trial attains equality. The class includes independent
-material slips in the two cells. Before applying $\Phi$, move
-each cell onto itself by a $C^2$ path from the identity with
-positive endpoint Jacobian. Transport flux and mass. Differentiating
-the pairing with a closed test leaves a gradient paired with the
-tangent solenoidal field, hence zero
-(\lean{MovingGraphWallFiniteAdvection}{MaterialPath.cells},
-\lean{MovingGraphWallFiniteAdmissible}{Trial.advected},
-\lean{MovingGraphWallFiniteAdmissible}{Trial.attained}).
-This estimate applies to the reference device of the pulse
-(\lean{MovingGraphWallFiniteDevice}{Device.coercive}).
-The kinetic evolution after release obeys different equations.
+\emph{Energy on the moving regions.}
+The reference trial attains equality. In each plasma cell
+$\Omega_i$ independently take a $C^2$ material path from the
+identity onto the same cell, with positive endpoint Jacobian
+up to the boundary. Compose its endpoint with $\Phi$ to obtain
+$F_i$. At $F_i(x)$ the relative density is
+$\rho_i=1/\det DF_i(x)$ and the field is $\rho_i DF_i(x)B_i(x)$.
+The mass is $|\Omega_i|$. A closed test paired with the transported
+flux has zero derivative during the slip, by tangency and zero
+divergence. Change of variables now gives the plasma part of
+$\mathcal E$ by integrating $|B_{\rm mov}|^2+
+2\mu p_i\rho_i^\gamma/(\gamma-1)$ over $F_i(\Omega_i)$
+(\lean{MovingGraphWallFiniteAdmissible}{Trial.attained},
+\lean{MovingGraphWallFiniteAdvection}{MaterialPath.cells},
+\lean{MovingGraphWallFiniteEuler}{Trial.advected_change},
+\lean{MovingGraphWallFinitePotential}{realized}).
+
+In the moved vacuum gap $G$ allow every $L^2$ field $Y$ with
+the same closed-test pairings as the flux transport of the initial
+vacuum field. Pullback gives exactly the vacuum constraint above.
+Orthogonal projection onto this closed affine space gives a unique
+least-norm field $Y_*$ before choosing either slip or $\gamma$.
+Gradient tests give the transported weak normal flux and zero
+interior divergence. Compactly supported curls are allowed
+increments, giving zero curl of $Y_*$ in distributions. Thus the
+vacuum energy is $\|Y_*\|_2^2+\|Y-Y_*\|_2^2$ on $G$
+(\lean{MovingGraphWallFiniteHodge}{allowed_iff},
+\lean{MovingGraphWallFiniteGauss}{Allowed.normal},
+\lean{MovingGraphWallFiniteHarmonic}{harmonic_vacuum}).
+
+Write $W$ for the vessel and put
+$S=D/2+\mathcal H/(4C)$,
+$R=\mathcal E-\mathcal E_0-S-\|Y-Y_*\|_2^2$.
+Apply the proposition at $Y_*$. Then $R\ge T\ge0$ and
+\[
+ \mu\min_i p_i\left(\sum_i\int_{F_i(\Omega_i)}
+         |\rho_i-1|\,\dd x\right)^2\le 2|W|R .
+\]
+Indeed the thermal remainder density dominates
+$2\mu p_i(\sqrt{\rho_i}-1)^2$ by the tangent inequality at one
+for $s^{2\gamma-1}$ with $s=\sqrt{\rho_i}$. Factor
+$\rho_i-1=(s-1)(s+1)$ and use Cauchy--Schwarz and mass conservation.
+For positive pressures and permeability, $T=0$ exactly when both
+full Jacobians equal one on the closed cells
+(\lean{MovingGraphWallFiniteEulerHellinger}{heat_hellinger},
+\lean{MovingGraphWallFiniteEulerTotal}{advected_density},
+\lean{MovingGraphWallFiniteEulerCells}{Trial.advected_jacobian},
+\lean{MovingGraphWallFinitePhysical}{physical_minimum}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
-Choose a chart for every pair of heights in the proposition
-before considering a time history. Every nonzero pair has a
-strictly positive energy gap, uniform in the masses, fluxes and
-$\gamma$. Write $r_s=\sum_j N_s(f_j)$. For each sufficiently small
-$\rho>0$ and finite $R>0$ there is $e>0$ such that
+Choose the charts for all small height pairs before considering a
+history. Each nonzero pair costs positive energy uniformly in
+fluxes, masses and $\gamma$. For $r_s=\sum_j N_s(f_j)$,
+$N_7^2\le N_{13}N_1$ and the cubic estimate give
+$r_7^5\le C' r_{13}^3D$. Thus for any sufficiently small $a>0$
+and finite $K>0$, reaching $r_7=a$ with $r_{13}\le K$ costs
+at least $e>0$ in excess energy. A continuous $r_7(t)$ starting
+below $a$ stays below it if at each prospective contact this
+regularity bound holds and an admissible state in the chosen chart
+satisfies
 \[
- r_7=\rho,\qquad r_{13}\le R
- \quad\Longrightarrow\quad \mathcal E-\mathcal E_0\ge e.
+ \mathcal E(t)+k(t)\le E_{\rm in}+\text{work}<\mathcal E_0+e,
+ \qquad k(t)\ge0 .
 \]
-Indeed $N_7^2\le N_{13}N_1$ and the cubic inequality above give
-$r_7^5\le C r_{13}^3 D$. If $r_7(t)$ is continuous and starts
-below $\rho$, it stays below $\rho$ provided that at every
-prospective contact $r_7(t)=\rho$ the order-thirteen bound holds
-and some admissible state in the chosen chart has excess below
-$e$. A crossing would contradict the displayed bound
-(\lean{MovingGraphWallFiniteExit}{Coercive.strict},
+Apply the intermediate value theorem. This criterion at the ideal
+reference launch assumes the history and its energy budget.
+It supplies no such law for the kinetic release
+(\lean{MovingGraphWallFiniteDevice}{Device.coercive},
 \lean{MovingGraphWallFiniteHeights}{fifth},
 \lean{MovingGraphWallFiniteBarrier}{surface_barrier},
-\lean{MovingGraphWallFiniteNoExit}{Coercive.no_exit}).
-This argument assumes the path and the upper bounds.
+\lean{MovingGraphWallFiniteNoExit}{Coercive.no_exit},
+\lean{MovingGraphWallFiniteBudget}{physical_no_exit}).
 
 \paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
@@ -7094,32 +7132,40 @@ compensator uses conditional means
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.occupied_map},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMartingale}{Grid.martingale}).
 
-\emph{One history at all rational times.}
-For each such species a finite law $P$ on
-$X=(X_t)_{t\in[0,10]\cap\mathbb Q}$ preserves the marginals,
-causality and clipped clocks above. Write $I_X=(\theta_0,\theta_{10}]$
-for the lifetime. There is a jointly Borel phase state $Y(X,t)$
-read from observations up to $t$. Its occupation on $I_X$ averaged
-over $P$ is the measured occupation. For rational $a\le b$ and
-every bounded Borel weight $w$ on the past through $a$,
+\emph{Continuous trajectories and the kinetic martingale.}
+For each such thermal species one finite law $P$ on rational
+observations $X=(X_a)_{a\in[0,10]\cap\mathbb Q}$ has the prescribed
+active marginals there. Almost surely $X$ extends continuously to
+$Y_t=(\theta_t,x_t,p_t)$ on $[0,10]$. The paths are causal and
+$\theta_t=\max(\theta_0,\min(t,\theta_{10}))$. Put
+$I_X=(\theta_0,\theta_{10}]$. The occupation of $Y$ during
+$I_X$, integrated over $P$, is the measured occupation. For each
+test $f$ in the preceding algebra
 \[
- \int w(X)(f(X_b)-f(X_a))\,\dd P
- =\int w(X)\!\int_{(a,b]\cap I_X} Lf(Y(X,t))\,\dd t\,\dd P(X)
+ M_t=f(Y_t)-\int_{(0,t]\cap I_X}Lf(Y_s)\,\dd s
 \]
+is a continuous martingale in the filtration generated by rational
+observations through $t$
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridDevice}{Record.kinetic_ledger},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridDense}{Ledger.active},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridPath}{Ledger.path_equation}).
-The endpoints here are rational observations. The reconstruction
-inside the integral requires only almost-everywhere values.
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridCausal}{Ledger.real_support},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridRealMart}{Ledger.real_martingale}).
+This construction is separate from the weighted paths above.
+We make no identification here of its phase marginal at an
+individually prescribed irrational time.
 
 Refine finite rational schedules containing both endpoints. Take a
 common weak limit of the history laws and the summed occupation
 measures on pairs $(X,y)$ of history and marked state. Denote the
 second limit by $Q$. Its fixed phase marginal allows $L^1$
 approximation of $\mathbf1_{(a,b]}(t_y)Lf(y)$ by continuous tests
-uniformly in the refinement. The balance thus passes to $Q$,
-first for continuous past weights, then for bounded Borel weights
-(\lean{MovingGraphRelSpatialGrossTreeCouplingGridRefine}{refining},
+uniformly in the refinement. Thus for rational $a\le b$,
+\[
+ \int w(X)(f(X_b)-f(X_a))\,\dd P
+ =\int_{a<t_y\le b}w(X)Lf(y)\,\dd Q(X,y)
+\]
+first for continuous past weights through $a$, then for bounded
+Borel ones (\lean{MovingGraphRelSpatialGrossTreeCouplingGridRefine}{refining},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMarked}{marked_limit},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridBorel}{conditioned}).
 
@@ -7135,19 +7181,44 @@ masses, so the conditional clock is $\dd t$ on $I_X$ almost surely
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridElapsed}{clipped_exact},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridClock}{Ledger.clock}).
 
-To recover the mark itself, test on $(a,b]$ with
-$(b-t)(f-f(X_a))^2$. The endpoint term is nonnegative by the
-clipped clocks. The product rule bounds the generator of the
-square above by one $Q$-integrable function independent of $a$.
-Thus the integrated squared error of predicting $f(y)$ from the
-left mesh point is $O(h)$ at mesh width $h$. Use $h=(2^n+1)^{-1}$
-and sum over $n$. The coordinate predictions converge to $y$
-almost surely under $Q$. Their limit defines $Y$, so the conditional
-occupation is exactly the image of lifetime measure along $Y$
-(\lean{MovingGraphRelSpatialGrossTreeCouplingGridMajor}{square_estimate},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridEstimate}{error_bound},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridIdentified}{state_recovery},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridTravel}{Ledger.representation}).
+To recover the mark, use $(b-t)(f-f(X_a))^2$ on each mesh cell
+$(a,b]$. The endpoint term is nonnegative by the clipped clocks.
+The generator of the square has an integrable majorant independent
+of $a$. Thus with $d=f(y)-f(X_a)$ and mesh $h=(2^n+1)^{-1}$,
+$\int d^2\,\dd Q=O(h)$ after summing the cells. Summability in
+$n$ gives almost sure convergence of the left coordinate readings
+to $y$ under $Q$. Their Borel limit $Y$ therefore represents the
+conditional occupation exactly
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridEstimate}{error_bound},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridTravel}{Ledger.representation},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridPath}{Ledger.path_equation}).
+
+For continuity stop the centered fourth power on each cell at the
+first observed deviation of size $\eta$, first on finite sets and
+then exhausting the rationals. Sum the stopped balances. The product
+rule bounds the mass of paths with any such excursion by
+\[
+ \eta^{-4}\int\left|4d^3 Lf(y)+12d^2\nu_i\sum_j|\Omega_j f(y)|^2\right|\dd Q .
+\]
+This tends to zero by dominated convergence, using bounded test
+values on the compact support and integrability of $Lf,L(f^2)$.
+For each rational $\eta>0$ almost every path thus has a mesh with
+no excursion. Adjacent cells give oscillation at most $3\eta$
+below the mesh size. Apply this to each coordinate to obtain the
+continuous extension
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridMaximum}{LaterMoment.maximum},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridEscape}{crossing},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridFourthLimit}{cost_limit},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridContinuous}{continuous_paths}).
+
+The compensator is continuous by integrability along almost every
+path. Limits from earlier observations give adaptedness. To test
+an event known at a real time, approach from later rational times
+and pass to the limit in the terminal martingale identity by
+dominated convergence
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridPrimitive}{real_value},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridRight}{real_event_limit},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridRealMart}{Ledger.real_tensor}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
