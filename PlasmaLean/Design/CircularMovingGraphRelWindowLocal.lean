@@ -45,9 +45,13 @@ variable {b : Calibrated} {P : Parameters} {rate : Fin 6 → ℝ → ℝ}
     {U : MaxwellGroup.State} {H : Space → Space} {J : ℝ → MaxwellGroup.State}
     {u : ℝ → Space → Cell}
 
+def SourceFree (wt : Fin 6 → ℝ) : Prop :=
+  ∀ (b : Calibrated) {P : Parameters} {M L : ℝ} {u : Cell}, Packed P M L u →
+    (∫ y, rawLaw b P u y * wt y.1 ∂Species.μ) = 0
+
 /-- The exact weighted law allows spatial tests of unbounded support.
 The solution itself has a compact spatial support over the pulse. -/
-theorem count_window {ψ : Space → ℝ} (sm : ContDiff ℝ ∞ ψ) {wt : Fin 6 → ℝ} (law : CountLaw wt)
+theorem source_window {ψ : Space → ℝ} (sm : ContDiff ℝ ∞ ψ) {wt : Fin 6 → ℝ} (law : SourceFree wt)
     (w : WholePulse b P masses (charges e) rate 10 L R M g x₀ U H J)
     (p : Every.Traces b P masses (charges e) rate 10 L R M g x₀ U H J u)
     (hr : ∀ i, Measurable (rate i)) (sg : Singular L rate)
@@ -89,7 +93,7 @@ theorem count_window {ψ : Space → ℝ} (sm : ContDiff ℝ ∞ ψ) {wt : Fin 6
     rw [← eq]
     exact (absolute_pair wt a ⟨st.1.le,st.2.trans ht.2⟩ x (rawLaw b P (u s x))
       (D:=D) ((off _ h).mono fun _ l q => l (fun r => q (closedBall_subset_ball d r)))).trans
-        ((congrArg (a x * ·) (law.source b h)).trans (mul_zero _))
+        ((congrArg (a x * ·) (law b h)).trans (mul_zero _))
   have ang : angularLimit t L g φ rate = 0 := by
     rw [(Every.angle w pm k c hr sg ht.2).2,integral_prod _ (Every.angle w pm k c hr sg ht.2).1]
     apply integral_eq_zero_of_ae
@@ -124,6 +128,14 @@ theorem count_window {ψ : Space → ℝ} (sm : ContDiff ℝ ∞ ψ) {wt : Fin 6
   rw [← eq]
   exact motion_stream wt sm ⟨st.1.le,st.2.trans ht.2⟩ x _ _ (supp s x) (p.spatial s x)
 
+theorem count_window {ψ : Space → ℝ} (sm : ContDiff ℝ ∞ ψ) {wt : Fin 6 → ℝ} (law : CountLaw wt)
+    (w : WholePulse b P masses (charges e) rate 10 L R M g x₀ U H J)
+    (p : Every.Traces b P masses (charges e) rate 10 L R M g x₀ U H J u)
+    (hr : ∀ i, Measurable (rate i)) (sg : Singular L rate)
+    (ht : t ∈ Icc (0:ℝ) 10) :
+    (∫ x, ψ x * countMoment wt (u t x)) = (∫ x, ψ x * countMoment wt (u 0 x)) +
+      ∫ s in (0:ℝ)..t, ∫ x, fderiv ℝ ψ x (motion wt (u s x)) :=
+  source_window sm law.source w p hr sg ht
 
 end Conduction
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

@@ -69,25 +69,25 @@ theorem densitySI_integrable (he : 0 < ε) (t : ℝ) : Integrable (densitySI r t
   exact ((carriers_integrable r t).const_mul _).mono' m.aestronglyMeasurable
     (Eventually.of_forall (density_carriers r t))
 
-/-- Both halves enter with the norm of the full vector density.
-The slab and the positive tolerance can be fixed before choosing a run. -/
-theorem meridional_density (sh : PolarShape κ ρ d.v d.H) (pr : 0 < ρ)
-    (he : 0 < ε) (sg : Singular L rate) (pl : 0 < Λ) (sz : 1 ≤ SI.light*Λ)
-    (p : φ ∈ Icc 0 π) (pw : w ≤ 40*SI.light) (ht : t ∈ Icc 0 10) :
-    (∫ z in meridionalSlab φ w, ‖densitySI r t z‖) ≤
-      16*carrierSI * (twoRing κ ρ * (SI.light*Λ)) := by
+theorem meridional_stock {E : Type*} [NormedAddCommGroup E] (sh : PolarShape κ ρ d.v d.H) (pr : 0 < ρ)
+    (sg : Singular L rate) (pl : 0 < Λ) (sz : 1 ≤ SI.light*Λ)
+    (p : φ ∈ Icc 0 π) (pw : w ≤ 40*SI.light) (ht : t ∈ Icc 0 10)
+    {F : Space → E} (i : Integrable F) {k₀ : ℝ} (pk : 0 < k₀)
+    (m : ∀ z, ‖F z‖ ≤ k₀ * carriers (r.phase t z))
+    (o : ∀ᵐ z, z ∉ MeteredRun.collar d.v (SI.light*Λ) (SI.light*13) → F z = 0) :
+    (∫ z in meridionalSlab φ w, ‖F z‖) ≤
+      16*k₀ * (twoRing κ ρ * (SI.light*Λ)) := by
   let S := MeteredRun.collar d.v (SI.light*Λ) (SI.light*13)
   have ms : MeasurableSet S := (collar_compact d.v (mul_pos light_pos pl) _).measurableSet
   have j := beam_slow φ
-  have c₀ := carrierSI_pos
-  have a : ∀ᵐ z, (meridionalSlab φ w).indicator (fun z => ‖densitySI r t z‖) z ≤
-      S.indicator (fun z => (4*carrierSI) * loadAt r (beam φ) t z) z := by
-    filter_upwards [off r he ht] with z e
+  have a : ∀ᵐ z, (meridionalSlab φ w).indicator (fun z => ‖F z‖) z ≤
+      S.indicator (fun z => (4*k₀) * loadAt r (beam φ) t z) z := by
+    filter_upwards [o] with z e
     by_cases g : z ∈ meridionalSlab φ w
     · rw [indicator_of_mem g]
       by_cases k : z ∈ S
       · rw [indicator_of_mem k,loadAt,← mul_assoc]
-        refine (density_carriers r t z).trans ?_
+        refine (m z).trans ?_
         have b := beam_near (show |transverse φ z| ≤ 40*SI.light from le_trans (le_of_lt g) pw)
         exact mul_le_mul_of_nonneg_right (by nlinarith) (carrier_pos r t z)
       rw [indicator_of_notMem k,e k,norm_zero]
@@ -96,12 +96,22 @@ theorem meridional_density (sh : PolarShape κ ρ d.v d.H) (pr : 0 < ρ)
     intro y _
     exact mul_nonneg (by positivity) (mul_nonneg (j.range _).1 (carrier_pos r t _))
   rw [← integral_indicator (meridional_meas φ w)]
-  refine (integral_mono_ae ((densitySI_integrable r he t).norm.indicator (meridional_meas φ w))
+  refine (integral_mono_ae (i.norm.indicator (meridional_meas φ w))
     (((load_int r j t).const_mul _).indicator ms) a).trans ?_
   rw [integral_indicator ms,integral_const_mul]
   have f := (stock_geometry r j sg pl ht).trans
     (mul_le_mul_of_nonneg_left (PolarShape.beam_volume sh pr sz p) (by norm_num))
-  exact (mul_le_mul_of_nonneg_left f (by positivity : 0 ≤ 4*carrierSI)).trans_eq (by ring)
+  exact (mul_le_mul_of_nonneg_left f (by positivity : 0 ≤ 4*k₀)).trans_eq (by ring)
+
+/-- Both halves enter with the norm of the full vector density.
+The slab and the positive tolerance can be fixed before choosing a run. -/
+theorem meridional_density (sh : PolarShape κ ρ d.v d.H) (pr : 0 < ρ)
+    (he : 0 < ε) (sg : Singular L rate) (pl : 0 < Λ) (sz : 1 ≤ SI.light*Λ)
+    (p : φ ∈ Icc 0 π) (pw : w ≤ 40*SI.light) (ht : t ∈ Icc 0 10) :
+    (∫ z in meridionalSlab φ w, ‖densitySI r t z‖) ≤
+      16*carrierSI * (twoRing κ ρ * (SI.light*Λ)) :=
+  meridional_stock r sh pr sg pl sz p pw ht (densitySI_integrable r he t) carrierSI_pos
+    (density_carriers r t) (off r he ht)
 
 end Conduction
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

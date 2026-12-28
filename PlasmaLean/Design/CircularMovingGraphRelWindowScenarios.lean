@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 public import PlasmaLean.Design.CircularMovingGraphRelWindowCoexist
 public import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
+public import PlasmaLean.Design.CircularMovingGraphRelPlaneCommon
 
 /-! # Simultaneous fixed-resolution transport, current and light estimates -/
 
@@ -37,9 +38,11 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
         d.a = a ∧ M < d.l ∧ threshold τ Gyro.epsVac η h ρ κ < d.l ∧
         2 < magneticUnit Gyro.epsVac * (d.l/2) ∧
         CompleteWall d.a pulsePermeability b d.v d.H ∧ d.TenSeconds ∧ d.NeutralTransport ∧ d.NeutralProfiles ∧
+        d.NeutralPerformance ∧ d.NeutralPreassigned ∧
         d.RobustBurn ∧ d.NetScenarios ∧ d.GrossScenarios ∧ d.ExitScenarios ∧
         Synchronized d h U Gyro.epsVac η ∧
         PlanarResponse.Opening.Coexist d h ρ Gyro.epsVac η width ∧
+        PlanarResponse.Opening.CommonReadings d Gyro.epsVac η ∧
         ∃ σ : ℝ, 0 < σ ∧ GyroScenarios d h U η ρ σ ∧
           ∃ F : ℝ, 4 ≤ F ∧
             ∃ (D : Set Space) (A : ℝ), Grey.ControlVolume σ D A ∧
@@ -58,8 +61,9 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
   have r := get.mono fun _ z => z.2.2
   obtain ⟨F,pF,_,runs⟩ := Device.radiant_family target (get.mono fun _ z => z.2.1)
   obtain ⟨D,A,w⟩ := Grey.control_volume pσ
-  refine ⟨d,ea,big,large,target,full,ten,neutral,neutral.profiles,burn,n,g,g.with_envelope d,sync,
-    PlanarResponse.Opening.coexist Gyro.eps_pos r,σ,pσ,gyro_scenarios pt pη large target sync (get.mono fun _ z => ⟨z.1,z.2.1⟩),
+  refine ⟨d,ea,big,large,target,full,ten,neutral,neutral.profiles,neutral.performance,neutral.preassigned,burn,n,g,g.with_envelope d,sync,
+    PlanarResponse.Opening.coexist Gyro.eps_pos r,PlanarResponse.Opening.common_readings Gyro.eps_pos r,
+    σ,pσ,gyro_scenarios pt pη large target sync (get.mono fun _ z => ⟨z.1,z.2.1⟩),
     F,pF,D,A,w,?_⟩
   have a : Tendsto (fun χ : ℝ => 64*F*χ) (𝓝[>] 0) (𝓝 0) := by
     have b : Continuous (fun χ : ℝ => 64*F*χ) := by fun_prop

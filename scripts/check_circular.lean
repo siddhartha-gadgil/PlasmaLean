@@ -872,6 +872,7 @@ import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityAdaptive
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinInterior
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPreassigned
+import PlasmaLean.Design.CircularMovingGraphRelPlaneCommon
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5012,3 +5013,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.Joined.avoid
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Controlled.preassigned
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral_preassigned
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.net_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.offset_gauss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Offset.recover
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.regular_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.sharp_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.sharp_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PolarShape.sharp_sections
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.common_readings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.preassigned

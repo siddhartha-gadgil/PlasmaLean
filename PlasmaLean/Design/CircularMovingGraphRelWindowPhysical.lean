@@ -71,23 +71,31 @@ theorem carrier_speed (t : ℝ) (z : Space) :
 theorem carrier_pos (t : ℝ) (z : Space) : 0 ≤ carriers (r.phase t z) :=
   (norm_nonneg _).trans (carrier_speed r t z)
 
-theorem carrier_window (sg : Sample.Singular L rate)
+theorem physical_window {wt : Fin 6 → ℝ} (law : SourceFree wt) (sg : Sample.Singular L rate)
     (sm : ContDiff ℝ ∞ ψ) (ht : t ∈ Icc (0:ℝ) 10) :
-    (∫ z, ψ (Spatial.back z) * carriers (r.phase t z)) =
-    (∫ z, ψ (Spatial.back z) * carriers (r.phase 0 z)) +
+    (∫ z, ψ (Spatial.back z) * countMoment wt (r.phase t z)) =
+    (∫ z, ψ (Spatial.back z) * countMoment wt (r.phase 0 z)) +
       ∫ u in (0:ℝ)..t, ∫ z, fderiv ℝ ψ (Spatial.back z)
-        (motion carrierWeight (r.phase u z)) := by
+        (motion wt (r.phase u z)) := by
   have a (F : Space → ℝ) :
       (∫ z, F (Spatial.back z)) = SI.light^3 * ∫ z, F z := by
     unfold Spatial.back
     rw [Measure.integral_comp_inv_smul_of_nonneg volume F light_pos.le,smul_eq_mul]
     simp [Space]
-  have b (s : ℝ) := a (fun z => ψ z * carriers (r.cells s z))
-  have c (s : ℝ) := a (fun z => fderiv ℝ ψ z (motion carrierWeight (r.cells s z)))
+  have b (s : ℝ) := a (fun z => ψ z * countMoment wt (r.cells s z))
+  have c (s : ℝ) := a (fun z => fderiv ℝ ψ z (motion wt (r.cells s z)))
   have p (s : ℝ) (z : Space) : r.phase s z = r.cells s (Spatial.back z) := rfl
   simp only [p,b,c,intervalIntegral.integral_const_mul,← mul_add]
   congr 1
-  exact count_window sm carrier_law r.run.whole r.traces r.run.meas sg ht
+  exact source_window sm law r.run.whole r.traces r.run.meas sg ht
+
+theorem carrier_window (sg : Sample.Singular L rate)
+    (sm : ContDiff ℝ ∞ ψ) (ht : t ∈ Icc (0:ℝ) 10) :
+    (∫ z, ψ (Spatial.back z) * carriers (r.phase t z)) =
+    (∫ z, ψ (Spatial.back z) * carriers (r.phase 0 z)) +
+      ∫ u in (0:ℝ)..t, ∫ z, fderiv ℝ ψ (Spatial.back z)
+        (motion carrierWeight (r.phase u z)) :=
+  physical_window r carrier_law.source sg sm ht
 
 end Conduction
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
