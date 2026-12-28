@@ -4674,6 +4674,28 @@ This estimate applies to the reference device of the pulse
 (\lean{MovingGraphWallFiniteDevice}{Device.coercive}).
 The kinetic evolution after release obeys different equations.
 
+\emph{A conditional bound on interface motion.}\label{wallnoexit}
+Choose a chart for every pair of heights in the proposition
+before considering a time history. Every nonzero pair has a
+strictly positive energy gap, uniform in the masses, fluxes and
+$\gamma$. Write $r_s=\sum_j N_s(f_j)$. For each sufficiently small
+$\rho>0$ and finite $R>0$ there is $e>0$ such that
+\[
+ r_7=\rho,\qquad r_{13}\le R
+ \quad\Longrightarrow\quad \mathcal E-\mathcal E_0\ge e.
+\]
+Indeed $N_7^2\le N_{13}N_1$ and the cubic inequality above give
+$r_7^5\le C r_{13}^3 D$. If $r_7(t)$ is continuous and starts
+below $\rho$, it stays below $\rho$ provided that at every
+prospective contact $r_7(t)=\rho$ the order-thirteen bound holds
+and some admissible state in the chosen chart has excess below
+$e$. A crossing would contradict the displayed bound
+(\lean{MovingGraphWallFiniteExit}{Coercive.strict},
+\lean{MovingGraphWallFiniteHeights}{fifth},
+\lean{MovingGraphWallFiniteBarrier}{surface_barrier},
+\lean{MovingGraphWallFiniteNoExit}{Coercive.no_exit}).
+This argument assumes the path and the upper bounds.
+
 \paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
 $L^3$ for the quadratic form including the vacuum minimum
@@ -7072,31 +7094,60 @@ compensator uses conditional means
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.occupied_map},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMartingale}{Grid.martingale}).
 
-\emph{All rational times at once.}
-One finite law $P$ on $X=(X_t)_{t\in[0,10]\cap\mathbb Q}$ per
-species preserves these marginals, causality and clipped clocks.
-A measure $Q$ on pairs $(X,y)$ has the measured occupation as
-phase marginal. For rational $a\le b$, its restriction to
-$a<t_y\le b$ has first marginal at most $(b-a)P$, and
+\emph{One history at all rational times.}
+For each such species a finite law $P$ on
+$X=(X_t)_{t\in[0,10]\cap\mathbb Q}$ preserves the marginals,
+causality and clipped clocks above. Write $I_X=(\theta_0,\theta_{10}]$
+for the lifetime. There is a jointly Borel phase state $Y(X,t)$
+read from observations up to $t$. Its occupation on $I_X$ averaged
+over $P$ is the measured occupation. For rational $a\le b$ and
+every bounded Borel weight $w$ on the past through $a$,
 \[
  \int w(X)(f(X_b)-f(X_a))\,\dd P
- =\int_{a<t_y\le b} w(X)Lf(y)\,\dd Q(X,y)
+ =\int w(X)\!\int_{(a,b]\cap I_X} Lf(Y(X,t))\,\dd t\,\dd P(X)
 \]
-for every bounded continuous weight on the past through $a$
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridDevice}{Record.kinetic_ledger},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridBook}{Ledger},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridDense}{Ledger.active}).
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridDense}{Ledger.active},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridPath}{Ledger.path_equation}).
+The endpoints here are rational observations. The reconstruction
+inside the integral requires only almost-everywhere values.
 
-Indeed refine finite rational schedules containing both endpoints.
-Sum the one-step occupation measures and take a common weak limit
-with the history laws on compact supports. Each prescribed pair
-eventually occurs. The fixed occupation marginal allows approximation
-of $\mathbf1_{(a,b]}(t_y)Lf(y)$ in $L^1$ by continuous tests with
-error uniform in the refinement. Identifying the mark with evaluation
-along a single continuous-time history remains open
+Refine finite rational schedules containing both endpoints. Take a
+common weak limit of the history laws and the summed occupation
+measures on pairs $(X,y)$ of history and marked state. Denote the
+second limit by $Q$. Its fixed phase marginal allows $L^1$
+approximation of $\mathbf1_{(a,b]}(t_y)Lf(y)$ by continuous tests
+uniformly in the refinement. The balance thus passes to $Q$,
+first for continuous past weights, then for bounded Borel weights
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridRefine}{refining},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMarked}{marked_limit},
-\lean{MovingGraphRelSpatialGrossTreeCouplingGridEquation}{equation}).
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridBorel}{conditioned}).
+
+On a rational interval disjoint from the closed lifetime the
+left clock already records birth after the interval or removal
+before it. Testing with time on this event gives zero occupation.
+After disintegration over the whole history the conditional clock
+is thus supported on the closed lifetime. It is dominated by
+Lebesgue measure since each step costs at most its duration.
+Testing with time on the full pulse gives equality of the mean
+masses, so the conditional clock is $\dd t$ on $I_X$ almost surely
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridLifeMark}{within_lifetime},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridElapsed}{clipped_exact},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridClock}{Ledger.clock}).
+
+To recover the mark itself, test on $(a,b]$ with
+$(b-t)(f-f(X_a))^2$. The endpoint term is nonnegative by the
+clipped clocks. The product rule bounds the generator of the
+square above by one $Q$-integrable function independent of $a$.
+Thus the integrated squared error of predicting $f(y)$ from the
+left mesh point is $O(h)$ at mesh width $h$. Use $h=(2^n+1)^{-1}$
+and sum over $n$. The coordinate predictions converge to $y$
+almost surely under $Q$. Their limit defines $Y$, so the conditional
+occupation is exactly the image of lifetime measure along $Y$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridMajor}{square_estimate},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridEstimate}{error_bound},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridIdentified}{state_recovery},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridTravel}{Ledger.representation}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -8017,15 +8068,31 @@ the measured currents. The grey radiation tests are separate
 \lean{MovingGraphRelUnifiedInstruments}{instruments_of_metered},
 \lean{MovingGraphRelUnifiedProof}{SurveyPerformance.unified}).
 
-\emph{Momentum support on the realized pulse.}
-Here the winding comes first. For fixed profiles and positive
-rates the traces of this device give $X,A$ as above. Raise the
-cutoff past the work and continuation thresholds and any requested
-minimum. Intersect launch tolerances and increase dilation.
-The same runs satisfy the work bound on their approximating tails
-and the momentum bound almost everywhere at each $t\in[0,10]$
-(\lean{MovingGraphRelSpatialStabilityPeakSelection}{Unified.supported},
-\lean{MovingGraphRelSpatialStabilityPeakRealized}{SupportedWitnesses.witnesses}).
+\emph{Common momentum support on the realized pulses.}
+With positive diffusion, fix the two bulk profiles and use their
+bounds to choose $P_0,N,Q$ for all radial sensors. The spatial
+support radius may depend on the geometry. At any fixed positive
+permittivity apply the work estimate on p.~\pageref{pathwork}
+with the common half-jump bound
+$U_0$. The resulting $X,A$ work across the family, independently
+of the winding, detector width, cutoff and dilation
+(\lean{MovingGraphRelSpatialStabilityPeakData}{preset},
+\lean{MovingGraphRelSpatialStabilityPeakPreset}{rebox},
+\lean{MovingGraphRelSpatialStabilityPeakFixed}{CommonSupport}).
+
+Conversely the winding thresholds for the current readings below
+use only the common geometry bounds, current targets and detector
+parameters at that permittivity. Thus one can select the winding
+independently of the profiles and positive rates. Raise the cutoff
+past the work and continuation thresholds, intersect the launch
+tolerances and increase dilation. Every resulting run has the work
+bound on its approximating tail and momentum support in
+$\overline B_A$ almost everywhere at every time. The cutoff and
+scale thresholds can still depend on the device
+(\lean{MovingGraphRelSpatialStabilityPeakAllWidths}{large_readings},
+\lean{MovingGraphRelSpatialStabilityPeakUnified}{priced_unified},
+\lean{MovingGraphRelSpatialStabilityPeakJoint}{Preset.joint},
+\lean{MovingGraphRelSpatialStabilityPeakRuns}{Preset.measured}).
 
 \emph{Passing from one width to every smaller width.}
 It suffices to prove the instantaneous inventory estimate for
