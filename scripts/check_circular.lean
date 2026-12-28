@@ -911,6 +911,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpLocal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeGeneratorExpected
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSensor
+import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpHeatBound
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5177,3 +5178,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.trace_quantitative
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.trace_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.scan_path
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.packet_residual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.generator_bound
