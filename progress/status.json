@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-28",
-  "report": "2026-12-28-progress-140.md",
+  "report": "2026-12-28-progress-141.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "With a specified absorption law a paid photon field can close the heat budget in the core."
+    "headline": "The measured fusion ratio stays above 16.398 after small neutral changes to the launch."
   },
-  "summary": "The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
+  "summary": "A finite-speed path law matches each measured vector current. Separate photon limits control inward and outward light under a prescribed absorption law.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

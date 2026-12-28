@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-28 · The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
+    "section": "Evidence updated 2026-12-28 · A finite-speed path law matches each measured vector current. Separate photon limits control inward and outward light under a prescribed absorption law.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "Can absorption cover the loss?",
+    "title": "How much can the launch change?",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "can absorption cover the loss? an empty radiation field cannot return enough power at launch. a prefilled field can, with a specified grey absorption law. for a growing region around the axis, the signed energy exported per unit volume falls as inverse size."
+    "text": "how much can the launch change? small neutral changes preserve the yield ratio even when the initial isotope ratio changes. the comparison includes both pressure layers and all times. each channel of the original measured pulse now admits paths with the prescribed average current."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "28 December 2026 — Neutral perturbations, measured currents and incident photons (N-479, N-480)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-neutral-perturbations-measured-currents-and-incident-photons-n-479-n-480",
+    "text": "28 december 2026 — neutral perturbations, measured currents and incident photons (n-479, n-480) implementation plan"
+  },
+  {
     "title": "28 December 2026 — Radiation on a protected volume (N-478)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-radiation-on-a-protected-volume-n-478",
@@ -9100,6 +9106,108 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-identify-the-leading-nonlinear-planar-force-at-a-corrected-cut",
     "text": "28 december 2026 — identify the leading nonlinear planar force at a corrected cut implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Realize causal first exits for recorded stocks and birth cohorts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-realize-causal-first-exits-for-recorded-stocks-and-birth-cohorts",
+    "text": "28 december 2026 — realize causal first exits for recorded stocks and birth cohorts implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control the volume error across both nonlinear pressure layers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-the-volume-error-across-both-nonlinear-pressure-layers",
+    "text": "28 december 2026 — control the volume error across both nonlinear pressure layers implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover the planar leading term with reactions and singular scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-the-planar-leading-term-with-reactions-and-singular-scattering",
+    "text": "28 december 2026 — recover the planar leading term with reactions and singular scattering implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Measure boundary hits and identify the fuel, electron and ash lifetimes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-measure-boundary-hits-and-identify-the-fuel-electron-and-ash-lifetimes",
+    "text": "28 december 2026 — measure boundary hits and identify the fuel, electron and ash lifetimes implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover a nonzero paired conduction current on every planar cut",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-a-nonzero-paired-conduction-current-on-every-planar-cut",
+    "text": "28 december 2026 — recover a nonzero paired conduction current on every planar cut implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound the cumulative fusion yield error for neutral perturbations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-the-cumulative-fusion-yield-error-for-neutral-perturbations",
+    "text": "28 december 2026 — bound the cumulative fusion yield error for neutral perturbations implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Account for an empty radiation start with metered auxiliary heating",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-account-for-an-empty-radiation-start-with-metered-auxiliary-heating",
+    "text": "28 december 2026 — account for an empty radiation start with metered auxiliary heating implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Retain a strict ten-second yield under bulk neutral perturbations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-retain-a-strict-ten-second-yield-under-bulk-neutral-perturbations",
+    "text": "28 december 2026 — retain a strict ten-second yield under bulk neutral perturbations implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Integrate the planar current across angles under joint measurability",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-integrate-the-planar-current-across-angles-under-joint-measurability",
+    "text": "28 december 2026 — integrate the planar current across angles under joint measurability implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Measure both radiation budgets against all six populations and the same event counter",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-measure-both-radiation-budgets-against-all-six-populations-and-the-same-event-counter",
+    "text": "28 december 2026 — measure both radiation budgets against all six populations and the same event counter implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Compare perturbed fusion yield with measured electron counts and heat",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-compare-perturbed-fusion-yield-with-measured-electron-counts-and-heat",
+    "text": "28 december 2026 — compare perturbed fusion yield with measured electron counts and heat implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Match the vector currents of measured particle and heat channels by finite-speed paths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-match-the-vector-currents-of-measured-particle-and-heat-channels-by-finite-speed-paths",
+    "text": "28 december 2026 — match the vector currents of measured particle and heat channels by finite-speed paths implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Charge every inward photon crossing in a local measured gain bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-charge-every-inward-photon-crossing-in-a-local-measured-gain-bound",
+    "text": "28 december 2026 — charge every inward photon crossing in a local measured gain bound implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Separate measured neutral gain from equal initial isotope inventories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-separate-measured-neutral-gain-from-equal-initial-isotope-inventories",
+    "text": "28 december 2026 — separate measured neutral gain from equal initial isotope inventories implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover nonlinear planar currents from three-dimensional local measurements",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-nonlinear-planar-currents-from-three-dimensional-local-measurements",
+    "text": "28 december 2026 — recover nonlinear planar currents from three-dimensional local measurements implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the spatial path currents on all Borel spacetime regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-spatial-path-currents-on-all-borel-spacetime-regions",
+    "text": "28 december 2026 — identify the spatial path currents on all borel spacetime regions implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Use measured opening inventories in the operating test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-use-measured-opening-inventories-in-the-operating-test",
+    "text": "28 december 2026 — use measured opening inventories in the operating test implementation plan"
   },
   {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
@@ -9307,9 +9415,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The initial radiation charge preserves an absorbed gain above 16.30698. The radiation model applies on a protected tube. A separate stability estimate controls bulk perturbations.",
+    "section": "A finite-speed path law matches each measured vector current. Separate photon limits control inward and outward light under a prescribed absorption law.",
     "url": "progress.html",
-    "text": "verified progress the initial radiation charge preserves an absorbed gain above 16.30698. the radiation model applies on a protected tube. a separate stability estimate controls bulk perturbations."
+    "text": "verified progress a finite-speed path law matches each measured vector current. separate photon limits control inward and outward light under a prescribed absorption law."
+  },
+  {
+    "title": "Measured gain",
+    "section": "Verified progress",
+    "url": "progress.html#measured-gain",
+    "text": "measured gain verified progress"
+  },
+  {
+    "title": "Paths for currents",
+    "section": "Verified progress",
+    "url": "progress.html#paths-for-currents",
+    "text": "paths for currents verified progress"
+  },
+  {
+    "title": "Gross light crossing",
+    "section": "Verified progress",
+    "url": "progress.html#gross-light-crossing",
+    "text": "gross light crossing verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "What reabsorption costs on the ten-second pulse, 28 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#what-reabsorption-costs-on-the-ten-second-pulse-28-december-2026",
+    "text": "what reabsorption costs on the ten-second pulse, 28 december 2026 verified progress"
   },
   {
     "title": "A funded radiation field",
@@ -9332,13 +9476,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9374,13 +9518,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {

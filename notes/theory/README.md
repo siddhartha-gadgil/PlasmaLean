@@ -297,6 +297,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Transport, perturbations and section currents on the ten-second pulse](circular-measured-transport.md) (N-476). Controls gross crossings on two invariant surfaces and on measured bands. Arbitrarily small cuts rule out a uniform fraction. The conduction estimate uses section averages.
 - [Cyclotron power and radiation at startup](circular-cyclotron-startup.md) (N-477). The pitch-dependent emission law gives an immediate heat requirement above two tesla. An initially dark field with bounded causal return cannot supply it.
 - [Charging the initial light and measuring its escape](circular-grey-radiation.md) (N-478). A paid grey photon field closes the specified heat budget locally. The signed boundary transport per electron falls as inverse size.
+- [Neutral changes of the launch and paths for the measured currents](circular-neutral-paths.md) (N-479). Neutral changes can preserve gain while changing the initial isotope ratio. The path laws match the vector currents on every Borel region.
+- [Starting with empty rays and charging all incident light](circular-incident-light.md) (N-480). A short high-power input funds an empty launch. Both one-way photon fluxes satisfy separate area bounds.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

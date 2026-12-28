@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-28",
- "report": "2026-12-28-progress-140.md",
- "status": "With a specified absorption law a paid photon field can close the heat budget in the core.",
+ "report": "2026-12-28-progress-141.md",
+ "status": "The measured fusion ratio stays above 16.398 after small neutral changes to the launch.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,19 +105,19 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "A radiation budget",
-   "title": "Can absorption cover the loss?",
-   "lead": "An empty radiation field cannot return enough power at launch. A prefilled field can, with a specified grey absorption law.",
-   "progress": "For a growing region around the axis, the signed energy exported per unit volume falls as inverse size.",
-   "boundary": "The absorption rate remains a free parameter. Radiation in the interface layers and a physical heat sink remain open.",
+   "eyebrow": "The ten-second pulse",
+   "title": "How much can the launch change?",
+   "lead": "Small neutral changes preserve the yield ratio even when the initial isotope ratio changes.",
+   "progress": "The comparison includes both pressure layers and all times. Each channel of the original measured pulse now admits paths with the prescribed average current.",
+   "boundary": "The larger class still needs uniform control of its operating limits. The radiation calculation assumes a freely chosen absorption law.",
    "metrics": [
     {
-     "value": "≤ 0.1 keV",
-     "label": "initial radiation per core electron"
+     "value": "> 16.398",
+     "label": "fusion ratio after small neutral changes"
     },
     {
-     "value": "> 16.30698",
-     "label": "absorbed gain after the extra charge"
+     "value": "> 16.365",
+     "label": "separate local test charging all incident light"
     }
    ],
    "cards": [
@@ -134,24 +134,24 @@
      "status": "Lean"
     },
     {
-     "title": "Heat return",
-     "text": "Reabsorption leaves a positive residual cooling budget on the inner tube throughout the pulse.",
+     "title": "Radiation",
+     "text": "A short auxiliary heat pulse permits initially empty rays under a raised peak limit.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Startup cost",
-     "href": "progress.html#a-funded-radiation-field"
+     "label": "Perturbations",
+     "href": "progress.html#measured-gain"
     },
     {
      "label": "Transport",
-     "href": "progress.html#energy-at-the-boundary"
+     "href": "progress.html#paths-for-currents"
     },
     {
-     "label": "Verification",
-     "href": "progress.html#verification"
+     "label": "Radiation",
+     "href": "progress.html#gross-light-crossing"
     }
    ]
   },

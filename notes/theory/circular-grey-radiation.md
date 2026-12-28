@@ -77,3 +77,5 @@ Thus even for fixed $\chi$ the net radiative transport per initial electron can 
 ## What remains open in Q-44
 
 A small enough $\chi$ makes the absorption arbitrarily rapid. A measured spectrum, a specified frequency band or a kinetic derivation can prevent that choice. The proof covers a positive-volume interior and gives no bound on the physical field needed to prepare the photons. Extending the transport law through the other pressure region and the moving interface layers, coupling it to the full momentum equation and demonstrating the residual heat sink remain open problems.
+
+[N-480](circular-incident-light.md) gives the empty launch under a raised auxiliary cap, identifies the material stocks from the six measured distributions and controls both directions of transport separately.
