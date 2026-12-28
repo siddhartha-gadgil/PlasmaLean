@@ -962,6 +962,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteHarmonic
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEulerTotal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridRealMart
 import PlasmaLean.Design.CircularMovingGraphWallFiniteBudget
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakNonnegative
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5358,3 +5359,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.realized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.physical_minimum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.physical_no_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_nonnegative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.charged_sections
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.typical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.MeasuredRates.charged
