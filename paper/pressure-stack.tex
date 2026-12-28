@@ -6085,6 +6085,37 @@ whole band (\lean{MovingGraphRelSpatialGrossBallRisk}{Gross.ball_thin},
 \lean{MovingGraphRelSpatialGrossRoundExposure}{Record.round_exposure}).
 Constructing a path law for the weak solution remains open.
 
+\paragraph{What must remain inside a cut?}\label{coneinventory}
+There is a direct inventory bound without any path law. For
+$0\le a\le b\le10$ and a regular cut $D$ in the vessel put
+$D_s=\{x:\operatorname{dist}(x,D^c)>c_0(b-s)\}$. Then
+\[
+ \int_D\rho(b)\ge\int_{D_a}\rho(a)
+ +\int_a^b\int_{D_s}S(s,x)\,\dd x\,\dd s .
+\]
+This holds for number and laboratory kinetic energy of each thermal
+species and for total thermal kinetic energy, with the corresponding
+signed source $S$. This includes fuel consumption, production of
+slow helium and, for energy, electric work. The bound holds at
+every positive label of every recorded run
+(\lean{MovingGraphRelSpatialGrossConeSignals}{Cone.ledger},
+\lean{MovingGraphRelSpatialGrossConeRecord}{Record.survival}).
+
+Indeed the flux $J$ satisfies $|J|\le c_0\rho$. The defining margin
+of $D_s$ is nondecreasing along every forward causal direction.
+Use piecewise linear nondecreasing cutoffs of the margin, vanishing below a
+small positive threshold, and mollify on a still smaller scale.
+The resulting tests $\psi$ have support inside $D$ on $[a,b]$ and
+$\rho\partial_s\psi+J\cdot\nabla\psi\ge0$
+(\lean{MovingGraphRelSpatialGrossConeSpeed}{Cone.weighted_speed},
+\lean{MovingGraphRelSpatialGrossConeProbe}{Cone.flux_lower},
+\lean{MovingGraphRelSpatialGrossConeApprox}{Cone.approx}).
+The weak balance gives the tested inequality. Pass to the indicators
+by dominated convergence, using $D_b=D$
+(\lean{MovingGraphRelSpatialGrossConeSurvive}{Cone.survive},
+\lean{MovingGraphRelSpatialGrossConeSharp}{Channel.survives}).
+This bounds the final stock without identifying individual survivors.
+
 \paragraph{Separating conduction and displacement.}
 The exterior circulation in Corollary~\ref{threereadings} measures
 total Amp\`ere--Maxwell current, including displacement. To separate
@@ -6204,14 +6235,36 @@ contributions
 \]
 (\lean{MovingGraphRelSpatialConductionPlanarImpulse}{PlanarResponse.from_left},
 \lean{MovingGraphRelSpatialConductionPlanarImpulse}{PlanarResponse.from_right}).
-Integrate around the two faces, absorbing line elements into the
-first tangential components. For successive trace periods
-$0,p,p,0$, the shell terms cancel and the core leaves
-$t^2 A_{\rm core}p/4\ne0$ for $t>0$, $p\ne0$ and nonzero
-elementary charge
-(\lean{MovingGraphRelSpatialConductionPlanarPeriods}{PlanarResponse.remaining}).
-This auxiliary calculation gives no lower bound for the coupled
-current in Proposition~\ref{meridianflow}.
+Apply this formula to the actual corrected launch traces. At each
+face take $e_3$ outward, $e_1$ along $\nabla\phi\times e_3$,
+$e_2=e_3\times e_1$. Integrate in meridional arclength. With this
+orientation the four successive periods are $0,p,p,0$. Indeed
+$B_{\rm shell}\times\nabla\phi$ has zero divergence in the shell,
+and its flux across either face is $2\pi$ times the corresponding
+oriented period. The vacuum equation makes the latter independent
+of azimuth (\lean{MovingGraphRelSpatialConductionPlanarTrace}{PlanarResponse.longitude_flux},
+\lean{MovingGraphRelSpatialConductionPlanarMatching}{PlanarResponse.signed_match},
+\lean{MovingGraphRelSpatialConductionPlanarColumns}{PlanarResponse.column_period}).
+Hence the shell contributions cancel. At every azimuth the planar
+response is $t^2 A_{\rm core}p/4\ne0$ for $t>0$ and nonzero charge,
+since the shell period is nonzero
+(\lean{MovingGraphRelSpatialConductionPlanarPeriods}{PlanarResponse.remaining},
+\lean{MovingGraphRelSpatialConductionPlanarLaunch}{PlanarResponse.launch_signed}).
+
+For a single planar step with the realized densities $f_i$, the
+error in the integrated force term relative to free streaming
+$f_i^0$ is bounded by
+\[
+ C_1t^3+C_2\sum_i\|f_i-f_i^0\|_{L^1(\{0<s\le t,\ |x_3|<s,\ |p|\le L\})}.
+\]
+The current bound gives a field correction $O(s)$ on a strip of
+width $2s$, accounting for the cubic term. The constants may depend
+on the phase bound and cap $L$
+(\lean{MovingGraphRelSpatialConductionPlanarCubic}{PlanarResponse.cubic},
+\lean{MovingGraphRelSpatialConductionPlanarColumn}{PlanarResponse.column_error}).
+The phase error need not be smaller than the quadratic term by
+this argument. No lower bound for the coupled current in
+Proposition~\ref{meridianflow} follows.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6321,6 +6374,23 @@ the protected tube at every time, by its lower field bound
 (\lean{MovingGraphRelSpatialConductionMagneticRequirement}{Shape.launch_requirement},
 \lean{MovingGraphRelSpatialConductionMagneticRequirement}{Shape.core_requirement}).
 These inequalities retain the actual $J$.
+
+We can also transfer the launch bound to a protected ball without
+assuming a normalized trace bound $M_0$. For any $\gamma>0$, choose
+the shell so narrow that its maximum squared field on the outer
+face lies below its inner maximum plus $\gamma$, in reference
+units. This strict inequality persists under sufficiently small
+trace corrections. Add the two pressure jumps and move slightly
+into the core by continuity. On the dilate of some open ball,
+for all sufficiently large $\ell$ and every pulse time,
+\[
+ (dJ)^2<(\delta P)^2\max_{\ell\Sigma}|B_0|^2
+ <(\delta P)^2\bigl(|B_t|^2+d^2(2\mu_*p_{\rm core}+\gamma)\bigr),
+\]
+where $p_{\rm core}=512696.52288$ Pa. This ball may depend on the device
+(\lean{MovingGraphRelSpatialConductionMagneticTrace}{Conduction.trace_compare},
+\lean{MovingGraphRelSpatialConductionMagneticJoint}{Conduction.comparison_family},
+\lean{MovingGraphRelSpatialConductionMagneticTransfer}{ComparisonBall.requirement}).
 
 \paragraph{Magnetic energy in the protected core.}
 Let $U$ be the open reference tube just obtained. Its dilate has
@@ -6483,6 +6553,94 @@ allowing arbitrary nonnegative exhaust
 (\lean{MovingGraphRelPhotonRays}{Radiation.absorbed_le},
 \lean{MovingGraphRelPhotonDark}{Record.dark}).
 The argument does not exclude a different thermal trajectory.
+
+\paragraph{An initially filled grey model.}\label{greypulse}
+Can a small initial photon stock suffice for all ten seconds?
+Here is a conditional local construction, with the absorption rate
+free to choose. Let $U$ be the reference tube of radius $r$ and
+$U'$ the concentric tube of radius $r/2$. Take $B_*=2$.
+For $\ell r/2\ge10c_0$, every past light ray from $\ell U'$
+stays inside $\ell U$ back to launch. The squared field there has
+a continuous extension $F$ with $4\le F\le M$, in squared tesla,
+where $M$ can be fixed before dilation. Along every such ray $F$
+equals the actual $|B_t|^2$
+(\lean{MovingGraphRelSpatialConductionMagneticCone}{MagneticCone.ray},
+\lean{MovingGraphRelSpatialConductionMagneticEnvelope}{Conduction.magnetic_envelope},
+\lean{MovingGraphRelSpatialConductionMagneticEnvelope}{MagneticEnvelope.backwards}).
+
+Measure time in seconds and energy in keV per initial electron. Let $k(t)$ be the
+electron kinetic energy in the homogeneous core. Then
+$16.74<k<31.65$ and $|k'|\le26$
+(\lean{MovingGraphRelGreyKinetic}{Grey.kinetic},
+\lean{MovingGraphRelGreyKinetic}{Grey.slope}).
+For $\chi>0$ take an isotropic initial stock $S(0)$ throughout
+$\ell U$ and prescribe a grey absorption rate $a$ per second by
+\[
+ S(t)=\chi k(t),\qquad j_e(t,x)=g(t)F(x),\qquad
+ a=j_e/S,\qquad (2\chi)^{-1}\le a\le M/\chi .
+\]
+Here $j_e$ is the gross emission per second on $\ell U$. Solve along each
+ray of velocity $c_0n$ the equation $I'=j_e-aI$ with $I(0)=S(0)$.
+The positive solution is continuous. Its increment on every ray
+segment equals the integral of the exchange $j_e-aI$
+(\lean{MovingGraphRelGreyTransport}{Medium.transport},
+\lean{MovingGraphRelGreyEnergy}{Medium.conservation}).
+Since $|S'|\le26\chi\le a(52\chi^2)$, comparison gives
+$|I-S|\le52\chi^2$ (\lean{MovingGraphRelGreyTrack}{Grey.track},
+\lean{MovingGraphRelGreyMedium}{Grey.regime}).
+With isotropic probability average $\langle\cdot\rangle_n$, the
+net loss $L=j_e-a\langle I\rangle_n$ thus satisfies
+$L(0)=0$ and $|L|\le52M\chi$.
+
+Before specifying the finite list of settings, scale or
+perturbations, a common $\chi$ can make $32\chi$ keV and
+$52M\chi$ keV/s smaller than any two positive tolerances
+(\lean{MovingGraphRelGreyFamily}{Device.radiant_family}).
+Take both at most $0.1$ in these units. Then $S(0)\le0.1$. Adding $L$ to
+free--free emission and subtracting it from controlled cooling
+leaves the two rates above $0.8$ and $8.71$ respectively
+(\lean{MovingGraphRelGreyBudget}{Grey.budget}).
+At every time, almost everywhere on $\ell U'$, the measured
+emission and this return give the same thermal balance with
+$H=0$ (\lean{MovingGraphRelGreyRun}{Record.illuminated}). The solution there is independent of the extension outside
+$\ell U$ (\lean{MovingGraphRelGreyLocal}{Record.local_grey},
+\lean{MovingGraphRelGreyExchange}{Record.with_grey}).
+The empty-start obstruction applies on the same smaller tube.
+The joint theorem for all recorded runs of the chosen device is
+\lean{MovingGraphRelGreyScenarios}{GraphMetric.ten_second_grey}.
+Decreasing $\chi$ requires increasing the absorption rate.
+
+\paragraph{The cost of the initial radiation.}\label{greycost}
+More generally, on a measurable part $V$ of the inner pressure cell
+take any measurable initial photon energy $0\le q(x)\le0.1$ keV per
+initial electron. On every measured cut $D$, with $N$ initial
+electrons, the photon cost $P_D$ and measured launch kinetic energy
+$K_D$ of all six species in joules satisfy
+\[
+ P_D=10^{20}j\int_{D\cap V}q(x)\,\dd x\le0.1jN,\qquad
+ K_D\le49.316jN
+\]
+(\lean{MovingGraphRelSpatialPhotonCostProducts}{PhotonCost.mass_six},
+\lean{MovingGraphRelSpatialPhotonCostRecord}{PhotonCost.recorded_cut}).
+Reallocating part of the original preparation loss to photons leaves
+$50jN-K_D-P_D\ge0.584jN$. Keeping the original loss instead costs
+$50jN+P_D$ at startup. In each convention the homogeneous energy
+identity on every prefix includes the initial photon stock as well
+as the integrated outgoing channels
+(\lean{MovingGraphRelSpatialPhotonCostDebit}{Split.loss},
+\lean{MovingGraphRelSpatialPhotonCostPrefix}{PhotonCost.prefix_balance}).
+
+We use the surcharge for the grey test, with $V=\ell U$ and
+$q=S(0)$. The full input increases by $10^{20}j|\ell U|S(0)>0$.
+The events and zero auxiliary input are unchanged. The new gain
+on every prefix is the old gain times a factor in $[500/501,1]$.
+At ten seconds it is at least $816.98/50.1$, strictly greater with
+the nominal mass defect. The revised history meets the performance
+test but violates the old fixed-price startup identity
+(\lean{MovingGraphRelGreyStock}{Record.charged},
+\lean{MovingGraphRelSpatialPhotonCostGain}{Surcharge.prefix_gain},
+\lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_performance},
+\lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_ne_ledger}).
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
