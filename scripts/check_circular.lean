@@ -830,6 +830,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockRound
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityAveraged
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarDrive
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockDuration
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSelected
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarAveraged
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4847,3 +4849,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.participants
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.helium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.SpatialLaw.duration
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_nonzero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_cut_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_cut_limit
