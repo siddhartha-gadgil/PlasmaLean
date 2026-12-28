@@ -789,6 +789,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionDevice
 import PlasmaLean.Design.CircularMovingGraphRelPerturbMeasured
 import PlasmaLean.Design.CircularMovingGraphRelPerturbScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionRelative
+import PlasmaLean.Design.CircularMovingGraphRelStressObstructionEdge
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4615,3 +4616,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.fixed_ratio
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.windingAmp_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.conduction_ratio
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.local_threshold
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.edge_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.entire_edge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.active_boundary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.edge_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.edge_layers
