@@ -819,6 +819,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossConeRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialPhotonCostPrefix
 import PlasmaLean.Design.CircularMovingGraphRelGreyScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarExcess
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4790,3 +4791,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.illuminated
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.radiant_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_grey
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.trace_cancel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.overshoot
