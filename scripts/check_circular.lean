@@ -739,6 +739,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyActualMaxwellSolution
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformPrefix
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyFlatCases
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancySheetBulk
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyFlatTrace
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformFlatHigh
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyUniformSheetHigh
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancySheetObserve
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4193,3 +4197,16 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.FlatRun.physical
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Selected.vanish
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Selected.bulk
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Actual.incident_solenoidal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Actual.equations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Actual.finite_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Uniform.identified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.FlatRun.Converges.field_sq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.pattern_seeds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.PressureStep.translations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Ready.equations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Selected.identify
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Ready.observe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Bulk.lateral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Bulk.high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.flat_high
