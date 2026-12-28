@@ -768,6 +768,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDynamic
 import PlasmaLean.Design.CircularMovingGraphRelSpatialBeta
 import PlasmaLean.Design.CircularMovingGraphRelSpatialPeriod
 import PlasmaLean.Design.CircularMovingGraphRelSpatialCoreBalance
+import PlasmaLean.Design.CircularMovingGraphRelSpatialWallExample
+import PlasmaLean.Design.CircularMovingGraphRelHeatUniform
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4391,3 +4393,48 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.unique
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.constant_equilibrium
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.core_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.exterior_wave
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.collar_cells
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.collar_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.buffer_si
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.separated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.origins_subset
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.no_arrival
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.CausalLoad.zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.retarded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.radiation_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.release_origin
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.Readings.active
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.receiver
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.conservative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.dissipative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.Dynamics.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.Dynamics.unloaded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.Dynamics.safe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallNetwork.Dynamics.readout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.Readings.passive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Passive.reject
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalAt.passive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.passive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalPulse.passive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PassivePulse.canonical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.dark
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Passive.two_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.source
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.Source.heat_equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.Passive.total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.Source.spatial_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.Source.subchannel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.channels
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.install
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.field_units
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.cooling_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.dose
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.conserve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.absorbed_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.inventory
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.controller_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.provision_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.capacity_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Distributed.uniform
