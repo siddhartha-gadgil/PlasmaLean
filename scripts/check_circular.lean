@@ -960,6 +960,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteNoExit
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEuler
 import PlasmaLean.Design.CircularMovingGraphWallFiniteHarmonic
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEulerTotal
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridRealMart
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5349,3 +5350,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_jacobian
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.MaterialPath.density_bounds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Euler.heat_hellinger
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.continuous_paths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.real_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.real_martingale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.real_tensor
