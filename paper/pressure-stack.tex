@@ -3399,7 +3399,7 @@ Here the derivative is understood almost everywhere. The equality holds at every
 
 To see this, compare two times $s,t$ on the same leg. A particle counted at $s$ and absent at $t$ must at $s$ be within $|v||s-t|$ of $D^c$, by constant speed and continuity, even if the absence is caused by killing. By \lean{MovingGraphCrossed}{live_bound} and \lean{MovingGraphVariationTime}{forward_change} the excess is bounded by the full Maxwellian measure of this layer, since the surviving fraction is at most one. Interchanging the times and integrating the layer estimate over velocities gives a Lipschitz constant $A\int|v|\,d\nu_j$ by \lean{MovingGraphLayerBound}{layer_bound} and \lean{MovingGraphVariationTime}{forward_lip}. The spatial inventories agree across each kick by \lean{MovingGraphForwardJoin}{forward_join}. The same Lipschitz constant therefore applies on the whole positive time axis. Absolute continuity gives the integral identity, and the subvolume bounds give its two inequalities by \lean{MovingGraphSignedRate}{signed_rate}.
 
-The proof requires no pointwise sign for $-g_j'(s)$. The small fraction bound controls net change from time zero. It gives no comparable small fraction bound on gross crossings or total variation. The second inventory uses the raw kinetic energy weight, including mean motion. These identities do not identify a boundary trace of a kinetic flux. They use elastic velocity reversal in a prescribed magnetic field with no self-consistent electric field.
+The proof requires no pointwise sign for $-g_j'(s)$. The small fraction bound controls net change from time zero. It gives no comparable small fraction bound on gross crossings or total variation. The second inventory uses the raw kinetic energy weight, including mean motion. These identities do not identify a boundary trace of a kinetic flux. They use elastic velocity reversal in a prescribed magnetic field with no self-consistent electric field. For gross flux in the reacting model see Proposition~\ref{grossmarked}.
 
 \paragraph{One observation window for all interior toroidal volumes.}
 Let $S$ now be the closure of the solid torus bounded by the outer of the two invariant magnetic tori. It is compact and lies strictly inside the open high-pressure core $W$. Choose an open thickening $U$ of $S$ with $\overline U\subset W$, by \lean{MovingGraphProtectedCore}{protected_compact}. Use $LU$ as the common absorbing cell for the Maxwellian launches with fair velocity reversals. Thus both magnetic tori are inside the region of observation. Crossing either one does not kill a particle.
@@ -5958,10 +5958,76 @@ clearance by increasing the dilation threshold
 \lean{MovingGraphRelPerturbDiagnostics}{Device.robust_diagnostics}).
 \end{proof}
 
-The signed fluxes allow individual crossings and give no first-exit
-bound. The exterior circulation measures total Amp\`ere--Maxwell
-current, including displacement. To separate the two contributions
-we use parallel meridional sections.
+\begin{proposition}[Gross transport on the marked tori]\label{grossmarked}
+Let $Z=\ell Z_0$ parametrize the boundary of either marked cell,
+$C=(0,2\pi]^2$ and $n_Z=\partial_1 Z\times\partial_2 Z$. For each of
+the four thermal populations a single momentum measure $\mu_{i,t}$
+agrees almost everywhere with the actual measures on a neighbourhood
+of both tori. Use this unique value as the trace from both sides.
+For a measurable $J\subset I=[0,10]$ put
+\[
+ G_{i,w}(J)=\int_C\int_J\int_{\R^3}
+   w(p)\,|v_i(p)\cdot n_Z(q)|\,\dd\mu_{i,t}(p)\,\dd t\,\dd q .
+\]
+Use physical velocity and take $w=1$ for number or $w=K_i$, the
+laboratory kinetic energy in joules. For constants depending only
+on the reference surface and homogeneous core history,
+\[
+ \frac{G_{i,1}(I)}{M_i(0)}=\frac{C_i}{\ell}>0\quad(i=D,T,e),
+ \qquad
+ \frac{\sum_{i=1}^4 G_{i,K_i}(I)}{M_e(0)}=\frac{C_H}{\ell}.
+\]
+\end{proposition}
+\begin{proof}
+At each $t$ the actual momentum measures agree almost everywhere
+in the open protected core with the homogeneous measures, in
+particles per cubic metre with momenta in keV/$c_0$
+(\lean{MovingGraphRelSpatialGrossTrace}{Gross.quiet}).
+Two such neighbourhoods intersect on an open set of positive
+volume. Thus their constant values agree at each time even if
+the spatial exceptional sets depend on $t$
+(\lean{MovingGraphRelSpatialGrossRegular}{Flat.unique}).
+This defines the trace without sampling a representative on a null set.
+The length of $n_Z$ is the area Jacobian. Compact momentum support
+and Fubini give the displayed surface integral
+(\lean{MovingGraphRelSpatialGrossChart}{Gross.normal_size},
+\lean{MovingGraphRelSpatialGrossRegular}{Flat.surface_eq}).
+
+For each fuel and for electrons the continuous launch density
+is positive on an open momentum set. At an interior angle $n_Z\ne0$,
+so some momentum there has nonzero normal velocity. Positivity
+persists over an open set of angles, momenta and positive times
+(\lean{MovingGraphRelSpatialGrossPositive}{Gross.present_normal},
+\lean{MovingGraphRelSpatialGrossPositiveAmount}{Gross.positive_amount}).
+
+The measure $\mu_{i,t}$ is independent of scale,
+$n_Z=\ell^2 n_{Z_0}$ and $M_i(0)$ equals $\ell^3$ times the
+reference count (\lean{MovingGraphRelSpatialGrossAmount}{Gross.amount_scale},
+\lean{MovingGraphRelSpatialGrossInventory}{Gross.launch}). Hence the
+constants are the corresponding ratios at unit scale
+(\lean{MovingGraphRelSpatialGrossRatio}{Gross.exact_totals}).
+Nonnegativity bounds the integral over any $J$ by the full total.
+Both surfaces belong to the same record
+(\lean{MovingGraphRelSpatialGrossRecord}{Record.gross_limited}).
+\end{proof}
+
+The gross fractions have no uniform upper bound over arbitrary
+regular cuts. On a fixed run take any point $a$ of the open protected
+core and the reference region $O_0$ inside the outer pressure face.
+For all sufficiently small $s>0$ the closure of $a+sO_0$ lies in
+the core. Translation preserves the area vector, so the same
+argument gives positive gross numbers proportional to $s^2$
+and initial counts proportional to $s^3$. All three fractions
+therefore diverge as $s\downarrow0$
+(\lean{MovingGraphRelSpatialGrossTinyAmount}{Gross.large_fraction},
+\lean{MovingGraphRelSpatialGrossTinyDevice}{Record.tiny_cuts}).
+These auxiliary cuts need not be magnetic tori or members of the
+measurement plan. Gross flux can count repeated crossings and does
+not identify distinct particles or first exits.
+
+The exterior circulation in Corollary~\ref{threereadings} measures
+total Amp\`ere--Maxwell current, including displacement. To separate
+the two contributions we use parallel meridional sections.
 
 \begin{proposition}[Conduction through the plasma]\label{meridianflow}
 In Cartesian coordinates put $H_s=\{(x,s,z):x>0\}$ with normal
@@ -6064,6 +6130,17 @@ the following three magnitudes are less than $\delta|I_{\rm link}|$.
 They are the nonzero current enclosed by any meridian of the inner
 face at launch, $\langle|I_\cdot(t)|\rangle$ at each time, and
 $\mathcal A(s)/10$ on one section as in Proposition~\ref{meridianflow}.
+For any pulse times $t,u$,
+\[
+ |\langle\Phi_\cdot(t)\rangle-\langle\Phi_\cdot(u)\rangle|
+ \le\delta |I_{\rm link}|\,|t-u|,\qquad
+ |Q_s(t)-Q_s(u)|<10\delta |I_{\rm link}|.
+\]
+The same scale can meet Theorem~\ref{collarscenarios} and any
+positive tolerance on the ratio in Proposition~\ref{popgap}.
+We may further prescribe $B_*>0$ before choosing the device and
+obtain $|B_t|>B_*$ throughout the pulse on a positive-volume open
+tube about the dilated circle.
 \end{corollary}
 \begin{proof}
 Vary the reference field amplitude $\lambda$ while keeping the
@@ -6096,13 +6173,36 @@ and \lean{MovingGraphRelSpatialConductionHigh}{Conduction.linked_amplitude}.
 Choose $\lambda$ large enough that $\delta|I_*|$ exceeds both $\tau$
 and $c_*Md/h$. Apply Proposition~\ref{meridianflow}
 (\lean{MovingGraphRelSpatialConductionFraction}{Conduction.arbitrarily_small}).
-The selected wall supplies the same launch families by
-\lean{MovingGraphRelPerturbDevice}{Device.robust_burn} and
-\lean{MovingGraphRelSpatialNetScenarios}{Scenarios.with_transport}.
+The signed balance gives the Lipschitz estimate for the band mean. On the
+selected section bound the difference by $\mathcal A(s)$
+(\lean{MovingGraphRelSpatialConductionDisplacement}{Fraction.displacement},
+\lean{MovingGraphRelSpatialConductionDisplacement}{Fraction.fixed}).
+
+A common ball inside the reference core bounds $N_*$ below. Thus
+the band width parameter $h$ and a bound for $4M/N_*$ can be fixed
+even before $\varepsilon,\delta$
+(\lean{MovingGraphRelSpatialConductionPopulation}{Conduction.common_constants}).
+Use the resulting device for Theorem~\ref{collarscenarios}, increasing
+the common scale threshold to meet the population tolerance.
+All the estimates concern a single history for each launch
+(\lean{MovingGraphRelSpatialConductionRecorded}{Conduction.recorded_at},
+\lean{MovingGraphRelSpatialConductionScenarios}{GraphMetric.ten_second_conduction}).
+
+Increase the amplitude threshold to require $d\lambda/2>B_*$.
+In selecting the winding retain the estimate
+$|B|/\lambda>1/2$ on a closed tube about $\axis$ inside the
+reference core. Its radius may depend on the chosen device.
+For large $\ell$ its dilate misses $D_{23}$, so the undisturbed
+representative has $|B_t|>B_*$ throughout the open tube
+(\lean{MovingGraphRelSpatialConductionMagneticTube}{Conduction.strength_tube},
+\lean{MovingGraphRelSpatialConductionMagneticField}{MagneticTube.high},
+\lean{MovingGraphRelSpatialConductionMagnetic}{GraphMetric.ten_second_magnetic_conduction}).
 \end{proof}
 
 This comparison allows unbounded fields and ampere-turns. It gives
-no uniform lower bound on $\beta$ across the reference devices.
+no uniform lower bound on $\beta$ across devices. The high fields
+make it particularly important to test the cooling law against
+losses omitted from the pulse model, including cyclotron escape.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
@@ -6253,6 +6353,10 @@ clearance and \eqref{netexport}
 (\lean{MovingGraphRelPerturbScale}{Device.ready_for},
 \lean{MovingGraphRelPerturbScenarios}{Device.scenarios},
 \lean{MovingGraphRelSpatialNetScenarios}{Device.net_ready_for}).
+Impose also $C_i/\ell\le\nu$ and $C_H/\ell\le\zeta$ from
+Proposition~\ref{grossmarked} on both tori at every listed setting
+(\lean{MovingGraphRelSpatialGrossRecord}{Device.gross_size},
+\lean{MovingGraphRelSpatialGrossScenarios}{NetScenarios.with_gross}).
 The common $\varepsilon$ and $\ell$ give the same winding currents.
 Sensors and observers may vary with the setting.
 \end{proof}
