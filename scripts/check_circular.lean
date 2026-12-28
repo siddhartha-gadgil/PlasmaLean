@@ -772,6 +772,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialWallExample
 import PlasmaLean.Design.CircularMovingGraphRelHeatUniform
 import PlasmaLean.Design.CircularMovingGraphRelSpatialTenSeconds
 import PlasmaLean.Design.CircularMovingGraphRelSpatialObstruction
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDiagnostics
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4487,3 +4488,30 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.projection
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.projection_of_fixed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.magnetic_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.pop_spherical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.pop_energy_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.phase_energyFlux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.SI.System.Fixed.energy_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Trace.no_outflow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.quiet_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Trace.silent
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Observation.Normal.zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Cuts.Meter.still
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.still
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.marked_flow
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.strip_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.Strip.same
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.Strip.trace
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.Strip.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.Strip.eventually_clear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.continuous_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.body_exists
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.Body.sources
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ExteriorPeriod.measurement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.exterior_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.exterior_operating
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.exterior_experiment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.layer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.diagnostics
