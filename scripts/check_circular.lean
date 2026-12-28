@@ -778,6 +778,9 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbLimit
 import PlasmaLean.Design.CircularMovingGraphRelPerturbPhysics
 import PlasmaLean.Design.CircularMovingGraphRelPerturbPressure
 import PlasmaLean.Design.CircularMovingGraphRelPerturbNonzero
+import PlasmaLean.Design.CircularMovingGraphRelPerturbCommon
+import PlasmaLean.Design.CircularMovingGraphRelPerturbCollar
+import PlasmaLean.Design.CircularMovingGraphRelPerturbCounts
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4542,3 +4545,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.localized_changes
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.localized_ne
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.perturbed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.collar_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.disjoint_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Near.ball
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.collar_ne
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.trace_counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.si_launch_of_counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.si_launch
