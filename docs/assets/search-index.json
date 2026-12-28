@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-28 · The six-species Maxwell solution preserves the two magnetic tori and exact core force balance. The pressure layers evolve. Safety of the insulated wall uses a gap of more than ten light-seconds.",
+    "section": "Evidence updated 2026-12-28 · The ten-second gain of at least 16.3396 uses prescribed free–free losses. Adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -15,7 +15,13 @@
     "title": "The measured ten-second pulse",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-operating",
-    "text": "the measured ten-second pulse at least 816.98 kev of calibrated fusion energy per initial electron on 50 kev absorbed input. signed transport of thermal particles and energy vanishes in the marked core. each cut has a measured budget."
+    "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
+  },
+  {
+    "title": "How much heat must return?",
+    "section": "Progress slideshow",
+    "url": "slides.html#pressure-current",
+    "text": "how much heat must return? a small current ratio can require large fields. we test the same electron distribution with classical cyclotron emission. on a high-field tube, the same stocks need extra heat or returning radiation immediately after launch."
   },
   {
     "title": "Work and heat at first exit",
@@ -8862,6 +8868,162 @@
     "text": "28 december 2026 — choose launch bounds before the angular perturbation and recover the si counts implementation plan"
   },
   {
+    "title": "28 December 2026 — Prove uniform ten-second continuation for anisotropic launch distributions on one device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-uniform-ten-second-continuation-for-anisotropic-launch-distributions-on-one-device",
+    "text": "28 december 2026 — prove uniform ten-second continuation for anisotropic launch distributions on one device implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove scalar pressure must change on positive volume in every pulse interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-scalar-pressure-must-change-on-positive-volume-in-every-pulse-interval",
+    "text": "28 december 2026 — prove scalar pressure must change on positive volume in every pulse interval implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Separate particle current and displacement on physical meridional sections",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-separate-particle-current-and-displacement-on-physical-meridional-sections",
+    "text": "28 december 2026 — separate particle current and displacement on physical meridional sections implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Transfer ten-second gain and transport to every allowed collar perturbation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-transfer-ten-second-gain-and-transport-to-every-allowed-collar-perturbation",
+    "text": "28 december 2026 — transfer ten-second gain and transport to every allowed collar perturbation implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Protect one winding and all operating records across finite lists of launch settings",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-protect-one-winding-and-all-operating-records-across-finite-lists-of-launch-settings",
+    "text": "28 december 2026 — protect one winding and all operating records across finite lists of launch settings implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Compare physical section currents with winding currents using absolute charge conservation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-compare-physical-section-currents-with-winding-currents-using-absolute-charge-conservation",
+    "text": "28 december 2026 — compare physical section currents with winding currents using absolute charge conservation implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Localize unavoidable pressure changes simultaneously along the whole edge",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-localize-unavoidable-pressure-changes-simultaneously-along-the-whole-edge",
+    "text": "28 december 2026 — localize unavoidable pressure changes simultaneously along the whole edge implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Extend current, boundary and phase comparisons to all measured collar runs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-extend-current-boundary-and-phase-comparisons-to-all-measured-collar-runs",
+    "text": "28 december 2026 — extend current, boundary and phase comparisons to all measured collar runs implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound the six-species distribution gap by an explicit fraction of total inventory",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-the-six-species-distribution-gap-by-an-explicit-fraction-of-total-inventory",
+    "text": "28 december 2026 — bound the six-species distribution gap by an explicit fraction of total inventory implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Detect a uniform pressure departure at the whole boundary at almost every time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-detect-a-uniform-pressure-departure-at-the-whole-boundary-at-almost-every-time",
+    "text": "28 december 2026 — detect a uniform pressure departure at the whole boundary at almost every time implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove arbitrarily small signed thermal transport on every observed cut and time interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-arbitrarily-small-signed-thermal-transport-on-every-observed-cut-and-time-interval",
+    "text": "28 december 2026 — prove arbitrarily small signed thermal transport on every observed cut and time interval implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Make measured meridional particle currents small relative to linked ampere-turns",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-make-measured-meridional-particle-currents-small-relative-to-linked-ampere-turns",
+    "text": "28 december 2026 — make measured meridional particle currents small relative to linked ampere-turns implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Synchronize relative conduction with the measured pulse on one device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-synchronize-relative-conduction-with-the-measured-pulse-on-one-device",
+    "text": "28 december 2026 — synchronize relative conduction with the measured pulse on one device implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control gross kinetic crossings on both marked tori without sign cancellation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-gross-kinetic-crossings-on-both-marked-tori-without-sign-cancellation",
+    "text": "28 december 2026 — control gross kinetic crossings on both marked tori without sign cancellation implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Retain an open tube of high magnetic field on the synchronized device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-retain-an-open-tube-of-high-magnetic-field-on-the-synchronized-device",
+    "text": "28 december 2026 — retain an open tube of high magnetic field on the synchronized device implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound cyclotron losses and test the prescribed cooling law on the reacting stocks",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-cyclotron-losses-and-test-the-prescribed-cooling-law-on-the-reacting-stocks",
+    "text": "28 december 2026 — bound cyclotron losses and test the prescribed cooling law on the reacting stocks implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Show why unrestricted small cuts cannot have uniformly small gross fractions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-show-why-unrestricted-small-cuts-cannot-have-uniformly-small-gross-fractions",
+    "text": "28 december 2026 — show why unrestricted small cuts cannot have uniformly small gross fractions implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control magnetic energy over a fixed reference ball by harmonic averaging",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-magnetic-energy-over-a-fixed-reference-ball-by-harmonic-averaging",
+    "text": "28 december 2026 — control magnetic energy over a fixed reference ball by harmonic averaging implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound initial exposure to exits and track the field cost of conduction tuning",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-initial-exposure-to-exits-and-track-the-field-cost-of-conduction-tuning",
+    "text": "28 december 2026 — bound initial exposure to exits and track the field cost of conduction tuning implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Test transparent cyclotron loss on the recorded SI electron distribution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-test-transparent-cyclotron-loss-on-the-recorded-si-electron-distribution",
+    "text": "28 december 2026 — test transparent cyclotron loss on the recorded si electron distribution implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Measure absolute transport on a continuous band of interior cuts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-measure-absolute-transport-on-a-continuous-band-of-interior-cuts",
+    "text": "28 december 2026 — measure absolute transport on a continuous band of interior cuts implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Detect necessary launch fields and rule out uniform gross control down to zero radius",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-detect-necessary-launch-fields-and-rule-out-uniform-gross-control-down-to-zero-radius",
+    "text": "28 december 2026 — detect necessary launch fields and rule out uniform gross control down to zero radius implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove that initially empty causal radiation cannot cover the immediate heat deficit",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-that-initially-empty-causal-radiation-cannot-cover-the-immediate-heat-deficit",
+    "text": "28 december 2026 — prove that initially empty causal radiation cannot cover the immediate heat deficit implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Quantify ball exit exposure and isolate the frozen planar launch response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-quantify-ball-exit-exposure-and-isolate-the-frozen-planar-launch-response",
+    "text": "28 december 2026 — quantify ball exit exposure and isolate the frozen planar launch response implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Transfer the necessary launch field estimate into a protected comparison ball",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-transfer-the-necessary-launch-field-estimate-into-a-protected-comparison-ball",
+    "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
+  },
+  {
+    "title": "28 December 2026 — A measured transport comparison and a photon startup test (N-476 and N-477)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-a-measured-transport-comparison-and-a-photon-startup-test-n-476-and-n-477",
+    "text": "28 december 2026 — a measured transport comparison and a photon startup test (n-476 and n-477) implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -9067,9 +9229,51 @@
   },
   {
     "title": "Verified progress",
-    "section": "The six-species Maxwell solution preserves the two magnetic tori and exact core force balance. The pressure layers evolve. Safety of the insulated wall uses a gap of more than ten light-seconds.",
+    "section": "The ten-second gain of at least 16.3396 uses prescribed free–free losses. Adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history.",
     "url": "progress.html",
-    "text": "verified progress the six-species maxwell solution preserves the two magnetic tori and exact core force balance. the pressure layers evolve. safety of the insulated wall uses a gap of more than ten light-seconds."
+    "text": "verified progress the ten-second gain of at least 16.3396 uses prescribed free–free losses. adding classical cyclotron emission at high field requires immediate heat return, extra power or a changed thermal history."
+  },
+  {
+    "title": "What the new tests show",
+    "section": "Verified progress",
+    "url": "progress.html#what-the-new-tests-show",
+    "text": "what the new tests show verified progress"
+  },
+  {
+    "title": "Counting every crossing",
+    "section": "Verified progress",
+    "url": "progress.html#counting-every-crossing",
+    "text": "counting every crossing verified progress"
+  },
+  {
+    "title": "The price of small currents",
+    "section": "Verified progress",
+    "url": "progress.html#the-price-of-small-currents",
+    "text": "the price of small currents verified progress"
+  },
+  {
+    "title": "A test at two tesla",
+    "section": "Verified progress",
+    "url": "progress.html#a-test-at-two-tesla",
+    "text": "a test at two tesla verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "One device for a measured ten-second pulse, 28 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#one-device-for-a-measured-ten-second-pulse-28-december-2026",
+    "text": "one device for a measured ten-second pulse, 28 december 2026 verified progress"
   },
   {
     "title": "What has changed",

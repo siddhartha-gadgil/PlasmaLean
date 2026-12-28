@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-28",
- "report": "2026-12-28-progress-138.md",
- "status": "One large winding sustains a ten-second model pulse with calibrated absorbed gain of at least 16.3396.",
+ "report": "2026-12-28-progress-139.md",
+ "status": "Gross crossings are small on two magnetic tori. Extra radiation imposes a new startup condition.",
  "slides": [
   {
    "id": "wall-motion",
@@ -59,9 +59,9 @@
    "id": "pressure-operating",
    "eyebrow": "Measured transport",
    "title": "The measured ten-second pulse",
-   "lead": "At least 816.98 keV of calibrated fusion energy per initial electron on 50 keV absorbed input.",
-   "progress": "Signed transport of thermal particles and energy vanishes in the marked core. Each cut has a measured budget.",
-   "boundary": "The wall is beyond causal reach. Ideal heat storage leaves the cost of physical cooling open.",
+   "lead": "The ten-second pulse yields at least 816.98 keV per initial electron for 50 keV absorbed input with the stated radiation law.",
+   "progress": "Gross crossings fall as inverse size on both magnetic tori. Net export is controlled on every measured cut.",
+   "boundary": "The ideal sink and an insulated wall beyond causal reach leave physical cooling open.",
    "metrics": [
     {
      "value": "16.3396",
@@ -81,13 +81,13 @@
     },
     {
      "title": "Operating budgets",
-     "text": "The same trajectory supplies all time windows and all nested cuts.",
+     "text": "A continuum of interior radii has uniform gross bounds on bands away from zero.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Spatial estimates",
-     "text": "The electromagnetic field and six species evolve together. Magnetic changes start in the pressure layers.",
+     "text": "All six species share a population estimate. The outer pressure changes at almost every time.",
      "kind": "checked",
      "status": "Lean"
     }
@@ -98,8 +98,60 @@
      "href": "progress.html#what-has-changed"
     },
     {
-     "label": "Formalization boundary",
-     "href": "progress.html#scope-of-the-current-audit"
+     "label": "Gross transport",
+     "href": "progress.html#counting-every-crossing"
+    }
+   ]
+  },
+  {
+   "id": "pressure-current",
+   "eyebrow": "Radiation at startup",
+   "title": "How much heat must return?",
+   "lead": "A small current ratio can require large fields. We test the same electron distribution with classical cyclotron emission.",
+   "progress": "On a high-field tube, the same stocks need extra heat or returning radiation immediately after launch.",
+   "boundary": "The actual opacity and energy cost of a nonzero photon field at launch remain open.",
+   "metrics": [
+    {
+     "value": "2 T",
+     "label": "field floor used in the test"
+    },
+    {
+     "value": "> 1.345",
+     "label": "keV per initial electron per second required near launch"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Current",
+     "text": "The particle current is controlled relative to the winding current in section and time averages.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Emission",
+     "text": "The measured momentum distribution determines the pitch-angle average.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Heat return",
+     "text": "Initially empty rays with bounded return rates cannot cover the initial deficit.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Section currents",
+     "href": "progress.html#the-price-of-small-currents"
+    },
+    {
+     "label": "Startup budget",
+     "href": "progress.html#a-test-at-two-tesla"
+    },
+    {
+     "label": "Verification",
+     "href": "progress.html#verification"
     }
    ]
   },

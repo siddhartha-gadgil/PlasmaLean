@@ -16,6 +16,7 @@
 | Lean evidence | [`GraphMetric.ten_second_device`](../../PlasmaLean/Design/CircularMovingGraphRelSpatialTenSeconds.lean), [`Device.diagnostics`](../../PlasmaLean/Design/CircularMovingGraphRelSpatialDiagnostics.lean), [`MeteredRun.magnetic_change`](../../PlasmaLean/Design/CircularMovingGraphRelSpatialObstruction.lean) |
 | Audit evidence | At `d122623b` the circular audit checked 46,382 declarations. The full Lean 4.37 audit checked 110,963. The [paper](../../paper/circular-stellarator.pdf) at `af5d91f4` cites 3,487 uniquely resolved declarations. |
 | Last updated | 2026-12-28 |
+| Patched by / Alternatives | [N-476](circular-measured-transport.md) separates the particle current, strengthens the transport estimates and covers restricted perturbations. [N-477](circular-cyclotron-startup.md) tests an additional radiation law. |
 
 ## What the common choice buys
 

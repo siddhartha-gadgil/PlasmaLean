@@ -294,6 +294,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Two-point variation at a released planar sheet](circular-two-point-variation.md) (N-473). Lean proves the integrated translation bounds used in N-474 for inverse-cube coefficients, including zero. The wider class of rates has separate hypotheses.
 - [A uniform momentum bound from the high part of the light cone](circular-momentum-tail.md) (N-474). A fixed momentum threshold and small lateral integrals remove the stop in the full pulse. Both global energy identities are proved in Lean.
 - [Ten seconds on one winding with measured transport and moving pressure layers](circular-ten-second-device.md) (N-475). Lean proves calibrated gain at least 16.3396, zero signed transport in the protected cells and immediate magnetic change in the pressure layers.
+- [Transport, perturbations and section currents on the ten-second pulse](circular-measured-transport.md) (N-476). Controls gross crossings on two invariant surfaces and on measured bands. Arbitrarily small cuts rule out a uniform fraction. The conduction estimate uses section averages.
+- [Cyclotron power and radiation at startup](circular-cyclotron-startup.md) (N-477). The pitch-dependent emission law gives an immediate heat requirement above two tesla. An initially dark field with bounded causal return cannot supply it.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
