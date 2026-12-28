@@ -891,6 +891,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupKinetic
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorMeridian
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupDriven
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeMicroscopic
+import PlasmaLean.Design.CircularMovingGraphRelTangentColumn
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5094,3 +5095,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Sequence.kinematics
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.microscopic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.microscopic_paths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.admits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.ball_control
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.in_patch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.column_bound
