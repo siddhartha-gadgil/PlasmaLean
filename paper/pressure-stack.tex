@@ -4919,30 +4919,30 @@ for field discrepancy $A$ and bounded phase error $m_s$
 (\lean{MovingGraphCompensated}{integrated}). This is the extra
 $A\ell_\epsilon$ term in (M20).
 
-With matching launches and bounded limiting fields,
-\lean{MovingGraphRelDiscrepancyTubePrefix}{Prefix.tube} transfers the
-measured comparison to planar coordinates if the phase discrepancy and
-field gap agree there almost everywhere. Given this on every compact
-tube in $|z|\le T+2$ with common bounds, wedge support and admissible
-corrected weights, \lean{MovingGraphRelDiscrepancyTubeInputs}{Across.inputs}
-gives both ordinary and dyadic annular tests. Radial masks commute
-with rotations and cost $O(b^2)$ in force error at inner radius $b$
-under \lean{MovingGraphRelColumnWedgeRemoveWeak}{Wedge.Remove.Data.uncut}.
-The resulting mass laws with the extra cost in (M20), wedge support
-and (M25) suffice for equality almost everywhere by Osgood comparison
-(\lean{MovingGraphRelColumnWedgePacketSpherical}{Wedge.Packet.spherical_plus}).
-\lean{MovingGraphRelDiscrepancyRetardedVertex}{Rays.vertex} bounds
-almost every cone vertex given the signed Maxwell probe identity,
-kinetic balances and moment bounds.
+Assume wedge support and agreement of the measured phase and field errors with the
+planar representatives on every compact tube in $|z|\le T+2$ with
+common bounds. The ordinary and dyadic tests then give (M20).
+Radial masks commute with rotations and cost $O(b^2)$ in force error
+at radius $b$. With the translation estimates and (M25),
+Osgood comparison forces both errors to vanish almost everywhere
+(\lean{MovingGraphRelColumnWedgePacketVanish}{Packet.vanish_of_inputs}).
 
-For confined cells and a radial compact $C^1$ homogeneous comparator,
-the quadratic source estimate gives a decaying test balance controlled
-by initial error and local electric energy
-(\lean{MovingGraphRelDiscrepancyExteriorBalance}{Exterior.balance}).
-Smoothing source or field costs one kernel radius in local $L^2$
-(\lean{MovingGraphRelDiscrepancyExteriorKernel}{observed_local}).
-Exterior vanishing, agreement on tubes, recovery of the mass laws
-and verification of the physical inputs for (M25) remain open in Lean.
+The backward wave remainder averages to zero on each sphere
+(\lean{MovingGraphRelDiscrepancyWave}{Maxwell.wave_cancel}).
+Given the signed Maxwell and kinetic identities on every ball,
+moment bounds and field domination, \lean{MovingGraphRelDiscrepancyRetardedCone}{Rays.m25}
+yields (M25). Combining these steps gives conditional rigidity
+(\lean{MovingGraphRelDiscrepancyRigidity}{Rotate.Across.vanish})
+and strong local $L^1$ convergence of the selected densities and fields
+(\lean{MovingGraphRelDiscrepancyIdentify}{Prefix.identify}).
+
+For capped regularized pulses with locally stationary magnetic data,
+a radial compact $C^1$ homogeneous comparator and the quadratic source
+bound, \lean{MovingGraphRelDiscrepancyExteriorPulse}{Exterior.phase_cone}
+controls squared phase error on shrinking balls by initial error and
+a boundary layer cost. Proving exterior vanishing, matching the tube
+representatives and supplying the signed identities and bounds for
+the physical limit remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
