@@ -5304,6 +5304,9 @@ The evolution can be chosen so that the initial kinetic energy is
 below $50$ keV per initial electron and the calibrated fusion energy
 released inside the original core and shell exceeds $16.398$ times
 that $50$ keV allowance, using the actual electron count.
+At the SI charge scale for any $\varepsilon>0$, the recorded
+absorbed gain exceeds $16.398$ for every kinetic trace of the
+chosen run.
 \end{proposition}
 \begin{proof}
 Neutrality gives the initial Gauss constraint. The bound
@@ -5436,14 +5439,29 @@ See \lean{MovingGraphRelSpatialStabilityStartup}{Stability.startup},
 \lean{MovingGraphRelSpatialStabilityRelease}{Stability.target_strict},
 \lean{MovingGraphRelSpatialStabilityAbsorbed}{Yield.absorbed} and
 \lean{MovingGraphRelSpatialStabilityRobust}{GraphMetric.ten_second_neutral_gain}.
+
+\smallskip\noindent
+\textit{Measured gain.}\label{neutralrecords}
+Choose the nested cuts before the perturbation. The outermost
+volume contains the initial plasma and a buffer of $13$ light-seconds.
+Each trace gives physical fields, signed balances on every positive
+cut, centered thermal energy and radial electric readings by Gauss' law
+(\lean{MovingGraphRelSpatialStabilityInstrumented}{Stability.instruments},
+\lean{MovingGraphRelSpatialStabilitySurvey}{Instrumented.record}).
+Use separate measured launch inventories and charge $50$ keV per
+actual initial electron, with zero auxiliary heat. At every prefix
+the recorded fusion energy dominates the count in the two original
+zones times $17589$ keV, by nesting and nonnegativity. The lower
+bound and startup acquire the same factor $P_*(c_0\Lambda)^3$
+in joules, with $P_*=10^{20}j$ and $j$ the energy of one keV in
+joules. This proves the claim
+(\lean{MovingGraphRelSpatialStabilityGainSI}{Stability.gain_record},
+\lean{MovingGraphRelSpatialStabilityMetered}{GraphMetric.ten_second_neutral_records}).
 \end{proof}
 
-The finite-size term allows error even for $\delta=0$. This gain
-comparison does not construct the energy supply. The operating and
-transport claims below still use the oddness and support hypotheses
-of Theorem~\ref{collarscenarios}. In fact the exact initial isotope
-condition fails for arbitrarily small neutral changes. Multiply D
-by $1+\delta$ and T by $1-\delta$, keeping electrons unchanged.
+The finite-size term allows error even for $\delta=0$. Exact
+isotope equality can fail for arbitrarily small neutral changes.
+Multiply D by $1+\delta$ and T by $1-\delta$, keeping electrons unchanged.
 Their equal initial counts preserve neutrality. For any prescribed
 event accuracy take $\delta>0$ small and then $\Lambda$ large.
 The preceding gain and accuracy hold, yet on every positive label
@@ -5453,6 +5471,45 @@ No common positive design count can give both as exact halves
 (\lean{MovingGraphRelSpatialStabilityTilt}{Stability.tilt},
 \lean{MovingGraphRelSpatialStabilityLedger}{Stability.ledger_obstruction},
 \lean{MovingGraphRelSpatialStabilityObstruction}{Robust.obstruction}).
+
+\paragraph{Transport after a neutral perturbation.}
+Use the measured inventories in place of the equal launch counts
+(\lean{MovingGraphRelSpatialStabilityMeasured}{Stability.MeasuredLedger}).
+Write $N_z$ for the design count at label $z$ and $N_o$ for its
+value at the outer pressure face. An arbitrarily small positive
+threshold $\theta$ can be fixed before choosing the amplitude and scale. Relative
+to the homogeneous references, the centered heat and each D, T and
+electron inventory on every $z\ge\theta$ have deficits at most
+$0.9jN_z$ joules and $0.002N_z$ respectively, throughout the pulse.
+At every time the total fusion power deficit and the excess in
+alpha deposition are each at most $0.0003jN_o$ watts. Thus through
+time $t$ the available alpha energy exceeds cumulative deposition
+by at least $0.00038jN_o t$ joules
+(\lean{MovingGraphRelSpatialStabilityReserve}{Powers.reserve},
+\lean{MovingGraphRelSpatialStabilityControlled}{GraphMetric.ten_second_neutral_transport}).
+
+Indeed the deficits are bounded by constants times the integrated
+cell $L^1$ error plus the volume of the exterior buffer. This sum
+can be made small relative to $\ell^3$, while $N_z$ for
+$z\ge\theta$ has a uniform
+positive lower bound after division by $\ell^3$
+(\lean{MovingGraphRelSpatialStabilityAllCuts}{Small.all_cuts},
+\lean{MovingGraphRelSpatialStabilityTolerances}{Small.large}).
+If the launch agrees with the original one within $12$ light-seconds
+of the chosen volume at $\theta$, finite speed gives the exact
+core evolution there. Nesting then covers all smaller cuts and
+gives the full transport test
+(\lean{MovingGraphRelSpatialStabilityGuard}{Stability.guard_of_launch},
+\lean{MovingGraphRelSpatialStabilityGuarded}{Guard.exact},
+\lean{MovingGraphRelSpatialStabilityBudgeted}{Stability.Budgeted}).
+
+The full operating test additionally requires the core density
+and temperature bounds and the edge temperature bound. With
+the spatial bounds, a relative launch error at most $0.021$
+suffices (\lean{MovingGraphRelSpatialStabilityObserved}{Observed.performance}).
+The strict gain above needs none of these local bounds. Safe
+wall readings and electrical draw enter separately, with zero
+credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6236,18 +6293,35 @@ For every Borel spacetime set $C$,
  =\int_I\int_E {\bf1}_C(t,x)J(t,x)\,\dd x\,\dd t
 \]
 (\lean{MovingGraphRelSpatialGrossCurrentAlive}{Record.current_measures}).
-Different quantities can use different laws. This specifies no
-microscopic momentum along a path.
+The same law can satisfy the action bound
+\[
+ \int\frac{|X(t)-X(s)|^2}{t-s}\,\dd\mu
+ \le \int_s^t\int_E \rho\,|J/\rho|^2\,\dd x\,\dd u
+ \qquad (0\le s<t\le10),
+\]
+taking $J/\rho=0$ on vacuum
+(\lean{MovingGraphRelSpatialGrossActionRecord}{Record.sharp_paths}).
+Each quantity can use its own law. This prescribes no microscopic
+momentum.
 
 Put the stock at time $t$ on $\{t\}\times E$ and add past removals
 and future births at their spacetime points to obtain $m_t$ of
 constant mass. For $z=(u,x)$, $w=(v,y)$ write $z\preceq w$ when
 $|y-x|\le c_0(v-u)$. For a Lipschitz vector field $f$ put
 $W(z,w)=f(x)\cdot(y-x)$ and $P_{st}(f)=\int_s^t\int_E f\cdot J$.
-The key inequality is
+To control the action at the same time, use the support function
 \[
- g(z)\le g(w)+W(z,w)\quad(z\preceq w)
- \quad\Longrightarrow\quad m_s(g)\le m_t(g)+P_{st}(f)
+ D(a,b)=\max_{|p|\le c_0}\{2p\cdot b-(|p|^2+c_0^2)a\}.
+\]
+It is subadditive and equals $|b|^2/a-c_0^2a\le0$ for $|b|\le c_0a$
+by completing the square, with $D(0,0)=0$
+(\lean{MovingGraphRelSpatialGrossActionSupport}{Action.residual_add},
+\lean{MovingGraphRelSpatialGrossActionKinetic}{Action.residual_exact}).
+For $q\ge0$ set $W_q=W+qD(w-z)$ and
+$P^q_{st}=P_{st}(f)+q\int_s^t\int_E D(\rho,J)$. Then
+\[
+ g(z)\le g(w)+W_q(z,w)\quad(z\preceq w)
+ \quad\Longrightarrow\quad m_s(g)\le m_t(g)+P^q_{st}
  \quad(s\le t).
 \]
 Indeed the differential inequality along causal directions applies
@@ -6255,22 +6329,28 @@ to $(\rho,J)$ since $|J|\le c_0\rho$. The weak balance cancels the
 source against the added masses and $J$ vanishes near $\partial E$.
 For continuous $g$, mollify at radius $\epsilon$ and add
 $\epsilon c_0\operatorname{Lip}(f)u$ to cover the change in $f$
-(\lean{MovingGraphRelSpatialGrossCurrentSmooth}{Evolution.improve},
-\lean{MovingGraphRelSpatialGrossCurrentPriced}{Evolution.priced}).
+(\lean{MovingGraphRelSpatialGrossActionSmooth}{Data.improve_fee},
+\lean{MovingGraphRelSpatialGrossActionPrices}{Data.prices}).
 
-On the compact space of ordered histories prescribe the marginals
-$m_t$. For each $(s,t,f)$ adjoin a coordinate $\lambda\in[-1,1]$ and
-prescribe integral $P_{st}(f)$ for the test $(W+\lambda R)(z_s,z_t)$,
-where $z_t=(u_t,x_t)$ and $R(z,w)=\operatorname{Lip}(f)c_0^2(v-u)^2$.
-To see that every nonnegative finite sum of tests has nonnegative
-prescribed integral, minimize over these coordinates and absorb
-scalar multipliers into $f$. The lower estimate $W-R$ can only increase
-under subdivision, by the Lipschitz bound. Split at all test times
+On the compact space of ordered histories $z_t=(u_t,x_t)$ prescribe
+the marginals $m_t$. For each $(s,t,f,q)$ adjoin a coordinate
+$\lambda\in[-1,1]$ and prescribe integral $P^q_{st}$ for
+\[
+ W(z_s,z_t)+\lambda R(z_s,z_t)+\tfrac{1-\lambda}2qD(z_t-z_s),
+ \qquad R(z,w)=\operatorname{Lip}(f)c_0^2(v-u)^2 .
+\]
+To prove positivity for finite sums of tests, minimize over the
+coordinates. A positive multiplier selects $\lambda=-1$.
+A negative one selects $\lambda=1$, dropping the action term,
+whose contribution to the prescribed integral is then nonnegative.
+Rescale $f$ and retain the positive multipliers of $q$.
+The lower estimate $W_q-R$ can only increase under subdivision
+by subadditivity of $D$ and the Lipschitz bound. Split at all test times
 and eliminate the last time successively. For the final test $g$
 use the continuous minorant
 \[
  \inf_{w\in I\times\overline E}
- \bigl[g(w)+W(z,w)-R(z,w)
+ \bigl[g(w)+W_q(z,w)-R(z,w)
  +(L+c_0\operatorname{Lip}(f)(24-2(v-u)))
  (|y-x|-c_0(v-u))_+\bigr].
 \]
@@ -6283,12 +6363,12 @@ Elimination can only lower
 the prescribed integral and, by compactness, preserves strict
 positivity for large $L$. Remove the strict margin after induction
 (\lean{MovingGraphRelSpatialGrossCurrentGuard}{Current.fare_le},
-\lean{MovingGraphRelSpatialGrossCurrentEnvelope}{Current.envelope},
-\lean{MovingGraphRelSpatialGrossCurrentDual}{Priced.dual}).
+\lean{MovingGraphRelSpatialGrossActionEnvelope}{Action.lowerEnvelope},
+\lean{MovingGraphRelSpatialGrossActionDual}{Prices.dual}).
 Positive extension and
 \href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Compact.lean}{Tau Ceti's Riesz--Markov--Kakutani theorem}
 give the coupling
-(\lean{MovingGraphRelSpatialGrossCurrentExtend}{Priced.measure}).
+(\lean{MovingGraphRelSpatialGrossActionExtend}{Prices.measure}).
 
 The endpoint time coordinates give $B,F$. Comparing the positive
 and negative parts of the time offset from $t$ with those at the
@@ -6307,11 +6387,21 @@ Slow helium enters at the transfer rate after launch and persists
 to the end (\lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.participants},
 \lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.helium}).
 
-Since $u_t-u_s\le t-s$, the error in the integrated increment
+Taking $f=0,q=1$ gives
+$\int D(z_t-z_s)\,\dd\mu\le\int_s^t\int_E D(\rho,J)$.
+The terms with $c_0^2$ cancel since the mean active duration
+$\int(u_t-u_s)\,\dd\mu$ equals the integrated stock. Replacing
+$u_t-u_s$ in the remaining denominator by $t-s$ gives the claimed
+bound, with zero contribution from paths inactive throughout
+(\lean{MovingGraphRelSpatialGrossActionObserved}{Data.read_energy},
+\lean{MovingGraphRelSpatialGrossActionTime}{Data.progress},
+\lean{MovingGraphRelSpatialGrossActionSharp}{Data.sharp}).
+
+For $q=0$, since $u_t-u_s\le t-s$, the error in the integrated increment
 is $O((t-s)^2)$. Replacing the increment by
 $\int_s^t f(X)\cdot\dot X$ costs the same order. The new discrepancy
 is additive, so dyadic subdivision makes it zero
-(\lean{MovingGraphRelSpatialGrossCurrentEstimate}{Evolution.accurate},
+(\lean{MovingGraphRelSpatialGrossActionCalibrated}{Data.calibrated},
 \lean{MovingGraphRelSpatialGrossCurrentMatch}{Evolution.matches_current}).
 Approximate closed-set indicators by Lipschitz distance cutoffs
 in each coordinate. Equality on time intervals times closed sets
@@ -6320,6 +6410,27 @@ active interval almost everywhere
 (\lean{MovingGraphRelSpatialGrossCurrentClosed}{Current.closed_agree},
 \lean{MovingGraphRelSpatialGrossCurrentGenerate}{Current.ext_spacetime},
 \lean{MovingGraphRelSpatialGrossCurrentAlive}{Evolution.represents}).
+
+In fact almost every path follows $v=J/\rho$ during its lifetime.
+Take shrinking time increments in the action bound. Differentiability
+of Lipschitz paths, the uniform speed bound and differentiation of
+the time integral give
+\[
+ \int\!\int_B^F |\dot X|^2\,\dd t\,\dd\mu
+ \le \int_I\int_E \rho|v|^2\,\dd x\,\dd t .
+\]
+The right side is also the integral over active paths of both
+$|v(t,X)|^2$ and $v(t,X)\cdot\dot X$, by the marginal and vector
+measure identities. Thus the integral of $|\dot X-v(t,X)|^2$
+vanishes and the last inequality is equality
+(\lean{MovingGraphRelSpatialGrossActionInstant}{Data.total_action},
+\lean{MovingGraphRelSpatialGrossActionRigidity}{Data.rigid}).
+The active marginal gives positive density almost everywhere along
+almost every live path. On each such path,
+$X(t)-X(s)=\int_s^t v(u,X(u))\,\dd u$ for every $B\le s\le t\le F$
+(\lean{MovingGraphRelSpatialGrossActionSuperposition}{Data.superposition},
+\lean{MovingGraphRelSpatialGrossActionSuperposition}{Record.drift_paths}).
+This is the mean velocity of the chosen channel.
 
 An exit is measurable by testing the distance to the complement
 on a countable dense set of times. For every such law the bounds
@@ -6554,21 +6665,14 @@ realization satisfies $|J_c(s,t)|>A_{\rm core}|p|t^2/(32\pi)$
 for sufficiently small $t>0$
 (\lean{MovingGraphRelSpatialConductionPlanarSelected}{Opening.current_nonzero}).
 
-One can realize all angles with a common phase bound. Assume in
-addition that the resulting $J$ is jointly measurable up to null
-sets. The integrated current then has a continuous representative
-$\mathcal J$ on $(0,10)$ satisfying
-\[
- \lim_{t\downarrow0}\mathcal J(t)/t^2=d_*,
- \qquad \lim_{t\downarrow0}t^{-3}
- \int_0^{2\pi}\!\int_0^t J(s,u)\,\dd u\,\dd s=d_*/3 .
-\]
-Recover the time representatives by right averages. The common
-bounds on the integrated sources give $|J_c(s,t)|\le Ct^2$,
-so Fubini and dominated convergence apply
-(\lean{MovingGraphRelSpatialConductionPlanarCapped}{Opening.capped_exists},
-\lean{MovingGraphRelSpatialConductionPlanarInstant}{Opening.recovered_bound},
+For a jointly measurable selection with a common phase bound,
+the angle integral has a continuous representative on $(0,10)$
+with coefficient $d_*$ at order two. Recover the representatives
+by right averages and use the uniform $Ct^2$ bound on the integrated
+sources (\lean{MovingGraphRelSpatialConductionPlanarCapped}{Opening.capped_exists},
 \lean{MovingGraphRelSpatialConductionPlanarMeridian}{Opening.meridional_current}).
+We next obtain measurability of the limiting readings directly
+from three-dimensional measurements.
 
 \paragraph{A three-dimensional measurement at one interface point.}
 Fix a point $p_0$ on either corrected face. In light-seconds center
@@ -6600,9 +6704,49 @@ $\int_{-t}^t j_2(t,z)\,\dd z$
 (\lean{MovingGraphRelSpatialConductionPlanarDisk}{Opening.disk_reduces},
 \lean{MovingGraphRelSpatialConductionPlanarProbeLimit}{Expanding.inner_probe},
 \lean{MovingGraphRelSpatialConductionPlanarProbeLimit}{Expanding.outer_probe}).
-Convergence at each fixed point leaves open a jointly measurable
-selection around a meridian and a lower bound on the full current of
-Proposition~\ref{meridianflow}.
+
+\paragraph{Paired probes in measured runs.}\label{pairprobe}
+In SI units take the tangent weight on scale $c_0$ with total
+mass one and the normal window $|x\cdot e_3|<c_0t$, centered at
+the physical interface. Integrate the two readings against their
+physical meridional arclengths at longitude $\phi$ and add them.
+Call this current $\mathcal I_\phi$. At any fixed positive
+permittivity and fixed admissible rates, take the cap sufficiently
+large for both launch traces. For each $I_i\ne0$, each $\phi$ and
+all sufficiently small $h>0$,
+\[
+ \left|\int_0^h\frac{\mathcal I_\phi(t)}{(\ell/d)I_i}\,\dd t\right|
+ > \frac{P_* A_{\rm core}|p|}{24|I_i|}\,h^3 .
+\]
+For each such $h$ one can choose a positive preparation tolerance
+and then a scale threshold so this holds for all metered runs within
+the tolerance above that scale. Canonical runs exist there
+(\lean{MovingGraphRelSpatialConductionPlanarDevice}{Opening.device_nonzero}).
+These local averages do not give the current through a sharp
+meridional section.
+
+Indeed, along any sequence with $\Lambda\to\infty$ and preparation
+error tending to zero, approximate each fixed probe by regularized
+runs with vanishing error. The preceding limit gives convergence
+in time $L^1(0,T)$ for $T<10$, at each angle
+(\lean{MovingGraphRelSpatialConductionPlanarGrowing}{Growing.diagonal},
+\lean{MovingGraphRelSpatialConductionPlanarMeterPair}{Growing.readings}).
+The continuous time representatives are jointly measurable, since
+their interval integrals are measurable limits. Uniform bounds permit
+integration in angle. The resulting model current converges in
+$L^1(0,T)$ to $g$ with $g(t)/t^2\to d_*$
+(\lean{MovingGraphRelSpatialConductionPlanarReadingJoint}{Opening.reading_joint},
+\lean{MovingGraphRelSpatialConductionPlanarMeterIntegrated}{Growing.meridian}).
+After division by the winding current, conversion to SI multiplies
+the model reading by $P_*/I_i$. Thus the limiting time integral
+divided by $h^3$ tends to $P_*d_*/(3I_i)$, leaving a factor of two
+in the stated bound. If uniformity failed for arbitrarily small
+$h$, interleave counterexamples for a sequence $h_k\downarrow0$,
+repeating each $h_k$ infinitely often. The resulting sequence
+contradicts the limit at a fixed sufficiently small $h_k$
+(\lean{MovingGraphRelSpatialConductionPlanarMeterSI}{Opening.winding_ratio},
+\lean{MovingGraphRelSpatialConductionPlanarWinding}{Growing.relative_nonzero},
+\lean{MovingGraphRelSpatialConductionPlanarUniformIntervals}{Opening.uniform_intervals}).
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6681,6 +6825,41 @@ representative has $|B_t|>B_*$ throughout the open tube
 \lean{MovingGraphRelSpatialConductionMagneticField}{MagneticTube.high},
 \lean{MovingGraphRelSpatialConductionMagnetic}{GraphMetric.ten_second_magnetic_conduction}).
 \end{proof}
+
+\paragraph{Current tested by closed forms.}\label{turnprobe}
+The amplitude choice can control a whole family of current readings
+at every time. Fix a small reference clearance $a>0$ from the
+vertical axis, common to the plasma collars. On the part of the
+reference vessel at cylindrical radius greater than $a$ take any
+closed $C^2$ one-form $G$ with $|G|\le1/(2a)$. Put
+$G_\ell(z)=G(z/\ell)/\ell$. This includes the harmonic form
+$\dd\phi/(2\pi)$, unchanged by dilation and integrating to one
+per toroidal turn
+(\lean{MovingGraphRelToroidalAngle}{Conduction.turn_harmonic},
+\lean{MovingGraphRelToroidalPhysical}{Conduction.turn_winding}).
+Write $I_G(t)=\int j_t\cdot G_\ell$ and
+$D_G(t)=\varepsilon\int_{W_\ell} E_t\cdot G_\ell$.
+For the metered runs of Corollary~\ref{linkedcurrent}, simultaneously
+for all these forms and pulse times,
+\[
+ \int |j_t\cdot G_\ell|<\delta |I_{\rm link}|,\qquad
+ D_G(t)-D_G(u)=\int_t^u I_G(s)\,\dd s .
+\]
+Indeed the current is supported almost everywhere in collars of
+volume $O(\ell^2)$ with a uniform density bound. The form supplies
+a factor $1/\ell$, so increasing the reference field as before
+suffices. Cut off $G$ in the vessel, retaining its values on the
+active region. The curl term cancels as in Proposition~\ref{meridianflow},
+giving the displacement identity and a Lipschitz bound with constant
+$\delta|I_{\rm link}|$
+(\lean{MovingGraphRelToroidalClosed}{Shape.all_closed},
+\lean{MovingGraphRelToroidalResponse}{Conduction.response},
+\lean{MovingGraphRelToroidalFamily}{Conduction.toroidal_family}).
+At vacuum permittivity one device also admits the neutral
+measurements and grey radiation tests
+(\lean{MovingGraphRelToroidalScenarios}{GraphMetric.ten_second_toroidal}).
+This bound concerns the closed forms above. The early response
+on p.~\pageref{pairprobe} uses localized moving averages.
 
 \paragraph{A necessary launch field.}
 Independently of our sufficient choice of $\lambda$, suppose
