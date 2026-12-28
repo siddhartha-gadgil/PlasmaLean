@@ -802,6 +802,8 @@ import PlasmaLean.Design.CircularMovingGraphRelGyroObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTinyDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticEnergy
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticRMS
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticFamily
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4699,3 +4701,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.harmonic_square
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.square
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticBall.rms
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.cost_ceiling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.magnetic_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Exposure.launch_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Exposure.birth_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.exposure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_exit_envelope
