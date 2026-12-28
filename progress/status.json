@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-143.md",
+  "report": "2026-12-29-progress-144.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Every prescribed central plane carries a signed current almost everywhere in time."
+    "headline": "Every swept survey can be fixed before the neutral launch change."
   },
-  "summary": "The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
+  "summary": "One law on paths recovers measured velocities and momenta at almost every time. Every swept survey and admissible refinement works for the full relative neutral launch class.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

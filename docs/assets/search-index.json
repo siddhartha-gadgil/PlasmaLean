@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
+    "section": "Evidence updated 2026-12-29 · One law on paths recovers measured velocities and momenta at almost every time. Every swept survey and admissible refinement works for the full relative neutral launch class.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "What happens at zero spatial width?",
+    "title": "How small can a diagnostic region be?",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "what happens at zero spatial width? choose a plane and a positive response time. a suitable device keeps the measured current small throughout the pulse. signed charge transfer is controlled over every interval. the filtered current solves the detector equation."
+    "text": "how small can a diagnostic region be? choose all nested regions before launch. one complete run per admissible neutral change works for every swept survey. the interior phase estimate bounds the error in each small region in proportion to its volume."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Momentum paths, all swept surveys and sharp meridians (N-486 to N-488)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-momentum-paths-all-swept-surveys-and-sharp-meridians-n-486-to-n-488",
+    "text": "29 december 2026 — momentum paths, all swept surveys and sharp meridians (n-486 to n-488) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Sharp sections, neutral launches and complete paths (N-483 to N-485)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-sharp-sections-neutral-launches-and-complete-paths-n-483-to-n-485",
@@ -9414,6 +9420,114 @@
     "text": "29 december 2026 — bound the sector correction quadratically and cancel constant normal signals implementation plan"
   },
   {
+    "title": "29 December 2026 — Recover measured velocities from spatial secants at any prescribed observation time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-measured-velocities-from-spatial-secants-at-any-prescribed-observation-time",
+    "text": "29 december 2026 — recover measured velocities from spatial secants at any prescribed observation time implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose one sharp plane with small absolute charge for a finite family of measured runs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-one-sharp-plane-with-small-absolute-charge-for-a-finite-family-of-measured-runs",
+    "text": "29 december 2026 — choose one sharp plane with small absolute charge for a finite family of measured runs implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the nonlinear reaction and controller in essential supremum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-nonlinear-reaction-and-controller-in-essential-supremum",
+    "text": "29 december 2026 — control the nonlinear reaction and controller in essential supremum implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Cancel the normal polarization in the leading uncorrected angular signal",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-cancel-the-normal-polarization-in-the-leading-uncorrected-angular-signal",
+    "text": "29 december 2026 — cancel the normal polarization in the leading uncorrected angular signal implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep velocity estimates at each coarse level while refining path histories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-velocity-estimates-at-each-coarse-level-while-refining-path-histories",
+    "text": "29 december 2026 — keep velocity estimates at each coarse level while refining path histories implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Propagate uniform launch discrepancies on backward particle cones",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-propagate-uniform-launch-discrepancies-on-backward-particle-cones",
+    "text": "29 december 2026 — propagate uniform launch discrepancies on backward particle cones implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a signed short-time current on a positive measure of sharp meridians",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-signed-short-time-current-on-a-positive-measure-of-sharp-meridians",
+    "text": "29 december 2026 — prove a signed short-time current on a positive measure of sharp meridians implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Subtract the neutral radial comparator from the retarded electric field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-subtract-the-neutral-radial-comparator-from-the-retarded-electric-field",
+    "text": "29 december 2026 — subtract the neutral radial comparator from the retarded electric field implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the full measured momentum occupation law on spatial trajectories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-full-measured-momentum-occupation-law-on-spatial-trajectories",
+    "text": "29 december 2026 — realize the full measured momentum occupation law on spatial trajectories implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control local charge inventories and transverse slices of planar profiles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-local-charge-inventories-and-transverse-slices-of-planar-profiles",
+    "text": "29 december 2026 — control local charge inventories and transverse slices of planar profiles implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover all Borel phase and velocity slices on one conull set of times",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-all-borel-phase-and-velocity-slices-on-one-conull-set-of-times",
+    "text": "29 december 2026 — recover all borel phase and velocity slices on one conull set of times implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the nonlinear interior phase and electric field uniformly in smoothing",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-nonlinear-interior-phase-and-electric-field-uniformly-in-smoothing",
+    "text": "29 december 2026 — control the nonlinear interior phase and electric field uniformly in smoothing implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compare crossing fluxes at two widths by a smooth kinetic test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compare-crossing-fluxes-at-two-widths-by-a-smooth-kinetic-test",
+    "text": "29 december 2026 — compare crossing fluxes at two widths by a smooth kinetic test implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Pass uniform interior phase control to every fixed time of the measured trace",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pass-uniform-interior-phase-control-to-every-fixed-time-of-the-measured-trace",
+    "text": "29 december 2026 — pass uniform interior phase control to every fixed time of the measured trace implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound absolute current on each prescribed transverse patch of positive width",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-absolute-current-on-each-prescribed-transverse-patch-of-positive-width",
+    "text": "29 december 2026 — bound absolute current on each prescribed transverse patch of positive width implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preassign all diagnostic regions for the full relative neutral launch class",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preassign-all-diagnostic-regions-for-the-full-relative-neutral-launch-class",
+    "text": "29 december 2026 — preassign all diagnostic regions for the full relative neutral launch class implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Establish neutral performance on every swept survey and every refinement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-establish-neutral-performance-on-every-swept-survey-and-every-refinement",
+    "text": "29 december 2026 — establish neutral performance on every swept survey and every refinement implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound absolute crossing at arbitrarily small widths by a wider charge inventory",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-absolute-crossing-at-arbitrarily-small-widths-by-a-wider-charge-inventory",
+    "text": "29 december 2026 — bound absolute crossing at arbitrarily small widths by a wider charge inventory implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -9619,9 +9733,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
+    "section": "One law on paths recovers measured velocities and momenta at almost every time. Every swept survey and admissible refinement works for the full relative neutral launch class.",
     "url": "progress.html",
-    "text": "verified progress the detector reading can be made small at every fixed positive response time. complete spatial paths reproduce the measured momentum stocks at each time."
+    "text": "verified progress one law on paths recovers measured velocities and momenta at almost every time. every swept survey and admissible refinement works for the full relative neutral launch class."
+  },
+  {
+    "title": "A single measure on particle paths",
+    "section": "Verified progress",
+    "url": "progress.html#a-single-measure-on-particle-paths",
+    "text": "a single measure on particle paths verified progress"
+  },
+  {
+    "title": "All swept surveys",
+    "section": "Verified progress",
+    "url": "progress.html#all-swept-surveys",
+    "text": "all swept surveys verified progress"
+  },
+  {
+    "title": "Where the current flows",
+    "section": "Verified progress",
+    "url": "progress.html#where-the-current-flows",
+    "text": "where the current flows verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Sharp sections, neutral launches and complete paths, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#sharp-sections-neutral-launches-and-complete-paths-29-december-2026",
+    "text": "sharp sections, neutral launches and complete paths, 29 december 2026 verified progress"
   },
   {
     "title": "Measuring current on a plane",
@@ -9644,13 +9794,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9680,13 +9830,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -9716,13 +9866,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -9752,13 +9902,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -9794,13 +9944,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {

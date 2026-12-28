@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[One momentum process](notes/theory/circular-microscopic-paths.md) and [surveys fixed before launch](notes/theory/circular-neutral-preassignment.md) (29 December).** One law on paths per species and weight gives the exact measured phase and velocity distributions at almost every time. Every swept survey and admissible refinement works for every sufficiently small relative neutral launch change.
+
+**[Which meridians carry current?](notes/theory/circular-absolute-passage.md) (29 December).** A set of angles of positive measure sees a signed short-time signal. A common sharp offset gives small absolute transfer for a finite list of runs.
+
 **[Current on a sharp section](notes/theory/circular-section-current.md) (29 December).** Each prescribed central plane carries a signed current almost everywhere in time. For any fixed positive detector response time its reading can be made small throughout the pulse. The unfiltered peak bound still depends on the momentum cutoff.
 
 **[Neutral surveys](notes/theory/circular-neutral-survey.md) and [complete spatial histories](notes/theory/circular-velocity-windows.md) (29 December).** The entire launch may change while the diagnostic regions remain fixed if the density on one central ball has a common fractional decrease. For the original measured runs, complete paths reproduce the measured momentum stocks at every time and have vanishing integrated squared velocity error as the resolution improves.

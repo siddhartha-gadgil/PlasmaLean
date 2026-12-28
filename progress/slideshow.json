@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-143.md",
- "status": "Every prescribed central plane carries a signed current almost everywhere in time.",
+ "report": "2026-12-29-progress-144.md",
+ "status": "Every swept survey can be fixed before the neutral launch change.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,52 +106,52 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "What happens at zero spatial width?",
-   "lead": "Choose a plane and a positive response time. A suitable device keeps the measured current small throughout the pulse.",
-   "progress": "Signed charge transfer is controlled over every interval. The filtered current solves the detector equation.",
-   "boundary": "The unfiltered peak bound still depends on the momentum cutoff. A joint scattering history for momentum remains open.",
+   "title": "How small can a diagnostic region be?",
+   "lead": "Choose all nested regions before launch. One complete run per admissible neutral change works for every swept survey.",
+   "progress": "The interior phase estimate bounds the error in each small region in proportion to its volume.",
+   "boundary": "The conditional scattering law and the instantaneous current peak at a prescribed section remain open.",
    "metrics": [
     {
      "value": "10 s",
-     "label": "all time intervals"
+     "label": "the closed pulse"
     },
     {
-     "value": "2δ",
-     "label": "velocity error at resolution δ"
+     "value": "4",
+     "label": "observed species"
     }
    ],
    "cards": [
     {
-     "title": "Current",
-     "text": "For any fixed response time a detector on the central plane stays within the selected tolerance.",
+     "title": "Momentum",
+     "text": "The path derivative equals the physical velocity almost everywhere.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Neutral changes",
-     "text": "A common density decrease in one ball lets the entire survey be fixed before launch.",
+     "text": "Every swept survey and admissible refinement works without a central density restriction.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Paths",
-     "text": "Complete histories retain the measured endpoints. The squared velocity error tends to zero.",
+     "title": "Current",
+     "text": "A positive measure of meridians carries a signed early current.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Current",
-     "href": "progress.html#measuring-current-on-a-plane"
+     "label": "Paths",
+     "href": "progress.html#a-single-measure-on-particle-paths"
     },
     {
      "label": "Survey",
-     "href": "progress.html#which-regions-can-be-fixed-before-launch"
+     "href": "progress.html#all-swept-surveys"
     },
     {
-     "label": "Paths",
-     "href": "progress.html#how-closely-do-trajectories-follow-particles"
+     "label": "Current",
+     "href": "progress.html#where-the-current-flows"
     }
    ]
   },

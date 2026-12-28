@@ -58,3 +58,5 @@ The [equality](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossJoinCos
 Along every positive sequence $\delta_n\to0$ we can choose covers simultaneously for all four channels. For each channel and smooth nonnegative weight, [the action](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossJoinPaired.lean) converges to the measured second moment of velocity and the integrated squared discrepancy tends to zero. The underlying history measure may change at every refinement. Even uniform convergence of spatial paths would not by itself control their derivatives.
 
 The kernel determines one-time momentum observations. It does not give the joint law of momentum during two successive observations or the scattering generator of a stochastic particle. A construction in phase space must also account for creation and removal of the measured particles.
+
+[N-486](circular-microscopic-paths.md) refines each velocity partition and constructs one path law with an exact momentum process and the correct phase distribution. The scattering generator still requires a separate argument.

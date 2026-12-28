@@ -304,6 +304,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [What a zero-width section measures](circular-section-current.md) (N-483). Bounds on arbitrary time windows and a nonzero corrected sector signal.
 - [How far in advance can the diagnostic regions be chosen?](circular-neutral-survey.md) (N-484). Full performance with adaptive or preassigned diagnostics under the stated launch conditions.
 - [From velocity windows to complete measured paths](circular-velocity-windows.md) (N-485). Endpoint gluing and a measured coupling with vanishing squared velocity error.
+- [One momentum process on complete spatial paths](circular-microscopic-paths.md) (N-486). A single limit law with exact measured velocity and momentum occupations.
+- [Fixing the neutral survey before launch](circular-neutral-preassignment.md) (N-487). Uniform interior stability controls arbitrarily small diagnostic volumes.
+- [Absolute passage and a signed meridian signal](circular-absolute-passage.md) (N-488). Positive angular measure, finite families of runs and local bounds at prescribed widths.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
