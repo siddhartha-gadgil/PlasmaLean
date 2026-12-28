@@ -798,6 +798,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionFraction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagnetic
+import PlasmaLean.Design.CircularMovingGraphRelGyroObstruction
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4675,3 +4676,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.high_strength_devices
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.high
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_magnetic_conduction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.coefficient_si
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.cooling_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.required
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.low
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.algebraic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.heat
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.obstruction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.transparent
