@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
 module
-public import PlasmaLean.Design.CircularMovingGraphRelWindowFixed
+public import PlasmaLean.Design.CircularMovingGraphRelAxialCentered
 public import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityControlled
 public import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarDevice
 
@@ -55,11 +55,13 @@ structure MeasuredAt (d : Device τ b) (h ρ U ε η w Λ : ℝ) : Prop where
   population : PopulationAt d.v U Λ
   angular : AllResponses d ρ ε η Λ
   instrument : FixedWidth d w (min h ρ) ε η Λ
+  centered : Centered d w (min h ρ) ε η Λ
 
 end Device
 
 /-- The physical half-width w, in metres, is chosen before field amplitude
-and length scale. The center may depend on the geometry and scale. -/
+and length scale. The forward meridian is fixed, and the same amplitude
+works for absolute measurements at every meridian. -/
 theorem fixed_width_family {τ b : ℝ} (pt : 0 < τ) (pb : 0 < b) :
     ∃ (a : Preparation) (κ : ℝ≥0) (ρ h U : ℝ), 0 < ρ ∧ 0 < h ∧ 0 < U ∧
       ∀ ε η : ℝ, 0 < ε → 0 < η → ∀ w ∈ Ioc (0:ℝ) (SI.light*20),
@@ -70,18 +72,18 @@ theorem fixed_width_family {τ b : ℝ} (pt : 0 < τ) (pb : 0 < b) :
         ∃ r : ℝ, 0 < r ∧ ∀ᶠ Λ : ℝ in atTop,
           MagneticBall d ρ Λ ∧ MagneticTube d r Λ ∧
           d.MeasuredAt h ρ U ε η w Λ := by
-  obtain ⟨a,K,ρ,h,U,pr,ph,pu,choose⟩ := Conduction.magnetic_family pt pb
+  obtain ⟨a,K,ρ,h,U,pr,ph,pu,choose⟩ := Conduction.polar_family pt pb
   refine ⟨a,K,ρ,h,U,pr,ph,pu,?_⟩
   intro ε η he pη w pw M
   obtain ⟨d,ea,big,large,full,sh,_,ten,burn,n,sync,σ,pσ,get⟩ :=
     choose ε η he pη (max M (max (threshold τ ε η ρ ρ K)
-      (threshold τ ε (η / costWidth w) (min h ρ) ρ K)))
+      (meridianThreshold K ρ ε η w)))
   obtain ⟨big,amp⟩ := max_lt_iff.mp big
   obtain ⟨a,b⟩ := max_lt_iff.mp amp
-  have f := sh.fixed_width d pt pr (lt_min ph pr) (min_le_right _ _) he pη pw.1 b
-  refine ⟨d,ea,big,large,full,sh,ten,Device.NeutralRecords.transport (d:=d) (d.neutral_records full),
+  have f := PolarShape.centered d pr sh (lt_min ph pr) (min_le_right _ _) he pη pw.1 b
+  refine ⟨d,ea,big,large,full,sh.1,ten,Device.NeutralRecords.transport (d:=d) (d.neutral_records full),
     burn,n,sync,σ,pσ,?_⟩
-  filter_upwards [get,sh.responses d pt pr he pη a,f] with Λ q r s
-  exact ⟨q.1,q.2.1,⟨q.2.2.1,q.2.2.2,r,s⟩⟩
+  filter_upwards [eventually_gt_atTop 0,get,sh.1.responses d pt pr he pη a,f] with Λ pl q r s
+  exact ⟨q.1,q.2.1,⟨q.2.2.1,q.2.2.2,r,s.fixed (lt_min ph pr) pl,s⟩⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphRelWindowCoexist
+public import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
 
 /-! # Simultaneous fixed-resolution transport, current and light estimates -/
 
@@ -28,13 +29,14 @@ open Conduction
 
 /-- The reference shapes admit detectors of any prescribed positive
 physical half-width up to twenty light-seconds. The amplitude can depend
-on this resolution. The fixed-width and localized measurements coexist. -/
+on this resolution. The fixed forward detector, the absolute
+bounds for every meridian and the localized measurements coexist. -/
 theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
     ∃ (a : Preparation) (κ : ℝ≥0) (ρ h U : ℝ), 0 < ρ ∧ 0 < h ∧ 0 < U ∧
       ∀ η : ℝ, 0 < η → ∀ width ∈ Ioc (0:ℝ) (SI.light*20), ∀ M : ℝ, ∃ d : Device τ b,
         d.a = a ∧ M < d.l ∧ threshold τ Gyro.epsVac η h ρ κ < d.l ∧
         2 < magneticUnit Gyro.epsVac * (d.l/2) ∧
-        CompleteWall d.a pulsePermeability b d.v d.H ∧ d.TenSeconds ∧ d.NeutralTransport ∧
+        CompleteWall d.a pulsePermeability b d.v d.H ∧ d.TenSeconds ∧ d.NeutralTransport ∧ d.NeutralProfiles ∧
         d.RobustBurn ∧ d.NetScenarios ∧ d.GrossScenarios ∧ d.ExitScenarios ∧
         Synchronized d h U Gyro.epsVac η ∧
         PlanarResponse.Opening.Coexist d h ρ Gyro.epsVac η width ∧
@@ -56,7 +58,7 @@ theorem ten_second_fixed_width (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
   have r := get.mono fun _ z => z.2.2
   obtain ⟨F,pF,_,runs⟩ := Device.radiant_family target (get.mono fun _ z => z.2.1)
   obtain ⟨D,A,w⟩ := Grey.control_volume pσ
-  refine ⟨d,ea,big,large,target,full,ten,neutral,burn,n,g,g.with_envelope d,sync,
+  refine ⟨d,ea,big,large,target,full,ten,neutral,neutral.profiles,burn,n,g,g.with_envelope d,sync,
     PlanarResponse.Opening.coexist Gyro.eps_pos r,σ,pσ,gyro_scenarios pt pη large target sync (get.mono fun _ z => ⟨z.1,z.2.1⟩),
     F,pF,D,A,w,?_⟩
   have a : Tendsto (fun χ : ℝ => 64*F*χ) (𝓝[>] 0) (𝓝 0) := by

@@ -867,6 +867,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakLimit
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakForm
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySignalsSI
+import PlasmaLean.Design.CircularMovingGraphRelAxialCentered
+import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4990,3 +4992,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Balancing.partition
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Balancing.thermal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Balancing.particles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.polar_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.axis_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PolarCover.meridian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PolarShape.beam_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.meridional_density
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.meridional_small
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PolarShape.centered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.profiles

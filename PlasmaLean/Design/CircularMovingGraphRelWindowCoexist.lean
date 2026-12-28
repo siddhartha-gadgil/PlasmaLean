@@ -30,7 +30,7 @@ namespace Conduction.PlanarResponse.Opening
 
 /-- Actual runs satisfying both bounds. The normalized pressure-face
 probe is localized. The upper bounds are on a closed angular form and
-on a finite meridian strip. They do not imply vanishing local motion. -/
+on the fixed forward meridian strip. They do not imply vanishing local motion. -/
 def Coexist {τ b : ℝ} (d : Device τ b) (h ρ ε η w : ℝ) : Prop :=
   ∀ {c : ℝ} (x : Zone d.a c 1) (y : Zone d.a c 0.9),
     (∃ i, d.amps i ≠ 0) ∧
@@ -38,7 +38,7 @@ def Coexist {τ b : ℝ} (d : Device τ b) (h ρ ε η w : ℝ) : Prop :=
     ∀ α : Fin 6 → ℝ, (∀ i, 0 ≤ α i) →
       ∀ᶠ L : ℝ in atTop, ∃ C : ℝ, ∀ F ≥ L, ∀ hi : Rel.Collision.A+7000 ≤ F,
         ∀ i, d.amps i ≠ 0 → ∀ φ : ℝ, 0 < relativeLower d x ε i φ ∧
-          ∀ᶠ T in 𝓝[>] (0:ℝ), ∀ᶠ Λ : ℝ in atTop, ∃ a ∈ band (min h ρ / 2) Λ,
+          ∀ᶠ T in 𝓝[>] (0:ℝ), ∀ᶠ Λ : ℝ in atTop, ∃ a ∈ band (min h ρ / 2) Λ, a = 0 ∧
             ∃ r : MeteredRun d.v d.H x y ε par P₀ R₀ N Q L (Sensors.radial _ d₀ F hi)
               (fun j s => α j/s^3) d.W C Λ, r.Canonical ∧
               Response r turn (η * |linkedSI d ε Λ|) ∧
@@ -62,9 +62,10 @@ theorem coexist {τ b h ρ U ε η w : ℝ} {d : Device τ b} (he : 0 < ε)
   obtain ⟨δ,pδ,b⟩ := atT
   filter_upwards [avail,m,b] with Λ hit a low
   obtain ⟨_,r,canonical⟩ := hit
-  obtain ⟨s,z,u⟩ := a.instrument
+  obtain ⟨s,⟨left,right⟩,_⟩ := a.instrument
+  have z : 0 ∈ band (min h ρ / 2) Λ := ⟨by linarith,by linarith⟩
   have sg := (SheetRun.cube_rates pos rfl L).2.2
-  exact ⟨s,z,r,canonical,(a.angular sg r).1,fun w hw => (u w hw).2 sg r,
+  exact ⟨0,z,rfl,r,canonical,(a.angular sg r).1,fun w hw => ((a.centered w hw).2 sg r).1,
     low 0 (by simpa using pδ.le) C r⟩
 
 end Conduction.PlanarResponse.Opening

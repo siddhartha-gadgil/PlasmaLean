@@ -39,13 +39,13 @@ open scoped NNReal
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V D W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ} {κ : ℝ≥0} {h ρ d : ℝ}
 
-theorem Shape.meridian (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁)
-    (sh : Shape κ ρ v H) (p : 0 < h) (le : h ≤ ρ) :
-    ∀ᶠ Λ : ℝ in atTop, Ready v W h Λ := by
+theorem Shape.axis_floor (sh : Shape κ ρ v H) :
+    ∀ z ∈ closure (core v.S v.w), ρ < √(Design.RationalStellarator.r2 z) := by
+  intro z hz
   let rho := fun z : Space => z 0 ^ 2 + z 1 ^ 2
   have cr : Continuous rho := by unfold rho; fun_prop
   obtain ⟨y,hy,min⟩ := v.dom.co.exists_isMinOn
-    ⟨_,subset_closure (v.dom.nested w.pressure.2.1)⟩ cr.continuousOn
+    ⟨_,hz⟩ cr.continuousOn
   have py : 0 < rho y := body_axial v hy
   have bd : y ∈ frontier (core v.S v.w) := by
     refine ⟨hy,?_⟩
@@ -60,12 +60,17 @@ theorem Shape.meridian (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁)
     have t2 : t^2 < 1 := by nlinarith [show t < 1 from lt]
     exact (lt_of_eq_of_lt e (mul_lt_of_lt_one_left py t2)).not_ge (min (subset_closure ht))
   have out := component_frontier v.dom.outer.periodicTorus.isCompact_range_torusMap.isClosed _ bd
-  have s : h < √(rho y) := le.trans_lt (sh.2.2.2.1 y out)
-  have b : h^2 < rho y := by simpa [Real.sq_sqrt py.le] using pow_lt_pow_left₀ s p.le (by norm_num : (2:ℕ) ≠ 0)
+  exact (sh.2.2.2.1 y out).trans_le (Real.sqrt_le_sqrt (min hz))
+
+theorem Shape.meridian (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁)
+    (sh : Shape κ ρ v H) (p : 0 < h) (le : h ≤ ρ) :
+    ∀ᶠ Λ : ℝ in atTop, Ready v W h Λ := by
+  let rho := fun z : Space => z 0 ^ 2 + z 1 ^ 2
+  have cr : Continuous rho := by unfold rho; fun_prop
   let Ω := W ∩ {z | h^2 < rho z}
   have op : IsOpen Ω := w.wall.op.inter (isOpen_lt continuous_const cr)
   have sub : closure (core v.S v.w) ⊆ Ω :=
-    fun _ hz => ⟨w.gap hz,b.trans_le (min hz)⟩
+    fun _ hz => ⟨w.gap hz,(Real.lt_sqrt p.le).mp (le.trans_lt (sh.axis_floor _ hz))⟩
   obtain ⟨δ,pδ,ext⟩ := reference_exists op (W:=W) inter_subset_left sub
   filter_upwards [eventually_gt_atTop 0,carrier_eventually v pδ] with Λ pl c
   refine ⟨pl,?_⟩
