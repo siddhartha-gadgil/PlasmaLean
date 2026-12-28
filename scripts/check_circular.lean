@@ -863,6 +863,8 @@ import PlasmaLean.Design.CircularMovingGraphRelPolarCoils
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarTubePair
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySurveyed
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossWindowsSequence
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakLimit
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakForm
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4978,3 +4980,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Controlled.surveyed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral_profiles
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.microscopic_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Growing.volume_reading
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.meridional_form
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.MeridionalForm.ready
