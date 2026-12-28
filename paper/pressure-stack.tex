@@ -5837,8 +5837,75 @@ clearance by increasing the dilation threshold
 
 The signed fluxes allow individual crossings and give no first-exit
 bound. The exterior circulation measures total Amp\`ere--Maxwell
-current, including displacement. It does not separate conduction
-current through the plasma.
+current, including displacement. To separate the two contributions
+we use parallel meridional sections.
+
+\begin{proposition}[Conduction through the plasma]\label{meridianflow}
+In Cartesian coordinates put $H_s=\{(x,s,z):x>0\}$ with normal
+$e_y$. For the measured runs of Theorem~\ref{tenseconddevice} write
+\[
+ I_s(t)=\int_{H_s} j_t\cdot e_y\,dA,\qquad
+ \Phi_s(t)=\int_{H_s\cap W_\ell}\varepsilon E_t\cdot e_y\,dA ,
+\]
+where $j_t$ is the SI current density of the five charged species.
+The geometry fixes $h>0$. At any sufficiently large scale fix a run
+and any countable set of reading times.
+For almost every $s\in(-h\ell,h\ell)$ the displacement flux at all
+these times agrees with the absolutely continuous function
+\[
+ Q_s(t)=-\int_0^t I_s(u)\,du,\qquad
+ \int_a^b I_s(t)\,dt=Q_s(a)-Q_s(b)
+ \quad(0\le a\le b\le10).
+\]
+Each section in the band contains a core disk of area
+$A_*=\pi(h\ell)^2$. One section meeting all the requirements satisfies
+\[
+ \sup_{0\le t\le10} |Q_s(t)|\le \mathcal A(s):=\int_0^{10}|I_s(t)|\,dt
+ \le 5C\ell/h,\qquad
+ \frac{\mathcal A(s)}{A_*}\le\frac{5C}{\pi h^3\ell},
+\]
+where $C$ is independent of scale at fixed caps. For any $k>0$
+the offsets in the band with $\mathcal A(s)\ge k\ell^2$ have total
+length at most $10C/k$.
+\end{proposition}
+\begin{proof}
+The closed initial plasma misses the vertical axis. Thus for small
+$h$ and large $\ell$, the form $\mathbf1_{x>0}f(y)\,dy$ for
+$f\in C_c^\infty(-h\ell,h\ell)$ is smooth and closed near the plasma
+and its $23$ light-second neighbourhood. Extend it with compact support
+inside the vessel (\lean{MovingGraphRelSpatialConductionMeridian}{Conduction.meridian}).
+Where this test has nonzero curl the magnetic field with the static
+winding subtracted is the fixed gradient of the exterior potential.
+Its pairing with the curl vanishes by integration by parts
+(\lean{MovingGraphRelSpatialConductionBalance}{Conduction.magnetic}).
+
+The source in the weak Amp\`ere equation is the charge-weighted
+velocity moment, including fast helium
+(\lean{MovingGraphRelSpatialConductionSI}{Conduction.densitySI}).
+Apply the test and use Fubini in $s$. Since $f$
+is arbitrary and $E_0=0$, $\Phi_s(t)=Q_s(t)$ for each $t$ and
+almost every $s$
+(\lean{MovingGraphRelSpatialConductionExact}{Conduction.section_balance},
+\lean{MovingGraphRelSpatialConductionTrace}{Conduction.charge_eq_flux}).
+Intersect over the scheduled times. Time integrability gives
+$Q_s'=-I_s$ almost everywhere and the simultaneous interval balances
+(\lean{MovingGraphRelSpatialConductionSchedule}{Conduction.good_cuts}).
+
+Shrink $h$ so the disks centered at $(\ell,s,0)$ of radius
+$h\ell$ lie in the core off $D_{23}$. At the scheduled times the
+fields there retain their launch values and $j_t=0$ almost everywhere
+on each disk for almost every offset
+(\lean{MovingGraphRelSpatialConductionDisk}{Conduction.frozen_disks}).
+Since $j_t$ is bounded and supported up to null sets in $D_{13}$,
+$\int |I_s(t)|\,ds\le C\ell^2$ at each time. Integrate over ten
+seconds, then average over the band or apply Markov's inequality
+(\lean{MovingGraphRelSpatialConductionEstimate}{Conduction.exceptional_cuts},
+\lean{MovingGraphRelSpatialConductionDevice}{Device.conduction}).
+\end{proof}
+
+The area normalizes the current through the entire half-plane.
+Oppositely directed currents can cancel within a section. A prescribed
+plane can be exceptional.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
