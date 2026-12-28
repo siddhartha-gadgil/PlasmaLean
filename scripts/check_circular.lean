@@ -954,6 +954,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteAdmissible
 import PlasmaLean.Design.CircularMovingGraphWallFiniteDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUnified
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakAccuracy
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridPath
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5319,3 +5320,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.rebox
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.Preset.complete
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.Preset.accuracy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.path_equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.path_tensor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.representation
