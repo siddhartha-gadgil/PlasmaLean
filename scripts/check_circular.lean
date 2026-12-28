@@ -946,6 +946,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakPressure
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakExistence
+import PlasmaLean.Design.CircularMovingGraphWallFiniteIntegral
+import PlasmaLean.Design.CircularMovingGraphWallFiniteLift
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5293,3 +5295,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.priced_peak
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_supported
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.SupportedWitnesses.witnesses
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.region
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.FiniteLift.pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.FiniteLift.regular_of_smooth
