@@ -5442,7 +5442,7 @@ See \lean{MovingGraphRelSpatialStabilityStartup}{Stability.startup},
 
 \smallskip\noindent
 \textit{Measured gain.}\label{neutralrecords}
-Choose the nested cuts before the perturbation. The outermost
+Start with nested cuts fixed before the perturbation. The outermost
 volume contains the initial plasma and a buffer of $13$ light-seconds.
 Each trace gives physical fields, signed balances on every positive
 cut, centered thermal energy and radial electric readings by Gauss' law
@@ -5512,12 +5512,63 @@ cost at most $\epsilon |Z|$ at large scale
 
 If the launch agrees with the original one within $12$ light-seconds
 of the cut at $\lambda$, finite speed gives the exact core evolution
-there. Nesting covers all smaller cuts, giving the full operating test
+there. Nesting gives the full operating test on the original cuts
 (\lean{MovingGraphRelSpatialStabilityGuard}{Stability.guard_of_launch},
 \lean{MovingGraphRelSpatialStabilityShrinking}{Stability.diagnosed_of_adequate}).
 The strict gain above needs none of these local bounds. Safe
 wall readings and electrical draw enter separately, with zero
 credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
+
+\paragraph{A nested refinement for the whole pulse.}\label{neutralrefinement}
+Without the extra launch condition one can meet the full measured
+transport and operating tests on all positive cuts of a refined
+survey. For each kinetic trace of the chosen run and each prescribed
+sweep keep the control volume, the heat grid and every cut at
+$z\ge\lambda$. Choose the smaller cuts once using the entire trace.
+The choice works for all times, species and safe plant readings.
+It need not be causal
+(\lean{MovingGraphRelSpatialStabilityAdaptive}{GraphMetric.ten_second_neutral_performance},
+\lean{MovingGraphRelSpatialStabilityRefinement}{Stability.Refines},
+\lean{MovingGraphRelSpatialStabilityPerformance}{Latitude.performance}).
+
+First fix a measured trajectory, a regular control volume $D$ and
+$0\le p\le1$. A regular $Z\subseteq D$ can match the fraction $p$
+of the volume, each D, T and electron count and the centered heat
+within any prescribed positive absolute errors, uniformly in time
+(\lean{MovingGraphRelSpatialStabilityPartition}{Balancing.partition},
+\lean{MovingGraphRelSpatialStabilitySignalsSI}{Balancing.particles},
+\lean{MovingGraphRelSpatialStabilitySignalsSI}{Balancing.thermal}).
+Indeed the bounded cell means in the heat correction reduce the
+problem to finitely many linear readings. On pieces cut out by
+cubes of side $r$ their integrals are $O(r^3)$ and uniformly
+Lipschitz in time by weak balance and the boundary tube bounds
+(\lean{MovingGraphRelSpatialStabilityBank}{Balancing.linear_of_weak}).
+Select from $O(r^{-3})$ pieces on a time mesh of step $r^4$.
+Fourth-moment rounding bounds the sum of fourth powers of the
+errors by $O(r^{-4}(r^{-3}r^6)^2)=O(r^2)$.
+Between mesh points the cost is $O(r^{-3}r^4)=O(r)$
+(\lean{MovingGraphRelSpatialStabilityQuartic}{Balancing.rounded},
+\lean{MovingGraphRelSpatialStabilityColor}{Balancing.color}).
+
+Start at the cut $z=\lambda$. For each inventory subtract half its
+allowed deficit per volume from the reference density minus the
+measured density. Each resulting function has strictly negative
+integral there, uniformly in time, by taking the initial tolerance
+small enough. Repeatedly split, retaining these strict inequalities
+and keeping successive volume ratios in $[\alpha,\beta]\subset(0,1)$
+(\lean{MovingGraphRelSpatialStabilitySafety}{Balancing.strict_inner},
+\lean{MovingGraphRelSpatialStabilityNestedStep}{Balancing.iterate}).
+The volumes tend to zero. Fill between successive cuts by expanding
+balls. Each added layer takes up at most fraction $1-\alpha$ of
+the filled cut. A common upper bound on the four functions lets
+us choose $\alpha$ close enough to one to spend at most the remaining
+half of each allowance
+(\lean{MovingGraphRelSpatialStabilityDeficit}{Balancing.nested_selection},
+\lean{MovingGraphRelSpatialStabilityChoose}{Latitude.choose}).
+Each refined band has its former volume and lies in the union of
+the original band and the cut at $\lambda$. The preceding mean
+error estimates with extra slack thus preserve the profile bounds
+(\lean{MovingGraphRelSpatialStabilityLatitude}{Latitude.refined}).
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6820,36 +6871,64 @@ contradicts the limit at a fixed sufficiently small $h_k$
 \lean{MovingGraphRelSpatialConductionPlanarWinding}{Growing.relative_nonzero},
 \lean{MovingGraphRelSpatialConductionPlanarUniformIntervals}{Opening.uniform_intervals}).
 
-\paragraph{An integral over the two collars.}
-In model units smooth $j$ with a unit-mass bump on the unit ball,
-giving $\widetilde j$. Integrate its transverse component on the
-normal segments $[-R,R]$, $R\ge11$ fixed, weight by reference
-meridional arclength and integrate over longitude on both faces.
-Along the same sequences these sums converge in $L^1(0,T)$ to a
-continuous $G$ with $G(t)/t^2\to2\pi d_*$. Indeed the segments
-capture the entire smoothed planar fan. The meridional coefficient
-is independent of longitude
+\paragraph{A signed response to a closed form.}\label{weakmeridian}
+Every device admits a single probe
+$A/(2\pi)=(\nabla\phi-\nabla\chi)/(2\pi)$ near the plasma,
+of period one per toroidal turn. Here $\chi\in C_c^3$ vanishes on both
+pressure faces and $\nabla\chi$ there is the normal part of $\nabla\phi$.
+On each face multiply a defining function with unit normal gradient
+by an extension of $\partial_n\phi$, keeping the support away from
+the other face. Add the two functions and cut off the resulting
+one-form inside the vessel, preserving it near the plasma
+(\lean{MovingGraphRelSpatialConductionPlanarWeakGauge}{PhysicalFace.gauge},
+\lean{MovingGraphRelSpatialConductionPlanarWeakForm}{Opening.meridional_form}).
+
+Pair the SI conduction current and electric displacement with
+$A(x/\ell)/(2\pi\ell)$, writing $I_A,Q_A$ for the integrals. Fix the rates and sufficiently large caps as above.
+For any $\xi>0$ and all sufficiently small $h>0$, choose a positive
+preparation tolerance and then take the scale sufficiently large,
+as for the paired probes. Simultaneously for every metered run
+within the tolerance and every $I_i\ne0$, put
+$R_i(h)=\int_0^h I_A(t)\,\dd t/((\ell/d)I_i)$ and $k_i=P_*d_*/(3I_i)$.
+Then
+\[
+ \left|R_i(h)/h^3-k_i\right|<\xi,\qquad
+ k_iR_i(h)>0,\qquad |R_i(h)|>\tfrac12|k_i|h^3 .
+\]
+Moreover $Q_A(t)=-\int_0^t I_A(s)\,\dd s$ throughout the pulse
+(\lean{MovingGraphRelSpatialConductionPlanarWeakSI}{Opening.weak_balance},
+\lean{MovingGraphRelSpatialConductionPlanarWeakSignal}{Opening.WeakSignal},
+\lean{MovingGraphRelSpatialConductionPlanarWeakDevice}{Opening.device_weak_meridian}).
+This measures a volume pairing with the gradient correction.
+The current on a prescribed sharp plane remains open.
+
+To prove the limit, in model units smooth $j$ with a unit-mass
+bump on the unit ball. Integrate the transverse component over
+normal segments $[-14,14]$, against reference meridional arclength
+and then over longitude on both faces. These segments capture
+the whole smoothed planar fan. Along the preceding sequences the
+sums converge in $L^1(0,T)$ to continuous $G$ with
+$G(t)/t^2\to2\pi d_*$
 (\lean{MovingGraphRelSpatialConductionPlanarColumnPair}{Growing.column_readings},
 \lean{MovingGraphRelSpatialConductionPlanarTorusPair}{Growing.torus_columns}).
 
-Suppose a continuous field $A$ equals the tangential projection of
-$\nabla\phi$ on each reference face. The sum at scale $\Lambda$
-differs by $o(1)$, uniformly in time, from
-\[
- \Lambda^{-2}\sum_{S}\int_{\operatorname{dist}(x,\Lambda S)\le R}
-          \widetilde j(t,x)\cdot A(x/\Lambda)\,\dd x .
-\]
-Indeed the collars are disjoint at large scale. In normal coordinates
-the scaled Jacobian converges uniformly to the face area density.
-Multiplying this density by the prescribed trace gives the transverse
-unit vector times the meridional speed
+These sums differ uniformly in time by $o(1)$ from
+$\Lambda^{-2}\int j(t,x)\cdot A(x/\Lambda)\,\dd x$.
+Indeed the disjoint normal collars cover the smoothed current.
+In normal coordinates the scaled Jacobian converges uniformly to
+the area density. Its product with the prescribed trace is the
+transverse unit vector times the meridional speed
 (\lean{MovingGraphRelSpatialConductionPlanarTubeJac}{PhysicalFace.coarea},
 \lean{MovingGraphRelSpatialConductionPlanarTubeField}{Tracks.weighted},
-\lean{MovingGraphRelSpatialConductionPlanarTubeIntegral}{PhysicalFace.band_compare},
-\lean{MovingGraphRelSpatialConductionPlanarTubeField}{PhysicalFace.error_limit},
 \lean{MovingGraphRelSpatialConductionPlanarTubePair}{Opening.torus_integral}).
-Removing the smoothing and constructing a closed probe with both
-traces are separate problems.
+Move the smoothing onto $A(x/\Lambda)$ by Fubini. Uniform continuity
+and the $O(\Lambda^2)$ volume of the current support give the error.
+The SI ratio multiplies this integral by $P_*/(2\pi I_i)$.
+Integration in time and the same uniformity argument give the
+claim for the finitely many windings
+(\lean{MovingGraphRelSpatialConductionPlanarWeakApprox}{Growing.volume_approx},
+\lean{MovingGraphRelSpatialConductionPlanarWeakSI}{Opening.weak_ratio_eq},
+\lean{MovingGraphRelSpatialConductionPlanarWeakLaw}{Prepared.weak_precision}).
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6964,59 +7043,51 @@ $\delta|I_{\rm link}|$
 \lean{MovingGraphRelToroidalResponse}{Conduction.response},
 \lean{MovingGraphRelToroidalFamily}{Conduction.toroidal_family}).
 
-\paragraph{A detector of fixed physical width.}\label{fixedwindow}
-Fix $\varepsilon,\delta>0$ and a minimum physical half-width
-$0<w\le20c_0$ before choosing the device. At each sufficiently
-large scale there is a center $y_0$ in the meridional band such
-that for \emph{all} metered runs, $0\le t\le10$ and
-$w\le b\le20c_0$,
+\paragraph{Every meridian at fixed physical width.}\label{fixedwindow}
+Fix $\varepsilon,\delta>0$ and $0<w\le20c_0$ before choosing
+the device. Put $y_\phi=y\cos\phi-x\sin\phi$ in SI coordinates.
+At all sufficiently large scales, simultaneously for every metered
+run, $0\le t\le10$, $0\le\phi\le\pi$ and $w\le b\le20c_0$,
 \[
- \left|\overline I_b(t)\right|\le
- \frac1{2b}\int_{y_0-b}^{y_0+b}|I_s(t)|\,\dd s
+ \frac1{2b}\int_{|y_\phi|<b}\|j_t\|\,\dd V<\delta|I_{\rm link}|.
+\]
+This counts both halves of the slab without cancellation.
+For the forward half at $\phi=0$ take signed means over
+$-b<s<b$ in Proposition~\ref{meridianflow}. Then
+\[
+ |\overline I_b(t)|\le\frac1{2b}\int_{-b}^{b}|I_s(t)|\,\dd s
  <\delta|I_{\rm link}|,\qquad
  \int_t^u\overline I_b(s)\,\dd s=\overline\Phi_b(t)-\overline\Phi_b(u)
  \quad(t\le u\le10).
 \]
-Bars denote signed means over this same interval. The displacement
-reading starts at zero and is $\delta|I_{\rm link}|$-Lipschitz
-(\lean{MovingGraphRelWindowBalance}{Conduction.detector},
+The displacement starts at zero
+(\lean{MovingGraphRelAxialCentered}{PolarShape.centered},
 \lean{MovingGraphRelWindowFamily}{GraphMetric.fixed_width_family}).
-Cancellation within a single section remains possible.
 
-To choose the center before the run, use the weight
-$\psi_a(y)=(1+((y-a)/20)^2)^{-1}$ in light-seconds. Its integral
-in $a$ is $20\pi$. Averaging over a central band of length
-$h\Lambda$ gives a center $a$ with
-\[
- \int_{D_{13}}\psi_a(y/c_0)\,\dd x
- \le 20\pi |D_{13}|/(h\Lambda)\le20\pi c_0 M\ell/h ,
-\]
-where $y$ is the physical second coordinate and $h$ may be
-reduced to fit the band (\lean{MovingGraphRelWindowLocation}{Conduction.locate}).
-Let $S(t)$ be this weighted integral of absolute charge count.
-The reactions conserve this count. Off $D_{13}$ the count is
-unchanged and its flux vanishes. Testing the balance and using
-$|\psi'_a|\le\psi_a/20$ and speed at most one gives
-\[
- S(t)\le S(0)+\tfrac1{20}\int_0^t S(u)\,\dd u ,
- \qquad \sup_{[0,10]}S\le2S(0).
-\]
-The initial count density in model units is at most two
-(\lean{MovingGraphRelWindowStock}{Conduction.stock_eq},
+Indeed take $\psi=(1+(y_\phi/(40c_0))^2)^{-2}$. The angular covers
+in Corollary~\ref{linkedcurrent} give $O(\ell)$ points $z_k$ by
+meshing the poloidal parameter at longitudes $0,\phi,\phi+\pi,2\pi$.
+Throughout $D_{13}$ we have $\min_k|z-z_k|\le C(1+|y_\phi(z)|)$. Thus $\psi$ there is bounded by a constant times the sum
+of $(1+|z-z_k|^2)^{-2}$, with integral $O(\ell)$ uniformly in
+angle (\lean{MovingGraphRelAxialCover}{PolarCover.meridian},
+\lean{MovingGraphRelAxialVolume}{PolarShape.beam_volume}).
+Let $S(t)$ be the $\psi$-weighted absolute charge count in $D_{13}$.
+Reactions preserve this count locally and the flux vanishes outside
+the collar. Since $c_0|\nabla\psi|\le\psi/20$, the balance gives
+$S(t)\le S(0)+\int_0^t S(u)\,\dd u/20$, hence $S(t)\le2S(0)=O(\ell)$
+(\lean{MovingGraphRelAxialBeam}{Conduction.beam_slow},
 \lean{MovingGraphRelWindowGeometry}{Conduction.stock_geometry}).
-On the physical strip centered at $y_0=c_0a$ the weight is at
-least $1/2$. Integrating the absolute current density and dividing
-by $2b$ gives the bound
-$(80\pi c_0/b)c_* M\ell/h$. Increase the reference amplitude
-as in Corollary~\ref{linkedcurrent}, now allowing the factor
-$80\pi c_0/w$ (\lean{MovingGraphRelWindowReading}{Conduction.reading_ratio},
-\lean{MovingGraphRelWindowFixed}{Shape.fixed_width}).
+On the slab $\psi\ge1/4$, so the current mean is $O(\ell/w)$.
+The additional amplitude threshold scales as $1/(\delta w)$,
+leaving zero width open
+(\lean{MovingGraphRelAxialDensity}{Conduction.meridional_density},
+\lean{MovingGraphRelAxialEstimate}{Conduction.meridional_small}).
 
-At vacuum permittivity the same device admits the neutral launches
-and grey radiation tests. For each active winding, fixed longitude
-and sufficiently short initial interval, canonical runs at all
-sufficiently large scales simultaneously satisfy the detector and
-angular bounds and the cubic lower bound on p.~\pageref{pairprobe}
+At vacuum permittivity the same device admits the neutral profile
+bounds and grey radiation tests. For each active winding, fixed
+longitude and sufficiently short initial interval, canonical runs
+at all sufficiently large scales satisfy the detector and angular
+bounds and the cubic lower bound on p.~\pageref{pairprobe}
 (\lean{MovingGraphRelWindowCoexist}{Opening.coexist},
 \lean{MovingGraphRelWindowScenarios}{GraphMetric.ten_second_fixed_width}).
 
