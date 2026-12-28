@@ -823,6 +823,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarExcess
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityDevice
 import PlasmaLean.Design.CircularMovingGraphRelFluxHistory
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockMonotone
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityRegional
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4811,3 +4812,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.Chain.realize
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.Window.chain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Clock.Window.increment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.field_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.phase_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.weak_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.bulk
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.regional
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_regional
