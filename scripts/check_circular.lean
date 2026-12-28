@@ -748,6 +748,10 @@ import PlasmaLean.Design.CircularMovingGraphRelRetardedTailWork
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTailAngular
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTailPass
 import PlasmaLean.Design.CircularMovingGraphRelRetardedCompleteCubic
+import PlasmaLean.Design.CircularMovingGraphRelEveryTrace
+import PlasmaLean.Design.CircularMovingGraphRelOperationMeter
+import PlasmaLean.Design.CircularMovingGraphRelSpatialEquation
+import PlasmaLean.Design.CircularMovingGraphRelSpatialSlot
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4240,3 +4244,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.complete
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_full
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteBurn.inverse_cube
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.build
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.WholePulse.every
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Operation.events_meter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Operation.deposit_meter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Operation.extracted_meter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Spatial.Linked.equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Spatial.linked
