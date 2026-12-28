@@ -965,6 +965,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteBudget
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakNonnegative
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridProcessRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakChargedFamily
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpoint
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5370,3 +5371,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.real_snapshot
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.alive_sample
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_charged_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Endpoint.radius
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.endpoint_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.endpoint_density
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.endpoint_physical_minimum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.endpoint_physical_no_exit
