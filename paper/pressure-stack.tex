@@ -5277,7 +5277,7 @@ Both energies are nonincreasing and absolutely continuous with
 derivative $-D$ almost everywhere
 (\lean{MovingGraphRelEveryEnergyRegular}{EnergyBalance.regularity}).
 
-\begin{proposition}[Angular perturbations at launch]\label{angularlaunch}
+\begin{proposition}[Neutral perturbations at launch]\label{angularlaunch}
 One can choose the device of Theorem~\ref{tenseconddevice} with
 the following additional property. Fix the two reaction zones,
 charge scale and six inverse-cube coefficients as above. For every
@@ -5289,24 +5289,35 @@ $\Lambda$ the initial data
 \]
 admit a weak six-species Maxwell evolution through ten seconds with
 both energy identities for the continuous energy representatives.
-Here $h_i$ is any measurable function bounded in absolute value by
-$\sigma$ and odd under each single momentum coordinate reflection.
-The profiles may depend on $\Lambda$ and extend throughout the plasma.
-At launch the fields are unchanged. The local counts, currents, energy,
-momentum and full stress tensor agree almost everywhere.
+The measurable profiles may depend on $\Lambda$ and extend
+throughout the plasma. We require only $|h_i|\le\sigma$ and
+\[
+ \sum_i q_i\int f'_{i,0}(x,p)\,\dd p=0
+ \quad\text{for almost every }x .
+\]
+The launch fields are unchanged. If each $h_i$ is odd under each
+single momentum coordinate reflection, the launch counts, currents,
+energy, momentum and full stress tensor also agree locally almost
+everywhere.
 \end{proposition}
 \begin{proof}
-Each monomial in $p$ of degree at most two omits a coordinate.
-Reflecting that coordinate reverses the sign of the perturbation.
-Its integral against the monomial vanishes by radial symmetry of
-the launch density, even with a continuous radial weight
+Neutrality gives the initial Gauss constraint. The bound
+$0\le f'_{i,0}\le2f_{i,0}$ preserves both support bounds and
+allows a common doubled density bound in the regularized problem
+(\lean{MovingGraphRelSpatialStabilityNeutral}{Neutral.start},
+\lean{MovingGraphRelSpatialStabilityStopped}{ControlledBurn.neutral_stopped}).
+A common spatial multiplier $1+h(x)$ is allowed, so both density
+and pressure can change
+(\lean{MovingGraphRelSpatialStabilityDensity}{Stability.ripple}).
+
+In the odd case, each monomial in $p$ of degree at most two
+omits a coordinate. Reflection in that coordinate reverses the
+perturbation. Its integral against the monomial vanishes by radial
+symmetry of the launch density, even with a continuous radial weight
 (\lean{MovingGraphRelPerturbMoment}{Profile.low}).
-This covers all the required moments
+This covers all the asserted moments
 (\lean{MovingGraphRelPerturbInitial}{Profile.initial_piece},
 \lean{MovingGraphRelPerturbPressure}{Profile.pressure}).
-Thus neutrality persists. Since $0\le1+h_i\le2$, a doubled phase
-density bound suffices for every regularized launch with the same field
-(\lean{MovingGraphRelPerturbCommon}{ControlledBurn.perturbed}).
 
 For example, on any measurable patch $V$ of positive volume inside
 the occupied region set
@@ -5347,15 +5358,17 @@ Now fix a large dilation and a single allowed profile. Send only
 the regularization parameters to zero. All approximants have the
 same perturbed launch, so compactness retains it and gives the weak
 laws and energy balances with and without the static winding field
-(\lean{MovingGraphRelPerturbWeak}{Prior.perturbed},
-\lean{MovingGraphRelPerturbBurn}{ControlledBurn.robust}).
-For the joint choice see
+(\lean{MovingGraphRelSpatialStabilityWeak}{Prior.neutral},
+\lean{MovingGraphRelSpatialStabilityBurn}{ControlledBurn.neutral}).
+The joint choice is
+\lean{MovingGraphRelSpatialStabilityDevice}{GraphMetric.ten_second_neutral}.
+For the odd case see
 \lean{MovingGraphRelPerturbDevice}{GraphMetric.ten_second_robust}.
 \end{proof}
 
 For perturbations throughout the plasma these are existence and
-energy results. To recover the measurements below we localize the
-perturbations as in Theorem~\ref{collarscenarios}.
+energy results. To recover the measurements below we impose both
+oddness and the support restriction of Theorem~\ref{collarscenarios}.
 
 \paragraph{From the solution to measurements.}
 First take the original radial data. The diagnostics below also apply
@@ -6262,9 +6275,24 @@ width $2s$, accounting for the cubic term. The constants may depend
 on the phase bound and cap $L$
 (\lean{MovingGraphRelSpatialConductionPlanarCubic}{PlanarResponse.cubic},
 \lean{MovingGraphRelSpatialConductionPlanarColumn}{PlanarResponse.column_error}).
-The phase error need not be smaller than the quadratic term by
-this argument. No lower bound for the coupled current in
-Proposition~\ref{meridianflow} follows.
+Part of the phase error is also cubic. Let $l_i(p),r_i(p)$ be
+the two radial $C^1$ launch densities supported in $|p|\le L$.
+Over the same integration region, for sufficiently small $t>0$,
+\[
+ \int\bigl(|f_i-l_i|+|f_i-r_i|-|l_i-r_i|\bigr)\le C_it^3 .
+\]
+The integrand is twice the distance from $f_i$ to the interval with
+endpoints $l_i,r_i$. Apply the planar Kato estimate against each
+endpoint, with a cutoff whose negative streaming derivative is
+nonnegative and at least $c/t$ in this region. Adding cancels
+the initial terms against the weighted gap $|l_i-r_i|$. The
+remainder is $O(t^2)$ before dividing by $c/t$, even for the
+inverse-cube scattering rates
+(\lean{MovingGraphRelSpatialConductionPlanarKato}{Opening.radial_kato},
+\lean{MovingGraphRelSpatialConductionPlanarGap}{Opening.trace_cancel},
+\lean{MovingGraphRelSpatialConductionPlanarExcess}{Opening.overshoot}).
+This leaves motion within the interval uncontrolled and gives
+no lower bound for the coupled current of Proposition~\ref{meridianflow}.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6641,6 +6669,50 @@ test but violates the old fixed-price startup identity
 \lean{MovingGraphRelSpatialPhotonCostGain}{Surcharge.prefix_gain},
 \lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_performance},
 \lean{MovingGraphRelSpatialPhotonCostPerformance}{PhotonCost.revised_ne_ledger}).
+
+\paragraph{Stored radiation and signed export.}\label{greyflux}
+For any bounded measurable $D\subset\ell U'$ and
+$0\le u\le t\le10$ put $v=c_0n$,
+$P_n(x)=\int_u^t I(s,x,n)\,\dd s$ and $D_h=D+hv$.
+The signed outward transfer over the interval is
+\[
+ \Phi_D(u,t)=\lim_{h\to0}\frac1h\left\langle
+ \int_{D_h\setminus D} P_n-\int_{D\setminus D_h} P_n
+ \right\rangle_n .
+\]
+Writing $\bar I=\langle I\rangle_n$, we have
+\[
+ \int_D\bigl(\bar I(t)-\bar I(u)\bigr)+\Phi_D(u,t)
+ =\int_D\int_u^t L(s,x)\,\dd s\,\dd x .
+\]
+Multiply by $10^{20}j$ to obtain joules.
+
+Indeed translation changes the strip difference into the integral
+over $D$ of $P_n(x+hv)-P_n(x)$. Following a ray from $(s-h,x)$
+to $(s,x+hv)$ and integrating in $s$ gives
+\[
+ \left.\frac{\dd}{\dd h}P_n(x+hv)\right|_{h=0}
+ =I(u,x,n)-I(t,x,n)+\int_u^t (j_e-aI)(s,x,n)\,\dd s .
+\]
+The difference quotient extends continuously to $h=0$ by averaging
+the exchange over the short ray and the intensity over the two
+endpoint intervals. Compactness of $\overline D$ and the direction
+sphere permits integration. This proves both formulas without a
+boundary regularity assumption
+(\lean{MovingGraphRelFluxDirectional}{Medium.directional},
+\lean{MovingGraphRelFluxOutward}{Medium.outward_limit},
+\lean{MovingGraphRelFluxVolume}{Medium.volume_balance}).
+The strips use the extended medium. Since $\ell U'$ is open,
+at every point of $D$ the derivative uses only rays of the recorded
+system. Thus the limit is independent of the extension
+(\lean{MovingGraphRelFluxPhysical}{Illuminated.outflow_eq}).
+
+For $u=0$ the sum of the final photon stock, signed export and
+integrated residual cooling $C_{\rm ctl}-L$ is therefore exactly
+$|D|(S(0)+\int_0^t C_{\rm ctl}(s)\,\dd s)$. Adding the homogeneous core
+material energy and free--free emission recovers both preparation
+identities with the photon stock counted once
+(\lean{MovingGraphRelFluxHistory}{Record.radiation_history}).
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
