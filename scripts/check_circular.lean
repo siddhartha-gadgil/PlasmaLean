@@ -747,6 +747,7 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyHighScan
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTailWork
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTailAngular
 import PlasmaLean.Design.CircularMovingGraphRelRetardedTailPass
+import PlasmaLean.Design.CircularMovingGraphRelRetardedCompleteCubic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4227,3 +4228,15 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.high_scan
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.high_extract
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.high_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.normal_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.cone_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.scan_every
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.driven_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tail.field_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.prior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.full
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.survives
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.complete
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.complete
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_full
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteBurn.inverse_cube
