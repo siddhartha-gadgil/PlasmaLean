@@ -908,6 +908,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCadlagHistories
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpScenarios
 import PlasmaLean.Design.CircularMovingGraphRelBandsDevice
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpLocal
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakColumn
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5165,3 +5166,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_prescribed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.Law.peak_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.peak_from_slabs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Planar.Kinetic.offset_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.offset_driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Realization.offset_late
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Sheet.Coordinates.jump_phase
