@@ -877,6 +877,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorSupport
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityEscape
 import PlasmaLean.Design.CircularMovingGraphRelSectionThreshold
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorRealize
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinPaired
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5037,3 +5039,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.TimeControl.recovery
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.currents
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.amplitude_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.normalFlux_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Growing.normal_limits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.BodyMask.sector_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Splice.pathAction_gap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.joined_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_limit
