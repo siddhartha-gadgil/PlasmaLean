@@ -307,6 +307,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [One momentum process on complete spatial paths](circular-microscopic-paths.md) (N-486). A single limit law with exact measured velocity and momentum occupations.
 - [Fixing the neutral survey before launch](circular-neutral-preassignment.md) (N-487). Uniform interior stability controls arbitrarily small diagnostic volumes.
 - [Absolute passage and a signed meridian signal](circular-absolute-passage.md) (N-488). Positive angular measure, finite families of runs and local bounds at prescribed widths.
+- [A momentum history at every time and conditional balance on one interval](circular-all-time-histories.md) (N-489). All-time joint marginals, expected acceleration and diffusion, and a one-interval conditioning theorem.
+- [One neutral run for every admissible survey](circular-all-surveys.md) (N-490). Uniform estimates charge the two physical layers and the exterior volume.
+- [Absolute transfer on prescribed cuts and instantaneous control at positive width](circular-prescribed-current.md) (N-491). The sharp charge budget and instantaneous control above any prescribed positive resolution floor.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

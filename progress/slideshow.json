@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-144.md",
- "status": "Every swept survey can be fixed before the neutral launch change.",
+ "report": "2026-12-29-progress-145.md",
+ "status": "A prescribed current budget holds on every central cut.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,10 +106,10 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "How small can a diagnostic region be?",
-   "lead": "Choose all nested regions before launch. One complete run per admissible neutral change works for every swept survey.",
-   "progress": "The interior phase estimate bounds the error in each small region in proportion to its volume.",
-   "boundary": "The conditional scattering law and the instantaneous current peak at a prescribed section remain open.",
+   "title": "How fine can the detector be?",
+   "lead": "Fix a target fraction of the winding current, choose the field amplitude, then set a positive minimum resolution.",
+   "progress": "A common scale threshold and launch accuracy work at every width up to one in model coordinates above that floor.",
+   "boundary": "At a fixed sharp cut we bound absolute charge over ten seconds. Instantaneous peaks at zero width remain open.",
    "metrics": [
     {
      "value": "10 s",
@@ -122,36 +122,36 @@
    ],
    "cards": [
     {
-     "title": "Momentum",
-     "text": "The path derivative equals the physical velocity almost everywhere.",
+     "title": "Absolute charge",
+     "text": "Every fixed central cut has a ten-second budget.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Neutral changes",
-     "text": "Every swept survey and admissible refinement works without a central density restriction.",
+     "title": "Surveys",
+     "text": "Every admissible survey works on the same instrument system for a given neutral trace.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Current",
-     "text": "A positive measure of meridians carries a signed early current.",
+     "title": "Particle histories",
+     "text": "One law recovers the joint position and momentum distribution at every time.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Paths",
-     "href": "progress.html#a-single-measure-on-particle-paths"
+     "label": "Current",
+     "href": "progress.html#how-fine-can-the-detector-be"
     },
     {
      "label": "Survey",
-     "href": "progress.html#all-swept-surveys"
+     "href": "progress.html#every-admissible-survey"
     },
     {
-     "label": "Current",
-     "href": "progress.html#where-the-current-flows"
+     "label": "Paths",
+     "href": "progress.html#paths-at-all-times"
     }
    ]
   },

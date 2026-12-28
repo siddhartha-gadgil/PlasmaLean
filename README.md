@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Instantaneous current and prescribed cuts](notes/theory/circular-prescribed-current.md) (29 December).** One choice of field amplitude controls the ten-second absolute charge on every fixed central cut. At each prescribed positive resolution floor a common launch tolerance and scale threshold also give instantaneous current control throughout the resolution range.
+
+**[Every admissible survey](notes/theory/circular-all-surveys.md) and [all-time particle histories](notes/theory/circular-all-time-histories.md) (29 December).** Every supplied survey and safe plant works on the same instrument system for each measured neutral trace. A single law of particle histories recovers the joint position and momentum distribution at every time, with right-continuous momenta and left limits.
+
 **[One momentum process](notes/theory/circular-microscopic-paths.md) and [surveys fixed before launch](notes/theory/circular-neutral-preassignment.md) (29 December).** One law on paths per species and weight gives the exact measured phase and velocity distributions at almost every time. Every swept survey and admissible refinement works for every sufficiently small relative neutral launch change.
 
 **[Which meridians carry current?](notes/theory/circular-absolute-passage.md) (29 December).** A set of angles of positive measure sees a signed short-time signal. A common sharp offset gives small absolute transfer for a finite list of runs.

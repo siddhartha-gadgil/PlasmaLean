@@ -64,4 +64,4 @@ $$
 $$
 For each $\tau>0$ the constant is uniform in both widths, the patch centre and offset, eventually along the sequence. The comparison uses a smooth approximation to the sign of normal velocity, flat near zero momentum, and a primitive of the difference between two spatial kernels. The derivative in the transport direction generates the measured currents. The remaining terms are supported in the enlarged strip. Local field energy bounds then give the square root.
 
-The next steps are to pass this estimate to the measured run and cover a whole section. Even an estimate on the time integral of absolute current would leave the instantaneous peak as a separate question.
+[N-491](circular-prescribed-current.md) passes to the measured run and covers the whole slab. It controls the absolute charge on each fixed sharp section, together with instantaneous bounds on compact ranges of positive detector widths.
