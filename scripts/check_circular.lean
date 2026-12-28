@@ -927,6 +927,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingRecord
 import PlasmaLean.Design.CircularMovingGraphRelSimultaneousDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakResolved
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingIndexed
+import PlasmaLean.Design.CircularMovingGraphRelUnifiedExistence
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5241,3 +5242,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.Resolved.nearby
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Timelike.uniform_translation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_kernels
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.survey_log
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.uniform_marked
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.SurveyPerformance.unified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_unified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Unified.witnesses
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_witnesses
