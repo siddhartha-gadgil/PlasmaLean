@@ -973,6 +973,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUniformDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakBoxDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterial
 import PlasmaLean.Design.CircularMovingGraphWallFiniteGapMinimum
+import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterialWork
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5398,3 +5399,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Gap.minimum_rate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Gap.estimate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Gap.optimizer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.vacuum_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.rate_spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.rate_piola
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.piola_spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.Jdot_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.piola_integrable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.spatial_integrable
