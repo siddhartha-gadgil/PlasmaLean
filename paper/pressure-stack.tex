@@ -6011,19 +6011,50 @@ Both surfaces belong to the same record
 (\lean{MovingGraphRelSpatialGrossRecord}{Record.gross_limited}).
 \end{proof}
 
-The gross fractions have no uniform upper bound over arbitrary
-regular cuts. On a fixed run take any point $a$ of the open protected
-core and the reference region $O_0$ inside the outer pressure face.
-For all sufficiently small $s>0$ the closure of $a+sO_0$ lies in
-the core. Translation preserves the area vector, so the same
-argument gives positive gross numbers proportional to $s^2$
-and initial counts proportional to $s^3$. All three fractions
-therefore diverge as $s\downarrow0$
-(\lean{MovingGraphRelSpatialGrossTinyAmount}{Gross.large_fraction},
-\lean{MovingGraphRelSpatialGrossTinyDevice}{Record.tiny_cuts}).
-These auxiliary cuts need not be magnetic tori or members of the
-measurement plan. Gross flux can count repeated crossings and does
-not identify distinct particles or first exits.
+For the two tori and signed bounds together see
+\lean{MovingGraphRelSpatialGrossScenarios}{GraphMetric.ten_second_gross_transport}.
+
+\paragraph{A continuum of measured spheres.}\label{roundlabels}
+Choose a closed ball strictly inside the first marked reference
+cell, with volume less than the cell's. Start the nested family with the concentric open
+balls and join the largest to the first cell by the usual sweep.
+Strict volume ordering on the balls and anchors preserves all these
+sets when selecting by volume. Thus $A_\rho=B(\ell z,\rho)$ occurs
+at label $|A_\rho|/|E|$ for every $0<\rho\le\ell w$, where $E$ is
+the final cut (\lean{MovingGraphRelSpatialGrossRoundNested}{Gross.round_nested},
+\lean{MovingGraphRelSpatialGrossBallSI}{Record.si_ball}).
+
+More generally let $Z_0$ be a $C^2$ chart taking $[0,2\pi]^2$
+onto the boundary of a regular reference cell $A$ of positive
+volume, with its full range in $\overline A$ and $\ell\overline A$
+in the protected core. For $w_i=1$ or $K_i$,
+\[
+ G_{i,w_i}(I)\le \ell^2 c_0
+ \left(\int_C|n_{Z_0}|\,\dd q\right)
+ \int_I\int w_i(p)\,\dd\mu_{i,t}(p)\,\dd t .
+\]
+Indeed $|v_i|\le c_0$. Dividing by initial counts of order
+$\ell^3|A|$ gives a common scale threshold for all charts with $\int_C|n_{Z_0}|\le K|A|$, for any fixed $K$
+(\lean{MovingGraphRelSpatialGrossArea}{Gross.area_bound},
+\lean{MovingGraphRelSpatialGrossChartFamily}{Gross.family}).
+Use longitude $q_1$ and colatitude $q_2/2$ for spheres. The
+reference area to volume ratio is proportional to $1/h$,
+so this proves the uniform bounds for $h\ge a$ in
+Theorem~\ref{collarscenarios}
+(\lean{MovingGraphRelSpatialGrossBall}{Gross.ball_chart},
+\lean{MovingGraphRelSpatialGrossRoundRecord}{Record.round_limited}).
+
+At fixed $\ell$, the unit sphere chart has nonzero normal at
+$(\pi,\pi)$. The positivity argument above applies. Gross particle
+counts scale as $\rho^2$ and initial populations as $\rho^3$.
+Thus for every $M$ all three fractions exceed $M$ at every
+sufficiently small positive label
+(\lean{MovingGraphRelSpatialGrossSphereNormal}{Gross.sphere_normal},
+\lean{MovingGraphRelSpatialGrossTinyLabels}{Record.tiny_labels}).
+The same scaling holds for small translated copies of the outer
+pressure cell about any protected interior point, even off the
+measurement plan (\lean{MovingGraphRelSpatialGrossTinyDevice}{Record.tiny_cuts}).
+Gross flux can count repeated crossings.
 
 \paragraph{Which starts can lead to an exit?}\label{exitexposure}
 For either marked cell $A$ put
@@ -6047,6 +6078,11 @@ to $A^-$ (\lean{MovingGraphRelSpatialGrossPath}{Exposure.launch_exits},
 \lean{MovingGraphRelSpatialGrossPath}{Exposure.birth_exits}).
 One can impose $K/\ell\le\nu$ in Theorem~\ref{collarscenarios}
 (\lean{MovingGraphRelSpatialGrossFamily}{GraphMetric.ten_second_exit_envelope}).
+For the measured balls the fractional bound is explicitly
+$30c_0/\rho$, since the layer misses the ball of radius
+$(\rho-10c_0)_+$. Thus $\ell\ge30c_0/(a\nu)$ suffices on the
+whole band (\lean{MovingGraphRelSpatialGrossBallRisk}{Gross.ball_thin},
+\lean{MovingGraphRelSpatialGrossRoundExposure}{Record.round_exposure}).
 Constructing a path law for the weak solution remains open.
 
 \paragraph{Separating conduction and displacement.}
@@ -6146,6 +6182,37 @@ The area normalizes the current through the entire half-plane.
 Oppositely directed currents can cancel within a section. A prescribed
 plane can be exceptional.
 
+\paragraph{A planar test for cancellation.}
+A free-streaming calculation illustrates why a vanishing exterior
+period alone need not cancel a transverse response. Use light
+speed one and a tangential magnetic step $X,Y$ across a plane
+normal to $e_3$. Freeze the particle velocities and use the vacuum
+fields inside $|x_3|<s$, namely $E=e_3\times(Y-X)/2$ and
+$B=(X+Y)/2$. Integrate $D_pv_2[E+v\times B]$ over the part of
+this interval reached from each side, then over $0<s<t$, weighting
+each launch distribution by charge squared. The two lengths are
+$s(1\pm v_3)$ (\lean{MovingGraphRelSpatialConductionPlanarWave}{PlanarResponse.fan},
+\lean{MovingGraphRelSpatialConductionPlanarBeam}{PlanarResponse.beam_time}).
+
+Write $A,D$ for the charge-squared weighted moments of
+$1/H$ and $v_2^2/H$ in the respective zone, $H$ being relativistic
+energy, and put $C=A-2D$. Isotropy gives the left and right
+contributions
+\[
+ \tfrac14 t^2(AY_1-CX_1),\qquad
+ \tfrac14 t^2(CY_1-AX_1)
+\]
+(\lean{MovingGraphRelSpatialConductionPlanarImpulse}{PlanarResponse.from_left},
+\lean{MovingGraphRelSpatialConductionPlanarImpulse}{PlanarResponse.from_right}).
+Integrate around the two faces, absorbing line elements into the
+first tangential components. For successive trace periods
+$0,p,p,0$, the shell terms cancel and the core leaves
+$t^2 A_{\rm core}p/4\ne0$ for $t>0$, $p\ne0$ and nonzero
+elementary charge
+(\lean{MovingGraphRelSpatialConductionPlanarPeriods}{PlanarResponse.remaining}).
+This auxiliary calculation gives no lower bound for the coupled
+current in Proposition~\ref{meridianflow}.
+
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
 Let $I_{\rm link}$ be the toroidal circulation of its physical
@@ -6223,6 +6290,37 @@ representative has $|B_t|>B_*$ throughout the open tube
 \lean{MovingGraphRelSpatialConductionMagneticField}{MagneticTube.high},
 \lean{MovingGraphRelSpatialConductionMagnetic}{GraphMetric.ten_second_magnetic_conduction}).
 \end{proof}
+
+\paragraph{A necessary launch field.}
+Independently of our sufficient choice of $\lambda$, suppose
+the outer face is the image of $[0,2\pi]^2$ with Lipschitz
+constant $L$ for the maximum norm. Let $J$ be the magnitude of
+the inner meridional current in reference units, and $M$ the
+maximum strength of the reference exterior trace on the outer
+face $\Sigma$. Then
+\[
+ |I_*|\le PM,\qquad P=L(2\pi)^2/\mu_* .
+\]
+Indeed $g=f+c\phi$ on the angular cover has periods $0,2\pi c$
+with $2\pi c=\mu_* I_*$. For $c\ne0$ the function
+$c\cos((g-g(0))/c)$ descends to $\Sigma$ with oscillation $2|c|$.
+Local branches of $g$ have ambient extensions with derivative at
+the base point given by the field. Hence the descended function
+has local slope at most $2M$. Pulling back along line segments
+in the covering square bounds the oscillation by $2ML(2\pi)$
+(\lean{MovingGraphRelSpatialConductionMagneticPhase}{Conduction.phase_detect},
+\lean{MovingGraphRelSpatialConductionMagneticPeriod}{Covered.period},
+\lean{MovingGraphRelSpatialConductionMagneticCover}{Shape.linked_upper}).
+
+Consequently $J<\delta|I_*|$ forces the canonical SI field to satisfy
+\[
+ dJ<\delta P\max_{\ell\Sigma}|B_0| .
+\]
+If $M\le\lambda M_0$, then $dJ<2\delta P M_0|B_t|$ throughout
+the protected tube at every time, by its lower field bound
+(\lean{MovingGraphRelSpatialConductionMagneticRequirement}{Shape.launch_requirement},
+\lean{MovingGraphRelSpatialConductionMagneticRequirement}{Shape.core_requirement}).
+These inequalities retain the actual $J$.
 
 \paragraph{Magnetic energy in the protected core.}
 Let $U$ be the open reference tube just obtained. Its dilate has
@@ -6352,6 +6450,39 @@ $1<f|B|^2<3.7$. Computing the net loss requires
 a transport law. Reabsorption elsewhere and reflection at the wall
 can alter the local balance \cite{ABE}. The steady calculation of
 Section~\ref{raybalance} does not supply that law for this pulse.
+
+\paragraph{Initially empty radiation.}\label{darkpulse}
+At $B_*=2$ allow arbitrary returned power $R$, replacing
+$f\mathcal G$ by $\mathcal G-R$. The same subtraction forces
+$R+H>1.345$ almost everywhere on the tube throughout an initial
+interval. In particular even an almost everywhere balance is
+impossible if $R+H$ is spatially integrable there for almost
+every time and its tube integral tends to zero as $t\downarrow0$
+(\lean{MovingGraphRelPhotonStartup}{Record.startup},
+\lean{MovingGraphRelPhotonEmpty}{Record.empty}).
+
+Consider straight rays indexed by $(\Xi,\nu)$ with $|v_\xi|\le c_0$.
+Take the entire return to be
+\[
+ R(t,x)=\int_\Xi\int_0^t K(t,s,x,\xi)
+     j_e(s,x-(t-s)v_\xi)\,\dd s\,\dd\nu(\xi),
+ \qquad j_e(s,y)=g(s)|B_0(y)|^2 .
+\]
+There is no initial or incoming radiation term. Assume
+$|K(t,s,x,\xi)|\le k(\xi)$ for every $x$, $\xi$ and
+$0\le s\le t\le10$, with $0\le k\in L^1(\nu)$.
+The source $j_e$ agrees with $\mathcal G$ almost everywhere in the
+protected core at each time. Its specified representative is
+bounded by some $J$ on a ball of radius $2r$ inside the tube for
+all times (\lean{MovingGraphRelPhotonSource}{Record.emitted_eq},
+\lean{MovingGraphRelPhotonSource}{Record.emission_region}).
+On the concentric ball of radius $r$, for $tc_0<r$,
+$|R|\le tJ\|k\|_1$. This is below $0.345$ for all sufficiently
+small positive times. Thus $H\le1$ is impossible there even
+allowing arbitrary nonnegative exhaust
+(\lean{MovingGraphRelPhotonRays}{Radiation.absorbed_le},
+\lean{MovingGraphRelPhotonDark}{Record.dark}).
+The argument does not exclude a different thermal trajectory.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
