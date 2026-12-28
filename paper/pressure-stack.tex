@@ -4939,22 +4939,26 @@ For the extracted density, compatible local field extensions and
 \texttt{LocalDynamics} yield the kinetic tensor identity with raw source
 and matching launch under the cap and sensor hypotheses
 (\lean{MovingGraphRelDiscrepancyLabKinetic}{Lab.physical}).
-Under uniform field and discrepancy bounds,
-\lean{MovingGraphRelDiscrepancyRetardedMaskedData}{Rays.masked_data}
-controls the masked phase, reaction and force errors.
+With neutral launch and capped charge-conserving source, testing
+this identity gives charge continuity
+(\lean{MovingGraphRelDiscrepancyActualMaxwellSolution}{tensor_charge}).
+For compatible local field data, zero initial electric field and
+solenoidal initial magnetic field, this supplies both Gauss laws
+alongside the curl equations
+(\lean{MovingGraphRelDiscrepancyActualMaxwellSolution}{Maxwell.Actual.solution}).
 
-Given matching Maxwell data and agreement where the cutoff varies,
-subtract the equations and test backward. The wave remainder averages
-to zero on the sphere. With terminal field domination the resulting
-probes give (M25) (\lean{MovingGraphRelDiscrepancyMaxwellPair}{Maxwell.witness_ae}).
-Osgood comparison then gives rigidity and strong local $L^1$ convergence
-along the selected subsequence
-(\lean{MovingGraphRelDiscrepancyRigidity}{Rotate.Across.vanish},
-\lean{MovingGraphRelDiscrepancyIdentify}{Prefix.identify}).
-\lean{MovingGraphRelDiscrepancyActualMaxwellEvolution}{Actual.Represents.evolution}
-transfers signed energy-space evolution to the local weak curl equation.
-Its physical application and both Gauss laws for the extracted limit
-remain open in Lean.
+Subtract the paired equations where the launches match and the
+solutions agree on the cutoff transition. Backward testing cancels
+the wave remainder upon spherical averaging. The resulting signed
+probes and moment bounds give (M25), closing the Osgood comparison.
+Given the physical Maxwell, kinetic and planar translation hypotheses,
+\lean{MovingGraphRelDiscrepancySheetBulk}{SheetRun.Selected.bulk}
+gives strong $L^1$ convergence of fields and capped densities along
+the selected subsequence on compact patches with $|z|+\tau\le Z$.
+For constant patterns, including escape to infinity,
+\lean{MovingGraphRelDiscrepancyFlatCases}{FlatRun.physical}
+gives convergence on shorter prefixes through ten model units under
+the launch, sensor, inventory and local wave response assumptions.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
@@ -4964,15 +4968,16 @@ For fixed $C_c^2$ comparisons and weights on a fixed annulus, local
 field and inverse-cube rate bounds control the absolute-error source
 uniformly in smoothing and jump step
 (\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
-For (M27), \lean{MovingGraphRelDiscrepancyUniformTrace}{Uniform.trace}
-upgrades bulk $L^1$ convergence on an enlarged cylinder to essential
-uniform lateral convergence given zero-data comparison balances of
-speed $v<1$ and bounded source $B$, up to planar errors of $L^1$
-cost $\eta$. The bound $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows
-choosing $\eta$, then width $h$ given $B(\eta)$, then bulk tolerance.
-For $P>P_0+QSB_0$, \lean{MovingGraphDriven}{fixed_cap} requires
-translated comparisons at persistent excess over $B_0$. These
-comparisons remain informal.
+At fixed cap, \lean{MovingGraphRelDiscrepancyUniformTail}{Uniform.tail}
+upgrades bulk $L^1$ convergence on enlarged cylinders to essential
+uniform lateral convergence (M27), given uniform bounds and tested
+evolution. For speed $v<1$, source bound $B$ and planar error $\eta$,
+the cost $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$,
+then width $h$ given $B(\eta)$, then bulk tolerance.
+Applying these results together to the same launches and excluding
+persistent excess over $B_0$ for $P>P_0+QSB_0$
+(\lean{MovingGraphDriven}{fixed_cap}) remain open in Lean.
+The fixed-cap comparisons alone give no full-pulse conclusion.
 
 On a stationary patch sum phase and field $L^2$ errors on
 $B_{r-t}(a)$ as $D_r(t)$. Assume continuous mild differences,
