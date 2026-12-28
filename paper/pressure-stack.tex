@@ -4927,28 +4927,28 @@ at radius $b$. With the translation estimates and (M25),
 Osgood comparison forces both errors to vanish almost everywhere
 (\lean{MovingGraphRelColumnWedgePacketVanish}{Packet.vanish_of_inputs}).
 
-For integrable field differences satisfying the local weak Maxwell
-equations and Gauss laws with zero initial data, backward testing
-gives \lean{MovingGraphRelDiscrepancyRayIdentity}{Maxwell.ray_identity}.
-The wave remainder averages to zero on the sphere. With charge and
-current from the same signed phase density, this gives both field
-probes. Subtracting kinetic laws with matching launches supplies the
-balance for smooth normal multipliers if the densities agree wherever
-the spatial cutoff varies
-(\lean{MovingGraphRelDiscrepancyRetardedTensorRay}{TensorLaw.balance},
-\lean{MovingGraphRelDiscrepancyTwoProbes}{Maxwell.Laws.both}).
-Moment bounds and field domination then give (M25), hence conditional
-rigidity and strong local $L^1$ convergence along the chosen subsequence
+On compact three-dimensional domains the oriented planar solution
+satisfies the Maxwell laws through $T$ and the kinetic identity at
+interior times with rotated launch and capped source
+(\lean{MovingGraphRelDiscrepancyPlaneMaxwellSolution}{Plane.solution},
+\lean{MovingGraphRelDiscrepancyRetardedSheet}{Rays.planar_law}).
+For two local solutions with matching launches and agreement where
+the cutoff varies, subtract the equations and test backward. The wave
+remainder averages to zero on the sphere, giving both field probes
+from the same signed density. With uniform discrepancy, source and
+force bounds and terminal field domination on each ball,
+\lean{MovingGraphRelDiscrepancyMaxwellPair}{Maxwell.witness_ae}
+supplies the hypotheses for (M25), hence conditional rigidity and
+strong local $L^1$ convergence along the selected subsequence
 (\lean{MovingGraphRelDiscrepancyRigidity}{Rotate.Across.vanish},
 \lean{MovingGraphRelDiscrepancyIdentify}{Prefix.identify}).
 
-\lean{MovingGraphRelDiscrepancyPlaneMaxwellLine}{Plane.realized}
-verifies the Maxwell endpoint identities on the line. For capped pulses
-with locally stationary magnetic data, a radial compact $C^1$ homogeneous
-comparator and the quadratic source bound, \lean{MovingGraphRelDiscrepancyExteriorPulse}{Exterior.phase_cone}
+For capped pulses with locally stationary magnetic data, a radial
+compact $C^1$ homogeneous comparator and the quadratic source bound,
+\lean{MovingGraphRelDiscrepancyExteriorPulse}{Exterior.phase_cone}
 controls squared phase error by initial and boundary layer costs.
-Exterior vanishing, tube agreement and the required weak laws and
-moment bounds for the physical three-dimensional limit remain open in Lean.
+Exterior vanishing, tube agreement and verification of the paired
+hypotheses for the extracted three-dimensional limit remain open in Lean.
 
 Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
 vanishing at zero also give absolute and squared cone balances
