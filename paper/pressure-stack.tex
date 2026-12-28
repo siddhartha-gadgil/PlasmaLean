@@ -4939,22 +4939,20 @@ For the extracted density, compatible local field extensions and
 \texttt{LocalDynamics} yield the kinetic tensor identity with raw source
 and matching launch under the cap and sensor hypotheses
 (\lean{MovingGraphRelDiscrepancyLabKinetic}{Lab.physical}).
-With neutral launch and capped charge-conserving source, testing
-this identity gives charge continuity
-(\lean{MovingGraphRelDiscrepancyActualMaxwellSolution}{tensor_charge}).
-For compatible local field data, zero initial electric field and
-solenoidal initial magnetic field, this supplies both Gauss laws
-alongside the curl equations
-(\lean{MovingGraphRelDiscrepancyActualMaxwellSolution}{Maxwell.Actual.solution}).
+At either physical pressure step, charge continuity, neutral launch
+and tangential magnetic traces yield both Gauss laws and the local
+Maxwell evolution (\lean{MovingGraphRelDiscrepancyActualMaxwellReady}{Ready.equations}).
+The actual seed pairs give the translation bounds
+(\lean{MovingGraphRelDiscrepancySheetSeeds}{PressureStep.translations}).
 
-Subtract the paired equations where the launches match and the
-solutions agree on the cutoff transition. Backward testing cancels
-the wave remainder upon spherical averaging. The resulting signed
-probes and moment bounds give (M25), closing the Osgood comparison.
-Given the physical Maxwell, kinetic and planar translation hypotheses,
-\lean{MovingGraphRelDiscrepancySheetBulk}{SheetRun.Selected.bulk}
-gives strong $L^1$ convergence of fields and capped densities along
-the selected subsequence on compact patches with $|z|+\tau\le Z$.
+Subtract the paired equations and test backward. Spherical averaging
+cancels the wave remainder. The signed probes and moment bounds give
+(M25), closing the Osgood comparison. Under the launch, inventory and
+sensor bounds above, local dynamics and wave response hypotheses,
+\lean{MovingGraphRelDiscrepancySheetObserve}{Ready.observe} gives
+strong $L^1$ convergence on every compact patch with $|z|+\tau\le Z$,
+for fields on the original sample and all six capped densities on one
+further subsequence, for each $0<\tau<S$ with $\tau\le10$.
 For constant patterns, including escape to infinity,
 \lean{MovingGraphRelDiscrepancyFlatCases}{FlatRun.physical}
 gives convergence on shorter prefixes through ten model units under
@@ -4968,16 +4966,15 @@ For fixed $C_c^2$ comparisons and weights on a fixed annulus, local
 field and inverse-cube rate bounds control the absolute-error source
 uniformly in smoothing and jump step
 (\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
-At fixed cap, \lean{MovingGraphRelDiscrepancyUniformTail}{Uniform.tail}
-upgrades bulk $L^1$ convergence on enlarged cylinders to essential
-uniform lateral convergence (M27), given uniform bounds and tested
-evolution. For speed $v<1$, source bound $B$ and planar error $\eta$,
-the cost $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$,
-then width $h$ given $B(\eta)$, then bulk tolerance.
-Applying these results together to the same launches and excluding
-persistent excess over $B_0$ for $P>P_0+QSB_0$
-(\lean{MovingGraphDriven}{fixed_cap}) remain open in Lean.
-The fixed-cap comparisons alone give no full-pulse conclusion.
+At fixed cap, bulk convergence on enlarged cylinders gives essentially
+uniform lateral convergence (M27) for all six species in the sheet and
+flat cases (\lean{MovingGraphRelDiscrepancyUniformSheet}{Bulk.lateral},
+\lean{MovingGraphRelDiscrepancyUniformFlat}{StoppedRun.flat_lateral}).
+For speed $v<1$, source bound $B$ and planar error $\eta$, the cost
+$O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$, then
+width $h$ given $B(\eta)$, then bulk tolerance.
+The global electric field bound (M29) before the limiting stop and
+removal of the three-dimensional stop remain open in Lean.
 
 On a stationary patch sum phase and field $L^2$ errors on
 $B_{r-t}(a)$ as $D_r(t)$. Assume continuous mild differences,
