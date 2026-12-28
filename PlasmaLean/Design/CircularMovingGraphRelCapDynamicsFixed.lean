@@ -35,7 +35,7 @@ open PlanarCap Rel.Mild.Pulse
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {Λ₀ : ℝ}
+variable {Λ₀ amp : ℝ}
 
 theorem common_launch {w w' : Total} {U U' : MaxwellGroup.State}
     (v₀ : Initialized v H x y e 1 P.A P₀ R Λ₀ w U)
@@ -54,14 +54,15 @@ theorem common_launch {w w' : Total} {U U' : MaxwellGroup.State}
 
 /-- Arbitrarily fine regularizations on a single fixed winding yield
 a local weak solution through every time strictly below the limiting
-stop. The initial particle and Maxwell data are forced by the winding. -/
+stop. The launch data are shared across the sequence. -/
 theorem StoppedRun.fixed
     (m : MemLp (H ∘ Dilation.back Λ₀) 2 volume)
     (cH : Measurable (H ∘ Dilation.back Λ₀))
     (thin : Tendsto ε atTop (𝓝 0))
     (b : LaunchCap.Bounds v H C₀)
     (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n))
+      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n) amp)
+    (same : ∀ n, (r n).w = (r 0).w)
     (unit : ∀ n, (k n).UnitAt (ε n)) (ph : ∀ n, ε n ≤ 1)
     (ct : ∀ i, ContinuousOn (rate i) (Ioi 0)) (pr : ∀ i, ∀ v > 0, 0 ≤ rate i v)
     (pd : ∀ n, 0 < δ n) (pl : 0 < L) (ps : 0 < S)
@@ -71,9 +72,9 @@ theorem StoppedRun.fixed
         (stopBudget P T N) (fun _ => 0) (Sensors.radial _ d F hi) P Y z g ∧
       LocalDynamics (Sensors.radial _ d F hi) a.p P masses (charges e) rate S L g
         (⇑(r 0).w) (⇑(r 0).u₀) (H ∘ Dilation.back Λ₀) := by
-  obtain ⟨Y,z,g,w⟩ := StoppedRun.sample (Λ:=fun _ => Λ₀)
+  obtain ⟨Y,z,g,w⟩ := StoppedRun.sample (amp:=fun _ => amp) (Λ:=fun _ => Λ₀)
     b r unit ph ct pr pd pl ps reach (fun _ => 0)
-  have e n := common_launch (P := P) (r n).initial (r 0).initial
+  have e n := common_launch (P := P) (r n).nominal (r 0).nominal
   have box (n) : P.A+(r n).time*N ≤ P.A+T*N :=
     add_le_add_right (mul_le_mul_of_nonneg_right (r n).le (r n).source.safe.growth) _
   refine ⟨Y,z,g,w,?_⟩
@@ -84,7 +85,7 @@ theorem StoppedRun.fixed
     (u := fun n => prefixHistory (r n).le (r n).u)
     (fun n => (r n).pulse) box (fun _ => le_rfl) sing pd lim ?_ ?_ ?_
   · intro φ _
-    simp only [show ∀ n, (r n).w = (r 0).w from fun n => (e n).1]
+    simp only [same]
     exact Sample.initial_constant φ (r 0).w z
   · intro A _ b R _
     exact Transport.Background.fixed (D := fun n => (r (z n)).D)

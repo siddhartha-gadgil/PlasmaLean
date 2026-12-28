@@ -5,6 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphRelCapStopUncut
+public import PlasmaLean.Design.CircularMovingGraphRelPerturbNear
 
 /-! # Stopping smoothed pulses on a common field history -/
 
@@ -29,14 +30,19 @@ variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoi
 
 /-- A controlled winding with the common radial sensors, restricted at
 the first momentum threshold. The same particles and fields also solve
-the full smoothed problem before restriction. -/
+the full smoothed problem before restriction. The reference launch fixes
+the magnetic field. At tolerance zero it fixes the particle data as well.
+Positive tolerances allow different prepared, neutral particle data. -/
 structure StoppedRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → Space)
     (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9) (e : ℝ)
     (T : ℝ) (p : 0 ≤ T) (P : Parameters) (P₀ R N Q L : ℝ) (s : Sensors)
-    (Λ : ℝ) (k : MaxwellGroup.Kernel) (h : ∀ i, Measurable (rate i)) (δ : ℝ) where
+    (Λ : ℝ) (k : MaxwellGroup.Kernel) (h : ∀ i, Measurable (rate i)) (δ : ℝ) (tolerance : ℝ := 0) where
   w : Total
   u₀ : MaxwellGroup.State
-  initial : Initialized v H x y e 1 P.A P₀ R Λ w u₀
+  base : Total
+  nominal : Initialized v H x y e 1 P.A P₀ R Λ base u₀
+  prepared : Prepared e P.A P₀ (Λ*R) w u₀
+  relative : Perturb.Near univ tolerance base w
   D : Flight.Field
   background : ∀ t z, D.val t z = ∫ y, k.f (z-y) • (H ∘ Dilation.back Λ) y
   source : Source (charges e) T (P.loss+shift P) P.A N Q
@@ -53,6 +59,14 @@ structure StoppedRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → Sp
   support : ∀ t ∈ Icc 0 time, ∀ᵐ z ∂ν, z.2.2 ∉ closedBall 0 L → f t z = 0
   sensors : s.follows a.p P (source.prefix le) h δ f
   raw : Pulse.Uncut a.p P (source.prefix le) h δ (prefixHistory le u) f w u₀
+
+/-- Zero tolerance recovers the unmodified launch. -/
+theorem StoppedRun.initial {s : Sensors} {Λ δ : ℝ} {k : MaxwellGroup.Kernel}
+    {h : ∀ i, Measurable (rate i)}
+    (r : StoppedRun v H x y e T p P P₀ R N Q L s Λ k h δ) :
+    Initialized v H x y e 1 P.A P₀ R Λ r.w r.u₀ := by
+  rw [r.relative.zero]
+  exact r.nominal
 
 /-- The winding constants precede both the stopping threshold and the
 measurement radius, and all numerical approximation parameters. -/
@@ -79,7 +93,7 @@ theorem ControlledBurn.stopped (b : ControlledBurn x y v H e T p) (pt : 0 < T) :
     fun t ht => law t (Icc_subset_Icc_right le ht)
   have cap : ∀ t ∈ Icc 0 S, P.A+t*N ≤ s.v.M :=
     fun _ ht => add_le_add_right (mul_le_mul_of_nonneg_right (ht.2.trans le) hn) _
-  exact ⟨⟨w,u₀,init,D,bg,z,u,f,full,S,ps,le,run,stop,support,follow,
+  exact ⟨⟨w,u₀,w,init,init.1,Perturb.Near.refl _ _ le_rfl,D,bg,z,u,f,full,S,ps,le,run,stop,support,follow,
     run.uncut_stop s a.p P stop follow cap rfl (Rel.Transfer.Window.outer_plateau _ d F) fl⟩⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

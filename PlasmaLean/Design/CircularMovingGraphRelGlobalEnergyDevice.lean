@@ -36,7 +36,7 @@ open PlanarCap Rel.Mild.Pulse
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {Λ₀ : ℝ}
+variable {Λ₀ amp : ℝ}
 
 open RelBackground Vacuum PhaseData Forms
 
@@ -44,7 +44,7 @@ theorem WallData.coil_change
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (m : MemLp (H ∘ Dilation.back Λ₀) 2 volume)
     (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n))
+      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n) amp)
     {Y : Fin 6 → ℕ → Average.Spacetime → Space → ℝ} {z : ℕ → ℕ}
     {g : Fin 6 → Average.Spacetime → Space → ℝ} {J : ℝ → MaxwellGroup.State}
     (w : Pulse.Sample (fun n => (r n).time) (fun n => (r n).f) S L
@@ -66,7 +66,8 @@ theorem WallData.coil_change
     rw [z]
     exact v.dom.co.image e.continuous
   have init n : ∀ᵐ y ∂ν, y.1 ∉ D → (r n).w y = 0 :=
-    (r n).initial.2.1.mono fun _ a j => a.2.2 (fun u => j (subset_closure u))
+    ((r n).nominal.2.1.and (r n).relative.vacant).mono fun _ a j =>
+      a.2 (a.1.2.2 (fun u => j (subset_closure u)))
   obtain ⟨src,el⟩ := w.global_current_support (src := fun n => (r n).source.prefix (r n).le)
     (M := fun _ => P.A) (N := fun _ => N) (P := fun _ => Q) (R₀ := Λ₀ * R)
     (δ := δ) (p := fun n => (r n).pos.le) (D := fun n => (r n).D)
@@ -77,12 +78,12 @@ theorem WallData.coil_change
   have c : ContDiff ℝ 1 (Dilation.back Λ₀) := by unfold Dilation.back; fun_prop
   refine WaveZone.coil_work cp (vac.isOpen.preimage c.continuous)
     (clear.trans (preimage_mono sub)) ?_ ?_ (coil_ae m) ?_
-    ((r 0).initial.2.2.1.mono fun _ h => ⟨_,h⟩) src el run.timeInt.neg ht
+    ((r 0).nominal.2.2.1.mono fun _ h => ⟨_,h⟩) src el run.timeInt.neg ht
   · exact (vac.contDiffOn.of_le (by norm_num)).comp c.contDiffOn (fun _ j => j)
   · intro y hy
     rw [scaled_curl,vac.curl_eq_zero _ hy,smul_zero]
   intro y l δ
-  apply (r 0).initial.2.2.2
+  apply (r 0).nominal.2.2.2
   intro x hx bad
   apply disjoint_left.mp δ hx
   change Dilation.back Λ₀ x ∈ closure (core v.S v.w)

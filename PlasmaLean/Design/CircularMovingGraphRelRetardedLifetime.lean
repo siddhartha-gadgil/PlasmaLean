@@ -36,7 +36,7 @@ variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₀ C₁ : ℝ} {h : ∀ i, Measurable (rate i)} {s : Sensors}
     {Λ δ ε : ℝ} {k : MaxwellGroup.Kernel}
 
-theorem StoppedRun.caps (r : StoppedRun v H x y e T p P P₀ R N Q L s Λ k h δ)
+theorem StoppedRun.caps {amp : ℝ} (r : StoppedRun v H x y e T p P P₀ R N Q L s Λ k h δ amp)
     (b : LaunchCap.Bounds v H C₀) (pl : Q ≤ L) (unit : k.UnitAt ε) (pd : 0 < δ) :
     Caps r.pulse (stopBudget P T N) C₀ L T := by
   have bd (t : ℝ) (ht : t ∈ Icc 0 r.time) : P.A+t*N ≤ P.A+T*N :=
@@ -54,9 +54,9 @@ theorem StoppedRun.lifetime (b : LaunchCap.Bounds v H C₀)
     (sg : Pulse.Sample.Singular L rate) (P : Parameters) (N e : ℝ) :
     ∃ B τ : ℝ, 0 ≤ B ∧ 0 < τ ∧ τ ≤ T ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {a : Rel.Kernel.Preparation} {c : ℝ} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
-        {P₀ R : ℝ} {s : Sensors} {δ ε : ℝ} {k : MaxwellGroup.Kernel},
+        {P₀ R : ℝ} {s : Sensors} {δ ε amp : ℝ} {k : MaxwellGroup.Kernel},
       k.UnitAt ε → 0 < δ →
-      ∀ r : StoppedRun v H x y e T pt.le P P₀ R N Q L s Λ k h δ,
+      ∀ r : StoppedRun v H x y e T pt.le P P₀ R N Q L s Λ k h δ amp,
         τ ≤ r.time ∧ ∀ t ∈ Icc 0 r.time,
           size k r.pos.le (prefixHistory r.le r.u) C₀ t ≤ B := by
   obtain ⟨F,_,d⟩ := LaunchCap.wall_free wall pt
@@ -64,9 +64,9 @@ theorem StoppedRun.lifetime (b : LaunchCap.Bounds v H C₀)
     (P.loss+shift P) F
   refine ⟨B,min T ((L-Q)/(1+‖charges e‖*B)),pb,lt_min pt
     (div_pos (sub_pos.mpr pl) (by positivity)),min_le_left _ _,?_⟩
-  filter_upwards [d] with Λ v₀ a c x y P₀ R s δ ε k unit pd r
-  have f := v₀ r.initial k ε unit
-  have j := z (r.caps b pl.le unit pd) r.initial.1.2.2 unit
+  filter_upwards [d] with Λ v₀ a c x y P₀ R s δ ε amp k unit pd r
+  have f := v₀ r.nominal k ε unit
+  have j := z (r.caps b pl.le unit pd) r.prepared.2.2 unit
     (fun t ht => f t (Icc_subset_Icc_right r.le ht))
   exact ⟨stop_lower r.stop j,j⟩
 

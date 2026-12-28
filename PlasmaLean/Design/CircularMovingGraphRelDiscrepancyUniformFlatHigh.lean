@@ -28,6 +28,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -42,7 +44,7 @@ variable {h : ∀ i, Measurable (rate i)} {Λ δ ε : ℕ → ℝ}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+variable (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
 
 
 open Rel.Kernel.Local.Reaction

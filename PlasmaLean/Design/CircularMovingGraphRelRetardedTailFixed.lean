@@ -64,9 +64,9 @@ theorem Prior.survives {X : ℝ} (prior : Prior v H x y e T p P P₀ R N Q L s h
   have large : Tendsto Λ atTop atTop := tendsto_atTop_mono (fun j => (pl j).le)
     tendsto_natCast_atTop_atTop
   have m : Tendsto n atTop atTop := tendsto_atTop_mono hn tendsto_id
-  obtain ⟨j,l,_⟩ := (prior.full px slack bd wall pt ql sg (Λ:=Λ) (k:=k ∘ n) (δ:=δ ∘ n)
+  obtain ⟨j,l,_⟩ := (prior.full px slack bd wall pt ql sg (amp:=fun _ => 0) (Λ:=Λ) (k:=k ∘ n) (δ:=δ ∘ n)
     (ε:=ε ∘ n) r large (fun j => lt_of_le_of_lt (Nat.cast_nonneg j) (pl j))
-    (fun _ => unit _) (lim.comp m) (fun _ => thin _) (fun _ => small _) (dl.comp m)).exists
+    (fun _ => unit _) (lim.comp m) (fun _ => thin _) (fun _ => small _) (dl.comp m) tendsto_const_nhds).exists
   exact fail j l
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

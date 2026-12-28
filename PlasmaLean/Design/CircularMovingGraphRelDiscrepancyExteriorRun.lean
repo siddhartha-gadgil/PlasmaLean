@@ -23,6 +23,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -37,7 +39,7 @@ variable {h : ∀ i, Measurable (rate i)} {Λ δ ε : ℕ → ℝ}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+variable (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
 
 variable {A' J d : ℝ} {b : ℕ → Space} {center : Space} {Y : Pulse.Exterior.Profile}
     {V' : ℝ → Cell}
@@ -75,14 +77,14 @@ theorem StoppedRun.exterior_cone
     add_le_add_right (mul_le_mul_of_nonneg_right ht.2 (r n).source.safe.growth) _
   have m := near ((r n).full.prefix pa le) (small n) ref.smooth ref.compact ref.radial
     cost hD hC ref.agrees ref.ode cap ref.mem ref.cap
-    (r n).initial.2.2.1 (b n) center ((r n).initial.2.2.2 _ _ j)
+    (r n).nominal.2.2.1 (b n) center ((r n).nominal.2.2.2 _ _ j)
     (unit n) (pos n).le le_rfl (by linarith) budget (pos n)
     (show d ≤ J-ε n-A' by linarith)
   rw [(r n).full.initial] at m
   exact m
 
-theorem ReferenceCell.vacuum {n : ℕ} (run : StoppedRun v H x y e T p P P₀ R N Q L s
-    (Λ n) (k n) h (δ n)) : ReferenceCell a s P A' L 0 0 := by
+theorem ReferenceCell.vacuum {n : ℕ} {tolerance : ℝ} (run : StoppedRun v H x y e T p P P₀ R N Q L s
+    (Λ n) (k n) h (δ n) tolerance) : ReferenceCell a s P A' L 0 0 := by
   refine ⟨fun _ => contDiff_const,fun _ => ?_,fun _ _ _ _ _ => rfl,
     fun _ _ => Lp.coeFn_zero ℝ 1 Species.μ, ?_, ?_, ?_⟩
   · exact HasCompactSupport.zero

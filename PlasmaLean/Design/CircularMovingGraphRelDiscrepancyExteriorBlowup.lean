@@ -21,6 +21,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -40,12 +42,13 @@ alongside the limiting equations, for use in comparison estimates. -/
 theorem StoppedRun.clear_blowup (m : MemLp H 2 volume) (ch : Continuous H)
     (far : Tendsto H (cocompact Space) (𝓝 0))
     (sing : Sample.Singular L rate) (lim : Tendsto δ atTop (𝓝 0))
+    (decay : Tendsto amp atTop (𝓝 0))
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (growth : Tendsto Λ atTop atTop) (pos : ∀ n, 0 < Λ n)
     (thin : Tendsto ε atTop (𝓝 0))
     (b : LaunchCap.Bounds v H C₀)
     (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ d F hi) (Λ n) (k n) h (δ n))
+      (Sensors.radial _ d F hi) (Λ n) (k n) h (δ n) (amp n))
     (unit : ∀ n, (k n).UnitAt (ε n)) (ph : ∀ n, ε n ≤ 1)
     (ct : ∀ i, ContinuousOn (rate i) (Ioi 0)) (pr : ∀ i, ∀ v > 0, 0 ≤ rate i v)
     (pd : ∀ n, 0 < δ n) (pl : 0 < L) (ps : 0 < S)
@@ -77,9 +80,10 @@ theorem StoppedRun.clear_blowup (m : MemLp H 2 volume) (ch : Continuous H)
     (add_le_add_right (mul_le_mul_of_nonneg_right (r n).le (r n).source.safe.growth) _).trans
       (le_max_left _ _)
   obtain ⟨φ,I,J,Q₀,mon,si,so,choice,launch⟩ := clear_launch_limits (L := Λ ∘ z)
-    (f := fun n => (r (z n)).w) (S := fun n => (r (z n)).u₀) wall b
+    (f := fun n => (r (z n)).base)
+    (w := fun n => (r (z n)).w) (amp := amp ∘ z) (S := fun n => (r (z n)).u₀) wall b
     (growth.comp s.mono.tendsto_atTop) (fun n => pos (z n)) (center ∘ z)
-    (fun n => (r (z n)).initial)
+    (fun n => (r (z n)).nominal) (fun n => (r (z n)).relative) (decay.comp s.mono.tendsto_atTop)
   have s' := s.subseq Rel.Transfer.Window.alphaGate_smooth.continuous
     (Rel.Transfer.Window.outerGate_smooth F).continuous mon
   have part := fun b R => (launch b R).2

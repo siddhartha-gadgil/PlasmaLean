@@ -25,6 +25,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -48,7 +50,7 @@ variable {τ M P' D Z : ℝ} {B : ℝ → Space} {l₀ r₀ : Seed (charges e)}
 open Pulse.Discrepancy.Comparison Column.Change
 
 variable {w : Space} {c₀ : Coordinates}
-    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n)}
+    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n)}
     {p₁' : Inventory x} {p₂' : Inventory y}
 
 
@@ -59,7 +61,7 @@ variable {b : ℕ → Space} {z : ℕ → ℕ}
     {F : Fin 6 → ℕ → Spacetime → Space → ℝ} {g : SpaceSlots}
     {Y : Pulse.Exterior.Profile} {Y' : ℝ → Cell} {H₀ : Space} {Q₀ : MaxwellGroup.Fiber}
 
-structure Input (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+structure Input (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (b : ℕ → Space) (z : ℕ → ℕ) (F : Fin 6 → ℕ → Spacetime → Space → ℝ)
     (S C : ℝ) (g : SpaceSlots) (I O : Set Space) (Q₀ : MaxwellGroup.Fiber) (H₀ : Space) : Prop where
   sample : Pulse.Sample (fun n => (r n).time) (fun n => (r n).f) S L C b s P F z g
@@ -75,7 +77,7 @@ structure Input (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k 
       Pulse.Response (fun n => (r n).pos.le) k (fun n => prefixHistory (r n).le (r n).u)
         b z a d t V (Pulse.sourceMoment masses (charges e) L g)
 
-structure Converges (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+structure Converges (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (b : ℕ → Space) (z : ℕ → ℕ) (F : Fin 6 → ℕ → Spacetime → Space → ℝ)
     (Y : Pulse.Exterior.Profile) (Q₀ : MaxwellGroup.Fiber) (H₀ : Space) (τ : ℝ) : Prop where
   field : ∀ a d, 0 ≤ d → Tendsto (fun n => ∫ y in window τ a d,

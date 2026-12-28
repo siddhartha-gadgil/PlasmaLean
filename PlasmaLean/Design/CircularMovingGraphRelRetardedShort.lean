@@ -86,7 +86,8 @@ theorem ControlledBurn.short (b : ControlledBurn x y v H e T p) (pt : 0 < T)
     hH.comp (show Measurable (Dilation.back Λ) from
       ((continuous_const (y:=Λ⁻¹)).smul (continuous_id (X:=Space))).measurable)
   obtain ⟨Y,z,g,J,sample,law,energy⟩ := StoppedRun.global_energy_solution (RelBackground.scaled_mem pΛ m)
-    cs thin bd run unit ph ct pr pe (lt_of_le_of_lt (h0.le.trans hQ) pl) ps reach sg thin
+    cs thin bd run (fun n => (common_launch (P := P) (run n).initial (run 0).initial).1)
+    unit ph ct pr pe (lt_of_le_of_lt (h0.le.trans hQ) pl) ps reach sg thin
   have raw := sample.raw_energy law energy ps.le l
   have total := raw.complete (RelBackground.scaled_mem pΛ m)
     (fun _ ht => w.coil_change _ run sample law pe pΛ clear ht)

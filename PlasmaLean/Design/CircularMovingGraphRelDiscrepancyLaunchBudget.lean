@@ -27,6 +27,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -50,7 +52,7 @@ variable {τ M P' D Z : ℝ} {B : ℝ → Space} {l₀ r₀ : Seed (charges e)}
 open Pulse.Discrepancy.Comparison Column.Change
 
 variable {w : Space} {c₀ : Coordinates}
-    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n)}
+    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n)}
     {p₁' : Inventory x} {p₂' : Inventory y}
 
 

@@ -35,18 +35,19 @@ open PlanarCap Rel.Mild.Pulse
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {Λ₀ : ℝ}
+variable {Λ₀ amp : ℝ}
 
 /-- Arbitrarily fine regularizations on a single fixed winding yield
 a whole-space weak solution through every time strictly below the limiting
-stop. The initial particle and Maxwell data are forced by the winding. -/
+stop. The launch data are shared across the sequence. -/
 theorem StoppedRun.global_solution
     (m : MemLp (H ∘ Dilation.back Λ₀) 2 volume)
     (cH : Measurable (H ∘ Dilation.back Λ₀))
     (thin : Tendsto ε atTop (𝓝 0))
     (b : LaunchCap.Bounds v H C₀)
     (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n))
+      (Sensors.radial _ d F hi) Λ₀ (k n) h (δ n) amp)
+    (same : ∀ n, (r n).w = (r 0).w)
     (unit : ∀ n, (k n).UnitAt (ε n)) (ph : ∀ n, ε n ≤ 1)
     (ct : ∀ i, ContinuousOn (rate i) (Ioi 0)) (pr : ∀ i, ∀ v > 0, 0 ≤ rate i v)
     (pd : ∀ n, 0 < δ n) (pl : 0 < L) (ps : 0 < S)
@@ -56,7 +57,7 @@ theorem StoppedRun.global_solution
         (stopBudget P T N) (fun _ => 0) (Sensors.radial _ d F hi) P Y z g ∧
       GlobalDynamics (Sensors.radial _ d F hi) a.p P masses (charges e) rate S L (Λ₀*R+S) g
         (r 0).w (r 0).u₀ (H ∘ Dilation.back Λ₀) J := by
-  obtain ⟨Y,z,g,w,d⟩ := StoppedRun.fixed m cH thin b r unit ph ct pr pd pl ps reach sing lim
+  obtain ⟨Y,z,g,w,d⟩ := StoppedRun.fixed m cH thin b r same unit ph ct pr pd pl ps reach sing lim
   have off := w.spatial_fixed (src := fun n => (r n).source.prefix (r n).le)
     (M := fun _ => P.A) (N := fun _ => N) (P := fun _ => Q) (R := Λ₀ * R)
     (δ := δ) (p := fun n => (r n).pos.le) (D := fun n => (r n).D)

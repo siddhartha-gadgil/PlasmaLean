@@ -49,8 +49,8 @@ open Pulse.Retarded Pulse.Retarded.Tail
 open scoped Interval
 
 theorem StoppedRun.envelope_split
-    {k : MaxwellGroup.Kernel} {Λ δ J X : ℝ}
-    (r : StoppedRun v H x y e T p P P₀ R N Q L s Λ k h δ)
+    {k : MaxwellGroup.Kernel} {Λ δ J X amp : ℝ}
+    (r : StoppedRun v H x y e T p P P₀ R N Q L s Λ k h δ amp)
     (pt : 0 ≤ τ) (le : τ ≤ r.time)
     (early : ∀ t ∈ Icc 0 τ, size k r.pos.le (prefixHistory r.le r.u) C₀ t ≤ X)
     (bound : ∀ t ∈ Icc 0 r.time, size k r.pos.le (prefixHistory r.le r.u) C₀ t ≤ J) :

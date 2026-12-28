@@ -24,6 +24,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -38,7 +40,7 @@ variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoi
 
 variable {pN : 0 ≤ P.A+T*N} {F : ℝ} {hi : Rel.Collision.A+7000 ≤ F}
     {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L (Sensors.radial _ pN F hi)
-      (Λ n) (k n) h (δ n)}
+      (Λ n) (k n) h (δ n) (amp n)}
     {u : Realization τ e M P' D Z L a.p P rate B l₀ r₀}
 
 open SheetRun
@@ -48,11 +50,12 @@ radius there is one sample and one further subsequence whose high tail
 vanishes uniformly in the cone vertex, for all six species. The common
 momentum threshold is fixed before the side pattern is extracted. -/
 theorem StoppedRun.high_extract (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ pN F hi) (Λ n) (k n) h (δ n))
+      (Sensors.radial _ pN F hi) (Λ n) (k n) h (δ n) (amp n))
     (bd : LaunchCap.Bounds v H C₀) (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pt : 0 < T) (ql : Q < L) (large : Tendsto Λ atTop atTop) (pl : ∀ n, 0 < Λ n)
     (unit : ∀ n, (k n).UnitAt (ε n)) (lim : Tendsto ε atTop (𝓝 0))
     (small : ∀ n, 0 < δ n) (dl : Tendsto δ atTop (𝓝 0))
+    (decay : Tendsto amp atTop (𝓝 0))
     (mem : MemLp H 2 volume) (ch : Continuous H)
     (pos : ∀ i, 0 ≤ α i) (law : rate = fun i s => α i/s^3) (fl : L ≤ F)
     (s₀ : Settings (Sensors.radial _ pN F hi) P M P' L c)
@@ -71,7 +74,7 @@ theorem StoppedRun.high_extract (r : ∀ n, StoppedRun v H x y e T p P P₀ R N 
   obtain ⟨ct,pr,sg⟩ := cube_rates pos law L
   have l := (referenceCap_pos ..).trans_le cap
   obtain ⟨G,z,g,I,O,Y₀,H₀,sample,left,right,choice,dyn,initial,wave⟩ :=
-    StoppedRun.clear_blowup mem ch far sg dl wall large pl lim bd r unit thin ct pr small l
+    StoppedRun.clear_blowup mem ch far sg dl decay wall large pl lim bd r unit thin ct pr small l
       (short.1.trans short.2) reach b
   exact ⟨G,z,g,sample,high_sides bd wall pt ql large pl unit lim small dl mem ch pos law fl
     s₀ cx cy short ten cap sample left right initial hm hp trace far choice dyn wave J⟩

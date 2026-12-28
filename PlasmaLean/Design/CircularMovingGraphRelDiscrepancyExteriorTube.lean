@@ -25,6 +25,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -49,7 +51,7 @@ open Pulse.Discrepancy.Comparison Column.Change
 
 variable {pN : 0 ≤ P.A+T*N} {F : ℝ} {hi : Rel.Collision.A+7000 ≤ F}
     {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L (Sensors.radial _ pN F hi)
-      (Λ n) (k n) h (δ n)}
+      (Λ n) (k n) h (δ n) (amp n)}
     {c₀ : Coordinates} {u : Realization τ e M P' D Z L a.p P rate B l₀ r₀}
     {E : Spacetime → Values} {m : Fin 6 → Spacetime → Space → ℝ}
     {J : Set Space} {α : Fin 6 → ℝ} {W₀ κ : ℝ} {q₀ : Fin 6 → ℝ × ℝ → Space → ℝ}

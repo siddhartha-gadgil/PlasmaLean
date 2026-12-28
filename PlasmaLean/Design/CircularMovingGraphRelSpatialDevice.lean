@@ -89,8 +89,8 @@ structure Device (τ b : ℝ) where
 
 /-- One actual positive-thickness winding and fixed conducting wall, with no
 remaining existence hypothesis on the magnetic data or the kinetic inputs. -/
-theorem device_exists (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
-    Nonempty (Device τ b) := by
+theorem device_with_transport (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
+    ∃ d : Device τ b, CompleteWall d.a pulsePermeability b d.v d.H := by
   obtain ⟨a,ha,zones,base⟩ := coil_canonical τ b pt pb
   obtain ⟨l,P,u₁,u₂,K,_,_,_,cp,_,_,_,_,_,_,n,m,loops,sizes⟩ := base
   obtain ⟨ρ,amps,h⟩ := sizes.exists
@@ -101,6 +101,11 @@ theorem device_exists (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
   obtain ⟨core,i,o,U,V,T,W,Ψ,C,wall,β,_,var,tr⟩ := op
   exact ⟨⟨a,ha,zones,K,cp,n,m,ρ,amps,pr,loops,_,rfl,core.2.2.1,l,j,A,B,D,F,v,
     core.2.2.2.2.1,fam,inner,outer,P,u₁,u₂,mk,co.connected.nonempty,
-    ⟨e₀,e₁,e₂,pe,e,fst,u,co,co'⟩,vac,i,o,U,V,T,W,Ψ,C,wall,β,var,tr⟩⟩
+    ⟨e₀,e₁,e₂,pe,e,fst,u,co,co'⟩,vac,i,o,U,V,T,W,Ψ,C,wall,β,var,tr⟩,core⟩
+
+theorem device_exists (τ b : ℝ) (pt : 0 < τ) (pb : 0 < b) :
+    Nonempty (Device τ b) := by
+  obtain ⟨d,_⟩ := device_with_transport τ b pt pb
+  exact ⟨d⟩
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

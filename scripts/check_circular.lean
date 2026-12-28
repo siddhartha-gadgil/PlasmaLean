@@ -781,6 +781,9 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbNonzero
 import PlasmaLean.Design.CircularMovingGraphRelPerturbCommon
 import PlasmaLean.Design.CircularMovingGraphRelPerturbCollar
 import PlasmaLean.Design.CircularMovingGraphRelPerturbCounts
+import PlasmaLean.Design.CircularMovingGraphRelPerturbInitial
+import PlasmaLean.Design.CircularMovingGraphRelPerturbAmplitude
+import PlasmaLean.Design.CircularMovingGraphRelPerturbDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4553,3 +4556,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.trace_counts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.si_launch_of_counts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.si_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Amplitudes.injective
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.initial_piece
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.high_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.prior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.full
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.uniform_continuation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.perturbed_stopped
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prior.perturbed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ControlledBurn.robust
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.device_with_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.robust_burn
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_robust

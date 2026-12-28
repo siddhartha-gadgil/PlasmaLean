@@ -23,6 +23,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -44,7 +46,7 @@ variable {τ M P' D Z : ℝ} {B : ℝ → Space} {l₀ r₀ : Seed (charges e)}
     {C : ℝ} {S : ℝ} {a₀ : Space} {R' T' : ℝ} {I O : Set Space} {y₀ : Space}
 
 structure Data
-    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (c₀ : Coordinates) (u : Realization τ e M P' D Z L a.p P rate B l₀ r₀)
     (I O : Set Space) (y₀ a₀ : Space) (R' T' : ℝ)
     (E : Spacetime → Values) (m : Fin 6 → Spacetime → Space → ℝ) where
@@ -88,7 +90,7 @@ structure Data
     (fun n w => |aligned (fun n => (r n).time) F b z i (ι n) w.1 w.2 -
       c₀.phase u i w.1 w.2|) (Function.uncurry (m i))
 
-variable {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n)}
+variable {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n)}
     {c₀ : Coordinates} {u : Realization τ e M P' D Z L a.p P rate B l₀ r₀}
     {E : Spacetime → Values} {m : Fin 6 → Spacetime → Space → ℝ}
 

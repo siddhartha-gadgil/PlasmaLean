@@ -21,6 +21,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -44,7 +46,7 @@ variable {center : ℕ → Space} {z : ℕ → ℕ} {I J : Set Space}
 
 theorem StoppedRun.dynamics
     (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ d F hi) (Λ n) (k n) h (δ n))
+      (Sensors.radial _ d F hi) (Λ n) (k n) h (δ n) (amp n))
     (s : Pulse.Sample (fun n => (r n).time) (fun n => (r n).f) S L
       (stopBudget P T N) center (Sensors.radial _ d F hi) P Y z g)
     (sing : Singular L rate) (pd : ∀ n, 0 < δ n) (lim : Tendsto δ atTop (𝓝 0))
@@ -70,6 +72,6 @@ theorem StoppedRun.dynamics
     (fun n => (r n).pulse) box (fun _ => le_rfl) sing pd lim ?_ inc response
   intro φ j
   exact initial_dilated j (x₀ := fun n => (r n).w) (z := z) (c := center)
-    (fun n => (r n).initial.1.1.box) mi mj part
+    (fun n => (r n).prepared.1.box) mi mj part
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

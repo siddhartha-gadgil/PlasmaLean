@@ -73,7 +73,7 @@ variable {T ρ M N P R δ : ℕ → ℝ}
 and the Maxwell current on one translated subsequence. -/
 theorem winding_sample (b : LaunchCap.Bounds v H C₀)
     {d P₀ R₀ Λ ε : ℕ → ℝ}
-    (init : ∀ n, Initialized v H x y e (d n) (M n) (P₀ n) (R₀ n) (Λ n) (x₀ n) (u₀ n))
+    {base : ℕ → Total} (init : ∀ n, Initialized v H x y e (d n) (M n) (P₀ n) (R₀ n) (Λ n) (base n) (u₀ n))
     (unit : ∀ n, (k n).UnitAt (ε n)) (ph : ∀ n, ε n ≤ 1)
     (bg : ∀ n t z, (D n).val t z =
       ∫ w, (k n).f (z-w) • (H ∘ Dilation.back (Λ n)) w)

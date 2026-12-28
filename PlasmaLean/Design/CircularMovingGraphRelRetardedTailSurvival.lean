@@ -46,14 +46,15 @@ open SheetRun
 open Pulse.Retarded Pulse.Retarded.Tail
 
 
-theorem Prior.full {X : ℝ} (prior : Prior v H x y e T p P P₀ R N Q L s h C₀ X)
+theorem Prior.full {X : ℝ} {amp : ℕ → ℝ} (prior : Prior v H x y e T p P P₀ R N Q L s h C₀ X)
     (px : 0 ≤ X) (slack : Q + T*(‖charges e‖ * X) < L)
     (bd : LaunchCap.Bounds v H C₀) (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pt : 0 < T) (ql : Q < L) (sg : Pulse.Sample.Singular L rate)
-    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (large : Tendsto Λ atTop atTop) (pl : ∀ n, 0 < Λ n)
     (unit : ∀ n, (k n).UnitAt (ε n)) (lim : Tendsto ε atTop (𝓝 0))
-    (thin : ∀ n, ε n ≤ 1) (small : ∀ n, 0 < δ n) (dl : Tendsto δ atTop (𝓝 0)) :
+    (thin : ∀ n, ε n ≤ 1) (small : ∀ n, 0 < δ n) (dl : Tendsto δ atTop (𝓝 0))
+    (decay : Tendsto amp atTop (𝓝 0)) :
     ∀ᶠ n in atTop, (r n).time = T ∧
       Mild.envelope Q (charges e) (k n) (r n).pos.le (prefixHistory (r n).le (r n).u)
         (r n).time < L := by
@@ -73,9 +74,9 @@ theorem Prior.full {X : ℝ} (prior : Prior v H x y e T p P P₀ R N Q L s h C�
     exact (hn (unit _) (small _) (r _)).1
   have reach (t : ℝ) (a : t < S) : ∀ᶠ n in atTop, t ≤ (r (g n)).time :=
     (v.eventually (lt_mem_nhds a)).mono fun _ ht => ht.le
-  have early := prior (Λ:=Λ ∘ g) (k:=k ∘ g) (δ:=δ ∘ g) (ε:=ε ∘ g) (fun j => r (g j))
+  have early := prior (amp:=amp ∘ g) (Λ:=Λ ∘ g) (k:=k ∘ g) (δ:=δ ∘ g) (ε:=ε ∘ g) (fun j => r (g j))
     (large.comp m) (fun n => pl _) (fun n => unit _) (lim.comp m) (fun n => thin _)
-    (fun n => small _) (dl.comp m) S pS.2 reach
+    (fun n => small _) (dl.comp m) (decay.comp m) S pS.2 reach
   let B := ‖charges e‖ * X
   let C := ‖charges e‖ * J
   have f (τ : ℝ) (a : τ ∈ Ioo 0 S) : L ≤ Q + τ*B + (S-τ)*C := by

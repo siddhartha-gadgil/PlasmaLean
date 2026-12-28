@@ -25,6 +25,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -39,7 +41,7 @@ variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoi
 
 variable {pN : 0 ≤ P.A+T*N} {F : ℝ} {hi : Rel.Collision.A+7000 ≤ F}
     {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L (Sensors.radial _ pN F hi)
-      (Λ n) (k n) h (δ n)}
+      (Λ n) (k n) h (δ n) (amp n)}
     {u : Realization τ e M P' D Z L a.p P rate B l₀ r₀}
 
 open SheetRun
@@ -47,11 +49,12 @@ open SheetRun
 open Pulse.Retarded Pulse.Retarded.Tail
 
 theorem StoppedRun.high_scan (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
-      (Sensors.radial _ pN F hi) (Λ n) (k n) h (δ n))
+      (Sensors.radial _ pN F hi) (Λ n) (k n) h (δ n) (amp n))
     (bd : LaunchCap.Bounds v H C₀) (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pt : 0 < T) (ql : Q < L) (large : Tendsto Λ atTop atTop) (pl : ∀ n, 0 < Λ n)
     (unit : ∀ n, (k n).UnitAt (ε n)) (lim : Tendsto ε atTop (𝓝 0))
     (small : ∀ n, 0 < δ n) (dl : Tendsto δ atTop (𝓝 0))
+    (decay : Tendsto amp atTop (𝓝 0))
     (mem : MemLp H 2 volume) (ch : Continuous H)
     (pos : ∀ i, 0 ≤ α i) (law : rate = fun i s => α i/s^3) (fl : L ≤ F)
     (s₀ : Settings (Sensors.radial _ pN F hi) P M P' L c)
@@ -70,9 +73,9 @@ theorem StoppedRun.high_scan (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L
   choose b fail using excess
   have m := mono.tendsto_atTop
   obtain ⟨G,z,g,sample,ι,strict,high⟩ := StoppedRun.high_extract
-    (Λ:=Λ ∘ φ) (δ:=δ ∘ φ) (k:=k ∘ φ) (ε:=ε ∘ φ) (fun n => r (φ n))
+    (amp:=amp ∘ φ) (Λ:=Λ ∘ φ) (δ:=δ ∘ φ) (k:=k ∘ φ) (ε:=ε ∘ φ) (fun n => r (φ n))
     bd wall pt ql (large.comp m) (fun n => pl _) (fun n => unit _) (lim.comp m)
-    (fun n => small _) (dl.comp m) mem ch pos law fl s₀ cx cy short ten cap hm hp trace
+    (fun n => small _) (dl.comp m) (decay.comp m) mem ch pos law fl s₀ cx cy short ten cap hm hp trace
     far (fun n => thin _) (fun s hs => m.eventually (reach s hs)) b 3
   have ok := Tail.high_scan (k:=k ∘ φ) (δ:=ε ∘ φ) sample short.2 strict
     (high _ pa).ball (fun n => unit _) (lim.comp m) η pe

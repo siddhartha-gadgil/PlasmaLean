@@ -147,7 +147,7 @@ def fieldBudget (C T Z P₁ e r : ℝ) :=
   √(volume.real (ball (0 : Space) (r+T))) * C +
     T * (√(volume.real (ball (0 : Space) (r+T))) * CapLocal.ceiling (charges e) Z P₁)
 
-theorem Bounds.local_field (b : Bounds v H C) (i : Initialized v H x y e d M P R L w u₀)
+theorem Bounds.local_field {base : Total} (b : Bounds v H C) (i : Initialized v H x y e d M P R L base u₀)
     (unit : k.UnitAt h)
     (sol : Evolution masses (charges e) masses_pos k p G γ M N F w u₀ u f)
     (pos : 0 ≤ Z) (cap : ∀ t ∈ Icc 0 T, M+t*N ≤ Z)
@@ -164,7 +164,7 @@ def observedBudget (C T Z P₁ e r : ℝ) :=
   let Q := fieldBudget C T Z P₁ e (r+1)
   Q^2 + (2*‖readB‖^2 * Q^2 + 2*(volume.real (ball (0:Space) r) * C^2))
 
-theorem Bounds.observed (b : Bounds v H C) (i : Initialized v H x y e d M P R L w u₀)
+theorem Bounds.observed {base : Total} (b : Bounds v H C) (i : Initialized v H x y e d M P R L base u₀)
     (unit : k.UnitAt h) (ph : h ≤ 1)
     (bg : ∀ t x, G.val t x = ∫ y, k.f (x-y) • (H ∘ Dilation.back L) y)
     (sol : Evolution masses (charges e) masses_pos k p G γ M N F w u₀ u f)

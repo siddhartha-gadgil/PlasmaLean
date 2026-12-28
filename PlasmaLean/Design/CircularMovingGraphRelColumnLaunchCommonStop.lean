@@ -80,7 +80,7 @@ theorem AmpleBurn.stopped (b : AmpleBurn x y v H e T p M₀ J₀) (pt : 0 < T) :
     fun t ht => law t (Icc_subset_Icc_right le ht)
   have cap : ∀ t ∈ Icc 0 S, P.A+t*N ≤ s.v.M :=
     fun _ ht => add_le_add_right (mul_le_mul_of_nonneg_right (ht.2.trans le) hn) _
-  exact ⟨⟨w,u₀,init,D,bg,z,u,f,full,S,ps,le,run,stop,support,follow,
+  exact ⟨⟨w,u₀,w,init,init.1,Perturb.Near.refl _ _ le_rfl,D,bg,z,u,f,full,S,ps,le,run,stop,support,follow,
     run.uncut_stop s a.p P stop follow cap rfl (Rel.Transfer.Window.outer_plateau _ d F) fl⟩⟩
 
 /-- The same launch bounds cover both evolving radial populations and

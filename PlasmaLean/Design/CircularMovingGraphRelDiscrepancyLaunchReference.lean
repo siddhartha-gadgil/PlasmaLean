@@ -26,6 +26,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 open scoped Interval
 
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -49,13 +51,13 @@ variable {τ M P' D Z : ℝ} {B : ℝ → Space} {l₀ r₀ : Seed (charges e)}
 open Pulse.Discrepancy.Comparison Column.Change
 
 variable {w : Space} {c₀ : Coordinates}
-    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n)}
+    {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n)}
     {p₁' : Inventory x} {p₂' : Inventory y}
 
 /-- A reference spectrum and orientation for the observation interval.
 The source calibrations, charge and collision data are those of the run. -/
 structure Ready
-    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (y₀ w : Space) (I O : Set Space) (c₀ : Coordinates)
     (u : Realization τ e M P' D Z L a.p P rate B l₀ r₀) : Prop where
   origin : c₀.origin = -w
@@ -72,7 +74,7 @@ def PressureStep (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9)
 
 theorem pattern_seeds
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁) (bd : TraceBound v H i o Ψ D)
-    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (s₀ : Settings s P M P' L c) (cx : p₁'.Cover M P') (cy : p₂'.Cover M P')
     (hm : 0 < M) (hp : max 215000 Transfer.Sensors.reach ≤ P') (pz : 0 ≤ Z)
     (pt : 0 < τ) (length : τ ≤ 10) (large : referenceCap e M P' D 10 P ≤ L)
@@ -114,7 +116,7 @@ theorem pattern_seeds
 
 theorem pattern_reference
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁) (bd : TraceBound v H i o Ψ D)
-    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+    (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (s₀ : Settings s P M P' L c) (cx : p₁'.Cover M P') (cy : p₂'.Cover M P')
     (hm : 0 < M) (hp : max 215000 Transfer.Sensors.reach ≤ P') (pz : 0 ≤ Z)
     (pt : 0 < τ) (length : τ ≤ 10) (large : referenceCap e M P' D 10 P ≤ L)

@@ -25,6 +25,8 @@ open PlanarCap Rel.Kernel.Local.Reaction
 open Pulse.Discrepancy.Comparison Column.Change
 open Pulse.Discrepancy.Rays
 
+variable {amp : ℕ → ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -40,10 +42,10 @@ variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoi
 namespace FlatRun
 open SheetRun
 
-variable {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n)}
+variable {r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n)}
     {Q₀ : MaxwellGroup.Fiber} {H₀ : Space}
 
-theorem target_ref (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n))
+theorem target_ref (r : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s (Λ n) (k n) h (δ n) (amp n))
     (s₀ : Settings s P M P' L c) (cx : (inventory x).Cover M P')
     (cy : (inventory y).Cover M P') (length : τ ≤ 10) (I O : Set Space) :
     ∃ Z : ℝ → Cell, ReferenceCell a s P τ L (FlatRun.target (inventory x) (inventory y) I O) Z := by

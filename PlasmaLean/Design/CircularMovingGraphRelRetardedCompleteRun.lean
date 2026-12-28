@@ -40,7 +40,7 @@ physical source and energy accounting. -/
 structure CompleteRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → Space)
     (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9) (e T : ℝ)
     (p : 0 ≤ T) (P : Parameters) (P₀ R N Q L : ℝ)
-    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) (Λ : ℝ) where
+    (s : Sensors) (rate : Fin 6 → ℝ → ℝ) (Λ : ℝ) (amp : ℝ := 0) where
   meas : ∀ i, Measurable (rate i)
   ε : ℕ → ℝ
   k : ℕ → MaxwellGroup.Kernel
@@ -48,7 +48,7 @@ structure CompleteRun (v : TraceVacuum l j A₀ B₀ D₀ E₀) (H : Space → S
   le : ∀ n, ε n ≤ 1
   thin : Tendsto ε atTop (𝓝 0)
   unit : ∀ n, (k n).UnitAt (ε n)
-  run : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s Λ (k n) meas (ε n)
+  run : ∀ n, StoppedRun v H x y e T p P P₀ R N Q L s Λ (k n) meas (ε n) amp
   full : ∀ᶠ n in atTop, (run n).time = T
   Y : Fin 6 → ℕ → Average.Spacetime → Space → ℝ
   z : ℕ → ℕ
