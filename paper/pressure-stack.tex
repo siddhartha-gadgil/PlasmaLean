@@ -4663,20 +4663,30 @@ small bounds the error cost by $M/4+D/2$
 
 \emph{Energy on the moving regions.}
 The reference trial attains equality. In each plasma cell
-$\Omega_i$ independently take a $C^2$ material path from the
-identity onto the same cell, with positive endpoint Jacobian
-up to the boundary. Compose its endpoint with $\Phi$ to obtain
-$F_i$. At $F_i(x)$ the relative density is
-$\rho_i=1/\det DF_i(x)$ and the field is $\rho_i DF_i(x)B_i(x)$.
-The mass is $|\Omega_i|$. A closed test paired with the transported
-flux has zero derivative during the slip, by tangency and zero
-divergence. Change of variables now gives the plasma part of
-$\mathcal E$ by integrating $|B_{\rm mov}|^2+
-2\mu p_i\rho_i^\gamma/(\gamma-1)$ over $F_i(\Omega_i)$
+$\Omega_i$ independently choose a $C^2$ ambient homeomorphism
+$T_i$ preserving the cell with positive Jacobian on its closure.
+Allow either a $C^2$ isotopy from the identity preserving the
+cell or sufficiently small $\sup_{\Omega_i}|T_i(x)-x|$.
+Neither case requires small derivatives of the displacement.
+Set $F_i=\Phi\circ T_i$. At $F_i(x)$
+the relative density is $\rho_i=1/\det DF_i(x)$ and the field
+is $\rho_i DF_i(x)B_i(x)$. Change of variables gives mass
+$|\Omega_i|$ and energy density
+$|B_{\rm mov}|^2+2\mu p_i\rho_i^\gamma/(\gamma-1)$
 (\lean{MovingGraphWallFiniteAdmissible}{Trial.attained},
-\lean{MovingGraphWallFiniteAdvection}{MaterialPath.cells},
-\lean{MovingGraphWallFiniteEuler}{Trial.advected_change},
-\lean{MovingGraphWallFinitePotential}{realized}).
+\lean{MovingGraphWallFiniteEndpointTrial}{Endpoint.Candidate},
+\lean{MovingGraphWallFiniteMeasuredEndpoint}{endpoint_measured}).
+
+For a closed test the pairing with the transported flux is
+constant by tangency and zero divergence. Its pullback formula
+works even along homotopies through singular maps. Indeed move
+the closed cell inward by a short collar deformation $R$.
+For small slips the maps $R(x+t(T_i(x)-x))$, $0\le t\le1$,
+stay inside by compactness. Joining this homotopy to the
+deformation at both ends connects $I$ to $T_i$ within the cell
+(\lean{MovingGraphWallFiniteEndpointCells}{Endpoint.radius},
+\lean{MovingGraphWallFiniteEndpointChain}{Retreat.connect},
+\lean{MovingGraphWallFiniteEndpointPairing}{Slip.pairing}).
 
 In the moved vacuum gap $G$ allow every $L^2$ field $Y$ with
 the same closed-test pairings as the flux transport of the initial
@@ -4708,7 +4718,24 @@ full Jacobians equal one on the closed cells
 (\lean{MovingGraphWallFiniteEulerHellinger}{heat_hellinger},
 \lean{MovingGraphWallFiniteEulerTotal}{advected_density},
 \lean{MovingGraphWallFiniteEulerCells}{Trial.advected_jacobian},
-\lean{MovingGraphWallFinitePhysical}{physical_minimum}).
+\lean{MovingGraphWallFiniteEndpointMinimum}{endpoint_physical_minimum}).
+
+The density bound still holds if we replace $S$ by
+$S/2+\mathcal B/128$ in $R$. Here $\mathcal B$ is the sum of
+the three squared $L^2$ errors on the moving regions. Compare
+each transported plasma field and $Y_*$ with the corresponding
+first-order extrapolation
+\[
+ \widehat B(\Phi x)=B(x)+(DB)(x)V(x).
+\]
+Each derivative comes from the region of origin. Indeed
+$J|B_{\rm mov}(\Phi x)-\widehat B(\Phi x)|^2$ is bounded by
+$16|U+\nabla\times(V\times B)|^2+O(h^3)$ by expanding the
+flux transport and using $J\ge1/2$. The cubic cost again fits
+in the shape bound. Any other $Y$ still pays $\|Y-Y_*\|_2^2$
+(\lean{MovingGraphWallFiniteMeasured}{Bounds.measured},
+\lean{MovingGraphWallFiniteFieldError}{Trial.moved_energy},
+\lean{MovingGraphWallFinitePhysicalFields}{physical_fields}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Choose the charts for all small height pairs before considering a
@@ -4725,14 +4752,24 @@ satisfies
  \mathcal E(t)+k(t)\le E_{\rm in}+\text{work}<\mathcal E_0+e,
  \qquad k(t)\ge0 .
 \]
-Apply the intermediate value theorem. This criterion at the ideal
-reference launch assumes the history and its energy budget.
-It supplies no such law for the kinetic release
+Apply the intermediate value theorem
 (\lean{MovingGraphWallFiniteDevice}{Device.coercive},
 \lean{MovingGraphWallFiniteHeights}{fifth},
 \lean{MovingGraphWallFiniteBarrier}{surface_barrier},
 \lean{MovingGraphWallFiniteNoExit}{Coercive.no_exit},
-\lean{MovingGraphWallFiniteBudget}{physical_no_exit}).
+\lean{MovingGraphWallFiniteEndpoint}{endpoint_physical_no_exit}).
+
+One may give the two $C^2$ material homeomorphisms $F_i$ directly
+in both the minimum and the exit test. Require positive Jacobian
+on the closed cells, the prescribed image sets and small uniform
+displacement. The boundary parametrizations need not agree.
+Indeed $T_i=\Phi^{-1}\circ F_i$ satisfies
+$|T_i(x)-x|\le |F_i(x)-x|+\|V\|_\infty$.
+The criterion assumes a history and budget about the ideal
+launch. It supplies no such law for the kinetic release
+(\lean{MovingGraphWallFiniteEndpointFactor}{Deforms.factor},
+\lean{MovingGraphWallFiniteEndpointActual}{direct_physical_minimum},
+\lean{MovingGraphWallFiniteEndpointDirect}{direct_physical_no_exit}).
 
 \paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
@@ -7132,7 +7169,7 @@ compensator uses conditional means
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.occupied_map},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMartingale}{Grid.martingale}).
 
-\emph{Continuous trajectories and the kinetic martingale.}
+\emph{Continuous trajectories and the kinetic martingale.}\label{kineticpaths}
 For each of the four thermal species with nonnegative scattering
 there is a finite law $P$ of continuous causal paths
 $Y_t=(\theta_t,x_t,p_t)$ on $[0,10]$. Write $B=\theta_0$,
@@ -7151,7 +7188,19 @@ observations $X_a=Y_a$ through $t$
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridProcessRecord}{Record.kinetic_process},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridProcess}{Kinetic.Process},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridRealMart}{Ledger.real_martingale}).
-This construction uses unit weight.
+This construction uses unit weight. On almost every path,
+simultaneously for $B\le a\le b\le F$,
+\[
+ x_b-x_a=\int_a^b v_i(p_t)\,\dd t,\qquad
+ K_i(p_b)-K_i(p_a)=\int_a^b q_i E(t,x_t)\cdot v_i(p_t)\,\dd t .
+\]
+Here $v_i$ is the relativistic velocity in metres per second,
+$K_i$ the kinetic energy in joules and $q_i$ the signed charge.
+Position has continuous derivative on the lifetime, one-sided
+at its ends. Energy is absolutely continuous with derivative
+equal to the signed electric power almost everywhere
+(\lean{MovingGraphRelSpatialGrossTreeCouplingPathRecord}{Record.kinetic_dynamics},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathMotion}{Kinetic.Motion}).
 
 Refine finite rational schedules containing both endpoints. Take a
 common weak limit of the history laws and the summed occupation
@@ -7231,6 +7280,30 @@ active law, including both pulse endpoints
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridSnapshots}{Ledger.snapshot_test},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridDetermination}{jet_ext},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridEndpoints}{alive_sample}).
+
+To recover individual motion, suppose $\nu_i\sum_j|\Omega_j f|^2=0$.
+We show $M_t=M_0$ almost surely for all $t$ without squaring
+the integrated force. On a mesh interval $(a,b]$ write
+$z=M_a-M_0$, $d=f(Y_b)-f(Y_a)$ and $e=d-(M_b-M_a)$.
+For $g(z)=z^2/(1+z^2)$,
+\[
+ g(z+d-e)-g(z)\le g'(z)(d-e)+d^2+o(1)|e|.
+\]
+The last coefficient is the absolute difference between $g'(z)$
+and the divided difference from $z+d$ to $z+d-e$. It is bounded
+and tends to zero by continuity. The linear term has mean zero.
+The product rule for $f^2$ gives
+$\mathbb E d^2=2\mathbb E\int_{(a,b]\cap I_X}
+(f(Y_t)-f(Y_a))Lf(Y_t)\,\dd t$.
+After summation both errors vanish by dominated convergence
+against $|Lf|$ in the occupation measure. Thus
+$g(M_{10}-M_0)=0$ almost surely. Conditioning and continuity
+give the claim. Position coordinates and kinetic energy qualify,
+since rotation preserves energy and magnetic force does no work
+(\lean{MovingGraphRelSpatialGrossTreeCouplingPathPenalty}{penalty_step},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathDefect}{Ledger.defect_limit},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathRigidity}{Ledger.constant},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathTests}{energy_test}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
