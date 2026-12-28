@@ -967,6 +967,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridProce
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakChargedFamily
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpoint
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingPathRecord
+import PlasmaLean.Design.CircularMovingGraphWallFinitePhysicalFields
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpointDirect
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5379,3 +5381,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.endpoint_physical_no_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_dynamics
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.deterministic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.physical_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.direct_physical_minimum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.direct_physical_no_exit
