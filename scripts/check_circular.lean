@@ -817,6 +817,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticEnvelope
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarLaunch
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossConeRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialPhotonCostPrefix
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4768,3 +4769,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Cone.safe_path
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.survival_on
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.survival
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.mass_six
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.tube_preload
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.recorded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.surcharge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.revised_gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.revised_performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PhotonCost.prefix_balance
