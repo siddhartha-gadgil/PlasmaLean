@@ -4772,9 +4772,36 @@ work budget can be chosen before the winding
 \lean{MovingGraphRelSpatialStabilityPeakElectric}{launch_work},
 \lean{MovingGraphRelSpatialStabilityPeakLaw}{work_law}).
 
-For the angular laws of N-471, \S\S1,12, that note obtains bounded
-fields and momentum at fixed duration for large $L$. Stop at a trial cap
-and translate to a sheet.
+\emph{One jump bound for arbitrarily large amplitude.}
+At amplitude $\lambda$ the inner reference jump is
+$O(\lambda u^2)$ with $\lambda^2u^3=\mu(P_{\rm c}-P_{\rm m})$
+for core and middle pressures $P_{\rm c},P_{\rm m}$. At the outer
+sheet the first Newton correction and quadratic tail bound the
+graph momentum by $3|\beta|$ on the branch cancelling period
+$2\pi\beta$. Uniform metric and twist bounds put $X$ within
+$O(|\beta|)$ of a positive multiple of $Y$. Pressure controls
+length. Since $|\lambda\,2\pi\beta/\mu|\le\tau$,
+\[
+ \lambda|X-Y|\le\sqrt{2\mu P_{\rm m}}+C\lambda|\beta|
+ \le\sqrt{2\mu P_{\rm m}}+C\mu\tau/(2\pi)
+\]
+(\lean{MovingGraphRelSpatialStabilityPeakFirstColumn}{Setup.Sequence.momentum_upper},
+\lean{MovingGraphRelSpatialStabilityPeakTilt}{StrongPair.controlled_tilt},
+\lean{MovingGraphRelSpatialStabilityPeakPressure}{controlled_pressure}).
+
+For two positive traces the potential difference differentiated
+along the first gives minus half their squared distance. At a
+critical point after removing period drift this orders the remaining
+periods, hence they agree by symmetry. In straight coordinates the
+periodic difference then has derivative of one sign along a constant
+direction, hence zero by integration. Thus the traces agree
+(\lean{MovingGraphRelSpatialStabilityPeakUnique}{TraceRigidity.unique}).
+Choose the metric bounds and the angular covers before $\lambda$,
+and allow a fixed slack in passing to finite coils. This gives one
+$U_0$ for both half-jumps, retaining the wall conditions
+(\lean{MovingGraphRelSpatialStabilityPeakReference}{measured_reference},
+\lean{MovingGraphRelSpatialStabilityPeakCoils}{trace_current},
+\lean{MovingGraphRelSpatialStabilityPeakFamily}{priced_devices}).
 
 \paragraph{A planar solution for any finite duration.}
 Take neutral seeds on $[-Z,0)$ and $[0,Z]$, $Z\ge0$, vacuum outside,
@@ -6938,10 +6965,35 @@ For every smooth tensor test $f$ the process
 is a martingale in the observation filtration. Indeed the
 one-step balance with conditional occupation kernel $H_k$ now
 holds against every bounded Borel function of the past. The
-compensator uses conditional means. Consistency across schedules
-and realization on the earlier path law remain open
+compensator uses conditional means
 (\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.occupied_map},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridMartingale}{Grid.martingale}).
+
+\emph{All rational times at once.}
+One finite law $P$ on $X=(X_t)_{t\in[0,10]\cap\mathbb Q}$ per
+species preserves these marginals, causality and clipped clocks.
+A measure $Q$ on pairs $(X,y)$ has the measured occupation as
+phase marginal. For rational $a\le b$, its restriction to
+$a<t_y\le b$ has first marginal at most $(b-a)P$, and
+\[
+ \int w(X)(f(X_b)-f(X_a))\,\dd P
+ =\int_{a<t_y\le b} w(X)Lf(y)\,\dd Q(X,y)
+\]
+for every bounded continuous weight on the past through $a$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridDevice}{Record.kinetic_ledger},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridBook}{Ledger},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridDense}{Ledger.active}).
+
+Indeed refine finite rational schedules containing both endpoints.
+Sum the one-step occupation measures and take a common weak limit
+with the history laws on compact supports. Each prescribed pair
+eventually occurs. The fixed occupation marginal allows approximation
+of $\mathbf1_{(a,b]}(t_y)Lf(y)$ in $L^1$ by continuous tests with
+error uniform in the refinement. Identifying the mark with evaluation
+along a single continuous-time history remains open
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridRefine}{refining},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridMarked}{marked_limit},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridEquation}{equation}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7621,17 +7673,26 @@ required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
 
-For angular rates $\alpha_i/|p|^3$ with $\alpha_i\ge0$, the
-work estimate on p.~\pageref{pathwork} gives a second criterion.
-Take $P=\max(P_0,Q)$ there. Weak closure and continuity of tested
-moments allow $L_*$ in place of $L$. For sufficiently large
-stopping cap, small launch error and large dilation this gives
-the desired bound on $|J_s(t)|$ at all interior times if the
-winding clears the geometric and density thresholds. These still
-require control of the half-jump
+\emph{Choosing a bound before the winding.}
+Fix kinetic data with $q=0.01$, $P_0\le Q$, $N\ge0$,
+rates $\alpha_i/|p|^3$ with $\alpha_i\ge0$, positive permittivity
+and $\delta>0$. On p.~\pageref{pathwork} the uniform jumps give
+a work bound $X$ on the tail of the smooth approximations. Weak
+closure gives momentum support in $\overline B_A$ at every time
+for $A=\max(P_0,Q)+\|q_{\rm species}\|_\infty X$. Thus $K_A$
+fixes the density threshold before choosing $\lambda$ arbitrarily
+large above both thresholds
 (\lean{MovingGraphRelSpatialStabilityPeakTrace}{Works.closed},
-\lean{MovingGraphRelSpatialStabilityPeakSharp}{PhysicalCurrents.work},
-\lean{MovingGraphRelSpatialStabilityPeakDevice}{peak_device}).
+\lean{MovingGraphRelSpatialStabilityPeakUniversal}{universal_peak}).
+
+For compatible bulk profiles, sufficiently large cutoff, radial
+sensors, small launch error and large dilation, every qualifying
+metered run then satisfies $|J_s(t)|<\delta|I_{\rm link}|$ on
+every central section for $0<t<10$. The kinetic bound holds at
+each time for almost every offset. This implication provides no
+run for the prescribed parameters
+(\lean{MovingGraphRelSpatialStabilityPeakOrder}{Sections.priced_peak},
+\lean{MovingGraphRelSpatialStabilityPeakMeters}{PeakControl}).
 
 \paragraph{Absolute current on a local patch.}
 Along the metered sequences on p.~\pageref{weakmeridian} fix
@@ -7852,6 +7913,16 @@ the measured currents. The grey radiation tests are separate
 \lean{MovingGraphRelUnifiedUniform}{uniform_marked},
 \lean{MovingGraphRelUnifiedInstruments}{instruments_of_metered},
 \lean{MovingGraphRelUnifiedProof}{SurveyPerformance.unified}).
+
+\emph{Momentum support on the realized pulse.}
+Here the winding comes first. For fixed profiles and positive
+rates the traces of this device give $X,A$ as above. Raise the
+cutoff past the work and continuation thresholds and any requested
+minimum. Intersect launch tolerances and increase dilation.
+The same runs satisfy the work bound on their approximating tails
+and the momentum bound almost everywhere at each $t\in[0,10]$
+(\lean{MovingGraphRelSpatialStabilityPeakSelection}{Unified.supported},
+\lean{MovingGraphRelSpatialStabilityPeakRealized}{SupportedWitnesses.witnesses}).
 
 \emph{Passing from one width to every smaller width.}
 It suffices to prove the instantaneous inventory estimate for
