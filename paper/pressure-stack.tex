@@ -4624,19 +4624,29 @@ $|p|=0.8m$, covering the calibrated windows. Its tail keeps
 $|\nabla K|<1$. The activated local reaction, transfer and cooling laws
 of N-469 use a common switch in sources and accounts.
 
-For either dilated pressure sheet $\Gamma_L$, (M7) means that the
-pushforward of $dA/|y-X|$ by $y\mapsto |y-X|$ on $(0,S]$ has
-density bounded uniformly in $X$ and large $L$
-(\lean{MovingGraphRelConeWave}{wall_m7}). Lean handles tangency
-by convexity. Cover the parameter cell by small closed convex patches.
-Where the dilated sheet meets $B_S(X)$, immersion and the $C^2$ bound
-give strong convexity of $f=|LF-X|^2$ with modulus of order $L^2$
-(\lean{MovingGraphRelConePatch}{patch}). Thus $\{f\le b\}$ has
-parameter area $O((b-m)/L^2)$ for $b>m=\min f$. For $m<a<b$, contraction
-about a minimizer by $(a-m)/(b-m)$ maps this set into $\{f\le a\}$.
-Subtracting areas and restoring the surface Jacobian bounds the area
-of $a<f\le b$ by $O(b-a)$ (\lean{MovingGraphRelConeGeometry}{Curved.annulus}).
-Now $d(t^2)=2t\,dt$ cancels the wave factor $1/t$.
+For either dilated pressure sheet $\Gamma_L$, (M7) bounds the
+density on $(0,S]$ of the pushforward of $dA/|y-X|$ by
+$y\mapsto |y-X|$. One coefficient $C_{\rm sh}$ works for all
+embedded $C^2$ tori and all centres $X$. The threshold for $L$
+can depend on the torus and $S$
+(\lean{MovingGraphRelAnnuliUniversal}{universal_m7}).
+
+Indeed, split the parameter square into four closed half-period boxes.
+On each the parametrization $F$ is injective. At each base point
+use a two-coordinate minor of $DF$ of determinant at least a third
+of the surface Jacobian in absolute value to change parameters.
+On a small convex patch the new Jacobian is at most four and
+$f=|F-X/L|^2$ is strongly convex with modulus $1/8$ for nearby
+centres (\lean{MovingGraphRelAnnuliProjection}{adapted},
+\lean{MovingGraphRelAnnuliConvexity}{curved_uniform}). For $m=\min f$,
+the area of $\{f\le b\}$ is $O(b-m)$. Contracting about a minimizer
+by $(a-m)/(b-m)$ for $m<a<b$ gives area $O(b-a)$ for $a<f\le b$
+(\lean{MovingGraphRelConeGeometry}{Curved.annulus}). Compactness
+and injectivity put the part within $S/L$ of the centre in
+\emph{one} such patch per box for large $L$. Thus only four
+bounds enter. Dilation scales area and squared radius equally,
+and $\dd(t^2)=2t\,\dd t$ cancels the wave factor $1/t$
+(\lean{MovingGraphRelAnnuliBox}{fixed_price}).
 
 The curl of the initial magnetic correction consists of two continuous
 surface densities $J_j$ (\lean{MovingGraphMaxwellKirchhoffSheet}{Sheet.wall}).
@@ -4746,10 +4756,21 @@ electric field bounded by $B$ and limiting momentum support inside
 the comparison radius. Translation continuity and averaging over a
 small ball then give a translate with $B_0=\tau B+1$. Use the field
 cap on the short final interval. The resulting eventual budget is
-$S(B+2V+Z)+3$. The local convergence and free field hypotheses
-still have to be checked for this application
+$S(B+2V+Z)+3$
 (\lean{MovingGraphRelSpatialStabilityPeakNearby}{Resolved.nearby},
 \lean{MovingGraphRelSpatialStabilityPeakResolved}{resolved_price}).
+
+For the stopped approximations below, let dilation tend to infinity
+and smoothing radius, angular step and launch error tend to zero
+at fixed sufficiently large cap. The planar comparison on each
+proper prefix supplies this compactness. Subtracting the midpoint
+of the magnetic traces makes the comparison bounds depend on a
+common half-jump bound $U_0$. The free estimate uses
+$V=O(U_0 C_{\rm sh})$. Thus at fixed kinetic data and $U_0$ the
+work budget can be chosen before the winding
+(\lean{MovingGraphRelSpatialStabilityPeakExtract}{stopped_resolved},
+\lean{MovingGraphRelSpatialStabilityPeakElectric}{launch_work},
+\lean{MovingGraphRelSpatialStabilityPeakLaw}{work_law}).
 
 For the angular laws of N-471, \S\S1,12, that note obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -6894,8 +6915,33 @@ for all Borel time sets $U$,
 Test with primitives of the time monomials. The moments determine
 the measure on the compact interval by
 \href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Probability/Moments/CompactDeterminacy.lean}{Tau Ceti's moment determinacy theorem}.
-Consistency on one path space across intervals remains open
-(\lean{MovingGraphRelSpatialGrossTreeCouplingClockExact}{Conditional.time_windows}).
+This proves \lean{MovingGraphRelSpatialGrossTreeCouplingClockExact}{Conditional.time_windows}.
+
+\emph{Prescribed observation times.}
+Fix any nondecreasing sequence $t_n\in[0,10]$. For each such
+species one finite law of $X_n=(\theta_n,x_n,p_n)$ recovers the
+measured phase law at $t_n$ on restricting to $\theta_n=t_n$.
+Include future births and past removals in each marginal, leaving
+them fixed until birth or from removal onwards. This makes the
+successive terminal kernels composable. Apply
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Probability/Kernel/IonescuTulcea/Traj.lean}{Tau Ceti's Ionescu--Tulcea theorem}.
+Almost surely all pairs are causal, with
+$\theta_n=\max(\theta_a,\min(t_n,\theta_b))$ for $a\le n\le b$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridRecord}{Record.kinetic_grid},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.active},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridLifetime}{Grid.lifetimes}).
+
+For every smooth tensor test $f$ the process
+\[
+ f(X_n)-\sum_{k<n}\int Lf(y)\,H_k(X_k,\dd y)
+\]
+is a martingale in the observation filtration. Indeed the
+one-step balance with conditional occupation kernel $H_k$ now
+holds against every bounded Borel function of the past. The
+compensator uses conditional means. Consistency across schedules
+and realization on the earlier path law remain open
+(\lean{MovingGraphRelSpatialGrossTreeCouplingGridSlices}{Grid.occupied_map},
+\lean{MovingGraphRelSpatialGrossTreeCouplingGridMartingale}{Grid.martingale}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7575,15 +7621,17 @@ required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
 
-For singular angular rates, if the smoothed approximants eventually
-meet the path and speed bounds on p.~\pageref{pathwork} with
-$P=\max(P_0,Q)$ and common $v,W$, weak closure and continuity of
-tested moments allow $L_*$ in place of $L$. The positive scattering
-argument below avoids this additional work hypothesis
-(\lean{MovingGraphRelSpatialStabilityPeakPulse}{Works},
-\lean{MovingGraphRelSpatialStabilityPeakTrace}{Works.closed},
-\lean{MovingGraphRelSpatialStabilityPeakCeiling}{physical_currents},
-\lean{MovingGraphRelSpatialStabilityPeakSharp}{PhysicalCurrents.work}).
+For angular rates $\alpha_i/|p|^3$ with $\alpha_i\ge0$, the
+work estimate on p.~\pageref{pathwork} gives a second criterion.
+Take $P=\max(P_0,Q)$ there. Weak closure and continuity of tested
+moments allow $L_*$ in place of $L$. For sufficiently large
+stopping cap, small launch error and large dilation this gives
+the desired bound on $|J_s(t)|$ at all interior times if the
+winding clears the geometric and density thresholds. These still
+require control of the half-jump
+(\lean{MovingGraphRelSpatialStabilityPeakTrace}{Works.closed},
+\lean{MovingGraphRelSpatialStabilityPeakSharp}{PhysicalCurrents.work},
+\lean{MovingGraphRelSpatialStabilityPeakDevice}{peak_device}).
 
 \paragraph{Absolute current on a local patch.}
 Along the metered sequences on p.~\pageref{weakmeridian} fix
@@ -7752,13 +7800,26 @@ and $0\le t\le v\le10$,
  |J_s(t)|\le I_*,\qquad
  |\Phi^\sharp_s(t)-\Phi^\sharp_s(v)|\le I_*(v-t).
 \]
-The second inequality controls actual signed transfer regardless
-of the derivative convention. At each prescribed $t$ we also have
-$|I_s(t)|\le I_*$ for almost every $s$ in the band. The exceptional
-offsets may depend on $t$. Continuity of a common current
-representative in offset and time remains open
+At each prescribed $t$ the kinetic current obeys
+$|I_s(t)|\le I_*$ for almost every $s$ in the band
 (\lean{MovingGraphRelResolutionsDevice}{GraphMetric.ten_second_peak},
 \lean{MovingGraphRelPeaksBudget}{PeakReadings}).
+
+In fact, for $0<t\le10$ and every real $s$,
+\[
+ \widehat I_s(t)=\lim_{b\downarrow0}\frac1{2b}
+ \int_{s-b}^{s+b} I_y(t)\,\dd y
+\]
+exists, is jointly continuous and equals $I_s(t)$ at almost every
+offset for each such $t$. In the central band $|s|<c_0$,
+$\widehat I_s=-\partial_t\Phi^\sharp_s$ everywhere on $(0,10]$
+with the left derivative at shutdown, and $|\widehat I_s|\le I_*$.
+Thus $J_s=\widehat I_s$ in the interior. The signed transfer identity
+holds for $\widehat I_s$ even on intervals starting at launch.
+Continuity at launch is not asserted
+(\lean{MovingGraphRelMeridianSharpHeatTraceDevices}{continuous_sections_eventually},
+\lean{MovingGraphRelMeridianSharpHeatTraceDerivative}{ContinuousSections.derivativeWithin},
+\lean{MovingGraphRelUnifiedPoint}{PointReadings}).
 
 The current estimates use radial sensors, a sufficiently large
 momentum cap and exact homogeneous or vacuum histories almost
@@ -7869,6 +7930,31 @@ instead for the kinetic bound
 \lean{MovingGraphRelPeaksClosed}{Peak.closed},
 \lean{MovingGraphRelPeaksKinetic}{kinetic_from_rates},
 \lean{MovingGraphRelPeaksReduction}{ten_second_peak_of_narrow}).
+
+\emph{Continuity at positive time.}
+For a fixed run insert the signed velocity factor and a smooth
+approximation to the forward half-plane in the Gaussian argument.
+For $T\ge\tau>0$ compare two widths $b,b'$ at lag
+$0<\sigma\le\min(1,\tau)$. The difference of the final readings
+is at most $C\sqrt{\sigma}+C_\sigma|b^2-b'^2|$ by the generator
+bound and positive variance at lag $\sigma$. Choosing the lag
+first gives uniform convergence of continuous readings. Bounded
+phase density and compact support allow removal of both the
+momentum cutoff and the spatial smoothing with errors uniform in
+width, since the Gaussian has fixed transverse integral
+(\lean{MovingGraphRelMeridianSharpHeatTraceInterior}{approximate_read},
+\lean{MovingGraphRelMeridianSharpHeatTraceSharp}{kinetic_trace}).
+
+The normalized Gaussian recovers the kinetic density almost
+everywhere in offset at each fixed time. Its continuous limit
+therefore also equals every symmetric mean limit. On intervals
+away from launch pass the means through the time integral by
+local boundedness. The sharp transfer formula and the fundamental
+theorem of calculus give the derivative. Agreement with $J_s$
+off the endpoints preserves the integral bounds on the whole pulse
+(\lean{MovingGraphRelMeridianSharpHeatTraceProjection}{sharp_continuous},
+\lean{MovingGraphRelMeridianSharpHeatTraceTransfer}{ContinuousSections.transfer_limit},
+\lean{MovingGraphRelUnifiedPoint}{ContinuousSections.points}).
 
 \paragraph{Time averages and filters.}
 The transfer bound $Q=\eta|I_{\rm link}|$ works
