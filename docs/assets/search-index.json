@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · One law on paths recovers measured momenta at every time. All admissible surveys work. At positive resolution the instantaneous current is small throughout the pulse.",
+    "section": "Evidence updated 2026-12-29 · The original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "How fine can the detector be?",
+    "title": "One field for both magnetic tori and every survey",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "how fine can the detector be? fix a target fraction of the winding current, choose the field amplitude, then set a positive minimum resolution. a common scale threshold and launch accuracy work at every width up to one in model coordinates above that floor."
+    "text": "one field for both magnetic tori and every survey for each permitted change in the launch layers, a single measured field supplies all the records. the tori remain invariant. the current budget covers arbitrarily fine central cuts. the marked records meet the target of absorbed gain 16."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — A single field for the ten-second performance tests (N-492 to N-494)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-a-single-field-for-the-ten-second-performance-tests-n-492-to-n-494",
+    "text": "29 december 2026 — a single field for the ten-second performance tests (n-492 to n-494) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Prescribed currents, all surveys and all-time histories (N-489 to N-491)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-prescribed-currents-all-surveys-and-all-time-histories-n-489-to-n-491",
@@ -9654,6 +9660,60 @@
     "text": "29 december 2026 — verify the measured diffusion product rule and time-weighted balance implementation plan"
   },
   {
+    "title": "29 December 2026 — Control instantaneous transverse inventory at arbitrarily small widths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-instantaneous-transverse-inventory-at-arbitrarily-small-widths",
+    "text": "29 december 2026 — control instantaneous transverse inventory at arbitrarily small widths implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove simultaneous instantaneous current budgets for the ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-simultaneous-instantaneous-current-budgets-for-the-ten-second-pulse",
+    "text": "29 december 2026 — prove simultaneous instantaneous current budgets for the ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Estimate the driven field along nearby subluminal paths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-estimate-the-driven-field-along-nearby-subluminal-paths",
+    "text": "29 december 2026 — estimate the driven field along nearby subluminal paths implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Condition the measured kinetic equation on each input state",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-condition-the-measured-kinetic-equation-on-each-input-state",
+    "text": "29 december 2026 — condition the measured kinetic equation on each input state implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Combine the instantaneous current and survey tests on the same measured run",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-combine-the-instantaneous-current-and-survey-tests-on-the-same-measured-run",
+    "text": "29 december 2026 — combine the instantaneous current and survey tests on the same measured run implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover comparison paths from local field and phase limits",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-comparison-paths-from-local-field-and-phase-limits",
+    "text": "29 december 2026 — recover comparison paths from local field and phase limits implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Disintegrate the measured kinetic balance in the future light cone",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-disintegrate-the-measured-kinetic-balance-in-the-future-light-cone",
+    "text": "29 december 2026 — disintegrate the measured kinetic balance in the future light cone implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the field, current, marked operating records and all surveys on one pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-field-current-marked-operating-records-and-all-surveys-on-one-pulse",
+    "text": "29 december 2026 — realize the field, current, marked operating records and all surveys on one pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the occupation time on every Borel set conditionally",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-occupation-time-on-every-borel-set-conditionally",
+    "text": "29 december 2026 — identify the occupation time on every borel set conditionally implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -9859,9 +9919,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "One law on paths recovers measured momenta at every time. All admissible surveys work. At positive resolution the instantaneous current is small throughout the pulse.",
+    "section": "The original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey.",
     "url": "progress.html",
-    "text": "verified progress one law on paths recovers measured momenta at every time. all admissible surveys work. at positive resolution the instantaneous current is small throughout the pulse."
+    "text": "verified progress the original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey."
+  },
+  {
+    "title": "One field for both tori and all surveys",
+    "section": "Verified progress",
+    "url": "progress.html#one-field-for-both-tori-and-all-surveys",
+    "text": "one field for both tori and all surveys verified progress"
+  },
+  {
+    "title": "Instantaneous current at every width",
+    "section": "Verified progress",
+    "url": "progress.html#instantaneous-current-at-every-width",
+    "text": "instantaneous current at every width verified progress"
+  },
+  {
+    "title": "Time spent inside a window",
+    "section": "Verified progress",
+    "url": "progress.html#time-spent-inside-a-window",
+    "text": "time spent inside a window verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Instantaneous currents at positive resolution, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#instantaneous-currents-at-positive-resolution-29-december-2026",
+    "text": "instantaneous currents at positive resolution, 29 december 2026 verified progress"
   },
   {
     "title": "How fine can the detector be?",
@@ -9884,13 +9980,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9920,13 +10016,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -9956,13 +10052,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -9992,13 +10088,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10028,13 +10124,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10064,13 +10160,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10106,13 +10202,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {

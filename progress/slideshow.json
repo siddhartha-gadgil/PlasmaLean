@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-145.md",
- "status": "A prescribed current budget holds on every central cut.",
+ "report": "2026-12-29-progress-146.md",
+ "status": "One measured field meets the ten-second tests.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,52 +106,52 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "How fine can the detector be?",
-   "lead": "Fix a target fraction of the winding current, choose the field amplitude, then set a positive minimum resolution.",
-   "progress": "A common scale threshold and launch accuracy work at every width up to one in model coordinates above that floor.",
-   "boundary": "At a fixed sharp cut we bound absolute charge over ten seconds. Instantaneous peaks at zero width remain open.",
+   "title": "One field for both magnetic tori and every survey",
+   "lead": "For each permitted change in the launch layers, a single measured field supplies all the records.",
+   "progress": "The tori remain invariant. The current budget covers arbitrarily fine central cuts. The marked records meet the target of absorbed gain 16.",
+   "boundary": "The construction requires a sufficiently large scale, a causal insulated wall, a calibrated reaction law and positive scattering. Net electrical output remains open.",
    "metrics": [
     {
      "value": "10 s",
      "label": "the closed pulse"
     },
     {
-     "value": "4",
-     "label": "observed species"
+     "value": "16",
+     "label": "target absorbed gain"
     }
    ],
    "cards": [
     {
-     "title": "Absolute charge",
-     "text": "Every fixed central cut has a ten-second budget.",
+     "title": "Transform",
+     "text": "Both tori have transform of magnitude at least one third.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Surveys",
-     "text": "Every admissible survey works on the same instrument system for a given neutral trace.",
+     "title": "Current",
+     "text": "The canonical current bound holds at every prescribed central cut.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Particle histories",
-     "text": "One law recovers the joint position and momentum distribution at every time.",
+     "title": "Kinetic laws",
+     "text": "The expected occupation time is determined on every Borel window.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Current",
-     "href": "progress.html#how-fine-can-the-detector-be"
+     "label": "Pulse",
+     "href": "progress.html#one-field-for-both-tori-and-all-surveys"
     },
     {
-     "label": "Survey",
-     "href": "progress.html#every-admissible-survey"
+     "label": "Current",
+     "href": "progress.html#instantaneous-current-at-every-width"
     },
     {
      "label": "Paths",
-     "href": "progress.html#paths-at-all-times"
+     "href": "progress.html#time-spent-inside-a-window"
     }
    ]
   },

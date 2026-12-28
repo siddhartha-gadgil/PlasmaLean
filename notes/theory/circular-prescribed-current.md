@@ -12,7 +12,7 @@
 | Dependency requirement | Canonical sharp current, the planar column limits and the local absolute-current comparison |
 | Produces | Sharp charge budgets on every central offset and an instantaneous bound on every compact range of positive widths |
 | Difficulty | Research. A peak can disappear in a time average. A spatial slice can disappear under weak convergence. |
-| Status | Both budgets are verified in Lean. Passing to zero width at every time is reduced to a local inventory bound. |
+| Status | Both budgets are verified in Lean. [N-492](circular-peak-current.md) proves the local estimate with positive scattering. |
 | Lean evidence | [ten_second_prescribed](../../PlasmaLean/Design/CircularMovingGraphRelBandsDevice.lean), [Growing.snapshots](../../PlasmaLean/Design/CircularMovingGraphRelSnapshotsUniform.lean), [ten_second_ranges](../../PlasmaLean/Design/CircularMovingGraphRelPeaksDevice.lean), [ten_second_peak_of_narrow](../../PlasmaLean/Design/CircularMovingGraphRelPeaksReduction.lean) |
 | Audit evidence | Circular and full declaration checks at [8c93374f](https://github.com/siddhartha-gadgil/PlasmaLean/tree/8c93374f), covering 56,772 and 121,353 project declarations respectively. |
 | Last updated | 2026-12-29 |
@@ -50,13 +50,15 @@ $$
 $$
 The covering of the two pressure layers now applies to arbitrary sequences of times and offsets. Comparing neighboring widths extends the conclusion to [each compact range](../../PlasmaLean/Design/CircularMovingGraphRelPeaksCompact.lean).
 
-## What is still missing at zero width?
+## The zero-width reduction
 
-[The reduction](../../PlasmaLean/Design/CircularMovingGraphRelPeaksReduction.lean) asks for the local inventory estimate on a sequence of shrinking widths when all six angular coefficients are positive. It would give the [same peak allowance](../../PlasmaLean/Design/CircularMovingGraphRelPeaksBudget.lean) for the flux derivative on each prescribed cut and for the kinetic current at almost every offset at each fixed time. The latter exceptional offsets may depend on the time. The absolute transfer estimate alone allows narrow spikes.
+[The reduction](../../PlasmaLean/Design/CircularMovingGraphRelPeaksReduction.lean) asks for the local inventory estimate on a sequence of shrinking widths when all six angular coefficients are positive. This implies the [same peak allowance](../../PlasmaLean/Design/CircularMovingGraphRelPeaksBudget.lean) for the flux derivative on each prescribed cut and for the kinetic current at almost every offset at each fixed time. The latter exceptional offsets may depend on the time. The absolute transfer estimate alone allows narrow spikes.
 
 There are two independent estimates towards this question.
 
-* The [backward Gaussian calculation](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatCancellation.lean) cancels the principal second derivative from angular diffusion. The [measured comparison](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatDuhamel.lean) costs $O(\sqrt{s})$ over a lag $s$, uniformly in final width, with a momentum gate and an acceleration bound. The [initial term](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatLaunch.lean) is controlled by the two inventories. The remaining terms require a comparison of the delayed packet with the broad stock and a bound on the omitted momenta.
+* The [backward Gaussian calculation](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatCancellation.lean) cancels the principal second derivative from angular diffusion. The [measured comparison](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatDuhamel.lean) costs $O(\sqrt{s})$ over a lag $s$, uniformly in final width, with a momentum gate and an acceleration bound. The [initial term](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatLaunch.lean) is controlled by the two inventories. The proof in [N-492](circular-peak-current.md) completes a comparison of the delayed packet with the broad stock and a bound on the omitted momenta.
 * A uniform bound on the electric work along subluminal paths [propagates the momentum radius](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPeakMomentum.lean), with no magnetic strength in the bound. [The section theorem](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPeakSharp.lean) uses it under an explicit amplitude condition. [The cone estimate](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPeakSensor.lean) and [planar subtraction](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPeakColumn.lean) are ingredients for proving a suitable work bound.
 
 The winding, equilibrium and kinetic laws here are those of the specified model. The estimates do not supply a usable device size or establish that all local currents are small.
+
+[N-492](circular-peak-current.md) proves the sharp peak estimate by the Gaussian method. [N-494](circular-unified-pulse.md) realizes it on the same solution as the protected field and all survey records within the stated launch class.

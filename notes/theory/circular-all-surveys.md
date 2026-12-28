@@ -43,3 +43,5 @@ For cuts above the resolution fraction and the required measurement bands, the [
 4. All admissible surveys and all supplied safe plants now work with that system. The logs can depend on both. Every positive cut retains the required performance bounds.
 
 The [device theorem](../../PlasmaLean/Design/CircularMovingGraphRelBandsDevice.lean) also supplies prescribed sharp current budgets. Each result has its own release quantifiers. In particular the instrument system in the survey theorem is shared by every survey of the same measured trace. The theorem keeps the buffer, volume, wall and other survey axioms and removes the extra swept-family restriction.
+
+[N-494](circular-unified-pulse.md) obtains all the survey and sharp current tests on one pointwise field for the original launch and every admissible change preserving the specified moments in the boundary layers.

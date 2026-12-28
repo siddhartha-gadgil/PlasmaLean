@@ -310,6 +310,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A momentum history at every time and conditional balance on one interval](circular-all-time-histories.md) (N-489). All-time joint marginals, expected acceleration and diffusion, and a one-interval conditioning theorem.
 - [One neutral run for every admissible survey](circular-all-surveys.md) (N-490). Uniform estimates charge the two physical layers and the exterior volume.
 - [Absolute transfer on prescribed cuts and instantaneous control at positive width](circular-prescribed-current.md) (N-491). The sharp charge budget and instantaneous control above any prescribed positive resolution floor.
+- [Instantaneous current at arbitrarily fine resolution](circular-peak-current.md) (N-492). All central half-widths down to zero with positive angular scattering.
+- [Conditional kinetic laws and the occupation clock on a pulse interval](circular-conditional-kernels.md) (N-493). Exact time marginal and future light-cone support on each subinterval.
+- [One field for the tori, the measured currents and the ten-second performance tests](circular-unified-pulse.md) (N-494). Common field for force balance at launch, both protected tori, instantaneous current and all measured performance tests.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[A common field for a ten-second pulse](notes/theory/circular-unified-pulse.md) (29 December).** The [Lean theorem](PlasmaLean/Design/CircularMovingGraphRelUnifiedExistence.lean) realizes launch force balance, two protected invariant tori with transform magnitude at least 1/3, [instantaneous current budgets](notes/theory/circular-peak-current.md) and measured performance with absorbed gain 16. It uses a gated reaction law, positive scattering, a fixed-wall linear stability test, an insulated causal wall and a sufficiently large scale. Engineering scale and net electrical output remain open.
+
+**[Conditional kinetic laws](notes/theory/circular-conditional-kernels.md) (29 December).** On each pulse interval the endpoint and occupation laws are supported in the future light cone of the input state. The occupation clock is exact on every Borel time window.
+
 **[Instantaneous current and prescribed cuts](notes/theory/circular-prescribed-current.md) (29 December).** One choice of field amplitude controls the ten-second absolute charge on every fixed central cut. At each prescribed positive resolution floor a common launch tolerance and scale threshold also give instantaneous current control throughout the resolution range.
 
 **[Every admissible survey](notes/theory/circular-all-surveys.md) and [all-time particle histories](notes/theory/circular-all-time-histories.md) (29 December).** Every supplied survey and safe plant works on the same instrument system for each measured neutral trace. A single law of particle histories recovers the joint position and momentum distribution at every time, with right-continuous momenta and left limits.

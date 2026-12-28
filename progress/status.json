@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-145.md",
+  "report": "2026-12-29-progress-146.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "A prescribed current budget holds on every central cut."
+    "headline": "One measured field meets the ten-second tests."
   },
-  "summary": "One law on paths recovers measured momenta at every time. All admissible surveys work. At positive resolution the instantaneous current is small throughout the pulse.",
+  "summary": "The original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
