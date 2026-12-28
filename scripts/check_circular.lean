@@ -784,6 +784,7 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbCounts
 import PlasmaLean.Design.CircularMovingGraphRelPerturbInitial
 import PlasmaLean.Design.CircularMovingGraphRelPerturbAmplitude
 import PlasmaLean.Design.CircularMovingGraphRelPerturbDevice
+import PlasmaLean.Design.CircularMovingGraphRelStressObstruction
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4570,3 +4571,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.device_with_transport
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.robust_burn
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_robust
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.no_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.no_charged_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.no_stepped_tensor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.no_scalar_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.no_stepped_scalar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.scalar_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.pressure_change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.changing_layers
