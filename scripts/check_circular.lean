@@ -964,6 +964,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridRealM
 import PlasmaLean.Design.CircularMovingGraphWallFiniteBudget
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakNonnegative
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingGridProcessRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakChargedFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5368,3 +5369,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.process
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.real_snapshot
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.alive_sample
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_charged_support
