@@ -5614,6 +5614,68 @@ allow arbitrarily small normalized errors even though the launch field
 cannot stay fixed. An externally sustained sheet current falls outside
 the assumed source class.
 
+\begin{proposition}[The scalar pressure must change]\label{scalarrelease}
+For a measured pulse of Theorem~\ref{tenseconddevice}, let $D$ be
+the closed region inside the initial outer pressure
+interface and $P_t=\operatorname{tr}\Pi_t/3$ the scalar pressure of
+the five charged populations, before subtraction of bulk flow.
+Fix $0\le a<b\le10$. It is impossible for $P_t$ to have a positive
+lower bound on $D$ and vanish in $W_\ell\setminus D$ almost everywhere
+in space and time over $[a,b]$. In particular the initial
+pressure steps cannot persist, even with evolving fields and
+anisotropic momentum flux. Every such interval contains a nonempty
+open subinterval on which some $\eta,V>0$ satisfy
+\[
+ \left|\{x\in W_\ell\cap D_{13}:|P_t(x)-P_0(x)|>\eta\}\right|\ge V .
+\]
+\end{proposition}
+\begin{proof}
+Fix a unit vector $X$. A positive lower bound for $P_t$ gives
+$\Pi_t(X,X)\ge\delta>0$ on $D$. Indeed the weight
+$(X\cdot p)^2/H_i$ is positive off a null plane. For each unit basis
+vector $Y$ the positive part of
+$((Y\cdot p)^2-n(X\cdot p)^2)/H_i$ tends to zero in $L^1$ on the
+momentum ball. The phase density bound makes the comparison uniform
+over cells. Sum over axes and species
+(\lean{MovingGraphRelStressObstructionBasis}{StressObstruction.coercive}).
+Where $P_t=0$ the entire row $\Pi_t(X,\cdot)$ vanishes by positivity.
+
+Rescale the charged momentum balance to
+$\partial_t\rho+\operatorname{div}J=S$, with $J=\Pi_t(X,\cdot)$
+and $|\rho|,|S|\le M$
+(\lean{MovingGraphRelStressObstructionMomentum}{StressObstruction.momentum_balance}).
+Take $g\ge0$ equal to $e^{kX\cdot x}$ near $D$, cutting it off smoothly inside
+$W_\ell$. For each $k>0$ shrink its support toward $D$ until
+$\int g\le2\int_D g$. Derivatives of the cutoff contribute nothing
+since $J=0$ outside $D$
+(\lean{MovingGraphRelStressObstructionProbe}{StressObstruction.probe}).
+With $h=b-a>0$, testing the balance gives
+\[
+ kh\delta\int_D g\le\int_a^b\int J\cdot\nabla g
+ \le (2+h)M\int g\le 2(2+h)M\int_D g .
+\]
+Cancel $\int_D g>0$ and let $k\to\infty$
+(\lean{MovingGraphRelStressObstructionScalar}{StressObstruction.no_scalar_floor}).
+
+The launch pressure is at least $461\,426.870592$ Pa almost
+everywhere on $D$ and zero outside. At some interior
+time a smooth compactly supported test therefore separates $P_t$
+from $P_0$. The diagonal kinetic moments themselves obey bounded
+balances, so this reading is continuous in time and stays separated
+on an open interval
+(\lean{MovingGraphRelStressObstructionBalance}{StressObstruction.scalar_balance}).
+Split its integral where $|P_t-P_0|\le\eta$ and on the complement.
+For small $\eta$ the first part costs at most half the gap. The
+uniform pressure bound forces the second to occupy positive volume
+uniformly over the interval. The difference vanishes almost everywhere
+off $D_{13}$
+(\lean{MovingGraphRelStressObstructionSustained}{StressObstruction.sustained},
+\lean{MovingGraphRelStressObstruction}{Record.pressure_change}).
+\end{proof}
+
+These lower bounds may depend on the run and interval. They are
+compatible with the normalized upper bound in \eqref{pulseerrors}.
+
 \paragraph{Measured operation on the same winding.}
 \begin{corollary}\label{measuredpulse}
 For the choices above and any prescribed safe plant readings, one
@@ -5723,8 +5785,10 @@ $Y$, every interval gives
  \Delta M_i=-\eta_i\Delta n_r,\qquad \Delta(W+K)=A-R-S .
 \]
 The flux rates vanish almost everywhere in time and the normal electric
-reading vanishes at every time. In Proposition~\ref{obstructfixed} the
-changed set has positive volume inside $W_\ell\cap D_{23}$. On a band
+reading vanishes at every time. In every $(0,T)$, $0<T\le10$, the
+pressure departure in Proposition~\ref{scalarrelease} and a magnetic
+change on positive volume in $W_\ell\cap D_{23}$ hold throughout a
+common open subinterval. The two spatial sets may differ. On a band
 of tori enclosing the plasma inside the vessel every meridian $\gamma$
 satisfies
 \[
@@ -5744,8 +5808,12 @@ every interval. Differentiate its primitive for the rate
 is zero, which gives the normal reading and removes the work term.
 Apply the signed balances above
 (\lean{MovingGraphRelSpatialAnchorFlux}{Record.marked_flow}).
-The layer assertion follows from equality off $D_{23}$
+
+Take the magnetic interval from Proposition~\ref{obstructfixed}.
+The field is unchanged off $D_{23}$
 (\lean{MovingGraphRelSpatialDiagnostics}{Record.layer}).
+Apply Proposition~\ref{scalarrelease} within this interval
+(\lean{MovingGraphRelStressObstruction}{Record.changing_layers}).
 
 Carry a small outward normal collar of the reference outer face
 through the coil correction. For some $\delta>0$ the offsets in
