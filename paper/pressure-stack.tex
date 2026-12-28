@@ -4737,6 +4737,53 @@ in the shape bound. Any other $Y$ still pays $\|Y-Y_*\|_2^2$
 \lean{MovingGraphWallFiniteFieldError}{Trial.moved_energy},
 \lean{MovingGraphWallFinitePhysicalFields}{physical_fields}).
 
+\emph{Work on the moving regions.}\label{materialwork}
+Suppose the material homeomorphisms $\chi_t$ are jointly $C^2$
+with positive Jacobian on each closed cell. Write $F=D\chi_t$,
+$J=\det F$ and at $y=\chi_t(x)$ set
+\[
+ u=\dot\chi_t(x),\quad a=\ddot\chi_t(x),\quad
+ r=1/J,\quad b=FB(x)/J,\quad
+ \Sigma=b\otimes b-(|b|^2/2+\mu p r^\gamma)I .
+\]
+For a reference cell $\Omega$ of initial mass density $\rho_0$,
+add $\mu\rho_0\int_\Omega|\dot\chi_t|^2$ to its scaled potential
+energy. The derivative of the sum is
+\[
+ 2\int_{\chi_t(\Omega)} \{ \Sigma:\nabla u+\mu\rho_0 r\,u\cdot a\}\,\dd y .
+\]
+Indeed differentiate on $\Omega$ using compactness and continuity
+of the initial field. Jacobi's formula gives
+$\dot J=J(\operatorname{div}u)\circ\chi_t$. The stress in reference
+coordinates is $J(\Sigma\circ\chi_t)F^{-T}$. Change variables to obtain
+the displayed rate
+(\lean{MovingGraphWallFiniteMaterial}{Material.rate},
+\lean{MovingGraphWallFiniteMaterialJacobi}{Material.Jdot_div},
+\lean{MovingGraphWallFiniteMaterialWork}{Material.rate_piola},
+\lean{MovingGraphWallFiniteMaterialWork}{Material.rate_spatial}).
+
+For a jointly $C^2$ path of gap charts $\chi_t$ the derivative
+of the vacuum minimum is $2\int_{G_t} \Sigma:\nabla u$, with $p=0$
+and $b$ the instantaneous weak harmonic minimizer. No regularity
+of the family of minimizers in time is required. Pull back to
+the fixed affine flux space and write
+$A_t(X,Y)=\int_{G_{\rm ref}}(F X)\cdot(F Y)/J$ on the reference gap.
+For its minimizer $Z_t$ let $m(t)=A_t(Z_t,Z_t)$. Locally
+$A_s\ge cI$ and $\|\partial_s A_s\|\le L$. Stationarity at
+$t$ annihilates $A_t(Z_t,Z_s-Z_t)$. Expanding at $Z_t$ and
+completing the square gives
+\[
+ 0\le A_s(Z_t,Z_t)-m(s)
+    \le L^2 c^{-1}\|Z_t\|_2^2(s-t)^2 .
+\]
+Thus differentiate with $Z_t$ held fixed. Both work integrands
+are spatially integrable already for $Z_t\in L^2$.
+These formulas evaluate the rates along given motions. A balance
+of the total work and persistence of such motions remain hypotheses
+(\lean{MovingGraphWallFiniteGapEstimate}{Gap.estimate},
+\lean{MovingGraphWallFiniteGapMinimum}{Gap.harmonic_rate},
+\lean{MovingGraphWallFiniteMaterialWork}{Material.vacuum_work}).
+
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Choose the charts for all small height pairs before considering a
 history. Each nonzero pair costs positive energy uniformly in
@@ -4765,8 +4812,8 @@ on the closed cells, the prescribed image sets and small uniform
 displacement. The boundary parametrizations need not agree.
 Indeed $T_i=\Phi^{-1}\circ F_i$ satisfies
 $|T_i(x)-x|\le |F_i(x)-x|+\|V\|_\infty$.
-The criterion assumes a history and budget about the ideal
-launch. It supplies no such law for the kinetic release
+The criterion concerns the ideal launch. It supplies no
+such law for the kinetic release
 (\lean{MovingGraphWallFiniteEndpointFactor}{Deforms.factor},
 \lean{MovingGraphWallFiniteEndpointActual}{direct_physical_minimum},
 \lean{MovingGraphWallFiniteEndpointDirect}{direct_physical_no_exit}).
@@ -4966,11 +5013,23 @@ at fixed sufficiently large cap. The planar comparison on each
 proper prefix supplies this compactness. Subtracting the midpoint
 of the magnetic traces makes the comparison bounds depend on a
 common half-jump bound $U_0$. The free estimate uses
-$V=O(U_0 C_{\rm sh})$. Thus at fixed kinetic data and $U_0$ the
-work budget can be chosen before the winding
+$V=O(U_0 C_{\rm sh})$
 (\lean{MovingGraphRelSpatialStabilityPeakExtract}{stopped_resolved},
-\lean{MovingGraphRelSpatialStabilityPeakElectric}{launch_work},
-\lean{MovingGraphRelSpatialStabilityPeakLaw}{work_law}).
+\lean{MovingGraphRelSpatialStabilityPeakElectric}{launch_work}).
+
+To choose the budget before the scattering coefficients, compare
+the angular contributions on the two translated cones. On each
+fixed momentum ball the angular operator on the normal multiplier
+is bounded by $C_\alpha/|p|^2$, integrable in three dimensions.
+Truncate this majorant at height $H$. The tail against the
+phase ceiling costs arbitrarily little. The bounded part costs
+at most $H$ times the measured phase difference. Thus the error
+threshold may depend on $\alpha$ through $H$, while the additive
+constant $Z$ and the work budget do not
+(\lean{MovingGraphRelSpatialStabilityPeakTruncate}{split_multiplier},
+\lean{MovingGraphRelSpatialStabilityPeakAngularPair}{angular_pair},
+\lean{MovingGraphRelSpatialStabilityPeakUniformResponse}{uniform_response},
+\lean{MovingGraphRelSpatialStabilityPeakUniformLaw}{uniform_work}).
 
 \emph{One jump bound for arbitrarily large amplitude.}
 At amplitude $\lambda$ the inner reference jump is
@@ -8159,9 +8218,9 @@ be included in the winding threshold before $h$ is known
 \lean{MovingGraphRelPeaksDevice}{GraphMetric.ten_second_ranges}).
 
 \paragraph{Instantaneous current on every central section.}\label{sharppeak}
-For every choice of the six $\alpha_i\ge0$, take the kinetic
-data before the winding as above. One launch tolerance and scale
-threshold now suffice for \emph{all} $0<u\le1$ in the last display.
+For each setting, even with vanishing rates, one launch tolerance
+and scale threshold suffice for \emph{all} $0<u\le1$ in the last
+display. The winding is common to the settings.
 For each run there is $0\le I_*<\delta|I_{\rm link}|$ such that
 for every $|s|<c_0$ and $0\le t\le v\le10$,
 \[
@@ -8223,37 +8282,50 @@ the measured currents. The grey radiation tests are separate
 \lean{MovingGraphRelUnifiedInstruments}{instruments_of_metered},
 \lean{MovingGraphRelUnifiedProof}{SurveyPerformance.unified}).
 
-\emph{Two orders of choice.}
-Fix the bulk profiles and use their bounds to choose $P_0,N,Q$
-for all radial sensors. At fixed positive permittivity the common
-jump estimate gives $X,A$ as on p.~\pageref{pathwork} for all
-nonnegative rates, with values depending on the rates. Thus one
-has a density bound $K_A$ before choosing the winding. At any time
-the collar area estimate on p.~\pageref{sharptransfer} bounds the
-integral of absolute transverse current on almost every plane by
-$C K_A\ell$. Averaging in offset gives the same bound on every
-slab mean however small its width. Choose the amplitude past this
-threshold and the earlier ones for the other readings
-(\lean{MovingGraphRelSpatialStabilityPeakData}{preset},
+\emph{A common winding and momentum bound.}
+The calibrated zones start with the same species laws up to
+density. Fuel profiles stay below their initial values. For the other species
+the bounded reaction and reset gains give a common upper bound
+on the time derivative, nonpositive beyond a fixed momentum
+radius. Integration gives common phase and support bounds for
+both homogeneous histories over the whole fit interval. Hence
+we may use one $P_0=Q$ and one source bound $N$
+(\lean{MovingGraphRelSpatialStabilityPeakZoneInitial}{all_proportional},
+\lean{MovingGraphRelSpatialStabilityPeakZoneFuel}{fuel_bound},
+\lean{MovingGraphRelSpatialStabilityPeakZoneCover}{uniform_cover},
+\lean{MovingGraphRelSpatialStabilityPeakZonePreset}{zone_preset}).
+
+At fixed permittivity the common jump estimate now gives one
+work allowance $X$ and momentum bound $A$ as on
+p.~\pageref{pathwork}, even for unbounded choices of the six
+coefficients. At any time the collar area estimate on
+p.~\pageref{sharptransfer} bounds the integral of absolute
+transverse current on almost every plane by $C K_A\ell$.
+Averaging gives the same bound on every slab mean. Thus we
+may choose the winding above all the current thresholds
+before the profiles and rates
+(\lean{MovingGraphRelSpatialStabilityPeakZonePrice}{zone_work},
 \lean{MovingGraphRelSpatialStabilityPeakPlanes}{observation_plane},
-\lean{MovingGraphRelSpatialStabilityPeakSlabs}{physical_slab},
-\lean{MovingGraphRelSpatialStabilityPeakAllSlabs}{physical_widths}).
+\lean{MovingGraphRelSpatialStabilityPeakAllSlabs}{physical_widths},
+\lean{MovingGraphRelSpatialStabilityPeakZoneDevice}{GraphMetric.ten_second_all_zones}).
 
-For positive charged rates the argument below removes $K_A$ from
-the amplitude threshold. The neutron term vanishes in both the
-absolute charge count and the signed current. Thus the winding can
-be chosen independently of the profiles and rates. In either order
-raise the cutoff past the work and continuation thresholds, intersect
-launch tolerances and increase dilation. The measured runs satisfy
-the work bound on the approximating tail and the momentum bound
-almost everywhere at every time. The spatial support radius,
-cutoff and scale thresholds may depend on the device
-(\lean{MovingGraphRelSpatialStabilityPeakMeasuredRates}{MeasuredRates},
-\lean{MovingGraphRelSpatialStabilityPeakChargedFamily}{ChargedSupport},
-\lean{MovingGraphRelSpatialStabilityPeakChargedWidths}{charged_widths}).
+At fixed scale the initial distributions and fields are the
+same for all zone choices. Use one spatial support radius in
+reference units. For $0\le\alpha_i\le M$, the angular bound
+above uses one constant on the comparison ball. The resulting
+field bound precedes the stopping cutoff. Every sufficiently
+large cutoff and admissible radial sensor with outer radius at
+least that cutoff serve the whole family. The launch tolerance
+and dilation threshold may still depend on the setting
+(\lean{MovingGraphRelSpatialStabilityPeakCommonLaunch}{common_data},
+\lean{MovingGraphRelSpatialStabilityPeakBoxOperator}{operator_for_box},
+\lean{MovingGraphRelSpatialStabilityPeakCommonPrior}{StoppedRun.common_prior},
+\lean{MovingGraphRelSpatialStabilityPeakCommonReadings}{KineticFamily.observe}).
 
-\emph{Passing from one width to every smaller width.}
-It suffices to prove the instantaneous inventory estimate for
+\emph{A local estimate with positive charged scattering.}
+For continuity of the kinetic readings we need a different
+argument. Assume $\alpha_i>0$ for the five charged species.
+We first show the instantaneous inventory estimate for
 all sufficiently small half-widths $b$ with coefficient depending only
 on $R,K$. Treat each charged species separately. Insert a smooth momentum cutoff
 vanishing for $|p_x|\le2a$ and equal to one on the momentum ball
