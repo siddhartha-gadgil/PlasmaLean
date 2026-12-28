@@ -814,6 +814,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossRoundExposure
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarPeriods
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticJoint
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticEnvelope
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4757,3 +4758,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticCone.ray
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticEnvelope.backwards
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.magnetic_envelope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.core_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.signed_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.launch_nonzero
