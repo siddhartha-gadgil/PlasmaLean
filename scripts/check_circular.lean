@@ -860,6 +860,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarColumnPair
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossWindowsResolved
 import PlasmaLean.Design.CircularMovingGraphRelPolarCover
 import PlasmaLean.Design.CircularMovingGraphRelPolarCoils
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarTubePair
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4968,3 +4969,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.trace_polar
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.polar_coils
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.polar_devices
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Growing.torus_columns
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.PhysicalFace.coarea
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.torus_integral
