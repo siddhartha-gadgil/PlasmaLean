@@ -697,6 +697,10 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRun
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyReactionSample
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyGradient
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyStrong
+import PlasmaLean.Design.CircularMovingGraphRelColumnWedgePacketSpherical
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRotateStage
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyLaunch
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyFirst
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4036,3 +4040,18 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.error_split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.pair_split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.eventually_comparison
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Packet.spherical_plus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.annular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.stream
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.lap_pull
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.grad_pull
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.total_le
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.launch_iterated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.inner_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.outer_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Dynamics.operators
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Dynamics.dual_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Tests.split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Dynamics.form_tendsto
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.price
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Prefix.fixed
