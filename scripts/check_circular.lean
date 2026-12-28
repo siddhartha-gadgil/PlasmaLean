@@ -895,6 +895,7 @@ import PlasmaLean.Design.CircularMovingGraphRelTangentColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeSimultaneous
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupInterior
 import PlasmaLean.Design.CircularMovingGraphRelTangentFluxAction
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupStrong
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5112,3 +5113,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Flux.gate_interval
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Flux.action_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Flux.action_off
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.strong
