@@ -758,6 +758,7 @@ import PlasmaLean.Design.CircularMovingGraphRelOperationUniform
 import PlasmaLean.Design.CircularMovingGraphRelEveryGaussRun
 import PlasmaLean.Design.CircularMovingGraphRelOperationComplete
 import PlasmaLean.Design.CircularMovingGraphRelOperationMicroscopic
+import PlasmaLean.Design.CircularMovingGraphRelSpatialOperating
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4270,3 +4271,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.agreement
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.microscopic_local
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.microscopic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.plant
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.serves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteBurn.operating
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.launch_jumps
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.operating_wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_operating
