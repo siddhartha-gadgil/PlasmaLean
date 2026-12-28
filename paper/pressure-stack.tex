@@ -4969,7 +4969,8 @@ For speed $v<1$, source bound $B$ and planar error $\eta$, the cost
 $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$, then
 width $h$ given $B(\eta)$, then bulk tolerance.
 
-The Lean proof replaces (M28) by a bound on high momentum mass. The planar
+Lean replaces (M28) by a bound on high momentum mass
+(\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fdd093f74882f22d5772919dcfbbd13bfdcea353/notes/theory/circular-momentum-tail.md}{N-474}). The planar
 support radius $P_*$ is independent of $L$ and $Z$
 (\lean{MovingGraphRelDiscrepancyLowPhase}{Coordinates.low_phase}).
 Fix $L\ge P_*$ and a threshold $A\ge P_*$. On each strict prefix
@@ -5234,10 +5235,13 @@ Finite propagation glues local Maxwell fields
 (\lean{MovingGraphRelProductLimitFieldOverlap}{FieldData.overlap}).
 On the support the unrestricted laws hold almost everywhere
 (\lean{MovingGraphRelRetardedWhole}{GlobalDynamics.whole}).
-For $0<T<S$ and compact $C^2$ tests vanishing at $T$,
-\lean{MovingGraphRelCapDynamics}{LocalDynamics} gives
+The initial weak law specifies terminal traces almost everywhere.
+The common phase bounds and continuity of the integrated right side
+give one jointly measurable cell representative at all times, retaining
+the fuel and support bounds (\lean{MovingGraphRelEveryTrace}{WholePulse.every}).
+For every $T\in[0,S]$ and compact $C^2$ test,
 \[
- 0=\langle f_0,\phi(0)\rangle+
+ \langle f(T),\phi(T)\rangle=\langle f_0,\phi(0)\rangle+
  \int_0^T\!\left[\langle f,(\partial_t+v\cdot\nabla_x+
  q(E+v\times B)\cdot\nabla_p+\nu\Delta_{\mathbb S^2})\phi\rangle
  +\langle\mathcal C(f),\phi\rangle\right]dt .
@@ -5248,12 +5252,25 @@ give the spherical Laplacian with an integrable majorant at zero.
 Strong local field convergence controls the Lorentz term
 (\lean{MovingGraphRelAngularLimitWeak}{weak_angular},
 \lean{MovingGraphRelCapTransportWeak}{weak_stream}).
-For almost every $T$ general tests give the same formula with
-$\langle f(T),\phi(T)\rangle$ on the left
-(\lean{MovingGraphRelRetardedWhole}{WholePulse}).
-At fixed cap a bounded launch discrepancy in a strip of width $d$
-costs $O(d+h)$ at kernel radius $h$ (\lean{MovingGraphRelRetardedStripInitial}{initial_uniform}).
-The spatial performance transfer in SI units remains open in Lean.
+
+\paragraph{From the solution to measurements.}
+At fixed cap and sufficiently large dilation,
+\lean{MovingGraphRelSpatialMeasured}{CompleteRun.observed} gives
+uniformly bounded field representatives agreeing almost everywhere in
+space at every time on the measurement region.
+Testing the reconstructed slices against smooth momentum functions
+and compact spatial tests gives balances between arbitrary times
+(\lean{MovingGraphRelSpatialEquation}{Linked.equation}).
+With matching phase and source profiles and the SI charge scale,
+\lean{MovingGraphRelOperationUniform}{Operation.spatial} supplies the
+four thermal equations with their sources and uniform bounds, including
+event, deposition and extraction rates.
+\lean{MovingGraphRelEveryGaussRun}{CompleteRun.system_gauss}
+counts all five charged populations, including fast helium.
+\lean{MovingGraphRelOperationScale}{Local.si} transports locality under
+rescaling. The SI performance argument still needs the actual launch,
+exterior vacuum and agreement with each homogeneous zone away from
+the two interface strips at every time, together with matching homogeneous powers.
 In the separate paper model with cooling and isolated storage the
 $O(t/\Lambda)$ error preserves both gains above $16$ for large $\Lambda$.
 The weak solution alone implies neither electrical gain nor stability
