@@ -8595,7 +8595,7 @@ The targeted rebuild checked 15 modules with warnings treated as errors. The axi
 
 ### 28 December 2026 — Synchronize relative conduction with the measured pulse on one device
 
-[The common setting theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialConductionScenarios.lean) selects one winding for any fixed positive permittivity and desired section current ratio. For each finite menu it gives common scales for signed all-cut transport, six-species population comparisons and absolute conduction averages with one measured history per profile. A continuous displacement representative has a Lipschitz bound for the band and one selected cut. This is not a pointwise current bound on every section.
+[The common setting theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialConductionScenarios.lean) selects one winding for any fixed positive permittivity and desired section current ratio. For each finite menu it gives common scales for signed all-cut transport, six-species population comparisons and absolute conduction averages with one measured history per profile. The band mean has a Lipschitz bound. On one selected cut the absolutely continuous representative has increments bounded by ten times the allowed current. This is not a pointwise current bound on every section.
 
 The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 47,459 project declarations across 5,345 modules.
 
@@ -8604,6 +8604,12 @@ The targeted rebuild checked 4 modules with warnings treated as errors. The axio
 [The angular flux theorem](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossScenarios.lean) uses the unique homogeneous momentum measure on an open neighbourhood of each marked torus to integrate absolute microscopic normal speeds. The full-pulse gross particle fractions and laboratory heat per initial electron scale as fixed coefficients divided by physical dilation. They bound each time subset and can be made arbitrarily small on the same runs as the signed all-cut estimates.
 
 The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 47,576 project declarations across 5,355 modules.
+
+### 28 December 2026 — Retain an open tube of high magnetic field on the synchronized device
+
+[The magnetic extension](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialConductionMagnetic.lean) retains a core strength witness from the winding construction. At any positive fixed permittivity the selected device can beat any prescribed field floor throughout a positive-volume open tube on the full interval, while meeting the same relative conduction and population estimates. This permits an independent test of the cooling model.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 47,596 project declarations across 5,359 modules.
 
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 

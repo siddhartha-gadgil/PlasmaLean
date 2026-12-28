@@ -797,6 +797,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialNetScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionFraction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagnetic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4671,3 +4672,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.exact_totals
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gross_limited
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_gross_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.high_strength_devices
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.high
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_magnetic_conduction
