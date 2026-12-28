@@ -971,6 +971,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFinitePhysicalFields
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpointDirect
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUniformDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakBoxDevice
+import PlasmaLean.Design.CircularMovingGraphWallFiniteMaterial
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5388,3 +5389,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.direct_physical_no_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_uniform_rates
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_common_observers
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.Fdot_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.kinetic_nonneg
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Material.power_integrable
