@@ -4572,6 +4572,109 @@ for every $p>q>0$. At the operating pressures
 \lean{MovingGraphWallVariationFamily}{coil_wall_variation_retained}
 includes both homogeneous histories.
 
+\paragraph{A minimum for finite changes of both interfaces.}
+Use the fixed wall of the corrected equilibrium at reference scale.
+For the two continuous periodic normal heights $f_j$ in the
+interface labels set
+\[
+ N_s(f)=\sum_{k\in\Z^2}(1+|k_1|+|k_2|)^s|\widehat f(k)|,\qquad
+ \epsilon=\sum_j N_7(f_j),\quad D=\sum_j\int f_j^2\,\dd S_j .
+\]
+Here $\dd S_j$ uses the reference area factors. Write $\mathcal H$
+for the sum of the two squared half-order Fourier norms with the
+area and clock weights of Section~\ref{wallfourier}
+(\lean{MovingGraphWallSmall}{loadHalf}).
+
+\begin{proposition}[Ideal potential energy]\label{finitewallminimum}
+For sufficiently small $\epsilon$ there is a $C^2$ diffeomorphism
+$\Phi=I+V$ fixing the exterior of the vessel and realizing both
+normal graphs. Set $J=\det D\Phi>0$. Fix any $\gamma>1$ after choosing this chart.
+
+In each of the three regions let $B+U$ be the magnetic field
+pulled back as a flux, with $B$ the equilibrium field and
+$U\in L^2$. Require $U$ orthogonal to every $C^1$ test field
+defined near the closure and curl-free on the region. In the
+vacuum require orthogonality only for tests curl-free on a
+neighbourhood of the closure. In each plasma cell of pressure $p$
+take relative mass $n\ge0$ in $L^1\cap L^\gamma$ of mean one
+in reference volume.
+
+Write $\mathcal E$ for $2\mu$ times the potential energy and set
+\[
+ \begin{aligned}
+ \mathcal E&=\sum\int\left\{\frac{|D\Phi(B+U)|^2}{J}
+                 +\frac{2\mu p}{\gamma-1}J(n/J)^\gamma\right\},\\
+ M&=\sum\int|U+\nabla\times(V\times B)|^2,\\
+ T&=\sum\int\frac{2\mu p}{\gamma-1}
+          \{J(n/J)^\gamma-J-\gamma(n-J)\}.
+ \end{aligned}
+\]
+Integrate over the reference regions, omitting thermal terms
+in vacuum. With $\mathcal E_0$ the value at $V=U=0$, $n=1$,
+\[
+ \mathcal E-\mathcal E_0\ge M/4+D/2+T,\qquad T\ge0,\qquad
+ \mathcal H\le C M .
+\]
+\end{proposition}
+
+\begin{proof}
+Lift the two heights in patches missing the other face and the
+wall. The $C^1$ size $h$ of $V$ is at most $C\sum_j N_1(f_j)$.
+For $R_k=1+|k_1|+|k_2|$, interpolation gives
+\[
+ N_1(f)^3\le N_7(f)\sum_k|\widehat f(k)|^2\sum_k R_k^{-4}.
+\]
+Indeed interpolate first between orders $4,-2$, then between
+$7,1$ to bound the order-four term, and use Cauchy--Schwarz
+at order $-2$. Hence $h^3\le C\epsilon D$. Small $h$ gives a
+global diffeomorphism by contraction and the inverse function
+theorem
+(\lean{MovingGraphWallFiniteLiftInterpolation}{Regular.interpolate},
+\lean{MovingGraphWallFiniteLift}{FiniteLift.pair},
+\lean{MovingGraphWallFiniteChart}{charts}).
+
+The magnetic increments need no smallness. Use the supporting plane
+\[
+ |Y|^2/J\ge 2Z\cdot Y-J|Z|^2,\qquad
+ Y=D\Phi(B+U),\quad Z=B+U+DV\,B-(\operatorname{div}V)B .
+\]
+Subtract the thermal tangent, leaving $T\ge0$ by convexity.
+Mass conservation removes the term linear in $n-1$. The cross
+pairings of $U$ with $B$ and $\nabla(B\cdot V)$ vanish by the
+flux constraints. Since $J-1-\operatorname{div}V=O(h^2)$ and
+$Z-B=U+\nabla\times(V\times B)+(DB)V$, the terms beyond second
+order are bounded below after integration by $-C(hM+h^3)$
+(\lean{MovingGraphWallFiniteEnergy}{tangent},
+\lean{MovingGraphWallFinitePairing}{Nonlinear.lower},
+\lean{MovingGraphWallFiniteRemainder}{Bounds.error_bound},
+\lean{MovingGraphWallFiniteIntegral}{region}).
+
+The first variations cancel by pressure balance. The response
+in $M$ has the same closed-test pairings as the frozen field
+variation. Thus the wall estimate gives $\mathcal H\le CM$ and
+bounds $M$ plus the curvature terms below by $M/2+D$.
+As $h=O(\epsilon)$ and $h^3\le C\epsilon D$, taking $\epsilon$
+small bounds the error cost by $M/4+D/2$
+(\lean{MovingGraphWallSign}{WallLower},
+\lean{MovingGraphWallFiniteTrial}{Trial.estimate},
+\lean{MovingGraphWallFiniteSum}{summed},
+\lean{MovingGraphWallFiniteCoercive}{Nonlinear.coercive}).
+\end{proof}
+
+The reference trial attains equality. The class includes independent
+material slips in the two cells. Before applying $\Phi$, move
+each cell onto itself by a $C^2$ path from the identity with
+positive endpoint Jacobian. Transport flux and mass. Differentiating
+the pairing with a closed test leaves a gradient paired with the
+tangent solenoidal field, hence zero
+(\lean{MovingGraphWallFiniteAdvection}{MaterialPath.cells},
+\lean{MovingGraphWallFiniteAdmissible}{Trial.advected},
+\lean{MovingGraphWallFiniteAdmissible}{Trial.attained}).
+This estimate applies to the reference device of the pulse
+(\lean{MovingGraphWallFiniteDevice}{Device.coercive}).
+The kinetic evolution after release obeys different equations.
+
+\paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
 $L^3$ for the quadratic form including the vacuum minimum
 (\lean{MovingGraphWallScaleForm}{quadratic_scale}).
