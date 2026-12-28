@@ -760,6 +760,8 @@ import PlasmaLean.Design.CircularMovingGraphRelOperationComplete
 import PlasmaLean.Design.CircularMovingGraphRelOperationMicroscopic
 import PlasmaLean.Design.CircularMovingGraphRelSpatialOperating
 import PlasmaLean.Design.CircularMovingGraphRelSpatialQuantified
+import PlasmaLean.Design.CircularMovingGraphRelEveryEnergyRegular
+import PlasmaLean.Design.CircularMovingGraphRelSpatialCanonicalWall
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4299,3 +4301,28 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.magnetic_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OperatingWall.quantified
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_quantified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.particle_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.particle_finite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.removed_finite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.energy_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.energy_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.energy_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.EnergyBalance.window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Every.EnergyBalance.regularity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LaunchCap.region_indicator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LaunchCap.field_measurable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LaunchCap.Bounds.field
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.canonical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.canonical_every
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.canonical_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CompleteRun.canonical_operation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Canonical.restrict
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Canonical.magnetic_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalTransfer.measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalAt.surjective
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalAt.observation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalPulse.quantified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.QuantifiedPulse.canonical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CanonicalWall.quantified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.QuantifiedWall.canonical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_canonical
