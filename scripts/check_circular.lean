@@ -712,6 +712,11 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorKernel
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedVertex
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedSky
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyTubePrefix
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorPulse
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedBill
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyMaxwell
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyWave
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyIdentify
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4095,3 +4100,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.Across.inputs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Prefix.tube
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.dynamics_of_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Exterior.phase_cone
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.m25
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Data.budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.wave_cancel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Packet.laws_of_inputs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Column.Change.Wedge.Packet.vanish_of_inputs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.Across.vanish
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rotate.Tube.zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Comparison.Prefix.identify
