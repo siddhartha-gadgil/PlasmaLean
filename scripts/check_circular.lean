@@ -832,6 +832,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarDrive
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockDuration
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSelected
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarAveraged
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityResolved
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityYield
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4852,3 +4854,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_nonzero
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_cut_exists
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.current_cut_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Through.both
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Squared.every
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.AtTime.cells
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.observable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.events
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.yield_error
