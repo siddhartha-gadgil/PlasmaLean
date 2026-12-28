@@ -881,6 +881,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorReal
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinPaired
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityCentral
 import PlasmaLean.Design.CircularMovingGraphRelTemporalDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorFlat
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5056,3 +5057,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.response
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.window_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.memory_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.Prepared.angular_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.normal_flux_zero
