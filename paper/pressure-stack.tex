@@ -4721,10 +4721,23 @@ has finite volume and contains all sampled balls. Then
 for $\|K\|_1=1$, $d>0$, including the doubled kernel.
 Discard $t-s<d$ at cost $4\pi TBd$. Elsewhere polar coordinates
 cost at most $d^{-2}$ and the clock $t-|x-\gamma(t)|$ has inverse
-Lipschitz constant at most $(1-v)^{-1}$. A work budget uniform in winding
-amplitude for the full electric field remains open
+Lipschitz constant at most $(1-v)^{-1}$
 (\lean{MovingGraphRelSpatialStabilityPeakTransfer}{trace_quantitative},
 \lean{MovingGraphRelSpatialStabilityPeakSensor}{scan_path}).
+
+For the smoothed pulse with the preceding caps, solenoidal
+initial data and smoothing radius at most one, compare each
+path with a translate of work at most $B_0$ up to $\tau$.
+Suppose a bounded majorant of both momentum tails above a fixed
+launch radius, the field differences and the phase $L^1_p$
+difference has sufficiently small integral on
+$[0,\tau]\times B(\gamma(0),2\tau+3)$. With free electric field
+bounded by $V$, the cone estimate gives a work budget
+$B_0+\tau(2V+Z)+1$. The error threshold may depend on $v$,
+the winding and stopping cap, while $Z$ is independent of all
+three. Finding the translates and controlling $V$ uniformly remain
+open (\lean{MovingGraphRelRetardedTailBudget}{Tail.Budget},
+\lean{MovingGraphRelSpatialStabilityPeakIntegrated}{path_price}).
 
 For the angular laws of N-471, \S\S1,12, that note obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
@@ -6838,11 +6851,17 @@ Split it by copy. Extend to Borel multipliers by
 \lean{MovingGraphRelSpatialGrossTreeCouplingSlab}{Forward.slab},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSupport}{Forward.supported}).
 
-For the measured system define $A$ by initial stock plus births,
-$B$ by final stock plus removals, and $M$ by occupation
-(\lean{MovingGraphRelSpatialGrossTreeCouplingSources}{Kinetic.incoming}).
-Realizing this coupling there and conditioning the same trajectory
-on its past remain open.
+This applies on each subinterval of the measured pulse, separately
+for each thermal species with nonnegative scattering. Take $A$ to
+be initial stock plus births, $B$ final stock plus removals and
+$M$ occupation in time, position and momentum. Splitting the
+source into positive and negative parts gives the forward equation
+above for smooth tensor tests. One pair $P,Q$ works for all tests
+and input weights on that interval. A common path law realizing
+these conditional balances across intervals remains open
+(\lean{MovingGraphRelSpatialGrossTreeCouplingSources}{Kinetic.incoming},
+\lean{MovingGraphRelSpatialGrossTreeCouplingMeasured}{Kinetic.forward},
+\lean{MovingGraphRelSpatialGrossTreeCouplingRecord}{Record.kinetic_slab}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7522,15 +7541,11 @@ required $L$ can itself depend on $\lambda$
 (\lean{MovingGraphRelSectionRecovery}{TimeControl.recovery},
 \lean{MovingGraphRelSectionThreshold}{Sections.currents}).
 
-For singular angular rates a common work budget on the smoothed
-approximants gives a sharper test. Require the path and speed
-bounds on p.~\pageref{pathwork} eventually along the approximating
-sequence, with $P=\max(P_0,Q)$ and a common $v,W$. Weak closure,
-then continuity of tested moments, transfers the resulting cap
-$L_*$ to each measured time. Under the amplitude condition above
-with $K_{L_*}$, the fraction bound holds for $J_s$ at every central
-offset and interior time, and for $I_s$ at every time and almost
-every central offset
+For singular angular rates, if the smoothed approximants eventually
+meet the path and speed bounds on p.~\pageref{pathwork} with
+$P=\max(P_0,Q)$ and common $v,W$, weak closure and continuity of
+tested moments allow $L_*$ in place of $L$. The positive scattering
+argument below avoids this additional work hypothesis
 (\lean{MovingGraphRelSpatialStabilityPeakPulse}{Works},
 \lean{MovingGraphRelSpatialStabilityPeakTrace}{Works.closed},
 \lean{MovingGraphRelSpatialStabilityPeakCeiling}{physical_currents},
@@ -7618,11 +7633,9 @@ scales every metered run within it satisfies
 This controls every measurable modulation of magnitude at most one
 and, for $H>0$, bounds the time above current magnitude $H$ by
 $\gamma|I_{\rm link}|/H$. The absolute value is taken after spatial
-integration. The offset is fixed through time. The same device
-admits the neutral surveys on p.~\pageref{neutralrefinement} and
-the grey radiation tests. The prepared runs can retain the
-fixed-width readings and signed cubic signals, with the
-probe-dependent thresholds on p.~\pageref{weakmeridian}
+integration. The offset is fixed through time. The fixed-width
+readings and signed cubic signals persist with the probe-dependent
+thresholds on p.~\pageref{weakmeridian}
 (\lean{MovingGraphRelBandsDevice}{GraphMetric.ten_second_prescribed},
 \lean{MovingGraphRelBandsDevice}{Device.NeutralTransport.all_surveys},
 \lean{MovingGraphRelMeridianSharpPrepared}{Opening.Prescribed}).
@@ -7674,9 +7687,9 @@ to take $\lambda>B_0c_0 d\mu_* /(2\pi r_0^2\gamma)$
 \lean{MovingGraphRelMeridianSharpBudget}{TimeControl.small_budget}).
 
 \emph{All resolved widths at once.}
-Keep this winding and choose any $0<h\le1$. The preparation
-tolerance and dilation threshold may now depend on $h$.
-Simultaneously for all runs as above,
+For nonnegative scattering coefficients keep this winding and
+choose $0<h\le1$. The tolerance and scale threshold may depend on
+$h$. Simultaneously for all runs as above,
 \[
  \frac{c_0^2}{2u}\int_{|y-z|\le u}|j_{t,y}(c_0 x)|\,\dd x
  < \delta|I_{\rm link}|
@@ -7695,67 +7708,111 @@ be included in the winding threshold before $h$ is known
 \lean{MovingGraphRelPeaksRanges}{Protected.resolved},
 \lean{MovingGraphRelPeaksDevice}{GraphMetric.ten_second_ranges}).
 
-\emph{Peak criterion.}
-For $|J_s(t)|\le K$ on $0<t<10$, $K\ge0$, the following is
-necessary and sufficient. For almost every $t$ and each $\xi>0$
-there must be arbitrarily close $v>t$, and for each such $v$
-arbitrarily small $b>0$, with
+\paragraph{Instantaneous current on every central section.}\label{sharppeak}
+If all six $\alpha_i>0$, the same device admits one launch
+tolerance and scale threshold per preparation for \emph{all}
+$0<u\le1$ in the last display. For each run there is also one
+$0\le I_*<\delta|I_{\rm link}|$ such that, for every $|s|<c_0$
+and $0\le t\le v\le10$,
 \[
- \left|\frac1{2b}\int_{s-b}^{s+b}\int_t^v I_y(a)\,\dd a\,\dd y\right|
- \le(K+\xi)(v-t).
+ |J_s(t)|\le I_*,\qquad
+ |\Phi^\sharp_s(t)-\Phi^\sharp_s(v)|\le I_*(v-t).
 \]
-Pass first to zero width and then differentiate the displacement.
-An almost everywhere bound makes the primitive $K$-Lipschitz,
-giving the bound wherever differentiable. The converse uses the
-slack $\xi$. A sufficient absolute slab bound on these intervals
-is $K(v-t)/c_0^2$ in model coordinates. The full-pulse estimate
-gives no such time factor
-(\lean{MovingGraphRelMeridianSharpPeak}{Law.peak_iff},
-\lean{MovingGraphRelMeridianSharpLocal}{peak_from_slabs}).
+The second inequality controls actual signed transfer regardless
+of the derivative convention. At each prescribed $t$ we also have
+$|I_s(t)|\le I_*$ for almost every $s$ in the band. The exceptional
+offsets may depend on $t$. Continuity of a common current
+representative in offset and time remains open
+(\lean{MovingGraphRelResolutionsDevice}{GraphMetric.ten_second_peak},
+\lean{MovingGraphRelPeaksBudget}{PeakReadings}).
 
-Suppose for strictly positive angular coefficients the local
-inventory estimate holds along every growing prepared sequence
-for arbitrary half-widths $h_n\to0$, $h_n>0$, with a bound
-depending only on $R,K$ after division by $h_n$. This is the open hypothesis
-\lean{MovingGraphRelPeaksNarrow}{NarrowStock}. The preceding
-diagonal argument then covers all $0<u\le1$ simultaneously.
-Integration supplies the missing time factor. Differentiation
-in offset at fixed time bounds the kinetic reading. Thus one
-could obtain $|J_s(t)|<\delta|I_{\rm link}|$ on every central cut
-throughout the pulse, and the same for $I_s(t)$ at each time for
-almost every cut
-(\lean{MovingGraphRelPeaksInterval}{peak_from_rates},
-\lean{MovingGraphRelPeaksKinetic}{kinetic_from_rates},
-\lean{MovingGraphRelPeaksReduction}{GraphMetric.ten_second_peak_of_narrow}).
+These conclusions concern prepared metered runs with radial sensors,
+sufficiently large momentum cap and exact homogeneous or vacuum
+histories almost everywhere outside both $13c_0$ collars at each
+time. They include canonical launches. The broader neutral surveys on
+p.~\pageref{neutralrefinement} and the grey radiation tests are
+separate conclusions on the same device
+(\lean{MovingGraphRelSpatialConductionPlanarPrepared}{Opening.Prepared},
+\lean{MovingGraphRelSpatialMeter}{MeteredRun},
+\lean{MovingGraphRelPeaksCanonical}{PeakPrescribed}).
 
-For a species with $\alpha>0$ introduce a smooth momentum
-cutoff vanishing for $|p_x|\le2a$, $a>0$.
-On its support use the backward Gaussian
+\emph{Passing from one width to every smaller width.}
+It suffices to prove the instantaneous inventory estimate for
+all sufficiently small half-widths $b$ with coefficient depending only
+on $R,K$. Work species by species. Insert a smooth momentum cutoff
+vanishing for $|p_x|\le2a$ and equal to one on the momentum ball
+for $|p_x|\ge4a$. Choose $a>0$ small enough that the missing
+absolute charge in $U_R(z,b)$ is at most $b$, using the phase
+bound and the vanishing volume of the excluded momentum strip.
+Use a spatial cutoff equal to one on $B_R$ and supported in
+$B_{R+1}$ (\lean{MovingGraphRelMeridianSharpHeatOmit}{choose_gate},
+\lean{MovingGraphRelMeridianSharpHeatEndpoint}{stock_sample}).
+
+Pair the measured species with the product of these cutoffs and
+the backward Gaussian, writing $F_z(t)$ for the pairing. On the
+momentum cutoff support the Gaussian is
 \[
  u^{-1/2}e^{-(y-z+sV_y)^2/(4u)},\qquad
- u=b^2+\frac{\alpha s^3}{3|p|^3}\sum_i(\Omega_i V_y)^2,
- \qquad s=T-t\in(0,1].
+ u=b^2+\frac{\alpha_i s^3}{3|p|^3}\sum_j(\Omega_j V_y)^2,
+ \qquad s=T-t\in[0,1].
 \]
-Here $b>0$ and $\Omega_i$ are the momentum rotations. The $u$
-derivative equals the second $y$ derivative. Thus the time derivative
-cancels the leading angular term. With bounded momentum and force
-and a fixed spatial cutoff, the generator applied to this test
-during the pulse is bounded by $Cs^{-1/2}$ times an envelope of
-uniformly bounded $y$-integral, independently of $b$
+The $u$ derivative equals the second $y$ derivative, so the time
+derivative cancels the leading angular term. For $s>0$ the
+generator is bounded by $Cs^{-1/2}$ times an envelope of bounded
+$y$-integral. With the field bound at fixed cap the measured equation
+gives $|F_z(T)-F_z(t)|\le C'\sqrt{s}$ uniformly in $b,z,T$ and
+spatial translation
 (\lean{MovingGraphRelMeridianSharpHeatCancellation}{packet_residual},
 \lean{MovingGraphRelMeridianSharpHeatBound}{generator_bound},
-\lean{MovingGraphRelMeridianSharpHeatEnvelope}{envelope_mass}).
-Under a uniform acceleration bound, testing the measured equation
-and integrating gives $|F(T)-F(t)|\le C\sqrt{s}$ for the pairing
-$F$ with this moving test, uniformly in final width, offset and
-spatial translation. For launch error at most one, twice the sum
-of the two initial momentum densities majorizes the launch, with
-mass at most four per species. This bounds $F(0)$. Controlling
-the earlier pairing for later windows and removing the momentum
-cutoff remain open
-(\lean{MovingGraphRelMeridianSharpHeatDuhamel}{Heat.comparison},
-\lean{MovingGraphRelMeridianSharpHeatInitial}{launch_majorant},
-\lean{MovingGraphRelMeridianSharpHeatLaunch}{Heat.launched}).
+\lean{MovingGraphRelMeridianSharpHeatEnvelope}{envelope_mass},
+\lean{MovingGraphRelMeridianSharpHeatDuhamel}{Heat.comparison}).
+
+Choose a lag $\sigma\in(0,1]$ so the error is at most $1/4$.
+For $T\le\sigma$ compare to launch. Twice the sum of the two
+initial momentum profiles dominates the launch and has mass at
+most four per species. For $T>\sigma$, positive angular diffusion
+gives $u\ge c\sigma^3$ on the cutoff support at $T-\sigma$. Thus
+$F_z(T-\sigma)$ is Lipschitz in $z$ uniformly in $b$. Choose
+$h>0$ so its variation over distance $h$ is at most $1/2$.
+Returning to $T$, the reading weighted by absolute charge is
+therefore either bounded by a constant depending only on $R$ or
+at most two above every neighbouring reading within $h$
+(\lean{MovingGraphRelMeridianSharpHeatInitial}{launch_majorant},
+\lean{MovingGraphRelMeridianSharpHeatLaunch}{Heat.launched},
+\lean{MovingGraphRelMeridianSharpHeatLagShift}{lag_shift},
+\lean{MovingGraphRelMeridianSharpHeatControl}{Heat.control}).
+
+Average the neighbours over $[z-h/2,z+h/2]$. The fixed-width
+estimate on $U_{R+1}(z,h)$ and the Gaussian mass bound control
+the contribution from this patch. Outside it the averaged kernel
+is at most $16b/h^2$, so the remaining contribution is at most
+one for sufficiently small $b$. At $T$ the kernel on $U_R(z,b)$
+is at least $e^{-1/4}/b$. Restoring the omitted charge and summing
+gives the desired bound $bC(R,K)$. The cutoff, lag, widths and
+scale threshold can depend on the preparation, including field
+strength, momentum cap and scattering rates. These dependencies
+drop out of $C(R,K)$
+(\lean{MovingGraphRelMeridianSharpHeatAverage}{sample_upper},
+\lean{MovingGraphRelMeridianSharpHeatThinning}{Heat.thin},
+\lean{MovingGraphRelMeridianSharpHeatRuns}{Growing.thin_snapshots}).
+
+The same covering and diagonal argument now bounds the slab mean
+for all sufficiently small widths by $I_*=c_0^2 C_*\Lambda$, with
+$C_*$ depending only on the geometric bounds. Include the threshold
+for $I_*<\delta|I_{\rm link}|$ when choosing the winding. Use the
+resolved estimate for larger widths. Integrate over any interval,
+pass to zero width, then differentiate the Lipschitz displacement
+wherever differentiable.
+One-sided difference quotients give the same bound at the endpoints
+when the derivative exists. At fixed time differentiate in offset
+instead for the kinetic bound
+(\lean{MovingGraphRelResolutionsDevice}{narrow_stock},
+\lean{MovingGraphRelPeaksNarrow}{NarrowStock.rates},
+\lean{MovingGraphRelPeaksAll}{NarrowStock.all_widths},
+\lean{MovingGraphRelPeaksInterval}{peak_from_rates},
+\lean{MovingGraphRelPeaksClosed}{Peak.closed},
+\lean{MovingGraphRelPeaksKinetic}{kinetic_from_rates},
+\lean{MovingGraphRelPeaksReduction}{ten_second_peak_of_narrow}).
 
 \paragraph{Time averages and filters.}
 The transfer bound $Q=\eta|I_{\rm link}|$ works
