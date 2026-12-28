@@ -800,6 +800,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagnetic
 import PlasmaLean.Design.CircularMovingGraphRelGyroObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTinyDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticEnergy
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticRMS
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4692,3 +4694,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.large_fraction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.tiny
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.tiny_cuts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.axis_volume
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticTube.squared_field
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.harmonic_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Shape.square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticBall.rms
