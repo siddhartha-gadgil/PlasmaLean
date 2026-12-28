@@ -848,6 +848,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarMeterPair
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityMetered
 import PlasmaLean.Design.CircularMovingGraphRelToroidalScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossActionRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4927,3 +4928,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.toroidal_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.neutral_records
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_toroidal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.sharp_paths
