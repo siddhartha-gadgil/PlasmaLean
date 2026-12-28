@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -64,7 +66,7 @@ variable {x : Rel.Kernel.Zone d.a c 1} {y : Rel.Kernel.Zone d.a c 0.9}
 fixed cut's whole-pulse mean obey the same bound. The spatial mean is
 over absolute currents. The signed mean obeys the displacement law. -/
 structure RelativeControl (h M : ℝ)
-    (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s rate d.W C Λ) : Prop where
+    (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s rate d.W C Λ tol) : Prop where
   instantaneous : ∀ t ∈ Icc (0:ℝ) 10, ∀ i : Fin d.n, d.amps i ≠ 0 →
     bandMean r h t ≤ ratio ε M h (d.amps i) * |d.windingAmp ε Λ i|
   signed : ∀ t ∈ Icc (0:ℝ) 10, ∀ u ∈ Icc (0:ℝ) 10, t ≤ u →
@@ -82,16 +84,16 @@ theorem conduction_ratio :
     ∃ h M : ℝ, 0 < h ∧ 0 < M ∧ (∃ i, d.amps i ≠ 0) ∧
       ∀ᶠ Λ : ℝ in atTop, 0 < Λ ∧ DiskBand d.v h (SI.light*Λ) ∧
       ∀ {c ε : ℝ} {x : Rel.Kernel.Zone d.a c 1} {y : Rel.Kernel.Zone d.a c 0.9}
-        {P : Parameters} {P₀ R N Q L C : ℝ} {s : Sensors} {α : Fin 6 → ℝ},
+        {P : Parameters} {P₀ R N Q L C tol : ℝ} {s : Sensors} {α : Fin 6 → ℝ},
         0 < ε → (∀ i, 0 ≤ α i) →
-        ∀ r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ,
+        ∀ r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol,
           d.RelativeControl h M r := by
   obtain ⟨h,M,ph,pM,z⟩ := disk_band d.wall
   refine ⟨h,M,ph,pM,d.winding_nonzero,?_⟩
   filter_upwards [z] with Λ a
   obtain ⟨ready,cb,db⟩ := a
   refine ⟨ready.1,db,?_⟩
-  intro c ε x y P P₀ R N Q L C s α he pos r
+  intro c ε x y P P₀ R N Q L C tol s α he pos r
   have sg := (SheetRun.cube_rates pos rfl L).2.2
   refine ⟨fun _ ht _ a => band_ratio r he sg ph ready.1 cb a ht,
     fun _ ht _ hu le => band_balance r d.wall he ready ht hu le,?_⟩

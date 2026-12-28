@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol alt : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -30,7 +32,7 @@ variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
 open MaxwellGroup Column
 namespace MeteredRun
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 
 open Rel.Kernel.Local.Reaction
 
@@ -75,7 +77,7 @@ variable {a' : Rel.Kernel.Preparation} {c' ε' : ℝ} {H' : Space → Space}
     {x' : Rel.Kernel.Zone a' c' 1} {y' : Rel.Kernel.Zone a' c' 0.9}
     {P' : Parameters} {P₀' R' N' Q' L' C' : ℝ} {s' : Sensors}
     {rate' : Fin 6 → ℝ → ℝ} {W' : Set Space}
-    (u : MeteredRun v H' x' y' ε' P' P₀' R' N' Q' L' s' rate' W' C' Λ)
+    (u : MeteredRun v H' x' y' ε' P' P₀' R' N' Q' L' s' rate' W' C' Λ alt)
 
 /-- The only bulk error is the difference of the two homogeneous inventories.
 In particular no change of scattering coefficients alone contributes a bulk term. -/
@@ -167,17 +169,17 @@ theorem uniform_phase (v : TraceVacuum l j A₀ B₀ D₀ E₀) {B : Set Space}
     ∃ M : ℝ, 0 < M ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {a : Rel.Kernel.Preparation} {c : ℝ} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
         {P P' : Parameters} {H H' : Space → Space} {W W' : Set Space}
-        {ε P₀ R N Q L C ε' P₀' R' N' Q' L' C' : ℝ} {s s' : Sensors}
+        {ε P₀ R N Q L C ε' P₀' R' N' Q' L' C' tol alt : ℝ} {s s' : Sensors}
         {rate rate' : Fin 6 → ℝ → ℝ}
-        (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
-        (u : MeteredRun v H' x y ε' P' P₀' R' N' Q' L' s' rate' W' C' Λ),
+        (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
+        (u : MeteredRun v H' x y ε' P' P₀' R' N' Q' L' s' rate' W' C' Λ alt),
         ∀ t ∈ Icc (0:ℝ) 10,
           SquareBound univ (SI.light*Λ) ((phaseCap P N L + phaseCap P' N' L')^2 * M)
             (r.phase t - u.phase t) := by
   obtain ⟨M,p,g⟩ := common_collar v reg ba
   refine ⟨M,p,?_⟩
   filter_upwards [g,eventually_gt_atTop 0] with Λ k pl
-  intro a c x y P P' H H' W W' ε P₀ R N Q L C ε' P₀' R' N' Q' L' C' s s' rate rate' r u t ht
+  intro a c x y P P' H H' W W' ε P₀ R N Q L C ε' P₀' R' N' Q' L' C' tol alt s s' rate rate' r u t ht
   obtain ⟨bad,w⟩ := k
   simpa only [SquareBound,Measure.restrict_univ,zoneGap,sub_self,norm_zero,
     zero_pow (by norm_num : 2 ≠ 0),max_self,mul_zero,zero_add] using r.phase_estimate u pl w ht

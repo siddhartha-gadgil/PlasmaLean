@@ -23,6 +23,8 @@ open scoped RealInnerProductSpace ContDiff NNReal ENNReal
 
 namespace StressObstruction
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -31,7 +33,7 @@ variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoi
 
 open MaxwellGroup Column MeteredRun
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 
 variable {a₀ a₁ : ℝ} {D U : Set Space}
     (op : IsOpen W) (mh : Measurable H) (he : 0 < ε) (sg : ∀ D, Sample.Singular D rate)

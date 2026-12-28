@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -37,7 +39,7 @@ namespace Conduction
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V D W : Set Space}
     {μ p₁ p₂ β C₁ δ : ℝ}
 variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
-    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- Closedness is required on the whole plasma and a causal collar.
 The compact extension may have curl in the undisturbed vacuum. -/
@@ -47,7 +49,7 @@ structure Probe (v : TraceVacuum l j A₀ B₀ D₀ E₀) (Λ : ℝ) (A : Space 
   closed : ∀ z, Dilation.back Λ z ∈ core v.S v.w ∨ z ∈ MeteredRun.collar v Λ 23 →
     fieldCurl A z = 0
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     {A : Space → Space}
 
 /-- The complete conduction current, in the normalized Maxwell units.
@@ -71,7 +73,7 @@ theorem actual (A : Space → Space) :
 
 theorem initial (A : Space → Space) : pairing A (r.run.run 0).u₀ = 0 := by
   apply integral_eq_zero_of_ae
-  filter_upwards [(r.run.run 0).initial.2.2.1] with z h
+  filter_upwards [(r.run.run 0).nominal.2.2.1] with z h
   rw [h,RelBackground.read_electric,inner_zero_left]
   rfl
 
@@ -89,7 +91,7 @@ theorem magnetic (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁) (pl : 0 
   refine Eq.trans ?_ (show Λ * (∫ z, fderiv ℝ u z (fieldCurl A z)) = 0 by rw [a,mul_zero])
   rw [← integral_const_mul]
   apply integral_congr_ae
-  filter_upwards [r.frozen_off_collar w pl ht,(r.run.run 0).initial.2.2.1] with z hz hi
+  filter_upwards [r.frozen_off_collar w pl ht,(r.run.run 0).nominal.2.2.1] with z hz hi
   by_cases g : Dilation.back Λ z ∈ core v.S v.w ∨ z ∈ MeteredRun.collar v Λ 23
   · rw [h.closed z g,inner_zero_right,map_zero,mul_zero]
   obtain ⟨off,free⟩ := not_or.mp g

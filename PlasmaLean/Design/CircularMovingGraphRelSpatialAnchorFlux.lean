@@ -26,17 +26,19 @@ open scoped NNReal RealInnerProductSpace
 
 namespace Device
 
+variable {tol : ℝ}
+
 variable {τ b c ε : ℝ} {d : Device τ b}
 
 variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
     {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
-    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
 
 
 variable {B : Set Space} {lo hi E₀ B₀ Z F : ℝ}
     {p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B lo hi C Λ}
     {o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' d.W) 10 ε
-      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ)}
+      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol)}
     {draw : ℝ≥0}
 
 /-- All positive cuts up to and including the larger marked cell have

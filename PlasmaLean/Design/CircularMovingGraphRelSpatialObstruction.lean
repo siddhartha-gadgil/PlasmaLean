@@ -25,6 +25,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -38,7 +40,7 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable {ε C : ℝ} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 open Kirchhoff
 
 namespace MeteredRun
@@ -52,7 +54,7 @@ theorem projection_of_fixed (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ 
     let w := forced u (fun s => -r.run.J s) t
     w - reverse w = u + u := by
   intro u w
-  refine projection (r.orbit_real ht) ((r.run.run 0).initial.2.2.1.mono
+  refine projection (r.orbit_real ht) ((r.run.run 0).nominal.2.2.1.mono
     fun _ e => ⟨_,e⟩) ?_
   have m : QuasiMeasurePreserving (fun z : Space => SI.light • z) volume volume :=
     Measure.quasiMeasurePreserving_smul volume light_pos.ne'
@@ -100,7 +102,7 @@ theorem magnetic_change (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁
   have pos := lt_min pt ph
   have q : ¬ ∀ t ∈ Icc (0:ℝ) (min T h / 2), Y t - reverse (Y t) = u + u :=
     GraphMetric.Obstruction.no_fixed wall hp pq pl (half_pos pos) r.run.whole.timeInt.neg
-      (r.run.run 0).initial.2.2.1 (r.run.run 0).initial.2.2.2 (r.run.run 0).initial.1.2.2
+      (r.run.run 0).nominal.2.2.1 (r.run.run 0).nominal.2.2.2 (r.run.run 0).nominal.1.2.2
   push Not at q
   obtain ⟨s,hs,ne⟩ := q
   have ns : 0 < s := by

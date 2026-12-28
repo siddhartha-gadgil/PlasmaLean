@@ -20,6 +20,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -38,7 +40,7 @@ variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V D W : Set Space}
     {μ p₁ p₂ β C₁ δ : ℝ}
 
 variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
-    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- The boundary is the full offset torus. The margin excludes any path
 from a kinetic source to this torus in ten seconds at speed at most c. -/
@@ -123,7 +125,7 @@ theorem body_exists (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁)
 /-- The same open body encloses the support of all six phase cells, all
 reaction powers and all field deviations throughout the full pulse. -/
 theorem Body.sources {B : Set Space} {J : AnglePoint → Space} (h : Body v W Λ J B)
-    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (w : WallData v H μ p₁ p₂ β i o U V D W Ψ C₁) (pl : 0 < Λ)
     {t : ℝ} (ht : t ∈ Icc 0 10) {z : Space} (hz : z ∈ r.origins t) :
     z ∈ B ∧ ∀ u ∉ B, SI.light*10 < dist z u := by

@@ -790,6 +790,7 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbMeasured
 import PlasmaLean.Design.CircularMovingGraphRelPerturbScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionRelative
 import PlasmaLean.Design.CircularMovingGraphRelStressObstructionEdge
+import PlasmaLean.Design.CircularMovingGraphRelPerturbDiagnostics
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4622,3 +4623,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.active_boundary
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.edge_window
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.edge_layers
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.uniform_phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.robust_diagnostics

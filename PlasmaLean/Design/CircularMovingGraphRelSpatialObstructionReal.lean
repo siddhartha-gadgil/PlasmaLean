@@ -22,6 +22,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -35,7 +37,7 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable {ε C : ℝ} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 open Kirchhoff
 
 namespace MeteredRun
@@ -61,7 +63,7 @@ theorem orbit_real {t : ℝ} (ht : t ∈ Icc (0:ℝ) 10) :
   apply free_real
   have c : IntervalIntegrable (fun s => -r.run.J s) volume 0 t :=
     r.run.whole.timeInt.neg.intervalIntegrable
-  rw [real_iff,interaction,map_add,(real_iff _).mp (r.run.run 0).initial.1.2.1,
+  rw [real_iff,interaction,map_add,(real_iff _).mp (r.run.run 0).nominal.1.2.1,
     ← conjugate.intervalIntegral_comp_comm (back_int c)]
   congr 1
   rw [intervalIntegral.integral_of_le ht.1,intervalIntegral.integral_of_le ht.1]

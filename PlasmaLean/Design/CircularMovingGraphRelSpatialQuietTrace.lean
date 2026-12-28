@@ -45,6 +45,8 @@ theorem Trace.no_outflow {D : Set Space} {J : ℝ → Space → Space}
 
 end Cuts
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -58,7 +60,7 @@ open MeteredRun Vacuum
 
 variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
     {rate : Fin 6 → ℝ → ℝ} {W : Set Space}
-    {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+    {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- All four thermal species, at every time, in the whole protected region. -/
 theorem MeteredRun.quiet_flux {D : Set Space} (reg : Regular D)

@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -37,9 +39,9 @@ namespace Conduction
 variable {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V D W : Set Space}
     {μ p₁ p₂ β C₁ δ : ℝ}
 variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
-    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+    {rate : Fin 6 → ℝ → ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 variable {h M : ℝ} {T : Set ℝ}
 
 theorem cuts_integrable (he : 0 < ε) (pl : 0 < Λ) :

@@ -27,11 +27,13 @@ open ExteriorPeriod
 
 namespace Device
 
+variable {tol : ℝ}
+
 variable {τ b c ε : ℝ} (d : Device τ b)
 
 variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
     {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
-    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
 
 variable {B : Set Space} {lo hi E₀ B₀ Z F : ℝ}
 
@@ -43,13 +45,13 @@ Its width and scale threshold depend only on the reference device. -/
 theorem exterior_family :
     ∃ δ, Strip d.v d.W d.o d.Ψ δ ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {c ε : ℝ} {x : Zone d.a c 1} {y : Zone d.a c 0.9}
-        {P : Parameters} {P₀ R N Q L C : ℝ} {s : Sensors} {rate : Fin 6 → ℝ → ℝ}
-        (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s rate d.W C Λ),
+        {P : Parameters} {P₀ R N Q L C tol : ℝ} {s : Sensors} {rate : Fin 6 → ℝ → ℝ}
+        (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s rate d.W C Λ tol),
         0 < ε → r.Undisturbed → Measurement r d.o d.Ψ δ := by
   obtain ⟨δ,h⟩ := strip_exists d.wall
   refine ⟨δ,h,?_⟩
   filter_upwards [h.eventually_clear d.wall.reg,eventually_gt_atTop 0] with Λ clear pl
-  intro c ε x y P P₀ R N Q L C s rate r he u
+  intro c ε x y P P₀ R N Q L C tol s rate r he u
   exact measurement h d.wall d.field_continuous d.outer u he pl clear
 
 /-- Add exterior clearance to any existing operating criterion. All
@@ -87,7 +89,7 @@ exterior loop readings. A new trajectory is unnecessary. -/
 theorem Record.exterior
     {p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B lo hi C Λ}
     {o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' d.W) 10 ε
-      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ)}
+      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol)}
     {draw : ℝ≥0} (m : d.Record p o draw E₀ B₀ Z F r) (he : 0 < ε)
     (h : Strip d.v d.W d.o d.Ψ δ) (clear : Clear d.v d.W d.o d.Ψ δ (SI.light*Λ)) :
     Measurement r d.o d.Ψ δ :=
