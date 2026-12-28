@@ -791,6 +791,7 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionRelative
 import PlasmaLean.Design.CircularMovingGraphRelStressObstructionEdge
 import PlasmaLean.Design.CircularMovingGraphRelPerturbDiagnostics
+import PlasmaLean.Design.CircularMovingGraphRelPopulationUniform
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4625,3 +4626,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.edge_layers
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.uniform_phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.robust_diagnostics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.total_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.carrier_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.count_conserved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.count_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.population_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.population_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.population_exact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.compare_relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.uniform_population
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_population

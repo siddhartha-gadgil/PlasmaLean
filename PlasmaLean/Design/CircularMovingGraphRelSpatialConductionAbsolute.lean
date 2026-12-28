@@ -59,7 +59,7 @@ variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 /-- Uniform subluminal speed, with no reference to a phase-space bound. -/
 theorem density_carriers (t : ℝ) (z : Space) :
     ‖densitySI r t z‖ ≤ carrierSI * carriers (r.phase t z) := by
-  rw [carriers,← integral_const_mul]
+  rw [carriers,countMoment,← integral_const_mul]
   apply norm_integral_le_of_norm_le ((carrier_int (r.phase t z)).const_mul carrierSI)
   filter_upwards [r.traces.box t (Spatial.back z)] with p hp
   have pos : 0 ≤ Operation.restore r.cells t z p := hp.1
