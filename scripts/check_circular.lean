@@ -870,6 +870,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySignalsSI
 import PlasmaLean.Design.CircularMovingGraphRelAxialCentered
 import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityAdaptive
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossJoinInterior
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5003,3 +5004,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.profiles
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Controlled.adaptive
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral_performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.glue
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.Joined.observe
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.Joined.expected_count
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.Joined.interior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Join.Joined.avoid
