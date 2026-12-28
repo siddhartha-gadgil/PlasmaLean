@@ -788,6 +788,7 @@ import PlasmaLean.Design.CircularMovingGraphRelStressObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionDevice
 import PlasmaLean.Design.CircularMovingGraphRelPerturbMeasured
 import PlasmaLean.Design.CircularMovingGraphRelPerturbScenarios
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionRelative
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4605,3 +4606,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.ready_for
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.scenarios
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_scenarios
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.carriers_same
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.carriers_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.absolute_amperes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.absolute_throughput
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.band_ratio
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.band_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.fixed_ratio
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.windingAmp_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.conduction_ratio
