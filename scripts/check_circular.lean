@@ -826,6 +826,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockMonotone
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityRegional
 import PlasmaLean.Design.CircularMovingGraphRelStripHistory
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarCut
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossClockRound
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4831,3 +4832,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.along_exists
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.cut_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PlanarResponse.Opening.nonzero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.histories
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.marked_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.first_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.round_exits
