@@ -15,11 +15,11 @@
 | Status | Verified in Lean for the laws and quantifiers below. Physical interpretations and extensions are identified separately. |
 | Lean evidence | Default library, [ten_second_neutral_gain](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityRobust.lean), [Robust.obstruction](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityObstruction.lean), [Record.current_paths](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossCurrentRecord.lean) |
 | Audit evidence | Circular and full declaration checks at [d7f0a0c6](https://github.com/siddhartha-gadgil/PlasmaLean/tree/d7f0a0c6), covering 50,693 and 115,274 project declarations respectively. |
-| Last updated | 2026-12-28 |
+| Last updated | 2026-12-29 |
 
 ## Which pulses are covered
 
-There are two questions. If the launch densities change throughout the plasma, how much fusion remains? If a measured run is given, do its particle currents and heat fluxes admit the same spatial histories as its stocks? The first theorem uses a larger set of initial states. The second uses the full measurement hypotheses of [N-475](circular-ten-second-device.md). Sharing a device does not imply that all measurements exist on the larger set.
+There are two questions. If the launch densities change throughout the plasma, how much fusion remains? If a measured run is given, do its particle currents and heat fluxes admit the same spatial histories as its stocks? The first theorem uses a larger set of initial states. The second uses the full measurement hypotheses of [N-475](circular-ten-second-device.md). [N-482](circular-drift-transport.md) gives the expanded measurement and operating statements now available for the neutral class.
 
 ## Stability of the yield
 
@@ -70,4 +70,4 @@ For a causal leg $(a,x)\to(b,y)$ of duration $\Delta$, subtract $L(c_{\rm light}
 
 Replacing finite increments by velocity integrals introduces another quadratic error. The discrepancy is additive in adjacent time intervals, and its absolute value on any interval of length $\Delta$ is at most $2\mu(Y)L c_{\rm light}^2\Delta^2$. [Bisection](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossCurrentDyadic.lean) forces it to vanish.
 
-This statement fixes the average current, including its circulating part. The velocity of an individual path may differ from $J/\rho$. We have no identification of the momentum process, the scattering noise, or the joint genealogy of particles from one reaction. The heat histories represent positive measures of energy and can start or stop when work is done.
+This statement fixes the average current, including its circulating part. [N-482](circular-drift-transport.md) adds a sharp action estimate that forces the velocity of almost every live path to agree with $J/\rho$ almost everywhere in time. We have no identification of the momentum process, the scattering noise, or the joint genealogy of particles from one reaction. The heat histories represent positive measures of energy and can start or stop when work is done.

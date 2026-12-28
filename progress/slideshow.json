@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28",
- "report": "2026-12-28-progress-141.md",
- "status": "The measured fusion ratio stays above 16.398 after small neutral changes to the launch.",
+ "updated": "2026-12-29",
+ "report": "2026-12-29-progress-142.md",
+ "status": "A single detector of fixed physical width controls current throughout the ten seconds.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,18 +106,18 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "How much can the launch change?",
-   "lead": "Small neutral changes preserve the yield ratio even when the initial isotope ratio changes.",
-   "progress": "The comparison includes both pressure layers and all times. Each channel of the original measured pulse now admits paths with the prescribed average current.",
-   "boundary": "The larger class still needs uniform control of its operating limits. The radiation calculation assumes a freely chosen absorption law.",
+   "title": "How narrow can the detector be?",
+   "lead": "Choose a fixed physical width and a relative tolerance before selecting field strength.",
+   "progress": "One location works at every time across the measured runs. Separate pressure probes observe a nonzero early response.",
+   "boundary": "The cost grows as the width decreases. A sharp section and a practical field ceiling remain open.",
    "metrics": [
     {
-     "value": "> 16.398",
-     "label": "fusion ratio after small neutral changes"
+     "value": "10 s",
+     "label": "same detector throughout"
     },
     {
-     "value": "> 16.365",
-     "label": "separate local test charging all incident light"
+     "value": "> 16.398",
+     "label": "measured gain under neutral changes"
     }
    ],
    "cards": [
@@ -134,24 +134,24 @@
      "status": "Lean"
     },
     {
-     "title": "Radiation",
-     "text": "A short auxiliary heat pulse permits initially empty rays under a raised peak limit.",
+     "title": "Paths",
+     "text": "Measured trajectories follow the mean velocity. A positive spread separates this from microscopic motion.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Perturbations",
-     "href": "progress.html#measured-gain"
+     "label": "Current",
+     "href": "progress.html#a-detector-of-fixed-width"
     },
     {
      "label": "Transport",
-     "href": "progress.html#paths-for-currents"
+     "href": "progress.html#how-far-the-perturbation-result-goes"
     },
     {
-     "label": "Radiation",
-     "href": "progress.html#gross-light-crossing"
+     "label": "Paths",
+     "href": "progress.html#individual-velocities"
     }
    ]
   },

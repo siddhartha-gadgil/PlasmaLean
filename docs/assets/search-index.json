@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-28 · A finite-speed path law matches each measured vector current. Separate photon limits control inward and outward light under a prescribed absorption law.",
+    "section": "Evidence updated 2026-12-29 · A positive alpha reserve survives neutral changes. The measured channel paths realize their mean velocities and admit momentum observations.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "How much can the launch change?",
+    "title": "How narrow can the detector be?",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "how much can the launch change? small neutral changes preserve the yield ratio even when the initial isotope ratio changes. the comparison includes both pressure layers and all times. each channel of the original measured pulse now admits paths with the prescribed average current."
+    "text": "how narrow can the detector be? choose a fixed physical width and a relative tolerance before selecting field strength. one location works at every time across the measured runs. separate pressure probes observe a nonzero early response."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Fixed physical resolution, neutral transport and mean velocity (N-481, N-482)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fixed-physical-resolution-neutral-transport-and-mean-velocity-n-481-n-482",
+    "text": "29 december 2026 — fixed physical resolution, neutral transport and mean velocity (n-481, n-482) implementation plan"
+  },
+  {
     "title": "28 December 2026 — Neutral perturbations, measured currents and incident photons (N-479, N-480)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-neutral-perturbations-measured-currents-and-incident-photons-n-479-n-480",
@@ -9208,6 +9214,66 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#28-december-2026-use-measured-opening-inventories-in-the-operating-test",
     "text": "28 december 2026 — use measured opening inventories in the operating test implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Pass angular current probes to metered three-dimensional runs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-pass-angular-current-probes-to-metered-three-dimensional-runs",
+    "text": "28 december 2026 — pass angular current probes to metered three-dimensional runs implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Measure strict absorbed gain and SI balances under neutral perturbations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-measure-strict-absorbed-gain-and-si-balances-under-neutral-perturbations",
+    "text": "28 december 2026 — measure strict absorbed gain and si balances under neutral perturbations implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound winding current at every time by a harmonic angular probe",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-winding-current-at-every-time-by-a-harmonic-angular-probe",
+    "text": "28 december 2026 — bound winding current at every time by a harmonic angular probe implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound squared path increments by the measured kinetic action",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-squared-path-increments-by-the-measured-kinetic-action",
+    "text": "28 december 2026 — bound squared path increments by the measured kinetic action implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Detect a nonzero early response with paired pressure face probes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-detect-a-nonzero-early-response-with-paired-pressure-face-probes",
+    "text": "28 december 2026 — detect a nonzero early response with paired pressure face probes implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Identify the drift of individual paths in every measured channel",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-identify-the-drift-of-individual-paths-in-every-measured-channel",
+    "text": "28 december 2026 — identify the drift of individual paths in every measured channel implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control deposition and heat above an arbitrarily small fixed cut fraction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-deposition-and-heat-above-an-arbitrarily-small-fixed-cut-fraction",
+    "text": "29 december 2026 — control deposition and heat above an arbitrarily small fixed cut fraction implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover conditional momentum laws and separate mean paths from microscopic velocities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-conditional-momentum-laws-and-separate-mean-paths-from-microscopic-velocities",
+    "text": "29 december 2026 — recover conditional momentum laws and separate mean paths from microscopic velocities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the instantaneous meridional current with a detector of fixed physical width",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-instantaneous-meridional-current-with-a-detector-of-fixed-physical-width",
+    "text": "29 december 2026 — control the instantaneous meridional current with a detector of fixed physical width implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive measured core and edge diagnostics from annular error estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-measured-core-and-edge-diagnostics-from-annular-error-estimates",
+    "text": "29 december 2026 — derive measured core and edge diagnostics from annular error estimates implementation plan"
   },
   {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
@@ -9415,9 +9481,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "A finite-speed path law matches each measured vector current. Separate photon limits control inward and outward light under a prescribed absorption law.",
+    "section": "A positive alpha reserve survives neutral changes. The measured channel paths realize their mean velocities and admit momentum observations.",
     "url": "progress.html",
-    "text": "verified progress a finite-speed path law matches each measured vector current. separate photon limits control inward and outward light under a prescribed absorption law."
+    "text": "verified progress a positive alpha reserve survives neutral changes. the measured channel paths realize their mean velocities and admit momentum observations."
+  },
+  {
+    "title": "A detector of fixed width",
+    "section": "Verified progress",
+    "url": "progress.html#a-detector-of-fixed-width",
+    "text": "a detector of fixed width verified progress"
+  },
+  {
+    "title": "How far the perturbation result goes",
+    "section": "Verified progress",
+    "url": "progress.html#how-far-the-perturbation-result-goes",
+    "text": "how far the perturbation result goes verified progress"
+  },
+  {
+    "title": "Individual velocities",
+    "section": "Verified progress",
+    "url": "progress.html#individual-velocities",
+    "text": "individual velocities verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Fusion after neutral perturbations, 28 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#fusion-after-neutral-perturbations-28-december-2026",
+    "text": "fusion after neutral perturbations, 28 december 2026 verified progress"
   },
   {
     "title": "Measured gain",
@@ -9440,13 +9542,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9476,13 +9578,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -9518,13 +9620,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {

@@ -299,6 +299,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Charging the initial light and measuring its escape](circular-grey-radiation.md) (N-478). A paid grey photon field closes the specified heat budget locally. The signed boundary transport per electron falls as inverse size.
 - [Neutral changes of the launch and paths for the measured currents](circular-neutral-paths.md) (N-479). Neutral changes can preserve gain while changing the initial isotope ratio. The path laws match the vector currents on every Borel region.
 - [Starting with empty rays and charging all incident light](circular-incident-light.md) (N-480). A short high-power input funds an empty launch. Both one-way photon fluxes satisfy separate area bounds.
+- [Angular current and a meridional detector of fixed physical width](circular-fixed-width.md) (N-481). Choose the detector width before field strength and size. Local pressure probes still register current.
+- [Neutral transport and the velocity of a measured path](circular-drift-transport.md) (N-482). Neutral perturbations have a positive alpha reserve. Individual histories follow the channel drift and carry conditional momentum observations.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

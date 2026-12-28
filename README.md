@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[A meridional detector of fixed width](notes/theory/circular-fixed-width.md) (29 December).** Choose the physical width before choosing the field. At each sufficiently large scale one location controls the mean absolute current throughout the ten seconds. The same measured runs show a nonzero early response near the faces.
+
+**[Neutral transport and individual drift](notes/theory/circular-drift-transport.md) (29 December).** A positive alpha energy reserve survives small neutral perturbations. The measured channel histories follow the local mean velocity. A positive conditional variance rules out recovering the microscopic velocity distribution from those derivatives.
+
 **[Neutral perturbations and vector currents](notes/theory/circular-neutral-paths.md) (28 December).** In the enlarged launch class, the measured fusion ratio remains above **16.398**. Equal initial D and T inventories can fail even for arbitrarily small changes. For the original measured runs, spatial path laws now reproduce the vector currents on every Borel spacetime region.
 
 **[Charging all incident light](notes/theory/circular-incident-light.md) (28 December).** Both one-way photon fluxes per unit volume fall at least as fast as inverse size. With prescribed grey absorption and a raised startup power ceiling, an empty launch gives a **local** fusion ratio above **16.365** even charging every photon import.
