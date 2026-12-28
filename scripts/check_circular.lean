@@ -893,6 +893,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupDriven
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeMicroscopic
 import PlasmaLean.Design.CircularMovingGraphRelTangentColumn
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeSimultaneous
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupInterior
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5104,3 +5105,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.PhaseAt.velocity
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Microscopic.simultaneous
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.simultaneous_paths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.electric_response
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.uniform_interior
