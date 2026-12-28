@@ -890,6 +890,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeDepth
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupKinetic
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarSectorMeridian
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySupDriven
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeMicroscopic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5088,3 +5089,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.Signed.balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.Window.signed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Supremum.Window.driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Sequence.identity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Sequence.borel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Sequence.kinematics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.microscopic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.microscopic_paths
