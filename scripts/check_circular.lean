@@ -931,6 +931,8 @@ import PlasmaLean.Design.CircularMovingGraphRelUnifiedExistence
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingClockExact
 import PlasmaLean.Design.CircularMovingGraphRelMeridianSharpHeatTraceInterior
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakExtract
+import PlasmaLean.Design.CircularMovingGraphRelAnnuliWave
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakMeters
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5255,3 +5257,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Conditional.time_windows
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Transit.Heat.Signed.approximate_read
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.stopped_resolved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ConeGeometry.UniformM7.m7
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.work_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.WorkLaw.complete
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.peak_control
