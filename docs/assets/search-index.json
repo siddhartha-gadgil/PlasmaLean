@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-27 · Each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. Lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. Coupled spatial existence remains open in Lean.",
+    "section": "Evidence updated 2026-12-28 · The six-species weak solution obeys both energy laws. The spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -8610,6 +8610,180 @@
     "text": "28 december 2026 — test the weak column at two independent smoothing scales implementation plan"
   },
   {
+    "title": "28 December 2026 — Control the adjoint on the actual planar wave fronts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-the-adjoint-on-the-actual-planar-wave-fronts",
+    "text": "28 december 2026 — control the adjoint on the actual planar wave fronts implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive the smoothed kinetic equation on each annulus",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-the-smoothed-kinetic-equation-on-each-annulus",
+    "text": "28 december 2026 — derive the smoothed kinetic equation on each annulus implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Integrate the annular square law and control both smoothing errors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-integrate-the-annular-square-law-and-control-both-smoothing-errors",
+    "text": "28 december 2026 — integrate the annular square law and control both smoothing errors implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Bound weighted angular dissipation on common smoothing scales",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-bound-weighted-angular-dissipation-on-common-smoothing-scales",
+    "text": "28 december 2026 — bound weighted angular dissipation on common smoothing scales implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Absorb unequal rates and test a radial front profile",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-absorb-unequal-rates-and-test-a-radial-front-profile",
+    "text": "28 december 2026 — absorb unequal rates and test a radial front profile implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Remove smoothing from the paired inequality and the Kato law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-remove-smoothing-from-the-paired-inequality-and-the-kato-law",
+    "text": "28 december 2026 — remove smoothing from the paired inequality and the kato law implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control both moving fronts and test all mixed scattering slots",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-both-moving-fronts-and-test-all-mixed-scattering-slots",
+    "text": "28 december 2026 — control both moving fronts and test all mixed scattering slots implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Split the physical adjoint and reduce the variation estimate to birth gains and integration",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-split-the-physical-adjoint-and-reduce-the-variation-estimate-to-birth-gains-and-integration",
+    "text": "28 december 2026 — split the physical adjoint and reduce the variation estimate to birth gains and integration implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control all reaction differences including moving daughter products",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-all-reaction-differences-including-moving-daughter-products",
+    "text": "28 december 2026 — control all reaction differences including moving daughter products implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove planar variation and uniform momentum gradient bounds at both physical interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-planar-variation-and-uniform-momentum-gradient-bounds-at-both-physical-interfaces",
+    "text": "28 december 2026 — prove planar variation and uniform momentum gradient bounds at both physical interfaces implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Reduce comparison to smoothed local inequalities and prove annular Kato and wedge estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-reduce-comparison-to-smoothed-local-inequalities-and-prove-annular-kato-and-wedge-estimates",
+    "text": "28 december 2026 — reduce comparison to smoothed local inequalities and prove annular kato and wedge estimates implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover the full planar kinetic equation strongly on compact annuli",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-the-full-planar-kinetic-equation-strongly-on-compact-annuli",
+    "text": "28 december 2026 — recover the full planar kinetic equation strongly on compact annuli implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Extract the common absolute discrepancy and remove annular cutoff errors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-extract-the-common-absolute-discrepancy-and-remove-annular-cutoff-errors",
+    "text": "28 december 2026 — extract the common absolute discrepancy and remove annular cutoff errors implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Construct compact smooth comparison profiles for arbitrary oriented interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-construct-compact-smooth-comparison-profiles-for-arbitrary-oriented-interfaces",
+    "text": "28 december 2026 — construct compact smooth comparison profiles for arbitrary oriented interfaces implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove translated absolute comparison for finite jumps with the physical source",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-translated-absolute-comparison-for-finite-jumps-with-the-physical-source",
+    "text": "28 december 2026 — prove translated absolute comparison for finite jumps with the physical source implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control the physical reaction and field terms on compact comparison windows",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-the-physical-reaction-and-field-terms-on-compact-comparison-windows",
+    "text": "28 december 2026 — control the physical reaction and field terms on compact comparison windows implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Pass the stopped kinetic comparison to its limit at fixed smoothing",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-pass-the-stopped-kinetic-comparison-to-its-limit-at-fixed-smoothing",
+    "text": "28 december 2026 — pass the stopped kinetic comparison to its limit at fixed smoothing implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Remove comparison smoothing on each kinetic annulus",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-remove-comparison-smoothing-on-each-kinetic-annulus",
+    "text": "28 december 2026 — remove comparison smoothing on each kinetic annulus implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Transfer both annular comparisons to planar cone inputs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-transfer-both-annular-comparisons-to-planar-cone-inputs",
+    "text": "28 december 2026 — transfer both annular comparisons to planar cone inputs implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive conditional rigidity from tube comparisons and signed light identities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-conditional-rigidity-from-tube-comparisons-and-signed-light-identities",
+    "text": "28 december 2026 — derive conditional rigidity from tube comparisons and signed light identities implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive both light probes from the weak Maxwell equations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-both-light-probes-from-the-weak-maxwell-equations",
+    "text": "28 december 2026 — derive both light probes from the weak maxwell equations implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove the oriented planar laws and reduce the cone estimate to two local solutions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-the-oriented-planar-laws-and-reduce-the-cone-estimate-to-two-local-solutions",
+    "text": "28 december 2026 — prove the oriented planar laws and reduce the cone estimate to two local solutions implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive the physical kinetic identity and exterior agreement at both sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-the-physical-kinetic-identity-and-exterior-agreement-at-both-sheets",
+    "text": "28 december 2026 — derive the physical kinetic identity and exterior agreement at both sheets implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Glue the physical wedge representatives and verify comparison on every compact patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-glue-the-physical-wedge-representatives-and-verify-comparison-on-every-compact-patch",
+    "text": "28 december 2026 — glue the physical wedge representatives and verify comparison on every compact patch implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Derive strong local sheet comparison from Maxwell and translation estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-derive-strong-local-sheet-comparison-from-maxwell-and-translation-estimates",
+    "text": "28 december 2026 — derive strong local sheet comparison from maxwell and translation estimates implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Close the Maxwell and variation inputs at both physical pressure sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-close-the-maxwell-and-variation-inputs-at-both-physical-pressure-sheets",
+    "text": "28 december 2026 — close the maxwell and variation inputs at both physical pressure sheets implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Control high momentum light cone averages uniformly in the observation point",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-control-high-momentum-light-cone-averages-uniformly-in-the-observation-point",
+    "text": "28 december 2026 — control high momentum light cone averages uniformly in the observation point implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Prove full duration self-consistent transport and both energy identities on the winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-prove-full-duration-self-consistent-transport-and-both-energy-identities-on-the-winding",
+    "text": "28 december 2026 — prove full duration self-consistent transport and both energy identities on the winding implementation plan"
+  },
+  {
+    "title": "28 December 2026 — Recover every time slice and test the spatial moment equations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#28-december-2026-recover-every-time-slice-and-test-the-spatial-moment-equations",
+    "text": "28 december 2026 — recover every time slice and test the spatial moment equations implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -8809,9 +8983,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "Each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. Lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. Coupled spatial existence remains open in Lean.",
+    "section": "The six-species weak solution obeys both energy laws. The spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant.",
     "url": "progress.html",
-    "text": "verified progress each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. coupled spatial existence remains open in lean."
+    "text": "verified progress the six-species weak solution obeys both energy laws. the spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant."
+  },
+  {
+    "title": "What has changed",
+    "section": "Verified progress",
+    "url": "progress.html#what-has-changed",
+    "text": "what has changed verified progress"
+  },
+  {
+    "title": "What still has to be shown",
+    "section": "Verified progress",
+    "url": "progress.html#what-still-has-to-be-shown",
+    "text": "what still has to be shown verified progress"
+  },
+  {
+    "title": "Verification and earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#verification-and-earlier-results",
+    "text": "verification and earlier results verified progress"
+  },
+  {
+    "title": "Archived ledger through 27 December",
+    "section": "Verified progress",
+    "url": "progress.html#archived-ledger-through-27-december",
+    "text": "archived ledger through 27 december verified progress"
   },
   {
     "title": "What is established for a spatial pulse",

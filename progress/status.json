@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-27",
-  "report": "2026-12-27-progress-137.md",
+  "updated": "2026-12-28",
+  "report": "2026-12-28-progress-138.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Lean constructs two relativistic plasma states matched to one winding and wall."
+    "headline": "Lean proves ten seconds of coupled transport on the winding at sufficiently large scale."
   },
-  "summary": "Each homogeneous state has absorbed gain above 16.398 over ten seconds under controlled cooling. Lean proves a gain threshold of 16 for spatial solutions under explicit kinetic and plant assumptions. Coupled spatial existence remains open in Lean.",
+  "summary": "The six-species weak solution obeys both energy laws. The spatial gain threshold of 16 still requires verification of the operating measurements and a safe plant.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

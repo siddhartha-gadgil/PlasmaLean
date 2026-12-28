@@ -1,5 +1,7 @@
 # Two-point variation at a released planar sheet
 
+Alternative method in [N-474](circular-momentum-tail.md).
+
 ## Metadata
 
 | Field | Value |
@@ -12,10 +14,11 @@
 | Dependency requirement | A supplied bounded planar weak solution with a fixed momentum cap, Lipschitz driven fields, two exterior radial profiles and the local source bounds below. Neither (M9) nor uniqueness of this solution is an input. |
 | Produces | A direct proof of the mixed-rate version of (M9) on the line with the time error equal to zero, and estimates for translated probes |
 | Difficulty | Research. The drift jumps on two moving lines. The diffusion coefficient can diverge at zero momentum. |
-| Status | proof-ready under the explicit hypotheses below |
-| Lean evidence | `Mild.Column.Change.absorb` in [EntropyYoung](../../PlasmaLean/Design/CircularMovingGraphRelColumnEntropyYoung.lean) covers the scalar absorption step of §7. [Rotation](../../PlasmaLean/Design/CircularMovingGraphRelColumnRotation.lean) proves the radial convolution identities and [TimeMoment](../../PlasmaLean/Design/CircularMovingGraphRelColumnTimeMoment.lean) gives a Lipschitz representative for each tested moment. The [adjoint calculation](../../PlasmaLean/Design/CircularMovingGraphRelColumnAdjointLine.lean) covers (10) for inverse-cube coefficients with the indicated field bounds. [WeightIntegral](../../PlasmaLean/Design/CircularMovingGraphRelColumnWeightIntegral.lean) gives the logarithmic radial cost. The integrated two-point estimate remains informal. |
+| Status | Partial Lean proof. The integrated estimates used for the physical inverse-cube law are proved. See N-474. |
+| Lean evidence | `Mild.Column.Change.absorb` in [EntropyYoung](../../PlasmaLean/Design/CircularMovingGraphRelColumnEntropyYoung.lean) covers the scalar absorption step of §7. [Rotation](../../PlasmaLean/Design/CircularMovingGraphRelColumnRotation.lean) proves the radial convolution identities and [TimeMoment](../../PlasmaLean/Design/CircularMovingGraphRelColumnTimeMoment.lean) gives a Lipschitz representative for each tested moment. The [adjoint calculation](../../PlasmaLean/Design/CircularMovingGraphRelColumnAdjointLine.lean) covers (10) for inverse-cube coefficients with the indicated field bounds. [WeightIntegral](../../PlasmaLean/Design/CircularMovingGraphRelColumnWeightIntegral.lean) gives the logarithmic radial cost. [`Multiplier.interfaces`](../../PlasmaLean/Design/CircularMovingGraphRelColumnMultiplierInterfaces.lean) gives the interface estimates and [`SheetRun.PressureStep.translations`](../../PlasmaLean/Design/CircularMovingGraphRelDiscrepancySheetSeeds.lean) uses them on the physical sheet. |
 | Audit evidence | not audited |
-| Last updated | 2026-12-28. Direct weak formulation, two-point entropy and reaction estimates |
+| Last updated | 2026-12-28. Lean evidence and alternative method |
+| Alternatives | [N-474](circular-momentum-tail.md) |
 
 ## Purpose and scope
 

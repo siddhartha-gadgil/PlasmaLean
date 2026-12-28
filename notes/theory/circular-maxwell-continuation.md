@@ -1,5 +1,7 @@
 # Maxwell feedback from the two released pressure sheets
 
+Alternative method in [N-474](circular-momentum-tail.md).
+
 ## Metadata
 
 | Field | Value |
@@ -12,10 +14,11 @@
 | Dependency requirement | Compact launch and gain windows with a subluminal dispersion, pointwise charge balance, angular diffusion and a distant wall |
 | Produces | A momentum bound uniform in large dilations, exact Maxwell and kinetic energy accounting, and a ten-second application at the original launch pressures |
 | Difficulty | Research. Transverse averaging of retarded fields at a discontinuity with singular momentum diffusion |
-| Status | Partial Lean proof. The regularized six-species evolution in §2 is proved for local gains satisfying the stated bounds. The uniform momentum estimate and passage to the unsmoothed problem remain informal. |
-| Lean evidence | [`MaxwellGroup.coil_initial`](../../PlasmaLean/Design/CircularMovingGraphMaxwellSmoothSolenoidal.lean) gives the stepped initial data. [`Safe.coupled`](../../PlasmaLean/Design/CircularMovingGraphRelMildEvolution.lean) proves positive smoothed evolution, spatial support and (M3). [`Evolution.gauss`](../../PlasmaLean/Design/CircularMovingGraphRelMildGauss.lean) uses local charge balance and neutral launch. [`Evolution.fuel`](../../PlasmaLean/Design/CircularMovingGraphRelMildFuel.lean) gives a separate fuel ceiling. [`WaveZone.response`](../../PlasmaLean/Design/CircularMovingGraphWaveZoneResponse.lean) supplies the cone inequality given local source bounds. [Finite propagation with integrable forcing](../../PlasmaLean/Design/CircularMovingGraphMaxwellGroupForcedCone.lean), [constraint propagation](../../PlasmaLean/Design/CircularMovingGraphMaxwellGroupDivergence.lean), [compactness for localized jumps](../../PlasmaLean/Design/CircularMovingGraphVelocityAverageWeak.lean), [planar comparison](../../PlasmaLean/Design/CircularMovingGraphConePhase.lean), [cone windows](../../PlasmaLean/Design/CircularMovingGraphLateralWindow.lean) and [momentum continuation](../../PlasmaLean/Design/CircularMovingGraphDriven.lean). Remaining work includes the full physical source, the representation and comparison at the fronts and bounds uniform in smoothing and dilation. |
+| Status | Partial Lean proof. The physical inverse-cube case now has full-duration transport by N-474. The additional angular laws and hybrid operating transfer have separate hypotheses. |
+| Lean evidence | [`MaxwellGroup.coil_initial`](../../PlasmaLean/Design/CircularMovingGraphMaxwellSmoothSolenoidal.lean) gives the stepped initial data. [`Safe.coupled`](../../PlasmaLean/Design/CircularMovingGraphRelMildEvolution.lean) proves positive smoothed evolution, spatial support and (M3). [`Evolution.gauss`](../../PlasmaLean/Design/CircularMovingGraphRelMildGauss.lean) uses local charge balance and neutral launch. [`Evolution.fuel`](../../PlasmaLean/Design/CircularMovingGraphRelMildFuel.lean) gives a separate fuel ceiling. [`WaveZone.response`](../../PlasmaLean/Design/CircularMovingGraphWaveZoneResponse.lean) supplies the cone inequality given local source bounds. [Finite propagation with integrable forcing](../../PlasmaLean/Design/CircularMovingGraphMaxwellGroupForcedCone.lean), [constraint propagation](../../PlasmaLean/Design/CircularMovingGraphMaxwellGroupDivergence.lean), [compactness for localized jumps](../../PlasmaLean/Design/CircularMovingGraphVelocityAverageWeak.lean), [planar comparison](../../PlasmaLean/Design/CircularMovingGraphConePhase.lean), [cone windows](../../PlasmaLean/Design/CircularMovingGraphLateralWindow.lean) and [momentum continuation](../../PlasmaLean/Design/CircularMovingGraphDriven.lean). [Full pulse](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCoil.lean) and [energy laws](../../PlasmaLean/Design/CircularMovingGraphRelRetardedCompleteCubic.lean) use the alternative of N-474. |
 | Audit evidence | Independent scrutiny identified the need for a smooth approximation of the angular coefficient, a common weighted variation bound and an estimate on the lateral flux of each backward cone. These points enter §§3, 5 and 8. |
-| Last updated | 2026-12-27 |
+| Last updated | 2026-12-28. Lean evidence and alternative method |
+| Alternatives | [N-474](circular-momentum-tail.md) |
 
 ## Purpose
 

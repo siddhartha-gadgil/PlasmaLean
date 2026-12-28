@@ -288,10 +288,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [A common winding for the ideal wall and transport problems](circular-fixed-wall-performance.md) (N-470). Lean checks the physical second variation, energy evolution, dilation of the bound and the homogeneous retained burn on the same winding. The spatial application uses a prescribed magnetic field.
 
-- [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). Lean constructs positive smoothed six-species evolution for bounded local gains. The argument controlling momenta at released sheets uniformly in the smoothing remains informal. Numerical transfer uses the hybrid dispersion.
+- [Maxwell feedback from the two released pressure sheets](circular-maxwell-continuation.md) (N-471). Lean proves the ten-unit evolution in the relativistic inverse-cube case via N-474. The hybrid transfer and other frequencies have separate hypotheses.
 
-- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). The joint Lean theorem gives both homogeneous solutions and absorbed gain above 16.398. A spatial solution satisfying the kinetic hypotheses gives gain above 16. Its existence is still informal.
-- [Two-point variation at a released planar sheet](circular-two-point-variation.md) (N-473). Conditional informal proof of the mixed-rate (M9) from the planar weak law, using simultaneous rotations and the actual radial exterior sectors.
+- [Relativistic pressure and release](circular-relativistic-pulse.md) (N-472). Lean proves both homogeneous zones, the common winding and the ten-second weak solution via N-474. Prove the hypotheses for spatial gain above 16 on this solution.
+- [Two-point variation at a released planar sheet](circular-two-point-variation.md) (N-473). Lean proves the integrated translation bounds used in N-474 for inverse-cube coefficients, including zero. The wider class of rates has separate hypotheses.
+- [A uniform momentum bound from the high part of the light cone](circular-momentum-tail.md) (N-474). A fixed momentum threshold and small lateral integrals remove the stop in the full pulse. Both global energy identities are proved in Lean.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27",
- "report": "2026-12-27-progress-137.md",
- "status": "Lean constructs two relativistic plasma states matched to one winding and wall.",
+ "updated": "2026-12-28",
+ "report": "2026-12-28-progress-138.md",
+ "status": "Lean proves ten seconds of coupled transport on the winding at sufficiently large scale.",
  "slides": [
   {
    "id": "wall-motion",
@@ -9,7 +9,7 @@
    "title": "A fixed conducting wall",
    "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
    "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
-   "boundary": "The coupled spatial solution and physical heat sink still require separate justification.",
+   "boundary": "Spatial operating measurements and the physical heat sink still require separate justification.",
    "metrics": [
     {
      "value": "All",
@@ -35,9 +35,9 @@
     },
     {
      "title": "Spatial pulse",
-     "text": "Both homogeneous solutions meet the gain target. The spatial pulse test still assumes a solution with uniform bounds.",
+     "text": "A six-species weak solution lasts ten seconds. It satisfies both global energy laws.",
      "kind": "checked",
-     "status": "Spatial result conditional"
+     "status": "Lean"
     }
    ],
    "evidence": [
