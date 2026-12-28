@@ -4958,23 +4958,38 @@ For constant patterns, including escape to infinity,
 gives convergence on shorter prefixes through ten model units under
 the launch, sensor, inventory and local wave response assumptions.
 
-Radial $C_c^1$ momentum weights and nonnegative $C^1$ time factors
-vanishing at zero also give absolute and squared cone balances
-(\lean{MovingGraphRelRetardedTraceCone}{Pulse.kato_cone},
-\lean{MovingGraphRelRetardedTraceCone}{Pulse.square_cone}).
-For fixed $C_c^2$ comparisons and weights on a fixed annulus, local
-field and inverse-cube rate bounds control the absolute-error source
-uniformly in smoothing and jump step
-(\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
-At fixed cap, bulk convergence on enlarged cylinders gives essentially
-uniform lateral convergence (M27) for all six species in the sheet and
-flat cases (\lean{MovingGraphRelDiscrepancyUniformSheet}{Bulk.lateral},
+At fixed momentum cap $L$, radial tests give absolute and squared
+cone balances. On fixed annuli the absolute-error source is uniformly
+bounded (\lean{MovingGraphRelRetardedTraceUniformCone}{Pulse.uniform_cone}).
+Bulk convergence on enlarged cylinders gives essentially uniform
+lateral convergence (M27) for all six species
+(\lean{MovingGraphRelDiscrepancyUniformSheet}{Bulk.lateral},
 \lean{MovingGraphRelDiscrepancyUniformFlat}{StoppedRun.flat_lateral}).
 For speed $v<1$, source bound $B$ and planar error $\eta$, the cost
 $O((\text{bulk}/h+\eta+hB)/(1-v))$ allows choosing $\eta$, then
 width $h$ given $B(\eta)$, then bulk tolerance.
-The global electric field bound (M29) before the limiting stop and
-removal of the three-dimensional stop remain open in Lean.
+
+An alternative to (M28) uses only the high momentum mass. The planar
+support radius $P_*$ is independent of $L$ and $Z$
+(\lean{MovingGraphRelDiscrepancyLowPhase}{Coordinates.low_phase}).
+Fix $L\ge P_*$ and a threshold $A\ge P_*$. On each strict prefix
+$0<\tau<S$ with $\tau\le10$, for every tolerance and all sufficiently
+late runs the backward cone average of mass above $A$ against the
+doubled spatial kernel lies below that tolerance for every center
+$y$ and almost every $t\in[0,\tau]$ for that $y$
+(\lean{MovingGraphRelDiscrepancyHighScan}{StoppedRun.high_scan}).
+Indeed, extracting at offending centers gives small lateral tails
+(\lean{MovingGraphRelDiscrepancyHighExtract}{StoppedRun.high_extract}).
+Remove a thin apex and integrate in polar coordinates
+(\lean{MovingGraphRelRetardedTailPolarHigh}{Tail.high_scan}).
+The angular and work estimates isolate cap-dependent coefficients
+on the tail, with an additional field factor for work
+(\lean{MovingGraphRelRetardedTailAngular}{angular_uniform},
+\lean{MovingGraphRelRetardedTailWork}{work_uniform}).
+Above the source support threshold the source tail is controlled by
+the density tail (\lean{MovingGraphRelRetardedTailSourceUniform}{source_uniform}).
+Combining the directional estimates into (M29) and removing the
+three-dimensional stop remain open in Lean.
 
 On a stationary patch sum phase and field $L^2$ errors on
 $B_{r-t}(a)$ as $D_r(t)$. Assume continuous mild differences,
