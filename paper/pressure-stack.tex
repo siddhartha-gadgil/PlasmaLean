@@ -4694,6 +4694,38 @@ Adding the free bound yields $F(t)\le C(1+\int_0^t F)$ for the
 observed fields including winding. Gr\"onwall gives (M8) at fixed cap
 (\lean{MovingGraphRelRetardedField}{field_uniform}).
 
+\emph{An alternative momentum criterion.}
+For the mild equation above with positive angular step and initial
+momentum support in $\overline B_P$, let $W$ bound
+$\int_0^T|E_{\rm obs}(t,\gamma(t))|\,\dd t$
+over all $v$-Lipschitz paths, $v<1$. Put $L_*=P+\|q\|_\infty W$
+and suppose speeds up to momentum $L_*+1$ are at most $v$.
+Then $|p|\le L_*$ almost everywhere at every time, independently of
+magnetic strength. Replace $W$ by the supremum of the work integrals
+up to $t$ over paths ending at $x$. Concatenation propagates this
+moving bound along each flight up to a putative first crossing of
+$L_*+1$, excluding the crossing. Local gains preserve momentum balls
+of radius at least $P$ and rotations preserve radii. Iterating the
+mild equation eliminates mass outside the bound
+(\lean{MovingGraphRelSpatialStabilityPeakBellman}{Budget.advance},
+\lean{MovingGraphRelSpatialStabilityPeakMomentum}{Budget.momentum}).
+
+For the retarded terms, let $0\le g\le B$ be measurable with
+spacetime integral at most $d^3$ on $[0,T]\times U$, where $U$
+has finite volume and contains all sampled balls. Then
+\[
+ \int_0^T\!\!\int_0^t\!\!\int_{S^2}
+ (|K|*_x g)(s,\gamma(t)+(t-s)\omega)\,\dd\omega\,\dd s\,\dd t
+ \le \bigl(4\pi TB+(1-v)^{-1}\bigr)d
+\]
+for $\|K\|_1=1$, $d>0$, including the doubled kernel.
+Discard $t-s<d$ at cost $4\pi TBd$. Elsewhere polar coordinates
+cost at most $d^{-2}$ and the clock $t-|x-\gamma(t)|$ has inverse
+Lipschitz constant at most $(1-v)^{-1}$. A work budget uniform in winding
+amplitude for the full electric field remains open
+(\lean{MovingGraphRelSpatialStabilityPeakTransfer}{trace_quantitative},
+\lean{MovingGraphRelSpatialStabilityPeakSensor}{scan_path}).
+
 For the angular laws of N-471, \S\S1,12, that note obtains bounded
 fields and momentum at fixed duration for large $L$. Stop at a trial cap
 and translate to a sheet.
@@ -7502,6 +7534,29 @@ the remaining interval, uniformly in width
 \lean{MovingGraphRelMeridionalBand}{Growing.shifted_inventory},
 \lean{MovingGraphRelMeridionalTail}{passage_tail}).
 
+\emph{Instantaneous inventory.}
+For the same sequences let $N_n$ be the density of absolute charge
+in elementary units per reference electron. Fix $h>0$. Eventually
+\[
+ \int_{U_R(z,h)}N_n(t,\Lambda_n q+x)\,\dd x\le C'(R,K)h
+ \qquad (|z|\le1,\ 0\le t\le10).
+\]
+The coefficient is independent of width, field amplitude, scattering
+strength and momentum cap. The scale threshold depends on $h$
+(\lean{MovingGraphRelSnapshotsUniform}{Growing.snapshots}).
+
+Indeed pack at least $1/(3h)$ disjoint translates along $v$ in
+$B_{R+K}$. On any interior interval $(a,b]$ the limiting inventory
+integrals coincide by translation invariance of both planar prefix
+limits. Their sum is at most $C(R+K)(b-a)$. Smooth detectors between
+the patch and its enlargement to radius $R+1$ and half-width $2h$
+have uniformly Lipschitz readings by charge-carrier conservation.
+Comparison with nearby interior averages reaches both endpoints.
+A finite cover of offsets completes the estimate
+(\lean{MovingGraphRelSnapshotsPacked}{Growing.duration},
+\lean{MovingGraphRelSnapshotsChange}{detector_change},
+\lean{MovingGraphRelSnapshotsInterior}{instant_of_intervals}).
+
 \paragraph{Absolute transfer at every fixed offset.}\label{absolutesections}
 At vacuum permittivity fix $\gamma>0$ seconds before choosing
 the winding. For each preparation as on p.~\pageref{weakmeridian}
@@ -7586,6 +7641,27 @@ is $K(v-t)/c_0^2$ in model coordinates. The full-pulse estimate
 gives no such time factor
 (\lean{MovingGraphRelMeridianSharpPeak}{Law.peak_iff},
 \lean{MovingGraphRelMeridianSharpLocal}{peak_from_slabs}).
+
+The inventory estimate fixes the width before taking the scale
+large. To study shrinking widths take angular diffusion $\alpha>0$
+and a smooth momentum cutoff vanishing for $|p_x|\le2a$, $a>0$.
+On its support use the backward Gaussian
+\[
+ u^{-1/2}e^{-(y-z+sV_y)^2/(4u)},\qquad
+ u=b^2+\frac{\alpha s^3}{3|p|^3}\sum_i(\Omega_i V_y)^2,
+ \qquad s=T-t\in(0,1].
+\]
+Here $b>0$ and $\Omega_i$ are the momentum rotations. The $u$
+derivative equals the second $y$ derivative. Thus the time derivative
+cancels the leading angular term. With bounded momentum and force
+and a fixed spatial cutoff, the generator applied to this test
+during the pulse is bounded by $Cs^{-1/2}$ times an envelope of
+uniformly bounded $y$-integral, independently of $b$. Applying this
+to measured runs still requires estimates for the launch data and
+the excluded momenta
+(\lean{MovingGraphRelMeridianSharpHeatCancellation}{packet_residual},
+\lean{MovingGraphRelMeridianSharpHeatBound}{generator_bound},
+\lean{MovingGraphRelMeridianSharpHeatEnvelope}{envelope_mass}).
 
 \paragraph{Time averages and filters.}
 The transfer bound $Q=\eta|I_{\rm link}|$ works
