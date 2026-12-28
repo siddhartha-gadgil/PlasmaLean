@@ -5314,10 +5314,18 @@ The Maxwell stress is unchanged
 This gives weak equilibrium off the conductors with launch pressure
 drops $51\,269.652288$ and $461\,426.870592$ Pa
 (\lean{MovingGraphRelSpatialLaunch}{launch_jumps}).
-The enclosed current $\mu^{-1}\oint B\cdot dx$ scales by $\ell/d$.
-Thus the arbitrarily small nonzero bound on the shell side of the
-inner face refers to the reference scale. Zero current persists on
-both protected tori and outside the outer face.
+At launch the enclosed current $\mu^{-1}\oint B\cdot dx$ scales by
+$\ell/d$ (\lean{MovingGraphRelSpatialPeriod}{Amplitude.enclosed}).
+An outer meridian encloses zero net current. The current enclosed
+by the inner face can be arbitrarily small and nonzero at the
+reference scale. With the reference device and permittivity fixed
+its magnitude tends to infinity on each meridian as $\ell\to\infty$
+(\lean{MovingGraphRelSpatialPeriod}{Amplitude.inner_unbounded}).
+Over the plasma volume the two integrals in
+$\beta=2\mu\int P/\int|B|^2$ both acquire a volume factor $\ell^3$,
+and the factor $d^2$ in the permeability cancels the magnetic
+amplification. Thus the positive launch $\beta$ is unchanged
+(\lean{MovingGraphRelSpatialBeta}{PositiveVolumeBeta.physical}).
 
 Agreement almost everywhere in the vessel
 (\lean{MovingGraphRelSpatialLaunchSI}{MeteredRun.magnetic_launch})
@@ -5367,6 +5375,64 @@ Between times $s,t$ the mass norm of the displacement change is at
 most $\sqrt{\mathcal E}\,|t-s|$
 (\lean{MovingGraphRelSpatialDynamic}{WallLinear.Dilated.scaled}).
 This group concerns the unforced ideal equilibrium at launch.
+
+\paragraph{What persists after release.}
+Let $\Sigma_\ell$ be the union of the two dilated pressure interfaces,
+$W_\ell=\ell W$ the vessel and $D_h$ the closed $c_0h$-neighbourhood of
+$\Sigma_\ell$. Write $\Pi_t$ for the momentum flux tensor of the five
+charged species, including fast and thermal helium.
+At each time $0\le t\le10$, off $D_{13}$ the local distributions
+are radial or zero almost everywhere. Their current vanishes and
+$\Pi_t$ equals the initial pressure tensor there
+(\lean{MovingGraphRelSpatialAfterReleaseField}{MeteredRun.local_current},
+\lean{MovingGraphRelSpatialAfterReleasePressure}{MeteredRun.stress_off_collar}).
+The Maxwell source consequently vanishes there almost everywhere
+in space and time. The initial Maxwell data are stationary on balls avoiding
+the interfaces. Finite propagation gives $E_t=0$, $B_t=B_{\rm SI}$
+almost everywhere on $W_\ell\setminus D_{13+t}$
+(\lean{MovingGraphRelSpatialAfterReleaseField}{MeteredRun.fields_off_collar}).
+
+At fixed momentum cap, let $F_t$ be $E_t$ or $B_t-B_0$ on
+$G=W_\ell$, or $(\Pi_t-\Pi_0)(X,Y)$ on $G=\R^3$ for
+$|X|,|Y|\le1$. In each case
+\[
+ \sup_{0\le t\le10}\ell^{-3}\int_G |F_t|^2\,dx\le C_F/\ell .
+\]
+Indeed $|D_{23}|\le M\ell^2$ by the tube estimate. Apply the
+uniform field and momentum bounds there. The constants precede the
+choice of sensors, trajectory and dilation, and the last bound is
+uniform in $X,Y$ (\lean{MovingGraphRelSpatialAfterReleaseTube}{MeteredRun.square_bound},
+\lean{MovingGraphRelSpatialAfterRelease}{MeteredRun.uniform}).
+This estimates departure from launch during the burn. Continuous
+dependence on perturbed initial data remains open.
+
+\begin{corollary}\label{persistentpair}
+At sufficiently large dilation both marked analytic magnetic tori
+retain their irrational transforms of magnitude at least $1/3$
+and zero enclosed current throughout the ten seconds, for every
+choice of meridians. The open part of the high-pressure core outside
+$D_{23}$ remains in weak force balance.
+\end{corollary}
+\begin{proof}
+Mark the strictly nested tori before dilation. Their union and the
+closure of the larger enclosed region are compact in the open core.
+Their distance from the interfaces grows linearly with $\ell$
+(\lean{MovingGraphRelSpatialMarked}{Marked.eventually_clear}).
+Fix the initial fields pointwise throughout the pulse off $D_{23}$,
+keeping the same trajectory and phase cells
+(\lean{MovingGraphRelSpatialUndisturbed}{MeteredRun.undisturbed_transfer}).
+On the indicated open core the magnetic field is vacuum and is the
+unique continuous representative of the weak field
+(\lean{MovingGraphRelSpatialQuiet}{MeteredRun.Undisturbed.unique}).
+Thus the fields agree on neighbourhoods of the tori, which preserves
+the tangent equations and loop integrals
+(\lean{MovingGraphRelSpatialPersistent}{Marked.Clear.persist}).
+Here the electric field vanishes and $\Pi_t=512\,696.52288\,{\rm Pa}$
+times the identity almost everywhere on each time slice. With constant
+pressure and a vacuum magnetic field each row of the total stress is
+divergence free
+(\lean{MovingGraphRelSpatialCoreBalance}{MeteredRun.Undisturbed.core_balance}).
+\end{proof}
 
 \paragraph{Measured operation on the same winding.}
 \begin{corollary}\label{measuredpulse}
@@ -5448,10 +5514,85 @@ The electric reading is the weak normal flux per unit perimeter
 These bounds on signed totals are independent of any division
 into neoclassical and other fluxes.
 
-The observation uses stipulated cooling and zero gross electrical
-credit. Wall temperature and heat flux are supplied by the plant.
-The calculation leaves material heat transport, a separate diagnosis
-of turbulent flux and stability after release open.
+\paragraph{Wall readings before the first arrival.}
+Corollary~\ref{measuredpulse} credits no gross electrical output
+and allows any prescribed safe wall readings. An insulated wall
+supplies one such pair of readings. Let $D$ be the
+closed $13$ light-second neighbourhood of the entire initial plasma.
+Outside $D$ the six populations and their local powers vanish almost
+everywhere on every time slice. The exterior wave estimate from the
+occupied region puts the electromagnetic disturbance in the vessel
+inside $D$ as well (\lean{MovingGraphRelSpatialWallCollar}{MeteredRun.collar_cells},
+\lean{MovingGraphRelSpatialWallWave}{CompleteRun.exterior_wave}).
+The initial vacuum gap scales with $\ell$, so for large $\ell$
+even $D$ is more than ten light-seconds from the wall
+(\lean{MovingGraphRelSpatialWallGap}{WallData.separated}).
+There are both emitters and a receiving surface
+(\lean{MovingGraphRelSpatialWallActive}{PulsePlan.Readings.active},
+\lean{MovingGraphRelSpatialWallActive}{WallData.receiver}).
+A carrier starting at $z$ at time $u\ge0$ and reaching $w$ on the
+wall by $t\le10$ would need $|w-z|\le c_0(t-u)$. This is impossible
+for $z\in D$ (\lean{MovingGraphRelSpatialWallCausal}{MeteredRun.no_arrival}).
+
+For example, for the actual free-free power density $f$ and a
+receiver $w_i$, the incident flux
+\[
+ q_i(t)=\int_0^t\int_{|z-w_i|\le c_0(t-u)}
+             K_i(t,u,z)f(u,z)\,dz\,du
+\]
+is zero. At every $u$ the integrand vanishes almost everywhere on
+the ball (\lean{MovingGraphRelSpatialWallExample}{MeteredRun.dark}).
+Assume no earlier irradiation and that every nonzero incident load
+requires such an arrival from this pulse. On a nonempty finite network
+of insulated patches let
+\[
+ C_i\dot T_i=A_i q_i+\sum_j k_{ij}(T_j-T_i),\qquad
+ C_i,A_i>0,\quad k_{ij}=k_{ji}\ge0,\quad T_i(0)=300\,{\rm K}.
+\]
+The uniform solution exists since $q_i=0$ throughout the test.
+For any solution the derivative of
+$\sum_i C_i(T_i-300)^2$ is $-\sum_{i,j}k_{ij}(T_i-T_j)^2$.
+Hence every patch remains at $300$ K
+(\lean{MovingGraphRelSpatialWallThermal}{Dynamics.unloaded}).
+These peak readings serve the same pulse for any nonnegative
+electrical draw (\lean{MovingGraphRelSpatialWallPulse}{CanonicalPulse.passive}).
+This includes a two-patch example with only one patch exposed
+to the radiation channel (\lean{MovingGraphRelSpatialWallExample}{MeteredRun.Passive.two_patch}).
+The wall has no independent internal heating in this model.
+
+\paragraph{Where the removed energy goes.}
+The isolated wall cannot provide the local cooling in the source law.
+Consider instead an ideal distributed store on $D$. Write $q$ for
+the controller power density and $f$ for the emitted free-free power
+density. Both are nonnegative with $q+f\le B_*$ in $\mathrm W/\mathrm m^3$,
+where $B_*$ depends only on the reaction parameters
+(\lean{MovingGraphRelHeatChannels}{Distributed.channels},
+\lean{MovingGraphRelHeatMeter}{Distributed.source}).
+For an allowed rise $\Delta>0$, take the volumetric heat capacity
+$M=(10\,{\rm s}\,B_*+1\,{\rm J/m}^3)/\Delta$. With local capture, no leakage,
+conduction or feedback, the response on $D$ is
+\[
+ T(t,z)=300+M^{-1}\int_0^t q(u,z)\,du<300+\Delta .
+\]
+It is absolutely continuous in time with $M\partial_t T=q$ almost
+everywhere. The total capacity $M|D|\le M\ell^3|W|$ is finite
+at each scale. The same choice works for every run, even if both
+channels are captured locally
+(\lean{MovingGraphRelHeatEquation}{Source.heat_equation},
+\lean{MovingGraphRelHeatUniform}{Distributed.uniform}).
+
+With controller storage alone the energy balance in joules is
+\[
+ P_*c_0^3\mathcal E_V(t)+
+ \int_0^t\int_D f(u,z)\,dz\,du+
+ \int_D M(T(t,z)-300)\,dz=P_*c_0^3\mathcal E_V(0)
+\]
+for either convention for $V$
+(\lean{MovingGraphRelHeatSI}{Distributed.field_units},
+\lean{MovingGraphRelHeatBalance}{Distributed.controller_balance}).
+This counts photons at emission. The store assumes local interception
+of the controller output. How to achieve that interception and reset
+the store remains open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
