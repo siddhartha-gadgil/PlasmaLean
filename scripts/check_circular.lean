@@ -759,6 +759,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEveryGaussRun
 import PlasmaLean.Design.CircularMovingGraphRelOperationComplete
 import PlasmaLean.Design.CircularMovingGraphRelOperationMicroscopic
 import PlasmaLean.Design.CircularMovingGraphRelSpatialOperating
+import PlasmaLean.Design.CircularMovingGraphRelSpatialQuantified
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4277,3 +4278,24 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.launch_jumps
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.operating_wall
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_operating
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.accurate_plans
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.measured_margins
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.Accurate.margins
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.calibrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.literal_split
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.fuel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.alpha
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulseEvents.gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PulsePlan.Accurate.quantified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OperatingPulse.measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.magnetic_match
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.transform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.quadratic_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.magnetic_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OperatingWall.quantified
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_quantified
