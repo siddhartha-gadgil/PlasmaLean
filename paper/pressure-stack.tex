@@ -5476,45 +5476,45 @@ No common positive design count can give both as exact halves
 Use the measured inventories in place of the equal launch counts
 (\lean{MovingGraphRelSpatialStabilityMeasured}{Stability.MeasuredLedger}).
 Write $N_z$ for the design count at label $z$ and $N_o$ for its
-value at the outer pressure face. An arbitrarily small positive
-threshold $\theta$ can be fixed before choosing the amplitude and scale. Relative
-to the homogeneous references, the centered heat and each D, T and
-electron inventory on every $z\ge\theta$ have deficits at most
-$0.9jN_z$ joules and $0.002N_z$ respectively, throughout the pulse.
-At every time the total fusion power deficit and the excess in
-alpha deposition are each at most $0.0003jN_o$ watts. Thus through
-time $t$ the available alpha energy exceeds cumulative deposition
-by at least $0.00038jN_o t$ joules
-(\lean{MovingGraphRelSpatialStabilityReserve}{Powers.reserve},
-\lean{MovingGraphRelSpatialStabilityControlled}{GraphMetric.ten_second_neutral_transport}).
+value at the outer pressure face. Interpolate between the nested
+regions by expanding balls. Set $\lambda=\ell^{-1/4}$, where
+$\ell=c_0\Lambda$ is the SI dilation. One sufficiently small
+positive perturbation radius works at all sufficiently large scales.
+For every trace of the chosen run and every such sweep the following
+bounds hold throughout the pulse
+(\lean{MovingGraphRelSpatialStabilitySurveyed}{GraphMetric.ten_second_neutral_profiles}).
 
-Indeed the deficits are bounded by constants times the integrated
-cell $L^1$ error plus the volume of the exterior buffer. This sum
-can be made small relative to $\ell^3$, while $N_z$ for
-$z\ge\theta$ has a uniform
-positive lower bound after division by $\ell^3$
-(\lean{MovingGraphRelSpatialStabilityAllCuts}{Small.all_cuts},
-\lean{MovingGraphRelSpatialStabilityTolerances}{Small.large}).
+Relative to the homogeneous references, the centered heat and each
+D, T and electron inventory on every $z\ge\lambda$ have deficits at
+most $0.9jN_z$ joules and $0.002N_z$ respectively. On the core
+bands (labels up to half the core volume fraction) the density and
+temperature deficits are at most $5\cdot10^{18}\,\mathrm m^{-3}$
+and $0.25$ keV. The edge temperature excess is at most $3.5$ keV.
+The fusion power deficit and excess alpha deposition are each at
+most $0.0003jN_o$ watts, leaving at least $0.00038jN_o t$ joules
+of alpha energy in reserve through time $t$
+(\lean{MovingGraphRelSpatialStabilityDiagnostics}{Bands.diagnostics},
+\lean{MovingGraphRelSpatialStabilityReserve}{Powers.reserve}).
+
+Indeed the cuts and their clipped bands of half-width $\lambda$
+have uniform boundary tube estimates inside the plasma. The local
+squared error estimate and Young's inequality bound the integrated
+cell $L^1$ error there by $\epsilon |Z|+C_\epsilon\ell^2$ for each
+region $Z$, upon reducing the perturbation radius
+(\lean{MovingGraphRelSpatialStabilityShapeBands}{Stability.swept_bands},
+\lean{MovingGraphRelSpatialStabilityYoung}{CellsClose.young},
+\lean{MovingGraphRelSpatialStabilityVariationBoth}{Stability.variation_both}).
+Every band and every resolved cut has volume at least
+$\lambda |E|$, with $E$ the outermost volume. Thus the area term and the exterior volume each
+cost at most $\epsilon |Z|$ at large scale
+(\lean{MovingGraphRelSpatialStabilityResolvable}{Stability.resolvable},
+\lean{MovingGraphRelSpatialStabilityVerified}{Stability.verification}).
+
 If the launch agrees with the original one within $12$ light-seconds
-of the chosen volume at $\theta$, finite speed gives the exact
-core evolution there. Nesting then covers all smaller cuts and
-gives the full transport test
+of the cut at $\lambda$, finite speed gives the exact core evolution
+there. Nesting covers all smaller cuts, giving the full operating test
 (\lean{MovingGraphRelSpatialStabilityGuard}{Stability.guard_of_launch},
-\lean{MovingGraphRelSpatialStabilityGuarded}{Guard.exact},
-\lean{MovingGraphRelSpatialStabilityBudgeted}{Stability.Budgeted}).
-
-The core density and temperature bounds and the edge temperature
-bound follow if the core and edge annuli are correctly located
-and on every diagnostic annulus at every time the mean cell error
-(counting the exterior at unit weight) is at most
-$0.001/\operatorname{bandCost}(F)$, with $F$ at least the prescribed
-SI density bound $\texttt{maxCount}$
-(\lean{MovingGraphRelSpatialStabilityBand}{Stability.bandCost}).
-This condition remains open. Together with the unchanged
-launch near the chosen cut it suffices for the full operating test
-at relative launch error at most $0.021$
-(\lean{MovingGraphRelSpatialStabilityDiagnostics}{Stability.Bands},
-\lean{MovingGraphRelSpatialStabilityMargins}{Budgeted.diagnosed}).
+\lean{MovingGraphRelSpatialStabilityShrinking}{Stability.diagnosed_of_adequate}).
 The strict gain above needs none of these local bounds. Safe
 wall readings and electrical draw enter separately, with zero
 credited output (\lean{MovingGraphRelSpatialStabilityPlan}{Instrumented.log}).
@@ -6469,7 +6469,39 @@ derivatives to reproduce the microscopic velocity distribution
 (\lean{MovingGraphRelSpatialGrossMarksSpeed}{Marks.speed_injective},
 \lean{MovingGraphRelSpatialGrossMarksSpread}{Law.reading},
 \lean{MovingGraphRelSpatialGrossMarksObstruction}{Law.incompatible}).
-The conditional observations do not specify a momentum history.
+
+\paragraph{Resolving velocities.}
+For $\delta>0$ cover the closed velocity ball by finitely many
+$\delta$-balls. Pull a smooth partition of unity back by the
+velocity map of each thermal species. Split any smooth nonnegative momentum
+weight by this partition and apply the path construction separately
+to each piece. Summing gives the exact joint observations at every
+time, vector flux and signed source. For almost every live segment
+in a window centered at $u$, almost everywhere in time,
+$|\dot X-u|\le\delta$ and almost every conditional microscopic
+velocity is within $2\delta$ of $\dot X$
+(\lean{MovingGraphRelSpatialGrossWindowsResolved}{Record.resolved},
+\lean{MovingGraphRelSpatialGrossWindowsMotion}{Around.follows}).
+
+Write $L$ for the weighted species measure, $\rho$ for its mass and $\mathcal A_u$ for
+the integrated squared speed of the segments in window $u$.
+The missing action is the sum of the within-window variances.
+Bounding each by the second moment about its center gives
+\[
+ 0\le \int_{I\times E}\!\int |v_i(p)|^2\,\dd L_{t,x}\,\dd t\,\dd x
+       -\sum_u\mathcal A_u
+ \le \delta^2\int_{I\times E}\rho\,\dd t\,\dd x .
+\]
+Thus the actions approach the microscopic second moment along
+any sequence $\delta\to0$
+(\lean{MovingGraphRelSpatialGrossWindowsApproximation}{Resolution.approximation},
+\lean{MovingGraphRelSpatialGrossWindowsSequence}{Record.microscopic_limit}).
+The positive and negative source densities each acquire the same
+excess $(\sum_u |S_u|-|\sum_u S_u|)/2$ from the window sources $S_u$
+(\lean{MovingGraphRelSpatialGrossWindowsRejoin}{Resolution.gains},
+\lean{MovingGraphRelSpatialGrossWindowsRejoin}{Resolution.losses}).
+Gluing the corresponding starts and stops into momentum histories
+remains open.
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -6788,6 +6820,37 @@ contradicts the limit at a fixed sufficiently small $h_k$
 \lean{MovingGraphRelSpatialConductionPlanarWinding}{Growing.relative_nonzero},
 \lean{MovingGraphRelSpatialConductionPlanarUniformIntervals}{Opening.uniform_intervals}).
 
+\paragraph{An integral over the two collars.}
+In model units smooth $j$ with a unit-mass bump on the unit ball,
+giving $\widetilde j$. Integrate its transverse component on the
+normal segments $[-R,R]$, $R\ge11$ fixed, weight by reference
+meridional arclength and integrate over longitude on both faces.
+Along the same sequences these sums converge in $L^1(0,T)$ to a
+continuous $G$ with $G(t)/t^2\to2\pi d_*$. Indeed the segments
+capture the entire smoothed planar fan. The meridional coefficient
+is independent of longitude
+(\lean{MovingGraphRelSpatialConductionPlanarColumnPair}{Growing.column_readings},
+\lean{MovingGraphRelSpatialConductionPlanarTorusPair}{Growing.torus_columns}).
+
+Suppose a continuous field $A$ equals the tangential projection of
+$\nabla\phi$ on each reference face. The sum at scale $\Lambda$
+differs by $o(1)$, uniformly in time, from
+\[
+ \Lambda^{-2}\sum_{S}\int_{\operatorname{dist}(x,\Lambda S)\le R}
+          \widetilde j(t,x)\cdot A(x/\Lambda)\,\dd x .
+\]
+Indeed the collars are disjoint at large scale. In normal coordinates
+the scaled Jacobian converges uniformly to the face area density.
+Multiplying this density by the prescribed trace gives the transverse
+unit vector times the meridional speed
+(\lean{MovingGraphRelSpatialConductionPlanarTubeJac}{PhysicalFace.coarea},
+\lean{MovingGraphRelSpatialConductionPlanarTubeField}{Tracks.weighted},
+\lean{MovingGraphRelSpatialConductionPlanarTubeIntegral}{PhysicalFace.band_compare},
+\lean{MovingGraphRelSpatialConductionPlanarTubeField}{PhysicalFace.error_limit},
+\lean{MovingGraphRelSpatialConductionPlanarTubePair}{Opening.torus_integral}).
+Removing the smoothing and constructing a closed probe with both
+traces are separate problems.
+
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
 Let $I_{\rm link}$ be the toroidal circulation of its physical
@@ -6818,6 +6881,11 @@ at most two on the original image. The required smallness may
 depend on the parametrization
 (\lean{MovingGraphRelSpatialConductionCoverage}{Covered.near},
 \lean{MovingGraphRelSpatialConductionHigh}{Conduction.high_devices}).
+The covers can also retain azimuth modulo $\pi$. At $(s,\phi)$
+the distance to the meridian plane at angle $\alpha$ is the
+cylindrical radius times $|\sin(\phi-\alpha)|$
+(\lean{MovingGraphRelPolarCover}{PolarCover.near},
+\lean{MovingGraphRelSpatialConductionMagneticDevices}{polar_devices}).
 The covers give a common $M$ in the collar estimate. Clearance of
 the inner face from the centre circle and of the outer face from
 the vertical axis gives a common $h>0$
