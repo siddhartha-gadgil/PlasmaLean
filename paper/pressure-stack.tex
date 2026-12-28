@@ -5632,6 +5632,64 @@ The electric reading is the weak normal flux per unit perimeter
 These bounds on signed totals are independent of any division
 into neoclassical and other fluxes.
 
+\begin{corollary}[Core, layers and exterior]\label{threereadings}
+The run in Theorem~\ref{tenseconddevice} may be chosen with the following
+simultaneous readings. On every cut $0<r\le |Y|/|E|$, including $X$ and
+$Y$, every interval gives
+\[
+ J_i=J_H=P=0,\qquad
+ \Delta M_i=-\eta_i\Delta n_r,\qquad \Delta(W+K)=A-R-S .
+\]
+The flux rates vanish almost everywhere in time and the normal electric
+reading vanishes at every time. In Proposition~\ref{obstructfixed} the
+changed set has positive volume inside $W_\ell\cap D_{23}$. On a band
+of tori enclosing the plasma inside the vessel every meridian $\gamma$
+satisfies
+\[
+ \mu_{\rm SI}^{-1}\oint_\gamma B_t\cdot dx=0
+ \qquad(0\le t\le10).
+\]
+\end{corollary}
+\begin{proof}
+All the indicated cuts lie in $Y$. At each time the four thermal
+populations there are spherically symmetric in momentum almost
+everywhere. Velocity and velocity times kinetic energy are odd,
+so both local fluxes vanish
+(\lean{MovingGraphRelSpatialQuietTrace}{MeteredRun.quiet_flux}).
+Every interior test then gives zero flux, hence so does the trace on
+every interval. Differentiate its primitive for the rate
+(\lean{MovingGraphRelSpatialSilent}{Trace.silent}). The electric field
+is zero, which gives the normal reading and removes the work term.
+Apply the signed balances above
+(\lean{MovingGraphRelSpatialAnchorFlux}{Record.marked_flow}).
+The layer assertion follows from equality off $D_{23}$
+(\lean{MovingGraphRelSpatialDiagnostics}{Record.layer}).
+
+Carry a small outward normal collar of the reference outer face
+through the coil correction. For some $\delta>0$ the offsets in
+$[\delta/2,\delta]$ give a compact band of enclosing tori.
+For large $\ell$ the dilated tori avoid $D_{23}$. They enclose
+the kinetic sources at a distance exceeding ten light-seconds
+(\lean{MovingGraphRelSpatialExteriorPeriodGeometry}{strip_exists},
+\lean{MovingGraphRelSpatialExteriorPeriodBody}{Body.sources}).
+For each fixed toroidal angle the launch meridians at positive
+offsets are homotopic in the exterior vacuum. The period is constant
+in the offset and equals zero by continuity at the outer trace
+(\lean{MovingGraphRelSpatialExteriorPeriodHomotopy}{Strip.launch}).
+In the open vessel exterior outside $D_{23}$ the fields remain
+fixed with $E_t=0$. Every continuous representative of the magnetic
+field there agrees pointwise and has the same periods
+(\lean{MovingGraphRelSpatialExteriorPeriodDevice}{Record.exterior}).
+We choose the band before the kinetic parameters and impose its
+clearance by increasing the dilation threshold
+(\lean{MovingGraphRelSpatialDiagnostics}{Device.diagnostics}).
+\end{proof}
+
+The signed fluxes allow individual crossings and give no first-exit
+bound. The exterior circulation measures total Amp\`ere--Maxwell
+current, including displacement. It does not separate conduction
+current through the plasma.
+
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
 and allows any prescribed safe wall readings. An insulated wall
