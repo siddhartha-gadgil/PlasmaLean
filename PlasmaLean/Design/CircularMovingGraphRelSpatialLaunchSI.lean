@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -33,7 +35,7 @@ The surface and equilibrium statements use the chosen magnetic representative,
 since changes on a null set need not preserve field-line equations. -/
 theorem MeteredRun.magnetic_launch {n : ℕ} {m : Fin n → Mount} {ρ : ℝ}
     {amps : Fin n → ℝ} {π₀ : Space → ℝ} {poly : Poly} {u₁ u₂ : InteriorSeed poly}
-    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+    (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (he : 0 < ε) (pl : 0 < Λ)
     (h : SpatialFamily m ρ pulsePermeability amps K π₀ (v.field H))
     (eq : H = volumeField pulsePermeability (totalCurrent m ρ amps))

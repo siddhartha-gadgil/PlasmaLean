@@ -44,6 +44,8 @@ theorem cooling_split (b : Calibrated) (P : Parameters) (u : ℝ → Space → C
   simp only [cooling,Operation.powers,Operation.power,Operation.extracted,Pi.add_apply]
   ring
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -55,7 +57,7 @@ variable {Λ : ℝ} {s : Sensors}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- The common source region is compact for each positive dilation. -/
 theorem region_compact (pl : 0 < Λ) : IsCompact (wallSourceRegion v Λ) := by
@@ -63,14 +65,14 @@ theorem region_compact (pl : 0 < Λ) : IsCompact (wallSourceRegion v Λ) := by
   exact (Dilation.scale_compact (mul_pos light_pos pl) v.dom.co).cthickening
 
 /-- Packaged bounds on the actual cells require no new phase size assumption. -/
-theorem cells (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) :
+theorem cells (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) :
     Operation.Cells P (P.A+10*N) L r.cells := by
   obtain ⟨_,h⟩ := (r.traces.box 0 0).exists
   exact Operation.cells_of_traces (h.1.trans h.2) r.traces
 
 /-- The total removal rate is a nonnegative bounded physical power supported
 inside the common region. The ceiling is uniform in device size and momentum cap. -/
-theorem source (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (pl : 0 < Λ) :
+theorem source (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) (pl : 0 < Λ) :
     Source (wallSourceRegion v Λ) (ceiling P) (cooling a.p P r.cells) := by
   have d := cells r
   have m := Operation.removed_meter (P:=P) (L:=L) a.p d.nonneg
@@ -84,7 +86,7 @@ theorem source (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (pl : 0 
   rw [cooling,Operation.power,(e n).1,m.vacuum,mul_zero]
 
 /-- Both channels are individually nonnegative at every position and time. -/
-theorem split_nonneg (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (t : ℝ) (z : Space) :
+theorem split_nonneg (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) (t : ℝ) (z : Space) :
     0 ≤ r.input.powers.rad t z ∧ 0 ≤ Operation.power (Operation.extracted a.p P) r.cells t z := by
   have d := cells r
   have p : (0:ℝ) ≤ 10^20 * Fusion.keV := by norm_num [Fusion.keV]

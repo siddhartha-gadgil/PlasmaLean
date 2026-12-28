@@ -20,6 +20,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -33,7 +35,7 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- Common closed upper support for material, reactions, and electromagnetic
 disturbance over the ten seconds, measured in metres. -/
@@ -42,7 +44,7 @@ def wallSourceRegion (v : TraceVacuum l j A₀ B₀ D₀ E₀) (Λ : ℝ) :=
 
 /-- Every time slice is empty of charged particles and free neutrons in
 the exterior collar. All four reported local powers vanish there too. -/
-theorem MeteredRun.collar_cells (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.collar_cells (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     {t : ℝ} (ht : t ∈ Icc (0:ℝ) 10) :
     ∀ᵐ z ∂volume, z ∉ wallSourceRegion v Λ →
       Operation.restore r.cells t z = 0 ∧ r.input.powers.release t z = 0 ∧
@@ -60,7 +62,7 @@ theorem MeteredRun.collar_cells (r : MeteredRun v H x y ε P P₀ R N Q L s rate
 
 /-- Inside the vessel the physical fields on the collar equal the launch
 fields. In particular the time-dependent electric power vanishes there. -/
-theorem MeteredRun.collar_fields (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.collar_fields (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pl : 0 < Λ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 10) :
     ∀ᵐ z ∂volume, z ∉ wallSourceRegion v Λ → Dilation.back (SI.light*Λ) z ∈ W →

@@ -19,6 +19,8 @@ open Rel.Transfer (Sensors)
 open scoped NNReal ENNReal RealInnerProductSpace ContDiff
 open Pulse Pulse.Spatial Cuts
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -36,7 +38,7 @@ variable {D : Set Space} {C F : ℝ}
 /-- Fix the representative at all times outside the largest causal collar.
 This is a pointwise choice on an open set on which the weak solution already
 agrees almost everywhere with the initial field on every time slice. -/
-theorem stationary_observation (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem stationary_observation (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (w : WallData v H μ p₁ p₂ β i o U V A W Ψ F) (pl : 0 < Λ)
     (b : LaunchCap.Bounds v H C₀) (mh : Measurable H)
     (d : Observed D (r.run.run 0).u₀ (H ∘ Dilation.back Λ) r.run.J C₁) (hd : d.Every) :
@@ -54,7 +56,7 @@ theorem stationary_observation (r : MeteredRun v H x y ε P P₀ R N Q L s rate 
       ∀ᵐ z ∂volume, z ∈ meterSet D →
         let Y := forced (r.run.run 0).u₀ (fun s => -r.run.J s) t z
         E t z = readE Y ∧ B t z = readB Y + (H ∘ Dilation.back Λ) z := by
-    filter_upwards [hd t ht,r.frozen_off_collar w pl ht,(r.run.run 0).initial.2.2.1] with z h f u hz
+    filter_upwards [hd t ht,r.frozen_off_collar w pl ht,(r.run.run 0).nominal.2.2.1] with z h f u hz
     by_cases j : (t,z) ∈ S
     · have k : forced (r.run.run 0).u₀ (fun s => -r.run.J s) t z = (r.run.run 0).u₀ z := by
         rcases (show t = 0 ∨ z ∉ collar v Λ 23 from j) with rfl|out

@@ -19,6 +19,8 @@ open Rel.Transfer (Sensors)
 open scoped NNReal ENNReal RealInnerProductSpace ContDiff
 open Pulse Pulse.Spatial Cuts
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -35,7 +37,7 @@ variable {C : ℝ}
 
 /-- At launch the datum is fixed on the whole space. Throughout the pulse
 the same representative is used away from the fixed causal collar. -/
-def Undisturbed (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) : Prop :=
+def Undisturbed (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) : Prop :=
   r.Canonical ∧ ∀ t ∈ Icc (0:ℝ) 10, ∀ z, z ∉ collar v (SI.light*Λ) (SI.light*23) →
     r.system.E t z = 0 ∧
     r.system.B t z = magneticUnit ε • v.field H (Dilation.back (SI.light*Λ) z)
@@ -48,14 +50,14 @@ theorem undisturbed_transfer (b : LaunchCap.Bounds v H C₀)
     (sg : ∀ d, Sample.Singular d rate) (P : Parameters) (N : ℝ)
     (pm : 0 ≤ P.A+10*N) (he : 0 < ε) (hc : P.c = c) (hq : P.q = 0.01)
     (x : Rel.Kernel.Zone a c 1) (y : Rel.Kernel.Zone a c 0.9) :
-    ∃ B : ℝ, ∀ᶠ Λ : ℝ in atTop, ∀ {P₀ R C : ℝ} {s : Sensors}
-      (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ),
-      ∃ z : MeteredRun v H x y ε P P₀ R N Q L s rate W B Λ,
+    ∃ B : ℝ, ∀ᶠ Λ : ℝ in atTop, ∀ {P₀ R C tol : ℝ} {s : Sensors}
+      (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol),
+      ∃ z : MeteredRun v H x y ε P P₀ R N Q L s rate W B Λ tol,
         z.Undisturbed ∧ z.run = r.run ∧ z.cells = r.cells := by
   obtain ⟨K₀,_,observations⟩ := CompleteRun.observed b wall mh pl h (sg L) P N (chargeUnit ε)
   obtain ⟨G,D,_,_,pd,representatives⟩ := Spatial.profiles a.p P L pm
   refine ⟨Operation.ceiling P (P.A+10*N) G (max K₀ (‖readB‖ * C₀ + C₀)) (chargeUnit ε) D,?_⟩
-  filter_upwards [observations,eventually_gt_atTop 0] with Λ observedΛ pos P₀ R C s r
+  filter_upwards [observations,eventually_gt_atTop 0] with Λ observedΛ pos P₀ R C tol s r
   obtain ⟨f⟩ := representatives r.traces
   obtain ⟨d,hd⟩ := observedΛ r.run (Dilation.back (SI.light*Λ) ⁻¹' W)
   obtain ⟨o,ho,good⟩ := r.stationary_observation wall pos b mh d hd

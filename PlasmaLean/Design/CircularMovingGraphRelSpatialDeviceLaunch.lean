@@ -26,6 +26,8 @@ open scoped NNReal RealInnerProductSpace
 
 namespace Device
 
+variable {tol : ℝ}
+
 variable {τ b c ε : ℝ} (d : Device τ b)
 
 open WallLinear WallClose
@@ -69,7 +71,7 @@ def Launch (ε Λ : ℝ) (B : Space → Space) (pl : 0 < Λ) : Prop :=
 
 variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
     {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
-    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
 
 theorem launch (he : 0 < ε) (pl : 0 < Λ) (k : r.Canonical) :
     d.Launch ε Λ (r.system.B 0) pl := by

@@ -20,6 +20,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -36,7 +38,7 @@ open Pulse PhaseData
 /-- The Maxwell disturbance does not propagate beyond the light cone of
 the occupied region, on every time slice including the endpoints. -/
 theorem CompleteRun.exterior_wave
-    (r : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ)
+    (r : CompleteRun v H x y e T p P P₀ R N Q L s rate Λ tol)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pos : 0 < Λ) {t : ℝ} (ht : t ∈ Icc 0 T) :
     ∀ᵐ z ∂volume, z ∉ cthickening t (Dilation.back Λ ⁻¹' closure (core v.S v.w)) →
@@ -50,7 +52,8 @@ theorem CompleteRun.exterior_wave
     rw [z]
     exact v.dom.co.image e.continuous
   have init n : ∀ᵐ y ∂ν, y.1 ∉ D → (r.run n).w y = 0 :=
-    (r.run n).initial.2.1.mono fun _ a j => a.2.2 (fun u => j (subset_closure u))
+    ((r.run n).nominal.2.1.and (r.run n).relative.vacant).mono fun _ a j =>
+      a.2 (a.1.2.2 (fun u => j (subset_closure u)))
   obtain ⟨src,_⟩ := r.sample.global_current_support (src := fun n => (r.run n).source.prefix (r.run n).le)
     (M := fun _ => P.A) (N := fun _ => N) (P := fun _ => Q) (R₀ := Λ * R)
     (δ := r.ε) (p := fun n => (r.run n).pos.le) (D := fun n => (r.run n).D)
@@ -59,7 +62,7 @@ theorem CompleteRun.exterior_wave
     (fun n => (r.run n).pulse) r.law.current r.pos init
   apply WaveZone.exterior_frozen cp _ src r.law.timeInt.neg ht
   intro y l δ
-  apply (r.run 0).initial.2.2.2
+  apply (r.run 0).nominal.2.2.2
   intro x hx bad
   apply disjoint_left.mp δ hx
   change Dilation.back Λ x ∈ closure (core v.S v.w)

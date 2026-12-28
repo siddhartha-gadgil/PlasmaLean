@@ -20,6 +20,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -33,7 +35,7 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 open PlasmaLean.Contract
 
@@ -41,7 +43,7 @@ open PlasmaLean.Contract
 no path to it during the test. Every passive network on the patches admits
 a solution and every solution gives exactly the recorded peak readings.
 The only external heat input is a causal load from the released pulse. -/
-def MeteredRun.Passive (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+def MeteredRun.Passive (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (draw : ℝ≥0) (h : PulseHistory 10) : Prop :=
   (∃ t ∈ Ioc (0:ℝ) 10, (r.origins t).Nonempty) ∧
   (frontier (Dilation.back (SI.light*Λ) ⁻¹' W)).Nonempty ∧

@@ -26,11 +26,13 @@ open scoped NNReal RealInnerProductSpace
 
 namespace Device
 
+variable {tol : ℝ}
+
 variable {τ b c ε : ℝ} (d : Device τ b)
 
 variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
     {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
-    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
 
 
 variable {B : Set Space} {lo hi E₀ B₀ Z F : ℝ}
@@ -39,8 +41,8 @@ variable {B : Set Space} {lo hi E₀ B₀ Z F : ℝ}
 electrical draw is explicit. -/
 structure Record (p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B lo hi C Λ)
     (o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' d.W) 10 ε
-      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ))
-    (draw : ℝ≥0) (E₀ B₀ Z F : ℝ) (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ) : Prop where
+      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol))
+    (draw : ℝ≥0) (E₀ B₀ Z F : ℝ) (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol) : Prop where
   protected_core : d.Protected r
   solved : o.solves r
   charge : o.charge r = r.input.state.charge
@@ -56,6 +58,33 @@ structure Record (p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B 
   electromagnetic : r.FieldBound E₀ B₀
   pressure : r.PressureBound Z
   force : r.WeakForce F
+
+/-- A common observer lifts the complete family without changing the kinetic cells. -/
+theorem record_family (pl : 0 < Λ)
+    (he : 0 < ε) (pos : ∀ i, 0 ≤ α i) (sep : WallSeparated d.v d.W Λ)
+    (clear : d.pair.Clear (SI.light*Λ))
+    {p : PulsePlan x y (core d.v.R d.v.z) (core d.v.S d.v.w) d.W B lo hi C Λ} (acc : p.Accurate d.sharp)
+    (rep : ∀ {C' : ℝ} (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C' Λ tol),
+      ∃ z : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol, z.Undisturbed ∧ z.run = r.run ∧ z.cells = r.cells)
+    (bd : ∀ (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol), r.FieldBound E₀ B₀ ∧ r.PressureBound Z)
+    (force : ∀ (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol), r.WeakForce F) :
+    ∀ draw : ℝ≥0, ∃ o : Observation p.U (Dilation.back (SI.light*Λ) ⁻¹' d.W) 10 ε
+      (MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol),
+    ∀ {C' : ℝ} (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C' Λ tol),
+      ∃ z : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol,
+        z.run = r.run ∧ z.cells = r.cells ∧ d.Record p o draw E₀ B₀ Z F z := by
+  intro draw
+  have q := PulsePlan.Accurate.quantified (ha:=d.sharp) (p:=p) acc
+    (p.serves_amplitude tol (v:=d.v) (H:=d.H) (ε:=ε) (P:=P) (P₀:=P₀) (R:=R) (N:=N)
+      (Q:=Q) (L:=L) (s:=s) (rate:=fun i z => α i/z^3))
+  obtain ⟨o,m⟩ := q (WallNetwork.uniform draw) (WallNetwork.safe draw)
+  refine ⟨o,?_⟩
+  intro D r
+  obtain ⟨z,u,e,w⟩ := rep r
+  obtain ⟨sol,ch,el,b,k,read⟩ := m z
+  exact ⟨z,e,w,d.protection he pl u clear,sol,ch,el,b,k,b.passed.performance,
+    b.budgets sol ch,b.passive read d.wall pl sep,d.heat pl sep pos,
+    z.energy_balance d.field_continuous pos,(bd z).1,(bd z).2,force z⟩
 
 /-- Measurement regions may be constrained in advance by a condition on the
 plan. The observer is chosen once, prior to picking a trajectory. -/
@@ -89,18 +118,7 @@ theorem observe {B' : Set Space} {l' u' C' : ℝ}
     obtain ⟨w',eq⟩ := onto u
     obtain ⟨z',_,f,_⟩ := rep w'
     exact ⟨z',f.trans eq⟩
-  intro draw
-  have q := PulsePlan.Accurate.quantified (ha:=d.sharp) (p:=p) acc
-    (p.serves (v:=d.v) (H:=d.H) (ε:=ε) (P:=P) (P₀:=P₀) (R:=R) (N:=N)
-      (Q:=Q) (L:=L) (s:=s) (rate:=fun i z => α i/z^3))
-  obtain ⟨o,m⟩ := q (WallNetwork.uniform draw) (WallNetwork.safe draw)
-  refine ⟨o,?_⟩
-  intro D r
-  obtain ⟨z,u,e,w⟩ := rep r
-  obtain ⟨sol,ch,el,b,k,read⟩ := m z
-  exact ⟨z,e,w,d.protection he pl u clear,sol,ch,el,b,k,b.passed.performance,
-    b.budgets sol ch,b.passive read d.wall pl sep,d.heat pl sep pos,
-    z.energy_balance d.field_continuous pos,(bd z).1,(bd z).2,force z⟩
+  exact d.record_family pl he pos sep clear acc rep bd force
 
 end Device
 

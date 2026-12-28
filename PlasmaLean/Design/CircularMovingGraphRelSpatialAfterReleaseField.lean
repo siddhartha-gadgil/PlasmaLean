@@ -19,6 +19,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -31,7 +33,7 @@ variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
 open MaxwellGroup Column
 namespace MeteredRun
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 
 /-- A single collar around both launch discontinuities. The launch radii
 are measured in the same spatial units as the width. -/
@@ -96,7 +98,7 @@ theorem frozen_off_collar {t : ℝ} (ht : t ∈ Icc 0 10) :
       forced (r.run.run 0).u₀ (fun s => -r.run.J s) t z = (r.run.run 0).u₀ z := by
   have st (a : Space) (h : ℝ) (hs : Disjoint (closedBall a h) (collar v Λ 13)) :
       WaveZone.Stationary (r.run.run 0).u₀ a h := by
-    apply (r.run.run 0).initial.2.2.2
+    apply (r.run.run 0).nominal.2.2.2
     intro z hz
     have k : z ∉ collar v Λ 13 := disjoint_left.mp hs hz
     obtain ⟨f,g⟩ := collar_iff.mp k
@@ -127,7 +129,7 @@ theorem fields_off_collar {t : ℝ} (ht : t ∈ Icc 0 10) :
     Measure.quasiMeasurePreserving_smul volume (inv_ne_zero light_pos.ne')
   rw [collar_scale]
   filter_upwards [r.certified.fields t ht,m.ae (r.frozen_off_collar wall pl ht),
-    m.ae (r.run.run 0).initial.2.2.1] with z f e b hw h
+    m.ae (r.run.run 0).nominal.2.2.1] with z f e b hw h
   specialize f hw
   dsimp only at f
   rw [e h,b,Function.comp_apply,CompleteRun.scale_back,RelBackground.read_magnetic,

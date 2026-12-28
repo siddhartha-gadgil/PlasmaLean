@@ -25,6 +25,8 @@ open PlasmaLean.Contract
 
 namespace Distributed
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -36,7 +38,7 @@ variable {Λ : ℝ} {s : Sensors}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- Positive prescribed heat capacity per unit volume, independent of
 geometry, momentum cutoff, selected trajectory and scale. -/
@@ -76,7 +78,7 @@ theorem uniform (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁) (P : P
       let M := provision P Δ
       WallSeparated v W Λ ∧ Integrable (capacity D M) ∧
       (∫ z, capacity D M z) ≤ (SI.light*Λ)^3 * volume.real W * M ∧
-      ∀ r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ,
+      ∀ r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol,
         ∀ q, q = controller a.p P r.cells ∨ q = cooling a.p P r.cells →
           Source D (ceiling P) q ∧ Passive D q M Δ (temperature D q M) := by
   filter_upwards [eventually_gt_atTop 0,wall.separated] with Λ pl sep

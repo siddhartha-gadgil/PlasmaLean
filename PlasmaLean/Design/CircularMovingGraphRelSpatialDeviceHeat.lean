@@ -26,11 +26,13 @@ open scoped NNReal RealInnerProductSpace
 
 namespace Device
 
+variable {tol : ℝ}
+
 variable {τ b c ε : ℝ} (d : Device τ b)
 
 variable {x : Zone d.a c 1} {y : Zone d.a c 0.9} {P : Parameters}
     {P₀ R N Q L C Λ : ℝ} {s : Sensors} {α : Fin 6 → ℝ}
-    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ}
+    {r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol}
 
 
 open Distributed RelBackground
@@ -38,7 +40,7 @@ open Distributed RelBackground
 /-- The reservoir is a passive integral of the prescribed local controller
 power. Radiation is counted as emitted. The capacity does not vary with the
 choice of trajectory, cap or sensors. No reset or cooler is assumed. -/
-def Heat (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ) : Prop :=
+def Heat (r : MeteredRun d.v d.H x y ε P P₀ R N Q L s (fun i z => α i/z^3) d.W C Λ tol) : Prop :=
   ∀ Δ : ℝ, 0 < Δ →
     let D := wallSourceRegion d.v Λ
     let M := provision P Δ

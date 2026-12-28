@@ -45,7 +45,7 @@ theorem CompleteRun.energy_balance (r : CompleteRun v H x y e 10 pt P P₀ R N Q
 /-- For the inverse-cube rate law the energy identities hold for precisely the
 cells used by the thermal measurement. -/
 theorem MeteredRun.energy_balance {α : Fin 6 → ℝ}
-    (r : MeteredRun v H x y ε P P₀ R N Q L s (fun i z => α i/z^3) W C Λ)
+    (r : MeteredRun v H x y ε P P₀ R N Q L s (fun i z => α i/z^3) W C Λ tol)
     (ch : Continuous H) (pos : ∀ i, 0 ≤ α i) :
     Every.EnergyBalance a.p P r.cells (r.run.run 0).w (r.run.run 0).u₀
       (H ∘ Dilation.back Λ) r.run.J :=

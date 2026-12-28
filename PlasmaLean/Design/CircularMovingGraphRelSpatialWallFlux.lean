@@ -20,6 +20,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -33,14 +35,14 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 variable {ι : Type}
 
 /-- No pre-pulse irradiation and no additional heat source. Every nonzero
 incident flux on any patch requires an arrival from the modeled pulse.
 This also covers channels with singular arrival kernels. -/
-def MeteredRun.CausalLoad (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+def MeteredRun.CausalLoad (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (q : ι → ℝ → ℝ) : Prop :=
   ∀ i t, t ∈ Icc (0:ℝ) 10 → q i t ≠ 0 → r.arrival t
 
@@ -82,7 +84,7 @@ theorem MeteredRun.retarded {w : ι → Space}
 
 /-- The actual free-free power of this solution supplies a causal flux
 for any delay kernel restricted to light cones. -/
-theorem MeteredRun.radiation_flux (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.radiation_flux (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     {w : ι → Space} (hw : ∀ i, w i ∈ frontier (Dilation.back (SI.light*Λ) ⁻¹' W))
     (K : ι → ℝ → ℝ → Space → ℝ) :
     r.CausalLoad (retardedFlux w K r.input.powers.rad) :=

@@ -27,6 +27,8 @@ namespace Distributed
 
 open RelBackground
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -38,7 +40,7 @@ variable {Λ : ℝ} {s : Sensors}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- Excess heat density of the reservoir provisioned before the pulse. -/
 def absorbed (D : Set Space) (P : Parameters) (Δ : ℝ) (q : ℝ → Space → ℝ) :=
@@ -52,7 +54,7 @@ theorem absorbed_eq {D : Set Space} {q : ℝ → Space → ℝ} (h : Source D (c
 
 /-- Storing both channels locally or storing the controller output and
 counting the photons at emission gives the same energy account. -/
-theorem inventory (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (pl : 0 < Λ)
+theorem inventory (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) (pl : 0 < Λ)
     {Δ t : ℝ} (pd : 0 < Δ) (ht : t ∈ Icc (0:ℝ) 10) :
     (∫ z, absorbed (wallSourceRegion v Λ) P Δ (cooling a.p P r.cells) t z) =
     (∫ z, gain (wallSourceRegion v Λ) r.input.powers.rad t z) +
@@ -69,7 +71,7 @@ theorem inventory (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (pl :
 energies sum to the initial total at every time, in joules. The photon
 term counts emission and makes no assumption of local photon absorption. -/
 theorem controller_balance {α : Fin 6 → ℝ}
-    (r : MeteredRun v H x y ε P P₀ R N Q L s (fun i z => α i/z^3) W C Λ)
+    (r : MeteredRun v H x y ε P P₀ R N Q L s (fun i z => α i/z^3) W C Λ tol)
     (pl : 0 < Λ) (ch : Continuous H) (pos : ∀ i, 0 ≤ α i) {Δ : ℝ} (pd : 0 < Δ) :
     ∃ k : MemLp (H ∘ Dilation.back Λ) 2 volume, ∀ A : MaxwellGroup.State,
       A = 0 ∨ A = coilState k → ∀ t ∈ Icc (0:ℝ) 10,

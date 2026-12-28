@@ -20,6 +20,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -33,7 +35,7 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 open PlasmaLean.Contract
 
@@ -48,7 +50,7 @@ theorem origin_of_activity {D : Set Space} {f : Space → ℝ} (k : ∀ z, f z �
   exact ⟨fun e => hz (fun _ => e),k z (by by_contra a; exact hz (fun u => (u a).elim))⟩
 
 /-- A nonzero local fusion power is a carrier origin, up to null sets. -/
-theorem MeteredRun.release_origin (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.release_origin (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (t : ℝ) : ∀ᵐ z ∂volume, r.input.powers.release t z ≠ 0 → z ∈ r.origins t :=
   origin_of_activity fun _ e => Or.inr (Or.inl e)
 

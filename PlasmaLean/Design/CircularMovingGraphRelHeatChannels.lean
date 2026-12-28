@@ -28,6 +28,8 @@ namespace Distributed
 
 open PlasmaLean.Circular.Construction.Flow.Persist.Burn
 
+variable {tol : ℝ}
+
 variable {D : Set Space} {B s t : ℝ} {q : ℝ → Space → ℝ}
 
 /-- A nonnegative subchannel inherits the compact support and the ceiling. -/
@@ -65,11 +67,11 @@ variable {Λ : ℝ} {s : Sensors}
     {i o : CurvedFace} {Ψ : Space ≃ₜ Space} {U V A W : Set Space}
     {μ p₁ p₂ β C₁ : ℝ}
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- Either channel separately can feed a passive reservoir. This lets the
 radiation be accounted at emission even when no local photon capture is assumed. -/
-theorem channels (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ) (pl : 0 < Λ) :
+theorem channels (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol) (pl : 0 < Λ) :
     Source (wallSourceRegion v Λ) (ceiling P) r.input.powers.rad ∧
     Source (wallSourceRegion v Λ) (ceiling P) (controller a.p P r.cells) := by
   have j := source r pl

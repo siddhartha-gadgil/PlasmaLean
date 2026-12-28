@@ -18,6 +18,8 @@ open Fields MeasureTheory Set Filter Topology Metric Flight Flight.Species
 open Pulse Cuts PhaseData
 open Burn.Operating hiding I Layer SpatialLedger SpatialErrors
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c ε : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -30,7 +32,7 @@ variable {P : Parameters} {P₀ R N Q L C Λ : ℝ} {s : Sensors}
 open MaxwellGroup Column
 namespace MeteredRun
 
-variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+variable (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
 
 open Rel.Kernel Rel.Kernel.Local.Reaction Stress
 open scoped RealInnerProductSpace ContDiff
@@ -115,13 +117,13 @@ theorem uniform_force {C₀ : ℝ} (b : LaunchCap.Bounds v H C₀)
     (reg : Regular B) (ba : closure B ⊆ core v.R v.z) :
     ∃ Z : ℝ, 0 ≤ Z ∧ ∀ᶠ Λ : ℝ in atTop,
       ∀ {a : Rel.Kernel.Preparation} {c : ℝ} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
-        {P₀ R C : ℝ} {s : Sensors} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ),
+        {P₀ R C tol : ℝ} {s : Sensors} (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol),
           r.WeakForce Z := by
   obtain ⟨K₁,_,obs⟩ := CompleteRun.observed b wall mh hL h sg P N (chargeUnit ε)
   obtain ⟨M,pm,good⟩ := common_collar v reg ba
   refine ⟨2 * fluxCap P N L ε K₁ * M,
     mul_nonneg (mul_nonneg (by norm_num) (fluxCap_nonneg _ _ _ _ _)) pm.le,?_⟩
-  filter_upwards [obs,good,eventually_gt_atTop 0] with Λ o k p a c x y P₀ R C s r
+  filter_upwards [obs,good,eventually_gt_atTop 0] with Λ o k p a c x y P₀ R C tol s r
   obtain ⟨d,hd⟩ := o r.run (Dilation.back (SI.light*Λ) ⁻¹' W)
   obtain ⟨bad,w⟩ := k
   exact r.weak_force wall p he d hd w

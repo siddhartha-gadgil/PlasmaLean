@@ -21,6 +21,8 @@ open scoped NNReal RealInnerProductSpace ContDiff
 
 open scoped Interval
 
+variable {tol : ℝ}
+
 variable {K : Set Space} {l : ℝ} {j : Jet K 0} {A₀ B₀ D₀ E₀ : AnglePoint → Space}
     {a : Rel.Kernel.Preparation} {c : ℝ} {H : Space → Space}
     {v : TraceVacuum l j A₀ B₀ D₀ E₀} {x : Rel.Kernel.Zone a c 1} {y : Rel.Kernel.Zone a c 0.9}
@@ -34,12 +36,12 @@ variable {Λ : ℝ} {s : Sensors}
 
 open Pulse PhaseData Spatial Cuts
 
-variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ}
+variable {ε C : ℝ} {r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol}
 
 /-- A generous set of possible origins of pulse-induced wall loads, using
 the six phase cells, reaction powers and the change of fields in the vessel.
 The support of restricted volume ignores arbitrary values on null sets. -/
-def MeteredRun.origins (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+def MeteredRun.origins (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (t : ℝ) : Set Space :=
   (volume.restrict {z | Operation.restore r.cells t z ≠ 0 ∨
     r.input.powers.release t z ≠ 0 ∨ r.input.powers.alpha t z ≠ 0 ∨
@@ -49,7 +51,7 @@ def MeteredRun.origins (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
 
 /-- The common closed carrier bound follows slice by slice without
 assuming a pointwise representative of the evolved phase distribution. -/
-theorem MeteredRun.origins_subset (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.origins_subset (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pl : 0 < Λ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 10) :
     r.origins t ⊆ wallSourceRegion v Λ := by
@@ -71,13 +73,13 @@ theorem MeteredRun.origins_subset (r : MeteredRun v H x y ε P P₀ R N Q L s ra
 
 /-- Necessary displacement and timing conditions for a carrier to reach
 the wall. The condition permits scattering and delayed re-emission. -/
-def MeteredRun.arrival (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+def MeteredRun.arrival (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (t : ℝ) : Prop :=
   ∃ u ∈ Icc (0:ℝ) t, ∃ z ∈ r.origins u, ∃ w ∈ frontier (Dilation.back (SI.light*Λ) ⁻¹' W),
     dist z w ≤ SI.light*(t-u)
 
 /-- No such pulse-induced arrival exists during the ten-second test. -/
-theorem MeteredRun.no_arrival (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ)
+theorem MeteredRun.no_arrival (r : MeteredRun v H x y ε P P₀ R N Q L s rate W C Λ tol)
     (wall : WallData v H μ p₁ p₂ β i o U V A W Ψ C₁)
     (pl : 0 < Λ) (sep : WallSeparated v W Λ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 10) :
     ¬ r.arrival t := by
