@@ -804,6 +804,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticEnergy
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticRMS
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagneticFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossFamily
+import PlasmaLean.Design.CircularMovingGraphRelGyroScenarios
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4708,3 +4709,13 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Exposure.birth_exits
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.exposure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_exit_envelope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.second_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.isotropic_power
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.on_core
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gyro_read
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gyro_heat
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gyro_obstruction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gyro_ball
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.gyro_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.tested
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_gyro_test
