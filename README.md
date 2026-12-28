@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Stability of the two interfaces](notes/theory/circular-nonlinear-minimum.md) (29 December).** [Lean proves](PlasmaLean/Design/CircularMovingGraphWallFinitePhysical.lean) a local minimum of the physical potential on all three moved regions. The energy controls both surface displacements, density errors and the vacuum field error. A bound on fine-scale variation is required to exclude an excursion of the interfaces.
+
+**[Continuous particle histories](notes/theory/circular-continuous-process.md) (29 December).** The [path law](PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingGridProcessRecord.lean) recovers the four observed species at every real time, including birth and removal. [Section currents](notes/theory/circular-pointwise-current.md) are continuous at positive times for positive charged scattering. [Momentum and finite-width bounds](notes/theory/circular-preset-support.md) permit vanishing rates.
+
 **[A common field for a ten-second pulse](notes/theory/circular-unified-pulse.md) (29 December).** The [Lean theorem](PlasmaLean/Design/CircularMovingGraphRelUnifiedExistence.lean) realizes launch force balance, two protected invariant tori with transform magnitude at least 1/3, [instantaneous current budgets](notes/theory/circular-peak-current.md) and measured performance with absorbed gain 16. It uses a gated reaction law, positive scattering, a fixed-wall linear stability test, an insulated causal wall and a sufficiently large scale. Engineering scale and net electrical output remain open.
 
 **[Conditional kinetic laws](notes/theory/circular-conditional-kernels.md) (29 December).** On each pulse interval the endpoint and occupation laws are supported in the future light cone of the input state. The occupation clock is exact on every Borel time window.

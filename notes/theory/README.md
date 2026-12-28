@@ -313,6 +313,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Instantaneous current at arbitrarily fine resolution](circular-peak-current.md) (N-492). All central half-widths down to zero with positive angular scattering.
 - [Conditional kinetic laws and the occupation clock on a pulse interval](circular-conditional-kernels.md) (N-493). Exact time marginal and future light-cone support on each subinterval.
 - [One field for the tori, the measured currents and the ten-second performance tests](circular-unified-pulse.md) (N-494). Common field for force balance at launch, both protected tori, instantaneous current and all measured performance tests.
+- [Continuous kinetic current at every positive pulse time](circular-pointwise-current.md) (N-495). The genuine current at each offset with positive charged scattering.
+- [A continuous particle history with its conditional kinetic equation](circular-continuous-process.md) (N-496). Correct phase marginals at every real time and the full generator martingales.
+- [Nonlinear potential energy on two moving plasma cells and a vacuum gap](circular-nonlinear-minimum.md) (N-497). Local minimum, harmonic vacuum field and a conditional bound on motion.
+- [Momentum bounds chosen before field strength and detector width](circular-preset-support.md) (N-498). A common work bound and all positive slab widths even with zero scattering.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

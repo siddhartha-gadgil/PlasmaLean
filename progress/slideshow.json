@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-146.md",
- "status": "One measured field meets the ten-second tests.",
+ "report": "2026-12-29-progress-147.md",
+ "status": "The ideal launch has a nonlinear energy minimum.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,52 +106,52 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "One field for both magnetic tori and every survey",
-   "lead": "For each permitted change in the launch layers, a single measured field supplies all the records.",
-   "progress": "The tori remain invariant. The current budget covers arbitrarily fine central cuts. The marked records meet the target of absorbed gain 16.",
-   "boundary": "The construction requires a sufficiently large scale, a causal insulated wall, a calibrated reaction law and positive scattering. Net electrical output remains open.",
+   "title": "Moving interfaces and continuous particle paths",
+   "lead": "An ideal potential energy minimum at launch accompanies the measured ten-second pulse.",
+   "progress": "Energy controls both interface heights and density errors. Continuous particle paths match the observed populations at every time.",
+   "boundary": "Excluding a large interface excursion requires a bound on fine-scale variation. The released kinetic pulse has different equations.",
    "metrics": [
     {
-     "value": "10 s",
-     "label": "the closed pulse"
+     "value": "2",
+     "label": "plasma interfaces"
     },
     {
-     "value": "16",
-     "label": "target absorbed gain"
+     "value": "4",
+     "label": "observed species"
     }
    ],
    "cards": [
     {
-     "title": "Transform",
-     "text": "Both tori have transform of magnitude at least one third.",
+     "title": "Vacuum",
+     "text": "One weak harmonic field minimizes energy at fixed flux.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Current",
-     "text": "The canonical current bound holds at every prescribed central cut.",
+     "text": "Each central plane has a continuous reading at positive times with charged scattering.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Kinetic laws",
-     "text": "The expected occupation time is determined on every Borel window.",
+     "text": "The observed populations include births and removals at every real time.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Pulse",
-     "href": "progress.html#one-field-for-both-tori-and-all-surveys"
-    },
-    {
-     "label": "Current",
-     "href": "progress.html#instantaneous-current-at-every-width"
+     "label": "Energy",
+     "href": "progress.html#energy-on-three-moving-regions"
     },
     {
      "label": "Paths",
-     "href": "progress.html#time-spent-inside-a-window"
+     "href": "progress.html#one-continuous-particle-law"
+    },
+    {
+     "label": "Current",
+     "href": "progress.html#current-on-a-specified-plane"
     }
    ]
   },

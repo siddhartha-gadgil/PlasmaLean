@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · The original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey.",
+    "section": "Evidence updated 2026-12-29 · The same device admits continuous phase histories and positive-time current readings. An energy budget and bounded high Fourier modes prevent a large interface excursion in the ideal problem.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "One field for both magnetic tori and every survey",
+    "title": "Moving interfaces and continuous particle paths",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "one field for both magnetic tori and every survey for each permitted change in the launch layers, a single measured field supplies all the records. the tori remain invariant. the current budget covers arbitrarily fine central cuts. the marked records meet the target of absorbed gain 16."
+    "text": "moving interfaces and continuous particle paths an ideal potential energy minimum at launch accompanies the measured ten-second pulse. energy controls both interface heights and density errors. continuous particle paths match the observed populations at every time."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Physical energy and continuous observations (N-495 to N-498)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-physical-energy-and-continuous-observations-n-495-to-n-498",
+    "text": "29 december 2026 — physical energy and continuous observations (n-495 to n-498) implementation plan"
+  },
+  {
     "title": "29 December 2026 — A single field for the ten-second performance tests (N-492 to N-494)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-a-single-field-for-the-ten-second-performance-tests-n-492-to-n-494",
@@ -9714,6 +9720,162 @@
     "text": "29 december 2026 — identify the occupation time on every borel set conditionally implementation plan"
   },
   {
+    "title": "29 December 2026 — Recover continuous signed detector limits and control local comparison fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-continuous-signed-detector-limits-and-control-local-comparison-fields",
+    "text": "29 december 2026 — recover continuous signed detector limits and control local comparison fields implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate winding and work constants in peak control",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-winding-and-work-constants-in-peak-control",
+    "text": "29 december 2026 — separate winding and work constants in peak control implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover the continuous SI section current at every positive time and every offset",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-the-continuous-si-section-current-at-every-positive-time-and-every-offset",
+    "text": "29 december 2026 — recover the continuous si section current at every positive time and every offset implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize scheduled kinetic observations by one history with a compensated martingale",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-scheduled-kinetic-observations-by-one-history-with-a-compensated-martingale",
+    "text": "29 december 2026 — realize scheduled kinetic observations by one history with a compensated martingale implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound finite-horizon wave traces by one constant for all embedded tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-finite-horizon-wave-traces-by-one-constant-for-all-embedded-tori",
+    "text": "29 december 2026 — bound finite-horizon wave traces by one constant for all embedded tori implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate the sharp charge balance at every interior pulse time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-the-sharp-charge-balance-at-every-interior-pulse-time",
+    "text": "29 december 2026 — differentiate the sharp charge balance at every interior pulse time implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Require a genuine pointwise current on the unified ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-require-a-genuine-pointwise-current-on-the-unified-ten-second-pulse",
+    "text": "29 december 2026 — require a genuine pointwise current on the unified ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate the pressure jump from wave geometry in the electric work bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-the-pressure-jump-from-wave-geometry-in-the-electric-work-bound",
+    "text": "29 december 2026 — separate the pressure jump from wave geometry in the electric work bound implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose the pressure jump bound before the magnetic amplitude",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-the-pressure-jump-bound-before-the-magnetic-amplitude",
+    "text": "29 december 2026 — choose the pressure jump bound before the magnetic amplitude implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize all rational observation times by one kinetic history law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-all-rational-observation-times-by-one-kinetic-history-law",
+    "text": "29 december 2026 — realize all rational observation times by one kinetic history law implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound momentum throughout a realized ten-second pulse before the cutoff is chosen",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-momentum-throughout-a-realized-ten-second-pulse-before-the-cutoff-is-chosen",
+    "text": "29 december 2026 — bound momentum throughout a realized ten-second pulse before the cutoff is chosen implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the finite magnetic energy remainder and lift both interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-finite-magnetic-energy-remainder-and-lift-both-interfaces",
+    "text": "29 december 2026 — control the finite magnetic energy remainder and lift both interfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a nonlinear potential energy minimum for two moving plasma interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-nonlinear-potential-energy-minimum-for-two-moving-plasma-interfaces",
+    "text": "29 december 2026 — prove a nonlinear potential energy minimum for two moving plasma interfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the fixed-wall energy minimum on the supported ten-second device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-fixed-wall-energy-minimum-on-the-supported-ten-second-device",
+    "text": "29 december 2026 — realize the fixed-wall energy minimum on the supported ten-second device implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep a common jump bound while selecting the measured winding",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-a-common-jump-bound-while-selecting-the-measured-winding",
+    "text": "29 december 2026 — keep a common jump bound while selecting the measured winding implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify conditional occupation along one causal particle history",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-conditional-occupation-along-one-causal-particle-history",
+    "text": "29 december 2026 — identify conditional occupation along one causal particle history implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Fix the momentum support before choosing the measured stellarator",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fix-the-momentum-support-before-choosing-the-measured-stellarator",
+    "text": "29 december 2026 — fix the momentum support before choosing the measured stellarator implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prevent interface exit below a positive energy threshold with bounded Fourier tails",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prevent-interface-exit-below-a-positive-energy-threshold-with-bounded-fourier-tails",
+    "text": "29 december 2026 — prevent interface exit below a positive energy threshold with bounded fourier tails implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Express ideal plasma energy in the two actual moving volumes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-express-ideal-plasma-energy-in-the-two-actual-moving-volumes",
+    "text": "29 december 2026 — express ideal plasma energy in the two actual moving volumes implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the exact Hodge minimum on every moved vacuum gap",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-exact-hodge-minimum-on-every-moved-vacuum-gap",
+    "text": "29 december 2026 — identify the exact hodge minimum on every moved vacuum gap implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control physical density error by exact ideal thermal energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-physical-density-error-by-exact-ideal-thermal-energy",
+    "text": "29 december 2026 — control physical density error by exact ideal thermal energy implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct continuous causal phase paths and real-time kinetic martingales",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-continuous-causal-phase-paths-and-real-time-kinetic-martingales",
+    "text": "29 december 2026 — construct continuous causal phase paths and real-time kinetic martingales implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the three-region physical energy and exclude low-energy interface exit",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-three-region-physical-energy-and-exclude-low-energy-interface-exit",
+    "text": "29 december 2026 — bound the three-region physical energy and exclude low-energy interface exit implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound all detector widths even with zero angular scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-all-detector-widths-even-with-zero-angular-scattering",
+    "text": "29 december 2026 — bound all detector widths even with zero angular scattering implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Match the kinetic solution at every real time on one continuous path space",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-match-the-kinetic-solution-at-every-real-time-on-one-continuous-path-space",
+    "text": "29 december 2026 — match the kinetic solution at every real time on one continuous path space implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose the measured winding before the charged scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-the-measured-winding-before-the-charged-scattering-rates",
+    "text": "29 december 2026 — choose the measured winding before the charged scattering rates implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -9919,9 +10081,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey.",
+    "section": "The same device admits continuous phase histories and positive-time current readings. An energy budget and bounded high Fourier modes prevent a large interface excursion in the ideal problem.",
     "url": "progress.html",
-    "text": "verified progress the original launch and moment-preserving changes in the boundary layers have common witnesses for the two magnetic tori, the instantaneous current and every admissible survey."
+    "text": "verified progress the same device admits continuous phase histories and positive-time current readings. an energy budget and bounded high fourier modes prevent a large interface excursion in the ideal problem."
+  },
+  {
+    "title": "Energy on three moving regions",
+    "section": "Verified progress",
+    "url": "progress.html#energy-on-three-moving-regions",
+    "text": "energy on three moving regions verified progress"
+  },
+  {
+    "title": "One continuous particle law",
+    "section": "Verified progress",
+    "url": "progress.html#one-continuous-particle-law",
+    "text": "one continuous particle law verified progress"
+  },
+  {
+    "title": "Current on a specified plane",
+    "section": "Verified progress",
+    "url": "progress.html#current-on-a-specified-plane",
+    "text": "current on a specified plane verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "The ten-second pulse on one measured field, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#the-ten-second-pulse-on-one-measured-field-29-december-2026",
+    "text": "the ten-second pulse on one measured field, 29 december 2026 verified progress"
   },
   {
     "title": "One field for both tori and all surveys",
@@ -9944,13 +10142,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9980,13 +10178,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -10016,13 +10214,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -10052,13 +10250,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10088,13 +10286,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10124,13 +10322,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10160,13 +10358,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -10202,13 +10400,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {

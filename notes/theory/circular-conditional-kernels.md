@@ -12,7 +12,7 @@
 | Dependency requirement | The measured generator, signed phase source, one-interval positive extension and compact momentum support |
 | Produces | Conditional endpoint and occupation kernels, their support in the future light cone and an exact conditional time marginal |
 | Difficulty | Research. The conditional occupation law has variable mass. A bound on the speed must constrain the entire law after conditioning on the input. |
-| Status | Verified for every individual subinterval. A joint conditional law consistent across intervals remains open. |
+| Status | Verified for every individual subinterval. [N-496](circular-continuous-process.md) constructs a single process for the whole pulse. |
 | Lean evidence | [Record.kinetic_slab](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingRecord.lean), [Record.kinetic_kernels](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingIndexed.lean), [Conditional.time_windows](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingClockExact.lean) |
 | Audit evidence | Circular and full checks at [531c0da9](https://github.com/siddhartha-gadgil/PlasmaLean/tree/531c0da9) covering 57,243 circular and 121,824 total project declarations. |
 | Last updated | 2026-12-29 |
@@ -52,6 +52,6 @@ $$
 $$
 Testing the time coordinate proves that the total occupation is the mean remaining lifetime. For the stronger formula, use the [antiderivatives of powers](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingClockMoments.lean) in the conditional identity. This gives all moments of the two time measures on the compact interval. Countably many null sets can be discarded at once. The compact moment determinacy theorem in Tau Ceti then [identifies the measures](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingClockExact.lean), so no further exceptional inputs are needed for the choice of $U$.
 
-## What remains
+## Joint histories
 
-[N-489](circular-all-time-histories.md) already realizes the prescribed phase distributions on a path space. The argument here fixes one interval and constructs kernels for that interval. Identifying those kernels with conditional laws of a single process requires a further consistency argument, including particles born or removed within the pulse. In particular the general generator identity conditional on all past observations has not yet been deduced.
+[N-496](circular-continuous-process.md) constructs a joint continuous phase law with clipped lifetimes, conditional generator equations and the prescribed active distribution at each real time. It chooses consistent laws by a limiting argument. This does not imply that two independently chosen interval kernels must coincide.

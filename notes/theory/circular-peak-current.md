@@ -12,7 +12,7 @@
 | Dependency requirement | Prescribed sharp transfers, the uniform bounds at fixed width and the positive angular diffusion comparison |
 | Produces | One bound on the canonical sharp current, all interval transfers per unit time and all positive central half-widths up to one in model coordinates |
 | Difficulty | Research. The width may tend to zero much faster than the length scale grows. |
-| Status | Proved in Lean with six strictly positive angular coefficients. A continuous kinetic trace on every section is a separate question. |
+| Status | Proved in Lean with six strictly positive angular coefficients. [N-495](circular-pointwise-current.md) supplies a continuous kinetic reading at every positive time. |
 | Lean evidence | [Heat.narrow](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatNarrow.lean), [Growing.thin_snapshots](../../PlasmaLean/Design/CircularMovingGraphRelMeridianSharpHeatRuns.lean), [ten_second_peak](../../PlasmaLean/Design/CircularMovingGraphRelResolutionsDevice.lean) |
 | Audit evidence | Circular and full checks at [531c0da9](https://github.com/siddhartha-gadgil/PlasmaLean/tree/531c0da9) covering 57,243 circular and 121,824 total project declarations. |
 | Last updated | 2026-12-29 |
@@ -25,7 +25,7 @@ Fix any fraction $\eta>0$. At a sufficiently large magnetic amplitude, after cho
 $$
  |J_z(t)|\le I,\qquad |\Phi_z(t)-\Phi_z(u)|\le I(u-t).
 $$
-The second inequality applies without any differentiability convention. The transfer also agrees with the time integral of the canonical current. For each prescribed time the [kinetic reading](../../PlasmaLean/Design/CircularMovingGraphRelPeaksBudget.lean) is bounded by $I$ at almost every offset. The exceptional offsets can depend on the time. The [all-width estimate](../../PlasmaLean/Design/CircularMovingGraphRelPeaksAll.lean) on the current averaged over a slab bounds the integral of the absolute transverse current density before cancellation.
+The second inequality applies without any differentiability convention. The transfer also agrees with the time integral of the canonical current. For each prescribed time the [kinetic reading](../../PlasmaLean/Design/CircularMovingGraphRelPeaksBudget.lean) is bounded by $I$ at almost every offset. [N-495](circular-pointwise-current.md) identifies a common continuous representative at positive times. The [all-width estimate](../../PlasmaLean/Design/CircularMovingGraphRelPeaksAll.lean) on the current averaged over a slab bounds the integral of the absolute transverse current density before cancellation.
 
 The launch and dilation bounds work at once for every time including the endpoints and every positive model half-width up to one. In [N-491](circular-prescribed-current.md) the minimum width entered those bounds. That result continues to apply with nonnegative scattering, including zero.
 
