@@ -6025,6 +6025,31 @@ These auxiliary cuts need not be magnetic tori or members of the
 measurement plan. Gross flux can count repeated crossings and does
 not identify distinct particles or first exits.
 
+\paragraph{Which starts can lead to an exit?}\label{exitexposure}
+For either marked cell $A$ put
+$A^-=\{x\in A:\operatorname{dist}(x,\partial A)\le10c_0\}$.
+If a path starts in $A$ at $s\in[0,10]$ and
+$|X(t)-X(s)|\le c_0(t-s)$ for $s\le t\le10$, any exit requires
+$X(s)\in A^-$, even if the path later returns
+(\lean{MovingGraphRelSpatialGrossExit}{Gross.possible}).
+The tube estimate gives $|A^-|/|A|\le K/\ell$. This is also an
+upper bound on the fraction of each initial D, T and electron
+population in the layer. The same holds for any population produced
+at a spatially homogeneous rate over any measurable set of birth
+times (\lean{MovingGraphRelSpatialGrossRisk}{Gross.thin},
+\lean{MovingGraphRelSpatialGrossExposure}{Record.exposure}).
+
+Consequently for any measure on such histories whose starts in
+each measurable subset of $A$ are bounded by the corresponding
+inventory there, the outer measure of histories leaving at least
+once is at most $K/\ell$ times the inventory in $A$. Apply domination
+to $A^-$ (\lean{MovingGraphRelSpatialGrossPath}{Exposure.launch_exits},
+\lean{MovingGraphRelSpatialGrossPath}{Exposure.birth_exits}).
+One can impose $K/\ell\le\nu$ in Theorem~\ref{collarscenarios}
+(\lean{MovingGraphRelSpatialGrossFamily}{GraphMetric.ten_second_exit_envelope}).
+Constructing a path law for the weak solution remains open.
+
+\paragraph{Separating conduction and displacement.}
 The exterior circulation in Corollary~\ref{threereadings} measures
 total Amp\`ere--Maxwell current, including displacement. To separate
 the two contributions we use parallel meridional sections.
@@ -6199,10 +6224,134 @@ representative has $|B_t|>B_*$ throughout the open tube
 \lean{MovingGraphRelSpatialConductionMagnetic}{GraphMetric.ten_second_magnetic_conduction}).
 \end{proof}
 
-This comparison allows unbounded fields and ampere-turns. It gives
-no uniform lower bound on $\beta$ across devices. The high fields
-make it particularly important to test the cooling law against
-losses omitted from the pulse model, including cyclotron escape.
+\paragraph{Magnetic energy in the protected core.}
+Let $U$ be the open reference tube just obtained. Its dilate has
+volume $\ell^3|U|$ and at each time
+\[
+ \int_{\ell U}|B_t|^2\ge\ell^3|U|(d\lambda/2)^2
+\]
+(\lean{MovingGraphRelSpatialConductionMagneticVolume}{Conduction.axis_volume},
+\lean{MovingGraphRelSpatialConductionMagneticEnergy}{MagneticTube.squared_field}).
+The width of $U$ can depend on the amplitude. We can fix the ball
+$D$ of radius $r_0/2$ about $a=(1,0,0)$ before choosing the field
+and current targets. Its closure is in the reference core and
+$|B(a)|>3\lambda/4$. Since the vacuum field is harmonic,
+\[
+ \int_D |B|^2\ge \int_D \big(2B(a)\cdot B-|B(a)|^2\big)
+ = |D|\,|B(a)|^2 .
+\]
+The equality uses
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/InnerProductSpace/Harmonic/MeanValue/Basic.lean}{Tau Ceti's mean-value theorem}
+(\lean{MovingGraphRelSpatialConductionMagneticHarmonic}{Conduction.harmonic_square}).
+For large $\ell$ the dilated ball is protected. Hence
+\begin{equation}\label{rmsball}
+ \frac1{|\ell D|}\int_{\ell D}|B_t|^2>(3d\lambda/4)^2
+ \qquad(0\le t\le10)
+\end{equation}
+by \lean{MovingGraphRelSpatialConductionMagneticRMS}{MagneticBall.energy}.
+Divide the squared-field integrals by $2\mu_{\rm SI}$ for magnetic
+energy.
+
+Our sufficient choice in Corollary~\ref{linkedcurrent} imposes
+$\lambda>\tau\mu_* /(2\pi r_0^2\delta)$. Throughout the tube
+$\delta|B_t|>d\tau\mu_* /(4\pi r_0^2)$
+(\lean{MovingGraphRelSpatialConductionMagneticCost}{MagneticTube.cost},
+\lean{MovingGraphRelSpatialConductionMagneticFamily}{Conduction.magnetic_family}).
+This cost concerns the stated construction. We have no uniform lower
+bound on $\beta$ across these devices.
+
+\paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
+Use the vacuum permittivity, the CODATA 2022 central values
+\cite{NIST}, $B$ in tesla and momentum $p$ in $\mathrm{keV}/c_0$.
+With $j$ joules per keV and electron rest energy $m$ in keV, take
+the classical single-electron power in keV per second
+\cite[eqs.~(5.37)--(5.42)]{CR}
+\[
+ P(B,p)=\frac{3\kappa}{2m^2}|B\times p|^2,\qquad
+ \kappa=\frac{2\sigma_T\varepsilon_{\rm vac}c_0^3}{3j}
+ \in[66,66.1]
+\]
+(\lean{MovingGraphRelGyroPower}{Gyro.coefficient_si},
+\lean{MovingGraphRelGyroPower}{Gyro.coefficient_range}).
+Here $\sigma_T$ is the Thomson cross section. For each $t$,
+almost everywhere in the protected core the measured electron
+phase $\mu_{t,x}$ per cubic metre gives gross emission per initial
+electron
+\[
+ \mathcal G(t,x)=10^{-20}\int P(B_t(x),p)\,\dd\mu_{t,x}(p)
+ =g(t)|B_t(x)|^2,\qquad
+ g=\kappa\langle |p|^2/m^2\rangle .
+\]
+Indeed the normalized momentum law is isotropic, so each axial
+second moment is a third of the total
+(\lean{MovingGraphRelGyroPitch}{Gyro.second_eq},
+\lean{MovingGraphRelGyroSingle}{Gyro.isotropic_power},
+\lean{MovingGraphRelGyroRecord}{Record.gyro_read}).
+
+For kinetic energy $k\le55$ put $w=|p|^2/(2(m+k))\le k$.
+Since $u=\langle w\rangle$ and $\langle w^2\rangle\ge u^2$,
+\[
+ 2(m+u)u/m^2\le g/\kappa\le 2(m+55)u/m^2
+\]
+(\lean{MovingGraphRelGyroMoment}{Gyro.lower},
+\lean{MovingGraphRelGyroMoment}{Gyro.upper}).
+Even the coarse bounds $510<m<511$, $16.74<u\le30.035$ and
+$u(0)\ge25.5$ give $4.45\le g\le8.65$ and $g(0)\ge6.9$
+(\lean{MovingGraphRelGyroEmission}{Gyro.rate},
+\lean{MovingGraphRelGyroEmission}{Gyro.launch}).
+Thus $\mathcal G>4.45 B_*^2$ almost everywhere on the tube
+at each time. On the dilate of the fixed ball, \eqref{rmsball} gives
+\[
+ \frac{1}{|\ell D|}\int_{\ell D}\mathcal G(t,x)\,\dd x
+ >4.45(3d\lambda/4)^2
+ >4.45\left(\frac{3d\tau\mu_*}{8\pi r_0^2\delta}\right)^2
+\]
+(\lean{MovingGraphRelGyroRecord}{Record.gyro_floor},
+\lean{MovingGraphRelGyroBall}{Record.gyro_ball},
+\lean{MovingGraphRelGyroBall}{Record.gyro_cost}).
+
+Prescribe an escaping fraction $0\le f\le1$. Keep the thermal
+history, sources and free--free losses fixed. If $X\ge0$ is the
+remaining adjustable exhaust and $H$ the extra heating, subtraction
+of the thermal balances forces
+\[
+ H=f\mathcal G+X-C_{\rm ctl},
+\]
+where $C_{\rm ctl}$ is the original controlled cooling alone. All
+rates are in keV per initial electron per second. We have
+$C_{\rm ctl}>8.81$ and $C_{\rm ctl}(0)<25.52$
+(\lean{MovingGraphRelGyroBook}{Gyro.required},
+\lean{MovingGraphRelGyroCooling}{Gyro.cooling_floor},
+\lean{MovingGraphRelGyroCooling}{Gyro.cooling_launch}).
+At a fixed field, if $f$ is continuous and $f|B|^2\le1$,
+the homogeneous energy identities still hold with $H=0$ and
+$X=C_{\rm ctl}-f\mathcal G>0.16$. One example is
+$f=1/(1+|B|^2)$ (\lean{MovingGraphRelGyroBook}{Gyro.low},
+\lean{MovingGraphRelGyroBook}{Gyro.algebraic}).
+
+At launch $3.7g(0)\ge25.53$. By continuity
+$3.7g>C_{\rm ctl}+0.01$ on some interval $(0,t_0)$
+(\lean{MovingGraphRelGyroWindow}{Gyro.window}).
+Hence if $f\ge f_0\ge0$ and $f_0 B_*^2\ge3.7$, at each such time
+almost everywhere on the tube the same balance requires
+\[
+ H>0.01+4.45(f_0 B_*^2-3.7)
+\]
+(\lean{MovingGraphRelGyroRecord}{Record.gyro_heat}).
+We can take $B_*=2$ on the same device meeting the current,
+transport and initial exposure bounds. Under full escape this requires
+$H>1.345$. Even a balance imposed only for almost every time and
+then almost every point fails with $H=0$, since both the interval
+and the tube have positive measure
+(\lean{MovingGraphRelGyroTube}{Record.gyro_obstruction},
+\lean{MovingGraphRelGyroTested}{Record.tested},
+\lean{MovingGraphRelGyroScenarios}{GraphMetric.ten_second_gyro_test}).
+
+For the specified history these two tests leave a gap
+$1<f|B|^2<3.7$. Computing the net loss requires
+a transport law. Reabsorption elsewhere and reflection at the wall
+can alter the local balance \cite{ABE}. The steady calculation of
+Section~\ref{raybalance} does not supply that law for this pulse.
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
