@@ -785,6 +785,7 @@ import PlasmaLean.Design.CircularMovingGraphRelPerturbInitial
 import PlasmaLean.Design.CircularMovingGraphRelPerturbAmplitude
 import PlasmaLean.Design.CircularMovingGraphRelPerturbDevice
 import PlasmaLean.Design.CircularMovingGraphRelStressObstruction
+import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4579,3 +4580,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StressObstruction.scalar_change
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.pressure_change
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.changing_layers
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.displacement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.meridian_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.meridian_displacement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.current_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.current_sections
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.charge_eq_flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.charge_dynamics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.protected_cut
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.controls
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.conduction
