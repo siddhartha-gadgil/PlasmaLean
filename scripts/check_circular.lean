@@ -765,6 +765,9 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialCanonicalWall
 import PlasmaLean.Design.CircularMovingGraphRelSpatialBudget
 import PlasmaLean.Design.CircularMovingGraphRelSpatialCanonicalSynchronized
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDynamic
+import PlasmaLean.Design.CircularMovingGraphRelSpatialBeta
+import PlasmaLean.Design.CircularMovingGraphRelSpatialPeriod
+import PlasmaLean.Design.CircularMovingGraphRelSpatialCoreBalance
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4359,3 +4362,32 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.unique_weak
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.scaled
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Dilated.stable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.traces
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.enclosed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Amplitude.inner_unbounded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PositiveVolumeBeta.amplitude
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PositiveVolumeBeta.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.current_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.frozen_off_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.fields_off_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.common_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.uniform_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.charged_inventory
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.stress_initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.stress_off_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.uniform_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.stationary_observation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.undisturbed_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.transform_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.deep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.near
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.marked
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Marked.eventually_clear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Marked.Clear.persist
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.vacuum_restrict
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.constant_equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.Undisturbed.core_balance
