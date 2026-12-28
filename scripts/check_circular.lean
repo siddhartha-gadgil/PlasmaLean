@@ -773,6 +773,11 @@ import PlasmaLean.Design.CircularMovingGraphRelHeatUniform
 import PlasmaLean.Design.CircularMovingGraphRelSpatialTenSeconds
 import PlasmaLean.Design.CircularMovingGraphRelSpatialObstruction
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiagnostics
+import PlasmaLean.Design.CircularMovingGraphRelPerturbNear
+import PlasmaLean.Design.CircularMovingGraphRelPerturbLimit
+import PlasmaLean.Design.CircularMovingGraphRelPerturbPhysics
+import PlasmaLean.Design.CircularMovingGraphRelPerturbPressure
+import PlasmaLean.Design.CircularMovingGraphRelPerturbNonzero
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4515,3 +4520,25 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.exterior
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.diagnostics
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Near.zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Near.vacant
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Near.unchanged
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Near.shift_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.cubic_le
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.cubic_odd
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.low
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.moments
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.neutral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.kinetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.momentum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Moments.stress
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.rep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.start
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.phase_cell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.localized_changes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Perturb.Profile.localized_ne
