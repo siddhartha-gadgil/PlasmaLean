@@ -724,6 +724,13 @@ import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorCover
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedCropped
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyPlaneMaxwellSolution
 import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyMaxwellPair
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorBlowup
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorActual
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorRealized
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedMaskedData
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyExteriorAcross
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyRetardedAgreement
+import PlasmaLean.Design.CircularMovingGraphRelDiscrepancyLabKinetic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4135,3 +4142,17 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Plane.solution
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.Plane.terminal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Maxwell.witness_ae
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.Localized.initial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.FieldOn.compatible
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.law_amount
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.spin_amount
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.move_amount
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.Lab.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.masked_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.gap_agreement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Discrepancy.Rays.phase_agreement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StoppedRun.clear_blowup
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Data.inner_sheet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.Data.outer_sheet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SheetRun.across
