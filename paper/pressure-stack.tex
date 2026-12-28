@@ -5366,8 +5366,33 @@ For the odd case see
 \lean{MovingGraphRelPerturbDevice}{GraphMetric.ten_second_robust}.
 \end{proof}
 
-For perturbations throughout the plasma these are existence and
-energy results. To recover the measurements below we impose both
+\paragraph{Uniform estimates for neutral launches.}\label{neutralbounds}
+In Proposition~\ref{angularlaunch} let $|h_i|\le\delta\le\sigma$.
+Use light-seconds and consider the initial core and shell separately.
+Measure the squared $L^2$ errors of the electromagnetic field from
+its launch value at every time, and of each of the six distributions
+from the corresponding homogeneous trajectory at almost every time,
+integrating also over $|p|\le L$ for the latter. One can choose the
+evolution so each error is at most $D\delta^2$ on each unit ball
+centered in the region more than $13$ light-seconds from both faces.
+On the entire region each error divided by $\Lambda^3$ is at most
+\[
+ K\delta^2+M/\Lambda .
+\]
+The constants and $\sigma$ are chosen after $L,F$ and before $\Lambda$
+(\lean{MovingGraphRelSpatialStabilityRegional}{ten_second_regional},
+\lean{MovingGraphRelSpatialStabilityAveraged}{ten_second_averaged}).
+
+Indeed, compare the regularizations on backward cones. Localize the
+fields and pass the phase estimates by weak lower semicontinuity on
+measurable sets of times
+(\lean{MovingGraphRelSpatialStabilityLocal}{Stability.bulk}).
+A cover uses $O(\Lambda^3)$ unit balls in the bulk and
+$O(\Lambda^2)$ near the faces, where only a uniform bound is needed
+(\lean{MovingGraphRelSpatialStabilityGeometry}{Stability.geometry},
+\lean{MovingGraphRelSpatialStabilityThrough}{Stability.through}).
+At fixed $\Lambda$ this bound allows error even for $\delta=0$.
+For the gain and transport conclusions below we impose both
 oddness and the support restriction of Theorem~\ref{collarscenarios}.
 
 \paragraph{From the solution to measurements.}
@@ -6096,7 +6121,6 @@ $30c_0/\rho$, since the layer misses the ball of radius
 $(\rho-10c_0)_+$. Thus $\ell\ge30c_0/(a\nu)$ suffices on the
 whole band (\lean{MovingGraphRelSpatialGrossBallRisk}{Gross.ball_thin},
 \lean{MovingGraphRelSpatialGrossRoundExposure}{Record.round_exposure}).
-Constructing a path law for the weak solution remains open.
 
 \paragraph{What must remain inside a cut?}\label{coneinventory}
 There is a direct inventory bound without any path law. For
@@ -6128,6 +6152,80 @@ by dominated convergence, using $D_b=D$
 (\lean{MovingGraphRelSpatialGrossConeSurvive}{Cone.survive},
 \lean{MovingGraphRelSpatialGrossConeSharp}{Channel.survives}).
 This bounds the final stock without identifying individual survivors.
+
+\paragraph{Spatial histories.}\label{spatialpaths}
+For each of the preceding densities separately there is a single
+finite measure $\mu$ of $c_0$-Lipschitz paths $X$ in $\overline E$,
+where $E$ is the final observation window. Each path is constant
+before birth $B$ and after stopping at $F$. For every $t\in I=[0,10]$
+and measurable $U\subset E$,
+\[
+ \mu\{B\le t\le F,\ X(t)\in U\}=\int_U\rho(t,x)\,\dd x .
+\]
+On $I\times E$ the laws of $(B,X(B))$ and $(F,X(F))$ are respectively
+\[
+ \delta_0\otimes\rho(0,x)\,\dd x+S_+\,\dd t\,\dd x,\qquad
+ \delta_{10}\otimes\rho(10,x)\,\dd x+S_-\,\dd t\,\dd x ,
+\]
+with $S_\pm=\max(\pm S,0)$
+(\lean{MovingGraphRelSpatialGrossClockRecord}{Record.histories},
+\lean{MovingGraphRelSpatialGrossClockLaw}{Admitted.realize}).
+These marginals prescribe neither microscopic momenta nor the current
+carried by the paths. The different quantities can use different laws.
+
+To construct the measure, put the stock at time $t$ on the slice
+$\{t\}\times E$ and add past removals and future births at their
+own spacetime points. The augmented mass is constant. Its integral
+against each continuous function increasing in the causal order
+is nondecreasing, by smoothing and the weak balance with
+$|J|\le c_0\rho$. Here $J$ vanishes near the boundary of $E$
+(\lean{MovingGraphRelSpatialGrossClockMonotone}{Window.chain}).
+On the compact space of ordered histories in $I\times\overline E$,
+a nonnegative sum of one-time tests thus has nonnegative prescribed
+integral. Indeed, first require strict positivity. Move the last
+test $g$ to the preceding time by replacing it with
+\[
+ \inf_{(v,y)\in I\times\overline E}
+ \bigl[g(v,y)+L\bigl(|y-x|-c_0(v-u)\bigr)_+\bigr]
+ \quad\text{at }(u,x).
+\]
+This increasing minorant preserves strict positivity of the shorter
+sum for large $L$ by compactness, and can only reduce its integral.
+Induct and remove the strict margin
+(\lean{MovingGraphRelSpatialGrossClockDual}{Ordered.dual}).
+Positive extension and
+\href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Compact.lean}{Tau Ceti's Riesz--Markov--Kakutani theorem}
+give the coupling
+(\lean{MovingGraphRelSpatialGrossClockExtend}{Clock.represent},
+\lean{MovingGraphRelSpatialGrossClockChain}{Chain.realize}).
+
+The endpoint time coordinates give $B,F$. Comparing the positive
+and negative parts of the time offset from $t$ with those at the
+endpoints forces the clock to read $\min(F,\max(B,t))$, first at
+rational times and then everywhere by monotonicity. Causality gives
+the speed and the two constant segments. Restriction to the current
+slice gives the active marginal
+(\lean{MovingGraphRelSpatialGrossClockBracket}{Coupled.exact},
+\lean{MovingGraphRelSpatialGrossClockLifetime}{Timed.clock}).
+Almost surely $B<F$, since the two source signs are disjoint and
+neither has endpoint atoms
+(\lean{MovingGraphRelSpatialGrossClockDuration}{SpatialLaw.duration}).
+D, T and electrons start at $t=0$. Electrons persist through ten
+seconds and earlier fuel removals have the burn distribution.
+Slow helium enters at the transfer rate after launch and persists
+to the end (\lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.participants},
+\lean{MovingGraphRelSpatialGrossClockParticipants}{Clock.helium}).
+
+An exit is measurable by testing the distance to the complement
+on a countable dense set of times. For every such law the bounds
+on p.~\pageref{exitexposure} apply to the mass in the cut at any
+active time and to births there in any measurable set of times.
+Indeed the respective starting densities are spatially constant
+on each protected cut. An exit counts once even after a return
+(\lean{MovingGraphRelSpatialGrossClockMeas}{SpatialLaw.measurable_exits},
+\lean{MovingGraphRelSpatialGrossClockExit}{SpatialLaw.escape},
+\lean{MovingGraphRelSpatialGrossClockProtected}{Record.marked_exits},
+\lean{MovingGraphRelSpatialGrossClockRound}{Record.ball_exits}).
 
 \paragraph{Separating conduction and displacement.}
 The exterior circulation in Corollary~\ref{threereadings} measures
@@ -6291,8 +6389,47 @@ inverse-cube scattering rates
 (\lean{MovingGraphRelSpatialConductionPlanarKato}{Opening.radial_kato},
 \lean{MovingGraphRelSpatialConductionPlanarGap}{Opening.trace_cancel},
 \lean{MovingGraphRelSpatialConductionPlanarExcess}{Opening.overshoot}).
-This leaves motion within the interval uncontrolled and gives
-no lower bound for the coupled current of Proposition~\ref{meridianflow}.
+
+To select the correct endpoint of the interval, use
+$z=x_3-sv_3$, constant along free flight. For any $\eta>0$ one has
+on the same region
+\[
+ \|f_i-f_i^0\|_1\le A\eta t^2+B_\eta t^3 .
+\]
+Indeed the strip $|z|\le\eta t$ costs $O(\eta t^2)$ by boundedness.
+Use $z$ times a smooth approximation to $\operatorname{sgn}(r_i-l_i)$
+as a localized weak test, with error $O(\eta^2)$ after multiplication
+by the gap. Free transport annihilates $z$. The signed moment and
+the weighted overshoot then bound the error with weight $|z|$
+times the negative transport derivative of the cutoff. The bound
+is $O(\eta^2t^2)+O_\eta(t^3)$, and this weight is at least $c\eta$
+outside the strip in the fan. Thus the phase error is $o(t^2)$ by
+taking $t\downarrow0$ before $\eta\downarrow0$
+(\lean{MovingGraphRelSpatialConductionPlanarSelect}{Opening.select},
+\lean{MovingGraphRelSpatialConductionPlanarWeak}{Opening.weak_moment},
+\lean{MovingGraphRelSpatialConductionPlanarStrong}{Opening.strong_price},
+\lean{MovingGraphRelSpatialConductionPlanarLimit}{Opening.strong_limit}).
+
+The Lorentz term divided by $t^2$ therefore tends to the coefficient
+computed by free streaming. So does the charge-weighted right side
+of the transverse velocity equation, with spatial transport on the
+left. Indeed the free distribution is invariant under the half-turn
+about $e_3$, and transverse velocity is odd. Rotation covariance
+and the phase estimate control the reaction term. For scattering,
+truncate the integrable weight $\alpha_i|p|^{-3}$ times the angular
+Laplacian of the velocity test and use the uniform density bound
+on the tail
+(\lean{MovingGraphRelSpatialConductionPlanarReaction}{Opening.reaction_limit},
+\lean{MovingGraphRelSpatialConductionPlanarScatter}{Opening.scatter_limit},
+\lean{MovingGraphRelSpatialConductionPlanarDrive}{Opening.drive_limit}).
+For the two corrected faces, integrating the pointwise right limits
+of the scaled Lorentz terms in meridional arclength gives
+$A_{\rm core}p/4\ne0$
+(\lean{MovingGraphRelSpatialConductionPlanarCut}{Opening.cut_limit},
+\lean{MovingGraphRelSpatialConductionPlanarCut}{Opening.nonzero}).
+This order of operations requires no interchange of limit and
+integration and gives no lower bound for the three-dimensional
+current of Proposition~\ref{meridianflow}.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -6713,6 +6850,22 @@ $|D|(S(0)+\int_0^t C_{\rm ctl}(s)\,\dd s)$. Adding the homogeneous core
 material energy and free--free emission recovers both preparation
 identities with the photon stock counted once
 (\lean{MovingGraphRelFluxHistory}{Record.radiation_history}).
+
+Choose a regular reference volume $D$ containing the tube of radius
+$r/4$, with $\overline D\subset U'$ and boundary layer of volume
+at most $As$ at thickness $0<s\le1$. For $V=\ell D$ and $\ell\ge1$,
+\[
+ \frac{|\Phi_V(0,t)|}{|V|}\le
+ \frac{208A\chi^2 t}{|D|\Lambda}
+ \quad\text{in keV per initial electron}.
+\]
+Indeed the strips have equal volume, so subtract the spatial constant
+$\int_0^t S(s)\,\dd s$ from $P_n$. The remainder is bounded by
+$52\chi^2t$. Each strip lies within $2c_0|h|$ of the boundary and
+has volume at most $2Ac_0|h|\ell^2$ for small $|h|$. This controls
+signed export, allowing cancellation
+(\lean{MovingGraphRelStripControl}{Grey.control_volume},
+\lean{MovingGraphRelStripHistory}{Record.radiation_export}).
 
 \paragraph{Wall readings before the first arrival.}
 Corollary~\ref{measuredpulse} credits no gross electrical output
