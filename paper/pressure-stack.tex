@@ -5179,13 +5179,10 @@ temperatures above $34/3$ keV. The cap $u<26.035$ on the electron pressure momen
 $10.43<T_e<18.2$ keV and thermal inventory above $38.95$ keV per
 initial electron (\lean{MovingGraphRelSharp}{sharp}).
 
-For fixed bounds and range, large dilations admit common cuts, grid,
-electric projection and safe plant. \lean{MovingGraphCutSITest}{Input.Valid}
-requires the prescribed launch, four capped equations with particle
-losses and net thermal source, Gauss law including fast helium and
-bounds on powers, populations, release and deposition. Thermal phase
-measures, release and deposition match the cells and exterior vacuum
-off interface strips. These data imply passing histories.
+The spatial test \lean{MovingGraphCutSITest}{Input.Valid} uses
+the launch, four thermal equations, Gauss law including fast helium,
+power and inventory bounds and agreement with homogeneous reference
+zones and vacuum away from the interfaces.
 
 \paragraph{A full weak pulse on the calibrated winding.}
 For this same coil family, \lean{MovingGraphRelRetardedCompleteCoil}{GraphMetric.coil_full}
@@ -5267,14 +5264,32 @@ four thermal equations with their sources and uniform bounds, including
 event, deposition and extraction rates.
 \lean{MovingGraphRelEveryGaussRun}{CompleteRun.system_gauss}
 counts all five charged populations, including fast helium.
-\lean{MovingGraphRelOperationScale}{Local.si} transports locality under
-rescaling. The SI performance argument still needs the actual launch,
-exterior vacuum and agreement with each homogeneous zone away from
-the two interface strips at every time, together with matching homogeneous powers.
-In the separate paper model with cooling and isolated storage the
-$O(t/\Lambda)$ error preserves both gains above $16$ for large $\Lambda$.
-The weak solution alone implies neither electrical gain nor stability
-of the evolving plasma after release.
+At each fixed dilation, the shrinking-ball estimate passes to the
+weak limit on unit balls. Continuity of test pairings extends the
+comparison to every time. A countable subcover gives agreement almost
+everywhere with the appropriate homogeneous zone or vacuum outside
+the interface strips (\lean{MovingGraphRelOperationMicroscopic}{microscopic}).
+The comparison buffer is $13$ light-seconds, or $3\,897\,301\,954$ m
+(\lean{MovingGraphRelOperationScale}{Local.si}). Further size
+conditions enter the existential dilation threshold.
+
+\paragraph{Measured operation on the same winding.}
+For every positive permittivity, \lean{MovingGraphRelSpatialOperating}{GraphMetric.coil_operating}
+uses the SI conversion of the magnetic field to match the launch
+stress jumps $51\,269.652288$ and $461\,426.870592$ Pa
+(\lean{MovingGraphRelSpatialLaunch}{launch_jumps}).
+At base scale the enclosed current on the shell side of the inner
+interface is nonzero and arbitrarily small. The meridional periods
+on both protected interior tori and just outside the outer interface vanish.
+
+With the cap, sensor and dilation chosen in the order above,
+\lean{MovingGraphRelSpatialPassed}{CompleteBurn.operating}
+gives common cuts and observations for the measured runs, covering
+every complete run. Over ten seconds the absorbed gain is at least
+$16$ with stipulated cooling and zero gross electrical credit.
+The plant supplies safe wall temperatures and heat fluxes. The
+theorem leaves material heat transport, an independent diagnosis
+of turbulent flux and stability after release open.
 
 \paragraph{Freezing the two fields at one point.}
 To check the sign and size of the candidate symbol, take the tangent plane through the origin and put $n=-N$. For a nonzero tangent vector $v$, let $\alpha=v\cdot x+\theta$ and $h=\cos\alpha$. Denote the two constant tangent fields by $X,Y$. The potentials
