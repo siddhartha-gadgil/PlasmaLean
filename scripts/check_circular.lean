@@ -959,6 +959,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakMatched
 import PlasmaLean.Design.CircularMovingGraphWallFiniteNoExit
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEuler
 import PlasmaLean.Design.CircularMovingGraphWallFiniteHarmonic
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEulerTotal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5342,3 +5343,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.vacuum_change
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.allowed_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Allowed.normal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_internal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_density
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_unit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Trial.advected_jacobian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.MaterialPath.density_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Euler.heat_hellinger
