@@ -869,6 +869,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionPlanarWeakDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilitySignalsSI
 import PlasmaLean.Design.CircularMovingGraphRelAxialCentered
 import PlasmaLean.Design.CircularMovingGraphRelAxialSurvey
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityAdaptive
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5000,3 +5001,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.meridional_small
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.PolarShape.centered
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.NeutralTransport.profiles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Controlled.adaptive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_neutral_performance
