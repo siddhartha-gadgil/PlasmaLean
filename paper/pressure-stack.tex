@@ -6559,36 +6559,33 @@ derivatives to reproduce the microscopic velocity distribution
 \lean{MovingGraphRelSpatialGrossMarksSpread}{Law.reading},
 \lean{MovingGraphRelSpatialGrossMarksObstruction}{Law.incompatible}).
 
-\begin{proposition}[Microscopic velocities]\label{microscopicpaths}
+\begin{proposition}[Momentum histories]\label{microscopicpaths}
 Fix a thermal species $i$ and a smooth nonnegative weight $w(p)$.
-A finite measure on $c_0$-Lipschitz paths realizes the spatial
-marginals at every time and the birth and removal measures on
-p.~\pageref{spatialpaths} for this weight. Lifetimes are positive
-almost surely.
-Its source includes transfer due to acceleration and scattering
+A finite measure $\mu$ on $c_0$-Lipschitz paths realizes the birth
+and removal measures on p.~\pageref{spatialpaths} for this weight.
+The source includes transfer due to acceleration and scattering
 (\lean{MovingGraphRelSpatialGrossWindowsChannel}{Windows.transfer}).
-There is a jointly Borel momentum $P(t,X)$ with
-$\dot X(t)=v_i(P(t,X))$ almost everywhere during almost every
-lifetime. For all bounded Borel $G$,
+There is a jointly Borel momentum $P(t,X)$ such that for every
+$t\in[0,10]$ and every bounded Borel test $G$,
 \[
- \int\!\int_B^F G(t,X(t),P(t,X))\,\dd t\,\dd\mu
- =\int_{I\times E}\!\int G(t,x,p)\,\dd L_{t,x}(p)\,\dd t\,\dd x ,
+ \int_{B\le t\le F} G(X(t),P(t,X))\,\dd\mu
+ =\int_E\!\int G(x,p)\,\dd L_{t,x}(p)\,\dd x ,
 \]
 where $L_{t,x}$ is the measured momentum law weighted by $w$.
-Outside one null set of times for $i,w$, all Borel observations
-of position and momentum or velocity agree at once
-(\lean{MovingGraphRelSpatialGrossTreeMicroscopic}{Record.microscopic_paths},
-\lean{MovingGraphRelSpatialGrossTreeSimultaneous}{Record.simultaneous_paths}).
-Almost every path has both one-sided derivatives everywhere. Its
-right derivative is right-continuous with left limits equal to the
-left derivative. At each prescribed $0<t<10$ almost every path is
-differentiable with velocity continuous there. The exceptional
-paths may depend on $t$
-(\lean{MovingGraphRelSpatialGrossTreeRegularPaths}{Tree.regular_paths}).
+Almost surely $B<F$ and $P$ stays within the species' SI cap,
+is right-continuous with left limits and satisfies
+\[
+ X'_+(t)=v_i(P(t,X))\quad(B\le t<F),\qquad
+ X'_-(t)=v_i(P(t-,X))\quad(B<t\le F).
+\]
+Use outgoing momentum at birth and incoming momentum at stopping.
+For each prescribed time almost every path has continuous momentum
+there, and at interior pulse times the path is then almost surely
+differentiable. Jumps at path-dependent times remain possible
+(\lean{MovingGraphRelSpatialGrossTreeCadlagHistories}{Record.cadlag_histories}).
 \end{proposition}
-The action now includes the velocity variance. The conclusion is
-kinematic. It prescribes neither a pathwise acceleration nor a
-generator of scattering transitions.
+The action includes the velocity variance. The result prescribes
+neither pathwise acceleration nor a generator of scattering transitions.
 
 \paragraph{Resolving velocities.}
 For $\delta>0$ cover the closed velocity ball by finitely many
@@ -6651,13 +6648,10 @@ about each window center
 (\lean{MovingGraphRelSpatialGrossJoinAction}{Splice.pathAction_gap},
 \lean{MovingGraphRelSpatialGrossJoinCommon}{Complete.comparison_cost},
 \lean{MovingGraphRelSpatialGrossJoinPaired}{Record.paired_limit}).
-At a prescribed time, even an endpoint, a separate coupling uses
-one sampled mark for all refinements $\delta_j\to0$. Choose radii
-$r_j\to0$ so that except on mass $2^{-j}$ the pulse within $r_j$
-of that time lies in one live segment. Almost surely all chords
-there eventually approximate the sampled velocity to within $2\delta_j$
-(\lean{MovingGraphRelSpatialGrossJoinTimed}{Splice.timed},
-\lean{MovingGraphRelSpatialGrossJoinSampled}{Record.sampled_limit}).
+A separate coupling at a prescribed time uses summable probabilities
+of encountering a join on shrinking intervals, giving almost sure
+convergence of the short chord velocities to one sampled velocity
+(\lean{MovingGraphRelSpatialGrossJoinSampled}{Record.sampled_limit}).
 
 \paragraph{Passing to one law.}
 Split the weights recursively into velocity windows to depth $n$
@@ -6703,15 +6697,11 @@ Borel spacetime velocity measure
 (\lean{MovingGraphRelSpatialGrossTreeWeak}{Sequence.all},
 \lean{MovingGraphRelSpatialGrossTreeIdentity}{Sequence.identity},
 \lean{MovingGraphRelSpatialGrossTreeBorel}{Sequence.borel}).
-Invert the injective velocity map measurably on its image to obtain
-$P$ from $\dot X$. Finally test on time intervals and a countable
-generating family in phase space. Off a single null set the finite
-measures agree on the generators, hence everywhere. Fubini gives
-the kinematic identity on almost every such slice
-(\lean{MovingGraphRelSpatialGrossTreeMomentum}{Sequence.marked},
-\lean{MovingGraphRelSpatialGrossTreeKinematics}{Sequence.kinematics},
-\lean{MovingGraphRelSpatialGrossTreeBox}{Microscopic.snapshot},
-\lean{MovingGraphRelSpatialGrossTreeInstant}{Microscopic.byTime}).
+Inverting the velocity map at differentiability points gives the
+spacetime phase law and hence, by a countable generating family,
+the measured phase law at almost every time
+(\lean{MovingGraphRelSpatialGrossTreeMicroscopic}{Record.microscopic_paths},
+\lean{MovingGraphRelSpatialGrossTreeBox}{Microscopic.snapshot}).
 
 Existence of any prescribed number of such intervals is open in
 path space with lifetime endpoints. Thus the truncated maximal
@@ -6727,6 +6717,28 @@ have no atom, so shrinking neighborhoods give the two-sided conclusion
 (\lean{MovingGraphRelSpatialGrossTreeTiming}{timing_singleton},
 \lean{MovingGraphRelSpatialGrossTreeQuiet}{TrackedLimit.quiet},
 \lean{MovingGraphRelSpatialGrossTreeCadlag}{TrackedLimit.smooth}).
+
+The velocity image of the closed momentum ball is compact and
+$v_i^{-1}$ is continuous there. Almost everywhere membership
+therefore extends to both one-sided velocities. Invert the right
+derivative during $[B,F)$ and the left derivative at $F$, holding
+the endpoint momenta outside life. This gives the stated regularity
+and preserves the spacetime law
+(\lean{MovingGraphRelSpatialGrossTreeVelocitySupport}{RegularPaths.speeds},
+\lean{MovingGraphRelSpatialGrossTreeContinuousSides}{OnCap.cadlag},
+\lean{MovingGraphRelSpatialGrossTreeInterior}{Microscopic.carried_occupation}).
+
+Finally test by smooth products $\phi(x)\psi(p)$ valued in $[0,1]$.
+At a fixed time almost surely the live indicator is locally constant
+within the pulse and $P$ is continuous there. Dominated convergence
+gives continuity of the path integral. The measured integral is
+continuous by the balance for weight $w\psi$. Equality thus extends
+to every time, including both endpoints. Approximate indicators
+of closed rectangles to identify the Borel measures
+(\lean{MovingGraphRelSpatialGrossTreeGate}{Microscopic.gate},
+\lean{MovingGraphRelSpatialGrossTreeFrameContinuity}{RegularPaths.continuous_frame},
+\lean{MovingGraphRelSpatialGrossTreeProduct}{RegularPaths.product},
+\lean{MovingGraphRelSpatialGrossTreeFullSlice}{RegularPaths.all_slices}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -7466,6 +7478,28 @@ everywhere. The factor $c_0^2$ converts transverse area.
 The local estimate alone supplies no uniform full-slab bound
 (\lean{MovingGraphRelMeridianSharpSemicontinuity}{TimeControl.prefix_lowerSemicontinuous},
 \lean{MovingGraphRelMeridianSharpAbsolute}{TimeControl.sharp_frequently}).
+
+\emph{Conditional consequence for every offset.}
+Suppose that for each polar cover bound and clearance $r_0>0$
+one constant $B_0>0$ gives the full-slab bound $B=B_0\Lambda$
+for every prepared device and setting. Require this at sufficiently
+small preparation error and large dilation, for all sufficiently
+small widths per run uniformly over $|z|\le1$
+(\lean{MovingGraphRelMeridianSharpInterface}{Opening.GlobalSlabs}).
+At vacuum permittivity prescribe $\gamma>0$ seconds before choosing
+the winding. Taking
+$\lambda>B_0c_0 d\mu_* /(2\pi r_0^2\gamma)$ gives simultaneously
+\[
+ \int_0^{10}|J_s(t)|\,\dd t\le c_0^2 B_0\Lambda
+ <\gamma|I_{\rm link}|\qquad (|s|<c_0)
+\]
+by Corollary~\ref{linkedcurrent}. This would coexist with the
+fixed-width readings and the signed short-time signals on the
+same prepared runs, with the probe-dependent order of choices on
+p.~\pageref{weakmeridian}
+(\lean{MovingGraphRelMeridianSharpBudget}{TimeControl.small_budget},
+\lean{MovingGraphRelMeridianSharpPrepared}{Opening.Prescribed},
+\lean{MovingGraphRelMeridianSharpScenarios}{GraphMetric.ten_second_prescribed_of_slabs}).
 
 \paragraph{Time averages and filters.}
 The transfer bound $Q=\eta|I_{\rm link}|$ works
