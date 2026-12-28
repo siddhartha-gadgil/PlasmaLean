@@ -970,6 +970,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingPathRecor
 import PlasmaLean.Design.CircularMovingGraphWallFinitePhysicalFields
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpointDirect
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUniformDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakBoxDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5386,3 +5387,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.direct_physical_minimum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.direct_physical_no_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_uniform_rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_common_observers
