@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · A positive alpha reserve survives neutral changes. The measured channel paths realize their mean velocities and admit momentum observations.",
+    "section": "Evidence updated 2026-12-29 · The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "How narrow can the detector be?",
+    "title": "What happens at zero spatial width?",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "how narrow can the detector be? choose a fixed physical width and a relative tolerance before selecting field strength. one location works at every time across the measured runs. separate pressure probes observe a nonzero early response."
+    "text": "what happens at zero spatial width? choose a plane and a positive response time. a suitable device keeps the measured current small throughout the pulse. signed charge transfer is controlled over every interval. the filtered current solves the detector equation."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Sharp sections, neutral launches and complete paths (N-483 to N-485)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-sharp-sections-neutral-launches-and-complete-paths-n-483-to-n-485",
+    "text": "29 december 2026 — sharp sections, neutral launches and complete paths (n-483 to n-485) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Fixed physical resolution, neutral transport and mean velocity (N-481, N-482)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-fixed-physical-resolution-neutral-transport-and-mean-velocity-n-481-n-482",
@@ -9276,6 +9282,138 @@
     "text": "29 december 2026 — derive measured core and edge diagnostics from annular error estimates implementation plan"
   },
   {
+    "title": "29 December 2026 — Pass local pressure currents to fixed normal segments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pass-local-pressure-currents-to-fixed-normal-segments",
+    "text": "29 december 2026 — pass local pressure currents to fixed normal segments implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover momentum observations with histories of arbitrarily fine velocity resolution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-momentum-observations-with-histories-of-arbitrarily-fine-velocity-resolution",
+    "text": "29 december 2026 — recover momentum observations with histories of arbitrarily fine velocity resolution implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preserve the toroidal angle in the uniform square covers of both corrected faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preserve-the-toroidal-angle-in-the-uniform-square-covers-of-both-corrected-faces",
+    "text": "29 december 2026 — preserve the toroidal angle in the uniform square covers of both corrected faces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Integrate pressure columns in exact normal coordinates on the two physical tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-integrate-pressure-columns-in-exact-normal-coordinates-on-the-two-physical-tori",
+    "text": "29 december 2026 — integrate pressure columns in exact normal coordinates on the two physical tori implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control swept core and edge measurements at a fixed positive neutral perturbation radius",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-swept-core-and-edge-measurements-at-a-fixed-positive-neutral-perturbation-radius",
+    "text": "29 december 2026 — control swept core and edge measurements at a fixed positive neutral perturbation radius implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover the microscopic squared-speed integral by refining velocity windows",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-the-microscopic-squared-speed-integral-by-refining-velocity-windows",
+    "text": "29 december 2026 — recover the microscopic squared-speed integral by refining velocity windows implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Remove the current smoothing and construct a common closed meridional probe",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-remove-the-current-smoothing-and-construct-a-common-closed-meridional-probe",
+    "text": "29 december 2026 — remove the current smoothing and construct a common closed meridional probe implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a signed cubic response for a closed weak meridian on every device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-signed-cubic-response-for-a-closed-weak-meridian-on-every-device",
+    "text": "29 december 2026 — prove a signed cubic response for a closed weak meridian on every device implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Split a regular control volume with uniform time error in its heat and particle signals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-split-a-regular-control-volume-with-uniform-time-error-in-its-heat-and-particle-signals",
+    "text": "29 december 2026 — split a regular control volume with uniform time error in its heat and particle signals implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the absolute current at every meridian and fix the forward detector in advance",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-absolute-current-at-every-meridian-and-fix-the-forward-detector-in-advance",
+    "text": "29 december 2026 — bound the absolute current at every meridian and fix the forward detector in advance implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Certify all positive inventory fractions by one nested refinement per neutral trace",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-certify-all-positive-inventory-fractions-by-one-nested-refinement-per-neutral-trace",
+    "text": "29 december 2026 — certify all positive inventory fractions by one nested refinement per neutral trace implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Glue matching endpoint measures into finite histories without a duration floor",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-glue-matching-endpoint-measures-into-finite-histories-without-a-duration-floor",
+    "text": "29 december 2026 — glue matching endpoint measures into finite histories without a duration floor implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Fix every survey cut before launch given one homogeneous central ball",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fix-every-survey-cut-before-launch-given-one-homogeneous-central-ball",
+    "text": "29 december 2026 — fix every survey cut before launch given one homogeneous central ball implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Trace signed charge transfer on every prescribed central plane over every subinterval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-trace-signed-charge-transfer-on-every-prescribed-central-plane-over-every-subinterval",
+    "text": "29 december 2026 — trace signed charge transfer on every prescribed central plane over every subinterval implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Join finite-resolution histories of the measured channels into complete spatial paths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-join-finite-resolution-histories-of-the-measured-channels-into-complete-spatial-paths",
+    "text": "29 december 2026 — join finite-resolution histories of the measured channels into complete spatial paths implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Localize the signed cubic meridional signal to any fixed angular aperture",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-localize-the-signed-cubic-meridional-signal-to-any-fixed-angular-aperture",
+    "text": "29 december 2026 — localize the signed cubic meridional signal to any fixed angular aperture implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Exhibit preassigned neutral successes outside the earlier guarded class",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-exhibit-preassigned-neutral-successes-outside-the-earlier-guarded-class",
+    "text": "29 december 2026 — exhibit preassigned neutral successes outside the earlier guarded class implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover a bounded instantaneous current on each prescribed central plane",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-a-bounded-instantaneous-current-on-each-prescribed-central-plane",
+    "text": "29 december 2026 — recover a bounded instantaneous current on each prescribed central plane implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Couple full paths to measured momenta and isolate the gradient correction on sectors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-couple-full-paths-to-measured-momenta-and-isolate-the-gradient-correction-on-sectors",
+    "text": "29 december 2026 — couple full paths to measured momenta and isolate the gradient correction on sectors implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Change the whole launch while retaining a preassigned neutral survey",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-change-the-whole-launch-while-retaining-a-preassigned-neutral-survey",
+    "text": "29 december 2026 — change the whole launch while retaining a preassigned neutral survey implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound instantaneous section readings after any prescribed finite response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-instantaneous-section-readings-after-any-prescribed-finite-response",
+    "text": "29 december 2026 — bound instantaneous section readings after any prescribed finite response implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the sector correction quadratically and cancel constant normal signals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-sector-correction-quadratically-and-cancel-constant-normal-signals",
+    "text": "29 december 2026 — bound the sector correction quadratically and cancel constant normal signals implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -9481,9 +9619,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "A positive alpha reserve survives neutral changes. The measured channel paths realize their mean velocities and admit momentum observations.",
+    "section": "The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
     "url": "progress.html",
-    "text": "verified progress a positive alpha reserve survives neutral changes. the measured channel paths realize their mean velocities and admit momentum observations."
+    "text": "verified progress the detector reading can be made small at every fixed positive response time. complete spatial paths reproduce the measured momentum stocks at each time."
+  },
+  {
+    "title": "Measuring current on a plane",
+    "section": "Verified progress",
+    "url": "progress.html#measuring-current-on-a-plane",
+    "text": "measuring current on a plane verified progress"
+  },
+  {
+    "title": "Which regions can be fixed before launch?",
+    "section": "Verified progress",
+    "url": "progress.html#which-regions-can-be-fixed-before-launch",
+    "text": "which regions can be fixed before launch? verified progress"
+  },
+  {
+    "title": "How closely do trajectories follow particles?",
+    "section": "Verified progress",
+    "url": "progress.html#how-closely-do-trajectories-follow-particles",
+    "text": "how closely do trajectories follow particles? verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Fixed physical resolution and individual drift, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#fixed-physical-resolution-and-individual-drift-29-december-2026",
+    "text": "fixed physical resolution and individual drift, 29 december 2026 verified progress"
   },
   {
     "title": "A detector of fixed width",
@@ -9506,13 +9680,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -9542,13 +9716,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -9578,13 +9752,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -9620,13 +9794,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {

@@ -301,6 +301,9 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Starting with empty rays and charging all incident light](circular-incident-light.md) (N-480). A short high-power input funds an empty launch. Both one-way photon fluxes satisfy separate area bounds.
 - [Angular current and a meridional detector of fixed physical width](circular-fixed-width.md) (N-481). Choose the detector width before field strength and size. Local pressure probes still register current.
 - [Neutral transport and the velocity of a measured path](circular-drift-transport.md) (N-482). Neutral perturbations have a positive alpha reserve. Individual histories follow the channel drift and carry conditional momentum observations.
+- [What a zero-width section measures](circular-section-current.md) (N-483). Bounds on arbitrary time windows and a nonzero corrected sector signal.
+- [How far in advance can the diagnostic regions be chosen?](circular-neutral-survey.md) (N-484). Full performance with adaptive or preassigned diagnostics under the stated launch conditions.
+- [From velocity windows to complete measured paths](circular-velocity-windows.md) (N-485). Endpoint gluing and a measured coupling with vanishing squared velocity error.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

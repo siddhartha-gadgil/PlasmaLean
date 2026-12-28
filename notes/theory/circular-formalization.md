@@ -16,7 +16,7 @@
 
 ## Bound the sector correction quadratically and cancel constant normal signals
 
-[The absolute time integral of the sector correction](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarSectorQuadratic.lean) has a quadratic bound up to an arbitrarily small error. [The weighted normal](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarSectorFlat.lean) integrates to zero on each full pressure face. A cubic coefficient for the raw reading still requires control of the varying part of its normal response.
+[The absolute time integral of the sector correction](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarSectorQuadratic.lean) has a quadratic bound up to an arbitrarily small error. [The weighted normal](../../PlasmaLean/Design/CircularMovingGraphRelSpatialConductionPlanarSectorZero.lean) integrates to zero on each full pressure face. A cubic coefficient for the raw reading still requires control of the varying part of its normal response.
 
 ## Bound instantaneous section readings after any prescribed finite response
 

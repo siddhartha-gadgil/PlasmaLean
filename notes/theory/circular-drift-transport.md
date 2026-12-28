@@ -32,6 +32,8 @@ where $Y$ is accumulated fusion energy, $D_\alpha$ is accumulated alpha depositi
 
 On each cut of fraction $z\ge\theta$, centered heat is bounded below by its reference less $0.9$ keV per design electron on the cut. Each measured particle inventory is bounded below by its reference less $0.002$ times that design count. Protecting the launch on the [twelve-light-second neighborhood](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityGuard.lean) of the entire innermost chosen region suffices to reach every smaller positive cut and the signed transport contract. The [diagnostic reduction](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityMargins.lean) additionally requires control of the annuli used for the core and edge temperature and density tests. This condition is stronger than the cumulative bounds on single cuts. Subtracting two nearly equal cumulative estimates can give a poor relative error on their difference.
 
+[N-484](circular-neutral-survey.md) supplies these annular estimates and the complete performance statement. The choice of the finest regions depends on the class of perturbations.
+
 ## The velocity of each history
 
 Return to the original measured family. The velocity statement is about a channel with density $\rho$, spatial current $J$ and signed source $S$. Let $X$ be the position of a random history, extended constantly before birth and after removal, and $\mu$ its finite measure. We previously realized all one-time stocks and the vector current, including its circulating part. A new constraint on the same path ensemble gives
@@ -55,3 +57,5 @@ Sample the conditional species and physical momentum distribution at the current
 At positive density the conditional velocity variance is strictly positive. For each species the momentum density gives zero mass to any one momentum, and the velocity map is injective. In particular a conditional sample has probability zero of giving the mean velocity. The action identity forces the path derivative to equal that mean. The [incompatibility](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossMarksObstruction.lean) holds at almost every time with positive stock, for **any** ensemble satisfying the spatial law, vector-current constraints and sharp action bound.
 
 A time-correlated momentum process with true particle velocities would have to permit extra kinetic action. Independent sampling at each time supplies no collision dynamics. Neither the obstruction nor the measured drift proves nonexistence of a microscopic realization.
+
+[N-485](circular-velocity-windows.md) constructs different complete paths with velocity error tending to zero and exact one-time marks.

@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-142.md",
- "status": "A single detector of fixed physical width controls current throughout the ten seconds.",
+ "report": "2026-12-29-progress-143.md",
+ "status": "Every prescribed central plane carries a signed current almost everywhere in time.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,36 +106,36 @@
   {
    "id": "pressure-current",
    "eyebrow": "The ten-second pulse",
-   "title": "How narrow can the detector be?",
-   "lead": "Choose a fixed physical width and a relative tolerance before selecting field strength.",
-   "progress": "One location works at every time across the measured runs. Separate pressure probes observe a nonzero early response.",
-   "boundary": "The cost grows as the width decreases. A sharp section and a practical field ceiling remain open.",
+   "title": "What happens at zero spatial width?",
+   "lead": "Choose a plane and a positive response time. A suitable device keeps the measured current small throughout the pulse.",
+   "progress": "Signed charge transfer is controlled over every interval. The filtered current solves the detector equation.",
+   "boundary": "The unfiltered peak bound still depends on the momentum cutoff. A joint scattering history for momentum remains open.",
    "metrics": [
     {
      "value": "10 s",
-     "label": "same detector throughout"
+     "label": "all time intervals"
     },
     {
-     "value": "> 16.398",
-     "label": "measured gain under neutral changes"
+     "value": "2δ",
+     "label": "velocity error at resolution δ"
     }
    ],
    "cards": [
     {
      "title": "Current",
-     "text": "The particle current is controlled relative to the winding current in section and time averages.",
+     "text": "For any fixed response time a detector on the central plane stays within the selected tolerance.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Emission",
-     "text": "The measured momentum distribution determines the pitch-angle average.",
+     "title": "Neutral changes",
+     "text": "A common density decrease in one ball lets the entire survey be fixed before launch.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Paths",
-     "text": "Measured trajectories follow the mean velocity. A positive spread separates this from microscopic motion.",
+     "text": "Complete histories retain the measured endpoints. The squared velocity error tends to zero.",
      "kind": "checked",
      "status": "Lean"
     }
@@ -143,15 +143,15 @@
    "evidence": [
     {
      "label": "Current",
-     "href": "progress.html#a-detector-of-fixed-width"
+     "href": "progress.html#measuring-current-on-a-plane"
     },
     {
-     "label": "Transport",
-     "href": "progress.html#how-far-the-perturbation-result-goes"
+     "label": "Survey",
+     "href": "progress.html#which-regions-can-be-fixed-before-launch"
     },
     {
      "label": "Paths",
-     "href": "progress.html#individual-velocities"
+     "href": "progress.html#how-closely-do-trajectories-follow-particles"
     }
    ]
   },

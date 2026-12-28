@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Current on a sharp section](notes/theory/circular-section-current.md) (29 December).** Each prescribed central plane carries a signed current almost everywhere in time. For any fixed positive detector response time its reading can be made small throughout the pulse. The unfiltered peak bound still depends on the momentum cutoff.
+
+**[Neutral surveys](notes/theory/circular-neutral-survey.md) and [complete spatial histories](notes/theory/circular-velocity-windows.md) (29 December).** The entire launch may change while the diagnostic regions remain fixed if the density on one central ball has a common fractional decrease. For the original measured runs, complete paths reproduce the measured momentum stocks at every time and have vanishing integrated squared velocity error as the resolution improves.
+
 **[A meridional detector of fixed width](notes/theory/circular-fixed-width.md) (29 December).** Choose the physical width before choosing the field. At each sufficiently large scale one location controls the mean absolute current throughout the ten seconds. The same measured runs show a nonzero early response near the faces.
 
 **[Neutral transport and individual drift](notes/theory/circular-drift-transport.md) (29 December).** A positive alpha energy reserve survives small neutral perturbations. The measured channel histories follow the local mean velocity. A positive conditional variance rules out recovering the microscopic velocity distribution from those derivatives.

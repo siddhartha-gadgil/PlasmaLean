@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-142.md",
+  "report": "2026-12-29-progress-143.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "A single detector of fixed physical width controls current throughout the ten seconds."
+    "headline": "Every prescribed central plane carries a signed current almost everywhere in time."
   },
-  "summary": "A positive alpha reserve survives neutral changes. The measured channel paths realize their mean velocities and admit momentum observations.",
+  "summary": "The detector reading can be made small at every fixed positive response time. Complete spatial paths reproduce the measured momentum stocks at each time.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
