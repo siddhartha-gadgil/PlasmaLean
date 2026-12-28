@@ -799,6 +799,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossScenarios
 import PlasmaLean.Design.CircularMovingGraphRelSpatialConductionMagnetic
 import PlasmaLean.Design.CircularMovingGraphRelGyroObstruction
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTinyDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -4687,3 +4688,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.heat
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.obstruction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Gyro.transparent
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.positive_amount
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.large_fraction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.tiny
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.tiny_cuts
