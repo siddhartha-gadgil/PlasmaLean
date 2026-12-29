@@ -5645,23 +5645,89 @@ where $\dot\Pi_0$ uses the actual $X$ and zero label velocity
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchVacuumDiagonal}{LaunchTest.vacuum_diagonal},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchDiagonal}{LaunchTest.scalar_of_lift}).
 
-The excess of the left side over the right can be prescribed
-arbitrarily at an instantaneous launch. Take a $C^2$ trace field
-$Y$ with $\mathcal B(Y)>0$ and $|B_0|^2+\gamma\mu q>0$ on the sheet.
-Keep its full trace and change the normal derivative in any
-given collar to add $L Y_n$ to the divergence. This adds
-$L\int_{\partial O}(|B_0|^2+\gamma\mu q)Y_n^2\,dS$ to the excess.
-Choose $L$ for excess $r$. The resulting compactly supported
-$C^2$ launch $X$ satisfies the instantaneous equations with zero
-acceleration. The wall bound with response $T_g$ gives
+Call the right side $C(g)$. For a $C^2$ lift vanishing off
+the vessel, the full first derivative of sheet balance is
+equivalent to
+\[
+ \mathcal C(g,h):=\tfrac12[C(g+h)-C(g)-C(h)]
+      =-\int_{\partial O}\dot\Pi_0\,h\,dS
+\]
+for every $C^2$ normal speed $h$. Indeed subtracting the label
+term leaves a symmetric bilinear form by reciprocity of stress
+and traction. It kills tangential changes by applying the same
+identity to relabellings of the rest solution. Cut off near the
+wall and polarize the diagonal
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchDescend}{LaunchTest.reduced_descends},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchForm}{LaunchTest.form_eq},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchPolarized}{LaunchTest.polarized_iff}).
+
+Prescribe the full trace of a $C^2$ field $Y$, write $g=Y_n$
+and assume $w=|B_0|^2+\gamma\mu q>0$ on the sheet. Varying the
+normal derivative to add $f$ to the divergence adds
+$\int_{\partial O}wfh\,dS$ to the right side. For $g\ne0$,
+$f=L g$ thus realizes any prescribed excess $r$ of the right
+side over the left at $h=g$. The new $C^2$ velocity $X$,
+supported in any prescribed collar, satisfies the instantaneous
+equations with zero acceleration. The wall estimate gives
 $W_{X,V}(0)\ge\mathcal B(V)+r$ for every $C^2$ lift.
-Thus $r>0$ passes all the earlier inequalities strictly, yet
-no nontrivial interval of ideal motion can match even the
-velocity and divergence on the sheet. Taking $r=0$ meets
-the diagonal equality, leaving the independent tests to check
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRetune}{LaunchTest.retune},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAll}{LaunchTest.response_floor},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchThreshold}{LaunchTest.tune}).
+Thus $r>0$ passes all the earlier inequalities strictly but
+precludes continuation
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchThreshold}{LaunchTest.tune}).
+
+Even adding the exact diagonal and any prescribed finite list
+of independent tests does not suffice. Adjoin to their normal
+speeds and $g$ a speed outside their span, possible by localized
+tests at arbitrarily many distinct points. On the enlarged span
+the weighted Gram form $\int wfh\,dS$ is positive definite.
+Solve for $f$ with zero excess on the original span and unit
+excess on the new speed, then realize $f$ in the collar. This
+works even at $g=0$. No interval solution can match the resulting
+boundary velocity and divergence
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSeparation}{LaunchTest.missing_speed},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFinite}{LaunchTest.prescribe_modes},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission}{LaunchTest.finite_obstruction}).
+
+\emph{Regularity needed for every test.}
+The divergence correction $f$ for a genuine motion must be a
+continuous density of the discrepancy for $Y$ relative to
+$w\,dS$, unique by testing against smooth speeds. A $C^2$
+velocity requires $C^1$ density. Conversely a $C^2$ density
+on the labelled face gives an instantaneous velocity satisfying
+the full first derivative condition by prescribing this normal
+derivative. Higher compatibility and evolution still have to
+be addressed
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchForced}{LaunchTest.unique_shift},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchForced}{LaunchTest.regular_necessary},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchProfile}{LaunchTest.sufficient_jet}).
+
+For a linear functional $L$ on periodic $C^2$ tests suppose,
+in each direction $e$, that
+$L(h(\cdot+se))=A_e(s)(Mh)$ near zero uniformly in $h$.
+Here $\|Mh\|_E\le C\|h\|_{C^1}$ in a normed space and $A_e$
+is $C^{12}$ at zero in $E^*$. Differentiating twelve times
+along each axis gives Fourier coefficients $O((1+|n|)^{-11})$,
+losing one power to the test norm. Thus $L$ has a $C^5$ density
+in angular coordinates. Truncation for smooth tests followed by
+mollification extends the pairing to all $C^2$ tests
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFunctional}{LaunchTest.SmoothOrbit},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFourier}{LaunchTest.representation_five}).
+
+Two ingredients hold on the actual sheet. A trace $h$ times
+a fixed vector admits a $C^2$ lift with gradient bounded by
+$C\|h\|_{C^1}$ by local inversion and a collar cutoff. Compose
+a jointly $C^{14}$ material chart through the identity with a
+$C^{14}$ wall chart translating the labels while preserving the
+outer cell. In the resulting two parameters the operator inverse
+above gives $C^{13}$ dependence at zero of the vacuum minimizer
+and work functional on bounded continuous test gradients.
+One material derivative leaves $C^{12}$ dependence of vacuum
+work rate on translation. Using a density for the full condition
+also requires accounting for the traction, normal components,
+weight and area element
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFourierLift}{LaunchTest.angular_lift},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAngular}{LaunchTest.angular},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchResolvent}{ChartFamily.solution},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchMixedRate}{LaunchTest.mixed_rate}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -8735,7 +8801,7 @@ stopping draws
 (\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Chain.readings},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartReverse}{Chain.reverse}).
 
-Freeze the joined phase $Z$ before birth and after the last
+\label{alphaphase}Freeze the joined phase $Z$ before birth and after the last
 clock. Write $D_t(g)=\int_{(B,\min(t,F)]}g(Z_u)\,du$. For conversion
 rate $c$ and each admissible test $(f,\mathcal L f)$, the processes
 \[
@@ -8765,12 +8831,25 @@ gives integrability. Since adjacent endpoints agree, summing
 stopped increments telescopes to the displayed increments.
 For adaptedness, earlier phases and the known origin recover
 $Z_s$ by continuity, and truncation at the observed end recovers
-$D_s$. This leaves open a common Wiener driver across restarts
+$D_s$
 (\lean{MovingGraphRelSpatialGrossTreeJointRestartMartingale}{Complete.martingale},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartGenerator}{Complete.generator_sum},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartTelescope}{Complete.telescope},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartRecall}{Complete.phase_known},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartDebit}{Complete.debit_known}).
+
+One can discard the clocks and auxiliary drivers. Record only
+the phase, including its own time coordinate, at rational times.
+The past recovers $Z_t$ by continuity. Its time coordinate is
+$t$ clamped to $[B,F]$, so the conversion count and both
+integrals use only observed data. Pull events back through
+this projection to transfer both martingales. Disintegrating
+the graph of the projection gives almost every record a lift
+with the path identities simultaneously at all times
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartObserved}{Dynamics.observedDebit_eq},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartTransfer}{Complete.transfer},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartLift}{Complete.projected}).
+This gives no common Wiener driver across restarts.
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -10249,6 +10328,18 @@ slack and no transverse derivatives
 \lean{MovingGraphRelEinsteinAnchorCohomAdjoint}{Loss.predicted},
 \lean{MovingGraphRelEinsteinAnchorCohomSlope}{Loss.place}).
 
+More precisely, if $H_0,V_0-b$ are bounded by $A$ and $Q$
+by $L$, two applications of the strip estimate bound
+$P,\psi,\nabla\psi$ by $C(1+LC)A$. The same factor multiplies
+differences of the flat data at fixed $Q,b$. On a momentum disk
+of radius $R\ge C(1+LC)A$ suppose $H_p=V$ and both $|V-b|$ and
+$|V_p-Q|$ are bounded by $h$. Integrating along radii bounds
+the two residuals by $hR,2hR$ and the new twist by
+$(1+R)^2(L+h)$
+(\lean{MovingGraphRelEinsteinAnchorPredictorScales}{Loss.extent},
+\lean{MovingGraphRelEinsteinAnchorPredictorScales}{Loss.separation},
+\lean{MovingGraphRelEinsteinAnchorPredictorFiber}{Loss.errors}).
+
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
 Use the vacuum permittivity, the CODATA 2022 central values
 \cite{NIST}, $B$ in tesla and momentum $p$ in $\mathrm{keV}/c_0$.
@@ -10715,29 +10806,48 @@ amplitude and a protected axis tube $U$ before prescribing any
 field ceiling $B_{\max}>0$. For each calibrated fit
 $c\in[52000,52002]$ there are homogeneous reacting zones for
 which the following holds for every sufficiently large $a$.
-Write $k=a^2$. In a vessel of scale $k\ell$ a pulse lasting
-$10k$ seconds at density scale $10^{20}/k$ per cubic metre
-admits all of the following on the same fields.
+Write $k=a^2$, $D=k\ell$. Choose the central band
+$[-DH,DH]$ after $a$. For any $0<h\le H$ and $\delta>0$
+there are six positive thresholds. For all reference angular
+coefficients $\alpha_i$ meeting them, every allowed draw and
+every $e,\eta,z,f>0$, there are arbitrarily large $\ell$ with
+one pulse of duration $10k$ seconds and density scale $10^{20}/k$
+per cubic metre satisfying the following.
 \begin{itemize}
+\item The physical winding gives weak launch equilibrium and
+positive volume $\beta$. The separate fixed-wall linear ideal
+problem at this launch has a unique global weak group.
+Both marked tori retain zero enclosed current and transform
+of magnitude at least $1/3$ throughout the kinetic pulse.
 \item The four thermal species satisfy their weak kinetic
 equations. Maxwell's equations hold in the vessel with current
-and charge from all six species.
-\item Throughout the pulse $|B|<B_{\max}$ on $k\ell U$.
+and charge from all six species. A fast-alpha trajectory law
+on the same fields realizes the births, conversions and live
+phase measurements.
+\item At every time the vessel root mean squares of $E,B$ are
+below $e,B_{\max}$ respectively. Off a fixed compact layer of
+volume below $\eta$ times vessel volume, $E=0$ and $B$ stays at
+launch. For unit vectors $X,Y$ the charged momentum flux $\Pi$
+and total flux $\mathcal T$ of p.~\pageref{idealcomparison} obey
+\[
+ D^{-3}\!\int |(\Pi_t-\Pi_0)(X,Y)|^2\le z/k^2,\qquad
+ D^{-3}\left|\int_{DW}\mathcal T_t(X,\nabla\psi)\right|\le f/k
+\]
+for $\psi\in C_c^1(DW)$, $|\nabla\psi|\le1$.
+\item At every time on every interval in the band of width
+at least $2Dh$, the absolute value of the mean signed meridional
+current is below $\delta$ times the magnitude of the linked
+winding current.
+\item Throughout the pulse $|B|<B_{\max}$ on $DU$.
 The inverse-frequency prescription gives a ray and heat balance
 on the concentric half tube. Charging the initial photons on
 the full tube leaves absorbed gain at least $816.98/50.65$
 and the scaled performance tests of p.~\pageref{diluterecords}.
 \end{itemize}
-More precisely, the ten-second reference run below has the
-marked cuts and signed interval bounds of
-Proposition~\ref{signedrelaxation}. Choose the central band
-after $a$, then the minimum relative width and current fraction.
-Allow any six reference scattering coefficients $\alpha_i$
-meeting the resulting thresholds. The spatial tolerances and draw for this run are
-arbitrary and $\ell$ can be taken arbitrarily large
-(\lean{MovingGraphRelSpatialDilutePulses}{Dilute.pulses},
-\lean{MovingGraphRelSpatialDiluteExperiment}{Dilute.Experiment},
-\lean{MovingGraphRelSpatialDiluteCoupled}{Dilute.Coupled}).
+See \lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalExistence}{Dilute.controlled_helium},
+\lean{MovingGraphRelSpatialDiluteWhole}{Dilute.Whole},
+\lean{MovingGraphRelSpatialDiluteBalance}{Whole.balance}
+and \lean{MovingGraphRelSpatialDiluteIdealLaunch}{Whole.linear}.
 \end{proposition}
 \begin{proof}
 Write $\varepsilon_0$ for vacuum permittivity. Take the original
@@ -10763,6 +10873,37 @@ equations are asserted for the transformed sources
 \lean{MovingGraphRelEinsteinDiluteMaxwellData}{DiluteMaxwell.charge_eq},
 \lean{MovingGraphRelEinsteinDiluteMaxwell}{DiluteMaxwell.laws}).
 
+Write $d_0$ for the magnetic unit at vacuum permittivity.
+At length $D$ multiply the reference winding currents by
+$D/(a d_0)$, keeping both the disjoint tubes and wall scaled
+with the device. Biot--Savart then multiplies the incident
+field by $d_0/a$. The same factor on the plasma field gives
+the actual launch jumps for pressures $512696.52288/k$ and
+$461426.870592/k$ Pa, unchanged $\beta$ and weak balance off
+the coils. Both tori lie in the open undisturbed core. There
+the unique continuous magnetic representative remains the
+launch field, $E=0$ and the kinetic stress equals the core
+pressure times the identity almost everywhere
+(\lean{MovingGraphRelEinsteinDiluteLaunchWinding}{Device.DiluteWinding},
+\lean{MovingGraphRelEinsteinDiluteLaunch}{Device.DiluteLaunch},
+\lean{MovingGraphRelEinsteinDiluteProtected}{Device.DiluteProtected}).
+
+For any $\gamma,r,s>0$ use mass densities $r/k,s/k$ in
+the linear ideal problem. Relative to the fixed-wall group
+at length $D$ and pressures before dilution the mass embedding divides by $a$ and the potential
+by $k$, including the least vacuum response. Conjugate the old
+group by multiplying the initial mass-weighted velocity by
+$a$ and dividing the resulting velocity by $a$. This carries
+both weak equations and uniqueness over. The conserved doubled
+energy $\mathcal E$ controls speed and strain. The sum of the
+two squared normal trace norms is bounded by
+$4C\mu_* k(\mathcal E-\|v\|^2)/D$ with the wall constant $C$.
+Neutral displacements may drift. This is a statement about
+the initial ideal equilibrium
+(\lean{MovingGraphRelSpatialDiluteIdealScale}{Physical.quadratic_eq},
+\lean{MovingGraphRelSpatialDiluteIdealGroup}{Physical.weak_iff},
+\lean{MovingGraphRelSpatialDiluteIdealStable}{Physical.Stable}).
+
 Dilate every cut, retaining the annular resolution in volume
 coordinates. Scale the grid too, centering with the mean on
 each entire enlarged cube even for partial cuts. Inventories
@@ -10775,6 +10916,47 @@ for the history charged below
 \lean{MovingGraphRelSpatialDiluteTrace}{Dilute.trace},
 \lean{MovingGraphRelSpatialDilutePerimeter}{Dilute.electric},
 \lean{MovingGraphRelSpatialDiluteInstruments}{Dilute.instruments}).
+
+Use also the projected fast-alpha law of p.~\pageref{alphaphase}.
+Send $(t,x,p)$ to $(kt,kx,p)$ and multiply the measure by $k^2$.
+Its mass is $k^2$ times the measured ten-second event count.
+The spatial Jacobian $k^3$ gives the live density $f_\alpha/k$ at
+every physical time. The births and ends before $10k$ have the
+scaled fusion and conversion measures. In the observed
+phase filtration divide the conversion hazard by $k$.
+Testing with smooth products of time, space and momentum gives
+the kinetic martingale with physical Lorentz force and
+angular rate $\alpha_4/(k|p|^3)$ off the origin. The velocity and
+electric work identities hold along almost every live path
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalSample}{Sample.helium},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalRegion}{Dilated.active_density},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalMartingales}{Dilated.martingales},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalMotion}{Dilated.motion}).
+
+Take $a$ large enough that the launch, incident and difference
+fields are each below $B_{\max}/2$ everywhere. At fixed $a$
+increase $\ell$. The two $23kc_0$ collars occupy a vanishing
+fraction. Use the reference mean square estimates and the
+triangle inequality for $B$. Both flux tensors scale by $1/k$.
+The force test pulls back to $\psi(kx)/k$ with unchanged
+gradient bound, proving the two normalized estimates
+(\lean{MovingGraphRelSpatialDiluteExterior}{Dilute.exterior},
+\lean{MovingGraphRelSpatialDiluteMeanFields}{Dilute.mean_fields},
+\lean{MovingGraphRelSpatialDiluteGradient}{Dilute.compressor}).
+
+Both the plane and linked currents multiply by $k$ from the
+ten-second run, so Proposition~\ref{signedrelaxation} transfers.
+Displacement flux multiplies by $k^2$. Its balance holds on
+every subinterval of the band and, for each time pair, on almost
+every individual plane. These means allow cancellation. The two
+launch sheet currents cancel exactly but each satisfies
+$B_{\max}|I_{\rm sheet}|/2\ge c_*\Lambda$ with $c_*>0$ fixed
+by the device. Indeed its magnitude scales by $D/(a d_0)$,
+so multiplying by the outer face field cancels $a$
+(\lean{MovingGraphRelEinsteinDiluteScan}{Device.DiluteScan},
+\lean{MovingGraphRelEinsteinDiluteLaunchPeriod}{Device.DilutePeriods},
+\lean{MovingGraphRelEinsteinDiluteLinked}{Device.sheet_cost},
+\lean{MovingGraphRelSpatialDiluteControl}{Dilute.sheet_floor}).
 
 On the protected tube the reference conversion factor $d$
 gains $a$, so the physical field magnitude is $b/a$ for the
@@ -10803,7 +10985,8 @@ fusion energies, proving the gain bound
 \lean{MovingGraphRelEinsteinDiluteRun}{Device.DiluteRun},
 \lean{MovingGraphRelSpatialDilutePaid}{Dilute.paid}).
 \end{proof}
-The field ceiling is local. No positive density floor independent
+No pointwise field bound is claimed throughout the release
+layer at positive times. No positive density floor independent
 of $k$ follows. The ray closure uses one frequency group with
 prescribed pitch, angular law and brightness. Other emission
 channels and the equipment for local heat removal remain outside
