@@ -5432,6 +5432,53 @@ the local shell balance above
 \lean{MovingGraphWallFiniteEvolutionHomologyJumpLimit}{Thin.inertia},
 \lean{MovingGraphWallFiniteEvolutionHomologyJumpSlice}{Homology.solve_iff}).
 
+\emph{Why the outer sheet cannot dilate in the same way.}\label{outerradial}
+Let $\mu>0$, $p>q\ge0$ and $\gamma>1$. On a connected time
+interval from launch suppose at every time that the shell map
+equals $x\mapsto rx$ in a collar of $\partial O$ and the gap map
+equals $rx$ on $\partial O$ label by label. Assume the gap
+displacement is $C^2$, supported in $W$, with both it and its
+derivative bounded by $1/4$. Then $r=1$ throughout. The collar
+may vary with time
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterCollar}{Outer.Collar},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterStationary}{Outer.stationary}).
+
+For small $s$ take $R_s=\mathrm{id}+sV$ with $V(x)=x$ on
+$\overline O$, cut off inside $W$. From the potential energy
+of $R_s$ at the auxiliary exponent $4/3$, with the vacuum at
+its minimum, subtract $\mu q|O|h(s)$, where
+$h(s)=2[(1+s)^3-1+3((1+s)^{-1}-1)]$. The resulting function
+$F$ satisfies
+\[
+ F(s)-F(0)\ge\mu(p-q)|D|s^2 .
+\]
+Indeed the remaining compression term is $\mu(p-q)|D|h(s)$
+with $h(s)\ge4s^2$. The magnetic and surface estimates above
+cost at most a cubic error
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterPotential}{Outer.realize},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLower}{Outer.lower}).
+
+If $r=1+s$ occurs, the matching labels allow the same minimizing
+vacuum field for $R_s$. Test with its spatial velocity
+$V\circ R_s^{-1}$ in the gap and with the shrinking collar
+tests above on the shell, now of trace $x$ at $rx$. Inertia
+again vanishes in the limit. At rest this trace gives the
+virial of both plasma cells, since subtracting the collar
+test from the dilation gives zero outer trace. Thus the
+vacuum variation and the scaled virial cancel up to the gas
+pressure correction. Differentiating the reduced energy gives
+\[
+ F'(s)=6\mu q|O|r^2(r^{-3\gamma}-1),\qquad sF'(s)\le0
+\]
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterTest}{Outer.static},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterStatic}{Outer.surface_work},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterRate}{Outer.rate}).
+Yet $F(s)>F(0)$ for small $s\ne0$, so by the mean value theorem
+some intermediate $u$ has $uF'(u)>0$. Thus some intermediate
+scale is forbidden between one and any other scale. Reading $r$
+at one nonzero boundary label gives continuity and proves the claim
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterForbidden}{Outer.forbidden}).
+
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
 starting with all three maps equal to the identity. Write $E_{\rm kin}(t)$
@@ -9810,8 +9857,66 @@ radiation field
 \lean{MovingGraphRelEinsteinCharge}{Record.band_charge},
 \lean{MovingGraphRelEinsteinFamily}{GraphMetric.ten_second_bands}).
 
+The two rates cannot agree throughout any positive prefix
+of the pulse. For fixed $\chi>0$ and any fixed band, each
+$(0,\tau)$, $0<\tau\le10$, contains a nonempty open set of times
+at each of which the rates differ almost everywhere on $\ell U$.
+Indeed equality would require $N\mathcal G/F=\chi k(R/F)$.
+The left side is affine in $u$, the right a strictly convex quadratic
+since both factors have positive slope. The initial derivative
+of $u$ is negative, so continuity supplies three distinct values
+and then an open set of disagreement, independent of field strength
+(\lean{MovingGraphRelEinsteinQuadratic}{Einstein.mismatch},
+\lean{MovingGraphRelEinsteinDistinct}{Record.distinct_opacity}).
+
+\paragraph{A test at the vacuum fundamental.}\label{fundamentalband}
+Suppose all classical power lies on the vacuum fundamental
+\cite[Appendix A1]{Y}, allowing any distribution on
+\[
+ \nu(m+y-z)=f_B |B|m,\qquad |z|\le\sqrt{y(2m+y)},\qquad
+ f_B=\frac{|e|c_0^2}{2\pi mj}\in[27.9,28.1]\ {\rm GHz/T}.
+\]
+Here $j$ converts keV to joules. Let $B_-,B_+$ be the infimum
+and supremum of $|B|$ in tesla on $\ell U$, common to all recorded
+runs and times. The two extreme Doppler factors at $55$ keV
+are reciprocal by the mass shell identity. Thus one band covers
+all these spectra. With $d=(m+55+\sqrt{55(2m+55)})/m$ it gives
+\[
+ (l,h]=(f_B B_-/d, f_B B_+ d],\qquad
+ 2.28\cdot10^{-13}B_+^3\le N\le2.85\cdot10^{-13}B_+^3
+\]
+(\lean{MovingGraphRelEinsteinLines}{Fundamental.band},
+\lean{MovingGraphRelEinsteinCount}{Einstein.count_bounds},
+\lean{MovingGraphRelEinsteinCanonical}{Record.doppler}).
+Taking $M=B_+^2$, a peak $B_+\le140$ suffices for the filled
+ray estimate and its startup charge. Existence at this field
+is open (\lean{MovingGraphRelEinsteinCanonical}{Record.doppler_budget}).
+
+On the subfamily with field above $4000$ T throughout $\ell U$,
+this band has $N\ge0.014$. Keeping the recorded thermal history
+with extra heat $H\le1$ keV/s per initial electron and nonnegative
+exhaust requires
+\[
+ R(T_*-T)\le H+C_{\rm ctl}<51 .
+\]
+Already at $|B|\ge20$ T, $R\ge160$ and $T_*>10.37$, forcing
+$T>10$ and hence stock $NT>0.14$ keV per initial electron.
+This contradicts right continuity from initial stock at most
+$0.1$ almost everywhere on $\ell U'$. Indeed take a sequence
+of good times tending to zero and intersect the corresponding
+full measure sets. The argument allows arbitrary incoming light
+and pointwise changes of spectrum within the band
+(\lean{MovingGraphRelEinsteinNeeded}{BrightnessTest.stock_floor},
+\lean{MovingGraphRelEinsteinStartup}{Brightness.no_small_start},
+\lean{MovingGraphRelEinsteinWide}{Record.large_fundamental},
+\lean{MovingGraphRelEinsteinDevice}{GraphMetric.ten_second_fundamental}).
+The resonance, full power assignment, flat incident brightness
+across this common band and Einstein law are constitutive
+assumptions. Other spectra and plasma dispersion remain open.
+
 \paragraph{The cost of the initial radiation.}\label{greycost}
-More generally, on a measurable part $V$ of the inner pressure cell
+We choose the $0.1$ keV allowance to limit the surcharge on
+the original $50$ keV to one part in $500$. On a measurable part $V$ of the inner pressure cell
 take any measurable initial photon energy $0\le q(x)\le0.1$ keV per
 initial electron. On every measured cut $D$, with $N$ initial
 electrons, the photon cost $P_D$ and measured launch kinetic energy
