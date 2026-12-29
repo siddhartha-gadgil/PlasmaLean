@@ -1198,6 +1198,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxDevice
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxSweep
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticBarrier
+import PlasmaLean.Design.CircularMovingGraphRelFirstFluxReadings
+import PlasmaLean.Design.CircularMovingGraphRelFirstFluxMoving
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6317,3 +6319,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.compatible
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.ballistic_test
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.strict_signal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.ballistic_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.charge_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.kinetic_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.moving_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.uniform_cancel
