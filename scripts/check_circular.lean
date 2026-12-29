@@ -1130,6 +1130,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteEquations
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchCompatibility
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteExistence
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchThreshold
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteMaxwell
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5980,3 +5981,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.scalar_jet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.balanced_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.scalar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.DiluteMaxwell.laws
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.DiluteMaxwell.current_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.DiluteMaxwell.charge_eq
