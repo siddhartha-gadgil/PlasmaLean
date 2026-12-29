@@ -9034,6 +9034,7 @@ public import PlasmaLean.Design.CircularMovingGraphAuditOriented
 public import PlasmaLean.Design.CircularMovingGraphAuditGauss
 public import PlasmaLean.Design.CircularMovingGraphAuditReading
 public import PlasmaLean.Design.CircularMovingGraphAuditSigned
+public import PlasmaLean.Design.CircularMovingGraphAuditMollify
 public import PlasmaLean.Design.CircularMovingGraphRelColumnFrontRealized
 public import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceTent
 public import PlasmaLean.Design.CircularMovingGraphRelRetardedTraceRound
