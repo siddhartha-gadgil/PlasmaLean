@@ -19,6 +19,13 @@ import PlasmaLean.Design.CircularMovingGraphRelWithdrawalPulse
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSheetFix
 import PlasmaLean.Design.CircularMovingGraphWallFiniteSlipMaterial
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRealize
+import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
+import PlasmaLean.Design.CircularMovingGraphAuditChoice
+import PlasmaLean.Design.CircularMovingGraphAuditCircleReference
+import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceRealize
+import PlasmaLean.Design.CircularMovingGraphRelMatchedRayWeak
+import PlasmaLean.Design.CircularMovingGraphRelSurvivorSample
+import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalancePair
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -48,10 +55,15 @@ run_cmd do
     ``AxisAudit.oriented_persistent, ``AxisAudit.CenteredPair.slopes, ``Winding.thick, ``Winding.thin_limit,
     ``WallPath.Nonlinear.Endpoint.radius, ``WallPath.Nonlinear.Endpoint.Candidate.preserved,
     ``WallPath.Nonlinear.Endpoint.Candidate.mass,
-    ``WallPath.Nonlinear.Audit.sheet_fix, ``WallPath.Nonlinear.Slip.cells, ``WallPath.Nonlinear.Slip.trials, ``WallPath.Nonlinear.Slip.compose]
+    ``WallPath.Nonlinear.Audit.sheet_fix, ``WallPath.Nonlinear.Slip.cells, ``WallPath.Nonlinear.Slip.trials, ``WallPath.Nonlinear.Slip.compose,
+    ``ReferenceAudit.slope, ``ReferenceAudit.zero_period, ``ReferenceAudit.choice,
+    ``CircleAudit.reference, ``CircleAudit.intrinsic, ``CircleAudit.normal, ``CircleAudit.periods,
+    ``HalfAudit.surface, ``HalfAudit.Lift.halfflux, ``HalfAudit.Balance.of_closed_tests]
   let b := #[``ten_second_device, ``ten_second_uncut_readings, ``ten_second_round_scenarios]
   let extra := #[``Matched.matched_device, ``Matched.Mollifier.regular, ``Matched.Mollifier.realize,
-    ``Withdrawal.full_pulse]
+    ``Withdrawal.full_pulse, ``Withdrawal.burn_ten_seconds, ``Matched.Mollifier.prepared_device,
+    ``Matched.Mollifier.Residual.Profiles.estimates, ``Matched.Ray.localized_stress,
+    ``Matched.Ray.solve_open, ``Matched.Ray.balanced_of_weak]
   let project := fun (n : Name) => match env.getModuleIdxFor? n with
     | none => false
     | some i => (`PlasmaLean).isPrefixOf env.allImportedModuleNames[i.toNat]!
