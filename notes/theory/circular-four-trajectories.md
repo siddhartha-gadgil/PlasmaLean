@@ -44,3 +44,5 @@ $$
 $$
 
 This is a statement about a measure of histories. The stochastic equations on the individual path populations apply before conditioning on the joint reaction. Extending the charged path past its loss requires a further matching step at conversion to thermal helium.
+
+[N-515](circular-helium-completion.md) gives a joint law through thermal conversion, the energy balance and a conditional intensity on individual excursions.

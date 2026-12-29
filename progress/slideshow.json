@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-151.md",
- "status": "A ten-second comparison finds a nonzero pressure gap.",
+ "report": "2026-12-29-progress-152.md",
+ "status": "Angular scattering reduces a signed current reading.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,53 +105,53 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "Moving pressure sheet",
-   "title": "Comparing two ten-second pulses",
-   "lead": "Near both magnetic tori the pressure gap decreases as the device grows. Radial motion keeps this gap nonzero.",
-   "progress": "The core can expand or contract for any prescribed time at fixed launch densities when the device size may vary.",
-   "boundary": "Exact agreement throughout the vessel and a useful size bound remain open.",
+   "eyebrow": "Field strength and current",
+   "title": "Two tests for the same field",
+   "lead": "A smooth signed current reading can be as small as requested relative to the windings, given sufficiently large scattering rates.",
+   "progress": "A different constraint comes from the proof of magnetic return. With the stated calibration and envelope it forces a field above 3.9 × 10¹⁷ T.",
+   "boundary": "The new return criterion needs verification at finite surface separation.",
    "metrics": [
     {
      "value": "10 s",
-     "label": "shared interval"
+     "label": "current bound"
     },
     {
-     "value": "4",
-     "label": "particle histories"
+     "value": "6",
+     "label": "species"
     }
    ],
    "cards": [
     {
-     "title": "Pressure",
-     "text": "The discrepancy is of order inverse length at a fixed positive time and speed.",
+     "title": "Scattering",
+     "text": "The estimate holds at each time for an unperturbed launch and a smooth detector.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Field",
+     "text": "A finite-pressure residual test provides another route to magnetic return.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Motion",
-     "text": "A common dilation on both sides of the pressure jump forces an exponent of four thirds.",
-     "kind": "checked",
-     "status": "Lean"
-    },
-    {
-     "title": "Reactions",
-     "text": "The measured law pairs the deuteron and triton with both outgoing trajectories.",
+     "text": "The mean square field and stress discrepancies are of order inverse length across the whole vessel.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Comparison",
-     "href": "progress.html#pressure-comparison"
+     "label": "Current",
+     "href": "progress.html#signed-meridional-current"
+    },
+    {
+     "label": "Field",
+     "href": "progress.html#field-cost-of-return"
     },
     {
      "label": "Motion",
-     "href": "progress.html#changing-core-volume"
-    },
-    {
-     "label": "Reactions",
-     "href": "progress.html#four-particle-histories"
+     "href": "progress.html#whole-vessel-comparison"
     }
    ]
   },

@@ -52,3 +52,5 @@ The [positive coefficient](../../PlasmaLean/Design/CircularMovingGraphWallFinite
 ## Scope of the obstruction
 
 The common device, launch and observation region allow a quantitative test of one proposed identification of the two evolutions. Exact pressure agreement would require eliminating radial compression in this protected region, changing the thermodynamic law, or allowing the measured core to respond. In particular the obstruction leaves open motion confined to the shell. Bounds in this window alone say nothing about the narrow regions crossed by a moving pressure discontinuity.
+
+[The whole-vessel estimate](circular-whole-comparison.md) extends the comparison to the jump layers and the gap in mean square.

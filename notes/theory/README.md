@@ -333,6 +333,12 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Expansion and contraction of the magnetic core](circular-expanding-core.md) (N-512). Changing volume and a necessary jump condition on the adiabatic exponent.
 - [Prescribed duration by enlarging the device](circular-spatial-duration.md) (N-513). Scaling space and time together at the original mass densities.
 - [Comparing ideal motion and a reacting pulse at the same physical points](circular-moving-comparison.md) (N-514). Two-sided pressure discrepancy and a magnetic estimate near both marked tori.
+- [Helium flight through conversion and the conditional clock](circular-helium-completion.md) (N-515). Helium work and a conditional intensity on excursions.
+- [When the outer pressure surface must stay fixed](circular-outer-rigidity.md) (N-516). The pressure work needed for a change of shape.
+- [A whole-vessel comparison over ten seconds](circular-whole-comparison.md) (N-517). Magnetic field and stress discrepancies across both jumps and the gap.
+- [What a prescribed photon spectrum costs](circular-spectral-budget.md) (N-518). An inverse-frequency choice and a cubic obstruction.
+- [Signed meridional current from angular relaxation](circular-angular-relaxation.md) (N-519). The role of angular diffusion in suppressing a smooth signed reading.
+- [The field cost of the analytic return proof](circular-return-cost.md) (N-520). Why the present return argument requires extreme fields.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

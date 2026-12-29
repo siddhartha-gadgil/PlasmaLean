@@ -41,6 +41,12 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[The field required for analytic return](notes/theory/circular-return-cost.md) (29 December).** The present proof of return forces the field on the protected tube above 3.9 × 10¹⁷ T with the stated calibration and envelope. This rules out the moderate-field target within that argument. An alternative criterion measures the residual after a predictor. It still needs a verified pair of separated surfaces.
+
+**[Signed conduction current](notes/theory/circular-angular-relaxation.md) (29 December).** Any reference device admits a ten-second measured pulse with arbitrarily small smooth signed meridional current relative to its winding current, given large enough scattering rates. [The spectral estimates](notes/theory/circular-spectral-budget.md) include a conditional inverse-frequency prescription and its startup cost.
+
+**[Comparison over the whole vessel](notes/theory/circular-whole-comparison.md) (29 December).** The mean square magnetic and material stress errors are bounded by a constant divided by length. The [outer pressure test](notes/theory/circular-outer-rigidity.md) gives a necessary condition on the initial velocity. [Helium flight](notes/theory/circular-helium-completion.md) now includes the work along a trajectory through thermal conversion.
+
 **[Comparing two ten-second pulses](notes/theory/circular-moving-comparison.md) (29 December).** The measured kinetic solution and an ideal radial motion on the same scaled device agree to order inverse length in magnetic field and material stress near both marked tori. The pressure discrepancy is strictly positive in magnitude at each positive time. Exact coupling remains open.
 
 **[Moving interfaces](notes/theory/circular-expanding-core.md) (29 December).** The inner surface can [translate](notes/theory/circular-translating-contact.md), expand or contract while the exterior stays fixed. A common dilation near both sides of a nonzero pressure jump forces the adiabatic exponent 4/3. Lean proves [local existence](notes/theory/circular-local-cauchy.md) and [prescribed duration at fixed launch densities](notes/theory/circular-spatial-duration.md) when the vessel size can vary. [Nonlinear stability](notes/theory/circular-fourth-moment.md) still requires additional hypotheses.

@@ -54,3 +54,5 @@ The construction uses a calibrated gated reaction law, the chosen inverse-cube a
 [N-496](circular-continuous-process.md) gives the continuous histories with prescribed living populations at every time. [N-498](circular-preset-support.md) separates the work and momentum bounds from final winding selection.
 
 [The four-track law](circular-four-trajectories.md) gives two incident and two outgoing histories at a common event. [N-514](circular-moving-comparison.md) compares the protected measured fields with an ideal radial pulse on the same device.
+
+[Angular relaxation](circular-angular-relaxation.md) controls a signed meridional reading for any device if the scattering rates are sufficiently large. [The field obstruction](circular-return-cost.md) arises independently from the analytic return criterion.

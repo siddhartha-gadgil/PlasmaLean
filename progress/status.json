@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-151.md",
+  "report": "2026-12-29-progress-152.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "A ten-second comparison finds a nonzero pressure gap."
+    "headline": "Angular scattering reduces a signed current reading."
   },
-  "summary": "Lean compares ideal and kinetic fields on one device and joins the four particle histories in a measured fusion.",
+  "summary": "Lean bounds the current over ten seconds and exposes a separate extreme field requirement in the earlier proof of magnetic return.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
