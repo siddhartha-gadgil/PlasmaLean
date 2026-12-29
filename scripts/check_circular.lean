@@ -1178,6 +1178,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyLaboratory
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOrbitRigid
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6216,3 +6217,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.orbit_fixed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.rigid_hull
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.rotation_hull
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.ash_transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.ash_injection
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.inventory
