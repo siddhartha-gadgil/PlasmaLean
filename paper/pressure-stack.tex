@@ -5567,23 +5567,29 @@ by flux transport and the derivative of the inverse shell map
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchReadout}{LaunchTest.readout_rate},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchLoad}{LaunchTest.load_rate}).
 
-Take $V=kx+c\ne0$ with the prescribed normal component. The
-reference stress scales as $r^{-2}$ under dilation by $r$, so
-stationarity converts the two bulk terms to boundary work.
-Since $\int_{\partial O}V\cdot N=-3k|O|$, this gives
+Take $V=Lx+c$ with $L=kI+\Omega$, $\Omega^T=-\Omega$, and
+prescribed $V_n=V\cdot N$. By rotation covariance and the
+$r^{-2}$ dilation law, the stress derivative in direction $L$
+paired with $M$ equals the original stress paired with
+$(-kI-L)M$. Test stationarity against $(-kI-L)V$.
+Since $\int_{\partial O}V_n=-3k|O|$, we obtain
 \[
- 0<\mathcal B(V)+9k^2\mu q\gamma|O|
+ \mathcal B(V)+9k^2\mu q\gamma|O|
  \le\int_{\partial O}
- (-2k|B_0|^2-3k\mu q\gamma-\dot\Pi_V)\, V\cdot N\,dS .
+ (-2k|B_0|^2-3k\mu q\gamma-\dot\Pi_V)\,V_n\,dS .
 \]
-Thus matching the dilation pressure rate is impossible even
-with tangential slip. If $X=V$ on the sheet, their tangential
-derivatives agree. The parentheses reduce to
-$(|B_0|^2+\gamma\mu q)(N\cdot DX\,N-k)$.
-Consequently $(N\cdot DX\,N-k)X\cdot N>0$ somewhere
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchExcess}{LaunchTest.excess},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRigid}{LaunchTest.rigid_rate},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchStrain}{LaunchTest.normal_strain_positive}).
+A nonpositive right side forces $V_n=0$ and $k=0$, leaving
+tangential rigid motions possible. If $X=V$ on the sheet, their
+tangential derivatives agree, so the parentheses reduce to
+$(|B_0|^2+\gamma\mu q)(N\cdot DX\,N-k)$. Thus for nonzero
+normal trace $(N\cdot DX\,N-k)V_n>0$ somewhere
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSpin}{Similar.covariance},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSpinStrain}{Similar.spin_excess},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSpinRigid}{Similar.rigid_strain}).
+In particular a nonzero $kx+c$ cannot be tangent everywhere.
+For $k\ne0$ use its integrated flux, and for translations
+maximize $c\cdot x$ on the sheet
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchStrain}{LaunchTest.normal_strain_positive}).
 
 Now take $X$ to be a smooth cutoff of $kx+c$, unchanged near
 the sheet and supported in the prescribed neighbourhood. This
@@ -5596,8 +5602,24 @@ and is $O((|k|+|c|)^2)$
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchInstant}{LaunchTest.unrestricted},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRigid}{LaunchTest.rigid_collar}).
 \end{proof}
-This excludes local existence based solely on the equations
-at launch. It gives no instability result for the kinetic release.
+Conversely take $Y$ of class $C^2$ with $\mathcal B(Y)>0$ and
+assume $|B_0|^2+\gamma\mu q>0$ on the sheet. Given any margin
+$r$, one compactly supported instantaneous launch $X$ in any
+prescribed collar with full trace $Y$ passes \emph{all} these
+tests. For every $C^2$ lift $V$ with $V_n=Y_n$ its response
+$W_{X,V}(0)$ exceeds $\mathcal B(V)+r$. Indeed integration by
+parts separates the magnetic and inner jump terms, nonnegative
+compression and the surface pressure rate. Using one vacuum
+response for the common normal trace, the wall bound gives
+a lower bound for $W_{Y,V}(0)-\mathcal B(V)$ independent of $V$.
+Keep the trace and change the normal derivative in the tube
+to add $L Y_n$ to the divergence. This raises every response
+by $L\int_{\partial O} (|B_0|^2+\gamma\mu q)Y_n^2\,dS$.
+Take $L$ large. This proves neither continuation for such data
+nor instability of the kinetic release
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSurface}{LaunchTest.response_form},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRetune}{LaunchTest.retune},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAll}{LaunchTest.all_tests}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -7399,6 +7421,23 @@ positive surplus $(Q-17589)n(10)$ to the numerator
 \lean{MovingGraphRelSpatialRelease}{PulseEvents.gain}).
 \end{proof}
 
+\paragraph{Longer, less dense pulse records.}
+The performance tests have a separate scaling. Fix $k\ge1$ and
+replace $t$ by $kt$ throughout the schedule. Keep temperatures
+fixed, divide densities, radial electric field and wall heat flux
+by $k$, and multiply inventories and energies by $k^2$. Scale
+the corresponding floors likewise. Multiply volume power and
+particle rates and the auxiliary and fuelling ceilings by $k$.
+Indeed $\int_0^{kt}kR(s/k)\,ds=k^2\int_0^tR(s)\,ds$, so balances
+hold on every prefix. Preparation and cycle energies also scale
+by $k^2$. With unchanged edge and wall limits, density times
+duration and absorbed gain are preserved, as is satisfaction
+of the pulse goal. This transforms records and targets. Realizing
+the transformed records by a kinetic evolution is a separate problem
+(\lean{MovingGraphRelSpatialDiluteRate}{Dilute.clock_total},
+\lean{MovingGraphRelSpatialDiluteSpec}{Dilute.density_time},
+\lean{MovingGraphRelSpatialDilutePerformance}{Dilute.performance}).
+
 \paragraph{Signed transport between observations.}
 The family of cuts can retain the magnetic surfaces themselves.
 Let $X,Y$ be the dilated cells enclosed by the marked tori,
@@ -8626,7 +8665,9 @@ $7000$ keV
 \lean{MovingGraphRelSpatialGrossTreeJointNeutralFlight}{Record.outgoing_flight}).
 
 \emph{A separate clock for fast pieces.}
-The auxiliary density $e^{3t}f$ has nonnegative source
+Given the four trajectories above and $\alpha_4\ge0$, take
+the measured fast-alpha density $f$. The auxiliary density
+$e^{3t}f$ has nonnegative source
 $e^{3t}[G+(3-c)f]$. Its paths last to ten. Pair them with an
 independent rate-three exponential time from zero, censored at
 ten. Discard clocks ringing before entry. Survival $e^{-3t}$
@@ -8641,21 +8682,48 @@ per entry is bounded by $1-e^{-30}$
 \lean{MovingGraphRelSpatialGrossTreeJointRestartUniform}{Restart.Uniformized},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartReaction}{Record.uniformized_alpha}).
 
-Disintegrate each excursion together with its stop or restart
-decision over the entry phase. The joining argument gives finite
-chains from the fusion birth law to conversion or survival at ten.
-Visits recover the entire excursion measure even when each visit
-is recorded with the origin, visit number and all earlier pieces.
-Indeed, apply the balance of unfinished histories to the $n$th
-visit. Extending a history preserves every old visit with its past,
-so these terms cancel, leaving precisely the draws at length $n$.
-Sum over $n$. Restricting to stopping draws gives the last visit
-with its past. The conversion compensator for the joined history
-remains open
-(\lean{MovingGraphRelSpatialGrossTreeJointRestartChain}{Uniformized.chain},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartChain}{Chain.joined},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Chain.readings},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Restart.last_reading}).
+Disintegrate excursions with their stop or restart decision
+over the entry phase. Join from fusion birth $B$ to conversion or
+survival at $F\le10$. Visits recover the excursion measure with
+the entire preceding history. Indeed extending a history preserves
+old visits with their past, so these cancel in the balance of
+unfinished histories. Disintegrating in reverse over the entry
+phase now gives the same past kernel for all draws and for
+stopping draws
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Chain.readings},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartReverse}{Chain.reverse}).
+
+At $s$ test events readable from the prefix and current excursion
+at every visit with clock at least $s$, insensitive to changing
+that clock to another value at least $s$. Apply the single-arc
+compensator with this past and sum the live intervals. For joined
+phase $Z$ and conversion rate $c$ this makes
+\[
+ {\bf1}_{\{F<t\}}-\int_0^t {\bf1}_{[B,F)}(u)c(Z_u)\,du
+\]
+a martingale. The strict inequality excludes survivors at ten
+from the conversion count. The final law is $cf$ in spacetime
+plus the surviving fast-alpha sample at ten.
+At every $t$, restriction to $B\le t\le F$ gives exactly the
+measured fast-alpha phase law. Agreement at joins gives continuous
+phase and position derivative $v$, and summing the work gives
+absolutely continuous kinetic energy with derivative equal to
+electric power almost everywhere
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysical}{Record.compensated_alpha},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartMartingale}{Complete.martingale},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartSnapshot}{Complete.active},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartWork}{Dynamics.energy}).
+
+For the admissible generator tests restrict the auxiliary path and
+driver to their past through $s$ as well. This information includes
+the origin, $\{F<s\}$ and each $Z_u$ for $u<s$. The sum of
+compensated generator increments on $[s,t]$, each stopped at its
+own clock, has conditional mean zero. Apply the auxiliary
+martingale under the independent clock at each visit and use
+the visit identity for integrability. A common Wiener driver
+across restarts remains open
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartGenerator}{Complete.generator_sum},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartKnownPhase}{Restart.kinetic_phase}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -9119,21 +9187,25 @@ away from the axis. Hence the uncorrected mean retains $k_i$
 \begin{proposition}[Signed current at large scattering rates]\label{signedrelaxation}
 Fix any reference device, fit $c\in[52000,52002]$ and
 $\varepsilon>0$. There are operating zones and $H>0$ such
-that for any $0<h\le H$, smooth $g\ge0$ of mass one vanishing
-for $|s|\ge h$, and $\delta>0$, there are six positive thresholds.
-For all angular coefficients above the respective thresholds
-the original launch admits a marked ten-second record at arbitrarily
-large scales, with any prescribed positive spatial tolerances and
-allowed draw. At every $t\in[0,10]$,
+that for any $0<h\le H$ and $\delta>0$ there are six positive
+thresholds. For all angular coefficients at least the respective
+thresholds the original launch admits a marked ten-second record
+at arbitrarily large scales, with any prescribed positive spatial
+tolerances and allowed draw. Simultaneously for $t\in[0,10]$
+and $-H\le a<b\le H$ with $b-a\ge 2h$,
 \[
- \left|\int_{\mathbb R}g(s/\ell) I_s(t)\,\frac{ds}{\ell}\right|
+ \left|\frac{1}{(b-a)\ell}\int_{a\ell}^{b\ell} I_s(t)\,ds\right|
  <\delta |I_{\rm link}|,\qquad I_{\rm link}=(\ell/d)I_*\ne0 ,
 \]
 where $I_*$ is the toroidal period of the reference winding
-field on the outer sheet divided by $\mu_*$. The same weight
-gives the displacement balance of Proposition~\ref{meridianflow}
+field on the outer sheet divided by $\mu_*$. Centered intervals
+also give the displacement balance of Proposition~\ref{meridianflow}
+(\lean{MovingGraphRelSpatialRelaxAll}{Aperture.ten_seconds},
+\lean{MovingGraphRelSpatialRelaxScan}{Aperture.Scan}).
+For any fixed smooth $g\ge0$ of unit mass vanishing for $|s|\ge H$,
+the same conclusions hold for the weighted mean
+$\int g(s/\ell) I_s(t)\,ds/\ell$, with thresholds allowed to depend on $g$
 (\lean{MovingGraphRelSpatialRelaxDevice}{Relaxation.ten_seconds},
-\lean{MovingGraphRelSpatialRelaxReading}{Relaxation.Reading},
 \lean{MovingGraphRelSpatialRelaxRelative}{Reading.relative}).
 \end{proposition}
 \begin{proof}
@@ -9178,11 +9250,29 @@ Axis clearance permits a smooth positive-side selector on the
 current support for $g(y/\Lambda)e_y$. Conversion to amperes
 multiplies the pairing by a fixed factor times $\Lambda^{-1}$.
 The positive outer pressure jump gives $I_*\ne0$ by the period
-argument below. Choose the record after fixing the rates
+argument below. This proves the smooth case
 (\lean{MovingGraphRelSpatialRelaxDetector}{Relaxation.half_detector},
 \lean{MovingGraphRelSpatialRelaxAmperes}{Relaxation.amperes_eq},
 \lean{MovingGraphRelSpatialRelaxRelative}{Relaxation.linked_ne},
 \lean{MovingGraphRelSpatialRelaxMeasured}{Relaxation.observe}).
+
+For intervals choose the rates for an unnormalized error
+$h\delta|I_{\rm link}|$ uniformly for $0\le g\le1$, $|g'|\le\Lambda$.
+Indeed the model slope is at most one. Now fix the solver cap.
+On both reference faces the central levels of the transverse
+coordinate are null by transversality and Fubini. By compactness
+in the level, strips of relative width $e$ therefore have uniformly
+small area as $e\to0$. Normal coordinates bound their intersections
+with the physical release collar by $\eta\ell^2$ in volume for
+any $\eta>0$, first choosing $e$, then taking the scale large.
+Taper the interval indicator over such a strip at each end.
+Its slope is allowed for large $\Lambda$ and the cap bounds
+the current density, so the two errors cost at most $2C_L\eta\ell$.
+Absorb this in the same budget and divide by $b-a\ge2h$
+(\lean{MovingGraphRelSpatialRelaxTransverse}{Relaxation.transversal},
+\lean{MovingGraphRelSpatialRelaxThin}{Relaxation.collar_narrow},
+\lean{MovingGraphRelSpatialRelaxIntervals}{Aperture.intervals},
+\lean{MovingGraphRelSpatialRelaxScans}{Aperture.scans}).
 \end{proof}
 The physical width grows with $\ell$. Absolute passage and
 the current on an individual section require separate estimates.
@@ -9998,6 +10088,40 @@ It constrains this proof of the return. Neither the pulse
 theorem on a given device nor Proposition~\ref{signedrelaxation}
 imposes it on the input.
 
+There is an independent inner cost. For a seed with Newton
+tube and retained neighbour $|x-a|<2u^2<\min(1,e_{\rm enl}/2)$
+in the original scaled band, the same first-step cap gives
+$1.76\cdot10^{17}e_{\rm enl}\le1$ for the enlargement error.
+Thus $u<1.2\cdot10^{-9}$, and $\lambda^2u^3=3.2$ forces
+$\lambda>4\cdot10^{13}$, $d\lambda/2>2.8\cdot10^{12}$ T
+before the outer return
+(\lean{MovingGraphRelEinsteinAnchorBand}{Anchor.band}).
+
+The original outer test also constrains the chart independently
+of spatial scale. For twist bound $M$ the same majorants give
+$K\ge1.24\cdot10^{13}M$. Using this for one factor of $K$
+yields $A\ge10^{23}M$. The prepared pair requires $81t|E|\le e_0$
+for its energy coefficient, hence $1.62\cdot10^{25}t|E||Q|\le1$
+for actual twist $Q$. At the graph momentum the two positive
+roots satisfy $u_0\le u_t$, $u_t^2\le g^{22}L$, where $g$ is the
+induced metric, $L=|G|^2+2t$. Substituting
+$|E|=2/(u_0+u_t)$ and $|Q|=\det(g^{-1})L/u_t^3$ gives
+$1.62\cdot10^{25}t\det g\le g_{11}^2 L$, since $g^{22}=g_{11}/\det g$.
+On a return torus $K$, the longitude projected
+orthogonally to the meridian has length at least the absolute
+cylindrical radius $|R|$. Thus for $\lambda^2t=28.8$,
+\[
+ 4.6656\cdot10^{26}R^2
+ \le (|\lambda G|^2+57.6)|\partial_1 K|^2 .
+\]
+Common spatial scaling cancels. Wherever $d|\lambda G|\le5300$ T
+this requires $|\partial_1K|\ge5.7\cdot10^8|R|$ in these coordinates
+(\lean{MovingGraphRelEinsteinAnchorScale}{Anchor.cap},
+\lean{MovingGraphRelEinsteinAnchorTwist}{Anchor.coefficient_bound},
+\lean{MovingGraphRelEinsteinAnchorInvariant}{Anchor.aspect},
+\lean{MovingGraphRelEinsteinAnchorSimilarity}{Anchor.distortion},
+\lean{MovingGraphRelEinsteinAnchorWall}{Anchor.necessary}).
+
 \emph{Testing the residual instead of the pressure drop.}\label{anchorreturn}
 At coincidence in Corollary~\ref{movingreturn}, the total trace
 already solves the second jump $s=t-u^3$ relative to the
@@ -10049,6 +10173,34 @@ fields remain open
 (\lean{MovingGraphRelEinsteinAnchorAngle}{Margin.transfer},
 \lean{MovingGraphRelEinsteinAnchorTrace}{Chart.separated},
 \lean{MovingGraphRelEinsteinAnchorReturn}{Anchor.Return.solve}).
+
+Here is a predictor for this criterion. For $b$ retained at
+$(\gamma,3)$ and $0<\gamma,\sigma\le1$, solve
+$DSh=-h+\langle h\rangle$ with $D=b\partial_1+\partial_2$.
+At cost $\sigma$ in strip width the solution and first derivatives
+are bounded by $C\|h\|$, $C=1769472/(\gamma\sigma^6)$.
+Use bounded periodic analytic data $H_0=H(\cdot,0)$, $V_0-b$
+and trial twist $Q$, real on the real torus, on a strip wider
+than $2\sigma$. Put $P=\partial_1 SH_0$, $g=V_0-b+QP$,
+$\psi=Sg$ and predict $b+\langle g\rangle$. With potential
+correction $SH_0-z_2\langle H_0\rangle$ and phase correction
+$\psi$, the two residuals in the original labels are exactly
+\[
+ H(P)-H_0-bP,\qquad
+ V(P)-V_0-QP+\partial_1\psi\,(V(P)-b).
+\]
+Integration by parts gives
+$\langle QP\rangle=\langle H_0\partial_1 SQ\rangle$.
+Replacing $SQ$ here by a periodic $w$ bounded and analytic
+on the once-reduced strip with
+$|Q-c+Dw|\le r$ on the real torus for a constant $c$ costs
+at most $rC\|\Delta H_0\|$ on a predicted frequency difference
+with common $Q,w,b$. This tests secant placement with explicit
+slack and no transverse derivatives
+(\lean{MovingGraphRelEinsteinAnchorCohom}{Loss.correction},
+\lean{MovingGraphRelEinsteinAnchorCohomFields}{Loss.residuals},
+\lean{MovingGraphRelEinsteinAnchorCohomAdjoint}{Loss.predicted},
+\lean{MovingGraphRelEinsteinAnchorCohomSlope}{Loss.place}).
 
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
 Use the vacuum permittivity, the CODATA 2022 central values
