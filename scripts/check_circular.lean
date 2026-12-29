@@ -988,6 +988,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionRest
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakApertureDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionSpectrumExamples
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSensorDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingItoRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5462,3 +5463,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Spectrum.logarithmic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Spectrum.fractional
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_uncut_readings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_representation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Represented.countable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.ito_isometry
