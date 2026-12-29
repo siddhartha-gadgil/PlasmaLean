@@ -1318,6 +1318,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedLaunchStressBalance
 import PlasmaLean.Design.CircularMovingGraphRelIsotropicCoupled
 import PlasmaLean.Design.CircularMovingGraphRelIsotropicReference
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayRoot
+import PlasmaLean.Design.CircularMovingGraphRelResolvedContinuation
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6908,3 +6909,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.root_solves
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.moment_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.root_relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Run.high_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Prior.full
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Family.span
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Family.continuation
