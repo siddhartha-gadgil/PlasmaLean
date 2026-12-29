@@ -1320,6 +1320,7 @@ import PlasmaLean.Design.CircularMovingGraphRelIsotropicReference
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayRoot
 import PlasmaLean.Design.CircularMovingGraphRelResolvedContinuation
 import PlasmaLean.Design.CircularMovingGraphRelIsotropicCell
+import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySurface
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6917,3 +6918,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.Track.six
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.reference
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.of_windows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.local_cut
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.layer_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.Collar.local_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.LocalTransfer.union
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.Collar.collect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.Collar.solve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.surface
