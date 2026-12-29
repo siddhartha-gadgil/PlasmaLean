@@ -53,7 +53,7 @@ theorem coil_wall_prescribed (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
       MemLp v.correction.Y 2 (volume.restrict (core v.S v.w)ᶜ) ∧
       NamedMinimum μ p q v H i o Ψ W C) := by
   apply vessel_family μ p q τ b hp pq qh pt pb
-  intro K l j A B D E v H i o Ψ W U V Z C u _ small outer
+  intro K l j A B D E v H i o Ψ W U V Z C u _ small outer _
   refine ⟨Meridian.signed u small outer,v.finite,Audit.minimum u hp pq qh,
     Audit.prescribed u hp pq qh,?_⟩
   intro f g Y X Φ T w z sv sx

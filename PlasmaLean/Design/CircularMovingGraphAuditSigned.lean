@@ -78,7 +78,7 @@ theorem coil_wall_signed (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     VesselFamily μ p q τ b (fun v H i o Ψ W C =>
       Meridian.Signed μ τ v H i o Ψ W C ∧ FiniteComparison μ p q v H i o Ψ W C) := by
   apply vessel_family μ p q τ b hp pq qh pt pb
-  intro K l j A B D E v H i o Ψ W U V Z C u _ small outer
+  intro K l j A B D E v H i o Ψ W U V Z C u _ small outer _
   exact ⟨Meridian.signed u small outer,
     fun _ pe => Reduced.trial_charts u hp.le (qh.trans pq).le qh.le pe⟩
 

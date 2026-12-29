@@ -40,7 +40,7 @@ theorem coil_wall_fixed (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     (qh : 0 < q) (pt : 0 < τ) (pb : 0 < b) :
     VesselFamily μ p q τ b (FiniteComparison μ p q) := by
   apply vessel_family μ p q τ b hp pq qh pt pb
-  intro K l j A B D E v H i o Ψ W U V Z C u _ _ _ _ pe
+  intro K l j A B D E v H i o Ψ W U V Z C u _ _ _ _ _ pe
   exact Reduced.trial_charts u hp.le (qh.trans pq).le qh.le pe
 
 
