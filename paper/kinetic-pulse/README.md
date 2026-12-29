@@ -29,6 +29,10 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [fc2a9f7f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteReactionNominal.lean) the physical reaction law, six weak equations and measured powers are tied to the same data. [The longer experiment](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteReactionPulse.lean) changes size, clock, density and rates.
 - At [c9486d1f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c9486d1f4248f5a2eea4643691e422d6e322dc18/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteCoolingMeasured.lean) the local cooling allowance and escape tests distinguish equality of all six source slots from an energy-only identity.
 
+- At [5c73158c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/5c73158cb8d769a21ccdb1006407fec3ecb55bf3/PlasmaLean/Design/CircularMovingGraphRelDiagnosticVolumes.lean) the measured fast-helium inventory and neutron birth rate obey the same diagnostic on any protected positive-volume region, including mixtures of both zones.
+
+- At [172a88a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/172a88a8501c8f09ea262dc54e33d360da4bbccc/PlasmaLean/Design/CircularMovingGraphRelDiagnosticInstruments.lean) the same reading is available from the total helium spectrum with explicit energy thresholds and instrument errors.
+
 ## Reproducibility
 
 For the printable paper run the following in this directory with a recent TeX Live installation. The build needs no network access or Lean installation.
@@ -38,13 +42,17 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/kinetic-pulse-
 pdfinfo -url /tmp/kinetic-pulse-build/main.pdf
 ~~~
 
-For a local proof replay use a separate checkout at the desired revision, with the repository toolchain Lean 4.37.0 and its pinned Tau Ceti dependency. Fetch the package cache with the repository setup procedure. From the root of the checkout, the following commands check the entry points. The final two modules require at least the physical and cooling revisions respectively.
+For a local proof replay use a separate checkout at the desired revision, with the repository toolchain Lean 4.37.0 and its pinned Tau Ceti dependency. Fetch the package cache with the repository setup procedure. From the root of the checkout, the following commands check the entry points. Use the matching revision above for each later module.
 
 ~~~sh
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialCommonDevice
 lake env lean scripts/circular/check_articles.lean
+lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionNominal
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionPulse
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteCoolingMeasured
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticSample
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticInstruments
+lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyUnion
 ~~~
 
-The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The fast-helium diagnostic and the Maxwellian comparison in this edition have their derivations or sources in the text.
+The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The local first-wave energy expansion is a paper proof. The comparison with a continuously slowing population is an additional argument on the same neutron-source history. The Maxwellian reactivity is a separate scale check.

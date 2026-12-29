@@ -63,6 +63,8 @@
 \newcommand{\lean}[2]{\src{Rel#1}{#2}}
 \newcommand{\newlean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\coollean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c9486d1f4248f5a2eea4643691e422d6e322dc18/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\pulselean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5c73158cb8d769a21ccdb1006407fec3ecb55bf3/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\taglean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/172a88a8501c8f09ea262dc54e33d360da4bbccc/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\proofedition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d}{\nom{eefdd08f}}}
 \newcommand{\edition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/99291fb00b251da79b59c5e0668d4c149f3139ad/paper}{\nom{99291fb0}}}
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
@@ -91,30 +93,28 @@ and drafting. Independent review is pending.}
 
 \begin{document}
 \begin{abstract}
-A pressure jump in a magnetic equilibrium is supported by a
-current sheet. What happens if the particles that supply the
-pressure carry zero current at launch? We release two such sheets
-in a field made with finite coils. For a specified six-population
-deuterium--tritium model we construct a weak solution over ten
-seconds, with the electric and magnetic fields determined by
-Maxwell's equations. The angular diffusion coefficients can be
-arbitrary nonnegative multiples of the inverse cube of momentum.
-
-We enlarge the device at fixed densities and field strengths.
-Near a sheet we compare with a plane problem to bound momentum
-independently of the enlargement. Away from the sheets the
-solution is exactly a homogeneous reacting plasma or vacuum.
-Two magnetic tori retain their rotational transforms. Signed
-transport on a nested family of cuts is small relative to the
-initial inventories. Absolute crossings on the two tori are
-positive and obey an area to volume law.
-
-Counting accepted reactions gives at least $816.98$ keV per
-initial electron on a prescribed absorbed input of $50$ keV.
-In either undisturbed plasma the ratio of fast-helium density to
-local neutron production lies between $0.3325$ and $0.3382$ seconds
-after two seconds. The construction uses local energy removal,
-omits net cyclotron escape and gives no practical size bound.
+We study the release of two current sheets in a stepped stellarator
+equilibrium supported by finite coils. The particles supply the
+launch pressure but carry zero initial current. For a specified
+six-population deuterium--tritium law coupled to Maxwell's equations
+we construct a weak solution over ten seconds. Angular diffusion
+has arbitrary nonnegative coefficients multiplying the inverse
+cube of momentum. As the device grows at fixed densities and field
+strengths, comparison with a plane problem at each sheet bounds
+the momentum support uniformly in size. Away from the layers the
+solution is an exact homogeneous burn or vacuum. Two magnetic tori
+retain their rotational transforms. Net transport relative to
+initial inventory is small on a nested family of cuts, while
+absolute crossings on the two tori are positive and obey an area
+to volume law. Each accepted reaction produces one neutron and
+one fast alpha. After two seconds the ratio of fast-alpha inventory
+to local neutron production lies between $0.3325$ and $0.3382$
+seconds in the undisturbed plasma. The stipulated conversion law
+predicts a gap in the helium spectrum which distinguishes it from
+continuous slowing. The pulse releases at least $816.98$ keV per
+initial electron on a prescribed absorbed input of $50$ keV. It
+uses local energy removal, omits net cyclotron escape and has no
+practical size bound.
 \end{abstract}
 \maketitle
 \input{launch}

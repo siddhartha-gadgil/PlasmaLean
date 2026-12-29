@@ -52,15 +52,192 @@ relative bound $r(t)\ge r(0)\e^{-0.043t}$ in the proof of
 to $t$ proves the assertion.
 \end{proof}
 
-The narrow range follows from the stipulated $3\ {\rm s}^{-1}$
-clock and the slower decline of the reaction rate. It does not
-require an absolute calibration of the cross section once the
-relative depletion bound holds. One could test the closure by
-comparing the fast-ion inventory with a reconstruction of
-neutron \emph{production} in the same region. A measurement of
-escaping neutrons would require a propagation and detection
-model. A departure from the interval could also signal spatial
-gradients, a different slowing law or an extra loss of fast ions.
+The ratio tests the stipulated conversion clock against the decline
+of the reaction rate. It uses the neutron birth rate. A measurement
+of escaping neutrons would require a transport and detector model.
+
+\lead{The same measurement in both regions.}
+Take a measurable observation volume $V$ of positive finite
+measure inside $(\ell O)\setminus D_{13}$. It may contain
+parts of both the core and shell. Set
+\[
+  F_V(t)=\int_V n_F(t,X)\,\dd X,\qquad
+  S_V(t)=\int_V S_n(t,X)\,\dd X .
+\]
+Everywhere below, integrals of slice densities use their
+almost-everywhere values. The local rate is positive in both
+regions by \eqref{eq:rate}. Integrating the lower and upper
+bounds in \eqref{eq:lag} against $S_n(t,X)\,\dd X$ gives the
+same bounds for $F_V/S_V$. The production rate can equivalently
+be read as the integral of the calibrated local release power
+density divided by $17589j$.
+See \pulselean{DiagnosticZone}{Diagnostic.zone},
+\pulselean{DiagnosticReadings}{Diagnostic.production_eq}
+and \pulselean{DiagnosticVolumes}{Diagnostic.observe}.
+
+\lead{Reading the fast density without a species tag.}
+Let $\mu_{\rm He}=\mu_a+\mu_F$ at each point. For an energy
+threshold $h$ in keV put
+\[
+ N_{>h}(t,V)=\int_V\int\ind_{\{K_a(p)>h\}}\,
+                              \dd\mu_{{\rm He},t,X}(p)\,\dd X .
+\]
+The two helium populations have the same rest energy. There is
+no helium at launch. The fast gain has $1700<K_F<6100$ by
+Lemma~\ref{lem:products} and the ash gain has $K_a\le100$.
+In the two homogeneous solutions the motion and angular operator
+preserve the radius, and conversion replaces the momentum.
+Thus $N_{>h}=F_V$ for \emph{every} $100\le h\le1700$.
+More generally one can replace the indicator by any response
+between zero and one that vanishes through $100$ keV and equals
+one on the birth window
+(\taglean{DiagnosticSpectra}{Response.exact}).
+For a measurable energy estimate with absolute error at most
+$\Delta$ keV, use a strict threshold $h$ with
+$100+\Delta\le h\le1700-\Delta$. This condition still permits
+$h=900$ when $\Delta=800$
+(\taglean{DiagnosticThreshold}{threshold_response}).
+In particular
+\begin{equation}\label{eq:spectral}
+ N_{>350}(t,V)-N_{>1500}(t,V)=0 .
+\end{equation}
+Even if every energy is assigned with an error of at most
+$200$ keV, ash is read at or below $300$ keV and unconverted
+births above $1500$ keV. That particular error cannot change
+either count
+(\taglean{DiagnosticProtected}{Diagnostic.threshold_pair}).
+An initial intermediate component of helium, or
+a spatial kernel overlapping the disturbed layers, need not
+have this property. An initial fast population surviving at
+the imposed rate would add $F_V(0)\exp(-3t)$ to the convolution.
+The zero initial condition is essential for \eqref{eq:lag}.
+
+\lead{Resolution in the two count rates.}
+Let $a_F,a_S<1$ be nonnegative bounds on the relative errors in
+the recovered fast inventory and instantaneous production rate.
+Then for $2\le t\le10$ the ratio of the positive measured values
+lies strictly between
+\[
+ 0.3325\,\frac{1-a_F}{1+a_S}
+       \qquad\hbox{and}\qquad
+ 0.3382\,\frac{1+a_F}{1-a_S}
+ \quad\text{seconds}.
+\]
+This follows by taking the more adverse sign in each factor
+(\taglean{DiagnosticError}{Band.numeric_error}). The instrument
+statement \taglean{DiagnosticInstruments}{Diagnostic.measured}
+allows a different calibrated response at each location and
+includes the clock scaling in Section~\ref{sec:dilute}. The
+relative errors do not cover an additive background.
+Even one percent error in each broadens the interval to about
+$(0.326,0.345)$ seconds. If both signals are integrated against
+the same nonnegative exposure in this time window, the unperturbed
+bounds persist by weighting with the production rate. Inferring
+such counts from spectra is a separate inverse problem. For
+example, the synthetic collective Thomson scattering study
+of Rasmussen et al.~\cite{CTS} examines the dependence on plasma
+parameters and assumptions on the alpha distribution. A fit that
+imposes an empty energy band cannot independently test
+\eqref{eq:spectral}.
+
+\lead{What changes with continuous slowing?}
+To isolate the role of conversion, feed exactly the same
+time-dependent production measure into a spatially homogeneous
+slowing calculation. Suppress spatial loss and prescribe
+constants $\tau_s,v_c>0$. Use the high-energy drag of the
+classical slowing-down model \cite[eq.~(2.7) at zero transport]{Wilkie},
+\[
+ \frac{\dd v}{\dd t}=-\frac{v^3+v_c^3}{\tau_s v^2}.
+\]
+For this comparison only, assign speed $v(e)$ by the
+nonrelativistic energy law, so $v(e)^3$ is proportional to
+$e^{3/2}$ at energy $e$ in keV. The time from a birth at $e_b$
+to energy $e<e_b$ is
+\[
+ T(e_b,e)=\frac{\tau_s}{3}
+     \log\frac{v(e_b)^3+v_c^3}{v(e)^3+v_c^3}.
+\]
+Indeed $v^3+v_c^3$ decays at rate $3/\tau_s$.
+
+Let $\lambda_t^V$ be the rate measure of births in $V$ marked
+by $e_b$. Its total mass is $S_V(t)$. For $s\le t$,
+$\lambda_s^V\ge\lambda_t^V$ as measures, since the two fuel
+survivor factors in \eqref{eq:event} decrease pointwise, the
+gate is active and the map to birth energy is fixed. For
+$t\ge T(6100,350)$, the number $N^{\rm drag}$ between
+$350$ and $1500$ keV under this law satisfies
+\begin{align}
+ N^{\rm drag}(t,V)
+ &=\int_0^t\!\!\int
+  \ind_{\{T(e_b,1500)\le u<T(e_b,350)\}}
+                    \,\dd\lambda_{t-u}^V(e_b)\,\dd u \notag\\
+ &\ge T(1500,350)\,S_V(t).\label{eq:drag}
+\end{align}
+To prove the inequality replace $\lambda_{t-u}^V$ by
+$\lambda_t^V$, use Tonelli's theorem, and subtract the two
+times. The difference is independent of birth energy. No
+steady-source assumption enters.
+
+For example choose $v_c=v(500)$. Then $t\ge1.105\tau_s$
+suffices and $T(1500,350)>0.454\tau_s$. If the energy error
+is at most $200$ keV, particles of true energy in $(550,1300]$
+still contribute to the measured band. The same proof gives
+the smaller lower bound $T(1300,550)S_V(t)>0.293\tau_s S_V(t)$.
+The two closures can therefore be distinguished by counts at
+finite resolution, as illustrated in Figure~\ref{fig:diagnostic}. It assumes complete counting
+and a common volume. The drag calculation post-processes the
+given source without feeding the changed alpha distribution
+back into the fields, fuel evolution or controller. It makes
+no assertion about the gain of a plasma with continuous slowing.
+
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\begin{scope}[x=1.72cm,y=9.2cm]
+  \draw[black!15] (0,.1) -- (3,.1) (0,.2) -- (3,.2) (0,.3) -- (3,.3);
+  \draw[->] (0,0)--(3.14,0) ;
+  \draw[->] (0,0)--(0,.394);
+  \node[anchor=west] at (0,.426) {\small (a) Inventory per birth rate (s)};
+  \foreach \x in {1,2,3}
+    \draw (\x,0)--++(0,-.007) node[below] {\small $\x$};
+  \foreach \y in {0,0.1,0.2,0.3}
+    \draw (0,\y)--++(-.04,0) node[left] {\small $\y$};
+  \draw[densely dotted] (2,0)--(2,.344);
+  \draw[inkblue,thick,domain=0:3,samples=80] plot (\x,{(1-exp(-3*\x))/3});
+  \draw[black,dashed,domain=0:3,samples=80] plot (\x,{(1-exp(-2.957*\x))/2.957});
+  \node[font=\small,align=center,fill=white,inner sep=1.5pt] at (1.15,.108) {$0.3325$--$0.3382$ s\\from $2$ s};
+  \draw[thin,->] (1.50,.164)--(2.33,.318);
+  \node at (1.5,-.079) {\small Time (s)};
+\end{scope}
+
+\begin{scope}[shift={(7.5,0)},x=4.4cm,y=6.9cm]
+  \draw[black!15] (0,.1)--(1.15,.1) (0,.2)--(1.15,.2)
+                (0,.3)--(1.15,.3) (0,.4)--(1.15,.4);
+  \draw[->] (0,0)--(1.22,0);
+  \draw[->] (0,0)--(0,.526);
+  \node[anchor=west] at (0,.568) {\small (b) Count in $(e,1500]$ per $S_V\tau_s$};
+  \foreach \x/\t in {0/350,.4/750,.8/1150,1.15/1500}
+    \draw (\x,0)--++(0,-.009) node[below] {\small $\t$};
+  \foreach \y in {0,0.1,0.2,0.3,0.4}
+    \draw (0,\y)--++(-.017,0) node[left] {\small $\y$};
+  \draw[inkblue,thick,domain=.35:1.5,samples=70]
+     plot ({\x-.35},{ln((1.5^1.5+.5^1.5)/(\x^1.5+.5^1.5))/3});
+  \draw[line width=1.2pt,inkblue,dashed] (0,0)--(1.15,0);
+  \node[font=\small,align=center,fill=white,inner sep=1.5pt] at (.83,.382) {Drag\\lower bound};
+  \draw[thin,->] (.70,.307)--(.50,.236);
+  \node[font=\small,fill=white,inner sep=1.5pt] at (.36,.105) {Conversion};
+  \draw[thin,->] (.36,.062)--(.36,.008);
+  \node at (.574,-.105) {\small Lower energy threshold $e$ (keV)};
+\end{scope}
+\end{tikzpicture}
+\caption{Analytical bounds, with no fitted data. In (a) the two
+sides of \eqref{eq:lag} nearly coincide on the pulse time scale.
+In (b) conversion leaves the whole intermediate band empty.
+Continuous drag gives the plotted lower bound from
+\eqref{eq:drag} for $v_c=v(500)$ and $t\ge1.105\tau_s$.}
+\label{fig:diagnostic}
+\end{figure}
 
 \lead{Scale of the two readings.}
 The initial reaction coefficient in the model is
@@ -319,7 +496,11 @@ endpoints, with iterated integrals over all momenta. At general
 $k$ the identities are
 \newlean{SpatialDiluteReactionLaw}{ReactionLaw.law_eq} and
 \newlean{SpatialDiluteReactionSix}{ReactionLaw.six}.
-The support bound removes the test cutoffs. The larger physical
+The support bound removes the test cutoffs.
+The diluted diagnostic holds on a nonempty protected volume.
+See \pulselean{DiagnosticSample}{Diagnostic.core_window} and
+\pulselean{DiagnosticSample}{Diagnostic.shielded_numeric} for
+the corresponding $k$-fold interval for $2k\le t'\le10k$. The larger physical
 length is $D=k\ell$. The launch magnetic field is now
 $d_0 B_*/a$, where $d_0$ is the unit in \eqref{eq:units} at
 $\varepsilon_0$, since the base calculation used magnetic unit

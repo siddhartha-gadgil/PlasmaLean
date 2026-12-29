@@ -9,7 +9,9 @@ Its source links below use \proofedition. The six physical
 equations and the extended power identification in
 Section~\ref{sec:dilute} also use the later proof
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16}{\nom{fc2a9f7f}}. The additional loss results in
-Section~\ref{sec:extra} use \nom{c9486d1f}.
+Section~\ref{sec:extra} use \nom{c9486d1f}. The volumetric
+helium diagnostic uses \nom{5c73158c}. Its spectral and detector
+extensions and the event-law results below use \nom{172a88a8}.
 
 \subsection{One choice of winding}
 
@@ -187,8 +189,28 @@ See \lean{SpatialNetRecord}{Record.net_report},
 \lean{SpatialGrossTinyLabels}{Record.tiny_labels}
 for signed and absolute readings and the small-cut limitation.
 
+\lead{Counting whole reaction histories.}
+The transport estimates here require only the phase measures.
+A separate result concerns the path interpretation at the
+ten-second clock. Given the four-track reaction law, fast-ion
+restart and thermal descendant coupling of the indicated Lean
+types, form one finite measure by adding the surviving families
+and those extended after conversion on disjoint copies.
+Projection recovers the original families and hence the event
+measure, by addition of the two restrictions
+(\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.mark_law}).
+Almost every history retains its fast track to the endpoint or
+has a contact with a thermal track. In the second case, using
+the active conversion window, the drop in the individual
+helium kinetic energy lies in $(900,7000)$ keV
+(\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.realized},
+\taglean{SpatialGrossTreeJointRestartGenealogyCooling}{Cooling}).
+This is a coupling of measures with the stipulated marginals.
+It gives no independence of complete paths. The electron law
+\eqref{eq:source} transfers energy through local moments.
+
 The links are declaration guides. The analytic reorganizations,
-dimensional examples and Corollary~\ref{cor:ratio} are given
+dimensional examples and comparison \eqref{eq:drag} are given
 with their own arguments above. A source check does not certify
 the transcription of a formal statement into prose or the
 suitability of the model for an experiment. The accompanying
@@ -254,10 +276,26 @@ arXiv:1406.0165 (2014).
 National Institute of Standards and Technology,
 \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{Fundamental physical constants, 2022 CODATA adjustment}, complete listing.
 
+\bibitem{Parra}
+F.~I.~Parra,
+\href{https://www-thphys.physics.ox.ac.uk/people/FelixParra/CollisionalPlasmaPhysics/notes/lecII_electronion.pdf#page=3}{Collisions between electrons and ions},
+University of Oxford lecture notes, \S3.
+
 \bibitem{PM}
 S.~Pankavich and N.~Michalowski,
 \href{https://arxiv.org/abs/1312.3666}{Global existence for the one and one-half dimensional relativistic Vlasov--Maxwell--Fokker--Planck system},
 arXiv:1312.3666 (2013).
+
+\bibitem{CTS}
+J.~Rasmussen, M.~Stejner, T.~Jensen, E.~B.~Klinkby, S.~B.~Korsholm,
+A.~W.~Larsen, F.~Leipold, S.~K.~Nielsen and M.~Salewski,
+\href{https://doi.org/10.1088/1741-4326/ab2f50}{Inference of alpha-particle density profiles from ITER collective Thomson scattering},
+Nucl. Fusion \textbf{59} (2019), 096051.
+
+\bibitem{Wilkie}
+G.~J.~Wilkie,
+\href{https://doi.org/10.1017/S0022377818001058}{Analytic slowing-down distributions as modified by turbulent transport},
+J. Plasma Phys. \textbf{84} (2018), 745840601.
 
 \bibitem{edition}
 \emph{PlasmaLean}. Reference monograph, edition \edition,

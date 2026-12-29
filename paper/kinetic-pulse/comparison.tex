@@ -392,3 +392,156 @@ in $L^2$ gives the open interval. The set where the field
 changes may depend on time and lies in the pressure layers
 up to a null set.
 \end{proof}
+
+\subsection{How much energy is in the first wave?}\label{sec:prompt}
+
+The planar calculation predicts the leading energy in the two
+outgoing fronts. It also suggests what quantity to measure.
+The electric field starts at zero. For the magnetic field one
+must specify whether one measures its change in energy or the
+energy of its change. We give an independent paper proof of
+the following local expansion. It is not part of the Lean
+verification cited below.
+
+Return to physical coordinates. Write $B_0=B_{\SI}(0)$,
+$\Delta B(t)=B_{\SI}(t)-B_0$ and take a real
+$\chi\in C^\infty_c(W)$. Put $\chi_\ell(X)=\chi(X/\ell)$ and
+\[
+ \mathcal J_{\ell,\chi}
+   =\int_{\Sigma_\ell}\chi_\ell^2|\jump{B_0}|^2\,\dd S .
+\]
+
+\begin{proposition}\label{prop:wave}
+For the solutions of Theorem~\ref{thm:main}, as $t\downarrow0$,
+\begin{align}
+ \frac{\varepsilon}{2}\int\chi_\ell^2 |E_{\SI}(t)|^2\,\dd X
+ &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
+       +O(\ell^2t^{4/3}),\notag\\
+ \frac1{2\mu}\int\chi_\ell^2 |\Delta B(t)|^2\,\dd X
+ &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
+       +O(\ell^2t^{4/3}).\label{eq:first}
+\end{align}
+The estimates are uniform for all sufficiently large $\ell$
+with common phase, field and momentum bounds. The sum of
+the left sides plus
+$\mu^{-1}\int\chi_\ell^2 B_0\cdot\Delta B\,\dd X$
+is $O(\ell^2 t^{3/2})$.
+\end{proposition}
+
+\begin{proof}
+First work at reference scale with
+$F(y)=\chi(y)dB_*(y)$, extended by zero.
+Since the magnetic jump is tangential,
+$\dv F=d\nabla\chi\cdot B_*\in L^2$.
+Write $J_\chi=\mathcal J_{\ell,\chi}/\ell^2$.
+The mean square translation satisfies
+\begin{equation}\label{eq:jumptranslation}
+ H(r):=\int_{\Sph}\|F(\cdot+r\omega)-F\|_2^2\,\dd\bar\omega
+       =\tfrac r2 J_\chi+O(r^2).
+\end{equation}
+Indeed use the signed distance $\rho$ to a face, the positive
+unit normal $n$ and the coordinates $y=z+u n(z)$.
+For $|u|\le r$,
+\[
+ \rho(y+r\omega)=u+r n(z)\cdot\omega+O(r^2).
+\]
+The Jacobian is $1+O(r)$. For fixed $z,\omega$ the normal
+parameters for which the endpoints are on opposite sides have
+length $r|n(z)\cdot\omega|+O(r^2)$, also when the direction is
+tangent. There the squared difference is $|\jump F(z)|^2+O(r)$.
+On the same side the difference is $O(r)$ by the one-sided
+Lipschitz extensions, and off the two tubes it is $O(r)$ by
+interior regularity and bounded one-sided derivatives. All these errors are uniform in direction and the
+support is bounded. Average $|n\cdot\omega|$ to obtain
+\eqref{eq:jumptranslation}.
+
+Let $\mathcal U$ denote the free group in \eqref{eq:duhamel}
+and put
+\[
+ D(r)=\tfrac12\|\mathcal U(r)(0,F)-(0,F)\|_2^2 .
+\]
+By unitarity and Fourier transformation,
+$D(r)=\int (1-\cos(r|\xi|))|\widehat F_\perp(\xi)|^2\,\dd\xi$
+with the unitary convention and $\perp$ denoting projection
+orthogonal to $\xi$. If we replace $\widehat F_\perp$ by
+$\widehat F$ the error is at most
+$r^2\|\dv F\|_2^2/2$. The spherical average of
+$\exp(\mathrm i r\xi\cdot\omega)$ is
+$\sin(r|\xi|)/(r|\xi|)$. Consequently
+\[
+ \int_0^rD(v)\,\dd v=\tfrac r2 H(r)+O(r^3)
+                    =\tfrac14 J_\chi r^2+O(r^3).
+\]
+
+We cannot differentiate the error term. Instead, unitarity
+and the triangle inequality give
+$|\sqrt{D(r)}-\sqrt{D(v)}|\le\sqrt{D(r-v)}$ for $0\le v\le r$.
+Average $D(r)\le2D(v)+2D(r-v)$ to get $D(r)=O(r)$.
+It follows that $|D(r)-D(v)|\le C\sqrt{r(r-v)}$.
+On $r-r^{5/3}\le v\le r$ the error in replacing $D(r)$ by
+its average is therefore $O(r^{4/3})$. Subtracting the
+primitive at the two endpoints and dividing by $r^{5/3}$
+gives
+\[
+ D(r)=\tfrac12 J_\chi r+O(r^{4/3}).
+\]
+The free electric component is odd in time and the magnetic
+one even. Thus the electric norm squared is $D(2r)/2$, by
+taking the difference of the two solutions at $r,-r$.
+The squared magnetic deviation is $2D(r)-D(2r)/2$. Both have
+the same leading term.
+
+Finally use $(E_{\SI}/c_0,B_{\SI})$ and $s=c_0t$ in metres.
+The free evolution from $(0,\chi_\ell B_0)$ has the estimates
+just proved at $r=s/\ell$ multiplied by $\ell^3$ for squared
+norms. The error is $O(\ell^{5/3}s^{4/3})$.
+To compare with the solution multiplied by $\chi_\ell$,
+commute the cutoff through the curl equations. There is no
+winding in its support. The resulting sources are bounded in
+$L^2$ by
+\[
+ C\|\nabla\chi_\ell\|_\infty
+    \big(\|E_{\SI}\|_{2,\ell W}+\|B_{\SI}\|_{2,\ell W}\big)
+     +C\|J_{\SI}\|_{2,\ell W}
+      \le C(\ell^{1/2}+\ell).
+\]
+Indeed the charge current is bounded and vanishes outside
+$D_{13}$ of volume $O(\ell^2)$ by \eqref{eq:tube} below.
+Duhamel's formula therefore costs $O(s\ell)$ in norm,
+hence $O(s^{3/2}\ell^2)$ in squared electric or magnetic
+deviation norm. This proves \eqref{eq:first} since
+$\varepsilon c_0^2=1/\mu$.
+
+Take a cutoff equal to one near the two faces. The disturbance
+is supported there for large $\ell$, so the same proof yields
+$\|E_{\SI}\|_{2,\ell W}=O(\ell\sqrt t)$. For a general cutoff
+the exact local electromagnetic energy change is the time
+integral of
+\[
+ \mu^{-1}\int\nabla(\chi_\ell^2)\cdot
+           (E_{\SI}\times B_{\SI})\,\dd X
+  -\int\chi_\ell^2 E_{\SI}\cdot J_{\SI}\,\dd X .
+\]
+This identity follows by local convolution as in
+Lemma~\ref{lem:cone}. Each term is $O(\ell^2\sqrt t)$ by the
+same norm bounds. Expansion of $|B_0+\Delta B|^2$ proves the
+last assertion.
+\end{proof}
+
+The coefficient is positive wherever the test meets either
+face with a nonzero value. If $B_m$ bounds both one-sided
+magnitudes, the pressure drop $\Delta P$ gives
+\[
+ |\jump{B_0}|\ge\frac{\mu|\Delta P|}{B_m},
+ \qquad
+ \frac{c_0}{4\mu}\mathcal J_{\ell,\chi}
+ \ge\frac{c_0\mu}{4B_m^2}
+       \int_{\Sigma_\ell}\chi_\ell^2|\Delta P|^2\,\dd S .
+\]
+Indeed twice $\mu|\Delta P|$ equals the absolute difference
+of the two squared magnitudes. At vacuum permittivity the
+electric coefficient per unit area for a one-tesla jump is
+about $5.96\cdot10^{13}\ {\rm W/m^2}$. This is the initial
+rate of accumulation in the two fronts per unit sheet area.
+The magnetic cross term cancels the leading increase. The fields
+at the distant wall are still undisturbed.
