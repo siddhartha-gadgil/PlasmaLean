@@ -1012,6 +1012,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyVariation
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyUniform
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorMHDLaunch
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyExistence
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorExistence
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5554,3 +5555,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.solve
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Symmetric.increment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Symmetric.uniform_step
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.exists_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.axis_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.MHD.solver
