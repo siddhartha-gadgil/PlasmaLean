@@ -1353,6 +1353,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedSizeTori
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularProfile
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatAccount
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetQuartic
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularSupport
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7098,3 +7099,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.slope_electric
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.electric_quadratic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.quartic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_linear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_ball
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_sign
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_smooth
