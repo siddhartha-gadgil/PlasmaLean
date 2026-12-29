@@ -9699,6 +9699,12 @@ The [Eulerian reduction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ma
 
 The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 60,553 project declarations across 7,145 modules.
 
+### 29 December 2026 — Construct tangential martingales by inverting angular diffusion on active phases
+
+The [tangential representation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingLiftRecord.lean) uses a continuous partial inverse on the original history law. The normalized martingale has the tangential projector as covariance on active phases and zero covariance elsewhere. The proof also gives the cross covariance with momentum. The independent complementary noise and Brownian representation remain separate steps.
+
+The targeted rebuild checked 29 modules with warnings treated as errors. The axiom audit passed for 60,776 project declarations across 7,174 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
