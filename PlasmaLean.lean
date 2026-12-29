@@ -9596,6 +9596,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelResolvedPoint
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedRadial
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedCells
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedTen
+public import PlasmaLean.Design.CircularMovingGraphRelResolvedCover
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
