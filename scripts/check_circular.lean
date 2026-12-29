@@ -1064,6 +1064,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyJumpSlice
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleComparisonDevice
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinFamily
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointConditionalRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5727,3 +5728,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.BrightnessTest.ambiguity
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Band.flat
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.modes_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.conditional_tracks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.FourTracks.restarted
