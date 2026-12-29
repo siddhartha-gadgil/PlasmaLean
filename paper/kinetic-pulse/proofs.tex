@@ -257,8 +257,11 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\layerproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\deviceproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\resolvedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/795474e2509a3b6cc95e10e4948abc382ef162b0/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
-The formal pulse results refer to the abrupt preparation.
+The formal ten-second results refer to the abrupt preparation.
+For smooth data the verified evolution covers a uniform positive interval.
 The initial profiles and inward transfer in Section~\ref{sec:prompt},
 the quadratic remainder in \eqref{eq:flight}, moving cuts in
 \eqref{eq:separation}, directional and time averages in
@@ -395,16 +398,40 @@ corrections satisfying $|v\cdot Sv|\le C\delta\sigma_\delta|v|^2$
 with fixed $C$. The conclusion concerns current and moments.
 Force balance also requires $\dv_y S=-R$.
 
-For each smooth compactly supported patch force with zero
-resultant and torque,
+For the actual faces,
+\residualproof{MatchedImbalanceExtensions}{Residual.profiles} and
+\residualproof{MatchedImbalanceReady}{Residual.Profiles.ready}
+identify the residual in \eqref{eq:trialpressure}, give
+\eqref{eq:layerR} and $|\nabla_y R|\le C/\delta$, and prove
+zero resultant and torque separately for each layer.
+For each smooth compactly supported patch force with those
+two cancellations,
 \deviceproof{MatchedRaySupport}{Ray.localized_stress}
 gives a smooth symmetric tensor, its pointwise divergence
 and its support on the joining segments. The proof uses
 \deviceproof{MatchedRayDensity}{Ray.density_equation} and
 the endpoints in \deviceproof{MatchedRayEndpoints}{Ray.correction_div}.
-The assembly and uniform estimates in Lemma~\ref{lem:smallstress},
-continuation with the smooth data and \eqref{eq:quarticsurface}
+\residualproof{MatchedRayDomain}{Ray.solve_open} solves the
+symmetric divergence equation with compact support in any
+connected open neighbourhood of the load. The relative and
+derivative estimates for $S$ in Lemma~\ref{lem:smallstress}
 remain paper arguments.
+
+For fixed nonnegative scattering coefficients and a fixed
+relative bound on $S$,
+\resolvedproof{ResolvedFamily}{Resolved.family} and
+\resolvedproof{ResolvedShort}{Family.short} give one positive
+duration for all sufficiently large $w$ and all sufficiently
+large $\Lambda$ depending on $w$. Each admissible profile
+has a weak solution on that interval. The proof uses the
+uniform stopping estimate in
+\resolvedproof{ResolvedLifetime}{Resolved.lifetime} and
+passes to the limit in
+\resolvedproof{ResolvedSolution}{Run.weak}, including the
+energy identity with winding work. For $S=0$ see
+\resolvedproof{ResolvedShort}{Resolved.device_short}.
+Continuation to ten seconds with the smooth data and
+\eqref{eq:quarticsurface} remain paper arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
