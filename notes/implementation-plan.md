@@ -11280,6 +11280,12 @@ For every triple of compact continuous spherical probability packets with positi
 
 The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 74,824 project declarations across 8,968 modules.
 
+### 29 December 2026 — Recover the exact two C mu estimate for the normal traces
+
+Use the original half-order Fourier weight in each finite sum before passing to the completion. This gives the wall estimate with the very same wall constant C on the physical heights and, along the linear evolution, the factor 2 C μ times the conserved energy less the instantaneous kinetic term. The bound on the stronger sequence norm remains valid.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,834 project declarations across 8,970 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.

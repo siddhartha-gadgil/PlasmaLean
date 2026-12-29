@@ -1265,6 +1265,7 @@ import PlasmaLean.Design.CircularMovingGraphWallLinearAuditDomain
 import PlasmaLean.Design.CircularMovingGraphWallLinearStressDual
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeTransfer
 import PlasmaLean.Design.CircularMovingGraphRelMatchedUniform
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressSharp
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6595,3 +6596,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.free_independent
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.free_transfer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mixture.one_tolerance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.magnetic_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.sharp_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.sharp_dynamic
