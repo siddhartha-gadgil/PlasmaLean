@@ -1063,6 +1063,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointTrackRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyJumpSlice
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleComparisonDevice
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5721,3 +5722,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.Comparison.magnetic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.Comparison.defect
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.Comparison.excludes_matching
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_bands
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.BrightnessTest.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.BrightnessTest.ambiguity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Band.flat
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.modes_integral
