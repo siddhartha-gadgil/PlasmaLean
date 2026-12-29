@@ -1049,6 +1049,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyCore
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorHomologyUniform
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyVolume
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyUniform
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointNeutralRecord
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5678,3 +5679,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.uniform_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.uniform_run
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Slice.volume_ne
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.join_neutron
