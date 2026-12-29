@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-150.md",
- "status": "The inner pressure sheet can move while the exterior stays fixed.",
+ "report": "2026-12-29-progress-151.md",
+ "status": "A ten-second comparison finds a nonzero pressure gap.",
  "slides": [
   {
    "id": "wall-motion",
@@ -106,52 +106,52 @@
   {
    "id": "pressure-current",
    "eyebrow": "Moving pressure sheet",
-   "title": "One interface translates, one stays fixed",
-   "lead": "The core carries both magnetic tori with it. Opposite parts of the shell compress and expand.",
-   "progress": "Bounded launch speeds have a common existence interval at the original mass densities. The kinetic model joins both fuel trajectories at each reaction almost surely.",
-   "boundary": "The time is positive but unquantified. The ideal and reacting evolutions remain separate.",
+   "title": "Comparing two ten-second pulses",
+   "lead": "Near both magnetic tori the pressure gap decreases as the device grows. Radial motion keeps this gap nonzero.",
+   "progress": "The core can expand or contract for any prescribed time at fixed launch densities when the device size may vary.",
+   "boundary": "Exact agreement throughout the vessel and a useful size bound remain open.",
    "metrics": [
     {
-     "value": "2",
-     "label": "marked tori"
+     "value": "10 s",
+     "label": "shared interval"
     },
     {
      "value": "4",
-     "label": "spatial derivatives"
+     "label": "particle histories"
     }
    ],
    "cards": [
     {
-     "title": "Translation",
-     "text": "The inner surface moves exactly speed times elapsed time.",
+     "title": "Pressure",
+     "text": "The discrepancy is of order inverse length at a fixed positive time and speed.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Field response",
-     "text": "The magnetic field changes in both the compressing and expanding regions.",
+     "title": "Motion",
+     "text": "A common dilation on both sides of the pressure jump forces an exponent of four thirds.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Paired reactions",
-     "text": "The joint measure of incident paths recovers a positive reaction count.",
+     "title": "Reactions",
+     "text": "The measured law pairs the deuteron and triton with both outgoing trajectories.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
+     "label": "Comparison",
+     "href": "progress.html#pressure-comparison"
+    },
+    {
      "label": "Motion",
-     "href": "progress.html#moving-inner-interface"
+     "href": "progress.html#changing-core-volume"
     },
     {
-     "label": "Existence",
-     "href": "progress.html#local-existence-in-lean"
-    },
-    {
-     "label": "Events",
-     "href": "progress.html#paired-reactions"
+     "label": "Reactions",
+     "href": "progress.html#four-particle-histories"
     }
    ]
   },

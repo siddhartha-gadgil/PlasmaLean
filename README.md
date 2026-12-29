@@ -41,9 +41,11 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
-**[A moving pressure interface](notes/theory/circular-translating-contact.md) (29 December).** The inner sheet translates while the outer sheet stays fixed. Two regions of the shell have opposite density changes and a changing magnetic field. The [local existence proof](notes/theory/circular-local-cauchy.md) is now in Lean. Bounded core speeds share a positive time interval at fixed densities. The construction also admits [interior launches](notes/theory/circular-fixed-mass.md) and a [conditional stability estimate](notes/theory/circular-fourth-moment.md). Coupling the moving sheet to the reacting pulse remains open.
+**[Comparing two ten-second pulses](notes/theory/circular-moving-comparison.md) (29 December).** The measured kinetic solution and an ideal radial motion on the same scaled device agree to order inverse length in magnetic field and material stress near both marked tori. The pressure discrepancy is strictly positive in magnitude at each positive time. Exact coupling remains open.
 
-**[Paired fuel histories](notes/theory/circular-reaction-histories.md) (29 December).** At almost every fusion event the two incident trajectories meet at one time and position. The common reaction law has a positive calibrated count and recovers both product birth measures. Each thermal species has a weak Brownian representation.
+**[Moving interfaces](notes/theory/circular-expanding-core.md) (29 December).** The inner surface can [translate](notes/theory/circular-translating-contact.md), expand or contract while the exterior stays fixed. A common dilation near both sides of a nonzero pressure jump forces the adiabatic exponent 4/3. Lean proves [local existence](notes/theory/circular-local-cauchy.md) and [prescribed duration at fixed launch densities](notes/theory/circular-spatial-duration.md) when the vessel size can vary. [Nonlinear stability](notes/theory/circular-fourth-moment.md) still requires additional hypotheses.
+
+**[Four particle histories](notes/theory/circular-four-trajectories.md) (29 December).** Almost surely the deuteron and triton meet where the fast helium and neutron start. The common law recovers the count, conserves four-momentum and accounts separately for every fast birth and loss to thermal helium.
 
 **[Angular noise](notes/theory/circular-stochastic-integral.md) (29 December).** On the measured paths, stochastic integration recovers both the kinetic tests and the momentum noise. [Uniform estimates](notes/theory/circular-observation-uniform.md) control every run satisfying the complete measurement and raw evolution laws.
 

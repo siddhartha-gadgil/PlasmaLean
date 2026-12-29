@@ -329,6 +329,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A local existence proof for symmetrizable systems in three dimensions](circular-local-cauchy.md) (N-508). Direct Lean proof by centered differences and an eighth-order estimate.
 - [Uniform interior motion at fixed mass densities](circular-fixed-mass.md) (N-509). A common existence time and convergence through four spatial derivatives.
 - [A moving inner pressure interface with a stationary exterior](circular-translating-contact.md) (N-510). A translating inner interface and two patches of changing field in the shell.
+- [Four particle histories at one fusion event](circular-four-trajectories.md) (N-511). The gross fast helium source, the neutron history and the two incident paths.
+- [Expansion and contraction of the magnetic core](circular-expanding-core.md) (N-512). Changing volume and a necessary jump condition on the adiabatic exponent.
+- [Prescribed duration by enlarging the device](circular-spatial-duration.md) (N-513). Scaling space and time together at the original mass densities.
+- [Comparing ideal motion and a reacting pulse at the same physical points](circular-moving-comparison.md) (N-514). Two-sided pressure discrepancy and a magnetic estimate near both marked tori.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

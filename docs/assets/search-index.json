@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · Lean proves local existence for a translating core with a compressible shell. In the separate kinetic model the two incident trajectories meet at a common reaction.",
+    "section": "Evidence updated 2026-12-29 · Lean compares ideal and kinetic fields on one device and joins the four particle histories in a measured fusion.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "One interface translates, one stays fixed",
+    "title": "Comparing two ten-second pulses",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "one interface translates, one stays fixed the core carries both magnetic tori with it. opposite parts of the shell compress and expand. bounded launch speeds have a common existence interval at the original mass densities. the kinetic model joins both fuel trajectories at each reaction almost surely."
+    "text": "comparing two ten-second pulses near both magnetic tori the pressure gap decreases as the device grows. radial motion keeps this gap nonzero. the core can expand or contract for any prescribed time at fixed launch densities when the device size may vary."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Four particle tracks and a ten-second comparison (N-511 to N-514)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-four-particle-tracks-and-a-ten-second-comparison-n-511-to-n-514",
+    "text": "29 december 2026 — four particle tracks and a ten-second comparison (n-511 to n-514) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Moving pressure interface and paired reactions (N-507 to N-510)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-moving-pressure-interface-and-paired-reactions-n-507-to-n-510",
@@ -10314,6 +10320,156 @@
     "text": "29 december 2026 — transport the material fields, charts and wall vacuum under spatial dilation implementation plan"
   },
   {
+    "title": "29 December 2026 — Prove arbitrarily fast local responses at small speed and kinetic cost",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-arbitrarily-fast-local-responses-at-small-speed-and-kinetic-cost",
+    "text": "29 december 2026 — prove arbitrarily fast local responses at small speed and kinetic cost implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Track fourth derivatives of the enlarged open cells through a full scaled pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-track-fourth-derivatives-of-the-enlarged-open-cells-through-a-full-scaled-pulse",
+    "text": "29 december 2026 — track fourth derivatives of the enlarged open cells through a full scaled pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct the physical fast helium stochastic law in the measured fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-the-physical-fast-helium-stochastic-law-in-the-measured-fields",
+    "text": "29 december 2026 — construct the physical fast helium stochastic law in the measured fields implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the ideal equations on enlarged domains at fixed mass densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-ideal-equations-on-enlarged-domains-at-fixed-mass-densities",
+    "text": "29 december 2026 — prove the ideal equations on enlarged domains at fixed mass densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the measured neutron population in mass-normalized momentum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-measured-neutron-population-in-mass-normalized-momentum",
+    "text": "29 december 2026 — realize the measured neutron population in mass-normalized momentum implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize prescribed duration and small total kinetic energy at fixed mass densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-prescribed-duration-and-small-total-kinetic-energy-at-fixed-mass-densities",
+    "text": "29 december 2026 — realize prescribed duration and small total kinetic energy at fixed mass densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Establish exact material scaling for a linearly expanding inner collar",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-establish-exact-material-scaling-for-a-linearly-expanding-inner-collar",
+    "text": "29 december 2026 — establish exact material scaling for a linearly expanding inner collar implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Join the expanding affine profile to the stationary shell by a local MHD solution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-join-the-expanding-affine-profile-to-the-stationary-shell-by-a-local-mhd-solution",
+    "text": "29 december 2026 — join the expanding affine profile to the stationary shell by a local mhd solution implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct the material flow for a homologously moving interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-the-material-flow-for-a-homologously-moving-interface",
+    "text": "29 december 2026 — construct the material flow for a homologously moving interface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Attach neutron histories to the paired fuel law through the end of the pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-attach-neutron-histories-to-the-paired-fuel-law-through-the-end-of-the-pulse",
+    "text": "29 december 2026 — attach neutron histories to the paired fuel law through the end of the pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove short-time expanding and contracting ideal cores at fixed densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-short-time-expanding-and-contracting-ideal-cores-at-fixed-densities",
+    "text": "29 december 2026 — prove short-time expanding and contracting ideal cores at fixed densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound both one-sided magnetic fields as the dilation rate tends to zero",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-both-one-sided-magnetic-fields-as-the-dilation-rate-tends-to-zero",
+    "text": "29 december 2026 — bound both one-sided magnetic fields as the dilation rate tends to zero implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the first derivatives on each closed plasma region during expansion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-first-derivatives-on-each-closed-plasma-region-during-expansion",
+    "text": "29 december 2026 — control the first derivatives on each closed plasma region during expansion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Carry the two marked tori through expansion and contraction at small kinetic cost",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-carry-the-two-marked-tori-through-expansion-and-contraction-at-small-kinetic-cost",
+    "text": "29 december 2026 — carry the two marked tori through expansion and contraction at small kinetic cost implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Split occupied paths into positive-duration segments with prescribed extra births",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-split-occupied-paths-into-positive-duration-segments-with-prescribed-extra-births",
+    "text": "29 december 2026 — split occupied paths into positive-duration segments with prescribed extra births implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the exact change of the inner core and exclude rigid motion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-exact-change-of-the-inner-core-and-exclude-rigid-motion",
+    "text": "29 december 2026 — measure the exact change of the inner core and exclude rigid motion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Extend expansion and contraction to any prescribed duration at fixed mass densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-extend-expansion-and-contraction-to-any-prescribed-duration-at-fixed-mass-densities",
+    "text": "29 december 2026 — extend expansion and contraction to any prescribed duration at fixed mass densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Verify future Gaussian increments on all launched reaction path segments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-verify-future-gaussian-increments-on-all-launched-reaction-path-segments",
+    "text": "29 december 2026 — verify future gaussian increments on all launched reaction path segments implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove that the radial motion is normal on an extremal ray and transverse on a patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-that-the-radial-motion-is-normal-on-an-extremal-ray-and-transverse-on-a-patch",
+    "text": "29 december 2026 — prove that the radial motion is normal on an extremal ray and transverse on a patch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Join four measured trajectories at every fusion event almost surely",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-join-four-measured-trajectories-at-every-fusion-event-almost-surely",
+    "text": "29 december 2026 — join four measured trajectories at every fusion event almost surely implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive the four-thirds exponent as a necessary moving-contact condition",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-the-four-thirds-exponent-as-a-necessary-moving-contact-condition",
+    "text": "29 december 2026 — derive the four-thirds exponent as a necessary moving-contact condition implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compute the flat-brightness cyclotron response from the measured electron law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compute-the-flat-brightness-cyclotron-response-from-the-measured-electron-law",
+    "text": "29 december 2026 — compute the flat-brightness cyclotron response from the measured electron law implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compare both ten-second evolutions at identical physical points and exclude pressure equality",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compare-both-ten-second-evolutions-at-identical-physical-points-and-exclude-pressure-equality",
+    "text": "29 december 2026 — compare both ten-second evolutions at identical physical points and exclude pressure equality implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the finite-band exchange rate and exhibit spectral ambiguity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-finite-band-exchange-rate-and-exhibit-spectral-ambiguity",
+    "text": "29 december 2026 — identify the finite-band exchange rate and exhibit spectral ambiguity implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preserve stopped conditional kinetic laws for the charged daughter after splitting",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preserve-stopped-conditional-kinetic-laws-for-the-charged-daughter-after-splitting",
+    "text": "29 december 2026 — preserve stopped conditional kinetic laws for the charged daughter after splitting implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -10519,9 +10675,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "Lean proves local existence for a translating core with a compressible shell. In the separate kinetic model the two incident trajectories meet at a common reaction.",
+    "section": "Lean compares ideal and kinetic fields on one device and joins the four particle histories in a measured fusion.",
     "url": "progress.html",
-    "text": "verified progress lean proves local existence for a translating core with a compressible shell. in the separate kinetic model the two incident trajectories meet at a common reaction."
+    "text": "verified progress lean compares ideal and kinetic fields on one device and joins the four particle histories in a measured fusion."
+  },
+  {
+    "title": "Pressure comparison",
+    "section": "Verified progress",
+    "url": "progress.html#pressure-comparison",
+    "text": "pressure comparison verified progress"
+  },
+  {
+    "title": "Changing core volume",
+    "section": "Verified progress",
+    "url": "progress.html#changing-core-volume",
+    "text": "changing core volume verified progress"
+  },
+  {
+    "title": "Four particle histories",
+    "section": "Verified progress",
+    "url": "progress.html#four-particle-histories",
+    "text": "four particle histories verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "A moving inner pressure sheet and paired reaction histories, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#a-moving-inner-pressure-sheet-and-paired-reaction-histories-29-december-2026",
+    "text": "a moving inner pressure sheet and paired reaction histories, 29 december 2026 verified progress"
   },
   {
     "title": "Moving inner interface",
@@ -10544,13 +10736,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -10580,13 +10772,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -10616,13 +10808,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -10652,13 +10844,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10688,13 +10880,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10724,13 +10916,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10760,13 +10952,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -10796,13 +10988,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {
@@ -10832,13 +11024,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-9",
+    "url": "progress.html#verification-10",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-9",
+    "url": "progress.html#earlier-results-10",
     "text": "earlier results verified progress"
   },
   {
@@ -10868,13 +11060,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-10",
+    "url": "progress.html#verification-11",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-10",
+    "url": "progress.html#earlier-results-11",
     "text": "earlier results verified progress"
   },
   {
@@ -10904,13 +11096,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-11",
+    "url": "progress.html#verification-12",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-11",
+    "url": "progress.html#earlier-results-12",
     "text": "earlier results verified progress"
   },
   {
@@ -10946,13 +11138,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-12",
+    "url": "progress.html#verification-13",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-12",
+    "url": "progress.html#earlier-results-13",
     "text": "earlier results verified progress"
   },
   {

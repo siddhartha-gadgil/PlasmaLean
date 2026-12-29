@@ -52,3 +52,5 @@ The result concerns the finite-pulse interpretation of the contract in the speci
 The construction uses a calibrated gated reaction law, the chosen inverse-cube angular scattering, a control law, an insulated causal wall and a sufficiently large scale. The wall clearance used to protect the ten-second pulse exceeds ten light-seconds. There is no demonstrated engineering scale. Radiation as emitted is accounted for in the energy identity. Coupling a physical opacity law and a closed power plant to these same trajectories remains a separate task. Absorbed gain alone gives no net electrical guarantee.
 
 [N-496](circular-continuous-process.md) gives the continuous histories with prescribed living populations at every time. [N-498](circular-preset-support.md) separates the work and momentum bounds from final winding selection.
+
+[The four-track law](circular-four-trajectories.md) gives two incident and two outgoing histories at a common event. [N-514](circular-moving-comparison.md) compares the protected measured fields with an ideal radial pulse on the same device.

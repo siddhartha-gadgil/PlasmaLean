@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-150.md",
+  "report": "2026-12-29-progress-151.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "The inner pressure sheet can move while the exterior stays fixed."
+    "headline": "A ten-second comparison finds a nonzero pressure gap."
   },
-  "summary": "Lean proves local existence for a translating core with a compressible shell. In the separate kinetic model the two incident trajectories meet at a common reaction.",
+  "summary": "Lean compares ideal and kinetic fields on one device and joins the four particle histories in a measured fusion.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
