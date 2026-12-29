@@ -1000,6 +1000,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationSustained
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationEulerian
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyDiffShift
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingProductRecord
+import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyLimit
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5510,3 +5511,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.D_sum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.dx_mul
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_driven
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Limit.Family.solves
