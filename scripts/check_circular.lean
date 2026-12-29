@@ -1355,6 +1355,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatAccount
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetQuartic
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularSupport
 import PlasmaLean.Design.CircularMovingGraphRelResolvedExitTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetForce
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7105,3 +7106,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_sign
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.local_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.field_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.delta_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.delta_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.force_limit
