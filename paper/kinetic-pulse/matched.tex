@@ -19,8 +19,8 @@ divergence. Section~\ref{sec:proofs} specifies which steps
 have Lean proofs.
 
 \begin{theorem}[Current and stress at launch]\label{thm:matcheddata}
-For the data of Theorem~\ref{thm:input}, there is a fixed
-$w>0$ such that, for all sufficiently large $\Lambda$, one can
+For the data of Theorem~\ref{thm:input}, for each sufficiently
+large fixed $w$ and all sufficiently large $\Lambda$ depending on $w$, one can
 use smooth initial particle densities and a smooth field
 $b^{w}_\Lambda$ in place of the steps. In the vessel the total
 initial field is $B^w=b^{w}_\Lambda+H_\Lambda$. Initially $E=0$
@@ -33,13 +33,20 @@ and
 The last identity holds throughout the vessel. The winding and
 the two interior magnetic tori are unchanged.
 The plasma current is confined to distance $w$ from the faces in
-$x$ coordinates, a fixed distance $c_0 w$ in metres. Both the
-initial phase bound and momentum radius are independent of $\Lambda$.
+$x$ coordinates, a fixed distance $c_0 w$ in metres. The phase
+bound and momentum radius are independent of $w$ and $\Lambda$.
 Off these two layers the magnetic field is unchanged and
 the change in the particle densities in sup norm is $O(w/\Lambda)$.
 It vanishes outside arbitrarily chosen, fixed reference collars
-containing the faces. The anisotropic part of $\Pi$ is bounded
-by $C(w/\Lambda)\operatorname{tr}\Pi$ even at the vacuum edge.
+containing the faces. Write $\Theta_{\pa O}$ for the smoothed
+indicator of the outer plasma region. For some $C$ independent
+of $w,\Lambda$ the initial particle stress satisfies
+\[
+ \operatorname{tr}\Pi\ge43.2\,\Theta_{\pa O},\qquad
+ \left|\Pi-\tfrac13(\operatorname{tr}\Pi)I\right|
+ \le C(w/\Lambda)\operatorname{tr}\Pi .
+\]
+Its trace is positive precisely where $\Theta_{\pa O}>0$.
 \end{theorem}
 
 Equation~\eqref{eq:matched} balances the Maxwell stress and
@@ -71,10 +78,10 @@ pointing out of the enclosed region $G$ from minus to plus. Put
  \Theta_\Gamma=K_\delta*\ind_G,\qquad
  A_\Gamma=K_\delta*\dd S_\Gamma .
 \]
-Take $g_\Gamma$ to be the convolution at the same radius of a
-nonnegative Lipschitz extension of $|D|^2$. For example, extend
-the two traces as $C^1$ fields, square their difference and
-apply a nonnegative cutoff equal to one near the face.
+Extend the two traces as $C^1$ fields, square their difference
+and apply a nonnegative cutoff equal to one near the face.
+Take $g_\Gamma$ to be the convolution of this Lipschitz
+extension of $|D|^2$ with $K_\delta$.
 Consider
 \begin{equation}\label{eq:trialpressure}
  \sigma_\delta= K_\delta*p_*+
@@ -150,64 +157,61 @@ the displacement exceeds $3r/4$, its transverse component is
 less than $r/4$ for $\delta\ll r$, and the normals vary by
 $O(r)$. Balls are at distance at least $7r/8$ from the face.
 
-Use a smooth ambient partition to split $R$ among the patches, allowing
-patch radii $r/50$ for the partition. Each part has $L^1$ norm
-$O(\delta)$ by \eqref{eq:layerR}. We can give the parts separately
-zero resultant and torque by adding and subtracting smooth vector
-fields of size $O(\delta)$ in overlaps of the interior balls.
-Indeed a mass-one bump times a vector prescribes the resultant.
-Curls of that bump times constant vectors give zero resultant
-and arbitrary torque since $\int y\times\curl_y(\psi v)=2v\int\psi$.
-Transfer these six moments from the leaves to the root in a
-spanning tree of the patch cover. The final root moments vanish
-by the two global compatibilities. Write $f$ for one adjusted part.
-
-Let $\psi$ be a smooth probability density compactly supported
-in the corresponding $V_j$. For a test field $\phi$ write
-$e_{ij}=(\pa_i\phi_j+\pa_j\phi_i)/2$.
-Expand $\phi_i(y)$ to first order at $b$, integrate against
-$f_i(y)\psi(b)$ and sum repeated indices. The constant term
-vanishes. The linear term is
-$\int y_j f_i(y)\,\dd y\int e_{ij}(b)\psi(b)\,\dd b$ by
-zero torque. In the remainder put $u=y-b$, $z=b+s u$ and use
-\[
- \pa_j\pa_k\phi_i=\pa_j e_{ik}+\pa_k e_{ij}-\pa_i e_{jk}.
-\]
-For example the first term contributes
-\[
- \int_0^1\!\iint f_i(y)\psi(b)u_j u_k
-       (1-s)\pa_j e_{ik}(z)\,\dd b\,\dd y\,\dd s
- =-\int_0^1\!\iint f_i(y)\pa_{b_j}\big(\psi(b)u_j u_k\big)
-       e_{ik}(z)\,\dd b\,\dd y\,\dd s .
-\]
-Thus $\int f\cdot\phi=\int S_f:e$, taking symmetric parts.
-The density $S_f$ is smooth. For $s\le1/2$ change variables
-from $b$ to $z$ and for $s\ge1/2$ from $y$ to $z$, so all
-derivatives at fixed $\delta$ fall on smooth data with bounded
-change of variables. Its support is in the indicated segments
-and ball.
-
-One can also check the divergence pointwise, as in the Lean
-proof. Put $F=f(y)$, $M=\int y\otimes f(y)\,\dd y$, and define
+Split this face's load $R_\Gamma$ by a smooth ambient partition,
+allowing radii $r/50$ for the patches. Each part $f$ has $L^1$ norm
+$O(\delta)$ by \eqref{eq:layerR}. It may have nonzero force and torque.
+We first carry it to a smooth probability bump $\psi$ in its
+$V_j$. Put $F=f(y)$, $u=y-b$ and evaluate $\psi$ at $b$. Define
 \begin{align*}
  \mathcal G&=(3\psi-\nabla\psi\cdot u)(F\otimes u+u\otimes F)
              +(\nabla\psi\cdot F)u\otimes u,\\
- \mathcal W&=(\nabla\psi\cdot u-4\psi)F ,
+ \mathcal W&=(\nabla\psi\cdot u-4\psi)F,\qquad
+ A_\psi(y,F)(b)=-\mathcal W.
 \end{align*}
-with $\psi$ evaluated at $b$. Write $\mathcal G_s,\mathcal W_s$ for the densities
-obtained by pushing $\mathcal G\,\dd b\,\dd y,\mathcal W\,\dd b\,\dd y$ to
-$z=(1-s)b+sy$. Collecting the three terms after integration by
-parts gives $S_f=\psi M+\int_0^1\mathcal G_s\,\dd s$. Direct differentiation
-gives $\dv_b\mathcal G=3\mathcal W-(u\cdot\nabla_b)\mathcal W$. Substituting
-$b=(z-sy)/(1-s)$ with Jacobian $(1-s)^{-3}$ yields
-$\dv_z\mathcal G_s=\pa_s\mathcal W_s$ for $s<1$. The two endpoint values are
-$\mathcal W_0=M\nabla\psi$ and $\mathcal W_1=-f$ by zero resultant, symmetry of
-$M$ and $\int\psi=1$. Thus $\dv S_f=-f$.
+Write $\mathcal G_s,\mathcal W_s$ for the densities obtained by
+pushing $\mathcal G\,\dd b\,\dd y,\mathcal W\,\dd b\,\dd y$ to
+$z=(1-s)b+sy$. They are smooth even at the endpoints. Change
+$b$ to $z$ for $s\le1/2$ and $y$ to $z$ for $s\ge1/2$.
+Direct differentiation gives
+$\dv_b\mathcal G=3\mathcal W-(u\cdot\nabla_b)\mathcal W$.
+Using $b=(z-sy)/(1-s)$ with Jacobian $(1-s)^{-3}$ yields
+$\dv_z\mathcal G_s=\pa_s\mathcal W_s$ for $s<1$.
+Integration by parts in $b$ gives $\mathcal W_1=-f$. Thus
+\[
+ S_f=\int_0^1\mathcal G_s\,\dd s,\quad
+ \dv S_f=-f+D_\psi f,\qquad
+ D_\psi f=\int A_\psi(y,f(y))\,\dd y .
+\]
+The tensor $S_f$ is symmetric and supported on the indicated segments.
 
-The linear term and the contributions from the interior
-adjustments cost $O(\delta)$ inside the ball, where $\sigma_\delta$
-is bounded below. For the layer contribution, changing $b$
-to $z$ throughout gives a kernel with bound
+Choose one of the interior bumps $\phi$ for the entire face.
+The atom $A_\psi(y,F)$ has integral $F$ and first moment $y\otimes F$
+by integration by parts. Its affine dependence on $y$ and linear
+dependence on $F$ give a transfer with only twelve terms. For
+$y_0=0$, $y_i=e_i$ and the barycentric coordinates $\lambda_j$
+of this tetrahedron,
+\[
+ D_\psi f-D_\phi f=\sum_{j=0}^3\sum_{i=1}^3
+ \left(\int\lambda_j(y) f_i(y)\,\dd y\right)
+ \big[A_\psi(y_j,e_i)-A_\phi(y_j,e_i)\big].
+\]
+Each bracket has a fixed smooth symmetric tensor of negative
+divergence equal to that bracket, supported in the union of the
+interior balls. Indeed, join the two bumps by a chain of bumps in
+successive overlaps, possible since the face is connected.
+Telescope the difference. For each successive pair the difference
+$g$ is supported in one ball with zero integral and zero first
+moment. Hence $D_\psi g=0$ for any bump in that ball, and the
+segment formula there gives $\dv S_g=-g$.
+All twelve coefficients are $O(\delta)$.
+Finally $M=\int y\otimes R_\Gamma(y)\,\dd y$ is symmetric by
+zero torque, and $\dv(\phi M)=-D_\phi R_\Gamma$ by zero resultant.
+Adding these transfers and $\phi M$ to the segment tensors gives
+divergence $-R_\Gamma$. The added terms cost $O(\delta)$ in $C^1$
+where $\Theta=1$.
+
+For the segment contribution, changing $b$ to $z$ throughout
+gives a kernel with bound
 \[
  C\int_0^1\ind_{\{|z-y|\le C(1-s)\}}(1-s)^{-3}\,\dd s
  \le C' |z-y|^{-2}.
@@ -229,7 +233,7 @@ a ray is at most $7\delta\Theta(z)$. The same estimate follows
 by a limit if the last point is only in the closure. Integrating
 in angle bounds the layer contribution by $C\delta\Theta(z)$.
 In either collar $\sigma_\delta\ge c\Theta$, including at the outer
-vacuum edge. Sum $S_f$ over the patches and faces.
+vacuum edge. Sum the corrected tensors over both faces.
 
 For the derivative estimate first note that $|\nabla_y R|\le C/\delta$.
 In differentiating the convolutions at a point, freeze the traces
@@ -245,9 +249,8 @@ $|\nabla_y^2g_\Gamma|\le C/\delta$. The product rule now gives
 the bound, using $|\nabla_y A|\le C/\delta^2$.
 
 Differentiate the formula for $S_f$ using the two changes
-of variables at $s=1/2$. The moment adjustments use fixed
-bumps with coefficients $O(\delta)$. For $s\le1/2$ the cost
-is $O(\|f\|_1)$, with no differentiation of $f$. For $s\ge1/2$
+of variables at $s=1/2$. For $s\le1/2$ the cost is
+$O(\|f\|_1)$, with no differentiation of $f$. For $s\ge1/2$
 the layer term costs at most $C/\delta$ per unit $s$ after
 putting $y=b+(z-b)/s$. At fixed $z,b$ this point stays in
 the contributing layer for a set of $s$ of length $O(\delta)$.
@@ -265,8 +268,11 @@ At $y=x/\Lambda$ write
 \[
  \sigma_\delta I+S=P I+T,\quad \operatorname{tr}T=0 .
 \]
-By Lemma~\ref{lem:smallstress}, $P$ is comparable to $\sigma_\delta$
-and $|T|\le C\delta P$ for small $\delta$. Use the three
+By Lemma~\ref{lem:smallstress}, for small $\delta$ we have
+$\tfrac12\sigma_\delta\le P\le\tfrac32\sigma_\delta$ and
+$|T|\le C\delta P$. In particular $3P\ge43.2\,\Theta_{\pa O}$
+since $\sigma_\delta\ge28.8\,\Theta_{\pa O}$. Both vanish
+where $\Theta_{\pa O}=0$. Use the three
 initial probabilities $F_i^0$ from Section~\ref{sec:calibration},
 with $F_e^0=M(u_0)$, and weights $d_D=d_T=1/2$, $d_e=1$.
 Take the other populations zero. In the gas let
@@ -308,22 +314,26 @@ gives \eqref{eq:matched}. The current in this formula is
 the prescribed curl. Charge cancellation is pointwise.
 
 To keep \eqref{eq:momentansatz} positive near vacuum, take
-$\lambda$ a smooth function of $\Theta=\Theta_{\pa O}>0$, equal
-to one for $\Theta\ge1/2$ and to $(1-\log\Theta)^{-6}$ near
-zero. The gas is the set $\Theta>0$. For
-$0<s=1-\dist(y,O)/\delta<1/2$ put $k(r)=K(r e_1)$.
+$\Theta=\Theta_{\pa O}$ and, in the gas $\Theta>0$, set
+\[
+ \lambda=\big[1-(1-s(4\Theta-1))\log\Theta\big]^{-6}
+\]
+using the transition in Section~\ref{sec:events}. Thus
+$\lambda=1$ for $\Theta\ge1/2$ and
+$\lambda=(1-\log\Theta)^{-6}$ for $\Theta\le1/4$.
+For $0<d=1-\dist(y,O)/\delta<1/2$ put $k(r)=K(r e_1)$.
 Then
 \begin{equation}\label{eq:tailcap}
- c s^6 k(1-s)\le\Theta\le C k(1-s),\qquad
- |J|\le C k(1-s)/w .
+ c d^6 k(1-d)\le\Theta\le C k(1-d),\qquad
+ |J|\le C k(1-d)/w .
 \end{equation}
 For the lower bound integrate over a ball of radius
-$\delta s^2/16$ centred $\delta s^2/8$ inward from the foot
+$\delta d^2/16$ centred $\delta d^2/8$ inward from the foot
 of the normal. It lies inside $O$. All distances in kernel units
-are at most $1-s+3s^2/16$. This changes the exponent at $1-s$
+are at most $1-d+3d^2/16$. This changes the exponent at $1-d$
 by a bounded amount. The upper bounds follow from monotonicity,
 the area estimate and \eqref{eq:sheets}. Thus $\lambda$ is
-comparable to $s^6$ for small $s$. In the remainder of the
+comparable to $d^6$ for small $d$. In the remainder of the
 outer layer $\Theta$ is bounded below by a fixed positive
 constant by the same interior ball argument. We obtain
 \[
@@ -337,12 +347,12 @@ large. On the common compact support in $u$ the parenthesis in
 The phase cap is uniform since $P/\lambda^5$ is bounded even
 in \eqref{eq:tailcap}. Extension by zero to the exterior is smooth
 at fixed $\Lambda$. Indeed each derivative of the convolution
-defining $\Theta$ is bounded there by $C_{\delta,m}s^{-N_m} k(1-s)$
+defining $\Theta$ is bounded there by $C_{\delta,m}d^{-N_m} k(1-d)$
 for some $N_m$, by differentiating $K$. Thus derivatives of
 $\log\Theta,\lambda,\lambda^{-1}$ grow at most polynomially in
-$s^{-1}$ by the lower bound. Before division by powers of
+$d^{-1}$ by the lower bound. Before division by powers of
 $\lambda$, all of $P,T,J$ are smooth, vanish in the exterior,
-and vanish faster than every power of $s$ with all derivatives.
+and vanish faster than every power of $d$ with all derivatives.
 Apply the product rule on the bounded $u$ support.
 
 Off the layers in the gas $\lambda=1$, $J=0$, $\sigma_\delta=p_*$, and only
@@ -356,11 +366,11 @@ the theorem.
 \subsection{Continuation with these data}
 
 \begin{theorem}[A pulse supplied by the particles]\label{thm:matched}
-Fix the same settings as in Theorem~\ref{thm:main}. For all
-sufficiently large lengths the data in Theorem~\ref{thm:matcheddata}
-can be chosen to give a ten-second solution of
-Definition~\ref{def:solution} with the modified launch and no
-additional Maxwell source. It satisfies parts \textup{(i)},
+Fix the settings of Theorem~\ref{thm:main}. For each sufficiently
+large fixed $w$ and all sufficiently large $\Lambda$ depending
+on $w$, the data in Theorem~\ref{thm:matcheddata} can be chosen
+to give a ten-second solution of Definition~\ref{def:solution}
+with the modified launch and no additional Maxwell source. It satisfies parts \textup{(i)},
 \textup{(iv)} and \textup{(v)} of Theorem~\ref{thm:main},
 the inventory and temperature bounds of
 Proposition~\ref{prop:readings}, and \eqref{eq:bulk} and
@@ -371,76 +381,126 @@ empty and electrically quiet.
 
 \begin{proof}
 Choose $Z_3$ as in Section~\ref{sec:measure} before fixing the
-collars, keeping the latter away from $\overline{Z_3}$.
-In Sections~\ref{sec:compact}--\ref{sec:comparison} there are
-two uses of the exact steps. They determine the limiting plane
-problem and supply a homogeneous comparison in cones away
-from the layers. We check both arguments.
+collars, keeping them away from $\overline{Z_3}$. We prove
+continuation uniformly for large widths, then hold $w$ fixed
+when estimating measurements.
+
+\lead{Comparison profiles for a broad layer.}
+Enlarge $P_0$ in Section~\ref{sec:compact} to include the
+momentum supports in Theorem~\ref{thm:matcheddata}. Given any
+nonnegative, neutral, radial $C^1$ launch $u_i(p)$ with these
+phase and momentum bounds, we first claim that
+\[
+ \pa_t Y_i=\cC_i(Y),\qquad Y_i(0,p)=u_i(p)
+\]
+has a radial $C^1$ solution through ten seconds, supported
+in $|p|\le P_0$. This includes vacuum and does not require
+activation of the gate.
+
+Indeed, on this ball Lemma~\ref{lem:box} gives local
+Lipschitz continuity on bounded nonnegative boxes in $L^1$.
+Use the integral equation after adding the same constant loss
+on both sides, large enough to make the right side nonnegative
+on the box. Picard iteration on short intervals gives the
+solution there. More explicitly, clip inputs to the box to
+make the map globally Lipschitz, first taking a box with strict
+room above the initial bounds. The bounded gain keeps the
+solution below that ceiling on a short interval. The two fuels
+can only decrease. Thus the gain stays bounded by a fixed
+constant and the other densities grow at most linearly,
+giving continuation in one larger box. There are no gains
+outside the chosen ball. Rotation covariance of
+\eqref{eq:event}--\eqref{eq:boost} and uniqueness in the box
+give rotational invariance.
+
+To obtain a classical representative, evaluate all scalar
+coefficients on this $L^1$ curve. They are continuous, with
+the gate included in each coefficient containing a denominator.
+Write each equation as $\dot Y_i=A_i-D_iY_i$. For the fuels
+the loss rates are integrals of the smooth compactly supported
+kernel against the opposite fuel. They and their momentum
+derivatives are jointly continuous. The integrating factor
+formula therefore gives $C^1$ representatives of both fuels.
+In the daughter gains use the inverse change of variables
+of Lemma~\ref{lem:products} and differentiate on the compact
+incident window. This gives the same regularity in momentum
+for those gains. The other gains are fixed smooth packets
+times continuous functions of time. The remaining loss terms
+use $\chi$ or are independent of momentum, so the same
+integrating factor formula applies. These pointwise solutions
+agree with the original $L^1$ curve by uniqueness for the
+linear equations with the evaluated coefficients. In particular
+one need never differentiate a switch in time. Charge remains
+zero by Lemma~\ref{lem:accounts}, and the current vanishes
+by radiality. This profile solves the particle equation for
+any magnetic field at zero electric field.
 
 \lead{Translated limits.}
-The free field bound of Lemma~\ref{lem:free} is preserved by
-convolution. Replace $b_\Lambda$ by $b^w_\Lambda$ in
-\eqref{eq:duhamel} and take \eqref{eq:momentansatz} as
-initial particle data. In Proposition~\ref{prop:smooth}
-the spatial support now has distance at most $w+t$ from
-$\Lambda O$. Retain the initial velocity term following
-\eqref{eq:retarded}. It costs $O(t)$, involves only the
-launch momentum ball, and cancels when comparing two limits
-with the same launch. The source, cap and compactness bounds use
-only the uniform phase and momentum bounds, neutrality and
-the Maxwell constraints. At points receding from the layers
-the translated data converge locally along subsequences to
-a radial launch or vacuum with constant field. The
-$O(w/\Lambda)$ correction in the collars disappears.
+Use the regularizations of Section~\ref{sec:compact}, with
+$b^w_\Lambda$ in \eqref{eq:duhamel} and
+\eqref{eq:momentansatz} as launch. The support in
+Proposition~\ref{prop:smooth} now has distance at most $w+t$
+from $\Lambda O$. Convolution preserves the free field bound
+of Lemma~\ref{lem:free}. Retain the initial velocity term following
+\eqref{eq:retarded}. It costs $O(t)$ and involves only the
+launch momentum ball.
 
-For translations by points on a face take a convergent
-subsequence of their reference positions. In local coordinates
-the rescaled domains tend to half-spaces. The convolutions
-have fixed radius $w$ in these coordinates, so convolution
-of the fields and indicators with that kernel or any of its
-derivatives gives local uniform convergence. In \eqref{eq:trialpressure} the
-functions $g_\Gamma$ tend to constants. By
-Lemma~\ref{lem:smallstress} the correction to the densities
-from $S$ is at most $C\delta\sigma_\delta/\lambda^5$.
-The edge bound \eqref{eq:tailcap} makes this uniformly small
-and makes the uncorrected profiles uniformly small as
-$\Theta_{\pa O}\to0$. Thus \eqref{eq:momentansatz} converges
-in local $L^2$ to the corresponding plane profile.
-This is smooth, including at its vacuum end by the same
-flatness argument. At $|z|>w$ the data agree with the old
-states, where $z$ increases in the outward normal direction.
+Fix a trial radius $L>P_\star>P_0$. Consider any sequence with
+\[
+ w_j\to\infty,\qquad w_j/\Lambda_j\to0,\qquad
+ \text{both regularization parameters tending to zero}.
+\]
+Translate by arbitrary centres. The two fractions $\Theta_\Gamma$
+and the two smoothed squared jumps $g_\Gamma$ are bounded, with
+gradients in $x$ of size $O(1/w_j)$ by the $L^1$ gradient
+bound for the kernel. After passing to a subsequence they
+converge locally uniformly to constants. So does $\sigma_\delta$.
+The corrections in \eqref{eq:momentansatz} tend to zero
+relative to $\mathfrak n$ by the bounds on $a_i,M'$.
+If the limiting outer fraction is positive we obtain pointwise
+convergence to a neutral radial $C^1$ seed of the preceding type.
+If it tends to zero, the seed is vacuum since
+$\sigma_\delta/\lambda^5\le C\Theta_{\pa O}
+(1+|\log\Theta_{\pa O}|)^{30}\to0$. The common phase and
+momentum bounds give convergence in local $L^2$.
 
-\lead{Comparison with a resolved transition.}
-On a circle of length greater than $10(w+S+1)$, where now
-$S=10$, use the limiting profile and its spatial reflection
-at the antipode. Electric field, charge and normal magnetic
-field vanish initially. The bounds for the phase box and
-null energy flux in Proposition~\ref{prop:plane} use only
-uniform bounds on these profiles, with $w$ fixed. Thus the
-plane comparison again gives a radius before the stop. Beyond
-$|z|=w+t$ the old radial histories apply by Lemma~\ref{lem:cone}.
-The free fields are Lipschitz, so in \eqref{eq:star} take
-$E^*=E^P$, $B^*=B^P$ and $R_i^*=0$.
-The initial bound \eqref{eq:var} holds by smoothness,
-compact momentum support and local integrability of $|p|^{-2}$.
-The rest of its proof, including angular dissipation, works
-without a front term. In estimating $H_w$ of
-Proposition~\ref{prop:variation} one now takes $|z|\le w+2S+1$,
-on which $\beta$ still has a positive lower bound.
+The comparison on strict prefixes is now the one in
+Lemma~\ref{lem:cone}, even at centres in the transition.
+Subtract the initial magnetic field on the cone. The field
+energy inequality has just one extra term,
+\[
+ E\cdot\curl b^w_\Lambda
+ \le |E|^2/2+C/w^2 .
+\]
+Indeed $\|\curl b^w_\Lambda\|_\infty\le C/w$ by convolution.
+Equivalently the initial fields have locally constant
+subsequential limits, since the self-field has gradient
+$O(1/w)$ and the winding is uniformly continuous before
+dilation. Thus the limiting cone inequalities have zero
+initial error and zero extra term. We get strong local
+$L^2$ convergence of the densities to the homogeneous
+profile on each strict prefix. No bound uniform in the
+momentum derivatives of all possible seeds is needed. Each
+comparison is made after extracting its seed.
 
-In Lemma~\ref{lem:compare} the initial discrepancy is again
-zero. The limiting discrepancy is confined to $|z|\le w+t$
-by the cone inequality applied to the limiting data, and there
-is no free wave commutator. The proof of
-Proposition~\ref{prop:identify} therefore gives the same
-identification. Centres receding from both layers have
-homogeneous limits by the same cone inequality. These are
-all translated limits needed for the high momentum estimate
-\eqref{eq:scan} and the first contact argument of
-Theorem~\ref{thm:continuation}. This proves existence with
-the bounds of part \textup{(i)}. The exact energy identity
-uses Proposition~\ref{prop:energy} with $b^w_\Lambda$ at
-time zero.
+\lead{Choice of width and length.}
+The proof of Lemma~\ref{lem:high} now gives \eqref{eq:scan}
+with the same $P_\star$ for all these limits. If a sequence
+of unit balls violated it, translate to their centres and
+use the homogeneous comparison above. Proposition~\ref{prop:prior}
+therefore gives an $X$ independent of $L$ and of the sequence.
+Choose $L>\max\{P_\star,P_0+q_{\max}SX\}$.
+Suppose arbitrarily large widths admitted arbitrarily large
+lengths with contact at arbitrarily fine regularization.
+Choose $w_j\ge j$, then $\Lambda_j\ge j w_j$, then a violating
+approximation with both parameters below $1/j$. The strict
+prefix and final short interval estimates of
+Theorem~\ref{thm:continuation} give $L\le P_0+q_{\max}SX$,
+a contradiction. Hence for every sufficiently large fixed
+$w$ and every sufficiently large $\Lambda$ depending on it,
+the stop is avoided. Take the weak limit at these fixed
+parameters as in that theorem. This proves part \textup{(i)},
+including Proposition~\ref{prop:energy} for the new launch.
 
 \lead{Measurements.}
 At fixed large $\Lambda$ a unit ball farther than $w+S+2$
@@ -625,9 +685,9 @@ Gauss's law. The transverse part drives the change of magnetic
 field. Both contribute at order $t^4$ even with no scattering.
 We compute their coefficients per squared device length.
 
-At $a$ on a reference face $\Gamma$ take the plane profile of
-Theorem~\ref{thm:matched}, with outward distance $z$ in $x$
-coordinates. That is, convolve the two constant sides with
+At $a$ on a reference face $\Gamma$ take the planar limit at
+\emph{fixed} width, with outward distance $z$ in $x$
+coordinates. Convolve the two constant sides with
 $K_w$, take $g_\Gamma=|D(a)|^2$, $S=0$, and use the same
 function $\lambda$ in \eqref{eq:momentansatz}. Write
 $\mathcal J(a,z)$ for \eqref{eq:currentslope} on these data,
@@ -801,8 +861,16 @@ $\sigma_\delta=O(\Theta)$ at the outer edge,
 $|\nabla_x\Theta|\le C/w$ and
 $\Theta\,\dd\lambda/\dd\Theta\to0$ as $\Theta\to0$.
 
+At fixed $w$, around each $\Lambda a$ the domains tend to
+half-spaces and the two-sided data tend to the frozen traces
+off their separating plane. Convolution with $K_w$ and its
+derivatives thus gives local uniform convergence for the
+field and the fractions. The stress contribution to the
+densities is $O(\delta\sigma_\delta/\lambda^5)$ by
+Lemma~\ref{lem:smallstress}. The bound \eqref{eq:tailcap}
+also gives convergence to zero at the vacuum edge.
 In each layer the remaining derivative converges to its
-planar value and is bounded uniformly. This follows by
+planar value and is uniformly bounded. This follows by
 differentiating the fixed-width convolutions, using
 $|\nabla_x g_\Gamma|\le C/\Lambda$ and, at the vacuum end,
 that $\Theta Z(\lambda(\Theta))$ extends $C^1$ to $\Theta=0$.

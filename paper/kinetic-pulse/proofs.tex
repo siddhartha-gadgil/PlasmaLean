@@ -256,12 +256,15 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\heatproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\layerproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\deviceproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\resolvedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/795474e2509a3b6cc95e10e4948abc382ef162b0/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/47971b8ca555ab84f062181dcfc06c61ce75421d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
-The formal ten-second results refer to the abrupt preparation.
-For smooth data the verified evolution covers a uniform positive interval.
+Both launches have formal ten-second existence results. The
+statements about bulk measurements, gain and transport in the
+formal common-device theorem use abrupt release. For the
+smooth preparation the corresponding estimates use the
+measurement argument in Section~\ref{sec:matched}.
 The initial profiles and inward transfer in Section~\ref{sec:prompt},
 the quadratic remainder in \eqref{eq:flight}, moving cuts in
 \eqref{eq:separation}, directional and time averages in
@@ -304,134 +307,101 @@ versions of the controller and burn results are paper proofs.
 
 The prescribed ramp has separate formal checks in
 Section~\ref{sec:switch}. The kinetic response to the ramp
-is a manuscript result. For the moment construction in
-\eqref{eq:momentansatz}, the radial identities are
-\matchproof{LayerDipole}{Layer.Radial.dipole},
-\matchproof{LayerPolar}{Layer.Radial.cauchy}
-and \matchproof{LayerQuadrupole}{Layer.Radial.stress}.
-See \matchproof{MatchedStress}{Matched.deviator}
-for the traceless form and
-\matchproof{MatchedTolerance}{Matched.tolerance}
-for one relative smallness allowance under bounds on the
-moment ratios and support radius.
-\newcommand{\densityproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6e03e8662a3206f809a1d42368389f15e0d69e58/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+is a manuscript result.
 
-At a fixed spatial point, take a compact continuous radial
-probability density, a positive momentum scale and a traceless
-quadratic form written as a finite sum of traceless dyads.
-The change of variables and positivity given a nonnegative
-shape on the support are
-\densityproof{LayerDensity}{Layer.density_test} and
-\densityproof{LayerDensity}{Layer.density_nonneg}.
-The actual scaled density has the asserted count, charge,
-directional momentum and velocity moments by
-\densityproof{LayerResponse}{Layer.density_count},
-\densityproof{LayerResponse}{Layer.density_charge},
-\densityproof{LayerResponse}{Layer.density_momentum} and
-\densityproof{LayerResponse}{Layer.density_current}.
-The last moment is multiplied by the charge to obtain current.
-The directional momentum flux is
-\densityproof{LayerPressure}{Layer.density_stress}.
+\lead{The smooth launch.}
+For the radial integrals in \eqref{eq:momentansatz} see
+\matchproof{LayerDipole}{Radial.dipole} and
+\matchproof{LayerQuadrupole}{Radial.stress}.
+The scaled stress is given by
+\rayproof{LayerPressure}{Layer.density_stress}.
+For all $0<\lambda\le1$, the three densities have a common
+tolerance $\eta_m>0$ by
+\rayproof{MatchedUniform}{Mixture.one_tolerance}.
+The hypotheses on the current and tensor are
+$\lambda|J|\le\eta_m\sigma_\delta$ and
+$|x\cdot Sx|\le\eta_m\sigma_\delta|x|^2$ for all $x$.
+Under these conditions the densities are nonnegative with
+bound $C\sigma_\delta/\lambda^5$. The charge, momentum, current
+and quadratic stress are given in
+\rayproof{MatchedDensities}{Matched.Exact}.
+The spatial construction uses
+\layerproof{MatchedRealize}{Mollifier.realize} and
+\spatialproof{MatchedSpatialTotal}{Matched.spatial_launch}.
+For the actual interfaces see
+\rayproof{MatchedSurface}{Level.rolling} and
+\rayproof{MatchedSurfaceArea}{Level.area_estimate}.
 
-For three such initial probabilities and positive masses,
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedUniform.lean}{\nom{Matched.Mixture.one_tolerance}}
-chooses $\eta_m,R_m,C>0$ given $q_*>0$. At every
-$0<\lambda\le1$ the same construction gives nonnegative
-densities with momentum support in $|p|\le\lambda R_m$
-and bound $C\sigma_\delta/\lambda^5$ provided
-\[
- \sigma_\delta\ge0,\qquad \lambda|J|\le\eta_m\sigma_\delta,
- \qquad |x\cdot Sx|\le\eta_m\sigma_\delta|x|^2
- \quad(x\in\R^3).
-\]
-Here the scalar pressure argument of the Lean theorem is
-$\sigma_\delta$, before adding the trace of $S$.
-The \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedDensities.lean}{\nom{Matched.Exact}}
-conclusion gives the three counts, neutrality, zero total
-momentum, current $J$ and stress $\sigma_\delta I+S$ as a
-quadratic form.
-\newcommand{\calibratedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-
-For the calibrated profiles,
-\calibratedproof{MatchedPreparation}{Matched.calibrated_tolerance}
-places these three densities and the three empty populations
-in one six-species kinetic datum with the Maxwell current
-weight. At $\lambda=1$, $\sigma_\delta=32d$ and $J=0$,
-\calibratedproof{MatchedPreparation}{Matched.Prepared.agreement}
-recovers the original radial launch at density $d$ when
-$S=0$, and \calibratedproof{MatchedCorrection}{Matched.perturbation}
-bounds the sup error under a stress perturbation.
-Given a phase density agreeing with such data almost everywhere,
-\calibratedproof{MatchedObservable}{Matched.observables}
-identifies its charge and current almost everywhere in space.
-
-\layerproof{MatchedRealize}{Mollifier.realize} gives smooth,
-compactly supported densities with uniform bounds for fixed
-large $w$ and all sufficiently large $\Lambda$. The
-\layerproof{MatchedInput}{Mollifier.Valid} hypotheses at
-reference radius $\delta=w/\Lambda$ include nested regions,
-two-sided rolling balls at the outer face, bounded continuous
-extensions of the squared jumps, a bounded sheet density
-with $O(\delta^2)$ local area and a smooth symmetric $S$
-with $|S|\le C\delta\sigma_\delta$. Under those hypotheses
-\layerproof{MatchedDilateInput}{Mollifier.source_law}
-gives the factor $\Lambda^{-1}$ for current and
-\spatialproof{MatchedSpatialTotal}{Matched.spatial_launch}
-identifies the Maxwell moments. With the measure on the
-two faces the bulk error is $O(\delta)$ and vanishes where
-$S=0$. For the two corrected interfaces
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean}{\nom{Mollifier.inner_level} and \nom{outer_level}}
-supply defining functions. The rolling balls follow from
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean}{\nom{Level.rolling}}
-and the local area estimate from
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurfaceArea.lean}{\nom{Level.area_estimate}}.
-
-On that device,
-\deviceproof{MatchedDeviceRealize}{Mollifier.prepared_device}
-supplies the spatial data for every fixed sufficiently large
-$w$ and all sufficiently large $\Lambda$. The solenoidal
-smoothed self-field agrees with the original off the layers.
-The particle current equals its curl almost everywhere by
-\deviceproof{MatchedDevicePhysical}{Gaps.maxwell}.
-This holds for $S=0$ and uniformly over smooth symmetric
-corrections satisfying $|v\cdot Sv|\le C\delta\sigma_\delta|v|^2$
-with fixed $C$. The conclusion concerns current and moments.
-Force balance also requires $\dv_y S=-R$.
-
-For the actual faces,
+For Lemma~\ref{lem:smallstress} on the actual faces,
 \residualproof{MatchedImbalanceExtensions}{Residual.profiles} and
 \residualproof{MatchedImbalanceReady}{Residual.Profiles.ready}
 identify the residual in \eqref{eq:trialpressure}, give
 \eqref{eq:layerR} and $|\nabla_y R|\le C/\delta$, and prove
 zero resultant and torque separately for each layer.
-For each smooth compactly supported patch force with those
-two cancellations,
-\deviceproof{MatchedRaySupport}{Ray.localized_stress}
-gives a smooth symmetric tensor, its pointwise divergence
-and its support on the joining segments. The proof uses
-\deviceproof{MatchedRayDensity}{Ray.density_equation} and
-the endpoints in \deviceproof{MatchedRayEndpoints}{Ray.correction_div}.
-\residualproof{MatchedRayDomain}{Ray.solve_open} solves the
-symmetric divergence equation with compact support in any
-connected open neighbourhood of the load. The relative and
-derivative estimates for $S$ in Lemma~\ref{lem:smallstress}
-remain paper arguments.
+The twelve terms in
+\rayproof{MatchedRayComponents}{Ray.exchange_sum}
+transfer each patch load to a common interior ball. See
+\rayproof{MatchedRayTransfer}{Ray.transfer} and
+\rayproof{MatchedRayRoot}{Ray.root_relative} for the estimates
+and \residualproof{MatchedRayDomain}{Ray.solve_open} for the
+auxiliary divergence equation. The weighted ray argument gives
+\rayproof{MatchedRaySurface}{Ray.surface} and
+\rayproof{MatchedRayBalance}{Ray.small_stress}.
+The latter proves the two bounds on $S$ in reference coordinates.
+Finally \rayproof{MatchedRayLaunch}{Ray.smooth_family}
+gives \rayproof{MatchedLaunchStressInitial}{LaunchStress.Initial}
+with pointwise current, charge, momentum and stress balance
+on the device and both marked magnetic tori at launch.
 
-For fixed nonnegative scattering coefficients and a fixed
-relative bound on $S$,
-\resolvedproof{ResolvedFamily}{Resolved.family} and
-\resolvedproof{ResolvedShort}{Family.short} give one positive
-duration for all sufficiently large $w$ and all sufficiently
-large $\Lambda$ depending on $w$. Each admissible profile
-has a weak solution on that interval. The proof uses the
-uniform stopping estimate in
-\resolvedproof{ResolvedLifetime}{Resolved.lifetime} and
-passes to the limit in
-\resolvedproof{ResolvedSolution}{Run.weak}, including the
-energy identity with winding work. For $S=0$ see
-\resolvedproof{ResolvedShort}{Resolved.device_short}.
-Continuation to ten seconds with the smooth data and
-\eqref{eq:quarticsurface} remain paper arguments.
+\lead{Continuation from the same data.}
+\smoothproof{IsotropicCell}{Isotropic.reference}
+gives the homogeneous comparison with spherical symmetry
+and compact momentum support. The translated limits in
+\smoothproof{ResolvedRadial}{Resolved.radial_seed} and
+\smoothproof{ResolvedPhaseLimit}{Resolved.phase_limit}
+yield \smoothproof{ResolvedCells}{Family.limits}.
+The comparison includes the launch curl via
+\smoothproof{ResolvedCurrent}{Resolved.curl_uniform}
+and \smoothproof{ResolvedBulk}{Run.bulk}. The scan in
+\smoothproof{ResolvedScan}{Run.high_scan} again includes the
+two convolutions. The diagonal step in
+\smoothproof{ResolvedWidth}{Family.span} first keeps both
+width and length variable. The limit in
+\smoothproof{ResolvedSolution}{Run.weak} fixes both.
+\smoothproof{ResolvedTen}{Family.ten_seconds} allows every
+admissible correction, including zero. Force balance at launch
+requires the particular divergence equation above.
+
+\smoothproof{ResolvedDevice}{GraphMetric.smooth_current_device}
+gives one winding and wall for the two experiments, with separate
+initial data and solutions. For every device and every open
+neighbourhood of the faces,
+\smoothproof{ResolvedBalancedTen}{Resolved.ten_second_balanced}
+chooses the correcting stress family first. For two zones at
+the same $A_4$ and each $\varepsilon>0$ it fixes bounds covering
+both zones. For every choice of $\alpha_i\ge0$ there is $L_0$ such that
+for each stopping radius $L\ge L_0$ and each auxiliary aperture
+$F\ge\max(L,m_a+7000)$ the conclusion holds for all sufficiently
+large $w$, then all sufficiently large $\Lambda$ depending on $w$.
+The identifications in
+\smoothproof{ResolvedBalancedPulse}{BalancedPulse.matching}
+give the prescribed smooth density and magnetic self-field
+almost everywhere as the actual Cauchy data.
+
+The outer window $s(1+F^2-|p|^2)$ is one throughout the occupied
+ball. The fast window is precisely $\chi$ of \eqref{eq:source}.
+Thus \smoothproof{GateRaw}{Sensors.raw_eq} and
+\smoothproof{RetardedWhole}{GlobalDynamics.whole} give the six
+equations without the auxiliary window. In
+\smoothproof{ResolvedSolution}{Resolved.Solution} the energy
+balances use a continuous particle energy and include the total
+field with the winding. For the inverse-cube rates,
+\smoothproof{ResolvedTraces}{Solution.every} yields
+\smoothproof{EveryData}{Every.Traces} for this same solution.
+The kinetic identity then holds at every endpoint including
+$0$ and $10$. The short-time expansion \eqref{eq:quartic} and
+the surface limits \eqref{eq:quarticsurface} are manuscript
+arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
