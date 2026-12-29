@@ -990,6 +990,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionSpectrumExamples
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSensorDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingItoRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUncutFamily
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5468,3 +5469,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Represented.countable
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Ledger.ito_isometry
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Stability.Peak.KineticFamily.guarantees
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.core_solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.pulse_data
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Patch.balance_iff
