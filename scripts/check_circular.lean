@@ -1276,6 +1276,8 @@ import PlasmaLean.Design.CircularMovingGraphWallL2TangentNearby
 import PlasmaLean.Design.CircularMovingGraphWallLinearStressStable
 import PlasmaLean.Design.CircularMovingGraphWallL2AllTraces
 import PlasmaLean.Design.CircularMovingGraphRelMatchedSpatialTotal
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalWeight
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalMonotone
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6657,3 +6659,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.smooth_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.continuous_launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.spatial_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.withdrawal_identity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Control.carrier_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.burn_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.weight_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.weight_early
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.conversion_weight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.pressure_lag
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.rate_scaled
