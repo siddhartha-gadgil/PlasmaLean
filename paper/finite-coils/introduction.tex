@@ -1,36 +1,165 @@
 \section{The question and the results}\label{sec:intro}
 
-Here is a difficulty with using a magnetic field to hold a plasma
-away from a wall. Imagine a surface across which the pressure drops.
-If the field is tangent to the surface on both sides, the drop in
-pressure must be made up by a rise in magnetic pressure. There must
-then be an electric current in the surface. What if we want the
-total current going the long way round a toroidal plasma to be zero?
+Imagine cutting a toroidal tube by a small disc. Mark a point on
+the disc, follow a magnetic field line once the long way round
+the tube and mark the point at which it comes back. If the field
+lines are circles about the vertical axis, the two marks coincide.
+In a stellarator we would like the successive marks to go round
+the centre of the disc. Can we arrange this with coils outside the
+tube, even if no net electric current goes the long way round
+inside it?
 
-One could try to arrange for the current to go one way on part of
-the torus and the other way on the rest. There is a price. Consider
-a meridian, the short way round the tube. The difference of the two
-circulations of the field on this curve measures the net toroidal
-current. If the difference vanishes for every meridian, can the
-fields on the two sides point in different directions everywhere?
-These two directions will be needed to control the motion of the
-surface.
+Why should we want the marks to move? One hopes to keep a plasma
+hot enough for nuclear fusion away from the wall of its vessel.
+A charged particle gyrates about a magnetic field line. The centre
+of the gyration drifts. A drift which takes the particle towards
+the wall on one part of its journey can take it away from the wall
+on another. The idea of the stellarator, due to Spitzer
+\cite{Spitzer}, is to use the geometry of the field to bring about
+such compensation. The mean number of turns round the tube per
+circuit the long way is called the \emph{rotational transform}
+(Figure~\ref{fig:returns}).
+A tokamak uses a large toroidal current in the plasma to help
+produce this transform. In a stellarator one aims to obtain
+the transform from the coils \cite{Helander}.
 
-We use \emph{two} pressure drops. We put a small current on the
-first surface and the return current on the second. The field
-between them must now satisfy two conditions on each surface. It
-must be tangent, and its length there must be just right. Moreover,
-at the second surface it must be possible to continue with a field
-of zero meridional circulation. There is one more difficulty. In
-the usual construction one closes off a vacuum field by another
-current sheet. Can we do it with finitely many coils, leaving gaps
-between them?
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \pgfmathsetmacro{\turn}{sqrt(2)-1}
+ \begin{scope}[x=1.6cm,y=1.5cm]
+  \draw[inkblue!12] (0,0) grid[xstep=1.6cm,ystep=1.5cm] (4,2);
+  \draw[->] (0,0)--(4.35,0);
+  \draw[->] (0,0)--(0,2.22);
+  \node[anchor=west] at (.12,2.16) {Turns round the tube};
+  \foreach \s in {1,2} \node[anchor=east] at (0,\s) {$\s$};
+  \foreach \k in {0,...,4} {
+    \draw[inkblue!35,dashed] (\k,0)--(\k,{\k*\turn});
+    \node[below] at (\k,-.03) {$\k$};
+  }
+  \draw[inkblue,very thick] (0,0)--(4,{4*\turn});
+  \foreach \k in {0,...,4} \fill[rust] (\k,{\k*\turn}) circle (2pt);
+  \node at (2,-.54) {Circuits the long way};
+ \end{scope}
+ \begin{scope}[shift={(10.65,1.53)}]
+  \draw[inkblue!65,fill=inkblue!3] (0,0) circle (1.88);
+  \draw[pine,densely dashed] (0,0) circle (1.22);
+  \fill (0,0) circle (1pt);
+  \draw[inkblue!50] (0,0)--(1.22,0);
+  \draw[inkblue!50] (0,0)--({360*\turn}:1.22);
+  \draw[inkblue,->] (.68,0) arc(0:{360*\turn}:.68);
+  \foreach \k in {0,...,4} {
+    \fill[rust] ({360*\k*\turn}:1.22) circle (2pt);
+    \node at ({360*\k*\turn}:1.56) {$\k$};
+  }
+  \node at (0,-2.34) {Successive marks on the disc};
+ \end{scope}
+\end{tikzpicture}
+\caption{One field line in straight angular coordinates. On the
+left we count all the turns. On the disc we see only the fractional
+part of each count. We have drawn four circuits with transform
+$\sqrt{2}-1$ for illustration. The arrow goes from the direction of
+the first mark to that of the second.}\label{fig:returns}
+\end{figure}
 
-Figure~\ref{fig:section} shows the configuration. There are four
-distinguished tori inside the wall. Only two carry current. The
-other two are there to answer a different question. Can field lines
-wind round the tube as they go the long way round, even in a region
-where a meridian detects no current at all?
+There is a difficulty even if we succeed. A particle can turn
+back on reaching a region of stronger field. It may then retrace
+just the part of its journey on which the drift was unfavourable.
+Reversing the motion along the field need not reverse the drift.
+One way of controlling this drift is to ask for a symmetry of the
+\emph{strength} of the field in suitable coordinates. Such a
+symmetry gives a conserved quantity for the guiding centre to
+the order of the approximation \cite{Boozer,Jacobson}. This is
+one reason for the interest in \emph{quasisymmetry}.
+
+Can the coils give us both a nonzero rotational transform
+and exact quasisymmetry? Our answer in \cite{GP}
+was negative under a hypothesis on the vacuum region. In trying
+to get round this obstruction we were led to ask what happens
+when we put the plasma back into the tube.
+
+\Needspace{12\baselineskip}
+\subsection{What did the obstruction leave open?}
+
+Let $D$ be a connected open region containing
+the complement of a ball. Let $B\not\equiv0$ be a $C^2$ vacuum field in $D$,
+that is, $\curl B=\dv B=0$, with $B(x)=O(|x|^{-3})$ at infinity.
+Suppose that on some open ball in this region the field is
+\emph{weakly quasisymmetric}. This means that there are a nowhere
+zero $C^1$ vector field $\xi$ and a $C^2$ function $\psi$ there
+such that
+\[
+  \dv\xi=0,\qquad B\times\xi=-\nabla\psi,\qquad
+  \xi\cdot\nabla |B|=0 ,
+\]
+where $|B|$ is differentiable. We require these equations
+to hold exactly.
+
+Let the boundary of a smooth solid torus lie in $D$. Suppose
+$B$ is tangent and nowhere zero on this boundary. We proved
+in \cite{GP} that every field line on it closes. It goes once round a meridian or once round a preferred
+longitude, with no net turn in the other direction. If the whole
+solid torus lies in the region, only the latter is possible.
+Even a ball far from the torus suffices for this conclusion.
+In fact the local equations force a rotational symmetry about
+a line throughout $D$ and the field is perpendicular to the
+circles of rotation. The proof finds that line
+from the expansion of the field at infinity.
+
+One can seek very accurate approximate quasisymmetry
+\cite{LP}. We pursued a different question suggested in
+\cite[Section~6]{GP}. Which field should we follow when the plasma
+is at its operating pressure? Write
+\[
+                   B=H+B_{\mathrm{plasma}},
+\]
+where $H$ is the field of the coils. We shall leave gaps between
+the coils. With the coils alone there is a path from the
+core to infinity through the gaps, avoiding all currents. For $B$ one meets a current sheet on the way out of the
+core. A second sheet carries the return current. The two net
+toroidal currents cancel, so the circulation round a meridian
+just outside the plasma vanishes. The jumps in the field across the sheets remain.
+
+The vacuum component of the total field containing the core is
+therefore bounded. The exterior theorem no longer applies to it.
+This observation alone gives no symmetry. We set aside the
+symmetry condition and ask for two properties we can test directly. Can the total
+field have nested magnetic tori with irrational winding and
+zero enclosed current? Can the very same equilibrium resist
+displacements of its pressure surfaces? The first question
+concerns field lines and the second the plasma as an ideal
+fluid. The drift of a particle which turns back remains a
+separate question.
+
+\subsection{Why two pressure drops?}
+
+Suppose for a moment that the pressure drops to zero at a single
+surface. The magnetic field is tangent on both sides. Its magnetic
+pressure must rise to compensate, so the two traces differ and
+there is a current in the surface. Could this current go one way
+on part of the surface and return on the rest?
+
+Bend a small patch of the surface in a wave. Bending the field
+lines costs energy. A wave whose crests run along the field
+lines bends them very little. We would like the field on the
+other side of the surface to detect this wave. This suggests
+asking that the two field directions be independent at every
+point. We will see below that on a single sheet this is
+impossible if the net toroidal current vanishes.
+
+We therefore let the pressure fall in two steps. A small current
+$I$ goes the long way round on the inner sheet and a current
+$-I$ returns on the outer one. We have to find \emph{one} field
+in the intervening annulus which points in the right direction
+and has the right length on both its boundaries. Even if we
+can do this, can we get the exterior field from finitely many
+coils of positive thickness? And what is to stop the two sheets
+from moving together?
+
+Figure~\ref{fig:section} shows the four tori we shall construct.
+The two dashed curves are sections of the tori on which we follow
+field lines. The two solid curves inside the wall are sections of
+the sheets whose displacements we must control.
 
 \begin{figure}[ht]
 \centering
@@ -74,7 +203,7 @@ pressures. The dot represents a point of the reference circle.
 Both gaps have been exaggerated.}\label{fig:section}
 \end{figure}
 
-\subsection{The equilibrium}
+\subsection{Does zero current imply zero transform?}
 
 Write $\T=\R/(2\pi\Z)$. We take the reference circle to have radius
 one in the plane $z=0$ and use cylindrical coordinates $(R,\ph,z)$.
@@ -86,6 +215,14 @@ poloidal angle by $\arg(R-1+\ii z)$. The mean increase of a lift of
 this angle divided by the increase in azimuth along a field line is
 its \emph{rotational transform} $\iota$. We shall have coordinates in
 which the limit is immediate.
+
+There are two different experiments one can carry out on a
+magnetic torus. Follow a field line for many circuits to measure
+$\iota$. Or walk along a meridian $m$ and measure the circulation
+$\int_m B\cdot\dd x$. By Amp\`ere's law the latter divided by the
+permeability gives the enclosed current. The meridian stays at
+one azimuth. The field line samples all azimuths. We shall have
+zero circulation and nonzero transform on both inner tori.
 
 Let $D_1,D_2$ be open solid tori with $\overline D_1\subset D_2$.
 Write $\Sigma_j=\partial D_j$, with normal $n_j$ pointing out of
@@ -122,7 +259,7 @@ The signed \emph{net toroidal current} is the jump, outside minus
 inside, of the meridional circulation divided by $\mu$, with the
 positive toroidal direction determined by the measuring loop.
 
-Here is the obstruction in the first question. On a single torus
+Here is the obstruction to using one pressure drop. On a single torus
 let $\alpha,\beta$ be the restrictions of the two closed field
 one-forms. The inner meridional period is zero by Stokes' theorem
 in the solid torus. If the net current vanishes, the outer period
@@ -134,6 +271,9 @@ exact forms, whence
 If the two traces were independent everywhere the integrand would
 have constant strict sign. It is precisely the period of the field
 in the annulus which removes this obstruction.
+
+\Needspace{9\baselineskip}
+\subsection{What can be prescribed?}
 
 \begin{theorem}[Finite coils and a fixed wall]\label{thm:main}
 Prescribe
@@ -182,6 +322,14 @@ and every $\gamma>0$ the unforced linearized evolution satisfies
 Theorem~\ref{thm:flow} for all real times.
 \end{enumerate}
 \end{theorem}
+
+To return to our disc, on either of the two inner tori the
+successive marks are dense on a closed curve. A field line
+starting between the tori cannot cross either one, by uniqueness
+of the field line through a point on the torus. All these
+assertions refer to the total field after the pressure surfaces
+and coil currents have been found. We make no corresponding
+assertion about the field of the coils alone.
 
 The parameters in this theorem concern a configuration in fixed
 units. There is no lower bound here on coil thickness, clearance,

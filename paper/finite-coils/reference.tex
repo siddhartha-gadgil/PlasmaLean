@@ -1,7 +1,13 @@
 \section{A small current and its return}\label{sec:reference}
 
-We begin with the analytic result on which our construction depends.
-It is useful to state it with the order of its quantifiers. We mark
+Let us work from the inside out. We want a field with winding in
+the core, a field with a small meridional period in the annulus,
+and a field with zero meridional period just outside the plasma.
+For now we need this last field only on a collar. Extending it to
+the coils is a different problem. We shall also need to bring the
+second sheet close to the first while keeping the first sheet and
+both its fields fixed. Here is the analytic result in the order
+in which we shall use its choices. We mark
 reference surfaces and fields with a superscript $*$ until the coils
 have been chosen. A straight parametrization for $Y$ is an embedding
 $S$ of $\T^2$ such that
@@ -74,6 +80,14 @@ on which one can solve the analytic equations contains gaps.
 
 \subsection{Where the twist comes from}
 
+In \eqref{eq:polynomial} both terms integrate to zero round a
+meridian. How can this field turn a line round the magnetic axis?
+At each azimuth the part of the transverse linearization coming
+from the potential is symmetric. Its principal directions rotate
+as the azimuth changes. Following the line through these successive
+strains produces a rotation in the return map. We describe the
+choice of the polynomial which makes this happen.
+
 Let $r=R-1$ and $h=2-\cos\ph$. The first terms of the Cauchy data
 of $P_*$ on the plane $z=0$ are
 \begin{align*}
@@ -142,6 +156,14 @@ $1/3$ for sufficiently small $s$. We choose the section for the
 first sheet and then two sections on smaller scales.
 
 \subsection{Two unknown periods for one pressure equation}
+
+How do we balance the drop in pressure from $p$ to $q$?
+The pressure equation prescribes a squared length. Tangency
+and the vacuum equations require the trace to be a closed
+one-form on the surface. Its two periods allow us to adjust
+the direction as well as the length. We must keep track of the
+short period, since it is exactly this period that we have to
+remove at the next surface.
 
 Divide the field by $\ell$. On an analytic torus with labels
 $(x,u)$ let $g$ denote the induced metric, $e$ the square of
@@ -306,7 +328,7 @@ dyadic intervals proves the assertion. At every retained root
 the interpolation agrees with the solution.
 \end{proof}
 
-\subsection{Separating the sheets without losing the zero}
+\subsection{Separating the sheets while cancelling the current}
 
 At first put both jumps on $\Sigma_1^*$. Set
 \[

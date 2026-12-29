@@ -1,6 +1,12 @@
-# An ideal energy minimum for a plasma with finitely many circular coils
+# A stellarator model with finite coils and an ideal energy minimum
 
 [Read the article](main.pdf) · [LaTeX source](main.tex) · [Publication plan](../publication-plan.md)
+
+The starting point is the [Gadgil–Pingali obstruction](https://hexagonmath.org/2612.04185v1)
+to exact quasisymmetry and twist in exterior vacuum. We follow the
+total field after introducing two pressure jumps. The construction
+gives winding and an ideal energy minimum while leaving guiding-centre
+transport open.
 
 This is an AI-assisted working draft awaiting independent mathematical review
 and author approval. The author, affiliation, email and PDF author lines follow
@@ -12,7 +18,7 @@ the verified proofs.
 
 | Source | Question |
 | --- | --- |
-| [Introduction](introduction.tex) | Why are two pressure surfaces useful, and what can be prescribed? |
+| [Introduction](introduction.tex) | What does exterior rigidity rule out, and why use two pressure surfaces? |
 | [Reference fields](reference.tex) | How are the signed periods, nested tori and field directions obtained? |
 | [Winding and correction](coil-correction.tex) | Why can the coils have positive thickness while both pressure equations hold exactly? |
 | [Conducting wall](wall.tex) | Which boundary conditions and estimates control normal displacements? |

@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{mathtools,amssymb,booktabs,enumitem,microtype}
-\usepackage[a4paper,textwidth=156mm,textheight=242mm,centering,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[a4paper,textwidth=156mm,textheight=245mm,centering,headheight=14pt,headsep=13pt]{geometry}
 \usepackage{xcolor,xurl,tikz,needspace}
 \usetikzlibrary{arrows.meta,calc}
 \definecolor{inkblue}{RGB}{25,60,103}
@@ -12,7 +12,7 @@
 \usepackage[colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
   bookmarksnumbered=true,pdfencoding=auto,psdextra,
   pdfauthor={Siddhartha Gadgil and Vamsi Pritham Pingali},
-  pdftitle={An ideal energy minimum for a plasma with finitely many circular coils}]{hyperref}
+  pdftitle={A stellarator model with finite coils and an ideal energy minimum}]{hyperref}
 \urlstyle{tt}
 \input glyphtounicode
 \pdfgentounicode=1
@@ -73,7 +73,7 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 
-\title[An ideal energy minimum with circular coils]{An ideal energy minimum for a plasma\\ with finitely many circular coils}
+\title[An energy minimum in a stellarator model]{A stellarator model with finite coils\\ and an ideal energy minimum}
 \author{Siddhartha Gadgil}
 \address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India, and Emergence Research, Bangalore, India}
 \email{gadgil@iisc.ac.in}
@@ -87,26 +87,27 @@ See Section~\ref{sec:proofs} for the use of AI and the scope of formal verificat
 \date{}
 \begin{document}
 \begin{abstract}
-Can finitely many coils sustain a toroidal plasma with a pressure
-drop, no net toroidal plasma current and a restoring force when
-the pressure surfaces move?
+In a stellarator one wants magnetic field lines to wind round a
+tube as they travel the long way round it. In earlier work we
+found an obstruction to obtaining this winding together with
+exact quasisymmetry in the exterior vacuum field of the coils.
+What can we retain if we ask directly for winding and for
+stability of a plasma at positive pressure?
 
-We construct a weak equilibrium with two prescribed positive
-pressures. The current in the plasma is carried by two sheets.
-Their net toroidal currents are opposite, nonzero and as small as
-we please. The external currents flow in disjoint tubes of positive
-thickness about circles. In the core there are two strictly nested
-analytic magnetic tori. On each, the field lines wind irrationally
-round the torus.
+We construct an equilibrium with two prescribed pressure drops.
+A small toroidal current on one surface returns on the other.
+The net toroidal plasma current is zero. Finitely many circular
+coils of positive thickness suffice. In the core the total
+field has two nested analytic magnetic tori with irrational
+rotational transforms of absolute value at least $1/3$.
 
-We put a fixed perfectly conducting wall close to the plasma.
-With the fluxes fixed we prove a local minimum of the exact
-potential energy for finite normal graphs of both sheets. The
-unforced linearized ideal equations have a unique global evolution
-for every initial displacement of finite energy and every square
-integrable initial velocity. The energy controls a half derivative
-of each normal displacement. It allows tangential slip and does
-not bound the full displacement for all time.
+We choose a fixed conducting wall. Moving either pressure
+surface costs energy, even when both are free to move. We prove
+a local minimum of the exact ideal potential energy for finite
+normal graphs and construct the global unforced linearized
+evolution. Its conserved energy controls half a derivative of
+each normal displacement. We impose no quasisymmetry and make
+no estimate of particle transport.
 \end{abstract}
 \maketitle
 

@@ -2,7 +2,7 @@
 
 [Read the PDF](circular-stellarator.pdf) · [Main LaTeX source](circular-stellarator.tex) · [Formal statements and reproduction notes](../notes/theory/circular-formalization.md)
 
-[Two articles, journal choices and local audit](publication-plan.md)
+[Paper A · A stellarator model with finite coils and an ideal energy minimum](finite-coils/main.pdf) · [Paper B · Kinetic–Maxwell pulse](kinetic-pulse/main.pdf) · [Publication plan and local audit](publication-plan.md)
 
 ## Which claims have Lean proofs?
 
