@@ -1024,6 +1024,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftWork
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftExtend
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftJoin
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointContact
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5598,3 +5599,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.from_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.exists_cut
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.joined_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Participants.conserved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Participants.contact
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.event_count
