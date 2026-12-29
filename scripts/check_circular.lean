@@ -1319,6 +1319,7 @@ import PlasmaLean.Design.CircularMovingGraphRelIsotropicCoupled
 import PlasmaLean.Design.CircularMovingGraphRelIsotropicReference
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayRoot
 import PlasmaLean.Design.CircularMovingGraphRelResolvedContinuation
+import PlasmaLean.Design.CircularMovingGraphRelIsotropicCell
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6913,3 +6914,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Prior.full
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Family.span
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Family.continuation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.Track.six
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.of_windows
