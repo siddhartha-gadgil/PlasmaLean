@@ -1114,6 +1114,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchStrain
 import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxThin
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorWall
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartPhysical
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorBand
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5911,3 +5913,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.small_edge
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.similarity
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.necessary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.compensated_alpha
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.band
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.launch

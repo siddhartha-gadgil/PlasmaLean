@@ -10411,6 +10411,12 @@ The [necessary inequality](https://github.com/siddhartha-gadgil/PlasmaLean/blob/
 
 The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 67,079 project declarations across 8,028 modules.
 
+### 29 December 2026 — Prove the conditional conversion intensity on completed fast-helium histories
+
+On [completed histories](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartPhysical.lean) the measured conversion indicator has the compensator given by the actual segment exposures. Identifying the interpolated physical filtration is separate. The [inner return bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphRelEinsteinAnchorBand.lean) show why an alternative proof of the first jump will also be needed in the moderate amplitude window.
+
+The targeted rebuild checked 14 modules with warnings treated as errors. The axiom audit passed for 67,186 project declarations across 8,042 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
