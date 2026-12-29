@@ -1369,6 +1369,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularStatic
 import PlasmaLean.Design.CircularMovingGraphRelResolvedExitMarked
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetComparison
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularCompare
+import PlasmaLean.Design.CircularMovingGraphRelResolvedExitHeatTen
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7176,3 +7177,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.dense_annulus
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.Annular.jump_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.reference_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_thermal_exits
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.SurfaceExit.first_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.SurfaceExit.reading_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.heatOut_le
