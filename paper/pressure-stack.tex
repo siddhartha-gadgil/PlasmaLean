@@ -4831,6 +4831,26 @@ which cancels across both sheets
 \lean{MovingGraphWallFiniteEvolutionRestJump}{Rest.jumps},
 \lean{MovingGraphWallFiniteEvolutionRest}{Rest.solution}).
 
+There are also smooth velocity data of arbitrarily small positive
+kinetic energy with nonzero velocity and divergence at an interior
+core point $x$. Take $V(y)=a\chi(y)(y-x+e_1)$ for small $a>0$
+and a smooth core bump $\chi$ equal to one near $x$. If a $C^2$
+material motion from the identity realizes $V$ at launch,
+remains fixed off a compact subset of a core patch and
+satisfies the local balance and orientation conditions there,
+it combines with the resting shell and gap to solve the full ideal
+equations. Indeed the change in stress and inertial work is supported
+inside the patch, so a cutoff reduces every test to a local one.
+The same argument allows independent patches in both cells.
+For all small $t>0$ the particle at $x$ travels more than
+$t|V(x)|/2$ from $x$ and its density changes, since the initial
+Jacobian derivative is $\operatorname{div}V(x)$. Existence of
+the interior motion remains open
+(\lean{MovingGraphWallFiniteEvolutionInteriorCells}{Interior.Cell},
+\lean{MovingGraphWallFiniteEvolutionInteriorTests}{Patch.compare},
+\lean{MovingGraphWallFiniteEvolutionInteriorGlue}{Interior.solution},
+\lean{MovingGraphWallFiniteEvolutionInteriorLaunch}{Interior.pulse_data}).
+
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
 starting with all three maps equal to the identity. Write $E_{\rm kin}(t)$
@@ -5954,6 +5974,26 @@ See \lean{MovingGraphRelSpatialStabilityStartup}{Stability.startup},
 \lean{MovingGraphRelSpatialStabilityRelease}{Stability.target_strict},
 \lean{MovingGraphRelSpatialStabilityAbsorbed}{Yield.absorbed} and
 \lean{MovingGraphRelSpatialStabilityRobust}{GraphMetric.ten_second_neutral_gain}.
+
+These whole-region estimates have a stronger uniformity for
+\emph{existing} complete runs. Fix the device, fit, profiles,
+charge scale and $L>P_0$. Allow arbitrary original sensors and
+measurable radial rates with $0\le\nu_i(r)\le M_i/r^3$ for
+$0<r<L+1$, without a common bound on the $M_i$. The constants
+$K,M,C$ above and, for any yield tolerance, the smallness and
+dilation thresholds for the release and gain estimates work for
+every such run and every kinetic trace. Indeed a complete run
+includes the uncut equations and energy identity as well as the
+approximating sequence. Recover a radial sensor covering $L$
+on that sequence (p.~\pageref{sensorrestore}) and apply the same
+comparison with the radial reference profiles. Metered runs
+also admit common survey geometry, though the survey thresholds
+may depend on the rate law. This does not establish existence
+for general rates
+(\lean{MovingGraphRelRetardedCompleteRun}{CompleteRun},
+\lean{MovingGraphRelSpatialStabilityPeakUncutEstimate}{Preset.uncut_estimate},
+\lean{MovingGraphRelSpatialStabilityPeakUncutAccuracy}{Peak.Guaranteed},
+\lean{MovingGraphRelSpatialStabilityPeakUncutFamily}{KineticFamily.guarantees}).
 
 \smallskip\noindent
 \textit{Measured gain.}\label{neutralrecords}
@@ -7480,6 +7520,30 @@ Brownian motion
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeAxis}{momentum_ito},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeTensor}{diffusion_tensor}).
 
+In fact $N$ drives every kinetic test martingale. Choose
+continuous $G$ with $\Omega_j f=G\cdot\Omega_j p$ for each $j$,
+using momentum gradients on the generators and linearity.
+On the uniform mesh $\pi_n(t)$ of step $1/(n+1)$ clipped at $t$,
+\[
+ \sum_{(a,b]\in\pi_n(t)}G(Y_a)\cdot(N_b-N_a)
+ \longrightarrow M^f_t-M^f_0 .
+\]
+Convergence holds in mean square uniformly in $t$, and the
+supremum in time of the error tends to zero in outer measure.
+Indeed conditional covariance and orthogonality give the mean
+square error as the active occupation integral up to $t$ of
+$2\nu_i\sum_j|[G(Y_s)-G(Y_a)]\cdot\Omega_j p_s|^2$ on the mesh
+cells. Continuity, compact support and integrability of the
+momentum covariance give dominated convergence. Apply the
+martingale maximal inequality to the error. For any prescribed
+countable family one can choose gradients and a single subsequence
+giving almost sure uniform convergence in time for each test
+(\lean{MovingGraphRelSpatialGrossTreeCouplingItoGradient}{angular_gradient},
+\lean{MovingGraphRelSpatialGrossTreeCouplingItoSum}{Ledger.ito_isometry},
+\lean{MovingGraphRelSpatialGrossTreeCouplingItoMaximal}{maximal_bound},
+\lean{MovingGraphRelSpatialGrossTreeCouplingItoLaw}{Represented.countable},
+\lean{MovingGraphRelSpatialGrossTreeCouplingItoRecord}{Record.kinetic_representation}).
+
 If $\Gamma(f,f)=0$, continuity gives $M^f_t=M^f_0$ for all
 times almost surely. This proves the position and signed work
 identities above, and for $\alpha_i=0$ gives absolute continuity
@@ -8463,6 +8527,27 @@ same tolerances for every larger physical radius
 (\lean{MovingGraphRelSpatialStabilityPeakApertureMeter}{RateReadings.aperture},
 \lean{MovingGraphRelSpatialStabilityPeakApertureReindex}{RateReadings.reindex},
 \lean{MovingGraphRelSpatialStabilityPeakApertureWitness}{RateWitnesses.aperture}).
+
+\emph{A priori readings.}\label{sensorrestore}
+For these inverse-cube rates the work, support and current bounds
+apply to \emph{every} metered run in the stated range, whatever its
+original sensor. This requires the complete approximation and
+trace data, exact bulk outside the two $13$ light-second collars
+and the certified SI system. Each stopped approximant satisfies
+the uncut law. Its support makes the gain agree with that for the
+large radius $F$. Restore this sensor on a tail without changing
+the limit or the measured cells. The work estimate then recovers
+the bound $A$. On this same history every radial sensor of radius
+at least $D$ gives the uncut counts, mean, gate, fast alpha count,
+deposition, removal, loss and reaction law almost everywhere in
+space at each time, and satisfies both global dynamics and energy
+balance
+(\lean{MovingGraphRelSpatialMeter}{MeteredRun},
+\lean{MovingGraphRelSpatialStabilityPeakSensorGain}{recover_gain},
+\lean{MovingGraphRelSpatialStabilityPeakSensorRestore}{CompleteRun.restore},
+\lean{MovingGraphRelSpatialStabilityPeakSensorControl}{RateControl.intrinsic},
+\lean{MovingGraphRelSpatialStabilityPeakSensorExact}{RateReadings.exact},
+\lean{MovingGraphRelSpatialStabilityPeakSensorFamily}{Peak.UncutReadings}).
 
 \emph{A local estimate with positive charged scattering.}
 For continuity of the kinetic readings we need a different
