@@ -624,6 +624,131 @@ The pointwise homogeneous diagnostics below apply to this
 preparation only where a strict backward cone lies inside an
 unchanged homogeneous launch region.
 
+\subsection{Which particles reach a magnetic surface?}\label{sec:contacts}
+
+Use the smooth launch of Theorem~\ref{thm:matched} and the
+thermal histories in Section~\ref{sec:proofs}. Each species
+has a finite measure $\mathsf P_i$ on paths with an active
+interval. A path begins at launch or a gain event and ends
+at removal or at ten seconds. The phase measure of the active
+paths at each time is the measured one. We use a single law
+per species for all the tests below. All positions and fields
+in this subsection are in SI units.
+
+\lead{Exit counts and carried energy.}
+Let $U$ be either marked cell or an interior ball as in
+\eqref{eq:area}. On the full interval call a path an exiting
+path if for some active $a<b$ it is in $U$ at $a$ and
+outside $U$ at $b$, allowing $X(b)\in\pa U$. Write $W_i^\to$
+for the supremum of $jK_i(p(a))$ over these pairs, zero if
+there are none. On the way to the first boundary point after
+$a$ this energy is constant. Indeed the electric field is zero
+and the angular diffusion preserves speed. Thus $W_i^\to$ charges
+at most one exit per path, taking the largest energy if there
+are several. Then
+\begin{equation}\label{eq:heatpassage}
+ \mathsf P_i^*(\text{exiting paths})\le G_{i,1}^+,\qquad
+ \int W_i^\to\,\dd\mathsf P_i\le G_{i,jK_i}^+ .
+\end{equation}
+Consequently a two-way cap on particles or thermal joules
+gives half that cap for these exit tests, also after summing
+the energy over $\mathcal I_h$.
+
+To see this, take signed distance $r$ from $\pa U$, positive
+outside. In \eqref{eq:exitflux} replace the radial cutoff by
+a smooth rise from zero to one over $-\delta<r<0$. The same
+argument applies, now with the areas of the inner parallel
+surfaces tending to $|\pa U|$. For the energy estimate multiply
+the integrand along the path by $jK_i(p(t))$. Each admissible
+pair gives a lower bound $jK_i(p(a))$ for the liminf, so one
+may take the supremum before applying Fatou's lemma.
+
+For clarity about measurability, first use strict departures
+to the exterior of $\overline U$. Rational endpoints suffice
+by continuity. Almost surely every contact from inside admits
+such a departure after the same starting time. Indeed terminal
+positions have zero mass on the boundary by the volume densities
+of removals and final stock. At an interior contact with the
+path locally in $\overline U$, differentiability of $X$ gives
+$\dot r=0$. For every $\eta>0$ and all sufficiently small
+$\delta$ such a path spends at least time $\delta$ in
+$|r|<\eta\delta$. By the active marginals the integral of this
+occupation time is $O(\eta\delta)$. Divide by $\delta$, use
+Fatou and send $\eta$ to zero. This argument is for each fixed
+surface. No common exceptional set of paths over all balls is
+needed.
+
+\lead{Magnetic restriction on the starting positions.}
+Fix a fuel species or the electrons and assume $\alpha_i=0$.
+The other rates may be positive. Use either marked reference cell $V$
+and write $y=X/\ell$. In a fixed reference collar of $\pa V$
+the magnetic field $\mathcal B(y)$ in tesla is stationary,
+nonzero and tangent on $\pa V$. The collar lies in the protected
+core for sufficiently thin reference supports of the launch
+correction and sufficiently large $\ell$ at each fixed $w$.
+Choose a regular defining function $h$ there. Put
+\[
+ K=\frac{\mathcal B\times\nabla h}{|\mathcal B|^2},\qquad
+ Q_i=\frac{c_0e_0}{j}\frac{q_i}{q_*}.
+\]
+One can take $|K|\le A$, $\|DK\|\le C$ and
+$|\mathcal B\cdot\nabla h|\le G|\mathcal B||h|$ by
+smoothness and tangency. On the collar boundary let
+$|h|\ge\delta_0>0$. In the collar $|\{|h|\le s\}|\le M s$
+for all small $s>0$ by normal coordinates.
+
+\begin{proposition}\label{prop:visitors}
+Let $P$ bound $|p|$ on the support of the homogeneous phase
+measures of species $i$ throughout the pulse. For any
+$L>2AP/|Q_i|$ and sufficiently large $\ell$, almost every
+active path reaching $\ell\pa V$ has stayed in
+$|h(y)|\le L/\ell$ from its start to contact. In particular
+\begin{equation}\label{eq:visitors}
+ \frac{\mathsf P_i^*(\text{active at zero and reaching }\ell\pa V)}
+ {M_i(0,\ell V)}\le \frac{ML}{\ell|V|}.
+\end{equation}
+The numerator includes visitors from either side and counts
+each path once.
+\end{proposition}
+
+\begin{proof}
+The uniform momentum bound in the collar follows along the
+paths by applying the marginal identity at rational times and
+using continuity on each active interval of positive length.
+For zero duration the assertion at contact is immediate.
+Write $V_i=\dot X$. The Lorentz equation there is
+$\dot p=Q_i V_i\times\mathcal B$. Hence
+\[
+ \frac{\dd}{\dd t}\left(h(y)+
+   \frac{p\cdot K(y)}{Q_i\ell}\right)
+ =\frac{(V_i\cdot\mathcal B)(\mathcal B\cdot\nabla h)}
+        {\ell|\mathcal B|^2}
+  +\frac{p\cdot DK(y)V_i}{Q_i\ell^2}.
+\]
+Integrate backwards from a contact. The two endpoint terms
+from $p\cdot K$ cost at most $2PA/(|Q_i|\ell)$. Gronwall's
+inequality over any portion of duration at most $T=10\,\mathrm s$
+in the collar gives
+\[
+ |h(y)|\le \frac{P}{|Q_i|\ell}
+ \left(2A+C\frac{c_0 T}{\ell}\right)\exp(Gc_0 T/\ell).
+\]
+At large $\ell$ this is below $L/\ell<\delta_0$, so a last
+entry through the collar boundary is impossible. The uniform
+initial density on the strip gives \eqref{eq:visitors}.
+\end{proof}
+
+For example, take $h$ to be signed distance and suppose
+$|\mathcal B|\ge1\,\mathrm T$ on the mark. By thinning the
+collar we can take $A$ arbitrarily close to
+$1\,\mathrm T^{-1}$ from above. With $P=190$ for electrons,
+the limiting offset in metres is at most
+$380/(c_0 e_0/j)<1.27\times10^{-3}$. Thus an initial distance
+of at most $1.27$ mm is necessary at sufficiently large size.
+This conditional bound concerns active histories without
+angular scattering. The size threshold still uses causal
+separation to keep the fields in the collar undisturbed.
+
 \subsection{An initially quartic electric energy}
 
 The matched current makes the initial electric derivative
@@ -633,12 +758,15 @@ closure of the gradients in $L^2(\R^3)$.
 
 \begin{proposition}\label{prop:quartic}
 At fixed scale the solution of Theorem~\ref{thm:matched}
-satisfies, in $L^2_x$,
+satisfies, in $L^2_x$ as $t\downarrow0$,
 \begin{equation}\label{eq:quartic}
  J(t)=J(0)+tJ_1+o(t),\qquad
  (E(t),b(t)-b^w_\Lambda)=-\tfrac12 t^2(J_1,0)+o(t^2).
 \end{equation}
-Thus the electric energy in joules starts as
+Here $J(0)$ is the launch moment. The Maxwell source for
+$t>0$ is taken in a representative up to a null set of times.
+The field expansion holds without exceptional times, as does
+the expansion of the electric energy in joules,
 $P_*c_0^3 t^4\|J_1\|_2^2/8+o(t^4)$.
 \end{proposition}
 
@@ -720,8 +848,14 @@ Hence
  \|u_j(t)-t\psi\|_2
  \le t\big(\|h^0-\psi\|_2+\sup_{s\le t}\|h_j(s)-h^0\|_2+C_\psi t\big).
 \]
-Pass to the weak limit on the slice, using strong convergence
-of $g_{\gamma_j}(t)$ by the eigenvalue formulas. Divide by $t$,
+Pass to the weak limit on the slices of convergence, using
+strong convergence of $g_{\gamma_j}(t)$ by the eigenvalue
+formulas. A countable dense sequence of tests approximating
+$h^0$ suffices, so we can use one full measure set of times.
+On the exceptional set we may set the phase representative
+for this estimate equal to the displayed terms on the right
+of \eqref{eq:angulartrace}, without changing the measured
+slice data. Divide by $t$,
 send $t$ to zero, then approximate $h^0$ in $L^2$ by such
 $\psi$. This proves \eqref{eq:angulartrace}.
 
@@ -734,7 +868,9 @@ Dominated convergence gives
  J_1=\sum_i q_i\int v_i\big(h_i^0-2\nu_i g_{i,1}\big)\,\dd p .
 \end{equation}
 Subtract the stationary Maxwell solution with prescribed
-current $J(0)=\curl b^w_\Lambda$. Duhamel's formula with
+current $J(0)=\curl b^w_\Lambda$. The representative at
+exceptional times has no effect on the time integral.
+Duhamel's formula with
 $J(s)-J(0)$ and strong continuity on $(J_1,0)$ give the
 second expansion of \eqref{eq:quartic}.
 
