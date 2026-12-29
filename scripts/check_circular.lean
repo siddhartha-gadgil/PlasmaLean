@@ -1303,6 +1303,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalancePair
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayWeak
 import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
 import PlasmaLean.Design.CircularMovingGraphAuditChoice
+import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceDivergence
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6839,3 +6840,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.slope
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.zero_period
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.choice
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Profiles.tubes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Tubes.full
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Tubes.extension
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.row_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Tubes.divergence
