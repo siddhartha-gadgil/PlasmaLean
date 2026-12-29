@@ -1137,6 +1137,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteLaunch
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteProtected
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteScan
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6014,3 +6015,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.finite_balanced
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.sufficient_jet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.prescribe_modes
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.sheet_tradeoff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.sheet_cost
