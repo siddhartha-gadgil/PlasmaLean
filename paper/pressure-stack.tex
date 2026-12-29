@@ -5432,87 +5432,73 @@ the local shell balance above
 \lean{MovingGraphWallFiniteEvolutionHomologyJumpLimit}{Thin.inertia},
 \lean{MovingGraphWallFiniteEvolutionHomologyJumpSlice}{Homology.solve_iff}).
 
-\emph{Why the outer sheet cannot dilate in the same way.}\label{outerradial}
-Let $\mu>0$, $p>q\ge0$ and $\gamma>1$. In a $C^2$ ideal
-solution on a connected interval from launch, suppose the
-shell map equals $x\mapsto r(t)x$ in a one-sided collar of
-$\partial O$ at every time. Then $r=1$ throughout. The collar
-may vary and the vacuum map has only the usual conditions for
-a solution with fixed wall
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterFaces}{Outer.Radial},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterRigidity}{Outer.rigid}).
-
-For small $s$ take $R_s=\mathrm{id}+sV$ with $V(x)=x$ on
-$\overline O$, cut off inside $W$. From the potential energy
-of $R_s$ at the auxiliary exponent $4/3$, with the vacuum at
-its minimum, subtract $\mu q|O|h(s)$, where
-$h(s)=2[(1+s)^3-1+3((1+s)^{-1}-1)]$. The resulting function
-$F$ satisfies
+\emph{Rigidity at the outer sheet.}\label{outerradial}
+Let $\mu\ge0$, $p\ge q\ge0$ and $\gamma>1$. In a $C^2$ ideal
+solution with fixed wall on a connected interval from launch,
+suppose the shell map $P$ takes the form $x\mapsto r(t)x+c(t)$
+on $\partial O$ at each time. Write $d=(r-1,c)$ with the
+maximum norm, $J=\det DP$ and $V_n=\dot P\cdot N$ for the
+inward reference normal $N$. If $d(t)\ne0$, then at some time
+strictly between $0$ and $t$, at some boundary label,
 \[
- F(s)-F(0)\ge\mu(p-q)|D|s^2 .
+ r>0,\qquad (J-r^3)tV_n>0 .
 \]
-Indeed the remaining compression term is $\mu(p-q)|D|h(s)$
-with $h(s)\ge4s^2$. The magnetic and surface estimates above
-cost at most a cubic error
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterPotential}{Outer.realize},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLower}{Outer.lower}).
+In particular $J=r^3$ on the sheet throughout forces $d=0$,
+even with transverse shear
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterNecessary}{Affine.necessary},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterNecessary}{Affine.rigid_jacobian}).
 
-Read $r$ at a nonzero shell boundary label. It is $C^2$ and
-starts at one. Up to a time $t$ while $r$ stays close to one,
-compose the gap map at $u$ between $0$ and $t$ with
-$R_{r(t)/r(u)-1}$, choosing $V$ equal to the identity on a
-slightly larger set. The sheet image stays $r(t)\partial O$
-by equality of the shell images. This gives a homotopy from
-$R_{r(t)-1}$ to the actual gap map inside the same physical gap.
-For every closed test the two pullbacks differ by an exact form
-with primitive zero at the wall. Pairing against the launch
-flux gives identical moments and hence the same minimizing field
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterMotion}{Outer.track},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterPeriod}{Track.period},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrack}{Track.static}).
-
-Put $s=r(t)-1$. Test with the spatial velocity of $R_s$,
-$V\circ R_s^{-1}$ in the gap and with the shrinking collar
-tests above on the shell, now of trace $x$ at $rx$. Inertia
-again vanishes in the limit. At rest this trace gives the
-virial of both plasma cells, since subtracting the collar
-test from the dilation gives zero outer trace. Thus the
-vacuum variation and the scaled virial cancel up to the gas
-pressure correction. Differentiating the reduced energy gives
-\[
- F'(s)=6\mu q|O|r^2(r^{-3\gamma}-1),\qquad sF'(s)\le0
-\]
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterStatic}{Outer.surface_work},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterRate}{Outer.region_rate}).
-Yet $F(s)>F(0)$ for small $s\ne0$, requiring $uF'(u)>0$ at
-some intermediate $u$. Continuity forces passage through this
-scale before any exit, a contradiction
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterSlope}{Outer.initial_segment}).
-
-Consequently the gap stays fixed and its minimizing field equals
-the launch field almost everywhere. The shell deformation gradient
-on the sheet is the identity by continuity, fixing both density
-and magnetic trace. On a nontrivial time interval the velocity,
-its spatial derivative and the acceleration there vanish
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterVacuum}{Outer.vacuum_rigid},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace_rates}).
-
-For simultaneous translations and dilations there is also an
-energy estimate. Use $x\mapsto(1+s)x+c$ on $\overline O$,
-cutting off the displacement inside $W$. In $F$ above use this
-map and add back the compression energy of the uniform pressure
-$q$ at exponent $\gamma$. The resulting potential increases by
-at least $m\max(|s|,|c|)^2$ for small $(s,c)$, with $m>0$.
-Indeed $sx+c$ cannot be everywhere tangent to the outer torus
-unless zero. For $s\ne0$ differentiate $|sx+c|^2$ along that
-vector at a maximum. For $s=0$ use $c\cdot x$. Compactness on
-the parameter unit sphere then gives a positive quadratic bound
-from the outer normal term, absorbing the cubic error.
-This controls the comparison potential alone
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterComparison}{Affine.comparison},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterCost}{Affine.coercive},
+Two distinct labels recover $d$ as a $C^2$ function starting
+at zero. For small $d$ compare with $R_t(x)=r(t)x+c(t)$ near
+$\overline O$, cutting off the displacement inside $W$. In its
+potential with minimizing vacuum, use exponent $4/3$ for the
+pressure excess $p-q$ on $D$ and the true exponent $\gamma$
+for pressure $q$ on $O$. The resulting $F$ satisfies
+$F(t)-F(0)\ge m\|d(t)\|^2$ for some $m>0$.
+Indeed $(r-1)x+c$ cannot be everywhere tangent unless zero.
+For $r\ne1$ differentiate its squared norm along that vector at
+a maximum. For $r=1$ use $c\cdot x$. Compactness on the parameter
+unit sphere gives a positive quadratic bound from the outer
+normal term, absorbing the cubic error. Both compression costs
+are nonnegative
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterPotentialPath}{Affine.potential},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterCoercive}{Affine.lower}).
+
+For the actual gap map $G_u$, the maps $R_t R_u^{-1}G_u$,
+$u$ between $0$ and $t$, join $R_t$ to $G_t$ inside the same
+physical gap by equality of the sheet images. Pullbacks of
+closed tests differ by exact forms with primitive zero at the
+wall, giving the same minimizing field
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterTransfer}{Affine.tracking},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrack}{Track.static}).
+On tangent vectors $DP=rI$, hence $\operatorname{cof}(DP)N=r^2N$.
+For launch shell field $B_0$ the Piola traction is
+$-\mathcal L_x(J)N$, where
+$\mathcal L_x(J)=r^2[(r/J)^2|B_0(x)|^2/2+\mu qJ^{-\gamma}]$.
+Test with the comparison velocity in the gap and matching
+shrinking collar tests in the shell. Inertia vanishes in the
+limit. Subtracting the resulting boundary work from the
+comparison work in the Hodge derivative gives
+\[
+ F'=2\int_{\partial O}[\mathcal L_x(r^3)-\mathcal L_x(J)]V_n\,dS
+\]
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterTraction}{Affine.traction},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterWorkLoad}{Affine.boundary_power},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTransfer}{Affine.rate}).
+Stop at first reach of $\min(\delta,\|d(t)\|)$ for small
+$\delta>0$. The mean value theorem gives $tF'>0$ somewhere
+before that time. Monotonicity in $J$ proves the sign claim
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterRequirement}{Affine.requirement}).
+
+The Jacobian condition is automatic for the same motion on a
+one-sided shell collar, which may vary with time. Then the
+vacuum field stays fixed almost everywhere, regardless of
+the vacuum parametrization. The shell density and magnetic
+trace are fixed. On a nontrivial interval velocity, its spatial
+derivative and acceleration vanish there
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity}{Affine.collar_rigid},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity}{Affine.vacuum},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace_rates}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -6898,6 +6884,33 @@ uniform in $X,Y$ (\lean{MovingGraphRelSpatialAfterReleaseTube}{MeteredRun.square
 \lean{MovingGraphRelSpatialAfterRelease}{MeteredRun.uniform}).
 This estimates departure from launch during the burn. Continuous
 dependence on perturbed initial data remains open.
+
+\emph{An estimate uniform in scattering.}
+For operating data choose the kinetic parameters as above.
+In model coordinates $z=x/c_0$ let $A$ be the closed $23$-neighbourhood
+of the two launch interfaces. There are $K$ and a threshold for
+$\Lambda$, both fixed before all six nonnegative coefficients
+$\alpha_i$, such that every metered run above that threshold satisfies
+\[
+ \int_A \mathcal E_\alpha(t,z)\,dz\le K\Lambda^2,\qquad
+ \mathcal E_\alpha=\tfrac12|U|^2+\sum_i\int H_i(p) f_i(t,z,p)\,dp
+ \qquad(0\le t\le10).
+\]
+Here $U$ is the dynamical Maxwell state, excluding the static coil
+field, and $H_i$ includes rest energy. Compare with a zero-scattering
+run at one fixed momentum cap, available for every large $\Lambda$.
+The launch energies agree by the moment constraints. Outside $A$
+the fields, cells and losses agree by finite propagation. Subtract
+the global balances. With $L$ the common removal bound this gives
+$\int_A\mathcal E_\alpha\le\int_A\mathcal E_0+10L|A|$.
+The reference density is bounded by its fixed cap and field
+estimate, and $|A|=O(\Lambda^2)$. The cap needed to construct
+the other run can depend on the rates. This argument gives no
+uniform estimate for signed current
+(\lean{MovingGraphRelSpatialCollarSubtract}{CollarEnergy.compare_runs},
+\lean{MovingGraphRelSpatialCollarReference}{CollarEnergy.field_cap},
+\lean{MovingGraphRelSpatialCollarUniform}{CollarEnergy.uniform},
+\lean{MovingGraphRelSpatialCollarTrials}{CollarEnergy.operating}).
 
 The weak force estimate uses the signed momentum flux tensor
 \[
@@ -8461,53 +8474,52 @@ time zero by disintegration at birth
 \lean{MovingGraphRelSpatialGrossTreeJointPieces}{Joint.alpha_histories},
 \lean{MovingGraphRelSpatialGrossTreeJointJoinAlpha}{Joint.join_alpha}).
 
-The following holds for all alpha segments and for the alpha
-marginal of the joint law. At $s$ observe segments already
-started, using the parent path and driver through $s$, the start
-and the end censored at $s$. For $v\ge s$ the driver increment
-still has law $\mathcal N(0,(v-s)I)$. Compensated kinetic test
-increments and momentum increments minus integrated drift,
-stopped at the segment end, have conditional mean zero.
-Earlier proposals can be tested at $s$ and later ones leave the
-revealed past unchanged. A cut at $u\in(s,v]$ subtracts the old
-compensated increment from $u$ to $v$ on an event observable
-at $u$, hence subtracts zero in expectation. Iterate and restrict
-by the observed start. This gives no independence of the four
-drivers conditional on complete event histories
+\emph{One helium law through conversion.}
+On alpha pieces started by $s$, reveal the parent path and
+driver through $s$, the start and the end censored at $s$.
+The driver increment to $v\ge s$ has conditional law
+$\mathcal N(0,(v-s)I)$. Stopped compensated kinetic increments
+are centred. Indeed earlier proposals are testable at $s$,
+and a cut at $u\in(s,v]$ subtracts the old increment from $u$
+to $v$ on an event observable at $u$. Iterate. Now disintegrate
+the two fuel histories, neutron history and reaction mark over
+the fast entry phase, and resample from that phase. Even revealing
+this entire triple of paths preserves the claims, since integrating
+it out weights past tests only by functions of the observed entry.
+This gives no joint Wiener assertion for the four drivers
 (\lean{MovingGraphRelSpatialGrossTreeJointRevealed}{Renewal.fresh},
 \lean{MovingGraphRelSpatialGrossTreeJointZeroMean}{Centered.step},
-\lean{MovingGraphRelSpatialGrossTreeJointRestart}{Renewal.Restarted},
-\lean{MovingGraphRelSpatialGrossTreeJointConditional}{FourTracks.restarted}).
+\lean{MovingGraphRelSpatialGrossTreeJointLaunchTracks}{FourTracks.rejoin},
+\lean{MovingGraphRelSpatialGrossTreeJointLaunchLaw}{Launch.conditional}).
 
-\emph{From fast to thermal helium.}
-Separate the fast segments that survive to time ten. At each
-earlier conversion attach a thermal path at the same time and
-position, alive to ten. The new momentum is an independent draw from the
-prescribed ash law, centred with mean kinetic energy $22.5$ keV.
-The kinetic energy changes from $(1000,7000)$ to $[0,100]$ keV,
-a drop exceeding $900$ keV. This is a model reset, distinct from
-four-momentum conservation at fusion
-(\lean{MovingGraphRelSpatialGrossTreeJointHeliumRecord}{Record.helium_tracks},
-\lean{MovingGraphRelSpatialGrossTreeJointHeat}{Joint.ash_mean},
+Keep survivors to ten. At conversion $\tau<10$ attach a thermal
+path from the same spacetime point, alive to ten, with an
+independent centred redraw of mean kinetic energy $22.5$ keV.
+The change from $(1000,7000)$ to $[0,100]$ keV is a model reset,
+separate from conservation at fusion. Integrating fast exits in
+momentum gives the conversion rate, hence the redraw gives the
+exact thermal entry measure. Conditioning the previous tracks
+on this entry and sampling them from the thermal path preserves
+its stochastic equation even given those tracks and the reset
+(\lean{MovingGraphRelSpatialGrossTreeJointCausal}{Helium.causal},
 \lean{MovingGraphRelSpatialGrossTreeJointEnergy}{Helium.cooling}).
 
-Indeed integrating fast exits in momentum gives the local
-conversion rate. The redraw therefore gives precisely the
-thermal entry measure. Disintegrate the converted histories
-and redraw over this entry state, and sample them from the
-thermal trajectory using only its entry. This uses the entire
-thermal law and restores the original four trajectories in
-distribution when survivors are included
-(\lean{MovingGraphRelSpatialGrossTreeJointTurnover}{Joint.site_formula},
-\lean{MovingGraphRelSpatialGrossTreeJointConv}{FourTracks.all_thermal},
-\lean{MovingGraphRelSpatialGrossTreeJointHelium}{FourTracks.helium}).
-Even revealing the four histories and redraw alongside the
-thermal past preserves the thermal Brownian increments and
-stochastic equation. Integrating out this information weights
-past tests only by functions of entry, and the thermal marginal
-preserves convergence of the stochastic sums. This conditioning
-is one-way
-(\lean{MovingGraphRelSpatialGrossTreeJointCausal}{Helium.causal}).
+The two branches give one finite law of mass the measured event
+count. Through $\tau$ observations must agree across branches.
+Only afterwards can they use the reset and thermal past. On
+observed events at $s$ with fast entry by $s$, almost surely
+\[
+ p_v-p_s=\int_s^v b_{\rm live}(u)\,du+
+ {\bf1}_{\{\tau\in[s,v)\}}(p_+-p_-)+\Delta M .
+\]
+The drift follows each leg and survivors have no jump. The sum
+$\Delta M$ of stopped noise increments and the sum of compensated
+test increments are conditionally centred. In these expectations
+the new momentum in the jump can be replaced by zero and its
+kinetic energy by $22.5$ keV
+(\lean{MovingGraphRelSpatialGrossTreeJointTimeline}{Timeline.Observed},
+\lean{MovingGraphRelSpatialGrossTreeJointTimelineResult}{Timeline.Switched},
+\lean{MovingGraphRelSpatialGrossTreeJointTimelineRecord}{Record.helium_timeline}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -10007,9 +10019,9 @@ Here $j$ converts keV to joules. Let $B_-,B_+$ be the infimum
 and supremum of $|B|$ in tesla on $\ell U$, common to all recorded
 runs and times. The two extreme Doppler factors at $55$ keV
 are reciprocal by the mass shell identity. Thus one band covers
-all these spectra. With $d=(m+55+\sqrt{55(2m+55)})/m$ it gives
+all these spectra. With $d_{55}=(m+55+\sqrt{55(2m+55)})/m$ it gives
 \[
- (l,h]=(f_B B_-/d, f_B B_+ d],\qquad
+ (l,h]=(f_B B_-/d_{55}, f_B B_+ d_{55}],\qquad
  2.28\cdot10^{-13}B_+^3\le N\le2.85\cdot10^{-13}B_+^3
 \]
 (\lean{MovingGraphRelEinsteinLines}{Fundamental.band},
@@ -10084,6 +10096,72 @@ after launch and pointwise changes of spectrum within the band
 \lean{MovingGraphRelEinsteinWarm}{Einstein.launch_temperature},
 \lean{MovingGraphRelEinsteinRequired}{Record.launch_floor},
 \lean{MovingGraphRelEinsteinRange}{Record.field_window}).
+
+A local test can still succeed. Under the same slow variation
+and $2$ T floor, with $\Lambda\ge40/r$, take the part of the
+quarter-radius tube where $|B|<4975$ T. Every past ray stays
+in the half tube below $5000$ T since $1.01(4975)^2<5000^2$.
+Use the band for $2$ to $5000$ T there. The same local budget
+and gain follow, charging the whole tube. The sector has positive
+volume if the axis value at angle zero is at most $4974$ T.
+In particular, if $2100\le d\lambda\le3900$ and the axis profile
+$|B|/(d\lambda)$ differs from $2-\cos\phi$ by less than $1/4$,
+the values at zero and $\pi$ give both this conclusion and failure
+of the full band test
+(\lean{MovingGraphRelEinsteinSectorBudget}{Record.sector_budget},
+\lean{MovingGraphRelEinsteinSectorContrast}{Record.sector_contrast}).
+
+\emph{A cubic price for varying spectra.}
+Keep $H\le1$ and nonnegative exhaust. Write $b=|B|$ in tesla.
+From unit-field power measures $P_y$ and brightness $\theta$
+form $b^2(\nu\mapsto b\nu)_*P_y$ and $\theta(\nu/b)$.
+Stock $q$ scales as $b^3$ and returned power $D$ as $b^2$.
+For fixed templates with positive stock and integrable heating
+against both electron profiles, even allowing a variable brightness
+multiplier, $bD=K(t)q$ for the unit-field return per unit stock.
+For $b\ge20$ and right-continuous stock we need
+$6.8b^3<K(0)q(0)$ almost everywhere. A floor above
+$2.5\cdot10^{15}$ T and $0\le q(0)\le0.65$ require
+$K(0)>1.6\cdot10^{47}$
+(\lean{MovingGraphRelEinsteinSimilarity}{Similarity.coefficient},
+\lean{MovingGraphRelEinsteinCubic}{Record.extreme_efficiency}).
+
+Now allow both templates to vary in space and time. Assume
+$\theta$ bounded, nonnegative and measurable with finite stock,
+and $J(y)=\int\theta\,dP_y$ for $0<y<55$ extending to $C^1$.
+Impose at each point one finite measure $\sigma$ of mass at
+most $W$ for all such $y$, with
+\[
+ P_y\le(\nu_y)_*\sigma,\qquad
+ \nu_y(n,z)=nf_Bm/(m+y-z),\qquad n\ge1,\quad |z|\le244 .
+\]
+For the normalized radial electron density $f$, put
+$E=\sqrt{m^2+u^2}$, $u=|p|$. Integrating the Einstein derivative
+by parts gives unit-field return
+$-4\pi\int f'(u)EuJ(E-m)\,du$ up to $E-m=55$.
+The boundary terms vanish. With $|f'|\le A$ uniformly by mixing
+the two fixed profiles, its magnitude is at most
+$4.2\cdot10^6 A\int_0^{55}|J|$.
+The mode density $8\pi\nu_y^2/(c_0^3\,10^{20})$ times
+$|\partial_y\nu_y|$ is at least $5\cdot10^{-17}$.
+Change variables for each shift and integrate against $\sigma$.
+This bounds $\int_0^{55}|J|$ by $2\cdot10^{16}W$ times unit-field
+stock, so $b|D|\le8.4\cdot10^{22}AWq$
+(\lean{MovingGraphRelEinsteinRadialBound}{Overlap.bound},
+\lean{MovingGraphRelEinsteinLineShift}{Doppler.jacobian},
+\lean{MovingGraphRelEinsteinAngular}{Envelope.total},
+\lean{MovingGraphRelEinsteinUniform}{Record.uniform_reading}).
+
+Since $D\ge g(t)b^2-1-C_{\rm ctl}(t)$ for gross coefficient $g$,
+the emission and cooling bounds give
+$4.3b^3<8.4\cdot10^{22}AWq$ for $b\ge20$, almost every time
+and then almost every point. At launch right continuity of $q$
+gives the sharper factor $6.8$ as above. Thus for each fixed
+$W$ we can choose a sufficiently strong device, then a large
+dilation, excluding all such starts on $\ell U'$ within $0.65$.
+This classical exclusion depends on the spectral envelope
+(\lean{MovingGraphRelEinsteinUniformPrice}{Record.uniform_launch},
+\lean{MovingGraphRelEinsteinUniformFamily}{GraphMetric.ten_second_angular}).
 
 \paragraph{The cost of the initial radiation.}\label{greycost}
 We choose the $0.1$ keV allowance to limit the surcharge on
