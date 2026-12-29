@@ -1219,6 +1219,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
 import PlasmaLean.Design.CircularMovingGraphRelLayerShape
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
+import PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6403,3 +6404,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.ramp_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.ramp_cubic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.layer_ramp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.tolerance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.compensated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.rest
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.stress_prescribed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.deviator
