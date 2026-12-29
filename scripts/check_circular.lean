@@ -1019,6 +1019,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyFamilyTheorem
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorFamilyContinuous
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorActiveAxis
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorFamilyDevice
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointParticipants
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5577,3 +5578,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.preserve
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.active_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.stable_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.join_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.terminated_exit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.attach
