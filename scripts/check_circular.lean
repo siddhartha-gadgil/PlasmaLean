@@ -1213,6 +1213,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticInterval
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxLaunchPiece
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchGalerkinTrajectory
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptDelayedRelease
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6378,3 +6379,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.second_interface
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Galerkin.trajectory
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Galerkin.force_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.mixture_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.delayed_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.electric_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.combined_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.mean_square
