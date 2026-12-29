@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[A field ceiling for longer pulses](notes/theory/circular-dilute-radiation.md) (29 December).** A measured pulse meets the model’s absorbed gain target of 16 including photon startup, at any chosen positive magnetic ceiling on a protected tube. [Dilution](notes/theory/circular-dilute-equations.md) lowers the density, increases the duration and the size, and preserves the density–time product. The equations allow unbounded size and scattering thresholds. The result concerns a particular radiation group and gives no net electric output guarantee.
+
+**[What can move at launch](notes/theory/circular-launch-compatibility.md) (29 December).** Even strict inequalities for every scalar test can miss a necessary boundary equality. We derive the full first variation of the weak sheet law. Separately, Lean now verifies [paired martingales along one helium trajectory](notes/theory/circular-helium-martingales.md) and [signed currents for sharp intervals](notes/theory/circular-signed-intervals.md).
+
 **[The field required for analytic return](notes/theory/circular-return-cost.md) (29 December).** The present proof of return forces the field on the protected tube above 3.9 × 10¹⁷ T with the stated calibration and envelope. This rules out the moderate-field target within that argument. An alternative criterion measures the residual after a predictor. It still needs a verified pair of separated surfaces.
 
 **[Signed conduction current](notes/theory/circular-angular-relaxation.md) (29 December).** Any reference device admits a ten-second measured pulse with arbitrarily small smooth signed meridional current relative to its winding current, given large enough scattering rates. [The spectral estimates](notes/theory/circular-spectral-budget.md) include a conditional inverse-frequency prescription and its startup cost.

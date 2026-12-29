@@ -339,6 +339,12 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [What a prescribed photon spectrum costs](circular-spectral-budget.md) (N-518). An inverse-frequency choice and a cubic obstruction.
 - [Signed meridional current from angular relaxation](circular-angular-relaxation.md) (N-519). The role of angular diffusion in suppressing a smooth signed reading.
 - [The field cost of the analytic return proof](circular-return-cost.md) (N-520). Why the present return argument requires extreme fields.
+- [An exact launch test for the moving outer sheet](circular-launch-compatibility.md) (N-521). A necessary boundary identity and the failure of scalar sufficiency.
+- [One fast-helium path for the generator and the conversion clock](circular-helium-martingales.md) (N-522). The fast particle’s kinetic and conversion laws in one filtration.
+- [Geometric costs and a first correction for magnetic return](circular-return-geometry.md) (N-523). Shape distortion, the inner jump and a corrected predictor.
+- [A single signed current bound for a continuum of intervals](circular-signed-intervals.md) (N-524). One signed estimate for all sufficiently wide intervals.
+- [Which equations and readings survive dilution](circular-dilute-equations.md) (N-525). Thermal and Maxwell equations, physical cuts and performance after dilution.
+- [A funded radiation band under a protected field ceiling](circular-dilute-radiation.md) (N-526). Full photon startup in the chosen band under a local field ceiling.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

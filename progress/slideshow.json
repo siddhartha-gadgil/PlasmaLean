@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-152.md",
- "status": "Angular scattering reduces a signed current reading.",
+ "report": "2026-12-29-progress-153.md",
+ "status": "Lower density brings the protected field down.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,15 +105,15 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "Field strength and current",
-   "title": "Two tests for the same field",
-   "lead": "A smooth signed current reading can be as small as requested relative to the windings, given sufficiently large scattering rates.",
-   "progress": "A different constraint comes from the proof of magnetic return. With the stated calibration and envelope it forces a field above 3.9 × 10¹⁷ T.",
-   "boundary": "The new return criterion needs verification at finite surface separation.",
+   "eyebrow": "Field strength and duration",
+   "title": "One pulse, two length scales",
+   "lead": "Increasing time and length by the same factor while lowering density preserves the density–time product.",
+   "progress": "The same fields solve the thermal and Maxwell equations. The initial photon stock is included in the gain calculation.",
+   "boundary": "The field ceiling applies throughout the protected tube. No practical upper bound on size or duration has been proved.",
    "metrics": [
     {
-     "value": "10 s",
-     "label": "current bound"
+     "value": "16",
+     "label": "absorbed gain target"
     },
     {
      "value": "6",
@@ -122,36 +122,36 @@
    ],
    "cards": [
     {
-     "title": "Scattering",
-     "text": "The estimate holds at each time for an unperturbed launch and a smooth detector.",
+     "title": "Field",
+     "text": "A second dilation reduces the protected field and the startup cost per particle.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Field",
-     "text": "A finite-pressure residual test provides another route to magnetic return.",
+     "title": "Measurement",
+     "text": "Reintegrating the thermal distributions recovers the clock-adjusted pulse history.",
      "kind": "checked",
      "status": "Lean"
     },
     {
      "title": "Motion",
-     "text": "The mean square field and stress discrepancies are of order inverse length across the whole vessel.",
+     "text": "A new boundary identity excludes some small velocities that meet the launch inequalities.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Current",
-     "href": "progress.html#signed-meridional-current"
-    },
-    {
-     "label": "Field",
-     "href": "progress.html#field-cost-of-return"
+     "label": "Pulse",
+     "href": "progress.html#longer-pulses"
     },
     {
      "label": "Motion",
-     "href": "progress.html#whole-vessel-comparison"
+     "href": "progress.html#launch-compatibility"
+    },
+    {
+     "label": "Paths",
+     "href": "progress.html#observed-helium"
     }
    ]
   },

@@ -43,3 +43,5 @@ Let $f$ be the fast distribution, $b$ its birth measure and $\lambda\in[0,3]$ th
 3. At a ring, convert with probability $\lambda/3$ and otherwise restart. The two exit measures have rates $\lambda f$ and $(3-\lambda)f$. The clock gives the conditional identities for tests of the observed past up to that exit.
 
 The second exit measure equals the auxiliary entry measure. Gluing successive excursions must preserve the filtration, remove artificial restarts from the observed path, and exclude infinitely many rings before the end of the pulse.
+
+[The completed history](circular-helium-martingales.md) joins all excursions and gives the kinetic and conversion martingales in the same filtration.

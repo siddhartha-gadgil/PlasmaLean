@@ -44,3 +44,5 @@ $$
  \langle G,DU\,G+DG(V-U)\rangle-(|G|^2+\mu q\gamma)\operatorname{div}U .
 $$
 The term with $DG$ accounts for tangential relabeling. On a nontrivial connected interval through launch the quadratic boundary cost cannot exceed the response computed from these initial data. No acceleration enters this inequality.
+
+[The exact first derivative](circular-launch-compatibility.md) rules out some velocities satisfying these inequalities with arbitrary slack.
