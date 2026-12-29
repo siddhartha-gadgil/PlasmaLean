@@ -1103,6 +1103,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinKAMWindow
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartReaction
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchFloor
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointNeutralFlight
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5870,3 +5871,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.analytic_recoil
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.uniformized_alpha
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Extension.lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.outgoing_flight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.FourTracks.neutron_prior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.FourTracks.outgoing
