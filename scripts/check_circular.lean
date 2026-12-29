@@ -1143,6 +1143,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteControl
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchFunctional
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorPredictorFiber
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartPhysicalRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteBalance
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6041,3 +6042,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.Predictor.Loss.extent
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.Predictor.Loss.separation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.diluted_alphas
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Whole.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.residual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.scalar_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.compress_gradient
