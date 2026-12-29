@@ -1089,6 +1089,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinUniformFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointTimelineRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterVacuumPower
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDipole
+import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxSource
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5817,3 +5818,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Slip.pull_div
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Dipole.tested
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Dipole.Observer.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.threshold
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Window.angular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.localize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.source_cap
