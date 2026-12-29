@@ -1338,6 +1338,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedSetupTraces
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureUniform
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPreservedTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedMeasuredTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedSetupPaid
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7017,3 +7018,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measured.laws
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Fitted.instrumented
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.paid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.funded
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.Budget.calibrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.Budget.gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.Budget.allowance
