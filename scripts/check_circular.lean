@@ -1193,6 +1193,7 @@ import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragAbsolute
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAlignmentVisible
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptVessel
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxProjection
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptMinimum
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6292,3 +6293,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.kinetic_projection
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.inward
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.kinetic_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.pressure_jump
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.pressure_drops
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.minimumJump_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.jump_estimates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.coefficient_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.attainable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.power_bound
