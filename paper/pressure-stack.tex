@@ -5602,24 +5602,66 @@ and is $O((|k|+|c|)^2)$
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchInstant}{LaunchTest.unrestricted},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRigid}{LaunchTest.rigid_collar}).
 \end{proof}
-Conversely take $Y$ of class $C^2$ with $\mathcal B(Y)>0$ and
-assume $|B_0|^2+\gamma\mu q>0$ on the sheet. Given any margin
-$r$, one compactly supported instantaneous launch $X$ in any
-prescribed collar with full trace $Y$ passes \emph{all} these
-tests. For every $C^2$ lift $V$ with $V_n=Y_n$ its response
-$W_{X,V}(0)$ exceeds $\mathcal B(V)+r$. Indeed integration by
-parts separates the magnetic and inner jump terms, nonnegative
-compression and the surface pressure rate. Using one vacuum
-response for the common normal trace, the wall bound gives
-a lower bound for $W_{Y,V}(0)-\mathcal B(V)$ independent of $V$.
-Keep the trace and change the normal derivative in the tube
-to add $L Y_n$ to the divergence. This raises every response
-by $L\int_{\partial O} (|B_0|^2+\gamma\mu q)Y_n^2\,dS$.
-Take $L$ large. This proves neither continuation for such data
-nor instability of the kinetic release
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSurface}{LaunchTest.response_form},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRetune}{LaunchTest.retune},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAll}{LaunchTest.all_tests}).
+
+\emph{A stronger test at launch.}\label{bilinearlaunch}
+A genuine ideal motion satisfies an equality with an independent
+test $Z$ of class $C^2$ vanishing outside the vessel. Take $V$
+to be the initial gap velocity or any $C^2$ lift supported inside
+the vessel with $V_n=X_n$. On the reference gap $G$ let $P$ project
+onto the zero-flux increments, $B_v$ be the vacuum field, and
+$h_V=P\nabla\times(V\times B_v)$. For the vacuum Piola stress
+$S$ of p.~\pageref{materialwork} put $\Pi=|B_0|^2/2+\mu q$. Then
+\[
+ \int_G DS(I)[DV]:DZ-\langle h_V,h_Z\rangle
+ =\int_{\partial O}N\cdot
+   [\Pi DV-(\Pi\operatorname{div}V+\dot\Pi_V)I]Z\,dS .
+\]
+Indeed with $A_t$ the vacuum metric above, the pulled minimum
+field is $[I+P(A_t-I)]^{-1}B_v$ near zero by flux conservation
+and stationarity. Differentiating in $L^2$ gives $-h_V$, since
+$A'_0 B_v-\nabla\times(V\times B_v)$ is a gradient.
+The metric and stress coefficients differentiate in operator
+norm by joint $C^2$ regularity on the compact gap closure.
+Thus differentiation of vacuum work against $Z\circ R_t^{-1}$
+gives the left side, the field variation contributing the negative
+pairing. Differentiating shell traction gives the right side.
+For prescribed $V$ use the tracking chart with that initial velocity
+on both sides of the sheet
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchProjected}{LaunchTest.projected},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchVacuumRate}{LaunchTest.vacuum_derivative},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchCompatibility}{LaunchTest.balanced},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchLift}{LaunchTest.balanced_lift}).
+
+If $g=X_n$ admits a $C^2$ lift, cut it off inside the wall and
+take $Z=V$. Subtract the traction derivative for $X=0$.
+Then $T_g=(I-P)\nabla\times(V\times B_v)$
+is the minimum response to $g$. Integration by parts gives
+\[
+ -\int_{\partial O}\dot\Pi_0\,g\,dS
+ =\|T_g\|_2^2+\int_{\partial O}
+   \partial_N\big((|B_0|^2-|B_v|^2)/2\big)g^2\,dS ,
+\]
+where $\dot\Pi_0$ uses the actual $X$ and zero label velocity
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchVacuumDiagonal}{LaunchTest.vacuum_diagonal},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchDiagonal}{LaunchTest.scalar_of_lift}).
+
+The excess of the left side over the right can be prescribed
+arbitrarily at an instantaneous launch. Take a $C^2$ trace field
+$Y$ with $\mathcal B(Y)>0$ and $|B_0|^2+\gamma\mu q>0$ on the sheet.
+Keep its full trace and change the normal derivative in any
+given collar to add $L Y_n$ to the divergence. This adds
+$L\int_{\partial O}(|B_0|^2+\gamma\mu q)Y_n^2\,dS$ to the excess.
+Choose $L$ for excess $r$. The resulting compactly supported
+$C^2$ launch $X$ satisfies the instantaneous equations with zero
+acceleration. The wall bound with response $T_g$ gives
+$W_{X,V}(0)\ge\mathcal B(V)+r$ for every $C^2$ lift.
+Thus $r>0$ passes all the earlier inequalities strictly, yet
+no nontrivial interval of ideal motion can match even the
+velocity and divergence on the sheet. Taking $r=0$ meets
+the diagonal equality, leaving the independent tests to check
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRetune}{LaunchTest.retune},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAll}{LaunchTest.response_floor},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchThreshold}{LaunchTest.tune}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -7421,7 +7463,7 @@ positive surplus $(Q-17589)n(10)$ to the numerator
 \lean{MovingGraphRelSpatialRelease}{PulseEvents.gain}).
 \end{proof}
 
-\paragraph{Longer, less dense pulse records.}
+\paragraph{Longer, less dense pulse records.}\label{diluterecords}
 The performance tests have a separate scaling. Fix $k\ge1$ and
 replace $t$ by $kt$ throughout the schedule. Keep temperatures
 fixed, divide densities, radial electric field and wall heat flux
@@ -7432,8 +7474,8 @@ Indeed $\int_0^{kt}kR(s/k)\,ds=k^2\int_0^tR(s)\,ds$, so balances
 hold on every prefix. Preparation and cycle energies also scale
 by $k^2$. With unchanged edge and wall limits, density times
 duration and absorbed gain are preserved, as is satisfaction
-of the pulse goal. This transforms records and targets. Realizing
-the transformed records by a kinetic evolution is a separate problem
+of the pulse goal. Proposition~\ref{dilutepulses} applies this
+scaling to the radial launch with a photon surcharge
 (\lean{MovingGraphRelSpatialDiluteRate}{Dilute.clock_total},
 \lean{MovingGraphRelSpatialDiluteSpec}{Dilute.density_time},
 \lean{MovingGraphRelSpatialDilutePerformance}{Dilute.performance}).
@@ -8693,37 +8735,42 @@ stopping draws
 (\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Chain.readings},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartReverse}{Chain.reverse}).
 
-At $s$ test events readable from the prefix and current excursion
-at every visit with clock at least $s$, insensitive to changing
-that clock to another value at least $s$. Apply the single-arc
-compensator with this past and sum the live intervals. For joined
-phase $Z$ and conversion rate $c$ this makes
+Freeze the joined phase $Z$ before birth and after the last
+clock. Write $D_t(g)=\int_{(B,\min(t,F)]}g(Z_u)\,du$. For conversion
+rate $c$ and each admissible test $(f,\mathcal L f)$, the processes
 \[
- {\bf1}_{\{F<t\}}-\int_0^t {\bf1}_{[B,F)}(u)c(Z_u)\,du
+ {\bf1}_{\{F<t\}}-D_t(c),\qquad f(Z_t)-D_t(\mathcal L f)
 \]
-a martingale. The strict inequality excludes survivors at ten
-from the conversion count. The final law is $cf$ in spacetime
-plus the surviving fast-alpha sample at ten.
-At every $t$, restriction to $B\le t\le F$ gives exactly the
-measured fast-alpha phase law. Agreement at joins gives continuous
-phase and position derivative $v$, and summing the work gives
-absolutely continuous kinetic energy with derivative equal to
-electric power almost everywhere
+are martingales in the same filtration. The second has continuous
+paths almost surely. The strict
+inequality in the first excludes survivors at ten. The final
+law consists of conversions with the measured density plus the
+fast-alpha sample at ten. Restriction to $B\le t\le F$ recovers
+the measured fast-alpha phase law at every $t$. On the live
+interval position has derivative $v$ and kinetic energy is
+absolutely continuous with derivative the electric power almost
+everywhere
 (\lean{MovingGraphRelSpatialGrossTreeJointRestartPhysical}{Record.compensated_alpha},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartMartingale}{Complete.martingale},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartSnapshot}{Complete.active},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartWork}{Dynamics.energy}).
+\lean{MovingGraphRelSpatialGrossTreeJointRestartWork}{Dynamics.energy},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartShared}{Complete.physical_martingales}).
 
-For the admissible generator tests restrict the auxiliary path and
-driver to their past through $s$ as well. This information includes
-the origin, $\{F<s\}$ and each $Z_u$ for $u<s$. The sum of
-compensated generator increments on $[s,t]$, each stopped at its
-own clock, has conditional mean zero. Apply the auxiliary
-martingale under the independent clock at each visit and use
-the visit identity for integrability. A common Wiener driver
-across restarts remains open
-(\lean{MovingGraphRelSpatialGrossTreeJointRestartGenerator}{Complete.generator_sum},
-\lean{MovingGraphRelSpatialGrossTreeJointRestartKnownPhase}{Restart.kinetic_phase}).
+At $s$ test events readable from the prefix and current excursion
+at every visit with clock at least $s$, insensitive to moving
+that clock above or down to $s$. Use the auxiliary path and
+driver only through $s$ and allow measurable modifications on
+null sets. Apply the single-arc compensator and the auxiliary
+generator identity under the independent clock. The visit law
+gives integrability. Since adjacent endpoints agree, summing
+stopped increments telescopes to the displayed increments.
+For adaptedness, earlier phases and the known origin recover
+$Z_s$ by continuity, and truncation at the observed end recovers
+$D_s$. This leaves open a common Wiener driver across restarts
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartMartingale}{Complete.martingale},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartGenerator}{Complete.generator_sum},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartTelescope}{Complete.telescope},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartRecall}{Complete.phase_known},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartDebit}{Complete.debit_known}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -10649,7 +10696,7 @@ leaves gain at least $816.98/50.65$
 \lean{MovingGraphRelEinsteinInverseRun}{Record.inverse_budget},
 \lean{MovingGraphRelEinsteinInverseFinance}{Record.fund_profile}).
 
-A device with the normalized axis and tube bounds of
+At fixed density, a device with the normalized axis and tube bounds of
 \lean{MovingGraphCoreStrength}{CoreStrength} and
 $30\le\lambda\le11000$ would suffice at vacuum permittivity.
 Indeed the axis bound and $d<0.142$ give a strict margin
@@ -10661,6 +10708,106 @@ keV in the classical extrapolation
 (\lean{MovingGraphRelEinsteinKAMWindow}{Device.moderate_target},
 \lean{MovingGraphRelEinsteinKAMDevice}{Device.analytic_price},
 \lean{MovingGraphRelEinsteinKAMDevice}{Device.analytic_recoil}).
+
+\begin{proposition}[A dilute pulse at vacuum permittivity]\label{dilutepulses}
+One can fix an ideal reference device of arbitrarily large
+amplitude and a protected axis tube $U$ before prescribing any
+field ceiling $B_{\max}>0$. For each calibrated fit
+$c\in[52000,52002]$ there are homogeneous reacting zones for
+which the following holds for every sufficiently large $a$.
+Write $k=a^2$. In a vessel of scale $k\ell$ a pulse lasting
+$10k$ seconds at density scale $10^{20}/k$ per cubic metre
+admits all of the following on the same fields.
+\begin{itemize}
+\item The four thermal species satisfy their weak kinetic
+equations. Maxwell's equations hold in the vessel with current
+and charge from all six species.
+\item Throughout the pulse $|B|<B_{\max}$ on $k\ell U$.
+The inverse-frequency prescription gives a ray and heat balance
+on the concentric half tube. Charging the initial photons on
+the full tube leaves absorbed gain at least $816.98/50.65$
+and the scaled performance tests of p.~\pageref{diluterecords}.
+\end{itemize}
+More precisely, the ten-second reference run below has the
+marked cuts and signed interval bounds of
+Proposition~\ref{signedrelaxation}. Choose the central band
+after $a$, then the minimum relative width and current fraction.
+Allow any six reference scattering coefficients $\alpha_i$
+meeting the resulting thresholds. The spatial tolerances and draw for this run are
+arbitrary and $\ell$ can be taken arbitrarily large
+(\lean{MovingGraphRelSpatialDilutePulses}{Dilute.pulses},
+\lean{MovingGraphRelSpatialDiluteExperiment}{Dilute.Experiment},
+\lean{MovingGraphRelSpatialDiluteCoupled}{Dilute.Coupled}).
+\end{proposition}
+\begin{proof}
+Write $\varepsilon_0$ for vacuum permittivity. Take the original
+radial launch at $\varepsilon=\varepsilon_0/k$.
+At $(kt,kx,p)$ use the reference data at $(t,x,p)$ with
+\[
+ (f',E',B',\rho',J')=k^{-1}(f,E,B,\rho,J),\quad
+ S'=k^{-2}S,\qquad \nu'_i=\nu_i/k .
+\]
+Here $S$ denotes the measured kinetic sources and $\nu_i$ the
+angular rates. Pull tests back by the dilation. Momentum and
+speed stay fixed, the Lorentz force divides by $k$, and the
+time and space derivatives each supply $1/k$ in physical
+variables. The kinetic terms thus scale together.
+In Amp\`ere's and Gauss's laws
+$J'/\varepsilon_0=k^{-2}J/\varepsilon$ and likewise for charge.
+Changing variables gives both curl laws including their initial
+terms and both divergence laws, with the winding background
+retained. Tests are interior to the vessel. Only the four thermal
+equations are asserted for the transformed sources
+(\lean{MovingGraphRelSpatialDiluteEquations}{Dilute.equations},
+\lean{MovingGraphRelEinsteinDiluteMaxwellData}{DiluteMaxwell.current_eq},
+\lean{MovingGraphRelEinsteinDiluteMaxwellData}{DiluteMaxwell.charge_eq},
+\lean{MovingGraphRelEinsteinDiluteMaxwell}{DiluteMaxwell.laws}).
+
+Dilate every cut, retaining the annular resolution in volume
+coordinates. Scale the grid too, centering with the mean on
+each entire enlarged cube even for partial cuts. Inventories
+and centered energies gain $k^2$, while volume powers and
+signed boundary rates gain $k$. The latter follows by pulling
+back the weak trace tests. Perimeter gains $k^2$, so the radial
+Gauss reading divides by $k$. These are the instrument identities
+for the history charged below
+(\lean{MovingGraphRelSpatialDiluteGrid}{Dilute.centered_eq},
+\lean{MovingGraphRelSpatialDiluteTrace}{Dilute.trace},
+\lean{MovingGraphRelSpatialDilutePerimeter}{Dilute.electric},
+\lean{MovingGraphRelSpatialDiluteInstruments}{Dilute.instruments}).
+
+On the protected tube the reference conversion factor $d$
+gains $a$, so the physical field magnitude is $b/a$ for the
+undiluted vacuum-permittivity value $b$. Fix a tube with
+$0<b\le B_+$ and take $B_+/a<B_{\max}$, $N_1 B_+/a\le0.04$.
+Shift frequencies by $1/a$ and brightness to $a\theta(a\nu)$.
+The stock integral gains $1/k$, preserving stock per electron.
+The measured electron law gives the shifted emission and
+Einstein return. In reference time the preceding ray calculation
+uses $N_1/a$ in place of $N_1$, so the launch stock per initial
+electron is $N_1 b g(0)/(aR_1(0))$. Only now enlarge $\ell$ for
+the required slow variation along rays
+(\lean{MovingGraphRelSpatialDiluteCeiling}{Dilute.ceiling},
+\lean{MovingGraphRelEinsteinDiluteStock}{Hue.stock_shift},
+\lean{MovingGraphRelEinsteinDiluteReading}{Device.DiluteReading},
+\lean{MovingGraphRelEinsteinDiluteFamily}{Device.dilute_above}).
+
+Ray speeds are unchanged. Per physical second the half-tube
+net loss has magnitude at most $0.7872/k$ keV per initial
+electron. Adjusting the local exhaust preserves the thermal
+balance at each time almost everywhere there. The positive
+startup stock is below $0.64$ keV per initial electron in the
+tube. Its integral gains $k^2$, just like the other input and
+fusion energies, proving the gain bound
+(\lean{MovingGraphRelEinsteinDiluteRay}{Device.physical_equation},
+\lean{MovingGraphRelEinsteinDiluteRun}{Device.DiluteRun},
+\lean{MovingGraphRelSpatialDilutePaid}{Dilute.paid}).
+\end{proof}
+The field ceiling is local. No positive density floor independent
+of $k$ follows. The ray closure uses one frequency group with
+prescribed pitch, angular law and brightness. Other emission
+channels and the equipment for local heat removal remain outside
+the model.
 
 \paragraph{The cost of the initial radiation.}\label{greycost}
 We choose the $0.1$ keV allowance to limit the surcharge on
