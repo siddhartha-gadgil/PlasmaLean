@@ -1180,6 +1180,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenea
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOrbitRigid
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchTripleBoundary
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptEnergy
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6227,3 +6228,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.rigid_level_hull
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Triple.Covered.farthest
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Triple.Rigid.maximal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.double_time
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.forced_slope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.direction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.response_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.deficit_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.both
