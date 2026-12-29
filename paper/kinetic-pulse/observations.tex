@@ -208,60 +208,114 @@ $\mu_i^\pm$ are the one-sided launch measures.
 For $U=\ell A$ or $\ell O$,
 \begin{equation}\label{eq:flight}
  \frac{\Phi_{i,w}(0,t)}{t|\pa U|}
- =\frac14\int w\,|V_i|\,\dd(\mu_i^- -\mu_i^+)+O(\sqrt t)
+ =\frac14\int w\,|V_i|\,\dd(\mu_i^- -\mu_i^+)+O(t)
 \end{equation}
 as $t\downarrow0$. The bound is uniform for sufficiently large
 $\ell$ at fixed model parameters.
 \end{proposition}
 \begin{proof}
-Let $g_h$ be the convolution of $\ind_U$ with a smooth
-probability kernel of radius $h$. By convolving the derivative
-measure as in Lemma~\ref{lem:trace},
-\[
- \|g_h-\ind_U\|_1\le C\ell^2h,\qquad
- \|\nabla g_h\|_1\le C\ell^2,\qquad
- \|\nabla^2 g_h\|_1\le C\ell^2/h .
-\]
-Use \eqref{eq:weak} in physical spatial coordinates with the test
-\[
- w(p)\,g_h(X+(t-s)V_i(p)),\qquad 0\le s\le t .
-\]
-A compact radial cutoff equal to one on the common momentum
-support and all source supports is understood.
+A free transport test leads to second derivatives of a spatial
+cutoff when the angular operator acts on it. To avoid a loss
+in the cutoff width, include scattering in the test itself.
+The important fact is that the mean rotation over a time
+interval varies slowly under a relative change of interval length.
 
-The free transport derivative vanishes. The source against $w$
-and the force acting on $w$ give precisely the local production
-in \eqref{eq:trace} when the spatial factor is replaced by
-$\ind_U(X)$. The replacement costs $C\ell^2t(h+t)$ since
-the two factors can differ only within $h+c_0t$ of the boundary
-and the momentum integrals of absolute sources are bounded.
-Acting on the spatial factor the force costs $C\ell^2t^2$ by
-the first derivative bound. For the angular term put $r=|p|$,
-$a=t-s$. The chain rule, with angular derivatives of the
-velocity bounded by $Cr$, gives the majorant
+\lead{A test following angular scattering.}
+Suppress $i$ and write $p=r\omega$, $V=u(r)\omega$ in physical
+units. For $0<\delta<1$ use the operator
 \[
- C\left(a r^{-2}|\nabla g_h|+a^2r^{-1}|\nabla^2g_h|\right)
-                  (X+aV_i).
+ D_\delta=\frac1\delta\left(
+     \frac16\sum_{j=1}^3\sum_\pm T_{j,\pm\sqrt{6\delta}}-1\right).
 \]
-Here the radial weight is constant on each sphere.
-Translate in $X$ at fixed momentum and integrate in $p,s$.
-Both radial powers are locally integrable in dimension three.
-The resulting cost is $C\ell^2(t^2+t^3/h)$.
-Replacing $g_h$ at both endpoints costs $C\ell^2h$.
-Consequently with $h=t^{3/2}$ in numerical SI units,
+Here the jump size is independent of $r$. The operator used in the
+test will be $\nu(r)D_\delta$. Let $R_s$ start at the identity and,
+at times of a Poisson process of rate $1/\delta$, multiply it
+on the left by an independent uniform choice among the six
+rotations. Put
+\[
+ M_a=\frac1a\int_0^a R_s\,\dd s,\quad M_0=I,\qquad
+ Y_\tau(p)=\tau u(r)M_{\tau\nu(r)}\omega .
+\]
+The mean is along each sampled path. We have $\|M_a\|\le1$
+and $a\pa_a M_a=R_a-M_a$ almost everywhere for $a>0$. Hence
+\begin{equation}\label{eq:move}
+ |Y_\tau|\le c_0\tau,\qquad
+ \|\nabla_p Y_\tau\|\le C\tau .
+\end{equation}
+Indeed $u'$ and $u(r)/r$ are bounded and $r\nu'=-3\nu$.
+For zero scattering take $M_0=I$ throughout.
+
+Smooth $\ind_U$ in space at radius $h$ to get $g_h$, with
+$\|\nabla g_h\|_1\le|\pa U|$ and
+$\|g_h-\ind_U\|_1\le h|\pa U|$. Define
+\[
+ G_\tau(X,p)=\ee\,g_h(X+Y_\tau(p)),\qquad
+ \pa_\tau G_\tau=V\cdot\nabla_XG_\tau+\nu D_\delta G_\tau.
+\]
+Indeed $Y_\tau$ is the time integral of the velocity undergoing
+these jumps at rate $\nu/\delta$. Conditioning on the initial
+infinitesimal interval gives the equation. At fixed $\delta,h$
+this test is smooth on momentum annuli. Conditional on the number
+of jumps, the jump times divided by $\tau\nu$ are ordered uniform
+points in $[0,1]$. The resulting series with Poisson weights can
+be differentiated term by term on compact annuli, by factorial
+decay. The pathwise bound \eqref{eq:move} gives
+\[
+ \int|\nabla_p G_\tau(X,p)|\,\dd X\le C\tau|\pa U|
+\]
+uniformly in both regularizations.
+
+Use $w(p)G_{t-s}(X,p)$ in \eqref{eq:weak} in physical coordinates,
+with a radial cutoff equal to one on the working ball except at
+$r<2b$, where it vanishes up to $b$. Its inner derivative costs
+$O_{\ell,t}(b^2)$ since the force is bounded. Remove it by
+$b\downarrow0$. The angular residual costs $O_{\ell,t,h}(\delta)$.
+In fact on the fixed momentum ball the fourth derivatives along
+any rotation of $G_\tau$ are bounded by $C_{h,t}r$, since
+$M_{\tau\nu}$ is independent of direction. Taylor's formula gives
+\[
+ |\nu(\Delta_\omega-D_\delta)G_\tau|
+       \le C_{h,t}\delta\,r^{-2},
+\]
+which is locally integrable. The radial weight has zero angular
+derivative.
+
+\lead{Reduction to the initial data.}
+Against the source and the force acting on $w$, replacing
+$G_{t-s}$ by $\ind_U$ costs $C\ell^2t(h+t)$. The two functions
+agree outside the $(h+c_0t)$-neighbourhood of the boundary and
+the momentum integrals of absolute sources are bounded. This
+leaves exactly the production in \eqref{eq:trace}. The force
+acting on $G_{t-s}$ costs $C\ell^2t^2$ by the gradient estimate.
+Replacing $g_h$ by $\ind_U$ at both endpoints costs $C\ell^2h$
+even under translation at fixed $p$. Consequently
 \begin{align*}
  \Phi_{i,w}(0,t)
- &=\int\!\!\int w(p)(\ind_U(X)-\ind_U(X+tV_i(p)))\,
-                       \dd\mu_{i,0,X}(p)\,\dd X\\
- &\hspace{12mm} +O(\ell^2t^{3/2}).
+ &=\int\!\!\int w(p)\,\ee\big[\ind_U(X)-\ind_U(X+Y_t(p))\big]\,
+                         \dd\mu_{i,0,X}(p)\,\dd X\\
+ &\hspace{8mm} +O(\ell^2(t^2+h))+O_{\ell,t,h}(\delta).
 \end{align*}
+At fixed $p$ and fixed rotations this is a translation. In
+normal coordinates the depths swept from inside and outside
+are $(Y_t\cdot n)_+$ and $(-Y_t\cdot n)_+$ up to $O(t^2/\ell)$,
+since the signed distance has Hessian $O(1/\ell)$ on this tube.
+The volume factor is $1+O(t/\ell)$. Averaging either positive
+part in $\omega$ gives $tu(r)|M_{t\nu}^Tn|/4$.
 
-In normal coordinates the depths swept from inside and outside
-by the translation are $t(V_i\cdot n)_+$ and $t(-V_i\cdot n)_+$
-up to $O(t^2/\ell)$. Indeed the signed distance has Hessian
-$O(1/\ell)$ in this tube. The volume factor is $1+O(t/\ell)$.
-Averaging either positive part over the momentum sphere yields
-$|V_i|/4$, proving \eqref{eq:flight}.
+The six rotations average to
+$(1+2\cos\sqrt{6\delta})I/3$. Thus
+$\ee R_s=\exp(-\lambda_\delta s)I$ with
+$\lambda_\delta=2(1-\cos\sqrt{6\delta})/(3\delta)\le 2$.
+In particular
+\[
+ 1\ge\ee |M_a^Tn|\ge|\ee M_a^Tn|
+     =a^{-1}\int_0^a\e^{-\lambda_\delta s}\,\dd s\ge1-a .
+\]
+The value at $a=0$ is one. Since $u(r)\nu(r)=O(r^{-2})$ is
+integrable against each bounded compactly supported launch
+density, replacing $\ee|M_{t\nu}^Tn|$ by one costs
+$O(\ell^2t^2)$ uniformly in $\delta$. Send first $\delta$
+and then $h$ to zero. This proves \eqref{eq:flight}.
 \end{proof}
 
 \lead{Initial charge and kinetic energy fluxes.}
@@ -306,6 +360,18 @@ The sum points inwards. This comparison excludes rest energy, which would
 give a different flux. It concerns the right limit of the
 time averages at release. The remainder estimates do not
 supply a duration for this regime.
+
+For the common radial law \initialflux{FirstFluxLaunch}{FirstFlux.common}
+one can compute the launch coefficient independently.
+See \initialflux{FirstFluxSymmetry}{FirstFlux.launch_quarter}
+for the angular integral.
+The bounds on the SI coefficients with the prescribed preparation
+are \initialflux{FirstFluxCoefficients}{FirstFlux.inward} and
+\initialflux{FirstFluxCoefficients}{FirstFlux.kinetic_bounds}.
+Both coefficients scale as $1/k$ under the dilution in
+Section~\ref{sec:dilute}. Identifying the coefficients with
+the right limits of the measured fluxes uses the argument of
+Proposition~\ref{prop:flight}.
 
 \subsection{The price of counting crossings separately}
 

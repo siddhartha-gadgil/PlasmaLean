@@ -154,8 +154,8 @@ future timelike momenta is timelike. At fixed $l,\omega$ the
 quantities $W_c,h_i,w_i$ are constant. On the convex ball
 $|P|\le62000$, which contains the support, the derivative of the
 last term in $p_i$ has norm bounded by $3|w_i||P|/W_c^2<0.0015$.
-Since $h_i/W_c>0.20$, distances decrease by at most the factor
-$1/0.1985$ under inversion. The absolute Jacobian in $P$ is at
+Since $h_i/W_c>0.20$, the inverse has Lipschitz constant at most
+$1/0.1985$. The absolute Jacobian in $P$ is at
 least $0.1985^3$. The change of variables in $P$, then integration
 over the bounded $l$ range and over $\omega$, gives the sup bound.
 
@@ -279,8 +279,8 @@ evolution equations use $x=X/c_0$.
 
 \begin{definition}\label{def:solution}
 A solution on $[0,S]$ consists of nonnegative jointly measurable
-densities $f_i$ with a common finite phase bound and compact phase
-support on every slice, and $(E,b)\in C([0,S],L^2(\R^3;\R^6))$.
+densities $f_i$ with a common finite bound and support in a
+single compact phase set throughout $[0,S]$, and $(E,b)\in C([0,S],L^2(\R^3;\R^6))$.
 The distributions are weakly continuous on compact continuous
 tests. Put $B=b+H_\Lambda$. The initial data are $(0,b_\Lambda)$
 and the piecewise constant in space launch of
@@ -302,8 +302,9 @@ $S=10$ except in intermediate arguments.
 
 The subtraction of $H_\Lambda$ in \eqref{eq:maxwell} accounts
 for the maintained winding. Only its time-independent magnetic
-field is added in the force. The distributional equations together
-with $L^2$ continuity imply the free Maxwell group formula
+field is added in the force. The uniform phase bounds and support
+give $J\in L^\infty_t L^2_x$. Thus the distributional equations
+and $L^2$ continuity imply the free Maxwell group formula
 \begin{equation}\label{eq:duhamel}
  (E,b)(t)=\mathcal U(t)(0,b_\Lambda)-
        \int_0^t\mathcal U(t-s)(J(s),0)\,\dd s .

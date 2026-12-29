@@ -152,9 +152,9 @@ to energy $e<e_b$ is
  T(e_b,e)=\frac{\tau_s}{3}
      \log\frac{v(e_b)^3+v_c^3}{v(e)^3+v_c^3}.
 \]
-Indeed $v^3+v_c^3$ decays at rate $3/\tau_s$. Stop counting
-at $150$ keV. No lower energy can pass the $350$ keV threshold
-even with $200$ keV error. This calculation leaves the fields,
+Indeed $v^3+v_c^3$ decays at rate $3/\tau_s$ up to stopping.
+Set the energy equal to zero thereafter. Energies at or below
+$150$ keV cannot pass the $350$ keV threshold even with $200$ keV error. This calculation leaves the fields,
 fuel evolution and controller unchanged. It does not solve the
 coupled problem for a different conversion law.
 
@@ -179,7 +179,14 @@ steady-source assumption enters.
 
 For example choose $v_c=v(500)$. Then $t\ge1.105\tau_s$
 suffices and $T(1500,350)>0.454\tau_s$. See
-Figure~\ref{fig:diagnostic}.
+Figure~\ref{fig:diagnostic}. The same proof gives a lower bound
+$T(h,l)S_V(t)$ for exact counts in $(l,h]$ whenever
+$0<l<h\le1700$ and $T(6100,l)\le t\le10$.
+See \bandlean{DiagnosticDragInterval}{Drag.count_interval},
+\bandlean{DiagnosticDragAbsolute}{Drag.absolute_lower} and
+\bandlean{DiagnosticDragAbsolute}{Drag.absolute_numeric} for the
+age integral and both bounds on the measured neutron source.
+At dilation $k$ all crossing times acquire the factor $k$.
 
 \begin{proposition}[Comparison without an absolute neutron calibration]
 \label{prop:contrast}
@@ -256,9 +263,19 @@ inequality at each mark. The integration and error bounds
 \draglean{DiagnosticDragMixture}{Drag.mixture} and
 \draglean{DiagnosticDragAggregate}{Gap.measured} apply to any
 finite positive mixture with bounded positive nondecreasing age
-densities and jointly measurable responses. The identification
-of the launch event measure above gives the application to this
-birth history.
+densities and jointly measurable responses.
+For the measured pulse,
+\pulsecontrast{DiagnosticDragPulse}{Drag.drag_contrast} uses
+the fuel momenta and the isotropic emission direction as marks.
+At every age $u\in[0,t]$ the marked birth weight integrates to
+the physical production rate at $t-u$ at almost every point
+of $V$. The two zones may have independent slowing times
+and critical energies. Each energy estimate may depend on
+position, age and mark. Exact energies give admissible detectors
+by \pulsecontrast{DiagnosticDragPulse}{Drag.ideal_survey}.
+With the time dilation $k$ of Section~\ref{sec:dilute}, use
+$t/k$ in the regime condition $1.10\tau_s\le t/k\le10$,
+so the physical slowing time is $k\tau_s$.
 
 For checking the numerical bounds on $T$, compare the ratios
 inside the logarithm with $\exp(3T/\tau_s)$ at the proposed

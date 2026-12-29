@@ -94,17 +94,29 @@ $c_0|u_D-u_T|$. At acceptance $E_0<82$. Since
 $0\le X_f-I=\sum K_i^2/(2m_i)<0.022$ and
 $0\le E_0-E_c<0.025$, we have $|I-E_c-Z|<0.025$.
 
-Partition $[8,82]$ into $2368$ panels $[a,b]$ of length $1/32$.
-For $E_0$ in a panel, enclose the positive factors in
-\eqref{eq:sigma} at the endpoints of $[0.9997a,b]$, reversing
-the endpoints for the negative quadratic term in its denominator.
-Use the speed $c_0\sqrt{2E_0/\mu_r}$ and the flux factors just
-proved. For the upper step $\kappa^+$ discard the individual
-windows and use unit relative gate whenever the widened panel
-meets the gate. For the lower step $\kappa^-$ require the widened
-panel to lie in $[9,81]$, taking zero otherwise. Both steps
-vanish off $[8,82]$. This bounds the kernel above everywhere
-and below where $x_D,x_T\le199$.
+Partition $[8,82)$ into $2368$ panels $[a,b)$ of length $1/32$.
+For $E_0$ in such a panel let $l=0.9997a$. We specify the
+comparison steps exactly since one integral below is signed.
+Define $S(A_4,u,x,y)$ by using $x$ in the numerator of
+\eqref{eq:sigma} and $y$ in its denominator except for the
+term $-0.995x^2$ in parentheses. Multiply this fraction by
+$\sqrt{320435326800000\,x/u}$, the speed in metres per second
+for reduced mass $u$ in $10^{-30}$ kg. Its true mass parameter
+lies in $[2001,2005]$. Use
+\begin{align*}
+ \kappa^-&=0.9995\,S(52000,2005,l,b)
+                  \ind_{\{9\le l,\ b\le81\}},\\
+ \kappa^+&=1.0005\,S(52002,2001,b,l)
+                  \ind_{\{8.9\le b,\ l\le81.1\}}
+\end{align*}
+and zero outside the panels. The mixed denominator stays
+positive since $b-l<0.1$
+(\lean{KernelSample}{Kernel.denominator_pos}).
+The flux bounds and $l\le E_c,E_0\le b$
+on the incident windows give $\kappa\le\kappa^+$ everywhere
+and $\kappa^-\le\kappa$ where $x_D,x_T\le199$. See
+\lean{KernelSample}{Kernel.sample},
+\lean{KernelPanel}{Kernel.lower} and \lean{KernelPanel}{Kernel.upper}.
 
 We use the certified panel inequalities
 \lean{KernelCertificate}{Kernel.covered} and
@@ -334,9 +346,12 @@ formulas give radial distributions. Magnetic rotation and
 $\Delta_\omega$ kill them. Their charge is zero by the count
 identities and each current vanishes by parity. Isotropy gives
 the asserted flux. All six profiles have bounded support and
-bounded momentum derivatives on the time interval, by the fuel
-integrating factors and the smooth formula in
-Lemma~\ref{lem:products}.
+bounded first and second momentum derivatives on the time interval.
+Indeed derivatives of the hazard in the survival factors fall
+on the smooth gated kernel. For the daughters differentiate
+the inverse map in Lemma~\ref{lem:products} on its compact
+support. The Jacobian is bounded away from zero there and
+the gates vanish before the boundary of the coordinate patch.
 \end{proof}
 
 \lead{Cost and temperature.}

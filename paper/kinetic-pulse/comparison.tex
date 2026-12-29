@@ -84,13 +84,20 @@ differential operator on the annulus.
 
 In the force error against $\nabla_p F_i^\lambda$ let $j$ tend
 to infinity first. This is valid by strong local field convergence
-for fixed $\lambda$. After integration in momentum the weighted
-gradient is bounded by a convolution in $z$ of $H_w$, up to a
-factor tending to one for each fixed $\epsilon$. The convolution
-converges in local $L^1_{t,z}$, so multiplication by the bounded
-$A$ is legitimate. Similarly the error of replacing $F^\lambda$
-by $F$ inside absolute values tends to zero in local $L^1$.
-Let $\lambda\downarrow0$ and remove the annulus. A radial inner
+for fixed $\lambda$. More precisely, with $\rho_\lambda$ the
+$z$ marginal of the smoothing kernel, one has for fixed $\epsilon$
+\[
+ \sum_i\int w_i(r)|\nabla_p F_i^\lambda(t,z,p)|\,\dd p
+ \le (1+o(1))(\rho_\lambda*_z H_w)(t,z).
+\]
+Indeed the weights change by a factor $1+o(1)$ on momentum
+balls of radius $\lambda$. The correction $1+g_i$ costs at most
+$5/4$. As $\lambda\downarrow0$ the convolution converges in
+local $L^1_{t,z}$. In particular $A$ multiplies an integrable
+density and needs no prescribed value on the singular set of
+$D_pF$. Replacing $F^\lambda$ by $F$ inside the absolute values
+costs at most $|F^\lambda-F|$, independently of $j$.
+Remove the annulus next. A radial inner
 cutoff at $r=b$ costs $O_\epsilon(b^2)$ in the force term,
 and has zero angular derivative. The outer cutoff can be taken
 beyond all occupied momenta.
@@ -238,11 +245,19 @@ fixed enlarged cylinder.
 On a backward cone the lateral flux is
 $a_j+\omega\cdot u_j$ with respect to $\dd y$,
 $\omega=(y-x)/|y-x|$. It bounds $(1-v_L)m_j$ from below.
-Indeed test against smooth increasing approximations to
-$\ind_{\{s+|y-x|<t\}}$. For fixed $x$ the integral of the
-derivative of this cutoff is an approximate identity in
-$t$ applied to the lateral flux integral. Fubini and Lebesgue
-differentiation in $t$ give for almost every $(t,x)$
+Indeed let $\Theta_\eta$ be smooth, nondecreasing, zero through
+zero and one from $\eta$ onwards. Test with
+$\Theta_\eta(t-s-R)$, $R=|y-x|$. One can first replace $R$ by
+$\sqrt{R^2+\delta^2}$ and take $\delta\downarrow0$ at fixed
+$\eta$. Changing variables to $u=s+R$, the term bounded by the
+integral of $b_j$ is
+\[
+ \int_0^t\Theta_\eta'(t-u)
+   \int_{R<u}(a_j+\omega\cdot u_j)(u-R,y)\,\dd y\,\dd u .
+\]
+The inner integral defines a locally integrable function of $u$
+by Fubini. The outer convolution converges at its Lebesgue points.
+Hence for almost every $(t,x)$
 \[
  (1-v_L)\int_{|y-x|<t}m_j(t-|x-y|,y)\,\dd y
  \le \int_0^T\int_{B_{R+S}} b_j(s,y)\,\dd y\,\dd s
@@ -586,25 +601,60 @@ cancels the leading sum in \eqref{eq:first}. At fixed scale
 whole-space slopes for solenoidal magnetic data with the specified
 weak gradients, continuous $L^2$ forcing and tests resolving
 the free defect and transverse jumps. It pairs antipodal
-directions. The profile, inward transfer and localized quadratic
-error here are paper results. An independent proof of
+directions. For the undilated equilibrium with the incident
+field subtracted, \windlean{MaxwellPromptWinding}{Prompt.winding}
+supplies the launch hypotheses. More directly, for each
+metered run with the same wall data and fixed $\Lambda\ge1$,
+\meterwave{MaxwellPromptPulse}{MeteredRun.first_wave} proves
+in normalized coordinates that
+\[
+ \lim_{t\downarrow0}\frac{\|E(t)\|_2^2}{2t}
+ =\lim_{t\downarrow0}\frac{\|b(t)-b(0)\|_2^2}{2t}
+ =\frac{\Lambda^2}{4}\int_{\Sigma_1}
+                     |\jump{B_*}|^2\,\dd S .
+\]
+Here the norms are over all of space and $B_*$ denotes the
+reference field in normalized units. The common incident field
+has identical traces. The proof bounds the time integral of
+the nonlinear current in $L^2$ without assuming its continuity
+in that norm. Multiplying by $P_*c_0^3$ gives both rates
+in watts on $\ell W$
+(\siwave{MaxwellPromptVessel}{MeteredRun.first_wave_si}).
+At fixed scale finite propagation keeps the disturbance in
+the vessel for a short interval, which suffices for the limit.
+The profile, inward transfer and localized quadratic error
+here are paper results. An independent proof of
 \eqref{eq:first} using convolution with
 $\ind_{\{|x|<s\}}/(4\pi|x|)$ is in
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/406ef690eb3bde05a8b00fc5490ec7ad74f2fde3/paper/kinetic-pulse/comparison.tex}{the preceding draft}.
 
-The coefficient in \eqref{eq:first} is positive wherever the test meets either
-face with a nonzero value. If $B_m$ bounds both one-sided
-magnitudes, the pressure drop $\Delta P$ gives
-\[
- |\jump{B_0}|\ge\frac{\mu|\Delta P|}{B_m},
- \qquad
- \frac{c_0}{4\mu}\mathcal J_{\ell,\chi}
- \ge\frac{c_0\mu}{4B_m^2}
-       \int_{\Sigma_\ell}\chi_\ell^2|\Delta P|^2\,\dd S .
-\]
-Indeed twice $\mu|\Delta P|$ equals the absolute difference
-of the two squared magnitudes. At vacuum permittivity the
-electric coefficient per unit area for a one-tesla jump is
-about $5.96\cdot10^{13}\ {\rm W/m^2}$. This is the initial
-rate of accumulation in the two fronts per unit sheet area.
-The fields at the distant wall are still undisturbed.
+The coefficient in \eqref{eq:first} is positive wherever the test
+meets either face with a nonzero value. There is a sharp
+pointwise bound in terms of the lower-pressure trace alone.
+If $|B_0^+|\le M$ on a face with pressure drop $\Delta P$, then
+\begin{equation}\label{eq:jumpfloor}
+ |\jump{B_0}|\ge M-\sqrt{M^2-2\mu\Delta P}
+ \ge\frac{\mu\Delta P}{M}.
+\end{equation}
+Indeed $|B_0^+|^2-|B_0^-|^2=2\mu\Delta P$. Divide by
+$|B_0^+|+|B_0^-|\le M+\sqrt{M^2-2\mu\Delta P}$ and use the
+reverse triangle inequality. A pair of aligned vectors of
+lengths $M$ and $\sqrt{M^2-2\mu\Delta P}$ realizes the first
+bound. This sharpness is algebraic. No assertion of simultaneous
+attainment on an equilibrium surface is needed. See
+\capwave{MaxwellPromptDrop}{Prompt.pressure_jump} and
+\capwave{MaxwellPromptMinimum}{Prompt.attainable}. The
+surface bounds in \capwave{MaxwellPromptPressure}{Prompt.jump_estimates}
+and \capwave{MaxwellPromptMinimum}{Prompt.power_bound} allow
+separate caps. Strict positivity of the total coefficient
+requires no supplied cap, by
+\capwave{MaxwellPromptPositive}{Prompt.coefficient_pos}.
+
+At vacuum permittivity the contribution of a one-tesla jump
+to the electric energy slope is about
+$5.96\cdot10^{13}\ {\rm W/m^2}$. For example, under a hypothetical
+cap of $2$ T on the lower-pressure side of each interface,
+\eqref{eq:jumpfloor} gives more than $6.28\cdot10^{10}$ and
+$5.90\cdot10^{12}\ {\rm W/m^2}$ respectively, from inside out.
+These powers per unit area measure accumulation in the two
+fronts. At the distant wall the fields are still undisturbed.

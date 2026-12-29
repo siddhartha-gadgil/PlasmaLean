@@ -11,8 +11,12 @@ Section~\ref{sec:dilute} also use the later proof
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16}{\nom{fc2a9f7f}}. The additional loss results in
 Section~\ref{sec:extra} use \nom{c9486d1f}. The volumetric
 helium diagnostic uses \nom{5c73158c}. Its spectral and detector
-extensions use \nom{172a88a8} and \nom{fa5ae297}. The interpretation by complete
-reaction histories uses \nom{2cebb67b} and \nom{ed69831b}.
+extensions use \nom{172a88a8}, \nom{fa5ae297}, \nom{a636c6b5} and \nom{2ecb0a57}.
+The complete reaction histories use \nom{2cebb67b} and
+\nom{ed69831b}. The first wave uses \nom{d98f98e2},
+\nom{d8afa726}, \nom{474f7ecd} and \nom{d4b775bc}.
+The particle coefficients use \nom{6fc33eec} and the pressure
+bounds use \nom{7ee7cb37}.
 
 \subsection{One choice of winding}
 
@@ -140,11 +144,10 @@ or store.
 
 \subsection{Proof guide}
 
-The Lean files split estimates further than the exposition.
-For instance the high-momentum cone bound is given here by
-a radial test on a shrinking ball. The formal proof controls
-the cone measurements along the approximating sequence.
-The following entry points specify the mathematical overlap.
+The exposition reorganizes several proofs. For instance we
+separate two waves on a long circle in the planar problem.
+The formal statements use localized planar data. We give the
+entry points for the overlapping results.
 
 \lead{Geometry and sources.}
 \lean{SpatialDevice}{device_with_transport} fixes the launch
@@ -169,14 +172,19 @@ For the planar problem use
 The comparison involves
 \lean{DiscrepancyAbsolute}{Prefix.absolute},
 \lean{DiscrepancySheetObserve}{Ready.observe} and
-\lean{DiscrepancyHighScan}{StoppedRun.high_scan}.
+\lean{DiscrepancyHighScan}{StoppedRun.high_scan}. The last
+estimate controls the cone integrals after two spatial
+convolutions. The essential supremum before convolution
+in \eqref{eq:scan} follows here from the radial flux test.
 The cap is removed in
 \lean{RetardedTailPrior}{StoppedRun.prior} and
 \lean{RetardedTailSurvival}{Prior.full}.
 See \lean{RetardedCompleteCoil}{GraphMetric.coil_full} and
 \lean{RetardedWhole}{GlobalDynamics.whole} for the weak pulse
 and \lean{RetardedCoilEnergy}{CoilEnergy} for the energy with
-the winding.
+the winding. The terminal trace in \nom{GlobalDynamics.whole}
+holds for almost every time. In Proposition~\ref{prop:compact}
+we use continuity of compact test pairings for all endpoints.
 
 \lead{Measurements.}
 \lean{SpatialAfterReleaseField}{MeteredRun.fields_off_collar} and
@@ -262,8 +270,7 @@ source \eqref{eq:source} transfers energy through local moments.
 
 The links are declaration guides. The initial profiles and transfer
 in Section~\ref{sec:prompt}, the particle flux expansion
-\eqref{eq:flight}, dimensional examples and application of the
-drag comparison to this birth history are given
+\eqref{eq:flight} and dimensional examples are given
 with their own arguments above. A source check does not certify
 the transcription of a formal statement into prose or the
 suitability of the model for an experiment. The accompanying
@@ -314,6 +321,11 @@ Astrophys. J. \textbf{730} (2011), 131.
 R.~T.~Glassey and W.~A.~Strauss,
 Singularity formation in a collisionless plasma could occur only at high velocities,
 Arch. Rational Mech. Anal. \textbf{92} (1986), 59--90.
+
+\bibitem{GLPS}
+F.~Golse, P.-L.~Lions, B.~Perthame and R.~Sentis,
+\href{https://doi.org/10.1016/0022-1236(88)90051-1}{Regularity of the moments of the solution of a transport equation},
+J. Funct. Anal. \textbf{76} (1988), 110--125.
 
 \bibitem{A}
 S.~Gadgil and V.~P.~Pingali,

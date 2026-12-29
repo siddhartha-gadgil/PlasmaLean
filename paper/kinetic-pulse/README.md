@@ -35,6 +35,13 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [ed69831b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed69831b4c6ae2a804c0b026622ff759c8d4e9bd/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory.lean) the helium conversion law, fast and thermal motions, and the daughter inventory refer to the same reaction histories.
 - At [d98f98e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d98f98e270c5a75b15102c75c25d3d805846c531/PlasmaLean/Design/CircularMovingGraphMaxwellPromptEnergy.lean) the fixed-scale Maxwell slopes are conditional on resolving detector tests. The first-wave profiles, inward energy transfer and localized quadratic remainder are independent paper results. The [earlier integral argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/406ef690eb3bde05a8b00fc5490ec7ad74f2fde3/paper/kinetic-pulse/comparison.tex) checks the energy coefficients separately.
 - At [fa5ae297](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fa5ae297b2deaefd19e50f6ecd2ff233adae02d9/PlasmaLean/Design/CircularMovingGraphRelDiagnosticDragMixture.lean) the count comparison covers the protected conversion signal and abstract drag mixtures with independent detector errors.
+- At [a636c6b5](https://github.com/siddhartha-gadgil/PlasmaLean/blob/a636c6b553d7c57210c354f45a1aa001921b120c/PlasmaLean/Design/CircularMovingGraphRelDiagnosticDragPulse.lean) the drag survey uses the measured pulse's marked birth law. Its age marginals reproduce the production rate at the corresponding birth times. It compares two particle models with that source held fixed.
+- At [d8afa726](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d8afa726afe566e630dbe71e88dcf1ffeebc6a3c/PlasmaLean/Design/CircularMovingGraphMaxwellPromptWinding.lean) the corrected reference equilibrium supplies the detector hypotheses for any continuous forcing with values in the space of square-integrable fields.
+- At [474f7ecd](https://github.com/siddhartha-gadgil/PlasmaLean/blob/474f7ecd598c194f6bfc6e736d007ec7a42dd486/PlasmaLean/Design/CircularMovingGraphMaxwellPromptPulse.lean) each metered solution with the given wall and fixed dilation at least one has both whole-space slopes in normalized variables. The integral in time uses the actual nonlinear current.
+- At [2ecb0a57](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2ecb0a57633df4e80ff7601af0c3c815637eca32/PlasmaLean/Design/CircularMovingGraphRelDiagnosticDragAbsolute.lean) the exact counts predicted by slowing have a lower bound in terms of the measured neutron birth rate and the time to cross the energy band.
+- At [d4b775bc](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d4b775bc98fb80efa290ad949bf2c06c5fb35fe7/PlasmaLean/Design/CircularMovingGraphMaxwellPromptVessel.lean) both energy slopes are measured within the physical vessel in watts, at fixed winding and scale. They concern electric energy and the square of the magnetic field change.
+- At [6fc33eec](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6fc33eec4abe7e74864dd7367da1635bf5e18d88/PlasmaLean/Design/CircularMovingGraphRelFirstFluxCoefficients.lean) the half-space charge and kinetic power coefficients obey the bounds for the same launch profiles. Their identification with limits of the fluxes is a separate argument in [Section 7](observations.tex).
+- At [7ee7cb37](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7ee7cb37876c720095f3aad2d0b02c87e6ed2ae5/PlasmaLean/Design/CircularMovingGraphMaxwellPromptMinimum.lean) one field cap on the lower-pressure side of each face yields a power bound. The scalar minimum is attained for aligned fields and the total coefficient is strictly positive even without a specified cap.
 
 ## Reproducibility
 
@@ -61,9 +68,16 @@ lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartG
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptEnergy
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragMixture
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragConversion
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragPulse
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptWinding
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptPulse
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragAbsolute
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptVessel
+lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxProjection
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptMinimum
 ~~~
 
-The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The right derivative of particle transfer at each pressure interface is a paper proof. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
+The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
 
 ### Numerical checks at release
 
@@ -81,6 +95,12 @@ for step, p, j in [(Q('.1'), '7.685e12', '3.1e7'), (Q('.9'), '6.917e13', '2.8e8'
     field = 16 * scale * c * step
     assert abs(field / Q(p) - 1) < Q('0.00006')
     assert Q('.26') * e * density * c * step / 4 > Q(j)
+mu = 1 / (Q('8.8541878188e-12') * c**2)
+for step, jump, floor in [(Q('.1'), Q('.03247'), '6.28e10'),
+                          (Q('.9'), Q('.3146'), '5.90e12')]:
+    # Hypothetical 2 T cap. The scalar jump lower bound exceeds jump.
+    assert jump * (4-jump) < 2 * mu * 32 * step * scale <= 4
+    assert c * jump**2 / (4*mu) > Q(floor)
 assert 1-Q(510,544)**2 < Q('.35')**2
 assert Q(400,1875000) < Q('.015')**2
 assert Q('25.51') * (1 + Q(55,1075)) < Q('26.816')
@@ -91,7 +111,7 @@ print('Launch pressure, field flux, charge and kinetic bounds passed.')
 <details>
 <summary>Check the helium threshold comparison in Python 3 using exact rational enclosures</summary>
 
-The drag comparison in the paper is an independent calculation for the same birth history. Each inequality below compares a ratio of sums of energies raised to the power 3/2 with an exponential. The two counts may have independent relative errors after background subtraction. The calculation makes no estimate of achievable instrument resolution.
+The following calculation checks the drag comparison for the same birth history. Each inequality below compares a ratio of sums of energies raised to the power 3/2 with an exponential. The two counts may have independent relative errors after background subtraction. The calculation makes no estimate of achievable instrument resolution.
 
 ~~~python
 from fractions import Fraction as Q

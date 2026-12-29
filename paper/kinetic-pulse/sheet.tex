@@ -43,14 +43,20 @@ the ray. Use
  \frac{(\pa_t+\sigma\pa_z)f_i-
        (\pa_t+v_{i3}\pa_z)f_i}{\sigma-v_{i3}} .
 \]
-The first derivative integrates to two endpoint terms. In the
-second insert the equation and integrate by parts against
-$q_i v_{i\perp}/(\sigma-v_{i3})$ in momentum. This multiplier
-has bounded derivatives on the ball. The angular term is bounded
-by \eqref{eq:spinbound}, and the remaining terms by the fixed
-radius bounds. One may first convolve the distributional identity
-in $z$, so no derivative of a particle density is required.
-Time derivatives follow from \eqref{eq:planechar}.
+Put $z_s=z-\sigma(t-s)$, $m_i=q_i v_{i\perp}/(\sigma-v_{i3})$,
+$Q_i^h=q_i(E^h+v_i\times B^h)$. Integrating in $s$ and $p$ gives
+\begin{align*}
+ \pa_z\int_0^t (S_hJ_\perp)(s,z_s)\,\dd s
+ &=\sum_i\left[S_h\int m_i f_i\right]_{(0,z_0)}^{(t,z)}\\
+ &\quad-\sum_i\int_0^t\left(S_h\int
+  \left[m_i\cC_i(f)+f_i Q_i^h\cdot\nabla_p m_i
+         +f_i G_{\delta,i}m_i\right]\right)(s,z_s)\,\dd s .
+\end{align*}
+Convolve the distributional identity in $z$ first for this
+calculation. The velocities stay strictly inside the unit ball,
+so $m_i$ has bounded derivatives on the support. The angular term
+is integrable uniformly by \eqref{eq:spinbound}. Time derivatives
+of the driven parts now follow from \eqref{eq:planechar}.
 
 Apply Proposition~\ref{prop:compact} in one space dimension.
 We now bound the \emph{limit} independently of $P$. Include
@@ -339,11 +345,20 @@ The diffusion in the equation for $d$ is exactly
    \sum_j\mathfrak D_j\left(
        \frac{\nu(r')-\nu(r)}h\,\Omega'_j F(y')\right).
 \end{equation}
-Apply the chain rule. The first part gives the dissipative term
-$\nu\Phi_{dd}\sum|\mathfrak D_j d|^2$ on the left and the
-adjoint angular derivative on $G$ on the right. All derivatives
-of $G$ acting on $\Phi$ without a derivative of $d$ combine
-as in \eqref{eq:adjweight}. Transport of $K_h$ costs at most
+To see precisely which terms must be estimated, let $\cL$ be
+the transport operator in both variables, including $\pa_t$.
+Write $U_h$ for the difference quotient of $\cC_i(F)+R_i^*$
+and $Z_j$ for the expression inside the parentheses in the
+second sum of \eqref{eq:syn}. On the annulus the chain rule gives
+\begin{align*}
+ (\cL-\nu\textstyle\sum_j\mathfrak D_j^2)\Phi
+ +\nu\Phi_{dd}\sum_j|\mathfrak D_j d|^2
+ = n U_h + \Phi_r q E^*\cdot\omega
+   + n\sum_j\mathfrak D_j Z_j .
+\end{align*}
+Each $\mathfrak D_j$ kills $\nu(r)$ and both radial cutoffs.
+Integrate against the test just defined. The derivatives
+of $G$ combine as in \eqref{eq:adjweight}. Transport of $K_h$ costs at most
 $C h^{-4}\ind_{|y-y'|\le h}$ by the Lipschitz bound for $b^*$.
 Since $|d|\le\Phi\le |d|+1/r$ in the positive case,
 \eqref{eq:translate} bounds the ordinary contributions by
