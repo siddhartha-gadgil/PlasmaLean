@@ -2,6 +2,8 @@
 
 [Read the PDF](circular-stellarator.pdf) · [Main LaTeX source](circular-stellarator.tex) · [Formal statements and reproduction notes](../notes/theory/circular-formalization.md)
 
+[Two articles, journal choices and local audit](publication-plan.md)
+
 ## Which claims have Lean proofs?
 
 **Theorem 1.1 gives one device in a ten-second kinetic model.** [GraphMetric.ten_second_device](../PlasmaLean/Design/CircularMovingGraphRelSpatialTenSeconds.lean) selects one [reference geometry, winding and wall](../PlasmaLean/Design/CircularMovingGraphRelSpatialDevice.lean) at pressures 512,696.52288 and 461,426.870592 Pa. The [same run](../PlasmaLean/Design/CircularMovingGraphRelSpatialDeviceRecord.lean) supplies the magnetic field, kinetic observations, signed transport budgets, wall readings and energy balance. The [targeted audit](../scripts/check_circular.lean) checks proof dependencies.
