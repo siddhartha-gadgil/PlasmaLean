@@ -1348,6 +1348,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedGrossGeometry
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPerformanceTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatTen
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureProduction
+import PlasmaLean.Design.CircularMovingGraphRelResolvedSizeSphere
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7066,3 +7067,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.ten_seconds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measured.production
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.measured_output
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.CrossingSize.electron_speed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.CrossingSize.distance_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.cap_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.volume_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.sphere_one_percent
