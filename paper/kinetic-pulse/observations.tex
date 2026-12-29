@@ -474,30 +474,53 @@ weight define the absolute kinetic flux integral
  G_{i,w}=\int_{\mathbb T^2}\int_0^{10}\int
    w(p)|V_i(p)\cdot n_Z(q)|\,\dd\mu_{i,t}(p)\,\dd t\,\dd q .
 \end{equation}
-Take $w=1$ for particles and $w=jK_i$ for energy. Radial
-symmetry gives a useful check on this formula. At each radius
-the average absolute cosine with a fixed normal is $1/2$.
-Thus, writing $U$ for the cell inside the surface,
+Take $w=1$ for particles and $w=jK_i$ for energy. Denote the
+two one-way counts by $G_{i,w}^\pm$, with the absolute value
+replaced by $(\pm V_i\cdot n_Z)_+$. At every radius the
+spherical average of the positive part of a direction cosine
+is $1/4$. Thus for a radial weight, writing $U$ for the cell,
 \begin{equation}\label{eq:area}
- G_{i,w}=\tfrac12|\pa U|\int_0^{10}\int w|V_i|\,\dd\mu_{i,t}\,\dd t .
+ G_{i,w}^+=G_{i,w}^-=\tfrac12G_{i,w}
+ =\tfrac14|\pa U|\int_0^{10}\int w|V_i|\,\dd\mu_{i,t}\,\dd t .
 \end{equation}
-The integral is independent of $\ell$. For the fuels and
-electrons it is strictly positive for $w=1$, since the
-distributions give positive mass away from zero at launch and
-are weakly continuous. The area scales as $\ell^2$ and the initial
-inventories as $\ell^3$. This proves the absolute number assertion
-of Theorem~\ref{thm:main} and
+The identity holds with any measurable subset of the time
+interval on both sides. The integral is independent of $\ell$.
+It is positive over the pulse for each fuel and the electrons
+with $w=1$ or $jK_i$, by weak continuity and positive mass
+away from zero at launch. Area scales as $\ell^2$ and initial
+inventory as $\ell^3$. This proves the crossing assertion of
+Theorem~\ref{thm:main} and
 $\sum_{\mathcal I_h}G_{i,jK_i}/M_e(0,U)=C_H/\ell$.
-The small ratios are a finite-flight, large-volume effect.
-No bound on a guiding-centre drift has been used.
 
-There is a sharp difference between \eqref{eq:net} and
-\eqref{eq:area}. Insert a concentric ball sweep in a small
-neighbourhood strictly inside $\ell Z_1$ before continuing the
-construction of \eqref{eq:cuts}. For balls of physical radius
-$h$ the ratio $|\pa U|/|U|$ is $3/h$. Thus all three absolute
-number ratios are unbounded as the labels tend to zero, even
-though all three signed fluxes vanish identically there.
+The same calculation holds on every sphere with closed ball
+inside $\ell Z_1$. For a physical radius $h$, divide by the
+initial count in the ball. Each directional number ratio is the
+integral in \eqref{eq:area} times $3/(4h\,n_{i,0})$, where
+$n_{D,0}=n_{T,0}=n_*/2$ and $n_{e,0}=n_*$. For thermal joules
+per initial electron sum the energy integrals over $\mathcal I_h$
+and use $n_{e,0}$. The bounds are uniform in the centre and
+$O(\ell^{-1})$ when $h/\ell$ is bounded below. At fixed machine
+size all these ratios diverge as $h\downarrow0$, even though
+the signed fluxes vanish. A concentric sweep can be included
+in \eqref{eq:cuts}.
+
+\lead{A size constraint.}
+Even one such ball illustrates the cost of imposing an absolute
+cap. The two electron components $M_-,M_+$ have $|p|$ bounded by
+$121,190$ respectively, by $|p|^2=K_e(2m_e+K_e)$ and their
+$14,34$ keV cutoffs. Since $2U_e=|p||v_e|$, their mean speeds
+in units of $c_0$ are at least $26/121,62/190$. The hot fraction
+$(u-13)/18$ exceeds $3.74/18$ by \eqref{eq:urange}, so the
+electron mean speed exceeds $0.238c_0$ throughout the pulse.
+Consequently
+\[
+ \frac{G_{e,1}}{M_e(0,U)}\le0.01
+ \quad\Longrightarrow\quad
+ h\ge\frac{3(10\,\mathrm{s})\,0.238c_0}{2\cdot0.01}
+ =107\,025\,907\,506\ \mathrm{m}.
+\]
+This lower bound uses the prescribed isotropic populations and
+a cap on all crossings in both directions.
 
 Repeated crossings and a first exit give different counts.
 Any path of speed at most $c_0$ which starts inside $U$ and

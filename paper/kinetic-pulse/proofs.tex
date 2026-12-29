@@ -258,14 +258,12 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d5b78b66ddd2db2c12675ad86c799dcc0bb707a1/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
-Both preparations have formal ten-second solutions with
-physical readings and exact protected tori. For the smooth
-launch the formal proofs include \eqref{eq:matchedcost} and
-the preparation budget. The deductions of gain, transport
-and temperature bounds for this launch use the argument
-in Section~\ref{sec:matched}.
+Both preparations have formal ten-second solutions, absorbed
+gain bounds and exact protected tori. For the smooth launch
+the signed estimates over the whole nested family and the
+centred temperature bounds use Section~\ref{sec:matched}.
 The initial profiles and inward transfer in Section~\ref{sec:prompt},
 the quadratic remainder in \eqref{eq:flight}, moving cuts in
 \eqref{eq:separation}, directional and time averages in
@@ -303,8 +301,13 @@ In \eqref{eq:carrierbalance},
 \heatproof{WithdrawalExact}{Withdrawal.work_balance}
 subtracts the electrical work on electrons and slow helium.
 \heatproof{WithdrawalNegligible}{Withdrawal.small_work}
-bounds its magnitude on every interval from launch. The smooth-launch
-versions of the controller and burn results are paper proofs.
+bounds its magnitude on every interval from launch. For
+the smooth launch \smoothproof{ResolvedHeatTen}{Removal.ten_seconds}
+and \smoothproof{ResolvedHeatResult}{Removal.measured} give the
+controller and conversion inequalities and unique crossing on
+all-space integrals. Restricting these to the vessel, estimating
+electrical work and transferring the sharper burn windows are
+paper arguments for this launch.
 
 The prescribed ramp has separate formal checks in
 Section~\ref{sec:switch}. The kinetic response to the ramp
@@ -433,8 +436,31 @@ The six launch inventories and local kinetic bound are in
 \smoothproof{ResolvedSetupFloor}{Setup.integrated_floor}
 they give the positive energy budget in joules for the
 same trace by \smoothproof{ResolvedSetupPaid}{Setup.paid}.
-\smoothproof{ResolvedSetupPaid}{Budget.calibrated} converts a
-given normalized yield to the ratio charging the full allowance.
+\smoothproof{MatchedMeasureAbsorbed}{Radials.paid_gain}
+uses events in $\ell O$ alone. On one pulse
+\smoothproof{ResolvedPerformanceTen}{ten_second_performance}
+combines this gain in joules with
+\smoothproof{ResolvedMeasuredBulk}{Measurement.Bulk}
+and \smoothproof{ResolvedMeasuredForce}{Measurement.weak_force}.
+The constants in \eqref{eq:bulk} and \eqref{eq:force} can
+depend on $w$. For the same measured traces at sufficiently
+large length, \smoothproof{MatchedMeasureProduction}{measured_output}
+gives \smoothproof{MatchedMeasureProduction}{Production.funded}
+and \smoothproof{MatchedMeasureProduction}{Production.reserve}
+using all-space output and deposition.
+
+For both tori and the interior balls, see
+\smoothproof{ResolvedGrossTen}{ten_second_crossings} and
+\smoothproof{ResolvedGrossSimultaneous}{Measurement.survey}.
+The latter applies to any preserved measurement satisfying
+the size bounds, so the thresholds may be imposed together.
+\smoothproof{ResolvedGrossArea}{Measurement.transfer_area}
+gives \eqref{eq:area}. See
+\smoothproof{ResolvedGrossInverse}{Measurement.sphere_ratios},
+\smoothproof{ResolvedGrossSmall}{Measurement.tiny_crossings},
+\smoothproof{ResolvedSizeSpeed}{CrossingSize.electron_speed}
+and \smoothproof{ResolvedSizeSphere}{Measurement.sphere_one_percent}
+for the dependence on physical radius.
 The short-time expansion \eqref{eq:quartic} and the surface
 limits \eqref{eq:quarticsurface} are manuscript arguments.
 

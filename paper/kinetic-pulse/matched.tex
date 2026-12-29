@@ -375,7 +375,9 @@ with the modified launch and no additional Maxwell source. It satisfies parts \t
 the inventory and temperature bounds of
 Proposition~\ref{prop:readings}, and \eqref{eq:bulk} and
 \eqref{eq:force}. The marked tori retain their fields, transforms
-and zero enclosed current. At each fixed time the magnetic
+and zero enclosed current. The absorbed gain exceeds $16.398$
+even if only reactions inside $\ell O$ count towards the output.
+At each fixed time the magnetic
 lines starting inside either torus are unique and stay
 inside it in both directions. A neighbourhood of the wall
 stays empty and electrically quiet.
@@ -579,7 +581,9 @@ on cut perimeter. These signals vanish exactly on the small
 cuts of \eqref{eq:small} and on the outer boundary. The larger
 cuts contain order $\ell^3$ initial particles. This gives
 \eqref{eq:net}. Formula \eqref{eq:gross} still applies on
-the two exact tori. The proof of Proposition~\ref{prop:readings}
+the two exact tori, and \eqref{eq:area} and the size constraint
+hold also for the balls inside $\ell Z_1$. The proof of
+Proposition~\ref{prop:readings}
 allows the $O(\ell^2)$ cost in addition to the original
 $O(\ell^{8/3})$ margin, since both are $o(\ell^{11/4})$.
 
@@ -590,10 +594,15 @@ Then $N=N^0+O(\ell^2)$ and
  |\mathcal N(t)-\mathcal N^0(t)|+
  |\mathcal A(t)-\mathcal A^0(t)|\le Ct\ell^2 .
 \]
-Use $17589\mathcal N^0(10)>50\cdot16.398 N^0$ and
-$3500\mathcal N^0(t)-\mathcal A^0(t)\ge0.0111tN^0$.
-This gives \eqref{eq:mainpower} even on arbitrarily short
-prefixes. To check the denominator directly, put
+The same error bounds the reaction count discrepancy when
+only events inside $\ell O$ are read, since the comparison
+source vanishes outside. By \eqref{eq:homgain} the excess
+$17589\mathcal N^0(10)-50\cdot16.398 N^0$ is a fixed positive
+multiple of $\ell^3$. This proves the claimed gain with the
+full launch charge. Likewise
+$3500\mathcal N^0(t)-\mathcal A^0(t)\ge0.0111tN^0$
+gives \eqref{eq:mainpower} even on arbitrarily short prefixes.
+To check the denominator directly, put
 $\mathcal K_0(x)=\sum_i\int K_i(p)f_i(0,x,p)\,\dd p$.
 Angular averaging in \eqref{eq:momentansatz} kills the dipole
 and trace-free quadratic term at each radius. Thus at launch
