@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · The same device admits continuous phase histories and positive-time current readings. An energy budget and bounded high Fourier modes prevent a large interface excursion in the ideal problem.",
+    "section": "Evidence updated 2026-12-29 · The equilibrium solves the ideal equations at rest. A single Fourier tail condition suffices for conditional interface stability. Released particle paths have the prescribed angular covariance.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "Moving interfaces and continuous particle paths",
+    "title": "Moving interfaces and particle momentum",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "moving interfaces and continuous particle paths an ideal potential energy minimum at launch accompanies the measured ten-second pulse. energy controls both interface heights and density errors. continuous particle paths match the observed populations at every time."
+    "text": "moving interfaces and particle momentum weak momentum balance implies conservation of the kinetic, internal and magnetic energy for a given smooth ideal solution. initial kinetic energy bounds interface displacement. in the released pulse one physical detector works across the calibrated family."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Ideal motion and angular scattering (N-499 to N-502)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-ideal-motion-and-angular-scattering-n-499-to-n-502",
+    "text": "29 december 2026 — ideal motion and angular scattering (n-499 to n-502) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Physical energy and continuous observations (N-495 to N-498)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-physical-energy-and-continuous-observations-n-495-to-n-498",
@@ -9876,6 +9882,126 @@
     "text": "29 december 2026 — choose the measured winding before the charged scattering rates implementation plan"
   },
   {
+    "title": "29 December 2026 — Admit uniformly small plasma slips without an isotopy hypothesis",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-admit-uniformly-small-plasma-slips-without-an-isotopy-hypothesis",
+    "text": "29 december 2026 — admit uniformly small plasma slips without an isotopy hypothesis implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover relativistic motion and signed electric work on the measured histories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-relativistic-motion-and-signed-electric-work-on-the-measured-histories",
+    "text": "29 december 2026 — recover relativistic motion and signed electric work on the measured histories implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the moved magnetic field and admit direct material maps",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-moved-magnetic-field-and-admit-direct-material-maps",
+    "text": "29 december 2026 — control the moved magnetic field and admit direct material maps implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose the winding and momentum support before all nonnegative scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-the-winding-and-momentum-support-before-all-nonnegative-scattering-rates",
+    "text": "29 december 2026 — choose the winding and momentum support before all nonnegative scattering rates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prescribe common detector radii and kinetic cutoffs for bounded ranges of scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prescribe-common-detector-radii-and-kinetic-cutoffs-for-bounded-ranges-of-scattering",
+    "text": "29 december 2026 — prescribe common detector radii and kinetic cutoffs for bounded ranges of scattering implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate the moving plasma energy and kinetic energy in material coordinates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-the-moving-plasma-energy-and-kinetic-energy-in-material-coordinates",
+    "text": "29 december 2026 — differentiate the moving plasma energy and kinetic energy in material coordinates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate the constrained minimum on the moving vacuum domain",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-the-constrained-minimum-on-the-moving-vacuum-domain",
+    "text": "29 december 2026 — differentiate the constrained minimum on the moving vacuum domain implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the moving material energy rate with Cauchy and Piola stress work",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-moving-material-energy-rate-with-cauchy-and-piola-stress-work",
+    "text": "29 december 2026 — identify the moving material energy rate with cauchy and piola stress work implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose one measured device and kinetic bounds before all calibrated zones and scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-one-measured-device-and-kinetic-bounds-before-all-calibrated-zones-and-scattering-rates",
+    "text": "29 december 2026 — choose one measured device and kinetic bounds before all calibrated zones and scattering rates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use common observers across the full calibrated family",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-common-observers-across-the-full-calibrated-family",
+    "text": "29 december 2026 — use common observers across the full calibrated family implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive the Lorentz equation without scattering and radial work along all particle paths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-the-lorentz-equation-without-scattering-and-radial-work-along-all-particle-paths",
+    "text": "29 december 2026 — derive the lorentz equation without scattering and radial work along all particle paths implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive three-region energy conservation from weak momentum and the vacuum equations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-three-region-energy-conservation-from-weak-momentum-and-the-vacuum-equations",
+    "text": "29 december 2026 — derive three-region energy conservation from weak momentum and the vacuum equations implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate the physical detector aperture from the angular regularization cutoff",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-the-physical-detector-aperture-from-the-angular-regularization-cutoff",
+    "text": "29 december 2026 — separate the physical detector aperture from the angular regularization cutoff implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive interface velocity matching and independence of vacuum flux from the lift",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-interface-velocity-matching-and-independence-of-vacuum-flux-from-the-lift",
+    "text": "29 december 2026 — derive interface velocity matching and independence of vacuum flux from the lift implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove exact continuous-time conditional covariance for the particle martingales",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-exact-continuous-time-conditional-covariance-for-the-particle-martingales",
+    "text": "29 december 2026 — prove exact continuous-time conditional covariance for the particle martingales implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive an ideal no-exit theorem from the initial velocity without a particle travel bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-an-ideal-no-exit-theorem-from-the-initial-velocity-without-a-particle-travel-bound",
+    "text": "29 december 2026 — derive an ideal no-exit theorem from the initial velocity without a particle travel bound implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the momentum martingales and their explicit angular diffusion tensor",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-momentum-martingales-and-their-explicit-angular-diffusion-tensor",
+    "text": "29 december 2026 — identify the momentum martingales and their explicit angular diffusion tensor implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Verify the corrected equilibrium in the full weak ideal equations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-verify-the-corrected-equilibrium-in-the-full-weak-ideal-equations",
+    "text": "29 december 2026 — verify the corrected equilibrium in the full weak ideal equations implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose the actual metered phase aperture before the winding and all rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-the-actual-metered-phase-aperture-before-the-winding-and-all-rates",
+    "text": "29 december 2026 — choose the actual metered phase aperture before the winding and all rates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Replace the order-thirteen crossing bound by a single Fourier tail test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-replace-the-order-thirteen-crossing-bound-by-a-single-fourier-tail-test",
+    "text": "29 december 2026 — replace the order-thirteen crossing bound by a single fourier tail test implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -10081,9 +10207,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The same device admits continuous phase histories and positive-time current readings. An energy budget and bounded high Fourier modes prevent a large interface excursion in the ideal problem.",
+    "section": "The equilibrium solves the ideal equations at rest. A single Fourier tail condition suffices for conditional interface stability. Released particle paths have the prescribed angular covariance.",
     "url": "progress.html",
-    "text": "verified progress the same device admits continuous phase histories and positive-time current readings. an energy budget and bounded high fourier modes prevent a large interface excursion in the ideal problem."
+    "text": "verified progress the equilibrium solves the ideal equations at rest. a single fourier tail condition suffices for conditional interface stability. released particle paths have the prescribed angular covariance."
+  },
+  {
+    "title": "What the initial velocity controls",
+    "section": "Verified progress",
+    "url": "progress.html#what-the-initial-velocity-controls",
+    "text": "what the initial velocity controls verified progress"
+  },
+  {
+    "title": "Angular scattering along particle paths",
+    "section": "Verified progress",
+    "url": "progress.html#angular-scattering-along-particle-paths",
+    "text": "angular scattering along particle paths verified progress"
+  },
+  {
+    "title": "A common detector",
+    "section": "Verified progress",
+    "url": "progress.html#a-common-detector",
+    "text": "a common detector verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Finite displacements and continuous particle paths, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#finite-displacements-and-continuous-particle-paths-29-december-2026",
+    "text": "finite displacements and continuous particle paths, 29 december 2026 verified progress"
   },
   {
     "title": "Energy on three moving regions",
@@ -10106,13 +10268,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -10142,13 +10304,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -10178,13 +10340,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -10214,13 +10376,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10250,13 +10412,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10286,13 +10448,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10322,13 +10484,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -10358,13 +10520,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {
@@ -10400,13 +10562,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-9",
+    "url": "progress.html#verification-10",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-9",
+    "url": "progress.html#earlier-results-10",
     "text": "earlier results verified progress"
   },
   {

@@ -317,6 +317,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A continuous particle history with its conditional kinetic equation](circular-continuous-process.md) (N-496). Correct phase marginals at every real time and the full generator martingales.
 - [Nonlinear potential energy on two moving plasma cells and a vacuum gap](circular-nonlinear-minimum.md) (N-497). Local minimum, harmonic vacuum field and a conditional bound on motion.
 - [Momentum bounds chosen before field strength and detector width](circular-preset-support.md) (N-498). A common work bound and all positive slab widths even with zero scattering.
+- [Differentiating the vacuum energy on a moving gap](circular-vacuum-derivative.md) (N-499). A quadratic comparison gives the Maxwell work of an instantaneous weak field.
+- [When the initial velocity controls the moving pressure interfaces](circular-ideal-motion.md) (N-500). Normal matching, energy conservation and conditional control of shape and mass.
+- [Momentum and angular scattering on individual particle histories](circular-angular-motion.md) (N-501). Actual SI position and momentum histories, radial work and conditional covariance.
+- [A common physical sensor and winding for all calibrated profiles](circular-common-aperture.md) (N-502). Uniform device and physical aperture with rate-dependent auxiliary cutoffs.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

@@ -41,6 +41,10 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Ideal motion and pressure interfaces](notes/theory/circular-ideal-motion.md) (29 December).** The equilibrium solves the ideal equations at rest. For a given smooth motion from the original geometry, [energy conservation](PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionConservation.lean) and a single Fourier tail bound prevent an excursion for sufficiently small initial kinetic energy under the stated chart conditions. [Vacuum work](notes/theory/circular-vacuum-derivative.md) requires only square-integrable magnetic fields. Perturbed existence and propagation of the tail bound remain open.
+
+**[Particle momentum](notes/theory/circular-angular-motion.md) (29 December).** The observed trajectories have the Lorentz and angular drifts with exact conditional covariance. The [physical radial sensor](notes/theory/circular-common-aperture.md) is fixed before the winding and scattering coefficients.
+
 **[Stability of the two interfaces](notes/theory/circular-nonlinear-minimum.md) (29 December).** [Lean proves](PlasmaLean/Design/CircularMovingGraphWallFinitePhysical.lean) a local minimum of the physical potential on all three moved regions. The energy controls both surface displacements, density errors and the vacuum field error. A bound on fine-scale variation is required to exclude an excursion of the interfaces.
 
 **[Continuous particle histories](notes/theory/circular-continuous-process.md) (29 December).** The [path law](PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingGridProcessRecord.lean) recovers the four observed species at every real time, including birth and removal. [Section currents](notes/theory/circular-pointwise-current.md) are continuous at positive times for positive charged scattering. [Momentum and finite-width bounds](notes/theory/circular-preset-support.md) permit vanishing rates.

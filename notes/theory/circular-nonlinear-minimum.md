@@ -12,7 +12,7 @@
 | Dependency requirement | The positive two-surface ideal form, corrected equilibrium, wall gap and normal graph coordinates |
 | Produces | A local finite-displacement energy minimum, an exact harmonic vacuum representative and a conditional bound on interface motion |
 | Difficulty | Research. Cubic geometric errors must be controlled uniformly for rapidly oscillating surfaces and arbitrarily large flux changes. |
-| Status | Lean proves the variational result at launch. The evolution would have to supply the smoothness, flux and energy assumptions in the no-exit result. |
+| Status | Lean proves the variational result at launch. [N-500](circular-ideal-motion.md) derives flux and energy for a given smooth ideal motion. |
 | Lean evidence | [coercive](../../PlasmaLean/Design/CircularMovingGraphWallFiniteCoercive.lean), [harmonic_vacuum](../../PlasmaLean/Design/CircularMovingGraphWallFiniteHarmonic.lean), [physical_minimum](../../PlasmaLean/Design/CircularMovingGraphWallFinitePhysical.lean), [physical_no_exit](../../PlasmaLean/Design/CircularMovingGraphWallFiniteBudget.lean), [ten_second_minimum](../../PlasmaLean/Design/CircularMovingGraphWallFiniteDevice.lean) |
 | Audit evidence | Circular and full checks at [a8426d7f](https://github.com/siddhartha-gadgil/PlasmaLean/tree/a8426d7f) covering 58,880 circular and 123,461 total project declarations. |
 | Last updated | 2026-12-29 |
@@ -70,3 +70,7 @@ $s(s^{2\gamma-1}-1-(2\gamma-1)(s-1))\ge 0$. Thus [a single inequality](../../Pla
 Assume the order-seven radius varies continuously. At an attempted exit from a small radius $\epsilon$, suppose $s_{13}(f)+s_{13}(g)\le R$. The [interpolation estimate](../../PlasmaLean/Design/CircularMovingGraphWallFiniteHeights.lean) gives $s_7^5\le K s_{13}^3 D$ separately for each height. Consequently the threshold on the exit sphere is positive. The [energy budget](../../PlasmaLean/Design/CircularMovingGraphWallFiniteBudget.lean) permits nonnegative kinetic energy and a bound on external work. If the initial total energy plus allowed work is below the initial equilibrium potential plus that threshold, such an exit is impossible.
 
 The result applies to the ideal fixed-wall problem at the launch of [the same device](../../PlasmaLean/Design/CircularMovingGraphWallFiniteDevice.lean). The released kinetic pulse has different equations. Neither long-time smoothness nor propagation of the required high-order bound for a nonlinear free-boundary evolution follows from this calculation.
+
+## From the equations
+
+[N-499](circular-vacuum-derivative.md) gives the moving vacuum work. [N-500](circular-ideal-motion.md) proves energy conservation and a stronger criterion with one Fourier tail bound. Material particles can travel far in their cells.

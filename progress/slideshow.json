@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-147.md",
- "status": "The ideal launch has a nonlinear energy minimum.",
+ "report": "2026-12-29-progress-148.md",
+ "status": "Initial kinetic energy controls smooth ideal motions.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,11 +105,11 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "The ten-second pulse",
-   "title": "Moving interfaces and continuous particle paths",
-   "lead": "An ideal potential energy minimum at launch accompanies the measured ten-second pulse.",
-   "progress": "Energy controls both interface heights and density errors. Continuous particle paths match the observed populations at every time.",
-   "boundary": "Excluding a large interface excursion requires a bound on fine-scale variation. The released kinetic pulse has different equations.",
+   "eyebrow": "Ideal launch and kinetic release",
+   "title": "Moving interfaces and particle momentum",
+   "lead": "Weak momentum balance implies conservation of the kinetic, internal and magnetic energy for a given smooth ideal solution.",
+   "progress": "Initial kinetic energy bounds interface displacement. In the released pulse one physical detector works across the calibrated family.",
+   "boundary": "The first-exit proof assumes a smooth ideal solution with a small chart and a controlled Fourier tail at the crossing.",
    "metrics": [
     {
      "value": "2",
@@ -123,19 +123,19 @@
    "cards": [
     {
      "title": "Vacuum",
-     "text": "One weak harmonic field minimizes energy at fixed flux.",
+     "text": "A quadratic bound gives the derivative of the constrained magnetic energy.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Current",
-     "text": "Each central plane has a continuous reading at positive times with charged scattering.",
+     "title": "Motion",
+     "text": "The interfaces can be controlled even when material particles travel far.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Kinetic laws",
-     "text": "The observed populations include births and removals at every real time.",
+     "title": "Particle law",
+     "text": "The angular noise has the exact conditional covariance on every time interval.",
      "kind": "checked",
      "status": "Lean"
     }
@@ -143,15 +143,15 @@
    "evidence": [
     {
      "label": "Energy",
-     "href": "progress.html#energy-on-three-moving-regions"
+     "href": "progress.html#what-the-initial-velocity-controls"
     },
     {
-     "label": "Paths",
-     "href": "progress.html#one-continuous-particle-law"
+     "label": "Noise",
+     "href": "progress.html#angular-scattering-along-particle-paths"
     },
     {
-     "label": "Current",
-     "href": "progress.html#current-on-a-specified-plane"
+     "label": "Detector",
+     "href": "progress.html#a-common-detector"
     }
    ]
   },

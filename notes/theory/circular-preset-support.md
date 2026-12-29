@@ -38,3 +38,5 @@ The [absolute current density bound](../../PlasmaLean/Design/CircularMovingGraph
 With all six coefficients allowed to vanish, every positive width is still covered. At any fixed observation time, including either endpoint, [narrowing a detector](../../PlasmaLean/Design/CircularMovingGraphRelSpatialStabilityPeakOffsets.lean) recovers the kinetic reading for almost every offset. Countably many sample times can share an exceptional set. The transfer identity controls all intervals, and the canonical derivative convention of [N-492](circular-peak-current.md) gives a pointwise bound. Continuity at every prescribed offset is a separate question when a charged species has zero scattering. If only the neutron coefficient vanishes, [N-495](circular-pointwise-current.md) gives the joint continuous reading on positive pulse times.
 
 These estimates leave the actual size of the required magnetic amplitude and dilation open.
+
+[N-502](circular-common-aperture.md) chooses a single physical aperture and a common winding before all allowed profile pairs and all nonnegative scattering coefficients.
