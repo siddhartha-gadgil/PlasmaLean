@@ -1153,6 +1153,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteIdealLaunch
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchNormalDensity
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorPredictorDefect
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchNonzero
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteStoreSample
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6081,3 +6082,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.complete_jet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.all_modes
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.all_modes_one
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Whole.inventory
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Whole.capacity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.reservoir
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.inventory
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.local_ode
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.gain_total
