@@ -1293,6 +1293,7 @@ import PlasmaLean.Design.CircularMovingGraphRelWithdrawalSample
 import PlasmaLean.Design.CircularMovingGraphRelMatchedSurfaceArea
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySmooth
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayCancellation
+import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceAmpere
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6752,3 +6753,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.row_div
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.slice_flip
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.Localized.mix_smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.traces
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Traces.ampere
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Traces.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Traces.curl
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Traces.div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Traces.physical_curl
