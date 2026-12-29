@@ -1290,6 +1290,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteSlipMaterial
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRealize
 import PlasmaLean.Design.CircularMovingGraphRelWithdrawalEnergy
 import PlasmaLean.Design.CircularMovingGraphRelWithdrawalSample
+import PlasmaLean.Design.CircularMovingGraphRelMatchedSurfaceArea
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6737,3 +6738,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.energy_pulse
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.small_work
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.ten_seconds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.taylor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.paired_balls
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Level.rolling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.outer_rolling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Level.gauss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Level.area_estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.inner_level
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.outer_level
