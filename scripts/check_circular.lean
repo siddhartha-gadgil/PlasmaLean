@@ -1175,6 +1175,7 @@ import PlasmaLean.Design.CircularMovingGraphRelDiagnosticSample
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyUnion
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticInstruments
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAccelerationRotation
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6192,3 +6193,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.affine_no_slip
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.sphere_stationary
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.rotation_stagnation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.lineage
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.count_total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.count_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.family_past
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.realization
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.mark_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.conversion_marks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.active
