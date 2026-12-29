@@ -1197,6 +1197,7 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellPromptMinimum
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticConvex
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxDevice
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxSweep
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticBarrier
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6311,3 +6312,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.inner_area
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.outer_area
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.translation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.VacuumLaw.readout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.vacuum_jet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.compatible
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.ballistic_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.strict_signal
