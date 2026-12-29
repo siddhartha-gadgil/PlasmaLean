@@ -5687,19 +5687,18 @@ boundary velocity and divergence
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFinite}{LaunchTest.prescribe_modes},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission}{LaunchTest.finite_obstruction}).
 
-\emph{Regularity needed for every test.}
-The divergence correction $f$ for a genuine motion must be a
-continuous density of the discrepancy for $Y$ relative to
-$w\,dS$, unique by testing against smooth speeds. A $C^2$
-velocity requires $C^1$ density. Conversely a $C^2$ density
-on the labelled face gives an instantaneous velocity satisfying
-the full first derivative condition by prescribing this normal
-derivative. Higher compatibility and evolution still have to
-be addressed
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchForced}{LaunchTest.unique_shift},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchForced}{LaunchTest.regular_necessary},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchProfile}{LaunchTest.sufficient_jet}).
+\begin{proposition}[Satisfying every launch test]\label{alllaunch}
+Assume $\mu>0$, $p\ge q>0$, $\gamma>1$ and positive mass
+densities. For any ambient $C^{14}$ field $Y$ the full
+first derivative condition determines a unique divergence
+shift $f=(\operatorname{div}X-\operatorname{div}Y)|_{\partial O}$
+among $C^1$ velocities with this trace. It is $C^5$ in the angular
+labels. A $C^2$ launch compactly supported in any prescribed collar
+inside the wall away from the inner cell realizes the trace and
+shift, with zero acceleration and instantaneous balance.
+\end{proposition}
 
+\begin{proof}
 For a linear functional $L$ on periodic $C^2$ tests suppose,
 in each direction $e$, that
 $L(h(\cdot+se))=A_e(s)(Mh)$ near zero uniformly in $h$.
@@ -5712,22 +5711,57 @@ mollification extends the pairing to all $C^2$ tests
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFunctional}{LaunchTest.SmoothOrbit},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFourier}{LaunchTest.representation_five}).
 
-Two ingredients hold on the actual sheet. A trace $h$ times
-a fixed vector admits a $C^2$ lift with gradient bounded by
-$C\|h\|_{C^1}$ by local inversion and a collar cutoff. Compose
-a jointly $C^{14}$ material chart through the identity with a
-$C^{14}$ wall chart translating the labels while preserving the
-outer cell. In the resulting two parameters the operator inverse
-above gives $C^{13}$ dependence at zero of the vacuum minimizer
-and work functional on bounded continuous test gradients.
-One material derivative leaves $C^{12}$ dependence of vacuum
-work rate on translation. Using a density for the full condition
-also requires accounting for the traction, normal components,
-weight and area element
+Apply this argument componentwise on the outer sheet. A
+trace $h$ times a fixed vector admits a $C^2$ lift with gradient
+bounded by $C\|h\|_{C^1}$ by local inversion and a collar cutoff.
+Compose the $C^{14}$ material chart with one translating labels
+and preserving the cell. The operator inverse above gives $C^{13}$
+dependence of the vacuum minimizer and work on the two parameters,
+in particular in the dual of bounded continuous test gradients.
+One material derivative leaves twelve translation derivatives.
+Contracting with the normal gives a $C^5$ density $R_Y$ in label
+area $dz$ for the vacuum work rate on $hN$
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFourierLift}{LaunchTest.angular_lift},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAngular}{LaunchTest.angular},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchResolvent}{ChartFamily.solution},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchMixedRate}{LaunchTest.mixed_rate}).
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchMixedRate}{LaunchTest.mixed_rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchBoundary}{LaunchTest.reaction_action},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchTraceRate}{LaunchTest.free_reaction}).
+
+For the shell field $G$ use the same translation argument
+on its fixed-period Hodge problem. If $Z$ vanishes on the
+inner sheet, Stokes gives
+\[
+ \int_{\rm shell}G\cdot\nabla\times Z
+     =\int J(N\times B_0)\cdot Z\,dz,\qquad dS=J\,dz .
+\]
+Thus $J(N\times B_0)$ has a $C^5$ representative. By continuity
+and tangency this recovers $B_0$ itself in $C^5$, starting
+with only $C^1$ in the volume
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFourierStokesTrace}{LaunchTest.stokes},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchShellTrace}{LaunchTest.field_five},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchShellTrace}{LaunchTest.stretch_five}).
+
+The shell load for $Y$ and the required correction are therefore
+\[
+ L_Y=-J\Pi(\operatorname{div}Y-N\cdot DY\,N)
+         -J B_0\cdot DY\,B_0+Jw\operatorname{div}Y,\qquad
+ f=\frac{R_Y-L_Y}{Jw}.
+\]
+Indeed the discrepancy pairs against every smooth $h$ and a
+change of normal derivative adds $Jwf$ to the load. Prescribe
+this derivative in the collar
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchTransfer}{LaunchTest.normal_load},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchTraceRate}{LaunchTest.reaction_split},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchAllModes}{LaunchTest.all_modes},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRealized}{LaunchTest.complete_jet}).
+\end{proof}
+
+For $Y(x)=(kI+\Omega)x+c$ with $\Omega$ skew, the wall
+bound gives $\int wfg\,dS\ge\mathcal B(Y)+9k^2\gamma\mu q|O|$.
+For a nonzero dilation or translation or their combination this
+pairing is strictly positive. The transverse correction is essential.
+Higher compatibility and evolution remain separate questions
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSimilarity}{Similar.jet},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchNonzero}{LaunchTest.affine_jet}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -10340,6 +10374,33 @@ $(1+R)^2(L+h)$
 \lean{MovingGraphRelEinsteinAnchorPredictorScales}{Loss.separation},
 \lean{MovingGraphRelEinsteinAnchorPredictorFiber}{Loss.errors}).
 
+For two such data sets on the remaining strip of width
+$w=s-2\sigma$, take $R<w/8$, $R\le1/2$. Let $T$ bound the
+flat differences and $E\ge C(1+LC)T$. Bound differences in $V,V_p$
+at momenta within $E$ on the disks by $J$. Contraction gives inverse
+first angles within $2E$ of one another on the half strip. For
+analytic corrected data, the residual gaps there are bounded by
+$P_*=JR+hE+8hRE/w$, $2P_*$, and the twist gap by
+\[
+ (1+R)^2J+2(1+R)E(L+h)+8(1+R)^2(L+h)E/w .
+\]
+The last terms use Cauchy's estimate at radius $w/4$ to change
+inverse arguments. These give defect bounds for positive predicted
+separation, subject to identifying the corrected sheets
+(\lean{MovingGraphRelEinsteinAnchorPredictorBudget}{Loss.joint},
+\lean{MovingGraphRelEinsteinAnchorPredictorDefect}{Joint.defect}).
+
+For sheets regular at the predicted and new zero momenta it
+suffices to check covariance on the real torus. Let $A$ be the
+Jacobian of $(z_1+\psi,z_2)$, with first row $(u,v)$. Transform
+the contravariant metric by $AGA^\top$, keep the squared speed
+and require the new potential covector to pull back to the old
+one plus $d(SH_0-z_2\langle H_0\rangle)$. The discriminant is
+unchanged, giving the new values
+$H(P)+\partial_2 SH_0-\langle H_0\rangle$, $uV(P)+v$ and
+$u^2V_p(P)$ at corresponding angles
+(\lean{MovingGraphRelEinsteinAnchorPredictorCovariance}{Loss.transfer}).
+
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
 Use the vacuum permittivity, the CODATA 2022 central values
 \cite{NIST}, $B$ in tesla and momentum $p$ in $\mathrm{keV}/c_0$.
@@ -10822,8 +10883,8 @@ of magnitude at least $1/3$ throughout the kinetic pulse.
 \item The four thermal species satisfy their weak kinetic
 equations. Maxwell's equations hold in the vessel with current
 and charge from all six species. A fast-alpha trajectory law
-on the same fields realizes the births, conversions and live
-phase measurements.
+on the same fields accounts for every measured birth count by
+live and converted particles.
 \item At every time the vessel root mean squares of $E,B$ are
 below $e,B_{\max}$ respectively. Off a fixed compact layer of
 volume below $\eta$ times vessel volume, $E=0$ and $B$ stays at
@@ -10843,6 +10904,8 @@ The inverse-frequency prescription gives a ray and heat balance
 on the concentric half tube. Charging the initial photons on
 the full tube leaves absorbed gain at least $816.98/50.65$
 and the scaled performance tests of p.~\pageref{diluterecords}.
+The controller heat admits finite local storage
+(p.~\pageref{heatcapacity}).
 \end{itemize}
 See \lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalExistence}{Dilute.controlled_helium},
 \lean{MovingGraphRelSpatialDiluteWhole}{Dilute.Whole},
@@ -10932,6 +10995,20 @@ electric work identities hold along almost every live path
 \lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalRegion}{Dilated.active_density},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalMartingales}{Dilated.martingales},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartPhysicalMotion}{Dilated.motion}).
+
+For each recorded positive cut $A$ and prefix $[0,t]$, divide
+its measured fusion energy by $17589j$. Even with the initial
+photon debit this counts exactly the fast alphas born in $A$
+up to $t$, partitioned into those live at $t$ and those converted
+before $t$. The cut selects birthplace, irrespective of later
+crossings. Indeed pull back the birth measure and integrate
+the live phase identity in time. Weighting this occupation by
+the hazard gives the conversion measure, while the remaining
+terminal points give the final live sample
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartTaggedSample}{Sample.tagged_prefix},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartTaggedExposure}{Dilated.tagged_occupation},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartTaggedInventory}{Dilated.survival},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartTaggedCounted}{Sample.census}).
 
 Take $a$ large enough that the launch, incident and difference
 fields are each below $B_{\max}/2$ everywhere. At fixed $a$
@@ -11231,7 +11308,7 @@ This includes a two-patch example with only one patch exposed
 to the radiation channel (\lean{MovingGraphRelSpatialWallExample}{MeteredRun.Passive.two_patch}).
 The wall has no independent internal heating in this model.
 
-\paragraph{Where the removed energy goes.}
+\paragraph{Where the removed energy goes.}\label{heatcapacity}
 The isolated wall cannot provide the local cooling in the source law.
 Consider instead an ideal distributed store on $D$. Write $q$ for
 the controller power density and $f$ for the emitted free-free power
@@ -11261,9 +11338,18 @@ With controller storage alone the energy balance in joules is
 for either convention for $V$
 (\lean{MovingGraphRelHeatSI}{Distributed.field_units},
 \lean{MovingGraphRelHeatBalance}{Distributed.controller_balance}).
-This counts photons at emission. The store assumes local interception
-of the controller output. How to achieve that interception and reset
-the store remains open.
+
+The same balance holds throughout the dilute pulse of
+Proposition~\ref{dilutepulses}. At $(kt,kz)$ both power densities
+divide by $k^2$. With capacity density $M/k$ the temperature
+is unchanged, the installed capacity is at most $|k\ell W|M/k$
+and each energy in the identity gains $k^2$
+(\lean{MovingGraphRelSpatialDiluteStoreInventory}{Store.Inventory},
+\lean{MovingGraphRelSpatialDiluteStoreSample}{Whole.inventory},
+\lean{MovingGraphRelSpatialDiluteStoreSample}{Whole.capacity}).
+Free-free photons count at emission, separately from controller
+heat. The model assumes local interception and leaves open how to
+reset the store.
 
 \phantomsection
 \begin{proof}[Proof of Theorem~\ref{tenseconddevice}]\label{deviceproof}
