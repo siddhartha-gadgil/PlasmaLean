@@ -1252,6 +1252,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeRegion
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCutBound
 import PlasmaLean.Design.CircularMovingGraphSolidFilled
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeOrthogonal
+import PlasmaLean.Design.CircularMovingGraphSolidWall
+import PlasmaLean.Design.CircularMovingGraphSolidPair
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6551,3 +6553,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.Filled.neighborhood
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.compact_primitive
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.WeakClosed.orthogonal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.corrected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.realized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.Filled.open_homeomorph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.Filled.frontier_homeomorph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.Pair.solid
