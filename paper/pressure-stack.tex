@@ -4701,8 +4701,18 @@ vacuum energy is $\|Y_*\|_2^2+\|Y-Y_*\|_2^2$ on $G$
 \lean{MovingGraphWallFiniteGauss}{Allowed.normal},
 \lean{MovingGraphWallFiniteHarmonic}{harmonic_vacuum}).
 
-Write $W$ for the vessel and put
-$S=D/2+\mathcal H/(4C)$,
+Two $C^2$ lifts with displacements supported in the vessel $W$, each bounded
+with its first derivative by $1/4$, give the same vacuum flux
+constraints if they agree pointwise on the outer interface.
+Their straight interpolation stays injective and carries the
+gap into the same moved gap. Differentiating a closed-test
+pairing gives an integral against a gradient whose potential
+vanishes on the interface and near the wall. This integral is zero
+by solenoidality
+(\lean{MovingGraphWallFiniteRelativeGradient}{Relative.gradient},
+\lean{MovingGraphWallFiniteRelativeFlux}{Relative.allowed}).
+
+Put $S=D/2+\mathcal H/(4C)$,
 $R=\mathcal E-\mathcal E_0-S-\|Y-Y_*\|_2^2$.
 Apply the proposition at $Y_*$. Then $R\ge T\ge0$ and
 \[
@@ -4777,12 +4787,39 @@ completing the square gives
     \le L^2 c^{-1}\|Z_t\|_2^2(s-t)^2 .
 \]
 Thus differentiate with $Z_t$ held fixed. Both work integrands
-are spatially integrable already for $Z_t\in L^2$.
-These formulas evaluate the rates along given motions. A balance
-of the total work and persistence of such motions remain hypotheses
+are spatially integrable already for $Z_t\in L^2$
 (\lean{MovingGraphWallFiniteGapEstimate}{Gap.estimate},
 \lean{MovingGraphWallFiniteGapMinimum}{Gap.harmonic_rate},
 \lean{MovingGraphWallFiniteMaterialWork}{Material.vacuum_work}).
+
+\emph{Conservation along an ideal motion.}
+Let the three maps above describe a motion on a nondegenerate
+interval. Each plasma map sends its cell onto the image of that
+cell under the gap chart.
+At each time require the admissible vacuum field to be orthogonal
+to every zero-flux increment. This variational Maxwell condition
+makes it the minimizer by Pythagoras. Assume weak momentum balance
+\[
+ \sum_{\rm plasma}\int_{\chi_t(\Omega)}
+    (\Sigma:\nabla w+\mu\rho_0 r\,a\cdot w)\,\dd y
+   +\int_{G_t}\Sigma:\nabla w\,\dd y=0
+\]
+for piecewise $C^1$ tests up to the boundaries, with common
+normal components and vacuum test zero outside the vessel.
+The actual velocities qualify. Indeed equality of the moving
+cells gives equality of the corresponding faces. Follow a
+material boundary point in the inverse gap chart. Its label
+stays on the reference face, so its derivative is tangent.
+Applying the chart derivative gives the material velocity minus
+the chart velocity. Thus the normal components agree even with
+tangential slip. The three derivative formulas now give constant
+total magnetic, adiabatic and kinetic energy. Existence and
+continuation of the motion remain open
+(\lean{MovingGraphWallFiniteGapStatic}{Gap.Static.least},
+\lean{MovingGraphWallFiniteEvolutionData}{Evolution.Equations},
+\lean{MovingGraphWallFiniteEvolutionTraceRate}{Relative.rate},
+\lean{MovingGraphWallFiniteEvolutionTrace}{MotionOn.kinematic},
+\lean{MovingGraphWallFiniteEvolutionConservation}{Evolution.conserved}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Choose the charts for all small height pairs before considering a
@@ -7364,6 +7401,30 @@ since rotation preserves energy and magnetic force does no work
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathRigidity}{Ledger.constant},
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathTests}{energy_test}).
 
+Write $p$ in keV/$c_0$ and $j$ for joules per keV.
+For all scattering rates $|p_t|$ is absolutely continuous on the
+lifetime. Almost everywhere, with $\widehat p=p/|p|$ off zero and
+$\widehat0=0$,
+\[
+ \frac{\dd}{\dd t}|p_t|=\frac{c_0 q_i}{j}\,\widehat p_t\cdot E(t,x_t).
+\]
+Indeed apply the same argument to $\sqrt{|p|^2+n^{-2}}$ and
+use dominated convergence. A spatial bound $|E|\le E_*$ almost
+everywhere at each time transfers by the occupation identity,
+giving Lipschitz constant $c_0|q_i|E_*/j$ for both $|p_t|$
+and $K_i(p_t)/j$. If $\alpha_i=0$, the momentum coordinates
+also have zero diffusion term in the product rule. Thus on the
+same paths $p_t$ is absolutely continuous and
+\[
+ \dot p_t=\frac{c_0 q_i}{j}\{E(t,x_t)+v_i(p_t)\times B(t,x_t)\}
+ \quad\text{almost everywhere}.
+\]
+Both derivative identities integrate on every live subinterval
+(\lean{MovingGraphRelSpatialGrossTreeCouplingPathControlRecord}{Record.kinetic_controlled},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathMagnitude}{Ledger.magnitude},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathElectric}{Ledger.electric_caps},
+\lean{MovingGraphRelSpatialGrossTreeCouplingPathLorentz}{Record.kinetic_lorentz}).
+
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
 on a countable dense set of times. For the channel laws on
@@ -8321,6 +8382,22 @@ and dilation threshold may still depend on the setting
 \lean{MovingGraphRelSpatialStabilityPeakBoxOperator}{operator_for_box},
 \lean{MovingGraphRelSpatialStabilityPeakCommonPrior}{StoppedRun.common_prior},
 \lean{MovingGraphRelSpatialStabilityPeakCommonReadings}{KineticFamily.observe}).
+
+The physical sensor can be fixed even before $M$. Take its
+outer momentum radius $D\ge\max(A,m_\alpha+7000)$. On the very
+same solution this sensor reads the uncapped counts, energy
+moment, gate, deposition, removal and local law almost everywhere
+in space at every time. The global equations and energy balance
+hold with this sensor. Indeed on the momentum support both
+sensors agree with the raw law. The work bound gives the same
+support on a tail of the selected approximants, so replacing
+the sensor preserves their gain operators on the realized states
+and leaves their histories unchanged. The stopping cutoff $L$
+can still depend on $M$
+(\lean{MovingGraphRelSpatialStabilityPeakAperture}{Aperture.Exact},
+\lean{MovingGraphRelSpatialStabilityPeakApertureGain}{equal_gain},
+\lean{MovingGraphRelSpatialStabilityPeakApertureRun}{withAperture},
+\lean{MovingGraphRelSpatialStabilityPeakApertureMeter}{RateReadings.aperture}).
 
 \emph{A local estimate with positive charged scattering.}
 For continuity of the kinetic readings we need a different
