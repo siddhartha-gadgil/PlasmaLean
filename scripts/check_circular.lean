@@ -1055,6 +1055,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyLimitStat
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorHomologyJetClosure
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyPulses
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRounds
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyShape
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5696,3 +5697,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.marked
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.core_cost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Renewal.partition_all
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Pulse.volume_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Pulse.sign
