@@ -1357,6 +1357,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularSupport
 import PlasmaLean.Design.CircularMovingGraphRelResolvedExitTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetForce
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatCapacity
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetAngularSlope
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7118,3 +7119,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Pair.measured_ledger
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Pair.at_wall
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Pair.capacity_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.inverse_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.velocity_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.strong
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.quadratic_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.angular_slope
