@@ -1207,6 +1207,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticRegular
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandHard
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxAdditive
+import PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandGaussianComparison
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6352,3 +6353,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.slab
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.covering
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Probes.additive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.right_tail
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.left_tail
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.center_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_pass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_leak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_comparison
