@@ -1340,6 +1340,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPreservedTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedMeasuredTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedSetupPaid
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureJoint
+import PlasmaLean.Design.CircularMovingGraphRelResolvedGrossTen
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7028,3 +7029,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.joint
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.field_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.FieldTotal.bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.survey
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.survey_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_crossings
