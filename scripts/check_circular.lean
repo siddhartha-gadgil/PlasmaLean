@@ -1135,6 +1135,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDilutePulses
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartShared
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPolarized
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteLaunch
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteProtected
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6007,3 +6008,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.physical_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_winding
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_jumps
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_protection
