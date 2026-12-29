@@ -1195,6 +1195,8 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellPromptVessel
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxProjection
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptMinimum
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticConvex
+import PlasmaLean.Design.CircularMovingGraphRelFirstFluxDevice
+import PlasmaLean.Design.CircularMovingGraphRelFirstFluxSweep
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6305,3 +6307,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.affine_jet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.convex_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Quadratic.strict_pressure
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.area_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.inner_area
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.outer_area
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.translation
