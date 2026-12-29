@@ -12,7 +12,7 @@
 | Dependency requirement | The launch equilibrium, coercive shape estimate, vacuum derivative and weak ideal equations |
 | Produces | Energy conservation and an interface bound for any supplied smooth ideal solution |
 | Difficulty | Research. Tangential motion can be large and the energy alone does not bound the seventh Fourier moment. |
-| Status | Lean verifies the stationary solution and the conditional estimates. Existence and continuation for perturbed velocities remain open. |
+| Status | Lean verifies the stationary solution and the conditional estimates. General moving-interface existence and continuation remain open. See N-504 for interior motions. |
 | Lean evidence | [Rest.solution](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionRest.lean), [conserve](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionGraphs.lean), [estimate](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionEstimate.lean), [LowModes.no_exit](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionSpectrumTail.lean), [logarithmic](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionSpectrumExamples.lean) |
 | Audit evidence | Circular and full checks at [07a35bb8](https://github.com/siddhartha-gadgil/PlasmaLean/tree/07a35bb8) covering 60,052 circular and 124,633 total project declarations. |
 | Last updated | 2026-12-29 |
@@ -73,4 +73,8 @@ Suppose $r_7$ is continuous and starts below $\epsilon$, within the proven small
 
 In particular a uniform bound on $\sum_k w_k a_k$ suffices for **any** nonnegative weight tending to infinity off finite sets. Indeed, the total weighted sum divided by the minimum weight outside $S$ controls that tail. The [proof](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionSpectrumWeight.lean) also works with separate bounds for the two labels. One can use $\log R_k$ or $R_k^\alpha$ for any $\alpha>0$. The [order-thirteen bound](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionNoExit.lean) is a convenient stronger hypothesis.
 
-The kinetic threshold is chosen after the tail condition. A cutoff chosen after observing the whole solution would not give a uniform stability theorem. Proving a bound from initial data and constructing smooth solutions for perturbed initial velocities remain open.
+The kinetic threshold is chosen after the tail condition. A cutoff chosen after observing the whole solution would not give a uniform stability theorem. Propagation of the tail bound and moving-interface existence remain open.
+
+## A smaller regularity requirement and moving examples
+
+[N-503](circular-fourth-moment.md) gives a related estimate in the fourth moment with explicit control of height and slope. [N-504](circular-interior-evolution.md) constructs nonstationary motions in the core using a classical local existence theorem. Both interfaces stay fixed in those examples.

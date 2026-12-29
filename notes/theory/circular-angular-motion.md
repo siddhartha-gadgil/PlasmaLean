@@ -59,3 +59,5 @@ $$
 for the test increment and its accumulated drift. The [right-endpoint approximation](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingCovAnchor.lean) controls this cross term. Uniform integrability and polarization then give the [product martingales and event identities](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingCovLaw.lean) for the admissible tests. Choosing the momentum coordinates yields the formula above.
 
 The covariance identity and explicit columns do not by themselves construct a driving Brownian motion. The measured motion still uses the gated source and angular collision model.
+
+[N-505](circular-stochastic-integral.md) realizes the kinetic tests as stochastic integrals against the momentum martingales and recovers those martingales from normalized angular noise.

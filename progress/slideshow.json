@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-148.md",
- "status": "Initial kinetic energy controls smooth ideal motions.",
+ "report": "2026-12-29-progress-149.md",
+ "status": "A local compression can move the core with the interfaces fixed.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,53 +105,53 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "Ideal launch and kinetic release",
-   "title": "Moving interfaces and particle momentum",
-   "lead": "Weak momentum balance implies conservation of the kinetic, internal and magnetic energy for a given smooth ideal solution.",
-   "progress": "Initial kinetic energy bounds interface displacement. In the released pulse one physical detector works across the calibrated family.",
-   "boundary": "The first-exit proof assumes a smooth ideal solution with a small chart and a controlled Fourier tail at the crossing.",
+   "eyebrow": "Core motion and angular noise",
+   "title": "Local compression and a weaker tail condition",
+   "lead": "A perturbation supported away from the pressure interfaces changes both position and density in the core.",
+   "progress": "Lean proves the transfer from a local Eulerian solution and an order-four interface stability test. The local existence proof uses a classical Cauchy theorem.",
+   "boundary": "The constructed motions have fixed interfaces. Extending the pulse by time scaling changes the core density.",
    "metrics": [
     {
-     "value": "2",
-     "label": "plasma interfaces"
+     "value": "4",
+     "label": "Fourier moment"
     },
     {
-     "value": "4",
-     "label": "observed species"
+     "value": "2",
+     "label": "pressure interfaces"
     }
    ],
    "cards": [
     {
-     "title": "Vacuum",
-     "text": "A quadratic bound gives the derivative of the constrained magnetic energy.",
+     "title": "Compression",
+     "text": "A small interior velocity can give a strictly positive kinetic floor.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Motion",
-     "text": "The interfaces can be controlled even when material particles travel far.",
+     "title": "Interface slope",
+     "text": "The half-order magnetic estimate controls the error from both graph lifts.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Particle law",
-     "text": "The angular noise has the exact conditional covariance on every time interval.",
+     "title": "Angular noise",
+     "text": "Two stochastic integrals recover the kinetic tests and momentum noise.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "Energy",
-     "href": "progress.html#what-the-initial-velocity-controls"
+     "label": "Motion",
+     "href": "progress.html#interior-compression"
+    },
+    {
+     "label": "Stability",
+     "href": "progress.html#one-fourth-order-tail"
     },
     {
      "label": "Noise",
-     "href": "progress.html#angular-scattering-along-particle-paths"
-    },
-    {
-     "label": "Detector",
-     "href": "progress.html#a-common-detector"
+     "href": "progress.html#kinetic-histories"
     }
    ]
   },

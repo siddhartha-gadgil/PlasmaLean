@@ -321,6 +321,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [When the initial velocity controls the moving pressure interfaces](circular-ideal-motion.md) (N-500). Normal matching, energy conservation and conditional control of shape and mass.
 - [Momentum and angular scattering on individual particle histories](circular-angular-motion.md) (N-501). Actual SI position and momentum histories, radial work and conditional covariance.
 - [A common physical sensor and winding for all calibrated profiles](circular-common-aperture.md) (N-502). Uniform device and physical aperture with rate-dependent auxiliary cutoffs.
+- [A fourth-order stability radius for both pressure interfaces](circular-fourth-moment.md) (N-503). One fourth-order Fourier tail controls a prospective exit.
+- [Nonstationary ideal pulses inside the magnetic core](circular-interior-evolution.md) (N-504). A classical local existence proof and Lean reduction to Eulerian data.
+- [Stochastic integration on the measured particle histories](circular-stochastic-integral.md) (N-505). Momentum integrals for the test algebra and recovery from angular martingales.
+- [Which pulse estimates are uniform over sensors and rates?](circular-observation-uniform.md) (N-506). A priori estimates on the common family with arbitrary compatible measurements.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

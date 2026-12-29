@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · The equilibrium solves the ideal equations at rest. A single Fourier tail condition suffices for conditional interface stability. Released particle paths have the prescribed angular covariance.",
+    "section": "Evidence updated 2026-12-29 · A classical Cauchy theorem yields short nonstationary motions. The Lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "Moving interfaces and particle momentum",
+    "title": "Local compression and a weaker tail condition",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "moving interfaces and particle momentum weak momentum balance implies conservation of the kinetic, internal and magnetic energy for a given smooth ideal solution. initial kinetic energy bounds interface displacement. in the released pulse one physical detector works across the calibrated family."
+    "text": "local compression and a weaker tail condition a perturbation supported away from the pressure interfaces changes both position and density in the core. lean proves the transfer from a local eulerian solution and an order-four interface stability test. the local existence proof uses a classical cauchy theorem."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Fourth-order stability and interior compression (N-503 to N-506)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fourth-order-stability-and-interior-compression-n-503-to-n-506",
+    "text": "29 december 2026 — fourth-order stability and interior compression (n-503 to n-506) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Ideal motion and angular scattering (N-499 to N-502)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-ideal-motion-and-angular-scattering-n-499-to-n-502",
@@ -10002,6 +10008,78 @@
     "text": "29 december 2026 — replace the order-thirteen crossing bound by a single fourier tail test implementation plan"
   },
   {
+    "title": "29 December 2026 — Recover the measured estimates for every history satisfying both sensor and raw laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-the-measured-estimates-for-every-history-satisfying-both-sensor-and-raw-laws",
+    "text": "29 december 2026 — recover the measured estimates for every history satisfying both sensor and raw laws implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Represent kinetic test martingales by momentum integrals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-represent-kinetic-test-martingales-by-momentum-integrals",
+    "text": "29 december 2026 — represent kinetic test martingales by momentum integrals implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound finite pulse deviations and gain uniformly over angular laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-finite-pulse-deviations-and-gain-uniformly-over-angular-laws",
+    "text": "29 december 2026 — bound finite pulse deviations and gain uniformly over angular laws implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Glue interior ideal motions and construct compressive launch data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-glue-interior-ideal-motions-and-construct-compressive-launch-data",
+    "text": "29 december 2026 — glue interior ideal motions and construct compressive launch data implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use the magnetic trace to lower the no-exit radius from order seven to four",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-the-magnetic-trace-to-lower-the-no-exit-radius-from-order-seven-to-four",
+    "text": "29 december 2026 — use the magnetic trace to lower the no-exit radius from order seven to four implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the material pulse from an interior Eulerian MHD solution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-material-pulse-from-an-interior-eulerian-mhd-solution",
+    "text": "29 december 2026 — realize the material pulse from an interior eulerian mhd solution implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct tangential martingales by inverting angular diffusion on active phases",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-tangential-martingales-by-inverting-angular-diffusion-on-active-phases",
+    "text": "29 december 2026 — construct tangential martingales by inverting angular diffusion on active phases implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Dilate the time of ideal solutions at invariant kinetic energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-dilate-the-time-of-ideal-solutions-at-invariant-kinetic-energy",
+    "text": "29 december 2026 — dilate the time of ideal solutions at invariant kinetic energy implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover momentum noise from normalized tangential integration",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-momentum-noise-from-normalized-tangential-integration",
+    "text": "29 december 2026 — recover momentum noise from normalized tangential integration implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep the compressive motion separated throughout the rescaled time interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-the-compressive-motion-separated-throughout-the-rescaled-time-interval",
+    "text": "29 december 2026 — keep the compressive motion separated throughout the rescaled time interval implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep the shell fixed while extending a supplied compressive core motion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-the-shell-fixed-while-extending-a-supplied-compressive-core-motion",
+    "text": "29 december 2026 — keep the shell fixed while extending a supplied compressive core motion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Set up centered differences for the ideal interior Cauchy problem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-set-up-centered-differences-for-the-ideal-interior-cauchy-problem",
+    "text": "29 december 2026 — set up centered differences for the ideal interior cauchy problem implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -10207,9 +10285,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "The equilibrium solves the ideal equations at rest. A single Fourier tail condition suffices for conditional interface stability. Released particle paths have the prescribed angular covariance.",
+    "section": "A classical Cauchy theorem yields short nonstationary motions. The Lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail.",
     "url": "progress.html",
-    "text": "verified progress the equilibrium solves the ideal equations at rest. a single fourier tail condition suffices for conditional interface stability. released particle paths have the prescribed angular covariance."
+    "text": "verified progress a classical cauchy theorem yields short nonstationary motions. the lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail."
+  },
+  {
+    "title": "Interior compression",
+    "section": "Verified progress",
+    "url": "progress.html#interior-compression",
+    "text": "interior compression verified progress"
+  },
+  {
+    "title": "One fourth-order tail",
+    "section": "Verified progress",
+    "url": "progress.html#one-fourth-order-tail",
+    "text": "one fourth-order tail verified progress"
+  },
+  {
+    "title": "Kinetic histories",
+    "section": "Verified progress",
+    "url": "progress.html#kinetic-histories",
+    "text": "kinetic histories verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Ideal interface stability and kinetic momentum, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#ideal-interface-stability-and-kinetic-momentum-29-december-2026",
+    "text": "ideal interface stability and kinetic momentum, 29 december 2026 verified progress"
   },
   {
     "title": "What the initial velocity controls",
@@ -10232,13 +10346,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -10268,13 +10382,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -10304,13 +10418,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -10340,13 +10454,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10376,13 +10490,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10412,13 +10526,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10448,13 +10562,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -10484,13 +10598,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {
@@ -10520,13 +10634,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-9",
+    "url": "progress.html#verification-10",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-9",
+    "url": "progress.html#earlier-results-10",
     "text": "earlier results verified progress"
   },
   {
@@ -10562,13 +10676,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-10",
+    "url": "progress.html#verification-11",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-10",
+    "url": "progress.html#earlier-results-11",
     "text": "earlier results verified progress"
   },
   {

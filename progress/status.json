@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-29",
-  "report": "2026-12-29-progress-148.md",
+  "report": "2026-12-29-progress-149.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Initial kinetic energy controls smooth ideal motions."
+    "headline": "A local compression can move the core with the interfaces fixed."
   },
-  "summary": "The equilibrium solves the ideal equations at rest. A single Fourier tail condition suffices for conditional interface stability. Released particle paths have the prescribed angular covariance.",
+  "summary": "A classical Cauchy theorem yields short nonstationary motions. The Lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",
