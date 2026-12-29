@@ -1037,6 +1037,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftUniformPulse
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDriftJetTheorem
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointLower
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftMagneticSolution
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleVacuum
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5644,3 +5645,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_positive
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.magnetic_solution
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.CoupledChanges.opposite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.vacuum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.chart
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.spatial_acceleration
