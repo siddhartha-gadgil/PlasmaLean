@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
 module
-public import PlasmaLean.Design.CircularMovingGraphWallCoilMinimum
+public import PlasmaLean.Design.CircularMovingGraphAuditActual
 
 /-! # Choosing the vessel before the winding -/
 
@@ -58,7 +58,12 @@ def WallNeighbourhood (i o : CurvedFace) (l μ p q b C : ℝ)
     torusMap v.R v.z = i.chart (synthesis 19 x) →
     torusMap v.S v.w = o.chart (synthesis 19 y) →
     AtPressure μ p q v H →
-    ∃ Ψ, WallData v H μ p q b i o U V D W Ψ C
+    ∃ Ψ, WallData v H μ p q b i o U V D W Ψ C ∧
+      (∃ L : Set Space, IsCompact L ∧ L ⊆ W ∧ EqOn Ψ id Lᶜ) ∧
+      ((∃ c, 0 < c ∧
+        TraceGap (v.F ∘ torusMap v.R v.z) (v.G ∘ torusMap v.R v.z) c ∧
+        TraceGap (v.G ∘ torusMap v.S v.w) ((H+v.correction.Y) ∘ torusMap v.S v.w) c) →
+        WallLowerL2 v H i o Ψ W C)
 
 theorem fixed_wall_input {μ p q b : ℝ} (hp : 0 < μ) (pq : q < p)
     (qh : 0 < q) (pb : 0 < b) :
@@ -69,8 +74,9 @@ theorem fixed_wall_input {μ p q b : ℝ} (hp : 0 < μ) (pq : q < p)
       ∃ (W : Set Space) (a δ C : ℝ) (E : Set TraceTuple),
         a ∈ Ioo 0 b ∧ W = thickening a (closure (core o.R o.z)) ∧ WallBuffer o K W ∧
         0 < δ ∧ 0 < C ∧ StableLoads M i o l W δ C ∧
+        ReferenceBounds i l (M i l) ∧ ReferenceBounds o l (M o l) ∧
         NearTraces i o E ∧ WallNeighbourhood i o l μ p q b C U V D K W E := by
-  obtain ⟨M,pm,weight⟩ := curvature_weights
+  obtain ⟨M,pm,atRef,weight⟩ := strict_weights
   refine ⟨M,narrow_wall M (fun i l _ => pm i l),?_⟩
   intro i o l U V D K r gap cp inc
   obtain ⟨W,a,δ,J,pa,eq,u,pδ,pj,stable⟩ := gap.buffer r cp inc pb
@@ -82,7 +88,7 @@ theorem fixed_wall_input {μ p q b : ℝ} (hp : 0 < μ) (pq : q < p)
     apply Subset.trans _ (r.nest.trans (subset_closure.trans u.gap))
     rw [i.closure_core_eq r.oi]
     exact subset_union_right
-  obtain ⟨T,_,_,_,ct,_,move⟩ := r.wall_motion u.op.isClosed_compl
+  obtain ⟨T,L,cL,off,ct,out,move⟩ := r.wall_motion u.op.isClosed_compl
     (disjoint_left.mpr fun _ x y => x (side y)) (disjoint_left.mpr fun _ x y => x (inside y))
     (show (1:ℝ) < 2 by norm_num)
   have near := weight i o l r.oi r.oo r.nest T ct
@@ -99,7 +105,8 @@ theorem fixed_wall_input {μ p q b : ℝ} (hp : 0 < μ) (pq : q < p)
   have lift : NearTraces i o {z | right z} := by
     intro A B C F _ _ _ _
     exact (continuous_fst.tendsto ((0,A,B,C,F) : TraceTuple)).eventually move
-  refine ⟨W,a,δ,J,_,pa,eq,u,pδ,pj,stable,near_join (near_join near small) lift,?_⟩
+  refine ⟨W,a,δ,J,_,pa,eq,u,pδ,pj,stable,atRef i l r.pi,atRef o l r.po,
+    near_join (near_join near small) lift,?_⟩
   rintro j x y A B G F v H ⟨⟨curv,tiny⟩,Ψ,reg,mov,dist,fix,axis,m1,m2,_,_⟩ fi fo
     pr
   obtain ⟨_,ctr,⟨Ω,vac,sub,ej⟩,_⟩ := id pr
@@ -117,8 +124,14 @@ theorem fixed_wall_input {μ p q b : ℝ} (hp : 0 < μ) (pq : q < p)
     exact (image_mono u.gap).trans ew.subset
   have low := StableLoads.lower v stable r u reg dist mi mo ei eo ew vac sub ej (tiny Ψ reg mov)
     (T := T) (z := (x,y)) mov curv
-  exact ⟨Ψ,pr,r,ci,u,⟨a,pa,eq⟩,reg,fix,ew,mi,mo,ei,eo,sw,pj,low,
-    wall_stable v hp (qh.trans pq).le qh.le r ci u reg mi mo ei eo sw vac sub ej pj low⟩
+  refine ⟨Ψ,⟨pr,r,ci,u,⟨a,pa,eq⟩,reg,fix,ew,mi,mo,ei,eo,sw,pj,low,
+    wall_stable v hp (qh.trans pq).le qh.le r ci u reg mi mo ei eo sw vac sub ej pj low⟩,
+    ⟨L,cL,?_,?_⟩,StableLoads.lowerL2 v stable r u reg dist mi mo ei eo ew vac sub ej
+      (tiny Ψ reg mov) (T := T) (z := (x,y)) mov curv⟩
+  · exact fun _ m => by_contra fun n => disjoint_left.mp off n m
+  intro y hy
+  rw [mov,out _ y hy,add_zero]
+  rfl
 
 end Persist.GraphMetric
 end PlasmaLean.Circular.Construction.Flow

@@ -44,6 +44,8 @@ def VesselFamily (μ p q τ b : ℝ) (extra : WallConclusion) : Prop :=
       ReferenceStack i o l μ p q U V D ∧
       a ∈ Ioo 0 b ∧ W = thickening a (closure (core o.R o.z)) ∧
       WallBuffer o K W ∧ 0 < c ∧ 0 < C ∧
+      (∃ (M : CurvedFace → ℝ → ℝ) (δ : ℝ), 0 < δ ∧ StableLoads M i o l W δ C ∧
+        ReferenceBounds i l (M i l) ∧ ReferenceBounds o l (M o l)) ∧
     ∃ (N : ℕ) (m : Fin N → Mount), 0 < N ∧ (∀ k, LoopOK K (m k).line) ∧
       ∀ᶠ ρ : ℝ in 𝓝[>] 0, 0 < ρ ∧
         Pairwise (fun k h => Disjoint ((m k).tube ρ) ((m h).tube ρ)) ∧
@@ -71,6 +73,10 @@ def VesselFamily (μ p q τ b : ℝ) (extra : WallConclusion) : Prop :=
           VacuumField T X ∧ AxisAudit.Pair s t X T ∧
           closure (core v.S v.w) ⊆ W ∧
           ∃ (Ψ : Space ≃ₜ Space) (u : WallData v H μ p q b i o U V D W Ψ C),
+            (∃ L : Set Space, IsCompact L ∧ L ⊆ W ∧ EqOn Ψ id Lᶜ) ∧
+            (∃ x y : ScalarModes, movedPoint Ψ i = i.chart (synthesis 19 x) ∧
+              movedPoint Ψ o = o.chart (synthesis 19 y)) ∧
+            WallLowerL2 v H i o Ψ W C ∧
             PlasmaBeta μ p q v H ∧ WallLinear.Dynamic u ∧
             (∀ f g X Y, PlasmaMotion i o Ψ f g X Y →
               ContDiff ℝ 2 X → ContDiff ℝ 2 Y →
@@ -95,7 +101,7 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     coil_equilibrium_pulse_narrow hc μ p q τ 0 hp pq qh pt
   let _ : CompactSpace ↥K := isCompact_iff_compactSpace.mp cp
   obtain ⟨c,pc,near⟩ := near_trace_gap i o
-  obtain ⟨W,a,δ,C,E,pa,ew,u,pδ,pc',stable,close,derive⟩ := choose r selected cp inside
+  obtain ⟨W,a,δ,C,E,pa,ew,u,pδ,pc',stable,b₁,b₂,close,derive⟩ := choose r selected cp inside
   obtain ⟨Q,hQ,fQ,s,o₁,S,ε,cS,sS,pε,finish⟩ := AxisAudit.prepare refineAxis hx pl
   have both : NearTraces i o ({t : TraceTuple |
       TraceGap (evaluated t.2.1) (evaluated t.2.2.1) c ∧
@@ -108,7 +114,8 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     (disjoint_left.mpr fun _ h g => h (ball (.inl g)))
     (disjoint_left.mpr fun _ h g => h (ball (.inr g))) S cS sS 0 ε pε
   obtain ⟨_,_,_,_,_,_,_,_,_,_,nz,_⟩ := coils.exists
-  refine ⟨l,Q,s,o₁,K,pl,hQ,fQ,cp,i,o,U,V,D,W,a,c,C,r,pa,ew,u,pc,pc',N,m,nz.1,ok,?_⟩
+  refine ⟨l,Q,s,o₁,K,pl,hQ,fQ,cp,i,o,U,V,D,W,a,c,C,r,pa,ew,u,pc,pc',
+    ⟨M,δ,pδ,stable,b₁,b₂⟩,N,m,nz.1,ok,?_⟩
   filter_upwards [coils,self_mem_nhdsWithin] with ρ h pos
   obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,G,F,⟨e,trace⟩,
     ji,jo,v,inn,outer,mer,zero,moved,sc,vf,acc,d₁,d₂,f₁,f₂,ctr,flow,strong,pair,_,_,bal⟩ := h
@@ -117,10 +124,11 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
   obtain ⟨fr₁,fr₂⟩ := moved_frames i o r.pi r.po v inn outer pl pc e.1 e.2 vac' away eq
   have axes := finish v (volumeField μ (totalCurrent m ρ b)) vf
     (subset_union_left.trans sc) (fun y hy => acc.1 y (.inl hy))
-  obtain ⟨Ψ,wd⟩ := derive v _ trace inn outer ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩
+  obtain ⟨Ψ,wd,support,lower⟩ := derive v _ trace inn outer ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩
   refine ⟨pos,dis,fun k => (clear k).2.2.mono_right (u.inside.trans interior_subset),
     b,pv,_,_,_,_,_,v,eq,spatial_family pos ok clear dis nz.2.1 pv bal,
-    bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,?_,coreVac,axes,wd.gap,Ψ,wd,
+    bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,?_,coreVac,axes,wd.gap,Ψ,wd,support,
+    ⟨x,y,wd.first.trans inn,wd.last.trans outer⟩,lower ⟨l*c,mul_pos pl pc,g₁,g₂⟩,
     wd.pressure.positiveVolumeBeta hp pq qh,WallLinear.dynamic wd hp (qh.trans pq) qh,
     fun _ _ _ _ => WallPath.physical_variation wd hp,
     coercive wd hp.le (qh.trans pq).le qh.le,prove wd thin mer zero⟩
