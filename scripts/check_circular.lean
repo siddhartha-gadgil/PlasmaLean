@@ -1039,6 +1039,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointLower
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftMagneticSolution
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleVacuum
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftFastSolution
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleJetFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5650,3 +5651,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.chart
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.spatial_acceleration
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.fast_solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.regular_pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.paired_family
