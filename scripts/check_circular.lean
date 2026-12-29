@@ -1098,6 +1098,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterObse
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinInverseFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxAnnular
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartRecord
+import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxSigned
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5850,3 +5851,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.remainder
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.integrated_diffusion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.restart_alpha
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.signed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Covers.approx
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Budget.loss
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.species
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.current
