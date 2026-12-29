@@ -1336,6 +1336,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedSix
 import PlasmaLean.Design.CircularMovingGraphRelResolvedLines
 import PlasmaLean.Design.CircularMovingGraphRelResolvedSetupTraces
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureUniform
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPreservedTen
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7000,3 +7001,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Setup.Reading.fuel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.radials
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.BalancedPulse.cells_traced
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.BalancedPulse.preserved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.thin_preserved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_preserved
