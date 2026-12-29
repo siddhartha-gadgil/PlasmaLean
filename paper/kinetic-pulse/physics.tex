@@ -133,19 +133,14 @@ Even one percent error in each broadens the interval to about
 $(0.326,0.345)$ seconds. If both signals are integrated against
 the same nonnegative exposure in this time window, the unperturbed
 bounds persist by weighting with the production rate. Inferring
-such counts from spectra is a separate inverse problem. For
-example, the synthetic collective Thomson scattering study
-of Rasmussen et al.~\cite{CTS} examines the dependence on plasma
-parameters and assumptions on the alpha distribution. A fit that
-imposes an empty energy band cannot independently test
-\eqref{eq:spectral}.
+such counts from spectra is a separate inverse problem.
 
 \lead{What changes with continuous slowing?}
-To isolate the role of conversion, feed exactly the same
-time-dependent production measure into a spatially homogeneous
-slowing calculation. Suppress spatial loss and prescribe
-constants $\tau_s,v_c>0$. Use the high-energy drag of the
-classical slowing-down model \cite[eq.~(2.7) at zero transport]{Wilkie},
+To isolate the role of conversion, give a continuously slowing
+population exactly the same time-dependent birth measure. Start
+empty and suppress spatial loss and diffusion in energy. Fix
+constants $\tau_s,v_c>0$. Use the drag in the classical
+slowing-down model \cite[eq.~(2.7) at zero transport]{Wilkie},
 \[
  \frac{\dd v}{\dd t}=-\frac{v^3+v_c^3}{\tau_s v^2}.
 \]
@@ -157,7 +152,11 @@ to energy $e<e_b$ is
  T(e_b,e)=\frac{\tau_s}{3}
      \log\frac{v(e_b)^3+v_c^3}{v(e)^3+v_c^3}.
 \]
-Indeed $v^3+v_c^3$ decays at rate $3/\tau_s$.
+Indeed $v^3+v_c^3$ decays at rate $3/\tau_s$. Stop counting
+at $150$ keV. No lower energy can pass the $350$ keV threshold
+even with $200$ keV error. This calculation leaves the fields,
+fuel evolution and controller unchanged. It does not solve the
+coupled problem for a different conversion law.
 
 Let $\lambda_t^V$ be the rate measure of births in $V$ marked
 by $e_b$. Its total mass is $S_V(t)$. For $s\le t$,
@@ -179,19 +178,79 @@ times. The difference is independent of birth energy. No
 steady-source assumption enters.
 
 For example choose $v_c=v(500)$. Then $t\ge1.105\tau_s$
-suffices and $T(1500,350)>0.454\tau_s$. If the energy error
-is at most $200$ keV, particles of true energy in $(550,1300]$
-still contribute to the measured band. The same proof gives
-the smaller lower bound $T(1300,550)S_V(t)>0.293\tau_s S_V(t)$.
-The two closures can therefore be distinguished by counts at
-finite resolution, as illustrated in Figure~\ref{fig:diagnostic}. It assumes complete counting
-and a common volume. The drag calculation post-processes the
-given source without feeding the changed alpha distribution
-back into the fields, fuel evolution or controller. It makes
-no assertion about the gain of a plasma with continuous slowing.
+suffices and $T(1500,350)>0.454\tau_s$. See
+Figure~\ref{fig:diagnostic}.
 
+\begin{proposition}[Comparison without an absolute neutron calibration]
+\label{prop:contrast}
+Use the same volume $V$ for two estimates $Y_{350},Y_{1500}$ of
+the helium counts above the indicated energies. Allow up to
+$200$ keV error per energy and then up to $7\%$ relative error
+in each count. For drag take $v_c=v(e_c)$ with
+$300\le e_c\le700$ keV. The constants may differ between the
+two regions. If $1.10\tau_s\le t\le10$ seconds in both,
+\begin{equation}\label{eq:contrast}
+ \begin{array}{rll}
+ Y_{350}<1.151\,Y_{1500} &\quad& \text{for conversion},\\
+ Y_{350}>1.180\,Y_{1500} && \text{for continuous drag}.
+ \end{array}
+\end{equation}
+Both inequalities allow a common positive calibration factor.
+\end{proposition}
+\begin{proof}
+Write $A_h$ for the count based on the estimated energies,
+before the relative count errors. For conversion
+$A_{350}=A_{1500}=F_V>0$. This gives the first assertion since
+$1.07/0.93<1.151$.
 
-\begin{figure}[tb]
+For drag an ion counted above $1500$ has energy above $1300$
+keV and passes the lower threshold. Every ion in $(550,1300]$
+passes only the lower threshold. This holds even if the energy
+assignments differ. Fix a location, a pair of incident momenta
+and an emission direction. The birth energy $e_b$ is now fixed.
+In the birth measure the only dependence on age $u$ at observation
+time $t$ is the product $g(u)$ of the two fuel survival factors
+at $t-u$. It is nondecreasing on $[0,t]$. Put
+\[
+ H=T(e_b,1300),\qquad L=T(6100,1300),\qquad D=T(1300,550).
+\]
+Since $H\le L$ and $L+D\le t$, the two age integrals satisfy
+\[
+ \int_0^H g(u)\,\dd u\le L g(H),\qquad
+ \int_H^{H+D}g(u)\,\dd u\ge Dg(H).
+\]
+The first integral bounds the high count from above. The second
+bounds the difference from below. Integrating in the remaining
+variables gives $A_{350}-A_{1500}\ge (D/L)A_{1500}$.
+
+The ratio $D/L$ decreases with $e_c$. In fact
+\[
+ T(x,y)=\frac{\tau_s}2
+            \int_y^x \frac{\sqrt e}{e^{3/2}+e_c^{3/2}}\,\dd e .
+\]
+Raising $e_c$ multiplies the integrand by an increasing function
+of $e$. The relative change in the lower interval is bounded
+above by the factor at $1300$, which bounds the relative change
+in the upper interval from below. At $e_c=700$,
+$D>0.244\tau_s$ and $L<0.675\tau_s$. At $e_c=300$,
+$L+D<1.10\tau_s$, so all the required ages are available.
+Consequently
+\[
+ \frac{0.93}{1.07}\left(1+\frac{0.244}{0.675}\right)>1.180
+\]
+proves the second inequality. If the high count vanishes, the
+difference remains positive since $g(H)\ge g(0)$ and the
+instantaneous rate is positive. This argument applies separately
+in each region and the count inequalities add.
+\end{proof}
+
+For checking the numerical bounds on $T$, compare the ratios
+inside the logarithm with $\exp(3T/\tau_s)$ at the proposed
+endpoints. Enclose each square root to $10^{-5}$ by squaring.
+For $0\le x\le3.315$ the sum through $x^{16}/16!$ underestimates
+$\e^x$ by at most $x^{17}/(17!(1-x/18))$.
+
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \begin{scope}[x=1.72cm,y=9.2cm]
@@ -238,6 +297,46 @@ Continuous drag gives the plotted lower bound from
 \eqref{eq:drag} for $v_c=v(500)$ and $t\ge1.105\tau_s$.}
 \label{fig:diagnostic}
 \end{figure}
+
+\lead{What would have to be measured?}
+The two bounds persist under common positive time averaging
+within the comparison window. The choice $500$ keV illustrates
+a familiar scale. In an equal D--T mixture with thermal
+electrons the estimate $e_c\simeq33T_e$ is used, for instance,
+by Vlad et al.~\cite[p.~2]{Vlad}. The launch pressure per
+electron here is $2u_0/3\simeq17$ keV. Taking that number for
+$T_e$ would give about $560$ keV. Our electrons have a prescribed
+cut distribution, and no estimate of their Coulomb drag enters
+the proof.
+
+There is no assurance that a given diagnostic attains the
+assumed joint energy, count and spatial resolution.
+Petrov et al.~\cite{TFTR} measured trapped alphas on TFTR in the
+$0.5$--$2$ MeV range, including energies excluded by our conversion
+law. Their core spectra in sawtooth-free discharges were
+consistent with classical slowing. A pitch-selected spectrum
+does not give either total count in \eqref{eq:contrast}.
+McKee et al.~\cite{CHERS} resolved $0.15$--$0.6$ MeV alphas
+on TFTR with a signal at most one percent of the bremsstrahlung
+background. The relative error hypothesis would have to apply
+\emph{after} such a background was subtracted. Other sources of
+helium, including T--T reactions, would also need to be separated
+\cite{JET}. The gap \eqref{eq:spectral} is a restrictive
+prediction of the assumed conversion mechanism.
+
+The absolute ratio \eqref{eq:lag} also needs a calibrated neutron
+source. Kiptily et al.~\cite[Fig.~18]{JET} show for JET how
+neutron emissivity is reconstructed from line integrals.
+A normalized source profile alone cannot supply $S_V$.
+Bonofiglo et al.~\cite{FILD} compare alpha losses with neutron
+production in JET. Dividing a loss flux by a source gives a
+fraction. The inventory divided by the source in \eqref{eq:lag}
+has units of time.
+On the helium side, the synthetic collective Thomson scattering
+study for ITER by Rasmussen et al.~\cite{CTS} illustrates the
+dependence of inferred densities on the assumed distribution.
+A fit imposing an empty intermediate band cannot test
+\eqref{eq:spectral} independently.
 
 \lead{Scale of the two readings.}
 The initial reaction coefficient in the model is

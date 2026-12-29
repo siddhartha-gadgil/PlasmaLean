@@ -399,9 +399,15 @@ The planar calculation predicts the leading energy in the two
 outgoing fronts. It also suggests what quantity to measure.
 The electric field starts at zero. For the magnetic field one
 must specify whether one measures its change in energy or the
-energy of its change. We give an independent paper proof of
-the following local expansion. It is not part of the Lean
-verification cited below.
+energy of its change. At fixed scale,
+\wavelean{MaxwellPromptEnergy}{Prompt.Data.both}
+gives the two whole-space slopes for solenoidal magnetic
+data with the specified weak gradients, a continuous $L^2$
+forcing and a family of tests resolving the free defect and
+the two transverse jumps. It pairs antipodal directions.
+We give an independent paper proof for a local weight, with
+a uniform quadratic remainder. These refinements and the
+application to the pulse below are outside that Lean result.
 
 Return to physical coordinates. Write $B_0=B_{\SI}(0)$,
 $\Delta B(t)=B_{\SI}(t)-B_0$ and take a real
@@ -416,116 +422,144 @@ For the solutions of Theorem~\ref{thm:main}, as $t\downarrow0$,
 \begin{align}
  \frac{\varepsilon}{2}\int\chi_\ell^2 |E_{\SI}(t)|^2\,\dd X
  &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
-       +O(\ell^2t^{4/3}),\notag\\
+       +O(\ell^2t^2),\notag\\
  \frac1{2\mu}\int\chi_\ell^2 |\Delta B(t)|^2\,\dd X
  &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
-       +O(\ell^2t^{4/3}).\label{eq:first}
+       +O(\ell^2t^2).\label{eq:first}
 \end{align}
 The estimates are uniform for all sufficiently large $\ell$
 with common phase, field and momentum bounds. The sum of
 the left sides plus
 $\mu^{-1}\int\chi_\ell^2 B_0\cdot\Delta B\,\dd X$
-is $O(\ell^2 t^{3/2})$.
+is $O(\ell^2t^2)$.
 \end{proposition}
 
 \begin{proof}
-First work at reference scale with
-$F(y)=\chi(y)dB_*(y)$, extended by zero.
-Since the magnetic jump is tangential,
-$\dv F=d\nabla\chi\cdot B_*\in L^2$.
-Write $J_\chi=\mathcal J_{\ell,\chi}/\ell^2$.
-The mean square translation satisfies
-\begin{equation}\label{eq:jumptranslation}
- H(r):=\int_{\Sph}\|F(\cdot+r\omega)-F\|_2^2\,\dd\bar\omega
-       =\tfrac r2 J_\chi+O(r^2).
-\end{equation}
-Indeed use the signed distance $\rho$ to a face, the positive
-unit normal $n$ and the coordinates $y=z+u n(z)$.
-For $|u|\le r$,
+First work at reference scale with $F=\chi dB_*$, extended by
+zero. Its curl is a compactly supported vector measure
 \[
- \rho(y+r\omega)=u+r n(z)\cdot\omega+O(r^2).
+ M=G\,\dd y+Y\,\dd S,\qquad
+ G=\nabla\chi\times dB_*,\qquad
+ Y=\chi n\times\jump{dB_*}.
 \]
-The Jacobian is $1+O(r)$. For fixed $z,\omega$ the normal
-parameters for which the endpoints are on opposite sides have
-length $r|n(z)\cdot\omega|+O(r^2)$, also when the direction is
-tangent. There the squared difference is $|\jump F(z)|^2+O(r)$.
-On the same side the difference is $O(r)$ by the one-sided
-Lipschitz extensions, and off the two tubes it is $O(r)$ by
-interior regularity and bounded one-sided derivatives. All these errors are uniform in direction and the
-support is bounded. Average $|n\cdot\omega|$ to obtain
-\eqref{eq:jumptranslation}.
+Use the same orientation for the normal and jump. The volume
+density is bounded, and the surface density is $C^1$ on the
+two faces $\Sigma_1$. Tangency gives
+$\int_{\Sigma_1}|Y|^2\,\dd S=\mathcal J_{\ell,\chi}/\ell^2$.
 
-Let $\mathcal U$ denote the free group in \eqref{eq:duhamel}
-and put
+Let $\mathcal U$ be the free group in \eqref{eq:duhamel}. For
+small $r>0$ we claim
+\begin{align}
+ D(r)&:=\tfrac12\|\mathcal U(r)(0,F)-(0,F)\|_2^2\notag\\
+     &=\iint K_r(y-z)\,\dd M(y)\cdot\dd M(z),\qquad
+ K_r(y)=\frac{\ind_{\{|y|<r\}}}{4\pi|y|} .\label{eq:wavekernel}
+\end{align}
+For smooth $F$, unitarity and the Fourier multiplier of the
+group express $D(r)$ as the integral, in unitary convention, of
 \[
- D(r)=\tfrac12\|\mathcal U(r)(0,F)-(0,F)\|_2^2 .
+ (1-\cos(r|\xi|))|\widehat F_\perp|^2
+ =\frac{1-\cos(r|\xi|)}{|\xi|^2}
+             |\widehat{\curl F}|^2 .
 \]
-By unitarity and Fourier transformation,
-$D(r)=\int (1-\cos(r|\xi|))|\widehat F_\perp(\xi)|^2\,\dd\xi$
-with the unitary convention and $\perp$ denoting projection
-orthogonal to $\xi$. If we replace $\widehat F_\perp$ by
-$\widehat F$ the error is at most
-$r^2\|\dv F\|_2^2/2$. The spherical average of
-$\exp(\mathrm i r\xi\cdot\omega)$ is
-$\sin(r|\xi|)/(r|\xi|)$. Consequently
-\[
- \int_0^rD(v)\,\dd v=\tfrac r2 H(r)+O(r^3)
-                    =\tfrac14 J_\chi r^2+O(r^3).
-\]
+Here $\perp$ denotes the component orthogonal to $\xi$.
+The scalar multiplier on the right is convolution by $K_r$,
+as one sees by radial integration.
 
-We cannot differentiate the error term. Instead, unitarity
-and the triangle inequality give
-$|\sqrt{D(r)}-\sqrt{D(v)}|\le\sqrt{D(r-v)}$ for $0\le v\le r$.
-Average $D(r)\le2D(v)+2D(r-v)$ to get $D(r)=O(r)$.
-It follows that $|D(r)-D(v)|\le C\sqrt{r(r-v)}$.
-On $r-r^{5/3}\le v\le r$ the error in replacing $D(r)$ by
-its average is therefore $O(r^{4/3})$. Subtracting the
-primitive at the two endpoints and dividing by $r^{5/3}$
-gives
+For the passage to the measure, at each face point $z$ take
+orthonormal tangent coordinates centred there. Write a nearby
+point as $y=z+u+g_z(u)n(z)$, with $g_z=O(|u|^2)$ and
+$\nabla g_z=O(|u|)$ uniformly. Compact embeddedness permits
+a common radius. Thus for $u=\rho\omega$ in the tangent plane,
 \[
- D(r)=\tfrac12 J_\chi r+O(r^{4/3}).
+ |y-z|=\rho+O(\rho^3),\qquad
+ \pa_\rho|y-z|=1+O(\rho^2).
 \]
+In particular $|y-z|=r$ is null for $|M|\otimes|M|$, and
+$|y-z|^{-1}$ is integrable for this product. Smooth $F$ with
+a standard compact mollifier of radius $\delta$. This convolves
+$K_r$ in \eqref{eq:wavekernel} with the mollifier and its
+reflection. The resulting kernel is bounded by $C/|y-z|$
+uniformly in $\delta$. For distances at most $4\delta$ use
+the bound $C/\delta$ by rescaling, and beyond that compare
+the distances directly. Dominated convergence proves the claim.
+
+Terms involving $G$ in \eqref{eq:wavekernel} are $O(r^2)$
+since $\|K_r\|_1=r^2/2$. Different faces have positive
+separation. On the same face the polar area factor is
+$\rho(1+O(\rho^2))$ and $Y(y)=Y(z)+O(\rho)$. Consequently
+\[
+ \int_{\Sigma_1} K_r(y-z)Y(y)\,\dd S(y)
+ =\frac{2\pi}{4\pi}\int_0^r Y(z)\,\dd\rho+O(r^2).
+\]
+It follows that $D(r)=(r/2)\int_{\Sigma_1}|Y|^2\,\dd S+O(r^2)$.
 The free electric component is odd in time and the magnetic
-one even. Thus the electric norm squared is $D(2r)/2$, by
-taking the difference of the two solutions at $r,-r$.
-The squared magnetic deviation is $2D(r)-D(2r)/2$. Both have
-the same leading term.
+one even. Subtracting the solutions at $r,-r$ and using
+unitarity gives $D(2r)/2$ for the squared electric norm.
+The squared magnetic deviation is $2D(r)-D(2r)/2$.
+Thus each equals $(r/2)\int_{\Sigma_1}|Y|^2\,\dd S+O(r^2)$.
 
-Finally use $(E_{\SI}/c_0,B_{\SI})$ and $s=c_0t$ in metres.
-The free evolution from $(0,\chi_\ell B_0)$ has the estimates
-just proved at $r=s/\ell$ multiplied by $\ell^3$ for squared
-norms. The error is $O(\ell^{5/3}s^{4/3})$.
-To compare with the solution multiplied by $\chi_\ell$,
-commute the cutoff through the curl equations. There is no
-winding in its support. The resulting sources are bounded in
-$L^2$ by
+\smallskip
+Return to the physical coordinates, writing $s=c_0t$,
+$H=E_{\SI}/c_0$, $B=B_{\SI}$ and $F_\ell=\chi_\ell B_0$.
+The freely propagated difference
 \[
- C\|\nabla\chi_\ell\|_\infty
-    \big(\|E_{\SI}\|_{2,\ell W}+\|B_{\SI}\|_{2,\ell W}\big)
-     +C\|J_{\SI}\|_{2,\ell W}
-      \le C(\ell^{1/2}+\ell).
+ Z(s)=(\mathcal U(s)-I)(0,F_\ell)
 \]
-Indeed the charge current is bounded and vanishes outside
-$D_{13}$ of volume $O(\ell^2)$ by \eqref{eq:tube} below.
-Duhamel's formula therefore costs $O(s\ell)$ in norm,
-hence $O(s^{3/2}\ell^2)$ in squared electric or magnetic
-deviation norm. This proves \eqref{eq:first} since
-$\varepsilon c_0^2=1/\mu$.
+has the preceding estimates at $r=s/\ell$ multiplied by
+$\ell^3$ for squared norms. In particular
+$\|Z(s)\|_2=O(\ell\sqrt s)$. We compare it with
+$\chi_\ell(H,B-B_0)=Z(s)+R(s)$. Since the winding lies
+outside the support of the test,
+\begin{align*}
+ R(s)&=\int_0^s\mathcal U(s-v)P(v)\,\dd v,\\
+ P&=(-\mu\chi_\ell J_{\SI}-\nabla\chi_\ell\times B,
+                                \nabla\chi_\ell\times H).
+\end{align*}
+The phase and field bounds give $\|P\|_\infty\le C$.
+The current vanishes off $D_{13}$, of volume $O(\ell^2)$,
+by the homogeneous comparison and \eqref{eq:tube} below.
+Since $\|\nabla\chi_\ell\|_\infty\le C/\ell$, also
+$\|P\|_2\le C\ell$, whence $\|R(s)\|_2\le Cs\ell$.
 
-Take a cutoff equal to one near the two faces. The disturbance
-is supported there for large $\ell$, so the same proof yields
-$\|E_{\SI}\|_{2,\ell W}=O(\ell\sqrt t)$. For a general cutoff
-the exact local electromagnetic energy change is the time
-integral of
+To estimate the cross terms, split space at distance $s$
+from the faces. Write $V_s=\{\dist(X,\Sigma_\ell)\le s\}$.
+For small $s$, $|V_{2s}|\le C\ell^2s$. By finite speed for the
+free group,
 \[
- \mu^{-1}\int\nabla(\chi_\ell^2)\cdot
-           (E_{\SI}\times B_{\SI})\,\dd X
-  -\int\chi_\ell^2 E_{\SI}\cdot J_{\SI}\,\dd X .
+ \|R(s)\|_{2,V_s}\le\int_0^s\|P(v)\|_{2,V_{2s}}\,\dd v
+               \le C\ell s^{3/2},
+ \qquad
+ \|Z(s)\|_{2,V_s^c}\le Cs\ell^{1/2}.
 \]
-This identity follows by local convolution as in
-Lemma~\ref{lem:cone}. Each term is $O(\ell^2\sqrt t)$ by the
-same norm bounds. Expansion of $|B_0+\Delta B|^2$ proves the
-last assertion.
+For the second estimate write
+$Z(s)=\int_0^s\mathcal U(v)(\curl F_\ell,0)\,\dd v$
+in distributions. The surface part is supported in $V_s$.
+The volume part of the curl has norm $\ell^{1/2}\|G\|_2$.
+These propagation statements follow for smooth data by the
+local energy inequality on a backward cone, since
+$|H\times B|\le (|H|^2+|B|^2)/2$. Approximation gives the
+$L^2$ statement, and mollification of the surface measure
+gives the support assertion by passage in distributions.
+
+Cauchy--Schwarz on $V_s$ and its complement now bounds
+$\int |Z(s)|\,|R(s)|$ by
+$C(\ell^2+\ell^{3/2})s^2$. The squared norm of $R$ is
+$O(\ell^2s^2)$ as well. This proves \eqref{eq:first}, since
+the free error was $O(\ell s^2)$ and $\varepsilon c_0^2=1/\mu$.
+
+Finally the same forced-group energy identity gives, almost
+everywhere in $s$,
+\[
+ \frac{\dd}{\dd s}\frac{\|\chi_\ell(H,B)\|_2^2}{2\mu}
+ =\frac1\mu\int\chi_\ell H\cdot
+          (-\mu\chi_\ell J_{\SI}-2\nabla\chi_\ell\times B)\,\dd X .
+\]
+The second factor is bounded pointwise and has $L^2$ norm
+$O(\ell)$. On $V_s$ use the pointwise field bound and the
+volume estimate. On $V_s^c$ use
+$\|\chi_\ell H\|_{2,V_s^c}\le Cs\ell$ by the preceding
+decomposition. The derivative is $O(\ell^2s)$. Integration
+and expansion of $|B_0+\Delta B|^2$ prove the final assertion.
 \end{proof}
 
 The coefficient is positive wherever the test meets either

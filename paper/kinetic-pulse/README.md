@@ -28,10 +28,12 @@ Each article link points to the source file at its own immutable revision. Searc
 - The article's [common-device theorem at eefdd08f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d/PlasmaLean/Design/CircularMovingGraphRelSpatialCommonDevice.lean) shares the winding and stored wall. Each pulse property retains its own scale and solution quantifiers. The simultaneous witnesses carry additional hypotheses.
 - At [fc2a9f7f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteReactionNominal.lean) the physical reaction law, six weak equations and measured powers are tied to the same data. [The longer experiment](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteReactionPulse.lean) changes size, clock, density and rates.
 - At [c9486d1f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c9486d1f4248f5a2eea4643691e422d6e322dc18/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteCoolingMeasured.lean) the local cooling allowance and escape tests distinguish equality of all six source slots from an energy-only identity.
-
 - At [5c73158c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/5c73158cb8d769a21ccdb1006407fec3ecb55bf3/PlasmaLean/Design/CircularMovingGraphRelDiagnosticVolumes.lean) the measured fast-helium inventory and neutron birth rate obey the same diagnostic on any protected positive-volume region, including mixtures of both zones.
-
 - At [172a88a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/172a88a8501c8f09ea262dc54e33d360da4bbccc/PlasmaLean/Design/CircularMovingGraphRelDiagnosticInstruments.lean) the same reading is available from the total helium spectrum with explicit energy thresholds and instrument errors.
+
+- At [2cebb67b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2cebb67b8d866fc327cfe85ed5bf6c4cdaf26be7/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved.lean) one reaction measure counts events through each observation time and records the active and converted helium on the same physical sample.
+- At [ed69831b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed69831b4c6ae2a804c0b026622ff759c8d4e9bd/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory.lean) the helium conversion law, fast and thermal motions, and the daughter inventory refer to the same reaction histories.
+- At [d98f98e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d98f98e270c5a75b15102c75c25d3d805846c531/PlasmaLean/Design/CircularMovingGraphMaxwellPromptEnergy.lean) the fixed-scale Maxwell slopes are conditional on resolving detector tests. The localized expansion with a quadratic remainder uses a different argument in the paper.
 
 ## Reproducibility
 
@@ -53,6 +55,43 @@ lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteCoolingMeasured
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticSample
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticInstruments
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyUnion
+lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved
+lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptEnergy
 ~~~
 
 The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The local first-wave energy expansion is a paper proof. The comparison with a continuously slowing population is an additional argument on the same neutron-source history. The Maxwellian reactivity is a separate scale check.
+
+<details>
+<summary>Check the helium threshold comparison in Python 3 using exact rational enclosures</summary>
+
+The drag comparison in the paper is an independent calculation for the same birth history. Each inequality below compares a ratio of sums of energies raised to the power 3/2 with an exponential. The two counts may have independent relative errors after background subtraction. The calculation makes no estimate of achievable instrument resolution.
+
+~~~python
+from fractions import Fraction as Q
+from math import isqrt,factorial
+def e(x):
+    x=Q(x)
+    lo=sum((x**j/factorial(j) for j in range(17)), Q(0))
+    return lo,lo+(x**17/factorial(17))/(1-x/18)
+def v(y):
+    c=10**5
+    x=isqrt(y*c*c)
+    return y*Q(x,c),y*Q(x+1,c)
+def r(c,a,b):
+    num,den,crit=v(a),v(b),v(c)
+    return ((num[0]+crit[0])/(den[1]+crit[1]),(num[1]+crit[1])/(den[0]+crit[0]))
+for c,a,b,u,cond in [
+    (500,6100,350,'1.105','less'),
+    (500,1500,350,'.454','greater'),
+    (700,1300,550,'.244','greater'),
+    (700,6100,1300,'.675','less'),
+    (300,6100,550,'1.10','less')
+]:
+    x,y=r(c,a,b)
+    p,q=e(Q(u)*3)
+    assert y<p if cond=='less' else x>q
+assert Q('1.07')/Q('.93') <Q('1.151')<Q('1.180')<(1+Q('.244')/Q('.675'))*Q('.93')/Q('1.07')
+print('The two threshold inequalities passed.')
+~~~
+</details>

@@ -11,7 +11,8 @@ Section~\ref{sec:dilute} also use the later proof
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16}{\nom{fc2a9f7f}}. The additional loss results in
 Section~\ref{sec:extra} use \nom{c9486d1f}. The volumetric
 helium diagnostic uses \nom{5c73158c}. Its spectral and detector
-extensions and the event-law results below use \nom{172a88a8}.
+extensions use \nom{172a88a8}. The interpretation by complete
+reaction histories uses \nom{2cebb67b} and \nom{ed69831b}.
 
 \subsection{One choice of winding}
 
@@ -46,7 +47,12 @@ positive permittivity and any six nonnegative rates. Given
 a minimum length and positive spatial tolerances one obtains
 an experiment exceeding the length with those tolerances on
 the normalized field and pressure errors and weak force.
-The accompanying \lean{PerturbDevice}{Device.RobustBurn},
+For the assertion at every sufficiently large length use its
+\lean{SpatialDeviceOperating}{Device.Operating} clause. After
+the rates, take a sufficiently large stopping radius and then
+a fixed admissible sensor aperture at least that large. The
+observation statement now holds on a whole tail of length
+scales. The accompanying \lean{PerturbDevice}{Device.RobustBurn},
 \lean{SpatialGrossRoundScenarios}{Device.RoundScenarios} and
 exit results give perturbed preparations and comparisons on
 finite lists of settings. Their large-length conclusions use
@@ -190,27 +196,72 @@ See \lean{SpatialNetRecord}{Record.net_report},
 for signed and absolute readings and the small-cut limitation.
 
 \lead{Counting whole reaction histories.}
-The transport estimates here require only the phase measures.
-A separate result concerns the path interpretation at the
-ten-second clock. Given the four-track reaction law, fast-ion
-restart and thermal descendant coupling of the indicated Lean
-types, form one finite measure by adding the surviving families
-and those extended after conversion on disjoint copies.
-Projection recovers the original families and hence the event
-measure, by addition of the two restrictions
+A single event measure also gives a path interpretation of
+\eqref{eq:nreport}. Given any measured sample of
+Section~\ref{sec:dilute} with nonnegative angular rates,
+\mbox{\familylean{SpatialGrossTreeJointRestartGenealogySample}{Sample.lineage}}
+joins the two reacting fuel histories to the outgoing neutron
+and fast helium. Families surviving to the end and those
+extended by a thermal helium history at conversion are put on
+disjoint copies. Projection and addition recover the event law
 (\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.mark_law}).
-Almost every history retains its fast track to the endpoint or
-has a contact with a thermal track. In the second case, using
-the active conversion window, the drop in the individual
-helium kinetic energy lies in $(900,7000)$ keV
+Write $\mathbb L$ for the resulting finite measure in physical
+count units. Multiply each event time and position by $k$
+and the measure by $k^2$, keeping all four momenta unchanged.
+The incident marginals are just the two fuel sinks. For birth
+marks $(t_b,X_b)$,
+\[
+ \mathbb L\{0<t_b\le t,\ X_b\in kU_r\}
+    =k^2\mathcal N_r(t/k),\qquad 0<r\le1,\quad 0\le t\le10k .
+\]
+See \familylean{SpatialGrossTreeJointRestartGenealogyReaction}{lab_sinks}
+and \familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.mark_prefix}.
+
+On a time slice, the still active fast histories give the
+measured fast population. The conversion marks have the space,
+time and momentum law obtained by weighting this population
+with the local conversion rate
+(\familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.active},
+\familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.conversion_marks}).
+At conversion the individual helium energy drop lies almost
+surely in $(900,7000)$ keV
 (\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.realized},
 \taglean{SpatialGrossTreeJointRestartGenealogyCooling}{Cooling}).
-This is a coupling of measures with the stipulated marginals.
-It gives no independence of complete paths. The electron law
-\eqref{eq:source} transfers energy through local moments.
+
+The same accounting extends beyond conversion. Let $t_d$ be the
+end of the fast track and let $p_a$ be the entry momentum of the
+thermal descendant when $t_d<10k$. In one filtration containing
+the incident records, for every measurable $M_a$-integrable momentum test $\psi$,
+\[
+ \ind_{\{t_d<t\}}\psi(p_a)
+ -\left(\int \psi M_a\right)
+   \int_{(t_b,t\wedge t_d]}\frac{3}{k}\theta\,\chi(p_F)\,\dd s
+\]
+is a martingale under the event measure. The second integral
+uses the activation along the physical track. For kinetic energy
+the mean multiplier is $22.5$ keV. The fast and thermal
+generator martingales are valid in this filtration, the latter
+starting at entry. For smooth $\psi$, adding the displayed process to the continuous
+thermal increment minus its integrated generator gives the
+martingale for ash with its injection term. See
+\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.simultaneous},
+\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.marked},
+\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.thermal_energy},
+\jointlean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_transport}
+and \jointlean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_injection}.
+
+At every fixed time the descendants counted with $t_d<t$ have
+exactly the measured thermal law. Thus $k^2\mathcal N(t/k)$
+equals the total fast plus thermal helium inventory at $t$
+(\jointlean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.thermal},
+\jointlean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.inventory}).
+This last identity counts the full population. Helium may cross
+an interior cut between birth and observation. There is no
+independence assertion for complete histories. The electron
+source \eqref{eq:source} transfers energy through local moments.
 
 The links are declaration guides. The analytic reorganizations,
-dimensional examples and comparison \eqref{eq:drag} are given
+dimensional examples and comparisons \eqref{eq:drag}--\eqref{eq:contrast} are given
 with their own arguments above. A source check does not certify
 the transcription of a formal statement into prose or the
 suitability of the model for an experiment. The accompanying
@@ -221,6 +272,11 @@ README gives the proof revisions and build commands.
 D.~Ars\'enio and L.~Saint-Raymond,
 \href{https://www.numdam.org/articles/10.1016/j.crma.2013.04.025/}{Solutions of the Vlasov--Maxwell--Boltzmann system with long-range interactions},
 C. R. Math. Acad. Sci. Paris \textbf{351} (2013), 357--360.
+
+\bibitem{FILD}
+P.~J.~Bonofiglo et al.,
+\href{https://doi.org/10.1088/1741-4326/ad69a1}{Alpha particle loss measurements and analysis in JET DT plasmas},
+Nucl. Fusion \textbf{64} (2024), 096038.
 
 \bibitem{BH}
 H.-S.~Bosch and G.~M.~Hale,
@@ -267,10 +323,21 @@ Z.~S.~Hartwig and Y.~A.~Podpaly,
 \href{https://www-internal.psfc.mit.edu/research/MFEFormulary/files/MFEFormulary.pdf#page=81}{Magnetic Fusion Energy Formulary},
 February 2014 revision, \S9.8, p.~80.
 
+\bibitem{JET}
+V.~G.~Kiptily et al.,
+\href{https://doi.org/10.1088/1741-4326/ad5c81}{Observation of alpha-particles in recent D--T experiments on JET},
+Nucl. Fusion \textbf{64} (2024), 086059.
+
 \bibitem{LS}
 J.~Luk and R.~M.~Strain,
 \href{https://arxiv.org/abs/1406.0165}{A new continuation criterion for the relativistic Vlasov--Maxwell system},
 arXiv:1406.0165 (2014).
+
+\bibitem{CHERS}
+G.~R.~McKee, R.~J.~Fonck, B.~C.~Stratton, R.~V.~Budny, Z.~Chang
+and A.~T.~Ramsey,
+\href{https://doi.org/10.1088/0029-5515/37/4/I08}{Transport measurements for confined non-thermal alpha particles in TFTR DT plasmas},
+Nucl. Fusion \textbf{37} (1997), 501--516.
 
 \bibitem{CODATA}
 National Institute of Standards and Technology,
@@ -286,11 +353,21 @@ S.~Pankavich and N.~Michalowski,
 \href{https://arxiv.org/abs/1312.3666}{Global existence for the one and one-half dimensional relativistic Vlasov--Maxwell--Fokker--Planck system},
 arXiv:1312.3666 (2013).
 
+\bibitem{TFTR}
+M.~P.~Petrov et al.,
+\href{https://doi.org/10.1088/0029-5515/35/12/I03}{Studies of energetic confined alphas using the pellet charge exchange diagnostic on TFTR},
+Nucl. Fusion \textbf{35} (1995), 1437.
+
 \bibitem{CTS}
 J.~Rasmussen, M.~Stejner, T.~Jensen, E.~B.~Klinkby, S.~B.~Korsholm,
 A.~W.~Larsen, F.~Leipold, S.~K.~Nielsen and M.~Salewski,
 \href{https://doi.org/10.1088/1741-4326/ab2f50}{Inference of alpha-particle density profiles from ITER collective Thomson scattering},
 Nucl. Fusion \textbf{59} (2019), 096051.
+
+\bibitem{Vlad}
+G.~Vlad, S.~Briguglio, G.~Fogaccia, F.~Zonca and M.~Schneider,
+\href{https://doi.org/10.1088/0029-5515/46/1/001}{Alfv\'enic instabilities driven by fusion generated alpha particles in ITER scenarios},
+Nucl. Fusion \textbf{46} (2006), 1--16.
 
 \bibitem{Wilkie}
 G.~J.~Wilkie,
