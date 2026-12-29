@@ -325,6 +325,10 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [Nonstationary ideal pulses inside the magnetic core](circular-interior-evolution.md) (N-504). A classical local existence proof and Lean reduction to Eulerian data.
 - [Stochastic integration on the measured particle histories](circular-stochastic-integral.md) (N-505). Momentum integrals for the test algebra and recovery from angular martingales.
 - [Which pulse estimates are uniform over sensors and rates?](circular-observation-uniform.md) (N-506). A priori estimates on the common family with arbitrary compatible measurements.
+- [A common reaction measure for two fuel histories](circular-reaction-histories.md) (N-507). A Brownian representation and a positive mass of paired reaction histories.
+- [A local existence proof for symmetrizable systems in three dimensions](circular-local-cauchy.md) (N-508). Direct Lean proof by centered differences and an eighth-order estimate.
+- [Uniform interior motion at fixed mass densities](circular-fixed-mass.md) (N-509). A common existence time and convergence through four spatial derivatives.
+- [A moving inner pressure interface with a stationary exterior](circular-translating-contact.md) (N-510). A translating inner interface and two patches of changing field in the shell.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

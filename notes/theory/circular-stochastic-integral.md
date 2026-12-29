@@ -12,7 +12,7 @@
 | Dependency requirement | Continuous kinetic martingales with their conditional covariances on the same finite history measure |
 | Produces | Stochastic integrals for all kinetic tests and a normalized tangential noise with exact recovery |
 | Difficulty | Research. The angular diffusion matrix loses rank and its square root grows at small momentum. |
-| Status | Lean proves the forward and inverse stochastic representations. A full Brownian motion would require additional noise. |
+| Status | Lean proves the forward and inverse stochastic representations. [N-507](circular-reaction-histories.md) supplies the additional noise and verifies the Brownian law. |
 | Lean evidence | [kinetic_representation](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingItoRecord.lean), [kinetic_tangential](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingLiftRecord.lean), [recover](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeCouplingReconstructAngular.lean) |
 | Audit evidence | Circular and full checks at [33d263c4](https://github.com/siddhartha-gadgil/PlasmaLean/tree/33d263c4) covering 61,034 circular and 125,615 total project declarations. |
 | Last updated | 2026-12-29 |

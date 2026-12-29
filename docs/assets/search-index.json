@@ -1,7 +1,7 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · A classical Cauchy theorem yields short nonstationary motions. The Lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail.",
+    "section": "Evidence updated 2026-12-29 · Lean proves local existence for a translating core with a compressible shell. In the separate kinetic model the two incident trajectories meet at a common reaction.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
@@ -18,10 +18,10 @@
     "text": "the measured ten-second pulse the ten-second pulse yields at least 816.98 kev per initial electron for 50 kev absorbed input with the stated radiation law. gross crossings fall as inverse size on both magnetic tori. net export is controlled on every measured cut."
   },
   {
-    "title": "Local compression and a weaker tail condition",
+    "title": "One interface translates, one stays fixed",
     "section": "Progress slideshow",
     "url": "slides.html#pressure-current",
-    "text": "local compression and a weaker tail condition a perturbation supported away from the pressure interfaces changes both position and density in the core. lean proves the transfer from a local eulerian solution and an order-four interface stability test. the local existence proof uses a classical cauchy theorem."
+    "text": "one interface translates, one stays fixed the core carries both magnetic tori with it. opposite parts of the shell compress and expand. bounded launch speeds have a common existence interval at the original mass densities. the kinetic model joins both fuel trajectories at each reaction almost surely."
   },
   {
     "title": "Work and heat at first exit",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — Moving pressure interface and paired reactions (N-507 to N-510)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-moving-pressure-interface-and-paired-reactions-n-507-to-n-510",
+    "text": "29 december 2026 — moving pressure interface and paired reactions (n-507 to n-510) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Fourth-order stability and interior compression (N-503 to N-506)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-fourth-order-stability-and-interior-compression-n-503-to-n-506",
@@ -10080,6 +10086,234 @@
     "text": "29 december 2026 — set up centered differences for the ideal interior cauchy problem implementation plan"
   },
   {
+    "title": "29 December 2026 — Supply complementary Wiener noise and recover the physical momentum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-supply-complementary-wiener-noise-and-recover-the-physical-momentum",
+    "text": "29 december 2026 — supply complementary wiener noise and recover the physical momentum implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Pass from bounded centered approximations to classical local solutions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pass-from-bounded-centered-approximations-to-classical-local-solutions",
+    "text": "29 december 2026 — pass from bounded centered approximations to classical local solutions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove finite propagation and equilibrium collars for smooth symmetric systems",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-finite-propagation-and-equilibrium-collars-for-smooth-symmetric-systems",
+    "text": "29 december 2026 — prove finite propagation and equilibrium collars for smooth symmetric systems implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control smooth profiles and centered differences uniformly in the mesh",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-smooth-profiles-and-centered-differences-uniformly-in-the-mesh",
+    "text": "29 december 2026 — control smooth profiles and centered differences uniformly in the mesh implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound nonlinear coefficient derivatives and the variation of the symmetrizer",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-nonlinear-coefficient-derivatives-and-the-variation-of-the-symmetrizer",
+    "text": "29 december 2026 — bound nonlinear coefficient derivatives and the variation of the symmetrizer implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a weak Brownian realization of each measured kinetic species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-weak-brownian-realization-of-each-measured-kinetic-species",
+    "text": "29 december 2026 — prove a weak brownian realization of each measured kinetic species implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Localize the compressible ideal MHD system and prove exact collar agreement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-localize-the-compressible-ideal-mhd-system-and-prove-exact-collar-agreement",
+    "text": "29 december 2026 — localize the compressible ideal mhd system and prove exact collar agreement implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Iterate the smooth symmetric scheme for a common time interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-iterate-the-smooth-symmetric-scheme-for-a-common-time-interval",
+    "text": "29 december 2026 — iterate the smooth symmetric scheme for a common time interval implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control all component derivatives by a positive eighth-order energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-all-component-derivatives-by-a-positive-eighth-order-energy",
+    "text": "29 december 2026 — control all component derivatives by a positive eighth-order energy implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Cancel the leading centered transport terms at every derivative order",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-cancel-the-leading-centered-transport-terms-at-every-derivative-order",
+    "text": "29 december 2026 — cancel the leading centered transport terms at every derivative order implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce existence on each smooth energy sublevel to a bounded energy increment",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-existence-on-each-smooth-energy-sublevel-to-a-bounded-energy-increment",
+    "text": "29 december 2026 — reduce existence on each smooth energy sublevel to a bounded energy increment implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover a moving compressive core from one localized Cauchy problem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-a-moving-compressive-core-from-one-localized-cauchy-problem",
+    "text": "29 december 2026 — recover a moving compressive core from one localized cauchy problem implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove local classical existence for spatially localized symmetric hyperbolic systems",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-local-classical-existence-for-spatially-localized-symmetric-hyperbolic-systems",
+    "text": "29 december 2026 — prove local classical existence for spatially localized symmetric hyperbolic systems implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct genuinely compressive ideal motion at any interior point",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-genuinely-compressive-ideal-motion-at-any-interior-point",
+    "text": "29 december 2026 — construct genuinely compressive ideal motion at any interior point implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove uniqueness and choose a common lifetime for bounded smooth launch data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-uniqueness-and-choose-a-common-lifetime-for-bounded-smooth-launch-data",
+    "text": "29 december 2026 — prove uniqueness and choose a common lifetime for bounded smooth launch data implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Support ideal motion and the measured reacting experiment on one reference wall",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-support-ideal-motion-and-the-measured-reacting-experiment-on-one-reference-wall",
+    "text": "29 december 2026 — support ideal motion and the measured reacting experiment on one reference wall implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove joint continuous dependence on smooth energy sublevels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-joint-continuous-dependence-on-smooth-energy-sublevels",
+    "text": "29 december 2026 — prove joint continuous dependence on smooth energy sublevels implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give a common interval for compact interior MHD launches at fixed densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-a-common-interval-for-compact-interior-mhd-launches-at-fixed-densities",
+    "text": "29 december 2026 — give a common interval for compact interior mhd launches at fixed densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preserve the two marked current-free tori during an active compressive pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preserve-the-two-marked-current-free-tori-during-an-active-compressive-pulse",
+    "text": "29 december 2026 — preserve the two marked current-free tori during an active compressive pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the ideal motion uniformly in time and space at the original densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-ideal-motion-uniformly-in-time-and-space-at-the-original-densities",
+    "text": "29 december 2026 — control the ideal motion uniformly in time and space at the original densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Glue two stopped stochastic histories to a common event law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-glue-two-stopped-stochastic-histories-to-a-common-event-law",
+    "text": "29 december 2026 — glue two stopped stochastic histories to a common event law implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove momentum matching across a translating inner pressure surface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-momentum-matching-across-a-translating-inner-pressure-surface",
+    "text": "29 december 2026 — prove momentum matching across a translating inner pressure surface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transport density and magnetic flux through a moving shell patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transport-density-and-magnetic-flux-through-a-moving-shell-patch",
+    "text": "29 december 2026 — transport density and magnetic flux through a moving shell patch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Attach both full fuel histories to the same physical fusion event",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-attach-both-full-fuel-histories-to-the-same-physical-fusion-event",
+    "text": "29 december 2026 — attach both full fuel histories to the same physical fusion event implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce translating-contact solutions to a local shell layer",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-translating-contact-solutions-to-a-local-shell-layer",
+    "text": "29 december 2026 — reduce translating-contact solutions to a local shell layer implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove common spacetime contact and four-momentum balance for the fuel histories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-common-spacetime-contact-and-four-momentum-balance-for-the-fuel-histories",
+    "text": "29 december 2026 — prove common spacetime contact and four-momentum balance for the fuel histories implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct the Galilean transition between a translating core and a stationary exterior",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-the-galilean-transition-between-a-translating-core-and-a-stationary-exterior",
+    "text": "29 december 2026 — construct the galilean transition between a translating core and a stationary exterior implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove local ideal evolution with a genuinely moving inner pressure interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-local-ideal-evolution-with-a-genuinely-moving-inner-pressure-interface",
+    "text": "29 december 2026 — prove local ideal evolution with a genuinely moving inner pressure interface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Carry both marked tori and their zero-current tests with the translating core",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-carry-both-marked-tori-and-their-zero-current-tests-with-the-translating-core",
+    "text": "29 december 2026 — carry both marked tori and their zero-current tests with the translating core implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Carry both marked current-free tori on a moving-interface pulse of arbitrarily small cost",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-carry-both-marked-current-free-tori-on-a-moving-interface-pulse-of-arbitrarily-small-cost",
+    "text": "29 december 2026 — carry both marked current-free tori on a moving-interface pulse of arbitrarily small cost implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give all bounded translation speeds a common shell lifetime",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-all-bounded-translation-speeds-a-common-shell-lifetime",
+    "text": "29 december 2026 — give all bounded translation speeds a common shell lifetime implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose a common moving-interface lifetime for all bounded core speeds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-a-common-moving-interface-lifetime-for-all-bounded-core-speeds",
+    "text": "29 december 2026 — choose a common moving-interface lifetime for all bounded core speeds implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove opposite density changes in the shell and control the fields at corresponding particles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-opposite-density-changes-in-the-shell-and-control-the-fields-at-corresponding-particles",
+    "text": "29 december 2026 — prove opposite density changes in the shell and control the fields at corresponding particles implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep both mass densities and the entire interval fixed as the energy ceiling falls",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-both-mass-densities-and-the-entire-interval-fixed-as-the-energy-ceiling-falls",
+    "text": "29 december 2026 — keep both mass densities and the entire interval fixed as the energy ceiling falls implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Establish fourth spatial regularity in the two moving open plasma regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-establish-fourth-spatial-regularity-in-the-two-moving-open-plasma-regions",
+    "text": "29 december 2026 — establish fourth spatial regularity in the two moving open plasma regions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the shared fusion history count and prove it is positive",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-shared-fusion-history-count-and-prove-it-is-positive",
+    "text": "29 december 2026 — identify the shared fusion history count and prove it is positive implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Force simultaneous magnetic and density changes in two open shell balls",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-force-simultaneous-magnetic-and-density-changes-in-two-open-shell-balls",
+    "text": "29 december 2026 — force simultaneous magnetic and density changes in two open shell balls implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transport the material fields, charts and wall vacuum under spatial dilation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transport-the-material-fields-charts-and-wall-vacuum-under-spatial-dilation",
+    "text": "29 december 2026 — transport the material fields, charts and wall vacuum under spatial dilation implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -10285,9 +10519,45 @@
   },
   {
     "title": "Verified progress",
-    "section": "A classical Cauchy theorem yields short nonstationary motions. The Lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail.",
+    "section": "Lean proves local existence for a translating core with a compressible shell. In the separate kinetic model the two incident trajectories meet at a common reaction.",
     "url": "progress.html",
-    "text": "verified progress a classical cauchy theorem yields short nonstationary motions. the lean proofs reduce existence to the interior equations and lower the interface stability test to a fourth-order tail."
+    "text": "verified progress lean proves local existence for a translating core with a compressible shell. in the separate kinetic model the two incident trajectories meet at a common reaction."
+  },
+  {
+    "title": "Moving inner interface",
+    "section": "Verified progress",
+    "url": "progress.html#moving-inner-interface",
+    "text": "moving inner interface verified progress"
+  },
+  {
+    "title": "Local existence in Lean",
+    "section": "Verified progress",
+    "url": "progress.html#local-existence-in-lean",
+    "text": "local existence in lean verified progress"
+  },
+  {
+    "title": "Paired reactions",
+    "section": "Verified progress",
+    "url": "progress.html#paired-reactions",
+    "text": "paired reactions verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Local compression and a fourth-order interface bound, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#local-compression-and-a-fourth-order-interface-bound-29-december-2026",
+    "text": "local compression and a fourth-order interface bound, 29 december 2026 verified progress"
   },
   {
     "title": "Interior compression",
@@ -10310,13 +10580,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -10346,13 +10616,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -10382,13 +10652,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -10418,13 +10688,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -10454,13 +10724,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -10490,13 +10760,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -10526,13 +10796,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -10562,13 +10832,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {
@@ -10598,13 +10868,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-9",
+    "url": "progress.html#verification-10",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-9",
+    "url": "progress.html#earlier-results-10",
     "text": "earlier results verified progress"
   },
   {
@@ -10634,13 +10904,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-10",
+    "url": "progress.html#verification-11",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-10",
+    "url": "progress.html#earlier-results-11",
     "text": "earlier results verified progress"
   },
   {
@@ -10676,13 +10946,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-11",
+    "url": "progress.html#verification-12",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-11",
+    "url": "progress.html#earlier-results-12",
     "text": "earlier results verified progress"
   },
   {

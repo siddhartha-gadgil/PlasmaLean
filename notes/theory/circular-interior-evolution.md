@@ -12,7 +12,7 @@
 | Dependency requirement | Positive core pressure, a locally vacuum magnetic field, and the whole-space symmetric hyperbolic Cauchy theorem |
 | Produces | Small compressive ideal solutions with stationary interfaces and a time scaling law |
 | Difficulty | Research. An auxiliary whole-space magnetic field must agree on a collar with the actual device, and that agreement must persist. |
-| Status | Classical proof with the external Cauchy theorem. Lean constructs small data, transfers local Eulerian solutions to the device and verifies the rescaling. The whole-space Cauchy theorem remains external. |
+| Status | The original argument below uses an external Cauchy theorem. [N-508](circular-local-cauchy.md) and [N-509](circular-fixed-mass.md) now give a direct Lean proof of existence. |
 | Lean evidence | [pulse_from_eulerian](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionInteriorEulerian.lean), [core_solution](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionInteriorGlue.lean), [Solution.dilate](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionDilationSolution.lean), [Cell.duration](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionDilationInterior.lean) |
 | Audit evidence | Circular and full checks at [33d263c4](https://github.com/siddhartha-gadgil/PlasmaLean/tree/33d263c4) covering 61,034 circular and 125,615 total project declarations. |
 | Last updated | 2026-12-29 |
@@ -27,7 +27,7 @@ $$
 
 The velocity vanishes off a compact subset of the core. The two pressure interfaces, shell and exterior vacuum stay fixed. At an interior point $x_*$ on the original axis the particle moves and its density changes at every sufficiently small positive time. In fact one may choose the initial divergence there to be negative.
 
-This is a perturbation of the ideal configuration at launch. Its force equation contains inertia. It is separate from the [reacting kinetic pulse](circular-unified-pulse.md). It leaves the existence problem with moving interfaces open.
+This is a perturbation of the ideal configuration at launch. Its force equation contains inertia. It is separate from the [reacting kinetic pulse](circular-unified-pulse.md). [N-510](circular-translating-contact.md) treats an inner interface moving by translation.
 
 ## A whole-space problem matching the device
 

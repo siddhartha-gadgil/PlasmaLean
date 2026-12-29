@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-149.md",
- "status": "A local compression can move the core with the interfaces fixed.",
+ "report": "2026-12-29-progress-150.md",
+ "status": "The inner pressure sheet can move while the exterior stays fixed.",
  "slides": [
   {
    "id": "wall-motion",
@@ -105,37 +105,37 @@
   },
   {
    "id": "pressure-current",
-   "eyebrow": "Core motion and angular noise",
-   "title": "Local compression and a weaker tail condition",
-   "lead": "A perturbation supported away from the pressure interfaces changes both position and density in the core.",
-   "progress": "Lean proves the transfer from a local Eulerian solution and an order-four interface stability test. The local existence proof uses a classical Cauchy theorem.",
-   "boundary": "The constructed motions have fixed interfaces. Extending the pulse by time scaling changes the core density.",
+   "eyebrow": "Moving pressure sheet",
+   "title": "One interface translates, one stays fixed",
+   "lead": "The core carries both magnetic tori with it. Opposite parts of the shell compress and expand.",
+   "progress": "Bounded launch speeds have a common existence interval at the original mass densities. The kinetic model joins both fuel trajectories at each reaction almost surely.",
+   "boundary": "The time is positive but unquantified. The ideal and reacting evolutions remain separate.",
    "metrics": [
     {
-     "value": "4",
-     "label": "Fourier moment"
+     "value": "2",
+     "label": "marked tori"
     },
     {
-     "value": "2",
-     "label": "pressure interfaces"
+     "value": "4",
+     "label": "spatial derivatives"
     }
    ],
    "cards": [
     {
-     "title": "Compression",
-     "text": "A small interior velocity can give a strictly positive kinetic floor.",
+     "title": "Translation",
+     "text": "The inner surface moves exactly speed times elapsed time.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Interface slope",
-     "text": "The half-order magnetic estimate controls the error from both graph lifts.",
+     "title": "Field response",
+     "text": "The magnetic field changes in both the compressing and expanding regions.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Angular noise",
-     "text": "Two stochastic integrals recover the kinetic tests and momentum noise.",
+     "title": "Paired reactions",
+     "text": "The joint measure of incident paths recovers a positive reaction count.",
      "kind": "checked",
      "status": "Lean"
     }
@@ -143,15 +143,15 @@
    "evidence": [
     {
      "label": "Motion",
-     "href": "progress.html#interior-compression"
+     "href": "progress.html#moving-inner-interface"
     },
     {
-     "label": "Stability",
-     "href": "progress.html#one-fourth-order-tail"
+     "label": "Existence",
+     "href": "progress.html#local-existence-in-lean"
     },
     {
-     "label": "Noise",
-     "href": "progress.html#kinetic-histories"
+     "label": "Events",
+     "href": "progress.html#paired-reactions"
     }
    ]
   },

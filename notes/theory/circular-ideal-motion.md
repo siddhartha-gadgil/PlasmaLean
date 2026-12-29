@@ -73,8 +73,10 @@ Suppose $r_7$ is continuous and starts below $\epsilon$, within the proven small
 
 In particular a uniform bound on $\sum_k w_k a_k$ suffices for **any** nonnegative weight tending to infinity off finite sets. Indeed, the total weighted sum divided by the minimum weight outside $S$ controls that tail. The [proof](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionSpectrumWeight.lean) also works with separate bounds for the two labels. One can use $\log R_k$ or $R_k^\alpha$ for any $\alpha>0$. The [order-thirteen bound](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionNoExit.lean) is a convenient stronger hypothesis.
 
-The kinetic threshold is chosen after the tail condition. A cutoff chosen after observing the whole solution would not give a uniform stability theorem. Propagation of the tail bound and moving-interface existence remain open.
+The kinetic threshold is chosen after the tail condition. A cutoff chosen after observing the whole solution would not give a uniform stability theorem. Propagation of the tail bound and general moving-interface existence remain open.
 
 ## A smaller regularity requirement and moving examples
 
 [N-503](circular-fourth-moment.md) gives a related estimate in the fourth moment with explicit control of height and slope. [N-504](circular-interior-evolution.md) constructs nonstationary motions in the core using a classical local existence theorem. Both interfaces stay fixed in those examples.
+
+[N-508](circular-local-cauchy.md) and [N-509](circular-fixed-mass.md) supply a direct Lean proof of interior motion. [N-510](circular-translating-contact.md) proves local existence for a translating inner sheet and a fixed exterior.
