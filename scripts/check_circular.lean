@@ -1366,6 +1366,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatEnclosure
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularBarrier
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetResponse
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularStatic
+import PlasmaLean.Design.CircularMovingGraphRelResolvedExitMarked
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7163,3 +7164,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.collision_law
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.advect_near
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.static_near
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.exterior_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.simultaneous_budget
