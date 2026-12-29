@@ -1255,6 +1255,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeOrthogonal
 import PlasmaLean.Design.CircularMovingGraphSolidWall
 import PlasmaLean.Design.CircularMovingGraphSolidPair
 import PlasmaLean.Design.CircularMovingGraphWallL2Nearby
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMagnetic
+import PlasmaLean.Design.CircularMovingGraphWallL2Corrected
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6562,3 +6564,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.Pair.solid
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.nearby
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.AtTests.flux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallData.global_magnetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_global
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.corrected

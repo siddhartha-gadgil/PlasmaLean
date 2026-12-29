@@ -9139,6 +9139,8 @@ public import PlasmaLean.Design.CircularMovingGraphWallL2Gap
 public import PlasmaLean.Design.CircularMovingGraphWallL2Flux
 public import PlasmaLean.Design.CircularMovingGraphWallL2Area
 public import PlasmaLean.Design.CircularMovingGraphWallL2Nearby
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMagnetic
+public import PlasmaLean.Design.CircularMovingGraphWallL2Corrected
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
