@@ -1232,6 +1232,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditSigned
 import PlasmaLean.Design.CircularMovingGraphAuditMollify
 import PlasmaLean.Design.CircularMovingGraphWallFiniteAuditMinimum
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditLift
+import PlasmaLean.Design.CircularMovingGraphAuditWork
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6479,3 +6480,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.bounded_cluster
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.bounded_range
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.vector_lift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.component
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.SmallTangential.cont
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.SmallTangential.mono
