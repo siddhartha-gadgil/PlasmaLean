@@ -1119,6 +1119,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorBand
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartMartingale
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPrescribe
 import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxAll
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorCohomSlope
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5930,3 +5931,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Aperture.intervals
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Aperture.scan
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Aperture.sharp_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.Predictor.Loss.residuals
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.Predictor.Loss.predicted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.Predictor.Loss.place
