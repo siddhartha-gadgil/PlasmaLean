@@ -9607,6 +9607,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureApprox
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedFitted
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedBalancedPulse
 public import PlasmaLean.Design.CircularMovingGraphRelResolvedBalancedTen
+public import PlasmaLean.Design.CircularMovingGraphRelResolvedDevice
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move

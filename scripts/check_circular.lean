@@ -1328,6 +1328,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedCover
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureApprox
 import PlasmaLean.Design.CircularMovingGraphRelResolvedBalancedTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6956,3 +6957,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Fitted.ten_seconds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.cover
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_balanced
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.smooth_experiment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.smooth_current_device
