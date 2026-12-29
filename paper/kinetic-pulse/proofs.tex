@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d5b78b66ddd2db2c12675ad86c799dcc0bb707a1/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -302,12 +302,15 @@ In \eqref{eq:carrierbalance},
 subtracts the electrical work on electrons and slow helium.
 \heatproof{WithdrawalNegligible}{Withdrawal.small_work}
 bounds its magnitude on every interval from launch. For
-the smooth launch \smoothproof{ResolvedHeatTen}{Removal.ten_seconds}
-and \smoothproof{ResolvedHeatResult}{Removal.measured} give the
-controller and conversion inequalities and unique crossing on
-all-space integrals. Restricting these to the vessel, estimating
-electrical work and transferring the sharper burn windows are
-paper arguments for this launch.
+the smooth launch \smoothproof{ResolvedHeatCarriers}{Removal.ten_second_carriers}
+and \smoothproof{ResolvedHeatChamberSI}{Pair.at_wall} give the
+vessel identity, the bounds on work and the same crossing,
+with \eqref{eq:netcooling} for every positive time.
+See \smoothproof{ResolvedHeatJoules}{Removal.controller_balance}
+for the local stores and
+\smoothproof{ResolvedHeatCapacity}{Pair.capacity_floor}
+for their required capacity. The sharper burn windows on
+this launch use the manuscript argument.
 
 The prescribed ramp has separate formal checks in
 Section~\ref{sec:switch}. The kinetic response to the ramp
@@ -461,8 +464,49 @@ gives \eqref{eq:area}. See
 \smoothproof{ResolvedSizeSpeed}{CrossingSize.electron_speed}
 and \smoothproof{ResolvedSizeSphere}{Measurement.sphere_one_percent}
 for the dependence on physical radius.
-The short-time expansion \eqref{eq:quartic} and the surface
-limits \eqref{eq:quarticsurface} are manuscript arguments.
+
+\lead{The volume obstruction.}
+\smoothproof{ResolvedSizeTori}{Measurement.marked_one_percent}
+bounds the enclosing radius on either torus. In
+\smoothproof{ResolvedHeatIsoperimetric}{Shape.isoperimetric}
+the surface estimate uses Tau Ceti's area formula on the
+injective graph $q\mapsto(Z(q),r q)$, followed by projection
+and $r\downarrow0$. This avoids any regularity assumption
+on seams. The isoperimetric inequality for the frontier gives \eqref{eq:crossvolume}
+by \smoothproof{ResolvedHeatVolume}{Measurement.volume_obstruction}.
+\smoothproof{ResolvedHeatEnclosure}{Removal.ten_second_expense}
+realizes both $1\%$ tests on the same pulse with the stated
+minimum launch input, controller storage and calibrated release
+above $6.73\times10^{40}$ joules.
+
+\lead{Histories of thermal particles.}
+\smoothproof{ResolvedExitThermal}{Measurement.kinetic_sde}
+realizes the required active marginals on a regular observation
+domain containing the plasma. Initial stock and births supply the entry law.
+Removals and final stock supply the terminal law. The path construction
+passes the generator identities through a dense time set
+and uses continuous paths to recover the other times. A
+Brownian driver on a product extension realizes the angular
+diffusion on each active interval. This is a separate weak
+realization for each species. No joint coupling or uniqueness
+is required. See \smoothproof{ResolvedExitTen}{ten_second_exits}
+for the finite-speed estimate on marked cells and balls,
+\smoothproof{ResolvedExitOutward}{Measurement.outward_bound}
+for \eqref{eq:exitflux} and
+\smoothproof{ResolvedExitBudget}{Measurement.thermal_budget}
+for the common band of balls.
+
+\lead{Order of onset.}
+Given the strong current derivative,
+\smoothproof{ResolvedOnsetQuartic}{Onset.quartic} proves the
+full-space electric energy limit in joules.
+\smoothproof{ResolvedOnsetAngularSlope}{Onset.angular_slope}
+gives the strong derivative of the current from angular
+evolution alone. \smoothproof{ResolvedAngularCylinder}{Angular.derivative_strong}
+gives strong convergence of spatial and momentum derivatives
+of that evolution at launch. The full first expansion in
+\eqref{eq:quartic} and the surface limits
+\eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)

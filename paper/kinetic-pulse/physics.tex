@@ -614,8 +614,8 @@ $0<t\le10$,
 \begin{align}
  \mathcal H_C(t)&>\max\{14.75Nt,\ 3150\mathcal N(t)+0.07Nt\},
        \label{eq:controllerfraction}\\
- \mathcal H_L(t)-\mathcal A(t)&>0.03Nt,\qquad
- \mathcal K_{e+a}(0)-\mathcal K_{e+a}(t)>0.03Nt .
+ \mathcal H_L(t)-\mathcal A(t)&>0.034Nt,\qquad
+ \mathcal K_{e+a}(0)-\mathcal K_{e+a}(t)>0.033999Nt .
        \label{eq:netcooling}
 \end{align}
 The controller alone removes more than $90\%$ of the conversion
@@ -701,8 +701,11 @@ The work rate is $O(\ell^2)$ by bounded currents and the
 $L^1$ field estimate used in \eqref{eq:force}. In the abrupt
 experiment both particle fluxes vanish outside the layers,
 so the uniform field bound and layer volume also suffice.
-Thus all cumulative errors are $O(t\ell^2)$, absorbed by
-the strict margins for a single choice of minimum length.
+The homogeneous margin $0.038\eta\ge0.0342$ allows an
+$O(t\ell^2)$ error while retaining $0.034Nt$ before electrical
+work. Increase the minimum length so that at each time
+$\int_{\ell W}|E_{\SI}\cdot J_{\SI}^{e+a}|\,\dd X\le10^{-6}jN$
+in watts. This gives \eqref{eq:netcooling}.
 The actual difference $\mathcal H_C-\mathcal A$ is positive
 through three seconds after launch and negative at eight.
 Its derivative is bounded above by a negative constant
@@ -726,8 +729,16 @@ density $M$ in $\mathrm{J/(m^3\,K)}$ with $M\Delta>10B_q$ in
 numerical SI units. An isolated store at each point with temperature
 $T_0+M^{-1}\int_0^t q\,\dd s$ has rise below $\Delta$ throughout,
 and total capacity at most $M\ell^3|W|$. It stores the integral
-of $q$ exactly. This elementary construction assumes ideal thermal
-isolation and local extraction. The free--free energy is separate.
+of $q$ exactly. Conversely, any such store of total capacity
+$C_{\rm tot}$ needs
+\[
+ C_{\rm tot}\Delta\ \ge\ j\mathcal H_C(10)>2.95(50jN)
+\]
+by \eqref{eq:controllerfraction}. Under the optional $1\%$
+test of \eqref{eq:crossvolume}, the controller alone therefore
+removes more than $1.21\times10^{40}$ joules. This calculation
+assumes ideal thermal isolation and local extraction.
+The free--free energy is separate.
 There is enough clearance that even radiation moving at $c_0$
 from the support during the pulse need not reach the wall
 before it ends. No cost of extraction, recovery efficiency or

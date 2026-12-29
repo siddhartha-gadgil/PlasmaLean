@@ -504,33 +504,81 @@ size all these ratios diverge as $h\downarrow0$, even though
 the signed fluxes vanish. A concentric sweep can be included
 in \eqref{eq:cuts}.
 
-\lead{A size constraint.}
-Even one such ball illustrates the cost of imposing an absolute
-cap. The two electron components $M_-,M_+$ have $|p|$ bounded by
+\lead{A size constraint independent of shape.}
+The two electron components $M_-,M_+$ have $|p|$ bounded by
 $121,190$ respectively, by $|p|^2=K_e(2m_e+K_e)$ and their
 $14,34$ keV cutoffs. Since $2U_e=|p||v_e|$, their mean speeds
 in units of $c_0$ are at least $26/121,62/190$. The hot fraction
 $(u-13)/18$ exceeds $3.74/18$ by \eqref{eq:urange}, so the
 electron mean speed exceeds $0.238c_0$ throughout the pulse.
-Consequently
-\[
- \frac{G_{e,1}}{M_e(0,U)}\le0.01
- \quad\Longrightarrow\quad
- h\ge\frac{3(10\,\mathrm{s})\,0.238c_0}{2\cdot0.01}
- =107\,025\,907\,506\ \mathrm{m}.
-\]
-This lower bound uses the prescribed isotropic populations and
-a cap on all crossings in both directions.
+Write $d_*=(10\,\mathrm s)\,0.238c_0/2=356\,753\,025.02\ \mathrm m$.
+If both directions together contribute at most a fraction
+$\xi$ of the initial stock in $U$, then \eqref{eq:area} gives
+$d_*|\pa U|\le\xi|U|$. Hence
+\begin{equation}\label{eq:crossvolume}
+ 36\pi d_*^3\le \xi^3 |U|,
+ \qquad 3d_*\le \xi h
+ \quad\text{if $\pa U$ fits in a ball of radius $h$}.
+\end{equation}
+Indeed $36\pi|U|^2\le|\pa U|^3$ by the isoperimetric
+inequality. Integrating the divergence of $X$ minus the
+centre gives $3|U|\le h|\pa U|$. The constants in these
+two geometric inequalities are attained by a ball.
 
-Repeated crossings and a first exit give different counts.
-Any path of speed at most $c_0$ which starts inside $U$ and
-leaves by ten seconds starts within $10c_0$ of $\pa U$.
-On either marked cell the initial distribution in space is
-uniform. Hence the fraction of the initial inventory exposed to
-a first exit is at most the relative volume of this inner layer,
-$O(\ell^{-1})$ by the tube calculation. This last inference
-applies to any path law with such speeds and initial counts.
-The proof of the flux formulas requires no choice of paths.
+The optional test $\xi=0.01$ on \emph{one} marked torus
+or one interior ball thus forces
+\[
+ h\ge107\,025\,907\,506\ \mathrm m,\qquad
+ |U|>5.132\times10^{33}\ \mathrm{m^3},\qquad
+ 50 j N>4.11\times10^{39}\ \mathrm J .
+\]
+Here $N\ge n_*|U|$. Even exact cancellation of signed
+particle flux leaves this cost. The bound uses the
+prescribed isotropic spectra and counts every crossing.
+It places no lower bound on losses or on the number of
+distinct particles that leave.
+
+\lead{First exits.}
+A path of speed at most $c_0$ starting inside $U$ and
+leaving by ten seconds starts within $10c_0$ of $\pa U$.
+On either marked cell this bounds the exposed fraction of a
+uniform initial population by $O(\ell^{-1})$. It also applies
+to any later cohort born uniformly within the cell.
+
+For a ball $U$ of radius $h$ with closure in the undisturbed
+core, one can charge exits directly to the outward flux.
+Take a measure $\mathsf P_i$ on particle histories of thermal
+species $i$. Require an interval of activity for each history,
+continuous momentum and $\dot X=V_i(p)$ during activity, and
+the actual phase measure as its active marginal at each time.
+For measurable $T\subset[0,10]$ let $A_T$ consist of histories
+with an active subinterval $[a,b]\subset T$ on which
+$X(a)\in U$ and $X(b)\notin U$. Then, using outer measure,
+\begin{equation}\label{eq:exitflux}
+ \mathsf P_i^*(A_T)\le G_{i,1}^+(T)=\tfrac12 G_{i,1}(T).
+\end{equation}
+Indeed take smooth nondecreasing radial functions $\chi_n(r)$
+zero for $r\le h-1/n$ and one from $h$ onwards. On $A_T$,
+for large $n$, the integral of
+$\chi_n'(r)(\dot r)_+$ over the active part of $T$ is at least
+one. Here $r$ measures distance from the centre. Integrating
+over histories and using the marginal condition and isotropy
+gives the bound
+\[
+ \int_0^h 4\pi r^2\chi_n'(r)\,\dd r\,
+ \frac14\int_T\int |V_i|\,\dd\mu_{i,t}\,\dd t
+ \le G_{i,1}^+(T) .
+\]
+Fatou's lemma proves \eqref{eq:exitflux}, including contacts
+with the boundary. Each history is counted once, even if it
+was born or entered during the pulse.
+
+For the smooth launch, the separate stochastic realizations
+in Section~\ref{sec:proofs} supply such histories. For
+deuterium, tritium or electrons one law per species works
+simultaneously throughout a prescribed band of interior balls
+with $h/\ell$ bounded below. A $1\%$ gross budget there
+bounds exiting histories by $0.5\%$ of the initial count.
 
 \subsection{Particle and heat inventories}
 
