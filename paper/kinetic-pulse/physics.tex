@@ -10,8 +10,11 @@ the second question open at laboratory scales.
 
 \subsection{A test using the neutron birth rate}
 
-Inside either undisturbed plasma, average over any fixed
-subvolume of positive volume. Write $S_n$ for the local neutron
+First take the abrupt launch and a positive-volume subregion
+of either undisturbed plasma. The same local argument applies
+to the smooth launch on cones whose bases miss the modified
+collars. We treat readings from the whole vessel for both
+preparations below. Write $S_n$ for the local neutron
 birth rate per cubic metre per second and $n_F$ for the local
 number of fast alphas per cubic metre. In terms of the burn
 of Section~\ref{sec:calibration},
@@ -20,9 +23,10 @@ of Section~\ref{sec:calibration},
  n_F'(t)= S_n(t)-3n_F(t).
 \]
 Here $\eta$ is $1$ or $0.9$. Every accepted event creates one
-member of each outgoing population. All fast alphas remain
-inside the plateau of the conversion window until they convert,
-because $E=0$ and scattering acts only on directions. The equality
+member of each outgoing population. In the homogeneous
+comparison solution all fast alphas stay in the plateau of
+the conversion window until they convert, because $E=0$
+and scattering acts only on directions. The equality
 is for populations in the same volume. By symmetry the signed
 particle fluxes vanish, even though individual particles can
 leave and be replaced.
@@ -426,6 +430,78 @@ all times, including the $3$, $4$ and $7$ ms bounds, by $k$.
 The inequalities are specifications for a synthetic response.
 They make no assumption of independent errors.
 
+\subsection{Measurements including the transition layers}
+
+How much of this distinction survives if the measurement
+includes both interfaces? Electric work in the layers can
+move an alpha out of the birth window. The marked source there
+can also vary nonmonotonically in time. Both effects can be
+included in the comparison without a spatial mask.
+
+\begin{proposition}\label{prop:unmasked}
+Use either ten-second launch and all of $\ell W$ with full
+angular coverage. Let $S$ be the true neutron birth rate there.
+For $2\le t\le10$ and all sufficiently large $\ell$ the
+following hold.
+\begin{enumerate}
+\item For the total fast population, or a count from the
+combined helium spectrum with any of the exact responses
+following \eqref{eq:lag}, the count divided by $S$ is strictly
+between $0.3325$ and $0.3382$ seconds. The number with energy
+in $(100,1700]$ keV is $O(\ell^2)$.
+\item Give the drag comparison the same actual birth history
+throughout the vessel, with no spatial transport. Use the
+parameter ranges of Proposition~\ref{prop:blur}. Both the
+two-threshold inequalities \eqref{eq:contrast} and the
+$4$ and $7$ ms bounds of Proposition~\ref{prop:blur} hold
+with their respective errors.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use as reference the two homogeneous histories throughout
+their initial regions and vacuum elsewhere. Write $\nu_t$
+for the helium measure on location and momentum, summed
+over the two populations, and
+$\dd\lambda_t=n_*\theta\,\dd X\,\dd\lambda$ for the rate measure
+on location, incident momenta and emission direction in
+\eqref{eq:event}. Use a superscript $0$ for reference values.
+Uniformly on $[0,10]$,
+\begin{equation}\label{eq:markederror}
+ \|\nu_t-\nu_t^0\|_{\rm TV}
+ +\|\lambda_t-\lambda_t^0\|_{\rm TV}\le C\ell^2 .
+\end{equation}
+Indeed the per-slice $L^1$ errors are of this order by
+\eqref{eq:tube} for abrupt data and by the measurement
+estimate in Theorem~\ref{thm:matched} for resolved data.
+For the marked law expand the difference of the two fuel
+products and use bounded counts, bounded $\kappa$ and the
+Lipschitz gate on the phase box. In particular
+$S^0\ge c\ell^3$ by \eqref{eq:rate} and $S=S^0+O(\ell^2)$.
+
+A count with weight in $[0,1]$ thus differs from its reference
+by $O(\ell^2)$. This holds also for the drag comparison, by
+integrating the second error in \eqref{eq:markederror} over
+birth times against the acceptance at the corresponding age.
+Use the same measurable drag and detector rules on both
+histories, extending the drag parameters to the exterior
+within the same ranges. No monotonicity of the actual marked
+law is used. The reference has zero intermediate count and
+\eqref{eq:lag} gives uniform strict margins since
+$(1-\e^{-6})/3>0.3325$ and $1/2.957<0.3382$.
+Division by $S$ costs only $O(\ell^{-1})$ in the ratios.
+
+The strict margins after \eqref{eq:tails} likewise absorb this
+error, including the stated additive uncertainty measured
+relative to $S$. For \eqref{eq:contrast}, divide both sides by
+$S$ and remove the common positive gain. The reference
+conversion counts before relative errors both exceed
+$0.3325 S^0$. In the drag comparison the proof there gives
+$A_{1500}^0\le A_{350}^0/(1+0.244/0.675)$, while
+$A_{350}^0\ge0.0244 S^0$ by \eqref{eq:drag} on $(550,1300]$
+and $\tau_s\ge0.1$. Thus even the worst allowed errors leave
+a uniform strict margin in each normalized inequality.
+\end{proof}
+
 \lead{Physical scales and limitations.}
 For thermal electrons in an equal D--T mixture the estimate
 $e_c\simeq33T_e$ is used, for instance, in \cite[p.~2]{Vlad}.
@@ -507,15 +583,134 @@ $143.42j n_*\eta$ by Section~\ref{sec:calibration}. The number
 of reactions per initial nucleus of either fuel is $2b(10)$,
 above $0.0932$ by \eqref{eq:homgain} and below $0.1154$ in
 the core and $0.1050$ in the shell by the reactivity comparison.
+In the core the lower bound improves to $0.1035$ by
+\eqref{eq:ratewindow}.
 The table refers to the protected plasma. In the disturbed
 regions the gate, birth distribution and conversion rate may
 all differ.
 
 \subsection{Heat, radiation and the price of a changed source}\label{sec:extra}
 
-We discuss three increasingly restrictive readings of the energy
-account. They clarify what would have to be tested to carry the
-result over to a different model.
+How much of the fast-ion energy can remain in the thermal
+plasma? In this model the pressure contribution of the fast
+alphas appears as soon as they are born. Conversion heats
+the thermal populations only later. The local pressure
+controller responds to the first effect immediately.
+
+\begin{proposition}[Heat removed during the pulse]\label{prop:withdrawal}
+For either ten-second launch let $\mathcal H_C,\mathcal H_L$
+be the energies in keV removed by the controller alone and
+by the controller and free--free loss together,
+\[
+ (\mathcal H_C,\mathcal H_L)(t)
+ =n_*\int_0^t\!\int_{\ell W}(\theta C,\theta L_c)\,\dd X\,\dd s .
+\]
+Here $\mathcal A$ counts all the pre-conversion kinetic energy,
+including the mean $22.5$ keV per conversion assigned to slow helium.
+Write $\mathcal K_{e+a}$ for the total laboratory kinetic
+energy of electrons and slow helium in the vessel, also in
+keV. For all sufficiently large devices, simultaneously for
+$0<t\le10$,
+\begin{align}
+ \mathcal H_C(t)&>\max\{14.75Nt,\ 3150\mathcal N(t)+0.07Nt\},
+       \label{eq:controllerfraction}\\
+ \mathcal H_L(t)-\mathcal A(t)&>0.03Nt,\qquad
+ \mathcal K_{e+a}(0)-\mathcal K_{e+a}(t)>0.03Nt .
+       \label{eq:netcooling}
+\end{align}
+The controller alone removes more than $90\%$ of the conversion
+energy on every interval starting at launch. There is exactly
+one $t_c\in(3,8)$ seconds at which $\mathcal H_C(t_c)=\mathcal A(t_c)$.
+The controller has removed \emph{more} than the conversion
+energy for $0<t<t_c$ and less for $t_c<t\le10$.
+\end{proposition}
+\begin{proof}
+First use the homogeneous histories and divide extensive
+quantities by the initial electron count. Denote the resulting
+energies by hats. Retain the density factor in the bound
+from \eqref{eq:pairmean}, so that $\widehat L_U\le0.4525\eta$.
+The lower side of \eqref{eq:ratewindow} gives
+\[
+ b(t)>0.005179\eta t,\qquad
+ w(t)\ge\frac{3556}{3}r(t)(1-\e^{-3t})>0.491\eta t .
+\]
+For the first inequality use the time average of the
+decreasing lower bound through ten seconds. For the second
+use $w'+3w=\widehat Y_U\ge3556r$, $r(t)\ge r(10)$ and
+concavity of $1-\e^{-3t}$. In particular
+\[
+ Z=w(t)-\int_0^t\widehat L_U\,\dd s>0.0385\eta t,\qquad
+ u_0-u(t)=Z+U_a^0 a(t)>0 .
+\]
+Thus $16.74<u(t)\le\bar K(t)\le\bar K(0)<26.34$ by
+\eqref{eq:urange} and the electron mixture formula. With
+$1+2b<1.1154$ this gives
+$1.11\eta<\widehat B_r<1.562\eta$. Integrating the
+saturated controller identity $L_c=P_c$ gives
+\[
+ \widehat{\mathcal H}_L-\widehat{\mathcal A}
+ =\lambda_e Z+(\lambda_e U_a^0-22.5)a
+ \ge Z-0.003b>0.038\eta t,
+\]
+since $\lambda_e>1$, $U_a^0>22.497$ and
+$a\le b\le0.00652\eta t$. Moreover
+$\widehat{\mathcal A}+w\ge\int_0^t\widehat Y_U\,\dd s
+\ge3556b$ by $\widehat P_K\ge\widehat P_U$. Hence
+\[
+ \widehat{\mathcal H}_C
+ \ge(3556-0.003)b-(0.4525+1.562)\eta t
+ >\max\{16.40\eta t,\ 3150b+0.088\eta t\}.
+\]
+
+To locate the crossing, put
+$D=\widehat{\mathcal H}_C-\widehat{\mathcal A}$.
+On $0<t\le3$, the same bound on $w(t)/t$ evaluated with
+three seconds in place of ten gives $w(t)>2.21\eta t$.
+Thus $D(t)>(2.21-0.4525-0.003\cdot0.00652-1.562)\eta t$.
+On the other hand $w\le7.81\eta$ since
+$\widehat Y_U(t)\le\widehat Y(0)\le3590r(0)<23.43\eta$.
+The upper bounds $\lambda_e<1.09$ and $U_a^0\le22.5$ give
+\[
+ D(8)\le\eta\big(1.09\cdot7.81+
+                 8(2.025\cdot0.00652-1.11)\big)<-0.26\eta .
+\]
+The birth power $\widehat Y_U$ decreases by depletion.
+Consequently $3w(t)\ge(1-\e^{-3t})\widehat Y_U(t)$
+and $w'(t)\le23.43\eta\e^{-3t}$. Since $a'\le0.00652\eta$,
+\[
+ D'(t)\le\eta\big(1.09\cdot23.43\e^{-9}
+                         +2.025\cdot0.00652-1.11\big)<-\eta
+             \qquad(3\le t\le10).
+\]
+
+Weight the two regions by their reference electron counts
+and use $\eta\ge0.9$. As in \eqref{eq:devicebirth} each
+spatially integrated power changes by $O(\ell^2)$ on every
+slice and the initial count changes by $O(\ell^2)$. For
+$\mathcal K_{e+a}$ use the kinetic balance over the whole
+vessel, where $U_1$ contains all particles. Its source is
+the difference of the rates for
+$\mathcal A$ and $\mathcal H_L$, since the $22.5 J_a$ terms
+cancel. The additional electric work rate in keV/s is
+$n_*\int_{\ell W} E\cdot J_{e+a}\,\dd X$, with $J_{e+a}$
+the two indicated terms in the normalized current.
+It is $O(\ell^2)$ by bounded currents and the $L^1$ field
+estimate used in \eqref{eq:force}. There is no wall flux.
+Thus all cumulative errors are $O(t\ell^2)$, absorbed by
+the strict margins for a single choice of minimum length.
+The actual difference $\mathcal H_C-\mathcal A$ is positive
+through three seconds after launch and negative at eight.
+Its derivative is bounded above by a negative constant
+almost everywhere from three seconds onward, again by the
+per-slice power estimates. Absolute continuity proves the
+crossing claim. Finally $3150\mathcal N\ge0.9\mathcal A$
+by \eqref{eq:mainpower}.
+\end{proof}
+
+These estimates compare cumulative energies. They do not
+require the electron energy to decrease at every instant.
+They give a lower bound on heat extraction. The work required
+to achieve it and the fate of that heat are separate questions.
 
 \lead{Storage.}
 For the prescribed equations let $q=j n_*\theta C$ denote the local

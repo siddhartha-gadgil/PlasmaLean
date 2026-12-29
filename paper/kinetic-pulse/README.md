@@ -19,7 +19,11 @@ The main result concerns a particular gated six-population model. Two pressure s
 | What is testable, and what changes for a longer pulse? | [Fast helium, local heat extraction, radiation and dilution](physics.tex) |
 | What does a formal statement about a common device give? | [Quantifiers, assumptions and Lean guide](proofs.tex) |
 
+For either launch the manuscript bounds the consumed fraction between 9.32% and 11.54% at sufficiently large size. The sharper bounds in the paper weight the core and shell by their reference electron counts. The matched launch has a fourth-order electric energy law. Taking the short-time limit first and then enlarging the geometry at fixed layer width gives separate positive surface integrals for the longitudinal and transverse parts. Both limits scale inversely with layer thickness. The longitudinal coefficient is independent of angular scattering. The transverse coefficient increases with deuteron and electron scattering. The whole-vessel argument in [Section 10](physics.tex) bounds contamination of the intermediate band by the transition layers and extends the measured comparison to either launch at sufficiently large size.
+
 The gain counts accepted events at 17,589 keV each on an absorbed input of 50 keV per initial electron, including preparation loss. It excludes plant costs, field preparation, extraction power and electricity conversion. The model specifies the controller, free–free loss, angular diffusion, product directions and conversion clock. Net cyclotron escape is absent from the main law. The additional cooling and photon tests state their own assumptions. There is no effective laboratory size estimate, solution uniqueness theorem or engineering claim.
+
+In the model the pressure controller withdraws more than 90% of the kinetic energy transferred by fast-helium conversion on every interval from launch. The two cumulative amounts cross once, between three and eight seconds. The controller acts on the electrons, so this comparison does not identify which particles supplied the heat. See Proposition 10.5 for the integrated energy balances.
 
 ## Revision ledger
 
@@ -50,7 +54,12 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [ec8cb548](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ec8cb5489c4780f17d819a19d3b1fb26320298a4/PlasmaLean/Design/CircularMovingGraphRelFirstFluxSample.lean) the charge and kinetic transfer inequalities hold on a common short interval for both interfaces of a scaled pulse.
 - At [462bff63](https://github.com/siddhartha-gadgil/PlasmaLean/blob/462bff63371893d3e661182d7e8b6081a900c491/PlasmaLean/Design/CircularMovingGraphRelFirstFluxFixedNormal.lean) interior smooth probes give the initial electric flux derivative on each fixed face at vacuum permittivity.
 - At [63440ac8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/63440ac8b7177a7397942fa22ae10c615ee31df3/PlasmaLean/Design/CircularMovingGraphMaxwellPromptLinearSwitch.lean) a prescribed linear switch gives the cubic coefficient for both field readings on the actual geometry. The kinetic response and matched launch are separate paper proofs.
-- At [07fc54a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRelMatchedTolerance.lean) the matched-launch moment calculation has a relative smallness criterion. The smooth spatial construction, continuation and field laws remain manuscript results.
+- At [07fc54a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRelMatchedTolerance.lean) the matched-launch moment calculation has a relative smallness criterion. See the later spatial result below for the assumptions needed to assemble these densities.
+- At [6e03e866](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6e03e8662a3206f809a1d42368389f15e0d69e58/PlasmaLean/Design/CircularMovingGraphRelLayerPressure.lean) the scaled radial packet with dipole and traceless quadrupole corrections has exact directional stress, count, charge, momentum and velocity moments. Positivity requires the shape to be nonnegative on the radial support.
+- At [928a413c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedUniform.lean) a single relative tolerance gives all three nonnegative densities, the exact charge, momentum, current and stress readings, and uniform support and phase bounds at every local momentum scale in (0,1]. The scalar pressure input precedes the symmetric stress correction.
+- At [ba8037a6](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRelMatchedPreparation.lean) the calibrated data recover the original radial profile off a corrected region. [The charge and current identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRelMatchedObservable.lean) apply to a phase density agreeing with those data almost everywhere.
+
+- At [9080b6a5](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRelMatchedDevice.lean) the [layer estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRelMatchedSources.lean) suffice for a smooth matched launch with the logarithmic momentum scale. The actual stress correction, kinetic continuation of that launch and fourth-order field laws remain manuscript results. The [homogeneous controller identity](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRelWithdrawalIdentity.lean), [rate floor](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRelWithdrawalRate.lean) and [pressure bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRelWithdrawalWeight.lean) provide local inputs for Proposition 10.5.
 
 ## Reproducibility
 
@@ -65,6 +74,7 @@ For a local proof replay use a separate checkout at the desired revision, with t
 
 ~~~sh
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialCommonDevice
+lake build PlasmaLean.Design.CircularMovingGraphAuditPrescribed PlasmaLean.Design.CircularMovingGraphAuditSeed PlasmaLean.Design.CircularMovingGraphSolidAll
 lake env lean scripts/circular/check_articles.lean
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionNominal
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionPulse
@@ -96,6 +106,11 @@ lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
 lake build PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
 lake build PlasmaLean.Design.CircularMovingGraphRelLayerDipole
+lake build PlasmaLean.Design.CircularMovingGraphRelLayerPressure
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedUniform
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedObservable
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedDevice
+lake build PlasmaLean.Design.CircularMovingGraphRelWithdrawalWeight PlasmaLean.Design.CircularMovingGraphRelWithdrawalMonotone
 ~~~
 
 The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
@@ -136,12 +151,18 @@ assert Q('22.5') + Q('26.34') == Q('48.84')
 mD = Q('3343.5837768e-30') * c**2 / Q('1.602176634e-16')
 me = Q('0.91093837139e-30') * c**2 / Q('1.602176634e-16')
 assert 510 < me < 512 and 1875000 < mD < 1876000
-assert Q('53.5')**2 * 17 > (Q('0.04')*Q('160.2176634')*34)**2
+# At any depth where the reaction gate is open, 14 < mean K_e < 26.34.
+assert 34*(1 + 34/(2*me)) < 36 and Q('.6')**2 * 36 < 14
+assert Q('53.5')**2 * Q(28,3) > (Q('.075')*Q('160.2176634')*Q('13.34'))**2
 assert 15*mD/(2*(me+34)) > 25500
 assert (Q('0.01')*Q('16.9')*Q('2.1')/4)**2 * 45*mD < 830**2
-assert (Q('0.04') * 25500) > 1000 > 830
+assert Q('.6') * Q('.075') * 25500 > 1140
+assert 15*mD*(1/mD+1/me)/2 < 28000
+assert 1140 - 830 > Q('.01') * 28000
+assert Q(2,3) * Q('26.34') * (1 + 34/(2*me)) < Q('18.2')
+assert (Q('7.5')+Q('18.2'))/mD - 15/me < 0
 assert (Q('.35')*Q('26.34')+Q('.015')*Q('22.5'))/4 < Q('2.44') < 16/Q('6.5')
-print('Launch pressure, field flux, charge and kinetic bounds passed.')
+print('Launch pressure, field flux, charge, kinetic and matched-current bounds passed.')
 ~~~
 
 <details>
@@ -184,9 +205,30 @@ assert 1000*Q('.00004')*Q('12.5') == Q('.5')
 assert 1000*Q('.9')*Q('.13')*Q('.1') == Q('11.7')
 assert (Q('1.07')*Q('.5')+3)/Q('.9') < 4
 assert (Q('.93')*Q('11.7')-3)/Q('1.1') > 7
-for eta,upper in [(1,'.1154'),(Q('.9'),'.1050')]:
-    x=Q('.05')*eta*Q('2.607')
-    assert x/(1+x) < Q(upper)
-print('Threshold, response, background and fuel checks passed.')
+for eta,lower,upper in [(1,'.1035','.1154'),(Q('.9'),'.0932','.1050')]:
+    zeta=Q('.01')*eta
+    x=5*zeta*Q('2.607')
+    assert x < 1 and x/(1+x) < Q(upper)
+    lo=zeta*Q('2.549')*(1-1/e('.43')[0])/(2*Q('.043'))
+    assert lo > Q(lower) and Q('175.89')*lo > Q('16.398')
+assert Q('16.39') < Q('175.89')*Q('.0932') < Q('175.89')*Q('.1154') < Q('20.30')
+# Prefix heat withdrawals per initial electron in a uniform region.
+avg=Q('.01')*Q('2.549')*(1-1/e('.43')[0])/(4*Q('.43'))
+rmin=Q('.01')*Q('2.549')/(4*e('.43')[1])
+assert avg > Q('.005179')
+assert 3556*rmin*(1-1/e(1)[0]**30)/30 > Q('.491')
+assert Q('.491')-Q('.4525')-Q('.003')*Q('.00652') > Q('.038')
+assert (Q('53.5')*Q('1.1154')/Q('160.2176634'))**2*Q('26.34')*2/3 < Q('1.562')**2
+for target,margin in [(0,'16.40'),(3150,'.088')]:
+    assert (Q('3555.997')-target)*Q('.005179')-Q('.4525')-Q('1.562') > Q(margin)
+assert Q('.9')*Q('16.40') > Q('14.75') and Q('.9')*Q('.088') > Q('.07')
+assert (Q('53.5')/Q('160.2176634'))**2*Q('16.74')*2/3 > Q('1.11')**2
+r3=Q('.01')*Q('2.549')/(4*e('.129')[1])
+assert 3556*r3*(1-1/e(1)[0]**9)/9 > Q('2.21')
+assert Q('2.21')-Q('.4525')-Q('.003')*Q('.00652')-Q('1.562') > 0
+loss=Q('2.025')*Q('.00652')-Q('1.11')
+assert Q('1.09')*Q('7.81')+8*loss < -Q('.26')
+assert Q('1.09')*Q('23.43')/e(1)[0]**9+loss < -1
+print('Threshold, response, background, fuel and heat checks passed.')
 ~~~
 </details>

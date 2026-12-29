@@ -252,17 +252,34 @@ an interior cut between birth and observation. There is no
 independence assertion for complete histories. The electron
 source \eqref{eq:source} transfers energy through local moments.
 
+\newcommand{\spatialproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 The formal pulse results refer to the abrupt preparation.
-The survivor-variance comparison, initial profiles and inward
-transfer in Section~\ref{sec:prompt}, the quadratic remainder
+The survivor-variance comparison, the upper rate bound
+in \eqref{eq:ratewindow}, the device bounds \eqref{eq:burnwindow}, the initial
+profiles and inward transfer in Section~\ref{sec:prompt},
+the quadratic remainder
 in \eqref{eq:flight}, moving cuts in \eqref{eq:separation}
 and directional and time averages in Proposition~\ref{prop:blur}
-are paper arguments. The prescribed ramp has the separate
+are paper arguments. The extension of the readings to the
+entire vessel, \eqref{eq:devicebirth} and
+Proposition~\ref{prop:unmasked}, is also a paper result.
+The controller and total heat bounds on every prefix in
+Proposition~\ref{prop:withdrawal} use the same spatial
+comparison. For the homogeneous parts,
+\spatialproof{WithdrawalRate}{Zone.rate_scaled}
+gives the lower rate in \eqref{eq:ratewindow}, with a
+constant ceiling $0.00652\eta$.
+\spatialproof{WithdrawalClock}{Zone.burn_floor} and
+\spatialproof{WithdrawalWeight}{Zone.weight_floor}
+give the corresponding lower bounds on $b$ and $w$.
+\spatialproof{WithdrawalIdentity}{Control.withdrawal_identity}
+identifies the cumulative heat balance.
+The prescribed ramp has the separate
 formal checks in Section~\ref{sec:switch}. The kinetic response
 to that ramp and the full results of Section~\ref{sec:matched}
-are manuscript proofs. The moment construction has algebraic
-checks. The radial identities are
+are manuscript proofs. For the moment construction in
+\eqref{eq:momentansatz}, the radial identities are
 \matchproof{LayerDipole}{Layer.Radial.dipole},
 \matchproof{LayerPolar}{Layer.Radial.cauchy}
 and \matchproof{LayerQuadrupole}{Layer.Radial.stress}.
@@ -270,8 +287,71 @@ See \matchproof{MatchedStress}{Matched.deviator}
 for the traceless form and
 \matchproof{MatchedTolerance}{Matched.tolerance}
 for one relative smallness allowance under bounds on the
-moment ratios and support radius. A source check
-does not certify the transcription of a theorem into prose or the
+moment ratios and support radius.
+\newcommand{\densityproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6e03e8662a3206f809a1d42368389f15e0d69e58/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+
+At a fixed spatial point, take a compact continuous radial
+probability density, a positive momentum scale and a traceless
+quadratic form written as a finite sum of traceless dyads.
+The change of variables and positivity given a nonnegative
+shape on the support are
+\densityproof{LayerDensity}{Layer.density_test} and
+\densityproof{LayerDensity}{Layer.density_nonneg}.
+The actual scaled density has the asserted count, charge,
+directional momentum and velocity moments by
+\densityproof{LayerResponse}{Layer.density_count},
+\densityproof{LayerResponse}{Layer.density_charge},
+\densityproof{LayerResponse}{Layer.density_momentum} and
+\densityproof{LayerResponse}{Layer.density_current}.
+The last moment is multiplied by the charge to obtain current.
+The directional momentum flux is
+\densityproof{LayerPressure}{Layer.density_stress}.
+
+For three such initial probabilities and positive masses,
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedUniform.lean}{\nom{Matched.Mixture.one_tolerance}}
+chooses $\eta_m,R_m,C>0$ given $q_*>0$. At every
+$0<\lambda\le1$ the same construction gives nonnegative
+densities with momentum support in $|p|\le\lambda R_m$
+and bound $C\sigma_\delta/\lambda^5$ provided
+\[
+ \sigma_\delta\ge0,\qquad \lambda|J|\le\eta_m\sigma_\delta,
+ \qquad |x\cdot Sx|\le\eta_m\sigma_\delta|x|^2
+ \quad(x\in\R^3).
+\]
+Here the scalar pressure argument of the Lean theorem is
+$\sigma_\delta$, before adding the trace of $S$.
+The \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedDensities.lean}{\nom{Matched.Exact}}
+conclusion gives the three counts, neutrality, zero total
+momentum, current $J$ and stress $\sigma_\delta I+S$ as a
+quadratic form.
+\newcommand{\calibratedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+
+For the calibrated profiles,
+\calibratedproof{MatchedPreparation}{Matched.calibrated_tolerance}
+places these three densities and the three empty populations
+in one six-species kinetic datum with the Maxwell current
+weight. At $\lambda=1$, $\sigma_\delta=32d$ and $J=0$,
+\calibratedproof{MatchedPreparation}{Matched.Prepared.agreement}
+recovers the original radial launch at density $d$ when
+$S=0$, and \calibratedproof{MatchedCorrection}{Matched.perturbation}
+bounds the sup error under a stress perturbation.
+Given a phase density agreeing with such data almost everywhere,
+\calibratedproof{MatchedObservable}{Matched.observables}
+identifies its charge and current almost everywhere in space.
+Given smooth spatial inputs with
+\spatialproof{MatchedSources}{Matched.LayerBounds},
+\spatialproof{MatchedDevice}{Matched.matched_device}
+uses the logarithmic scale at the vacuum edge. It gives a
+smooth, compactly supported launch with a uniform phase bound,
+exact moments and agreement in the unperturbed gas.
+\spatialproof{MatchedSpatialTotal}{Matched.spatial_launch}
+also identifies the charge and Maxwell current of the
+integrable phase density. The assumptions include the tail
+and current estimates and a symmetric stress bounded by a
+constant times $(w/\Lambda)\sigma_\delta$.
+The construction of a spatially varying stress correction and
+the surface limits \eqref{eq:quarticsurface} remain paper
+arguments. A source check does not certify the transcription of a theorem into prose or the
 suitability of the model for an experiment.
 
 \lead{Use of generative AI.}

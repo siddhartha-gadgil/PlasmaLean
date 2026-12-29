@@ -660,3 +660,43 @@ cumulative signals. The difference need not be the instantaneous
 kinetic inventory of fast helium. The birth energy is distributed
 over momenta, and the ions can exchange energy with the electric
 field in the layers.
+
+\begin{corollary}[Burn fraction for either launch]\label{cor:burnwindow}
+Fix the coefficients and put
+$\omega_A=|A|/(|A|+0.9|O\setminus A|)$. For all sufficiently
+large devices in Theorem~\ref{thm:main} or Theorem~\ref{thm:matched},
+the fraction of the original fuel ions consumed satisfies
+\begin{equation}\label{eq:burnwindow}
+ 0.1035\omega_A+0.0932(1-\omega_A)
+ <\frac{2\mathcal N(10)}{N}
+ <0.1154\omega_A+0.1050(1-\omega_A).
+\end{equation}
+In particular $16.39<17589\,\mathcal N(10)/(50N)<20.30$.
+The instantaneous source per initial electron satisfies
+\begin{equation}\label{eq:devicebirth}
+ \frac{n_*}{N}\int_{\ell W}\theta R\,\dd X
+ =\omega_A r_1(t)+(1-\omega_A)r_{0.9}(t)+O(\ell^{-1})
+\end{equation}
+uniformly on $[0,10]$, where $r_\eta$ is the homogeneous
+rate at density $\eta$ bounded in \eqref{eq:ratewindow}.
+\end{corollary}
+\begin{proof}
+In a homogeneous region the consumed fraction is $2b(t)$
+in the notation of Lemma~\ref{lem:clock}. Integrating
+\eqref{eq:ratewindow} bounds $2b(10)$ between
+\[
+ \frac{\zeta\cdot2.549(1-\e^{-0.43})}{2\cdot0.043}
+ \quad\text{and}\quad
+ \frac{5\zeta\cdot2.607}{1+5\zeta\cdot2.607}.
+\]
+For $\zeta=0.01,0.009$ these lie strictly inside
+$(0.1035,0.1154)$ and $(0.0932,0.1050)$ respectively.
+Weight the regions by their reference electron counts. The
+layer estimate above and the measurement argument in
+Theorem~\ref{thm:matched} change the integrated rate on
+each slice and the initial count by at most $O(\ell^2)$
+on totals of order $\ell^3$. This proves \eqref{eq:devicebirth}.
+Integrate in time. The strict margins absorb the error.
+Both preparations have $N/2$ ions of each fuel and each
+event consumes one of each, even in the transition layers.
+\end{proof}

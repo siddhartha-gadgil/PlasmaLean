@@ -42,10 +42,25 @@ the elementary charge in coulombs, put
  (\rho,J)=\sum_i q_i\int(1,v_i) f_i .
 \]
 The same $q_i$ occur in the force and the field equations since
-$c_0e_0E_u/j=c_0e_0n_*/(\varepsilon E_u)$.
+$c_0e_0E_u/j=c_0e_0n_*/(\varepsilon E_u)$. In particular
+$q_i$ is a force coefficient. An individual particle carries
+charge $e_0 q_i/q_*$ in coulombs. With $x=X/c_0$ in seconds,
+the plasma charge and current densities in SI units are
+\begin{equation}\label{eq:sicurrent}
+ \rho_{\SI}=\frac{\varepsilon E_u}{c_0}\rho,\qquad
+ J_{\SI}=\varepsilon E_u J,\qquad
+ E_{\SI}\cdot J_{\SI}=P_* E\cdot J .
+\end{equation}
+Here $P_*=16021.76634\ {\rm J\,m^{-3}}$.
+The field units give Poynting vector $P_*c_0 E\times B$.
+The parameter family \eqref{eq:units} varies both electromagnetic
+constants, keeping the speed of light fixed. Vacuum values
+correspond to $\varepsilon=\varepsilon_0$.
 
 Set $\nu_i(r)=\alpha_i/r^3$ for $r=|p|>0$, including the
-case $\alpha_i=0$. With $e_j$ the coordinate unit vectors put
+case $\alpha_i=0$. This rate is in $\mathrm{s}^{-1}$ when
+$\alpha_i$ is in $(\keV/c_0)^3\,{\rm s}^{-1}$.
+With $e_j$ the coordinate unit vectors put
 \[
  \Omega_j=(e_j\times p)\cdot\nabla_p,\qquad
  \Delta_\omega=\sum_{j=1}^3\Omega_j^2 .
@@ -92,7 +107,9 @@ $10^{-22}\,{\rm m^3/s}$, is zero off the gates. On their support put
 \end{align}
 These formulas specify our use of the Bosch--Hale fit \cite{BH}
 and the relativistic flux for laboratory number densities
-\cite{Cannoni}. Varying $A_4$ in the indicated interval is a
+\cite{Cannoni}. The energy arguments are numerical values in
+keV. The factor $10^9$ in \eqref{eq:sigma} converts the fit's
+millibarns to units of $10^{-22}\,{\rm m^2}$. Varying $A_4$ in the indicated interval is a
 mathematical uniformity test. We do not infer experimental error
 bars from it.
 
@@ -104,7 +121,9 @@ normalization is
                   \,\dd p_D\,\dd p_T\,\dd\bar\omega ,\qquad
  R=\int\dd\lambda .
 \end{equation}
-The factor $0.01$ comes from $10^{-22}n_*$. Put
+The factor $0.01$ comes from $10^{-22}n_*$. Thus the actual
+reaction rate per cubic metre per second is $n_*\theta R$, with
+the gate $\theta$ defined in \eqref{eq:activation}. Put
 \[
  h=\frac{W_c^2+m_a^2-m_n^2}{2W_c},\qquad
  w=\sqrt{h^2-m_a^2}\,\omega .
@@ -218,7 +237,9 @@ $D_e^+\ge0$. With $\bar K=\int K_e f_e/n_e$, define
 Here $B_r$ is a stipulated free--free loss and $C$ is the
 controller output. Count both as removed from the plasma.
 The controller is expressed in the laboratory frame and can
-exchange momentum with the particles.
+exchange momentum with the particles. The gate arguments here
+and below use the numerical values in the stated units. The
+power removed per cubic metre, in watts, is $P_*\theta L_c$.
 
 All terms share a gate. With $n_c=\sum_{\mathcal I_c}n_i$, put
 \begin{equation}\label{eq:activation}
@@ -275,7 +296,16 @@ For a particle test $\phi_i(t,x,p)$ define
 \]
 For pairs of phase functions write $\br{f,\phi}$ for the sum
 of the integrals of $f_i\phi_i$ over $x,p$. All integrations in the
-evolution equations use $x=X/c_0$.
+evolution equations use $x=X/c_0$. In differential notation
+the kinetic equations read
+\[
+ \pa_t f_i+v_i\cdot\nabla_x f_i+
+ q_i(E+v_i\times B)\cdot\nabla_p f_i
+ =\nu_i\Delta_\omega f_i+\cC_i(f).
+\]
+We use the weak form below. The Lorentz force has zero
+momentum divergence, and $\nu_i$ is constant on each sphere
+where $\Delta_\omega$ acts.
 
 \begin{definition}\label{def:solution}
 A solution on $[0,S]$ consists of nonnegative jointly measurable
@@ -302,13 +332,22 @@ All measurements use the same slice distributions. We take
 $S=10$ except in intermediate arguments.
 \end{definition}
 
+This is an all-space Cauchy problem. The vessel delimits an
+observation region. There is no reflection condition at the
+wall, and the occupied region stays away from it. Weak
+continuity specifies each time slice as a measure. It gives
+no pointwise trace of the distribution on an interface.
+
 The subtraction of $H_\Lambda$ in \eqref{eq:maxwell} accounts
 for the maintained winding. Only its time-independent magnetic
-field is added in the force. The uniform phase bounds and support
+field is added in the force. In particular the two equilibrium
+sheet currents are absent from the electric evolution equation
+after release. The matched launch instead supplies the entire
+initial plasma current through the moment $J$. The uniform phase bounds and support
 give $J\in L^\infty_t L^2_x$. Thus the distributional equations
 and $L^2$ continuity imply the free Maxwell group formula
 \begin{equation}\label{eq:duhamel}
- (E,b)(t)=\mathcal U(t)(0,b_\Lambda)-
+ (E,b)(t)=\mathcal U(t)(0,b(0))-
        \int_0^t\mathcal U(t-s)(J(s),0)\,\dd s .
 \end{equation}
 Indeed the Maxwell generator is the Fourier multiplier with

@@ -112,7 +112,8 @@ We need the following relative estimate.
 There is a smooth symmetric tensor $S$ supported in the chosen
 reference collars with
 \[
- \dv_y S=-R,\qquad |S|\le C\delta\,\sigma_\delta .
+ \dv_y S=-R,\qquad |S|\le C\delta\,\sigma_\delta,\qquad
+ |\nabla_y S|\le C .
 \]
 \end{lemma}
 
@@ -208,6 +209,32 @@ in angle bounds the layer contribution by $C\delta\Theta(z)$.
 In either collar $\sigma_\delta\ge c\Theta$, including at the outer
 vacuum edge. Sum $S_f$ over the patches and faces. The duality
 identity gives the required sign.
+
+For the derivative estimate first note that $|\nabla_y R|\le C/\delta$.
+In differentiating the convolutions at a point, freeze the traces
+and normal at its foot. The leading cancellation above is an
+identity in $A,\Theta$ with these frozen coefficients. The
+$O(\delta)$ error in $B_\delta$ has derivative $O(1)$ by putting
+one derivative on the kernel. Likewise the two surface errors
+$O(\delta A)$ have derivatives $O(\delta^{-1})$, since the
+integrands differ from their frozen values by $O(\delta)$
+and the integral of $|\nabla K_\delta|$ over the face is
+$O(\delta^{-2})$. The Lipschitz extension gives
+$|\nabla_y^2g_\Gamma|\le C/\delta$. The product rule now gives
+the bound, using $|\nabla_y A|\le C/\delta^2$.
+
+Differentiate the formula for $S_f$ using the two changes
+of variables at $s=1/2$. The moment adjustments use fixed
+bumps with coefficients $O(\delta)$. For $s\le1/2$ the cost
+is $O(\|f\|_1)$, with no differentiation of $f$. For $s\ge1/2$
+the layer term costs at most $C/\delta$ per unit $s$ after
+putting $y=b+(z-b)/s$. At fixed $z,b$ this point stays in
+the contributing layer for a set of $s$ of length $O(\delta)$.
+Indeed, up to the farthest contributing point on the ray from
+$b$, signed distance increases at speed at least $1/2$ per
+unit length, and $|\pa_s y|=|y-b|/s\ge 3r/4$ on that layer.
+All constants may depend on the fixed patches. This proves
+the uniform derivative bound.
 \end{proof}
 
 \subsection{Prescribing the moments with nonnegative densities}
@@ -468,9 +495,6 @@ satisfies, in $L^2_x$,
  J(t)=J(0)+tJ_1+o(t),\qquad
  (E(t),b(t)-b^w_\Lambda)=-\tfrac12 t^2(J_1,0)+o(t^2).
 \end{equation}
-For every fixed choice of the angular coefficients, including
-all zero, $\|\mathbb P_{\rm L}J_1\|_2^2\ge c_w\Lambda^2$
-for sufficiently large $\Lambda$, with $c_w>0$.
 Thus the electric energy in joules starts as
 $P_*c_0^3 t^4\|J_1\|_2^2/8+o(t^4)$.
 \end{proposition}
@@ -571,121 +595,278 @@ current $J(0)=\curl b^w_\Lambda$. Duhamel's formula with
 $J(s)-J(0)$ and strong continuity on $(J_1,0)$ give the
 second expansion of \eqref{eq:quartic}.
 
-\lead{The time derivative of the normal current.}
-Consider the vacuum end of a limiting outer plane transition,
-in the outward coordinate $z$. Write $\Theta$ for the
-limiting plasma indicator after convolution and $\sigma$ for
-the pressure. The correction $S$ vanishes in this limit,
-$\Theta'<0$ in the transition and
-$\sigma=c\Theta+O(\Theta^2)$ with $c>0$ by
-\eqref{eq:trialpressure}. The planar calculation gives
-$J(0)\times B_0=\sigma'n$. The gate \eqref{eq:activation}
-is closed near the edge since $\mathfrak n\to0$.
+\end{proof}
+
+\subsection{Two surface contributions to the electric energy}
+
+The longitudinal electric field is fixed by the charge through
+Gauss's law. The transverse part drives the change of magnetic
+field. Both contribute at order $t^4$ even with no scattering.
+We compute their coefficients per squared device length.
+
+At $a$ on a reference face $\Gamma$ take the plane profile of
+Theorem~\ref{thm:matched}, with outward distance $z$ in $x$
+coordinates. That is, convolve the two constant sides with
+$K_w$, take $g_\Gamma=|D(a)|^2$, $S=0$, and use the same
+function $\lambda$ in \eqref{eq:momentansatz}. Write
+$\mathcal J(a,z)$ for \eqref{eq:currentslope} on these data,
+with $\nabla_x=n(a)\pa_z$. It vanishes for $|z|\ge w$.
+Set $\mathcal J_{\rm L}=n(n\cdot\mathcal J)$,
+$\mathcal J_{\rm T}=\mathcal J-\mathcal J_{\rm L}$ and
+$\mathbb P_{\rm T}=I-\mathbb P_{\rm L}$.
+
+\begin{proposition}\label{prop:quarticsurface}
+For fixed $w$ as in Theorem~\ref{thm:matcheddata} and fixed
+scattering coefficients, for $k={\rm L},{\rm T}$,
+\begin{equation}\label{eq:quarticsurface}
+ \lim_{\ell\to\infty}\lim_{t\downarrow0}
+ \frac{\varepsilon}{2\ell^2 t^4}
+ \int_{\R^3}|\mathbb P_k E_{\SI}(t,X)|^2\,\dd X
+ =\frac{P_*c_0}{8}
+ \sum_\Gamma\int_\Gamma\int_{-w}^w|\mathcal J_k(a,z)|^2
+ \,\dd z\,\dd S_a>0 .
+\end{equation}
+For fixed reference data and momentum profiles both limits
+are proportional to $1/w$ throughout the admissible range of
+widths. The longitudinal coefficient depends only on the
+launch and force law. Neither angular scattering nor the
+reaction and controller terms contribute to it. Of the
+scattering rates only $\alpha_D,\alpha_e$ affect the
+transverse coefficient. It is a quadratic polynomial in
+these two parameters, strictly increasing in each on the
+nonnegative quadrant. The small-time limit is taken at
+each fixed device size.
+\end{proposition}
+
+\begin{proof}
+\lead{Which terms change the normal current?}
+Work first in either plane transition. Use a prime for
+$\dd/\dd z$, write $\Theta$ for the convolution of its
+interior indicator, $\sigma$ for the pressure and $B_0$ for
+the initial field there. The initial current is
+$J_0=-\Theta'n\times D$ with $J_0\times B_0=\sigma'n$.
+In the open transition $\Theta'<0$ and $D\ne0$ by the
+pressure drop. There is no quadrupole in the plane profile.
+
+Every source contribution to \eqref{eq:currentslope} is
+tangential. To see this, note that the tritons are radial
+and only the deuterons have a dipole among the fuels. The
+event measure \eqref{eq:event} is therefore affine in $a_D$.
+Inverting both incident momenta and the emission direction
+shows that the scalar powers $L_U,Y_U$ are independent of
+$a_D$, and that the reaction current vanishes at $a_D=0$.
+Its linear part commutes with every rotation by the kernel
+and boost formulas, so is a scalar multiple of $a_D$. The
+electron source has radial gains and the loss current is
+parallel to $a_e$. The activation and electron coefficients
+are independent of the dipoles. Finally the radial angular
+rate damps only tangential dipoles in the current moment.
+
 Set
 \begin{align*}
  W_i(\lambda)&=\tfrac13\int
  \frac{|u|^2 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u,\qquad
  Z(\lambda)=\frac{W_D/2+W_T/2-W_e}{R_0},\\
- C(\lambda)&=\frac{(A_e/A_D)W_D-W_e}{(A_e/A_D)R_D+R_e}.
+ Z_B(\lambda)&=\frac{(A_e/A_D)W_D-W_e}{(A_e/A_D)R_D+R_e}.
 \end{align*}
-In this layer the planar version of \eqref{eq:currentslope} has
+Thus throughout either transition \eqref{eq:currentslope} gives
 \begin{equation}\label{eq:nonzero}
- \frac{n\cdot J_1}{q_*}=-(\sigma Z)' + C\sigma' .
+ \frac{n\cdot\mathcal J}{q_*}=-(\sigma Z)' + Z_B\sigma' .
 \end{equation}
-Indeed the normal entry of the charge-weighted velocity tensor
-$\sum q_i\int v_i\otimes v_i f_i^0$ is $q_*\sigma Z$.
-The dipoles are tangential, so their angular damping gives
-no normal term. Integration by parts gives the magnetic force
+Indeed the charge-weighted velocity tensor
+$\sum q_i\int v_i\otimes v_i f_i^0$ is $q_*\sigma Z I$.
+Integration by parts gives the magnetic force
 contribution $\sum q_i^2\int (v_i\times B_0)f_i^0/H_i$,
 using $D_pv_i=(I-v_i\otimes v_i)/H_i$. Substituting $a_D,a_e$
-reduces this to $q_* C J(0)\times B_0$.
+reduces this to $q_* Z_B J_0\times B_0$.
 
-As $\Theta\to0$ one has
+At the vacuum end of the outer transition,
+$\sigma=c\Theta+O(\Theta^2)$ with $c>0$ by
+\eqref{eq:trialpressure}. As $\Theta\to0$ one has
 $\sigma\lambda'/\sigma'=O(\lambda/(1-\log\Theta))\to0$
 and $\dd Z/\dd\lambda$ is bounded.
 Since $R_i(0)=A_i/m_i$, $W_i(0)=A_i/m_i^2$,
-one gets $C(0)=1/m_D-1/m_e$. Write $s_i=d_i A_i/m_i$.
+one gets $Z_B(0)=1/m_D-1/m_e$. Write $s_i=d_i A_i/m_i$.
 The preparation gives $s_D=s_T=7.5$ and $s_e<18.2$,
 the latter by $u_0<25.51$ and $K_e\le34$. Hence
 \[
- R_0(0)(C(0)-Z(0))=
+ R_0(0)(Z_B(0)-Z(0))=
  \frac{s_T+s_e}{m_D}-\frac{s_D+s_T}{m_e}-\frac{s_T}{m_T}<0 .
 \]
-Thus $(n\cdot J_1)/(q_*\sigma')$ has a strictly negative
-limit. The normal component is nonconstant since it vanishes
-beyond the edge. This argument uses no lower bound on
-angular scattering.
+Thus $(n\cdot\mathcal J)/(q_*\sigma')$ has a strictly
+negative limit. In particular $n\cdot\mathcal J>0$ near the
+vacuum edge since $\sigma'<0$ there.
 
-\lead{Passage to the curved face.}
-The translated $J_1$ converge in distributions along each
-subsequence giving the planar data. Indeed the streaming term
-is a divergence of a bounded moment. The magnetic term uses
-only the same integration by parts, the reaction is locally
-Lipschitz in the phase box and $|v_i|\nu_i=O(r^{-2})$ is
-integrable in momentum at zero. We need no convergence of
-derivatives of $S$.
+\lead{The tangential current initially decreases.}
+The streaming and magnetic terms just computed are normal.
+Both the electron and deuteron dipole currents are positive
+multiples of $J_0$, so angular scattering can only oppose it.
+In fact in both transitions, with time in seconds,
+\begin{equation}\label{eq:currentloss}
+ \mathcal J_{\rm T}\cdot J_0
+ \le-0.01\,\theta\mathfrak n\,|J_0|^2 .
+\end{equation}
+It suffices to consider $\theta>0$. Since $D_e^+=0$, the
+electron source damps its dipole at rate
+$\theta L_c/(\mathfrak n(\bar K-k_-))$.
+Now $14\le k_-+1<\bar K<26.34$ by activation and the
+unscaled launch bound. Also $K_e(\lambda u)\le
+\lambda^2|u|^2/(2m_e)<36\lambda^2$ on the unscaled support,
+so $\lambda>0.6$. We obtain
+\begin{align*}
+ \frac{L_c}{\mathfrak n(\bar K-k_-)}
+ &\ge\frac{53.5\sqrt{28/3}}{160.2176634\cdot13.34}
+       \mathfrak n>0.075\,\mathfrak n,\\
+ R_e|a_e|&\ge\frac{A_D}{2(m_e+34)}|a_D|>25500|a_D|.
+\end{align*}
+The electron contribution therefore exceeds
+$1140\theta q_*\mathfrak n|a_D|$ in magnitude.
+The ion contribution is
+$\theta q_*\int(2v_F-v_D-v_T)\,\dd\lambda$ in the notation
+of \eqref{eq:event}. Only the dipole term survives. Use
+$|2v_F-v_D-v_T|\le2.1$, $\int |u|^2F_D^0(u)\,\dd u=45m_D$
+and Lemma~\ref{lem:launchest} to bound its magnitude divided
+by $\theta q_*\mathfrak n|a_D|$ by
+\[
+ \frac{0.01}4\cdot16.9\cdot2.1\sqrt{45m_D}<830 .
+\]
+Since
+$|J_0|\le q_*|a_D| A_D(1/m_D+1/m_e)/2<28000q_*|a_D|$,
+this proves \eqref{eq:currentloss}. The gate equals one
+near the gas end of the outer transition. Thus both surface
+integrals in \eqref{eq:quarticsurface} are strictly positive.
 
-Pack at least $c\Lambda^2$ disjoint balls of fixed radius
-$2w+2$ centred on the outer face. A maximal packing works
-by the local area bound. If the asserted lower bound failed
-one could find a sequence of such balls with local
-$L^2$ norm of $\mathbb P_{\rm L}J_1$ tending to zero.
-Test against a fixed smooth compactly supported gradient
-in translated coordinates. Its pairing with $J_1$ equals
-that with $\mathbb P_{\rm L}J_1$. Thus the limiting planar
-derivative would have zero divergence there, contrary to
-\eqref{eq:nonzero}. This proves the claim.
+At fixed $z/w$ the functions $\Theta,\lambda,\sigma,B_0$ and
+$\mathfrak n$ are independent of $w$, while $J_0,a_D,a_e$
+are proportional to $1/w$. The normal formula
+\eqref{eq:nonzero} and linearity of all the tangential terms
+in these dipoles show that $w\mathcal J(a,z)$ depends on $z,w$
+only through $z/w$. Integration in $z$ gives the stated
+inverse width dependence. In the open transitions
+$\mathcal J_{\rm T}=-(d_0+\alpha_D d_1+\alpha_e d_2)J_0$
+with coefficients independent of all the $\alpha_i$.
+By \eqref{eq:currentloss} at zero scattering,
+$d_0\ge0.01\theta\mathfrak n$. Each of $d_1,d_2$ is strictly
+positive since the corresponding dipole current has a fixed
+direction on every momentum sphere and $2/|p|^3$ is positive.
+Squaring and integrating proves the monotonicity. All products
+are integrable by the flatness at the vacuum edge, or by
+the bounds on \eqref{eq:currentslope} at the three choices
+$(\alpha_D,\alpha_e)=(0,0),(1,0),(0,1)$.
+
+\lead{Comparison in the layers.}
+Return to the curved device. For a profile $h(a,z)$ on the
+two faces, write $h^\Lambda(\Lambda a+z n(a))=h(a,z)$ for
+$|z|<w$ and put $h^\Lambda=0$ elsewhere. We claim that
+\begin{equation}\label{eq:slopelimit}
+ \|J_1-\mathcal J^\Lambda\|_{L^2_x}=o(\Lambda).
+\end{equation}
+Only the streaming term differentiates the launch in space.
+It is minus the divergence of the tensor
+\[
+ \sum_i q_i\int v_i\otimes v_i f_i^0\,\dd p
+ =q_* Z(\lambda)P I+Z_2(\lambda)T,\qquad
+ Z_2(\lambda)=\frac2{15R_2(\lambda)}
+   \sum_i q_i d_i\int\frac{|u|^4 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u .
+\]
+This uses the same spherical fourth moment as
+\eqref{eq:momentansatz}. Both coefficients are smooth up to
+$\lambda=0$. The two estimates on $S$ in
+Lemma~\ref{lem:smallstress} imply that replacing $P I+T$ by
+$\sigma_\delta I$ costs $O_w(\Lambda^{-1})$ in the divergence.
+Indeed $|\nabla_x S|\le C/\Lambda$, and
+$\sigma_\delta|\nabla_x\lambda|\le C_w$ since
+$\sigma_\delta=O(\Theta)$ at the outer edge,
+$|\nabla_x\Theta|\le C/w$ and
+$\Theta\,\dd\lambda/\dd\Theta\to0$ as $\Theta\to0$.
+
+In each layer the remaining derivative converges to its
+planar value and is bounded uniformly. This follows by
+differentiating the fixed-width convolutions, using
+$|\nabla_x g_\Gamma|\le C/\Lambda$ and, at the vacuum end,
+that $\Theta Z(\lambda(\Theta))$ extends $C^1$ to $\Theta=0$.
+The other terms converge by the translated profile convergence,
+the magnetic integration by parts above, Lemma~\ref{lem:box}
+and integrability of $|v_i|\nu_i=O(|p|^{-2})$.
+In the coordinates $(a,z)$ the volume element divided by
+$\Lambda^2$ tends uniformly to $\dd S_a\,\dd z$ on the
+layers. Dominated convergence gives \eqref{eq:slopelimit}
+there. Off the layers the correction to the radial gas is
+$O_w(\Lambda^{-1})$ in sup norm, $\lambda=1$ in the gas,
+and the streaming term is $O_w(\Lambda^{-1})$ by the tensor
+formula. The total squared error off the layers is therefore
+$O_w(\Lambda)$ on a volume $O(\Lambda^3)$.
+
+\lead{Projection.}
+Although the projections on the left of
+\eqref{eq:quarticsurface} are nonlocal, to leading order
+they split the profile into normal and tangential parts.
+First take a $C^1$ profile $h$ compactly supported in
+$|z|<w$. In disjoint normal tubes use the potentials
+\[
+ \Phi=\chi(z/\Lambda)\int_{-w}^z n(a)\cdot h(a,s)\,\dd s,\quad
+ \mathbf A=-\chi(z/\Lambda)\int_{-w}^z n(a)\times h(a,s)\,\dd s,
+\]
+with $\chi$ smooth, one near zero and supported inside the
+reference tube. Extend both by zero. Since $\nabla_x z=n(a)$
+and $|D_x a|\le C/\Lambda$ on this support, their gradient
+and curl equal $h_{\rm L}^\Lambda$ and $h_{\rm T}^\Lambda$,
+respectively, up to $O_h(\Lambda^{-1})$ pointwise. The errors
+are $O_h(\Lambda^{1/2})$ in $L^2_x$. Gradients and curls
+are orthogonal, so $\mathbb P_k h^\Lambda-h_k^\Lambda$
+has the same order of error. For arbitrary $L^2$ profiles
+the error is $o(\Lambda)$ by approximation, since the maps
+$h\mapsto h^\Lambda/\Lambda$ are uniformly bounded in $L^2$.
+Apply this to $\mathcal J$ and use \eqref{eq:slopelimit}.
+The tubular Jacobian now gives
+\[
+ \Lambda^{-2}\|\mathbb P_k J_1\|_2^2
+ =\Lambda^{-2}\|\mathcal J_k^\Lambda\|_2^2+o(1)
+ \longrightarrow
+ \sum_\Gamma\int_\Gamma\int_{-w}^w|\mathcal J_k(a,z)|^2
+     \,\dd z\,\dd S_a .
+\]
+Finally $\ell=c_0\Lambda$, $\varepsilon E_u^2=P_*$ and
+the projection commutes with dilation. Equation~\eqref{eq:quartic}
+gives \eqref{eq:quarticsurface}.
 \end{proof}
 
-\subsection{Departure of the magnetic field}
-
 \begin{corollary}\label{cor:magnetic}
-Under the same hypotheses one has
+For all sufficiently large devices at fixed parameters,
+the electric field has negative mean outward component in
+a thin band at the vacuum end of the resolved outer layer
+for all sufficiently small positive times. Also
 \[
  b(t)-b_\Lambda^w=\tfrac16 t^3\curl J_1+o_{H^{-1}}(t^3),
  \qquad \curl J_1\ne0 .
 \]
-Thus the magnetic field also changes on a set of positive
-volume at each sufficiently small positive time.
+Thus the magnetic field changes on a set of positive volume
+at each sufficiently small positive time.
 \end{corollary}
-
 \begin{proof}
-The expansion follows by integrating Faraday's law using
-\eqref{eq:quartic}. To see why the coefficient is nonzero,
-go to the \emph{gas} end of a limiting outer transition.
-Here $\Theta\to1$, $\lambda=1$, $\mathfrak n\to0.9$,
-and \eqref{eq:activation} equals one. In this part of the
-transition $J(0)=-\Theta'n\times D\ne0$ is tangential.
-The streaming and Lorentz terms in \eqref{eq:currentslope}
-are normal by the parity computation in \eqref{eq:nonzero}.
-Both the electron and the deuteron dipole currents are
-parallel to $J(0)$ with positive factors, so angular scattering
-can only oppose the current.
+The sign following \eqref{eq:nonzero} holds on a common
+closed interval $I\subset(0,w)$ of positive length near $w$.
+Indeed the face is compact and $c$ in the outer pressure
+expansion is bounded below by the shell pressure.
+Put $V_{\ell,I}=\{\ell a+c_0 z n(a):a\in\pa O,\ z\in I\}$.
+By \eqref{eq:quartic}, \eqref{eq:slopelimit} and normal
+coordinates,
+\[
+ \lim_{\ell\to\infty}\lim_{t\downarrow0}
+ \frac{\int_{V_{\ell,I}} E_{\SI}(t,X)\cdot n(a)\,\dd X}
+      {\ell^2 t^2}
+ =-\frac{c_0E_u}{2}
+   \int_{\pa O}\int_I n(a)\cdot\mathcal J(a,z)\,\dd z\,\dd S_a<0 .
+\]
+Here $a$ denotes the normal foot in reference coordinates.
+The integral determines the sign of the mean normal
+component on a fixed-width band. The outward signal in
+Corollary~\ref{cor:separation} is for abrupt data and uses
+cuts at distances of order $c_0t$.
 
-The electron source also opposes it. Indeed $D_e^+=0$
-and $\bar K\ge25.5$, hence
-\[
- \frac{L_c}{\mathfrak n(\bar K-k_-)}
- \ge\frac{53.5\sqrt{17}}{160.2176634\cdot34}\mathfrak n
- >0.04\,\mathfrak n,\qquad
- R_e|a_e|\ge\frac{A_D}{2(m_e+34)}|a_D|>25500|a_D| .
-\]
-The electron contribution has magnitude greater than
-$1000q_*\mathfrak n|a_D|$. The ion reaction current is
-$q_*\int(2v_F-v_D-v_T)\,\dd\lambda$ in the notation of
-\eqref{eq:event}. Simultaneous inversion of the incident
-momenta and birth direction cancels the radial part.
-Using $|2v_F-v_D-v_T|\le2.1$ on the incident window,
-$\int |p|^2 F_D^0=45m_D$, and Lemma~\ref{lem:launchest},
-bounds the remaining magnitude divided by $q_*\mathfrak n|a_D|$
-by
-\[
- \frac{0.01}4\cdot16.9\cdot2.1\sqrt{45m_D}<830 .
-\]
-Consequently $J_1\cdot J(0)<0$ in this part of the layer.
-Its tangential component vanishes in the adjoining radial gas.
-A planar profile with a nonconstant tangential component has
-nonzero distributional curl. The same translation argument as
-above, now testing against curls in a ball crossing the layer,
-rules out a sequence of large devices with $\curl J_1=0$.
+For the magnetic statement integrate Faraday's law using
+\eqref{eq:quartic}. The transverse
+coefficient in \eqref{eq:quarticsurface} implies
+$\mathbb P_{\rm T}J_1\ne0$, whereas a curl-free $L^2$ field
+has vanishing transverse projection by Fourier transformation.
 \end{proof}

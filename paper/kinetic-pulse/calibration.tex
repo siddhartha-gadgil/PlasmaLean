@@ -291,6 +291,22 @@ Consequently freezing $\mathcal K$ at $\bar\kappa$ overestimates the burn,
  2b(10)<\frac{5\zeta\bar\kappa}{1+5\zeta\bar\kappa}
  <\begin{cases}0.1154&\eta=1,\\0.1050&\eta=0.9.\end{cases}
 \]
+There is also a ceiling on the \emph{instantaneous} reaction
+rate throughout the pulse. Indeed,
+\[
+ m_f(t)^{-1}=1+\tfrac{\zeta}{2}\int_0^t\mathcal K(s)\,\dd s
+ \ge1+\tfrac{\zeta t}{2}\mathcal K(t).
+\]
+Since $u/(1+\zeta t u/2)^2$ is increasing for $0\le u\le2.607$,
+$r=\zeta m_f^2\mathcal K/4$ is at most the rate obtained by
+freezing $\mathcal K$ at $\bar\kappa$ and depleting the two
+fuels accordingly. Together with the proof of \eqref{eq:rate}
+this gives
+\begin{equation}\label{eq:ratewindow}
+ \frac{\zeta\cdot2.549}{4}\,\e^{-0.043t}
+ \le r(t)\le
+ \frac{\zeta\cdot2.607}{4(1+\zeta t\cdot2.607/2)^2}.
+\end{equation}
 This selection effect need not persist with energy redistribution
 among the fuel ions.
 
