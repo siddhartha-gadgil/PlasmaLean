@@ -1170,6 +1170,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionNominal
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchWallFull
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchBulkReduce
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchBulkRealize
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteCoolingMeasured
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6152,3 +6153,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.BoundaryCondition.criterion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.BoundaryCondition.realize
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.collar_reduction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Cooling.allowance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Cooling.measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Cooling.threshold
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Cooling.cyclotron
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Cooling.energy
