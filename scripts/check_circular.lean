@@ -1323,6 +1323,7 @@ import PlasmaLean.Design.CircularMovingGraphRelIsotropicCell
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySurface
 import PlasmaLean.Design.CircularMovingGraphRelMatchedLaunchStressFamily
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPhaseLimit
+import PlasmaLean.Design.CircularMovingGraphRelMatchedRayLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6932,3 +6933,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.LaunchStress.family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.LaunchStress.realize
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.phase_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.both_faces
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.small_stress
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.solved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.smooth_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.smooth_launch
