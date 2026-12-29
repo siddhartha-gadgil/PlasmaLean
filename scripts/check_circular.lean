@@ -1067,6 +1067,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointConditionalRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterStationary
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDevice
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDistinct
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5738,3 +5739,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ten_second_fundamental
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.doppler_budget
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.large_fundamental
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.distinct_opacity
