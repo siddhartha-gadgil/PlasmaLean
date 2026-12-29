@@ -1208,6 +1208,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandHard
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxAdditive
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandGaussianComparison
+import PlasmaLean.Design.CircularMovingGraphRelFirstFluxRadialDerivative
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6359,3 +6360,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_pass
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_leak
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.BandPass.gaussian_comparison
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.transfer_derivative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.launch_derivative
