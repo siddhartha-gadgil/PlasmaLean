@@ -1284,6 +1284,7 @@ import PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes
 import PlasmaLean.Design.CircularMovingGraphRelMatchedKernelRegular
 import PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets
 import PlasmaLean.Design.CircularMovingGraphWindingLimit
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalPulse
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6711,3 +6712,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Winding.thick
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Winding.response
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Winding.thin_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.full_pulse
