@@ -1060,6 +1060,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleRadialDurati
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRevealed
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyTransverse
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointTrackRecord
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyJumpSlice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5710,3 +5711,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Renewal.fresh
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.transverse
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_tracks
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.solve_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Jump.necessary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Jump.gamma
