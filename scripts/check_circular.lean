@@ -1136,6 +1136,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartShare
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPolarized
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteLaunch
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteProtected
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6009,3 +6010,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_winding
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_jumps
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_protection
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.finite_obstruction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.finite_balanced
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.sufficient_jet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.prescribe_modes
