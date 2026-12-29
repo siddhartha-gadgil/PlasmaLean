@@ -1301,6 +1301,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSurvivorSample
 import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceExtensions
 import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalancePair
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayWeak
+import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6825,3 +6826,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.connected_move
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.solve_open
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.balanced_of_weak
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.surface
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.half
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.lift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.Lift.halfflux
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.Balance.of_closed_tests
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.normal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.multiplier
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.interpolate
