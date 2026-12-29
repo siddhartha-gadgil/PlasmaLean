@@ -1186,6 +1186,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragMixture
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPoseBoundary
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptWinding
+import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragPulse
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6261,3 +6262,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.boundary_follows
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Extensions.launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.winding
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.drag_contrast
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.ideal_survey
