@@ -1295,6 +1295,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySmooth
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayCancellation
 import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceAmpere
 import PlasmaLean.Design.CircularMovingGraphAuditCircleReference
+import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySupport
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6769,3 +6770,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CircleAudit.signed_link
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CircleAudit.reverse_ok
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CircleAudit.periods
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.density_equation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.sweep_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.tensor_paired
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.scalar_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.start_value
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.end_value
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.correction_smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.correction_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.correction_symmetric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.compact_region
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Ray.localized_stress
