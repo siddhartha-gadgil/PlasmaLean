@@ -1105,6 +1105,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartReact
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchFloor
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointNeutralFlight
 import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxDevice
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchNecessary
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5880,3 +5881,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.linked_ne
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.Reading.relative
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Relaxation.ten_seconds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.necessary
