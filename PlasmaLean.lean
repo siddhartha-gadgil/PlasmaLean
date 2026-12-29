@@ -9349,6 +9349,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelWithdrawalExact
 public import PlasmaLean.Design.CircularMovingGraphRelWithdrawalWorkBound
 public import PlasmaLean.Design.CircularMovingGraphRelWithdrawalNegligible
 public import PlasmaLean.Design.CircularMovingGraphRelWithdrawalEnergy
+public import PlasmaLean.Design.CircularMovingGraphRelWithdrawalSample
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
