@@ -1189,6 +1189,7 @@ import PlasmaLean.Design.CircularMovingGraphMaxwellPromptWinding
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragPulse
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAlignmentBoundary
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptPulse
+import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragAbsolute
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6272,3 +6273,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.scaled_deficit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.current_energy_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.first_wave
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.absolute_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.absolute_numeric
