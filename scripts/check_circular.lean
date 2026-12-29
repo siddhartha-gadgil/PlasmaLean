@@ -1008,6 +1008,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingLevyRecor
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorMHDCollar
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyIterate
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyEnergy
+import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyVariation
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5539,3 +5540,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Advance.solve
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Symmetric.control
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Symmetric.energy_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.work_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.rate_scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.paired_piece
