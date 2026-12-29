@@ -1139,6 +1139,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteProtected
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteScan
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartMarginals
+import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteControl
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6024,3 +6025,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.projected
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.project_active
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.project_conversion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.controlled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Pulses.controlled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.sheet_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.layer_small
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.mean_fields
