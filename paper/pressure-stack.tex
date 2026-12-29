@@ -1071,7 +1071,7 @@ by \eqref{windorder}. Hence the narrower graph has absolute period zero (\lean{M
 This supplies the central hypothesis by \lean{MovingGeometry}{ReturnGeometry.prepare}. Apply \lean{MovingReturn}{ReturnData.solve} and use the two circulations at the outer sheet to obtain its signed current. This is the reduction in \lean{MovingDrop}{moving_return_construction}.
 \end{proof}
 
-The pressure and current choices precede the conditional step. The family and its uniform estimates are supplied in Section~\ref{cancelassembly}. No lower bound on the spatial separation follows here from the winding difference.
+The pressure and current choices precede the conditional step. The family and its uniform estimates are supplied in Section~\ref{cancelassembly}. No lower bound on the spatial separation follows here from the winding difference. A variant using a predicted exterior trace appears on p.~\pageref{anchorreturn}.
 
 \paragraph{Obtaining the angle margins from the central winding gap.}
 The two angle inequalities above compare errors in the iteration with the unknown period coefficient. One may instead bound those errors by a fixed multiple of the second pressure increment.
@@ -5509,7 +5509,20 @@ derivative and acceleration vanish there
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity}{Affine.vacuum},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace_rates}).
 
-For general shapes there is a launch test. Given a $C^2$ field
+\begin{proposition}[A compatibility condition at launch]\label{launchobstruction}
+Allow arbitrary subsequent shapes. For $\mu>0$ and positive
+reference densities there are smooth velocities of arbitrarily
+small $C^1$ norm and arbitrarily small positive kinetic energy,
+supported in any given neighbourhood of the outer sheet inside
+the wall and away from the inner cell, satisfying the ideal
+equations at launch with zero acceleration. No $C^2$ solution on
+a nontrivial interval containing zero can agree even with the
+initial shell velocity in a one-sided collar
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchSmall}{LaunchTest.small_obstruction}).
+\end{proposition}
+\begin{proof}
+Suppose such an interval exists. Write $X$ for the initial shell
+velocity. Given a $C^2$ field
 $V$ with the true normal launch velocity, a comparison chart
 $R_t$ tracks the actual outer sheet near zero, starts at the
 identity with velocity $V$ on $\overline O$, and has displacement
@@ -5523,15 +5536,68 @@ Let $P(t)$ be its potential at pressures $(p-q,0)$ and exponent
 $4/3$, less $2\mu q|R_t O|$. The finite comparison gives
 \[
  \liminf_{t\to0}\frac{P(t)-P(0)}{t^2}
- \ge \int J_o |V\cdot N|^2 ,
+ \ge \mathcal B(V):=\int J_o |V\cdot N|^2 ,
 \]
 with the original outer chart weight. Indeed the volume term
 accounts for removing the common pressure. Drop the nonnegative
 excess compression and inner row, divide the outer row by $t^2$
 and use convergence of the displacement secants. The cubic error
-then vanishes. This is a comparison cost for a given motion
+then vanishes
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchEnergy}{LaunchTest.price},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchLower}{Extension.lower}).
+
+In the derivative of $P$, subtract the equilibrium work tested
+against the current comparison velocity. The remaining stress
+and load differences are $t$ times continuous secants. Thus
+$P'(t)=2t\,W(t)$ with $W$ continuous at zero. The lower bound
+forces $\mathcal B(V)\le W(0)$
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchDerivative}{LaunchTest.price_rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchNecessary}{LaunchTest.necessary}).
+The two bulk terms in $W(0)$ pair $DV$ with the derivative of
+the reference stress on p.~\pageref{materialwork} at $F=I$ in
+direction $DV$, at the comparison pressures and exponent. On
+$\partial O$ pair $V$ against the inward load obtained by
+differentiating $J(\mu q-\Pi_t\circ R_t)F^{-1}$, $F=DR_t$.
+Here the actual shell pressure rate along $R_t$ is
+\[
+ \dot\Pi_V=B_0\cdot[DX\,B_0+DB_0(V-X)]
+       -(|B_0|^2+\gamma\mu q)\operatorname{div}X
+\]
+by flux transport and the derivative of the inverse shell map
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchReadout}{LaunchTest.readout_rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchLoad}{LaunchTest.load_rate}).
+
+Take $V=kx+c\ne0$ with the prescribed normal component. The
+reference stress scales as $r^{-2}$ under dilation by $r$, so
+stationarity converts the two bulk terms to boundary work.
+Since $\int_{\partial O}V\cdot N=-3k|O|$, this gives
+\[
+ 0<\mathcal B(V)+9k^2\mu q\gamma|O|
+ \le\int_{\partial O}
+ (-2k|B_0|^2-3k\mu q\gamma-\dot\Pi_V)\, V\cdot N\,dS .
+\]
+Thus matching the dilation pressure rate is impossible even
+with tangential slip. If $X=V$ on the sheet, their tangential
+derivatives agree. The parentheses reduce to
+$(|B_0|^2+\gamma\mu q)(N\cdot DX\,N-k)$.
+Consequently $(N\cdot DX\,N-k)X\cdot N>0$ somewhere
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchExcess}{LaunchTest.excess},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRigid}{LaunchTest.rigid_rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchStrain}{LaunchTest.normal_strain_positive}).
+
+Now take $X$ to be a smooth cutoff of $kx+c$, unchanged near
+the sheet and supported in the prescribed neighbourhood. This
+violates the strain condition. Yet a common chart $x+tX$ near
+zero, continued by cutting off the time parameter, is kinematically
+admissible. At zero its acceleration vanishes and the spatial
+work is exactly that of the rest solution. The kinetic energy is
+positive since $X$ is nonzero on an open part of the shell,
+and is $O((|k|+|c|)^2)$
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchInstant}{LaunchTest.unrestricted},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchRigid}{LaunchTest.rigid_collar}).
+\end{proof}
+This excludes local existence based solely on the equations
+at launch. It gives no instability result for the kinetic release.
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -8570,11 +8636,26 @@ On events observable with the clock censored at $s$, the event
 mass in $[s,v)$ equals the integral of the respective rate on
 the live pieces. Thus conversions have density $cf$ and entry
 equals fusion births plus restart exits in phase. Restart mass
-per entry is bounded by $1-e^{-30}$. This gives a law of pieces
-without identifying their concatenation with the preceding paths
+per entry is bounded by $1-e^{-30}$
 (\lean{MovingGraphRelSpatialGrossTreeJointRestartCompensator}{Restart.compensator},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartUniform}{Restart.Uniformized},
 \lean{MovingGraphRelSpatialGrossTreeJointRestartReaction}{Record.uniformized_alpha}).
+
+Disintegrate each excursion together with its stop or restart
+decision over the entry phase. The joining argument gives finite
+chains from the fusion birth law to conversion or survival at ten.
+Visits recover the entire excursion measure even when each visit
+is recorded with the origin, visit number and all earlier pieces.
+Indeed, apply the balance of unfinished histories to the $n$th
+visit. Extending a history preserves every old visit with its past,
+so these terms cancel, leaving precisely the draws at length $n$.
+Sum over $n$. Restricting to stopping draws gives the last visit
+with its past. The conversion compensator for the joined history
+remains open
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartChain}{Uniformized.chain},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartChain}{Chain.joined},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Chain.readings},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartReadingLaw}{Restart.last_reading}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -9916,6 +9997,58 @@ giving the claimed bound
 It constrains this proof of the return. Neither the pulse
 theorem on a given device nor Proposition~\ref{signedrelaxation}
 imposes it on the input.
+
+\emph{Testing the residual instead of the pressure drop.}\label{anchorreturn}
+At coincidence in Corollary~\ref{movingreturn}, the total trace
+already solves the second jump $s=t-u^3$ relative to the
+intermediate field. Straighten the total trace in its own label.
+Replacing the squared speed coefficient by its level at $s$
+gives precisely the metric data of this trace and leaves the
+Hamiltonian and velocity branches unchanged at the new zero
+increment. With its potential as predictor, on a common regular
+complex strip the relative Hamiltonian vanishes and the relative
+velocity equals $b_0$ at the flat graph. The real domain margin
+then gives the central zero period
+(\lean{MovingGraphRelEinsteinAnchorPressure}{Anchor.induced_absorb},
+\lean{MovingGraphRelEinsteinAnchorCenter}{Anchor.center_chart},
+\lean{MovingGraphRelEinsteinAnchorCenter}{Anchor.zero},
+\lean{MovingGraphRelEinsteinAnchorCenter}{Anchor.flat}).
+
+For each retained pair $x>y$ and retained target $f$ in the
+respective windows, predict frequencies
+$X,Y$ with $X-Y=k(x-y)$, $k>0$, $|Y-f|\le kD$.
+Test the flat residuals $H,V-Y$ on the sheet at $y$ at order $(kD)^2$,
+their differences from $H,V-X$ at $x$ at order $(X-Y)kD$, and the
+curvature difference at order $X-Y$
+(\lean{MovingGraphRelEinsteinAnchorDefect}{Anchor.Defect}).
+Retain the Newton budgets, tube and domain margins of \lean{MovingGraphRelEinsteinAnchorControl}{Anchor.Controlled}.
+No condition $|s|\le D^2$ enters. The period pencil still has
+nodes $1,1+(x-y)/D$ since $(X-Y)/(kD)=(x-y)/D$.
+Its affine slope is $-Dk/Q_0$ for mean curvature $Q_0$,
+with error at most $CD^2$. Thus the same two-window argument
+works for $2\delta\le D$ with the stated slope bounds on $k/Q_0$.
+For $k=1$ the shift $b_0-a$ cancels the central frequency gap
+(\lean{MovingGraphRelEinsteinAnchorSecant}{Secant.realize},
+\lean{MovingGraphRelEinsteinAnchorSecant}{Anchor.translated},
+\lean{MovingGraphRelEinsteinAnchorMatch}{Window.choose}).
+
+On the chosen exterior side require nested physical tori and
+an analytic relabelling $\psi$ from the intermediate to the
+predictor chart. If the inverse label correction has derivative
+error at most $E<1$, require pointwise
+\[
+ (1+E)/2\le\partial_1\psi\le2(1-E),\qquad
+ |D\psi(x,1)-f|>E\|(f,1)\|_\infty .
+\]
+The chain rule gives corrected first derivative in $[1/2,2]$
+and corrected derivative along $(x,1)$ different from $f$.
+Restoring the zero period and pulling back gives independent
+traces and exact current cancellation. This is a conditional
+criterion. The estimates away from coincidence at moderate
+fields remain open
+(\lean{MovingGraphRelEinsteinAnchorAngle}{Margin.transfer},
+\lean{MovingGraphRelEinsteinAnchorTrace}{Chart.separated},
+\lean{MovingGraphRelEinsteinAnchorReturn}{Anchor.Return.solve}).
 
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
 Use the vacuum permittivity, the CODATA 2022 central values
