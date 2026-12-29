@@ -191,6 +191,122 @@ lower bound after \eqref{eq:small} is of order $\ell^3$. This
 proves \eqref{eq:net}.
 \end{proof}
 
+\subsection{What leaves each pressure region at release?}\label{sec:firstflux}
+
+At the instant of launch the particle current is zero. Yet
+the cumulative charge transfer through a pressure face has a
+nonzero right derivative there. The particles located within
+one flight time of that face see different populations on its
+two sides. The derivative measures this imbalance.
+
+For a radial weight $w(p)$ of class $C^2$, write $\Phi_{i,w}$
+for the integrated outward flux \eqref{eq:trace} with
+$h=\br{w}_i$, $F=\br{wV_i}_i$. In the following formula
+$\mu_i^\pm$ are the one-sided launch measures.
+
+\begin{proposition}\label{prop:flight}
+For $U=\ell A$ or $\ell O$,
+\begin{equation}\label{eq:flight}
+ \frac{\Phi_{i,w}(0,t)}{t|\pa U|}
+ =\frac14\int w\,|V_i|\,\dd(\mu_i^- -\mu_i^+)+O(\sqrt t)
+\end{equation}
+as $t\downarrow0$. The bound is uniform for sufficiently large
+$\ell$ at fixed model parameters.
+\end{proposition}
+\begin{proof}
+Let $g_h$ be the convolution of $\ind_U$ with a smooth
+probability kernel of radius $h$. By convolving the derivative
+measure as in Lemma~\ref{lem:trace},
+\[
+ \|g_h-\ind_U\|_1\le C\ell^2h,\qquad
+ \|\nabla g_h\|_1\le C\ell^2,\qquad
+ \|\nabla^2 g_h\|_1\le C\ell^2/h .
+\]
+Use \eqref{eq:weak} in physical spatial coordinates with the test
+\[
+ w(p)\,g_h(X+(t-s)V_i(p)),\qquad 0\le s\le t .
+\]
+A compact radial cutoff equal to one on the common momentum
+support and all source supports is understood.
+
+The free transport derivative vanishes. The source against $w$
+and the force acting on $w$ give precisely the local production
+in \eqref{eq:trace} when the spatial factor is replaced by
+$\ind_U(X)$. The replacement costs $C\ell^2t(h+t)$ since
+the two factors can differ only within $h+c_0t$ of the boundary
+and the momentum integrals of absolute sources are bounded.
+Acting on the spatial factor the force costs $C\ell^2t^2$ by
+the first derivative bound. For the angular term put $r=|p|$,
+$a=t-s$. The chain rule, with angular derivatives of the
+velocity bounded by $Cr$, gives the majorant
+\[
+ C\left(a r^{-2}|\nabla g_h|+a^2r^{-1}|\nabla^2g_h|\right)
+                  (X+aV_i).
+\]
+Here the radial weight is constant on each sphere.
+Translate in $X$ at fixed momentum and integrate in $p,s$.
+Both radial powers are locally integrable in dimension three.
+The resulting cost is $C\ell^2(t^2+t^3/h)$.
+Replacing $g_h$ at both endpoints costs $C\ell^2h$.
+Consequently with $h=t^{3/2}$ in numerical SI units,
+\begin{align*}
+ \Phi_{i,w}(0,t)
+ &=\int\!\!\int w(p)(\ind_U(X)-\ind_U(X+tV_i(p)))\,
+                       \dd\mu_{i,0,X}(p)\,\dd X\\
+ &\hspace{12mm} +O(\ell^2t^{3/2}).
+\end{align*}
+
+In normal coordinates the depths swept from inside and outside
+by the translation are $t(V_i\cdot n)_+$ and $t(-V_i\cdot n)_+$
+up to $O(t^2/\ell)$. Indeed the signed distance has Hessian
+$O(1/\ell)$ in this tube. The volume factor is $1+O(t/\ell)$.
+Averaging either positive part over the momentum sphere yields
+$|V_i|/4$, proving \eqref{eq:flight}.
+\end{proof}
+
+\lead{Initial charge and kinetic energy fluxes.}
+Let $\Delta\eta$ be $0.1$ at the inner face and $0.9$ at the
+outer face. Write $\ee_i$ for expectation in the launch
+momentum probability of species $i$. Sum \eqref{eq:flight}
+with the physical charges to get
+\begin{equation}\label{eq:firstcharge}
+ \lim_{t\downarrow0}\frac{\Phi_q(0,t)}{t|\pa U|}
+ =-\frac{e_0 n_*c_0\Delta\eta}{4}
+   \left(\ee_e|v_e|-\frac{\ee_D|v_D|+\ee_T|v_T|}{2}\right).
+\end{equation}
+Since $2U_e=|p||v_e|$ and $K_e\le34$ at launch,
+$\ee_e|v_e|\ge51/\sqrt{34(2\cdot512+34)}>0.268$.
+For either fuel, $\ee_i|v_i|\le\sqrt{45/m_i}<0.005$ by
+Cauchy--Schwarz. Thus the initial charge transfer is inward
+with magnitude per unit area exceeding $3.1\cdot10^7$ and
+$2.8\cdot10^8$ $\mathrm{A/m^2}$ respectively. Equivalently
+the enclosed charge increases. Both one-sided launch currents
+are zero by isotropy. Equation~\eqref{eq:firstcharge} takes
+the spatial flux trace over positive times \emph{before}
+letting the time interval shrink. It makes no assertion about
+the value at zero of a representative of that trace.
+
+The leading outward kinetic power per area from \eqref{eq:flight}
+with $w=jK_i$, summed over all six species, is positive and
+bounded above by
+\[
+ \frac{j n_* c_0\Delta\eta}{4}
+   (0.35\cdot26.816+0.015\cdot22.5)
+ < 2.44j n_* c_0\Delta\eta .
+\]
+Indeed only electrons and fuels are present at launch. Their
+mean kinetic energies are bounded by $26.816$ and $22.5$ keV,
+respectively. Also $K_e\le34$ gives
+$|v_e|\le\sqrt{1-(510/544)^2}<0.35$, and $x_i\le200$ gives
+$|v_i|<0.015$ for either fuel.
+The leading inward electromagnetic power per area from
+\eqref{eq:transfer}, with $\chi$ equal to one around the face,
+is $16j n_* c_0\Delta\eta$, more than $6.5$ times as large.
+The sum points inwards. This comparison excludes rest energy, which would
+give a different flux. It concerns the right limit of the
+time averages at release. The remainder estimates do not
+supply a duration for this regime.
+
 \subsection{The price of counting crossings separately}
 
 On a marked surface the constant-in-space momentum measure

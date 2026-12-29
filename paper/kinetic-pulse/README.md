@@ -33,7 +33,8 @@ Each article link points to the source file at its own immutable revision. Searc
 
 - At [2cebb67b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2cebb67b8d866fc327cfe85ed5bf6c4cdaf26be7/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved.lean) one reaction measure counts events through each observation time and records the active and converted helium on the same physical sample.
 - At [ed69831b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed69831b4c6ae2a804c0b026622ff759c8d4e9bd/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory.lean) the helium conversion law, fast and thermal motions, and the daughter inventory refer to the same reaction histories.
-- At [d98f98e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d98f98e270c5a75b15102c75c25d3d805846c531/PlasmaLean/Design/CircularMovingGraphMaxwellPromptEnergy.lean) the fixed-scale Maxwell slopes are conditional on resolving detector tests. The localized expansion with a quadratic remainder uses a different argument in the paper.
+- At [d98f98e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d98f98e270c5a75b15102c75c25d3d805846c531/PlasmaLean/Design/CircularMovingGraphMaxwellPromptEnergy.lean) the fixed-scale Maxwell slopes are conditional on resolving detector tests. The first-wave profiles, inward energy transfer and localized quadratic remainder are independent paper results. The [earlier integral argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/406ef690eb3bde05a8b00fc5490ec7ad74f2fde3/paper/kinetic-pulse/comparison.tex) checks the energy coefficients separately.
+- At [fa5ae297](https://github.com/siddhartha-gadgil/PlasmaLean/blob/fa5ae297b2deaefd19e50f6ecd2ff233adae02d9/PlasmaLean/Design/CircularMovingGraphRelDiagnosticDragMixture.lean) the count comparison covers the protected conversion signal and abstract drag mixtures with independent detector errors.
 
 ## Reproducibility
 
@@ -58,9 +59,34 @@ lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartG
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptEnergy
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragMixture
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragConversion
 ~~~
 
-The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The local first-wave energy expansion is a paper proof. The comparison with a continuously slowing population is an additional argument on the same neutron-source history. The Maxwellian reactivity is a separate scale check.
+The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The right derivative of particle transfer at each pressure interface is a paper proof. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
+
+### Numerical checks at release
+
+The pressure jumps and the initial time averages in [the wave calculation](comparison.tex) and [the particle flux expansion](observations.tex) can be checked as follows in Python 3. The estimates use the physical preparation in [Section 3](calibration.tex), including the 34 keV electron cutoff and the mean second moment of the two fuels. The calculation verifies the constants in the estimates. It does not certify their analytical hypotheses.
+
+~~~python
+from fractions import Fraction as Q
+c, e, density = 299792458, Q('1.602176634e-19'), 10**20
+scale = e * 1000 * density
+assert 32 * scale == Q('512696.52288')
+assert 32 * scale * Q('.9') == Q('461426.870592')
+assert (Q(51)**2 / (34*(2*512+34))) > Q('.268')**2
+assert Q(45,1875000) < Q('.005')**2
+for step, p, j in [(Q('.1'), '7.685e12', '3.1e7'), (Q('.9'), '6.917e13', '2.8e8')]:
+    field = 16 * scale * c * step
+    assert abs(field / Q(p) - 1) < Q('0.00006')
+    assert Q('.26') * e * density * c * step / 4 > Q(j)
+assert 1-Q(510,544)**2 < Q('.35')**2
+assert Q(400,1875000) < Q('.015')**2
+assert Q('25.51') * (1 + Q(55,1075)) < Q('26.816')
+assert (Q('.35')*Q('26.816')+Q('.015')*Q('22.5'))/4 < Q('2.44') < 16/Q('6.5')
+print('Launch pressure, field flux, charge and kinetic bounds passed.')
+~~~
 
 <details>
 <summary>Check the helium threshold comparison in Python 3 using exact rational enclosures</summary>

@@ -393,176 +393,206 @@ changes may depend on time and lies in the pressure layers
 up to a null set.
 \end{proof}
 
-\subsection{How much energy is in the first wave?}\label{sec:prompt}
+\subsection{The first wave and the direction of energy transfer}\label{sec:prompt}
 
-The planar calculation predicts the leading energy in the two
-outgoing fronts. It also suggests what quantity to measure.
-The electric field starts at zero. For the magnetic field one
-must specify whether one measures its change in energy or the
-energy of its change. At fixed scale,
-\wavelean{MaxwellPromptEnergy}{Prompt.Data.both}
-gives the two whole-space slopes for solenoidal magnetic
-data with the specified weak gradients, a continuous $L^2$
-forcing and a family of tests resolving the free defect and
-the two transverse jumps. It pairs antipodal directions.
-We give an independent paper proof for a local weight, with
-a uniform quadratic remainder. These refinements and the
-application to the pulse below are outside that Lean result.
+A jump in the tangential field produces two fronts. The electric
+energy and the energy of the magnetic \emph{difference} grow at the
+same initial rate. An altogether different question is which way
+energy flows. We answer it by retaining the orientation of the
+fields in the wave calculation.
 
 Return to physical coordinates. Write $B_0=B_{\SI}(0)$,
-$\Delta B(t)=B_{\SI}(t)-B_0$ and take a real
-$\chi\in C^\infty_c(W)$. Put $\chi_\ell(X)=\chi(X/\ell)$ and
+$\Delta B=B_{\SI}-B_0$, $s=c_0t$, and put
+\[
+ V_s=\{X:\dist(X,\Sigma_\ell)<s\}.
+\]
+In $V_s$ let $z$ be the nearest point on the sheets and write
+$X=z+qn(z)$, with $n$ pointing outwards. Put
+$D(z)=\jump{B_0}(z)$, $\bar B(z)=(B_0^+(z)+B_0^-(z))/2$.
+All remainders below are uniform for sufficiently large $\ell$
+with common phase, field and momentum bounds.
+
+\begin{proposition}[Initial fields]\label{prop:profile}
+For the solutions of Theorem~\ref{thm:main}, on every time slice
+as $t\downarrow0$,
+\begin{equation}\label{eq:profile}
+ \frac{E_{\SI}}{c_0}
+    =\tfrac12\ind_{V_s}\,n(z)\times D(z)+O(t),
+ \qquad
+ \Delta B=-\tfrac12\ind_{V_s}\operatorname{sgn}(q)D(z)+O(t)
+\end{equation}
+in $L^\infty(\ell W)$. On $V_s$ the total Poynting flux satisfies
+\begin{equation}\label{eq:inward}
+ \mathcal S=\frac{E_{\SI}\times B_{\SI}}\mu
+    =-\frac{c_0}{2}(P^--P^+)n(z)+O(t),
+\end{equation}
+where $P^\pm$ are the launch pressures on the adjacent sides.
+\end{proposition}
+\begin{proof}
+Retain the time factors in the proof of Lemma~\ref{lem:cap}.
+In \eqref{eq:retarded} the initial and divergence terms are
+$O(t)$ after momentum integration, since the kernels on the
+sphere and in the ball cost $Ct$ and $C\int_0^t\dd r$.
+The remaining terms cost $C\int_0^t r\,\dd r$. In particular
+the angular singularity is integrated against $\dd p/|p|^2$
+on a fixed ball. Thus the driven fields are $O(t)$ in
+$L^\infty$. This estimate applies directly to the limit by
+the weak interpretation of \eqref{eq:retarded}.
+
+We refine the calculation of Lemma~\ref{lem:free}. On any
+backward cone meeting a face the incident field is harmonic,
+so its addition to the free magnetic field is equivalent to
+using $B_0$ in Kirchhoff's formula. Away from $V_s$ the free
+contribution is stationary. Write
+\[
+ A_s F(X)=\int_{\Sph}F(X+s\omega)\,\dd\bar\omega .
+\]
+The two free fields $E_{\SI}/c_0$ and $B_{\SI}$ are
+$s A_s\curl B_0$ and $\pa_s(s A_s B_0)$ on the cones under
+consideration.
+
+In tangent coordinates at $z$ write the surface as
+$y=z+r\eta+g(r\eta)n(z)$, $|\eta|=1$. Then
+$g=O(r^2/\ell)$ and $\nabla g=O(r/\ell)$. For any amplitude
+$b(y,\omega)$ on the surface, with $\omega=(y-X)/s$ on the
+sphere, the surface contribution to $s A_s$ is
+\begin{align}
+ &\frac1{4\pi s}\int_{\Sigma_\ell}
+          \delta(|y-X|-s)b(y,\omega)\,\dd S_y \notag\\
+ &\hspace{6mm}=\frac1{4\pi}\int_{S^1}
+    b(y,\omega)\,
+    \frac{r\sqrt{1+|\nabla g|^2}}
+         {r+(g-q)\pa_r g}\,\dd\eta .
+ \label{eq:edgekernel}
+\end{align}
+Here $\dd\eta$ is arc length and the right side is evaluated at
+the unique positive root of $r^2+(g-q)^2=s^2$. Indeed the
+derivative in $r$ of the left side of this last equation is
+$2r(1+O(s/\ell))$ for $r\le s$. Changing the squared distance
+variable first against a test in $s$ proves \eqref{eq:edgekernel}
+in distributions. The fraction is $1+O(s/\ell)$ uniformly up
+to grazing incidence.
+
+For the electric field the amplitude is
+$n(y)\times D(y)=n(z)\times D(z)+O(s/\ell)$. Equation
+\eqref{eq:edgekernel} gives half of the leading value.
+For the magnetic field,
+\[
+ A_sB_0(X)=\bar B(z)+\frac{q}{2s}D(z)+O(s/\ell).
+\]
+Indeed $\omega\cdot n(z)$ is uniform on $[-1,1]$ and replacing
+the surface by the tangent plane changes the sign test only
+in a strip of width $O(s/\ell)$ in this variable. The bounded
+derivatives of the one-sided extensions in reference coordinates
+give the same error on replacing the field by its traces.
+
+The remaining magnetic term $s\pa_s A_s B_0$ is the same
+spherical operator $s A_s$ applied to the directional derivative
+along $\omega$. Its regular part is $O(s/\ell)$. Its surface
+amplitude is
+\[
+ (\omega\cdot n(y))D(y)=-\frac qsD(z)+O(s/\ell).
+\]
+Thus \eqref{eq:edgekernel} cancels the term $qD(z)/(2s)$.
+The free magnetic field in $V_s$ is $\bar B(z)+O(s/\ell)$.
+These identities may first be read almost everywhere in space
+and time. The leading profiles are continuous in local $L^2$
+as functions of time, since the tube boundaries have volume
+zero. The same continuity for the solution extends the estimates
+to every slice.
+
+Finally, by tangency and pressure balance,
+\[
+ (n\times D)\times\bar B=-n(D\cdot\bar B)
+                         =-\mu(P^--P^+)n.
+\]
+This proves \eqref{eq:inward}.
+\end{proof}
+
+The Poynting flux is directed from the outer side of each
+face into the region of higher launch pressure. Its leading
+magnitude is $7.685\cdot10^{12}\ {\rm W/m^2}$ at the inner
+face and $6.917\cdot10^{13}\ {\rm W/m^2}$ at the outer face.
+These numbers refer to the shrinking layers swept by the
+release. The values assigned to the fields on the faces
+themselves have no bearing on this conclusion.
+
+\lead{Integrated readings.}
+Take a real $\chi\in C^\infty_c(W)$. Put $\chi_\ell(X)=\chi(X/\ell)$,
 \[
  \mathcal J_{\ell,\chi}
-   =\int_{\Sigma_\ell}\chi_\ell^2|\jump{B_0}|^2\,\dd S .
+     =\int_{\Sigma_\ell}\chi_\ell^2|D|^2\,\dd S,\qquad
+ \mathcal E=\frac{\varepsilon}{2}|E_{\SI}|^2+
+                          \frac1{2\mu}|B_{\SI}|^2 .
 \]
 
 \begin{proposition}\label{prop:wave}
-For the solutions of Theorem~\ref{thm:main}, as $t\downarrow0$,
+As $t\downarrow0$,
 \begin{align}
  \frac{\varepsilon}{2}\int\chi_\ell^2 |E_{\SI}(t)|^2\,\dd X
- &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
-       +O(\ell^2t^2),\notag\\
+ &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}+O(\ell^2t^2),\notag\\
  \frac1{2\mu}\int\chi_\ell^2 |\Delta B(t)|^2\,\dd X
  &=\frac{c_0t}{4\mu}\mathcal J_{\ell,\chi}
        +O(\ell^2t^2).\label{eq:first}
 \end{align}
-The estimates are uniform for all sufficiently large $\ell$
-with common phase, field and momentum bounds. The sum of
-the left sides plus
-$\mu^{-1}\int\chi_\ell^2 B_0\cdot\Delta B\,\dd X$
-is $O(\ell^2t^2)$.
+For $U=\ell A,\ell O$ or $\ell W$,
+\begin{equation}\label{eq:transfer}
+ \int_U\chi_\ell^2(\mathcal E(t)-\mathcal E(0))\,\dd X
+ =\frac{c_0t}{2}\int_{\pa U}\chi_\ell^2(P^--P^+)\,\dd S
+            +O(\ell^2t^2),
+\end{equation}
+with the boundary term zero in the last case.
 \end{proposition}
-
 \begin{proof}
-First work at reference scale with $F=\chi dB_*$, extended by
-zero. Its curl is a compactly supported vector measure
-\[
- M=G\,\dd y+Y\,\dd S,\qquad
- G=\nabla\chi\times dB_*,\qquad
- Y=\chi n\times\jump{dB_*}.
-\]
-Use the same orientation for the normal and jump. The volume
-density is bounded, and the surface density is $C^1$ on the
-two faces $\Sigma_1$. Tangency gives
-$\int_{\Sigma_1}|Y|^2\,\dd S=\mathcal J_{\ell,\chi}/\ell^2$.
+The disturbance vanishes outside $D_{13+t}$, whose volume
+is $O(\ell^2)$ by \eqref{eq:tube} below. In $V_s$ the volume
+element is $(1+O(s/\ell))\dd S_z\,\dd q$ and
+$\chi_\ell(X)=\chi_\ell(z)+O(s/\ell)$. Squaring
+\eqref{eq:profile} and integrating for $-s<q<s$ gives
+\eqref{eq:first} since $|n\times D|=|D|$ and
+$\varepsilon c_0^2=1/\mu$. The part outside $V_s$ costs
+$O(\ell^2t^2)$ by the same profile estimates.
 
-Let $\mathcal U$ be the free group in \eqref{eq:duhamel}. For
-small $r>0$ we claim
-\begin{align}
- D(r)&:=\tfrac12\|\mathcal U(r)(0,F)-(0,F)\|_2^2\notag\\
-     &=\iint K_r(y-z)\,\dd M(y)\cdot\dd M(z),\qquad
- K_r(y)=\frac{\ind_{\{|y|<r\}}}{4\pi|y|} .\label{eq:wavekernel}
-\end{align}
-For smooth $F$, unitarity and the Fourier multiplier of the
-group express $D(r)$ as the integral, in unitary convention, of
-\[
- (1-\cos(r|\xi|))|\widehat F_\perp|^2
- =\frac{1-\cos(r|\xi|)}{|\xi|^2}
-             |\widehat{\curl F}|^2 .
-\]
-Here $\perp$ denotes the component orthogonal to $\xi$.
-The scalar multiplier on the right is convolution by $K_r$,
-as one sees by radial integration.
+For \eqref{eq:transfer} use the local identity
+$\pa_t\mathcal E+\dv\mathcal S=-E_{\SI}\cdot J_{\SI}$
+in the vessel, justified by convolution as in
+Lemma~\ref{lem:cone}. The terms involving the current or the
+derivative of $\chi_\ell^2$ have spatial integral $O(\ell^2t)$.
+Indeed the fields and particle current are bounded,
+$|V_s|=O(\ell^2s)$, and outside $V_s$ the electric field is
+$O(t)$ and supported in $D_{13+t}$. This already proves the
+claim in the vessel.
 
-For the passage to the measure, at each face point $z$ take
-orthonormal tangent coordinates centred there. Write a nearby
-point as $y=z+u+g_z(u)n(z)$, with $g_z=O(|u|^2)$ and
-$\nabla g_z=O(|u|)$ uniformly. Compact embeddedness permits
-a common radius. Thus for $u=\rho\omega$ in the tangent plane,
+For the other two regions multiply the test by a cutoff
+rising linearly from zero on $\pa U$ to one at inward
+distance $h$. Its gradient is $-n/h$ on this strip. Lipschitz
+tests are allowed by smooth approximation. Times $0<r<h/c_0$
+contribute $O(\ell^2h)$ to this extra flux term. At later times
+the strip lies in $V_{c_0r}$. By \eqref{eq:inward}, integration
+of the normal component against the cutoff gradient gives
 \[
- |y-z|=\rho+O(\rho^3),\qquad
- \pa_\rho|y-z|=1+O(\rho^2).
+ \frac{c_0}{2}\int_{\pa U}\chi_\ell^2(P^--P^+)\,\dd S
+                         + O(\ell^2r+\ell h).
 \]
-In particular $|y-z|=r$ is null for $|M|\otimes|M|$, and
-$|y-z|^{-1}$ is integrable for this product. Smooth $F$ with
-a standard compact mollifier of radius $\delta$. This convolves
-$K_r$ in \eqref{eq:wavekernel} with the mollifier and its
-reflection. The resulting kernel is bounded by $C/|y-z|$
-uniformly in $\delta$. For distances at most $4\delta$ use
-the bound $C/\delta$ by rescaling, and beyond that compare
-the distances directly. Dominated convergence proves the claim.
-
-Terms involving $G$ in \eqref{eq:wavekernel} are $O(r^2)$
-since $\|K_r\|_1=r^2/2$. Different faces have positive
-separation. On the same face the polar area factor is
-$\rho(1+O(\rho^2))$ and $Y(y)=Y(z)+O(\rho)$. Consequently
-\[
- \int_{\Sigma_1} K_r(y-z)Y(y)\,\dd S(y)
- =\frac{2\pi}{4\pi}\int_0^r Y(z)\,\dd\rho+O(r^2).
-\]
-It follows that $D(r)=(r/2)\int_{\Sigma_1}|Y|^2\,\dd S+O(r^2)$.
-The free electric component is odd in time and the magnetic
-one even. Subtracting the solutions at $r,-r$ and using
-unitarity gives $D(2r)/2$ for the squared electric norm.
-The squared magnetic deviation is $2D(r)-D(2r)/2$.
-Thus each equals $(r/2)\int_{\Sigma_1}|Y|^2\,\dd S+O(r^2)$.
-
-\smallskip
-Return to the physical coordinates, writing $s=c_0t$,
-$H=E_{\SI}/c_0$, $B=B_{\SI}$ and $F_\ell=\chi_\ell B_0$.
-The freely propagated difference
-\[
- Z(s)=(\mathcal U(s)-I)(0,F_\ell)
-\]
-has the preceding estimates at $r=s/\ell$ multiplied by
-$\ell^3$ for squared norms. In particular
-$\|Z(s)\|_2=O(\ell\sqrt s)$. We compare it with
-$\chi_\ell(H,B-B_0)=Z(s)+R(s)$. Since the winding lies
-outside the support of the test,
-\begin{align*}
- R(s)&=\int_0^s\mathcal U(s-v)P(v)\,\dd v,\\
- P&=(-\mu\chi_\ell J_{\SI}-\nabla\chi_\ell\times B,
-                                \nabla\chi_\ell\times H).
-\end{align*}
-The phase and field bounds give $\|P\|_\infty\le C$.
-The current vanishes off $D_{13}$, of volume $O(\ell^2)$,
-by the homogeneous comparison and \eqref{eq:tube} below.
-Since $\|\nabla\chi_\ell\|_\infty\le C/\ell$, also
-$\|P\|_2\le C\ell$, whence $\|R(s)\|_2\le Cs\ell$.
-
-To estimate the cross terms, split space at distance $s$
-from the faces. Write $V_s=\{\dist(X,\Sigma_\ell)\le s\}$.
-For small $s$, $|V_{2s}|\le C\ell^2s$. By finite speed for the
-free group,
-\[
- \|R(s)\|_{2,V_s}\le\int_0^s\|P(v)\|_{2,V_{2s}}\,\dd v
-               \le C\ell s^{3/2},
- \qquad
- \|Z(s)\|_{2,V_s^c}\le Cs\ell^{1/2}.
-\]
-For the second estimate write
-$Z(s)=\int_0^s\mathcal U(v)(\curl F_\ell,0)\,\dd v$
-in distributions. The surface part is supported in $V_s$.
-The volume part of the curl has norm $\ell^{1/2}\|G\|_2$.
-These propagation statements follow for smooth data by the
-local energy inequality on a backward cone, since
-$|H\times B|\le (|H|^2+|B|^2)/2$. Approximation gives the
-$L^2$ statement, and mollification of the surface measure
-gives the support assertion by passage in distributions.
-
-Cauchy--Schwarz on $V_s$ and its complement now bounds
-$\int |Z(s)|\,|R(s)|$ by
-$C(\ell^2+\ell^{3/2})s^2$. The squared norm of $R$ is
-$O(\ell^2s^2)$ as well. This proves \eqref{eq:first}, since
-the free error was $O(\ell s^2)$ and $\varepsilon c_0^2=1/\mu$.
-
-Finally the same forced-group energy identity gives, almost
-everywhere in $s$,
-\[
- \frac{\dd}{\dd s}\frac{\|\chi_\ell(H,B)\|_2^2}{2\mu}
- =\frac1\mu\int\chi_\ell H\cdot
-          (-\mu\chi_\ell J_{\SI}-2\nabla\chi_\ell\times B)\,\dd X .
-\]
-The second factor is bounded pointwise and has $L^2$ norm
-$O(\ell)$. On $V_s$ use the pointwise field bound and the
-volume estimate. On $V_s^c$ use
-$\|\chi_\ell H\|_{2,V_s^c}\le Cs\ell$ by the preceding
-decomposition. The derivative is $O(\ell^2s)$. Integration
-and expansion of $|B_0+\Delta B|^2$ prove the final assertion.
+Integrate in $r$ up to $t$ and send $h$ to zero. This proves
+\eqref{eq:transfer} without requiring a pointwise trace on the
+sheet.
 \end{proof}
 
-The coefficient is positive wherever the test meets either
+In the whole vessel the cross term
+$\mu^{-1}\int\chi_\ell^2 B_0\cdot\Delta B\,\dd X$ therefore
+cancels the leading sum in \eqref{eq:first}. At fixed scale
+\wavelean{MaxwellPromptEnergy}{Prompt.Data.both} proves
+whole-space slopes for solenoidal magnetic data with the specified
+weak gradients, continuous $L^2$ forcing and tests resolving
+the free defect and transverse jumps. It pairs antipodal
+directions. The profile, inward transfer and localized quadratic
+error here are paper results. An independent proof of
+\eqref{eq:first} using convolution with
+$\ind_{\{|x|<s\}}/(4\pi|x|)$ is in
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/406ef690eb3bde05a8b00fc5490ec7ad74f2fde3/paper/kinetic-pulse/comparison.tex}{the preceding draft}.
+
+The coefficient in \eqref{eq:first} is positive wherever the test meets either
 face with a nonzero value. If $B_m$ bounds both one-sided
 magnitudes, the pressure drop $\Delta P$ gives
 \[
@@ -577,5 +607,4 @@ of the two squared magnitudes. At vacuum permittivity the
 electric coefficient per unit area for a one-tesla jump is
 about $5.96\cdot10^{13}\ {\rm W/m^2}$. This is the initial
 rate of accumulation in the two fronts per unit sheet area.
-The magnetic cross term cancels the leading increase. The fields
-at the distant wall are still undisturbed.
+The fields at the distant wall are still undisturbed.
