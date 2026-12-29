@@ -10,6 +10,8 @@ public import PlasmaLean.Design.CircularMovingGraphSolidSpine
 public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMagnetic
 public import PlasmaLean.Design.CircularMovingGraphWallL2Corrected
 public import PlasmaLean.Design.CircularMovingGraphAuditUniform
+public import PlasmaLean.Design.CircularMovingGraphWallL2AllTraces
+public import PlasmaLean.Design.CircularMovingGraphWallLinearStressStable
 
 /-! # A common vessel, winding and axis with two physical frames -/
 
@@ -50,7 +52,7 @@ def VesselFamily (μ p q τ b : ℝ) (extra : WallConclusion) : Prop :=
       WallBuffer o K W ∧ 0 < c ∧ 0 < C ∧
       (∃ (M : CurvedFace → ℝ → ℝ) (δ : ℝ), 0 < δ ∧ StableLoads M i o l W δ C ∧
         ReferenceBounds i l (M i l) ∧ ReferenceBounds o l (M o l)) ∧
-      WallL2.FixedNeighbourhood i o l W C ∧
+      WallL2.FixedNeighbourhood i o l W C ∧ WallL2.AllTraces i o l W C ∧
     ∃ (N : ℕ) (m : Fin N → Mount), 0 < N ∧ (∀ k, LoopOK K (m k).line) ∧
       ∀ᶠ ρ : ℝ in 𝓝[>] 0, 0 < ρ ∧
         Pairwise (fun k h => Disjoint ((m k).tube ρ) ((m h).tube ρ)) ∧
@@ -86,6 +88,7 @@ def VesselFamily (μ p q τ b : ℝ) (extra : WallConclusion) : Prop :=
             WallLowerL2 v H i o Ψ W C ∧
             WallL2.AtFlux i o Ψ v.F v.G (H + v.correction.Y) W C ∧
             PlasmaBeta μ p q v H ∧ WallLinear.Dynamic u ∧ WallLinear.Audit.PhysicalGroup u ∧
+            WallLinear.Stress.Linear u ∧
             (∀ f g X Y, PlasmaMotion i o Ψ f g X Y →
               ContDiff ℝ 2 X → ContDiff ℝ 2 Y →
               ∃ T Φ, WallPath.PhysicalVariation v H i o W Ψ μ p q f g X Y T Φ) ∧
@@ -124,7 +127,8 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     (disjoint_left.mpr fun _ h g => h (ball (.inr g))) S cS sS 0 ε pε
   obtain ⟨_,_,_,_,_,_,_,_,_,_,nz,_⟩ := coils.exists
   refine ⟨l,Q,s,o₁,K,pl,hQ,fQ,cp,i,o,U,V,D,W,a,c,C,r,pa,ew,u,pc,pc',
-    ⟨M,δ,pδ,stable,b₁,b₂⟩,WallL2.nearby r u stable pδ pl b₁ b₂,N,m,nz.1,ok,?_⟩
+    ⟨M,δ,pδ,stable,b₁,b₂⟩,WallL2.nearby r u stable pδ pl b₁ b₂,
+    WallL2.all_traces r u stable pδ pl b₁ b₂,N,m,nz.1,ok,?_⟩
   filter_upwards [coils,self_mem_nhdsWithin] with ρ h pos
   obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,G,F,⟨e,trace⟩,
     ji,jo,v,inn,outer,mer,zero,moved,sc,vf,acc,d₁,d₂,f₁,f₂,ctr,flow,strong,pair,_,_,bal⟩ := h
@@ -146,6 +150,7 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     Solid.reference wd,Solid.corrected wd,wd.gap,Ψ,wd,support,
     ⟨x,y,wd.first.trans inn,wd.last.trans outer⟩,low,flux,
     wd.pressure.positiveVolumeBeta hp pq qh,lin,WallLinear.Audit.physical_group wd lin hp,
+    WallLinear.Stress.stable wd hp (qh.trans pq) qh,
     fun _ _ _ _ => WallPath.physical_variation wd hp,
     coercive wd hp.le (qh.trans pq).le qh.le,prove wd thin mer zero full⟩
   intro symm
