@@ -1371,6 +1371,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetComparison
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularCompare
 import PlasmaLean.Design.CircularMovingGraphRelResolvedExitHeatTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitInitial
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularQuartic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7185,3 +7186,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Collar.Flight.contact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.contacts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.initial_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.reaction₀_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.comparison
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.matched_phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.matched_quartic
