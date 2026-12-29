@@ -1030,6 +1030,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftSolution
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftSpeed
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDriftUniform
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftUniformSolution
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5622,3 +5623,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.travel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.uniform_layer
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.uniform_edges
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.uniform_solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.MovingFamily.rest
