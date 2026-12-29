@@ -1116,6 +1116,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxThin
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorWall
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartPhysical
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorBand
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartMartingale
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5916,3 +5917,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.compensated_alpha
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.band
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Anchor.launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.rate_law
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.martingale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.conversions
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.surviving
