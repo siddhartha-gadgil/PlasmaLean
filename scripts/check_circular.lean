@@ -1091,6 +1091,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterVacu
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDipole
 import PlasmaLean.Design.CircularMovingGraphRelSpatialRelaxSource
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinInverseSlope
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterShapeRigidity
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5827,3 +5828,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Hue.speed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Hue.initial_temp
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Einstein.Hue.affordable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Slip.rigid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Slip.necessary
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Slip.requirement
