@@ -1230,6 +1230,7 @@ import PlasmaLean.Design.CircularMovingGraphAxisAuditPeriod
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditTraction
 import PlasmaLean.Design.CircularMovingGraphAuditSigned
 import PlasmaLean.Design.CircularMovingGraphAuditMollify
+import PlasmaLean.Design.CircularMovingGraphWallFiniteAuditMinimum
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6466,3 +6467,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_signed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.periodic_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.approximate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.rigid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Unchanged.attains
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Unchanged.physical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Collars.lifted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.prescribed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.minimum
