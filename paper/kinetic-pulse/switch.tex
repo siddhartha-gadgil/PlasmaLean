@@ -1,0 +1,342 @@
+\section{A finite switch and the energy of charge separation}\label{sec:switch}
+
+The power in \eqref{eq:first} presupposes an abrupt release.
+Suppose instead that the supporting current is withdrawn over
+a positive time. There are two contributions to the electric
+signal. Turning off the current produces a transverse wave.
+Particles leaving the denser side produce a longitudinal field.
+With a linear switch the two energies have the \emph{same}
+order at short times. We compute their coefficients for the
+two curved faces. This section concerns a local Cauchy problem.
+
+\subsection{Keeping part of the sheet current}
+
+Let $\varrho$ be a probability measure on $[0,\infty)$ and
+$F(t)=\varrho([0,t])$ the fraction released by time $t$.
+Keep the same launch particles, magnetic field and external
+winding as before. Prescribe in addition the fraction $1-F(t)$
+of the original supporting current on both sheets. Thus the
+first equation of \eqref{eq:maxwell} becomes
+\begin{equation}\label{eq:held}
+ \pa_t E=\curl b-J-(1-F(t))\curl b_\Lambda .
+\end{equation}
+This is a distributional equation in normalized coordinates.
+The new current has zero divergence as a curl. It carries no
+additional charge. The particle equation is unchanged.
+For a unit atom at zero we recover the original problem.
+
+\begin{lemma}\label{lem:ramp}
+For all sufficiently large $\ell$ and every $\varrho$, there
+is a solution in the sense of Definition~\ref{def:solution}
+with \eqref{eq:held} on a common interval $[0,T_*]$, $T_*>0$.
+The phase, momentum and field bounds are uniform in these
+choices. Lemma~\ref{lem:cone} continues to hold.
+\end{lemma}
+\begin{proof}
+Put $U=(0,b_\Lambda)$ and denote the Maxwell generator by
+$\mathcal M$. Replace the first term on the right of
+\eqref{eq:duhamel} by
+\begin{equation}\label{eq:ramp}
+ Y(t)=\int \mathcal U((t-u)_+)U\,\dd\varrho(u).
+\end{equation}
+This field starts at $U$ and is continuous into $L^2$ by
+dominated convergence. Testing against smooth pairs gives
+$Y'=\mathcal M Y-(1-F)\mathcal M U$. Indeed for $t<u$ the
+integrand is constant and for $t>u$ it solves the free
+equation. Continuity at $u$ leaves no atomic term.
+The bound in Lemma~\ref{lem:free} holds for $Y$ and its
+spatial convolutions by averaging. For the $L^\infty$ assertion
+one can pair first with $L^1\cap L^2$ tests.
+
+In Proposition~\ref{prop:smooth} use this prescribed field
+for every approximation. The driven part has the same
+compactness estimate from charged number and
+$\|S_hJ\|_{H^1}\le C_h\|J\|_1$. This also suffices for
+the fixed-$h$ momentum bound. Up to contact with any fixed
+$L>P_0$, Lemma~\ref{lem:cap} bounds the driven part as
+before, since the retarded integrals involve only the
+volume current. Adding $Y$ gives a uniform field bound $C_L$.
+Choose $T_*<1$ so that $P_0+q_{\max}C_LT_*<L$. This
+excludes contact on that interval.
+
+Hold $\ell,\varrho$ fixed in Proposition~\ref{prop:compact}.
+The prescribed term cancels in field differences. On cones
+missing the two sheets \eqref{eq:held} is the original equation,
+so the proof of Lemma~\ref{lem:cone} applies.
+\end{proof}
+
+This construction needs no trace of the electric field against
+the imposed current. We make no assertion of the global work
+identity \eqref{eq:energy} for the modified problem. The
+retained magnetic jump inside the expanding wedge prevents
+the Lipschitz extension used in Section~\ref{sec:variation}.
+The ten-second result remains for the abrupt switch.
+
+\subsection{Two scales in the initial signal}
+
+In physical coordinates let $E_s,B_s$ be the fields obtained
+from $Y$, with the static winding restored, and no particle
+source. Write $E_{\rm L}$ for the orthogonal projection of
+$E_{\SI}$ on gradients in $L^2(\R^3)$. Put
+\[
+ I_j(t)=\int_0^t F(u)^j\,\dd u,\qquad
+ H(a)=L_e(a)-\tfrac12(L_D(a)+L_T(a))
+\]
+with the functions of Corollary~\ref{cor:separation}. Define
+\begin{equation}\label{eq:twoK}
+ K_\ell=\frac{c_0}{4\mu}\int_{\Sigma_\ell}|\jump{B_0}|^2\,\dd S,
+ \quad
+ M_\ell=\frac{e_0^2 n_*^2 c_0^3}{\varepsilon}
+    \int_0^1 H(a)^2\,\dd a
+    \sum_{U=\ell A,\ell O}|\pa U|(\Delta\eta)^2 .
+\end{equation}
+Both coefficients are positive multiples of $\ell^2$, by
+the pressure drops and the lower bound on $H$.
+
+\begin{theorem}\label{thm:cubic}
+For the solutions selected in Theorem~\ref{thm:continuation}
+and Lemma~\ref{lem:ramp}, as $t\downarrow0$,
+\begin{align}
+ \frac\varepsilon2\|E_{\rm L}\|_2^2
+     &=M_\ell t^3+O(\ell^2t^{13/4}),\label{eq:cubic}\\
+ \frac\varepsilon2\|E_{\SI}\|_2^2
+     &=K_\ell I_2(t)+M_\ell t^3+O(R_\ell(t)),\notag\\
+ \frac1{2\mu}\|B_{\SI}-B_0\|_2^2
+     &=K_\ell I_2(t)+O(R_\ell(t)),\label{eq:combined}
+\end{align}
+where the norms are over physical space and
+\[
+ R_\ell(t)=\ell^2\big(t I_2(t)+t^{7/4}\sqrt{I_2(t)}+t^{13/4}\big)
+     \le C\ell^2t^{1/4}\big(I_2(t)+t^3\big).
+\]
+All errors are uniform over release measures and sufficiently
+large scales, at fixed model data and reference geometry. The two signals in
+\eqref{eq:combined} can also be integrated on the vessel for
+small times by finite propagation. This need not hold for the
+nonlocal projection in \eqref{eq:cubic}.
+\end{theorem}
+
+For a linear switch, $F(t)=\min(t/T,1)$, we have
+\[
+ I_2(t)=
+ \begin{cases}
+ t^3/(3T^2)&t\le T,\\
+ t-2T/3&t\ge T.
+ \end{cases}
+\]
+Thus at fixed $T>0$ the cubic coefficient of electric energy is
+$K_\ell/(3T^2)+M_\ell$. For abrupt release $I_2(t)=t$. In
+that case \eqref{eq:cubic} resolves a term smaller than the
+error in the total electric energy. Detecting that term requires
+separating the two fields.
+
+\begin{proof}
+\lead{The prescribed signal.}
+Write $q$ for signed distance from the nearer sheet,
+$D=\jump{B_0}(z)$ and $n=n(z)$ as in \eqref{eq:profile}.
+For $|q|<c_0t$ put $h=F(t-|q|/c_0)$. Then
+\[
+ E_s/c_0=\tfrac12 h\,n\times D+O(th/\ell),\qquad
+ B_s-B_0=-\tfrac12 h\operatorname{sgn}(q)D+O(th/\ell).
+\]
+Indeed each released part of age $a$ contributes only on
+$|q|<c_0a$, and the geometric errors in the free wave proof
+are $O(a/\ell)$. Integrate against $\varrho$. Front values
+are irrelevant by Fubini. Outside the tube both changes vanish
+by finite propagation. The squared normal profile integrates
+to $2c_0 I_2(t)$, so the tube Jacobian gives
+\begin{equation}\label{eq:rampenergy}
+ \frac{\varepsilon}2\|E_s\|_2^2,\quad
+ \frac1{2\mu}\|B_s-B_0\|_2^2
+       \quad\text{each equal}\quad
+ K_\ell I_2(t)+O(\ell t I_2(t)).
+\end{equation}
+In particular even a ramp finishing inside the observation
+window can change the leading coefficient.
+
+\lead{The material current.}
+Use physical variables throughout the comparison. Put
+$\eta=0.1\ind_{\ell A}+0.9\ind_{\ell O}$, and write
+$f_i(0,X/c_0,p)=\eta(X) a_i(p)$ with the six smooth compact
+radial factors of Section~\ref{sec:calibration}. Compare with
+straight flights
+\[
+ f_i^{\rm b}(\tau,X,p)=\eta(X-\tau V_i(p))a_i(p),\quad
+ J^{\rm b}=\sum_i e_i n_*\int V_i f_i^{\rm b}\,\dd p
+\]
+for physical charges $e_i$.
+We prove
+\begin{equation}\label{eq:curapprox}
+ \|J_{\SI}(t)-J^{\rm b}(t)\|_2\le C\ell t^{3/4}.
+\end{equation}
+Here $J_{\SI}$ is the particle current.
+
+Fix $t$ and smooth $\eta$ at radius $b=t^{3/2}$, using
+numerical SI values. Denote the result by $\eta_b$ and
+the smoothed flights by $g_i$. The two faces have total
+area $O(\ell^2)$, so
+\[
+ \|\eta-\eta_b\|_1\le C\ell^2 b,\qquad
+ \|\nabla\eta_b\|_1\le C\ell^2,\qquad
+ \|\nabla^2\eta_b\|_1\le C\ell^2/b .
+\]
+The last bound differentiates the averaging kernel once
+and the step once. In particular
+$\|g-f^{\rm b}\|_2^2\le C\ell^2 b$ on phase space.
+
+In the regularizations let $u_i=f_{i,j}-g_i$ with space
+expressed in metres. Set
+\[
+ M=\sup_{0\le\tau\le t}
+       \left(\sum_i\int_{D_{13+t-\tau}}\int |u_i(\tau)|^2
+                                      \,\dd p\,\dd X\right)^{1/2}.
+\]
+These collars have volume $O(\ell^2)$. Apply the square
+inequality in Lemma~\ref{lem:cone} to $u_i$ on the shrinking
+collars. The boundary term has favourable sign as
+$|V_i|<c_0$, and the jump operator on $u_i$ is dissipative.
+The $g_i$ stream exactly. The reaction term and the force
+on $a_i$ have $L^2$ norm at most $C\ell$ by the common phase,
+momentum and field bounds. Their total cost is $C\ell tM$.
+
+Use the uniform bound on $|u_i|$ for the other two terms.
+The force acting through $X-\tau V_i$ costs $C\ell^2\tau$
+in $L^1$ at time $\tau$, since $\|D_pV_i\|\le c_0/m_i$.
+Along a rotation at radius $r$ the first two derivatives of
+$V_i$ have size at most $|V_i|$. The symmetric second
+difference in \eqref{eq:jumps} therefore gives
+\[
+ \|G_{\delta,i}g_i(\tau)\|_1\le
+ C\ell^2\int a_i(p)\nu_i(r)
+    \big(\tau|V_i|+\tau^2|V_i|^2/b\big)\,\dd p
+ \le C\ell^2(\tau+\tau^2/b).
+\]
+Here we used $\beta_i^2/\delta\le6\nu_i$ and translation
+in $X$ at every point of each arc. No derivative falls on
+the rate. The two momentum factors with $\nu_i$ are
+$O(r^{-2})$ and $O(r^{-1})$ respectively at zero.
+
+Including the initial discrepancy and integrating yields
+\[
+ M^2\le C\ell^2(b+t^2+t^3/b)+C\ell t M,\qquad
+ M\le C\ell t^{3/4}.
+\]
+At the fixed time $t$ pass to the weak $L^2$ limit on $D_{13}$
+by convergence on compact tests and the phase bound. Remove
+the smoothing by the bound on $g-f^{\rm b}$. Cauchy--Schwarz
+on the fixed momentum ball gives \eqref{eq:curapprox} there.
+Outside $D_{13}$ both currents vanish by isotropy, using
+Lemma~\ref{lem:cone} for the actual particles and finite
+speed for the straight flights.
+
+\lead{The longitudinal field.}
+The spatial Fourier transform of each term of $J^{\rm b}$
+is a scalar times
+$\int V_i\exp(-\mathrm i\tau\xi\cdot V_i)a_i\,\dd p$.
+Rotations fixing $\xi\ne0$ fix this vector, so it is parallel
+to $\xi$. The free Maxwell group consequently fixes
+$(J^{\rm b},0)$. Duhamel's formula and \eqref{eq:curapprox}
+give
+\begin{align}
+ E_{\SI}-E_s&=E_{\rm b}+O_{L^2}(\ell t^{7/4}),
+ &E_{\rm b}(t)&=-\varepsilon^{-1}\int_0^t J^{\rm b}(\tau)\,\dd\tau,
+ \notag\\
+ B_{\SI}-B_s&=O_{L^2}(\ell t^{7/4}).
+ \label{eq:fieldapprox}
+\end{align}
+Here $E_{\rm b}$ is longitudinal and $E_s$ is divergence free,
+so the two fields are orthogonal on all of space.
+
+We evaluate $E_{\rm b}$ in the tube. At location $X=z+qn$ the
+signed distance of $X-\tau V_i$ is
+$q-\tau V_i\cdot n+O(\tau^2|V_i|^2/\ell)$. Replacing the sign test
+by its linear part changes at most fraction $C\tau|V_i|/\ell$
+of the directions by uniformity of the cosine. For $u=|V_i|>0$
+the angular mean of $V_i\ind_{\{\tau V_i\cdot n>q\}}$ equals
+\[
+ \frac{u n}4\left(1-\frac{q^2}{\tau^2u^2}\right)_+ .
+\]
+For $q<-\tau u$ this is the mean over the entire sphere,
+hence zero. Integrating over $0<\tau<t$ gives
+$c_0t n\Psi(|v_i|,|q|/(c_0t))$.
+Thus
+\[
+ E_{\rm b}(t,X)=\frac{e_0n_*c_0\Delta\eta}{\varepsilon}\,
+      t\,H\left(\frac{|q|}{c_0t}\right)n(z)+O(t^2/\ell)
+\]
+for $|q|<c_0t$, and it vanishes outside.
+Squaring and integrating on both sides of each face gives
+$\varepsilon\|E_{\rm b}\|_2^2/2=M_\ell t^3+O(\ell t^4)$.
+
+Projecting \eqref{eq:fieldapprox} onto gradients proves
+\eqref{eq:cubic}, since $3/2+7/4=13/4$. The norm estimate
+does not imply a trace. Corollary~\ref{cor:separation} obtained
+the flux of the full electric field separately.
+Finally \eqref{eq:rampenergy} bounds the two prescribed field
+increments in $L^2$ by $C\ell\sqrt{I_2}$. The products with
+the errors in \eqref{eq:fieldapprox} therefore cost at most
+$C\ell^2 t^{7/4}\sqrt{I_2}$. Orthogonality gives
+\eqref{eq:combined}, with the claimed error bound by
+$2t^{3/2}\sqrt{I_2}\le t^3+I_2$.
+\end{proof}
+
+\subsection{The same switching factor from the Maxwell group}
+
+One can recover the leading prescribed energies from a scalar
+measurement of a sudden release. Give the normalized field
+space its real $L^2$ inner product multiplied by $P_* c_0^3$,
+so half the squared norm is in joules. Put
+\[
+ (e(a),b(a))=\mathcal U(a)U,\quad d(a)=b(a)-b(0),\qquad
+ f(a)=\langle U-\mathcal U(a)U,U\rangle .
+\]
+Here the winding has been subtracted. Unitarity gives
+$f(a)=\|\mathcal U(a)U-U\|^2/2$. It is even, and the two
+sudden-release slopes give $f(a)=2K_\ell|a|+o(|a|)$.
+Since $e$ is odd and $b$ even, taking inner products at
+ages $a,b'$ and $a,-b'$ gives
+\begin{align*}
+ \langle e(a),e(b')\rangle
+ &=\tfrac12\big(f(a+b')-f(a-b')\big),\\
+ \langle d(a),d(b')\rangle
+ &= f(a)+f(b')-\tfrac12\big(f(a+b')+f(a-b')\big).
+\end{align*}
+Both equal $2K_\ell\min(a,b')+o(t)$ uniformly for
+$0\le a,b'\le t$, at fixed scale. Average two ages
+$(t-u)_+,(t-v)_+$ independently with law $\varrho$ on
+$u,v$. Their mean minimum is $I_2(t)$ by integration of
+indicators. Both kernels vanish when either age is zero.
+Hence each prescribed energy is
+$K_\ell I_2(t)+o(t)F(t)^2$. The launch cross term
+$\langle Y(t)-U,U\rangle$ is $-2K_\ell I_1(t)+o(t)F(t)$.
+
+The two estimates follow from the sudden-release slopes.
+See \mixtureproof{MaxwellPromptDelayedRelease}{Prompt.mixture_energy}
+for finite measures with measurable ages in $[0,t]$, and
+\rampproof{MaxwellPromptSchedule}{Prompt.release_schedule}
+for release times. The normalized cubic coefficients for a
+linear switch on the actual two sheets at $\Lambda\ge1$ are
+\rampproof{MaxwellPromptLinearSwitch}{Prompt.layer_ramp}.
+These statements concern the prescribed response $Y$ alone.
+
+A separately imposed volume current bounded in $L^\infty_tL^2_x$
+changes either quadratic reading by at most
+$O(t^{3/2}F(t)+t^2)$ by Duhamel. That bound alone would mask
+the cubic terms in Theorem~\ref{thm:cubic}. The gain there
+comes from the structure of the particle current.
+
+The limiting procedure also matters for sheet thickness.
+At fixed geometry, if $\|U_\gamma-U\|=O(\sqrt\gamma)$, replacing
+$U$ by $U_\gamma$ in \eqref{eq:ramp} changes $Y(t)-U$ by
+$O(\sqrt\gamma F(t))$ in norm. Thus for $\gamma=o(t)$
+in numerical units the change in the two prescribed energies
+is $o(t)F(t)^2$. One example is spatial smoothing of the
+jump at radius $\gamma$ in normalized coordinates. The tube
+costs $O(\gamma)$ in squared norm by boundedness and off the
+tube the radial convolution is exact by harmonicity.
+Conversely for fixed $H^1$ magnetic data with zero initial
+electric field and bounded $L^2$ volume currents, both
+quadratic signals have zero initial slope. Indeed
+$\|(\mathcal U(t)-I)U_\gamma\|\le t\|\mathcal M U_\gamma\|$
+and the Duhamel term costs $O(t)$. None of these comparisons
+specifies a circuit for supplying the retained current.

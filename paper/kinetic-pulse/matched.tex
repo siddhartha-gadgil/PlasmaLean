@@ -1,0 +1,691 @@
+\section{Replacing the sheets by particle currents}\label{sec:matched}
+
+The first wave measures a mismatch in the release experiment.
+Can the particles supply the launch current themselves?
+One must meet two requirements at once. Amp\`ere's law prescribes
+a first velocity moment, whereas force balance prescribes the
+divergence of a second moment. A direct smoothing of both the
+particle pressure and the magnetic field loses force balance.
+We use a small anisotropic correction to the pressure tensor and
+separate the odd and even parts of the velocity distribution.
+
+We work in the units of \eqref{eq:units}. Write $\Pi(f)=
+\sum_i\int p\otimes v_i f_i\,\dd p$.
+The following construction and its consequences for evolution
+are manuscript results.
+
+\begin{theorem}[Current and stress at launch]\label{thm:matcheddata}
+For the data of Theorem~\ref{thm:input}, there is a fixed
+$w>0$ such that, for all sufficiently large $\Lambda$, one can
+use smooth initial particle densities and a smooth field
+$b^{w}_\Lambda$ in place of the steps. In the vessel the total
+initial field is $B^w=b^{w}_\Lambda+H_\Lambda$. Initially $E=0$
+and
+\begin{align}
+ \rho=0,\quad \sum_i\int p f_i\,\dd p=0,\quad
+ J=\curl b^{w}_\Lambda,\quad \dv b^{w}_\Lambda=0,\qquad
+ \dv\big(\Pi(f)+L(B^w)\big)=0 . \label{eq:matched}
+\end{align}
+The last identity holds throughout the vessel. The winding and
+the two interior magnetic tori are unchanged.
+The plasma current is confined to distance $w$ from the faces in
+$x$ coordinates, a fixed distance $c_0 w$ in metres. Both the
+initial phase bound and momentum radius are independent of $\Lambda$.
+Off these two layers the magnetic field is unchanged and
+the change in the particle densities in sup norm is $O(w/\Lambda)$.
+It vanishes outside arbitrarily chosen, fixed reference collars
+containing the faces. The anisotropic part of $\Pi$ is bounded
+by $C(w/\Lambda)\operatorname{tr}\Pi$ even at the vacuum edge.
+\end{theorem}
+
+Equation~\eqref{eq:matched} balances the Maxwell stress and
+particle momentum flux at launch. The scattering and local
+controller can exchange mechanical momentum with the gas.
+We assert neither stationarity nor a zero time derivative of
+the total particle momentum.
+
+\subsection{Smoothing the field and matching normal stress}
+
+Use reference coordinates $y=x/\Lambda$, smoothing radius
+$\delta=w/\Lambda$, and the probability kernel
+\[
+ K(y)=c\exp\big(-1/(1-|y|^2)\big)\ind_{\{|y|<1\}},\quad
+ K_\delta(y)=\delta^{-3}K(y/\delta)
+\]
+with the value zero on the boundary. Put
+$b^w_\Lambda(x)=(K_\delta*b_*)(y)$. This field is solenoidal.
+Away from the layers $b_*$ is harmonic, so radial averaging fixes
+it exactly. On a neighbourhood of the vessel the winding field
+is harmonic too. Thus $B^w(x)=B_\delta(y)=(K_\delta*B_*)(y)$ there.
+Throughout this construction derivatives with subscript $y$ refer to
+the reference coordinates. In particular the required mobile
+current is $J(x)=\Lambda^{-1}\curl_y(K_\delta*b_*)(y)$ everywhere.
+
+For either face $\Gamma$ let $D=B_*^+-B_*^-$, with unit normal $n$
+pointing out of the enclosed region $G$ from minus to plus. Put
+\[
+ \Theta_\Gamma=K_\delta*\ind_G,\qquad
+ A_\Gamma=K_\delta*\dd S_\Gamma .
+\]
+Take $g_\Gamma$ to be the convolution at the same radius of a
+nonnegative Lipschitz extension of $|D|^2$, obtained by projection
+in a fixed tubular neighbourhood followed by a cutoff.
+Consider
+\begin{equation}\label{eq:trialpressure}
+ \sigma_\delta= K_\delta*p_*+
+       \tfrac12\sum_\Gamma \Theta_\Gamma(1-\Theta_\Gamma)g_\Gamma,
+ \qquad R=\dv_y\big(\sigma_\delta I+L(B_\delta)\big).
+\end{equation}
+We extend $R$ by zero outside the vessel. It is smooth and
+supported in the two closed layers. In the layer of $\Gamma$,
+writing $\Theta,A$ for its two averages, we claim
+\begin{equation}\label{eq:layerR}
+ |R|\le C(\delta A+\Theta),\qquad A\le C/\delta .
+\end{equation}
+The second estimate follows from the area of a surface ball.
+For the first, evaluate the traces, $D$ and $n$ at the nearest
+point. Throughout the averaging ball the traces and normals
+vary by $O(\delta)$. Hence
+\begin{align*}
+ B_\delta &= B_*^+-\Theta D+O(\delta),&
+ \curl_y B_\delta &= A\, n\times D+O(\delta A),\\
+ \nabla_y\Theta&=-A n+O(\delta A),&
+ g_\Gamma&=|D|^2+O(\delta),\qquad |\nabla_y g_\Gamma|\le C.
+\end{align*}
+The main term of $\nabla_y \sigma_\delta$ is
+\[
+ -An\big(p_*^- -p_*^++(1/2-\Theta)|D|^2\big)
+    =-An\,D\cdot(B_*^+-\Theta D)
+    = A(n\times D)\times(B_*^+-\Theta D).
+\]
+Here $p_*^\pm$ are the traces of $p_*$, and we used the total
+pressure jump and tangency. This cancels the main term of
+$\dv_y L(B_\delta)=-(\curl_y B_\delta)\times B_\delta$.
+The remaining terms satisfy \eqref{eq:layerR}.
+
+\subsection{A symmetric correction up to a vacuum boundary}
+
+A uniform $O(\delta)$ bound on an additive pressure correction
+would give no control of its sign at the edge of the gas.
+We need the following relative estimate.
+\begin{lemma}\label{lem:smallstress}
+There is a smooth symmetric tensor $S$ supported in the chosen
+reference collars with
+\[
+ \dv_y S=-R,\qquad |S|\le C\delta\,\sigma_\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+We give a localized symmetric divergence construction, related
+to Isett and Oh~\cite{IO}. The direction of the segments in the
+construction will give the factor $\sigma_\delta$.
+
+Work with one face. Its contribution to $R$ has zero resultant
+and zero torque. In fact it is the divergence of the compactly
+supported symmetric tensor
+\[
+ (\sigma_\delta-p_*)I+L(B_\delta)-L(B_*)
+\]
+restricted to this collar and extended by zero. This follows from
+\eqref{eq:launchbalance} and the exact agreement outside the layers.
+Testing against translations and rotations proves the assertion.
+
+Choose a small fixed $r$ and finitely many surface patches of
+radius $r/100$, with centres $a_j$ on $\Gamma$, covering
+$\Gamma$. Associate to each an interior ball
+$V_j=B(a_j-r n(a_j),r/8)$. For $r$ small, neighbouring patches
+give overlapping balls since the normal is Lipschitz. Each
+segment from the layer over a patch to its ball lies in the
+chosen collar. Its direction towards the layer makes scalar
+product at least $1/2$ with the outward normal at every
+projection along the segment. Indeed the axial component of
+the displacement exceeds $3r/4$, its transverse component is
+less than $r/4$ for $\delta\ll r$, and the normals vary by
+$O(r)$. Balls are at distance at least $7r/8$ from the face.
+
+Use a smooth ambient partition to split $R$ among the patches, allowing
+patch radii $r/50$ for the partition. Each part has $L^1$ norm
+$O(\delta)$ by \eqref{eq:layerR}. We can give the parts separately
+zero resultant and torque by adding and subtracting smooth vector
+fields of size $O(\delta)$ in overlaps of the interior balls.
+Indeed a mass-one bump times a vector prescribes the resultant.
+Curls of that bump times constant vectors give zero resultant
+and arbitrary torque since $\int y\times\curl_y(\psi v)=2v\int\psi$.
+Transfer these six moments from the leaves to the root in a
+spanning tree of the patch cover. The final root moments vanish
+by the two global compatibilities. Write $f$ for one adjusted part.
+
+Let $\psi$ be a smooth probability density compactly supported
+in the corresponding $V_j$. For a test field $\phi$ write
+$e_{ij}=(\pa_i\phi_j+\pa_j\phi_i)/2$.
+Expand $\phi_i(y)$ to first order at $b$, integrate against
+$f_i(y)\psi(b)$ and sum repeated indices. The constant term
+vanishes. The linear term is
+$\int y_j f_i(y)\,\dd y\int e_{ij}(b)\psi(b)\,\dd b$ by
+zero torque. In the remainder put $u=y-b$, $z=b+s u$ and use
+\[
+ \pa_j\pa_k\phi_i=\pa_j e_{ik}+\pa_k e_{ij}-\pa_i e_{jk}.
+\]
+For example the first term contributes
+\[
+ \int_0^1\!\iint f_i(y)\psi(b)u_j u_k
+       (1-s)\pa_j e_{ik}(z)\,\dd b\,\dd y\,\dd s
+ =-\int_0^1\!\iint f_i(y)\pa_{b_j}\big(\psi(b)u_j u_k\big)
+       e_{ik}(z)\,\dd b\,\dd y\,\dd s .
+\]
+Thus $\int f\cdot\phi=\int S_f:e$, taking symmetric parts.
+The density $S_f$ is smooth. For $s\le1/2$ change variables
+from $b$ to $z$ and for $s\ge1/2$ from $y$ to $z$, so all
+derivatives at fixed $\delta$ fall on smooth data with bounded
+change of variables. Its support is in the indicated segments
+and ball.
+
+The linear term and the contributions from the interior
+adjustments cost $O(\delta)$ inside the ball, where $\sigma_\delta$
+is bounded below. For the layer contribution, changing $b$
+to $z$ throughout gives a kernel with bound
+\[
+ C\int_0^1\ind_{\{|z-y|\le C(1-s)\}}(1-s)^{-3}\,\dd s
+ \le C' |z-y|^{-2}.
+\]
+Integrate in rays $y=z+\sigma\omega$ from $z$. The Jacobian
+cancels the kernel. When the ray contributes, $\omega$ points
+outward along the segment just described. Between $z$ and the
+last contributing point the signed distance increases at
+speed at least $1/2$. Also
+\[
+ -\frac{\dd}{\dd\sigma}\Theta(z+\sigma\omega)
+   \ge A(z+\sigma\omega)/3 .
+\]
+This follows by averaging the outward normals, with both
+$A$ and $\nabla\Theta$ zero off the layer.
+The radial length in the layer is at most $4\delta$. Consequently
+the integral of $\delta A+\Theta$ on each contributing part of
+a ray is at most $7\delta\Theta(z)$. The same estimate follows
+by a limit if the last point is only in the closure. Integrating
+in angle bounds the layer contribution by $C\delta\Theta(z)$.
+In either collar $\sigma_\delta\ge c\Theta$, including at the outer
+vacuum edge. Sum $S_f$ over the patches and faces. The duality
+identity gives the required sign.
+\end{proof}
+
+\subsection{Prescribing the moments with nonnegative densities}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matcheddata}]
+At $y=x/\Lambda$ write
+\[
+ \sigma_\delta I+S=P I+T,\quad \operatorname{tr}T=0 .
+\]
+By Lemma~\ref{lem:smallstress}, $P$ is comparable to $\sigma_\delta$
+and $|T|\le C\delta P$ for small $\delta$. Use the three
+initial probabilities $F_i^0$ from Section~\ref{sec:calibration},
+with $F_e^0=M(u_0)$, and weights $d_D=d_T=1/2$, $d_e=1$.
+Take the other populations zero. In the gas let
+$0<\lambda\le1$ be a common momentum scale, to be fixed below.
+Put $u=p/\lambda$ and set
+\begin{equation}\label{eq:momentansatz}
+ f_i(x,p)=d_i\lambda^{-3}F_i^0(u)
+       \big(\mathfrak n+a_i\cdot u+u\cdot M' u\big).
+\end{equation}
+Here $\mathfrak n$ denotes a local normalized density in this construction,
+and $M'$ is symmetric and trace free.
+Define
+\begin{align*}
+ A_i&=\tfrac13\int |u|^2 F_i^0(u)\,\dd u,&
+ R_i(\lambda)&=\tfrac13\int\frac{|u|^2 F_i^0(u)}{H_i(\lambda u)}\,\dd u,\\
+ R_0(\lambda)&=\sum_i d_i R_i(\lambda),&
+ R_2(\lambda)&=\tfrac2{15}\sum_i d_i\int
+       \frac{|u|^4 F_i^0(u)}{H_i(\lambda u)}\,\dd u .
+\end{align*}
+All are smooth and bounded above and below by positive constants
+even at $\lambda=0$, and $R_0(1)=32$. By radial symmetry the
+counts are $d_i\mathfrak n$ and the total momentum, current and momentum
+flux are respectively
+\[
+ \lambda\sum_i d_i A_i a_i,\qquad
+ \lambda\sum_i q_i d_i R_i a_i,\qquad
+ \lambda^2\big(\mathfrak n R_0 I+R_2 M'\big).
+\]
+For the last identity the spherical fourth moment is the sum
+of the three pairings divided by $15$, and the trace pairing
+vanishes. Thus the choice
+\begin{align*}
+ \mathfrak n&=\frac P{\lambda^2 R_0},&
+ M'&=\frac{T}{\lambda^2 R_2},\\
+ a_e&=\frac{-J}{q_*\lambda\big(R_e+(A_e/A_D)R_D\big)},&
+ a_D&=-2(A_e/A_D)a_e,\qquad a_T=0
+\end{align*}
+gives \eqref{eq:matched}. The current in this formula is
+the prescribed curl. Charge cancellation is pointwise.
+
+To keep \eqref{eq:momentansatz} positive near vacuum, take
+$\lambda$ a smooth function of $\Theta=\Theta_{\pa O}>0$, equal
+to one for $\Theta\ge1/2$ and to $(1-\log\Theta)^{-6}$ near
+zero. The gas is the set $\Theta>0$. For
+$0<s=1-\dist(y,O)/\delta<1/2$ put $k(r)=K(r e_1)$.
+Then
+\begin{equation}\label{eq:tailcap}
+ c s^6 k(1-s)\le\Theta\le C k(1-s),\qquad
+ |J|\le C k(1-s)/w .
+\end{equation}
+For the lower bound integrate over a ball of radius
+$\delta s^2/16$ centred $\delta s^2/8$ inward from the foot
+of the normal. It lies inside $O$. All distances in kernel units
+are at most $1-s+3s^2/16$. This changes the exponent at $1-s$
+by a bounded amount. The upper bounds follow from monotonicity,
+the area estimate and \eqref{eq:sheets}. Thus $\lambda$ is
+comparable to $s^6$ for small $s$. In the remainder of the
+outer layer $\Theta$ is bounded below by a fixed positive
+constant by the same interior ball argument. We obtain
+\[
+ |a_i|/\mathfrak n\le C\lambda |J|/P\le C/w,\qquad
+ |M'|/\mathfrak n\le C\delta .
+\]
+Choose $w$ sufficiently large, then $\Lambda$ sufficiently
+large. On the common compact support in $u$ the parenthesis in
+\eqref{eq:momentansatz} is at least $\mathfrak n/2$.
+
+The phase cap is uniform since $P/\lambda^5$ is bounded even
+in \eqref{eq:tailcap}. Extension by zero to the exterior is smooth
+at fixed $\Lambda$. Indeed each derivative of the convolution
+defining $\Theta$ is bounded there by $C_{\delta,m}s^{-N_m} k(1-s)$
+for some $N_m$, by differentiating $K$. Thus derivatives of
+$\log\Theta,\lambda,\lambda^{-1}$ grow at most polynomially in
+$s^{-1}$ by the lower bound. Before division by powers of
+$\lambda$, all of $P,T,J$ are smooth, vanish in the exterior,
+and vanish faster than every power of $s$ with all derivatives.
+Apply the product rule on the bounded $u$ support.
+
+Off the layers in the gas $\lambda=1$, $J=0$, $\sigma_\delta=p_*$, and only
+the $O(\delta)$ tensor correction changes the launch. The
+construction of Lemma~\ref{lem:smallstress} leaves any prescribed
+compact subset disjoint from the collars unchanged. This proves
+the theorem.
+\end{proof}
+
+
+\subsection{Continuation with these data}
+
+\begin{theorem}[A pulse supplied by the particles]\label{thm:matched}
+Fix the same settings as in Theorem~\ref{thm:main}. For all
+sufficiently large lengths the data in Theorem~\ref{thm:matcheddata}
+can be chosen to give a ten-second solution of
+Definition~\ref{def:solution} with the modified launch and no
+additional Maxwell source. It satisfies parts \textup{(i)},
+\textup{(iv)} and \textup{(v)} of Theorem~\ref{thm:main},
+the inventory and temperature bounds of
+Proposition~\ref{prop:readings}, and \eqref{eq:bulk} and
+\eqref{eq:force}. The marked tori retain their fields, transforms
+and zero enclosed current. A neighbourhood of the wall stays
+empty and electrically quiet.
+\end{theorem}
+
+\begin{proof}
+Choose $Z_3$ as in Section~\ref{sec:measure} before fixing the
+collars, keeping the latter away from $\overline{Z_3}$.
+In Sections~\ref{sec:compact}--\ref{sec:comparison} there are
+two uses of the exact steps. They determine the limiting plane
+problem and supply a homogeneous comparison in cones away
+from the layers. We check both arguments.
+
+\lead{Translated limits.}
+The free field bound of Lemma~\ref{lem:free} is preserved by
+convolution. Replace $b_\Lambda$ by $b^w_\Lambda$ in
+\eqref{eq:duhamel} and take \eqref{eq:momentansatz} as
+initial particle data. In Proposition~\ref{prop:smooth}
+the spatial support now has distance at most $w+t$ from
+$\Lambda O$. Retain the initial velocity term following
+\eqref{eq:retarded}. It costs $O(t)$, involves only the
+launch momentum ball, and cancels when comparing two limits
+with the same launch. The source, cap and compactness bounds use
+only the uniform phase and momentum bounds, neutrality and
+the Maxwell constraints. At points receding from the layers
+the translated data converge locally along subsequences to
+a radial launch or vacuum with constant field. The
+$O(w/\Lambda)$ correction in the collars disappears.
+
+For translations by points on a face take a convergent
+subsequence of their reference positions. In local coordinates
+the rescaled domains tend to half-spaces. The convolutions
+have fixed radius $w$ in these coordinates, so convolution
+of the fields and indicators with that kernel or any of its
+derivatives gives local uniform convergence. In \eqref{eq:trialpressure} the
+functions $g_\Gamma$ tend to constants. By
+Lemma~\ref{lem:smallstress} the correction to the densities
+from $S$ is at most $C\delta\sigma_\delta/\lambda^5$.
+The edge bound \eqref{eq:tailcap} makes this uniformly small
+and makes the uncorrected profiles uniformly small as
+$\Theta_{\pa O}\to0$. Thus \eqref{eq:momentansatz} converges
+in local $L^2$ to the corresponding plane profile.
+This is smooth, including at its vacuum end by the same
+flatness argument. At $|z|>w$ the data agree with the old
+states, where $z$ increases in the outward normal direction.
+
+\lead{Comparison with a resolved transition.}
+On a circle of length greater than $10(w+S+1)$, where now
+$S=10$, use the limiting profile and its spatial reflection
+at the antipode. Electric field, charge and normal magnetic
+field vanish initially. The bounds for the phase box and
+null energy flux in Proposition~\ref{prop:plane} use only
+uniform bounds on these profiles, with $w$ fixed. Thus the
+plane comparison again gives a radius before the stop. Beyond
+$|z|=w+t$ the old radial histories apply by Lemma~\ref{lem:cone}.
+The free fields are Lipschitz, so in \eqref{eq:star} take
+$E^*=E^P$, $B^*=B^P$ and $R_i^*=0$.
+The initial bound \eqref{eq:var} holds by smoothness,
+compact momentum support and local integrability of $|p|^{-2}$.
+The rest of its proof, including angular dissipation, works
+without a front term. In estimating $H_w$ of
+Proposition~\ref{prop:variation} one now takes $|z|\le w+2S+1$,
+on which $\beta$ still has a positive lower bound.
+
+In Lemma~\ref{lem:compare} the initial discrepancy is again
+zero. The limiting discrepancy is confined to $|z|\le w+t$
+by the cone inequality applied to the limiting data, and there
+is no free wave commutator. The proof of
+Proposition~\ref{prop:identify} therefore gives the same
+identification. Centres receding from both layers have
+homogeneous limits by the same cone inequality. These are
+all translated limits needed for the high momentum estimate
+\eqref{eq:scan} and the first contact argument of
+Theorem~\ref{thm:continuation}. This proves existence with
+the bounds of part \textup{(i)}. The exact energy identity
+uses Proposition~\ref{prop:energy} with $b^w_\Lambda$ at
+time zero.
+
+\lead{Measurements.}
+At fixed large $\Lambda$ a unit ball farther than $w+S+2$
+from both faces sees initial squared error at most
+$C/\Lambda^2$ on its backward enlargement, relative to the
+radial solution with the unchanged static field. Carry this
+initial term in the proof of Lemma~\ref{lem:cone}. On that ball
+at time $t$ the squared $L^2$ error of fields and densities is
+at most $C\e^{Ct}/\Lambda^2$, by lower semicontinuity for
+the densities. One can leave a spare radius and pass to every
+time by weak continuity. Wherever the initial profiles were
+unchanged this gives equality on strict cones. In particular
+the full interior of $\Lambda Z_3$ and a neighbourhood of
+the wall retain the old solutions, as do the marked tori.
+
+Covering the bulk by $O(\Lambda^3)$ such balls costs
+$O(\Lambda)$ in squared norm and hence $O(\Lambda^2)$ in
+$L^1$ by Cauchy--Schwarz. The remaining layer of volume
+$O(\Lambda^2)$ costs $O(\Lambda^2)$ in either estimate by
+boundedness. Thus \eqref{eq:bulk} holds and the stress differs
+in $L^1$ by $O(\ell^2)$ from the equilibrium stress, giving
+\eqref{eq:force}. The same $L^1$ cost holds on every slice
+for all bounded moments, power and source terms by
+Lemma~\ref{lem:box}. It holds also for the clipped, centred
+inventories by the Lipschitz estimate following
+\eqref{eq:directed}. Enlarge the comparison region by one
+cube for this application.
+
+The outer margin of $E_\ell$ eventually contains the whole
+propagation layer. In \eqref{eq:trace} subtract the corresponding
+radial balance. Endpoint errors cost $O(\ell^2)$ in total
+and rate errors $O(\ell^2)$ per second, with no dependence
+on cut perimeter. These signals vanish exactly on the small
+cuts of \eqref{eq:small} and on the outer boundary. The larger
+cuts contain order $\ell^3$ initial particles. This gives
+\eqref{eq:net}. Formula \eqref{eq:gross} still applies on
+the two exact tori. The proof of Proposition~\ref{prop:readings}
+allows the $O(\ell^2)$ cost in addition to the original
+$O(\ell^{8/3})$ margin, since both are $o(\ell^{11/4})$.
+
+Finally let $N^0=n_*\ell^3(|A|+0.9|O\setminus A|)$ and
+compare to the homogeneous totals of Section~\ref{sec:gain}.
+Then $N=N^0+O(\ell^2)$ and
+\[
+ |\mathcal N(t)-\mathcal N^0(t)|+
+ |\mathcal A(t)-\mathcal A^0(t)|\le Ct\ell^2 .
+\]
+Use $17589\mathcal N^0(10)>50\cdot16.398 N^0$ and
+$3500\mathcal N^0(t)-\mathcal A^0(t)\ge0.0111tN^0$.
+This gives \eqref{eq:mainpower} even on arbitrarily short
+prefixes. Angular averaging of \eqref{eq:momentansatz}
+removes both corrections and $\lambda\le1$ only lowers
+the kinetic energy per electron. Thus the same $50N$ keV
+accounting is possible by including the actual preparation
+loss.
+\end{proof}
+
+The pointwise homogeneous diagnostics below apply to this
+preparation only where a strict backward cone lies inside an
+unchanged homogeneous launch region.
+
+\subsection{An initially quartic electric energy}
+
+The matched current makes the initial electric derivative
+zero. We compute the next term in normalized units. Let
+$\mathbb P_{\rm L}$ denote orthogonal projection onto the
+closure of the gradients in $L^2(\R^3)$.
+
+\begin{proposition}\label{prop:quartic}
+At fixed scale the solution of Theorem~\ref{thm:matched}
+satisfies, in $L^2_x$,
+\begin{equation}\label{eq:quartic}
+ J(t)=J(0)+tJ_1+o(t),\qquad
+ (E(t),b(t)-b^w_\Lambda)=-\tfrac12 t^2(J_1,0)+o(t^2).
+\end{equation}
+For every fixed choice of the angular coefficients, including
+all zero, $\|\mathbb P_{\rm L}J_1\|_2^2\ge c_w\Lambda^2$
+for sufficiently large $\Lambda$, with $c_w>0$.
+Thus the electric energy in joules starts as
+$P_*c_0^3 t^4\|J_1\|_2^2/8+o(t^4)$.
+\end{proposition}
+
+\begin{proof}
+\lead{Separate the angular evolution.}
+Write the launch $f_i^0=g_{i,0}+g_{i,1}+g_{i,d}+g_{i,o}$
+in spherical harmonics in $p$, of degrees zero, one, and
+two split into diagonal traceless and off-diagonal terms
+in the axes of \eqref{eq:jumps}. Put
+$g_{i,2}=g_{i,d}+g_{i,o}$.
+Put $B_0=b^w_\Lambda+H_\Lambda$ and
+\[
+ h_i^0=\cC_i(f^0)-v_i\cdot\nabla_x f_i^0
+                  -q_i(v_i\times B_0)\cdot\nabla_p f_i^0 .
+\]
+We first prove
+\begin{equation}\label{eq:angulartrace}
+ f_i(t)=g_{i,0}+\e^{-2\nu_i t}g_{i,1}
+      +\e^{-6\nu_i t}g_{i,2}+t h_i^0+o_{L^2_{x,p}}(t).
+\end{equation}
+The exponential on the linear term matters, since
+$\nu_i g_{i,1}$ need not belong to $L^2$.
+
+Denote the angular regularization parameter by $\gamma$ here.
+At $\beta=\min(1,\sqrt{6\gamma\nu_i})$ the eigenvalues of
+$-G_{\gamma,i}$ on the four summands are
+\[
+ 0,\quad \frac{2(1-\cos\beta)}{3\gamma},\quad
+ \frac{\sin^2\beta}{\gamma},\quad
+ \frac{3-2\cos\beta-\cos(2\beta)}{3\gamma}.
+\]
+Indeed averaging the rotations sends $p_1^2$ to
+$p_1^2\cos^2\beta+|p|^2\sin^2\beta/3$ and $p_1p_2$ to
+$p_1p_2(2\cos\beta+\cos(2\beta))/3$.
+Both quadratic rates tend to $6\nu_i$. For each eigenvalue
+$a_k(r)$, $r=|p|$, one has $r|a_k'|\le C a_k$ a.e.,
+since $r|\beta'|\le3\beta/2$ and the nonzero numerators
+are comparable to $\beta^2$ on $[0,1]$ with derivative
+$O(\beta)$.
+
+For $g_{\gamma,i}(s)=\sum_k\e^{-s a_k}g_{i,k}$ the extra
+derivative multiplier is bounded by $C/r$ uniformly in
+$s,\gamma$. The projections preserve $H^1$ by angular
+orthogonality and $\|g_{i,k}/r\|_2\le2\|\nabla_p g_{i,k}\|_2$
+by Hardy's inequality. Cutting off a small momentum ball and
+then using uniform convergence on annuli gives
+$g_\gamma(s)\to f^0$ strongly in $H^1$ as $s\downarrow0$,
+uniformly in $\gamma$.
+
+For approximation $j$ let
+$\cD_{i,j}=\pa_s+v_i\cdot\nabla_x+Q_{i,j}\cdot\nabla_p$
+with its regularized force $Q_{i,j}$. Then
+$u_j=f_j-g_{\gamma_j}$ starts at zero and satisfies
+\[
+ (\cD_{i,j}-G_{\gamma_j,i})u_{i,j}
+ =h_{i,j}=\cC_i(f_j)-v_i\cdot\nabla_xg_{\gamma_j,i}
+                     -Q_{i,j}\cdot\nabla_p g_{\gamma_j,i}.
+\]
+The right side is uniformly bounded in $L^2$ on a common
+short interval. The square estimate along the regularized
+flows, justified by $H^1$ approximation at fixed $j$, gives
+$\|u_j(s)\|_2\le Cs$ by angular dissipation. It follows that
+\[
+ \lim_{\tau\downarrow0}\limsup_{j\to\infty}
+ \sup_{s\le\tau}\|h_j(s)-h^0\|_2=0 .
+\]
+Indeed Lemma~\ref{lem:box} applies to the reaction term.
+In the same two limits the convolved fields tend locally in
+$L^2$ to their launch values by continuity of the free group
+and the $O(s)$ driven bound in that norm. The uniform field
+cap handles the differentiated differences in $g_{\gamma_j}$,
+and $\nabla_p f^0$ is bounded with compact support.
+
+For any smooth compact $\psi$ supported in a momentum annulus
+subtract $s\psi$ from $u_j$. By \eqref{eq:spinbound} the new
+source differs from $h_j-\psi$ by $O_{L^2}(s)$ uniformly in $j$.
+Hence
+\[
+ \|u_j(t)-t\psi\|_2
+ \le t\big(\|h^0-\psi\|_2+\sup_{s\le t}\|h_j(s)-h^0\|_2+C_\psi t\big).
+\]
+Pass to the weak limit on the slice, using strong convergence
+of $g_{\gamma_j}(t)$ by the eigenvalue formulas. Divide by $t$,
+send $t$ to zero, then approximate $h^0$ in $L^2$ by such
+$\psi$. This proves \eqref{eq:angulartrace}.
+
+For the current moment, the quadratics vanish by parity.
+The dipole difference quotient times $|v_i|$ is bounded by
+$C|g_{i,1}|/r^2$. This is in $L^2_x L^1_p$ by Hardy and
+Cauchy--Schwarz since $1/r$ is locally square integrable.
+Dominated convergence gives
+\begin{equation}\label{eq:currentslope}
+ J_1=\sum_i q_i\int v_i\big(h_i^0-2\nu_i g_{i,1}\big)\,\dd p .
+\end{equation}
+Subtract the stationary Maxwell solution with prescribed
+current $J(0)=\curl b^w_\Lambda$. Duhamel's formula with
+$J(s)-J(0)$ and strong continuity on $(J_1,0)$ give the
+second expansion of \eqref{eq:quartic}.
+
+\lead{The time derivative of the normal current.}
+Consider the vacuum end of a limiting outer plane transition,
+in the outward coordinate $z$. Write $\Theta$ for the
+limiting plasma indicator after convolution and $\sigma$ for
+the pressure. The correction $S$ vanishes in this limit,
+$\Theta'<0$ in the transition and
+$\sigma=c\Theta+O(\Theta^2)$ with $c>0$ by
+\eqref{eq:trialpressure}. The planar calculation gives
+$J(0)\times B_0=\sigma'n$. The gate \eqref{eq:activation}
+is closed near the edge since $\mathfrak n\to0$.
+Set
+\begin{align*}
+ W_i(\lambda)&=\tfrac13\int
+ \frac{|u|^2 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u,\qquad
+ Z(\lambda)=\frac{W_D/2+W_T/2-W_e}{R_0},\\
+ C(\lambda)&=\frac{(A_e/A_D)W_D-W_e}{(A_e/A_D)R_D+R_e}.
+\end{align*}
+In this layer the planar version of \eqref{eq:currentslope} has
+\begin{equation}\label{eq:nonzero}
+ \frac{n\cdot J_1}{q_*}=-(\sigma Z)' + C\sigma' .
+\end{equation}
+Indeed the normal entry of the charge-weighted velocity tensor
+$\sum q_i\int v_i\otimes v_i f_i^0$ is $q_*\sigma Z$.
+The dipoles are tangential, so their angular damping gives
+no normal term. Integration by parts gives the magnetic force
+contribution $\sum q_i^2\int (v_i\times B_0)f_i^0/H_i$,
+using $D_pv_i=(I-v_i\otimes v_i)/H_i$. Substituting $a_D,a_e$
+reduces this to $q_* C J(0)\times B_0$.
+
+As $\Theta\to0$ one has
+$\sigma\lambda'/\sigma'=O(\lambda/(1-\log\Theta))\to0$
+and $\dd Z/\dd\lambda$ is bounded.
+Since $R_i(0)=A_i/m_i$, $W_i(0)=A_i/m_i^2$,
+one gets $C(0)=1/m_D-1/m_e$. Write $s_i=d_i A_i/m_i$.
+The preparation gives $s_D=s_T=7.5$ and $s_e<18.2$,
+the latter by $u_0<25.51$ and $K_e\le34$. Hence
+\[
+ R_0(0)(C(0)-Z(0))=
+ \frac{s_T+s_e}{m_D}-\frac{s_D+s_T}{m_e}-\frac{s_T}{m_T}<0 .
+\]
+Thus $(n\cdot J_1)/(q_*\sigma')$ has a strictly negative
+limit. The normal component is nonconstant since it vanishes
+beyond the edge. This argument uses no lower bound on
+angular scattering.
+
+\lead{Passage to the curved face.}
+The translated $J_1$ converge in distributions along each
+subsequence giving the planar data. Indeed the streaming term
+is a divergence of a bounded moment. The magnetic term uses
+only the same integration by parts, the reaction is locally
+Lipschitz in the phase box and $|v_i|\nu_i=O(r^{-2})$ is
+integrable in momentum at zero. We need no convergence of
+derivatives of $S$.
+
+Pack at least $c\Lambda^2$ disjoint balls of fixed radius
+$2w+2$ centred on the outer face. A maximal packing works
+by the local area bound. If the asserted lower bound failed
+one could find a sequence of such balls with local
+$L^2$ norm of $\mathbb P_{\rm L}J_1$ tending to zero.
+Test against a fixed smooth compactly supported gradient
+in translated coordinates. Its pairing with $J_1$ equals
+that with $\mathbb P_{\rm L}J_1$. Thus the limiting planar
+derivative would have zero divergence there, contrary to
+\eqref{eq:nonzero}. This proves the claim.
+\end{proof}
+
+\subsection{Departure of the magnetic field}
+
+\begin{corollary}\label{cor:magnetic}
+Under the same hypotheses one has
+\[
+ b(t)-b_\Lambda^w=\tfrac16 t^3\curl J_1+o_{H^{-1}}(t^3),
+ \qquad \curl J_1\ne0 .
+\]
+Thus the magnetic field also changes on a set of positive
+volume at each sufficiently small positive time.
+\end{corollary}
+
+\begin{proof}
+The expansion follows by integrating Faraday's law using
+\eqref{eq:quartic}. To see why the coefficient is nonzero,
+go to the \emph{gas} end of a limiting outer transition.
+Here $\Theta\to1$, $\lambda=1$, $\mathfrak n\to0.9$,
+and \eqref{eq:activation} equals one. In this part of the
+transition $J(0)=-\Theta'n\times D\ne0$ is tangential.
+The streaming and Lorentz terms in \eqref{eq:currentslope}
+are normal by the parity computation in \eqref{eq:nonzero}.
+Both the electron and the deuteron dipole currents are
+parallel to $J(0)$ with positive factors, so angular scattering
+can only oppose the current.
+
+The electron source also opposes it. Indeed $D_e^+=0$
+and $\bar K\ge25.5$, hence
+\[
+ \frac{L_c}{\mathfrak n(\bar K-k_-)}
+ \ge\frac{53.5\sqrt{17}}{160.2176634\cdot34}\mathfrak n
+ >0.04\,\mathfrak n,\qquad
+ R_e|a_e|\ge\frac{A_D}{2(m_e+34)}|a_D|>25500|a_D| .
+\]
+The electron contribution has magnitude greater than
+$1000q_*\mathfrak n|a_D|$. The ion reaction current is
+$q_*\int(2v_F-v_D-v_T)\,\dd\lambda$ in the notation of
+\eqref{eq:event}. Simultaneous inversion of the incident
+momenta and birth direction cancels the radial part.
+Using $|2v_F-v_D-v_T|\le2.1$ on the incident window,
+$\int |p|^2 F_D^0=45m_D$, and Lemma~\ref{lem:launchest},
+bounds the remaining magnitude divided by $q_*\mathfrak n|a_D|$
+by
+\[
+ \frac{0.01}4\cdot16.9\cdot2.1\sqrt{45m_D}<830 .
+\]
+Consequently $J_1\cdot J(0)<0$ in this part of the layer.
+Its tangential component vanishes in the adjoining radial gas.
+A planar profile with a nonconstant tangential component has
+nonzero distributional curl. The same translation argument as
+above, now testing against curls in a ball crossing the layer,
+rules out a sequence of large devices with $\curl J_1=0$.
+\end{proof}

@@ -253,13 +253,33 @@ independence assertion for complete histories. The electron
 source \eqref{eq:source} transfers energy through local moments.
 
 \lead{Scope of verification.}
+The formal pulse results refer to the abrupt preparation.
 The survivor-variance comparison, initial profiles and inward
-transfer in Section~\ref{sec:prompt}, finite switch calculation,
-particle expansion \eqref{eq:flight}, normal field
-\eqref{eq:separation} and the directional and time averages in
-Proposition~\ref{prop:blur} are paper arguments. A source check
+transfer in Section~\ref{sec:prompt}, the quadratic remainder
+in \eqref{eq:flight}, moving cuts in \eqref{eq:separation}
+and directional and time averages in Proposition~\ref{prop:blur}
+are paper arguments. The prescribed ramp has the separate
+formal checks in Section~\ref{sec:switch}. The kinetic response
+to that ramp and the full results of Section~\ref{sec:matched}
+are manuscript proofs. The moment construction has algebraic
+checks. The radial identities are
+\matchproof{LayerDipole}{Layer.Radial.dipole},
+\matchproof{LayerPolar}{Layer.Radial.cauchy}
+and \matchproof{LayerQuadrupole}{Layer.Radial.stress}.
+See \matchproof{MatchedStress}{Matched.deviator}
+for the traceless form and
+\matchproof{MatchedTolerance}{Matched.tolerance}
+for one relative smallness allowance under bounds on the
+moment ratios and support radius. A source check
 does not certify the transcription of a theorem into prose or the
 suitability of the model for an experiment.
+
+\lead{Use of generative AI.}
+OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
+and ChatGPT assisted with literature research, mathematical
+development, Lean proof generation, writing and editing.
+Codex also generated the \TeX\ figure code. This revision used
+Codex CLI 0.180.0 on 29 December 2026. Independent review is pending.
 
 \begin{thebibliography}{99}
 \bibitem{AWN}
@@ -336,6 +356,11 @@ Phys. Plasmas \textbf{13} (2006), 032103.
 Z.~S.~Hartwig and Y.~A.~Podpaly,
 \href{https://www-internal.psfc.mit.edu/research/MFEFormulary/files/MFEFormulary.pdf#page=81}{Magnetic Fusion Energy Formulary},
 February 2014 revision, \S9.8, p.~80.
+
+\bibitem{IO}
+P.~Isett and S.-J.~Oh,
+\href{https://arxiv.org/abs/1402.2305}{On nonperiodic Euler flows with H\"older regularity},
+arXiv:1402.2305, Section~11.
 
 \bibitem{JET}
 V.~G.~Kiptily et al.,

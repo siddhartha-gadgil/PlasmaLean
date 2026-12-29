@@ -2,11 +2,11 @@
 
 [Read the printable draft](main.pdf) · [LaTeX source](main.tex) · [Companion article on finite coils and the ideal energy minimum](../finite-coils/)
 
-AI-assisted working draft for review. OpenAI Codex and ChatGPT assisted with research, mathematical development, Lean proof generation and drafting. This revision used Codex CLI 0.180.0 on 29 December 2026. Independent review is pending.
+AI-assisted working draft for review. OpenAI Codex (GPT-6) and ChatGPT assisted with research, mathematical development, Lean proof generation, writing and editing. Codex generated the figure code. This revision used Codex CLI 0.180.0 on 29 December 2026. Independent review is pending.
 
 ## What to check
 
-The main result concerns a particular gated six-population model. Two pressure sheets of a coil-supported magnetic equilibrium are released into the kinetic–Maxwell equations. The discharge starts with zero particle current. A comparison near the sheets gives a momentum bound independent of the spatial enlargement. Causal separation protects the homogeneous reacting regions for ten seconds.
+The main result concerns a particular gated six-population model. Two pressure sheets of a coil-supported magnetic equilibrium are released into the kinetic–Maxwell equations. In the abrupt experiment the discharge starts with zero particle current. A second preparation assigns the current to the particles in smooth layers with zero initial momentum and exact stress balance. A comparison near the sheets gives a momentum bound independent of the spatial enlargement. Causal separation protects the homogeneous reacting regions for ten seconds.
 
 | Question | Reading |
 |---|---|
@@ -15,6 +15,7 @@ The main result concerns a particular gated six-population model. Two pressure s
 | How is the burn certified beyond a rate at the initial temperature? | [Incident windows, depletion and stored fast-ion energy](calibration.tex) |
 | What removes the auxiliary momentum stop? | [Compactness](compactness.tex), [planar solution](sheet.tex), [three-dimensional comparison](comparison.tex) |
 | Which counts and fluxes are measured on the same solutions? | [Spatial estimates, cuts and energy](observations.tex) |
+| How does the initial electric energy depend on the preparation? | [Prescribed release and the cubic law](switch.tex), [smooth current matching and the quartic law](matched.tex) |
 | What is testable, and what changes for a longer pulse? | [Fast helium, local heat extraction, radiation and dilution](physics.tex) |
 | What does a formal statement about a common device give? | [Quantifiers, assumptions and Lean guide](proofs.tex) |
 
@@ -44,6 +45,12 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [9581e5e6](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraphMaxwellPromptTransfer.lean) the signed magnetic energy supplies the electric signal, and [the ballistic limits](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraphRelFirstFluxReadings.lean) are proved by sweeping the initial law across each surface.
 - At [70ba17e5](https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandCompare.lean) the accepted helium count divided by the neutron birth rate is below 4 ms for conversion and above 7 ms for drag at nominal density, with the specified leakage, throughput and calibration. The additive error enters after calibration and scales with the true neutron birth rate. [A single hard band](https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandHard.lean) also separates the predictions. The formal tests use full angular coverage and fixed times. The angular selection and shared exposure arguments in the paper assume isotropic laws and matching weights.
 - At [5617d935](https://github.com/siddhartha-gadgil/PlasmaLean/blob/5617d9358b6a5192564f975b06d52955827cfee2/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandGaussianComparison.lean) the comparison is proved for a centred Gaussian response of standard deviation up to 100 keV in the 500–1300 keV band. This is a synthetic response specification.
+- At [83c79f75](https://github.com/siddhartha-gadgil/PlasmaLean/blob/83c79f753b3ea56b8fdfe48a7c7ad25b2bb3053e/PlasmaLean/Design/CircularMovingGraphRelFirstFluxRadialDerivative.lean) the cumulative signed transfers acquire an exact right derivative for smooth radial momentum tests under the weak balance and a prescribed jump.
+- At [6a72b9a2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6a72b9a2f6c96930332d5568f427b29a36c71bf9/PlasmaLean/Design/CircularMovingGraphMaxwellPromptDelayedRelease.lean) the two prescribed squared-field asymptotics use the mean of the minimum of two release ages.
+- At [ec8cb548](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ec8cb5489c4780f17d819a19d3b1fb26320298a4/PlasmaLean/Design/CircularMovingGraphRelFirstFluxSample.lean) the charge and kinetic transfer inequalities hold on a common short interval for both interfaces of a scaled pulse.
+- At [462bff63](https://github.com/siddhartha-gadgil/PlasmaLean/blob/462bff63371893d3e661182d7e8b6081a900c491/PlasmaLean/Design/CircularMovingGraphRelFirstFluxFixedNormal.lean) interior smooth probes give the initial electric flux derivative on each fixed face at vacuum permittivity.
+- At [63440ac8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/63440ac8b7177a7397942fa22ae10c615ee31df3/PlasmaLean/Design/CircularMovingGraphMaxwellPromptLinearSwitch.lean) a prescribed linear switch gives the cubic coefficient for both field readings on the actual geometry. The kinetic response and matched launch are separate paper proofs.
+- At [07fc54a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRelMatchedTolerance.lean) the matched-launch moment calculation has a relative smallness criterion. The smooth spatial construction, continuation and field laws remain manuscript results.
 
 ## Reproducibility
 
@@ -82,6 +89,13 @@ lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxReadings
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandCompare
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandHard
 lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandGaussianComparison
+lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxRadialDerivative
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptDelayedRelease
+lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxSample
+lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
+lake build PlasmaLean.Design.CircularMovingGraphRelLayerDipole
 ~~~
 
 The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
@@ -103,6 +117,8 @@ for step, p, j in [(Q('.1'), '7.685e12', '3.1e7'), (Q('.9'), '6.917e13', '2.8e8'
     assert abs(field / Q(p) - 1) < Q('0.00006')
     assert Q('.26') * e * density * c * step / 4 > Q(j)
 eps = Q('8.8541878188e-12')
+for step,dE in [(Q('.1'),'3.5e18'),(Q('.9'),'3.16e19')]:
+    assert (Q('.268')-Q('.005'))*e*density*c*step/(4*eps) > Q(dE)
 mu = 1 / (eps * c**2)
 assert (Q('.268')-Q('.1'))**2/(4*Q('.268'))-Q('.005')/4 > Q('.025')
 for step, dE in [(Q('.1'), '1.35e18'), (Q('.9'),'1.22e19')]:
@@ -114,8 +130,17 @@ for step, jump, floor in [(Q('.1'), Q('.03247'), '6.28e10'),
     assert c * jump**2 / (4*mu) > Q(floor)
 assert 1-Q(510,544)**2 < Q('.35')**2
 assert Q(400,1875000) < Q('.015')**2
-assert Q('25.51') * (1 + Q(55,1075)) < Q('26.816')
-assert (Q('.35')*Q('26.816')+Q('.015')*Q('22.5'))/4 < Q('2.44') < 16/Q('6.5')
+assert Q('25.51') * (1 + Q(34,1054)) < Q('26.34')
+assert Q('22.5') + Q('26.34') == Q('48.84')
+# On the matched transition, cold electron resets dominate the ion reaction current.
+mD = Q('3343.5837768e-30') * c**2 / Q('1.602176634e-16')
+me = Q('0.91093837139e-30') * c**2 / Q('1.602176634e-16')
+assert 510 < me < 512 and 1875000 < mD < 1876000
+assert Q('53.5')**2 * 17 > (Q('0.04')*Q('160.2176634')*34)**2
+assert 15*mD/(2*(me+34)) > 25500
+assert (Q('0.01')*Q('16.9')*Q('2.1')/4)**2 * 45*mD < 830**2
+assert (Q('0.04') * 25500) > 1000 > 830
+assert (Q('.35')*Q('26.34')+Q('.015')*Q('22.5'))/4 < Q('2.44') < 16/Q('6.5')
 print('Launch pressure, field flux, charge and kinetic bounds passed.')
 ~~~
 

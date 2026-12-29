@@ -214,13 +214,14 @@ $L^2$ continuity in time extends the bound to every slice.
 Here is the retarded calculation, including the terms we must
 later estimate differently. Write $\mathcal W$ for the Maxwell
 field driven by $J$ alone with zero initial data, before the
-convolution in Maxwell's equation. Since charge and current vanish
-at launch, the wave equations have zero position and velocity data
-and right hand sides
+convolution in Maxwell's equation. The driven waves have zero
+initial position and right hand sides
 \[
  -\nabla\rho-\pa_t J,\qquad \curl J .
 \]
-The actual driven field is $S_h\mathcal W$. For a component of
+The initial velocities are $-J(0)$ and zero respectively.
+Both vanish for the isotropic steps. The actual driven field
+is $S_h\mathcal W$. For a component of
 the wave source the summands are integrals in $p$ of
 $(a(p)\pa_s+b(p)\cdot\nabla_y)f_i$, with smooth bounded
 coefficients on every compact momentum ball. On the backward cone put
@@ -248,6 +249,12 @@ the integral in $p$ and the common factor $1/(4\pi)$, the answer is
                       f_i G_{\delta,i} A\big](s,y,p)\,\dd y .
  \label{eq:retarded}
 \end{align}
+For a launch with $J(0)\ne0$, add the initial velocity term
+$-t\int_{\Sph}J(0,x+t\omega)\,\dd\bar\omega$ to the electric
+wave before $S_h$. Equivalently for its component $k$, with
+$a=-q_i v_{i,k}$, replace $D\cdot\omega$ by
+$D\cdot\omega+a=A$ in the initial integral.
+
 Here the divergence acts on the displayed coefficient, including
 the dependence on $\omega$. We used the particle equation and
 integration by parts in $p$. To justify the formula, first pair

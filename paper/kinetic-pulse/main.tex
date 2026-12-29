@@ -79,6 +79,12 @@
 \newcommand{\transferproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
 \newcommand{\bandproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\gaussproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5617d9358b6a5192564f975b06d52955827cfee2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\derivproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/83c79f753b3ea56b8fdfe48a7c7ad25b2bb3053e/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\mixtureproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6a72b9a2f6c96930332d5568f427b29a36c71bf9/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
+\newcommand{\fluxproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ec8cb5489c4780f17d819a19d3b1fb26320298a4/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\rampproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/63440ac8b7177a7397942fa22ae10c615ee31df3/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
+\newcommand{\normalproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/462bff63371893d3e661182d7e8b6081a900c491/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\matchproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\proofedition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d}{\nom{eefdd08f}}}
 \newcommand{\edition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/99291fb00b251da79b59c5e0668d4c149f3139ad/paper}{\nom{99291fb0}}}
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
@@ -99,10 +105,11 @@
 \author{Vamsi Pritham Pingali}
 \address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India}
 \email{vamsipingali@iisc.ac.in}
-\thanks{AI-assisted working draft for review. OpenAI Codex and ChatGPT
-assisted with research, mathematical development, Lean proof generation
-and drafting. We used Codex CLI 0.180.0 on 29 December 2026
-for this revision. Independent review is pending.}
+\thanks{AI-assisted working draft for review. OpenAI Codex (GPT-6)
+and ChatGPT assisted with research, mathematical development,
+Lean proof generation, writing and editing. Codex generated
+the figure code. See Section~\ref{sec:proofs} for details.
+Independent review is pending.}
 \date{}
 
 \begin{document}
@@ -112,8 +119,13 @@ stellarator equilibrium are removed? The inward electromagnetic
 power exceeds six times the outward kinetic power in the limit
 of short time averages for the isotropic launch studied here.
 Charge separation produces an outward mean normal field on
-both sides of each initial sheet.
-We construct a ten-second weak solution of a six-population
+both sides of each sheet. For a finite linear switch we get
+a local solution whose electric energy starts cubically.
+We also resolve the sheets by smooth particle currents with
+zero net momentum and exact stress balance at launch. The
+electric energy then starts at fourth order.
+For both abrupt and resolved data we construct ten-second
+weak solutions of a six-population
 deuterium--tritium model coupled to Maxwell's equations, with
 angular diffusion at a rate proportional to inverse momentum
 cubed. Comparison with a plane problem at each sheet bounds
@@ -137,6 +149,8 @@ neutron birth history.
 \input{sheet}
 \input{comparison}
 \input{observations}
+\input{switch}
+\input{matched}
 \input{physics}
 \input{proofs}
 \end{document}

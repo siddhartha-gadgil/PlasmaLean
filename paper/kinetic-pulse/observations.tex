@@ -345,11 +345,11 @@ with $w=jK_i$, summed over all six species, is positive and
 bounded above by
 \[
  \frac{j n_* c_0\Delta\eta}{4}
-   (0.35\cdot26.816+0.015\cdot22.5)
+   (0.35\cdot26.34+0.015\cdot22.5)
  < 2.44j n_* c_0\Delta\eta .
 \]
 Indeed only electrons and fuels are present at launch. Their
-mean kinetic energies are bounded by $26.816$ and $22.5$ keV,
+mean kinetic energies are bounded by $26.34$ and $22.5$ keV,
 respectively. Also $K_e\le34$ gives
 $|v_e|\le\sqrt{1-(510/544)^2}<0.35$, and $x_i\le200$ gives
 $|v_i|<0.015$ for either fuel.
@@ -372,8 +372,23 @@ The ballistic calculation for translated launch data gives
 the limits in \transferproof{RelFirstFluxReadings}{Surface.charge_limit}
 and \transferproof{RelFirstFluxReadings}{Surface.kinetic_limit}.
 Both scale as $1/k$ under the dilution in Section~\ref{sec:dilute}.
-Proposition~\ref{prop:flight} justifies passage from those data
-to the fluxes of the coupled dynamics.
+An independent proof from the weak balance partitions momentum
+into small velocity cells and uses a moving test in each.
+Under the capped equation and a compact jump law near the
+surface, \derivproof{FirstFluxRightDerivative}{Surface.transfer_derivative}
+gives the right derivative for smooth tests. For a radial test
+and a nonnegative multiple of the isotropic launch law,
+\derivproof{FirstFluxRadialDerivative}{Surface.launch_derivative}
+evaluates the coefficient. On an actual scaled pulse of
+Section~\ref{sec:dilute}, the two derivatives are
+\fluxproof{FirstFluxSignedTransfer}{FaceLaw.charge_slope}
+and \fluxproof{FirstFluxSignedTransfer}{FaceLaw.energy_slope}.
+On one positive interval the charge averages below zero
+have magnitude exceeding the two bounds after \eqref{eq:firstcharge}
+divided by $k$. Each kinetic energy average from launch is
+positive and below $16j n_* c_0\Delta\eta/(6.5k)$
+(\fluxproof{FirstFluxSample}{FirstFlux.sample}).
+The adjoint proof above also controls the quadratic remainder.
 
 \lead{Electric field across the separation layer.}
 The leading wave \eqref{eq:profile} is tangential. The charge
@@ -428,6 +443,11 @@ $(0.268-0.1)^2/(4\cdot0.268)-0.005/4>0.025$ in the stated layer.
 At vacuum permittivity the limiting slopes exceed
 $1.35\cdot10^{18}$ and $1.22\cdot10^{19}$ $\mathrm{V/(m\,s)}$
 at the inner and outer faces in this range of $z$.
+On the fixed faces $z=0$, \normalproof{FirstFluxFixedNormal}{FirstFlux.fixed_normal}
+gives initial slopes above $3.5\cdot10^{18}/k$ and
+$3.16\cdot10^{19}/k$ in the same units for the diluted pulse
+with $k=a^2\ge1$ at the stipulated vacuum permittivity.
+It uses interior smooth probes and Gauss' law on each slice.
 The limit compares surfaces converging to a face. It gives no
 estimate for a detector at a fixed nonzero distance. The proof
 uses the density jump and bounded fields. It would persist

@@ -29,8 +29,14 @@ acts back on the particles. Here pressure balance forces the
 larger tangential field \emph{outside} the plasma. We compute
 the inward electromagnetic power and outward particle power
 at release. The same calculation works at a contact between
-two plasmas. We keep the abrupt faces. A finite density ramp
-can change the early expansion \cite{GM}.
+two plasmas. A finite density ramp
+can change the early expansion \cite{GM}. Section~\ref{sec:switch}
+distinguishes smoothing the initial data from withdrawing a
+prescribed sheet current over a positive time. In
+Section~\ref{sec:matched} we give a second ten-second launch.
+The particles carry the required current through smooth layers
+and their momentum flux balances the magnetic stress exactly
+at time zero.
 
 For the subsequent burn we prescribe a deuterium--tritium
 channel, angular scattering, conversion of fast helium to ash
@@ -132,6 +138,16 @@ The assertion selects a solution by approximation. It gives neither
 uniqueness among weak solutions nor stability of the reacting
 discharge against arbitrary perturbations. We discuss stronger
 quantifiers for some measurements in Section~\ref{sec:limits}.
+
+\lead{What decides the first wave?}
+Electric energy grows linearly at abrupt release. A prescribed
+linear withdrawal of the sheets gives a cubic start on a short
+time interval (Theorem~\ref{thm:cubic}). Supplying the current
+entirely by particles changes this to a fourth power. The
+magnetic field still changes, even at zero angular diffusion.
+Theorems~\ref{thm:matcheddata} and \ref{thm:matched} and
+Proposition~\ref{prop:quartic} give the preparation, its pulse
+and its early response.
 
 \lead{What does the gain measure?}
 It counts $17589$ keV per accepted event on a stipulated absorbed
