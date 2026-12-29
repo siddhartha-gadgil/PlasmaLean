@@ -1288,6 +1288,7 @@ import PlasmaLean.Design.CircularMovingGraphRelWithdrawalPulse
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSheetFix
 import PlasmaLean.Design.CircularMovingGraphWallFiniteSlipMaterial
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRealize
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalEnergy
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6732,3 +6733,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.source_law
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Valid.dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.energy_pulse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.small_work
