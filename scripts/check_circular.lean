@@ -1341,6 +1341,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedMeasuredTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedSetupPaid
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureJoint
 import PlasmaLean.Design.CircularMovingGraphRelResolvedGrossTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPressureCost
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7032,3 +7033,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.survey
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.survey_scale
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_crossings
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.sharp_stress
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.charged_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.stress_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.pressure_cost
