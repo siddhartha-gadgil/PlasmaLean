@@ -1380,6 +1380,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedContactTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularLine
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitExposureFinite
 import PlasmaLean.Design.CircularMovingGraphRelResolvedDeparturePrompt
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitGyro
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitShieldBall
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7233,3 +7235,11 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.entry_finite
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.exposure_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Departure.microscopic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.momentum_radius
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.electron_radius
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.positive_floor
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.tracking_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.gyro_fit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.GyroFit.metric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.physical_ball
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.geometry_radius
