@@ -1377,6 +1377,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedContactAgreement
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitVisitors
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularPolynomial
 import PlasmaLean.Design.CircularMovingGraphRelResolvedContactTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularLine
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7215,3 +7216,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.slope_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.polynomial_quartic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_contacts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.exists_current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.opposed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.coefficients_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.quartic_off_line
