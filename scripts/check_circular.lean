@@ -1225,6 +1225,7 @@ import PlasmaLean.Design.CircularMovingGraphRelLayerPressure
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchThirdRate
 import PlasmaLean.Design.CircularMovingGraphAxisAuditPrepare
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditIdentify
+import PlasmaLean.Design.CircularMovingGraphAuditFixed
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6439,3 +6440,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.time_tested
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.time_displacement
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.identification
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.fixed_wall_input
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.vessel_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_fixed
