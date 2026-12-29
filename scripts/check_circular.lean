@@ -978,6 +978,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakZoneDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakCommonFamily
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingPathControlRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionConservation
+import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakApertureMeter
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5421,3 +5422,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.static_field
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.integrable
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Gap.Static.rate_spatial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.Sections.RateReadings.aperture
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Aperture.trace
