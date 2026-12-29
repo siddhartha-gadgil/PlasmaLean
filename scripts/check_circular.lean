@@ -992,6 +992,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingItoRecord
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakUncutFamily
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorLaunch
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReducedExamples
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorEulerian
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5484,3 +5485,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Reduced.weighted_no_exit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Reduced.logarithmic
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Reduced.fractional
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.pulse_from_eulerian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.System.realize
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.System.cell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.LocalVelocity.flow
