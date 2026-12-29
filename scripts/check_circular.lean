@@ -1084,6 +1084,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinCubic
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterTransfer
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointLaunchRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity
+import PlasmaLean.Design.CircularMovingGraphRelSpatialCollarTrials
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5797,3 +5798,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Affine.necessary
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Affine.requirement
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Affine.collar_rigid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CollarEnergy.operating
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CollarEnergy.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CollarEnergy.compare_runs
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CollarEnergy.area
