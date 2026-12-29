@@ -3,10 +3,22 @@ Copyright (c) 2026 PlasmaLean contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
-import PlasmaLean.Design.CircularMovingGraphWallCoilMinimum
+import PlasmaLean.Design.CircularMovingGraphAuditPrescribed
+import PlasmaLean.Design.CircularMovingGraphAuditSeed
+import PlasmaLean.Design.CircularMovingGraphSolidAll
 import PlasmaLean.Design.CircularMovingGraphRelSpatialTenSeconds
 import PlasmaLean.Design.CircularMovingGraphRelSpatialStabilityPeakSensorDevice
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossRoundScenarios
+import PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes
+import PlasmaLean.Design.CircularMovingGraphWindingLimit
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEndpointTrial
+import PlasmaLean.Design.CircularMovingGraphRelMatchedDevice
+import PlasmaLean.Design.CircularMovingGraphRelMatchedKernelRegular
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalPulse
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSheetFix
+import PlasmaLean.Design.CircularMovingGraphWallFiniteSlipMaterial
+import PlasmaLean.Design.CircularMovingGraphRelMatchedRealize
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -15,12 +27,12 @@ Local article audit. The sets below count project declarations reachable
 through types and values, not lines of proof or independently verified
 physical assumptions. The axiom test also traverses external dependencies.
 Run with `lake env lean scripts/circular/check_articles.lean` after building
-the four imported modules.
+the imported modules.
 -/
 open Lean Elab Command
 open PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
 
-#check coil_wall_minimum
+#check coil_wall_prescribed
 #check ten_second_device
 #check ten_second_uncut_readings
 #check ten_second_round_scenarios
@@ -28,12 +40,22 @@ open PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  let a := #[``coil_wall_minimum]
+  let a := #[``coil_wall_prescribed, ``AxisAudit.reference_curve, ``AxisAudit.frequencies,
+    ``AxisAudit.Pair.headline, ``AxisAudit.persistent, ``Solid.enclosing, ``Solid.angled,
+    ``Solid.reference_pair, ``WallL2.all_traces, ``WallPath.Nonlinear.Audit.lift_free,
+    ``WallLinear.Audit.intrinsic_domain, ``WallLinear.Stress.stable, ``WallLinear.Stress.sharp_time,
+    ``WallLinear.Stress.cauchy, ``WallLinear.Stress.time_tensors, ``WallLinear.Stress.sheets,
+    ``AxisAudit.oriented_persistent, ``AxisAudit.CenteredPair.slopes, ``Winding.thick, ``Winding.thin_limit,
+    ``WallPath.Nonlinear.Endpoint.radius, ``WallPath.Nonlinear.Endpoint.Candidate.preserved,
+    ``WallPath.Nonlinear.Endpoint.Candidate.mass,
+    ``WallPath.Nonlinear.Audit.sheet_fix, ``WallPath.Nonlinear.Slip.cells, ``WallPath.Nonlinear.Slip.trials, ``WallPath.Nonlinear.Slip.compose]
   let b := #[``ten_second_device, ``ten_second_uncut_readings, ``ten_second_round_scenarios]
+  let extra := #[``Matched.matched_device, ``Matched.Mollifier.regular, ``Matched.Mollifier.realize,
+    ``Withdrawal.full_pulse]
   let project := fun (n : Name) => match env.getModuleIdxFor? n with
     | none => false
     | some i => (`PlasmaLean).isPrefixOf env.allImportedModuleNames[i.toNat]!
-  for n in a ++ b do
+  for n in a ++ b ++ extra do
     let .some (.thmInfo _) := env.find? n | throwError "{n} is not a theorem"
     let axioms ← collectAxioms n
     for ax in axioms do
@@ -55,7 +77,9 @@ run_cmd do
     return (visited, modules.size)
   let (left, lm) ← collect a
   let (right, rm) ← collect b
+  let (broad, bm) ← collect (b ++ extra)
   let overlap := left.toList.countP right.contains
   logInfo m!"Coils and ideal stability: {left.size} declarations across {lm} modules"
   logInfo m!"Ten-second pulse, readings and scenarios: {right.size} declarations across {rm} modules"
   logInfo m!"Shared declarations: {overlap}"
+  logInfo m!"Pulse including additional launch and heat results: {broad.size} declarations across {bm} modules"
