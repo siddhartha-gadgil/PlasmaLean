@@ -1191,6 +1191,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptPulse
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragAbsolute
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAlignmentVisible
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptVessel
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6279,3 +6280,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.outer_visible_translation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.inner_visible_translation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.hidden_rotation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.electric_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.induction_integral
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.read_difference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.energy_pair
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.first_wave_si
