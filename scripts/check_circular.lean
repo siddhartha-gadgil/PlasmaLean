@@ -1123,6 +1123,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorCohomSlope
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartWork
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAll
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDilutePerformance
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchSpinRigid
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5949,3 +5950,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.limits
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.density_time
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.clock_total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Similar.rigid_collar
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Similar.rigid_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Similar.rigid_pressure
