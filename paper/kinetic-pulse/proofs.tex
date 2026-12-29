@@ -258,13 +258,14 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/47971b8ca555ab84f062181dcfc06c61ce75421d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
-Both launches have formal ten-second existence results. The
-statements about bulk measurements, gain and transport in the
-formal common-device theorem use abrupt release. For the
-smooth preparation the corresponding estimates use the
-measurement argument in Section~\ref{sec:matched}.
+Both preparations have formal ten-second solutions with
+physical readings and exact protected tori. For the smooth
+launch the formal proofs include \eqref{eq:matchedcost} and
+the preparation budget. The deductions of gain, transport
+and temperature bounds for this launch use the argument
+in Section~\ref{sec:matched}.
 The initial profiles and inward transfer in Section~\ref{sec:prompt},
 the quadratic remainder in \eqref{eq:flight}, moving cuts in
 \eqref{eq:separation}, directional and time averages in
@@ -389,19 +390,53 @@ give the prescribed smooth density and magnetic self-field
 almost everywhere as the actual Cauchy data.
 
 The outer window $s(1+F^2-|p|^2)$ is one throughout the occupied
-ball. The fast window is precisely $\chi$ of \eqref{eq:source}.
-Thus \smoothproof{GateRaw}{Sensors.raw_eq} and
-\smoothproof{RetardedWhole}{GlobalDynamics.whole} give the six
-equations without the auxiliary window. In
-\smoothproof{ResolvedSolution}{Resolved.Solution} the energy
-balances use a continuous particle energy and include the total
-field with the winding. For the inverse-cube rates,
-\smoothproof{ResolvedTraces}{Solution.every} yields
-\smoothproof{EveryData}{Every.Traces} for this same solution.
-The kinetic identity then holds at every endpoint including
-$0$ and $10$. The short-time expansion \eqref{eq:quartic} and
-the surface limits \eqref{eq:quarticsurface} are manuscript
-arguments.
+ball. The fast window is $\chi$ of \eqref{eq:source}.
+See \smoothproof{GateRaw}{Sensors.raw_eq},
+\smoothproof{ResolvedTraces}{Solution.every} and
+\smoothproof{EveryData}{Every.Traces} for the full rates and
+traces through both endpoints.
+
+\lead{Measurements of the smooth pulse.}
+\smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
+uses sufficiently thin reference collars and the same order
+of choices. It fixes the field bound and phase comparison
+constant before $w$. In
+\smoothproof{ResolvedMeasuredFields}{exact_measurements}
+the pointwise fields equal the launch readings at time zero
+and throughout the protected set. For the same trace,
+\smoothproof{ResolvedMeasuredTen}{Measured.laws} combines
+\smoothproof{ResolvedSix}{Measurement.six} with the
+Gauss constraint, energy balance and both physical transforms.
+The SI equations in the vessel use smooth momentum tests
+and smooth spatial tests supported compactly in the vessel.
+The same six populations determine the source powers.
+The energy balance in
+\smoothproof{ResolvedConservation}{Measurement.energy} uses
+normalized variables and holds both with and without the
+stationary winding field in the field energy.
+
+\smoothproof{ResolvedPreserved}{BalancedPulse.Preserved}
+specifies the two homogeneous regions with their exact
+charged stress, pointwise fields and magnetic lines at each
+time. See \smoothproof{ResolvedPreservedTen}{ten_second_preserved}
+and \smoothproof{ResolvedLines}{field_lines}.
+The all-time local estimate
+\smoothproof{MatchedMeasureClosed}{Benchmark.closed_unit}
+leads to \smoothproof{MatchedMeasureUniform}{Radials.uniform}
+for the six species. The simultaneous field estimates in
+\smoothproof{MatchedMeasureJoint}{Radials.joint} refer to the
+initial smooth self-field. Adding the common winding leaves
+the difference unchanged.
+
+The six launch inventories and local kinetic bound are in
+\smoothproof{ResolvedSetupTraces}{Setup.readings}. Together with
+\smoothproof{ResolvedSetupFloor}{Setup.integrated_floor}
+they give the positive energy budget in joules for the
+same trace by \smoothproof{ResolvedSetupPaid}{Setup.paid}.
+\smoothproof{ResolvedSetupPaid}{Budget.calibrated} converts a
+given normalized yield to the ratio charging the full allowance.
+The short-time expansion \eqref{eq:quartic} and the surface
+limits \eqref{eq:quarticsurface} are manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)

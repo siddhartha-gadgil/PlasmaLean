@@ -375,8 +375,22 @@ with the modified launch and no additional Maxwell source. It satisfies parts \t
 the inventory and temperature bounds of
 Proposition~\ref{prop:readings}, and \eqref{eq:bulk} and
 \eqref{eq:force}. The marked tori retain their fields, transforms
-and zero enclosed current. A neighbourhood of the wall stays
-empty and electrically quiet.
+and zero enclosed current. At each fixed time the magnetic
+lines starting inside either torus are unique and stay
+inside it in both directions. A neighbourhood of the wall
+stays empty and electrically quiet.
+
+Write $\bar f_\Lambda$ for the two homogeneous burns on
+$\Lambda A$ and $\Lambda(O\setminus A)$, extended by zero,
+and $\Delta U=(E,b-b^w_\Lambda)$. In normalized variables,
+with the phase norm summed over all six populations,
+\begin{equation}\label{eq:matchedcost}
+ \sup_{0\le t\le10}\left(
+ \|f(t)-\bar f_\Lambda(t)\|_{L^1_{x,p}}
+ +\|\Delta U(t)\|_{L^1_x}+\|\Delta U(t)\|_{L^2_x}^2\right)
+ \le C(w+14)\Lambda^2 .
+\end{equation}
+Here $C$ is independent of both $w$ and $\Lambda$.
 \end{theorem}
 
 \begin{proof}
@@ -503,26 +517,54 @@ parameters as in that theorem. This proves part \textup{(i)},
 including Proposition~\ref{prop:energy} for the new launch.
 
 \lead{Measurements.}
-At fixed large $\Lambda$ a unit ball farther than $w+S+2$
-from both faces sees initial squared error at most
-$C/\Lambda^2$ on its backward enlargement, relative to the
-radial solution with the unchanged static field. Carry this
-initial term in the proof of Lemma~\ref{lem:cone}. On that ball
-at time $t$ the squared $L^2$ error of fields and densities is
-at most $C\e^{Ct}/\Lambda^2$, by lower semicontinuity for
-the densities. One can leave a spare radius and pass to every
-time by weak continuity. Wherever the initial profiles were
-unchanged this gives equality on strict cones. In particular
-the full interior of $\Lambda Z_3$ and a neighbourhood of
-the wall retain the old solutions, as do the marked tori.
+Write $\Sigma=\pa A\cup\pa O$. On a unit ball centred
+farther than $w+13$ from $\Lambda\Sigma$ compare with the
+appropriate homogeneous solution and the stationary field.
+The initial squared $L^2$ error on the concentric ball of
+radius $12$ is $O((w/\Lambda)^2)$ by
+Theorem~\ref{thm:matcheddata}. Keep this term in
+Lemma~\ref{lem:cone}. The launch curl vanishes here, so the
+same bound, times $C\e^{Ct}$, holds on the unit ball up to
+$t=10$. The radii leave room for the regularization.
+Lower semicontinuity gives the density estimate initially
+for almost every time in the limit. At any remaining time
+take nearby good times and use continuity of the pairings
+on compact tests and weak lower semicontinuity on the common
+momentum ball. The fields are continuous in $L^2_x$.
 
-Covering the bulk by $O(\Lambda^3)$ such balls costs
-$O(\Lambda)$ in squared norm and hence $O(\Lambda^2)$ in
-$L^1$ by Cauchy--Schwarz. The remaining layer of volume
-$O(\Lambda^2)$ costs $O(\Lambda^2)$ in either estimate by
-boundedness. Thus \eqref{eq:bulk} holds and the stress differs
-in $L^1$ by $O(\ell^2)$ from the equilibrium stress, giving
-\eqref{eq:force}. The same $L^1$ cost holds on every slice
+If $\mathcal G$ denotes the open reference collars supporting
+the stress correction, the initial error is zero away from
+\[
+ \Lambda\overline{\mathcal G}
+ \ \cup\ \{x:\dist(x,\Lambda\Sigma)\le w\}.
+\]
+Outside the closed $23$-neighbourhood of this set, a countable
+cover by comparison balls gives $f=\bar f_\Lambda$ and
+$\Delta U=0$ almost everywhere on each slice. Choose these
+representatives there. This open set contains $\Lambda\overline{Z_3}$
+and a neighbourhood of the wall for large $\Lambda$.
+Inside the vessel the field there is current free and the
+charged stress is the constant isotropic reference stress in
+each gas region. At each frozen time the field is smooth on
+a neighbourhood of both closed marked regions. Tangency
+and uniqueness prevent crossings of their boundaries.
+Compactness gives continuation of each interior field line
+in both directions.
+
+Both differences in \eqref{eq:matchedcost} are supported
+in a ball of radius $O(\Lambda)$ by finite propagation.
+Cover the part at distance greater than $w+14$ from the scaled
+faces by $O(\Lambda^3)$ comparison balls. Summing costs $O(w^2\Lambda)$
+in squared norm and hence $O(w\Lambda^2)$ in $L^1$ by
+Cauchy--Schwarz. The remaining tube has volume
+$O((w+14)\Lambda^2)$, and the densities and fields are bounded
+independently of both scales. Since $w\le\Lambda$, this proves
+\eqref{eq:matchedcost}.
+
+Fixing $w$ now gives \eqref{eq:bulk} by the moment bounds
+and constancy of the reference charged stress. The total
+stress differs in $L^1$ by $O(\ell^2)$ from the equilibrium
+stress, giving \eqref{eq:force}. The same $L^1$ cost holds
 for all bounded moments, power and source terms by
 Lemma~\ref{lem:box}. It holds also for the clipped, centred
 inventories by the Lipschitz estimate following
@@ -551,11 +593,22 @@ Then $N=N^0+O(\ell^2)$ and
 Use $17589\mathcal N^0(10)>50\cdot16.398 N^0$ and
 $3500\mathcal N^0(t)-\mathcal A^0(t)\ge0.0111tN^0$.
 This gives \eqref{eq:mainpower} even on arbitrarily short
-prefixes. Angular averaging of \eqref{eq:momentansatz}
-removes both corrections and $\lambda\le1$ only lowers
-the kinetic energy per electron. Thus the same $50N$ keV
-accounting is possible by including the actual preparation
-loss.
+prefixes. To check the denominator directly, put
+$\mathcal K_0(x)=\sum_i\int K_i(p)f_i(0,x,p)\,\dd p$.
+Angular averaging in \eqref{eq:momentansatz} kills the dipole
+and trace-free quadratic term at each radius. Thus at launch
+$n_D=n_T=n_e/2$ and
+\[
+ \tfrac12\operatorname{tr}\Pi(f(0))\le\mathcal K_0
+  =n_e\sum_{i=D,T,e}d_i\int K_i(\lambda u) F_i^0(u)\,\dd u
+  \le48.84 n_e
+\]
+by \eqref{eq:three}, $\lambda\le1$ and
+Section~\ref{sec:calibration}. The lower bound integrates to
+at least $21.6\Lambda^3|O|$ since convolution preserves mass.
+The allowance $P_*(50n_e-\mathcal K_0)$ in joules per cubic
+metre is nonnegative everywhere. Assigning it to preparation
+loss makes the integrated input exactly $50jN$ joules.
 \end{proof}
 
 The pointwise homogeneous diagnostics below apply to this
