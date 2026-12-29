@@ -1016,6 +1016,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorExistence
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyFamilyUnique
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyFamilyTheorem
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorFamilyContinuous
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5568,3 +5569,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.interior_pulses
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_motion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Symmetric.wellposed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.MHD.continuous_branch
