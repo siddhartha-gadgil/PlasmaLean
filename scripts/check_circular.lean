@@ -1354,6 +1354,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularProfile
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatAccount
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetQuartic
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularSupport
+import PlasmaLean.Design.CircularMovingGraphRelResolvedExitTen
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7103,3 +7104,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_ball
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_sign
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.piece_smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_exits
