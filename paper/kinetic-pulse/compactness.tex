@@ -1,0 +1,445 @@
+\section{Approximation and compactness at fixed momentum}
+\label{sec:compact}
+
+From now on $S=10$. Use $C$ for finite constants which may
+change at each occurrence. Dependence on fixed model data, time
+and geometry is understood. We use $C_L$ when dependence on the
+trial momentum radius $L$ matters. Choose $P_0>1$ so that the
+launch, all \emph{positive} source outputs and all intrinsic
+reaction and transfer windows lie in $|p|<P_0$. This can be
+done before $L$ is chosen. A factor multiplying an existing
+particle density need not have compact support.
+
+\subsection{Bounds for the local map}
+
+\begin{lemma}\label{lem:box}
+On the nonnegative phase box $f_i\le M$ with $|p|\le L$, the
+map \eqref{eq:source} is Lipschitz in $L^1_p,L^2_p,L^\infty_p$
+with constants depending on $M,L$. It has nonnegative gains
+and bounded nonnegative loss coefficients. The gains have
+bounds independent of $L$ and of the nonfuel phase bounds when
+both fuels are bounded by a fixed $M_0$. For $0<\epsilon\le1$
+the $L^1$ estimate also holds, uniformly in $\epsilon$, with
+weights
+\[
+ w_i(p)=
+ \begin{cases}(\epsilon^2+|p|^2)^{-1}&\alpha_i>0,\\
+ 1&\alpha_i=0 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+On the support of the gate $n_e\ge0.6$, $n_c\le4$ and the
+two denominators involving $\bar K$ are separated from zero.
+All scalar rates depend Lipschitz continuously on the indicated
+moments there. They can be extended using clipped denominators
+outside the support, leaving the gated operator unchanged.
+In the fixed ball the moments have bounded kernels, except for
+the bilinear terms, which satisfy the same difference bound by
+expanding the product. The fuel loss multipliers depend on
+$\int\kappa(p_D,p_T) f_i(p_i)\,\dd p_i$ and are bounded in sup
+norm by the corresponding $L^1$ cost. Use Lemma~\ref{lem:products}
+for the gains.
+
+For uniform gain bounds use $3\int\chi f_F\le12$ and
+$3\int\chi K_F f_F\le12\cdot7000$ on the gate. There the
+radiation is bounded by \eqref{eq:activation}. All reaction
+powers use only capped fuels in the incident window. Thus both
+electron gains are bounded multiples of fixed profiles. For the
+weighted estimate the weights are bounded below on the common
+ball. The fixed profiles and the phase box have uniformly
+bounded weighted mass since $|p|^{-2}$ is locally integrable.
+The daughter outputs avoid zero. Only the product of a bounded
+loss coefficient with a density difference uses the input weight
+directly. These observations prove all the assertions.
+\end{proof}
+
+\subsection{Coupled regularizations}
+
+Let $S_h$ denote spatial convolution by a nonnegative even smooth
+kernel $k_h$ of mass one supported in a ball of radius $h\le1$.
+In \eqref{eq:maxwell} use $S_hJ$, and in the force use
+$E^h=S_hE$, $B^h=S_h(b+H_\Lambda)$. Leave the initial field
+unchanged. For $\delta>0$ replace $\nu_i\Delta_\omega$ by
+\begin{equation}\label{eq:jumps}
+ G_{\delta,i}=\frac{1}{\delta}\left(
+ \frac16\sum_{j=1}^3\sum_{\pm} T_{j,\pm\beta_i}-1\right),
+ \qquad \beta_i(r)=\min\{1,\sqrt{6\delta\nu_i(r)}\}.
+\end{equation}
+Here $T_{j,\gamma}$ composes a function with rotation about
+$e_j$ by $\gamma$. Each radial rotation preserves Lebesgue
+measure and all radial tests. Opposite signs give self-adjointness.
+For any compact momentum ball and $C^2$ function $\phi$,
+\begin{equation}\label{eq:spinbound}
+ |G_{\delta,i}\phi|\le C\|\phi\|_{C^2}\nu_i(r)(r+r^2).
+\end{equation}
+Taylor's formula along the rotation proves this, and also
+uniform convergence to $\nu_i\Delta_\omega\phi$ on compact
+annuli. For real $u$ and a bounded radial weight $w$ we have
+\[
+ -12\delta\int w^2uG_{\delta,i}u
+ =\sum_{j,\pm}\|w(T_{j,\pm\beta_i}u-u)\|_2^2 .
+\]
+
+\begin{proposition}\label{prop:smooth}
+For fixed $\Lambda,h,\delta$ the regularized problem has a
+nonnegative solution on $[0,S]$. The particles are continuous
+into $L^1_{x,p}$ and the field is continuous into $L^2_x$.
+If $M_0$ bounds the initial densities, there is $C_0$ independent
+of $\Lambda,h,\delta$ such that
+\begin{align}
+ f_D,f_T&\le M_0,\qquad f_i(t)\le M_0+C_0t,\notag\\
+ \supp_x f(t)&\subset\{x:\dist(x,\Lambda O)\le t\},\notag\\
+ \supp_p f(t)&\subset\{|p|\le P(t)\},\qquad
+ P(t)=P_0+q_{\max}\int_0^t\|E^h(s)\|_\infty\,\dd s ,
+ \label{eq:radialbound}
+\end{align}
+where $q_{\max}=\max|q_i|$. The electric constraint is
+$\dv E=S_h\rho$ and the energy law \eqref{eq:energy} holds
+for the field $b$.
+\end{proposition}
+\begin{proof}
+First prescribe a continuous $L^2$ field history. Spatial
+convolution gives a bounded force with bounded spatial derivatives
+on bounded sets of histories. The transport flow preserves phase
+volume. Indeed $v_i$ is a gradient and
+$\dv_p(v_i\times B^h)=0$. Speeds are below one and only $E^h$
+can change $|p|$ in flight.
+
+Solve the integral equation along this flow. For precision, on
+a bounded ball of trial histories use the common momentum
+allowance from \eqref{eq:radialbound}. Extend the local law
+by clipping the input densities to the proposed box and using
+only this momentum ball for the moments. Add a constant
+multiple $\lambda f$ to the collision term and subtract it in
+the transport semigroup. Choose $\lambda$ at least the largest
+loss coefficient on the box. On that box the shifted gain is
+nonnegative, bounded for the fuels by $\lambda M_0$, and for
+each other population by $\lambda(M_0+C_0t)+C_0$.
+Choose $C_0$ using Lemma~\ref{lem:box}. Apply the shift to
+the clipped densities in the gain. Include the average in
+\eqref{eq:jumps} in the gain and add $\delta^{-1}$ to the
+loss. The same inequalities hold with the enlarged $\lambda$.
+The Duhamel map preserves the box since the affine upper bound
+has derivative $C_0$. It is a contraction in $C_tL^1$ on short
+intervals by Lemma~\ref{lem:box} and the isometries. Iterate
+to $S$. The support bounds follow in the iterations because
+the sources are local, vanish on empty cells and create momenta
+only in the fixed ball. This removes the clipping. Each angular
+step preserves radius.
+
+The output is continuous in $C_tL^1$ as the prescribed field
+varies in $C_tL^2$. To see this first transport a continuous
+compactly supported function. The flow and its inverse converge
+uniformly on compact sets by the ordinary differential equation.
+For general $L^1$ data use density and isometry, then apply the
+integral inequality for the difference of the two mild equations.
+
+Feed the output current into \eqref{eq:duhamel} with $S_h$.
+Charge continuity follows by testing the particle equation
+using $\sum q_i\int\cC_i=0$. Total charged number is
+nonincreasing by Lemma~\ref{lem:accounts}. Consequently
+\[
+ \|S_hJ(t)\|_{H^1}\le q_{\max}\|k_h\|_{H^1}
+                   \sum_{\mathcal I_c}\iint f_i(0).
+\]
+This bound is independent of the trial field. The Maxwell map
+therefore preserves a sufficiently large closed ball of histories
+and is continuous there. Its driven part has bounded $H^1$ norm
+and time derivative bounded in $L^2$ by the equations. It is
+supported in a fixed larger ball by finite propagation. Rellich
+compactness and equicontinuity give compactness of the map,
+as its free part is the same for every trial. Schauder's theorem
+gives a fixed point. Divergence of the Maxwell equation and
+the neutral launch give $\dv E=S_h\rho$.
+
+In the energy proof the two work terms cancel since
+$\int E\cdot S_hJ=\int S_hE\cdot J$. This proves the last claim.
+At fixed $h$ it gives a finite momentum bound through
+$\|E^h\|_\infty\le\|k_h\|_2\|E\|_2$. This estimate deteriorates
+as $h$ decreases.
+\end{proof}
+
+Fix $L>P_0$. Stop the approximants at the first $P(t)=L$ or
+at $S$, whichever comes first. In statements about sequences
+we let the two regularizations tend to zero and take a subsequence
+of stopping times converging to $S_0$. A \emph{strict prefix}
+is $[0,T]$ with $T<S_0$.
+
+\subsection{The two free waves}\label{sec:free}
+
+We record a bound which uses the geometry at the scale of a
+backward light cone. It is uniform in the sheet curvature after
+dilation and does not require continuity through the wave front.
+
+\begin{lemma}\label{lem:free}
+For all sufficiently large $\Lambda$ the free field
+$\mathcal U(t)(0,b_\Lambda)$ is bounded by a common constant on
+$[0,S]$, also after convolution with $k_h$.
+\end{lemma}
+\begin{proof}
+The electric wave is the retarded spherical mean of
+$\curl b_\Lambda$ with kernel
+$\delta(|x-y|-t)/(4\pi t)$. The magnetic wave is
+$\pa_t(t\int_{\Sph} b_\Lambda(x+t\omega)\,\dd\bar\omega)$,
+where the probability integral is the average over the sphere.
+Differentiating in distributions gives a bounded mean and the
+same wave kernel acting on directional derivatives of the
+initial field. The latter have a regular part, bounded near each
+sheet, and a surface measure with bounded density. Away from
+both sheets $b_\Lambda$ is locally stationary for as long as
+the backward cone misses them. Thus it suffices to bound
+\[
+ t^{-1}\int_{\Lambda\Gamma}\delta(|x-y|-t)\,\dd S_y
+\]
+as a density in $0<t\le S$ uniformly for either face.
+
+If the ball meets a face, choose a nearest point as origin and
+write $x$ on its normal at height $z$, $|z|\le S$. In tangent
+polar coordinates the face is $(r\eta,g(r\eta))$ with
+$|g|\le Cr^2/\Lambda$ and $|\nabla g|\le Cr/\Lambda$.
+One chart suffices since the embedded tubular radius grows
+linearly. The squared distance
+$r^2+(g(r\eta)-z)^2$ has radial derivative $2r+O_S(r/\Lambda)$.
+The area element is bounded by $Cr\,\dd r\,\dd\eta$.
+Changing to squared distance therefore gives a bounded
+density even at tangency. Passing to distance supplies the
+factor $2t$ which cancels the apparent singularity.
+The distributional estimate gives an essential bound. The
+$L^2$ continuity in time extends the bound to every slice.
+\end{proof}
+
+\subsection{Fields driven by the particles}
+
+Here is the retarded calculation, including the terms we must
+later estimate differently. Write $\mathcal W$ for the Maxwell
+field driven by $J$ alone with zero initial data, before the
+convolution in Maxwell's equation. Since charge and current vanish
+at launch, the wave equations have zero position and velocity data
+and right hand sides
+\[
+ -\nabla\rho-\pa_t J,\qquad \curl J .
+\]
+The actual driven field is $S_h\mathcal W$. For a component of
+the wave source the summands are integrals in $p$ of
+$(a(p)\pa_s+b(p)\cdot\nabla_y)f_i$, with smooth bounded
+coefficients on every compact momentum ball. On the backward cone put
+\[
+ R=|y-x|,\quad \omega=(y-x)/R,\quad s=t-R,\quad
+ T_j=\pa_{y_j}-\omega_j\pa_s .
+\]
+With $v=v_i$ let
+\[
+ A=\frac{a+b\cdot\omega}{1+v\cdot\omega},\qquad D=b-Av .
+\]
+Then
+\begin{equation}\label{eq:lightsplit}
+ a\pa_s+b\cdot\nabla_y=A(\pa_s+v\cdot\nabla_y)+D\cdot T .
+\end{equation}
+The denominator is at least $1-v_L>0$ where
+$v_L=\max_{i,|p|\le L}|v_i(p)|$. Integrate the second term
+in $y$ along the cone. For a single summand, suppressing
+the integral in $p$ and the common factor $1/(4\pi)$, the answer is
+\begin{align}
+ &\int_{R=t} \frac{D\cdot\omega}{t}f_i(0,y,p)\,\dd S_y
+      -\int_{R<t}\dv_y(D/R) f_i(s,y,p)\,\dd y \notag\\
+ &\quad+\int_{R<t}\frac{1}{R}\big[
+      A\cC_i(f)+ f_i\,q_i(E^h+v_i\times B^h)\cdot\nabla_p A+
+                      f_i G_{\delta,i} A\big](s,y,p)\,\dd y .
+ \label{eq:retarded}
+\end{align}
+Here the divergence acts on the displayed coefficient, including
+the dependence on $\omega$. We used the particle equation and
+integration by parts in $p$. To justify the formula, first pair
+with a smooth compact test of the vertex $(t,x)$ and change the
+order of integration. The transport derivatives then fall on
+smooth tests away from $R=0$. Cut out $R<d$ and let $d\downarrow0$.
+The extra surface term costs $O_L(d)$ and the integrals are
+absolutely convergent after vertex integration. This proves
+\eqref{eq:retarded} for almost every vertex by Fubini. It also
+proves the formula with the angular limit operator and the limiting
+fields for any compactly supported in momentum weak solution with
+bounded fields on the relevant cylinder.
+
+\begin{lemma}\label{lem:cap}
+Up to the stop the fields, including their spatial observations,
+are bounded by $C_L$ independently of $h,\delta$ and large
+$\Lambda$. In particular $S_0>0$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:retarded} the initial term costs $C_Lt$ after
+integrating in momentum. The divergence term costs $C_L/R^2$
+in the integrand. In the last line the angular term can be
+bounded using \eqref{eq:spinbound} by $C_L(1+|p|^{-2})f_i/R$.
+The reaction has bounded momentum integral by Lemma~\ref{lem:box}.
+For $Y(t)=\|E^h(t)\|_\infty+\|B^h(t)\|_\infty$ we get
+\begin{equation}\label{eq:capbound}
+ \|\mathcal W(t)\|_\infty
+       \le C_L+C_L\int_0^t(t-s)Y(s)\,\dd s .
+\end{equation}
+Each convolution preserves sup bounds. Add
+Lemma~\ref{lem:free} and the bounded static field. Gronwall's
+inequality gives the claim first almost everywhere and then
+on each slice by continuity into local $L^2$. Positivity of the
+limiting time follows from \eqref{eq:radialbound}.
+\end{proof}
+
+\subsection{Compactness on cylinders}\label{sec:averaging}
+
+\begin{proposition}\label{prop:compact}
+On strict prefixes take a sequence either at fixed $\Lambda$
+or at $\Lambda_j\to\infty$ with arbitrary translations in
+space. There is a subsequence on which the following hold locally.
+\begin{enumerate}
+\item The phase densities converge weakly star in $L^\infty$,
+and the integrals against each continuous compact momentum
+test converge strongly in $L^2_{t,x}$.
+\item The dynamical fields converge strongly in $C_tL^2_x$ on
+compact spatial sets. The observed fields converge to the same
+limits after the corresponding static magnetic field is added.
+\item The limits satisfy \eqref{eq:maxwell} and \eqref{eq:weak}
+with the limiting launch and with bounded, compactly supported
+in momentum slices at every time. The spatial support assertion
+of Definition~\ref{def:solution} is used only at fixed $\Lambda$.
+\end{enumerate}
+If the approximants all reach $S$, these conclusions hold
+through $S$.
+\end{proposition}
+\begin{proof}
+Take subsequences for the translated initial data. If the centres
+divided by $\Lambda_j$ remain bounded, pass to a limit point.
+At bounded distance from a face the graphs in the proof of
+Lemma~\ref{lem:free} tend to a plane, after a subsequence of normals
+and offsets. One-sided fields and particle densities tend locally
+in $L^2$ to the corresponding two constants in space. If the
+distances to both sheets diverge, the limits are constant on every
+fixed ball. At infinity the fields vanish by decay of the coil
+field and harmonicity and finite energy of its correction there.
+The static part converges locally uniformly. The phase box gives
+weak star compactness by exhaustion.
+
+Fix a compact cylinder in the open time interval, insert smooth
+cutoffs in $t,x$ and restrict momenta to an annulus inside a
+slightly enlarged ball. For a localized density $u$,
+\begin{equation}\label{eq:forcing}
+  (\pa_t+v\cdot\nabla_x)u=g,\qquad
+ \|u\|_{L^2_{t,x,p}}+\|g\|_{L^2_{t,x}H^{-2}_p}\le C .
+\end{equation}
+Indeed the force is one momentum divergence of a bounded
+function. For the jumps use the integral second difference on
+rotation arcs in the adjoint. On the annulus
+$\beta_i^2/\delta$ is bounded and each intermediate radial
+rotation preserves volume. Cauchy--Schwarz bounds the resulting
+dual pairing by the $H^2$ norm. Cutoffs cost only bounded terms.
+No lower bound for $\alpha_i$ is used.
+
+For completeness Fourier transform in $t,x$ with dual variables
+$(\tau,\zeta)$ and write $D=|(\tau,\zeta)|$. In a fixed momentum
+ball the set
+$|\tau+v\cdot\zeta|\le 2\lambda D$ has volume $O_L(\lambda)$
+for $0<\lambda<1/8$. If $|\zeta|<D/2$ it is empty. Otherwise
+change variables to $v$, whose derivative is positive definite
+with a uniformly bounded inverse there. For a smooth moment
+test split off this slab by a smooth cutoff equal to one on
+the half slab. Cauchy--Schwarz on the slab and division by
+$\mathrm i(\tau+v\cdot\zeta)$ off it bound the squared moment
+tail on $D>K$ by
+\[
+ C_L\left(\lambda\|u\|_2^2+
+            K^{-2}\lambda^{-6}\|g\|_{L^2H^{-2}}^2\right).
+\]
+Two momentum derivatives of the divided multiplier cost at
+most $C_L/(D\lambda^3)$. Choose $\lambda$ small and then $K$
+large. Compact spatial and time support and the Fourier
+translation criterion give strong $L^2$ compactness. The same
+proof uses one space frequency for a planar solution. Restore
+small $|p|$ by the phase bound and time endpoints by uniform
+boundedness. Approximation and a countable dense family give
+(i) for all continuous tests.
+
+In particular $J_j\to J$ strongly locally in $L^2$ and the
+same holds after spatial convolution. Restrict data and source
+differences to a ball enlarged by $S+2$. The Maxwell energy
+estimate from \eqref{eq:duhamel} gives the claimed field
+convergence on the smaller ball by finite propagation. This
+localization follows also by integrating the linear energy
+law on backward cones, since the Poynting flux is bounded
+by the energy density. Continuity of translation in $L^2$,
+uniform on compact subsets of $L^2$, removes the last convolution.
+
+A continuous kernel on the compact incident product is uniformly
+approximable by finite sums of products of continuous tests.
+This applies after integrating the outgoing tests in
+\eqref{eq:boost} over $\omega$. Thus tested reaction rates
+converge strongly locally in $L^1$. The regularized scalar
+coefficients on the phase box have the same property. Products
+with a density pass by weak star convergence. The Lorentz term
+passes by (ii). In the angular term use uniform convergence
+on annuli and \eqref{eq:spinbound} to bound the contribution
+of $|p|<r$ by $C r$. This proves the limiting equation.
+
+For a fixed smooth compact test the right side of \eqref{eq:weak}
+is bounded uniformly in the approximants on a compact time
+interval, in the sense of a bounded integrand in time. Hence
+the moment functions are equi-Lipschitz there. Take a diagonal
+subsequence on countably many tests. At each time the limiting
+positive functional is bounded by the phase cap times the
+$L^1$ test norm. Its density represents that slice, with the
+same support and fuel bounds. One jointly measurable choice
+is given by limits of spatial and momentum averages on shrinking
+balls, set to zero where they fail to converge. The time-continuous
+pairings extend the identities to all endpoints, including
+the Maxwell constraints. This proves (iii).
+\end{proof}
+
+\subsection{A cone missing both faces}\label{sec:untouched}
+
+\begin{lemma}\label{lem:cone}
+In the interior of a backward light cone whose base lies strictly
+in a single launch region the limiting particles equal that
+homogeneous profile and the fields are stationary. On compact
+subsets there is strong $L^2$ convergence of the phase densities.
+\end{lemma}
+\begin{proof}
+Let $F_i(t,p)$ be the profile, zero in vacuum. It is a solution
+for any magnetic field at $E=0$. For the regularized densities
+put
+\[
+ d_j=\sum_i\int|f_{i,j}-F_i|^2,\qquad
+ u_j=\sum_i\int v_i|f_{i,j}-F_i|^2 .
+\]
+Taking the square along each flight, using angular dissipation
+and $G_{\delta,i}F_i=0$, gives in distributions
+\[
+ \pa_t d_j+\dv u_j\le C_L(d_j+|E_j^h|^2),\qquad |u_j|\le d_j .
+\]
+The only force error is $q_i E_j^h\cdot\nabla_p F_i$.
+The reaction estimate is Lemma~\ref{lem:box}. Passing to weak
+star limits $d,u$ on the cone gives the same inequality with
+$E$ and zero initial discrepancy. The initial data converge
+strongly on the base, including for translated sequences.
+
+Subtract the local stationary field from \eqref{eq:maxwell}.
+The relative Maxwell density $a$ and flux $b'$ satisfy
+$\pa_t a+\dv b'=-E\cdot J$, $|b'|\le a$. This local energy
+identity follows by spatial smoothing and convergence of all
+products in local $L^1$. By Cauchy--Schwarz and zero reference
+current $|J|^2\le C_L d$. The sum satisfies
+\[
+ \pa_t(a+d)+\dv(b'+u)\le C_L(a+d).
+\]
+Multiply by $\exp(-C_L t)$ and approximate the indicator of the
+shrinking ball from inside. The boundary contribution has the
+favourable sign since the absolute flux is at most the density.
+The initial value is zero. Hence $a=d=0$ in each strict cone.
+This proves strong convergence there as well.
+\end{proof}
+
+Taking countably many strict cones and then using continuity
+of compact test pairings yields agreement on every slice
+outside any fixed buffer wider than $S$. We use $13$ for
+the particles as in the formal measurements. Alternatively,
+having identified the current outside that buffer, apply finite
+propagation once more to recover the fields outside the
+$13+t$ buffer. Both arguments avoid assigning a value to a
+discontinuous field on a wave front.

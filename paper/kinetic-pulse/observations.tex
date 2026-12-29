@@ -1,0 +1,394 @@
+\section{Reading the pulse}\label{sec:measure}
+
+Return to metres, seconds and joules. The slice measures and
+velocities in physical coordinates are
+\begin{equation}\label{eq:restore}
+ \dd\mu_{i,t,X}=n_* f_i(t,X/c_0,p)\,\dd p,\qquad
+ V_i=c_0v_i,\qquad (E_{\SI},B_{\SI})=(E_u E,d B).
+\end{equation}
+Momentum labels remain in $\keV/c_0$. For a spatial set $U$ write
+$\int_U\br{h}_i$ for $\int_U\int h\,\dd\mu_{i,t,X}\,\dd X$ and
+$M_i(t,U)=\int_U\br{1}_i$. The brackets denote local moments.
+All assertions in this section concern the one solution just
+obtained. We shall make the choices of measuring regions independent
+of this solution.
+
+\subsection{Spatial errors}
+
+There are constants $C_a$ independent of $\ell$ such that
+\begin{equation}\label{eq:tube}
+ |D_a|\le C_a\ell^2\qquad(a=13,23)
+\end{equation}
+for sufficiently large $\ell$. Indeed, divide lengths by $\ell$
+and use normal coordinates on each of the two compact embedded
+surfaces. The normal interval has length $2c_0a/\ell$ and the
+volume Jacobian is bounded. Scaling back proves \eqref{eq:tube}.
+
+The charged momentum flux, including the fast ions, is
+\[
+ \Pi=j\sum_{i\in\mathcal I_c}\br{p\otimes v_i}_i .
+\]
+The momentum unit and the velocity in \eqref{eq:restore} contribute
+opposite factors of $c_0$. By Proposition~\ref{prop:radial} and
+the cone comparison, $\Pi$ is exactly the prescribed scalar
+pressure times $I$ off $D_{13}$ on each slice. Both fields remain
+at their initial values off $D_{23}$. The phase and field bounds
+therefore give \eqref{eq:bulk}. For
+\[
+ \mathcal T=\Pi+\varepsilon L(E_{\SI})+\mu^{-1}L(B_{\SI})
+\]
+the difference $\mathcal T_t-\mathcal T_0$ is bounded and supported
+in $D_{23}$ up to a null set in the vessel. By subtracting
+\eqref{eq:launchbalance} in physical units we obtain
+\begin{equation}\label{eq:force}
+ \ell^{-3}\left|\int_{\ell W}
+         e\cdot\mathcal T_t\nabla\psi\,\dd X\right|\le C/\ell
+ \quad\bigl(|e|\le1,\ \psi\in C_c^1(\ell W),\
+                    \|\nabla\psi\|_\infty\le1\bigr).
+\end{equation}
+This is an estimate on the residual in the equilibrium equation.
+The kinetic source can carry momentum. We have used no assertion
+of force balance within the disturbed layers.
+
+\subsection{A nested family of measurements}
+
+Let $E_\ell$ contain the $13c_0$-neighbourhood of $\ell O$ and have
+\[
+ |E_\ell|=|\ell O|\,(1+\ell^{-1/3}),\qquad
+ \overline{E_\ell}\subset\ell W .
+\]
+Here and below powers of $\ell$ use its numerical value in metres.
+For large $\ell$ we can take an outer parallel set. In reference
+coordinates the added volume is continuous and strictly increasing
+with the small offset, with positive derivative $|\pa O|$ at zero.
+Thus the physical offset is of order $\ell^{2/3}$ and leaves room
+for the stated buffer. Choose a regular $Z_3$ with
+$Z_2\Subset Z_3\Subset A$ and $|Z_3|>|A|/2$, for example an inner
+parallel set. We seek bounded sets of finite perimeter with
+\begin{equation}\label{eq:cuts}
+ \varnothing=U_0\subset U_r\subset U_s\subset U_1=E_\ell,\qquad
+ |U_r|=r|E_\ell|\qquad(0\le r\le s\le1)
+\end{equation}
+and prescribed members $\ell Z_1,\ell Z_2,\ell Z_3,\ell A,\ell O$.
+Here inclusions allow equality. Between consecutive sets $G,H$
+in this list, using also the two endpoints, take
+$G\cup(H\cap\{X_1<z\})$. These sets have finite perimeter by the
+product rule for bounded functions of bounded variation. Their
+volumes are continuous and nondecreasing with $z$, since each
+cutting plane has zero volume. Select one $z$ at each intermediate
+volume and take each listed set exactly at its own label. This
+gives \eqref{eq:cuts}. In particular,
+\begin{equation}\label{eq:small}
+ r |E_\ell|\le|\ell A|/2 \ \Longrightarrow\quad
+ U_r\subset\ell Z_3 .
+\end{equation}
+For large $\ell$ these small sets lie well inside the undisturbed
+core. For any larger set the actual initial electron count is at
+least $n_*|\ell A|/2$ by nesting at $\ell A$.
+
+\subsection{What crosses a cut?}
+
+Even bounded distributions can be modified arbitrarily on a
+surface without changing a single volume integral. We first
+give the trace defined by the equation.
+
+\begin{lemma}\label{lem:trace}
+Suppose $\pa_t h+\dv_X F=S$ holds weakly on the vessel with
+bounded densities, fluxes and sources. Assume that $h$ is weakly
+continuous on smooth tests and bounded on every slice by the
+same constant. For each $U=U_r$ there is a unique outward flux
+rate $\phi_U$ in $L^\infty(0,10)$ such that
+\begin{equation}\label{eq:trace}
+ \int_a^b\phi_U(t)\,\dd t
+ =\int_a^b\int_U S\,\dd X\,\dd t-\int_U(h(b)-h(a))\,\dd X
+\end{equation}
+for all $0\le a\le b\le10$. It is the weak star limit of
+$-\int F(t)\cdot\nabla g_k$ for spatial mollifications $g_k$ of
+$\ind_U$, with convergence of all interval integrals uniform
+in $a,b$. Its norm is at most $\|F\|_\infty\operatorname{Per}(U)$.
+\end{lemma}
+\begin{proof}
+Use positive smooth approximate identities with support shrinking
+to zero. Then $0\le g_k\le1$, the supports eventually lie inside
+the vessel, $g_k\to\ind_U$ in $L^1$ and
+$\int|\nabla g_k|\le\operatorname{Per}(U)$ by convolution of
+the derivative measure. The flux rates are thus bounded as claimed.
+Their interval integrals are exactly the right side of
+\eqref{eq:trace} evaluated with $g_k$. The error in replacing
+$g_k$ by $\ind_U$ is at most
+$(10\|S\|_\infty+2\sup_t\|h(t)\|_\infty)\|g_k-\ind_U\|_1$.
+The limiting primitive is Lipschitz. Its derivative gives the
+rate, and density of step functions in $L^1$ proves the weak star
+assertion.
+\end{proof}
+
+Define the physical reaction count and a useful power notation by
+\begin{align}
+ \mathcal N_r(t)&=n_*\int_0^t\int_{U_r}\theta R\,\dd X\,\dd s,
+        &\mathcal N&=\mathcal N_1,\label{eq:nreport}\\
+ [Z]_r(t)&=j n_*\int_{U_r}\theta Z\,\dd X,
+        &\mathcal A(t)&=j^{-1}\int_0^t[P_K]_1(s)\,\dd s .\notag
+\end{align}
+In particular the fusion power is $[17589R]_r$, and $\mathcal A$
+is measured in keV. Let $\Phi_i$ be the interval integral in
+\eqref{eq:trace} for $h=\br1_i$, $F=\br{V_i}_i$. Use $\Phi_H$
+for the thermal laboratory kinetic energy flux, with
+\[
+ W_{\lab}(t,U)=j\sum_{i\in\mathcal I_h}\int_U\br{K_i}_i,\qquad
+ F_H=j\sum_{i\in\mathcal I_h}\br{K_i V_i}_i .
+\]
+Let $J_h$ denote the charge current of just these four populations
+in SI units, using the charges $e_0 q_i/q_*$. With $\Delta$ denoting
+the increment on $[a,b]$, the balances on $U_r$ read
+\begin{align}
+ \Delta M_i+\Phi_i&=-\eta_i\Delta\mathcal N_r,\qquad
+              (\eta_D,\eta_T,\eta_e)=(1,1,0),\label{eq:countcut}\\
+ \Delta W_{\lab}+\Phi_H
+ &=\int_a^b\left([P_K-L_K-B_r-C]_r+
+              \int_{U_r}E_{\SI}\cdot J_h\,\dd X\right)\dd t .
+ \label{eq:heatcut}
+\end{align}
+Here $B_r$ inside the brackets is the free--free loss of
+\eqref{eq:withdraw}. Take the corresponding radial tests in
+\eqref{eq:weak} with a compact cutoff equal to one on the full
+momentum support. Magnetic work and the angular terms vanish.
+The derivative $\nabla_p K_i=v_i$ gives the electric work after
+\eqref{eq:restore}. Apply Lemmas~\ref{lem:accounts} and
+\ref{lem:trace}. A similar spatial test in Gauss' law gives the
+electric reading on a cut as its total physical charge, including
+fast helium, divided by $\varepsilon\operatorname{Per}(U_r)$.
+This is an average normal field.
+
+\begin{proposition}\label{prop:net}
+For every $r>0$ in \eqref{eq:cuts} and every time interval,
+\begin{equation}\label{eq:net}
+ \frac{|\Phi_i|}{M_i(0,U_r)}\le C/\ell\quad(i=D,T,e),\qquad
+ \frac{|\Phi_H|}{M_e(0,U_r)}\le C/\ell .
+\end{equation}
+All these interval fluxes vanish for the small sets in
+\eqref{eq:small}, for both marked cuts and for $U_1$.
+\end{proposition}
+\begin{proof}
+Off $D_{13}$ all four flux vectors vanish by radial symmetry.
+This proves the vanishing assertions by using the support
+of $\nabla g_k$ in Lemma~\ref{lem:trace}. In particular the
+whole of $\ell Z_3$ has a quiet neighbourhood, as does the
+boundary of $U_1$.
+
+For the remaining cuts take a smooth spatial cutoff $\vartheta$
+between zero and one, equal to one near $D_{13}$ and supported
+in $D_{23}$. Substitution of $\vartheta g_k$ for $g_k$ leaves
+the flux pairing unchanged. Use the weak balance with this
+new test. If $Y$ bounds both the density and the source in
+absolute value, the two endpoints and the integrated source cost
+at most
+\[
+ (2+10)Y\,|D_{23}|\le12Y C_{23}\ell^2 .
+\]
+The bound is independent of the perimeter and persists in the
+limit. Each fuel begins with half the electron count, and the
+lower bound after \eqref{eq:small} is of order $\ell^3$. This
+proves \eqref{eq:net}.
+\end{proof}
+
+\subsection{The price of counting crossings separately}
+
+On a marked surface the constant-in-space momentum measure
+$\mu_{i,t}$ in the undisturbed core gives a second, stronger
+trace. At each $t$ it agrees with the actual slice measure
+almost everywhere in an open neighbourhood on both sides.
+Any two such neighbourhoods intersect in a set of positive
+volume, so the measure is unique. Let $Z=\ell Z_0$ parametrize
+the surface in angles $q\in\mathbb T^2$ with periods $2\pi$.
+Write $n_Z=\pa_1 Z\times\pa_2 Z$. For a nonnegative momentum
+weight define the absolute kinetic flux integral
+\begin{equation}\label{eq:gross}
+ G_{i,w}=\int_{\mathbb T^2}\int_0^{10}\int
+   w(p)|V_i(p)\cdot n_Z(q)|\,\dd\mu_{i,t}(p)\,\dd t\,\dd q .
+\end{equation}
+Take $w=1$ for particles and $w=jK_i$ for energy. Radial
+symmetry gives a useful check on this formula. At each radius
+the average absolute cosine with a fixed normal is $1/2$.
+Thus, writing $U$ for the cell inside the surface,
+\begin{equation}\label{eq:area}
+ G_{i,w}=\tfrac12|\pa U|\int_0^{10}\int w|V_i|\,\dd\mu_{i,t}\,\dd t .
+\end{equation}
+The integral is independent of $\ell$. For the fuels and
+electrons it is strictly positive for $w=1$, since the
+distributions give positive mass away from zero at launch and
+are weakly continuous. The area scales as $\ell^2$ and the initial
+inventories as $\ell^3$. This proves the absolute number assertion
+of Theorem~\ref{thm:main} and
+$\sum_{\mathcal I_h}G_{i,jK_i}/M_e(0,U)=C_H/\ell$.
+The small ratios are a finite-flight, large-volume effect.
+No bound on a guiding-centre drift has been used.
+
+There is a sharp difference between \eqref{eq:net} and
+\eqref{eq:area}. Insert a concentric ball sweep in a small
+neighbourhood strictly inside $\ell Z_1$ before continuing the
+construction of \eqref{eq:cuts}. For balls of physical radius
+$h$ the ratio $|\pa U|/|U|$ is $3/h$. Thus all three absolute
+number ratios are unbounded as the labels tend to zero, even
+though all three signed fluxes vanish identically there.
+
+Repeated crossings and a first exit give different counts.
+Any path of speed at most $c_0$ which starts inside $U$ and
+leaves by ten seconds starts within $10c_0$ of $\pa U$.
+On either marked cell the initial distribution in space is
+uniform. Hence the fraction of the initial inventory exposed to
+a first exit is at most the relative volume of this inner layer,
+$O(\ell^{-1})$ by the tube calculation. This last inference
+applies to any path law with such speeds and initial counts.
+The proof of the flux formulas requires no choice of paths.
+
+\subsection{Particle and heat inventories}
+
+A thermal reading subtracts motion of the centre of each
+species. To specify the spatial resolution, take all open
+metre cubes with integer corners meeting $E_\ell$. Their
+boundaries can be discarded. For large $\ell$ the cubes are
+inside the vessel. In each cube $Q'$ let $u_{i,Q'}$ be the
+mean of $v_i$ over the whole cube, zero at zero mass.
+The thermal inventory in a cut $U$, in joules, is
+\begin{equation}\label{eq:center}
+ W(t,U)=j\sum_{i\in\mathcal I_h,Q'}
+          \tfrac{m_i}{2}\int_{U\cap Q'}\br{|v_i-u_{i,Q'}|^2}_i .
+\end{equation}
+Use the mass energy $m_i$ in keV and the dimensionless velocity.
+The relation with the balance \eqref{eq:heatcut} is
+\begin{align}
+ W_{\lab}-W
+ &= j\sum_{i\in\mathcal I_h}\int_U\br{K_i-D_i}_i
+ \notag\\
+ &\quad + j\sum_{i\in\mathcal I_h,Q'}\tfrac{m_i}{2}
+       \int_{U\cap Q'}\br{2u_{i,Q'}\cdot v_i-|u_{i,Q'}|^2}_i .
+ \label{eq:directed}
+\end{align}
+The first correction is relativistic. The second is nonnegative
+on a union of cubes but can have either sign on a clipped cube.
+
+Both corrections are absolutely continuous in time. In fact
+every moment required here on a cube or a clipped cube is
+Lipschitz by the proof of Lemma~\ref{lem:trace}, now using
+momentum tests with bounded derivatives on the support.
+The angular term is integrable uniformly in time as noted
+in Section~\ref{sec:model}. To see that centring is harmless
+even through vacuum, write $m,p$ for a cube's count and first
+velocity moment and $n,q$ for their clipped values. On
+$|p|\le m,\ |q|\le n\le m$ the function
+\[
+ (m,p,n,q)\longmapsto 2(p/m)\cdot q-n|p/m|^2
+\]
+extends by zero at $m=0$ and is Lipschitz. The derivatives
+on the positive part of this convex domain are bounded by
+absolute constants using the displayed inequalities. Integrate
+on segments and take limits at $m=0$. Thus using $W$ in the
+heat balance requires also the increment of \eqref{eq:directed}.
+
+\begin{proposition}\label{prop:readings}
+Put $\theta_A=|\ell A|/|E_\ell|$ and
+\[
+ N_*(r)=n_*|E_\ell|\big(\min\{r,\theta_A\}
+                          +0.9(r-\theta_A)_+\big).
+\]
+For sufficiently large $\ell$, at every time on each positive cut,
+\begin{align*}
+ M_D(t,U_r),M_T(t,U_r)&\ge0.43N_*(r),&
+ M_e(t,U_r)&\ge0.86N_*(r),\\
+ W(t,U_r)&\ge38jN_*(r).
+\end{align*}
+There are also resolved temperature measurements. Set
+$\delta=\ell^{-1/4}$ and
+$V_r=U_{\min(1,r+\delta)}\setminus U_{\max(0,r-\delta)}$.
+For each $i=D,T,e$ let $T_i$ be two thirds of the corresponding
+summand of $W(t,V_r)$ divided by $j M_i(t,V_r)$, in keV. Then
+$11<T_D,T_T<18$ and $10<T_e<19$, uniformly in $0\le r\le1$.
+\end{proposition}
+
+\begin{proof}
+The design count $N_*$ assigns shell density even to the
+initially empty outer margin. Outside this margin and the union
+of cubes meeting $D_{13}$ the actual readings are exactly the
+homogeneous values. Indeed each such cube has zero mean velocity
+for every species. Per initial electron the homogeneous lower
+bounds are $0.4348$ for each fuel, $1$ for electrons and $38.95$
+keV for the inventory, by Section~\ref{sec:calibration}. They
+apply directly on the whole of any small cut in \eqref{eq:small}.
+On other cuts $N_*(r)$ is at least a fixed positive multiple
+of $\ell^3$. The exceptional cubes lie in $D_{23}$ and thus
+occupy $O(\ell^2)$ volume. The empty margin costs $O(\ell^{8/3})$.
+The phase and velocity bounds now prove the three lower bounds.
+
+For $V_r$ the reference volume is at least
+$\delta |E_\ell|\gtrsim\ell^{11/4}$. The same errors in all
+counts and moments are still of lower order, since $8/3<11/4$.
+The fuel temperatures in either homogeneous plasma exceed
+$34/3$ and are bounded above by $15/(1-0.1304)<17.25$, using
+$D_i\le x_i$ and the survivor fraction. The electron temperature
+is between $10.43$ and $18.2$. Weighted averages preserve these
+bounds. Each denominator is bounded below by a positive multiple
+of the respective reference volume. This proves the estimates
+on the ratios for large $\ell$.
+\end{proof}
+
+The clipped bands are defined by volume label. They need not be
+thin geometrical annuli. In particular these estimates allow
+pointwise departures from the temperature intervals near a
+discontinuity. The lower bound on $W$ does not give a bound on
+the gross flux of energy through a surface.
+
+\subsection{Gain and fast-helium reserve}\label{sec:gain}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The chosen outer cut contains the initial particles with a
+margin wider than $10c_0$. By \eqref{eq:countcut} and
+Proposition~\ref{prop:net}, with $N=M_e(0,U_1)$,
+\[
+ M_e(t,U_1)=N,\qquad
+ M_D(t,U_1)=M_T(t,U_1)=N/2-\mathcal N(t).
+\]
+Thus the measured reaction rate corresponds to an actual
+decrement of both fuels.
+
+For comparison put the homogeneous core and shell burn at their
+own densities on their actual initial volumes and zero outside.
+In the resulting reference history write $\mathcal N^0,\mathcal A^0$
+for \eqref{eq:nreport}. The reference and the actual history
+differ only in $D_{13}$ up to spatial null sets on each slice.
+All the rate integrands are bounded by constants fixed before
+dilation. Since
+$N=n_*\ell^3(|A|+0.9|O\setminus A|)$, \eqref{eq:tube} gives,
+for all sufficiently large $\ell$, errors per initial electron
+at most $0.002$ keV/s in $17589\dot{\mathcal N}$ and $0.0003$
+keV/s in $\dot{\mathcal A}$. Here rates mean the specified
+integrals, which agree with the derivatives almost everywhere.
+
+Use the weaker consequences $17589\mathcal N^0(10)\ge817N$
+and $3500\mathcal N^0(t)-\mathcal A^0(t)\ge0.00074Nt$
+of \eqref{eq:homgain} and \eqref{eq:prefix}. They give
+\begin{align*}
+ 17589\mathcal N(10)&\ge (817-10\cdot0.002)N=816.98N,\\
+ 3500\mathcal N(t)-\mathcal A(t)
+ &\ge\left(0.00074-\frac{3500}{17589}\,0.002-0.0003\right)Nt
+ \ge0.00004Nt .
+\end{align*}
+The absorbed input is $50N$ keV by construction, with zero
+auxiliary heat during the pulse. This proves \eqref{eq:mainpower}.
+The continuation argument and Proposition~\ref{prop:energy}
+give (i). The marked fields, the empty outer margin and
+Proposition~\ref{prop:unfreeze} give (ii). The spatial estimates
+and flux calculations above give (iii) and (iv).
+\end{proof}
+
+Counting the actual mass defect gives a strict improvement on the
+same denominator,
+\[
+ \frac{Q\mathcal N(10)}{50N}>
+ \frac{17589\mathcal N(10)}{50N}\ge16.3396 .
+\]
+Indeed \eqref{eq:Q} is strict and the reaction count is positive.
+The second inequality in \eqref{eq:mainpower} compares two
+cumulative signals. The difference need not be the instantaneous
+kinetic inventory of fast helium. The birth energy is distributed
+over momenta, and the ions can exchange energy with the electric
+field in the layers.

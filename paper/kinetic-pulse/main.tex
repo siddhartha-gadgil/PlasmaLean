@@ -1,0 +1,129 @@
+% Build from this directory with latexmk -pdf main.tex
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,enumitem,microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=242mm,centering,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{xcolor,xurl,tikz,needspace}
+\definecolor{inkblue}{RGB}{25,60,103}
+\usepackage[colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  bookmarksnumbered=true,pdfencoding=auto,psdextra,
+  pdfauthor={Siddhartha Gadgil and Vamsi Pritham Pingali},
+  pdftitle={A ten-second kinetic-Maxwell pulse from a stepped stellarator equilibrium}]{hyperref}
+\urlstyle{tt}
+\input glyphtounicode
+\pdfgentounicode=1
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\pa}{\partial}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\keV}{\mathrm{keV}}
+\newcommand{\SI}{\mathrm{SI}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\lab}{\mathrm{lab}}
+\newcommand{\thm}{\mathrm{th}}
+\newcommand{\pn}{\mathrm{in}}
+\newcommand{\bs}{\mathsf B}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\jump}[1]{[\![#1]\!]}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\br}[1]{\left\langle#1\right\rangle}
+\newcommand{\nom}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\proofroot}{https://github.com/siddhartha-gadgil/PlasmaLean/blob/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d/}
+\newcommand{\src}[2]{\href{\proofroot PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
+\newcommand{\lean}[2]{\src{Rel#1}{#2}}
+\newcommand{\newlean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\coollean}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c9486d1f4248f5a2eea4643691e422d6e322dc18/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\proofedition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d}{\nom{eefdd08f}}}
+\newcommand{\edition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/99291fb00b251da79b59c5e0668d4c149f3139ad/paper}{\nom{99291fb0}}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\jot}{4pt}
+\setlength{\parindent}{15pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[A ten-second kinetic--Maxwell pulse]{A ten-second kinetic--Maxwell pulse\\ from a stepped stellarator equilibrium}
+\author{Siddhartha Gadgil}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India, and Emergence Research, Bangalore, India}
+\email{gadgil@iisc.ac.in}
+\author{Vamsi Pritham Pingali}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India}
+\email{vamsipingali@iisc.ac.in}
+\keywords{Relativistic kinetic equations, Maxwell equations, angular diffusion, finite propagation, current sheets, stellarators}
+\thanks{AI-assisted working draft for review. OpenAI Codex and ChatGPT
+assisted with research, mathematical development, Lean proof generation
+and drafting. Independent review is pending.}
+\date{}
+
+\begin{document}
+\begin{abstract}
+A pressure jump in a magnetic equilibrium is supported by a
+current sheet. What happens if the particles that supply the
+pressure carry zero current at launch? We release two such sheets
+in a field made with finite coils. For a specified six-population
+deuterium--tritium model we construct a weak solution over ten
+seconds, with the electric and magnetic fields determined by
+Maxwell's equations. The angular diffusion coefficients can be
+arbitrary nonnegative multiples of the inverse cube of momentum.
+
+We enlarge the device at fixed densities and field strengths.
+Near a sheet we compare with a plane problem to bound momentum
+independently of the enlargement. Away from the sheets the
+solution is exactly a homogeneous reacting plasma or vacuum.
+Two magnetic tori retain their rotational transforms. Signed
+transport on a nested family of cuts is small relative to the
+initial inventories. Absolute crossings on the two tori are
+positive and obey an area to volume law.
+
+Counting accepted reactions gives at least $816.98$ keV per
+initial electron on a prescribed absorbed input of $50$ keV.
+In either undisturbed plasma the ratio of fast-helium density to
+local neutron production lies between $0.3325$ and $0.3382$ seconds
+after two seconds. The construction uses local energy removal,
+omits net cyclotron escape and gives no practical size bound.
+\end{abstract}
+\maketitle
+\input{launch}
+\input{model}
+\input{calibration}
+\input{compactness}
+\input{sheet}
+\input{comparison}
+\input{observations}
+\input{physics}
+\input{proofs}
+\end{document}

@@ -1,0 +1,268 @@
+\section{Hypotheses and correspondence with Lean}\label{sec:proofs}
+
+We give the order of the choices since changing this order
+would substantially change the result. The reference construction
+is in the longer account \cite{edition}. The main formal statement
+for this paper is
+\lean{SpatialCommonDevice}{GraphMetric.ten_second_common_device}.
+Its source links below use \proofedition. The six physical
+equations and the extended power identification in
+Section~\ref{sec:dilute} also use the later proof
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16}{\nom{fc2a9f7f}}. The additional loss results in
+Section~\ref{sec:extra} use \nom{c9486d1f}.
+
+\subsection{One choice of winding}
+
+Fix positive reference period and wall parameters $\tau,b$.
+One may first choose the preparation, geometric bounds and
+parameters for the kinetic family. For each positive permittivity
+one can then choose a work bound $X_0$, a physical momentum radius
+$A_0$ and a radial measurement aperture
+\[
+ D_0=\max(A_0,m_a+7000).
+\]
+Here the physical radius refers to the momentum occupied by the
+solution, inside the larger ball used to stop an approximation.
+The bound has the form
+$A_0=P_0+\|(q_i)\| X_0$ for a launch and source bound $P_0$.
+After fixing two positive current tolerances and a positive
+width one may prescribe any lower bound on the reference
+amplitude and choose one device exceeding it. This device has
+all the following properties.
+\begin{enumerate}
+\item The wall used in the launch admits the fixed-wall linear
+ideal evolution and the local potential-energy comparison
+\lean{SpatialCommonDevice}{Device.LaunchMinimum}. The latter
+compares flux-constrained fields and normalized nonnegative
+masses at small normal surface graphs. Both results concern
+the ideal problem with the sheets retained. They do not
+control the kinetic release.
+\item The device has the independent property
+\lean{SpatialTenSeconds}{Device.TenSeconds}. For each allowed
+$A_4$ choose the two homogeneous burns. Now take \emph{any}
+positive permittivity and any six nonnegative rates. Given
+a minimum length and positive spatial tolerances one obtains
+an experiment exceeding the length with those tolerances on
+the normalized field and pressure errors and weak force.
+The accompanying \lean{PerturbDevice}{Device.RobustBurn},
+\lean{SpatialGrossRoundScenarios}{Device.RoundScenarios} and
+exit results give perturbed preparations and comparisons on
+finite lists of settings. Their large-length conclusions use
+the respective thresholds. Taking amplitude zero for the
+changes recovers the original launch.
+\item At the permittivity used to select $D_0$, a common kinetic
+family supports the fixed aperture, and the same measured
+history can be read with any larger admissible radial aperture.
+For each upper bound on the six coefficients a sufficiently
+large stopping radius works uniformly on that box. The thresholds
+on the physical length can still depend on the coefficients.
+See \lean{SpatialStabilityPeakSensorFamily}{UncutReadings}
+and \lean{SpatialStabilityPeakSensorExact}{PhysicalReadout}.
+A tolerance or coefficient bound need not give an effective
+length estimate.
+\end{enumerate}
+
+The current measurements in this last assertion use a region
+with exactly prepared bulk. For nonnegative rates one has slab
+and integrated measurements and agreement with kinetic readings
+at almost every offset for any prescribed countable list of
+sampling times. For strictly positive angular coefficients on
+the charged species the canonical readings at every central
+offset are continuous for $0<t\le10$, with the endpoint
+interpreted from within. They are the negative derivatives of
+the corresponding displacement signals. The peak bound there
+is a prescribed fraction of the linked winding current
+(\lean{SpatialStabilityPeakRates}{RateReadings},
+\lean{UnifiedPoint}{PointReadings}).
+The representative at an exceptional offset is specified by
+the field law. Arbitrary versions of the volume densities on
+a plane have no intrinsic trace.
+
+\lead{Which conclusions hold together?}
+A shared winding does not identify the solutions supplied by
+different existential statements. The simultaneous theorem
+\lean{UnifiedReport}{Stability.Unified}, used in
+\lean{UnifiedDevice}{Device.UnifiedSurveys}, takes all six
+coefficients strictly positive. It gives
+\lean{UnifiedWitnesses}{Device.Witnesses}, which ties the
+magnetic marks, field, current bounds, controlled surveys and
+power record to the same release, for the exact preparation
+and the permitted changes supported in the launch layers.
+The more general neutral perturbation survey estimates do not
+require these extra current conclusions. Theorem~\ref{thm:main}
+uses the exact preparation and no smallness assumption on a
+signed meridional current.
+
+\subsection{What the equations assume}
+
+The following conventions matter when reproducing the
+argument or applying its estimates.
+\begin{itemize}
+\item The launch geometry and numerical integration bounds are
+inputs here. The coil current is maintained. No kinetic
+current measure is inserted on a pressure face. The radial
+bulk laws, the local pressure compensation and the initial
+absence of fast particles and neutrons are parts of the data.
+\item The collision coefficient, product angular law in the
+centre frame, gates, electron reinjection distributions and
+conversion clock specify the model. The singular angular
+operator conserves radius. There is no Landau energy diffusion,
+electron-ion momentum equilibration or self-consistent photon
+field in \eqref{eq:weak}. The charge source vanishes but the
+controller can supply momentum.
+\item The field equations determine the electric and magnetic
+response throughout space. The vessel, outer cut and passive
+thermal estimates use clearance on a fixed time interval.
+There is no reflection or reinjection at the wall. A trace of
+signed kinetic transport through an interior cut is independent
+of a mechanism for wall accommodation.
+\item The radial measurement window can be removed because of
+the support bound. The incident and conversion windows remain.
+Evidence about all complete realizations refers to the specified
+class of limits of approximations, with their compactness and
+error bounds. A general distributional solution is not assumed
+to have these properties.
+\item Each term in the absorbed input and the prescribed losses
+has its own units and sign. The reaction count is measured by
+a source integral independently of changes in thermal energy.
+The gain calculation assigns no credit for energy that might
+later be recoverable from the hot particles, emitted radiation
+or store.
+\end{itemize}
+
+\subsection{Proof guide}
+
+The Lean files split estimates further than the exposition.
+For instance the high-momentum cone bound is given here by
+a radial test on a shrinking ball. The formal proof controls
+the cone measurements along the approximating sequence.
+The following entry points specify the mathematical overlap.
+
+\lead{Geometry and sources.}
+\lean{SpatialDevice}{device_with_transport} fixes the launch
+and winding. \lean{DaughterDensity}{gain_densities} and
+\lean{DaughterGradient}{integrated_gradient} handle the
+daughter pushforwards. \lean{GateRaw}{rawLaw} and
+\lean{GateReleased}{ControlledBurn.uncut} connect the source
+to the moment equations. For the preparation and the burn
+use \lean{KernelCut}{calibrated},
+\lean{Sharp}{sharp_exists}, \lean{Sharp}{sharp} and
+\lean{StationaryVlasov}{Zone.vlasov}.
+
+\lead{Existence.}
+\lean{MildFamily}{coil_smoothed} treats the regularized system.
+The retarded estimates include
+\lean{RetardedAngularBound}{angular_uniform} and
+\lean{RetardedField}{field_uniform}.
+For the planar problem use
+\lean{ColumnEndpointCube}{realize_inverse_cube},
+\lean{ColumnVariationDirection}{Slot.directional} and
+\lean{ColumnMultiplierInterfaces}{Multiplier.interfaces}.
+The comparison involves
+\lean{DiscrepancyAbsolute}{Prefix.absolute},
+\lean{DiscrepancySheetObserve}{Ready.observe} and
+\lean{DiscrepancyHighScan}{StoppedRun.high_scan}.
+The cap is removed in
+\lean{RetardedTailPrior}{StoppedRun.prior} and
+\lean{RetardedTailSurvival}{Prior.full}.
+See \lean{RetardedCompleteCoil}{GraphMetric.coil_full} and
+\lean{RetardedWhole}{GlobalDynamics.whole} for the weak pulse
+and \lean{RetardedCoilEnergy}{CoilEnergy} for the energy with
+the winding.
+
+\lead{Measurements.}
+\lean{SpatialAfterReleaseField}{MeteredRun.fields_off_collar} and
+\lean{SpatialAfterReleaseForce}{MeteredRun.weak_force}
+control the fields and flux tensor.
+\lean{SpatialAnchoredPlans}{Device.anchored_plans}
+provides the common cuts.
+\lean{SpatialDeviceRecord}{Device.Record} specifies the
+data of a complete observation. In particular
+\lean{SpatialEvents}{PulseEvents.measured},
+\lean{SpatialRelease}{PulseEvents.alpha} and
+\lean{SpatialRelease}{PulseEvents.gain}
+refer to the measured rates.
+See \lean{SpatialNetRecord}{Record.net_report},
+\lean{SpatialGrossRecord}{Record.gross} and
+\lean{SpatialGrossTinyLabels}{Record.tiny_labels}
+for signed and absolute readings and the small-cut limitation.
+
+The links are declaration guides. The analytic reorganizations,
+dimensional examples and Corollary~\ref{cor:ratio} are given
+with their own arguments above. A source check does not certify
+the transcription of a formal statement into prose or the
+suitability of the model for an experiment. The accompanying
+README gives the proof revisions and build commands.
+
+\begin{thebibliography}{99}
+\bibitem{AS}
+D.~Ars\'enio and L.~Saint-Raymond,
+\href{https://www.numdam.org/articles/10.1016/j.crma.2013.04.025/}{Solutions of the Vlasov--Maxwell--Boltzmann system with long-range interactions},
+C. R. Math. Acad. Sci. Paris \textbf{351} (2013), 357--360.
+
+\bibitem{BH}
+H.-S.~Bosch and G.~M.~Hale,
+\href{https://doi.org/10.1088/0029-5515/32/4/I07}{Improved formulas for fusion cross-sections and thermal reactivities},
+Nucl. Fusion \textbf{32} (1992), 611--631.
+
+\bibitem{Cannoni}
+M.~Cannoni,
+\href{https://arxiv.org/abs/1605.00569}{Lorentz invariant relative velocity and relativistic binary collisions},
+arXiv:1605.00569 (2016).
+
+\bibitem{CR}
+J.~J.~Condon and S.~M.~Ransom,
+\href{https://www.cv.nrao.edu/~sransom/web/Ch5.html}{Synchrotron radiation},
+in \emph{Essential Radio Astronomy}, Princeton University Press, 2016, Chapter~5.
+
+\bibitem{DL}
+R.~J.~DiPerna and P.-L.~Lions,
+\href{https://doi.org/10.1002/cpa.3160420603}{Global weak solutions of Vlasov--Maxwell systems},
+Comm. Pure Appl. Math. \textbf{42} (1989), 729--757.
+
+\bibitem{ELP}
+A.~Enciso, A.~Luque and D.~Peralta-Salas,
+\href{https://doi.org/10.4171/JEMS/1410}{MHD equilibria with nonconstant pressure in nondegenerate toroidal domains},
+J. Eur. Math. Soc. \textbf{27} (2025), 2251--2291.
+
+\bibitem{FD}
+R.~Fern\'andez and S.~W.~Davis,
+\href{https://doi.org/10.1088/0004-637X/730/2/131}{The X-ray polarization signature of quiescent magnetars},
+Astrophys. J. \textbf{730} (2011), 131.
+
+\bibitem{GS}
+R.~T.~Glassey and W.~A.~Strauss,
+Singularity formation in a collisionless plasma could occur only at high velocities,
+Arch. Rational Mech. Anal. \textbf{92} (1986), 59--90.
+
+\bibitem{A}
+S.~Gadgil and V.~P.~Pingali,
+\emph{A stellarator model with finite coils and an ideal energy
+minimum}, companion working draft.
+
+\bibitem{MFE}
+Z.~S.~Hartwig and Y.~A.~Podpaly,
+\href{https://www-internal.psfc.mit.edu/research/MFEFormulary/files/MFEFormulary.pdf#page=81}{Magnetic Fusion Energy Formulary},
+February 2014 revision, \S9.8, p.~80.
+
+\bibitem{LS}
+J.~Luk and R.~M.~Strain,
+\href{https://arxiv.org/abs/1406.0165}{A new continuation criterion for the relativistic Vlasov--Maxwell system},
+arXiv:1406.0165 (2014).
+
+\bibitem{CODATA}
+National Institute of Standards and Technology,
+\href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{Fundamental physical constants, 2022 CODATA adjustment}, complete listing.
+
+\bibitem{PM}
+S.~Pankavich and N.~Michalowski,
+\href{https://arxiv.org/abs/1312.3666}{Global existence for the one and one-half dimensional relativistic Vlasov--Maxwell--Fokker--Planck system},
+arXiv:1312.3666 (2013).
+
+\bibitem{edition}
+\emph{PlasmaLean}. Reference monograph, edition \edition,
+through \href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/31f279106ef49b34a0edcc6ef3f06da5cc5dd9f0}{\nom{31f27910}}.
+The formal construction used here has the later anchor
+\proofedition.
+
+\end{thebibliography}

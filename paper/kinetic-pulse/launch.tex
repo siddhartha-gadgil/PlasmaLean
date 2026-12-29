@@ -1,0 +1,251 @@
+\section{The problem}\label{sec:launch}
+
+Imagine an inner toroidal core and a surrounding shell filled
+with plasma at different pressures. Remove the partition between them.
+A jump in the tangential magnetic field can take the place of
+the partition. A second jump can do the same at the boundary
+between the outer plasma and vacuum. There is a cost. Each jump
+requires an electric current concentrated on a surface.
+For constructions of stepped equilibria with several current
+sheets in toroidal domains see \cite{ELP}.
+
+Now distribute the particles isotropically in momentum at each
+point. Their pressure tensor can take precisely the required values.
+Their current is zero. What will support the two magnetic jumps?
+
+We study the Cauchy problem in which both sheets are released.
+Only the external winding current is maintained. The missing
+current first appears as a time derivative of the electric field.
+The resulting fields move the particles, whose charge and current in
+turn determine the fields. We ask whether a reacting plasma can
+retain two twisted magnetic surfaces, burn a prescribed fraction
+of its fuel and lose little by transport during a finite time.
+
+Our answer concerns a particular law and a particular limit.
+We prescribe a deuterium--tritium preparation, an accepted
+reaction channel, angular scattering, conversion of fast helium
+to ash and a local electron energy controller. We then let the
+length scale of the entire device grow. Light travels nearly
+three million kilometres in ten seconds. Even the elementary
+causality arguments below require distances of this order.
+We give no engineering size estimate.
+
+\subsection{The result}
+
+Use seconds for time and SI coordinates $X$ for length. Write
+$c_0=299792458\ {\rm m/s}$, $j=1.602176634\cdot10^{-16}$
+joules per keV and $n_*=10^{20}\ {\rm m}^{-3}$. The regions in the
+reference geometry are dimensionless. Multiplication by $\ell$
+gives physical lengths in metres. An \emph{initial electron} always
+refers to the actual number in the region under discussion, including
+its lower density part and allowing for its initially empty part.
+
+\begin{theorem}[Release of the two sheets]\label{thm:main}
+There is a single reference configuration of finite coils of positive
+thickness, a fixed wall, two pressure interfaces and two strictly
+nested analytic magnetic tori inside the inner pressure interface.
+The electron densities from inside out are $n_*,0.9n_*,0$, with
+equal numbers of deuterons and tritons adding to the electron number.
+The corresponding launch pressures in pascals are
+\[
+ 512696.52288,\qquad 461426.870592,\qquad 0 .
+\]
+The launch is a weak magnetic equilibrium. The two sheets have
+zero combined toroidal current.
+
+For every fit parameter $52000\le A_4\le52002$, permittivity
+$\varepsilon>0$ and six coefficients $\alpha_i\ge0$, use the law in
+Section~\ref{sec:model}, including angular diffusion at rate
+$\alpha_i/|p|^3$. For every sufficiently large $\ell$ there is a
+solution in the sense of Definition~\ref{def:solution} on $0\le t\le10$
+with the following properties.
+\begin{enumerate}
+\item All six particle distributions, the electric field and the
+magnetic field are bounded independently of $\ell$. The momentum
+supports lie in a fixed ball. The same particles supply the Maxwell
+sources and all measurements below. There is exact energy balance
+on every time interval.
+\item Both marked tori retain their field, irrational rotational
+transforms $|\iota|\ge1/3$ and zero enclosed current at every time.
+A neighbourhood of the wall stays empty and electrically undisturbed.
+The magnetic field changes on a set of positive volume arbitrarily
+soon after launch.
+\item Write $\Sigma_\ell$ for the two interfaces and
+$D_a=\{X:\dist(X,\Sigma_\ell)\le c_0a\}$. Outside $D_{13}$ the
+distributions agree almost everywhere on every time slice with
+the appropriate homogeneous burn or vacuum. Outside $D_{13+t}$ the
+fields agree with their launch values in the vessel. For either
+physical field or any component of the charged momentum flux, say $F$,
+\begin{equation}\label{eq:bulk}
+ \sup_{0\le t\le10}\ell^{-3}\int_{\ell W}|F(t)-F(0)|^2\,\dd X
+ \le C/\ell ,
+\end{equation}
+where $W$ is the reference vessel. The total momentum flux satisfies
+the weak force estimate \eqref{eq:force}.
+\item A nested family of measuring regions includes the four
+regions bounded by the two marked tori and the two interfaces.
+For deuterium, tritium and electrons, the magnitude of signed
+export over any time interval, divided by the corresponding initial
+number, is at most $C/\ell$ uniformly over all nonempty cuts of this
+family. The analogous bound holds for signed laboratory kinetic
+energy export of the thermal particles in joules per initial electron.
+The net exports on the two marked tori vanish. Absolute particle
+crossings there divided by initial numbers equal $C_i/\ell$
+over the pulse, with $C_i>0$.
+\item Let $N$ be the initial electron count in the full device,
+$\mathcal N(t)$ the number of accepted reactions by $t$ and
+$\mathcal A(t)$ the energy in keV deposited by conversion of fast
+helium. Then
+\begin{equation}\label{eq:mainpower}
+ \frac{17589\,\mathcal N(10)}{50N}\ge16.3396,\qquad
+ 3500\,\mathcal N(t)-\mathcal A(t)\ge0.00004Nt .
+\end{equation}
+The absorbed input of $50$ keV per initial electron includes
+preparation loss. No further fuel or auxiliary heat is supplied.
+\end{enumerate}
+\end{theorem}
+
+The large length requirement can depend on the coefficients.
+A finite list of settings can share a scale. At a given setting
+the constants for the bounds above precede the choice of length.
+The assertion selects a solution by approximation. It gives neither
+uniqueness among weak solutions nor stability of the reacting
+discharge against arbitrary perturbations. We discuss stronger
+quantifiers for some measurements in Section~\ref{sec:limits}.
+
+\lead{What does the gain measure?}
+It counts $17589$ keV for every accepted event. The mass defect is
+slightly larger. In particular the denominator in \eqref{eq:mainpower}
+does not include a charge for building the magnetic field, paying
+for the controller or converting heat to electricity. Even in the
+uniform plasma the controller removes more than $143$ keV per initial
+electron in addition to radiation. We count this energy separately.
+The model has a free--free emission law and omits net cyclotron
+escape. The theorem addresses a finite pulse starting from prepared
+data. A method of preparing those data and a power plant would
+require additional results.
+
+\subsection{Why the limit is delicate}
+
+The comparison of surface area with volume suggests part (iii).
+It says little about what happens in the layer. For example, if
+the fields there grow with $\ell$, a layer of small relative
+volume could carry most of the energy. Even a bound on the total
+energy does not bound the work along a single particle trajectory.
+
+We regularize the equations and stop at a prescribed momentum
+radius $L$. The boundedness of the fields up to this stop follows
+from the retarded wave formula, with a constant which grows with
+$L$. To remove the stop we have to bound the field \emph{before}
+choosing $L$. Near either sheet a translated launch tends to a
+plane step. The planar problem supplies a second radius, say $A$,
+fixed independently of $L$. A comparison theorem shows that the
+three-dimensional solution has little mass above $A$ even on
+backward light cones. Splitting the retarded formula at $A$
+then removes the dependence on $L$ on any strict time prefix.
+This last qualification is sufficient to exclude first contact.
+
+This is related to three earlier uses of transport in the
+relativistic Vlasov--Maxwell system. Velocity averaging gives
+compactness of currents \cite{DL}. Momentum support enters
+continuation through light-cone representations \cite{GS,LS}.
+In one space dimension transverse currents can be bounded by
+null energy fluxes \cite{PM}. For a different collision law,
+Ars\'enio and Saint-Raymond obtain renormalized solutions with
+a defect measure for long-range interactions \cite{AS}.
+Our reaction kernels have bounded incident windows and the
+scattering acts linearly on each sphere. This permits passage
+in the weak source term after velocity averaging. We need a comparison between different
+space dimensions, with discontinuous magnetic data and an angular
+diffusion rate singular at zero momentum. Sections~\ref{sec:sheet}
+and \ref{sec:comparison} give that argument. Section~\ref{sec:proofs}
+identifies the previously proved inputs we use, in particular
+the magnetic construction and a planar translation estimate.
+
+\subsection{Geometric input}\label{sec:geometry}
+
+We state the geometric result used here separately. The notation
+$U\Subset V$ means that $\overline U$ is a compact subset of the
+open set $V$. Put $P_*=n_*j$ and use $\mu_*=1/P_*$ in the reference
+magnetic problem. For a vector $Z$ put
+\[
+ L(Z)=\tfrac12|Z|^2 I-Z\otimes Z .
+\]
+
+\begin{theorem}[Geometric input]\label{thm:input}
+For any $\tau,b>0$ the following data exist.
+\begin{enumerate}
+\item There are bounded toroidal regions
+$A\Subset O\Subset W$ with disjoint embedded pressure faces
+$\pa A,\pa O$ of class at least $C^2$. The fixed wall is
+$\pa W$. There are finitely many closed winding tubes, of
+positive thickness and positive clearance from the plasma and
+wall, carrying a bounded, compactly supported, solenoidal volume
+current $J_c$ outside $W$. Its Biot--Savart field $H_c$ is
+continuous, bounded and of finite energy.
+\item A bounded solenoidal launch field $B_*$ has
+$b_*=B_*-H_c\in L^2(\R^3)$, curl free off the two faces.
+It has $C^1$ one-sided data near each face and both traces of
+$B_*$ are tangent. With
+$p_*=32\ind_A+28.8\ind_{O\setminus A}$ we have in $W$
+\begin{equation}\label{eq:launchbalance}
+ \dv\big(p_* I+L(B_*)\big)=0
+\end{equation}
+in distributions. Thus $p_*+|B_*|^2/2$ matches on the two sides
+of each face. The exterior meridional period vanishes. The
+absolute inner meridional period divided by $\mu_*$ lies in
+$(0,\tau)$ at reference scale.
+\item There are solid tori $Z_1\Subset Z_2\Subset A$ with
+analytic embedded boundaries tangent to $B_*$. In marked
+angles the field lines have irrational slope $\iota_i$ with
+$|\iota_i|\ge1/3$. The field is a vacuum field throughout $A$.
+In particular the circulations around the marked meridians vanish.
+\end{enumerate}
+Here $b$ bounds the wall offset in the reference construction
+before the coil correction.
+\end{theorem}
+
+We use this theorem from the verified two-interface construction
+\cite{edition}. A companion article \cite{A} treats the ideal
+problem. More precisely the \lean{SpatialDevice}{Device}
+data supplied by \lean{SpatialDevice}{device_exists} have the stated
+properties. The geometric requirements concern the launch alone.
+The analytic argument below uses compact embedded faces with
+uniform tubular charts, bounded one-sided derivatives near them,
+and the stated vacuum and separation properties. The periods and
+marked tori enter in interpreting the solution.
+
+\lead{Changing units and size.}
+Fix $\varepsilon>0$ and put
+\begin{equation}\label{eq:units}
+ \mu=\frac1{\varepsilon c_0^2},\quad E_u=\sqrt{P_*/\varepsilon},
+ \quad d=E_u/c_0,\quad \ell=c_0\Lambda .
+\end{equation}
+The physical incident and launch fields at $\ell y$ are $dH_c(y)$
+and $dB_*(y)$. Indeed scale each coil section current by $\ell/d$.
+In the Biot--Savart integral the current density gains $1/(\ell d)$,
+volume gains $\ell^3$, the kernel gains $\ell^{-2}$ and
+$\mu/\mu_*=d^2$. The product is $d$. Both terms in
+\eqref{eq:launchbalance} now acquire the factor $P_*$, giving
+the pressures in Theorem~\ref{thm:main}. The volume ratio
+$2\mu\int P/\int |B|^2$ over the plasma remains positive and
+unchanged. An enclosed current measured by circulation divided
+by permeability is multiplied by $\ell/d$. Thus a small nonzero
+reference period can give a large physical current.
+
+In the evolution use $x=X/c_0$, so the launch is
+$B_*(x/\Lambda)$ in magnetic units $d$. Write
+$H_\Lambda(x)=H_c(x/\Lambda)$ and $b_\Lambda(x)=b_*(x/\Lambda)$.
+Taking the curl in distributions gives
+\begin{equation}\label{eq:sheets}
+ \curl b_\Lambda
+ =\sum_{\Gamma=\pa A,\pa O}
+    n_\Gamma\times\jump{B_*(\cdot/\Lambda)}\,
+                      \dd S_{\Lambda\Gamma}.
+\end{equation}
+Here $n_\Gamma$ points from the minus to the plus side and the
+jump is $B^+-B^-$. This follows by integration by parts
+on the two sides. The divergence has no singular part. In the
+equations below $b_\Lambda$ enters as initial data. Putting
+\eqref{eq:sheets} into the current at subsequent times would
+change the problem.

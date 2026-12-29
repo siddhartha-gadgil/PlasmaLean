@@ -1,0 +1,358 @@
+\section{A diagnostic and its physical range}\label{sec:limits}
+
+The existence limit separates two questions which would be coupled
+in a smaller experiment. Can the specified local source law sustain
+the burn? Can a magnetic field keep a typical particle near a
+particular flux surface for the duration? The protected regions
+provide quantitative tests of the first question. The proof uses
+the universal speed bound and large size for transport, leaving
+the second question open at laboratory scales.
+
+\subsection{A test using the neutron birth rate}
+
+Inside either undisturbed plasma, average over any fixed
+subvolume of positive volume. Write $S_n$ for the local neutron
+birth rate per cubic metre per second and $n_F$ for the local
+number of fast alphas per cubic metre. In terms of the burn
+of Section~\ref{sec:calibration},
+\[
+ S_n(t)=\eta n_* r(t),\qquad n_F(0)=0,\qquad
+ n_F'(t)= S_n(t)-3n_F(t).
+\]
+Here $\eta$ is $1$ or $0.9$. Every accepted event creates one
+member of each outgoing population. All fast alphas remain
+inside the plateau of the conversion window until they convert,
+because $E=0$ and scattering acts only on directions. The equality
+is for populations in the same volume. By symmetry the signed
+particle fluxes vanish, even though individual particles can
+leave and be replaced.
+
+\begin{corollary}\label{cor:ratio}
+The two volumetric readings satisfy
+\begin{equation}\label{eq:lag}
+ \frac{1-\e^{-3t}}3\le\frac{n_F(t)}{S_n(t)}
+               \le\frac{1-\e^{-2.957t}}{2.957} .
+\end{equation}
+In particular, from $2$ through $10$ seconds the ratio is
+strictly between $0.3325$ and $0.3382$ seconds.
+\end{corollary}
+\begin{proof}
+For $0<s\le t$ the log convexity used in Lemma~\ref{lem:clock}
+gives $z_s\le z_t^{s/t}$. By concavity,
+\[
+ \frac{r(s)}{r(0)}\le
+      \left(\frac{r(t)}{r(0)}\right)^{s/t},\qquad
+ 1\le\frac{r(s)}{r(t)}
+      \le\left(\frac{r(0)}{r(t)}\right)^{1-s/t}
+      \le\e^{0.043(t-s)} .
+\]
+The lower bound uses depletion. The last inequality uses the
+relative bound $r(t)\ge r(0)\e^{-0.043t}$ in the proof of
+\eqref{eq:rate}. Integrating against $\exp(-3(t-s))$ from zero
+to $t$ proves the assertion.
+\end{proof}
+
+The narrow range follows from the stipulated $3\ {\rm s}^{-1}$
+clock and the slower decline of the reaction rate. It does not
+require an absolute calibration of the cross section once the
+relative depletion bound holds. One could test the closure by
+comparing the fast-ion inventory with a reconstruction of
+neutron \emph{production} in the same region. A measurement of
+escaping neutrons would require a propagation and detection
+model. A departure from the interval could also signal spatial
+gradients, a different slowing law or an extra loss of fast ions.
+
+\lead{Scale of the two readings.}
+The initial reaction coefficient in the model is
+$\bar\kappa\,10^{-22}\ {\rm m^3/s}$. For comparison the
+Bosch--Hale Maxwellian D--T reactivity at $15$ keV is about
+$2.740\cdot10^{-22}\ {\rm m^3/s}$ \cite{BH,MFE}. The accepted
+launch value is about $93$--$95$ percent of this benchmark.
+The tabulation uses a thermal fit. Here the reactants have
+a cut momentum law, the collision flux is relativistic and
+the centre frame energy gate omits events. This comparison
+checks the scale of the preparation. Subsequent depletion is
+computed with \eqref{eq:event}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Local bounds in the two undisturbed plasma regions.
+The power is the stipulated release $17589j S_n$, including
+neutron energy. The last row is integrated local extraction by
+the controller in addition to free--free loss.}\label{tab:rates}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Core & Shell\\
+\midrule
+$n_e$ in $10^{20}\,{\rm m}^{-3}$ & $1$ & $0.9$\\
+$S_n(0)$ in $10^{17}\,{\rm m}^{-3}{\rm s}^{-1}$
+ & $(6.3725,6.5175)$ & $(5.1617,5.2792)$\\
+Launch power in $\mathrm{MW/m^3}$
+ & $(1.7958,1.8367)$ & $(1.4546,1.4878)$\\
+Ten-second extraction in $\mathrm{MJ/m^3}$
+ & $>2.2978$ & $>2.0680$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Indeed the launch rate is $n_* \eta^2\,0.01\bar\kappa/4$.
+Multiply by $17589j$ for power. The heat bound is
+$143.42j n_*\eta$ by Section~\ref{sec:calibration}. The number
+of reactions per initial nucleus of either fuel is $2b(10)$,
+between $0.0932$ and $0.1304$, by \eqref{eq:homgain}.
+The table refers to the protected plasma. In the disturbed
+regions the gate, birth distribution and conversion rate may
+all differ.
+
+\subsection{Heat, radiation and the price of a changed source}\label{sec:extra}
+
+We discuss three increasingly restrictive readings of the energy
+account. They clarify what would have to be tested to carry the
+result over to a different model.
+
+\lead{Storage.}
+For the prescribed equations let $q=j n_*\theta C$ denote the local
+controller power density in $\mathrm{W/m^3}$. The bounds on the
+source give $0\le q\le B_q$ on a region strictly inside the wall,
+with $q=0$ outside. For any $\Delta>0$ choose a local heat capacity
+density $M$ in $\mathrm{J/(m^3\,K)}$ with $M\Delta>10B_q$ in
+numerical SI units. An isolated store at each point with temperature
+$T_0+M^{-1}\int_0^t q\,\dd s$ has rise below $\Delta$ throughout,
+and total capacity at most $M\ell^3|W|$. It stores the integral
+of $q$ exactly. This elementary construction assumes ideal thermal
+isolation and local extraction. The free--free energy is separate.
+There is enough clearance that even radiation moving at $c_0$
+from the support during the pulse need not reach the wall
+before it ends. No cost of extraction, recovery efficiency or
+post-pulse wall load follows from this capacity estimate.
+
+\lead{Replacing part of the sink.}
+Use keV per initial electron per second and put
+$C_{\rm ctl}=C/\eta$ in an undisturbed region. The sharper
+homogeneous estimates
+\lean{GyroCooling}{Gyro.cooling_floor} and
+\lean{GyroCooling}{Gyro.cooling_launch} give
+$C_{\rm ctl}>8.81$ and $C_{\rm ctl}(0)<25.52$.
+Indeed use $w'\ge-23.43$ in the lower estimate for
+$\widehat C$ in Section~\ref{sec:calibration}, obtaining
+\[
+ 3556(0.0037)-0.09(23.43)-1.09(181/400)-0.003(0.00652)-1.74
+ >8.81 .
+\]
+At launch no fast ions are present, so the upper bound is
+$1.09(3590)(0.00652)<25.52$.
+If an additional loss $D$ acts through the same cold electron
+term in \eqref{eq:source}, replace $B_r$ by $B_r+\eta D$.
+For $0\le\eta D\le6.929$ we have
+\[
+ P_c-B_r-\eta D>0.9\cdot8.81-6.929=1.
+\]
+Thus the switch stays saturated. The controller output falls by
+exactly the added loss, leaving $L_c$ and the entire particle
+source unchanged. The allowance $6.929\,j n_*$ is
+$111014.81896986\ {\rm W/m^3}$. The remaining controller power
+density exceeds $16021.76634\ {\rm W/m^3}$
+(\coollean{SpatialDiluteCoolingDevice}{Cooling.allowance}).
+For any saturated cell at unit activation, writing $\ell_c$ for
+the extra loss in volume units, saturation persists precisely
+when $\ell_c\le C-1$. Reallocation of energy with an arbitrary
+nonnegative exhaust only requires $\ell_c\le C$
+(\coollean{SpatialDiluteCoolingLaw}{Cooling.threshold}). This argument also works with an added
+loss supported in a protected subregion and extended by zero.
+It requires the specified momentum redistribution. Matching an
+energy moment alone would not preserve the electron distribution.
+
+\lead{A classical radiation test.}
+In the core use the vacuum permittivity $\varepsilon_0$. For the
+classical, incoherent single-particle emission law in a local
+magnetic field \cite[Chapter~5]{CR}, the gross power in keV per
+initial electron per second is
+\begin{equation}\label{eq:gyro}
+ \mathcal G=g(t)|B_{\SI}|^2,\qquad
+ g(t)=\frac{2\sigma_T\varepsilon_0 c_0^3}{3j}
+                 \ee_t\frac{|p|^2}{m_e^2} .
+\end{equation}
+Here $\sigma_T$ is the Thomson cross section and $\ee_t$ averages
+over the measured electron law. The angular mean of the squared
+sine of the pitch angle is $2/3$. Put $u=\ee_t U_e$. Since
+$U_e\le K_e\le55$ and $|p|^2=2(m_e+K_e)U_e$,
+\[
+ 2(m_e+u)u\le\ee_t |p|^2\le2(m_e+55)u .
+\]
+With the nominal constants in \cite{CODATA}, the prefactor is
+between $66$ and $66.1$ in these units. The bounds on $u$
+give $4.45\le g\le8.65$ and $g(0)\ge6.9$ for fields in tesla
+(\lean{GyroRecord}{Record.gyro_read},
+\lean{GyroEmission}{Gyro.rate}).
+
+Suppose a fraction $f$ escapes, the free--free loss is unchanged,
+and the same history is to be maintained with an adjustable
+exhaust $X\ge0$ and extra heating $H$. Subtracting the local
+thermal balances forces
+\[
+ H=f\mathcal G+X-C_{\rm ctl}.
+\]
+Put $m=f|B_{\SI}|^2$. For $m\le0.89$ even the original switch
+stays saturated, since
+$0.9(8.81-0.89\cdot8.65)>1$. In particular at $2$ T this
+permits $f\le22.25\%$ through the shared cold replacement law
+(\coollean{SpatialDiluteCoolingMeasured}{Cooling.measured}).
+For continuous $m\le1.018$ the energy budget still admits
+$H=0$, $X>0.0043$ since $8.81-1.018\cdot8.65=0.0043$
+(\coollean{SpatialDiluteCoolingCyclotron}{Cooling.energy}).
+That estimate alone concerns moments. The cold replacement
+assumption is a separate model for the loss, with no derivation
+from a radiation drag operator.
+
+If $m\ge3.7$ for an initial
+interval, continuity of $g,C_{\rm ctl}$ gives $H>0.01$ on some
+initial interval, since $3.7\cdot6.9=25.53$. For example full
+escape at $2$ T is incompatible with zero extra heat. This is
+a necessary heat test conditional on the added radiation law.
+It supplies no determination of $f$.
+
+A different test prescribes grey absorption. On a protected tube
+assume $4\le |B_{\SI}|^2\le F$, and put $S=\chi_g\bar K$ with
+$\chi_g>0$ small. Prescribe an isotropic initial ray energy
+$S(0)$ per electron and an absorption rate $a=\mathcal G/S$.
+Along a ray of speed $c_0$ solve $I'=\mathcal G-aI$.
+The homogeneous electron energy satisfies
+$16.74<\bar K<31.65$ and $|\bar K'|\le26$
+(\lean{GreyKinetic}{Grey.slope}). Hence
+\[
+ (2\chi_g)^{-1}\le a\le M/\chi_g,\qquad
+ |I-S|\le52\chi_g^2,\qquad
+ |\mathcal G-a\br{I}_{\rm ang}|\le52M\chi_g ,
+\]
+where $M$ depends on $F$ and the brackets denote the isotropic
+angular average. Indeed $I-S$ starts at zero and solves a damped
+equation with forcing $-S'$, of magnitude at most $26\chi_g$.
+Thus on a smaller tube whose backward rays stay within the first
+tube, the signed net loss can be made as small as desired.
+For instance $32\chi_g,52M\chi_g\le0.1$ allocates at most $0.1$
+keV per electron to initial light and $0.1$ keV/s to net loss.
+These are chosen allocations. The initial light must be charged
+separately if the preparation loss is fixed. The formal
+\lean{GreyScenarios}{ten_second_grey} constructs this local
+balance. A prescribed opacity and initial light do not yield a
+self-consistent spectral return law.
+
+Some sufficient choices of winding used for additional current
+estimates give very high fields. In particular the tuning in
+\lean{EinsteinFloor}{GyroScenarios.tuned_floor} forces
+$|B_{\SI}|>2.5\cdot10^{15}/\delta$ T on a protected tube
+at vacuum permittivity, for a dimensionless tolerance $\delta$.
+This is a consequence of that choice. It is no necessary
+threshold for Theorem~\ref{thm:main}. For $\delta\le1$ it far
+exceeds the electron critical field of about $4.4\cdot10^9$ T
+\cite{FD}. Already at $8\cdot10^8$ T the assumed vacuum
+fundamental with the stated Doppler allowance in
+\lean{EinsteinPhoton}{Fundamental.over_budget} requires a photon
+energy exceeding $55$ keV. The postulated electrons cannot
+supply even one such photon from their kinetic energy. Classical
+emission and prescribed absorption at the extreme fields are
+consistency tests of assumptions, with no claim of physical
+validity there.
+
+\subsection{Duration by changing the plasma}\label{sec:dilute}
+
+There is a precise way of lengthening the pulse. It changes the
+density, size and the rate parameters. Use the original problem
+at permittivity $\varepsilon=\varepsilon_0/k$, $k=a^2\ge1$.
+In SI coordinates write $t'=kt$, $X'=kX$. For a field or
+distribution on the left of the following formula evaluate its
+right side at $(t,X,p)$, with the same momentum,
+\begin{equation}\label{eq:scale}
+ (f',E'_{\SI},B'_{\SI},\rho'_{\SI},J'_{\SI})
+   =k^{-1}(f,E_{\SI},B_{\SI},\rho_{\SI},J_{\SI}) .
+\end{equation}
+Here $f,f'$ denote momentum densities in units of $n_*$.
+The base charge and current in this formula use SI charges and
+velocities. Take the new angular coefficients $\alpha_i/k$,
+the conversion rate $3/k$, the density arguments of
+\eqref{eq:activation} multiplied by $k$, and the controller
+\[
+ C'=(P_c'-B_r')\,s\big(k^2(P_c'-B_r')\big).
+\]
+Keep the same energy arguments, collision kernel and daughter law.
+
+\begin{proposition}\label{prop:dilute}
+With these parameters \eqref{eq:scale} solves the six weak
+kinetic equations and Maxwell's equations in the dilated vessel
+at vacuum permittivity. The physical pulse lasts $10k$ seconds.
+The number and energy inventories in dilated cuts scale by $k^2$,
+and the integrated-over-space powers and signed flux rates scale
+by $k$. For the ratio in Corollary~\ref{cor:ratio}, multiply both
+bounds by $k$ and use $t=t'/k$.
+\end{proposition}
+\begin{proof}
+The binary event law scales by $k^{-2}$. Each fast moment
+has gained $1/k$ from the change of density and another $1/k$
+from the clock. The electron mean is unchanged. Thus $P_c'$ and
+$B_r'$ scale by $k^{-2}$, leaving the switch unchanged.
+In each electron term the denominator scales by $1/k$, as
+does the difference of the two densities. The whole source
+therefore scales by $k^{-2}$.
+Every term of the kinetic operator applied to a pulled-back test
+contributes $1/k$, and the phase density contributes the other
+$1/k$. Changing variables in the weak identity proves the claim,
+including the two endpoint terms.
+
+The curl laws have the same scaling because
+$J'_{\SI}/\varepsilon_0=k^{-2}J_{\SI}/\varepsilon$ and $c_0$
+is unchanged. The charge constraint is identical in form.
+The winding background scales along with $B_{\SI}$. Physical
+tests may be taken compactly supported in the new vessel.
+For inventory and power use $\dd X'=k^3\dd X$.
+Scale the metre grid to side $k$ so the whole-cube means are
+unchanged. The signed trace law follows by changing variables
+in \eqref{eq:trace}. Finally $n_F$ scales by $1/k$ and $S_n$ by
+$1/k^2$, as asserted.
+\end{proof}
+
+This argument gives a physical statement for the measured
+solutions. At $k=1$, \newlean{SpatialDiluteReactionNominal}{ReactionLaw.ten_seconds}
+identifies the actual six weak equations and power densities
+in the vessel. One may use arbitrary smooth momentum tests
+with smooth compactly supported spatial tests, at arbitrary
+endpoints, with iterated integrals over all momenta. At general
+$k$ the identities are
+\newlean{SpatialDiluteReactionLaw}{ReactionLaw.law_eq} and
+\newlean{SpatialDiluteReactionSix}{ReactionLaw.six}.
+The support bound removes the test cutoffs. The larger physical
+length is $D=k\ell$. The launch magnetic field is now
+$d_0 B_*/a$, where $d_0$ is the unit in \eqref{eq:units} at
+$\varepsilon_0$, since the base calculation used magnetic unit
+$a d_0$. The launch pressure is divided by $k$ and the volume
+beta is unchanged.
+
+\lead{One stronger but more restricted application.}
+The result \newlean{SpatialDiluteReactionPulse}{Dilute.controlled_six}
+can prescribe a positive magnetic ceiling $B_{\max}$ in a protected
+tube and for the vessel root mean square. It chooses the device
+first. After $B_{\max}$ and the fit, every sufficiently large $a$
+admits some central band of half-width $DH$ for the meridional
+current measurement. For each $0<h\le H$ and $\delta>0$ there
+are six positive lower thresholds for the \emph{reference}
+$\alpha_i$. Above them and at arbitrarily large length one
+obtains a single history with the physical equations, the two
+marked tori and the following additional properties.
+\begin{itemize}
+\item The electric root mean square can be made arbitrarily small.
+Outside a set of arbitrarily small relative volume both fields
+stay at launch. The estimates allow large fields in the layers.
+\item At every time the absolute value of the mean of the signed
+meridional current on any interval in the band of width at least
+$2Dh$ is less than $\delta$ times the magnitude of the linked
+winding current. Oppositely directed currents can cancel.
+\item A separate inverse-frequency radiation prescription on
+the protected tube yields a heat balance on its inner half.
+Charging its initial photons on the entire tube gives a pulse
+gain lower bound $816.98/50.65$.
+\end{itemize}
+The choices include large angular scattering even for the
+neutral slot. The measurement does not bound a pointwise
+current density. Neither the protected field ceiling nor the
+radiation calculation supplies a whole-vessel, pointwise
+field or radiative loss bound. The unbounded sequence of
+durations is obtained by changing the discharge.

@@ -1,0 +1,413 @@
+\section{A plane separating two reacting states}\label{sec:sheet}
+
+We need a comparison solution whose momentum radius is
+independent of the three-dimensional stop. We also need its
+variation with respect to momentum. The singular scattering
+makes the latter estimate more delicate than a bound on energy.
+
+\subsection{A radius fixed before the three-dimensional stop}
+
+Choose coordinates with normal $e_3$ to a limiting plane. Write
+$z=x_3$. Use the two constant magnetic traces $B^-,B^+$,
+tangential to the plane, and the corresponding radial launches
+on the two sides. The exterior may be vacuum.
+
+\begin{proposition}\label{prop:plane}
+On $\R_z$ there is a weak solution $(F,E^P,B^P)$ through
+time $S$ with these data, depending only on $t,z,p$. It equals
+the undisturbed states on $|z|>t$. Its momentum support and
+fields have bounds uniform over all limiting trace pairs.
+After subtracting the free step waves the fields are Lipschitz.
+\end{proposition}
+
+\begin{proof}
+First put the data on a circle of circumference $D>10S+10$,
+with a reverse step at the antipode. Use one-dimensional even
+convolutions in the construction of Proposition~\ref{prop:smooth}.
+The proof works on the circle with the same phase bounds. No
+coil field has to be subtracted. With $\sigma=\pm1$, write
+$R_\sigma=E_\perp-\sigma e_3\times B$. Then $B_3=0$ and
+\begin{equation}\label{eq:planechar}
+ (\pa_t+\sigma\pa_z)R_\sigma=-J_\perp,\qquad
+ \pa_t E_3=-J_3,\qquad \pa_z E_3=\rho
+\end{equation}
+with the sources convolved in the approximations.
+
+Stop at a trial radius $P>P_0$. At this radius the current is
+bounded and \eqref{eq:planechar} gives a field bound independent
+of the resolutions. The driven fields are even equi-Lipschitz.
+To see this differentiate a transverse current integral along
+the ray. Use
+\[
+ \pa_z f_i=
+ \frac{(\pa_t+\sigma\pa_z)f_i-
+       (\pa_t+v_{i3}\pa_z)f_i}{\sigma-v_{i3}} .
+\]
+The first derivative integrates to two endpoint terms. In the
+second insert the equation and integrate by parts against
+$q_i v_{i\perp}/(\sigma-v_{i3})$ in momentum. This multiplier
+has bounded derivatives on the ball. The angular term is bounded
+by \eqref{eq:spinbound}, and the remaining terms by the fixed
+radius bounds. One may first convolve the distributional identity
+in $z$, so no derivative of a particle density is required.
+Time derivatives follow from \eqref{eq:planechar}.
+
+Apply Proposition~\ref{prop:compact} in one space dimension.
+We now bound the \emph{limit} independently of $P$. Include
+the neutron in the local energy and flux
+\[
+ U=\tfrac12(|E|^2+|B|^2)+\sum_i\int H_i F_i,\qquad
+ V=(E\times B)_3+\sum_i\int v_{i3}H_i F_i .
+\]
+Localizing the proof of Proposition~\ref{prop:energy} gives
+$\pa_t U+\pa_z V=-\theta L_c\le0$ and $|V|\le U$.
+For either sign,
+\begin{equation}\label{eq:null}
+ |J_\perp|\le C(U-\sigma V).
+\end{equation}
+Indeed for $|v|=a<1$ the maximum of
+$|v_\perp|/(1-\sigma v_3)$ is $a/\sqrt{1-a^2}=|p|/m_i$
+and this is at most $H_i/m_i$.
+
+Lift to the line. For a nonnegative test $\psi$ integrate
+the energy inequality against
+$\int_{z-(t-s)}^{z+(t-s)}\psi(y)\,\dd y$ on $0\le s\le t$.
+The terminal value is zero. Moving derivatives onto the test
+bounds the sum of the two nonnegative integrals
+\[
+ \int_0^t\!\int (U-\sigma V)(s,z)\psi(z+\sigma(t-s))
+                                     \,\dd z\,\dd s
+\]
+by $2t\|U(0)\|_\infty\|\psi\|_1$. Thus \eqref{eq:null}
+bounds the transverse current integrals in \eqref{eq:planechar}
+without choosing particle traces on individual rays. For $E_3$
+use the total charged number on the circle to bound both
+$\int|\rho|$ and $\int|J_3|$. The first bounds the oscillation
+and the second bounds the time derivative of the mean. The
+resulting bound on the driven field is independent of $P$.
+The free field is bounded by the two launch traces.
+
+Choose $P$ greater than $P_0$ plus $q_{\max} S$ times this
+combined bound with one unit of slack. If a sequence of ever
+finer approximations hit the radius, let the first contact times
+converge to $s>0$. On each strict prefix the driven parts converge
+uniformly by equicontinuity, while the convolved free fields
+satisfy the original trace bound. Use the crude fixed-$P$ bound
+on the remaining time up to contact and let the prefix increase
+to $s$. Equation \eqref{eq:radialbound} contradicts the choice
+of $P$. This proves existence through $S$. The estimates are
+uniform in the traces since these range over a bounded set.
+
+Lemma~\ref{lem:cone} separates the two waves on the circle.
+Keep the central step solution and extend it by its two
+undisturbed states through the open regions separating the
+waves. This produces the claimed solution on the whole line.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.65cm,>=stealth]
+ \fill[inkblue!8] (-7,0) rectangle (7,5);
+ \fill[white] (0,0)--(-5,5)--(5,5)--cycle;
+ \draw[->] (-7,0)--(7.4,0) node[right] {$z$};
+ \draw[->] (0,0)--(0,5.5) node[above] {$t$};
+ \draw[inkblue,thick] (-5,5)--(0,0)--(5,5);
+ \node[inkblue,anchor=north east] at (-0.05,0) {$0$};
+ \node at (-5.45,2.2) {$F^-(t,p)$};
+ \node at (5.45,2.2) {$F^+(t,p)$};
+ \node[font=\small] at (1.8,4.57) {driven field};
+ \draw[thin,dashed] (2.3,3.55)--(-1.25,0);
+ \draw[thin,dashed] (2.3,3.55)--(5.85,0);
+ \fill (2.3,3.55) circle (1.7pt);
+ \node[inkblue] at (-5.65,4.1) {$z=-t$};
+ \node[inkblue] at (5.65,4.1) {$z=t$};
+\end{tikzpicture}
+\caption{A step in the normal coordinate. The shaded regions
+retain the launch fields and the corresponding radial histories.
+The dashed rays bound a backward cone. In the central wedge the
+free part of each field is constant.}\label{fig:plane}
+\end{figure}
+
+\subsection{A weighted translation estimate}\label{sec:variation}
+
+For a function of $z,p$ let $D_{z,p}$ denote its distributional
+derivative. In the next proposition $\epsilon$ is a momentum
+scale, distinct from the permittivity $\varepsilon$.
+Use $\beta(z)=\exp(-\sqrt{1+z^2})$. We allow two lists of
+weights. In the first all $w_i=1$ and $l=1$. In the second
+\[
+ w_i(r)=
+ \begin{cases}(\epsilon^2+r^2)^{-1}&\alpha_i>0,\\
+ 1&\alpha_i=0,\end{cases}\qquad l=1+\log(1/\epsilon),
+ \qquad \epsilon=2^{-n},\ n\ge0 .
+\]
+\begin{proposition}\label{prop:variation}
+For the planar solution just constructed, for almost every $t$
+and all these weights,
+\begin{equation}\label{eq:var}
+ \sum_i\int \beta(z)w_i(|p|)\,\dd|D_{z,p}F_i(t)|\le C l .
+\end{equation}
+The constant may depend on the solution and the six coefficients.
+In particular if $H_w(t,z)=\sum_i\int w_i\,\dd|D_p F_i(t,z)|$
+then $\int_{|z|\le 2S+1} H_w(t,z)\,\dd z\le C l$.
+\end{proposition}
+
+We give the details of the estimate since a direct differentiation
+of the angular rate produces $r^{-4}$. The idea is to compare
+nearby states by rotating both momenta together. A correction
+linear in direction cancels the most singular part of the
+electric drift.
+
+\begin{proof}
+\lead{A Lipschitz drift.}
+The free part of $E^P,B^P$ in $|z|<t$ is the constant pair
+\[
+ \tfrac12 e_3\times(B^+-B^-),\qquad
+                  \tfrac12(B^++B^-).
+\]
+Extend these constants over the entire line and add back the
+driven fields. Call the result $E^*,B^*$. They are Lipschitz
+by Proposition~\ref{prop:plane}. For $y=(z,p)$ put
+\[
+ b_i^*(t,y)=(v_{i3},q_i(E^*+v_i\times B^*)).
+\]
+The equation of $F_i$ now reads
+\begin{equation}\label{eq:star}
+ (\pa_t+b_i^*\cdot\nabla_y-\nu_i\Delta_\omega)F_i
+       =\cC_i(F)+R_i^*,\qquad
+ R_i^*=\ind_{|z|>t}\,q_i E^*\cdot\nabla_p F_i^\pm(t,p),
+\end{equation}
+using the appropriate homogeneous state on each side. Only a
+momentum derivative has changed. The sharp indicator creates
+no differentiation of the fronts in this identity. For each
+$t$, $R_i^*$ is bounded and compactly supported in momentum.
+Its spatial increments of size $h$ are $O(h)$ away from the
+two strips of width $2h$ at the fronts, and its momentum
+increments are $O(h)$ everywhere off the fronts.
+
+\lead{Justifying angular differentiation.}
+For $\alpha_i>0$ the three $\Omega_j F_i$ are locally in $L^2$
+on compact annuli. Indeed local square testing of the jumping
+equations bounds the integrated squared jumps divided by $\delta$.
+On an annulus $\beta_i(r)/\sqrt\delta$ in \eqref{eq:jumps} is
+bounded above and below for all small $\delta$. Test the difference
+quotients against smooth functions and use inverse rotation
+to identify their weak limits. The estimate persists on the
+homogeneous extensions.
+
+For use throughout the proof one may smooth $F$ in $z,p$ at
+radius $\lambda$ on fixed annuli, radially in momentum. Equation
+\eqref{eq:star} then holds with the smoothed right side up to
+an error tending to zero in local $L^1$. For the first order
+term, subtract the drift at two points separated by at most
+$\lambda$. The Lipschitz bound cancels the $1/\lambda$ from the
+kernel derivative. This gives a uniform $L^1$ operator bound
+on the commutator, which vanishes in the limit on smooth inputs
+and hence by density. Rotations commute with the radial smoothing.
+For $g=\Omega_j F_i$ the remaining commutator is
+\[
+ \Omega_j\big((\nu_i g)^\lambda-\nu_i g^\lambda\big).
+\]
+On the annulus $\nu_i$ is Lipschitz and radial. The same kernel
+bound now in $L^2$ and approximation of $g$ by smooth inputs
+give convergence to zero. For $\alpha_i=0$ this term is absent.
+The smoothed equations give absolutely continuous dependence on
+time locally and the correct smoothed initial trace. Thus we may
+apply smooth chain rules on compact annuli and then let
+$\lambda\downarrow0$. Angular gradients converge strongly there
+by convolution. Spatial integrations with $\beta$ can first
+be cut off at large $|z|$. Beyond the two fronts the functions
+are radial homogeneous profiles.
+
+\lead{One weighted square.}
+Temporarily omit a population index with $\alpha>0$.
+We claim
+\begin{equation}\label{eq:weightedang}
+ \int_0^S\!\!\int \beta(z)\frac{w(r)}r
+         \nu(r)\sum_j|\Omega_j F|^2\,\dd y\,\dd t\le C l .
+\end{equation}
+Test the square equation with
+$\beta W$, $W=w(r)(a^2+r^2)^{-1/2}$, $a>0$.
+A small radial cutoff at $r=b$ costs $O_{a,\epsilon}(b^2)$
+in the drift and nothing from rotations. Remove it first.
+On the fixed momentum ball $\int W\,\dd p\le C l$, so the
+initial term, source and derivative of $\beta$ have this bound.
+The difficult term has the factor
+\[
+ q E^*\cdot\nabla_p W=q W'(r) E^*\cdot\omega,\qquad \omega=p/r .
+\]
+Use $-2 E^*\cdot\omega=\Delta_\omega(E^*\cdot\omega)$
+and integrate by parts on the sphere. Since $|W'|\le3W/r$,
+the result is bounded by half the available angular dissipation
+plus $C\int \beta W |F|^2/(r^2\nu)$. Here
+$1/(r^2\nu)=r/\alpha$ is bounded on the working ball.
+Let $a\downarrow0$ to get \eqref{eq:weightedang}.
+
+\lead{The corrected weight.}
+For the singular weight and $\alpha>0$ put
+\begin{equation}\label{eq:corrected}
+ G(t,y)=\beta(z)w(r)(1+g),\qquad
+ g=-\chi_0(r)\frac{q\,p\cdot E^*(t,z)}
+                           {\nu(r)(\epsilon^2+r^2)} .
+\end{equation}
+The radial cutoff $\chi_0$ is one near zero and supported in
+a small fixed ball. For a flat weight put $G=\beta$.
+For small enough cutoff radius we have $|g|\le1/4$ uniformly
+in $\epsilon$. In fact $g=O(r^2)$, $\nabla_p g=O(r)$,
+$\nabla_{t,z}g=O(r^2)$ there. On any fixed working ball
+\begin{equation}\label{eq:adjweight}
+ |(\pa_t+b^*\cdot\nabla_y+\nu\Delta_\omega)G|\le C\beta w,
+ \qquad |\Omega_jG|\le C r^2\beta w .
+\end{equation}
+The only term needing cancellation is $qE^*\cdot\nabla_p w$.
+It cancels with $\nu w\Delta_\omega g$ where $\chi_0=1$ since
+$\Delta_\omega g=-2g$. The magnetic drift kills $w$.
+Lipschitz coefficients in these tests can be approximated
+by smoothing in $t,z$ with the same derivative bounds.
+
+\lead{Comparing nearby states.}
+Let $K_h$ be a smooth probability kernel of the form
+$h^{-4}K((y'-y)/h)$, supported in $|y'-y|<h$, radial in four
+variables, with $K$ positive on the closed ball of radius $3/4$.
+Write $K_h$ also for the function of the difference.
+Take $0<h<\epsilon/4$, using $\epsilon=1$ for the unweighted
+estimate. Introduce the nonnegative quantity
+\[
+ A_h(t)=\sum_i\iint \beta(z)w_i(r)K_h(y'-y)
+       \frac{|F_i(t,y')-F_i(t,y)|}{h}\,\dd y'\,\dd y .
+\]
+It controls each translation of length at most $h$ in the sense
+\begin{equation}\label{eq:translate}
+ \sum_i\int\beta w_i |F_i(y+s)-F_i(y)|\,\dd y\le C h A_h(t)
+             \qquad(|s|\le h).
+\end{equation}
+Indeed insert an intermediate point $y+u$ and average over
+$|u-s/2|<h/4$. Both increments then cost at most the kernel
+average times a fixed constant. On such translates both
+$\beta$ and $w_i$ change by bounded factors. This also bounds
+the same averages with $K_h$ replaced by any kernel dominated
+by $C h^{-4}\ind_{|y'-y|\le h}$.
+
+The same expression as $A_h$ with $F$ replaced by the right
+side of \eqref{eq:star} is bounded by $C(1+A_h)$.
+For $R^*$ use the two exceptional strips and the uniform bound
+on $\int_{r\le P+2}w_i\,\dd p$. For $\cC$ put
+$\widetilde F=K_h*F$ in $y$. By \eqref{eq:translate} and
+$\int\nabla K_h=0$,
+\[
+ \sum_i\int\beta w_i
+   \big(h^{-1}|F_i-\widetilde F_i|+|\nabla_y\widetilde F_i|\big)
+ \le C A_h .
+\]
+By Lemma~\ref{lem:box} the first term controls the error in
+replacing $\cC(F)$ by $\cC(\widetilde F)$, also at the primed
+point by weight comparability. The weighted integral of
+$|\nabla_y \cC_i(\widetilde F)|$ summed over $i$ is at most
+$C(1+A_h)$. For a $z$ derivative use the weighted Lipschitz
+estimate. For a momentum derivative differentiate the factors
+in \eqref{eq:source}. The scalar coefficients are independent
+of the output momentum, the fuel loss kernels have bounded
+derivatives, and only the daughter densities require a change
+of variables. Use the last estimate in Lemma~\ref{lem:products}
+on their supports away from zero. Integrating the derivative
+on the segment between $y$ and $y'$ proves the assertion.
+
+\lead{Simultaneous rotations.}
+Write $d=(F(y')-F(y))/h$, $r'=|p'|$ and
+$\mathfrak D_j=\Omega_j+\Omega'_j$. Then $\mathfrak D_jK_h=0$.
+For a population with $\alpha>0$ define
+\[
+ \Phi(r,d)=\sqrt{d^2+r^{-2}},\qquad
+ n=\Phi_d=d/\Phi,\quad m=1/(r\Phi),\quad
+ \Phi_{dd}=r^{-2}\Phi^{-3}.
+\]
+For $\alpha=0$ use $\Phi=\sqrt{d^2+1}$ throughout.
+In the positive case insert a radial cutoff $\chi_h$ equal
+to zero for $r\le2h$ and to one for $r\ge3h$, with derivative
+bounded by $C/h$. Then $r'\asymp r$ on the support. Weight
+$\Phi$ by $\chi_h G K_h$. All integrals can be restricted to
+$r\le P+3$ with a smooth cutoff equal to one through $P+2$.
+On its transition both phase functions vanish, so that its
+derivative contributes a bounded term. For $\alpha=0$ no
+inner cutoff is required. Let $I_h(t)$ be the sum of these
+integrals over $y,y'$.
+
+The transport operator on the pair has drift $(b^*(y),b^*(y'))$.
+The diffusion in the equation for $d$ is exactly
+\begin{equation}\label{eq:syn}
+ \nu(r)\sum_j\mathfrak D_j^2 d+
+   \sum_j\mathfrak D_j\left(
+       \frac{\nu(r')-\nu(r)}h\,\Omega'_j F(y')\right).
+\end{equation}
+Apply the chain rule. The first part gives the dissipative term
+$\nu\Phi_{dd}\sum|\mathfrak D_j d|^2$ on the left and the
+adjoint angular derivative on $G$ on the right. All derivatives
+of $G$ acting on $\Phi$ without a derivative of $d$ combine
+as in \eqref{eq:adjweight}. Transport of $K_h$ costs at most
+$C h^{-4}\ind_{|y-y'|\le h}$ by the Lipschitz bound for $b^*$.
+Since $|d|\le\Phi\le |d|+1/r$ in the positive case,
+\eqref{eq:translate} bounds the ordinary contributions by
+$C(l+A_h(t))$. The inner cutoff drift costs at most
+$C h/\epsilon^2$, by the phase bound on a ball of volume
+$O(h^3)$. Take $h\le\epsilon^2$ as well.
+
+It remains to bound the second part of \eqref{eq:syn} and the
+explicit radial derivative of $\Phi$. The coefficient difference
+in \eqref{eq:syn} divided by $h$ has size at most $C\nu(r)/r$.
+Integrate by parts once. If $\mathfrak D_j$ hits $n$, use
+$\Phi_{dd}\le r$ and Young's inequality to absorb a quarter
+of the dissipation at cost at most
+\[
+ C\iint K_h\chi_h\beta w\,\frac{\nu(r)}r
+                    \sum_j|\Omega'_j F(y')|^2\,\dd y\,\dd y' .
+\]
+If it hits $G$, use $|n|\le1$ and $|\Omega_jG|\le Cr^2\beta w$.
+The same cost suffices together with the integral of
+$C K_h\chi_h\beta w\,r^3\nu(r)$, bounded since $r^3\nu=\alpha$.
+The first cost integrated in time is at most $C l$ by
+\eqref{eq:weightedang}, using the comparability of the primed
+and unprimed radii and weights.
+
+The explicit derivative $\Phi_r=-m/r^2$ yields a term with
+$q E^*\cdot\omega$. Use the first harmonic identity again, now
+with $\mathfrak D_j$ in place of $\Omega_j$. When it hits $G$
+the factor $r^2$ cancels. When it hits $m$ use
+\[
+ \frac{|m_d|^2}{\Phi_{dd}}=\frac{d^2}{\Phi^3}\le r .
+\]
+Absorb a further quarter of the dissipation. The remaining
+integrand is bounded by $C K_h\chi_h\beta w/(r^3\nu)$.
+This step uses $\alpha>0$ only for the populations with this
+choice of entropy. In the zero case there is no angular term
+and no explicit radial derivative.
+
+The paired calculation is valid for the weak solution by the
+annular smoothing above. For fixed $h,\epsilon$ the derivatives
+of the entropy on the working annulus are bounded, commutator
+errors tend to zero and the angular terms converge in $L^1$
+by strong $L^2$ convergence of the smoothed angular derivatives.
+For zero scattering use the first-order commutator on the whole
+ball. This justifies the integrated inequality
+\[
+ I_h(t)\le I_h(0)+C l+C\int_0^t A_h(s)\,\dd s .
+\]
+The initial step costs $O(1)$ in $A_h(0)$ since crossing it
+restricts $z$ to a strip of width $2h$, and the two smooth
+profiles have bounded derivatives. The floor $1/r$ costs
+$O(l)$. Thus $I_h(0)\le C l$.
+Conversely $A_h\le C I_h+C h^2/\epsilon^2$ since the excluded
+ball contributes at most the latter error. Gronwall gives
+$A_h\le C l$.
+
+Let $h$ tend to zero through a sequence for each dyadic weight.
+Equation \eqref{eq:translate} bounds all first difference
+quotients in weighted $L^1$. Testing against smooth compact
+fields and passing to the limit proves \eqref{eq:var} on
+one set of times of full measure. The momentum derivative
+disintegrates over $z$. Indeed take a countable dense family
+of smooth compact momentum vector tests of norm at most one.
+Integrate finite pointwise maxima of their derivative pairings
+in $z$, approximating the selecting measurable partition by
+smooth weights. The joint variation bounds these integrals,
+and monotone convergence gives the assertion for $H_w$.
+\end{proof}

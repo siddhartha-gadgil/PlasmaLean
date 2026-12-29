@@ -1,0 +1,347 @@
+\section{The six populations and their equations}\label{sec:model}
+
+The source acts at one space point at a time. We often suppress
+$t,x$. In particular $\int f_i$ without a displayed measure in
+this section means $\int_{\R^3} f_i(t,x,p)\,\dd p$.
+
+\subsection{Units and scattering}
+
+Order the populations as deuterons, tritons, electrons, slow helium,
+fast helium and neutrons, with subscripts $D,T,e,a,F,n$. Both
+helium populations have the mass and charge of the alpha particle.
+Write $\mathcal I_c=\{D,T,e,a,F\}$ and
+$\mathcal I_h=\{D,T,e,a\}$ for the charged and thermal populations.
+Use $\keV/c_0$ for momentum and keV for energy. For the five
+different masses take the following model parameters, in
+$10^{-30}$ kg, using the nominal values in \cite{CODATA}.
+\[
+ 3343.5837768,\quad 5007.3567512,\quad 0.91093837139,\quad
+ 6644.6573450,\quad 1674.92750056 .
+\]
+Multiplication by $10^{-30}c_0^2/j$ gives the rest energies $m_i$.
+Thus
+\begin{equation}\label{eq:Q}
+ Q=m_D+m_T-m_a-m_n\in(17589.24788799,17589.247888).
+\end{equation}
+Use $H_i=\sqrt{m_i^2+|p|^2}$, $K_i=H_i-m_i$ and $v_i=p/H_i$.
+We use three different moments.
+\begin{equation}\label{eq:three}
+ K_i,\qquad U_i=\tfrac12p\cdot v_i,\qquad
+ D_i=\tfrac12 m_i |v_i|^2.
+\end{equation}
+They give kinetic energy, half the trace of the momentum flux
+and a velocity diagnostic, respectively. In particular
+$K_i=U_i(1+K_i/(2m_i+K_i))$ and $D_i=U_i/(1+K_i/m_i)$.
+
+The counts $n_i=\int f_i$ are in units of $n_*$. Divide the
+physical fields by $E_u,d$ from \eqref{eq:units}. With $e_0$
+the elementary charge in coulombs, put
+\[
+ q_*=\frac{c_0e_0E_u}{j},\qquad
+ (q_i)=q_*(1,1,-1,2,2,0),\qquad
+ (\rho,J)=\sum_i q_i\int(1,v_i) f_i .
+\]
+The same $q_i$ occur in the force and the field equations since
+$c_0e_0E_u/j=c_0e_0n_*/(\varepsilon E_u)$.
+
+Set $\nu_i(r)=\alpha_i/r^3$ for $r=|p|>0$, including the
+case $\alpha_i=0$. With $e_j$ the coordinate unit vectors put
+\[
+ \Omega_j=(e_j\times p)\cdot\nabla_p,\qquad
+ \Delta_\omega=\sum_{j=1}^3\Omega_j^2 .
+\]
+This is the spherical Laplacian on directions at fixed radius.
+On any bounded ball,
+$|\Omega_j^2\phi|\le C(r|\nabla_p\phi|+r^2|\nabla_p^2\phi|)$.
+Thus $\nu_i\Delta_\omega\phi$ is locally integrable at zero.
+Values at $p=0$ are immaterial in the weak equation.
+We allow a coefficient for the neutral products too. It can
+be set to zero for free flight.
+
+\subsection{Accepted reactions}\label{sec:events}
+
+Let $s$ be the smooth increasing transition, zero on $(-\infty,0]$
+and one on $[1,\infty)$, obtained by dividing
+$\exp(-1/t)$, extended by zero at $t\le0$, by the sum of this
+function at $t$ and $1-t$. Use
+\[
+ c(x)=s(200-x),\qquad
+ g(E)=s(10(E-8.9))s(10(81.1-E)).
+\]
+For an incident pair $p_D,p_T$ write $x_i=|p_i|^2/(2m_i)$ and
+$M=m_D+m_T$. Define
+\[
+ P=p_D+p_T,\quad I=K_D+K_T,\quad
+ W_c=\sqrt{(M+I)^2-|P|^2},\quad E_c=W_c-M .
+\]
+The accepted rate coefficient $\kappa$, in
+$10^{-22}\,{\rm m^3/s}$, is zero off the gates. On their support put
+\begin{align}
+ \sigma(E)&=
+ \frac{(69270+745400000E+2050000E^2+A_4E^3)
+                       \exp(-34.3827/\sqrt E)}
+ {10^9 E(1+63.8E-0.995E^2+0.00006981E^3+0.0001728E^4)},
+ \label{eq:sigma}\\
+ \kappa&=c(x_D)c(x_T)g(E_c)\sigma(E_c)c_0
+ \frac{\sqrt{(H_DH_T-p_D\cdot p_T)^2-m_D^2m_T^2}}{H_DH_T}.
+ \label{eq:kernel}
+\end{align}
+These formulas specify our use of the Bosch--Hale fit \cite{BH}
+and the relativistic flux for laboratory number densities
+\cite{Cannoni}. Varying $A_4$ in the indicated interval is a
+mathematical uniformity test. We do not infer experimental error
+bars from it.
+
+Let $\dd\bar\omega$ be probability area measure on $\Sph$.
+The unactivated event measure per unit volume and time in our
+normalization is
+\begin{equation}\label{eq:event}
+ \dd\lambda=0.01\,\kappa f_D(p_D)f_T(p_T)
+                  \,\dd p_D\,\dd p_T\,\dd\bar\omega ,\qquad
+ R=\int\dd\lambda .
+\end{equation}
+The factor $0.01$ comes from $10^{-22}n_*$. Put
+\[
+ h=\frac{W_c^2+m_a^2-m_n^2}{2W_c},\qquad
+ w=\sqrt{h^2-m_a^2}\,\omega .
+\]
+Use $(h_i,w_i)=(h,w),(W_c-h,-w)$ for $i=F,n$.
+The emitted momenta and energies are
+\begin{equation}\label{eq:boost}
+ p_i=w_i+\frac{h_i}{W_c}P+
+              \frac{(P\cdot w_i)P}{W_c(M+I+W_c)},\qquad
+ H_i=\frac{(M+I)h_i+P\cdot w_i}{W_c}.
+\end{equation}
+The pushforwards of $\lambda$ to $p_D,p_T$ are losses, those to
+$p_F,p_n$ are gains. Call the resulting signed densities
+$\mathcal R_i$, putting $\mathcal R_e=\mathcal R_a=0$.
+
+\begin{lemma}\label{lem:products}
+Every accepted event conserves energy including rest mass and
+three-momentum. At birth $1700<K_F<6100$. The two product
+densities have fixed compact support away from zero. On a bounded
+phase box they are bounded and Lipschitz in the incident densities
+in $L^1,L^2,L^\infty$. All bounds use only the fixed incident
+windows and the phase box.
+\end{lemma}
+
+\begin{proof}
+The two formulas in \eqref{eq:boost} are the rotation-free boost
+with total four-momentum $(M+I,P)$. Squaring verifies
+$H_i^2-|p_i|^2=m_i^2$ and summing gives $(M+I,P)$. Let
+$y=I-E_c$, so $|P|=\sqrt{y(2W_c+y)}$, $0\le y\le400$.
+On $0\le E_c\le82$ one has
+$0.7964<h/W_c<0.7965$, $h'=1-h/W_c$ and $|w|<164000$.
+The angular mean of $K_F$ is
+\begin{equation}\label{eq:meana}
+ \overline K_F=h-m_a+(h/W_c)y .
+\end{equation}
+The deviation is at most $108\sqrt y$. At $W_c=M$,
+$3560.85<h-m_a<3560.86$. The lower bound
+$3560+0.7964y-108\sqrt y$ decreases up to $400$, and
+$3578+0.7965y+108\sqrt y$ bounds the energy above. This proves
+the stated interval. The neutron has $K_n=Q+I-K_F$.
+
+For absolute continuity change variables in the incident pair
+to $(P,l)$, where $l$ is the centre frame deuteron momentum.
+The inverse is the same boost with momenta $l,-l$ and the
+incident masses. These changes are smooth since the sum of two
+future timelike momenta is timelike. At fixed $l,\omega$ the
+quantities $W_c,h_i,w_i$ are constant. On the convex ball
+$|P|\le62000$, which contains the support, the derivative of the
+last term in $p_i$ has norm bounded by $3|w_i||P|/W_c^2<0.0015$.
+Since $h_i/W_c>0.20$, distances decrease by at most the factor
+$1/0.1985$ under inversion. The absolute Jacobian in $P$ is at
+least $0.1985^3$. The change of variables in $P$, then integration
+over the bounded $l$ range and over $\omega$, gives the sup bound.
+
+For the difference of two products expand
+$f_D f_T-\tilde f_D\tilde f_T$ into two terms. Each defines a
+positive linear integral operator on the absolute input difference
+with the other factor fixed and bounded. Its $L^1$ bound follows
+directly by integrating the event measure and its $L^\infty$ bound
+by the Jacobian argument. Interpolation gives the $L^2$ bound.
+For smooth compact inputs, differentiating the inverse formula
+and changing variables back also gives
+\[
+ \sum_{i=F,n}\|\nabla_p\mathcal R_i\|_1
+       \le C(1+\|\nabla_p f_D\|_1+\|\nabla_p f_T\|_1).
+\]
+The gates vanish before the edge of the change-of-variables domain.
+\end{proof}
+
+\subsection{Helium conversion and withdrawal of energy}
+
+Choose smooth radial probability densities $M_a,M_-,M_+$.
+Their moments and kinetic cutoffs are
+\[
+ \int K_a M_a=22.5,\quad \int U_e M_-=13,\quad \int U_e M_+=31,
+ \qquad K_a\le100,\quad K_e\le14,\quad K_e\le34
+\]
+on the respective supports. For each choice mix a radial bump
+near zero and one near a sphere where the required observable
+exceeds its target. Put $U_a^0=\int U_a M_a$,
+$k_\pm=\int K_e M_\pm$ and $\lambda_e=(k_+-k_-)/18$.
+For fast helium set
+\begin{gather*}
+ \chi(p)=s((K_F-1000)/500)s((7000-K_F)/500),\\
+ J_a=3\int\chi f_F,\qquad P_K=3\int\chi K_F f_F,\qquad
+ P_U=3\int\chi U_F f_F .
+\end{gather*}
+Thus $\chi=1$ at birth. Electric work can change the subsequent
+kinetic energy. The window is retained in the spatial equation.
+
+The event moments we need from \eqref{eq:event} are
+\[
+ L_K=\int I\,\dd\lambda,\qquad L_U=\int(U_D+U_T)\,\dd\lambda,
+ \qquad Y=\int K_F\,\dd\lambda,\qquad Y_U=\int U_F\,\dd\lambda .
+\]
+The proposed energy input to the electrons and the change in their
+pressure moment required for compensation are respectively
+\begin{equation}\label{eq:request}
+ D_e^+=P_K-22.5J_a,\qquad
+ G_U=L_U-Y_U+P_U-U_a^0J_a .
+\end{equation}
+The superscript in $D_e^+$ distinguishes this input from the
+velocity diagnostic $D_e$. Since $\chi$ vanishes at low energy,
+$D_e^+\ge0$. With $\bar K=\int K_e f_e/n_e$, define
+\begin{align}
+ B_r&=\frac{53.5}{160.2176634}\,n_e(n_D+n_T+4n_a+4n_F)
+                         \sqrt{2\bar K/3},\notag\\
+ P_c&=D_e^+-\lambda_e G_U,\qquad
+ C=(P_c-B_r)s(P_c-B_r),\qquad L_c=B_r+C .\label{eq:withdraw}
+\end{align}
+Here $B_r$ is a stipulated free--free loss and $C$ is the
+controller output. Count both as removed from the plasma.
+The controller is expressed in the laboratory frame and can
+exchange momentum with the particles.
+
+All terms share a gate. With $n_c=\sum_{\mathcal I_c}n_i$, put
+\begin{equation}\label{eq:activation}
+ \theta=s\left(\frac{4-n_c}{1.9}\right)
+ s\left(\frac{n_e-0.6}{0.15}\right)
+ s(\bar K-k_--1)
+ s\left(\frac{k_+-0.3-\bar K}{0.3}\right).
+\end{equation}
+When $n_e=0$ take $\theta=0$. When $\theta=0$ take the entire
+source and its power readings to be zero, without evaluating any
+singular quotient. The six sources $\cC_i$ are
+\begin{align}
+ \cC_D&=\theta\mathcal R_D,\qquad
+ \cC_T=\theta\mathcal R_T,\qquad
+ \cC_n=\theta\mathcal R_n,\notag\\
+ \cC_F&=\theta(\mathcal R_F-3\chi f_F),\qquad
+ \cC_a=\theta J_a M_a,\notag\\
+ \cC_e&=\theta\left[
+ \frac{D_e^+}{n_e(k_+-\bar K)}(n_e M_+-f_e)
+ +\frac{L_c}{n_e(\bar K-k_-)}(n_e M_--f_e)\right].
+ \label{eq:source}
+\end{align}
+The electron term preserves number. The moments in
+\eqref{eq:source} use the actual local densities, with no
+averaging in space. In particular the switch in \eqref{eq:withdraw}
+need not saturate near an interface.
+
+\begin{lemma}[Local accounts]\label{lem:accounts}
+The total charge source is zero and the charged number source is
+$-\theta R$. The kinetic energy sources of the thermal, fast and
+neutral populations, in that order, are
+\begin{equation}\label{eq:account}
+ \theta(P_K-L_K-L_c),\qquad \theta(Y-P_K),\qquad
+ \theta(QR+L_K-Y).
+\end{equation}
+The source of the sum of all energies including rest mass is
+$-\theta L_c$.
+\end{lemma}
+\begin{proof}
+Each event removes two singly charged ions and adds a doubly
+charged ion and a neutron. Conversion relabels an alpha particle.
+The two electron terms have moments $D_e^+$ and $-L_c$ before
+activation. Adding the slow gain $22.5J_a$ gives $P_K-L_c$.
+The rest follows from Lemma~\ref{lem:products}.
+\end{proof}
+
+\subsection{The Cauchy problem}
+
+For a particle test $\phi_i(t,x,p)$ define
+\[
+ \cL_i(E,B)\phi_i=\pa_t\phi_i+v_i\cdot\nabla_x\phi_i+
+ q_i(E+v_i\times B)\cdot\nabla_p\phi_i+
+                   \nu_i\Delta_\omega\phi_i .
+\]
+For pairs of phase functions write $\br{f,\phi}$ for the sum
+of the integrals of $f_i\phi_i$ over $x,p$. All integrations in the
+evolution equations use $x=X/c_0$.
+
+\begin{definition}\label{def:solution}
+A solution on $[0,S]$ consists of nonnegative jointly measurable
+densities $f_i$ with a common finite phase bound and compact phase
+support on every slice, and $(E,b)\in C([0,S],L^2(\R^3;\R^6))$.
+The distributions are weakly continuous on compact continuous
+tests. Put $B=b+H_\Lambda$. The initial data are $(0,b_\Lambda)$
+and the piecewise constant in space launch of
+Section~\ref{sec:calibration}. In distributions on all space
+\begin{equation}\label{eq:maxwell}
+ \pa_t E=\curl b-J,\qquad \pa_t b=-\curl E,\qquad
+ \dv E=\rho,\qquad \dv b=0.
+\end{equation}
+The constraints hold on every slice. For every compactly
+supported $C^2$ test and $0\le u\le t\le S$ require
+\begin{equation}\label{eq:weak}
+ \br{f(t),\phi(t)}-\br{f(u),\phi(u)}
+ =\int_u^t\!\left(\br{f,\cL(E,B)\phi}+
+                            \br{\cC(f),\phi}\right)\dd s .
+\end{equation}
+All measurements use the same slice distributions. We take
+$S=10$ except in intermediate arguments.
+\end{definition}
+
+The subtraction of $H_\Lambda$ in \eqref{eq:maxwell} accounts
+for the maintained winding. Only its time-independent magnetic
+field is added in the force. The distributional equations together
+with $L^2$ continuity imply the free Maxwell group formula
+\begin{equation}\label{eq:duhamel}
+ (E,b)(t)=\mathcal U(t)(0,b_\Lambda)-
+       \int_0^t\mathcal U(t-s)(J(s),0)\,\dd s .
+\end{equation}
+Indeed the Maxwell generator is the Fourier multiplier with
+blocks $0,\ \mathrm i\xi\times,\ -\mathrm i\xi\times,\ 0$, in row
+order. It is skew-adjoint. Truncating frequencies proves
+\eqref{eq:duhamel} and the energy law for the forced field by
+ordinary differentiation and passage in $L^2$.
+
+\begin{proposition}\label{prop:energy}
+Suppose the occupied cone stays away from the winding throughout
+$[0,S]$. For either $b^\dagger=b$ or $b^\dagger=B$ put
+\[
+ \cE^\dagger(t)=\tfrac12\int_{\R^3}(|E|^2+|b^\dagger|^2)\,\dd x+
+       \sum_i\iint H_i f_i\,\dd p\,\dd x .
+\]
+For the solutions constructed here
+\begin{equation}\label{eq:energy}
+ \cE^\dagger(t)+\int_u^t\!\int_{\R^3}\theta L_c\,\dd x\,\dd s
+         =\cE^\dagger(u),\qquad 0\le u\le t\le S .
+\end{equation}
+Multiply by $P_*c_0^3$ to obtain joules.
+\end{proposition}
+\begin{proof}
+Take a compact test equal to $H_i$ on a neighbourhood of the
+common support. The angular term vanishes, as does magnetic work.
+By Lemma~\ref{lem:accounts} the particle energy derivative is
+$\int(E\cdot J-\theta L_c)$. The Maxwell derivative for $b$ is
+$-\int E\cdot J$. To add the winding it suffices to check that
+$\int b\cdot H_\Lambda$ is constant. By finite propagation $E$
+is supported away from the conductors. Pair Faraday's equation
+with $H_\Lambda$ cut off inside the coil-free region and equal to
+$H_\Lambda$ near the support of the disturbance. The derivative
+vanishes since $\curl H_\Lambda=0$ there. This proves the identity
+for both choices. The support and propagation assertions used
+here are proved below.
+\end{proof}
+
+If the kinetic energies $K_i$ replace $H_i$, add
+$\int_u^t\int\theta QR$ on the right of \eqref{eq:energy}.
+This follows either from \eqref{eq:account} or by subtracting the
+rest energy changes. Thus heat removal and mass conversion can
+be read from one balance without attributing the neutron energy
+to the electrons.

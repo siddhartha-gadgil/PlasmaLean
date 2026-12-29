@@ -1,0 +1,374 @@
+\section{The two homogeneous plasmas}\label{sec:calibration}
+
+The pressure in the geometric input fixes a moment of the
+particles. We must maintain that moment for ten seconds while
+the most reactive fuel pairs disappear preferentially. We first
+quantify this selection. The estimates also bound how much
+energy can have reached the thermal particles at an early time.
+
+\subsection{A single preparation}
+
+For each fuel take a probability density $F_i^0$ proportional to
+$\exp(-x_i/\vartheta)c(x_i)$ in momentum, using the common
+$\vartheta\in[15,15.01]$ for which the mean of $x_i$ is $22.5$.
+To see existence, the uncut $x_i$ has gamma density
+\[
+ g_\vartheta(x)=
+ \frac{2\sqrt{x}}{\sqrt\pi\,\vartheta^{3/2}}\exp(-x/\vartheta),
+ \qquad x>0 .
+\]
+Its mean is $3\vartheta/2$. Cutting lowers the mean. On the
+given parameter interval the probability above $199$ is below
+$10^{-5}$ and the first moment there below $0.003$. For instance,
+in the tail integral put $x=199+y$ and use
+$x^a\le199^a\exp(ay/199)$ for $a=1/2,3/2$.
+Thus the two endpoints bracket $22.5$ and continuity suffices.
+Dividing the uncut second moment by $1-10^{-5}$ before
+subtracting $22.5^2$ bounds the cut variance by $340$.
+
+Let $\eta=1$ or $0.9$. The fuel launch densities are
+$\eta F_D^0/2,\eta F_T^0/2$. Write
+\[
+ u_0=48-\tfrac12\sum_{i=D,T}\int U_i F_i^0,\qquad
+ M(u)=\frac{31-u}{18}M_-+\frac{u-13}{18}M_+ .
+\]
+Since $U_i=x_i/(1+K_i/m_i)$, $25.5\le u_0<25.51$.
+Launch electrons with density $\eta M(u_0)$ and the remaining
+three populations at zero. Thus the total charged $U$ per initial
+electron is $48$, giving pressure $32\eta P_*$. The launch
+kinetic energy per initial electron is at most
+$22.5+25.51(1+55/1075)<49.316$ keV by \eqref{eq:three}.
+The difference from $50$ is charged as preparation loss.
+Use $\eta=1$ on $\Lambda A$ and $\eta=0.9$ on
+$\Lambda(O\setminus A)$. Outside $\Lambda O$ take all six
+densities zero.
+
+\subsection{Bounds on the accepted pairs}
+
+Let $\ee$ refer to the two independent cut fuel probabilities.
+Write $\bar\kappa=\ee\kappa$, $\dd\mu_1=\kappa\,\dd\mathbb P/\bar\kappa$,
+$X_f=x_D+x_T$ and $\xi=\overline K_F-3500$ with
+\eqref{eq:meana}. Denote by $\kappa_i$ the conditional mean of
+$\kappa$ given $p_i$.
+
+\begin{lemma}\label{lem:launchest}
+Uniformly in $A_4$,
+\begin{align}
+ 0\le\kappa&\le16.9,\qquad 2.549<\bar\kappa<2.607,\qquad
+    \ee(\kappa X_f)<181,\label{eq:pairmean}\\
+ \frac{0.01}{2\bar\kappa}
+   (\ee\kappa_D^2+\ee\kappa_T^2)&<0.043,\label{eq:hazard}\\
+ \xi&>0\quad\mu_1\text{-a.e.},\quad
+ \ee_{\mu_1}\xi\le90,\quad
+ \operatorname{Var}_{\mu_1}\xi\le350 .\label{eq:alpha}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We describe the finite numerical input and the reduction to it.
+Write $\mu_r=m_Dm_T/M$, $u_i=p_i/m_i$ and put
+\[
+ E_0=\mu_r|u_D-u_T|^2/2,\qquad Z=X_f-E_0=|P|^2/(2M).
+\]
+Under the uncut draws, denoted by $\ee_0$, $E_0,Z$ are
+independent with density $g_\vartheta$. This is the orthogonal
+change from standardized momenta to relative and total momenta.
+Their independence would be lost if we used $E_c$ here.
+
+Put $\gamma_i=H_i/m_i$ and
+$d_0=|u_D-u_T|^2-(\gamma_D-\gamma_T)^2$.
+Expansion gives
+$W_c^2-M^2=m_Dm_T d_0$ and
+$\gamma_D\gamma_T-u_D\cdot u_T=1+d_0/2$.
+On the incident windows $|u_i|^2\le400/m_D<0.000214$.
+The mean value theorem applied to $\sqrt{1+|u|^2}$ gives
+\[
+ 0.9997 E_0\le E_c\le E_0,\qquad
+ 0.9995<
+ \frac{\sqrt{d_0/|u_D-u_T|^2}\sqrt{1+d_0/4}}{\gamma_D\gamma_T}
+ <1.0005
+\]
+off coincidence. In the first bound use $2M/(W_c+M)\ge
+(1+200/M)^{-1}$. The second ratio compares the flux with
+$c_0|u_D-u_T|$. At acceptance $E_0<82$. Since
+$0\le X_f-I=\sum K_i^2/(2m_i)<0.022$ and
+$0\le E_0-E_c<0.025$, we have $|I-E_c-Z|<0.025$.
+
+Partition $[8,82]$ into $2368$ panels $[a,b]$ of length $1/32$.
+For $E_0$ in a panel, enclose the positive factors in
+\eqref{eq:sigma} at the endpoints of $[0.9997a,b]$, reversing
+the endpoints for the negative quadratic term in its denominator.
+Use the speed $c_0\sqrt{2E_0/\mu_r}$ and the flux factors just
+proved. For the upper step $\kappa^+$ discard the individual
+windows and use unit relative gate whenever the widened panel
+meets the gate. For the lower step $\kappa^-$ require the widened
+panel to lie in $[9,81]$, taking zero otherwise. Both steps
+vanish off $[8,82]$. This bounds the kernel above everywhere
+and below where $x_D,x_T\le199$.
+
+We use the certified panel inequalities
+\lean{KernelCertificate}{Kernel.covered} and
+\lean{KernelGaussian}{Kernel.gaussian} as numerical inputs.
+For clarity the full list needed is
+\begin{align*}
+ \sup\kappa^+&<16.9,\qquad
+ 2.550009<\ee_0\kappa^-\le\ee_0\kappa^+<2.606081,\\
+ \ee_0(\kappa^+)^2&<25.51,\qquad \ee_0(\kappa^+ X_f)<180.675,
+ \qquad \ee_0[\kappa^+(E_0-48.5)]<-3.97 .
+\end{align*}
+These are one-dimensional quadratures. For $X_f$ use
+$E_0+3\vartheta/2$ after conditioning. The last upper sum
+uses lower density bounds where the factor is negative. The
+certificate bounds the elementary functions by rationals and
+sums integer numerators. The two discarded tails cost at most
+$2\cdot16.9\cdot10^{-5}$ in the lower bound. Dividing upper
+bounds by $(1-10^{-5})^2$ accounts for normalization and proves
+\eqref{eq:pairmean}.
+
+For \eqref{eq:hazard} expand each squared conditional mean
+using two independent draws of the other particle. Discard
+the three cuts at cost $(1-10^{-5})^{-3}$ and replace both
+kernels by $\kappa^+$. With $a=m_T/M$, the two standardized
+relative vectors sharing the deuteron now have correlation $a$.
+Sharing the triton gives $1-a$. Expand the radial function
+$\kappa^+(\vartheta|z|^2/2)$ in orthogonal Hermite degrees for
+the standard Gaussian in $\R^3$. In a pair of draws of correlation
+$\rho$ the contribution of degree $k$ is its squared norm times
+$\rho^k$, as follows by pairing the generating functions
+$\exp(t\cdot z-|t|^2/2)$ and comparing coefficients. The odd
+degrees vanish. By rotation invariance degree two is proportional
+to $|z|^2-3$. With $m_+=\ee_0\kappa^+$ its squared norm is
+\[
+ \frac{(\ee_0[\kappa^+(E_0-3\vartheta/2)])^2}{3\vartheta^2/2}
+ \le(26m_+)^2/337.5 .
+\]
+Here the weighted mean of $E_0$ lies between $8$ and $48.5$.
+As $0.599<a<0.601$, the sums of the two second and fourth
+powers are at most $0.522$ and $0.16$. The sum of the two
+conditional norms squared is at most
+\[
+ 1.000031\left(2m_+^2+0.16(25.51-m_+^2)
+                  +0.362(26m_+)^2/337.5\right).
+\]
+Substituting $m_+=2.607$ on the right gives \eqref{eq:hazard}.
+
+For \eqref{eq:alpha}, $\mu_1$ has density at most
+$2.607/(2.549(1-10^{-5})^2)<1.024$ relative to the Gaussian
+product reweighted by $\kappa^+/m_+$. Under the latter law
+$Z$ retains its original distribution independently of $E_0$.
+From \eqref{eq:meana} and the bounds on $h/W_c,h'$,
+\[
+ 0<\ee_{\mu_1}\xi\le60.86+
+       1.024(0.204\cdot48.5+0.797\cdot22.515+0.025)<90 .
+\]
+Pointwise on the accepted set $\xi>0$ and
+$|\xi-(60.86+0.204E_0+0.797Z)|<0.4$. Indeed the separate errors
+are bounded by $0.01+0.0005\cdot82+0.204\cdot0.025+
+0.0006\cdot400+0.797\cdot0.025$. Centre the linear expression
+at its mean under the reweighted Gaussian law. The standard
+deviation under $\mu_1$ is at most
+\[
+ \sqrt{1.024(0.204^2\,42^2+0.797^2\cdot1.5(15.01)^2)}+0.4
+ <\sqrt{350}.
+\]
+\end{proof}
+
+\subsection{The event clock and the energy still in flight}
+
+First set $\theta=1$. In this subsection divide counts, rates
+and energies per unit volume by $\eta$, so all extensive quantities
+are per initial electron. In particular write $r(t)=R(t)/\eta$
+and use hats for the other normalized powers. Put
+$b(t)=\int_0^t r(s)\,\dd s$ in this section only.
+
+\begin{lemma}\label{lem:clock}
+For $0\le t\le10$,
+\begin{align}
+ 0.00652>r(0)\ge r(t)&\ge
+      (0.009)(2.549)\exp(-0.043t)/4>0.0037,\label{eq:rate}\\
+ 17589 b(10)/50&>16.398,\qquad b(10)<0.0652,\label{eq:homgain}\\
+ 3500b(t)-\int_0^t\widehat P_K(s)\,\dd s&\ge0.0111t .
+ \label{eq:prefix}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write the fuel densities as
+$\eta F_i^0(p_i)S_i(t,p_i)/2$, initially $S_i=1$.
+They solve, with $\zeta=0.01\eta$,
+\[
+ \pa_t S_D=-\tfrac{\zeta}{2} S_D
+       \int\kappa(p_D,p_T) S_T(t,p_T)F_T^0(p_T)\,\dd p_T
+\]
+and the analogous triton equation. This is a locally Lipschitz
+system in two spaces of bounded functions. The integrating
+factors keep both solutions in $(0,1]$ and extend them through
+the whole interval. The individual hazards are nonincreasing.
+Thus for $z_t=S_D(t,p_D)S_T(t,p_T)$, $\log z_t$ is convex in time.
+The conditional means in \eqref{eq:hazard} give
+\[
+ \ee_{\mu_1}\log z_t
+ \ge-\frac{t\zeta}{2\bar\kappa}(\ee\kappa_D^2+\ee\kappa_T^2)
+ \ge-0.043t .
+\]
+Now $r(t)=r(0)\ee_{\mu_1}z_t$, $r(0)=\zeta\bar\kappa/4$.
+Jensen's inequality proves \eqref{eq:rate}. Integration gives
+\eqref{eq:homgain}, using
+\[
+ \frac{17589\cdot0.009\cdot2.549(1-\e^{-0.43})}
+             {4\cdot0.043\cdot50}>16.398 .
+\]
+Each fuel has count $1/2-b(t)$. The neutron density is the
+time integral of its gain. Fast helium is the convolution of
+its gain with $\exp(-3t)$ on $t\ge0$, since the birth window
+is in the plateau of $\chi$. Integrate its conversion rate
+against $M_a$ to get the slow density. In particular the fast
+and slow counts add to $b(t)$.
+
+The last inequality requires care because every mean birth
+energy exceeds $3500$. Put $a_*=\e^{-0.43}$, $z=z_t$ and
+$x_*=\ee_{\mu_1}z-a_*\ge0$. Integrating $(u-a_*)/u$ shows
+\[
+ z-a_*-a_*\log(z/a_*)\ge(z-a_*)^2/2 .
+\]
+Consequently $\ee_{\mu_1}(z-a_*)^2\le2x_*$. Convexity gives
+$z_{st}\le z_t^s$ for $0\le s\le1$. The concave function
+$F(z)=\int_0^1z^s\,\dd s$ satisfies
+$F(a_*)<0.813$, $0<F'(a_*)<0.581$.
+Use its upper tangent and \eqref{eq:alpha} to obtain, for $t>0$,
+\begin{align*}
+ \frac{1}{t\,r(0)}\int_0^t(\widehat Y-3500r)\,\dd s
+ &\le\ee_{\mu_1}[\xi F(z)]\\
+ &\le90(0.813)+0.581\left(172x_*+\frac{350}{164}\right)\\
+ &<115(0.65+x_*)\le115r(t)/r(0).
+\end{align*}
+For the covariance use $164uv\le u^2+82^2v^2$ on
+$u=\xi-\ee_{\mu_1}\xi$, $v=z-a_*$.
+
+Write $W_F$ for the fast kinetic inventory per initial electron.
+The mean birth satisfies $\widehat Y\ge3560r$, whence
+\[
+ W_F(t)=\int_0^t\e^{-3(t-s)}\widehat Y(s)\,\dd s
+ \ge\tfrac{3560}{3}(1-\e^{-3t})r(t)>118t\,r(t)
+\]
+by concavity for $0<t\le10$. Subtract the preceding excess
+from $W_F(t)$ and use $W_F'=\widehat Y-\widehat P_K$.
+This leaves at least $3t\,r(t)>0.0111t$, proving
+\eqref{eq:prefix}. At $t=0$ it is an equality. We have used the
+energy remaining in flight at the end of each prefix.
+\end{proof}
+
+\subsection{Closing the controller}
+
+\begin{proposition}\label{prop:radial}
+For either $\eta$ the data above admit a radial solution of the
+spatially homogeneous equations with $E=0$ and any magnetic
+field. Its gate is one throughout $[0,10]$. The total current
+and charge vanish and the charged momentum flux is
+$32\eta I$ in model units. The bounds of Lemma~\ref{lem:clock}
+hold for this solution.
+\end{proposition}
+\begin{proof}
+Let $a$ be the slow count and $w$ the fast $U$ inventory, both
+per initial electron. In the same normalization prescribe the
+electron distribution $M(u(t))$ by
+\[
+ u=u_0+\int_0^t\widehat L_U(s)\,\dd s-w-U_a^0a,\qquad
+ w'=\widehat Y_U-3w,\quad a'=\widehat J_a .
+\]
+Then $u'=\widehat G_U$ and the total charged pressure moment
+is $48$. We check both the range and the equation of this mixture.
+
+The integrands for the birth powers decrease pointwise by
+depletion. Thus $\widehat Y\le3590r(0)<23.43$,
+$w\le W_F<7.81$, $\widehat P_K=3W_F<23.43$ and
+$\widehat J_a\le r(0)<0.00652$. Since $X_f\ge E_c$,
+$U_i=x_i/(1+K_i/m_i)$ and $K_i\le200$ on the fuel windows,
+\[
+ 7.99r\le \widehat L_U\le
+       \min\{400r,181/400\}.
+\]
+The last bound uses \eqref{eq:pairmean}. Hence
+\begin{equation}\label{eq:urange}
+ 16.74<25.5-7.81-14.51(0.0652)<u
+ \le25.51+181t/400-w\le30.035-w .
+\end{equation}
+In fact $\widehat Y_U\ge3556r$ by \eqref{eq:meana} and the
+alpha support, since $U_F/K_F\ge1-6500/(2m_a)$.
+As $0.4+1.2t<3556(0.0037)$ on this interval, $w>0.4t$
+for $t>0$. We get $u<26.035$.
+
+On the mixture $\bar K=k_-+\lambda_e(u-13)$.
+One has $1<\lambda_e<1.09$. Indeed
+$K-U=K^2/(2(m_e+K))$ has mean at least $31^2/(2\cdot566)$
+on $M_+$ and at most $14^2/(2\cdot510)$ on $M_-$.
+Also $k_+\le31(1+55/1075)$ and $k_-\ge13$.
+Thus $\bar K-k_->3.74$ and $k_+-\bar K>0.9$.
+The charged count is $\eta(2-b)$, $n_e=\eta$, and
+$\theta=1$. The free--free power per initial electron satisfies
+\[
+ \widehat B_r=\frac{53.5}{160.2176634}
+       \eta(1+2b)\sqrt{2\bar K/3}<1.74
+\]
+using $1+2b<1.1304$ and $\bar K<31.65$.
+Finally
+\begin{align*}
+ \widehat P_c
+ &=\lambda_e(\widehat Y_U-\widehat L_U)
+  +\widehat P_K-\lambda_e\widehat P_U+
+             (\lambda_e U_a^0-22.5)\widehat J_a ,\\
+ P_c-B_r
+ &\ge0.9\big((3556-400)0.0037-0.09(23.43)
+                   -22.5(0.00652)-1.74\big)>1 .
+\end{align*}
+This tests the switch in the original volume units. Therefore
+$L_c=P_c$.
+
+The electron source now has zero number moment and kinetic
+moment $\lambda_e G_U$. It belongs to the span of $M_-,M_+$.
+Number and kinetic energy distinguish these two densities.
+It follows that the source is exactly $\pa_t(\eta M(u))$.
+The fuel equations and isotropic daughter law are rotation
+invariant, so uniqueness for the fuel equations and the integral
+formulas give radial distributions. Magnetic rotation and
+$\Delta_\omega$ kill them. Their charge is zero by the count
+identities and each current vanishes by parity. Isotropy gives
+the asserted flux. All six profiles have bounded support and
+bounded momentum derivatives on the time interval, by the fuel
+integrating factors and the smooth formula in
+Lemma~\ref{lem:products}.
+\end{proof}
+
+\lead{Cost and temperature.}
+The true cost of maintaining the pressure is visible even in this
+homogeneous solution. Since $U_a^0>22.497$ and
+$\widehat P_K\ge\widehat P_U$, the expression for $\widehat P_c$
+gives
+\[
+ \widehat C\ge3556r+(\lambda_e-1)w'
+                    -(1.09\cdot181/400+0.003\cdot0.00652+1.74).
+\]
+Integrating, discarding the nonnegative terminal term and using
+\eqref{eq:homgain} gives $\int_0^{10}\widehat C>143.42$.
+
+The velocity temperature is two thirds of the mean of $D_i$
+in a radial state. For either fuel $S_i\ge\e^{-0.845}>0.42$.
+If $l=1-\ee S_i=2b(t)$, the survivor variance is at most
+$l(1-0.42-l)$. Cauchy--Schwarz gives
+\[
+ \frac{\ee(x_i S_i)}{\ee S_i}
+ \ge 22.5-\frac{\sqrt{340l(1-0.42-l)}}{1-l}>17.1 .
+\]
+Since $D_i=x_i/(1+K_i/m_i)^2$, the surviving mean exceeds $17$.
+For electrons $U_e-D_e=U_eK_e/(m_e+K_e)$. Bound its mean by
+the affine function $d_e(u)$ taking values $13\cdot14/(510+14)$
+and $31\cdot34/(510+34)$ at $13$ and $31$.
+Then $0<d_e'<1$, and \eqref{eq:urange} gives
+$10.43<T_e<18.2$ keV. For all thermal ions together the
+deficit is at most $48\cdot200/1875000$. Consequently the
+thermal velocity inventory per initial electron exceeds
+\[
+ 48-w-d_e(30.035-w)-48\cdot200/1875000>38.95 .
+\]
+In the last step use $w<7.81$. These margins allow bounded
+spatial errors at the two faces.

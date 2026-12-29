@@ -1,0 +1,394 @@
+\section{Comparison at the sheets and removal of the stop}
+\label{sec:comparison}
+
+Take $\Lambda_j\to\infty$ and approximations with
+$h_j,\delta_j\downarrow0$, stopped at the same $L$. Fix $L$
+larger than the planar radius of Proposition~\ref{prop:plane}.
+Translate the origins to points on one of the initial faces.
+After extraction the translated launches converge to a particular
+plane step. Use its fixed normal as $e_3$ and write $x=(x',z)$.
+Rotating coordinates also rotates the axes in \eqref{eq:jumps},
+which leaves the limit Laplacian and the bounds unchanged.
+
+\subsection{Measuring a possible discrepancy}
+
+Work on a strict prefix and use the limits $f,E,B$ of
+Proposition~\ref{prop:compact}. Let $F,E^P,B^P$ be the planar
+solution, extended constantly in $x'$. Put
+\[
+ A(t,x)=|E-E^P|+|B-B^P|,\qquad
+ \zeta_i=\mathop{\rm w^*\!-\!lim}_{j\to\infty}|f_{i,j}-F_i|
+\]
+locally after extraction. We have
+$\zeta_i\ge|f_i-F_i|$ almost everywhere. By Lemma~\ref{lem:cone}
+both $\zeta_i$ and $A$ vanish outside $|z|\le t$.
+Define
+\[
+ d=\sum_i\int \zeta_i,\quad p_d=\sum_i\int v_i \zeta_i,\qquad
+ d_\epsilon=\sum_i\int w_i(1+g_i)\zeta_i,\quad
+ p_\epsilon=\sum_i\int v_i w_i(1+g_i)\zeta_i
+\]
+using the singular list of weights from Section~\ref{sec:variation}
+and $g_i$ from \eqref{eq:corrected}, taken zero for a flat
+weight. The fluxes are bounded in magnitude by $v_L$ times their
+densities. Write $H_1,H_w$ for the unweighted and weighted slice
+variations of $F$ in Proposition~\ref{prop:variation}.
+
+\begin{lemma}\label{lem:compare}
+In distributions, with zero initial contributions, one has
+\begin{align}
+ \pa_t d+\dv p_d&\le C(d+A H_1),\label{eq:plain}\\
+ \pa_t d_\epsilon+\dv p_\epsilon
+    &\le C(d_\epsilon+A(H_w+l)),\qquad l=1+\log(1/\epsilon).
+ \label{eq:weighted}
+\end{align}
+Here $C$ may depend on the fixed radius $L$ but is independent
+of $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+We take the absolute value \emph{before} the weak limit. This
+avoids a renormalization assertion for a transport equation
+with only bounded electromagnetic fields.
+
+First restrict to a compact momentum annulus. Smooth $F$ in
+$z,p$ as in the proof of Proposition~\ref{prop:variation},
+calling the result $F^\lambda$. It solves the planar equation
+with the actual fields $E^P,B^P$ and source $\cC(F)^\lambda$
+up to $o(1)$ in local $L^1$. To see the effect of reinstating
+the free wave jumps, write the extra error as
+\[
+ (R_i^*)^\lambda+
+ q_i\big(E^P-E^*+v_i\times(B^P-B^*)\big)
+                          \cdot\nabla_p F_i^\lambda .
+\]
+In the open wedge the multiplier difference is zero and the
+first term vanishes away from the fronts. Outside, the two
+terms cancel in the limit by radiality. On strips shrinking to
+the fronts, the integral of the gradient is bounded by the
+integral of $H_1$ over slightly wider strips. This tends to
+zero since $H_1$ is integrable. The time endpoints use the
+smoothed launch and absolutely continuous smoothed pairings.
+
+Subtract this smoothed equation from the regularized equation
+for $f_j$ along its smooth flights. For $u=f_{i,j}-F_i^\lambda$
+use the convex inequality
+$\Phi'(u)G_{\delta_j,i}u\le G_{\delta_j,i}\Phi(u)$,
+then decrease a smooth convex approximation $\Phi$ to $|u|$.
+The collision difference is bounded in weighted momentum
+integral by Lemma~\ref{lem:box}. More explicitly compare
+$\cC(f_j)$ to $\cC(F)$ first, then subtract $\cC(F)^\lambda$.
+Only the second difference is a mollification error. The
+jump operator on the fixed smooth $F^\lambda$ converges to the
+differential operator on the annulus.
+
+In the force error against $\nabla_p F_i^\lambda$ let $j$ tend
+to infinity first. This is valid by strong local field convergence
+for fixed $\lambda$. After integration in momentum the weighted
+gradient is bounded by a convolution in $z$ of $H_w$, up to a
+factor tending to one for each fixed $\epsilon$. The convolution
+converges in local $L^1_{t,z}$, so multiplication by the bounded
+$A$ is legitimate. Similarly the error of replacing $F^\lambda$
+by $F$ inside absolute values tends to zero in local $L^1$.
+Let $\lambda\downarrow0$ and remove the annulus. A radial inner
+cutoff at $r=b$ costs $O_\epsilon(b^2)$ in the force term,
+and has zero angular derivative. The outer cutoff can be taken
+beyond all occupied momenta.
+
+These estimates with test one in momentum give \eqref{eq:plain}.
+For the other estimate use $w_i(1+g_i)$ on the annulus.
+In the adjoint on the weight use the planar fields first,
+which equal the extended fields in the wedge. Outside the wedge
+the discrepancy is zero. Equation \eqref{eq:adjweight} thus
+bounds this part by $C d_\epsilon$ after integration. The
+field difference gives at most
+\[
+ C A\sum_i\int |\nabla_p(w_i(1+g_i))|\zeta_i
+ \le C A\left(1+\int_0^L\frac{r^3}{(\epsilon^2+r^2)^2}\,\dd r\right)
+ \le C l A .
+\]
+Here the phase cap is essential. At fixed weights and cutoff,
+a strongly converging field times a bounded weak star
+discrepancy converges distributionally. This proves
+\eqref{eq:weighted}.
+\end{proof}
+
+\subsection{Why one logarithm suffices}
+
+The field in the next argument is integrated over the two
+directions parallel to the sheet. This integration must precede
+taking the supremum in the normal coordinate.
+
+\begin{proposition}\label{prop:identify}
+The translated limiting fields equal the planar fields.
+On compact subsets of a strict prefix, $f_j\to F$ in $L^1$.
+\end{proposition}
+\begin{proof}
+Let $\beta'(x')=\exp(-\sqrt{1+|x'|^2})$, with the prime
+indicating a function on the tangential plane. Put
+\begin{gather*}
+ A_*(t)=\esssup_z\int_{\R^2}\beta'(x')A(t,x',z)\,\dd x',
+ \qquad Y(t)=\int_0^t A_*(s)\,\dd s,\\
+ D(t)=\int\beta' d,\qquad D_\epsilon(t)=\int\beta' d_\epsilon .
+\end{gather*}
+The last two integrals are over all $x$. Since
+$|\nabla\beta'|\le\beta'$ and the discrepancy vanishes off
+the wedge, Lemma~\ref{lem:compare} and
+Proposition~\ref{prop:variation} yield by Gronwall
+\begin{equation}\label{eq:Dy}
+ D(t)\le C Y(t),\qquad D_\epsilon(t)\le C lY(t)
+\end{equation}
+for almost every time, simultaneously for the dyadic weights.
+For example, the weighted gradient term costs
+$A_*(t)\int_{|z|\le S}H_w(t,z)\,\dd z$.
+Use spatial cutoffs increasing to one to justify the integrations.
+
+The two limiting launches coincide. In the difference of the
+retarded formulas \eqref{eq:retarded} both the free fields
+and initial sphere terms cancel. On the shared momentum ball
+the field times density difference is bounded by a constant
+times $\zeta_i+A\ind_{|p|\le L}$. Use the $L^1$ source
+bound. With $R=|y-x|$ set
+\[
+ d_s=\sum_{\alpha_i>0}\int |p|^{-2}\zeta_i\,\dd p .
+\]
+We get for almost every vertex
+\begin{equation}\label{eq:retgap}
+ A(t,x)\le C\int_{R<t}\left(\frac{d(t-R,y)}{R^2}
+            +\frac{(d+A+d_s)(t-R,y)}{R}\right)\dd y .
+\end{equation}
+This use of the retarded formula is local. One can cut off the
+equations outside a wider backward cone. The singular momentum
+price $|p|^{-2}$ occurs only with the second kernel.
+
+Multiply by $\beta'$ and integrate in $x'$. Translating
+the weight by $R\omega'$ costs at most $\exp S$. For
+$y=x+R\omega$, $s=t-R$, the surface element on the unit sphere
+is $\dd u\,\dd\varphi$ with $u=\omega_3$. The first kernel
+then costs, for each $s$,
+\[
+ C\int_{-1}^1\!\int\beta'(x')d(s,x',z+Ru)\,\dd x'\,\dd u
+ \le C\min\{1,D(s)/R\}.
+\]
+Use the phase cap for the first bound and change from $u$ to
+$z+Ru$ for the second. The other kernel has an extra factor
+$R$. In it use $d_s\le C(d_\epsilon+\epsilon)$, obtained by
+splitting at $r=\epsilon$ and integrating $r^{-2}$ on the inner
+ball. We conclude that
+\begin{align*}
+ A_*(t)\le C\int_0^t\bigg(&\min\{1,D(s)/(t-s)\}
+       +D(s)+D_\epsilon(s)\\
+       &+(t-s)(A_*(s)+\epsilon)\bigg)\,\dd s .
+\end{align*}
+Choose a dyadic $\epsilon$ comparable to $Y(t)$ when
+$0<Y(t)<1/2$. Equations \eqref{eq:Dy} and monotonicity of
+$Y$ bound the first integral by $C Y(t)(1+|\log Y(t)|)$,
+splitting at $t-s=Y(t)$. The rest has the same bound. At
+$Y(t)=0$ take $\epsilon\downarrow0$. The logarithm in
+$D_\epsilon$ is paid without a second logarithm in radius.
+Since the reciprocal of $y(1+|\log y|)$ is nonintegrable at
+zero, $Y(0)=0$ forces $Y=0$ throughout the prefix. One may
+integrate the differential inequality between the first times
+of reaching two small positive levels and send the smaller
+level to zero. Thus $A=0$ and the weak star limits of the
+absolute discrepancies vanish. This proves the proposition.
+\end{proof}
+
+\subsection{High momenta on a backward cone}
+
+An $L^1$ limit in spacetime cannot in general be restricted to a
+cone of measure zero. We need more than convergence on almost
+every cone by dominated convergence, since a point at which
+the field is large could move with the approximation.
+
+\begin{lemma}\label{lem:high}
+Fix a radius $P_\star$ larger than the planar bound and $P_0$, and
+let $L>P_\star$. Write
+\[
+ m_j(t,y)=\sum_i\int_{P_\star<|p|\le L} f_{i,j}(t,y,p)\,\dd p .
+\]
+For every strict prefix,
+\begin{equation}\label{eq:scan}
+ \esssup_{0<t<T,\ x\in\R^3}
+ \int_{|y-x|<t} m_j(t-|x-y|,y)\,\dd y\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take a translated sequence converging as in
+Proposition~\ref{prop:identify} and restrict the vertices
+to a fixed ball. Choose a smooth radial test $\psi$ zero through
+the common upper bound of the compact source gains and planar
+supports, one for $P_\star\le r\le L$ and zero beyond $L+1$.
+The gap in the choice of $P_\star$ allows both transitions, and
+we can put the lower one strictly above the planar support.
+Define $a_j=\sum\int\psi f_{i,j}$ and
+$u_j=\sum\int\psi v_i f_{i,j}$. The initial value of $a_j$
+vanishes. In the balance
+\[
+ \pa_t a_j+\dv u_j\le
+       q_{\max}\|E_j^h\|_\infty\sum_i\int|\nabla\psi|f_{i,j}
+       =:b_j
+\]
+the jumps and the magnetic force vanish and the remaining
+collisions can only remove particles. By the fixed cap and
+strong local phase convergence, $b_j\to0$ in $L^1$ on any
+fixed enlarged cylinder.
+
+On a backward cone the lateral flux is
+$a_j+\omega\cdot u_j$ with respect to $\dd y$,
+$\omega=(y-x)/|y-x|$. It bounds $(1-v_L)m_j$ from below.
+Indeed test against smooth increasing approximations to
+$\ind_{\{s+|y-x|<t\}}$. For fixed $x$ the integral of the
+derivative of this cutoff is an approximate identity in
+$t$ applied to the lateral flux integral. Fubini and Lebesgue
+differentiation in $t$ give for almost every $(t,x)$
+\[
+ (1-v_L)\int_{|y-x|<t}m_j(t-|x-y|,y)\,\dd y
+ \le \int_0^T\int_{B_{R+S}} b_j(s,y)\,\dd y\,\dd s
+ \qquad (|x|\le R).
+\]
+Thus the estimate is uniform in the vertex in the essential
+sense. It holds also on translates receding from the sheets,
+where the strong local convergence follows from
+Lemma~\ref{lem:cone} and the limiting data are homogeneous.
+
+If \eqref{eq:scan} failed, choose a unit ball for each member
+of a subsequence on which the violation has positive spacetime
+measure. If its centre remains a bounded distance from an
+interface, translate to a nearest point on that interface,
+passing to a subsequence of faces and normals. Otherwise
+translate to the centre itself. The preceding local conclusions
+contradict the violation in both cases. This also handles centres
+escaping to infinity.
+\end{proof}
+
+\subsection{The continuation estimate}
+
+\begin{proposition}\label{prop:prior}
+There is $X<\infty$, chosen before $L>P_\star$, such that on every
+sequence considered above and every strict prefix
+\begin{equation}\label{eq:prior}
+ \limsup_j\sup_{0\le t\le T}
+    \big(\|E_j^h(t)\|_\infty+\|B_j^h(t)\|_\infty\big)\le X .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Return to \eqref{eq:retarded}. The initial sphere term has fixed
+momentum range. On $|p|\le P_\star$ repeat the proof of
+Lemma~\ref{lem:cap} with $P_\star$ in place of $L$. The momentum
+integral of the absolute source on this part has a bound
+independent of $L$. Indeed the gains are bounded by
+Lemma~\ref{lem:box} and all active loss coefficients are bounded
+using the gate, the support of $\chi$ and the fuel bound.
+The high range has no product or reset gains. There all
+coefficients have bounds depending on $L$, and the field factor
+has the crude bound $C_L$. The high part therefore costs at most
+\begin{equation}\label{eq:apex}
+ C_L\int_{R<t}(R^{-2}+R^{-1})m_j(t-R,y)\,\dd y .
+\end{equation}
+The angular operator preserves the radius of the momentum on
+which its multiplier is evaluated. Thus it introduces no boundary
+term at $P_\star$.
+
+For $R<a$, \eqref{eq:apex} is at most $C_L(a+a^2)$ by the phase
+bound. For $R\ge a$ it tends uniformly to zero in the essential
+sense by \eqref{eq:scan}. Take first $j\to\infty$ and then
+$a\downarrow0$, keeping $L$ fixed. Neither of the two spatial
+convolutions increases the error. We have proved, with $Y_j$
+the observed field size in \eqref{eq:prior},
+\[
+ Y_j(t)\le C_{P_\star}+o_j(1)+C_{P_\star}\int_0^t(t-s)Y_j(s)\,\dd s
+      \qquad (0\le t\le T).
+\]
+The error may depend on $L,T$ and the sequence. The constants
+do not. The inequality extends from almost every time by
+continuity of the observed fields. Gronwall on an interval of
+length at most $S$ proves \eqref{eq:prior}.
+\end{proof}
+
+\begin{theorem}[Existence through the pulse]\label{thm:continuation}
+For the prepared two-region data, after the choice of
+$\varepsilon,A_4,\alpha$ there is a finite $L$ such that
+for every sufficiently large fixed $\Lambda$ the regularizations
+at that radius can be taken through $S$. Their limits solve
+Definition~\ref{def:solution}, obey Proposition~\ref{prop:energy}
+and have the agreement of Lemma~\ref{lem:cone}.
+\end{theorem}
+
+\begin{proof}
+Fix $X$ from Proposition~\ref{prop:prior}, and choose
+\[
+ L>\max\{P_\star,P_0+q_{\max} S X\}.
+\]
+Suppose there are arbitrarily large $\Lambda$ admitting
+arbitrarily fine approximations which hit $L$ by time $S$.
+Select a sequence with $\Lambda_j\to\infty$, $h_j,\delta_j\to0$
+and contact times $t_j\to s\in(0,S]$. The positivity follows
+from Lemma~\ref{lem:cap}. Fix $0<T<s$. Equation
+\eqref{eq:radialbound}, the strict prefix bound and the crude
+bound on $[T,t_j]$ give in the limit
+\[
+ L\le P_0+q_{\max}(TX+(s-T)C_L).
+\]
+Let $T\uparrow s$. This contradicts the choice of $L$. The
+argument excludes contact even precisely at $S$.
+
+At each sufficiently large fixed $\Lambda$ apply
+Proposition~\ref{prop:compact} to approximations reaching $S$.
+The support stays in a bounded spatial ball. In particular
+the limit has global $L^2$ fields after the winding subtraction
+by \eqref{eq:duhamel}. No auxiliary cutoff remains in
+\eqref{eq:source}. The uniform cap bound for the fields passes by
+local $L^2$ convergence on each slice. The winding clearance is
+a fixed positive distance before dilation, so the occupied
+cone is disjoint from the conductors for large $\Lambda$.
+Proposition~\ref{prop:energy} now applies.
+
+The estimates also explain the choice of numerical sensor in
+a construction using truncated moments. A smooth radial window
+equal to one through $\max(L,m_a+7000)$ leaves all measured
+moments and the six equations unchanged. It can be chosen
+after the trial radius and before the physical scale. The
+accepted channel gates and the conversion window are retained.
+\end{proof}
+
+\lead{Which field is fixed on a marked surface?}
+On each slice outside $D_{13+t}$ the field in physical units
+agrees almost everywhere with the prescribed rescaled field.
+Use that field as the representative on this open set, and the
+prescribed launch on the whole vessel at zero. This choice
+preserves all volume equations. In the part of the inner cell
+away from the layers any two continuous representatives must
+agree because every nonempty open ball has positive measure.
+For large $\ell$ this part contains both marked cells with
+room to spare. Scaling and multiplying by a positive constant
+preserve the field lines and their marking. Both tori therefore
+retain their transforms and zero enclosed current for the
+full pulse. This statement involves a continuous representative
+on an open neighbourhood. Values assigned arbitrarily on a
+set of measure zero would give no such information.
+
+\begin{proposition}[The launch cannot remain fixed]\label{prop:unfreeze}
+For each $0<T\le S$ there is a nonempty open time interval
+in $(0,T)$ on which the magnetic field differs from its launch
+on a set of positive volume in the vessel at every time.
+\end{proposition}
+
+\begin{proof}
+Suppose the magnetic field stayed fixed almost everywhere
+in the vessel on $(0,T)$. Integrating the electric equation
+in \eqref{eq:maxwell} on $[0,t]$ gives there
+\[
+ t\,\curl b_\Lambda=E(t)-E(0)+\int_0^t J(s)\,\dd s .
+\]
+The right side belongs to $L^2$. The left side is supported
+on the two faces by \eqref{eq:sheets}. Hence it vanishes.
+Both tangential jumps must vanish, since the traces are
+tangent and continuous on each side. This contradicts either
+strict pressure drop and \eqref{eq:launchbalance}. Continuity
+in $L^2$ gives the open interval. The set where the field
+changes may depend on time and lies in the pressure layers
+up to a null set.
+\end{proof}
