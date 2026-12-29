@@ -1347,6 +1347,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatMeter
 import PlasmaLean.Design.CircularMovingGraphRelResolvedGrossGeometry
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPerformanceTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatTen
+import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureProduction
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7063,3 +7064,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Report.result
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.measured
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.ten_seconds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measured.production
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.measured_output
