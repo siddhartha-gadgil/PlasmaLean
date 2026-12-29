@@ -36,3 +36,5 @@ The smooth-probe generator law and the conversion count are martingales for the 
 Integrate the occupation measure in time. Weighting the resulting stock by its hazard gives exactly the distribution of the true conversion point, including the outgoing momentum. A trajectory surviving to the end goes into terminal stock. The live interval includes its right endpoint, so a converted trajectory leaves the count only at times strictly after conversion.
 
 At any time, measured launches equal the live count plus integrated hazard stock strictly before that time. For each measured cut, classify trajectories by **where they were born**. The selected launches split into survivors and earlier conversions. Multiplication by the fusion energy gives precisely that cut's cumulative fusion term, even when the initial account includes a nonnegative photon debit. This is an identity of counting measures. It leaves open the construction of a single trajectory law joining every fast life to its subsequent thermal history.
+
+**Follow-up, 29 December 2026.** [N-535](circular-diagnostic-comparison.md).

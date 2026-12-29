@@ -1,5 +1,7 @@
 # Progress
 
+[29 December 2026 — Measuring the first signal after release](2026-12-29-progress-155.md)
+
 [29 December 2026 — A stable launch on the measured pulse](2026-12-29-progress-154.md)
 
 [22 December 2026 — From a vacuum field to an incident dipole layer](2026-12-22-progress-136.md)

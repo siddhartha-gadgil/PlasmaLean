@@ -350,6 +350,12 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A starting motion that passes every first-order test](circular-launch-density.md) (N-529). A unique scalar divergence correction on the outer sheet and local realizations for similarities.
 - [Counting fast helium in physical time](circular-dilute-helium.md) (N-530). One measured path law with the correct clock, work, density, conversion and counts.
 - [The heat store on the longer pulse](circular-dilute-reservoir.md) (N-531). A reservoir with a finite total heat capacity and exact time and energy accounting in joules.
+- [Which results hold on one winding?](circular-common-winding.md) (N-532). A single corrected equilibrium for the two pressure surfaces, two analytic tori and fixed-wall ideal energy theorem, with a separate pulse specialization.
+- [What motions can preserve the shape of a pressure surface?](circular-launch-hulls.md) (N-533). A realization of the finite outer pressure condition and a second-order restriction on congruent interface motions.
+- [The first wave from the two pressure jumps](circular-prompt-energies.md) (N-534). Equal strictly positive initial rates for the electric energy and the magnetic difference energy in the vessel.
+- [How could one distinguish two fast-helium laws?](circular-diagnostic-comparison.md) (N-535). A disjoint pair of measured count ranges for conversion and for a prescribed-source continuous drag model.
+- [How much extra cooling can the feedback absorb?](circular-cooling-allowance.md) (N-536). An explicit transfer of prescribed power from the controller to an additional cooling term.
+- [Why charge and kinetic energy point in opposite directions](circular-launch-flux.md) (N-537). Explicit signs and magnitudes for the half-space launch coefficients.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

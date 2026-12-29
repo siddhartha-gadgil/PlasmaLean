@@ -38,3 +38,5 @@ Local accumulated energy density divides by $\kappa$. The prescribed temperature
 The whole-space integral of the accumulated energy gains the factor $\kappa^2$. Total emitted energy and the particle and field energy in joules carry the same factor. At every instant their sum, including the controller store, equals the initial particle and field inventory. This holds with the background coil included or subtracted consistently. The proof uses the converted reference Hilbert-space energy.
 
 The required capacity grows with size. This accounting supplies neither a method of removing heat from the plasma nor the cost of doing so. Counting radiation at emission does not determine the load when those photons reach material surfaces.
+
+**Follow-up, 29 December 2026.** [N-536](circular-cooling-allowance.md).

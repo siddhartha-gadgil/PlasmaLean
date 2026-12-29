@@ -40,3 +40,5 @@ $$
 \Lambda k_d\le (B_{\max}/2)\,|I_{\rm sheet}|
 $$
 with the same positive geometry constant $k_d$ for every cut. The winding factor grows linearly in $a$ at fixed $\Lambda$. A small net current can therefore coexist with large opposing currents. This is a cost of this construction, with no universal impossibility claim.
+
+**Follow-up, 29 December 2026.** [N-532](circular-common-winding.md), [N-534](circular-prompt-energies.md).

@@ -38,3 +38,5 @@ For physical mass-weighted velocity $y$, evolve $(x,ay)$ by the original linear 
 This gives a strongly continuous linear group and uniqueness among continuous weak solutions. The conserved quantity is $\|y\|^2+Q(x)/a^2$. It controls kinetic energy, three magnetic variations, both compressions and both normal heights. The coefficient in the squared height estimate grows by $a^2$. The mass displacement can drift by at most the square root of this conserved quantity times elapsed time. Neutral motion remains possible.
 
 The theorem concerns unforced linear ideal perturbations of the release equilibrium. The later reacting Maxwell pulse has separate field and stress estimates in [N-527](circular-dilute-vessel.md). Its evolving field is not assumed to follow this linear group.
+
+**Follow-up, 29 December 2026.** [N-532](circular-common-winding.md).

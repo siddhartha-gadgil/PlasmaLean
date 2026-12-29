@@ -46,3 +46,5 @@ $$
 Here $G$ is the middle field and $q$ the pressure on its side of the sheet. A positive denominator gives a unique $C^1$ profile. The same argument gives regularity through order five whenever the scalar magnetic stretching has that regularity. From order two onward a local extension realizes the profile with the prescribed velocity values in any chosen open collar. Within this trace class the entire first derivative holds exactly when the divergence changes by $f$.
 
 Translations, rotations and dilations satisfy the stretching requirement. For a nonzero combination of translation and dilation, the normal budget is positive, the correction is nonzero and its weighted pairing with normal speed is positive. This corrects the obstruction to simply continuing the same affine velocity into the shell. The construction solves the launch equations at the singleton time and satisfies their stated first boundary variation. It gives no positive lifespan yet.
+
+**Follow-up, 29 December 2026.** [N-533](circular-launch-hulls.md).

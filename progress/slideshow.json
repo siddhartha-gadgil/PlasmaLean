@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-154.md",
- "status": "The measured pulse starts at a linearly stable equilibrium.",
+ "report": "2026-12-29-progress-155.md",
+ "status": "Two equal energy slopes at release",
  "slides": [
   {
    "id": "wall-motion",
    "eyebrow": "Ideal stability",
-   "title": "Linear stability at the measured launch",
-   "lead": "The measured Maxwell field and the pressure of both particle populations give the starting equilibrium of the fixed-wall ideal problem.",
-   "progress": "Every finite-energy linear perturbation has a unique global solution. The conserved energy controls compression, magnetic changes and the normal heights of both sheets.",
-   "boundary": "Neutral motion can drift. Nonlinear stability through the reacting pulse remains open.",
+   "title": "The first wave at release",
+   "lead": "The two pressure sheets carry current at equilibrium. What happens when the kinetic system starts without those sheet currents?",
+   "progress": "Two energy measurements have the same strictly positive initial slope. The slope depends on the squared magnetic jumps at both interfaces.",
+   "boundary": "A change in the magnetic field and a change in its total energy are different measurements.",
    "metrics": [
     {
      "value": "All",
@@ -22,36 +22,36 @@
    ],
    "cards": [
     {
-     "title": "Launch tests",
-     "text": "A nonzero initial motion passes every first-order boundary test.",
+     "title": "Wave power",
+     "text": "A cap on the lower-pressure side gives a sharp pointwise bound.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Field bounds",
-     "text": "A fixed region of small relative volume contains all field changes.",
+     "title": "Helium counts",
+     "text": "Two thresholds separate conversion and a prescribed continuous slowing law.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Heat",
-     "text": "An ideal store bounds the temperature rise from the prescribed extraction.",
+     "title": "Ideal motion",
+     "text": "A test of the pressure acceleration restricts how an interface can start moving.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "The measured equilibrium",
-     "href": "progress.html#the-same-launch"
+     "label": "The first wave",
+     "href": "progress.html#the-first-wave"
     },
     {
-     "label": "The boundary condition",
-     "href": "progress.html#which-motions-can-start"
+     "label": "Helium readings",
+     "href": "progress.html#a-diagnostic-for-the-slowing-law"
     },
     {
-     "label": "Particle counts",
-     "href": "progress.html#the-particle-and-heat-accounts"
+     "label": "Ideal motion",
+     "href": "progress.html#equilibrium-and-motion"
     }
    ]
   },
