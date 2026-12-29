@@ -1223,6 +1223,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
 import PlasmaLean.Design.CircularMovingGraphRelLayerQuadrupole
 import PlasmaLean.Design.CircularMovingGraphRelLayerPressure
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchThirdRate
+import PlasmaLean.Design.CircularMovingGraphAxisAuditPrepare
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6428,3 +6429,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Third.parallel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Third.solution_test
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Third.rate_test
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.reading
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.radial
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.persistent
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.prepare
