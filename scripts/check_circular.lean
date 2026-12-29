@@ -1181,6 +1181,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchTripleBoundary
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptEnergy
+import PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragWindows
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6234,3 +6235,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.response_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.deficit_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.Data.both
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.high_critical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.low_critical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.middle_critical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.contrast
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Diagnostic.Drag.uniform
