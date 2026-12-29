@@ -1297,6 +1297,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceAmpere
 import PlasmaLean.Design.CircularMovingGraphAuditCircleReference
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySupport
 import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceRealize
+import PlasmaLean.Design.CircularMovingGraphRelSurvivorSample
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6790,3 +6791,14 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Gaps.maxwell
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Gaps.realize_device
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.prepared_device
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Selection.mean_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.variance_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.selected_strict
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.strict_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.strict_inverse
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.rate_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.burn_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.core_burn
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.shell_burn
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.measured_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.burn_ten_seconds

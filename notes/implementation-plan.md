@@ -11478,6 +11478,12 @@ On each calibrated device choose compact regular extensions of the squared jumps
 
 The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 76,812 project declarations across 9,175 modules.
 
+### 29 December 2026 — Bound the survivor bias, burn fraction and gain on a single ten-second run
+
+Use the variance identity for the surviving population to obtain strict comparisons and time-dependent envelopes for the gated rate and for fuel depletion. At the calibrated densities the core fuel fraction consumed is in [0.10358, 0.115319] and the shell fraction in [0.093222, 0.104998]. Transfer the envelopes to the actual measured totals and all time subintervals, with a single size-dependent error uniform in the draw. The launch, energy, measured window and field tolerances hold on the same dilated sample.
+
+The targeted rebuild checked 20 modules with warnings treated as errors. The axiom audit passed for 76,936 project declarations across 9,195 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
