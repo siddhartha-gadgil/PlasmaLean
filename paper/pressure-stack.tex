@@ -5362,6 +5362,16 @@ of velocity to zero gives the ceiling as for translation
 \lean{MovingGraphWallFiniteEvolutionHomologyCost}{Homology.energy_bounds}).
 \end{proof}
 
+Let $R=\max_{\overline D}|x|$. Matching labels and testing the
+extreme radius give Hausdorff distance $R|k|\,|t-s|$ for both
+the cores and their boundaries. The sheet diameter scales by
+$a$, excluding rigid motion. At a maximizing label the velocity
+is normal, of magnitude $R|k|$. Continuity of the tangent planes
+gives a fixed parameter patch where the normal speed is at least
+half this value for every such motion
+(\lean{MovingGraphWallFiniteEvolutionHomologyShape}{Homology.shape},
+\lean{MovingGraphWallFiniteEvolutionHomologyTransverse}{Homology.transverse}).
+
 As $k\to0$, displacement tends uniformly to zero. At corresponding
 particles, density, velocity and magnetic field converge uniformly
 to rest through one spatial derivative on the two closures
@@ -5379,6 +5389,48 @@ and sufficiently small $|k|$
 \lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetScale}{Run.affine_jet},
 \lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetCompact}{Homology.jets_compact},
 \lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetClosure}{Homology.jets_closure}).
+
+The dilation on p.~\pageref{scaledideal} also gives radial
+motions of any duration $S$ at fixed densities. Choose the length
+$\ell=S/T$ before the tolerances. Use reference rate $\ell k$
+for physical rate $k$. For all sufficiently small nonzero $|k|$,
+both marked transforms persist, the volume changes strictly and
+total kinetic energy lies between a positive floor and the chosen
+ceiling. Displacement, speed, relative-density error and both
+material field errors meet any prescribed positive absolute bound
+(\lean{MovingGraphWallFiniteEvolutionScaleRadialDuration}{Scale.prescribed_radial},
+\lean{MovingGraphWallFiniteEvolutionScaleRadialData}{Scale.RadialPulse}).
+
+\emph{Why four thirds is necessary.}\label{jumpgamma}
+Suppose at even one instant of a $C^2$ ideal solution the two
+material maps on their respective sides of an open collar of
+$\partial D$ in $O$ equal $x\mapsto rx+c$, with $r>0$,
+$r\ne1$. If $\mu(p-q)\ne0$, then $\gamma=4/3$. The hypothesis
+concerns the maps at that instant, with no affine assumption on
+velocities, accelerations or the maps elsewhere
+(\lean{MovingGraphWallFiniteEvolutionHomologyJumpCollar}{Jump.Collar},
+\lean{MovingGraphWallFiniteEvolutionHomologyJumpGamma}{Jump.gamma}).
+
+Indeed take $V$ of class $C^1$ supported compactly in the collar.
+Use the test $V((y-c)/r)$ on both moving plasma regions and zero
+in the gap. The image conditions give the pullback $V$ in each
+cell. Subtract $r^{-2}$ times the resting work. Magnetic terms
+cancel, leaving, with material accelerations $A_i,A_o$,
+\[
+ \mu(p-q)r^2(r^{-3\gamma}-r^{-4})\int_D\operatorname{div}V
+ =\mu\rho\int_D V\cdot A_i+\mu\sigma\int_{O\setminus D}V\cdot A_o .
+\]
+Take $V(x)=x$ times smooth cutoffs equal to one on the sheet,
+bounded by one and supported in shrinking neighbourhoods.
+The divergence integral stays $3|D|$ by its boundary trace.
+Both inertia terms tend to zero by dominated convergence since
+the sheet has zero volume. This proves necessity even with
+nonzero accelerations. Sufficiency for the prepared motion uses
+the local shell balance above
+(\lean{MovingGraphWallFiniteEvolutionHomologyJumpWeak}{Jump.weak},
+\lean{MovingGraphWallFiniteEvolutionHomologyJumpTrace}{Jump.divergence},
+\lean{MovingGraphWallFiniteEvolutionHomologyJumpLimit}{Thin.inertia},
+\lean{MovingGraphWallFiniteEvolutionHomologyJumpSlice}{Homology.solve_iff}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -6784,6 +6836,42 @@ are uniformly bounded inside
 (\lean{MovingGraphRelSpatialAfterReleaseBalance}{MeteredRun.weak_initial},
 \lean{MovingGraphRelSpatialAfterReleaseForce}{MeteredRun.uniform_force}).
 This is a weak estimate on each time slice.
+
+\paragraph{Comparing the two evolutions at the same points.}\label{idealcomparison}
+At vacuum permittivity, for $52000\le A_4\le52002$ and
+\emph{positive} scattering coefficients for all six species,
+one can choose a device with the measured kinetic histories
+and radial ideal motions at the same sufficiently large lengths
+$\ell$. Fix the ideal densities. There are an open $U$ compactly
+contained in the reference core and containing both marked tori,
+and $v>0$ independent of $\ell$. Every $0<|k|\le v$ gives an
+ideal motion with physical rate $k/\ell$ for at least ten seconds
+(\lean{MovingGraphWallFiniteEvolutionScaleComparisonDevice}{Comparison.ten_second_comparison},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonFamily}{Window.available}).
+The displacement of $\ell x$, $x\in U$, is $ktx$. Here the
+energy ceiling can grow as $\ell^3$.
+
+For $0\le t\le10$ put $a=1+kt/\ell$ and $p=512696.52288$ Pa.
+Throughout $\ell U$ the protected kinetic field is stationary.
+In the same SI units the ideal field at $\ell x$ is
+$a^{-2}B_0(\ell x/a)$. The smooth core profile on a compact
+neighbourhood therefore gives
+$|B_{\rm id}-B_t|\le C|k|t/\ell$ pointwise.
+At each time, almost everywhere there, the charged momentum
+flux and ideal gas pressure satisfy
+\[
+ \Pi_t-p_{\rm id} I
+   =p(1-a^{-4}) I
+   =p\,\frac{kt}{\ell}\frac{a^3+a^2+a+1}{a^4}I.
+\]
+The scalar factor after $kt/\ell$ lies in $[1/16,240]$ since
+$1/2\le a\le2$. Thus exact pressure matching fails at every
+positive time on a region of positive volume, even as the
+discrepancy tends uniformly in essential supremum to zero
+(\lean{MovingGraphWallFiniteEvolutionScaleComparisonMeasured}{Comparison.magnetic},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonMeasured}{Comparison.stress},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonDefect}{Comparison.defect}).
+This compares two solutions with different launch velocities.
 
 \begin{proposition}[Six-species comparison]\label{popgap}
 Take any two measured runs on the same dilated device with the same
@@ -8211,42 +8299,69 @@ four-momentum and releases $Q$ in kinetic energy
 (\lean{MovingGraphRelSpatialGrossTreeJointProducts}{product_maps},
 \lean{MovingGraphRelSpatialGrossTreeJointConservation}{Participants.conserved}).
 
-\emph{Following the products.}\label{followingproducts}
-For nonnegative scattering coefficients in all six species
-both products admit weak stochastic equations. Fast alphas
-have the mass and charge of thermal helium, so use its Lorentz
-force in the recorded fields, with the fast density, angular
-coefficient and net source. Slowing contributes a loss to this
-source. This construction leaves open how to attach a fast
-alpha path to every gross birth
-(\lean{MovingGraphRelSpatialGrossTreeJointAlpha}{Record.fast_sde}).
+\emph{Four trajectories at fusion.}\label{followingproducts}
+With all six scattering coefficients nonnegative a common law
+extends the paired histories to both products. Almost surely
+the two fuels arrive and stop at one event with $0<t<10$.
+The neutron and fast alpha leave it with the specified momenta
+and live for positive times. The neutron survives to time ten.
+The reaction marginal, hence all counts and the four-momentum
+identity, are unchanged
+(\lean{MovingGraphRelSpatialGrossTreeJointConditionalRecord}{Record.conditional_tracks},
+\lean{MovingGraphRelSpatialGrossTreeJointWitness}{Joint.Meeting},
+\lean{MovingGraphRelSpatialGrossTreeJointFused}{Joint.Conserved}).
 
-For neutrons use zero Lorentz force and change momentum to
-$p'=\lambda p$ with $\lambda=m_\alpha/m_n$. In the helium
-mass coordinate the velocity is unchanged. The density and
-source acquire the Jacobian factor $\lambda^{-3}$. Angular
-diffusion commutes with dilation, and the new coefficient
-$\lambda^3\alpha_n$ gives the same rate
-$\lambda^3\alpha_n/|p'|^3=\alpha_n/|p|^3$
+For neutrons use zero Lorentz force and put $p'=\lambda p$,
+$\lambda=m_\alpha/m_n$. In the helium mass coordinate the
+velocity is unchanged. Density and source acquire the factor
+$\lambda^{-3}$ and angular diffusion commutes with dilation,
+with $\lambda^3\alpha_n/|p'|^3=\alpha_n/|p|^3$. The normalized
+birth measure equals the entry measure of neutron paths starting
+after launch. Disintegrate over that phase and attach to the
+given marks. There is no removal
 (\lean{MovingGraphRelSpatialGrossTreeJointNeutron}{Joint.neutron_speed},
-\lean{MovingGraphRelSpatialGrossTreeJointTransport}{Joint.neutron_law},
-\lean{MovingGraphRelSpatialGrossTreeJointNeutral}{Record.neutron_sde}).
-
-Every paired law $J$ above extends to include a neutron path.
-The normalized neutron birth projection equals the entry measure
-of paths starting after launch, since the neutron source has no
-loss term. Disintegrate these paths over the entry phase and
-attach them to the given marks, preserving the entire marginal
-$J$. Almost surely $0<t<10$ at the fusion, and the neutron
-starts there with the product momentum after undoing the
-normalization. With no removal it survives to time ten. The Brownian
-claims hold under the original species laws. Conditioning on
-a reaction can bias the drivers
-(\lean{MovingGraphRelSpatialGrossTreeJointNeutronBorn}{Joint.neutron_map},
-\lean{MovingGraphRelSpatialGrossTreeJointAttach}{Joint.attach_start},
-\lean{MovingGraphRelSpatialGrossTreeJointSurvive}{Joint.no_neutron_sink},
-\lean{MovingGraphRelSpatialGrossTreeJointJoinNeutron}{Joint.JoinedNeutron},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutral}{Record.neutron_sde},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutronBorn}{Joint.neutron_map},
 \lean{MovingGraphRelSpatialGrossTreeJointNeutralRecord}{Record.join_neutron}).
+
+Fast alphas use the thermal helium mass and charge with the
+recorded fields and the fast angular coefficient. Their law
+initially realizes the net source $S=G-cf$ at density $f$,
+with gross birth density $G$ and conversion rate $0\le c\le3$
+per second. Write $S_\pm=\max(\pm S,0)$. Then
+$G-S_+=cf-S_-=rf=\min(G,cf)$, with $0\le r\le3$.
+Recover this common part by splitting trajectories
+(\lean{MovingGraphRelSpatialGrossTreeJointAlpha}{Record.fast_sde},
+\lean{MovingGraphRelSpatialGrossTreeJointExcess}{Joint.excess}).
+
+On each segment propose $(t,h)$ uniformly in $(0,10]\times(0,3]$.
+Split if it is live at $t$ and $h\le r$ at its phase. Each step
+preserves every live phase marginal and adds $rf/30$ to both
+endpoint densities. Thirty rounds restore the missing births and
+conversions. Endpoint cuts have zero measure, and each piece
+inherits the motion equation. Attach the pieces starting after
+time zero by disintegration at birth
+(\lean{MovingGraphRelSpatialGrossTreeJointRounds}{Renewal.partition_all},
+\lean{MovingGraphRelSpatialGrossTreeJointPieces}{Joint.alpha_histories},
+\lean{MovingGraphRelSpatialGrossTreeJointJoinAlpha}{Joint.join_alpha}).
+
+The following holds for all alpha segments and for the alpha
+marginal of the joint law. At $s$ observe segments already
+started, using the parent path and driver through $s$, the start
+and the end censored at $s$. For $v\ge s$ the driver increment
+still has law $\mathcal N(0,(v-s)I)$. Compensated kinetic test
+increments and momentum increments minus integrated drift,
+stopped at the segment end, have conditional mean zero.
+Earlier proposals can be tested at $s$ and later ones leave the
+revealed past unchanged. A cut at $u\in(s,v]$ subtracts the old
+compensated increment from $u$ to $v$ on an event observable
+at $u$, hence subtracts zero in expectation. Iterate and restrict
+by the observed start. This gives no independence of the four
+drivers conditional on complete event histories
+(\lean{MovingGraphRelSpatialGrossTreeJointRevealed}{Renewal.fresh},
+\lean{MovingGraphRelSpatialGrossTreeJointZeroMean}{Centered.step},
+\lean{MovingGraphRelSpatialGrossTreeJointRestart}{Renewal.Restarted},
+\lean{MovingGraphRelSpatialGrossTreeJointConditional}{FourTracks.restarted}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -9638,6 +9753,62 @@ The empty-start obstruction applies on the same smaller tube.
 The joint theorem for all recorded runs of the chosen device is
 \lean{MovingGraphRelGreyScenarios}{GraphMetric.ten_second_grey}.
 Decreasing $\chi$ requires increasing the absorption rate.
+
+\paragraph{Which absorption rate for a specified band?}\label{einsteinband}
+Assume the classical angle-averaged Einstein heating law
+\cite[eqs.~(13), (15)]{KGSG}. Write $y$ for kinetic energy and
+$D(y)=(m+y)\sqrt{y(2m+y)}$. For $0<y<55$ assume a power spectrum
+$P_y$ supported on $0\le l<\nu\le h$ with total power
+$\kappa F y(2m+y)/m^2$. Take Rayleigh--Jeans brightness
+$\theta_\nu=c_0^2 I_\nu/(2\nu^2)$ in keV constant at $T$
+throughout the band. The heating rate is
+\[
+ \frac{1}{D(y)}\frac{d}{dy}
+ \left(D(y)\int\theta_\nu\,\dd P_y(\nu)\right)
+ =\frac{\kappa F T}{m^2}\left(3(m+y)+\frac{y(2m+y)}{m+y}\right).
+\]
+Thus at each time almost everywhere on $\ell U$ the measured
+electron law gives return $RT$, with
+\[
+ R=\kappa F[3(m+k)+2u]/m^2,\qquad
+ T_*=\mathcal G/R\in(10.37,21.1)\ {\rm keV}.
+\]
+Here $T_*$ separates net cooling from net heating. For the bounds
+use $k(2m+k)\le\langle |p|^2\rangle\le k(2m+55)$
+(\lean{MovingGraphRelEinsteinMoment}{Flat.mean},
+\lean{MovingGraphRelEinsteinEnergy}{Einstein.kinetic_bounds},
+\lean{MovingGraphRelEinsteinRecord}{Record.brightness}).
+
+The mode count per initial electron and the unique rate for
+positive flat brightness on this band with zero brightness
+elsewhere are
+\[
+ N=\frac{8\pi(h^3-l^3)}{3c_0^3\,10^{20}},\qquad
+ a=R/N,
+\]
+since the stock is $NT$. Stock alone does not fix the sign of
+exchange. With emission in $(0,h]$, doubling the upper edge of
+the incident band and replacing $2T_*$ by $T_*/4$ preserves
+stock but divides the return by eight
+(\lean{MovingGraphRelEinsteinModes}{Einstein.incident_stock},
+\lean{MovingGraphRelEinsteinIdentification}{BrightnessTest.unique},
+\lean{MovingGraphRelEinsteinIdentification}{BrightnessTest.ambiguity}).
+
+Take $S=NT_*$ in the filled ray model, with incident brightness
+$\langle I\rangle_n/N$ in the band. Since $|T_*'|\le22$ and
+$1.6\le R\le0.43M$, the same comparison gives
+$|I-S|\le14N^2$ and $|L|\le6.02MN$. If $6.02MN\le0.1$,
+the same inner tube balance and initial stock charge below apply,
+for every recorded run on the chosen family at sufficiently large
+scale. Narrowing the band meets the numerical condition. Keeping
+all emission in that band is an additional hypothesis. This
+calculation determines neither the actual spectrum nor a global
+radiation field
+(\lean{MovingGraphRelEinsteinVariation}{Einstein.temperature_slope},
+\lean{MovingGraphRelEinsteinMedium}{Brightness.debit},
+\lean{MovingGraphRelEinsteinRun}{Record.band_run},
+\lean{MovingGraphRelEinsteinCharge}{Record.band_charge},
+\lean{MovingGraphRelEinsteinFamily}{GraphMetric.ten_second_bands}).
 
 \paragraph{The cost of the initial radiation.}\label{greycost}
 More generally, on a measurable part $V$ of the inner pressure cell
