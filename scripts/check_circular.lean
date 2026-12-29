@@ -1079,6 +1079,8 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinRecoil
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinRange
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterCoercive
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleComparisonAnyDevice
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinSectorContrast
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinCubic
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5780,3 +5782,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.Affine.lower
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.Comparison.Bulk.any_device
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.Comparison.Bulk.select
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.sector_contrast
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.sector_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.cubic_stock
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.extreme_efficiency
