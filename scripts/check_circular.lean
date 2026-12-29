@@ -1075,6 +1075,8 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleComparisonMa
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointCausal
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinLedger
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinFloor
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinRecoil
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinRange
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5768,3 +5770,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.GyroScenarios.tuned_floor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Conduction.MagneticBall.tuned_floor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.fund
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.tuned_recoil
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.field_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.launch_requirement
