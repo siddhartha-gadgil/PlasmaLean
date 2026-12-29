@@ -1138,6 +1138,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteLaunch
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteProtected
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchOmission
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteScan
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartMarginals
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6018,3 +6019,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_scan
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.sheet_tradeoff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.sheet_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.motion_readout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.conversion_readout
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.projected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.project_active
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.project_conversion
