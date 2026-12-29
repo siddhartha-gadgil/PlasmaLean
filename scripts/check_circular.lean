@@ -1299,6 +1299,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedRaySupport
 import PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceRealize
 import PlasmaLean.Design.CircularMovingGraphRelSurvivorSample
 import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceExtensions
+import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalancePair
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6809,3 +6810,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Face.support
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Face.integrated
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.profiles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Control.change
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Control.relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Estimates.uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Face.estimates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Profiles.estimates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Residual.Profiles.off
