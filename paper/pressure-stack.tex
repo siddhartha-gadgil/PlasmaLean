@@ -4813,46 +4813,64 @@ stays on the reference face, so its derivative is tangent.
 Applying the chart derivative gives the material velocity minus
 the chart velocity. Thus the normal components agree even with
 tangential slip. The three derivative formulas now give constant
-total magnetic, adiabatic and kinetic energy. Existence and
-continuation of the motion remain open
+total magnetic, adiabatic and kinetic energy
 (\lean{MovingGraphWallFiniteGapStatic}{Gap.Static.least},
 \lean{MovingGraphWallFiniteEvolutionData}{Evolution.Equations},
 \lean{MovingGraphWallFiniteEvolutionTraceRate}{Relative.rate},
 \lean{MovingGraphWallFiniteEvolutionTrace}{MotionOn.kinematic},
 \lean{MovingGraphWallFiniteEvolutionConservation}{Evolution.conserved}).
 
-\emph{A conditional bound on interface motion.}\label{wallnoexit}
-Choose the charts for all small height pairs before considering a
-history. Each nonzero pair costs positive energy uniformly in
-fluxes, masses and $\gamma$. For $r_s=\sum_j N_s(f_j)$,
-$N_7^2\le N_{13}N_1$ and the cubic estimate give
-$r_7^5\le C' r_{13}^3D$. Thus for any sufficiently small $a>0$
-and finite $K>0$, reaching $r_7=a$ with $r_{13}\le K$ costs
-at least $e>0$ in excess energy. A continuous $r_7(t)$ starting
-below $a$ stays below it if at each prospective contact this
-regularity bound holds and an admissible state in the chosen chart
-satisfies
-\[
- \mathcal E(t)+k(t)\le E_{\rm in}+\text{work}<\mathcal E_0+e,
- \qquad k(t)\ge0 .
-\]
-Apply the intermediate value theorem
-(\lean{MovingGraphWallFiniteDevice}{Device.coercive},
-\lean{MovingGraphWallFiniteHeights}{fifth},
-\lean{MovingGraphWallFiniteBarrier}{surface_barrier},
-\lean{MovingGraphWallFiniteNoExit}{Coercive.no_exit},
-\lean{MovingGraphWallFiniteEndpoint}{endpoint_physical_no_exit}).
+On this same device the identity maps solve the equations
+for all time, for arbitrary positive reference mass densities
+and $\gamma>1$. The launch vacuum field satisfies the orthogonality
+condition. In each region the stress integral reduces to boundary
+work. Tangency leaves only total pressure times normal test velocity,
+which cancels across both sheets
+(\lean{MovingGraphWallFiniteEvolutionRestVacuum}{Rest.vacuum},
+\lean{MovingGraphWallFiniteEvolutionRestGauss}{Rest.gap_work},
+\lean{MovingGraphWallFiniteEvolutionRestJump}{Rest.jumps},
+\lean{MovingGraphWallFiniteEvolutionRest}{Rest.solution}).
 
-One may give the two $C^2$ material homeomorphisms $F_i$ directly
-in both the minimum and the exit test. Require positive Jacobian
-on the closed cells, the prescribed image sets and small uniform
-displacement. The boundary parametrizations need not agree.
-Indeed $T_i=\Phi^{-1}\circ F_i$ satisfies
-$|T_i(x)-x|\le |F_i(x)-x|+\|V\|_\infty$.
-The criterion concerns the ideal launch. It supplies no
-such law for the kinetic release
-(\lean{MovingGraphWallFiniteEndpointFactor}{Deforms.factor},
-\lean{MovingGraphWallFiniteEndpointActual}{direct_physical_minimum},
+\emph{A conditional bound on interface motion.}\label{wallnoexit}
+Consider any $C^2$ solution of these ideal equations on $[0,T]$
+starting with all three maps equal to the identity. Write $k(t)$
+for the sum of the two scaled kinetic energies and
+$r_s=\sum_j N_s(f_j)$. Whenever $r_7$ is sufficiently small and
+the gap chart realizes the normal graphs pointwise with the
+support and $1/4$ bounds above, conservation and the finite
+minimum give
+\[
+ \frac D2+\frac{\mathcal H}{4C}
+ +\frac{\mu\min_i p_i}{2|W|}
+ \left(\sum_i\int_{F_i(\Omega_i)}|\rho_i-1|\right)^2
+ \le k(0)-k(t).
+\]
+Indeed in the moving gap chart each plasma motion induces a
+continuous family of cell rearrangements. Subdivide the time
+interval so successive maps are uniformly close and apply the
+inward deformation argument to each pair. This preserves the
+flux pairings without restricting total material travel. The
+straight interpolation above allows a change to the controlled
+lift of the two graphs
+(\lean{MovingGraphWallFiniteEvolutionChain}{Chain.continuous_path},
+\lean{MovingGraphWallFiniteEvolutionHistory}{Evolution.history},
+\lean{MovingGraphWallFiniteEvolutionEstimate}{Evolution.estimate}).
+
+Fix sufficiently small $a>0$ and finite $K>0$. Suppose $r_7$
+is continuous, starts below $a$ and at any contact with $a$
+the labels are smooth, $r_{13}\le K$ and the gap chart satisfies
+the stated conditions. Since $N_7^2\le N_{13}N_1$, the cubic
+estimate gives $r_7^5\le C' r_{13}^3D$. Thus sufficiently small
+$k(0)$ excludes contact and $r_7<a$ throughout. The threshold
+is independent of $T$. Existence for perturbed velocities and
+propagation of the higher norms remain open. The result concerns
+the ideal system at launch
+(\lean{MovingGraphWallFiniteHeights}{fifth},
+\lean{MovingGraphWallFiniteBarrier}{surface_barrier},
+\lean{MovingGraphWallFiniteEvolutionNoExit}{Evolution.no_exit}).
+A separate test with a supplied energy budget admits small
+material displacements directly at contact
+(\lean{MovingGraphWallFiniteEndpointActual}{direct_physical_minimum},
 \lean{MovingGraphWallFiniteEndpointDirect}{direct_physical_no_exit}).
 
 \paragraph{Dilation.}
@@ -7377,51 +7395,77 @@ active law, including both pulse endpoints
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridDetermination}{jet_ext},
 \lean{MovingGraphRelSpatialGrossTreeCouplingGridEndpoints}{alive_sample}).
 
-To recover individual motion, suppose $\nu_i\sum_j|\Omega_j f|^2=0$.
-We show $M_t=M_0$ almost surely for all $t$ without squaring
-the integrated force. On a mesh interval $(a,b]$ write
-$z=M_a-M_0$, $d=f(Y_b)-f(Y_a)$ and $e=d-(M_b-M_a)$.
-For $g(z)=z^2/(1+z^2)$,
+\emph{Conditional covariance and momentum.}
+Write $M^f$ for the martingale above, and put
+$\Gamma(f,g)=2\nu_i\sum_j\Omega_j f\,\Omega_j g$.
+Each $M^f$ is square integrable. For $0\le a\le b\le10$ and
+every event $V$ known at $a$, writing $\Delta M=M_b-M_a$,
 \[
- g(z+d-e)-g(z)\le g'(z)(d-e)+d^2+o(1)|e|.
+ \int_V \Delta M^f\Delta M^g\,\dd P
+ =\int_V\int_{(a,b]\cap I_X}\Gamma(f,g)(Y_t)\,\dd t\,\dd P .
 \]
-The last coefficient is the absolute difference between $g'(z)$
-and the divided difference from $z+d$ to $z+d-e$. It is bounded
-and tends to zero by continuity. The linear term has mean zero.
-The product rule for $f^2$ gives
-$\mathbb E d^2=2\mathbb E\int_{(a,b]\cap I_X}
-(f(Y_t)-f(Y_a))Lf(Y_t)\,\dd t$.
-After summation both errors vanish by dominated convergence
-against $|Lf|$ in the occupation measure. Thus
-$g(M_{10}-M_0)=0$ almost surely. Conditioning and continuity
-give the claim. Position coordinates and kinetic energy qualify,
-since rotation preserves energy and magnetic force does no work
-(\lean{MovingGraphRelSpatialGrossTreeCouplingPathPenalty}{penalty_step},
-\lean{MovingGraphRelSpatialGrossTreeCouplingPathDefect}{Ledger.defect_limit},
-\lean{MovingGraphRelSpatialGrossTreeCouplingPathRigidity}{Ledger.constant},
-\lean{MovingGraphRelSpatialGrossTreeCouplingPathTests}{energy_test}).
+Equivalently the product minus the accumulated covariance rate
+is a martingale
+(\lean{MovingGraphRelSpatialGrossTreeCouplingCovRecord}{Record.kinetic_covariance},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovEvent}{Ledger.covariance_exact}).
 
-Write $p$ in keV/$c_0$ and $j$ for joules per keV.
-For all scattering rates $|p_t|$ is absolutely continuous on the
-lifetime. Almost everywhere, with $\widehat p=p/|p|$ off zero and
-$\widehat0=0$,
+Here is how to justify the square with only integrable drift.
+Write $z=M^f_a-M^f_0$, $d=f(Y_b)-f(Y_a)$ and
+$e=d-\Delta M^f$. For $h(z)=z^2/(1+z^2)$,
 \[
- \frac{\dd}{\dd t}|p_t|=\frac{c_0 q_i}{j}\,\widehat p_t\cdot E(t,x_t).
+ h(z+d-e)-h(z)\le h'(z)(d-e)+d^2+o(1)|e|.
 \]
-Indeed apply the same argument to $\sqrt{|p|^2+n^{-2}}$ and
-use dominated convergence. A spatial bound $|E|\le E_*$ almost
-everywhere at each time transfers by the occupation identity,
-giving Lipschitz constant $c_0|q_i|E_*/j$ for both $|p_t|$
-and $K_i(p_t)/j$. If $\alpha_i=0$, the momentum coordinates
-also have zero diffusion term in the product rule. Thus on the
-same paths $p_t$ is absolutely continuous and
+The last coefficient is a bounded difference of divided
+differences tending to zero as the mesh shrinks. The linear
+term has mean zero. In the product rule for $d^2$ only
+$\Gamma(f,f)$ survives summation and passage to the limit,
+since $2(f(Y_t)-f(Y_a))Lf(Y_t)$ vanishes by dominated
+convergence in occupation. Apply this to $\epsilon f$, divide
+by $\epsilon^2$ and use Fatou to get the upper bound over the
+whole pulse
+(\lean{MovingGraphRelSpatialGrossTreeCouplingPathPenalty}{penalty_step},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovPenalty}{Ledger.covariance_penalty},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovUpper}{Ledger.variance_upper}).
+
+Conversely $(d-e)^2\ge d^2-2de$. The cross term replaces
+$f(Y_a)$ in the drift error by $f(Y_b)$, so the same limit
+gives the reverse inequality on each past event on rational
+intervals. Applying this also to its complement and the rest
+of the pulse forces equality. Uniform integrability extends
+the compensated square martingale to real times. Polarize
+(\lean{MovingGraphRelSpatialGrossTreeCouplingCovStep}{Ledger.right_bound},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovExact}{Ledger.paid_equal},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovContinuous}{Ledger.continuous_square},
+\lean{MovingGraphRelSpatialGrossTreeCouplingCovProduct}{Ledger.covariance_martingale}).
+
+Take momentum in keV/$c_0$, $j$ joules per keV and put
+$F_i=(c_0q_i/j)(E+v_i\times B)$ along the path. The angular
+Laplacian sends $p$ to $-2p$. Almost surely for every $a\le b$
 \[
- \dot p_t=\frac{c_0 q_i}{j}\{E(t,x_t)+v_i(p_t)\times B(t,x_t)\}
- \quad\text{almost everywhere}.
+ p_b-p_a=\int_{(a,b]\cap I_X}(F_i-2\nu_i p_t)\,\dd t+N_b-N_a,
+ \qquad \Gamma(p,p)=2\nu_i(|p|^2I-p\otimes p).
 \]
-Both derivative identities integrate on every live subinterval
-(\lean{MovingGraphRelSpatialGrossTreeCouplingPathControlRecord}{Record.kinetic_controlled},
-\lean{MovingGraphRelSpatialGrossTreeCouplingPathMagnitude}{Ledger.magnitude},
+Here $N$ is a continuous square-integrable martingale starting
+at zero. The tensor is $\sigma\sigma^T$ with square-integrable
+columns $\sqrt{2\nu_i}\,\Omega_j p$ in the occupation measure.
+This specifies the covariance without constructing a driving
+Brownian motion
+(\lean{MovingGraphRelSpatialGrossTreeCouplingSdeRecord}{Record.kinetic_angular_system},
+\lean{MovingGraphRelSpatialGrossTreeCouplingSdeAxis}{momentum_ito},
+\lean{MovingGraphRelSpatialGrossTreeCouplingSdeTensor}{diffusion_tensor}).
+
+If $\Gamma(f,f)=0$, continuity gives $M^f_t=M^f_0$ for all
+times almost surely. This proves the position and signed work
+identities above, and for $\alpha_i=0$ gives absolute continuity
+of $p$ with $\dot p=F_i$ almost everywhere. For all rates apply
+the same argument to
+$\sqrt{|p|^2+n^{-2}}$ and use dominated convergence. Then $|p|$
+is absolutely continuous with derivative
+$(c_0q_i/j)\widehat p\cdot E$ almost everywhere, using
+$\widehat p=p/|p|$ off zero and $\widehat0=0$. A spatial bound
+$|E|\le E_*$ almost everywhere at each time transfers by occupation,
+giving Lipschitz constant $c_0|q_i|E_*/j$ for both $|p|$ and $K_i(p)/j$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingPathMagnitude}{Ledger.magnitude},
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathElectric}{Ledger.electric_caps},
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathLorentz}{Record.kinetic_lorentz}).
 
