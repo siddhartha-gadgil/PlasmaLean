@@ -629,8 +629,10 @@ unchanged homogeneous launch region.
 Use the smooth launch of Theorem~\ref{thm:matched} and the
 thermal histories in Section~\ref{sec:proofs}. Each species
 has a finite measure $\mathsf P_i$ on paths with an active
-interval. A path begins at launch or a gain event and ends
-at removal or at ten seconds. The phase measure of the active
+interval. Initial stock and the positive part of the phase source supply
+entries. Final stock and the negative part supply terminations.
+In particular, an electron reset can start a new history. The
+phase measure of the active
 paths at each time is the measured one. We use a single law
 per species for all the tests below. All positions and fields
 in this subsection are in SI units.
@@ -677,6 +679,23 @@ occupation time is $O(\eta\delta)$. Divide by $\delta$, use
 Fatou and send $\eta$ to zero. This argument is for each fixed
 surface. No common exceptional set of paths over all balls is
 needed.
+
+\lead{Small balls.}
+At the opposite extreme, fix $v>0$. At almost every centre
+$X_0$, among paths starting in $B_r(X_0)$ at launch with
+speed greater than $v$, the mass failing to leave
+$\overline B_r(X_0)$ while active before $T$ is $o(r^3)$,
+uniformly for $2r<vT$ as $r\downarrow0$.
+Indeed almost every such fast path has positive lifetime
+since removals have no atom at zero. For sufficiently large
+$n$, it is active at $0<t<1/n$ with
+$|X(t)-X(0)|>vt$ by differentiability. The exceptional
+initial position measures decrease to zero and are dominated
+by the initial density. Apply Lebesgue differentiation to
+this countable family. For fixed $n$ and $2r<v/n$,
+choose a rational $t$ between $2r/v$ and $\min(T,1/n)$.
+The exceptional density bounds the limsup of the retained
+mass divided by ball volume. Send $n$ to infinity.
 
 \lead{Magnetic restriction on the starting positions.}
 Fix a fuel species or the electrons and assume $\alpha_i=0$.
@@ -738,16 +757,67 @@ entry through the collar boundary is impossible. The uniform
 initial density on the strip gives \eqref{eq:visitors}.
 \end{proof}
 
-For example, take $h$ to be signed distance and suppose
-$|\mathcal B|\ge1\,\mathrm T$ on the mark. By thinning the
-collar we can take $A$ arbitrarily close to
-$1\,\mathrm T^{-1}$ from above. With $P=190$ for electrons,
-the limiting offset in metres is at most
-$380/(c_0 e_0/j)<1.27\times10^{-3}$. Thus an initial distance
-of at most $1.27$ mm is necessary at sufficiently large size.
-This conditional bound concerns active histories without
-angular scattering. The size threshold still uses causal
-separation to keep the fields in the collar undisturbed.
+Take $h$ to be signed distance. Both marks admit a common
+field lower bound $B_*>0$ in tesla by compactness. Thinning
+their collars gives $A\le 1.001/B_*$. The homogeneous
+kinetic energy caps are $200,200,34$ keV for $D,T,e$.
+Using $|p|^2=K_i(2m_i+K_i)$ gives the following admissible
+values in Proposition~\ref{prop:visitors}.
+\begin{equation}\label{eq:distances}
+\begin{array}{c|ccc}
+ i & D & T & e\\ \hline
+ P\quad(\keV/c_0)&27400&33600&190\\
+ L\quad(\mathrm m)&0.183/B_*&0.225/B_*&0.00127/B_*
+\end{array}
+\end{equation}
+For example, a one-tesla floor forces a starting distance of
+at most $1.27$ mm for electrons at sufficiently large size.
+The one-tesla hypothesis is additional.
+
+\lead{Counting later entries.}
+There is also a useful estimate with a shorter time in
+Gronwall's inequality. Let $v>0$ bound the speed in the
+collar, choose $\sigma>0$ and put
+\[
+ \Delta=\frac{\sigma\ell}{v},\qquad
+ L_\sigma=\frac{P}{|Q_i|}(2A+C\sigma)\exp(G\sigma).
+\]
+Let $n(t)$ be the homogeneous number per cubic metre and
+$g(t)$ the integral over momentum of the positive part
+of the phase source in physical units. Put
+$N_{\rm in}=n(0)+\int_0^{10}g(t)\,\dd t$ and
+$D=\int_0^{10}n(t)\,\dd t$. Whenever $L_\sigma/\ell$
+is below $\delta_0$ and in the range of the strip volume
+bound, we have
+\begin{equation}\label{eq:transit}
+ \frac{\mathsf P_i^*(\text{ever reaching }\ell\pa V)}
+      {M_i(0,\ell V)}
+ \le \frac{ML_\sigma}{\ell|V|}
+       \frac{N_{\rm in}+D/\Delta}{n(0)} .
+\end{equation}
+Indeed apply the preceding argument on at most the last
+$\Delta$ seconds before a contact. The path either began in the
+strip or spent at least $\Delta$ seconds in it. Integrate the
+entry and occupation measures over the strip, whose physical
+volume is at most $\ell^2 ML_\sigma$. This includes every
+history, even one entering after launch, at the price of the
+term $Dv/(\sigma\ell)$.
+
+\lead{Which lengths are excluded?}
+A large right side in \eqref{eq:transit} gives no obstruction.
+Protection of the background field is a separate requirement.
+In our smooth construction each point on a mark lies more
+than $23c_0$ metres from the inner pressure boundary, since
+we keep it outside the closed $23$-neighbourhood of the
+modified set in light-seconds. Thus a closed ball of radius
+$23c_0=6\,895\,226\,534$ metres about that point lies entirely
+in the inner pressure region. Any enclosing ball for the
+vessel must be at least that large. This excludes sub-metre,
+ten-metre and kilometre radii for this construction regardless
+of the scattering rates or the gross cap. It gives no such
+lower bound for a discharge where the waves are allowed to
+reach the tori. The scale factor $\ell$ by itself need not
+be an enclosing radius.
 
 \subsection{An initially quartic electric energy}
 
@@ -875,6 +945,39 @@ $J(s)-J(0)$ and strong continuity on $(J_1,0)$ give the
 second expansion of \eqref{eq:quartic}.
 
 \end{proof}
+
+\lead{A finite-size test for strict positivity.}
+Fix the smooth preparation including its width and scale.
+By \eqref{eq:currentslope},
+\[
+ J_1=J_{\rm reg}+\alpha_D S_D+\alpha_e S_e,\qquad
+ S_i=-2q_i\int v_i\,g_{i,1}|p|^{-3}\,\dd p .
+\]
+Only these two species have dipoles. Where $J(0)$ is nonzero
+each $S_i$ is a strictly negative multiple of $J(0)$ by
+\eqref{eq:momentansatz}. Indeed $q_i a_i$ is a positive
+multiple of $J(0)$ and the radial integral of
+$u\otimes u$ with the additional speed and rate factors
+is a positive scalar matrix. Elsewhere both terms vanish.
+Also $J(0)$ cannot vanish identically. Otherwise the magnetic
+stress would have zero divergence throughout the gas, and by
+\eqref{eq:matched} the smooth compactly supported particle
+stress would be divergence free. Testing with the position
+vector cut off beyond its support would give
+$\int\operatorname{tr}\Pi=0$, contrary to the positive gas
+pressure.
+
+Thus $a_i^*=-\langle S_i,J(0)\rangle_{L^2_x}>0$ for $i=D,e$,
+and Cauchy--Schwarz bounds the quartic coefficient below by
+\begin{equation}\label{eq:rateline}
+ \frac{P_*c_0^3}{8\|J(0)\|_2^2}
+ \left(a_D^*\alpha_D+a_e^*\alpha_e
+       -\langle J_{\rm reg},J(0)\rangle_{L^2_x}\right)^2 .
+\end{equation}
+At this fixed launch any zero must lie on a single line
+of negative slope. The test allows a positive coefficient
+even on the line. It does not assert continuation for all
+rates at a fixed size.
 
 \subsection{Two surface contributions to the electric energy}
 

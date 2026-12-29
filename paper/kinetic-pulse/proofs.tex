@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -490,29 +490,35 @@ Brownian driver on a product extension realizes the angular
 diffusion on each active interval. This is a separate weak
 realization for each species. No joint coupling or uniqueness
 is required. In
-\smoothproof{ResolvedExitHeatTen}{ten_second_thermal_exits}
-the same four laws cover both marked cells and all interior
-balls in a prescribed band with radius divided by $\ell$
-bounded below. The bound \eqref{eq:heatpassage} follows
-for strict passages from
+\smoothproof{ResolvedContactTen}{ten_second_contacts}
+the same four laws cover both marked cells and all balls
+in a prescribed band with closed upper ball inside $\ell Z_1$
+and a positive lower bound on radius divided by $\ell$. See
 \smoothproof{ResolvedExitHeatTotal}{Measurement.heatOut_le}
-and \smoothproof{ResolvedExitHeatSurvey}{Measurement.thermal_survey}.
-The proof tests an approximation to the indicator by
-convolution. See \smoothproof{ResolvedContactLayer}{Measurement.grazing_null},
-\smoothproof{ResolvedContactAgreement}{Grazing.departures_eq}
-and \smoothproof{ResolvedContactAgreement}{Grazing.energy_eq}
-for inclusion of contacts on the full interval.
+and \smoothproof{ResolvedContactLayer}{Measurement.grazing_null}
+for \eqref{eq:heatpassage} and
+\smoothproof{ResolvedDeparturePrompt}{Departure.microscopic}
+for the shrinking-ball test.
 
-For \eqref{eq:visitors} the collars are supplied by
+The collars in \eqref{eq:visitors} come from
 \smoothproof{ResolvedOrbitBothMarks}{Orbit.both_marks}.
-\smoothproof{ResolvedOrbitGeometry}{Geometry.shield} protects them
-before choosing the smoothing width.
-\smoothproof{ResolvedOrbitContact}{Flight.contact} gives
-the backwards orbit estimate.
-\smoothproof{ResolvedOrbitPairFit}{Orbit.pair_fit} chooses the
-threshold for both surfaces, and
-\smoothproof{ResolvedOrbitVisitors}{PairFit.visitors} applies
-to the same histories whenever the species rate vanishes.
+\smoothproof{ResolvedOrbitContact}{Flight.contact} and
+\smoothproof{ResolvedOrbitVisitors}{PairFit.visitors}
+give the orbit and population bounds.
+For \eqref{eq:distances}, the momentum cap in
+\smoothproof{ResolvedOrbitSpectra}{Orbit.momentum_radius}
+and field floor in
+\smoothproof{ResolvedOrbitFloor}{Orbit.positive_floor}
+give the thresholds in
+\smoothproof{ResolvedOrbitGyro}{Orbit.gyro_fit}
+and the distances in
+\smoothproof{ResolvedOrbitGyro}{GyroFit.metric}.
+The count \eqref{eq:transit} is
+\smoothproof{ResolvedOrbitExposure}{Orbit.transit_relative},
+with finite integrals in
+\smoothproof{ResolvedOrbitExposureFinite}{Orbit.exposure_eq}.
+The independent lower bound on enclosing radius is
+\smoothproof{ResolvedOrbitShieldBall}{Orbit.geometry_radius}.
 
 \lead{Order of onset.}
 For every such smooth pulse,
@@ -524,9 +530,13 @@ for the spatial and momentum gradients of the angular evolution.
 identifies \eqref{eq:currentslope}, proves \eqref{eq:quartic}
 and gives the full-space energy coefficient in joules. The phase
 and current expansions use time representatives. The field
-and energy limits hold without exceptional times. Positivity
-via the surface limits \eqref{eq:quarticsurface} remains a
-manuscript argument.
+and energy limits hold without exceptional times.
+\smoothproof{ResolvedAngularNonzero}{Onset.exists_current}
+and \smoothproof{ResolvedAngularAcute}{Onset.coefficients_pos}
+give the nondegeneracy needed in
+\smoothproof{ResolvedAngularLine}{Onset.quartic_off_line},
+which proves \eqref{eq:rateline} off the line. The surface
+limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
