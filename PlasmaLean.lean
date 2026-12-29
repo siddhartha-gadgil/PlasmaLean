@@ -9103,6 +9103,8 @@ public import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCriterion
 public import PlasmaLean.Design.CircularMovingGraphWallL2Chart
 public import PlasmaLean.Design.CircularMovingGraphWallL2Piola
 public import PlasmaLean.Design.CircularMovingGraphSolidBoundary
+public import PlasmaLean.Design.CircularMovingGraphAuditWeights
+public import PlasmaLean.Design.CircularMovingGraphAuditActual
 public import PlasmaLean.Design.CircularMovingGraphSolidSlice
 public import PlasmaLean.Design.CircularMovingGraphSolidLipschitz
 public import PlasmaLean.Design.CircularMovingGraphSolidEnvelope
