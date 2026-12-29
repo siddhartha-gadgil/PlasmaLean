@@ -1330,6 +1330,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureApprox
 import PlasmaLean.Design.CircularMovingGraphRelResolvedBalancedTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedDevice
 import PlasmaLean.Design.CircularMovingGraphRelResolvedShield
+import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureClosed
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6964,3 +6965,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Solution.patch_cells
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Solution.agreement
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.BalancedPulse.match_off
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Benchmark.pass_phase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Benchmark.field_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Benchmark.closed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Benchmark.closed_unit
