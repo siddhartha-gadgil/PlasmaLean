@@ -1125,6 +1125,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDilutePerformance
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchSpinRigid
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartKnownPhase
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteFamily
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5956,3 +5957,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Similar.rigid_pressure
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.generator_sum
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Restart.Complete.kinetic_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.eventually_dilute
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.dilute_budget
