@@ -984,6 +984,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteRelativeFlux
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingCovRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionNoExit
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingSdeRecord
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionRest
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5444,3 +5445,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.potential_control
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.vacuum_energy
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.kinetic_angular_system
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.solution
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.equations
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.momentum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Rest.graph
