@@ -1359,6 +1359,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetForce
 import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatCapacity
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetAngularSlope
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularCylinder
+import PlasmaLean.Design.CircularMovingGraphRelResolvedExitThermal
+import PlasmaLean.Design.CircularMovingGraphRelResolvedExitFatou
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7130,3 +7132,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.angular_joint
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.derivative_uniform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.derivative_strong
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.kinetic_sde
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Crossing.shell_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Crossing.exit_bound
