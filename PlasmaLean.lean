@@ -9211,6 +9211,7 @@ public import PlasmaLean.Design.CircularMovingGraphRelMatchedElectric
 public import PlasmaLean.Design.CircularMovingGraphRelMatchedPreparation
 public import PlasmaLean.Design.CircularMovingGraphRelMatchedObservable
 public import PlasmaLean.Design.CircularMovingGraphRelMatchedCorrection
+public import PlasmaLean.Design.CircularMovingGraphWallLinearStressObserved
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
