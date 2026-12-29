@@ -1002,6 +1002,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyDiffShift
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingProductRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyLimit
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorConeCollar
+import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyMiddle
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5517,3 +5518,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Cone.collar
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Cone.domain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Cone.Estimate.propagate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.control_of_square
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.centered_mass
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.Square.scaled_middle
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.commutator
