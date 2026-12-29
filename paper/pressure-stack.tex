@@ -4840,86 +4840,204 @@ which cancels across both sheets
 \lean{MovingGraphWallFiniteEvolutionRestJump}{Rest.jumps},
 \lean{MovingGraphWallFiniteEvolutionRest}{Rest.solution}).
 
-\emph{A nonstationary interior solution (classical argument).}
-\label{corepulse}
-Fix positive reference densities, $\mu>0$, core pressure $p>0$
-and $\gamma>1$. There are $C^2$ ideal solutions on some $[0,T]$,
-$T>0$, of arbitrarily small positive initial kinetic energy, with
-actual compression and both interfaces fixed. We give the local
-Cauchy argument here. Lean verifies the passage from an interior
-Eulerian solution to the full material solution and its time scaling.
+\emph{A local Cauchy theorem.}\label{hypsolve}
+We give the existence argument for the interior motion. For
+background on symmetric hyperbolic systems and ideal MHD see
+\cite[\S3.4]{Tice}.
 
-Choose concentric balls $B_1\Subset B_2\Subset B_3$ about $x$
-inside the core. Its equilibrium field $F$ is smooth there since
-it is curl-free and solenoidal. On $B_3$ write $F=\nabla\times A$.
-Cut off $A$ inside $B_3$ keeping it unchanged near $\overline B_2$,
-then take the curl. This gives compactly supported solenoidal data
-$\widetilde F$. Take $V(y)=-a\chi(y)(y-x+e_1)$ with $a>0$ small
-and $\chi$ a smooth bump in $B_1$ equal to one near $x$. Thus
-$V(x)\ne0$ and $\operatorname{div}V(x)=-3a$.
-
-For core reference density $\rho$, use the whole-space ideal MHD
-theorem \cite[Theorem~3.4.1]{Tice} with $k\ge8$, zero entropy and
-zero pressure perturbation, background pressure $p$, gas constant
-$K=p/\rho^\gamma$, velocity $V$ and field $\widetilde F/\sqrt\mu$.
-All perturbations are in $H^k$ and the initial pressure perturbation
-lies strictly above $-p$. Write $P$ for gas pressure,
-$d=(P/K)^{1/\gamma}$, $u$ for velocity and $b$ for the scaled field.
-Entropy stays zero. The $L^\infty H^k$ and $W^{1,\infty}H^{k-1}$
-bounds give continuity into $H^{k-1}$ for the perturbations.
-Substitution in the equations gives $C^1_tH^{k-2}$ and then
-$C^2_tH^{k-3}$, hence joint $C^2$ by Sobolev embedding.
-Solve also with $-V$ and reverse time and velocity. The equations
-determine matching derivatives through order two at zero.
-
-On a collar of $\partial B_2$ the initial values agree with the
-local stationary solution $(p,0,F/\sqrt\mu)$. For completeness,
-the symmetric system for $(P,u,b)$ has time matrix
-$A^0=\operatorname{diag}((\gamma P)^{-1},dI,I)$ and spatial symbol
+\begin{lemma}[Localized symmetric systems]
+On $\R^3$ consider a finite system
 \[
- A(n)=(u\cdot n)A^0+
- \begin{pmatrix}
- 0&n^T&0\\
- n&0&n b^T-(b\cdot n)I\\
- 0&b n^T-(b\cdot n)I&0
- \end{pmatrix}.
+ u_t=\sum_{a=1}^3 A_a(x,u)\partial_a u,\qquad u(0)=f .
 \]
-The difference $w$ solves the corresponding linear system with
-a bounded zeroth-order term. Choose $c$ with $\pm A(n)\le c A^0$
-for every unit $n$ on the compact collar for short times. Integrate
-$w^TA^0w$ on balls in the collar shrinking at speed $c$. The
-boundary term is nonpositive and the derivative is at most a
-constant times the energy. Gronwall in both time directions gives
-agreement on a thinner collar. Lean proves this domain and collar
-argument for smooth spatially localized systems with a uniformly
-positive diagonal symmetrizer
+Suppose $f$ is smooth of compact support, the $A_a$ are smooth
+and vanish outside a common compact set in $x$, and a smooth
+diagonal $M(u)\ge cI$, $c>0$, makes each $M A_a$ symmetric.
+Then a unique joint $C^2$ solution exists for $|t|<T$, with
+$T>0$ uniform on bounded sets of initial energy as defined below
+(\lean{MovingGraphWallFiniteCauchyExistence}{Hyperbolic.solve},
+\lean{MovingGraphWallFiniteCauchyFamilyBounds}{Advance.local_uniform},
+\lean{MovingGraphWallFiniteCauchyFamilyUnique}{Solves.unique}).
+\end{lemma}
+
+\begin{proof}
+Keep space continuous. For $0<h\le1$ let $D_{h,a}$ be the centered
+difference over $x\pm h e_a$. Starting at zero time, step separately
+in both directions by
+\[
+ u^+=u+\delta g,\qquad \delta=\pm h^2,\qquad
+ g=\sum_a A_a(x,u)D_{h,a}u .
+\]
+Each iterate is smooth and compactly supported. Fix a ceiling
+$E_*>E(f)$ for
+\[
+ E(u)=\sum_{|w|\le8}\int (D^wu)^T M(u)D^wu\,\dd x ,
+\]
+where $w$ ranges over words of ordinary spatial derivatives.
+
+On this sublevel the $L^2$ bounds through order eight give uniform
+supremum bounds through order five. Indeed integrate
+$\partial_1\partial_2\partial_3(v^2)$ over an octant for each
+derivative $v$ and use Cauchy--Schwarz. The same bounds hold for
+$A_a(x,u(x))$ by the chain rule and compact spatial support.
+In each product keep at most one high derivative in $L^2$
+and use supremum bounds for the rest
+(\lean{MovingGraphWallFiniteCauchyEnergy}{Symmetric.control},
+\lean{MovingGraphWallFiniteCauchyEmbedding}{pointwise},
+\lean{MovingGraphWallFiniteCauchyChain}{Localized.controlled}).
+
+Put $v=D^wu$, $q=D^wg$. For $|w|\le8$ we have
+\[
+ q=\sum_a A_a D_{h,a}v+O_{L^2}(1),\qquad \|h q\|_2\le C .
+\]
+In the remainder at least one derivative hits $A_a$. Bound the
+centered difference by one derivative in $L^2$ or $L^\infty$
+by averaging, and split products as above. For the leading term
+use $h\|D_{h,a}v\|_2\le\|v\|_2$. Although $q$ may lose a power
+of $h$, the integral of $2v^TMq$ is bounded. Indeed for
+$B=MA_a$ and $D=D_{h,a}$, symmetry and translation give
+\[
+ 2\int v^TB Dv=-\int v^T[D,B]v .
+\]
+The commutator is a sum of translates of $v$ with coefficients
+bounded by $\|\partial_a B\|_\infty$
+(\lean{MovingGraphWallFiniteCauchyFlux}{flux_error},
+\lean{MovingGraphWallFiniteCauchyFlux}{flux_scaled},
+\lean{MovingGraphWallFiniteCauchyCancel}{cancellation},
+\lean{MovingGraphWallFiniteCauchyVariation}{work_bound}).
+
+Write $v^+=v+\delta q$, $M^+=M(u^+)$. The exact identity
+\[
+ \frac{(v^+)^TM^+v^+-v^TMv}{\delta}
+ =2v^TMq+(v^+)^T\frac{M^+-M}{\delta}v^+
+    +\frac{\delta}{h^2}(hq)^TM(hq)
+\]
+explains the time step. The metric quotient is bounded since
+$g$ is bounded, and $\|v^+\|_2$ is bounded by the estimate on
+$hq$. Thus $|E(u^+)-E(u)|\le C h^2$. Induction keeps all iterates
+below $E_*$ for $|t|\le(E_*-E(f))/C$. For all $E(f)\le R$
+use $E_*=R+1$ and the common time $1/C$
+(\lean{MovingGraphWallFiniteCauchyIncrement}{increment_scalar},
+\lean{MovingGraphWallFiniteCauchyStep}{step_metric},
+\lean{MovingGraphWallFiniteCauchyGrowthEstimate}{Symmetric.increment},
+\lean{MovingGraphWallFiniteCauchyIterateUniform}{Advance.grids}).
+
+Sample at $\lfloor t/h^2\rfloor h^2$ and take limits along one
+ultrafilter tending to $0^+$. Through order four the derivatives
+of $g$ are uniformly bounded, so spatial derivatives of $u$
+through that order have modulus $C(|x-y|+|t-s|+h^2)$.
+Thus convergence is locally uniform inside the time interval.
+Integration along coordinate lines identifies the limiting
+derivatives. Centered differences and their first derivatives
+therefore converge to the corresponding spatial derivatives.
+Summing time increments for $u$ and $\partial_a u$ gives the
+equation and its first spatial derivatives, even across zero.
+Differentiating the right side in time now gives a continuous
+second time derivative
+(\lean{MovingGraphWallFiniteCauchyLimitMesh}{Limit.meshes},
+\lean{MovingGraphWallFiniteCauchyLimitTime}{Family.time_spatial},
+\lean{MovingGraphWallFiniteCauchyLimit}{Hyperbolic.limit}).
+
+For two solutions the difference satisfies a linear system with
+a bounded zeroth-order term on any compact comparison cylinder.
+Integrate its squared $M$-norm on balls shrinking at speed $c_0$
+with $\pm M\sum n_a A_a\le c_0 M$ for unit $n$. The boundary term
+is nonpositive and the energy derivative is at most a constant times
+the energy. Gronwall gives agreement in the resulting cones from
+agreement on the base. For global uniqueness integrate over all
+space in either time direction. The difference vanishes outside
+the common coefficient support since both solutions stay equal to
+$f$ there
 (\lean{MovingGraphWallFiniteEvolutionInteriorConeSolutions}{Cone.domain},
-\lean{MovingGraphWallFiniteEvolutionInteriorConeCollar}{Cone.collar}).
+\lean{MovingGraphWallFiniteCauchyFamilyExterior}{Solves.fixed}).
+\end{proof}
 
-The Cauchy step here still uses \cite{Tice}. For a direct proof,
-Lean obtains a joint $C^2$ solution from smooth centered differences
-of mesh $h$ stepped both ways by $h^2$, assuming uniform spatial
-derivative bounds through order five for the states and four for
-the rates. The chain rule estimates control composed coefficients
-and changes of the symmetrizer. Closing the uniform energy estimate
-remains a separate step
-(\lean{MovingGraphWallFiniteCauchyLimit}{Hyperbolic.limit},
-\lean{MovingGraphWallFiniteCauchyChain}{Localized.controlled},
-\lean{MovingGraphWallFiniteCauchyChainRate}{Symmetric.mass_rate}).
+\begin{proposition}[Nonstationary interior motion]\label{corepulse}
+Fix positive reference densities, $\mu>0$, core pressure $p>0$
+and $\gamma>1$. Given any interior core point $x$ and $\epsilon>0$,
+there is a $C^2$ ideal solution on some $[0,T]$, $T>0$, with
+initial kinetic energy in $(0,\epsilon)$, both interfaces fixed
+and the shell and gap at rest. The particle at $x$ moves and its
+density changes at all sufficiently small positive times. In
+particular $x$ may be the marked axis point. This applies to
+the corrected coil family for $p>q>0$ and to the device constructed
+in Theorem~\ref{tenseconddevice} at its reference scale
+(\lean{MovingGraphWallFiniteEvolutionInteriorCoil}{GraphMetric.coil_wall_motion},
+\lean{MovingGraphWallFiniteEvolutionInteriorDevice}{Device.interior_pulses},
+\lean{MovingGraphWallFiniteEvolutionInteriorExistence}{Interior.exists_motion},
+\lean{MovingGraphWallFiniteEvolutionInteriorExistence}{Interior.axis_motion}).
+\end{proposition}
 
-On $B_2$ we now have relative density $d/\rho$, field $\sqrt\mu\,b$
-and velocity supported in a fixed compact subset. Extend the
-velocity by zero in space and use a smooth time cutoff outside a
-shorter closed interval to obtain global flow maps. Along the
-flow, mass and induction give precisely $1/J$ and the transported
-flux. The change in stress and inertial work is supported in the
-patch, so cutting off tests there permits gluing to the resting
-shell and gap. At $x$ the initial Jacobian derivative is $-3a$,
-so the particle moves and its density increases for small $t>0$
-(\lean{MovingGraphWallFiniteEvolutionInteriorVelocity}{Interior.small_pulse},
+\begin{proof}
+Write $B_j=B(x,jR)$ with $\overline B_5$ in the core. Its
+equilibrium field $F$ is locally the gradient of a harmonic
+potential and hence smooth. Choose a smooth velocity $V$ supported
+in $B_1$ with $V(x)\ne0$ and $\operatorname{div}V(x)\ne0$ and
+scale it to the required energy. For compression one can take
+$V(y)=-a(y-x+e_1)$ near $x$, $a>0$, times a bump equal to one
+there. The local construction allows any such supported smooth
+velocity
+(\lean{MovingGraphWallFiniteEvolutionInteriorMHDAnalytic}{MHD.side_analytic},
+\lean{MovingGraphWallFiniteEvolutionInteriorVelocity}{Interior.small_pulse},
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDPulse}{MHD.compact_launch}).
+
+For reference density $\rho$ use the seven variables
+$z=(r-1,u,G)$, relative density, velocity and field. Smoothly
+clip $r$ to $d\in[1/2,2]$ leaving it unchanged for $|r-1|\le1/4$.
+Choose a smooth cutoff $\chi$ supported in $\overline B_5$ and
+equal to one on $\overline B_4$. Set
+\[
+ k=\mu p\gamma d^{\gamma-2},\quad
+ M=\operatorname{diag}(k,\mu\rho d I,I),\quad
+ L(n)=(G\cdot n)I-nG^T .
+\]
+Use the preceding lemma with data $\chi(0,V,F)$ and coefficients
+given for each direction $n$ by
+\[
+ M\sum_a n_a A_a
+ =\chi\left[
+ \begin{pmatrix}
+ 0&-kd n^T&0\\
+ -kd n&0&L(n)\\
+ 0&L(n)^T&0
+ \end{pmatrix}-(u\cdot n)M\right] .
+\]
+The metric is uniformly positive and the displayed matrix symmetric
+(\lean{MovingGraphWallFiniteEvolutionInteriorMHDMatrix}{MHD.matrix_symm},
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDCauchy}{MHD.localized}).
+
+For short times the clipping is inactive on $B_3$ by continuity.
+The data on $\overline B_4\setminus B_1$ agree with the local
+stationary state $(0,0,F)$. The cone estimate gives agreement on
+$B_3\setminus\overline B_2$ for a common positive time, since
+balls of radius $R$ about these points lie in the initial annulus
+(\lean{MovingGraphWallFiniteEvolutionInteriorConeCollar}{Cone.collar},
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDCollar}{MHD.collar}).
+
+The velocity flow preserves $B_3$. With $D_t=\partial_t+u\cdot\nabla$
+the rows there give
+\[
+ \begin{aligned}
+ D_t r&=-r\operatorname{div}u,\qquad
+ D_tG=(G\cdot\nabla)u-G\operatorname{div}u,\\
+ \mu\rho r D_tu&=(G\cdot\nabla)G-\nabla(|G|^2/2+\mu p r^\gamma).
+ \end{aligned}
+\]
+Taking divergence in the induction equation shows that
+$J\operatorname{div}G$ along each trajectory is constant, hence zero.
+Thus the cutoff field need only be solenoidal locally. Mass and
+induction now give $r=1/J$ and the transported magnetic flux.
+Extend the velocity by zero and cut it off in time outside
+a smaller interval. The change of stress and inertial work is
+supported in the patch, so localizing tests there permits gluing
+to the resting exterior. At $x$ the initial Jacobian derivative
+is $\operatorname{div}V(x)$, giving the asserted density change
+(\lean{MovingGraphWallFiniteEvolutionInteriorMHDSolenoidal}{Solenoidal.propagate},
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDRecover}{MHD.recover},
 \lean{MovingGraphWallFiniteEvolutionInteriorEulerian}{System.realize},
 \lean{MovingGraphWallFiniteEvolutionInteriorGlue}{Interior.core_solution},
-\lean{MovingGraphWallFiniteEvolutionInteriorPerturb}{Interior.jac_launch}).
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDLaunch}{Interior.moving_pulse}).
+\end{proof}
 
 In fact one ball of core labels $U$ and one $0<\tau\le T$ work
 for every duration $S>0$. Put $\lambda=\tau/S$, run the core
@@ -4941,7 +5059,7 @@ This lower bound is independent of duration, while the core
 density varies with $S$. Both interfaces remain fixed
 (\lean{MovingGraphWallFiniteEvolutionDilationRates}{Interior.rate_bounds},
 \lean{MovingGraphWallFiniteEvolutionDilationLaunch}{Cell.pulse_family},
-\lean{MovingGraphWallFiniteEvolutionDilationEulerian}{Interior.pulse_family_from_eulerian}).
+\lean{MovingGraphWallFiniteEvolutionInteriorMHDLaunch}{Interior.MovingPulse}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
