@@ -1134,6 +1134,7 @@ import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteMaxwell
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDilutePulses
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartShared
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPolarized
+import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteLaunch
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6001,3 +6002,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.polarized_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.polarized_of_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.polarized_jet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.realized_launch
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.launch_ceiling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.physical_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_winding
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.dilute_jumps
