@@ -995,6 +995,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteReducedExamples
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorEulerian
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingLiftRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationInterior
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingReconstructAngular
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5496,3 +5497,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.solution_duration_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Cell.duration
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.resting_energy_dilate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.TangentialDriver.recover
