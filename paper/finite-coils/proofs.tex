@@ -1,0 +1,113 @@
+\section{Formal proofs and scope}\label{sec:proofs}
+
+The result to check first is
+\src{MovingGraphWallCoilMinimum}{\nom{coil_wall_minimum}}
+in the namespace
+\nom{PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric}
+of \cite{PL}. The hyperlinks to Lean in this article use revision
+\href{\repo/commit/\proofrev}{\nom{aece0a36}}.
+The pressure and field in the weak equilibrium, the interior
+tori and the wall data are arguments of one assertion.
+In particular the formal proof cannot choose a new equilibrium
+after obtaining the stability estimate. To see the additional
+bounds on the two frames and the core strength before projecting
+to this assertion, expand
+\src{MovingGraphBurnJointFamily}{\nom{WeakCoilFamily}} in
+\src{MovingGraphWallVariationFamily}{\nom{coil_wall_variation}}.
+The map taking both analytic reference faces to the corrected
+faces has the $C^{15}$ regularity in
+\src{MovingGraphFluxPull}{\nom{RegularMove}}.
+For the strength comparison on the unit circle see
+\src{MovingGraphCoreStrength}{\nom{CoreStrength.not_axisymmetric}}.
+For each circle use \src{BundleCurrent}{\nom{Mount.density}}
+and \src{CartesianDomain}{\nom{Mount.current_on_path}} in
+\src{CartesianTotal}{\nom{totalCurrent}}. The cut integrals
+and disjointness are in
+\src{MovingGraphPulseFamily}{\nom{SpatialFamily}} at scale one.
+The steps from measured periods to signed sheet currents in
+Theorem~\ref{thm:main} use Stokes' theorem as explained above.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Entry point in the formal proof\\
+\midrule
+Reference tori and cancelling periods &
+ \src{MovingCancellation}{\nom{cancelling_return_construction}}\\
+Solving the two pressure equations &
+ \src{MovingGraphStackCoils}{\nom{stack_coil_equilibrium}}\\
+Winding and interior transforms &
+ \src{MovingGraphCoilTransform}{\nom{coil_equilibrium_transform}}\\
+Fixed conductor and quadratic form &
+ \src{MovingGraphWallFamily}{\nom{WallData}},
+ \src{MovingGraphWallIdeal}{\nom{wall_stable}}\\
+Finite comparison \eqref{eq:minimum} &
+ \src{MovingGraphWallFiniteReducedTrial}{\nom{Reduced.trial_charts}}\\
+Material paths and limit \eqref{eq:path} &
+ \src{MovingGraphWallVariation}{\nom{physical_variation}}\\
+Unforced group and observables &
+ \src{MovingGraphWallEvolutionPhysical}{\nom{WallLinear.Dynamic}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are a few conventions to observe. The pressure traces in
+the construction are divided by the common amplitude. The
+physical jumps are recovered by multiplication by its square.
+The formal chart normals point inward. Reversing the normals
+changes the signs of the corresponding scalar heights in the
+pairings, leaving the geometric displacements and squared costs
+unchanged. The formal
+\src{MovingGraphWallStrainHeight}{linear trace sequences}
+have coefficients $\sqrt{R_k}\,\widehat{J_j^*c_j^* f_j}(k)$.
+Since $(1+|k|^2)^{1/2}\le R_k\le 2(1+|k|^2)^{1/2}$, their
+combined squared norm is between $\cH(f)$ and $2\cH(f)$.
+Thus the last bound in \eqref{eq:observables} gives the factor
+$4C\mu$ for those sequences. The statement
+\src{MovingGraphWallFiniteCoercive}{\nom{Nonlinear.coercive}}
+uses small $r_7$. The result with small $r_4$ and finite $r_7$
+is the additional assertion in
+\src{MovingGraphWallCoilMinimum}{\nom{IdealMinimum}} supplied by
+the reduced estimate in the table.
+
+\lead{Differences between the arguments.}
+The analytic input in Theorem~\ref{thm:ref} uses the extensive
+return estimates in \cite{PL}. We have explained the mechanism
+of the construction and the period estimates. We have not
+repeated the full uniform complex-neighbourhood proof.
+The formal proof constructs the incident field with a temporary
+sheet, proves the Fredholm step by Fourier estimates on the
+two faces, and treats the two wall distances by finite Fourier
+tests. Here we used a scalar cutoff in Lemma~\ref{lem:incident},
+the elliptic symbol in Lemma~\ref{lem:shape} and compactness in
+Proposition~\ref{prop:gap}. The formal proof removes the temporary
+sheet before installing the coils. The conductor stays fixed.
+
+For the finite comparison the formal proof uses an
+\src{MovingGraphWallFiniteEnergy}{algebraic supporting plane}
+for $|Y|^2/J$. Lemma~\ref{lem:calibration} gives a geometric
+alternative. The formal
+\src{MovingGraphWallEvolutionGroup}{wave group} uses a completion
+with mass map $J_0:\cV\to\cM$. Its equations are
+$(J_0\xi)'=v$ and $(J_0^*v)'=-\xi+J_0^*J_0\xi$.
+Pair the second equation with $\eta$ in the inner product of
+\eqref{eq:shift} to obtain \eqref{eq:weak}. Here we used
+spectral calculus. Proposition~\ref{prop:domain}, the generator
+domain calculation and the interpretation of the time-tested
+tractions are arguments in this article. The formal references
+concern the mathematical conclusions in their stated spaces.
+They do not certify every intermediate step in the exposition.
+
+\lead{Questions left open.}
+Can one prescribe a lower bound on the wall clearance or on
+$\beta$? What happens without a perfect conductor? For the same
+configuration, can one solve the nonlinear moving-interface
+equations and control the stronger graph norms required by
+Theorem~\ref{thm:finite}? We have proved neither such control
+nor a confinement estimate for individual particles.
+
+\subsection*{Use of AI}
+OpenAI Codex and ChatGPT were used in mathematical research and
+proof development, in generating Lean proofs and in drafting
+this article. Independent mathematical review and author approval
+of this working draft are pending.

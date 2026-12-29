@@ -1,0 +1,611 @@
+\section{From the local fields to circular coils}\label{sec:coils}
+
+We now fix any reference pair of Theorem~\ref{thm:ref}. In this
+section we suppress the stars on the reference fields. The
+exterior Neumann problem used to determine the equilibrium is
+posed all the way to infinity. The wall will enter when we
+compare energies of perturbations.
+
+\begin{proposition}\label{prop:coils}
+In every sufficiently small neighbourhood of the reference
+configuration there is a solution of \eqref{eq:jumps} with the
+same $p,q$ and with exterior incident field produced by finitely
+many disjoint circular windings as in Theorem~\ref{thm:main}.
+The centres, planes and major radii can be fixed before choosing
+the common minor radius. The two surfaces can be taken close
+in $C^{15}$, the four traces in $C^1$ and the core field in
+$C^1$ on any prescribed compact subset of the open core.
+The two net sheet currents are opposite, nonzero and less than
+$\tau$ in magnitude. A single diffeomorphism close to the
+identity carries the reference surfaces onto the new ones and
+may be supported in arbitrarily small prescribed collars of
+the two surfaces.
+\end{proposition}
+
+\subsection{Which field do we have to approximate?}
+
+The exterior field on the collar of the outer torus includes the
+response to the plasma. Approximating the entire field there by
+coil fields and then adding this response would count it twice.
+We first exhibit its incident part.
+
+\begin{lemma}\label{lem:incident}
+There is a vacuum field $H_0$ near $\overline D_2$ and a harmonic
+function $v$ on the exterior of $D_2$, extending harmonically
+across $\Sigma_2$, such that
+\[
+       B_2=H_0+\nabla v\quad\text{on a collar of }\Sigma_2,
+       \qquad \nabla v=O(|x|^{-3})\quad\text{at infinity}.
+\]
+The additive constant may be chosen so that $v$ tends to zero.
+\end{lemma}
+
+\begin{proof}
+The meridional period of $B_2^\flat$ vanishes. The form
+$\dd\ph$ has longitude period $2\pi$ and is smooth throughout
+a neighbourhood of $\overline D_2$. On the collar we may
+therefore write $B_2^\flat=c\,\dd\ph+\dd h$ with $h$ a
+single-valued harmonic function. Multiply $h$ by a smooth cutoff
+which equals one on a smaller collar and vanishes on its inner
+side before leaving the original collar. Extend by zero into
+the rest of $D_2$. Let $Z$ denote the vector field dual to
+$c\,\dd\ph+\dd h_{\rm ext}$ on the solid torus and the smaller
+collar. It is curl free. Its divergence $g$ is supported on a
+compact subset of $D_2$. Extend $g$ by zero to space. By tangency
+$\int g=\int_{\Sigma_2}B_2\cdot n_2=0$.
+
+Set $G(x,y)=(4\pi|x-y|)^{-1}$,
+$v(x)=-\int G(x,y)g(y)\,\dd y$. Then $\Delta v=g$,
+$v=O(|x|^{-2})$ and $\nabla v=O(|x|^{-3})$, by subtracting
+the monopole term. Thus $H_0=Z-\nabla v$ is vacuum through the
+closed solid torus, including a smaller collar. It is analytic
+there since each component is harmonic. On the collar $Z=B_2$,
+so the asserted identity holds pointwise, including at the face.
+The exterior Neumann datum of $v$ is exactly the one that makes
+$H_0+\nabla v$ tangent. Decay and the energy identity give
+uniqueness.
+\end{proof}
+
+In the \src{MovingGraphReferenceExterior}{formal construction}
+one first terminates $B_2$ on a farther magnetic torus. The
+sheet there gives the incident field. The difference in the
+annulus is the field of the inner boundary of that annulus.
+Its zero meridional period gives the exterior primitive. The
+cutoff above avoids choosing the farther magnetic torus in the
+present proof. Neither construction uses the conducting wall as a
+terminating sheet.
+
+Choose a compact solid torus $K$ containing $\overline D_2$
+in its interior, still inside the unit tube, by adding a short
+outer collar. Choose a slightly larger smooth solid torus $D$
+with $K\subset D$ and $\overline D$ inside the domain of $H_0$
+and the unit tube. We shall keep the wall and the closures of all
+the moved plasma regions in $\operatorname{int}K$.
+Equip the space of continuous vector fields on $K$ with the uniform
+norm. The vacuum fields on its interior form a closed subspace
+$\mathcal X$ by distributional convergence and interior harmonic
+regularity. On smaller compact sets every fixed derivative is
+controlled by this norm.
+
+\begin{lemma}\label{lem:span}
+The closed linear span in $\mathcal X$ of the fields of unit
+currents in circles missing $K$ contains $H_0$. It also contains
+every dipole field
+\[
+ \nabla_x\big(d\cdot\nabla_y G(x,y)\big),\qquad
+                y\notin K,\quad d\in\R^3.
+\]
+\end{lemma}
+
+\begin{proof}
+For the dipole take a circle of radius $r$ centred at $y$ with
+unit normal $d$ and pass to the limit after dividing its field
+by the area. In fact its vector potential for a unit current is
+$\mu\oint G(x,z)\,\dd z$. Stokes' theorem on the planar disk
+gives the integral of $\mu\,d\times\nabla_z G(x,z)$ over that
+disk. Curl in $x$ and division by the area give in the limit
+$-\mu\nabla_x(d\cdot\nabla_yG(x,y))$ by harmonicity,
+uniformly on $K$. Multiplication by constants gives the claim.
+
+The circle $\Gamma(t)=(1+\cos t,0,\sin t)$ stays at distance
+one from the unit circle. It links it once, as the spanning disk
+meets it transversally at precisely one point. Orient $\Gamma$
+so the longitude period of its unit field $H_\Gamma$ is $\mu$,
+by the Gauss linking formula. Its meridional period is zero
+by Stokes' theorem in $D$. The same is true of $H_0$, so
+on $D$ we have $H_0=c_0 H_\Gamma+\nabla w$ with $w$ harmonic.
+We can take $w$ smooth up to $\partial D$ by first working on
+a slightly larger torus.
+
+Use Green's formula
+\[
+ w(x)=\int_{\partial D}
+  \big[G(x,y)\partial_n w(y)-w(y)\partial_{n_y}G(x,y)\big]\,\dd S_y.
+\]
+After differentiation in $x$, the second integral is a limit
+of sums of dipoles. In the first subtract $G(x,y_0)$ from
+$G(x,y)$ for a fixed $y_0\in\partial D$, since
+$\int_{\partial D}\partial_n w=0$. The gradient in $x$ of this
+difference belongs to the same closed span. Indeed integrate
+the dipoles along a piecewise smooth path from $y_0$ to $y$
+in $\partial D$. All kernels and derivatives used in these
+integrals are continuous on separated compact sets. Taking
+Riemann sums in the uniform norm proves the lemma.
+\end{proof}
+
+\subsection{A map with two pressure errors}\label{sec:shape}
+
+Let $f=(f_1,f_2)$ be two small normal heights on the reference
+surfaces. In this section the heights are measured from the
+analytically constructed pair. Write $\Psi_f$ for one extension
+of the graphs to space. On the perturbed regions start with the
+following fields, in physical units,
+\[
+           B_0,\qquad (1+s)B_1,\qquad H .
+\]
+Here $s$ is a scalar close to zero and $H\in\mathcal X$ is near
+$H_0$. This use of $s$ is independent of the pressure parameter
+in Section~\ref{sec:reference}. Add to each field the gradient
+of a single-valued harmonic potential so that the result is
+tangent to all its plasma boundaries. In the middle region one
+solves \emph{one} Neumann problem with two boundary components.
+In the exterior use the decaying solution on the entire unbounded
+region. Only $H$ on the moved outer face is needed to specify
+that problem. We use the exterior sum near this face until we
+have an incident field defined by actual windings.
+
+Write $Y_i$ for the resulting fields. The inner Neumann data
+are compatible by the divergence theorem, and the exterior
+datum has integral zero since $H$ is vacuum through the moved
+solid torus. Set
+\begin{equation}\label{eq:F}
+ \mathcal F_j(f,s,H)=p_{j-1}-p_j+
+       \frac1{2\mu}\big(|Y_{j-1}|^2-|Y_j|^2\big)\circ\Psi_f
+                  \big|_{\Sigma_j}.
+\end{equation}
+At $(0,0,H_0)$ both residuals vanish, by
+Lemma~\ref{lem:incident}. We give the differentiability and
+Fredholm details since an additional derivative lost in
+\eqref{eq:F} would prevent the application below.
+
+Let $X^m=H^m(\Sigma_1)\oplus H^m(\Sigma_2)$ and use the
+sum of the two surface integrals for the pairing. Denote by
+$\II_j(v,w)=\langle D_vn_j,w\rangle$ the second fundamental
+form, with a sphere positive for the outer normal. On $\Sigma_j$
+put
+\begin{equation}\label{eq:curvature}
+ k_j=\II_j(B_{j-1},B_{j-1})-\II_j(B_j,B_j).
+\end{equation}
+Notice that $\partial_{n_j}|B_i|^2/2=-\II_j(B_i,B_i)$ on
+either side. Indeed $DB_i$ is symmetric by curl freeness and
+differentiating $B_i\cdot n_j=0$ along $B_i$ gives the identity.
+
+\begin{lemma}\label{lem:shape}
+The map $\mathcal F$ is $C^1$ near the base point from
+$X^{19}\times\R\times\mathcal X$ to $X^{18}$. The derivative
+$L$ in the shapes at this point is symmetric and elliptic of
+order one. Its range is the annihilator of its finite dimensional
+smooth kernel.
+\end{lemma}
+
+\begin{proof}
+Lift $f_jn_j$ by a bounded right inverse of the trace to
+$H^{19+1/2}$ in two disjoint collars contained in
+$\operatorname{int}K$, using cutoffs. Take their sum as
+$\Psi_f-\Id$. For small $f$ it is small in $C^{15}$, and
+the inverse function theorem and the strict contraction for the
+inverse equation give the required global diffeomorphism.
+Write $F=D\Psi_f$, $A=(\det F)F^{-1}F^{-T}$. For each initial
+field $Z$ in the preceding list, the pulled-back correction
+potential $u$ satisfies
+\begin{equation}\label{eq:neumann}
+ \int\nabla u\cdot\nabla v
+   =\int (I-A)\nabla u\cdot\nabla v
+      +\int_{\partial\Omega}g v,\qquad
+ g=-\nu\cdot(\det F)F^{-1}(Z\circ\Psi_f).
+\end{equation}
+Here $\nu$ is the normal out of the reference region $\Omega$.
+Use potentials modulo constants in the bounded regions. In the
+exterior use the completion of smooth compactly supported
+functions up to the boundary in the gradient norm. This fixes
+the constant at infinity. The gradient controls the local
+$L^2$ norm, by integration on rays beyond a large sphere and
+the Poincar\'e inequality on the intervening bounded region.
+
+For clarity, for the fixed Laplacian and right side
+$\int G_1\cdot\nabla v+\int_{\partial\Omega}gv$ the estimate
+we use is
+\[
+ \norm{\nabla u}_2+\norm{\nabla u}_{H^{18+1/2}(\mathcal C)}
+   \le C\big(\norm{G_1}_{H^{18+1/2}(\Omega)}
+                     +\norm{g}_{H^{18}(\partial\Omega)}\big).
+\]
+Here $\mathcal C$ is a fixed collar large enough to contain
+the support of $G_1$ in the application. The $L^2$ part
+follows by testing with $u$. The higher norm is the smooth
+Neumann estimate with source $-\dv G_1$ and datum
+$g+\nu\cdot G_1$, by interpolation between adjacent integer
+orders \cite{McLean}. One may localize the exterior problem
+on a larger bounded domain, using interior harmonic estimates
+in the cutoff region.
+
+The coefficient $A-I$ is small in $H^{18+1/2}$, a multiplication
+algebra in dimension three. The boundary area vector in $g$
+is a cross product of the two tangential derivatives of the
+moved parametrization. Thus $g$ depends $C^1$ on the data
+into $H^{18}$ by Sobolev multiplication and composition.
+For $H$ we use the interior estimates on $\operatorname{int}K$.
+The term with $I-A$ in \eqref{eq:neumann} has small operator
+norm on gradients with the two norms just displayed. Inversion
+by a Neumann series and taking the trace of
+$Z\circ\Psi_f+F^{-T}\nabla u$ prove the asserted regularity.
+These estimates also give convergence of the fields in $C^1$
+on fixed compact sets away from the moving boundaries.
+
+For the derivative let $h$ be a smooth height pair. The
+Eulerian change at fixed base fields is $\nabla u_i(h)$ in
+each region. The potential is single valued since we varied
+only an exact correction. On a moving face
+\[
+ \partial_{n_j}u_i(h)
+    =B_i\cdot\nabla_{\Sigma_j}h_j-h_j n_j\cdot D_{n_j}B_i
+    =\dv_{\Sigma_j}(h_j B_i).
+\]
+The first equality follows by differentiating tangency, the
+second by solenoidality. For the exterior region $\Omega_2$
+in the remainder of this section, use the entire exterior.
+With $D_i h$ denoting these data converted to the outward
+normal of region $i$, Green's formula gives
+\begin{equation}\label{eq:shapeform}
+ \mu\langle g,Lh\rangle
+    =-\sum_{i=0}^2\int_{\Omega_i}
+                   \nabla u_i(g)\cdot\nabla u_i(h)\,\dd x
+      -\sum_{j=1}^2\int_{\Sigma_j} k_j g_j h_j\,\dd S .
+\end{equation}
+For instance the field on the inner side contributes the
+integral of $g_j B_{j-1}\cdot\nabla u_{j-1}(h)$, which on
+integration by parts is minus the integral of $u_{j-1}(h)$
+against that face's contribution to $D_{j-1}g$.
+The sign on the other side is reversed twice. The last term
+of \eqref{eq:shapeform} comes from evaluating the squared
+strengths at the moved points.
+
+The Neumann-to-Dirichlet maps have principal symbol
+$|\zeta|^{-1}$ in the induced metric, by inversion of the
+Dirichlet-to-Neumann symbol \cite{GKLP}. The constant
+projections are smoothing. The principal symbol is local,
+so the same calculation applies to the exterior. The terms
+joining the two faces in the annulus are smoothing by harmonic
+regularity and separation. Hence $\mu L$ has diagonal principal
+symbols
+\begin{equation}\label{eq:shapeprincipal}
+       -\frac{\zeta(B_{j-1})^2+\zeta(B_j)^2}{|\zeta|}.
+\end{equation}
+They are strictly negative for $\zeta\ne0$ by the frame property.
+Elliptic Fredholm theory on the compact surfaces gives closed range
+and smooth finite dimensional kernel. Every distributional
+annihilator satisfies the adjoint homogeneous equation, hence
+is smooth and belongs to the kernel by \eqref{eq:shapeform}.
+This proves the range assertion.
+\end{proof}
+
+\subsection{Can a pressure error be invisible to every coil?}
+
+The exterior tests see the outer sheet first. To reach the inner
+sheet we need a unique continuation argument through the whole
+annulus.
+
+\begin{lemma}\label{lem:detect}
+Suppose $g=(g_1,g_2)\in\ker L$ annihilates the derivative of
+$\mathcal F$ both in the scalar $s$ and in every incident
+circle field missing $K$. Then $g=0$.
+\end{lemma}
+
+\begin{proof}
+Only the outer row changes under variation of the incident
+field. On $\Sigma_2$ write $B_2(S)=c\,DS(\omega,1)$ as in
+\eqref{eq:straight}, with area density $J$. Put
+$w=Jc(g_2\circ S)$. For an exact incident variation with
+potential $h$ near $K$, let $a_h$ be the decaying exterior
+harmonic correction. If $\nu=-n_2$ is the outward normal of the
+exterior, its datum is $\partial_\nu a_h=-\partial_\nu h$.
+By Lemma~\ref{lem:span} and continuity the pairings vanish for
+all dipoles $h(x)=d\cdot\nabla_yG(x,y)$ with $y\notin K$. So
+\begin{equation}\label{eq:dipole}
+ 0=\int_{\T^2}wD_\omega((h+a_h)\circ S)
+   =-\int_{\Sigma_2} f(h+a_h)\,\dd S,\qquad
+                 f\circ S=J^{-1}D_\omega w .
+\end{equation}
+The exterior correction is regular even at $y$. The singular
+potential is used only for its incident trace.
+
+Let $u$ be harmonic in the exterior, decaying, with
+$\partial_\nu u=f$. Green's identity applied to $u,a_h$
+gives $\int f a_h=-\int u\,\partial_\nu h$. On the other hand
+Green's representation in the exterior is
+\[
+ u(y)=\int_{\Sigma_2}
+         \big(G(x,y)f(x)-u(x)\partial_{\nu_x}G(x,y)\big)\,\dd S_x .
+\]
+There is no term at infinity by decay. Differentiate in $y$
+along $d$. The result, by \eqref{eq:dipole}, is zero. Thus
+$\nabla u=0$ outside $K$. Continuation in the connected exterior
+gives $f=0$. Irrationality of $\omega$ now makes $w$ constant.
+
+The linked circle $\Gamma$ of Lemma~\ref{lem:span} removes
+the constant. The restriction of $H_\Gamma^\flat$ to $\Sigma_2$
+pulls back to $\mu\,\dd u/(2\pi)$ plus an exact differential,
+where $u$ now denotes the toroidal angle. Its harmonic
+correction contributes only another exact differential.
+Pairing with the constant $w$ gives $2\pi\mu w=0$.
+Consequently $g_2=0$.
+
+The exterior shape response to $(g_1,0)$ vanishes, by the
+homogeneous Neumann problem there. At the outer sheet the
+annular response $\nabla u_1(g)$ has zero normal component.
+The equation $(Lg)_2=0$ there gives
+\[
+                        B_1\cdot\nabla u_1(g)=0 .
+\]
+We now use the straight labels of $B_1$ on this surface. They
+may differ from those of $B_2$. The potential is constant on a
+dense orbit and hence on the surface. Subtract that constant
+and extend the potential by zero across the surface. The zero
+trace and normal derivative make the extension weakly harmonic
+on a collar. Unique continuation gives $\nabla u_1(g)=0$ on the
+entire annulus.
+
+The inner Neumann condition gives
+$\dv_{\Sigma_1}(g_1 B_1)=0$. Thus $J_1 c_1(g_1\circ S_1)$
+is constant in straight middle-field coordinates on $\Sigma_1$.
+At the base point the variation in $s$ multiplies $B_1$ by
+$1+s$ and requires no tangency correction. Since $g_2=0$, its
+pairing gives
+\[
+                       \int_{\Sigma_1} g_1 |B_1|^2\,\dd S=0 .
+\]
+Both $J_1c_1$ and $|B_1|^2$ are strictly positive, so $g_1=0$.
+\end{proof}
+
+The scalar changes the two middle periods together. In particular
+it can change the magnitude of the small toroidal current.
+This is why we imposed an open interval for that magnitude.
+Its cancellation is exact for every value of the scalar.
+
+\subsection{Installing the coils}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coils}]
+Project the target of $L$ onto $X^{18}/\operatorname{ran} L$.
+Lemmas~\ref{lem:shape} and \ref{lem:detect} show that the
+projected scalar column and the projected incident circle
+columns span this finite dimensional space. Choose a basis
+from these columns. For each selected column write $(s_j,H_j)$
+for its direction, either $(1,0)$ or $(0,H_j)$ for a unit
+circle field. Restrict $f$ to the $L^2$ complement of $\ker L$
+in $X^{19}$. The derivative in $(f,t)$ of
+\[
+      \cF\left(f,\sum_j t_js_j,\ H+\sum_j t_j H_j\right)
+\]
+at $f=t=0$, $H=H_0$, is an isomorphism. One first solves
+uniquely for $t$ in the quotient and then for $f$ on the chosen
+complement. Boundedness of the inverse follows from the bounded
+inverse theorem. The implicit function theorem gives a solution
+near zero, continuously in $H$ and in the selected incident
+directions $H_j$. Varying a direction gives no additional term
+in the base derivative since $t=0$.
+
+Choose a finite sum of unit circle fields with signed coefficients
+approximating $H_0$ by Lemma~\ref{lem:span}. Use this sum for
+$H$. For the approximating circles and the control circles
+together, choose small translations to make them disjoint.
+For two smooth circles the forbidden translations are contained
+in the image in $\R^3$ of the difference map on $\T^2$, a
+set of volume zero. Choose translations successively avoiding
+the finitely many previous circles. There is positive clearance
+from $K$, and the fields depend continuously on translation
+in $\mathcal X$. We therefore stay in the implicit-function
+neighbourhood.
+
+We give the circles thickness \emph{before} the last adjustment
+of the currents and the surfaces. In cylindrical coordinates
+$(r,\phi,z)$ about one circle's own axis let the disk of its
+cross-section be
+\[
+ E_\rho=\{(r,z):(r-A)^2+z^2\le\rho^2\},\qquad 0<\rho<A ,
+\]
+where $A$ is the major radius. For a coil current $I_c$ write
+\[
+ m_\rho=\int_{E_\rho}\frac{\dd r\,\dd z}{r},\qquad
+ J_{I_c}=\frac{I_c}{m_\rho r}e_\phi
+\]
+on the solid tube and zero elsewhere. This field is bounded for
+each $\rho$ and carries current $I_c$ through each cut. It is
+divergence free in distributions by integration around each
+coordinate circle. The jump of its magnitude at the boundary
+is allowed. The Biot--Savart field is
+\begin{equation}\label{eq:bs}
+ H_{I_c}(x)=\frac{\mu}{4\pi}
+       \int_{\R^3}J_{I_c}(y)\times\frac{x-y}{|x-y|^3}\,\dd y .
+\end{equation}
+It is bounded, by integrating $|x-y|^{-2}$ locally and using
+$\norm{J_{I_c}}_1$ away from $x$. It is vacuum off the tube.
+Indeed it is the curl of the Newtonian vector potential of
+$\mu J_{I_c}$, whose divergence vanishes by current conservation.
+It is $O(|x|^{-3})$ at infinity since $\int J_{I_c}=0$.
+
+By the cylindrical volume element, $H_1$ on $K$ is the
+average of unit filament fields over the disk with probability
+measure $\dd r\,\dd z/(m_\rho r)$. The kernels are smooth at
+positive clearance. The average tends in $\mathcal X$ to the
+field of the centre circle. For every sufficiently small positive
+common $\rho$, all tubes miss $K$ and one another. The parameters
+stay in the same implicit-function neighbourhood with the
+averaged fields, for the base approximation and the controls
+simultaneously. The resulting exact solution uses the indicated
+volume currents.
+
+The base incident field $H_0$ cannot vanish on $K$. If it did,
+the decaying harmonic correction with zero Neumann data would
+vanish, contradicting the frame on the outer face. Thus every
+sufficiently close incident field has positive norm in $\mathcal X$. Some
+winding then carries nonzero current on a set of positive volume.
+
+The core and annular gradient corrections change no periods.
+Meridians of the two moved sheets are homologous to their
+original meridians in the collar extensions, so the three
+periods are $0,(1+s)\mu I_*,0$. For the last one use that the
+coil field is vacuum through the moved solid torus and the
+exterior correction is exact. A sufficiently small neighbourhood
+gives $0<|(1+s)I_*|<\tau$ and preserves the frames.
+By \eqref{eq:F} and \eqref{eq:stress} we have weak equilibrium
+wherever there is no winding. The coils themselves require
+external support. The gradient of the exterior correction has
+finite energy, and its Neumann datum has zero mean. Exterior
+Green representation therefore gives $O(|x|^{-3})$ decay of
+that gradient. All closeness and support assertions follow from
+the construction of $\Psi_f$ and Lemma~\ref{lem:shape}.
+\end{proof}
+
+\subsection{Two tori of the corrected field}\label{sec:persistence}
+
+We include the persistence argument because a nearby field on
+the same core need not leave either of the old tori invariant.
+An irrational rotation number alone would also be insufficient
+for the argument.
+
+\begin{lemma}\label{lem:persistent}
+The neighbourhood in Proposition~\ref{prop:coils} may be chosen
+so that both invariant tori specified in Theorem~\ref{thm:main}
+exist for the resulting field.
+\end{lemma}
+
+\begin{proof}
+Work first in one section annulus from Theorem~\ref{thm:ref}.
+The core fields converge uniformly to $B_0^*$ on a compact
+neighbourhood of the trajectories over a turn. This set can
+be kept inside the corrected core. Since the components are
+harmonic, they converge on a smaller complex neighbourhood.
+Indeed, differentiating the Poisson formula on overlapping balls
+bounds derivatives of order $k$ by $C^{k+1}k!$ times the real
+supremum on the larger set. Positive azimuthal speed persists
+there on the real set. Analytic dependence for the angular
+ordinary differential equation, subdividing the turn into finitely
+many short intervals, gives uniform convergence of the lifted
+returns and their derivatives on smaller complex neighbourhoods.
+
+Use angle and transverse coordinate $(a,r)$ on the annulus.
+Write $P$ for the perturbed return and $X_0(t)$ for the lifted
+reference curve, with $X_{0,1}'$ strictly positive. For the
+reference return $P_0$,
+\[
+                P_0 X_0=X_0^+,\qquad X^+(t)=X(t+\Omega).
+\]
+Here and below $PX$ means composition. We use a lift for
+which the angular difference is periodic. We have
+$|e^{\ii k\Omega}-1|\ge c/|k|$ for $k\ne0$.
+On a fixed band $\partial_r P_1$ retains strict sign by twist.
+The return preserves a positive analytic area density $\rho$
+depending on the field. In a meridional plane the density is
+the azimuthal field component, multiplied by the absolute
+coordinate Jacobian. Flux through a section disk bounded by
+a nearby graph equals that through its returned disk. This
+follows by sweeping the disk, or by the divergence theorem
+applied to its boundary swept over a turn. The angular
+trajectories on a slightly larger closed disk are defined for
+the whole turn by the same interior closeness. Thus whenever
+a nearby graph and its image are graphs they intersect.
+Disjoint graphs would have a strip of strictly positive flux
+between them.
+
+Here is the correction step. Put $E=PX-X^+$ for an analytic
+degree-one lift $X$ close to $X_0$ through one derivative. Set
+\[
+ N=\frac{(0,1)^{\mathsf T}}{\rho(X)X'_1},
+ \qquad M=(X',N),\qquad \eta=(M^+)^{-1}E .
+\]
+The first column of $(M^+)^{-1}DP(X)M$ is
+$(1,0)^{\mathsf T}+(M^+)^{-1}E'$. Its determinant is
+$\rho(X^+)/\rho(PX)$, by area preservation. Its upper-right
+entry
+\[
+          T=\frac{\partial_r P_1(X)}{\rho(X) X'_1(X'_1)^+}
+\]
+has mean bounded away from zero. Thus for $\norm E\le e$ on
+a strip, after losing width $\delta$ we have
+\[
+       (M^+)^{-1}DP(X)M
+          =\begin{pmatrix}1&T\\0&1\end{pmatrix}+O(e/\delta).
+\]
+All constants are uniform on smaller fixed neighbourhoods.
+
+Take the correction $M(\xi,h)^{\mathsf T}$ where
+\[
+              h^+-h=\eta_2-\langle\eta_2\rangle,\qquad
+              \xi^+-\xi=\eta_1+Th .
+\]
+Choose the constant of $h$ to make the second right side
+centred, and take $\xi$ of mean zero. Each inversion costs
+$C\delta^{-2}$ by the one-dimensional Fourier divisor estimate.
+The correction and its derivative are bounded by
+$Ce\delta^{-4}$ and $Ce\delta^{-5}$ after further strip losses.
+For the corrected curve $\widetilde X$ Taylor expansion gives
+\begin{equation}\label{eq:kam}
+ P\widetilde X-\widetilde X^+
+     = N^+\langle\eta_2\rangle+O(e^2\delta^{-8}).
+\end{equation}
+The first component is already of the indicated quadratic
+order. At an intersection of the new curve and its image,
+compare the second components at the same angle. The bounded
+real slope of the new graph bounds their difference in
+\eqref{eq:kam} at that parameter by a constant times the first
+component. Since the second component of $N^+$ is bounded
+away from zero, $|\langle\eta_2\rangle|\le Ce^2\delta^{-8}$.
+The full defect is now quadratic on the narrower complex strip.
+
+Take $\delta_n=2^{-n}\delta_0$, with the sum of all strip
+losses less than the initial width. For a sufficiently small
+initial defect the iteration preserves $e_n\le e_0\,2^{-10n}$
+since $C e_n^2\delta_n^{-8}\le e_0\,2^{-10(n+1)}$. The sum
+of first derivative changes is small, so the graph, twist and
+intersection hypotheses persist. The initial defect tends to
+zero by the complex convergence just proved. We obtain an
+analytic curve with $PX=X^+$ at the original rotation.
+
+The angular flow suspends this curve over one turn. Shifting
+its phase by $-\Omega u/(2\pi)$ identifies the ends. The return
+identity and analytic uniqueness identify the charts across
+the seam. The resulting torus is embedded by injectivity in
+the section and uniqueness of the flow. Its straight slope in
+the physical angle is unchanged. To see this, take the perturbed
+and reference transverse vectors $(R-1,z)$ at corresponding
+parameters. They have positive dot product under sufficiently
+close approximation, since the old torus stays off the reference
+circle. The relative argument is then a bounded periodic real
+function. Thus both integer windings, including the one used
+to undo the clockwise parametrization, are unchanged.
+
+Apply the argument in the two disjoint bands, imposing both
+closeness conditions together. The suspended curves still lie
+in disjoint radial bands
+$e_0'<d<e_1'$ and $e_1'<d<e_2'$, where
+$d=\sqrt{(R-1)^2+z^2}$, $0<e_0'<e_1'<e_2'<1$ and $d\le e_2'$
+lies in the corrected core. Each section winds once about the
+centre. Consequently the entire closed disk of radius $e_1'$
+lies inside the larger section and contains the smaller closed
+section disk. This proves strict nesting of the closed cores.
+Each meridian bounds a disk in a region of zero curl. Its
+circulation is zero by Stokes' theorem.
+\end{proof}
+
+The same approximation on the reference circle gives, for
+$C(\ph)=(\cos\ph,\sin\ph,0)$,
+\[
+          \big|\,|B_0(C(\ph))|/\ell-(2-\cos\ph)\big|<1/4
+\]
+for the corrected field. In particular the strengths at $0$
+and $\pi$ are different. We make no assertion that the
+reference circle remains a field line. The strict positivity
+of both integrals in \eqref{eq:beta} follows from the open
+core, positive pressure and nonvanishing field there near the
+circle. Both are finite by boundedness on the closed plasma
+regions.

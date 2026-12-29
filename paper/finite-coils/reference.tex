@@ -1,0 +1,500 @@
+\section{A small current and its return}\label{sec:reference}
+
+We begin with the analytic result on which our construction depends.
+It is useful to state it with the order of its quantifiers. We mark
+reference surfaces and fields with a superscript $*$ until the coils
+have been chosen. A straight parametrization for $Y$ is an embedding
+$S$ of $\T^2$ such that
+\begin{equation}\label{eq:straight}
+ Y(S(a,u))=c(a,u)\,DS(a,u)(\omega,1),\qquad c>0 .
+\end{equation}
+The azimuth of $S(a,u)$ is $u$ and the short cycle is the first
+coordinate circle. A straight parametrization only prescribes the
+direction of the velocity. The time to complete a circuit may vary.
+
+\begin{theorem}[Analytic reference fields {\cite{PL}}]\label{thm:ref}
+For the given $\mu,p,q,\tau$ in Theorem~\ref{thm:main} there is
+a solid torus $D_1^*$ about the unit circle with analytic boundary
+$\Sigma_1^*$. There are vacuum fields $B_0^*$ near $\overline D_1^*$
+and $B_1^*$ in a two-sided collar of $\Sigma_1^*$. The fields are
+tangent to this surface, form a frame there and satisfy the first
+jump in \eqref{eq:jumps}. The first field has zero meridional
+period. The second has meridional period $\mu I_*$ with
+$0<|I_*|<\tau$ and admits analytic straight coordinates with
+irrational slope there.
+
+With all these choices fixed, \emph{in every neighbourhood} of
+$\Sigma_1^*$ one can put the entire closed annulus between it and a
+second analytic torus $\Sigma_2^*$ bounding $D_2^*$, with
+$\overline D_1^*\subset D_2^*$. There is a vacuum field $B_2^*$ on
+a two-sided collar of $\Sigma_2^*$ with zero meridional period.
+The fields $B_1^*,B_2^*$ are tangent to $\Sigma_2^*$, form a frame
+there, satisfy the second jump and have, separately, analytic
+straight parametrizations with irrational slopes. All the solid
+tori are contained in $(R-1)^2+z^2<1$ with their closures.
+
+One may take
+\begin{equation}\label{eq:polynomial}
+ (B_0^*)^\flat=\ell(2\,\dd\ph+\dd P_*),\qquad \ell>0 ,
+\end{equation}
+where $P_*$ is a harmonic polynomial and $^\flat$ denotes the
+Euclidean dual one-form. Its field strength on the unit circle
+is $\ell(2-\cos\ph)$. There are two invariant analytic section
+curves strictly inside the first torus, in disjoint radial bands
+about the circle. Each lies in a twist annulus for the azimuthal
+return, bounding a section disk with positive angular velocity.
+Its suspension has poloidal winding one in the first label, zero
+in the second, and straight slope $\nu$ satisfying
+\[
+       |\nu|\ge\tfrac13,\qquad
+       \as(j\nu,\Z)\ge c_\nu/j\quad(j\ge1)
+\]
+for some $c_\nu>0$.
+\end{theorem}
+
+We use the
+\src{MovingCancellation}{cancelling return theorem} of \cite{PL}
+at exterior pressure zero with the
+\src{MovingGraphInteriorRadial}{interior section selection}
+for the same polynomial. The radial bands can be chosen inside
+any sufficiently small tube contained in $D_1^*$. The annulus lies
+in the domain of $B_1^*$ by taking the neighbourhood in the theorem
+inside that domain. Each torus in this construction is swept out by
+a simple closed curve in each meridional half-plane. The bounded
+disks give a solid torus, with meridians homologous through the
+shell in consistent orientations. In particular $B_1^*$ has the
+same meridional period on both faces. A more general neighbourhood
+is handled by first shrinking it. These observations also follow
+from the \src{MovingGraphReferenceExistence}{reference selection
+with a prescribed neighbourhood}.
+
+We explain the ingredients of this input. In particular we give
+the two period selection arguments. These matter because the set
+on which one can solve the analytic equations contains gaps.
+
+\subsection{Where the twist comes from}
+
+Let $r=R-1$ and $h=2-\cos\ph$. The first terms of the Cauchy data
+of $P_*$ on the plane $z=0$ are
+\begin{align*}
+ P_*&=-\sin\ph-\tfrac14\big(\sin\ph+5h\sin(6\ph)\big)r^2
+                  +O(r^3),\\
+ (P_*)_z&=\tfrac52 h\cos(6\ph)\,r+O(r^2).
+\end{align*}
+To fit a finite radial jet of trigonometric polynomials, multiply
+the real and imaginary parts of $(x+\ii y)^j$ by powers of
+$x^2+y^2-1$. For mode $j$ these radial factors are
+$(1+r)^j(2r+r^2)^k$. Their leading coefficients are $2^k$,
+so one fits the jet successively in $k$. For the two resulting
+planar polynomials $f,g$ the harmonic extension
+\[
+ \sum_{k\ge0}(-\Delta_{xy})^k
+      \left(\frac{z^{2k}}{(2k)!}f+\frac{z^{2k+1}}{(2k+1)!}g\right)
+\]
+is a polynomial.
+
+In azimuthal time the transverse linear equation on the circle
+has matrix equal to the transverse Hessian divided by $h$. Its
+scalar part is $-h'/(2h)$ by the Laplace equation. Multiplication
+of the displacement by $\sqrt h$ leaves the matrix
+\[
+ \frac52\begin{pmatrix}-\sin 6\ph&\cos 6\ph\\
+                         \cos 6\ph&\sin 6\ph\end{pmatrix}.
+\]
+In axes rotating through $3\ph$ the off-diagonal entries become
+$5/2+3$ and $5/2-3$, with zero diagonal. The resulting frequency
+is $\omega_*=\sqrt{11}/2$. The quadratic terms
+of the return are nonresonant in complex linear coordinates.
+At order three the resonant monomial is $z_1^2\overline z_1$.
+Its radial drift must vanish. Otherwise the image of a small
+circle would lie strictly to one side of it, contradicting
+preservation of the positive magnetic area enclosed.
+
+The \src{MagneticTwist}{polynomial twist calculation} in
+\cite{PL} gives a choice of the higher terms for which, in
+clockwise angle and action scaled by $s^2$, the return on
+$1\le I\le 5$ is
+\[
+ (\theta,I)\longmapsto
+ (\theta+2\pi\omega_*+s^2\sigma I,I)+s^2 E_s(\theta,I),
+ \qquad |\sigma|\ge 300\pi/11 .
+\]
+Here $E_s$ tends to zero with each fixed finite number of
+derivatives. In particular, on any fixed sufficiently small annulus
+the angular return has strict twist in $I$.
+The \src{CircleTheorem}{small twist theorem} and
+\ms{analytic-seed}{analytic section argument} give an analytic
+degree-one curve with rotation $\Omega$ in the indicated range of
+the twist, with $\as(j\Omega/(2\pi),\Z)\ge c_s/j$.
+The loss of a factor of order $s^{-2}$ on dividing by
+$\exp(\ii j\Omega)-1$ is balanced by the $s^2$ in front of the
+remainder. We will give the fixed-annulus version of the correction
+step in Section~\ref{sec:persistence}.
+
+The poloidal winding of the section curve is $-1$ in the clockwise
+label. Sweeping the curve by the field for time $u$ and shifting
+its argument by $-\Omega u/(2\pi)$ closes the seam at $u=2\pi$.
+If the winding of this parametrization along the second variable
+is $m$, the substitution $\theta=mu-a$ makes the winding pair
+$(1,0)$. The slope is now $m-\Omega/(2\pi)$. Since
+$3/2<\omega_*<5/3$, every such slope has absolute value at least
+$1/3$ for sufficiently small $s$. We choose the section for the
+first sheet and then two sections on smaller scales.
+
+\subsection{Two unknown periods for one pressure equation}
+
+Divide the field by $\ell$. On an analytic torus with labels
+$(x,u)$ let $g$ denote the induced metric, $e$ the square of
+the original field strength in these units, and $t$ the desired
+pressure drop times $\mu/\ell^2$. A tangential vacuum trace on
+the other side has dual form $\dd F$ with $F-b_1x-b_2u$
+periodic. Both periods are unknown. We need
+\begin{equation}\label{eq:hj}
+               \dd F\,g^{-1}(\dd F)^\top=e+2t .
+\end{equation}
+Given analytic data of this kind, take the harmonic extension with
+Cauchy data $F$ and zero normal derivative in local analytic charts.
+The extensions of any two branches differ by their constant
+increments by uniqueness for the analytic Cauchy problem.
+Consequently the gradient is a single-valued vacuum field in a
+two-sided collar. Only local analytic continuation is used.
+
+Write $g^{-1}=\left(\begin{smallmatrix}
+\alpha&\beta'\\ \beta'&\chi\end{smallmatrix}\right)$,
+$d=\alpha\chi-(\beta')^2$ and $w^2=\chi(e+2t)-dP^2$.
+On the positive azimuthal branch $w>0$ we have
+\[
+ F_u+H(x,u,F_x,t)=0,\qquad
+ H=\frac{\beta' P-w}{\chi},\qquad H_{PP}=\frac{d(e+2t)}{w^3}>0 .
+\]
+In azimuthal time the angular velocity is $H_P$. We ask that
+it be straightened to a prescribed $\omega$. The unknowns can
+be written $x=X(a,u)$, $W(a,u)=F(X(a,u),u)$ with $X-a$ and
+$W-b_1a-b_2u$ periodic. Write $J=X_a$, $P=W_a/J$ and
+$D_\omega=\partial_u+\omega\partial_a$. The two errors are
+\[
+ E=W_u-PX_u+H(X,u,P,t),\qquad
+ R=H_P(X,u,P,t)-D_\omega X .
+\]
+For a correction of the form
+$\delta X=J\xi$, $\delta W=PJ\xi+v+b'a+c'u$ one obtains
+\begin{align*}
+ \delta E&=E_a\xi+D_\omega v+c'+\omega b'
+                               +R(v_a+b')/J,\\
+ \delta R&=R_a\xi+H_{PP}(v_a+b')/J-JD_\omega\xi .
+\end{align*}
+Thus we first solve $D_\omega v=\langle E\rangle-E$,
+where brackets denote the mean. Next take
+\[
+ b'=-\frac{\langle R/J+H_{PP}v_a/J^2\rangle}
+                {\langle H_{PP}/J^2\rangle},\qquad
+ c'=-\langle E\rangle-\omega b',\qquad
+ D_\omega\xi=R/J+H_{PP}(v_a+b')/J^2 .
+\]
+Both right sides have mean zero. The terms left over in the
+linearization are products of an error or its derivative and a
+correction. The positivity of $H_{PP}$ is what lets us choose
+the first period.
+
+For $\eta>0$ put
+\[
+  \cD_\eta=\{\omega:\as(j\omega,\Z)\ge\eta j^{-3},\ j\ge1\}.
+\]
+Call the windings in this set retained. For a retained $\omega$
+the Fourier inverse of $D_\omega$ on zero-mean
+functions divides by $\ii(k_1\omega+k_2)$. On losing width
+$s\le1$ in a complex strip, its supremum norm is at most
+$C_\eta s^{-5}$ times the old one. Indeed the number of modes
+of length $m$ in the sum norm is $4m$, and the loss per mode
+is bounded by $C_\eta m^3 e^{-ms}$. A further derivative
+costs $C/s$. On a strip on which $J,w$ stay away from zero
+and $\langle H_{PP}/J^2\rangle$ has a positive real part bounded
+away from zero, this gives a correction of size at most
+$Cs^{-12}e_0$ through one derivative for error $e_0$, using
+a fixed multiple of $s$ in width. If this correction is small,
+Taylor's formula gives new error at most $Cs^{-24}e_0^2$.
+For $s_n=2^{-n}s_0$ the bounds $e_n\le e_0\,2^{-26n}$
+are then preserved for sufficiently small $e_0$. The sum of
+the corrections is small enough to preserve the strip and branch
+conditions.
+
+At the first sheet the exact initial solution at $t=0$ has
+$X=a$, $F_0=2u+P_*\circ S$ and a slope $\kappa$ with
+$\as(j\kappa,\Z)\ge\eta_0/j$. Thus the initial error is
+$O(|t|+|\omega-\kappa|)$ on a fixed strip. For $\eta$ fixed
+and small the construction gives a solution for all nearby
+$\omega\in\cD_\eta$ on a common complex disk in $t$. In particular
+$b(\omega,t)=b_1$ is holomorphic in $t$ there with a common
+bound and $b(\kappa,0)=0$. For the complex bounds, passage
+to inverse labels and a uniform collar for the continued field see
+the \ms{analytic-pressure}{analytic pressure construction} and
+\src{UniformWinding}{uniform continuation} of \cite{PL}.
+
+\begin{lemma}[Changing the winding]\label{lem:slope}
+For fixed real $t$ the secant slopes of $b(\omega,t)$ lie between
+two positive constants, uniformly for the above solutions.
+\end{lemma}
+
+\begin{proof}
+Let $A_i$ be the inverse angular labels of two solutions, with
+$J_i=(A_i)_x$ and $V_i=H_P(P_i)$, $P_i=(F_i)_x$. Thus
+$(A_i)_u+V_iJ_i=\omega_i$. Fix bounds
+$0<l\le J_i\le L$ and $0<m\le H_{PP}\le M$ on the relevant
+segments. Write $\Delta$ for value two minus value one.
+At an extremum of the periodic function
+\[
+          \Delta F-\Delta b_1 A_1-\Delta b_2 u-s\Delta A
+\]
+its derivatives in $x$ and along $\partial_u+V_1\partial_x$
+give
+\begin{align*}
+ \Delta P&=\Delta b_1 J_1+s\Delta J,\\
+ -Q&=\Delta b_1\omega_1+\Delta b_2+
+                      s(\Delta\omega-J_2\Delta V),\\
+ Q&=H(P_2)-H(P_1)-V_1\Delta P.
+\end{align*}
+Take $s=0$ and then interchange the two solutions and repeat.
+Since $m(\Delta P)^2/2\le Q\le M(\Delta P)^2/2$, addition yields
+\[
+ ml^2(\Delta b_1)^2\le\Delta b_1\Delta\omega
+                                      \le ML^2(\Delta b_1)^2 .
+\]
+If $\Delta b_1=0$ then $\Delta b_2=0$ too. Order the solutions
+so that $\Delta\omega>0$ and use
+$s=\Delta\omega/(2ML^2)$. At the new extremum
+$|\Delta P|\le sL$ so $J_2|\Delta V|\le\Delta\omega/2$.
+This would give $-Q>0$. We may therefore divide and obtain
+the claimed slope interval $[1/(ML^2),1/(ml^2)]$.
+\end{proof}
+
+\begin{lemma}[A zero poloidal period]\label{lem:zero}
+For a set of positive $t$ of density one at zero there is a
+retained winding $y$ with $b(y,t)=0$ and $|y-\kappa|\le Ct$.
+\end{lemma}
+
+\begin{proof}
+Choose $0<2\eta<\eta_0$. In an interval of radius $h$ at
+$\kappa$, denominators $j\le(\eta_0/(2h))^{1/2}$ exclude
+nothing. For larger denominators the sum of excluded lengths
+is bounded by $\sum_j(2jh+3)2\eta j^{-4}=O(h^{3/2})$.
+Interpolate $b$ linearly across the gaps of $\cD_\eta$, on
+a smaller interval with endpoints in this closed set.
+The slope bounds persist, and so do the complex bounds since
+the interpolation weights are independent of $t$. For small
+$t$ there is a unique root $y(t)$ of the interpolation, within
+$C|b(\kappa,t)|$ of $\kappa$.
+
+If $b(\kappa,t)$ vanishes identically we are done. Otherwise
+write $b(\kappa,t)=A t^k+O(t^{k+1})$ with $k\ge1$, $A\ne0$.
+On $h/2\le t\le h$ the roots lie within $C h^k$ of $\kappa$.
+For any $\omega$ in this range the difference
+$b(\omega,\cdot)-b(\kappa,\cdot)$ is $O(h^k)$ on a fixed real
+interval and its derivative of order $k+1$ is uniformly bounded
+there. Estimate its first derivative by the degree $k$ forward
+difference formula with mesh $r=h^{k/(k+1)}$. Taylor's formula
+gives $O(h^k/r+r^k)=o(h^{k-1})$. Thus throughout this range
+$\partial_t b(\omega,t)$ has constant sign and magnitude at
+least $c h^{k-1}$.
+
+For two values of $t$ in the dyadic interval, integrate this
+estimate with the winding kept at the first root and then apply
+the upper winding slope at the second $t$. We obtain
+$|y(t')-y(t)|\ge c' h^{k-1}|t'-t|$. Hence the drops whose root
+is excluded have length at most
+$C h^{1-k}(h^k)^{3/2}=C h^{1+k/2}$. Summing over smaller
+dyadic intervals proves the assertion. At every retained root
+the interpolation agrees with the solution.
+\end{proof}
+
+\subsection{Separating the sheets without losing the zero}
+
+At first put both jumps on $\Sigma_1^*$. Set
+\[
+ t=\mu p/\ell^2,\qquad \lambda^3=\mu(p-q)/\ell^2,\qquad
+ s=t-\lambda^3=\mu q/\ell^2 .
+\]
+Choose $t$ as in Lemma~\ref{lem:zero} arbitrarily small. For the
+first jump choose $x_0\in\cD_\eta$ with
+$\lambda^2<|x_0-\kappa|<2\lambda^2$ on the side of $\kappa$
+away from zero. This is possible by the excluded-length estimate
+at $\kappa$. Write $y_0=y(t)$ and $b_*=b(x_0,\lambda^3)$.
+Lemma~\ref{lem:slope} and $b(\kappa,\lambda^3)=O(\lambda^3)$
+give
+\begin{equation}\label{eq:scales}
+ |x_0-y_0|\asymp\lambda^2,\qquad
+ |b_*|\asymp\lambda^2,\qquad
+ \ell |b_*|=O(\lambda^{1/2}).
+\end{equation}
+Thus the physical circulations are $0,2\pi\ell b_*,0$, with
+the middle one small but nonzero. Subtracting the two equations
+\eqref{eq:hj} gives the required second jump on this same torus.
+
+Why does the first pair of traces span? Let $Y=B_0^*/\ell$ and
+$Z=(B_1^*/\ell-Y)/\lambda^2$. The uniform analytic estimates
+give a bounded $C^1$ norm for $Z$ and
+$Y\cdot Z=\lambda-\lambda^2|Z|^2/2$. The pullback of
+$Z^\flat$ is closed. If along a sequence $\lambda\to0$ the
+traces became parallel somewhere, pass to a uniform limit of
+the pulled-back forms. It annihilates $(\kappa,1)$. Closedness
+in distributions then makes each coefficient invariant under this
+irrational translation, hence constant by Fourier series.
+Its first coefficient has magnitude bounded below by
+\eqref{eq:scales}. Thus the limit vanishes nowhere. At a point
+of parallelism $Z$ would be parallel to $Y$ and tend to zero,
+a contradiction.
+
+We must now move the second sheet to an invariant torus of
+$B_1^*$. We describe the uniform analytic estimate used in the
+\src{MovingCancellation}{cancelling return theorem}. Its proof
+uses the \src{MovingPhysicalControl}{control of the return and
+its suspension} and the
+\src{MovingMetricBudget}{choice of a common metric neighbourhood}.
+In straight coordinates for the middle field, use $x$ for its
+winding on a nearby invariant torus, and $y$ for the desired
+outer winding. The variables range over small intervals about
+$x_0,y_0$ intersected with $\cD_{\eta'}$ for a smaller fixed
+$\eta'>0$. The slope $x=x_0$ gives the original surface. One
+side of $x_0$ gives outer surfaces enclosing $\overline D_1^*$,
+with the entire closed shell in any prescribed collar for
+$|x-x_0|$ sufficiently small.
+
+More precisely, the part of the analytic estimate needed here
+is the following. After fixing the smaller divisor constant one
+has a common complex strip in the two angles on which the
+parametrizations of the returning tori and the middle field along
+them are bounded and Lipschitz in $x$, with uniform bounds on
+the inverse metric and positive real lower bounds on angular
+speed and immersion. The strip and bounds can be fixed before
+taking $\lambda$ small. The interval of allowed $x$ may shrink
+afterwards. In the proof in \cite{PL}, the middle field differs
+from $Y$ by $O(\lambda^2)$ in $C^1$ on a fixed collar.
+Interior harmonic estimates give the complex return on smaller
+sets. One fixes the phase of its section curves to compare them
+on a common strip. The divisor estimate used for differences
+costs two divisors and one derivative, by
+\[
+ \left|\frac1{k_1 x+k_2}-\frac1{k_1 x'+k_2}\right|
+       \le (\eta')^{-2}|k_1|^7 |x-x'|
+       \qquad (k_1\ne0).
+\]
+For the section map the same bound, up to a constant, applies
+to the difference of the reciprocals of $e^{2\pi\ii k_1 x}-1$
+and $e^{2\pi\ii k_1 x'}-1$. Use
+$|e^{2\pi\ii u}-1|\ge4\as(u,\Z)$ and the mean value bound
+on the difference of the exponentials.
+After suspension, Cauchy estimates on a smaller strip give the
+same Lipschitz property for derivatives. The uniformity in the
+amplitude is essential in what follows.
+
+Subtract the middle potential, with meridional coefficient $b_*$,
+from the unknown potential. This coefficient is unchanged by
+Stokes' theorem in the shell. Denote the resulting Hamiltonian
+by $H_x(z,P)$, $z$ being the two angles. At $P=0$,
+\begin{equation}\label{eq:movingbounds}
+ H_x(z,0)=O(s),\quad (H_x)_P(z,0)=x+O(s),\quad
+ Q_x(z)=(H_x)_{PP}(z,0),\qquad 0<m\le Q_x\le M
+\end{equation}
+on real points for the last bounds. Both $O(s)$ terms have
+Lipschitz constant $O(s)$ on the common strip. Indeed they
+vanish at zero drop. Subtract the two square-root formulas at
+drops $s$ and zero, rationalize the difference and use the lower
+bound on the denominator after reducing the strip. The full
+Hamiltonian is Lipschitz in $x$ there for small complex $P$.
+
+Let $B(x,y)$ denote the outer meridional coefficient after the
+middle potential has been added back. We know $B(x_0,y_0)=0$
+by the coincident construction and the uniqueness of the period
+at a fixed winding. For the latter, the quadratic inequalities in
+Lemma~\ref{lem:slope} give equality of the periods for equal
+windings. We can use that lemma in the relative coordinates,
+since the central graph stays in the positive branch and its
+angular label derivative is close to one.
+
+\lead{The two signs.}
+For fixed $x$, the slopes in $y$ are positive and bounded above
+and below by Lemma~\ref{lem:slope}. For fixed $y$ it is important
+to prove a bound on \emph{every} secant in $x$, including
+arbitrarily short ones. Here is the holomorphic comparison behind
+the \src{MovingPencil}{period estimate} of \cite{PL}.
+
+Take $D=\sqrt{s}$ and shrink the two intervals until $|x-y|\le D$
+and any two allowed $x$ are within $D$ of one another. This is
+possible by \eqref{eq:scales}. For $x,x+d$ in the first interval,
+$d>0$, interpolate the relative Hamiltonians by
+\[
+         H(\zeta)=H_x+\zeta\frac Dd(H_{x+d}-H_x),
+                        \qquad |\zeta|<4 .
+\]
+The change in the full Hamiltonian is $O(D)$ on a common domain.
+At zero momentum its value is $O(D^2)$, its velocity is
+$x+\zeta D+O(D^2)$, and its curvature is $Q_x+O(D)$ by
+\eqref{eq:movingbounds}. Apply the pressure iteration at the fixed
+real winding $y$, starting at the identity label with zero
+relative potential. The first scalar correction is
+\[
+              \frac{y-x-\zeta D}{\langle Q_x\rangle}+O(D^2).
+\]
+Indeed the first cohomological equation has right side of size
+$O(D^2)$, on losing a fixed strip. The first residual is
+$O(D^2)$ and the remaining corrections sum to $O(D^2)$.
+The uniform convergence makes the error holomorphic on the
+parameter disk. Cauchy's estimate bounds its difference between
+$0$ and $d/D$ by $CDd$. The slopes in $x$ are therefore
+$-1/\langle Q_x\rangle+O(D)$. The limiting relative momentum
+differs from its meridional coefficient by $O(D^2)$ as well.
+For this last assertion use $P=W_a/X_a$, with $X_a=1+O(D)$,
+and the first cohomological equation above.
+
+\begin{lemma}[Simultaneous choice]\label{lem:choice}
+Let $x_0,y_0\in\cD_\eta$. Suppose $B$ vanishes there and is
+defined on the product of two intervals about them restricted
+to $\cD_{\eta'}$. Suppose all secant slopes of $-B$ in $x$
+and of $B$ in $y$ lie in $[u,v]\subset(0,\infty)$. For $\eta'$
+sufficiently small in terms of $\eta,u/v$, there are zeros with
+both increments positive and arbitrarily small, and also with
+both increments negative and arbitrarily small.
+\end{lemma}
+
+\begin{proof}
+Use $r=x+y$, $z=y-x$. The function $z-B(x,y)/v$ is
+$(1-u/v)$-Lipschitz for the maximum norm in $(r,z)$. Indeed
+one changes $x$ and $y$ in turn and uses
+$|\Delta x|+|\Delta y|=\max(|\Delta r|,|\Delta z|)$.
+Extend it to the plane with this constant, for example by the
+infimum of the corresponding cones. Write $k=1-u/v$. Its
+fixed point in $z$ is a function $z(r)$ with Lipschitz
+constant at most $k$, since
+$|\Delta z|\le k\max(|\Delta r|,|\Delta z|)$. The functions
+$(r\mp z(r))/2$ are increasing with inverse Lipschitz constants
+at most $K=2v/u$ and pass through $x_0,y_0$.
+
+Around either centre, the length excluded by $\cD_{\eta'}$
+within distance $h$ is at most $C\eta' h(1+1/\eta)$ for
+$\eta'\le\eta/2$. In fact, if $N$ is the smallest denominator
+causing an exclusion, $hN^4\ge\eta/2$. For $J\le j<2J$,
+$J=2^n N$, distinct fractions are at least $1/(4J^2)$ apart.
+In an interval enlarged at each end by $\eta'/J^4$ there are
+at most $C(1+hJ^2)$ of them. The discarded intervals have
+length at most $2\eta'/J^4$ each. Sum over $n\ge0$. On an
+interval of length $h$ on either side of $r=x_0+y_0$, the two
+inverse images of the discarded sets thus have total length
+less than $h$ for the stated choice of $\eta'$. At a remaining
+point the fixed point equation is the original equation $B=0$.
+\end{proof}
+
+The real curvature and label bounds near the central graph give
+a common slope interval, first enlarging it to allow for the
+$O(D)$ error. One can therefore choose $\eta'$ before requesting
+the uniform complex estimates, then take the amplitude large,
+and finally reduce the winding intervals. Choose the side in
+Lemma~\ref{lem:choice} giving an outer torus. At the zero the
+relative period coefficient is $-b_*$. Since $D^2=s=o(|b_*|)$,
+the relative momentum is everywhere nonzero and has size at
+least $|b_*|/2$. The angular velocity differs from the middle
+one by at least $m|b_*|/2-O(s)>0$ in absolute value by convexity
+and \eqref{eq:movingbounds}. This gives the frame on the second
+sheet. Analytic Cauchy continuation then gives its exterior
+field. The separate choices of strip, divisor constant and
+amplitude in this argument are detailed in the
+\ms{pressure-stack}{construction of the cancelling return}
+in \cite{PL}.

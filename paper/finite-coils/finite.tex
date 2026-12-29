@@ -1,0 +1,383 @@
+\section{A minimum for finite changes}\label{sec:finite}
+
+We turn to the potential energy in the vessel. This time the
+heights are measured from the \emph{corrected} surfaces, in the
+labels inherited from the reference embeddings. In particular
+$f_j$ moves a point $x$ of $\Sigma_j$ to $x+f_j(x)n_j(x)$.
+Recall the Fourier convention preceding Proposition~\ref{prop:gap}.
+For $R_k=1+|k_1|+|k_2|$ put
+\[
+    N_s(f_j)=\sum_{k\in\Z^2}R_k^s|\widehat f_j(k)|,\qquad
+    r_s=N_s(f_1)+N_s(f_2).
+\]
+A common lift of the graphs is a $C^2$ diffeomorphism
+$\Phi=\Id+V$ of space with $V=f_j n_j$ on $\Sigma_j$,
+supported in $W$ in the sense that $\operatorname{supp}V$
+is a compact subset of $W$. Write $J=\det D\Phi>0$.
+
+\subsection{What can change?}
+
+On the reference volumes prescribe magnetic increments
+$U_i\in L^2(\Omega_i;\R^3)$ and, in the two plasma volumes,
+relative masses $m_i\ge0$ with
+\begin{equation}\label{eq:mass}
+    m_i\in L^1\cap L^\gamma,\qquad
+    \int_{\Omega_i}m_i\,\dd x=|\Omega_i| .
+\end{equation}
+The flux condition is
+\begin{equation}\label{eq:null}
+               \int_{\Omega_i}\alpha\cdot U_i\,\dd x=0 .
+\end{equation}
+In the plasma it is required for every $C^1$ form on a
+neighbourhood of $\overline\Omega_i$ which is closed in
+$\Omega_i$. In the vacuum we require it for every form closed
+on a neighbourhood of $\overline\Omega_2$. This difference
+allows us to check the plasma condition directly on cell
+motions up to a boundary.
+
+The magnetic field $Y_i$ and the relative mass density $d_i$
+on the new region are
+\begin{equation}\label{eq:push}
+       Y_i(\Phi x)=\frac{D\Phi(x)(B_i(x)+U_i(x))}{J(x)},
+       \qquad d_i(\Phi x)=\frac{m_i(x)}{J(x)} .
+\end{equation}
+The first formula transports flux through surface elements.
+In the plasma the pressure law is $p_i d_i^\gamma$. In the
+vacuum there is no density or thermal term. Write $\cE$ for
+$2\mu$ times the physical potential energy. Then
+\begin{align}
+ \cE&=\sum_{i=0}^2\int_{\Omega_i}
+       \frac{|D\Phi(B_i+U_i)|^2}{J}\,\dd x
+      +\sum_{i=0}^1\frac{2\mu p_i}{\gamma-1}
+             \int_{\Omega_i}J(m_i/J)^\gamma\,\dd x .
+                \label{eq:energy}
+\end{align}
+Let $\cE_0$ be the value at $\Phi=\Id$, $U_i=0$, $m_i=1$.
+We shall use
+\begin{align}
+ M_V&=\sum_{i=0}^2\norm{U_i+\curl(V\times B_i)}_2^2 ,
+                         \label{eq:mv}\\
+ T&=\sum_{i=0}^1\frac{2\mu p_i}{\gamma-1}\int_{\Omega_i}
+       \big\{J(m_i/J)^\gamma-J-\gamma(m_i-J)\big\}\,\dd x .
+                         \label{eq:T}
+\end{align}
+In particular $M_V$ uses a first-order expression in $V$, even
+though the energy on the left of our estimate is exact.
+
+\begin{theorem}[Finite normal graphs]\label{thm:finite}
+For every $\varepsilon>0$ there is a $\delta>0$ such that for
+continuous periodic heights with $r_7<\infty$ and $r_4\le\delta$
+there is a common lift with $\norm V_{C^1}\le\varepsilon$. For
+that lift, for every $\gamma>1$ and every choice of masses and
+fields satisfying \eqref{eq:mass} and \eqref{eq:null},
+\begin{equation}\label{eq:minimum}
+ \boxed{\displaystyle
+ \cE-\cE_0\ \ge\ \frac14 M_V+\frac12 D(f)+T ,\qquad
+ T\ge0,\qquad\cH(f)\le C M_V .}
+\end{equation}
+In particular the equilibrium minimizes the potential energy.
+Equality $\cE=\cE_0$ requires both heights to vanish and leaves
+all the physical fields and densities unchanged almost everywhere.
+\end{theorem}
+
+\subsection{Subtracting a closed field}
+
+In a fixed collar of each boundary component, extend the
+regional field as a closed form $\overline B_i^\flat$ through
+the boundary, agreeing with $B_i^\flat$ on its own side. We
+can arrange bounded derivatives through order two. To justify
+the regularity, locally take a potential for $B_i$ on the
+one-sided collar. It is harmonic and satisfies the homogeneous
+Neumann condition on the $C^{15}$ pressure surface. Local
+boundary regularity gives $C^3$ up to the boundary, with several
+derivatives to spare. At the wall the equilibrium field already
+extends harmonically. To make a single extension along a face,
+split off the two periods as constant multiples of the two
+angular differentials on the collar. The remaining form has
+a periodic potential. Extend that potential across the face,
+for example by its normal Taylor polynomial through order
+three using the higher tangential regularity, and take the
+differential. The extension may have nonzero divergence on
+the other side.
+
+\begin{lemma}[Energy identity]\label{lem:calibration}
+For $\norm V_{C^1}$ small put
+\[
+   \mathcal B_i=|\overline B_i|^2+2\mu p_i,\qquad
+   \mathcal R=\sum_{i=0}^2\int_{\Phi(\Omega_i)}
+                                 |Y_i-\overline B_i|^2\,\dd y .
+\]
+Then
+\begin{equation}\label{eq:calibration}
+  \cE-\cE_0=\mathcal R+T
+       -\sum_{i=0}^2\left(\int_{\Phi(\Omega_i)}\mathcal B_i\,\dd y
+                        -\int_{\Omega_i}\mathcal B_i\,\dd y\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The form $\alpha=\Phi^*\overline B_i^\flat$ is closed near
+the reference region. The homotopy $x\mapsto x+tV(x)$ gives
+\[
+             \alpha-B_i^\flat=\dd h_i,\qquad
+ h_i(x)=\int_0^1\overline B_i(x+tV(x))\cdot V(x)\,\dd t .
+\]
+One can also differentiate the integral directly and use
+symmetry of $D\overline B_i$. The straight homotopy stays in
+the domain of the extension for small $V$. We have $h_2=0$
+near the wall. Thus solenoidality and tangency on the sheets
+give $\int_{\Omega_i}B_i\cdot\nabla h_i=0$, even in the region
+with nonzero wall flux. Now use \eqref{eq:push} and
+\eqref{eq:null} to obtain
+\begin{equation}\label{eq:fixedpair}
+     \int_{\Phi(\Omega_i)}Y_i\cdot\overline B_i\,\dd y
+         =\int_{\Omega_i}\alpha\cdot(B_i+U_i)\,\dd x
+         =\int_{\Omega_i}|B_i|^2\,\dd x .
+\end{equation}
+Completing the square gives the magnetic terms in
+\eqref{eq:calibration}. For each thermal term, subtract the
+corresponding summand of $T$ from the energy difference.
+By \eqref{eq:mass} the result is
+$-2\mu p_i\int_{\Omega_i}(J-1)\,\dd x$. This gives the other
+terms of the identity.
+\end{proof}
+
+The same formula is valid if an individual plasma cell moves
+by a different diffeomorphism, provided the resulting domains
+fit together and the fixed pairings \eqref{eq:fixedpair} hold.
+We shall use this observation in computing the second variation.
+
+\begin{lemma}\label{lem:shapeerror}
+Let $h=\norm V_{C^1}$. For small $h$ we have
+\begin{align}
+ -\sum_i\left(\int_{\Phi(\Omega_i)}\mathcal B_i
+                       -\int_{\Omega_i}\mathcal B_i\right)
+   &=\sum_j\int_{\Sigma_j} k_j f_j^2\,\dd S+O(hD(f)),
+                                     \label{eq:curvexp}\\
+ |\mathcal R-M_V|&\le C(h M_V+h^3).
+                                     \label{eq:bulkexp}
+\end{align}
+The constants are independent of the magnetic increments and of
+the pressure exponent.
+\end{lemma}
+
+\begin{proof}
+In normal coordinates $x+r n_j(x)$ the volume element is
+$J_j(x,r)\,\dd S_x\,\dd r$ with $J_j(x,0)=1$. At each sheet the
+left hand side of \eqref{eq:curvexp} contributes
+\[
+ -\int_{\Sigma_j}\int_0^{f_j(x)}
+        (\mathcal B_{j-1}-\mathcal B_j)(x+r n_j(x))
+          J_j(x,r)\,\dd r\,\dd S_x .
+\]
+This signed integral covers either sign of the height. The
+difference is zero at $r=0$ by \eqref{eq:jumps} and has
+derivative $-2k_j$ there by \eqref{eq:curvature}. The error is
+bounded by $C\sum_j\int_{\Sigma_j}|f_j|^3$. The reference
+and corrected area measures in the common labels are uniformly
+equivalent. This proves \eqref{eq:curvexp}.
+
+For \eqref{eq:bulkexp} put $Q_i=U_i+\curl(V\times B_i)$.
+The integrand of $\mathcal R$ after change of variables is
+\[
+       J^{-1}|D\Phi(B_i+U_i)-J\overline B_i(\Phi x)|^2 .
+\]
+The vector in the norm equals
+\[
+ U_i+DV B_i-(\dv V)B_i-DB_i V+DV U_i+O(h^2)
+                         = Q_i+DV U_i+O(h^2).
+\]
+Since $|U_i|\le |Q_i|+Ch$ and $J=1+O(h)$, the difference
+from $|Q_i|^2$ in the integrand is bounded by
+$C(h|Q_i|^2+h^2|Q_i|+h^4)$. Use
+$2h^2|Q_i|\le h|Q_i|^2+h^3$ and integrate on the fixed
+bounded regions.
+\end{proof}
+
+\subsection{Why a cubic error is small enough}
+
+Small $h$ makes $h M_V$ harmless. To absorb $h^3$ we need
+a relation between the size of a lift in $C^1$ and the magnetic
+energy of the induced trace. An estimate in terms of the largest
+Fourier coefficient alone would lose the effect of the number
+of modes in a two-dimensional band.
+
+\begin{lemma}\label{lem:interp}
+There is a lift, linear in the two heights at the level of $V$,
+for which
+\begin{equation}\label{eq:cubic}
+                h\le C r_1,\qquad h^3\le C r_4\cH(f).
+\end{equation}
+The constants require no bound on $r_7$.
+\end{lemma}
+
+\begin{proof}
+On two disjoint normal collars inside the wall, use
+$V(x+r n_j(x))=\chi_j(r) f_j(x)n_j(x)$ with smooth
+compactly supported cutoffs equal to one near zero, and set
+$V=0$ elsewhere. The Fourier hypothesis gives $C^2$ regularity
+by absolute convergence after differentiation. The first
+inequality follows by differentiating once. If the first
+derivative of $V$ has norm less than one, the inverse equation
+is a contraction and the determinant is positive by the
+homotopy from the identity.
+
+For one height $f_j$ abbreviate $N_s=N_s(f_j)$. If $N_1>0$,
+choose $K^3=2N_4/N_1$. The contribution of $R_k>K$ to
+$N_1$ is at most $N_1/2$. Cauchy--Schwarz gives
+\[
+      (N_1/2)^2
+        \le\left(\sum_{R_k\le K}R_k\right)
+                      \sum_k R_k|\widehat f_j(k)|^2
+        \le 9K^3\sum_k R_k|\widehat f_j(k)|^2 .
+\]
+Multiply by $N_1$ and substitute for $K^3$. The last sum is
+bounded by a constant times the weighted squared half-order
+norm in $\cH$. Indeed the reciprocal of $J_j^*c_j^*$ is smooth,
+and multiplication by it acts by convolution. Use
+$R_k\le R_lR_{k-l}$ and summability of its Fourier coefficients
+with weight $R_l^{1/2}$. Cubing the first inequality and adding
+the two estimates proves the second. If $N_1=0$ there is no
+contribution.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+By \eqref{eq:null} the fields $Q_i$ of Lemma~\ref{lem:shapeerror}
+satisfy \eqref{eq:flux}. Hence \eqref{eq:gap} gives
+\[
+  \cH(f)\le C M_V,\qquad
+  M_V+\sum_j\int_{\Sigma_j}k_j f_j^2\,\dd S
+                     \ge M_V/2+D(f).
+\]
+Combine \eqref{eq:calibration}--\eqref{eq:bulkexp}. The total
+error is bounded by
+$C(h M_V+h^3+h D(f))\le C' r_4(M_V+D(f))$ by
+Lemma~\ref{lem:interp}. Choose $\delta$ small enough that this
+costs at most $M_V/4+D(f)/2$ and $h\le\varepsilon$. The thermal
+remainder is nonnegative by strict convexity of $r^\gamma$ on
+$[0,\infty)$, using the tangent at one. None of these choices
+depends on $\gamma$. If the energy is unchanged then $D(f)=0$,
+so the heights vanish by continuity. The chosen lift is the
+identity. Now $M_V=0$ gives $U_i=0$ and $T=0$ gives $m_i=1$
+almost everywhere. Conversely these data attain the minimum.
+\end{proof}
+
+\subsection{Material motions with slip}
+
+We give a concrete class of motions covered by the theorem.
+For $i=0,1$ let $T_i$ be an ambient $C^2$ diffeomorphism with
+positive Jacobian preserving the cell $\Omega_i$. Assume for
+each $i$ either that it is connected to the identity by a $C^2$
+isotopy preserving that cell, or that
+$\sup_{\Omega_i}|T_i(x)-x|$ is sufficiently small. The two
+maps can be chosen independently. In particular they need
+not agree as maps of the common face. Put $F_i=\Phi\circ T_i$.
+At $y=F_i(x)$ the material law is
+\begin{equation}\label{eq:material}
+             d_i(y)=\frac1{\det DF_i(x)},\qquad
+             Y_i(y)=\frac{DF_i(x)B_i(x)}{\det DF_i(x)} .
+\end{equation}
+
+\begin{proposition}\label{prop:slip}
+These motions give admissible plasma data for
+Theorem~\ref{thm:finite}. In the case of a small endpoint the
+smallness threshold for position does not involve derivatives
+of the slip.
+\end{proposition}
+
+\begin{proof}
+Write $T=T_i$, $\Omega=\Omega_i$, $B=B_i$. Take
+\[
+ m(Tx)=(\det DT(x))^{-1},\qquad
+ (B+U)(Tx)=DT(x) B(x)/\det DT(x) .
+\]
+Change of variables gives \eqref{eq:mass} and
+\eqref{eq:material}. For a plasma test $\alpha$,
+\[
+           \int_{\Omega}\alpha\cdot U
+                 =\int_{\Omega}(T^*\alpha-\alpha)\cdot B .
+\]
+If $T$ is homotopic to the identity through smooth maps of
+the cell into itself, the form in parentheses is exact by
+integration of the pullback along the homotopy. The potential
+extends to the closure, and the integral vanishes by tangency
+and solenoidality. Invertibility along the homotopy is unnecessary.
+
+For the second alternative, choose a smooth vector field pointing
+strictly inward on every boundary component. Its short positive
+flow $R$ maps a neighbourhood of $\overline\Omega$ into
+$\Omega$ and is joined to the identity through maps carrying
+$\Omega$ into itself. If the displacement of $T$ is small in
+position, all the segments from $x$ to $T(x)$ stay in that
+neighbourhood. Apply $R$ to these segments. The resulting
+homotopy joins $R$ to $R\circ T$. The short flow at each end
+completes the homotopy. This proves \eqref{eq:null}.
+\end{proof}
+
+\subsection{The vacuum minimum and a density estimate}\label{sec:vacuum}
+
+For a region $G$ let $\mathcal C(G)$ be the closure in
+$L^2(G;\R^3)$ of the closed tests. For the moved region
+$G=\Phi(\Omega_2)$ write $B_\Phi$ for the flux transport
+of $B_2$ by $\Phi$, i.e.\ \eqref{eq:push} with $U_2=0$.
+Then the admissible vacuum fields are precisely
+\begin{equation}\label{eq:affine}
+                        B_\Phi+\mathcal C(G)^\perp .
+\end{equation}
+Indeed the change of variables in \eqref{eq:push} pulls back
+a test by $\Phi^*$, and both the pullback and its inverse
+preserve closedness near the respective closures. The element
+$Y_*$ of least norm is the orthogonal projection of $B_\Phi$
+onto $\mathcal C(G)$ and
+\[
+       \norm{Y}_{L^2(G)}^2=\norm{Y_*}_{L^2(G)}^2+\norm{Y-Y_*}_{L^2(G)}^2
+                         \qquad(Y\text{ in }\eqref{eq:affine}).
+\]
+The minimizer is curl free in distributions by the definition
+of $\mathcal C(G)$. Gradient tests give zero divergence and
+the transported normal flux. In particular its normal field at
+the wall equals the equilibrium normal field there. At the
+identity lift $B_2$ itself is the minimizer by the closed
+extension used in Lemma~\ref{lem:calibration}.
+
+This prescription is independent of the interior of the lift
+for all sufficiently small $C^1$ lifts agreeing on the outer
+sheet and equal to the identity near the wall. Indeed the
+straight interpolation between two such lifts consists of
+diffeomorphisms. Each maps the gap onto $G$ because its two
+boundary maps are fixed. Pulling back a closed test at the two
+ends gives a difference $\dd h$ by the homotopy formula, with
+$h=0$ at the wall and on the sheet. Thus the transported
+pairings with $B_2$ agree. This explains the fixed-flux convention
+when a nonzero initial field crosses the conductor.
+
+For example, the theorem gives a bound on the mass density in
+the \emph{moved} cells. Put
+\[
+ R=\cE-\cE_0-\frac12D(f)-\frac1{4C}\cH(f)-\norm{Y_2-Y_*}_2^2 .
+\]
+Apply Theorem~\ref{thm:finite} with the minimizing vacuum
+field and use the orthogonal splitting. Then $R\ge T$ and
+\begin{equation}\label{eq:density}
+      \mu q\left(\sum_{i=0}^1\int_{\Phi(\Omega_i)}
+                        |d_i-1|\,\dd y\right)^2\le 2|W|R .
+\end{equation}
+Indeed for $d\ge0$,
+\[
+     \frac{d^\gamma-1-\gamma(d-1)}{\gamma-1}
+                                 \ge(\sqrt d-1)^2 .
+\]
+Subtract the right side, multiply by $\gamma-1$ and factor
+out $\sqrt d$. The remaining inequality is the tangent
+inequality for $s^{2\gamma-1}$ at $s=1$ with $s=\sqrt d$.
+Thus $T$ dominates $2\mu q$ times the sum of the integrals
+of $(\sqrt{d_i}-1)^2$ in the moved cells. Factor
+$d_i-1=(\sqrt{d_i}-1)(\sqrt{d_i}+1)$ and use Cauchy--Schwarz.
+The sum of the integrals of $(\sqrt{d_i}+1)^2$ is at most
+$4|W|$ by \eqref{eq:mass}. This proves \eqref{eq:density}.
+
+The minimum is local in a specified topology on the surfaces.
+The energy estimate itself only controls a half derivative of
+the heights. In two surface dimensions this does not control
+even their maximum. Consequently the minimum alone does not
+show that an evolving plasma stays in the graph neighbourhood.

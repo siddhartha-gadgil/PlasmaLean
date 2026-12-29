@@ -1,0 +1,280 @@
+\section{The question and the results}\label{sec:intro}
+
+Here is a difficulty with using a magnetic field to hold a plasma
+away from a wall. Imagine a surface across which the pressure drops.
+If the field is tangent to the surface on both sides, the drop in
+pressure must be made up by a rise in magnetic pressure. There must
+then be an electric current in the surface. What if we want the
+total current going the long way round a toroidal plasma to be zero?
+
+One could try to arrange for the current to go one way on part of
+the torus and the other way on the rest. There is a price. Consider
+a meridian, the short way round the tube. The difference of the two
+circulations of the field on this curve measures the net toroidal
+current. If the difference vanishes for every meridian, can the
+fields on the two sides point in different directions everywhere?
+These two directions will be needed to control the motion of the
+surface.
+
+We use \emph{two} pressure drops. We put a small current on the
+first surface and the return current on the second. The field
+between them must now satisfy two conditions on each surface. It
+must be tangent, and its length there must be just right. Moreover,
+at the second surface it must be possible to continue with a field
+of zero meridional circulation. There is one more difficulty. In
+the usual construction one closes off a vacuum field by another
+current sheet. Can we do it with finitely many coils, leaving gaps
+between them?
+
+Figure~\ref{fig:section} shows the configuration. There are four
+distinguished tori inside the wall. Only two carry current. The
+other two are there to answer a different question. Can field lines
+wind round the tube as they go the long way round, even in a region
+where a meridian detects no current at all?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth,
+    endpoint/.style={circle,fill=inkblue,inner sep=1.1pt}]
+  \begin{scope}[rotate=11]
+    \fill[inkblue!5] (0,0) ellipse (3.03 and 2.63);
+    \draw[inkblue,very thick] (0,0) ellipse (3.03 and 2.63);
+    \filldraw[fill=rust!10,draw=rust,thick]
+        (-.05,.04) ellipse (2.52 and 2.08);
+    \filldraw[fill=white,draw=rust,thick]
+        (-.15,.04) ellipse (1.93 and 1.52);
+    \draw[pine,thick,dashed] (-.21,0) ellipse (1.32 and 1.01);
+    \draw[pine,thick,dashed] (-.2,0) ellipse (.78 and .59);
+    \fill (-.19,.11) circle (1.25pt);
+    \node at (-.19,-.21) {$p$};
+    \node at (-2.33,.12) {$q$};
+    \node at (-2.79,.46) {$0$};
+    \coordinate (wall) at ({3.03*cos(80)},{2.63*sin(80)});
+    \coordinate (second) at ({-.05+2.52*cos(37)},{.04+2.08*sin(37)});
+    \coordinate (first) at ({-.15+1.93*cos(18)},{.04+1.52*sin(18)});
+    \coordinate (toriout) at ({-.21+1.32*cos(27)},{-1.01*sin(27)});
+    \coordinate (toriin) at ({-.2+.78*cos(29)},{-.59*sin(29)});
+  \end{scope}
+  \draw[inkblue] (wall) node[endpoint]{} -- (2.75,2.66) -- (3.66,2.27);
+  \node[anchor=west] at (3.68,2.27) {Fixed conducting wall $\partial W$};
+  \draw[inkblue] (second) node[endpoint]{} -- (3.66,1.35);
+  \node[anchor=west] at (3.68,1.35) {Outer sheet $\Sigma_2$, current $-I$};
+  \draw[inkblue] (first) node[endpoint]{} -- (3.66,.43);
+  \node[anchor=west] at (3.68,.43) {Inner sheet $\Sigma_1$, current $I$};
+  \draw[inkblue] (toriout) node[endpoint]{} -- (3.66,-.49);
+  \draw[inkblue] (toriin) node[endpoint]{} -- (2.27,-.95) -- (3.66,-.49);
+  \node[anchor=west] at (3.68,-.49) {Two irrational magnetic tori};
+  \draw[inkblue] (1.53,-1.86) node[endpoint]{} -- (3.66,-1.49);
+  \node[anchor=west] at (3.68,-1.49) {Vacuum gap};
+  \node[anchor=west,align=left] at (3.68,-2.35)
+    {The coils lie outside the wall.};
+\end{tikzpicture}
+\caption{A schematic meridional section. The labels $p,q,0$ are the
+pressures. The dot represents a point of the reference circle.
+Both gaps have been exaggerated.}\label{fig:section}
+\end{figure}
+
+\subsection{The equilibrium}
+
+Write $\T=\R/(2\pi\Z)$. We take the reference circle to have radius
+one in the plane $z=0$ and use cylindrical coordinates $(R,\ph,z)$.
+A meridian has fixed $\ph$ and goes once round the cross-section.
+We orient such curves consistently from one torus to the next. A
+longitude runs once round the long way. In the tube
+$(R-1)^2+z^2<1$, away from the reference circle, we measure the
+poloidal angle by $\arg(R-1+\ii z)$. The mean increase of a lift of
+this angle divided by the increase in azimuth along a field line is
+its \emph{rotational transform} $\iota$. We shall have coordinates in
+which the limit is immediate.
+
+Let $D_1,D_2$ be open solid tori with $\overline D_1\subset D_2$.
+Write $\Sigma_j=\partial D_j$, with normal $n_j$ pointing out of
+$D_j$. Put
+\[
+ \Omega_0=D_1,\qquad \Omega_1=D_2\setminus\overline D_1,\qquad
+ \Omega_2=W\setminus\overline D_2,
+\]
+where $W$ is the interior of the vessel. The three pressures are
+$p_0=p$, $p_1=q$, $p_2=0$. Denote the fields by $B_i$. In the
+equilibrium the exterior field $B_2$ continues past the wall.
+Throughout the paper a \emph{vacuum field} means a field with zero
+curl and zero divergence. In particular, such a field can occur
+in a plasma of constant positive pressure.
+
+For permeability $\mu>0$ the equilibrium equations away from the
+coils, in the sense of distributions, are
+\begin{equation}\label{eq:stress}
+ \dv B=0,\qquad
+ \dv\left[\mu^{-1}B\otimes B-
+       \left(P+\frac{|B|^2}{2\mu}\right)\Id\right]=0 .
+\end{equation}
+Here $B$ and $P$ are the piecewise field and pressure. If each
+regional field is vacuum, and both traces are tangent to each
+$\Sigma_j$, the only remaining equations are
+\begin{equation}\label{eq:jumps}
+ |B_j|^2-|B_{j-1}|^2=2\mu(p_{j-1}-p_j)\quad\text{on }\Sigma_j .
+\end{equation}
+Indeed the normal component of $B$ vanishes there and the normal
+traction of the displayed tensor is minus the total pressure times
+the normal. This proves the assertion by integration by parts.
+The sheet current density is $n_j\times(B_j-B_{j-1})/\mu$.
+The signed \emph{net toroidal current} is the jump, outside minus
+inside, of the meridional circulation divided by $\mu$, with the
+positive toroidal direction determined by the measuring loop.
+
+Here is the obstruction in the first question. On a single torus
+let $\alpha,\beta$ be the restrictions of the two closed field
+one-forms. The inner meridional period is zero by Stokes' theorem
+in the solid torus. If the net current vanishes, the outer period
+is zero as well. Both forms are then multiples of $\dd\ph$ modulo
+exact forms, whence
+\[
+                      \int_{\T^2}\alpha\wedge\beta=0 .
+\]
+If the two traces were independent everywhere the integrand would
+have constant strict sign. It is precisely the period of the field
+in the annulus which removes this obstruction.
+
+\begin{theorem}[Finite coils and a fixed wall]\label{thm:main}
+Prescribe
+\[
+           \mu>0,\qquad p>q>0,\qquad \tau>0,\qquad b>0 .
+\]
+There is a finite nonempty list of circles in $\R^3$. For each
+sufficiently small common radius $\rho>0$ there are signed coil
+currents, two pressure surfaces and a fixed perfectly conducting
+wall with the following properties.
+\begin{enumerate}
+\item The closed $\rho$-tubes about the circles are disjoint and
+miss $\overline W$. On each tube the current density is
+$C e_\phi/r$ in cylindrical coordinates about its own axis,
+with $C$ constant on that tube. The current is bounded,
+distributionally solenoidal and nonzero on a set of positive
+volume.
+\item There is a solution of \eqref{eq:stress} on the complement
+of these tubes with pressures $p,q,0$. The pressure surfaces are
+at least $C^{15}$. The three regional fields are vacuum away
+from the tubes and have one-sided $C^1$ traces up to the sheets.
+The two tangential fields form a frame at every point of each
+sheet. The net sheet currents are $I,-I$, with $0<|I|<\tau$.
+The exterior field is the Biot--Savart field of the windings
+plus a single-valued harmonic gradient of finite energy. The
+volume ratio
+\begin{equation}\label{eq:beta}
+                 \beta=\frac{2\mu\int_{D_2}P\,\dd x}
+                                   {\int_{D_2}|B|^2\,\dd x}
+\end{equation}
+is finite and strictly positive.
+\item Inside $D_1$ there are two real analytic magnetic tori
+bounding solid tori $U_1,U_2$ with
+$\overline U_1\subset U_2$ and $\overline U_2\subset D_1$.
+The meridional circulation vanishes on each at every azimuth.
+Each transform is irrational and satisfies $|\iota|\ge1/3$.
+The strength of the field in $D_1$ varies under rotations about
+the vertical axis.
+\item The vessel is the open $a$-neighbourhood of the closed
+\emph{reference} outer solid torus, with $0<a<b$. The corrected
+plasma satisfies $\overline D_2\subset W$. For this equilibrium
+with this wall the ideal potential energy has the finite
+normal-graph minimum of Theorem~\ref{thm:finite} for every
+$\gamma>1$. For every two positive constant mass densities
+and every $\gamma>0$ the unforced linearized evolution satisfies
+Theorem~\ref{thm:flow} for all real times.
+\end{enumerate}
+\end{theorem}
+
+The parameters in this theorem concern a configuration in fixed
+units. There is no lower bound here on coil thickness, clearance,
+pressure-surface separation or $\beta$ uniform in the prescribed
+data. The constant $b$ bounds a reference offset. The new outer
+surface can move when the coils are installed. The wall stays put.
+The equilibrium may have nonzero normal field through the wall.
+The conducting boundary condition fixes that flux at its initial
+value during an ideal perturbation. The wall carries no equilibrium
+sheet in \eqref{eq:stress}.
+
+\subsection{What the energy controls}
+
+Write $f_1,f_2$ for the normal displacements of the two pressure
+surfaces. In the finite problem we require continuous periodic
+heights with
+\[
+ r_7<\infty,\qquad r_4\ \text{sufficiently small},\qquad
+ r_s=\sum_{j=1}^2\sum_{k\in\Z^2}
+      (1+|k_1|+|k_2|)^s|\widehat f_j(k)|
+\]
+in the labels fixed below. Both fields and both densities can
+change. The admissible class includes independent material motions
+of the two plasma regions, subject to the flux conditions in
+Section~\ref{sec:finite}. A change of shape costs at least a
+positive constant times
+$\sum_j\norm{f_j}_{H^{1/2}}^2$. There is also a positive cost
+for compression. No smallness assumption on an interior magnetic
+increment is needed.
+
+For the linearized equations a displacement in each plasma region
+and an initial velocity determine the evolution. The displacements
+must have the same normal component on the common surface.
+Tangential slip is free. The conserved energy bounds the velocity,
+the three magnetic variations and both pressure variations in
+$L^2$, as well as the two heights in $H^{1/2}$. The full
+displacement may grow linearly in time. We give an example in
+Section~\ref{sec:flow}. These are results about a variational
+problem and a linear evolution. Global nonlinear ideal evolution
+with moving sheets remains open here.
+
+\subsection{Related results and plan of the proof}
+
+Enciso, Luque and Peralta-Salas \cite{ELP} constructed equilibria
+with piecewise constant pressure by gluing fields across invariant
+tori. Their free-boundary construction uses an external surface
+current. We use their idea of solving a Hamilton--Jacobi equation
+on a torus and continuing the trace by analytic Cauchy data. Here
+both regional plasma fields are curl free. The additional problem
+is to prescribe two pressure drops, choose two periods so the
+currents cancel, and keep an angle between the fields on each
+surface. In Section~\ref{sec:reference} we state the precise
+analytic construction we use from \Proj{} \cite{PL} and explain
+the selection of the periods. It leaves the distance between the
+surfaces free to be made very small.
+
+The role of imposed currents in free-boundary equilibria was also
+studied by Constantin, Drivas and Ginsberg \cite{CDG}, including
+the use of current sheets in two dimensions. For approximation
+of harmonic fields by surface currents see Gerner \cite{Gerner}.
+For a passage from surface currents to wires in the study of
+magnetic lines see Enciso and Peralta-Salas \cite{EPS}. Field
+approximation by itself leaves an error in \eqref{eq:jumps}.
+In Section~\ref{sec:coils} we let both surfaces move. Once the
+two traces span each tangent plane, the linearized pressure
+equations constitute an elliptic system. We show that circular
+coils and a single change of the middle field detect its entire
+cokernel. This leads to exact equations with volume currents.
+The invariant tori in the core are recovered by a separate
+argument on two smaller annuli of a section.
+
+Our starting point for stability is the ideal energy principle
+of Bernstein, Frieman, Kruskal and Kulsrud \cite{BFKK}. For
+the treatment of multiple interfaces in ideal and relaxed
+plasmas see Mills, Hole and Dewar \cite{MHD}. We use ideal
+motions in both plasma regions. Non-collinearity of the fields
+also enters the local existence theory of Secchi and Trakhinin
+\cite{ST} for a plasma--vacuum interface. In our problem it
+provides a half-order estimate for the heights, with an error
+proportional to their $L^2$ norm. The problem is to make the
+coefficient of that error small enough compared with the
+restoring energy, even on the lowest modes.
+
+Here the order in which we choose the distances matters. First
+fix the field in the annulus near the inner sheet. Bring the
+outer sheet close. Only then fix the exterior field and bring
+the wall close to the outer sheet. Finally make the coil
+approximation. The two compactness arguments in
+Section~\ref{sec:wall} explain why this works even when the
+frequencies on the pressure surfaces change. In
+Section~\ref{sec:finite} a cubic interpolation estimate turns
+the linear trace bound into an inequality for finite changes.
+Section~\ref{sec:flow} identifies the quadratic form along
+material paths and constructs the global linear evolution.
+Section~\ref{sec:proofs} gives the proof references and the
+scope of the formal verification.

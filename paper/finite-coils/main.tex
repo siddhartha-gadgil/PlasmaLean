@@ -1,0 +1,121 @@
+% Working source. Run latexmk -pdf main.tex in this directory.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,enumitem,microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=242mm,centering,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{xcolor,xurl,tikz,needspace}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{inkblue}{RGB}{25,60,103}
+\definecolor{rust}{RGB}{144,62,36}
+\definecolor{pine}{RGB}{29,100,94}
+\usepackage[colorlinks,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  bookmarksnumbered=true,pdfencoding=auto,psdextra,
+  pdfauthor={Siddhartha Gadgil and Vamsi Pritham Pingali},
+  pdftitle={An ideal energy minimum for a plasma with finitely many circular coils}]{hyperref}
+\urlstyle{tt}
+\input glyphtounicode
+\pdfgentounicode=1
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pa}{\partial}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ph}{\varphi}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\as}{\mathop{\rm dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nom}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\Proj}{\mbox{\textsc{PlasmaLean}}}
+\newcommand{\repo}{https://github.com/siddhartha-gadgil/PlasmaLean}
+\newcommand{\proofrev}{aece0a36464f13e48964784839fb085b25371449}
+\newcommand{\paperrev}{99291fb00b251da79b59c5e0668d4c149f3139ad}
+\newcommand{\src}[2]{\href{\repo/blob/\proofrev/PlasmaLean/Design/Circular#1.lean}{#2}}
+\newcommand{\ms}[2]{\href{\repo/blob/\paperrev/paper/#1.tex}{#2}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\jot}{4pt}
+\setlength{\parindent}{15pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\title[An ideal energy minimum with circular coils]{An ideal energy minimum for a plasma\\ with finitely many circular coils}
+\author{Siddhartha Gadgil}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India, and Emergence Research, Bangalore, India}
+\email{gadgil@iisc.ac.in}
+\author{Vamsi Pritham Pingali}
+\address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India}
+\email{vamsipingali@iisc.ac.in}
+\subjclass[2020]{Primary 76W05, 35Q35. Secondary 35R35, 37J40, 78A30, 68V20}
+\keywords{Ideal magnetohydrodynamics, stellarators, current sheets, vacuum fields, free boundaries, energy principle, formal verification}
+\thanks{AI-assisted working draft for author review. Independent mathematical review is pending.
+See Section~\ref{sec:proofs} for the use of AI and the scope of formal verification.}
+\date{}
+\begin{document}
+\begin{abstract}
+Can finitely many coils sustain a toroidal plasma with a pressure
+drop, no net toroidal plasma current and a restoring force when
+the pressure surfaces move?
+
+We construct a weak equilibrium with two prescribed positive
+pressures. The current in the plasma is carried by two sheets.
+Their net toroidal currents are opposite, nonzero and as small as
+we please. The external currents flow in disjoint tubes of positive
+thickness about circles. In the core there are two strictly nested
+analytic magnetic tori. On each, the field lines wind irrationally
+round the torus.
+
+We put a fixed perfectly conducting wall close to the plasma.
+With the fluxes fixed we prove a local minimum of the exact
+potential energy for finite normal graphs of both sheets. The
+unforced linearized ideal equations have a unique global evolution
+for every initial displacement of finite energy and every square
+integrable initial velocity. The energy controls a half derivative
+of each normal displacement. It allows tangential slip and does
+not bound the full displacement for all time.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{reference}
+\input{coil-correction}
+\input{wall}
+\input{finite}
+\input{evolution}
+\input{proofs}
+\input{references}
+\end{document}

@@ -1,0 +1,395 @@
+\section{The unforced linearized equations}\label{sec:flow}
+
+We first compute the quadratic form along actual ideal motions.
+It is important to allow the fluid on the two sides of the
+internal sheet to slide. Imposing a single displacement field
+on the entire plasma would impose a condition on the tangential
+traces which the energy principle does not require.
+
+\subsection{The linear vacuum response}
+
+Let $\cD$ be the vector space of pairs $\xi=(\xi_0,\xi_1)$
+of restrictions of ambient $C^1$ vector fields with
+\[
+   \xi_0\cdot n_1=\xi_1\cdot n_1=f_1\quad\text{on }\Sigma_1,
+   \qquad \xi_1\cdot n_2=f_2\quad\text{on }\Sigma_2 .
+\]
+For $i=0,1$ set
+\begin{equation}\label{eq:kinematics}
+ Q_i(\xi)=\curl(\xi_i\times B_i),\qquad
+          \delta p_i(\xi)=-\gamma p_i\dv\xi_i .
+\end{equation}
+In $\Omega_2$ use a lift $V$ with $V\cdot n_2=f_2$ on
+$\Sigma_2$ and $V=0$ near the wall. Let $\Pi$ be orthogonal
+projection onto the space $\mathcal C(\Omega_2)$ of
+Section~\ref{sec:vacuum}. Set
+\begin{equation}\label{eq:projection}
+           Q_2(\xi)=\Pi\curl(V\times B_2).
+\end{equation}
+The projection preserves every pairing in \eqref{eq:flux}.
+The difference of two unprojected lifts has zero such pairings,
+so the result depends only on $f_2$. It is the unique
+least-norm response. Using a bounded $H^1$ lifting of $f_2 n_2$
+with zero trace on the wall gives
+$\norm{Q_2(\xi)}_2\le C\norm{f_2}_{H^{1/2}}$, by the same
+integration by parts, first for smooth data and then by
+continuity.
+
+Define the symmetric bilinear form $a$ by polarization of
+\begin{equation}\label{eq:form}
+ a(\xi,\xi)=\frac1\mu\left(\sum_{i=0}^2\norm{Q_i(\xi)}_2^2+
+                \sum_{j=1}^2\int_{\Sigma_j}k_j f_j^2\,\dd S\right)
+         +\gamma\sum_{i=0}^1p_i\norm{\dv\xi_i}_2^2 .
+\end{equation}
+For $\gamma\ge0$ the estimates of Proposition~\ref{prop:gap}
+give
+\begin{equation}\label{eq:formlower}
+ \begin{aligned}
+ a(\xi,\xi)&\ge
+       \frac1\mu\left(\frac12\sum_{i=0}^2\norm{Q_i(\xi)}_2^2+D(f)\right)
+                      +\gamma\sum_{i=0}^1 p_i\norm{\dv\xi_i}_2^2,\\
+ \cH(f)&\le C\sum_{i=0}^2\norm{Q_i(\xi)}_2^2 .
+ \end{aligned}
+\end{equation}
+
+\subsection{Is this the second variation of the physical energy?}
+
+\begin{proposition}\label{prop:path}
+For every pair of ambient $C^2$ displacements in $\cD$ there
+is a two-sided path of configurations with these material
+velocities at zero, both plasma fluxes frozen and the vacuum
+field of least energy at the prescribed fluxes. Along this
+one path, for every $\gamma>1$, the physical potential energy
+$\mathcal P=\cE/(2\mu)$ satisfies
+\begin{equation}\label{eq:path}
+        \lim_{s\to0}\frac{2(\mathcal P(s)-\mathcal P(0))}{s^2}
+                                                      =a(\xi,\xi).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose an ambient $C^2$ vector field $V$ equal to $\xi_1$ on
+a neighbourhood of the closed plasma and vanishing near and
+outside the wall. Put $\Phi_s=\Id+sV$. Cut off $\xi_0-V$
+outside a neighbourhood of the closed core and let $T_s$ be
+the flow of the resulting vector field. The field is tangent
+to $\Sigma_1$, so uniqueness
+of the ordinary differential equation gives
+$T_s(\Omega_0)=\Omega_0$. Take the material maps
+$\Phi_s\circ T_s$ in the core and $\Phi_s$ in the annulus.
+The domains fit together and the initial velocities are as
+claimed. In the vacuum use the minimum of
+\eqref{eq:affine} for $\Phi_s$.
+
+For either material map $F_s$ with initial derivative $\xi_i$,
+Taylor expansion through first order in $C^1$ and
+\eqref{eq:material} give, uniformly on the reference cell,
+\begin{align*}
+  Y_i(F_s x)-\overline B_i(F_s x)&=sQ_i(\xi)(x)+o(s),\\
+  d_i(F_s x)-1&=-s\dv\xi_i(x)+o(s).
+\end{align*}
+Thus the plasma part of $\mathcal R/s^2$ in
+Lemma~\ref{lem:calibration} tends to the sum of the two
+squared magnetic norms. The thermal term $T/s^2$ tends to
+$\mu\gamma\sum_i p_i\norm{\dv\xi_i}_2^2$ by the scalar
+Taylor formula at one. The fixed pairings hold along the
+path by Proposition~\ref{prop:slip} or directly by homotopy.
+
+Although $\Phi_s$ need not move a surface point in its normal
+direction, the image surface is a normal graph of height
+$sf_j+o(s)$ uniformly. Indeed nearest-point projection composed
+with $\Phi_s$ on the surface is a diffeomorphism close to the
+identity, and the derivative of signed distance is $n_j$ at
+the surface. Formula \eqref{eq:curvexp}, which uses only the
+two images, therefore gives the curvature term after division
+by $s^2$.
+
+It remains to identify the contribution of the actual minimizing
+vacuum. Write $B=B_2$, $q_V=\curl(V\times B)$ and
+$\mathcal N=\ker\Pi$. On pulling the field back as a flux,
+the problem is to minimize the norm with weight
+\[
+          A_s=\frac{D\Phi_s^\top D\Phi_s}{\det D\Phi_s}
+\]
+on $B+\mathcal N$. Since $B\in\mathcal C(\Omega_2)$ the
+minimizer is $B+u_s$, where $u_s\in\mathcal N$ solves
+$(I-\Pi)A_s(B+u_s)=0$. Here
+\[
+     A_s=I+s\big(DV^\top+DV-(\dv V)I\big)+O(s^2)
+\]
+in operator norm. On $\mathcal N$ the compressed operator is
+therefore invertible for small $s$. Using $DB=DB^\top$ gives
+\[
+       A'_0 B=q_V+\nabla(B\cdot V),\qquad
+       u_s=-s(I-\Pi)q_V+o(s)\quad\text{in }L^2 .
+\]
+The gradient is orthogonal to $\mathcal N$. After transport
+to the moved gap the discrepancy from
+$\overline B(\Phi_s x)$ is
+$u_s+s q_V+o(s)=s\Pi q_V+o(s)$ in $L^2$ on the original
+gap. Hence the last contribution to $\mathcal R/s^2$ is
+$\norm{Q_2(\xi)}_2^2$ in the limit. Adding and dividing by
+$\mu$ proves \eqref{eq:path}. This argument computes the
+two-sided limit without assuming a differentiable family of
+classical vacuum minimizers.
+\end{proof}
+
+\subsection{The form domain}
+
+Let $\rho_0,\rho_1>0$ be arbitrary constants and let $\cM$ be
+the mass Hilbert space of pairs of square integrable plasma
+vector fields, with inner product
+\[
+       (\xi,\eta)_{\cM}=
+          \sum_{i=0}^1\rho_i\int_{\Omega_i}\xi_i\cdot\eta_i\,\dd x .
+\]
+For the remainder of this section $\gamma>0$ is arbitrary.
+The form \eqref{eq:form} is defined for this full range,
+including the values at which we have made no assertion about a
+finite pressure law. Define $\cV$ by completing $\cD$ with
+the norm
+\begin{equation}\label{eq:shift}
+                 \norm{\xi}_{\cV}^2
+                    =\norm{\xi}_{\cM}^2+a(\xi,\xi).
+\end{equation}
+
+\begin{lemma}\label{lem:closable}
+The completion embeds continuously, injectively and densely
+in $\cM$. The form, all three magnetic variations, the two
+divergences and the two heights extend continuously to
+$\cV$. The heights coincide with the normal traces of those
+displacements.
+\end{lemma}
+
+\begin{proof}
+Interior tests are dense in the mass space. The bounds
+\eqref{eq:formlower} extend each indicated quantity first to
+the abstract completion. Suppose a Cauchy sequence for
+\eqref{eq:shift} tends to zero in $\cM$. The two plasma
+magnetic variations and divergences tend to zero in
+distributions by \eqref{eq:kinematics}, hence their strong
+$L^2$ limits are zero. The normal trace is continuous
+from $H(\dv)$ to $H^{-1/2}$ by Green's formula with a
+bounded $H^1$ trace lifting. Consequently the two heights
+converge to zero in $H^{-1/2}$, and their $H^{1/2}$ limits
+are zero. The vacuum field tends to zero by the boundedness
+of \eqref{eq:projection}. The entire expression
+\eqref{eq:shift} tends to zero. This proves injectivity and
+also identifies the traces for any convergent sequence.
+\end{proof}
+
+One can also recognize the domain without a completion.
+
+\begin{proposition}\label{prop:domain}
+A pair $\xi\in\cM$ belongs to $\cV$ precisely when for $i=0,1$
+\[
+        \dv\xi_i,\ \curl(\xi_i\times B_i)\in L^2(\Omega_i)
+\]
+in distributions and the two normal heights lie in $H^{1/2}$,
+with traces agreeing across $\Sigma_1$ in the common direction
+$n_1$. There is no tangential matching condition.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:closable}. For sufficiency,
+lift the normal vector data $f_j n_j$ into the adjacent
+plasma regions by bounded $H^1$ trace liftings. These lifts
+are limits in $H^1$ of admissible $C^1$ pairs. Indeed approximate
+the $f_j$ in $H^{1/2}$ by smooth functions in the labels.
+For each approximation the lifted field differs from a smooth
+enough collar extension by an $H^1_0$ field, which can be
+approximated by compactly supported smooth fields. The same
+collar vector can be used on both sides of the inner sheet.
+Subtracting the lifts leaves two separate problems with zero
+normal trace. The identity for $q_i$ in Section~\ref{sec:wall}
+shows that the remaining graph norms are equivalent to those
+for the two operators $\dv$ and $B_i\cdot\nabla$.
+
+Use a partition of unity and flatten a boundary patch to
+$y_3=0$, with the region in $y_3>0$. Let $u,b$ be the
+contravariant components of the localized displacement and
+the background field. We have $\dv_y u,b\cdot\nabla_y u\in L^2$.
+The volume density in the divergence and the change of frame in
+the directional derivative only add zeroth order terms.
+The normal trace of $u$ is zero by change of variables in
+Green's formula, and $b_3=0$ on the boundary. Reflect the
+first two components of both fields evenly and the third oddly.
+The reflected $b$ is Lipschitz. The divergence of the extended
+$u$ belongs to $L^2$ by the zero trace. Its derivative along
+$b$ also belongs to $L^2$ across the face. To verify this,
+cut a test off in $|y_3|<h$, with transition in
+$h<|y_3|<2h$. The derivative of the cutoff along $b$ is
+uniformly bounded since $b_3=O(|y_3|)$, so the error tends
+to zero by local integrability of $u$.
+
+Convolve $u$ with a smooth radial approximate identity
+$\eta_\epsilon$. This preserves parity and zero normal trace
+and commutes with divergence. Componentwise the commutator
+for the directional derivative is
+\[
+ \int (b(y)-b(z))\cdot\nabla\eta_\epsilon(y-z)u(z)\,\dd z
+       +\int\eta_\epsilon(y-z)\dv b(z)\,u(z)\,\dd z .
+\]
+Its $L^2$ operator norm is uniformly bounded by Young's
+inequality, since $\norm{|y|\nabla\eta_\epsilon}_1$ is
+independent of $\epsilon$. It tends to zero on smooth inputs
+by direct convergence of both differentiated terms, hence
+on $L^2$ by density. We may cut $b$ off beyond the support
+of the localized patch. The same convolution works in interior
+charts. Transforming back and summing gives admissible ambient
+approximants, with convergence in both graph norms and of the
+normal traces in $H^{1/2}$. By \eqref{eq:projection} this
+suffices for convergence in \eqref{eq:shift}.
+\end{proof}
+
+\subsection{The evolution for all time}
+
+\begin{theorem}[Linear ideal evolution]\label{thm:flow}
+For each $(\xi^0,v^0)\in\cV\times\cM$ there is a unique
+\[
+             \xi\in C(\R;\cV)\cap C^1(\R;\cM)
+\]
+with those initial values, satisfying for every $\eta\in\cV$
+\begin{equation}\label{eq:weak}
+       \frac{\dd^2}{\dd t^2}(\xi,\eta)_{\cM}+a(\xi,\eta)=0
+\end{equation}
+in distributions in time. The solutions form a strongly
+continuous group. Put $v=\dot\xi$ and
+$E(t)=\norm v_{\cM}^2+a(\xi,\xi)$, twice the linear energy.
+For all $t\in\R$,
+\begin{equation}\label{eq:observables}
+ \begin{aligned}
+  E(t)&=E(0),\\
+  \norm v_{\cM}^2+\frac1{2\mu}\sum_{i=0}^2\norm{Q_i(\xi)}_2^2
+             +\sum_{i=0}^1\frac{\norm{\delta p_i(\xi)}_2^2}{\gamma p_i}
+           &\le E(0),\\
+       \cH(f)&\le 2C\mu\big(E(0)-\norm v_{\cM}^2\big).
+ \end{aligned}
+\end{equation}
+In particular every observable displayed here and both physical
+$H^{1/2}$ normal traces have uniform bounds in time.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:closable} and \eqref{eq:shift}, $a$ is a
+densely defined closed nonnegative form on $\cM$. Let $A$
+be its nonnegative self-adjoint operator, so that
+$\cV=D(A^{1/2})$ and
+$a(\xi,\eta)=(A^{1/2}\xi,A^{1/2}\eta)_{\cM}$ by the
+representation theorem for closed forms \cite{Kato}. One may
+complexify for the spectral calculus and restrict to real data.
+With $L=A^{1/2}$ set
+\begin{align*}
+ \xi(t)&=\cos(tL)\xi^0+S_t(L)v^0,\qquad
+ S_t(r)=
+    \begin{cases}\sin(tr)/r&r>0,\\ t&r=0,\end{cases}\\
+ v(t)&=-\sin(tL)L\xi^0+\cos(tL)v^0 .
+\end{align*}
+The bounds $|S_t(r)|\le |t|$ and $|rS_t(r)|\le1$ give
+the asserted spaces and continuity by dominated convergence.
+On every bounded spectral interval the formulas solve the
+ordinary differential equation and conserve
+$\norm v_{\cM}^2+\norm{L\xi}_{\cM}^2$ by the two-dimensional
+rotation identity in the variables $(L\xi,v)$. Taking the
+spectral cutoff to infinity gives \eqref{eq:weak} and energy
+conservation. Conversely test \eqref{eq:weak} against vectors
+in the spectral subspace $0\le L\le n$. The projected equation
+is an ordinary differential equation with bounded operator
+coefficient and a continuous right side. Its unique solution
+is the projected formula. Letting $n$ increase gives uniqueness.
+Time translation yields the group law. The other inequalities
+are \eqref{eq:formlower}. They hold also for differences of
+solutions by linearity.
+\end{proof}
+
+\lead{The generator.}
+On $\cV\times\cM$ the infinitesimal generator is
+\begin{align*}
+ \mathcal G(\xi,v)&=(v,-A\xi),\qquad D(\mathcal G)=D(A)\times\cV,\\
+ D(A)&=\{\xi\in\cV:\exists w\in\cM\ \forall\eta\in\cV,\
+                               a(\xi,\eta)=(w,\eta)_{\cM}\}.
+\end{align*}
+In the last formula $A\xi=w$. Indeed for such data differentiation
+of the spectral formulas converges in $\cV\times\cM$ by dominated
+convergence. Conversely a strong derivative at zero has first
+component $v$, which must then be in $\cV$. Testing the derivative
+of the velocity against $\eta\in\cV$ in \eqref{eq:weak} gives
+$a(\xi,\eta)=-(\dot v(0),\eta)_{\cM}$, as the right hand side of
+the scalar evolution equation is continuous. This proves the
+domain assertion.
+
+The mass norm of displacement is bounded on finite intervals by
+$\norm{\xi^0}_{\cM}+|t|\sqrt{E(0)}$. The linear growth can
+occur. Set $\xi^0=0$ and take $v^0=B_0$ in the core and zero
+in the annulus. The normal components match and all strains
+vanish, since $\dv B_0=0$ and $B_0\times B_0=0$.
+Hence $a(v^0,\eta)=0$ for every $\eta$ and $\xi(t)=t v^0$
+solves \eqref{eq:weak}. Both surfaces stay fixed. This neutral
+motion explains the mass term in the domain norm.
+
+Theorem~\ref{thm:finite} and Theorem~\ref{thm:flow} used only
+the single equilibrium selected at the end of
+Section~\ref{sec:wall}. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\subsection{What equations act at the sheets?}
+
+For completeness we identify the pressure conditions contained
+in the weak equation. Set $\delta p_2=0$ and
+\[
+       P_i'=\delta p_i+\mu^{-1}B_i\cdot Q_i .
+\]
+For smooth solutions the plasma equations are
+\begin{equation}\label{eq:momentum}
+       \rho_i\ddot\xi_i=-\nabla\delta p_i
+                           +\mu^{-1}(\curl Q_i)\times B_i
+                        \qquad (i=0,1).
+\end{equation}
+In the gap the right side vanishes by the vacuum equation.
+At the two interfaces the condition is
+\begin{equation}\label{eq:traction}
+ P'_{j-1}-\mu^{-1}\II_j(B_{j-1},B_{j-1}) f_j
+       =P'_j-\mu^{-1}\II_j(B_j,B_j) f_j .
+\end{equation}
+It is equality of total pressure evaluated at the moving
+surface, by the normal derivative computed in
+Section~\ref{sec:shape}. The magnetic boundary conditions are
+\eqref{eq:normal} together with the closed-form constraints.
+
+To see this directly let $\eta\in\cD$ have heights $h_j$
+and extend its outer displacement to a vacuum test $\eta_2$
+vanishing near the wall. In pairing with $Q_2$ we may omit
+the projection on the test side in \eqref{eq:projection}.
+Put
+\[
+ T_i=\mu^{-1}Q_i\otimes B_i-P_i'\Id,\qquad
+ b_i=\mu^{-1}(Q_i\cdot\nabla)B_i .
+\]
+Expansion of $q_i(\eta_i)$, using symmetry of $DB_i$, gives
+\[
+ a(\xi,\eta)=\sum_i\int_{\Omega_i}
+         (T_i:D\eta_i-b_i\cdot\eta_i)\,\dd x+
+            \mu^{-1}\sum_j\int_{\Sigma_j}k_j f_j h_j\,\dd S .
+\]
+Taking row divergence, $\dv T_i+b_i$ is the right hand side
+of \eqref{eq:momentum}. On a pressure surface
+$T_i n_j=-P_i'n_j$. Interior tests first give the bulk
+equations and the boundary terms then give
+\eqref{eq:traction} by independent choices of $h_1,h_2$.
+Reversing the calculation recovers the weak equation.
+
+For a finite energy solution one can still interpret the last
+equality. First test in time with a smooth compactly supported
+function. The bulk equation holds distributionally, so
+moving time derivatives onto the test gives square integrable
+row divergence for the resulting $T_i$. Its normal trace is
+in $H^{-1/2}$. It has no tangential component on a pressure
+face. Indeed cut a smooth tangential boundary test off at
+distance $\varepsilon$ from the face. The cutoff derivative
+costs $O(1/\varepsilon)$ on a strip of width $O(\varepsilon)$.
+At distance $r$ the contraction of $T_i\nabla r$ against
+the test is $O(r)(|Q_i|+|P_i'|)$, by tangency of $B_i$ and
+of the test at the boundary. Thus the cutoff error vanishes
+in the limit. Green's formula gives \eqref{eq:traction} with
+$P_i'$ interpreted as $-n_j\cdot T_i n_j$ after time testing.
+No separate surface values of the $L^2$ variations are needed.

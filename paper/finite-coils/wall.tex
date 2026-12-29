@@ -1,0 +1,265 @@
+\section{One wall for two moving surfaces}\label{sec:wall}
+
+If the two fields on a sheet are independent, bending them
+penalizes short waves in every direction. A uniform shift of
+the sheet poses a different problem. How does the energy detect
+a shift that differentiating a height would miss?
+
+\subsection{Fluxes as pairings}
+
+Use $\Omega_2=W\setminus\overline D_2$ again. A closed test
+on a region $\Omega$ will mean a $C^1$ one-form on a
+neighbourhood of $\overline\Omega$ which is closed there.
+We identify forms and vectors by the Euclidean metric.
+For $Q_i\in L^2(\Omega_i;\R^3)$ and $f_j\in L^2(\Sigma_j)$
+we impose, separately for every region and every closed test,
+\begin{equation}\label{eq:flux}
+ \int_{\Omega_i}\alpha\cdot Q_i\,\dd x
+ =-\sum_{\Sigma_j\subset\partial\Omega_i}\epsilon_{ij}
+      \int_{\Sigma_j} f_j\,\alpha\cdot B_i\,\dd S ,
+ \qquad
+ \epsilon_{ij}=
+ \begin{cases}
+  1 & i=j-1,\\
+ -1 & i=j.
+ \end{cases}
+\end{equation}
+There is no wall term. The signs use $n_j$ pointing out of
+$D_j$ in both traces.
+
+For example, if $V_i$ is a $C^1$ displacement with
+$V_i\cdot n_j=f_j$ and vanishes near the wall, then
+\[
+     q_i(V_i)=\curl(V_i\times B_i)
+       =DV_i\,B_i-DB_i\,V_i-(\dv V_i)B_i
+\]
+satisfies \eqref{eq:flux}. Integrate by parts and use
+$\nu\times(V_i\times B_i)=-(V_i\cdot\nu)B_i$ on a pressure
+surface with regional outward normal $\nu$. The same is true
+after adding any field orthogonal to all the tests in that
+region.
+
+The gradient tests impose zero divergence and give, in the
+weak sense,
+\begin{equation}\label{eq:normal}
+ Q_i\cdot n_j=\dv_{\Sigma_j}(f_j B_i),\qquad
+                        Q_2\cdot n_W=0.
+\end{equation}
+Closed forms also measure fluxes through cuts. For instance in
+the annular region one may use $\dd\ph$ and a closed form of
+unit short period together with all exact forms. To see what
+these tests measure for a smooth solenoidal difference with
+zero normal component, cut along the two coordinate sections.
+On the cut region use primitives of the forms. Integration by
+parts gives each jump of a primitive times the corresponding
+cut flux. This explains why testing only gradients would omit
+a constraint. The weak formulation \eqref{eq:flux} needs no
+traces of $L^2$ fields on cuts.
+
+Set
+\[
+       M=\sum_{i=0}^2\norm{Q_i}_2^2,\qquad
+       d_j(f)=\int_{\Sigma_j^*} f_j^2\,\dd S^*,\qquad
+       D(f)=d_1(f)+d_2(f).
+\]
+The heights are pulled back as scalars in the fixed labels
+of the reference tori. We use
+the straight chart $S_j^*$ of the field on the \emph{outer}
+side of each reference sheet. Denote its area density and
+clock in \eqref{eq:straight} by $J_j^*,c_j^*$. For a function
+in these labels define
+\[
+ \widehat f(k)=(2\pi)^{-2}\int_{\T^2} f(z)e^{-\ii k\cdot z}\,\dd z,
+ \qquad
+ \cH(f)=\sum_{j=1}^2\sum_{k\in\Z^2}
+       (1+|k|^2)^{1/2}\big|\widehat{J_j^* c_j^* f_j}(k)\big|^2 .
+\]
+The clocks can be taken for the fields divided by the common
+amplitude. Either convention changes only a constant. These
+fixed positive smooth weights give an equivalent squared
+$H^{1/2}$ norm. In the curvature integral below we use the
+area measure of the actual surface.
+
+\begin{proposition}[The wall estimate]\label{prop:gap}
+With the choices of Theorem~\ref{thm:ref}, one can first take
+the annulus sufficiently thin and then a wall at reference
+offset $0<a<b$ sufficiently close that
+\begin{equation}\label{eq:gap}
+ \begin{aligned}
+ M+\sum_{j=1}^2\int_{\Sigma_j} k_j f_j^2\,\dd S
+                        &\ge \tfrac12 M+D(f),\\
+ \cH(f)&\le C M
+ \end{aligned}
+\end{equation}
+whenever \eqref{eq:flux} holds. Here $k_j$ is computed by
+\eqref{eq:curvature} for the fields in question. The same
+inequalities, allowing an increase in $C$, hold throughout
+a sufficiently small neighbourhood of the reference surfaces
+and four traces as in Proposition~\ref{prop:coils}, with
+the wall fixed.
+\end{proposition}
+
+\subsection{The half derivative}
+
+Consider one fixed interface $\Sigma$. At first choose a collar
+missing the other pressure surface. For smooth $\varphi$ on
+$\Sigma$ there is an extension $\widetilde\varphi$ supported in
+this collar with
+\[
+           \norm{\widetilde\varphi}_{H^1}
+                    \le C\norm{\varphi}_{H^{1/2}(\Sigma)}.
+\]
+For instance in signed collar coordinates use the Fourier
+multipliers $\exp(-r^2(1+|k|^2))$ at distance $r$ and multiply
+by a cutoff. The integral in $r$ of the squared multiplier is
+$O((1+|k|^2)^{-1/2})$, and for its derivative the integral
+is $O((1+|k|^2)^{1/2})$. This proves the bound and allows
+smooth tests. Restricting to a thinner portion of the collar
+does not increase the cost. In particular the wall may meet
+the support of the extension. If the other height vanishes
+we may let that pressure surface meet the support as well.
+
+Use $\alpha=\dd\widetilde\varphi$ in the two adjacent regions.
+In local periodic coordinates denote the two contravariant
+fields by $U,V$ and the area density by $J$. With
+$T(\psi)=\int_{\T^2}J f\psi$, \eqref{eq:flux} gives
+\[
+         |T(D_U\varphi)|+|T(D_V\varphi)|
+                            \le C M^{1/2}\norm{\varphi}_{H^{1/2}} .
+\]
+Write a coordinate vector $e_l=aU+bV$. The frame condition
+gives bounded $C^1$ coefficients with bounded inverse matrix.
+Since
+\[
+   \partial_l\varphi=D_U(a\varphi)+D_V(b\varphi)
+                         -(D_Ua+D_Vb)\varphi ,
+\]
+multiplication on $H^{1/2}$ gives
+\[
+   \norm{\partial_l(J f)}_{H^{-1/2}}
+      \le C(M^{1/2}+\norm f_2).
+\]
+One can use smooth approximation of the products in this
+identity. Summing both derivatives in Fourier variables and
+dividing out $J$ yields
+\begin{equation}\label{eq:half}
+       \norm f_{H^{1/2}}^2\le C(M+\norm f_2^2).
+\end{equation}
+The constants are uniform for a fixed face as the external
+region shrinks, with the qualification about the other height
+just given. They are also uniform under small $C^2$ changes of
+the embedding and $C^1$ changes of the traces at a fixed pair of
+disjoint faces, by pulling back the tests.
+
+\subsection{The lowest modes}
+
+Suppose an outer region shrinks onto its fixed inner boundary
+$\Sigma$, and any contribution of a second moving face to
+\eqref{eq:flux} vanishes. Suppose $M$ is bounded and heights on
+$\Sigma$ converge in $L^2$ to $f$. A fixed smooth closed form on
+a collar has pairing tending to zero on the shrinking volume by
+Cauchy--Schwarz. Use straight coordinates \eqref{eq:straight}
+for the fixed outer field $B$. Exact tests extended constantly
+in the normal direction give
+\[
+         \int_{\T^2} Jc f D_\omega\psi=0
+                            \quad(\psi\text{ smooth}).
+\]
+Irrationality kills every nonconstant Fourier coefficient of
+$Jc f$. The closed form $\dd\ph$ gives $\int Jc f=0$, since
+$\dd\ph(B)=c$. Hence $f=0$. There is no quantitative
+Diophantine requirement in this argument.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Choose $a_1>1+\norm{k_1^*}_\infty$. Use just the core and
+annulus, putting $f_2=0$. For every sufficiently thin admissible
+annulus we have
+\begin{equation}\label{eq:firstgap}
+             8a_1d_1(f)\le \norm{Q_0}_2^2+\norm{Q_1}_2^2 .
+\end{equation}
+Otherwise normalize $d_1(f)=1$ along a sequence of annuli
+shrinking to the first sheet, with the right side bounded by
+$8a_1$. The inner face and both of its fields are fixed. Since
+$f_2=0$, \eqref{eq:half} gives a uniform half-order bound there
+even if the collar includes the second sheet. By compact
+embedding a subsequence converges strongly in $L^2$ to a
+function of norm one. The preceding lowest-mode argument in
+the annulus says the limit is zero. This proves
+\eqref{eq:firstgap}. Theorem~\ref{thm:ref} allows us to fix a
+second sheet in such a neighbourhood.
+
+Now fix $B_2^*$ and $a_2>1+\norm{k_2^*}_\infty$. Put
+$A=a_1d_1(f)+a_2d_2(f)$. For sufficiently close walls in
+the exterior collar,
+\begin{equation}\label{eq:secondgap}
+                              4A\le M .
+\end{equation}
+Otherwise take a sequence of wall offsets tending to zero
+with $A=1$ and $M<4$. The plasma surfaces are now both
+fixed, so we can use separate collars in \eqref{eq:half}.
+Extract a subsequence of heights converging strongly in $L^2$
+on both surfaces. The outer limiting height vanishes by the
+lowest-mode argument in the vacuum gap. On the fixed plasma
+regions extract weak limits of $Q_0,Q_1$. The pairings
+\eqref{eq:flux} pass to the limit, so \eqref{eq:firstgap} and
+weak lower semicontinuity give $8\le4$. This contradiction
+proves \eqref{eq:secondgap}. Choose the offset smaller than
+$b$, the normal collar radius and the clearance to the outside
+of $\operatorname{int}K$. This makes $W$ a smooth parallel
+neighbourhood of the closed outer reference torus as required.
+
+Finally keep $W$ fixed and perturb the surfaces by a common
+diffeomorphism $\Psi$ supported in $W$. We claim $2A\le M$
+in a sufficiently small neighbourhood. If it fails, choose a
+sequence tending to the reference data with $A=1$ and $M<2$.
+Pull heights back as scalars. Pull volume fields back as fluxes
+and tests as covectors, so in the reference volumes the field
+is
+\[
+               \widetilde Q=(\det D\Psi)(D\Psi)^{-1}(Q\circ\Psi).
+\]
+The transformed tangential fields in the surface pairings are
+\[
+         J_{\Sigma_j^*}\Psi\, (D\Psi)^{-1}(B_i\circ\Psi),
+\]
+where $J_{\Sigma_j^*}\Psi$ is the surface Jacobian. These
+converge in $C^1$ to the reference traces. Every reference
+closed test is available by the inverse change of coordinates.
+The same compactness gives strong $L^2$ convergence of the
+heights and weak convergence of the volume fields on the fixed
+domains, after passage to a subsequence. Since the volume norms
+change by factors tending to one, the limit has $A=1$, $M\le2$
+and satisfies \eqref{eq:flux} at the reference configuration.
+This contradicts \eqref{eq:secondgap}.
+
+By continuity of the curvatures and the surface Jacobians we
+may also ensure
+\[
+          \sum_j\int_{\Sigma_j}|k_j| f_j^2\,\dd S\le A-D(f).
+\]
+Together with $2A\le M$ and \eqref{eq:half} this gives
+\eqref{eq:gap}.
+\end{proof}
+
+\subsection{Making all the choices together}
+
+We can now specify the neighbourhood used for the coils. Fix
+the first sheet and the fields on either side as in
+Theorem~\ref{thm:ref}. Use \eqref{eq:firstgap} to choose the
+second sheet. Apply Lemma~\ref{lem:incident} and choose $K$,
+then take a wall satisfying \eqref{eq:secondgap}. Choose the
+supports of the two graph extensions strictly inside $W$ and
+away from the two smaller section bands and their suspensions.
+Shrink the neighbourhood simultaneously for Proposition~\ref{prop:gap},
+Lemma~\ref{lem:persistent}, the strict current bounds and
+the strength comparison on the unit circle. Apply
+Proposition~\ref{prop:coils} in this neighbourhood. Every
+sufficiently thin realization then has all these properties.
+In particular we do not need straight coordinates on the
+corrected pressure sheets.
+
+This proves the equilibrium and geometry assertions of
+Theorem~\ref{thm:main} and gives \eqref{eq:gap} for the same
+equilibrium. From here on all the $B_i$, $\Sigma_j$ and
+$\Omega_i$ refer to this choice of fields and surfaces, with
+no further adjustment of any current, gap or scale.
