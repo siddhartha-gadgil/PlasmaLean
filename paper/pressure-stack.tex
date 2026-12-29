@@ -4890,7 +4890,22 @@ for every unit $n$ on the compact collar for short times. Integrate
 $w^TA^0w$ on balls in the collar shrinking at speed $c$. The
 boundary term is nonpositive and the derivative is at most a
 constant times the energy. Gronwall in both time directions gives
-agreement on a thinner collar.
+agreement on a thinner collar. Lean proves this domain and collar
+argument for smooth spatially localized systems with a uniformly
+positive diagonal symmetrizer
+(\lean{MovingGraphWallFiniteEvolutionInteriorConeSolutions}{Cone.domain},
+\lean{MovingGraphWallFiniteEvolutionInteriorConeCollar}{Cone.collar}).
+
+The Cauchy step here still uses \cite{Tice}. For a direct proof,
+Lean obtains a joint $C^2$ solution from smooth centered differences
+of mesh $h$ stepped both ways by $h^2$, assuming uniform spatial
+derivative bounds through order five for the states and four for
+the rates. The chain rule estimates control composed coefficients
+and changes of the symmetrizer. Closing the uniform energy estimate
+remains a separate step
+(\lean{MovingGraphWallFiniteCauchyLimit}{Hyperbolic.limit},
+\lean{MovingGraphWallFiniteCauchyChain}{Localized.controlled},
+\lean{MovingGraphWallFiniteCauchyChainRate}{Symmetric.mass_rate}).
 
 On $B_2$ we now have relative density $d/\rho$, field $\sqrt\mu\,b$
 and velocity supported in a fixed compact subset. Extend the
@@ -4906,14 +4921,27 @@ so the particle moves and its density increases for small $t>0$
 \lean{MovingGraphWallFiniteEvolutionInteriorGlue}{Interior.core_solution},
 \lean{MovingGraphWallFiniteEvolutionInteriorPerturb}{Interior.jac_launch}).
 
-For any $S>0$ run the core maps at time $(T/S)t$ on $[0,S]$.
-Acceleration acquires the factor $(T/S)^2$, so replacing only
-the reference core density by $\rho(S/T)^2$ preserves the balance
-and kinetic energy at corresponding times. This changes the
-material parameters. The result concerns the ideal problem with
-stationary interfaces, independently of kinetic release
-(\lean{MovingGraphWallFiniteEvolutionDilationInterior}{Cell.duration},
-\lean{MovingGraphWallFiniteEvolutionDilationInterior}{resting_energy_dilate}).
+In fact one ball of core labels $U$ and one $0<\tau\le T$ work
+for every duration $S>0$. Put $\lambda=\tau/S$, run the core
+maps at time $\lambda t$ and replace the reference core density
+by $\rho/\lambda^2$, keeping the shell at rest with its original
+density. This cancels the factor $\lambda^2$ in acceleration and
+preserves kinetic energy at corresponding times. For all $s\ne t$
+in $[0,S]$, each label in $U$ has displacement and absolute
+relative-density change between those times exceeding, respectively,
+\[
+ \tfrac12\lambda |V(x)|\,|t-s|,\qquad
+ \tfrac12\lambda|\operatorname{div}V(x)|\,|t-s|.
+\]
+Indeed the divided differences extend continuously to the initial
+diagonal. Shrink $U,\tau$ so both bounds hold and the energy stays
+below the prescribed launch allowance. The speed bound on $U$
+gives $E_{\rm kin}(t)\ge |U|\mu\rho|V(x)|^2/4$ throughout.
+This lower bound is independent of duration, while the core
+density varies with $S$. Both interfaces remain fixed
+(\lean{MovingGraphWallFiniteEvolutionDilationRates}{Interior.rate_bounds},
+\lean{MovingGraphWallFiniteEvolutionDilationLaunch}{Cell.pulse_family},
+\lean{MovingGraphWallFiniteEvolutionDilationEulerian}{Interior.pulse_family_from_eulerian}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -7565,8 +7593,8 @@ Laplacian sends $p$ to $-2p$. Almost surely for every $a\le b$
 Here $N$ is a continuous square-integrable martingale starting
 at zero. The tensor is $\sigma\sigma^T$ with square-integrable
 columns $\sqrt{2\nu_i}\,\Omega_j p$ in the occupation measure.
-Here and below covariance rates are integrated on the active
-lifetime against bounded past weights
+For the martingales on $P$, covariance rates are integrated
+over the active lifetime against bounded past weights
 (\lean{MovingGraphRelSpatialGrossTreeCouplingSdeRecord}{Record.kinetic_angular_system},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeAxis}{momentum_ito},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeTensor}{diffusion_tensor}).
@@ -7616,8 +7644,7 @@ The resulting rows are tangent and converge in the occupation
 $L^2$ norm by domination. The mixed covariance identity bounds
 the mean square error by the integrated squared row error,
 uniformly in time. The maximal inequality again gives uniform
-convergence in outer measure. A full Brownian driver would
-require additional noise
+convergence in outer measure
 (\lean{MovingGraphRelSpatialGrossTreeCouplingReconstructTruncate}{clipped_error},
 \lean{MovingGraphRelSpatialGrossTreeCouplingReconstructIntegral}{SquareRow},
 \lean{MovingGraphRelSpatialGrossTreeCouplingReconstructAngular}{TangentialDriver.recover}).
@@ -7636,6 +7663,64 @@ giving Lipschitz constant $c_0|q_i|E_*/j$ for both $|p|$ and $K_i(p)/j$
 (\lean{MovingGraphRelSpatialGrossTreeCouplingPathMagnitude}{Ledger.magnitude},
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathElectric}{Ledger.electric_caps},
 \lean{MovingGraphRelSpatialGrossTreeCouplingPathLorentz}{Record.kinetic_lorentz}).
+
+\emph{A Brownian driver.}\label{kineticbrownian}
+Extend $P$ by an independent standard Wiener triple $W$ and use
+the joint filtration. Write $\Pi$ for the tangent projection above,
+extended by zero off the active scattering phases, and
+$\bar\sigma=\mathbf1_{I_X}\sigma$. On this product law $\bar P$ put
+\[
+ \mathcal W=T+\int(I-\Pi)\,\dd W,\qquad
+ N=\int\bar\sigma\,\dd\mathcal W .
+\]
+To justify the first integral, read $\Pi$ at left endpoints,
+setting it to zero when $|p|$ is at most the Lipschitz bound for
+$|p|$ times the mesh. These bounded readings converge almost
+everywhere, including at $p=0$. Independence gives zero mixed
+covariance with the auxiliary integral. Since $I-\Pi$ is a
+projection, $\mathcal W$ has covariance rate $I$ in laboratory
+time. The second equality follows by the same row approximation
+since $\bar\sigma(I-\Pi)=0$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingProductRegularize}{Ledger.live_projection},
+\lean{MovingGraphRelSpatialGrossTreeCouplingProductComplement}{Fills.orthogonal},
+\lean{MovingGraphRelSpatialGrossTreeCouplingProductFull}{TangentialDriver.complete},
+\lean{MovingGraphRelSpatialGrossTreeCouplingProductIntegral}{TangentialDriver.full_recovery}).
+
+To identify the increment law put
+$X=\theta\cdot\mathcal W$, $c=|\theta|^2$. On a uniform partition
+of $[v,w]$, $S=\sum_j X_{t_j}\Delta X_j$ is bounded in $L^2$
+uniformly in the mesh. Indeed truncate the squared past multiplier
+in the conditional variance identity, apply Fatou and sum by
+orthogonality. Write $m=\min(1,\max_j|\Delta X_j|)$. The sum
+of absolute errors in the quadratic Taylor expansions of
+$e^{i\Delta X_j}$ is at most
+\[
+ 4m\sum_j(\Delta X_j)^2=4m(X_w^2-X_v^2-2S).
+\]
+Its integral tends to zero by continuity, dominated convergence
+at both endpoints and Cauchy--Schwarz for $mS$
+(\lean{MovingGraphRelSpatialGrossTreeCouplingLevySums}{Law.total_bound},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLevyTaylor}{err_estimate},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLevyRemainder}{Law.errors_vanish}).
+
+For any event $E$ known at $v$, multiply each expansion by
+$\mathbf1_E e^{i(X_{t_j}-X_v)}$ and integrate. The linear term
+vanishes and the quadratic gives the recurrence factor
+$1-c\Delta t/2$. Iteration and passage to the limit give
+\[
+ \int_E e^{i(X_w-X_v)}\,\dd\bar P
+ =\bar P(E)e^{-c(w-v)/2}.
+\]
+Uniqueness of characteristic functions gives the product of
+three centered Gaussians of variance $w-v$, multiplied by
+$\bar P(E)$. Thus the momentum equation above has a weak Brownian
+realization preserving the measured path law, including when
+$\kappa=0$. This is a separate construction for each thermal
+species. Neither uniqueness nor a joint multispecies law follows
+(\lean{MovingGraphRelSpatialGrossTreeCouplingLevyScalar}{Law.characteristic},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLevyNormal}{normal_transform},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLevyVector}{Standard.brownian},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLevyRecord}{Record.kinetic_sde}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
