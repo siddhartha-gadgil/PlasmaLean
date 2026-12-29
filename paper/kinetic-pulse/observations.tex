@@ -689,14 +689,19 @@ in the notation of Lemma~\ref{lem:clock}. Integrating
  \quad\text{and}\quad
  \frac{5\zeta\cdot2.607}{1+5\zeta\cdot2.607}.
 \]
-For $\zeta=0.01,0.009$ these lie strictly inside
-$(0.1035,0.1154)$ and $(0.0932,0.1050)$ respectively.
+For $\zeta=0.01,0.009$ these bounds lie inside
+$[0.10358,0.115319]$ and $[0.093222,0.104998]$, respectively.
 Weight the regions by their reference electron counts. The
 layer estimate above and the measurement argument in
 Theorem~\ref{thm:matched} change the integrated rate on
 each slice and the initial count by at most $O(\ell^2)$
 on totals of order $\ell^3$. This proves \eqref{eq:devicebirth}.
-Integrate in time. The strict margins absorb the error.
+On integrating over any $[s,t]\subset[0,10]$, the resulting
+error in $(\mathcal N(t)-\mathcal N(s))/N$ is $O((t-s)/\ell)$.
+For example, take $\ell$ large enough that the absolute error
+in \eqref{eq:devicebirth} is at most $4\times10^{-8}\,{\rm s}^{-1}$.
+The error in the ten-second fraction is then at most
+$8\times10^{-7}$, within both margins in \eqref{eq:burnwindow}.
 Both preparations have $N/2$ ions of each fuel and each
 event consumes one of each, even in the transition layers.
 \end{proof}

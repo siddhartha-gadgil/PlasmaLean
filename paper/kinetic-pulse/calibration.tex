@@ -283,28 +283,31 @@ Let $\mathcal K=\int\kappa\,\dd P_D\,\dd P_T$. Then
                          \operatorname{Var}_{P_T} h_T\big).
 \]
 Indeed $\pa_tP_i=-\zeta m_f(h_i-\mathcal K)P_i/2$ by the fuel equations.
-Differentiating the product gives the two variances. They
-are positive since each conditional rate tends to zero as its
-own $x_i$ approaches $200$ from below, while the mean is positive.
+Differentiating the product gives the two variances. Both
+variances are strictly positive. The mean is positive, but each
+conditional rate tends to zero as its own $x_i$ approaches $200$
+from below. Each such neighbourhood has positive survivor mass.
 Consequently freezing $\mathcal K$ at $\bar\kappa$ overestimates the burn,
 \[
  2b(10)<\frac{5\zeta\bar\kappa}{1+5\zeta\bar\kappa}
  <\begin{cases}0.1154&\eta=1,\\0.1050&\eta=0.9.\end{cases}
 \]
 There is also a ceiling on the \emph{instantaneous} reaction
-rate throughout the pulse. Indeed,
+rate. Strict decrease of $\mathcal K$ gives, for $0<t\le10$,
 \[
- m_f(t)^{-1}=1+\tfrac{\zeta}{2}\int_0^t\mathcal K(s)\,\dd s
- \ge1+\tfrac{\zeta t}{2}\mathcal K(t).
+ 1+\tfrac{\zeta t}{2}\mathcal K(t)
+ < m_f(t)^{-1}=1+\tfrac{\zeta}{2}\int_0^t\mathcal K(s)\,\dd s
+ < 1+\tfrac{\zeta t}{2}\bar\kappa .
 \]
-Since $u/(1+\zeta t u/2)^2$ is increasing for $0\le u\le2.607$,
-$r=\zeta m_f^2\mathcal K/4$ is at most the rate obtained by
-freezing $\mathcal K$ at $\bar\kappa$ and depleting the two
-fuels accordingly. Together with the proof of \eqref{eq:rate}
-this gives
+The function $u/(1+\zeta t u/2)^2$ is increasing on
+$[0,2.607]$. Thus $r=\zeta m_f^2\mathcal K/4$ lies strictly
+below the rate for fuels depleted at frozen reactivity
+$\bar\kappa$ at every positive time. The two rates agree
+at launch. Using $2.549<\bar\kappa<2.607$ and the proof of
+\eqref{eq:rate} gives, throughout $[0,10]$,
 \begin{equation}\label{eq:ratewindow}
  \frac{\zeta\cdot2.549}{4}\,\e^{-0.043t}
- \le r(t)\le
+ <r(t)<
  \frac{\zeta\cdot2.607}{4(1+\zeta t\cdot2.607/2)^2}.
 \end{equation}
 This selection effect need not persist with energy redistribution

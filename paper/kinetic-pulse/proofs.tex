@@ -255,22 +255,38 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\spatialproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\heatproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\layerproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\deviceproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 The formal pulse results refer to the abrupt preparation.
-The survivor-variance comparison, the upper rate bound
-in \eqref{eq:ratewindow}, the device bounds \eqref{eq:burnwindow}, the initial
-profiles and inward transfer in Section~\ref{sec:prompt},
-the quadratic remainder
-in \eqref{eq:flight}, moving cuts in \eqref{eq:separation}
-and directional and time averages in Proposition~\ref{prop:blur}
-are paper arguments. For the full vessel the two-launch
-estimate \eqref{eq:devicebirth} and the spectral comparison
-in Proposition~\ref{prop:unmasked} are manuscript results.
+The initial profiles and inward transfer in Section~\ref{sec:prompt},
+the quadratic remainder in \eqref{eq:flight}, moving cuts in
+\eqref{eq:separation}, directional and time averages in
+Proposition~\ref{prop:blur} and the full-vessel spectral comparison
+in Proposition~\ref{prop:unmasked} are paper arguments.
 
-For the abrupt launch,
-\heatproof{WithdrawalSample}{Withdrawal.ten_seconds}
-realizes Proposition~\ref{prop:withdrawal} on a recorded pulse
-at vacuum permittivity. The six nonnegative scattering
+For the homogeneous regions,
+\survivorproof{SurvivorSelection}{Selection.mean_deriv}
+gives the two-variance identity.
+\survivorproof{SurvivorStrict}{Zone.selected_strict} and
+\survivorproof{SurvivorFrozen}{Zone.strict_rate}
+give strict decrease of the surviving reactivity and strict
+comparison with the frozen rate for $t>0$. See
+\survivorproof{SurvivorFrozen}{Zone.rate_window} and
+\survivorproof{SurvivorZone}{Zone.burn_window} for
+\eqref{eq:ratewindow} and its integrated bounds.
+For the abrupt preparation
+\survivorproof{SurvivorWindow}{Withdrawal.measured_window}
+gives Corollary~\ref{cor:burnwindow}. It uses the measured
+initial count and the two reference density weights.
+The same constant bounds the error per unit time in
+\eqref{eq:devicebirth} and in every interval average.
+
+The simultaneous result
+\survivorproof{SurvivorSample}{Withdrawal.burn_ten_seconds}
+realizes these bounds on the same recorded pulse as
+Proposition~\ref{prop:withdrawal}, at vacuum permittivity.
+It extends \heatproof{WithdrawalSample}{Withdrawal.ten_seconds}. The six nonnegative scattering
 coefficients and four accuracy requests precede the device
 threshold. The whole-vessel estimates in
 \heatproof{WithdrawalEnergy}{Withdrawal.energy_pulse}
@@ -280,8 +296,8 @@ In \eqref{eq:carrierbalance},
 \heatproof{WithdrawalExact}{Withdrawal.work_balance}
 subtracts the electrical work on electrons and slow helium.
 \heatproof{WithdrawalNegligible}{Withdrawal.small_work}
-bounds its magnitude on every interval from launch. The corresponding
-controller result for the smooth launch is a paper proof.
+bounds its magnitude on every interval from launch. The smooth-launch
+versions of the controller and burn results are paper proofs.
 
 The prescribed ramp has separate formal checks in
 Section~\ref{sec:switch}. The kinetic response to the ramp
@@ -366,10 +382,29 @@ supply defining functions. The rolling balls follow from
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean}{\nom{Level.rolling}}
 and the local area estimate from
 \href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurfaceArea.lean}{\nom{Level.area_estimate}}.
-Assembling the remaining inputs,
-identifying the curl, solving $\dv S=-R$, continuing this
-launch and proving \eqref{eq:quarticsurface} remain paper
-arguments.
+
+On that device,
+\deviceproof{MatchedDeviceRealize}{Mollifier.prepared_device}
+supplies the spatial data for every fixed sufficiently large
+$w$ and all sufficiently large $\Lambda$. The solenoidal
+smoothed self-field agrees with the original off the layers.
+The particle current equals its curl almost everywhere by
+\deviceproof{MatchedDevicePhysical}{Gaps.maxwell}.
+This holds for $S=0$ and uniformly over smooth symmetric
+corrections satisfying $|v\cdot Sv|\le C\delta\sigma_\delta|v|^2$
+with fixed $C$. The conclusion concerns current and moments.
+Force balance also requires $\dv_y S=-R$.
+
+For each smooth compactly supported patch force with zero
+resultant and torque,
+\deviceproof{MatchedRaySupport}{Ray.localized_stress}
+gives a smooth symmetric tensor, its pointwise divergence
+and its support on the joining segments. The proof uses
+\deviceproof{MatchedRayDensity}{Ray.density_equation} and
+the endpoints in \deviceproof{MatchedRayEndpoints}{Ray.correction_div}.
+The assembly and uniform estimates in Lemma~\ref{lem:smallstress},
+continuation with the smooth data and \eqref{eq:quarticsurface}
+remain paper arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)

@@ -11,9 +11,12 @@ separate the odd and even parts of the velocity distribution.
 
 We work in the units of \eqref{eq:units}. Write $\Pi(f)=
 \sum_i\int p\otimes v_i f_i\,\dd p$.
-Section~\ref{sec:proofs} specifies the conditional Lean result
-for the initial densities. Here we construct the required
-stress and prove the evolution estimates.
+The construction separates the current from the stress balance.
+Taking the stress correction to be zero already realizes the
+smoothed curl with nonnegative densities. To enforce force
+balance we need a small symmetric correction with prescribed
+divergence. Section~\ref{sec:proofs} specifies which steps
+have Lean proofs.
 
 \begin{theorem}[Current and stress at launch]\label{thm:matcheddata}
 For the data of Theorem~\ref{thm:input}, there is a fixed
@@ -69,8 +72,9 @@ pointing out of the enclosed region $G$ from minus to plus. Put
  A_\Gamma=K_\delta*\dd S_\Gamma .
 \]
 Take $g_\Gamma$ to be the convolution at the same radius of a
-nonnegative Lipschitz extension of $|D|^2$, obtained by projection
-in a fixed tubular neighbourhood followed by a cutoff.
+nonnegative Lipschitz extension of $|D|^2$. For example, extend
+the two traces as $C^1$ fields, square their difference and
+apply a nonnegative cutoff equal to one near the face.
 Consider
 \begin{equation}\label{eq:trialpressure}
  \sigma_\delta= K_\delta*p_*+
@@ -183,6 +187,23 @@ derivatives at fixed $\delta$ fall on smooth data with bounded
 change of variables. Its support is in the indicated segments
 and ball.
 
+One can also check the divergence pointwise, as in the Lean
+proof. Put $F=f(y)$, $M=\int y\otimes f(y)\,\dd y$, and define
+\begin{align*}
+ \mathcal G&=(3\psi-\nabla\psi\cdot u)(F\otimes u+u\otimes F)
+             +(\nabla\psi\cdot F)u\otimes u,\\
+ \mathcal W&=(\nabla\psi\cdot u-4\psi)F ,
+\end{align*}
+with $\psi$ evaluated at $b$. Write $\mathcal G_s,\mathcal W_s$ for the densities
+obtained by pushing $\mathcal G\,\dd b\,\dd y,\mathcal W\,\dd b\,\dd y$ to
+$z=(1-s)b+sy$. Collecting the three terms after integration by
+parts gives $S_f=\psi M+\int_0^1\mathcal G_s\,\dd s$. Direct differentiation
+gives $\dv_b\mathcal G=3\mathcal W-(u\cdot\nabla_b)\mathcal W$. Substituting
+$b=(z-sy)/(1-s)$ with Jacobian $(1-s)^{-3}$ yields
+$\dv_z\mathcal G_s=\pa_s\mathcal W_s$ for $s<1$. The two endpoint values are
+$\mathcal W_0=M\nabla\psi$ and $\mathcal W_1=-f$ by zero resultant, symmetry of
+$M$ and $\int\psi=1$. Thus $\dv S_f=-f$.
+
 The linear term and the contributions from the interior
 adjustments cost $O(\delta)$ inside the ball, where $\sigma_\delta$
 is bounded below. For the layer contribution, changing $b$
@@ -208,8 +229,7 @@ a ray is at most $7\delta\Theta(z)$. The same estimate follows
 by a limit if the last point is only in the closure. Integrating
 in angle bounds the layer contribution by $C\delta\Theta(z)$.
 In either collar $\sigma_\delta\ge c\Theta$, including at the outer
-vacuum edge. Sum $S_f$ over the patches and faces. The duality
-identity gives the required sign.
+vacuum edge. Sum $S_f$ over the patches and faces.
 
 For the derivative estimate first note that $|\nabla_y R|\le C/\delta$.
 In differentiating the convolutions at a point, freeze the traces
