@@ -1268,6 +1268,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedUniform
 import PlasmaLean.Design.CircularMovingGraphWallLinearStressSharp
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMinimum
 import PlasmaLean.Design.CircularMovingGraphSolidAll
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressPhysical
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6607,3 +6608,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.suspension
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.enclosing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.angled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.local_green
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.row_mem
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.green_formula
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.rows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.tensors
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.time_tensors
