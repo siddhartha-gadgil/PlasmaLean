@@ -1282,6 +1282,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedDevice
 import PlasmaLean.Design.CircularMovingGraphRelWithdrawalObservation
 import PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes
 import PlasmaLean.Design.CircularMovingGraphRelMatchedKernelRegular
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6701,3 +6702,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.support
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.tail_mass
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.regular
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.sheets
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.mass_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.classical_iff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.Gauge.actual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.Gauge.exists_of_motion
