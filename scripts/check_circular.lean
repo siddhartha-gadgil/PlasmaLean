@@ -1140,6 +1140,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinDiluteScan
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartMarginals
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteControl
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchFunctional
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6031,3 +6032,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.exterior
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.layer_small
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.mean_fields
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.unique_shift
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.regular_necessary
