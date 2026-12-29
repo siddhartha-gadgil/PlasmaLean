@@ -1309,6 +1309,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceReady
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayCollar
 import PlasmaLean.Design.CircularMovingGraphRelResolvedShort
 import PlasmaLean.Design.CircularMovingGraphRelIsotropicScalar
+import PlasmaLean.Design.CircularMovingGraphRelMatchedInwardCollar
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6867,3 +6868,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.derivative
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.linear_agrees
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Isotropic.linear_invariant
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Inward.geometry
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Inward.ray_bounds
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Inward.Geometry.clear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Mollifier.Inward.collar
