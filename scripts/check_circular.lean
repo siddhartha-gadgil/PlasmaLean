@@ -1367,6 +1367,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularBarrier
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetResponse
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularStatic
 import PlasmaLean.Design.CircularMovingGraphRelResolvedExitMarked
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetComparison
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7166,3 +7167,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Angular.static_near
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.exterior_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Measurement.simultaneous_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.weak_slice
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.weak_representatives
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.phase_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.response_of_comparison
