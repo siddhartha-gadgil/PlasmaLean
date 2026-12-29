@@ -5433,15 +5433,14 @@ the local shell balance above
 \lean{MovingGraphWallFiniteEvolutionHomologyJumpSlice}{Homology.solve_iff}).
 
 \emph{Why the outer sheet cannot dilate in the same way.}\label{outerradial}
-Let $\mu>0$, $p>q\ge0$ and $\gamma>1$. On a connected time
-interval from launch suppose at every time that the shell map
-equals $x\mapsto rx$ in a collar of $\partial O$ and the gap map
-equals $rx$ on $\partial O$ label by label. Assume the gap
-displacement is $C^2$, supported in $W$, with both it and its
-derivative bounded by $1/4$. Then $r=1$ throughout. The collar
-may vary with time
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterCollar}{Outer.Collar},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterStationary}{Outer.stationary}).
+Let $\mu>0$, $p>q\ge0$ and $\gamma>1$. In a $C^2$ ideal
+solution on a connected interval from launch, suppose the
+shell map equals $x\mapsto r(t)x$ in a one-sided collar of
+$\partial O$ at every time. Then $r=1$ throughout. The collar
+may vary and the vacuum map has only the usual conditions for
+a solution with fixed wall
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterFaces}{Outer.Radial},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterRigidity}{Outer.rigid}).
 
 For small $s$ take $R_s=\mathrm{id}+sV$ with $V(x)=x$ on
 $\overline O$, cut off inside $W$. From the potential energy
@@ -5458,8 +5457,21 @@ cost at most a cubic error
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterPotential}{Outer.realize},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterLower}{Outer.lower}).
 
-If $r=1+s$ occurs, the matching labels allow the same minimizing
-vacuum field for $R_s$. Test with its spatial velocity
+Read $r$ at a nonzero shell boundary label. It is $C^2$ and
+starts at one. Up to a time $t$ while $r$ stays close to one,
+compose the gap map at $u$ between $0$ and $t$ with
+$R_{r(t)/r(u)-1}$, choosing $V$ equal to the identity on a
+slightly larger set. The sheet image stays $r(t)\partial O$
+by equality of the shell images. This gives a homotopy from
+$R_{r(t)-1}$ to the actual gap map inside the same physical gap.
+For every closed test the two pullbacks differ by an exact form
+with primitive zero at the wall. Pairing against the launch
+flux gives identical moments and hence the same minimizing field
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterMotion}{Outer.track},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterPeriod}{Track.period},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrack}{Track.static}).
+
+Put $s=r(t)-1$. Test with the spatial velocity of $R_s$,
 $V\circ R_s^{-1}$ in the gap and with the shrinking collar
 tests above on the shell, now of trace $x$ at $rx$. Inertia
 again vanishes in the limit. At rest this trace gives the
@@ -5470,14 +5482,37 @@ pressure correction. Differentiating the reduced energy gives
 \[
  F'(s)=6\mu q|O|r^2(r^{-3\gamma}-1),\qquad sF'(s)\le0
 \]
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterTest}{Outer.static},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterStatic}{Outer.surface_work},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterRate}{Outer.rate}).
-Yet $F(s)>F(0)$ for small $s\ne0$, so by the mean value theorem
-some intermediate $u$ has $uF'(u)>0$. Thus some intermediate
-scale is forbidden between one and any other scale. Reading $r$
-at one nonzero boundary label gives continuity and proves the claim
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterForbidden}{Outer.forbidden}).
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterStatic}{Outer.surface_work},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterRate}{Outer.region_rate}).
+Yet $F(s)>F(0)$ for small $s\ne0$, requiring $uF'(u)>0$ at
+some intermediate $u$. Continuity forces passage through this
+scale before any exit, a contradiction
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterSlope}{Outer.initial_segment}).
+
+Consequently the gap stays fixed and its minimizing field equals
+the launch field almost everywhere. The shell deformation gradient
+on the sheet is the identity by continuity, fixing both density
+and magnetic trace. On a nontrivial time interval the velocity,
+its spatial derivative and the acceleration there vanish
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterVacuum}{Outer.vacuum_rigid},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace_rates}).
+
+For simultaneous translations and dilations there is also an
+energy estimate. Use $x\mapsto(1+s)x+c$ on $\overline O$,
+cutting off the displacement inside $W$. In $F$ above use this
+map and add back the compression energy of the uniform pressure
+$q$ at exponent $\gamma$. The resulting potential increases by
+at least $m\max(|s|,|c|)^2$ for small $(s,c)$, with $m>0$.
+Indeed $sx+c$ cannot be everywhere tangent to the outer torus
+unless zero. For $s\ne0$ differentiate $|sx+c|^2$ along that
+vector at a maximum. For $s=0$ use $c\cdot x$. Compactness on
+the parameter unit sphere then gives a positive quadratic bound
+from the outer normal term, absorbing the cubic error.
+This controls the comparison potential alone
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterComparison}{Affine.comparison},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterCost}{Affine.coercive},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterCoercive}{Affine.lower}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -6885,18 +6920,51 @@ are uniformly bounded inside
 This is a weak estimate on each time slice.
 
 \paragraph{Comparing the two evolutions at the same points.}\label{idealcomparison}
-At vacuum permittivity, for $52000\le A_4\le52002$ and
-\emph{positive} scattering coefficients for all six species,
-one can choose a device with the measured kinetic histories
-and radial ideal motions at the same sufficiently large lengths
-$\ell$. Fix the ideal densities. There are an open $U$ compactly
-contained in the reference core and containing both marked tori,
-and $v>0$ independent of $\ell$. Every $0<|k|\le v$ gives an
-ideal motion with physical rate $k/\ell$ for at least ten seconds
-(\lean{MovingGraphWallFiniteEvolutionScaleComparisonDevice}{Comparison.ten_second_comparison},
-\lean{MovingGraphWallFiniteEvolutionScaleComparisonFamily}{Window.available}).
-The displacement of $\ell x$, $x\in U$, is $ktx$. Here the
-energy ceiling can grow as $\ell^3$.
+Take any reference device of Theorem~\ref{tenseconddevice}.
+Fix positive ideal densities, an energy ceiling and a tolerance
+for the material changes at reference scale. An open $U$ compactly contained in the core
+contains both marked tori. Every sufficiently small fixed
+$k\ne0$ of either sign gives the ideal motion above with physical
+rate $k/\ell$ for at least ten seconds at large $\ell$.
+The displacement of $\ell x$, $x\in U$, is $ktx$. The kinetic
+energy ceiling for this motion can grow as $\ell^3$.
+
+For $52000\le A_4\le52002$, any positive permittivity and six
+nonnegative scattering coefficients, fix $C_B,C_p$ before $\ell$.
+At every sufficiently large length one ideal motion and one
+marked plan admit, for every external draw, a measured kinetic
+run satisfying throughout the ten seconds, for all unit $X,Y$,
+\[
+ \ell^{-3}\!\int_{\ell W}|B_t-B_{\rm id}|^2\le C_B/\ell,\qquad
+ \ell^{-3}\!\int_{\ell W}|\Pi_t(X,Y)-p_{\rm id}\langle X,Y\rangle|^2
+ \le C_p/\ell
+\]
+in SI units
+(\lean{MovingGraphWallFiniteEvolutionScaleComparisonAnyDevice}{Bulk.any_device},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonMeasuredPlan}{Bulk.Measured}).
+This requires no current tuning. At vacuum permittivity with
+positive scattering in all species, the device chosen for the
+current tests with $0<w\le20c_0$ gives these same bounds
+simultaneously for the original launch and solutions for all
+allowed small changes in the two layers
+(\lean{MovingGraphWallFiniteEvolutionScaleComparisonScaled}{Bulk.ten_second_scaled},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonMarked}{Joint.marked}).
+
+Indeed on each closed plasma cell the ideal material signals
+and displacements change by $O(t/\ell)$ in reference variables.
+A single layer of fixed physical thickness about both launch
+sheets contains all changes of cell and has volume $O(\ell^2)$.
+Inside use boundedness, outside use the separate $C^1$ estimates.
+In the gap the ideal pressure is zero and the unchanged field is
+the actual vacuum minimizer satisfying the momentum identity
+after dilation (p.~\pageref{outerradial}). This bounds the
+mean square ideal changes by $O(1/\ell)$. Compare both solutions
+to launch, using the preceding kinetic bounds with constants
+chosen before dilation
+(\lean{MovingGraphWallFiniteEvolutionScaleComparisonBuffer}{Bulk.layers},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonLayer}{Layer.square},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonGap}{Joint.gap},
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonUniform}{Unified.uniform_witnesses}).
 
 For $0\le t\le10$ put $a=1+kt/\ell$ and $p=512696.52288$ Pa.
 Throughout $\ell U$ the protected kinetic field is stationary.
@@ -6911,13 +6979,14 @@ flux and ideal gas pressure satisfy
    =p(1-a^{-4}) I
    =p\,\frac{kt}{\ell}\frac{a^3+a^2+a+1}{a^4}I.
 \]
-The scalar factor after $kt/\ell$ lies in $[1/16,240]$ since
-$1/2\le a\le2$. Thus exact pressure matching fails at every
+Since $1/2\le a\le2$, the absolute discrepancy in each unit
+direction lies between $p|k|t/(16\ell)$ and $240p|k|t/\ell$.
+Thus exact pressure matching fails at every
 positive time on a region of positive volume, even as the
 discrepancy tends uniformly in essential supremum to zero
 (\lean{MovingGraphWallFiniteEvolutionScaleComparisonMeasured}{Comparison.magnetic},
 \lean{MovingGraphWallFiniteEvolutionScaleComparisonMeasured}{Comparison.stress},
-\lean{MovingGraphWallFiniteEvolutionScaleComparisonDefect}{Comparison.defect}).
+\lean{MovingGraphWallFiniteEvolutionScaleComparisonInterior}{Joint.discrepancy}).
 This compares two solutions with different launch velocities.
 
 \begin{proposition}[Six-species comparison]\label{popgap}
@@ -8410,6 +8479,36 @@ drivers conditional on complete event histories
 \lean{MovingGraphRelSpatialGrossTreeJointRestart}{Renewal.Restarted},
 \lean{MovingGraphRelSpatialGrossTreeJointConditional}{FourTracks.restarted}).
 
+\emph{From fast to thermal helium.}
+Separate the fast segments that survive to time ten. At each
+earlier conversion attach a thermal path at the same time and
+position, alive to ten. The new momentum is an independent draw from the
+prescribed ash law, centred with mean kinetic energy $22.5$ keV.
+The kinetic energy changes from $(1000,7000)$ to $[0,100]$ keV,
+a drop exceeding $900$ keV. This is a model reset, distinct from
+four-momentum conservation at fusion
+(\lean{MovingGraphRelSpatialGrossTreeJointHeliumRecord}{Record.helium_tracks},
+\lean{MovingGraphRelSpatialGrossTreeJointHeat}{Joint.ash_mean},
+\lean{MovingGraphRelSpatialGrossTreeJointEnergy}{Helium.cooling}).
+
+Indeed integrating fast exits in momentum gives the local
+conversion rate. The redraw therefore gives precisely the
+thermal entry measure. Disintegrate the converted histories
+and redraw over this entry state, and sample them from the
+thermal trajectory using only its entry. This uses the entire
+thermal law and restores the original four trajectories in
+distribution when survivors are included
+(\lean{MovingGraphRelSpatialGrossTreeJointTurnover}{Joint.site_formula},
+\lean{MovingGraphRelSpatialGrossTreeJointConv}{FourTracks.all_thermal},
+\lean{MovingGraphRelSpatialGrossTreeJointHelium}{FourTracks.helium}).
+Even revealing the four histories and redraw alongside the
+thermal past preserves the thermal Brownian increments and
+stochastic equation. Integrating out this information weights
+past tests only by functions of entry, and the thermal marginal
+preserves convergence of the stochastic sums. This conditioning
+is one-way
+(\lean{MovingGraphRelSpatialGrossTreeJointCausal}{Helium.causal}).
+
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
 on a countable dense set of times. For the channel laws on
@@ -9611,12 +9710,40 @@ by \lean{MovingGraphRelSpatialConductionMagneticRMS}{MagneticBall.energy}.
 Divide the squared-field integrals by $2\mu_{\rm SI}$ for magnetic
 energy.
 
-Our sufficient choice in Corollary~\ref{linkedcurrent} imposes
-$\lambda>\tau\mu_* /(2\pi r_0^2\delta)$. Throughout the tube
-$\delta|B_t|>d\tau\mu_* /(4\pi r_0^2)$
-(\lean{MovingGraphRelSpatialConductionMagneticCost}{MagneticTube.cost},
-\lean{MovingGraphRelSpatialConductionMagneticFamily}{Conduction.magnetic_family}).
-This cost concerns the stated construction. We have no uniform lower
+\paragraph{The field cost of a sufficient current estimate.}\label{tuningcost}
+The amplitude choice in Corollary~\ref{linkedcurrent} is
+\[
+ \lambda>
+ \frac{\max\{\tau/\delta,\,c_* M d/(\delta h)\}}
+      {2\pi r_0^2/\mu_*}.
+\]
+Here $M$ is the explicit two-face volume bound for $D_{13}$
+and $\delta$ the dimensionless current tolerance. At vacuum
+permittivity $c_*\ge4.8\cdot10^9$, $M\ge2.4\cdot10^{13}$
+and $d>0.14$. The measuring disk and the protected ball avoid
+the vertical axis, so $h\le1$, $r_0\le2$ and
+$2\pi r_0^2/\mu_*\le4.2\cdot10^5$. Thus this choice alone gives
+\[
+ d\lambda/2>2.5\cdot10^{15}/\delta\ {\rm T}.
+\]
+On the protected tube $|B_t|>d\lambda/2$
+(\lean{MovingGraphRelSpatialConductionPopulation}{Conduction.threshold},
+\lean{MovingGraphRelEinsteinGeometry}{GyroScenarios.geometry},
+\lean{MovingGraphRelEinsteinFloor}{MagneticBall.tuned_floor},
+\lean{MovingGraphRelEinsteinFloor}{GyroScenarios.tuned_floor}).
+
+The joint radiation tests below and the unified current
+construction retain this choice. On p.~\pageref{idealcomparison} it enters
+only the version that also requires the current tests.
+The proofs for all zones and a fixed sensor also include the same
+threshold in the maximum used to choose the winding
+(\lean{MovingGraphRelPeaksDevice}{Device.RangeReport},
+\lean{MovingGraphRelUnifiedDevice}{GraphMetric.ten_second_unified},
+\lean{MovingGraphRelSpatialStabilityPeakBounded}{Peak.large_protected},
+\lean{MovingGraphRelSpatialStabilityPeakCommonFamily}{GraphMetric.ten_second_common_family}).
+The basic pulse and the separate transport survey bounds do
+not require this tuning. We have no corresponding necessary
+field bound from small current alone, nor a uniform lower
 bound on $\beta$ across these devices.
 
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
@@ -9888,31 +10015,75 @@ all these spectra. With $d=(m+55+\sqrt{55(2m+55)})/m$ it gives
 (\lean{MovingGraphRelEinsteinLines}{Fundamental.band},
 \lean{MovingGraphRelEinsteinCount}{Einstein.count_bounds},
 \lean{MovingGraphRelEinsteinCanonical}{Record.doppler}).
-Taking $M=B_+^2$, a peak $B_+\le140$ suffices for the filled
-ray estimate and its startup charge. Existence at this field
-is open (\lean{MovingGraphRelEinsteinCanonical}{Record.doppler_budget}).
+The resonance, assignment of all power to this line, Einstein
+law and flat incident brightness on the entire common band are
+constitutive assumptions. The following tests separate two
+limitations.
 
-On the subfamily with field above $4000$ T throughout $\ell U$,
-this band has $N\ge0.014$. Keeping the recorded thermal history
-with extra heat $H\le1$ keV/s per initial electron and nonnegative
-exhaust requires
+\emph{The energy of one photon.}\label{photonenergy}
+Write $h_{\rm P}$ for Planck's constant in keV seconds. The
+electron critical field, where the cold cyclotron quantum equals
+the rest energy, is
 \[
- R(T_*-T)\le H+C_{\rm ctl}<51 .
+ B_{\rm Q}=\frac{m}{h_{\rm P}f_B}\in(4.38,4.44)\cdot10^9\ {\rm T}
 \]
-Already at $|B|\ge20$ T, $R\ge160$ and $T_*>10.37$, forcing
-$T>10$ and hence stock $NT>0.14$ keV per initial electron.
-This contradicts right continuity from initial stock at most
-$0.1$ almost everywhere on $\ell U'$. Indeed take a sequence
-of good times tending to zero and intersect the corresponding
-full measure sets. The argument allows arbitrary incoming light
-and pointwise changes of spectrum within the band
-(\lean{MovingGraphRelEinsteinNeeded}{BrightnessTest.stock_floor},
-\lean{MovingGraphRelEinsteinStartup}{Brightness.no_small_start},
-\lean{MovingGraphRelEinsteinWide}{Record.large_fundamental},
-\lean{MovingGraphRelEinsteinDevice}{GraphMetric.ten_second_fundamental}).
-The resonance, full power assignment, flat incident brightness
-across this common band and Einstein law are constitutive
-assumptions. Other spectra and plasma dispersion remain open.
+\cite[\S2.1.2]{FD}. For $0<\delta\le1$ the choice on
+p.~\pageref{tuningcost} exceeds $5\cdot10^5 B_{\rm Q}$.
+Throughout the protected tube and at every pulse time, the
+local resonance gives, almost surely under any such spectrum
+for each $0<y<55$,
+\[
+ h_{\rm P}\nu>7.2\cdot10^{-8}|B|>1.8\cdot10^8\ {\rm keV}.
+\]
+Already at $|B|\ge8\cdot10^8$ T this excludes spontaneous
+emission of one such photon without external work, since it
+would require $y-h_{\rm P}\nu\ge0$. No opacity enters. The
+classical calculation at the selected fields is therefore a
+formal extrapolation
+(\lean{MovingGraphRelEinsteinPhoton}{Einstein.critical_range},
+\lean{MovingGraphRelEinsteinPhoton}{Fundamental.over_budget},
+\lean{MovingGraphRelEinsteinRecoil}{Device.tuned_extreme},
+\lean{MovingGraphRelEinsteinRecoil}{Device.tuned_recoil}).
+
+\emph{Startup within the classical model.}
+For the $0.1$ keV allowance, $B_+\le140$ T suffices by taking
+$M=B_+^2$ above. A sharper local argument works up to $5000$ T
+with a $0.65$ keV allowance. For $z\in\ell U'$ and
+$|x-z|\le10c_0$, require $F(z)\le1.01F(x)$, automatic at large
+dilation by uniform continuity on the reference core. Along
+rays ending at $z$ the rate is at least $0.4 F(z)/(1.01N)$.
+Since $|S'|\le22N$, comparison and $R(z)\le0.43F(z)$ give
+\[
+ |I-S|\le56N^2/F(z),\qquad |L|\le24.08N.
+\]
+Now $N\le0.036$ and $16.4<T_*(0)<17.4$, so $S(0)<0.65$.
+Adjusted radiation and cooling remain positive. Charging the
+whole outer tube leaves ten-second gain at least $816.98/50.65$
+with zero auxiliary heat. Existence of the device under either
+field cap is open
+(\lean{MovingGraphRelEinsteinCanonical}{Record.doppler_budget},
+\lean{MovingGraphRelEinsteinRayField}{Conduction.eventually_slow},
+\lean{MovingGraphRelEinsteinRayLoss}{Brightness.interior_loss},
+\lean{MovingGraphRelEinsteinLocalBudget}{Record.local_budget},
+\lean{MovingGraphRelEinsteinLedger}{Record.fund}).
+
+Conversely, preserving the recorded history with extra heat
+$H\le1$ keV/s per initial electron and nonnegative exhaust requires
+$R(T_*-T)\le H+C_{\rm ctl}<51$. At $|B|\ge20$ T we have $R\ge160$,
+forcing $T>10$. On the subfamily above $4000$ T throughout the tube,
+$N\ge0.014$, so stock $NT>0.14$ excludes a right-continuous
+start from at most $0.1$. More precisely, take good times tending
+to zero and intersect the corresponding full measure sets.
+Right continuity and the launch brightness bound force initial
+stock above $16N$ almost everywhere on $\ell U'$ when
+$d\lambda/2>20$ T. Thus $B_+\ge5650$ T excludes even $0.65$
+since $N\ge0.040625$. This permits arbitrary incoming light
+after launch and pointwise changes of spectrum within the band
+(\lean{MovingGraphRelEinsteinWide}{Record.large_fundamental},
+\lean{MovingGraphRelEinsteinDevice}{GraphMetric.ten_second_fundamental},
+\lean{MovingGraphRelEinsteinWarm}{Einstein.launch_temperature},
+\lean{MovingGraphRelEinsteinRequired}{Record.launch_floor},
+\lean{MovingGraphRelEinsteinRange}{Record.field_window}).
 
 \paragraph{The cost of the initial radiation.}\label{greycost}
 We choose the $0.1$ keV allowance to limit the surcharge on
