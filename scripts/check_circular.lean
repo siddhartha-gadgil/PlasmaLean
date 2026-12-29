@@ -1025,6 +1025,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftExtend
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRecord
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftJoin
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointContact
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDriftMHD
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5602,3 +5603,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Participants.conserved
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.Participants.contact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Joint.event_count
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.layer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.Edges.solenoidal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Cone.symmetric_coincidence
