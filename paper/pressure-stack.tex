@@ -5115,23 +5115,29 @@ duration
 \lean{MovingGraphWallFiniteEvolutionInteriorActiveAxis}{Device.active_for}).
 
 \begin{proposition}[A moving pressure interface]\label{travelling}
-On each reference device fix positive densities $\rho,\sigma$,
-$\gamma>1$ and $\epsilon>0$. There is a $C^2$ ideal motion
-$P_t$ on some $[0,T]$, $T>0$, with $0<e\le E_{\rm kin}(t)<\epsilon$
-throughout. The closed core translates vertically at constant
-velocity $c\ne0$, preserving its density and carrying both marked
-magnetic tori with their original current-free transforms.
-The outer pressure interface stays fixed. Writing $D$ for the
-open core, one has
+Fix positive reference densities $\rho,\sigma$ and $\gamma>1$.
+On each device one $T>0$ works for any energy ceiling
+$\epsilon>0$ and all sufficiently small positive vertical speeds.
+There is a $C^2$ ideal motion $P_t$ translating the closed core
+at the prescribed vertical velocity $c$, preserving its density and carrying both
+marked magnetic tori with their current-free transforms. The outer
+interface stays fixed. For the open core $D$ and $s,t\in[0,T]$,
 \[
+ \begin{aligned}
  d_H(P_t\partial D,P_s\partial D)
- =d_H(P_t D,P_s D)=|t-s|\,\|c\|.
+ &=d_H(P_t D,P_s D)=|t-s|\,\|c\|,\\
+ 0<\mu\rho |D|\|c\|^2&\le E_{\rm kin}(t)<\epsilon .
+ \end{aligned}
 \]
-For every $S>0$ set $\lambda=T/S$. The motion $P_{\lambda t}$
-on $[0,S]$ has the same energy bounds and final map at densities
-$(\rho,\sigma)/\lambda^2$ and velocity $\lambda c$ in the core
-(\lean{MovingGraphWallFiniteEvolutionDriftTravelling}{Drift.Travelling},
-\lean{MovingGraphWallFiniteEvolutionDriftDevice}{Drift.travelling_family}).
+More generally, for every $L>0$ there is a family for $\|c\|\le L$
+in arbitrary directions on a common positive interval. The
+relative density, velocity and field are spatially $C^4$ inside
+each moving plasma cell. As $c\to0$ their Eulerian derivatives
+through order four at $P_t x$ converge to the resting values at
+$x$, uniformly in time and label on each side. Displacement also
+tends uniformly to zero. The field can jump across the sheet
+(\lean{MovingGraphWallFiniteEvolutionDriftUniformPulse}{Drift.common_interval},
+\lean{MovingGraphWallFiniteEvolutionInteriorDriftJetTheorem}{Drift.uniform_smooth_device}).
 \end{proposition}
 
 \begin{proof}
@@ -5178,23 +5184,80 @@ momentum identity
 \lean{MovingGraphWallFiniteEvolutionDriftWork}{Drift.momentum},
 \lean{MovingGraphWallFiniteEvolutionDriftSolution}{Drift.solution}).
 
-For vertical $c$ the pushed field near each marked torus is
-exactly the translated field. Adding the vertical shift to both
-height functions preserves their transforms and zero periods.
-The Hausdorff formula follows by taking the extreme projection
-in the direction of translation on each compact closure. Finally
-\[
- E_{\rm kin}(0)=\mu\|c\|^2\Big(\rho|D|+
-                    \sigma\int_{O\setminus D} b(\phi)^2\,\dd x\Big).
-\]
-Choose $c$ small and nonzero, then shorten the interval by
-continuity. Rescaling both densities compensates for the
-acceleration factor $\lambda^2$ in both moving regions
+With the cutoff fixed, the localized eighth-order launch energy
+is bounded for $\|c\|\le L$. Thus the existence time, cone speed
+and speed bound can be chosen uniformly, as can the time reduction
+for the flow. The layer converges through four spatial derivatives
+to the static solution by continuous dependence. Hence the velocity
+and displacement go uniformly to zero. In the transition compare
+the field derivatives first at $P_t x$ with the static ones there,
+then use uniform continuity of the latter on the compact interior
+band to move back to $x$. In the rigid regions use the exact
+translations. This also gives spatial regularity on the open
+cells, since the layer agrees locally with the transported state
+(\lean{MovingGraphWallFiniteEvolutionDriftUniformSolution}{Drift.uniform_solution},
+\lean{MovingGraphWallFiniteEvolutionInteriorDriftJetOpen}{MovingFamily.regular},
+\lean{MovingGraphWallFiniteEvolutionInteriorDriftJetDevice}{MovingFamily.paired_limit}).
+
+For vertical $c$, adding the vertical shift to both torus height
+functions preserves the transforms and zero periods in the pushed
+field. The Hausdorff lower bound follows by taking the extreme
+projection on each compact closure along $c$. The core alone
+gives the energy floor. If all particle speeds are bounded by
+$r$, then $E_{\rm kin}(t)\le\mu(\rho|D|+\sigma|O\setminus D|)r^2$.
+Uniform convergence of the velocity gives the desired ceiling
 (\lean{MovingGraphWallFiniteEvolutionDriftAmpere}{Drift.moving_transform},
 \lean{MovingGraphWallFiniteEvolutionDriftMotion}{Drift.motion},
-\lean{MovingGraphWallFiniteEvolutionDriftEnergy}{Drift.launch_energy},
-\lean{MovingGraphWallFiniteEvolutionDriftKinetic}{Drift.small_drift}).
+\lean{MovingGraphWallFiniteEvolutionDriftUniformRange}{Drift.kinetic_range}).
+For any duration $S>0$, running a vertical motion at time
+$\lambda t$, $\lambda=T/S$, preserves the energy and final
+map if \emph{both} densities are divided by $\lambda^2$ to
+compensate for the acceleration factor
+(\lean{MovingGraphWallFiniteEvolutionDriftDevice}{Drift.travelling_family}).
 \end{proof}
+
+\emph{Large local rates at small kinetic cost.}\label{shellrates}
+Allow the cutoff to vary. For $p>q>0$ and $\epsilon>0$ there is
+$0<L<\epsilon$ such that for every $0<a\le L$ and $M>0$ one
+cutoff works for all $a\le\|c\|\le L$. On an initial interval
+of positive length the speed, displacement, relative-density
+error, field error at corresponding labels and positive kinetic
+energy all stay below $\epsilon$. Yet on two disjoint open balls
+of shell labels, for \emph{every} $s<t$ in this interval,
+\[
+ \pm(n_t-n_s)>M(t-s),\qquad \|B_t-B_s\|>M(t-s).
+\]
+Take one sign per ball and read relative density $n$ and field
+$B$ along each particle. The balls and interval can depend on
+$c$ and shrink with increasing $M$. This gives no fixed amount
+of growth
+(\lean{MovingGraphWallFiniteEvolutionDriftFastRates}{Drift.Fast},
+\lean{MovingGraphWallFiniteEvolutionDriftFastSolution}{Drift.fast_solution}).
+
+Indeed choose $2L<\epsilon$ so the energy cap at speed $2L$
+is below $\epsilon$. Write $\beta=\sqrt{2\mu(p-q)}$ and
+$f=b(\phi)$. Support $\phi$ within distance $h$ of $\overline D$,
+with $h$ so small that the shell field varies by less than
+$\beta/2$ over this distance. At support points with outward
+normal $\pm c/\|c\|$, tangency and pressure balance give
+$G_0\perp c$ and $\|G_0\|\ge\beta$. Along each outward normal
+segment of length $h$, $f$ goes from one to zero. By the mean
+value theorem $-\nabla f\cdot c$ attains $\pm d$, $d=\|c\|/h$,
+with transverse field at least $\beta/2$
+(\lean{MovingGraphWallFiniteEvolutionDriftMagneticFace}{Drift.supporting},
+\lean{MovingGraphWallFiniteEvolutionDriftMagneticRay}{Collar.ray}).
+
+These values are the initial density rates. The material
+field rate $(\nabla f\cdot G_0)c-(\nabla f\cdot c)G_0$ has
+norm at least $d\beta/2$ by projection perpendicular to $c$.
+Continuity of divided differences near the initial diagonal gives
+the two strict secant bounds with thresholds $d/2$ and $d\beta/4$,
+respectively. Choose $h$ so both exceed $M$ already at speed $a$.
+Shorten the interval to retain the amplitude bounds by continuity
+from launch
+(\lean{MovingGraphWallFiniteEvolutionDriftMagneticPatch}{Drift.changing_ball},
+\lean{MovingGraphWallFiniteEvolutionDriftMagneticSolution}{Drift.magnetic_solution},
+\lean{MovingGraphWallFiniteEvolutionDriftFastEnergy}{MovingFamily.fast}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -8005,6 +8068,20 @@ phases at the event time
 \lean{MovingGraphRelSpatialGrossTreeJointSink}{local_sinks},
 \lean{MovingGraphRelSpatialGrossTreeJointStop}{terminated_exit},
 \lean{MovingGraphRelSpatialGrossTreeJointPair}{join_pair}).
+
+Write $J$ for this measure on paired histories and marks.
+For $0<r\le1$ and $0\le t\le10$, restricting its marks to
+$(0,t]\times U_r$ gives exactly the count $n_r(t)$ of
+Corollary~\ref{measuredpulse}. Thus, with $N$ the nominal
+electron count of the occupied volume, the calibrated energy
+bound gives
+\[
+ J(\mathrm{all})=n_1(10)\ge\frac{816.98}{17589}N>0 .
+\]
+This counts events with their measure weights
+(\lean{MovingGraphRelSpatialGrossTreeJointReadings}{Record.paired_prefix},
+\lean{MovingGraphRelSpatialGrossTreeJointReadings}{Record.paired_count},
+\lean{MovingGraphRelSpatialGrossTreeJointLower}{Record.paired_lower}).
 
 The same draw gives both product momenta. Their projections give
 the exact neutron and fast alpha birth distributions, adding back
