@@ -1228,6 +1228,7 @@ import PlasmaLean.Design.CircularMovingGraphWallLinearAuditIdentify
 import PlasmaLean.Design.CircularMovingGraphAuditFixed
 import PlasmaLean.Design.CircularMovingGraphAxisAuditPeriod
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditTraction
+import PlasmaLean.Design.CircularMovingGraphAuditSigned
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6455,3 +6456,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.tractions_iff
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.time_tractions
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.tangential
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.flux_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.oriented
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.core_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.shell_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Meridian.signed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_signed
