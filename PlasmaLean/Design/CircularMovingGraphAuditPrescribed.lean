@@ -44,7 +44,8 @@ def NamedMinimum (μ p q : ℝ) : WallConclusion := fun v H i o Ψ W C =>
 
 /-- Signed cancellation, unit-circle readings, a fixed conductor,
 linear evolution and the strict physical minimum are simultaneous.
-For the time-parametrized readings use AxisAudit.Pair.headline.
+For the positive-speed parametrizations, simultaneous measurements and
+both zero periods use AxisAudit.CenteredPair.slopes.
 For the generator use WallLinear.Audit.generator. -/
 theorem coil_wall_prescribed (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
     (qh : 0 < q) (pt : 0 < τ) (pb : 0 < b) :

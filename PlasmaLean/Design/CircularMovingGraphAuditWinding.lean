@@ -5,7 +5,7 @@ Authors: PlasmaLean contributors
 -/
 module
 public import PlasmaLean.Design.CircularMovingGraphAuditVessel
-public import PlasmaLean.Design.CircularMovingGraphAxisAuditPrepare
+public import PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes
 public import PlasmaLean.Design.CircularMovingGraphSolidSpine
 public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMagnetic
 public import PlasmaLean.Design.CircularMovingGraphWallL2Corrected
@@ -78,6 +78,7 @@ def VesselFamily (μ p q τ b : ℝ) (extra : WallConclusion) : Prop :=
           CoreStrength T (l⁻¹ • X) ∧
           (¬ ∀ θ : ℝ, ∀ x ∈ T, Design.RationalStellarator.rotZ θ x ∈ T → ‖X (Design.RationalStellarator.rotZ θ x)‖ = ‖X x‖) ∧
           VacuumField T X ∧ GlobalMagnetic X ∧ AxisAudit.CenteredPair s t X T ∧
+          AxisAudit.Oriented s t X ∧
           (Solid.Filled i.R i.z ∧ Solid.Filled o.R o.z) ∧
           (Solid.Filled v.R v.z ∧ Solid.Filled v.S v.w) ∧
           closure (core v.S v.w) ⊆ W ∧
@@ -114,7 +115,7 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
   let _ : CompactSpace ↥K := isCompact_iff_compactSpace.mp cp
   obtain ⟨c,pc,near⟩ := near_trace_gap i o
   obtain ⟨W,a,δ,C,E,pa,ew,u,pδ,pc',stable,b₁,b₂,close,derive⟩ := choose r selected cp inside
-  obtain ⟨Q,hQ,fQ,s,o₁,S,ε,cS,sS,pε,finish⟩ := AxisAudit.prepare refineAxis hx pl
+  obtain ⟨Q,hQ,fQ,s,o₁,S,ε,cS,sS,pε,finish⟩ := AxisAudit.prepare_oriented refineAxis hx pl
   have both : NearTraces i o ({t : TraceTuple |
       TraceGap (evaluated t.2.1) (evaluated t.2.2.1) c ∧
       TraceGap (evaluated t.2.2.2.1) (evaluated t.2.2.2.2) c} ∩ E) :=
@@ -135,7 +136,7 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
   have coreVac := v.vacuum_field_core (volumeField μ (totalCurrent m ρ b)) vf
   obtain ⟨g₁,g₂⟩ := physical_gaps v pl e.1 e.2 vac' away eq
   obtain ⟨fr₁,fr₂⟩ := moved_frames i o r.pi r.po v inn outer pl pc e.1 e.2 vac' away eq
-  have axes := finish v (volumeField μ (totalCurrent m ρ b)) vf
+  obtain ⟨axes,orientation⟩ := finish v (volumeField μ (totalCurrent m ρ b)) vf
     (subset_union_left.trans sc) (fun y hy => acc.1 y (.inl hy))
   obtain ⟨Ψ,wd,support,lower⟩ := derive v _ trace inn outer ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩
   have full := wd.global_magnetic (coil_global ok clear μ b)
@@ -147,7 +148,7 @@ theorem vessel_family (μ p q τ b : ℝ) (hp : 0 < μ) (pq : q < p)
   refine ⟨pos,dis,fun k => (clear k).2.2.mono_right (u.inside.trans interior_subset),
     b,pv,_,_,_,_,_,v,eq,spatial_family pos ok clear dis nz.2.1 pv bal,
     bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,?_,coreVac,full,axes.centered (v.dom.ci.isBounded.subset subset_closure),
-    Solid.reference wd,Solid.corrected wd,wd.gap,Ψ,wd,support,
+    orientation,Solid.reference wd,Solid.corrected wd,wd.gap,Ψ,wd,support,
     ⟨x,y,wd.first.trans inn,wd.last.trans outer⟩,low,flux,
     wd.pressure.positiveVolumeBeta hp pq qh,lin,WallLinear.Audit.physical_group wd lin hp,
     WallLinear.Stress.stable wd hp (qh.trans pq) qh,
