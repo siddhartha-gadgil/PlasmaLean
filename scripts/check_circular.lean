@@ -1343,6 +1343,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureJoint
 import PlasmaLean.Design.CircularMovingGraphRelResolvedGrossTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPressureCost
 import PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureAbsorbed
+import PlasmaLean.Design.CircularMovingGraphRelResolvedHeatMeter
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7042,3 +7043,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.released
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.paid_gain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.performance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Radials.deposit
