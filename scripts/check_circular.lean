@@ -998,6 +998,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationInterior
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeCouplingReconstructAngular
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationSustained
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDilationEulerian
+import PlasmaLean.Design.CircularMovingGraphWallFiniteCauchyDiffShift
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5504,3 +5505,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.System.dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.Follows.dilate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Interior.pulse_family_from_eulerian
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.D_centered
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.D_sum
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Hyperbolic.dx_mul
