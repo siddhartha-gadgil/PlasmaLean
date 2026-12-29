@@ -4833,7 +4833,7 @@ which cancels across both sheets
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
-starting with all three maps equal to the identity. Write $k(t)$
+starting with all three maps equal to the identity. Write $E_{\rm kin}(t)$
 for the sum of the two scaled kinetic energies and
 $r_s=\sum_j N_s(f_j)$. Whenever $r_7$ is sufficiently small and
 the gap chart realizes the normal graphs pointwise with the
@@ -4843,7 +4843,7 @@ minimum give
  \frac D2+\frac{\mathcal H}{4C}
  +\frac{\mu\min_i p_i}{2|W|}
  \left(\sum_i\int_{F_i(\Omega_i)}|\rho_i-1|\right)^2
- \le k(0)-k(t).
+ \le E_{\rm kin}(0)-E_{\rm kin}(t).
 \]
 Indeed in the moving gap chart each plasma motion induces a
 continuous family of cell rearrangements. Subdivide the time
@@ -4856,22 +4856,48 @@ lift of the two graphs
 \lean{MovingGraphWallFiniteEvolutionHistory}{Evolution.history},
 \lean{MovingGraphWallFiniteEvolutionEstimate}{Evolution.estimate}).
 
-Fix sufficiently small $a>0$ and finite $K>0$. Suppose $r_7$
-is continuous, starts below $a$ and at any contact with $a$
-the labels are smooth, $r_{13}\le K$ and the gap chart satisfies
-the stated conditions. Since $N_7^2\le N_{13}N_1$, the cubic
-estimate gives $r_7^5\le C' r_{13}^3D$. Thus sufficiently small
-$k(0)$ excludes contact and $r_7<a$ throughout. The threshold
-is independent of $T$. Existence for perturbed velocities and
-propagation of the higher norms remain open. The result concerns
-the ideal system at launch
-(\lean{MovingGraphWallFiniteHeights}{fifth},
-\lean{MovingGraphWallFiniteBarrier}{surface_barrier},
-\lean{MovingGraphWallFiniteEvolutionNoExit}{Evolution.no_exit}).
-A separate test with a supplied energy budget admits small
-material displacements directly at contact
-(\lean{MovingGraphWallFiniteEndpointActual}{direct_physical_minimum},
-\lean{MovingGraphWallFiniteEndpointDirect}{direct_physical_no_exit}).
+\emph{One Fourier tail at prospective exit.}
+Fix a sufficiently small target radius $a>0$. Choose any finite
+set $\mathcal S\subset\Z^2$ once, and put
+\[
+ m_k=R_k^7\sum_j|\widehat f_j(k)|,\quad
+ P_{\mathcal S}=\sum_{k\in\mathcal S} R_k^{14},\quad
+ R_k=1+|k_1|+|k_2|.
+\]
+At a contact $r_7=a$ assume continuous periodic heights with
+finite $N_7$ and the stated graph and chart bounds.
+Cauchy--Schwarz on $\mathcal S$ and Parseval bound the
+retained sum by $\sqrt{P_{\mathcal S}}$ times the sum of
+the $L^2$ norms in normalized angular measure. Using the
+positive area factors and the estimate on $D$ gives a constant
+$B_*$ depending only on the two faces such that
+\[
+ \left(\sum_{k\in\mathcal S}m_k\right)^2
+ \le B_*P_{\mathcal S} E_{\rm kin}(0).
+\]
+Suppose $r_7$ is continuous in time and starts below $a$. For
+any $0<r\le a$ the two inequalities
+\[
+ B_*P_{\mathcal S} E_{\rm kin}(0)<r^2,\qquad
+ \sum_{k\notin\mathcal S}m_k\le a-r
+\]
+exclude contact since $r_7=\sum_k m_k$. The tail bound is
+required only at prospective contacts. Thus $r_7<a$ throughout,
+with no dependence on $T$
+(\lean{MovingGraphWallFiniteEvolutionSpectrumFinite}{Spectrum.finite_bound},
+\lean{MovingGraphWallFiniteEvolutionSpectrumCrossing}{LowModes.crossing},
+\lean{MovingGraphWallFiniteEvolutionSpectrumTail}{LowModes.no_exit}).
+
+For example suppose $\sum_k w_k m_k\le K$ at every prospective
+contact for a nonnegative weight $w_k\to\infty$ as $|k|\to\infty$.
+Any rate of divergence suffices. Choose $\mathcal S$ so that $w_k\ge 1+2K/a$
+outside it and take $r=a/2$. Logarithmic weights $\log R_k$ or
+any $R_k^\beta$ with $\beta>0$ suffice. The order-thirteen
+criterion is the case $\beta=6$. Existence for perturbed
+velocities and propagation of the tail and chart bounds remain open
+(\lean{MovingGraphWallFiniteEvolutionSpectrumWeight}{Spectrum.weighted_no_exit},
+\lean{MovingGraphWallFiniteEvolutionSpectrumExamples}{Spectrum.logarithmic},
+\lean{MovingGraphWallFiniteEvolutionSpectrumExamples}{Spectrum.fractional}).
 
 \paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
@@ -8414,34 +8440,29 @@ before the profiles and rates
 \lean{MovingGraphRelSpatialStabilityPeakAllSlabs}{physical_widths},
 \lean{MovingGraphRelSpatialStabilityPeakZoneDevice}{GraphMetric.ten_second_all_zones}).
 
-At fixed scale the initial distributions and fields are the
-same for all zone choices. Use one spatial support radius in
-reference units. For $0\le\alpha_i\le M$, the angular bound
-above uses one constant on the comparison ball. The resulting
-field bound precedes the stopping cutoff. Every sufficiently
-large cutoff and admissible radial sensor with outer radius at
-least that cutoff serve the whole family. The launch tolerance
-and dilation threshold may still depend on the setting
+At fixed scale all zones give the same launch data. For
+$0\le\alpha_i\le M$ the angular bound on the comparison ball
+gives one field bound before choosing a large stopping cutoff $L$.
+First use a radial sensor with outer radius
+$F\ge\max(L,m_\alpha+7000)$. The launch tolerance and dilation
+threshold may still depend on the setting
 (\lean{MovingGraphRelSpatialStabilityPeakCommonLaunch}{common_data},
 \lean{MovingGraphRelSpatialStabilityPeakBoxOperator}{operator_for_box},
 \lean{MovingGraphRelSpatialStabilityPeakCommonPrior}{StoppedRun.common_prior},
 \lean{MovingGraphRelSpatialStabilityPeakCommonReadings}{KineticFamily.observe}).
 
-The physical sensor can be fixed even before $M$. Take its
-outer momentum radius $D\ge\max(A,m_\alpha+7000)$. On the very
-same solution this sensor reads the uncapped counts, energy
-moment, gate, deposition, removal and local law almost everywhere
-in space at every time. The global equations and energy balance
-hold with this sensor. Indeed on the momentum support both
-sensors agree with the raw law. The work bound gives the same
-support on a tail of the selected approximants, so replacing
-the sensor preserves their gain operators on the realized states
-and leaves their histories unchanged. The stopping cutoff $L$
-can still depend on $M$
-(\lean{MovingGraphRelSpatialStabilityPeakAperture}{Aperture.Exact},
-\lean{MovingGraphRelSpatialStabilityPeakApertureGain}{equal_gain},
-\lean{MovingGraphRelSpatialStabilityPeakApertureRun}{withAperture},
-\lean{MovingGraphRelSpatialStabilityPeakApertureMeter}{RateReadings.aperture}).
+The actual sensor can be fixed before the winding, the current
+tolerances and even $M$. Use $D=\max(A,m_\alpha+7000)$, possibly
+below $L$. On the momentum support both sensors recover the raw
+law. The work bound gives the same support on a tail of the
+selected approximants, each lasting ten seconds. Their gain
+operators agree on the realized states. Use this tail as the
+entire approximating sequence. This preserves the cells, SI fields,
+current readings, marked record and surveys, and works with the
+same tolerances for every larger physical radius
+(\lean{MovingGraphRelSpatialStabilityPeakApertureMeter}{RateReadings.aperture},
+\lean{MovingGraphRelSpatialStabilityPeakApertureReindex}{RateReadings.reindex},
+\lean{MovingGraphRelSpatialStabilityPeakApertureWitness}{RateWitnesses.aperture}).
 
 \emph{A local estimate with positive charged scattering.}
 For continuity of the kinetic readings we need a different
