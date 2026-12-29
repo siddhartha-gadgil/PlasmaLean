@@ -1154,6 +1154,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphRelEinsteinAnchorPredictorDefect
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchNonzero
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteStoreSample
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartTaggedCounted
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6088,3 +6089,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.inventory
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.local_ode
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Store.gain_total
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.census
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.tagged_paid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.admitted_full
