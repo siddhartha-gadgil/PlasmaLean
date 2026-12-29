@@ -56,3 +56,5 @@ $$
  {\cal C}(g,h)=\tfrac12(C(g+h)-C(g)-C(h)).
 $$
 For a given shell velocity $X$ whose normal component has a smooth lift, test ${\cal C}(\operatorname{tr}X,h)=\operatorname{surfaceRate}(X,h)$ at every normal trace $h$ of a $C^2$ field. [Polarization](../../PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchPolarized.lean) proves that this is equivalent to the **full first derivative** of weak sheet balance for a $C^2$ wall-zero lift. In particular, the exterior extension of the velocity is no longer an unknown in the first-order test. Whether the resulting boundary operator produces smooth data compatible with the higher equations is a further question.
+
+**Follow-up, 29 December 2026.** [N-529](circular-launch-density.md).

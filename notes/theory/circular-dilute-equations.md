@@ -50,3 +50,5 @@ The thermal instrument recomputes number, momentum and raw second moments from t
 | Fueling and auxiliary power ceilings | multiplied by $k$ |
 
 The zero auxiliary limit stays zero. [Performance](../../PlasmaLean/Design/CircularMovingGraphRelSpatialDilutePerformance.lean) holds for this changed target. [N-526](circular-dilute-radiation.md) puts the field and startup budget on the same record.
+
+**Follow-up, 29 December 2026.** [N-527](circular-dilute-vessel.md), [N-528](circular-dilute-ideal.md), [N-530](circular-dilute-helium.md), [N-531](circular-dilute-reservoir.md).

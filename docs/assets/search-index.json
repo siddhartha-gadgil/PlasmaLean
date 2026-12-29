@@ -1,15 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · A longer pulse meets the absorbed gain target with the selected photon band under any positive magnetic ceiling on a protected tube.",
+    "section": "Evidence updated 2026-12-29 · The same finite pulse has global linear ideal stability at launch, whole-vessel field estimates, physical helium counts and a controller storage account. Nonlinear stability through the pulse remains open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
   },
   {
-    "title": "A fixed conducting wall",
+    "title": "Linear stability at the measured launch",
     "section": "Progress slideshow",
     "url": "slides.html#wall-motion",
-    "text": "a fixed conducting wall the two pressure surfaces may move and the plasma can slip tangentially. the initial flux at the wall stays fixed. the physical energy has a nonnegative second variation. the linear evolution conserves energy. the bound holds at every positive scale, with the same beta."
+    "text": "linear stability at the measured launch the measured maxwell field and the pressure of both particle populations give the starting equilibrium of the fixed-wall ideal problem. every finite-energy linear perturbation has a unique global solution. the conserved energy controls compression, magnetic changes and the normal heights of both sheets."
   },
   {
     "title": "The measured ten-second pulse",
@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "29 December 2026 — A stable launch on the measured pulse (N-527 to N-531)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-a-stable-launch-on-the-measured-pulse-n-527-to-n-531",
+    "text": "29 december 2026 — a stable launch on the measured pulse (n-527 to n-531) implementation plan"
+  },
+  {
     "title": "29 December 2026 — A field ceiling at lower density and longer duration (N-521 to N-526)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-a-field-ceiling-at-lower-density-and-longer-duration-n-521-to-n-526",
@@ -10860,6 +10866,132 @@
     "text": "29 december 2026 — characterize the full first derivative of sheet balance by polarization implementation plan"
   },
   {
+    "title": "29 December 2026 — Realize the dilated launch field with physical windings and both current sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-dilated-launch-field-with-physical-windings-and-both-current-sheets",
+    "text": "29 december 2026 — realize the dilated launch field with physical windings and both current sheets implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Retain the two measured tori and local equilibrium for the entire diluted pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-retain-the-two-measured-tori-and-local-equilibrium-for-the-entire-diluted-pulse",
+    "text": "29 december 2026 — retain the two measured tori and local equilibrium for the entire diluted pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the obstruction missed by every prescribed finite family of sheet tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-obstruction-missed-by-every-prescribed-finite-family-of-sheet-tests",
+    "text": "29 december 2026 — prove the obstruction missed by every prescribed finite family of sheet tests implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the diluted current on physical planes and expose the sheet-current cost",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-diluted-current-on-physical-planes-and-expose-the-sheet-current-cost",
+    "text": "29 december 2026 — measure the diluted current on physical planes and expose the sheet-current cost implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Project both fast-helium martingales to the observed phase trajectory",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-project-both-fast-helium-martingales-to-the-observed-phase-trajectory",
+    "text": "29 december 2026 — project both fast-helium martingales to the observed phase trajectory implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control whole-vessel magnetic and electric means on the funded pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-whole-vessel-magnetic-and-electric-means-on-the-funded-pulse",
+    "text": "29 december 2026 — control whole-vessel magnetic and electric means on the funded pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the density required by all normal launch modes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-density-required-by-all-normal-launch-modes",
+    "text": "29 december 2026 — identify the density required by all normal launch modes implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Estimate the predictor on the complex momentum disk",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-estimate-the-predictor-on-the-complex-momentum-disk",
+    "text": "29 december 2026 — estimate the predictor on the complex momentum disk implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Observe fast helium on the physical clock of the diluted Maxwell pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-observe-fast-helium-on-the-physical-clock-of-the-diluted-maxwell-pulse",
+    "text": "29 december 2026 — observe fast helium on the physical clock of the diluted maxwell pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the force and pressure errors in the diluted physical units",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-force-and-pressure-errors-in-the-diluted-physical-units",
+    "text": "29 december 2026 — measure the force and pressure errors in the diluted physical units implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover the full launch density and differentiate exterior work in two parameters",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-the-full-launch-density-and-differentiate-exterior-work-in-two-parameters",
+    "text": "29 december 2026 — recover the full launch density and differentiate exterior work in two parameters implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Track physical alpha density, velocity and electrical work on the controlled pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-track-physical-alpha-density-velocity-and-electrical-work-on-the-controlled-pulse",
+    "text": "29 december 2026 — track physical alpha density, velocity and electrical work on the controlled pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate actual vacuum response under angular shifts of the test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-actual-vacuum-response-under-angular-shifts-of-the-test",
+    "text": "29 december 2026 — differentiate actual vacuum response under angular shifts of the test implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove global linear ideal stability at the measured physical launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-global-linear-ideal-stability-at-the-measured-physical-launch",
+    "text": "29 december 2026 — prove global linear ideal stability at the measured physical launch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the smooth density of the first vacuum variation at the outer sheet",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-smooth-density-of-the-first-vacuum-variation-at-the-outer-sheet",
+    "text": "29 december 2026 — identify the smooth density of the first vacuum variation at the outer sheet implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control both predicted inverse angles and analytic defects on a common strip",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-both-predicted-inverse-angles-and-analytic-defects-on-a-common-strip",
+    "text": "29 december 2026 — control both predicted inverse angles and analytic defects on a common strip implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct nonzero launches that meet the complete first variation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-nonzero-launches-that-meet-the-complete-first-variation",
+    "text": "29 december 2026 — construct nonzero launches that meet the complete first variation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Account for the controller heat store on the complete diluted pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-account-for-the-controller-heat-store-on-the-complete-diluted-pulse",
+    "text": "29 december 2026 — account for the controller heat store on the complete diluted pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reconcile all measured helium launches with live and converted particles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reconcile-all-measured-helium-launches-with-live-and-converted-particles",
+    "text": "29 december 2026 — reconcile all measured helium launches with live and converted particles implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce the predictor transport identity to metric and potential data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-the-predictor-transport-identity-to-metric-and-potential-data",
+    "text": "29 december 2026 — reduce the predictor transport identity to metric and potential data implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove angular regularity of the shell field by its periods and Stokes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-angular-regularity-of-the-shell-field-by-its-periods-and-stokes",
+    "text": "29 december 2026 — prove angular regularity of the shell field by its periods and stokes implementation plan"
+  },
+  {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#24-december-2026-zero-mean-identity-for-the-action-of-closed-orbits-n-222",
@@ -11065,9 +11197,51 @@
   },
   {
     "title": "Verified progress",
-    "section": "A longer pulse meets the absorbed gain target with the selected photon band under any positive magnetic ceiling on a protected tube.",
+    "section": "The same finite pulse has global linear ideal stability at launch, whole-vessel field estimates, physical helium counts and a controller storage account. Nonlinear stability through the pulse remains open.",
     "url": "progress.html",
-    "text": "verified progress a longer pulse meets the absorbed gain target with the selected photon band under any positive magnetic ceiling on a protected tube."
+    "text": "verified progress the same finite pulse has global linear ideal stability at launch, whole-vessel field estimates, physical helium counts and a controller storage account. nonlinear stability through the pulse remains open."
+  },
+  {
+    "title": "The same launch",
+    "section": "Verified progress",
+    "url": "progress.html#the-same-launch",
+    "text": "the same launch verified progress"
+  },
+  {
+    "title": "Which motions can start?",
+    "section": "Verified progress",
+    "url": "progress.html#which-motions-can-start",
+    "text": "which motions can start? verified progress"
+  },
+  {
+    "title": "The particle and heat accounts",
+    "section": "Verified progress",
+    "url": "progress.html#the-particle-and-heat-accounts",
+    "text": "the particle and heat accounts verified progress"
+  },
+  {
+    "title": "What existence means here",
+    "section": "Verified progress",
+    "url": "progress.html#what-existence-means-here",
+    "text": "what existence means here verified progress"
+  },
+  {
+    "title": "Verification",
+    "section": "Verified progress",
+    "url": "progress.html#verification",
+    "text": "verification verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "A field ceiling at lower density, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#a-field-ceiling-at-lower-density-29-december-2026",
+    "text": "a field ceiling at lower density, 29 december 2026 verified progress"
   },
   {
     "title": "Longer pulses",
@@ -11090,13 +11264,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification",
+    "url": "progress.html#verification-2",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results",
+    "url": "progress.html#earlier-results-2",
     "text": "earlier results verified progress"
   },
   {
@@ -11126,13 +11300,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-2",
+    "url": "progress.html#verification-3",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-2",
+    "url": "progress.html#earlier-results-3",
     "text": "earlier results verified progress"
   },
   {
@@ -11162,13 +11336,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-3",
+    "url": "progress.html#verification-4",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-3",
+    "url": "progress.html#earlier-results-4",
     "text": "earlier results verified progress"
   },
   {
@@ -11198,13 +11372,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-4",
+    "url": "progress.html#verification-5",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-4",
+    "url": "progress.html#earlier-results-5",
     "text": "earlier results verified progress"
   },
   {
@@ -11234,13 +11408,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-5",
+    "url": "progress.html#verification-6",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-5",
+    "url": "progress.html#earlier-results-6",
     "text": "earlier results verified progress"
   },
   {
@@ -11270,13 +11444,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-6",
+    "url": "progress.html#verification-7",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-6",
+    "url": "progress.html#earlier-results-7",
     "text": "earlier results verified progress"
   },
   {
@@ -11306,13 +11480,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-7",
+    "url": "progress.html#verification-8",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-7",
+    "url": "progress.html#earlier-results-8",
     "text": "earlier results verified progress"
   },
   {
@@ -11342,13 +11516,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-8",
+    "url": "progress.html#verification-9",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-8",
+    "url": "progress.html#earlier-results-9",
     "text": "earlier results verified progress"
   },
   {
@@ -11378,13 +11552,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-9",
+    "url": "progress.html#verification-10",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-9",
+    "url": "progress.html#earlier-results-10",
     "text": "earlier results verified progress"
   },
   {
@@ -11414,13 +11588,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-10",
+    "url": "progress.html#verification-11",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-10",
+    "url": "progress.html#earlier-results-11",
     "text": "earlier results verified progress"
   },
   {
@@ -11450,13 +11624,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-11",
+    "url": "progress.html#verification-12",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-11",
+    "url": "progress.html#earlier-results-12",
     "text": "earlier results verified progress"
   },
   {
@@ -11486,13 +11660,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-12",
+    "url": "progress.html#verification-13",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-12",
+    "url": "progress.html#earlier-results-13",
     "text": "earlier results verified progress"
   },
   {
@@ -11522,13 +11696,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-13",
+    "url": "progress.html#verification-14",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-13",
+    "url": "progress.html#earlier-results-14",
     "text": "earlier results verified progress"
   },
   {
@@ -11558,13 +11732,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-14",
+    "url": "progress.html#verification-15",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-14",
+    "url": "progress.html#earlier-results-15",
     "text": "earlier results verified progress"
   },
   {
@@ -11600,13 +11774,13 @@
   {
     "title": "Verification",
     "section": "Verified progress",
-    "url": "progress.html#verification-15",
+    "url": "progress.html#verification-16",
     "text": "verification verified progress"
   },
   {
     "title": "Earlier results",
     "section": "Verified progress",
-    "url": "progress.html#earlier-results-15",
+    "url": "progress.html#earlier-results-16",
     "text": "earlier results verified progress"
   },
   {

@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Linear stability at the measured launch](notes/theory/circular-dilute-ideal.md) (29 December).** The same [pulse](notes/theory/circular-dilute-vessel.md) has two protected tori, whole-vessel root-mean-square field bounds, [measured helium counts](notes/theory/circular-dilute-helium.md) and [storage for the prescribed extraction](notes/theory/circular-dilute-reservoir.md). The ideal evolution has a unique global linear solution at release. New [nonzero motions](notes/theory/circular-launch-density.md) pass every first-order outer boundary test. Their nonlinear evolution over a time interval remains open.
+
 **[A field ceiling for longer pulses](notes/theory/circular-dilute-radiation.md) (29 December).** A measured pulse meets the model’s absorbed gain target of 16 including photon startup, at any chosen positive magnetic ceiling on a protected tube. [Dilution](notes/theory/circular-dilute-equations.md) lowers the density, increases the duration and the size, and preserves the density–time product. The equations allow unbounded size and scattering thresholds. The result concerns a particular radiation group and gives no net electric output guarantee.
 
 **[What can move at launch](notes/theory/circular-launch-compatibility.md) (29 December).** Even strict inequalities for every scalar test can miss a necessary boundary equality. We derive the full first variation of the weak sheet law. Separately, Lean now verifies [paired martingales along one helium trajectory](notes/theory/circular-helium-martingales.md) and [signed currents for sharp intervals](notes/theory/circular-signed-intervals.md).

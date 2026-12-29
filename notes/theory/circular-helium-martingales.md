@@ -38,3 +38,5 @@ A restart has the same exit and new entry state. The joining construction uses t
 For a bounded past event, condition each excursion increment with respect to the information already available. Absolute integrability of the sum permits integration over the joined law. Then [telescope](../../PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartTelescope.lean) the endpoint values and add the occupation integrals over consecutive time intervals. The resulting identity holds almost surely for all time pairs. The debit $A_t$ depends solely on the physical occupation after birth. Verifying adaptedness and the set integral identity gives the two conditional expectations.
 
 The conclusion is a stopped martingale problem for the specified kinetic model. It does not identify the removal law with a measured microscopic slowing-down kernel and does not establish uniqueness in law.
+
+**Follow-up, 29 December 2026.** [N-530](circular-dilute-helium.md).

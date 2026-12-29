@@ -345,6 +345,11 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [A single signed current bound for a continuum of intervals](circular-signed-intervals.md) (N-524). One signed estimate for all sufficiently wide intervals.
 - [Which equations and readings survive dilution](circular-dilute-equations.md) (N-525). Thermal and Maxwell equations, physical cuts and performance after dilution.
 - [A funded radiation band under a protected field ceiling](circular-dilute-radiation.md) (N-526). Full photon startup in the chosen band under a local field ceiling.
+- [How small can the fields be across the vessel?](circular-dilute-vessel.md) (N-527). Uniform whole-vessel root-mean-square ceilings, pressure and weak-force estimates, two protected tori and a lower bound on each sheet current.
+- [Linear ideal stability of the measured launch](circular-dilute-ideal.md) (N-528). A unique global physical weak linear solution at the measured equilibrium with conserved energy.
+- [A starting motion that passes every first-order test](circular-launch-density.md) (N-529). A unique scalar divergence correction on the outer sheet and local realizations for similarities.
+- [Counting fast helium in physical time](circular-dilute-helium.md) (N-530). One measured path law with the correct clock, work, density, conversion and counts.
+- [The heat store on the longer pulse](circular-dilute-reservoir.md) (N-531). A reservoir with a finite total heat capacity and exact time and energy accounting in joules.
 
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 

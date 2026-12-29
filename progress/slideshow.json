@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-29",
- "report": "2026-12-29-progress-153.md",
- "status": "Lower density brings the protected field down.",
+ "report": "2026-12-29-progress-154.md",
+ "status": "The measured pulse starts at a linearly stable equilibrium.",
  "slides": [
   {
    "id": "wall-motion",
    "eyebrow": "Ideal stability",
-   "title": "A fixed conducting wall",
-   "lead": "The two pressure surfaces may move and the plasma can slip tangentially. The initial flux at the wall stays fixed.",
-   "progress": "The physical energy has a nonnegative second variation. The linear evolution conserves energy. The bound holds at every positive scale, with the same beta.",
-   "boundary": "The ideal stability proof concerns the launch. The pressure layers evolve after release.",
+   "title": "Linear stability at the measured launch",
+   "lead": "The measured Maxwell field and the pressure of both particle populations give the starting equilibrium of the fixed-wall ideal problem.",
+   "progress": "Every finite-energy linear perturbation has a unique global solution. The conserved energy controls compression, magnetic changes and the normal heights of both sheets.",
+   "boundary": "Neutral motion can drift. Nonlinear stability through the reacting pulse remains open.",
    "metrics": [
     {
      "value": "All",
@@ -22,36 +22,36 @@
    ],
    "cards": [
     {
-     "title": "Vacuum",
-     "text": "A unique response minimizes the energy at fixed moments.",
+     "title": "Launch tests",
+     "text": "A nonzero initial motion passes every first-order boundary test.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Pressure",
-     "text": "Any two ordered positive steps admit a wall estimate.",
+     "title": "Field bounds",
+     "text": "A fixed region of small relative volume contains all field changes.",
      "kind": "checked",
      "status": "Lean"
     },
     {
-     "title": "Spatial pulse",
-     "text": "Two nested magnetic tori remain in the undisturbed core for all ten seconds.",
+     "title": "Heat",
+     "text": "An ideal store bounds the temperature rise from the prescribed extraction.",
      "kind": "checked",
      "status": "Lean"
     }
    ],
    "evidence": [
     {
-     "label": "The common winding",
-     "href": "progress.html#a-conducting-wall-and-one-winding"
+     "label": "The measured equilibrium",
+     "href": "progress.html#the-same-launch"
     },
     {
-     "label": "Spatial measurements",
-     "href": "progress.html#where-the-field-changes"
+     "label": "The boundary condition",
+     "href": "progress.html#which-motions-can-start"
     },
     {
-     "label": "Formalization boundary",
-     "href": "progress.html#scope-of-the-current-audit"
+     "label": "Particle counts",
+     "href": "progress.html#the-particle-and-heat-accounts"
     }
    ]
   },

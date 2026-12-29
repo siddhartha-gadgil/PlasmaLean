@@ -33,3 +33,5 @@ In coordinates normal to the release surface the offset is transverse to an angu
 Replace each endpoint by a smooth transition with a common width. The comparison estimate and Cauchy–Schwarz bound the error by the square root of the small volume factor times a uniform energy bound. Once the width is fixed, all translated transitions share a derivative bound. Apply [angular relaxation](circular-angular-relaxation.md) uniformly to these probes. Finally divide the unnormalized estimate by $b-a\ge 2h$.
 
 This order of choices matters. The threshold can diverge as $h$ decreases. A limit on one plane would require another uniform estimate. Even a vanishing signed current could conceal counter-streaming populations. Physical scattering coefficients and the required experimental resolution have yet to be justified together.
+
+**Follow-up, 29 December 2026.** [N-527](circular-dilute-vessel.md).
