@@ -1176,6 +1176,7 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenea
 import PlasmaLean.Design.CircularMovingGraphRelDiagnosticInstruments
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchAccelerationRotation
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyLaboratory
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6201,3 +6202,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.mark_prefix
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.conversion_marks
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.active
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.simultaneous
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.marked
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.Sample.Lineage.thermal_energy
