@@ -9193,6 +9193,7 @@ public import PlasmaLean.Design.CircularMovingGraphWallLinearStressExact
 public import PlasmaLean.Design.CircularMovingGraphWallLinearStressSharp
 public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeRest
 public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMinimum
+public import PlasmaLean.Design.CircularMovingGraphSolidAll
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
