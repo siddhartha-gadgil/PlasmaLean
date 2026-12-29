@@ -1035,6 +1035,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftTwoBalls
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDriftJetDevice
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionDriftUniformPulse
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionInteriorDriftJetTheorem
+import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointLower
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5636,3 +5637,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.kinetic_range
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.constant_speed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Drift.uniform_smooth_device
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_count
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Device.Record.paired_positive
