@@ -9625,6 +9625,12 @@ For each of the four observed populations the [kinetic process](https://github.c
 
 The targeted rebuild checked 18 modules with warnings treated as errors. The axiom audit passed for 59,796 project declarations across 7,027 modules.
 
+### 29 December 2026 — Derive an ideal no-exit theorem from the initial velocity without a particle travel bound
+
+For a [smooth solution](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphWallFiniteEvolutionNoExit.lean) starting from the undeformed regions, the initial kinetic energy pays for change of shape and density. Continuity of the relative histories replaces any restriction on the distance traveled by material particles. For sufficiently small initial kinetic energy the Fourier order-seven radius cannot reach its prescribed threshold while the crossing chart is small and the order-thirteen bound holds there. The velocity test, energy budget and transported periods are derived. Smooth existence and continuation under these bounds remain open.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 59,856 project declarations across 7,038 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
