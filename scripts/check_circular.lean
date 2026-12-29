@@ -1167,6 +1167,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaun
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchFiniteMatch
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionPulse
 import PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionNominal
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchWallFull
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6142,3 +6143,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.ReactionLaw.ten_seconds
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.ReactionLaw.law_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.ReactionLaw.readings_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Outer.LaunchTest.Matching.full_work
