@@ -53,6 +53,21 @@ def Admits (v : TraceVacuum l j A M G F) (H : Space → Space) (W : Set Space)
     Solution v H W μ p q ρ σ γ m I ∧
     Collar (core v.R v.z) (core v.S v.w) W m t (1+s)
 
+theorem slope_sign (pm : 0 ≤ μ) (pq : 0 ≤ q) (p : 0 < 1+s) (e : 0 ≤ γ)
+    (D : Set Space) :
+    s * (6 * volume.real D * (μ*q) * (1+s)^2 * (((1+s)⁻¹ ^ 3)^γ - 1)) ≤ 0 := by
+  have z : 0 ≤ 6 * volume.real D * (μ*q) * (1+s)^2 := by positivity
+  rw [mul_left_comm]
+  refine mul_nonpos_of_nonneg_of_nonpos z ?_
+  rcases le_total s 0 with n|n
+  · apply mul_nonpos_of_nonpos_of_nonneg n
+    apply sub_nonneg.mpr
+    exact Real.one_le_rpow (one_le_pow₀ ((one_le_inv₀ p).mpr (by linarith))) e
+  apply mul_nonpos_of_nonneg_of_nonpos n
+  apply sub_nonpos.mpr
+  exact Real.rpow_le_one (by positivity)
+    (pow_le_one₀ (by positivity) ((inv_le_one₀ p).mpr (by linarith))) e
+
 include u
 
 theorem differentiable (a : Ray (core v.S v.w) W R V δ N) (hs : s ∈ Ioo (-δ) δ) :
@@ -74,19 +89,7 @@ theorem Admits.sign (pm : 0 ≤ μ) (pq : 0 ≤ q) (a : Ray (core v.S v.w) W R V
   obtain ⟨m,I,t,ρ,σ,γ,ht,w,h⟩ := d
   obtain ⟨Y,b,y⟩ := w.equations _ ht
   rw [(rate u a hs h w.motion ht y b).deriv]
-  have p := a.scale _ hs
-  have e := zero_le_one.trans w.adiabatic.le
-  have z : 0 ≤ 6 * volume.real (core v.S v.w) * (μ*q) * (1+s)^2 := by positivity
-  rw [mul_left_comm]
-  refine mul_nonpos_of_nonneg_of_nonpos z ?_
-  rcases le_total s 0 with n|n
-  · apply mul_nonpos_of_nonpos_of_nonneg n
-    apply sub_nonneg.mpr
-    exact Real.one_le_rpow (one_le_pow₀ ((one_le_inv₀ p).mpr (by linarith))) e
-  apply mul_nonpos_of_nonneg_of_nonpos n
-  apply sub_nonpos.mpr
-  exact Real.rpow_le_one (by positivity)
-    (pow_le_one₀ (by positivity) ((inv_le_one₀ p).mpr (by linarith))) e
+  exact slope_sign pm pq (a.scale _ hs) (zero_le_one.trans w.adiabatic.le) _
 
 end Outer
 

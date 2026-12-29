@@ -62,7 +62,9 @@ theorem static (b : Gap.Static (W \ core v.S v.w) (H+v.correction.Y) (m.gap t) Y
   rw [← Relative.gap_same h.small (a.relative hs) i]
   exact b.orth
 
-theorem test (f : ContDiff ℝ 1 X) (d : EqOn X id (range (Forms.torusMap v.S v.w)))
+omit h in
+theorem region_test (img : m.gap t '' core v.S v.w = R s '' core v.S v.w)
+    (f : ContDiff ℝ 1 X) (d : EqOn X id (range (Forms.torusMap v.S v.w)))
     (k : EqOn (Jump.transported (1+s) 0 X ∘ m.gap t) 0 (closure (core v.R v.z))) :
     Test v W m t 0 (Jump.transported (1+s) 0 X) (spatialVelocity R s) := by
   refine ⟨fun _ _ => contDiffAt_const,fun _ _ => (Jump.transported_smooth _ _ f).contDiffAt,
@@ -77,16 +79,24 @@ theorem test (f : ContDiff ℝ 1 X) (d : EqOn X id (range (Forms.torusMap v.S v.
     exact ⟨0,by rw [map_zero,l,Pi.zero_apply,sub_self]⟩
   · intro x
     have e := (Faces.last u).subset (mem_range_self x)
-    have j := a.applied hs (frontier_subset_closure e)
-    have l : X (Forms.torusMap v.S v.w x) = Forms.torusMap v.S v.w x := d (mem_range_self x)
+    have q := mem_image_of_mem (m.gap t) e
+    rw [(m.gap t).image_frontier,img,← (R s).image_frontier] at q
+    obtain ⟨y,hy,eq⟩ := q
+    have j := a.applied hs (frontier_subset_closure hy)
+    have l : X y = y := d ((Faces.last u).symm.subset hy)
     refine ⟨0,?_⟩
-    rw [map_zero,same u a hs h (mem_range_self x),spatialVelocity,a.rate hs,
+    rw [map_zero,← eq,spatialVelocity,a.rate hs,
       Function.comp_apply,Homeomorph.symm_apply_apply,Jump.transported,j,sub_zero,
-      inv_smul_smul₀ (a.scale _ hs).ne',l,a.identity (frontier_subset_closure e),id,sub_self]
+      inv_smul_smul₀ (a.scale _ hs).ne',l,a.identity (frontier_subset_closure hy),id,sub_self]
   intro x hx
   have e : (R s).symm x = x := (R s).symm_apply_eq.mpr ((a.charts _ hs).fixed hx).symm
   rw [spatialVelocity,a.rate hs,Function.comp_apply,e]
   exact image_eq_zero_of_notMem_tsupport (fun j => hx (a.supported j))
+
+theorem test (f : ContDiff ℝ 1 X) (d : EqOn X id (range (Forms.torusMap v.S v.w)))
+    (k : EqOn (Jump.transported (1+s) 0 X ∘ m.gap t) 0 (closure (core v.R v.z))) :
+    Test v W m t 0 (Jump.transported (1+s) 0 X) (spatialVelocity R s) :=
+  region_test u a hs (Relative.cell h.small (a.relative hs) (same u a hs h)) f d k
 
 end Outer
 

@@ -51,28 +51,41 @@ variable (a : Ray (core v.S v.w) W R V δ N) (hs : s ∈ Ioo (-δ) δ)
 include u a hs h g ht w
 
 
-theorem balance (l : IsOpen Ω) (j : Ω ⊆ (closure (core v.R v.z))ᶜ)
+omit h in
+theorem region_balance (img : m.gap t '' core v.S v.w = R s '' core v.S v.w)
+    (l : IsOpen Ω) (j : Ω ⊆ (closure (core v.R v.z))ᶜ)
     (b : EqOn (m.shell t) (fun y => (1+s) • y + 0) (Ω ∩ (core v.S v.w \ core v.R v.z)))
     (f : ContDiff ℝ 1 X) (k : HasCompactSupport X) (v₀ : tsupport X ⊆ Ω)
     (d : EqOn X id (range (Forms.torusMap v.S v.w))) :
     (1+s)⁻¹ ^ 2 * virial v μ p q + effort (W \ core v.S v.w) R s Y -
       μ*q * Jump.defect (1+s) γ * (volume.real (core v.S v.w) * 3) =
       -(μ*σ * (∫ x in core v.S v.w \ core v.R v.z, ⟪X x,acceleration m.shell t x⟫)) := by
-  have i := same u a hs h
+  have i : m.gap t '' (W \ core v.S v.w) = R s '' (W \ core v.S v.w) := by
+    rw [gap_image (g.chart t ht),gap_image (a.charts s hs),img]
   have j₀ : EqOn X 0 (closure (core v.R v.z)) :=
     fun _ hx => image_eq_zero_of_notMem_tsupport (fun z => j (v₀ z) hx)
   obtain ⟨z,y⟩ := a.pull hs v.dom.oo v.nested j
-    (Relative.cell h.small (a.relative hs) i) (g.shellImage _ ht) b v₀
-  have r := w _ _ _ (test u a hs h f d y)
+    img (g.shellImage _ ht) b v₀
+  have r := w _ _ _ (region_test u a hs img f d y)
   have z₀ : spatialWork v.F m.inner μ p ρ γ t 0 = 0 := by
     ext x
     simp [spatialWork,first,fieldDiv,divOp]
   rw [z₀,Jump.work (a.scale _ hs) l b v₀ z (middle_side u) g.shell (g.shellPos _ ht)
     Jump.shell_interior f (Jump.transported_smooth _ _ f),surface_work u f d j₀,
-    shell_divergence u f k d j₀,Relative.gap_same h.small (a.relative hs) i] at r
+    shell_divergence u f k d j₀,i] at r
   simp only [Pi.zero_apply,integral_zero,zero_add] at r
   unfold effort
   linarith only [r]
+
+theorem balance (l : IsOpen Ω) (j : Ω ⊆ (closure (core v.R v.z))ᶜ)
+    (b : EqOn (m.shell t) (fun y => (1+s) • y + 0) (Ω ∩ (core v.S v.w \ core v.R v.z)))
+    (f : ContDiff ℝ 1 X) (k : HasCompactSupport X) (v₀ : tsupport X ⊆ Ω)
+    (d : EqOn X id (range (Forms.torusMap v.S v.w))) :
+    (1+s)⁻¹ ^ 2 * virial v μ p q + effort (W \ core v.S v.w) R s Y -
+      μ*q * Jump.defect (1+s) γ * (volume.real (core v.S v.w) * 3) =
+      -(μ*σ * (∫ x in core v.S v.w \ core v.R v.z, ⟪X x,acceleration m.shell t x⟫)) :=
+  region_balance u a hs g ht w (Relative.cell h.small (a.relative hs) (same u a hs h))
+    l j b f k v₀ d
 
 end Outer
 

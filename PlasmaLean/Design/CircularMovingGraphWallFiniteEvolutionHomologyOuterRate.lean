@@ -6,6 +6,7 @@ Authors: PlasmaLean contributors
 module
 
 public import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterBalance
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterFaces
 
 /-! # The radial equilibrium law for a general adiabatic exponent -/
 
@@ -51,10 +52,12 @@ variable (a : Ray (core v.S v.w) W R V δ N) (hs : s ∈ Ioo (-δ) δ)
 include u a hs h g ht w
 
 
-theorem force :
+omit h in
+theorem region_force (img : m.gap t '' core v.S v.w = R s '' core v.S v.w)
+    (mat : Radial (core v.R v.z) (core v.S v.w) m t (1+s)) :
     (1+s)⁻¹ ^ 2 * virial v μ p q + effort (W \ core v.S v.w) R s Y =
       μ*q * Jump.defect (1+s) γ * (volume.real (core v.S v.w) * 3) := by
-  obtain ⟨U,o,k,b⟩ := h.shell
+  obtain ⟨U,o,k,b⟩ := mat
   have j : range (Forms.torusMap v.S v.w) ⊆ U \ closure (core v.R v.z) := by
     intro x hx
     have e := (Faces.last u).subset hx
@@ -74,20 +77,34 @@ theorem force :
     have j₀ : EqOn (m.shell t) (fun y => (1+s) • y + 0)
         ((U \ closure (core v.R v.z)) ∩ (core v.S v.w \ core v.R v.z)) :=
       fun y hy => (b ⟨hy.1.1,hy.2⟩).trans (add_zero _).symm
-    exact (balance u a hs h g ht w op (sdiff_subset_compl _ _) j₀
+    exact (region_balance u a hs g ht w img op (sdiff_subset_compl _ _) j₀
       (l.smooth i) (l.compact i) (l.inside i) (l.trace i)).symm
   exact sub_eq_zero.mp (tendsto_nhds_unique tendsto_const_nhds eq)
 
-theorem rate (b : Gap.Static (W \ core v.S v.w) (H+v.correction.Y) (m.gap t) Y) :
+theorem force :
+    (1+s)⁻¹ ^ 2 * virial v μ p q + effort (W \ core v.S v.w) R s Y =
+      μ*q * Jump.defect (1+s) γ * (volume.real (core v.S v.w) * 3) :=
+  region_force u a hs g ht w (Relative.cell h.small (a.relative hs) (same u a hs h)) h.shell
+
+omit h in
+theorem region_rate (img : m.gap t '' core v.S v.w = R s '' core v.S v.w)
+    (mat : Radial (core v.R v.z) (core v.S v.w) m t (1+s))
+    (b : Gap.Static (W \ core v.S v.w) (H+v.correction.Y) (R s) Y) :
     HasDerivAt (reduced v H W μ p q R)
       (6 * volume.real (core v.S v.w) * (μ*q) * (1+s)^2 * (((1+s)⁻¹ ^ 3)^γ - 1)) s := by
-  have y := derivative u a hs (static u a hs h b)
-  rw [force u a hs h g ht w] at y
+  have y := derivative u a hs b
+  rw [region_force u a hs g ht w img mat] at y
   convert y using 1
   rw [Jump.defect]
   have p := a.scale _ hs
   field_simp
   ring
+
+theorem rate (b : Gap.Static (W \ core v.S v.w) (H+v.correction.Y) (m.gap t) Y) :
+    HasDerivAt (reduced v H W μ p q R)
+      (6 * volume.real (core v.S v.w) * (μ*q) * (1+s)^2 * (((1+s)⁻¹ ^ 3)^γ - 1)) s :=
+  region_rate u a hs g ht w (Relative.cell h.small (a.relative hs) (same u a hs h))
+    h.shell (static u a hs h b)
 
 end Outer
 
