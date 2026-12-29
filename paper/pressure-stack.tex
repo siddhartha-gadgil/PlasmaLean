@@ -5216,6 +5216,40 @@ compensate for the acceleration factor
 (\lean{MovingGraphWallFiniteEvolutionDriftDevice}{Drift.travelling_family}).
 \end{proof}
 
+\emph{Prescribed duration at fixed densities.}\label{scaledideal}
+For the translating family one can keep $\rho,\sigma$ fixed by
+changing the size of the vessel. Choose a common time $T$ as
+above and prescribe $S>0$. Dilate the reference domains and wall
+by $\ell=S/T$ and compose the initial fields with $x\mapsto x/\ell$.
+For any $\epsilon,\eta>0$ every sufficiently small positive
+vertical speed gives a motion on $[0,S]$ with total kinetic
+energy between a positive floor and $\epsilon$. The two marked
+tori keep their transforms and zero periods. Two open shell
+patches have opposite density changes for an initial interval.
+Displacement is below $\ell\eta$. For relative density, velocity
+and field, spatial derivatives of order $j\le4$ at corresponding
+particles differ from rest by less than $\ell^{-j}\eta$ componentwise
+(\lean{MovingGraphWallFiniteEvolutionScaleDuration}{Scale.length_family},
+\lean{MovingGraphWallFiniteEvolutionScaleDuration}{Scale.prescribed}).
+
+Indeed $P^\ell_t(x)=\ell P_{t/\ell}(x/\ell)$ preserves the
+deformation gradient and velocity at corresponding points,
+and divides material acceleration by $\ell$. Pull back each
+test $X$ as $\ell^{-1}X(\ell\,\cdot)$. This preserves both
+normal trace conditions and the gradient at paired points.
+The inverse length on the test accounts for the acceleration
+factor in the inertial work. The three work integrals thus have
+the common factor $\ell^3$, and the change of variables preserves
+vacuum minimality. The total kinetic energy also scales by
+$\ell^3$, so take $\epsilon/\ell^3$ on the original device.
+The speed threshold may depend on $\ell$. The total masses
+change with the volume
+(\lean{MovingGraphWallFiniteEvolutionScaleTest}{Scale.pull_admissible},
+\lean{MovingGraphWallFiniteEvolutionScaleVacuum}{Scale.vacuum},
+\lean{MovingGraphWallFiniteEvolutionScaleSolution}{Scale.solution},
+\lean{MovingGraphWallFiniteEvolutionScaleEnergy}{Scale.energy_eq},
+\lean{MovingGraphWallFiniteEvolutionScalePaired}{Scale.paired}).
+
 \emph{Large local rates at small kinetic cost.}\label{shellrates}
 Allow the cutoff to vary. For $p>q>0$ and $\epsilon>0$ there is
 $0<L<\epsilon$ such that for every $0<a\le L$ and $M>0$ one
@@ -5258,6 +5292,93 @@ from launch
 (\lean{MovingGraphWallFiniteEvolutionDriftMagneticPatch}{Drift.changing_ball},
 \lean{MovingGraphWallFiniteEvolutionDriftMagneticSolution}{Drift.magnetic_solution},
 \lean{MovingGraphWallFiniteEvolutionDriftFastEnergy}{MovingFamily.fast}).
+
+\begin{proposition}[Expansion and contraction]\label{homologyideal}
+Take $\gamma=4/3$ with fixed positive reference densities.
+For every $K>0$ one $T>0$ works for all $|k|\le K$. There are
+$C^2$ ideal motions fixing the outer interface and exterior, with
+\[
+ a=1+kt\ge\tfrac12,\qquad P_t x=ax\quad(x\in\overline D),
+ \qquad |P_t D|=a^3|D| \qquad(0\le t\le T).
+\]
+The core volume therefore varies strictly for $k\ne0$
+(\lean{MovingGraphWallFiniteEvolutionHomologyExistence}{Homology.existence},
+\lean{MovingGraphWallFiniteEvolutionHomologyVolume}{Slice.core_volume}).
+On each device one family and time work for every $\epsilon>0$
+and all sufficiently small nonzero rates of either sign. Both
+marked magnetic tori scale by $a$ and retain their current-free
+transforms. For the entire interval
+(\lean{MovingGraphWallFiniteEvolutionHomologyPulses}{Homology.pulses})
+\[
+  0<\mu\rho k^2\int_D |x|^2\,\dd x\le E_{\rm kin}(t)<\epsilon .
+\]
+\end{proposition}
+
+\begin{proof}
+Launch with $b(\phi(x))kx$ in place of $b(\phi(x))c$. The
+inner comparison state for the shell is now
+\[
+ n=a^{-3},\qquad u(t,y)=ky/a,\qquad G(t,y)=a^{-2}G_0(y/a).
+\]
+The acceleration $\partial_t u+(u\cdot\nabla)u$ vanishes
+and the scaled magnetic field remains current-free. As before,
+solve in the interior band and compare on its ends with this
+state and with rest. The bounds on the launch data and the
+margins can be chosen uniformly for $|k|\le K$. In the inner
+collar $P_t x/a$ is constant along the motion, giving the stated
+map, Jacobian $a^3$ and zero material acceleration
+(\lean{MovingGraphWallFiniteEvolutionInteriorHomologyExact}{Homology.state_at},
+\lean{MovingGraphWallFiniteEvolutionHomologyParticle}{Homology.radial_particle},
+\lean{MovingGraphWallFiniteEvolutionHomologyCore}{Slice.core_state}).
+
+The exponent matters at the moving sheet. Gas pressure scales
+by $a^{-3\gamma}=a^{-4}$ on both sides, as does magnetic stress.
+Changing variables in the work adds $a^3$ from volume and
+$a^{-1}$ from the gradient, leaving $a^{-2}$. Accordingly
+replace each of the two independent plasma tests $X$ by
+\[
+ \big[1+b(\phi)(a^{-2}-1)\big]\, X\circ P_t
+\]
+and leave the vacuum test unchanged. At the inner sheet both
+traces have the same factor and dilation preserves the tangent
+plane. At the outer sheet the factor is one and $P_t$ is the
+identity. Thus the normal traces still match at both interfaces,
+allowing tangential slip. The two work integrals can differ
+only in the shell transition. Localize there as in Proposition~\ref{travelling}
+and apply the two local balances to the moving test and its
+weighted pullback, respectively
+(\lean{MovingGraphWallFiniteEvolutionHomologyStress}{Slice.inner_work},
+\lean{MovingGraphWallFiniteEvolutionHomologyTrace}{Slice.first_test},
+\lean{MovingGraphWallFiniteEvolutionHomologyTrace}{Slice.last_test},
+\lean{MovingGraphWallFiniteEvolutionHomologyShell}{Slice.shell_work},
+\lean{MovingGraphWallFiniteEvolutionHomologyMomentum}{Homology.momentum}).
+
+Near the marked tori the pushed field at $ax$ is $a^{-2}$ times
+the original field at $x$. Thus the field lines dilate and the
+poloidal loop integrals acquire a factor $a^{-1}$, preserving zero.
+The core velocity $kx$ gives the energy floor. Uniform convergence
+of velocity to zero gives the ceiling as for translation
+(\lean{MovingGraphWallFiniteEvolutionHomologyTori}{Slice.current},
+\lean{MovingGraphWallFiniteEvolutionHomologyCost}{Homology.energy_bounds}).
+\end{proof}
+
+As $k\to0$, displacement tends uniformly to zero. At corresponding
+particles, density, velocity and magnetic field converge uniformly
+to rest through one spatial derivative on the two closures
+separately, and through four on compact subsets of the open
+cells. Use continuous dependence in the transition and the
+explicit formulas at its ends. For example, magnetic derivatives
+of order $j$ in the affine region equal the reference ones
+times $a^{-2-j}$, with the reference derivatives bounded on the
+indicated sets. On the whole open cells the error through
+order four in each component $f$ is at most
+$\eta(1+|D^j f_0|)$ for derivative order $j$, for every $\eta>0$
+and sufficiently small $|k|$
+(\lean{MovingGraphWallFiniteEvolutionHomologyPulse}{Homology.Pulse},
+\lean{MovingGraphWallFiniteEvolutionHomologyLimitState}{Homology.rest_limit},
+\lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetScale}{Run.affine_jet},
+\lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetCompact}{Homology.jets_compact},
+\lean{MovingGraphWallFiniteEvolutionInteriorHomologyJetClosure}{Homology.jets_closure}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -8086,12 +8207,46 @@ This counts events with their measure weights
 The same draw gives both product momenta. Their projections give
 the exact neutron and fast alpha birth distributions, adding back
 slowing loss in the alpha slot. Almost every event conserves
-four-momentum and releases $Q$ in kinetic energy. These are
-birth states only. The Brownian statements apply on the original
-enlarged laws, with no independence or Wiener assertion after
-conditioning on a reaction
+four-momentum and releases $Q$ in kinetic energy
 (\lean{MovingGraphRelSpatialGrossTreeJointProducts}{product_maps},
 \lean{MovingGraphRelSpatialGrossTreeJointConservation}{Participants.conserved}).
+
+\emph{Following the products.}\label{followingproducts}
+For nonnegative scattering coefficients in all six species
+both products admit weak stochastic equations. Fast alphas
+have the mass and charge of thermal helium, so use its Lorentz
+force in the recorded fields, with the fast density, angular
+coefficient and net source. Slowing contributes a loss to this
+source. This construction leaves open how to attach a fast
+alpha path to every gross birth
+(\lean{MovingGraphRelSpatialGrossTreeJointAlpha}{Record.fast_sde}).
+
+For neutrons use zero Lorentz force and change momentum to
+$p'=\lambda p$ with $\lambda=m_\alpha/m_n$. In the helium
+mass coordinate the velocity is unchanged. The density and
+source acquire the Jacobian factor $\lambda^{-3}$. Angular
+diffusion commutes with dilation, and the new coefficient
+$\lambda^3\alpha_n$ gives the same rate
+$\lambda^3\alpha_n/|p'|^3=\alpha_n/|p|^3$
+(\lean{MovingGraphRelSpatialGrossTreeJointNeutron}{Joint.neutron_speed},
+\lean{MovingGraphRelSpatialGrossTreeJointTransport}{Joint.neutron_law},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutral}{Record.neutron_sde}).
+
+Every paired law $J$ above extends to include a neutron path.
+The normalized neutron birth projection equals the entry measure
+of paths starting after launch, since the neutron source has no
+loss term. Disintegrate these paths over the entry phase and
+attach them to the given marks, preserving the entire marginal
+$J$. Almost surely $0<t<10$ at the fusion, and the neutron
+starts there with the product momentum after undoing the
+normalization. With no removal it survives to time ten. The Brownian
+claims hold under the original species laws. Conditioning on
+a reaction can bias the drivers
+(\lean{MovingGraphRelSpatialGrossTreeJointNeutronBorn}{Joint.neutron_map},
+\lean{MovingGraphRelSpatialGrossTreeJointAttach}{Joint.attach_start},
+\lean{MovingGraphRelSpatialGrossTreeJointSurvive}{Joint.no_neutron_sink},
+\lean{MovingGraphRelSpatialGrossTreeJointJoinNeutron}{Joint.JoinedNeutron},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutralRecord}{Record.join_neutron}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
