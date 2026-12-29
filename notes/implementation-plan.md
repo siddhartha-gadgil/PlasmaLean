@@ -11220,6 +11220,12 @@ For the same pair with rotation measured about the unit circle in a bounded ambi
 
 The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 74,239 project declarations across 8,908 modules.
 
+### 29 December 2026 — Prove uniform fixed-wall coercivity for C² perturbations and physical L² heights
+
+From the reference stack and its fixed buffer, choose one perturbation radius. All C² changes of coordinates of that size fixed off the wall and all sufficiently close C¹ tangent traces, curl-free on the faces, retain the wall inequalities with the same constant. Prove this for tests in chart coordinates and for physical area densities and three volume fields on the open cells, including summability of both half-order norms.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 74,314 project declarations across 8,918 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
