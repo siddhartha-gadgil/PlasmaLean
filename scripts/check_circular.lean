@@ -1044,6 +1044,8 @@ import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointAlpha
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleEnergy
 import PlasmaLean.Design.CircularMovingGraphRelSpatialGrossTreeJointNeutral
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionScaleDuration
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyChart
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyCore
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -5667,3 +5669,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.length_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.travel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Scale.hausdorff
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Slice.core_state
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Slice.chart
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Evolution.Homology.Slice.static
