@@ -686,16 +686,21 @@ and $w'(t)\le23.43\eta\e^{-3t}$. Since $a'\le0.00652\eta$,
 Weight the two regions by their reference electron counts
 and use $\eta\ge0.9$. As in \eqref{eq:devicebirth} each
 spatially integrated power changes by $O(\ell^2)$ on every
-slice and the initial count changes by $O(\ell^2)$. For
-$\mathcal K_{e+a}$ use the kinetic balance over the whole
-vessel, where $U_1$ contains all particles. Its source is
-the difference of the rates for
-$\mathcal A$ and $\mathcal H_L$, since the $22.5 J_a$ terms
-cancel. The additional electric work rate in keV/s is
-$n_*\int_{\ell W} E\cdot J_{e+a}\,\dd X$, with $J_{e+a}$
-the two indicated terms in the normalized current.
-It is $O(\ell^2)$ by bounded currents and the $L^1$ field
-estimate used in \eqref{eq:force}. There is no wall flux.
+slice and the initial count changes by $O(\ell^2)$.
+Let $J_{\SI}^{e+a}$ be the charge current of electrons and
+slow helium in $\mathrm{A/m^2}$. Test their equations by
+$K_e,K_a$ and sum. The $22.5J_a$ terms cancel and $U_1$
+contains all particles, so there is no wall flux. In keV,
+\begin{equation}\label{eq:carrierbalance}
+ \mathcal K_{e+a}(0)-\mathcal K_{e+a}(t)
+ =\mathcal H_L(t)-\mathcal A(t)
+ -\frac1j\int_0^t\!\!\int_{\ell W}
+   E_{\SI}\cdot J_{\SI}^{e+a}\,\dd X\,\dd s .
+\end{equation}
+The work rate is $O(\ell^2)$ by bounded currents and the
+$L^1$ field estimate used in \eqref{eq:force}. In the abrupt
+experiment both particle fluxes vanish outside the layers,
+so the uniform field bound and layer volume also suffice.
 Thus all cumulative errors are $O(t\ell^2)$, absorbed by
 the strict margins for a single choice of minimum length.
 The actual difference $\mathcal H_C-\mathcal A$ is positive

@@ -253,6 +253,8 @@ independence assertion for complete histories. The electron
 source \eqref{eq:source} transfers energy through local moments.
 
 \newcommand{\spatialproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\heatproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\layerproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 The formal pulse results refer to the abrupt preparation.
 The survivor-variance comparison, the upper rate bound
@@ -261,24 +263,29 @@ profiles and inward transfer in Section~\ref{sec:prompt},
 the quadratic remainder
 in \eqref{eq:flight}, moving cuts in \eqref{eq:separation}
 and directional and time averages in Proposition~\ref{prop:blur}
-are paper arguments. The extension of the readings to the
-entire vessel, \eqref{eq:devicebirth} and
-Proposition~\ref{prop:unmasked}, is also a paper result.
-The controller and total heat bounds on every prefix in
-Proposition~\ref{prop:withdrawal} use the same spatial
-comparison. For the homogeneous parts,
-\spatialproof{WithdrawalRate}{Zone.rate_scaled}
-gives the lower rate in \eqref{eq:ratewindow}, with a
-constant ceiling $0.00652\eta$.
-\spatialproof{WithdrawalClock}{Zone.burn_floor} and
-\spatialproof{WithdrawalWeight}{Zone.weight_floor}
-give the corresponding lower bounds on $b$ and $w$.
-\spatialproof{WithdrawalIdentity}{Control.withdrawal_identity}
-identifies the cumulative heat balance.
-The prescribed ramp has the separate
-formal checks in Section~\ref{sec:switch}. The kinetic response
-to that ramp and the full results of Section~\ref{sec:matched}
-are manuscript proofs. For the moment construction in
+are paper arguments. For the full vessel the two-launch
+estimate \eqref{eq:devicebirth} and the spectral comparison
+in Proposition~\ref{prop:unmasked} are manuscript results.
+
+For the abrupt launch,
+\heatproof{WithdrawalSample}{Withdrawal.ten_seconds}
+realizes Proposition~\ref{prop:withdrawal} on a recorded pulse
+at vacuum permittivity. The six nonnegative scattering
+coefficients and four accuracy requests precede the device
+threshold. The whole-vessel estimates in
+\heatproof{WithdrawalEnergy}{Withdrawal.energy_pulse}
+use the measured initial electron count and the activated
+rates. They include the unique crossing in $(3,8)$ seconds.
+In \eqref{eq:carrierbalance},
+\heatproof{WithdrawalExact}{Withdrawal.work_balance}
+subtracts the electrical work on electrons and slow helium.
+\heatproof{WithdrawalNegligible}{Withdrawal.small_work}
+bounds its magnitude on every interval from launch. The corresponding
+controller result for the smooth launch is a paper proof.
+
+The prescribed ramp has separate formal checks in
+Section~\ref{sec:switch}. The kinetic response to the ramp
+is a manuscript result. For the moment construction in
 \eqref{eq:momentansatz}, the radial identities are
 \matchproof{LayerDipole}{Layer.Radial.dipole},
 \matchproof{LayerPolar}{Layer.Radial.cauchy}
@@ -338,21 +345,31 @@ bounds the sup error under a stress perturbation.
 Given a phase density agreeing with such data almost everywhere,
 \calibratedproof{MatchedObservable}{Matched.observables}
 identifies its charge and current almost everywhere in space.
-Given smooth spatial inputs with
-\spatialproof{MatchedSources}{Matched.LayerBounds},
-\spatialproof{MatchedDevice}{Matched.matched_device}
-uses the logarithmic scale at the vacuum edge. It gives a
-smooth, compactly supported launch with a uniform phase bound,
-exact moments and agreement in the unperturbed gas.
+
+\layerproof{MatchedRealize}{Mollifier.realize} gives smooth,
+compactly supported densities with uniform bounds for fixed
+large $w$ and all sufficiently large $\Lambda$. The
+\layerproof{MatchedInput}{Mollifier.Valid} hypotheses at
+reference radius $\delta=w/\Lambda$ include nested regions,
+two-sided rolling balls at the outer face, bounded continuous
+extensions of the squared jumps, a bounded sheet density
+with $O(\delta^2)$ local area and a smooth symmetric $S$
+with $|S|\le C\delta\sigma_\delta$. Under those hypotheses
+\layerproof{MatchedDilateInput}{Mollifier.source_law}
+gives the factor $\Lambda^{-1}$ for current and
 \spatialproof{MatchedSpatialTotal}{Matched.spatial_launch}
-also identifies the charge and Maxwell current of the
-integrable phase density. The assumptions include the tail
-and current estimates and a symmetric stress bounded by a
-constant times $(w/\Lambda)\sigma_\delta$.
-The construction of a spatially varying stress correction and
-the surface limits \eqref{eq:quarticsurface} remain paper
-arguments. A source check does not certify the transcription of a theorem into prose or the
-suitability of the model for an experiment.
+identifies the Maxwell moments. With the measure on the
+two faces the bulk error is $O(\delta)$ and vanishes where
+$S=0$. For the two corrected interfaces
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean}{\nom{Mollifier.inner_level} and \nom{outer_level}}
+supply defining functions. The rolling balls follow from
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean}{\nom{Level.rolling}}
+and the local area estimate from
+\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurfaceArea.lean}{\nom{Level.area_estimate}}.
+Assembling the remaining inputs,
+identifying the curl, solving $\dv S=-R$, continuing this
+launch and proving \eqref{eq:quarticsurface} remain paper
+arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
