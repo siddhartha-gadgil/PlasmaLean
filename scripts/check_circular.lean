@@ -1200,6 +1200,7 @@ import PlasmaLean.Design.CircularMovingGraphRelFirstFluxSweep
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchQuadraticBarrier
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxReadings
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxMoving
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptCross
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6324,3 +6325,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.Surface.kinetic_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.moving_test
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Dilute.FirstFlux.uniform_cancel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.source_even
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.no_work
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.signed_magnetic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.coil_cancels
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.energy_transfer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.MeteredRun.cross_transfer

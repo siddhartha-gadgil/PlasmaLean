@@ -10920,6 +10920,12 @@ The targeted rebuild checked 8 modules with warnings treated as errors. The axio
 
 The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 72,072 project declarations across 8,620 modules.
 
+### 29 December 2026 — Prove that magnetic energy supplies the initial electric signal
+
+[MeteredRun.energy_transfer](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphMaxwellPromptTransfer.lean) computes the signed change of the full magnetic energy in the physical vessel including the coil field. Its initial slope is the negative of the electric slope. The total electromagnetic slope vanishes. [MeteredRun.cross_transfer](https://github.com/siddhartha-gadgil/PlasmaLean/blob/main/PlasmaLean/Design/CircularMovingGraphMaxwellPromptCross.lean) shows that the interaction with the initial field cancels both positive squares at first order. The proof works with the actual bounded volume current at every admissible fixed dilation of at least one.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 72,086 project declarations across 8,628 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
