@@ -11412,6 +11412,12 @@ Integrate the actual gated powers over the fixed physical vessel in SI coordinat
 
 The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 76,072 project declarations across 9,102 modules.
 
+### 29 December 2026 — Preserve the pullback periods on the three open cells under fixed sheets
+
+A C² ambient homeomorphism supported in a compact subset of the vessel and fixing the outer face carries the open vacuum region onto itself. Exterior tests retain a closed extension past its closure and their pairing with the field is unchanged. If the inner face is also fixed, the corresponding conclusions hold for both open plasma cells and tests closed only in each cell. This uses the global magnetic property of the actual equilibrium without requiring any size or derivative bound on the change of coordinates.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 76,086 project declarations across 9,105 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
