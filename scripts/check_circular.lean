@@ -1302,6 +1302,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceExtensions
 import PlasmaLean.Design.CircularMovingGraphRelMatchedImbalancePair
 import PlasmaLean.Design.CircularMovingGraphRelMatchedRayWeak
 import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
+import PlasmaLean.Design.CircularMovingGraphAuditChoice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6835,3 +6836,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.normal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.multiplier
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.interpolate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.slope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.zero_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.choice

@@ -9463,6 +9463,7 @@ public import PlasmaLean.Design.CircularMovingGraphAuditHalfFlux
 public import PlasmaLean.Design.CircularMovingGraphAuditHalfTail
 public import PlasmaLean.Design.CircularMovingGraphAuditHalfLift
 public import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
+public import PlasmaLean.Design.CircularMovingGraphAuditChoice
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
