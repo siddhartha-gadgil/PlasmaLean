@@ -1220,6 +1220,7 @@ import PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
 import PlasmaLean.Design.CircularMovingGraphRelLayerShape
 import PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
 import PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
+import PlasmaLean.Design.CircularMovingGraphRelLayerQuadrupole
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6410,3 +6411,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.rest
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Moments.stress_prescribed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.deviator
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.Radial.cauchy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.sphere_cauchy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.Radial.shape_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.Radial.dipole
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.Radial.stress
