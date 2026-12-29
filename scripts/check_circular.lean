@@ -1279,6 +1279,7 @@ import PlasmaLean.Design.CircularMovingGraphRelMatchedSpatialTotal
 import PlasmaLean.Design.CircularMovingGraphRelWithdrawalWeight
 import PlasmaLean.Design.CircularMovingGraphRelWithdrawalMonotone
 import PlasmaLean.Design.CircularMovingGraphRelMatchedDevice
+import PlasmaLean.Design.CircularMovingGraphRelWithdrawalObservation
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6677,3 +6678,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.LayerBounds.regular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.LayerBounds.admissible
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.matched_device
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.measured_balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.measured_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Withdrawal.signal_crossing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.withdrawal_prefix
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Kernel.Zone.withdrawal_crossing
