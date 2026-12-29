@@ -82,8 +82,10 @@ threshold $h$ in keV put
  N_{>h}(t,V)=\int_V\int\ind_{\{K_a(p)>h\}}\,
                               \dd\mu_{{\rm He},t,X}(p)\,\dd X .
 \]
-The two helium populations have the same rest energy. There is
-no helium at launch. The fast gain has $1700<K_F<6100$ by
+Two-population Fokker--Planck models resolve slowing before
+transfer to the thermal grid \cite{PLT,RTK}. Here conversion
+moves fast ions directly to the ash distribution. The two
+populations have the same rest energy. There is no helium at launch. The fast gain has $1700<K_F<6100$ by
 Lemma~\ref{lem:products} and the ash gain has $K_a\le100$.
 In the two homogeneous solutions the motion and angular operator
 preserve the radius, and conversion replaces the momentum.
@@ -254,28 +256,22 @@ instantaneous rate is positive. This argument applies separately
 in each region and the count inequalities add.
 \end{proof}
 
-The proof in \draglean{DiagnosticDragConversion}{Diagnostic.conversion_contrast}
-treats conversion on the measured protected population, also
-at the longer clock below. For drag, the crossing estimates
-\draglean{DiagnosticDragWindows}{Drag.uniform} and
-\draglean{DiagnosticDragCounts}{Drag.fixed_mark} give the
-inequality at each mark. The integration and error bounds
-\draglean{DiagnosticDragMixture}{Drag.mixture} and
-\draglean{DiagnosticDragAggregate}{Gap.measured} apply to any
-finite positive mixture with bounded positive nondecreasing age
-densities and jointly measurable responses.
-For the measured pulse,
-\pulsecontrast{DiagnosticDragPulse}{Drag.drag_contrast} uses
-the fuel momenta and the isotropic emission direction as marks.
-At every age $u\in[0,t]$ the marked birth weight integrates to
-the physical production rate at $t-u$ at almost every point
-of $V$. The two zones may have independent slowing times
-and critical energies. Each energy estimate may depend on
-position, age and mark. Exact energies give admissible detectors
-by \pulsecontrast{DiagnosticDragPulse}{Drag.ideal_survey}.
-With the time dilation $k$ of Section~\ref{sec:dilute}, use
-$t/k$ in the regime condition $1.10\tau_s\le t/k\le10$,
-so the physical slowing time is $k\tau_s$.
+For conversion see
+\draglean{DiagnosticDragConversion}{Diagnostic.conversion_contrast}.
+The bounds for drag
+(\draglean{DiagnosticDragWindows}{Drag.uniform},
+\draglean{DiagnosticDragCounts}{Drag.fixed_mark},
+\draglean{DiagnosticDragMixture}{Drag.mixture},
+\draglean{DiagnosticDragAggregate}{Gap.measured})
+apply to arbitrary finite positive mixtures of the indicated
+age profiles. For the pulse, at every age the marked weight
+integrates to the physical production rate at $t-u$ almost
+everywhere in $V$. The two energy estimates can depend on age,
+location and mark
+(\pulsecontrast{DiagnosticDragPulse}{Drag.drag_contrast},
+\pulsecontrast{DiagnosticDragPulse}{Drag.ideal_survey}).
+Under the dilation in Section~\ref{sec:dilute} use
+$1.10\tau_s\le t/k\le10$ and physical slowing time $k\tau_s$.
 
 For checking the numerical bounds on $T$, compare the ratios
 inside the logarithm with $\exp(3T/\tau_s)$ at the proposed
@@ -327,49 +323,150 @@ $\e^x$ by at most $x^{17}/(17!(1-x/18))$.
 sides of \eqref{eq:lag} nearly coincide on the pulse time scale.
 In (b) conversion leaves the whole intermediate band empty.
 Continuous drag gives the plotted lower bound from
-\eqref{eq:drag} for $v_c=v(500)$ and $t\ge1.105\tau_s$.}
+\eqref{eq:drag} for $v_c=v(500)$ and $t\ge1.105\tau_s$.
+OpenAI Codex generated the plotting code from these formulas.}
 \label{fig:diagnostic}
 \end{figure}
 
-\lead{What would have to be measured?}
-The two bounds persist under common positive time averaging
-within the comparison window. The choice $500$ keV illustrates
-a familiar scale. In an equal D--T mixture with thermal
-electrons the estimate $e_c\simeq33T_e$ is used, for instance,
-by Vlad et al.~\cite[p.~2]{Vlad}. The launch pressure per
-electron here is $2u_0/3\simeq17$ keV. Taking that number for
-$T_e$ would give about $560$ keV. Our electrons have a prescribed
-cut distribution, and no estimate of their Coulomb drag enters
-the proof.
+\lead{A single band with restricted viewing angles.}
+A simpler null test uses only the estimated energies in
+$(500,1500]$ keV. If the energy errors are at most $200$ keV,
+conversion gives no counts. Drag counts at least every ion
+in $(700,1300]$. At the times of
+Proposition~\ref{prop:contrast} the whole crossing interval
+is available, by the bound on $L+D$ there. Already
+$(700,1100]$ contributes more than $0.13\tau_s S_V(t)$ for
+common slowing parameters by \eqref{eq:drag}
+and the crossing estimate below
+(\bandproof{DiagnosticBandHard}{BandPass.single_band}).
 
-There is no assurance that a given diagnostic attains the
-assumed joint energy, count and spatial resolution.
-Petrov et al.~\cite{TFTR} measured trapped alphas on TFTR in the
-$0.5$--$2$ MeV range, including energies excluded by our conversion
-law. Their core spectra in sawtooth-free discharges were
-consistent with classical slowing. A pitch-selected spectrum
-does not give either total count in \eqref{eq:contrast}.
-McKee et al.~\cite{CHERS} resolved $0.15$--$0.6$ MeV alphas
-on TFTR with a signal at most one percent of the bremsstrahlung
-background. The relative error hypothesis would have to apply
-\emph{after} such a background was subtracted. Other sources of
-helium, including T--T reactions, would also need to be separated
-\cite{JET}. The gap \eqref{eq:spectral} is a restrictive
-prediction of the assumed conversion mechanism.
+One may restrict the observation to a measurable set of directions
+of solid angle $4\pi f$, $f>0$. In the drag comparison retain
+the birth direction. A common rotation of both fuel momenta
+and the emission direction preserves the birth measure at each
+time and rotates the daughter momentum. Slowing commutes with
+this rotation. The protected fast and ash laws are themselves
+radial. Averaging over rotations shows that fraction $f$ of any
+true energy band lies in the chosen directions in either model.
+In a single zone the count for drag is therefore
+at least $f T(1300,700)S_V(t)$ before efficiency losses.
+For two zones add the corresponding bounds. With zero background
+any positive gain on the guaranteed band preserves the distinction.
+With an additive error bounded by $b$, a lower bound on the
+signal after efficiency and gain must exceed $2b$ to separate
+the two readings by this argument.
 
-The absolute ratio \eqref{eq:lag} also needs a calibrated neutron
-source. Kiptily et al.~\cite[Fig.~18]{JET} show for JET how
-neutron emissivity is reconstructed from line integrals.
-A normalized source profile alone cannot supply $S_V$.
-Bonofiglo et al.~\cite{FILD} compare alpha losses with neutron
-production in JET. Dividing a loss flux by a source gives a
-fraction. The inventory divided by the source in \eqref{eq:lag}
-has units of time.
-On the helium side, the synthetic collective Thomson scattering
-study for ITER by Rasmussen et al.~\cite{CTS} illustrates the
-dependence of inferred densities on the assumed distribution.
-A fit imposing an empty intermediate band cannot test
-\eqref{eq:spectral} independently.
+\begin{proposition}[A band with response tails]\label{prop:blur}
+Assume $2\le t\le10$, and in each region for the drag model let
+$0.1\le\tau_s\le1.8$ seconds and $300\le e_c\le700$ keV.
+Take the same true local birth measure in both models, initially
+no helium, and drag without spatial transport as above. Let the
+acceptance probability $q$ be measurable, with $0\le q\le1$ and
+\begin{equation}\label{eq:tails}
+ q\le4\cdot10^{-5}\quad\text{on }[0,100]\cup[1700,6100],
+ \qquad q\ge0.9\quad\text{on }[700,1100].
+\end{equation}
+Let $N$ count helium with weight $q$ in the protected volume
+and $S$ be the corresponding true neutron birth rate. One
+may integrate both against the same nonnegative space--time
+exposure of finite positive integral in this window. If observing
+only a fraction $f$ of directions, impose \eqref{eq:tails} throughout
+that aperture and divide the accepted count by $f$.
+For measured values
+\[
+ N_{\rm m}=(1+\delta_N)N+b,\quad S_{\rm m}=(1+\delta_S)S,\quad
+ |\delta_N|\le0.07,\quad |\delta_S|\le0.10,\quad
+ |b|\le (3\,{\rm ms})S ,
+\]
+one has
+\[
+ \frac{N_{\rm m}}{S_{\rm m}}<4\,{\rm ms}\quad\text{for conversion},
+ \qquad
+ \frac{N_{\rm m}}{S_{\rm m}}>7\,{\rm ms}\quad\text{for drag}.
+\]
+\end{proposition}
+\begin{proof}
+Work first at a point. By the proof of \eqref{eq:lag}, the entire
+helium inventory in the conversion model divided by the neutron
+birth rate is bounded above, in seconds, by
+\[
+ \int_0^t\e^{0.043u}\,\dd u\le(\e^{0.43}-1)/0.043<12.5 .
+\]
+Only the two low-acceptance bands are occupied, so $N/S<0.0005$
+seconds. For drag, $T(6100,700)<1.01\tau_s$ at $e_c=300$ and
+$T(1100,700)>0.13\tau_s$ at $e_c=700$. Both times decrease
+with $e_c$. Hence $T(6100,700)<2$ seconds. Applying
+\eqref{eq:drag} with thresholds $700$ and $1100$ yields
+$N/S>0.9\cdot0.13\tau_s\ge0.0117$ seconds. Integrate both
+inequalities against the same exposure. In milliseconds
+\[
+ \frac{1.07\cdot0.5+3}{0.9}<4,\qquad
+ \frac{0.93\cdot11.7-3}{1.1}>7 ,
+\]
+as required. The additive error enters after the calibration error.
+\end{proof}
+
+For example, convolve the energy law with a centred Gaussian of
+positive standard deviation at most $100$ keV and integrate over
+$[500,1300]$ keV. For a standard normal $Z$ one has
+$\Pr(Z>x)\le\e^{-x^2/2}/(\sqrt{2\pi}\,x)$ by direct integration.
+The unwanted bands require a one-sided error of at least four
+standard deviations. In the desired band every error smaller
+than two standard deviations passes. This proves \eqref{eq:tails}.
+For the measured pulse and a fixed protected volume,
+\bandproof{DiagnosticBandCompare}{BandPass.distinguish}
+uses an energy response over all directions at a prescribed
+time, with common $\tau_s,e_c$ in both zones and the
+errors in \bandproof{DiagnosticBandInstrument}{BandPass.Instrument}.
+The Gaussian case follows by
+\gaussproof{DiagnosticBandTails}{BandPass.normal_two_four} and
+\gaussproof{DiagnosticBandGaussianComparison}{BandPass.gaussian_comparison}.
+Under the dilution of Section~\ref{sec:dilute} multiply
+all times, including the $3$, $4$ and $7$ ms bounds, by $k$.
+The inequalities are specifications for a synthetic response.
+They make no assumption of independent errors.
+
+\lead{Physical scales and limitations.}
+For thermal electrons in an equal D--T mixture the estimate
+$e_c\simeq33T_e$ is used, for instance, in \cite[p.~2]{Vlad}.
+The Spitzer time for alpha particles in seconds is approximately
+$6.27\cdot10^{14}T_e^{3/2}/(n_e\log\Lambda_C)$ with $T_e$ in
+eV and $n_e$ in $\mathrm{m^{-3}}$ \cite[slide~16]{ITERschool}.
+Taking the pressure scale $2u_0/3\simeq17$ keV as temperature,
+$n_e=10^{20}\,\mathrm{m^{-3}}$ and Coulomb logarithm $17$
+gives $e_c\simeq560$ keV and $\tau_s\simeq0.82$ seconds.
+These numbers motivate the test range. Our cut electron laws
+do not imply this drag.
+
+Petrov et al.~\cite{TFTR} measured trapped alphas at
+$0.5$--$2$ MeV in TFTR, including energies excluded by
+\eqref{eq:spectral}. Their core spectra in sawtooth-free
+discharges were consistent with classical slowing. Thus the
+empty band is a strong restriction on the conversion model.
+The TFTR pellet diagnostic selected deeply trapped ions at
+$v_\parallel/v=-0.048\pm0.001$ \cite{PCX}. Its eight channel
+widths ranged from $5.8$ to $11.3$ percent of channel energy.
+The neutralization efficiency was uncertain and the profiles
+were relative. Channel widths give no bound on the tails in
+\eqref{eq:tails}. In other diagnostics even the pitch and orbit
+selection can depend on energy \cite{Noc}. The ITER collective Thomson
+scattering design covers $0.3$--$3.5$ MeV with $100$ ms time
+resolution \cite{KCT}. Its inferred densities depend on the
+assumed distribution \cite{CTS}. Energy coverage alone supplies
+neither \eqref{eq:tails} nor a calibration for the full count
+above $1500$ keV.
+
+Backgrounds matter even in a nominally empty band. McKee et al.\
+\cite{CHERS} resolved $0.15$--$0.6$ MeV alphas with a signal at
+most one percent of the bremsstrahlung background. Other helium
+sources and contamination from the propagation layers would
+also need to be controlled. The neutron reading must recover the
+birth rate with matching spatial weights. See \cite[Fig.~18]{JET}
+for reconstruction from line integrals. Alpha losses divided
+by neutron production \cite{FILD} give a fraction, whereas
+the inventory ratio has units of time. These tests compare
+local population laws. They omit both particle transport to
+a detector and the transfer of its signal.
 
 \lead{Scale of the two readings.}
 The initial reaction coefficient in the model is
@@ -404,11 +501,12 @@ Ten-second extraction in $\mathrm{MJ/m^3}$
 \end{tabular}
 \end{table}
 
-Indeed the launch rate is $n_* \eta^2\,0.01\bar\kappa/4$.
+For Table~\ref{tab:rates} the launch rate is $n_* \eta^2\,0.01\bar\kappa/4$.
 Multiply by $17589j$ for power. The heat bound is
 $143.42j n_*\eta$ by Section~\ref{sec:calibration}. The number
 of reactions per initial nucleus of either fuel is $2b(10)$,
-between $0.0932$ and $0.1304$, by \eqref{eq:homgain}.
+above $0.0932$ by \eqref{eq:homgain} and below $0.1154$ in
+the core and $0.1050$ in the shell by the reactivity comparison.
 The table refers to the protected plasma. In the disturbed
 regions the gate, birth distribution and conversion rate may
 all differ.

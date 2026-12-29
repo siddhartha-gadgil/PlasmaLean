@@ -1,22 +1,10 @@
 \section{Hypotheses and correspondence with Lean}\label{sec:proofs}
 
-We give the order of the choices since changing this order
-would substantially change the result. The reference construction
-is in the longer account \cite{edition}. The main formal statement
-for this paper is
-\lean{SpatialCommonDevice}{GraphMetric.ten_second_common_device}.
-Its source links below use \proofedition. The six physical
-equations and the extended power identification in
-Section~\ref{sec:dilute} also use the later proof
-\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/fc2a9f7f153ad2885fd0ff7e1fb7feb87be60f16}{\nom{fc2a9f7f}}. The additional loss results in
-Section~\ref{sec:extra} use \nom{c9486d1f}. The volumetric
-helium diagnostic uses \nom{5c73158c}. Its spectral and detector
-extensions use \nom{172a88a8}, \nom{fa5ae297}, \nom{a636c6b5} and \nom{2ecb0a57}.
-The complete reaction histories use \nom{2cebb67b} and
-\nom{ed69831b}. The first wave uses \nom{d98f98e2},
-\nom{d8afa726}, \nom{474f7ecd} and \nom{d4b775bc}.
-The particle coefficients use \nom{6fc33eec} and the pressure
-bounds use \nom{7ee7cb37}.
+\lean{SpatialCommonDevice}{GraphMetric.ten_second_common_device}
+at \proofedition\ fixes a common winding for the results below.
+See \cite{edition} for the construction. The source links identify
+each formal result by file and revision. Build instructions and
+the revision list accompany this paper.
 
 \subsection{One choice of winding}
 
@@ -95,11 +83,9 @@ A shared winding does not identify the solutions supplied by
 different existential statements. The simultaneous theorem
 \lean{UnifiedReport}{Stability.Unified}, used in
 \lean{UnifiedDevice}{Device.UnifiedSurveys}, takes all six
-coefficients strictly positive. It gives
-\lean{UnifiedWitnesses}{Device.Witnesses}, which ties the
-magnetic marks, field, current bounds, controlled surveys and
-power record to the same release, for the exact preparation
-and the permitted changes supported in the launch layers.
+coefficients strictly positive. Its \lean{UnifiedWitnesses}{Device.Witnesses} ties the marks,
+field, currents, surveys and power to one release for exact
+or permitted layer preparations.
 The more general neutral perturbation survey estimates do not
 require these extra current conclusions. Theorem~\ref{thm:main}
 uses the exact preparation and no smallness assumption on a
@@ -107,8 +93,6 @@ signed meridional current.
 
 \subsection{What the equations assume}
 
-The following conventions matter when reproducing the
-argument or applying its estimates.
 \begin{itemize}
 \item The launch geometry and numerical integration bounds are
 inputs here. The coil current is maintained. No kinetic
@@ -268,15 +252,21 @@ an interior cut between birth and observation. There is no
 independence assertion for complete histories. The electron
 source \eqref{eq:source} transfers energy through local moments.
 
-The links are declaration guides. The initial profiles and transfer
-in Section~\ref{sec:prompt}, the particle flux expansion
-\eqref{eq:flight} and dimensional examples are given
-with their own arguments above. A source check does not certify
-the transcription of a formal statement into prose or the
-suitability of the model for an experiment. The accompanying
-README gives the proof revisions and build commands.
+\lead{Scope of verification.}
+The survivor-variance comparison, initial profiles and inward
+transfer in Section~\ref{sec:prompt}, finite switch calculation,
+particle expansion \eqref{eq:flight}, normal field
+\eqref{eq:separation} and the directional and time averages in
+Proposition~\ref{prop:blur} are paper arguments. A source check
+does not certify the transcription of a theorem into prose or the
+suitability of the model for an experiment.
 
 \begin{thebibliography}{99}
+\bibitem{AWN}
+O.~Allanson, F.~Wilson, T.~Neukirch, Y.-H.~Liu and J.~D.~B.~Hodgson,
+\href{https://doi.org/10.1002/2017GL074168}{Exact Vlasov--Maxwell equilibria for asymmetric current sheets},
+Geophys. Res. Lett. \textbf{44} (2017).
+
 \bibitem{AS}
 D.~Ars\'enio and L.~Saint-Raymond,
 \href{https://www.numdam.org/articles/10.1016/j.crma.2013.04.025/}{Solutions of the Vlasov--Maxwell--Boltzmann system with long-range interactions},
@@ -312,6 +302,11 @@ A.~Enciso, A.~Luque and D.~Peralta-Salas,
 \href{https://doi.org/10.4171/JEMS/1410}{MHD equilibria with nonconstant pressure in nondegenerate toroidal domains},
 J. Eur. Math. Soc. \textbf{27} (2025), 2251--2291.
 
+\bibitem{ITERschool}
+L.-G.~Eriksson,
+\href{https://www.iter.org/sites/default/files/education/1_2_Eriksson_Sources_of_energetic_ions_in_fusion_Plasmas.pdf#page=16}{Sources of energetic particles in fusion plasmas},
+12th ITER International School (2023), slide 16.
+
 \bibitem{FD}
 R.~Fern\'andez and S.~W.~Davis,
 \href{https://doi.org/10.1088/0004-637X/730/2/131}{The X-ray polarization signature of quiescent magnetars},
@@ -332,6 +327,11 @@ S.~Gadgil and V.~P.~Pingali,
 \emph{A stellarator model with finite coils and an ideal energy
 minimum}, companion working draft.
 
+\bibitem{GM}
+T.~Grismayer and P.~Mora,
+\href{https://doi.org/10.1063/1.2178653}{Influence of a finite initial ion density gradient on plasma expansion into a vacuum},
+Phys. Plasmas \textbf{13} (2006), 032103.
+
 \bibitem{MFE}
 Z.~S.~Hartwig and Y.~A.~Podpaly,
 \href{https://www-internal.psfc.mit.edu/research/MFEFormulary/files/MFEFormulary.pdf#page=81}{Magnetic Fusion Energy Formulary},
@@ -341,6 +341,11 @@ February 2014 revision, \S9.8, p.~80.
 V.~G.~Kiptily et al.,
 \href{https://doi.org/10.1088/1741-4326/ad5c81}{Observation of alpha-particles in recent D--T experiments on JET},
 Nucl. Fusion \textbf{64} (2024), 086059.
+
+\bibitem{KCT}
+S.~B.~Korsholm et al.,
+\href{https://doi.org/10.1063/5.0101867}{ITER collective Thomson scattering---preparing to diagnose fusion-born alpha particles},
+Rev. Sci. Instrum. \textbf{93} (2022), 103539.
 
 \bibitem{LS}
 J.~Luk and R.~M.~Strain,
@@ -353,9 +358,29 @@ and A.~T.~Ramsey,
 \href{https://doi.org/10.1088/0029-5515/37/4/I08}{Transport measurements for confined non-thermal alpha particles in TFTR DT plasmas},
 Nucl. Fusion \textbf{37} (1997), 501--516.
 
+\bibitem{PCX}
+S.~S.~Medley et al.,
+\href{https://doi.org/10.1063/1.1147419}{Design and operation of the pellet charge exchange diagnostic for measurement of energetic confined alpha particles and tritons on the Tokamak Fusion Test Reactor},
+Rev. Sci. Instrum. \textbf{67} (1996), 3122--3135.
+
+\bibitem{NLG}
+K.~Nishimura, E.~Liang and S.~P.~Gary,
+\href{https://doi.org/10.1063/1.1611882}{Charge separation effects in magnetized electron--ion plasma expansion into a vacuum},
+Phys. Plasmas \textbf{10} (2003), 4559--4562.
+
 \bibitem{CODATA}
 National Institute of Standards and Technology,
 \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{Fundamental physical constants, 2022 CODATA adjustment}, complete listing.
+
+\bibitem{Noc}
+M.~Nocente et al.,
+\href{https://doi.org/10.1088/1741-4326/ae8de9}{Alpha particle velocity- and orbit-space sensitivity of gamma-ray spectroscopy diagnostics based on the 10B(alpha,p-gamma)13C reaction},
+Nucl. Fusion \textbf{66} (2026), 096017.
+
+\bibitem{PKR}
+S.~Pandimani, M.~S.~Kalra and K.~S.~Ram,
+\href{https://doi.org/10.1088/0029-5515/36/2/I15}{Velocity dependent reaction losses in Fokker--Planck simulations of fusion plasmas},
+Nucl. Fusion \textbf{36} (1996), 242--244.
 
 \bibitem{Parra}
 F.~I.~Parra,
@@ -367,10 +392,30 @@ S.~Pankavich and N.~Michalowski,
 \href{https://arxiv.org/abs/1312.3666}{Global existence for the one and one-half dimensional relativistic Vlasov--Maxwell--Fokker--Planck system},
 arXiv:1312.3666 (2013).
 
+\bibitem{PLT}
+B.~E.~Peigney, O.~Larroche and V.~Tikhonchuk,
+\href{https://doi.org/10.1016/j.jcp.2014.08.033}{Fokker--Planck kinetic modeling of suprathermal alpha-particles in a fusion plasma},
+J. Comput. Phys. \textbf{278} (2014), 416--444.
+
 \bibitem{TFTR}
 M.~P.~Petrov et al.,
 \href{https://doi.org/10.1088/0029-5515/35/12/I03}{Studies of energetic confined alphas using the pellet charge exchange diagnostic on TFTR},
 Nucl. Fusion \textbf{35} (1995), 1437.
+
+\bibitem{iASTER}
+V.~Queral et al.,
+\href{https://doi.org/10.1007/s10894-018-0199-5}{Initial exploration of high-field pulsed stellarator approach to ignition experiments},
+J. Fusion Energy \textbf{37} (2018), 275--290.
+
+\bibitem{RTK}
+B.~L.~Reichelt et al.,
+\href{https://arxiv.org/abs/2506.06672}{A multiscale Eulerian Vlasov--Rosenbluth--Fokker--Planck algorithm for thermonuclear burning plasmas},
+arXiv:2506.06672 (2025).
+
+\bibitem{STW}
+P.~Secchi, Y.~Trakhinin and T.~Wang,
+\href{https://arxiv.org/abs/2604.26864}{Stability and existence of relativistic plasma--vacuum interfaces},
+arXiv:2604.26864 (2026).
 
 \bibitem{CTS}
 J.~Rasmussen, M.~Stejner, T.~Jensen, E.~B.~Klinkby, S.~B.~Korsholm,
@@ -387,6 +432,11 @@ Nucl. Fusion \textbf{46} (2006), 1--16.
 G.~J.~Wilkie,
 \href{https://doi.org/10.1017/S0022377818001058}{Analytic slowing-down distributions as modified by turbulent transport},
 J. Plasma Phys. \textbf{84} (2018), 745840601.
+
+\bibitem{WH}
+S.~E.~Wurzel and S.~C.~Hsu,
+\href{https://doi.org/10.1063/5.0083990}{Progress toward fusion energy breakeven and gain as measured against the Lawson criterion},
+Phys. Plasmas \textbf{29} (2022), 062103.
 
 \bibitem{edition}
 \emph{PlasmaLean}. Reference monograph, edition \edition,

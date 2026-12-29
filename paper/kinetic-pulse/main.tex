@@ -76,6 +76,9 @@
 \newcommand{\siwave}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d4b775bc98fb80efa290ad949bf2c06c5fb35fe7/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
 \newcommand{\initialflux}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6fc33eec4abe7e74864dd7367da1635bf5e18d88/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\capwave}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7ee7cb37876c720095f3aad2d0b02c87e6ed2ae5/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
+\newcommand{\transferproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraph#1.lean}{\nom{#2}}}
+\newcommand{\bandproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\gaussproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5617d9358b6a5192564f975b06d52955827cfee2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\proofedition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/eefdd08f926ffcb63e22e4bf40c4a4856291ea3d}{\nom{eefdd08f}}}
 \newcommand{\edition}{\href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/99291fb00b251da79b59c5e0668d4c149f3139ad/paper}{\nom{99291fb0}}}
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=3pt,topsep=5pt}
@@ -96,39 +99,35 @@
 \author{Vamsi Pritham Pingali}
 \address{Department of Mathematics, Indian Institute of Science, Bangalore 560012, India}
 \email{vamsipingali@iisc.ac.in}
-\keywords{Relativistic kinetic equations, Maxwell equations, angular diffusion, finite propagation, current sheets, stellarators}
 \thanks{AI-assisted working draft for review. OpenAI Codex and ChatGPT
 assisted with research, mathematical development, Lean proof generation
-and drafting. Independent review is pending.}
+and drafting. We used Codex CLI 0.180.0 on 29 December 2026
+for this revision. Independent review is pending.}
 \date{}
 
 \begin{document}
 \begin{abstract}
-We study the release of two current sheets in a stepped stellarator
-equilibrium supported by finite coils. The particles supply the
-launch pressure with zero current. In the limit of short time
-averages after release, inward electromagnetic power exceeds
-outward kinetic power by a factor greater than six. For a specified
-six-population deuterium--tritium law coupled to Maxwell's equations
-we construct a weak solution over ten seconds. Angular diffusion
-has arbitrary nonnegative coefficients multiplying the inverse
-cube of momentum. As the device grows at fixed densities and field
-strengths, comparison with a plane problem at each sheet bounds
-the momentum support uniformly in size. Away from the layers the
-solution is an exact homogeneous burn or vacuum. Two magnetic tori
-retain their rotational transforms. Net transport relative to
-initial inventory is small on a nested family of cuts, while
-absolute crossings on the two tori are positive and obey an area
-to volume law. After two seconds the ratio of fast-alpha inventory
-to local neutron production lies between $0.3325$ and $0.3382$
-seconds in the undisturbed plasma. After a specified slowing
-interval, helium counts above $350$ and $1500$ keV distinguish
-the conversion clock from a family of drag laws on the same
-birth history, even with energy errors of $200$ keV and count
-errors of $7\%$. The pulse releases at least $816.98$ keV per
-initial electron on a prescribed absorbed input of $50$ keV. It
-uses local energy removal, omits net cyclotron escape and has no
-practical size bound.
+What happens when the sheet currents supporting a stepped
+stellarator equilibrium are removed? The inward electromagnetic
+power exceeds six times the outward kinetic power in the limit
+of short time averages for the isotropic launch studied here.
+Charge separation produces an outward mean normal field on
+both sides of each initial sheet.
+We construct a ten-second weak solution of a six-population
+deuterium--tritium model coupled to Maxwell's equations, with
+angular diffusion at a rate proportional to inverse momentum
+cubed. Comparison with a plane problem at each sheet bounds
+the momenta as the device grows at fixed density and field.
+Two tori retain their transforms. In the undisturbed regions
+the burn is homogeneous and absolute crossings per particle
+on the tori decrease inversely with size. The pulse
+releases at least $816.98$ keV per initial electron on a stipulated
+absorbed input of $50$ keV. It requires local energy withdrawal,
+omits net cyclotron escape and has no practical size bound.
+The assumed fast-helium conversion leaves an empty intermediate
+energy band. We quantify how an energy response with tails can
+distinguish this prediction from continuous slowing on the same
+neutron birth history.
 \end{abstract}
 \maketitle
 \input{launch}

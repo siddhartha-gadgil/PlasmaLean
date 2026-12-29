@@ -270,6 +270,30 @@ This leaves at least $3t\,r(t)>0.0111t$, proving
 energy remaining in flight at the end of each prefix.
 \end{proof}
 
+\lead{What would freezing the reactivity do?}
+Velocity-dependent reaction losses enter D--T Fokker--Planck
+simulations \cite{PKR}. With only angular scattering one can
+measure the resulting change in reactivity exactly.
+Put $m_f=1-2b$, $\dd P_i=S_iF_i^0\,\dd p_i/m_f$,
+$h_D=\int\kappa\,\dd P_T$ and $h_T=\int\kappa\,\dd P_D$.
+Let $\mathcal K=\int\kappa\,\dd P_D\,\dd P_T$. Then
+\[
+ m_f'=-\zeta m_f^2 \mathcal K/2,\qquad
+ \mathcal K'=-\tfrac12\zeta m_f\big(\operatorname{Var}_{P_D} h_D+
+                         \operatorname{Var}_{P_T} h_T\big).
+\]
+Indeed $\pa_tP_i=-\zeta m_f(h_i-\mathcal K)P_i/2$ by the fuel equations.
+Differentiating the product gives the two variances. They
+are positive since each conditional rate tends to zero as its
+own $x_i$ approaches $200$ from below, while the mean is positive.
+Consequently freezing $\mathcal K$ at $\bar\kappa$ overestimates the burn,
+\[
+ 2b(10)<\frac{5\zeta\bar\kappa}{1+5\zeta\bar\kappa}
+ <\begin{cases}0.1154&\eta=1,\\0.1050&\eta=0.9.\end{cases}
+\]
+This selection effect need not persist with energy redistribution
+among the fuel ions.
+
 \subsection{Closing the controller}
 
 \begin{proposition}\label{prop:radial}

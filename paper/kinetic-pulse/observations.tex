@@ -368,10 +368,76 @@ for the angular integral.
 The bounds on the SI coefficients with the prescribed preparation
 are \initialflux{FirstFluxCoefficients}{FirstFlux.inward} and
 \initialflux{FirstFluxCoefficients}{FirstFlux.kinetic_bounds}.
-Both coefficients scale as $1/k$ under the dilution in
-Section~\ref{sec:dilute}. Identifying the coefficients with
-the right limits of the measured fluxes uses the argument of
-Proposition~\ref{prop:flight}.
+The ballistic calculation for translated launch data gives
+the limits in \transferproof{RelFirstFluxReadings}{Surface.charge_limit}
+and \transferproof{RelFirstFluxReadings}{Surface.kinetic_limit}.
+Both scale as $1/k$ under the dilution in Section~\ref{sec:dilute}.
+Proposition~\ref{prop:flight} justifies passage from those data
+to the fluxes of the coupled dynamics.
+
+\lead{Electric field across the separation layer.}
+The leading wave \eqref{eq:profile} is tangential. The charge
+calculation resolves a smaller normal field which points out
+on average, on both sides of the launch face. Let $d$ denote
+signed distance to $\pa U$, negative inside. For $|z|\le1$ put
+$U_{t,z}=\{d<zc_0t\}$. Write $\bar E_n(t,z)$ for the outward
+electric flux through $\pa U_{t,z}$ divided by its area. By
+Gauss' law the flux is the enclosed charge divided by
+$\varepsilon$. Equivalently one tests against the negative
+gradient of a smooth approximation to $\ind_{U_{t,z}}$.
+This convention requires no pointwise field at the cut.
+
+\begin{corollary}\label{cor:separation}
+Set $\Psi(s,a)=(s-a)_+^2/(4s)$ for $s>0$ and $\Psi(0,a)=0$.
+With $L_i(a)=\ee_i\Psi(|v_i|,a)$ one has
+\begin{equation}\label{eq:separation}
+ \bar E_n(t,z)=
+ \frac{e_0n_* c_0\Delta\eta}{\varepsilon}\,
+ t\left(L_e(|z|)-\frac{L_D(|z|)+L_T(|z|)}2\right)+O(t^2)
+\end{equation}
+uniformly on $|z|\le1$ and for sufficiently large $\ell$ at
+fixed model parameters. The bracket exceeds $0.025$ on
+$|z|\le0.1$.
+\end{corollary}
+\begin{proof}
+At fixed $t,z$ use the same cut $U_{t,z}$ throughout $[0,t]$
+in Proposition~\ref{prop:flight}. The initial charge is zero
+and the sources conserve charge. The homogeneous outer launch
+density contributes zero to the translated difference since its
+constant extension integrates to zero against that difference.
+For the jump, set $q=zc_0t$ and $y=Y_t\cdot n$. Integrating
+over initial depths $d<0$ gives per unit area
+\[
+ \int_{-\infty}^0
+   (\ind_{\{d<q\}}-\ind_{\{d+y<q\}})\,\dd d
+      =(y-q)_+-(-q)_+ .
+\]
+The tube errors are $O(t^2/\ell)$ per unit area, uniformly in
+$q$ in this range. For $q<0$ write $(y-q)_++q=y+(q-y)_+$.
+By symmetry the angular mean of $y$ vanishes and $-y$ has
+the same law as $y$. Thus in both cases the mean is
+$c_0t\Psi(|v_i|\,|M_{t\nu}^Tn|,|z|)$ by integration of a
+uniform cosine. As $0\le\pa_s\Psi\le1/4$ for $s>0$, the same
+estimate as in \eqref{eq:flight} removes the rotations.
+The ratio of the areas is $1+O(t/\ell)$. Negating the
+outward charge transfer proves \eqref{eq:separation}.
+Finally $\Psi$ is convex in speed, so the bracket is at least
+$(0.268-0.1)^2/(4\cdot0.268)-0.005/4>0.025$ in the stated layer.
+\end{proof}
+
+At vacuum permittivity the limiting slopes exceed
+$1.35\cdot10^{18}$ and $1.22\cdot10^{19}$ $\mathrm{V/(m\,s)}$
+at the inner and outer faces in this range of $z$.
+The limit compares surfaces converging to a face. It gives no
+estimate for a detector at a fixed nonzero distance. The proof
+uses the density jump and bounded fields. It would persist
+under a bounded change of fields with the same uniform phase
+and source bounds, a charge-free external current and unchanged
+initial particles. If a radial launch law is Lipschitz in
+space across the face, its value on the face contributes zero
+after angular averaging. The remaining density difference is
+$O(t)$ through a strip of width $O(t)$, so the first-order
+term disappears at fixed positive smoothing width.
 
 \subsection{The price of counting crossings separately}
 

@@ -2,7 +2,7 @@
 
 [Read the printable draft](main.pdf) · [LaTeX source](main.tex) · [Companion article on finite coils and the ideal energy minimum](../finite-coils/)
 
-AI-assisted working draft for review. OpenAI Codex and ChatGPT assisted with research, mathematical development, Lean proof generation and drafting. Independent review is pending.
+AI-assisted working draft for review. OpenAI Codex and ChatGPT assisted with research, mathematical development, Lean proof generation and drafting. This revision used Codex CLI 0.180.0 on 29 December 2026. Independent review is pending.
 
 ## What to check
 
@@ -30,7 +30,6 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [c9486d1f](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c9486d1f4248f5a2eea4643691e422d6e322dc18/PlasmaLean/Design/CircularMovingGraphRelSpatialDiluteCoolingMeasured.lean) the local cooling allowance and escape tests distinguish equality of all six source slots from an energy-only identity.
 - At [5c73158c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/5c73158cb8d769a21ccdb1006407fec3ecb55bf3/PlasmaLean/Design/CircularMovingGraphRelDiagnosticVolumes.lean) the measured fast-helium inventory and neutron birth rate obey the same diagnostic on any protected positive-volume region, including mixtures of both zones.
 - At [172a88a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/172a88a8501c8f09ea262dc54e33d360da4bbccc/PlasmaLean/Design/CircularMovingGraphRelDiagnosticInstruments.lean) the same reading is available from the total helium spectrum with explicit energy thresholds and instrument errors.
-
 - At [2cebb67b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2cebb67b8d866fc327cfe85ed5bf6c4cdaf26be7/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyObserved.lean) one reaction measure counts events through each observation time and records the active and converted helium on the same physical sample.
 - At [ed69831b](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed69831b4c6ae2a804c0b026622ff759c8d4e9bd/PlasmaLean/Design/CircularMovingGraphRelSpatialGrossTreeJointRestartGenealogyInventory.lean) the helium conversion law, fast and thermal motions, and the daughter inventory refer to the same reaction histories.
 - At [d98f98e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d98f98e270c5a75b15102c75c25d3d805846c531/PlasmaLean/Design/CircularMovingGraphMaxwellPromptEnergy.lean) the fixed-scale Maxwell slopes are conditional on resolving detector tests. The first-wave profiles, inward energy transfer and localized quadratic remainder are independent paper results. The [earlier integral argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/406ef690eb3bde05a8b00fc5490ec7ad74f2fde3/paper/kinetic-pulse/comparison.tex) checks the energy coefficients separately.
@@ -42,6 +41,9 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [d4b775bc](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d4b775bc98fb80efa290ad949bf2c06c5fb35fe7/PlasmaLean/Design/CircularMovingGraphMaxwellPromptVessel.lean) both energy slopes are measured within the physical vessel in watts, at fixed winding and scale. They concern electric energy and the square of the magnetic field change.
 - At [6fc33eec](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6fc33eec4abe7e74864dd7367da1635bf5e18d88/PlasmaLean/Design/CircularMovingGraphRelFirstFluxCoefficients.lean) the half-space charge and kinetic power coefficients obey the bounds for the same launch profiles. Their identification with limits of the fluxes is a separate argument in [Section 7](observations.tex).
 - At [7ee7cb37](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7ee7cb37876c720095f3aad2d0b02c87e6ed2ae5/PlasmaLean/Design/CircularMovingGraphMaxwellPromptMinimum.lean) one field cap on the lower-pressure side of each face yields a power bound. The scalar minimum is attained for aligned fields and the total coefficient is strictly positive even without a specified cap.
+- At [9581e5e6](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraphMaxwellPromptTransfer.lean) the signed magnetic energy supplies the electric signal, and [the ballistic limits](https://github.com/siddhartha-gadgil/PlasmaLean/blob/9581e5e6aa05d980b846efd3517203dc4f7dcc7a/PlasmaLean/Design/CircularMovingGraphRelFirstFluxReadings.lean) are proved by sweeping the initial law across each surface.
+- At [70ba17e5](https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandCompare.lean) the accepted helium count divided by the neutron birth rate is below 4 ms for conversion and above 7 ms for drag at nominal density, with the specified leakage, throughput and calibration. The additive error enters after calibration and scales with the true neutron birth rate. [A single hard band](https://github.com/siddhartha-gadgil/PlasmaLean/blob/70ba17e5e8c33edb8b7820f0a12aac0a206d847b/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandHard.lean) also separates the predictions. The formal tests use full angular coverage and fixed times. The angular selection and shared exposure arguments in the paper assume isotropic laws and matching weights.
+- At [5617d935](https://github.com/siddhartha-gadgil/PlasmaLean/blob/5617d9358b6a5192564f975b06d52955827cfee2/PlasmaLean/Design/CircularMovingGraphRelDiagnosticBandGaussianComparison.lean) the comparison is proved for a centred Gaussian response of standard deviation up to 100 keV in the 500–1300 keV band. This is a synthetic response specification.
 
 ## Reproducibility
 
@@ -75,6 +77,11 @@ lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticDragAbsolute
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptVessel
 lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxProjection
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptMinimum
+lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptCross
+lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxReadings
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandCompare
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandHard
+lake build PlasmaLean.Design.CircularMovingGraphRelDiagnosticBandGaussianComparison
 ~~~
 
 The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
@@ -95,7 +102,11 @@ for step, p, j in [(Q('.1'), '7.685e12', '3.1e7'), (Q('.9'), '6.917e13', '2.8e8'
     field = 16 * scale * c * step
     assert abs(field / Q(p) - 1) < Q('0.00006')
     assert Q('.26') * e * density * c * step / 4 > Q(j)
-mu = 1 / (Q('8.8541878188e-12') * c**2)
+eps = Q('8.8541878188e-12')
+mu = 1 / (eps * c**2)
+assert (Q('.268')-Q('.1'))**2/(4*Q('.268'))-Q('.005')/4 > Q('.025')
+for step, dE in [(Q('.1'), '1.35e18'), (Q('.9'),'1.22e19')]:
+    assert e * density * c * step * Q('.025') / eps > Q(dE)
 for step, jump, floor in [(Q('.1'), Q('.03247'), '6.28e10'),
                           (Q('.9'), Q('.3146'), '5.90e12')]:
     # Hypothetical 2 T cap. The scalar jump lower bound exceeds jump.
@@ -132,12 +143,25 @@ for c,a,b,u,cond in [
     (500,1500,350,'.454','greater'),
     (700,1300,550,'.244','greater'),
     (700,6100,1300,'.675','less'),
-    (300,6100,550,'1.10','less')
+    (300,6100,550,'1.10','less'),
+    (300,6100,700,'1.01','less'),
+    (700,1100,700,'.13','greater')
 ]:
     x,y=r(c,a,b)
     p,q=e(Q(u)*3)
     assert y<p if cond=='less' else x>q
 assert Q('1.07')/Q('.93') <Q('1.151')<Q('1.180')<(1+Q('.244')/Q('.675'))*Q('.93')/Q('1.07')
-print('The two threshold inequalities passed.')
+# Bounds for the 500–1300 keV band. sqrt(2*pi)>2.5.
+assert Q(1)/(10*e(8)[0]) < Q('.00004')
+assert Q(1)/(Q('2.5')*e(2)[0]) < Q('.10')
+assert (e('.43')[1]-1)/Q('.043') < Q('12.5')
+assert 1000*Q('.00004')*Q('12.5') == Q('.5')
+assert 1000*Q('.9')*Q('.13')*Q('.1') == Q('11.7')
+assert (Q('1.07')*Q('.5')+3)/Q('.9') < 4
+assert (Q('.93')*Q('11.7')-3)/Q('1.1') > 7
+for eta,upper in [(1,'.1154'),(Q('.9'),'.1050')]:
+    x=Q('.05')*eta*Q('2.607')
+    assert x/(1+x) < Q(upper)
+print('Threshold, response, background and fuel checks passed.')
 ~~~
 </details>

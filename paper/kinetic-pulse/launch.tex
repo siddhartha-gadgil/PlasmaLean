@@ -6,29 +6,42 @@ A jump in the tangential magnetic field can take the place of
 the partition. A second jump can do the same at the boundary
 between the outer plasma and vacuum. There is a cost. Each jump
 requires an electric current concentrated on a surface.
-For constructions of stepped equilibria with several current
-sheets in toroidal domains see \cite{ELP}.
+For stepped toroidal equilibria see \cite{ELP}. In a free
+boundary model of ideal magnetohydrodynamics this interface
+moves with the fluid \cite{STW}. In kinetic theory a resolved
+asymmetric sheet can itself be stationary when suitable
+shifted distributions carry the current \cite{AWN}.
 
-Now distribute the particles isotropically in momentum at each
-point. Their pressure tensor can take precisely the required values.
-Their current is zero. What will support the two magnetic jumps?
+An isotropic launch can supply exactly the stipulated pressure
+at zero particle current. What will support the two magnetic jumps?
 
-We study the Cauchy problem in which both sheets are released.
-Only the external winding current is maintained. The missing
-current first appears as a time derivative of the electric field.
-The resulting fields move the particles, whose charge and current in
-turn determine the fields. We ask whether a reacting plasma can
-retain two twisted magnetic surfaces, burn a prescribed fraction
-of its fuel and lose little by transport during a finite time.
+We release both sheets, maintaining only the winding current.
+Maxwell's equations put the missing current in the time derivative
+of the electric field. Can a reacting plasma retain two twisted
+magnetic surfaces, burn over nine percent of its fuel and lose
+little by transport in a finite time?
 
-Our answer concerns a particular law and a particular limit.
-We prescribe a deuterium--tritium preparation, an accepted
-reaction channel, angular scattering, conversion of fast helium
-to ash and a local electron energy controller. We then let the
-length scale of the entire device grow. Light travels nearly
-three million kilometres in ten seconds. Even the elementary
-causality arguments below require distances of this order.
-We give no engineering size estimate.
+Consider first the slab
+released in the simulations of Nishimura, Liang and Gary
+\cite{NLG}. Its magnetic field is initially confined to the
+plasma. The electrons outrun the ions and a surface field
+acts back on the particles. Here pressure balance forces the
+larger tangential field \emph{outside} the plasma. We compute
+the inward electromagnetic power and outward particle power
+at release. The same calculation works at a contact between
+two plasmas. We keep the abrupt faces. A finite density ramp
+can change the early expansion \cite{GM}.
+
+For the subsequent burn we prescribe a deuterium--tritium
+channel, angular scattering, conversion of fast helium to ash
+and a local electron energy controller. We increase the length
+scale at fixed density and field. Light travels nearly three
+million kilometres in ten seconds. Even the elementary causality
+argument requires distances of this order. At laboratory scales
+a pulsed stellarator study such as i-ASTER \cite{iASTER} has
+to estimate the energy confinement time as well as coil and
+divertor loads. Neither an empirical confinement time nor an
+ignition assumption enters the limit studied here.
 
 \subsection{The result}
 
@@ -73,8 +86,10 @@ soon after launch. The leading Poynting flux in both layers
 points inwards with magnitude $c_0/2$ times the local pressure
 drop. In the limit of averages over $[0,t]$ as $t\downarrow0$,
 this exceeds the outward kinetic power per area by a factor
-greater than $6.5$ at each face. See
-Propositions~\ref{prop:profile}, \ref{prop:wave} and~\ref{prop:flight}.
+greater than $6.5$ at each face. The mean normal electric field
+points outwards on parallel cuts within $0.1 c_0t$ for small $t>0$.
+See Propositions~\ref{prop:profile}, \ref{prop:wave}, \ref{prop:flight}
+and Corollary~\ref{cor:separation}.
 \item Write $\Sigma_\ell$ for the two interfaces and
 $D_a=\{X:\dist(X,\Sigma_\ell)\le c_0a\}$. Outside $D_{13}$ the
 distributions agree almost everywhere on every time slice with
@@ -119,10 +134,11 @@ discharge against arbitrary perturbations. We discuss stronger
 quantifiers for some measurements in Section~\ref{sec:limits}.
 
 \lead{What does the gain measure?}
-It counts $17589$ keV for every accepted event. The mass defect is
-slightly larger. In particular the denominator in \eqref{eq:mainpower}
-does not include a charge for building the magnetic field, paying
-for the controller or converting heat to electricity. Even in the
+It counts $17589$ keV per accepted event on a stipulated absorbed
+energy. The mass defect is slightly larger. Converting this result
+to scientific gain in the sense of Wurzel and Hsu~\cite{WH} would
+require the heating energy at the vessel boundary. We give no
+cost for the magnetic field, controller or electricity conversion. Even in the
 uniform plasma the controller removes more than $143$ keV per initial
 electron in addition to radiation. We count this energy separately.
 The model has a free--free emission law and omits net cyclotron

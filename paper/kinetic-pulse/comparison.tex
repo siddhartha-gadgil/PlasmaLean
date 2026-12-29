@@ -620,8 +620,13 @@ the nonlinear current in $L^2$ without assuming its continuity
 in that norm. Multiplying by $P_*c_0^3$ gives both rates
 in watts on $\ell W$
 (\siwave{MaxwellPromptVessel}{MeteredRun.first_wave_si}).
-At fixed scale finite propagation keeps the disturbance in
-the vessel for a short interval, which suffices for the limit.
+Call this rate $K$. The signed magnetic energy change has
+initial slope $-K$, the total electromagnetic energy change
+has slope zero, and the cross term has slope $-2K$
+(\transferproof{MaxwellPromptTransfer}{MeteredRun.energy_transfer},
+\transferproof{MaxwellPromptCross}{MeteredRun.cross_transfer}).
+Finite propagation keeps the disturbance in the vessel for
+a short interval at each fixed scale.
 The profile, inward transfer and localized quadratic error
 here are paper results. An independent proof of
 \eqref{eq:first} using convolution with
@@ -658,3 +663,37 @@ cap of $2$ T on the lower-pressure side of each interface,
 $5.90\cdot10^{12}\ {\rm W/m^2}$ respectively, from inside out.
 These powers per unit area measure accumulation in the two
 fronts. At the distant wall the fields are still undisturbed.
+
+\lead{What depends on instantaneous release?}
+Consider just Maxwell's equations at a plane jump between
+constant tangential fields. Retain the prescribed surface
+current $(1-f(t))n\times D/\mu$, where the released fraction
+$f$ is Lipschitz and vanishes for $t\le0$. There is no volume
+current in this comparison. At normal coordinate $q$ put
+$h=f(t-|q|/c_0)$. Then
+\[
+  E/c_0=\tfrac12 h\,n\times D,\qquad
+  B-B_0=-\tfrac12 h\operatorname{sgn}(q)D .
+\]
+Indeed the fields solve the free equations on each side,
+$E$ is continuous and the jump of $B$ is $(1-f)D$. Integrating
+in $q$ gives electric energy per unit area
+\[
+ \frac{c_0|D|^2}{4\mu}\int_0^t f(u)^2\,\dd u .
+\]
+For a linear release over time $T$ the integral is $t^3/(3T^2)$
+up to $T$. The positive initial slope in \eqref{eq:first}
+therefore depends on the abrupt switch. So does the nonzero
+initial electromagnetic flux. A maintained current also
+absorbs power $c_0|D|^2 f(1-f)/(2\mu)$ per area. Modelling a
+finite switch in the coupled problem requires a current law
+and this additional work in the energy balance.
+
+Finite sheet thickness matters as well. For $H^1$ magnetic data,
+zero initial electric field and $L^\infty_t L^2_x$ currents,
+the field change
+is $O(t)$ in local $L^2$ by the Maxwell group estimate
+$\|(\mathcal U(t)-I)F\|_2\le t\|\nabla F\|_2$ in normalized
+units and Duhamel's formula. One can cut off outside a
+slightly larger domain by finite propagation. Both quadratic
+increments in \eqref{eq:first} then have zero initial slope.
