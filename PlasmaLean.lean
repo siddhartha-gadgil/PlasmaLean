@@ -9111,6 +9111,7 @@ public import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCollar
 public import PlasmaLean.Design.CircularMovingGraphWallLinearAuditRegions
 public import PlasmaLean.Design.CircularMovingGraphWallL2Transport
 public import PlasmaLean.Design.CircularMovingGraphWallL2Pull
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeRegion
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move
