@@ -1236,6 +1236,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditWork
 import PlasmaLean.Design.CircularMovingGraphWallFiniteAuditTransfer
 import PlasmaLean.Design.CircularMovingGraphAuditStable
 import PlasmaLean.Design.CircularMovingGraphAuditPrescribed
+import PlasmaLean.Design.CircularMovingGraphWallL2Dual
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6493,3 +6494,10 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.approximate_loads
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.stable
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_prescribed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.Frame.coordinates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.converges
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.truncate_tendsto
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.cost_increment
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.direction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.dual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.half
