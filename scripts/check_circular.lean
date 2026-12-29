@@ -1218,6 +1218,7 @@ import PlasmaLean.Design.CircularMovingGraphRelFirstFluxSample
 import PlasmaLean.Design.CircularMovingGraphWallFiniteEvolutionHomologyOuterLaunchGalerkinProjection
 import PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
 import PlasmaLean.Design.CircularMovingGraphRelLayerShape
+import PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6396,3 +6397,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.tracefree
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.tensor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Layer.shape
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.square_duration
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.release_schedule
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.ramp_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.ramp_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.ramp_cubic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Prompt.layer_ramp
