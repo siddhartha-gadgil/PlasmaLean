@@ -5435,21 +5435,30 @@ the local shell balance above
 \emph{Rigidity at the outer sheet.}\label{outerradial}
 Let $\mu\ge0$, $p\ge q\ge0$ and $\gamma>1$. In a $C^2$ ideal
 solution with fixed wall on a connected interval from launch,
-suppose the shell map $P$ takes the form $x\mapsto r(t)x+c(t)$
-on $\partial O$ at each time. Write $d=(r-1,c)$ with the
-maximum norm, $J=\det DP$ and $V_n=\dot P\cdot N$ for the
-inward reference normal $N$. If $d(t)\ne0$, then at some time
-strictly between $0$ and $t$, at some boundary label,
+suppose only that the outer sheet has image $r(t)\partial O+c(t)$
+at each time, $r>0$. Let $d=(r-1,c)$ with the maximum norm.
+At $rx+c$ write $V_n$ for the shell velocity along the inward
+unit normal at $x$, $\Pi$ for the total shell pressure in
+magnetic units, and
 \[
- r>0,\qquad (J-r^3)tV_n>0 .
+ \Delta(x)=r^{-4}|B_0(x)|^2/2+\mu q r^{-3\gamma}-\Pi(rx+c),
+ \qquad x\in\partial O ,
 \]
-In particular $J=r^3$ on the sheet throughout forces $d=0$,
-even with transverse shear
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterNecessary}{Affine.necessary},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterNecessary}{Affine.rigid_jacobian}).
+where $B_0$ is the launch shell field. If $d(t)\ne0$, then at
+some intermediate time $s$ and boundary point $s\Delta V_n>0$.
+Thus matching the model pressure forces the sheet to stay fixed,
+even with tangential slip
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterObservedHistory}{Slip.observed_necessary},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterObservedObstruction}{Slip.observed_rigid}).
 
-Two distinct labels recover $d$ as a $C^2$ function starting
-at zero. For small $d$ compare with $R_t(x)=r(t)x+c(t)$ near
+Volume and centroid recover $r,c$ uniquely. Differentiating
+these moments by surface flux gives $C^2$ dependence. Comparing
+the two parametrizations of the moving sheet gives
+$V_n=(\dot r x+\dot c)\cdot N$ since the relabelling contributes
+only tangent velocity
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterRecover}{Slip.recover},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterObservedSpeed}{Slip.observed_speed}).
+For small $d$ compare with $R_t(x)=r(t)x+c(t)$ near
 $\overline O$, cutting off the displacement inside $W$. In its
 potential with minimizing vacuum, use exponent $4/3$ for the
 pressure excess $p-q$ on $D$ and the true exponent $\gamma$
@@ -5471,25 +5480,25 @@ closed tests differ by exact forms with primitive zero at the
 wall, giving the same minimizing field
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterTransfer}{Affine.tracking},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterTrack}{Track.static}).
-On tangent vectors $DP=rI$, hence $\operatorname{cof}(DP)N=r^2N$.
-For launch shell field $B_0$ the Piola traction is
-$-\mathcal L_x(J)N$, where
-$\mathcal L_x(J)=r^2[(r/J)^2|B_0(x)|^2/2+\mu qJ^{-\gamma}]$.
-Test with the comparison velocity in the gap and matching
-shrinking collar tests in the shell. Inertia vanishes in the
-limit. Subtracting the resulting boundary work from the
-comparison work in the Hodge derivative gives
+Use the comparison velocity in the gap and matching shrinking
+collar tests in the shell. Inertia vanishes in the limit. Tangency
+leaves just the physical pressure in the boundary work, so
 \[
- F'=2\int_{\partial O}[\mathcal L_x(r^3)-\mathcal L_x(J)]V_n\,dS
+ F'=2\int_{\partial O}r^2\Delta V_n\,dS .
 \]
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterTraction}{Affine.traction},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterWorkLoad}{Affine.boundary_power},
-\lean{MovingGraphWallFiniteEvolutionHomologyOuterTransfer}{Affine.rate}).
-Stop at first reach of $\min(\delta,\|d(t)\|)$ for small
-$\delta>0$. The mean value theorem gives $tF'>0$ somewhere
-before that time. Monotonicity in $J$ proves the sign claim
-(\lean{MovingGraphWallFiniteEvolutionHomologyOuterRequirement}{Affine.requirement}).
+Stop at first reach of $\min(\delta,\|d(t)\|)$ for small $\delta>0$.
+The mean value theorem gives $tF'(s)\ge m\min(\delta,\|d(t)\|)^2$
+somewhere before that time, proving the claim. The constants can
+be chosen uniformly on compact time intervals
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterWorkHistory}{Follows.energy_rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterShapePower}{Slip.rate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterObservedObstruction}{Slip.observed_bound}).
 
+If the shell labels themselves are $rx+c$, the tangent derivative
+is $rI$. With shell Jacobian $J$, the actual pressure is then
+$(r/J)^2|B_0(x)|^2/2+\mu qJ^{-\gamma}$. Thus $J=r^3$ throughout
+suffices, allowing transverse shear
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterNecessary}{Affine.rigid_jacobian}).
 The Jacobian condition is automatic for the same motion on a
 one-sided shell collar, which may vary with time. Then the
 vacuum field stays fixed almost everywhere, regardless of
@@ -5499,6 +5508,30 @@ derivative and acceleration vanish there
 (\lean{MovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity}{Affine.collar_rigid},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterAffineRigidity}{Affine.vacuum},
 \lean{MovingGraphWallFiniteEvolutionHomologyOuterTrace}{Outer.trace_rates}).
+
+For general shapes there is a launch test. Given a $C^2$ field
+$V$ with the true normal launch velocity, a comparison chart
+$R_t$ tracks the actual outer sheet near zero, starts at the
+identity with velocity $V$ on $\overline O$, and has displacement
+of size $O(|t|)$. Correct the tangential mismatch by relabelling
+in a tube, then cut off inside the wall. Its minimizing vacuum
+work still pairs with the true pressure
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchCandidate}{LaunchTest.candidate},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchChart}{Candidate.extend},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchFollow}{Extension.work}).
+Let $P(t)$ be its potential at pressures $(p-q,0)$ and exponent
+$4/3$, less $2\mu q|R_t O|$. The finite comparison gives
+\[
+ \liminf_{t\to0}\frac{P(t)-P(0)}{t^2}
+ \ge \int J_o |V\cdot N|^2 ,
+\]
+with the original outer chart weight. Indeed the volume term
+accounts for removing the common pressure. Drop the nonnegative
+excess compression and inner row, divide the outer row by $t^2$
+and use convergence of the displacement secants. The cubic error
+then vanishes. This is a comparison cost for a given motion
+(\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchEnergy}{LaunchTest.price},
+\lean{MovingGraphWallFiniteEvolutionHomologyOuterLaunchLower}{Extension.lower}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
@@ -6905,8 +6938,8 @@ the global balances. With $L$ the common removal bound this gives
 $\int_A\mathcal E_\alpha\le\int_A\mathcal E_0+10L|A|$.
 The reference density is bounded by its fixed cap and field
 estimate, and $|A|=O(\Lambda^2)$. The cap needed to construct
-the other run can depend on the rates. This argument gives no
-uniform estimate for signed current
+the other run can depend on the rates. We use this estimate
+for signed current on p.~\pageref{signedrelaxation}
 (\lean{MovingGraphRelSpatialCollarSubtract}{CollarEnergy.compare_runs},
 \lean{MovingGraphRelSpatialCollarReference}{CollarEnergy.field_cap},
 \lean{MovingGraphRelSpatialCollarUniform}{CollarEnergy.uniform},
@@ -8482,15 +8515,15 @@ $\mathcal N(0,(v-s)I)$. Stopped compensated kinetic increments
 are centred. Indeed earlier proposals are testable at $s$,
 and a cut at $u\in(s,v]$ subtracts the old increment from $u$
 to $v$ on an event observable at $u$. Iterate. Now disintegrate
-the two fuel histories, neutron history and reaction mark over
-the fast entry phase, and resample from that phase. Even revealing
-this entire triple of paths preserves the claims, since integrating
-it out weights past tests only by functions of the observed entry.
-This gives no joint Wiener assertion for the four drivers
-(\lean{MovingGraphRelSpatialGrossTreeJointRevealed}{Renewal.fresh},
-\lean{MovingGraphRelSpatialGrossTreeJointZeroMean}{Centered.step},
-\lean{MovingGraphRelSpatialGrossTreeJointLaunchTracks}{FourTracks.rejoin},
-\lean{MovingGraphRelSpatialGrossTreeJointLaunchLaw}{Launch.conditional}).
+the fuel histories and reaction mark over the neutron entry.
+There is no initial neutron mass. Sampling these data given
+entry preserves the neutron weak stochastic equation even when
+they are revealed, since integrating them out weights tests by
+functions of entry. Repeat at fast entry with the entire neutron
+track included. This conditioning is sequential and gives no
+joint Wiener assertion
+(\lean{MovingGraphRelSpatialGrossTreeJointNeutralConditional}{Tags.conditional},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutralTracks}{FourTracks.outgoing}).
 
 Keep survivors to ten. At conversion $\tau<10$ attach a thermal
 path from the same spacetime point, alive to ten, with an
@@ -8516,10 +8549,32 @@ The drift follows each leg and survivors have no jump. The sum
 $\Delta M$ of stopped noise increments and the sum of compensated
 test increments are conditionally centred. In these expectations
 the new momentum in the jump can be replaced by zero and its
-kinetic energy by $22.5$ keV
-(\lean{MovingGraphRelSpatialGrossTreeJointTimeline}{Timeline.Observed},
-\lean{MovingGraphRelSpatialGrossTreeJointTimelineResult}{Timeline.Switched},
-\lean{MovingGraphRelSpatialGrossTreeJointTimelineRecord}{Record.helium_timeline}).
+kinetic energy by $22.5$ keV. Splicing the two motion and work
+identities gives a $c_0$-Lipschitz position from birth to ten.
+Kinetic energy plus the cumulative reset loss is absolutely
+continuous with derivative the electric power almost everywhere.
+The loss is zero through conversion, then between $900$ and
+$7000$ keV
+(\lean{MovingGraphRelSpatialGrossTreeJointTimelineResult}{Timeline.Switched},
+\lean{MovingGraphRelSpatialGrossTreeJointTimelineFlight}{Timeline.Flight},
+\lean{MovingGraphRelSpatialGrossTreeJointNeutralFlight}{Record.outgoing_flight}).
+
+\emph{A separate clock for fast pieces.}
+The auxiliary density $e^{3t}f$ has nonnegative source
+$e^{3t}[G+(3-c)f]$. Its paths last to ten. Pair them with an
+independent rate-three exponential time from zero, censored at
+ten. Discard clocks ringing before entry. Survival $e^{-3t}$
+restores every live phase marginal and the occupation measure.
+Mark rings by conversion and restart in proportions $c:3-c$.
+On events observable with the clock censored at $s$, the event
+mass in $[s,v)$ equals the integral of the respective rate on
+the live pieces. Thus conversions have density $cf$ and entry
+equals fusion births plus restart exits in phase. Restart mass
+per entry is bounded by $1-e^{-30}$. This gives a law of pieces
+without identifying their concatenation with the preceding paths
+(\lean{MovingGraphRelSpatialGrossTreeJointRestartCompensator}{Restart.compensator},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartUniform}{Restart.Uniformized},
+\lean{MovingGraphRelSpatialGrossTreeJointRestartReaction}{Record.uniformized_alpha}).
 
 \paragraph{Exit bounds for the constructed paths.}
 An exit is measurable by testing the distance to the complement
@@ -8979,6 +9034,77 @@ of $\nabla\phi$ through that face, zero by the divergence theorem
 away from the axis. Hence the uncorrected mean retains $k_i$
 (\lean{MovingGraphRelSpatialConductionPlanarSectorZero}{normal_flux_zero},
 \lean{MovingGraphRelSpatialConductionPlanarSectorRaw}{Growing.raw_reading}).
+
+\begin{proposition}[Signed current at large scattering rates]\label{signedrelaxation}
+Fix any reference device, fit $c\in[52000,52002]$ and
+$\varepsilon>0$. There are operating zones and $H>0$ such
+that for any $0<h\le H$, smooth $g\ge0$ of mass one vanishing
+for $|s|\ge h$, and $\delta>0$, there are six positive thresholds.
+For all angular coefficients above the respective thresholds
+the original launch admits a marked ten-second record at arbitrarily
+large scales, with any prescribed positive spatial tolerances and
+allowed draw. At every $t\in[0,10]$,
+\[
+ \left|\int_{\mathbb R}g(s/\ell) I_s(t)\,\frac{ds}{\ell}\right|
+ <\delta |I_{\rm link}|,\qquad I_{\rm link}=(\ell/d)I_*\ne0 ,
+\]
+where $I_*$ is the toroidal period of the reference winding
+field on the outer sheet divided by $\mu_*$. The same weight
+gives the displacement balance of Proposition~\ref{meridianflow}
+(\lean{MovingGraphRelSpatialRelaxDevice}{Relaxation.ten_seconds},
+\lean{MovingGraphRelSpatialRelaxReading}{Relaxation.Reading},
+\lean{MovingGraphRelSpatialRelaxRelative}{Reading.relative}).
+\end{proposition}
+\begin{proof}
+Test one species against $a(z)v(p)\cdot e$ in model units, for
+a fixed direction $e$ and smooth $a$ with bounded value and slope.
+The charge current vanishes outside the $13$-collar. Localize
+$a$ smoothly to the $23$-collar with uniform bounds. Cut momentum
+to $b<|p|<2R$, with smooth radial gate $\chi=1$ on $[2b,R]$.
+Outside this last interval $|v|\le\eta H_i$ for $b$ small and
+$R$ large. The collar energy estimate on p.~\pageref{pulseerrors}
+thus costs $O(\eta\Lambda^2)$ uniformly in the rates and solver cap
+(\lean{MovingGraphRelSpatialRelaxLocalize}{Relaxation.localize},
+\lean{MovingGraphRelSpatialRelaxLoss}{Budget.loss}).
+
+Let $F_n$ be the moment with multiplier $\chi q^n$, where
+$q=1-b^3/|p|^3\le\rho=1-b^3/(2R)^3<1$ on the gate.
+Oddness gives $F_n(0)=0$. The degree-one angular eigenvalue
+is $-2$ (compare the nonrelativistic velocity law in
+\cite[eq.~(25)]{MMNOK}). Here diffusion acts in relativistic
+momentum. With $\kappa=2\alpha_i/b^3$ the weak equation gives
+\[
+ |F_n|\le A\rho^n\Lambda^2,\qquad
+ |F_n'+\kappa(F_n-F_{n+1})|\le C_n\Lambda^2\quad\text{a.e.}
+\]
+Indeed $1-q=b^3/|p|^3$. On the fixed annulus the cell and reaction
+densities are bounded independently of the cap. Streaming and
+force cost at most a constant times the collar integral of
+$1+|U|$, also $O(\Lambda^2)$
+(\lean{MovingGraphRelSpatialRelaxAngular}{Window.angular},
+\lean{MovingGraphRelSpatialRelaxLaunch}{Relaxation.initial},
+\lean{MovingGraphRelSpatialRelaxCosts}{Budget.motion},
+\lean{MovingGraphRelSpatialRelaxSource}{Relaxation.source_cap}).
+
+Scalar comparison on both signs gives
+$\sup|F_n|\le\sup|F_{n+1}|+C_n\Lambda^2/\kappa$.
+Thus $\sup |F_0|/\Lambda^2\le A\rho^N+\sum_{n<N}C_n/\kappa$.
+Choose $N$ first, then the rates. Summing with charge weights
+makes the full signed pairing arbitrarily small relative to
+$\Lambda^2$ (\lean{MovingGraphRelSpatialRelaxIteration}{Moments.iterate},
+\lean{MovingGraphRelSpatialRelaxSigned}{Relaxation.signed}).
+Axis clearance permits a smooth positive-side selector on the
+current support for $g(y/\Lambda)e_y$. Conversion to amperes
+multiplies the pairing by a fixed factor times $\Lambda^{-1}$.
+The positive outer pressure jump gives $I_*\ne0$ by the period
+argument below. Choose the record after fixing the rates
+(\lean{MovingGraphRelSpatialRelaxDetector}{Relaxation.half_detector},
+\lean{MovingGraphRelSpatialRelaxAmperes}{Relaxation.amperes_eq},
+\lean{MovingGraphRelSpatialRelaxRelative}{Relaxation.linked_ne},
+\lean{MovingGraphRelSpatialRelaxMeasured}{Relaxation.observe}).
+\end{proof}
+The physical width grows with $\ell$. Absolute passage and
+the current on an individual section require separate estimates.
 
 \begin{corollary}[Comparison with linked ampere-turns]\label{linkedcurrent}
 Fix $\varepsilon,\delta>0$ before choosing the reference winding.
@@ -9758,6 +9884,39 @@ not require this tuning. We have no corresponding necessary
 field bound from small current alone, nor a uniform lower
 bound on $\beta$ across these devices.
 
+\paragraph{An independent cost of the analytic return.}\label{returncost}
+Even without a current estimate, our \lean{MovingReturn}{ReturnData}
+certificate for the calibrated outer drop
+$\lambda^2 t=\mu_*\,461426.870592$, with both central rotations
+retained at exponent three, forces
+\[
+ 1.1\cdot10^{36}|t|\le1,\qquad
+ \lambda>5.6\cdot10^{18},\qquad d\lambda/2>3.9\cdot10^{17}\ {\rm T}
+\]
+at vacuum permittivity. This certificate occurs in the
+cancelling construction at arbitrarily large amplitudes
+(\lean{MovingGraphRelEinsteinKAMWitness}{Flow.certified_return},
+\lean{MovingGraphRelEinsteinKAMPair}{Certified.floor}).
+
+Indeed the retained neighbour gives a prepared pair.
+In its first Newton step the nearest integer at divisor one
+gives $\gamma\le1/2$. The majorants then give
+$C_1\ge3538944$ and $K\ge10616832$. The winding residual
+changes by $r/2$ on changing its second coordinate by $r/2$,
+so its local bound $B$ satisfies $r\le4B$. Thus with amplification
+at least seven and $r\le1/2$ the quadratic rate satisfies
+$A\ge 8r(7K/r)^2\ge8.8\cdot10^{16}$.
+The first error budget requires $2Ae_0\le1$.
+But the pair requires $6D\le e_0$ and $|t|\le D^2$,
+giving the claimed bound
+(\lean{MovingGraphRelEinsteinKAMFirst}{KAMCost.winding_bound},
+\lean{MovingGraphRelEinsteinKAMScale}{KAMCost.twist_floor},
+\lean{MovingGraphRelEinsteinKAMRate}{KAMCost.launch_cap},
+\lean{MovingGraphRelEinsteinKAMDrop}{KAMCost.return_limit}).
+It constrains this proof of the return. Neither the pulse
+theorem on a given device nor Proposition~\ref{signedrelaxation}
+imposes it on the input.
+
 \paragraph{Can the same thermal history include cyclotron escape?}\label{gyrotest}
 Use the vacuum permittivity, the CODATA 2022 central values
 \cite{NIST}, $B$ in tesla and momentum $p$ in $\mathrm{keV}/c_0$.
@@ -10162,6 +10321,61 @@ dilation, excluding all such starts on $\ell U'$ within $0.65$.
 This classical exclusion depends on the spectral envelope
 (\lean{MovingGraphRelEinsteinUniformPrice}{Record.uniform_launch},
 \lean{MovingGraphRelEinsteinUniformFamily}{GraphMetric.ten_second_angular}).
+
+\emph{An inverse-frequency profile.}
+There is an explicit example of the envelope. At energy $y$
+put $R=\sqrt{y(2m+y)}$ and take axial momentum $s$ with
+density $3(R^2-s^2)/(4R^3)$ on $[-R,R]$. Use shift $z=as$
+on the fundamental with independent $a$ of any law on $[-1,1]$,
+including the dipole density $3(1+a^2)/8$. The power factor
+$\kappa R^2/m^2$ cancels the singularity at small $R$.
+One envelope has mass $24.4$
+(\lean{MovingGraphRelEinsteinPitchBound}{Observer.envelope},
+\lean{MovingGraphRelEinsteinPitchBound}{Observer.price},
+\lean{MovingGraphRelEinsteinDipole}{Dipole.dipole}).
+
+On the common band $(l,h]$ prescribe brightness $A f_B/\nu$,
+zero elsewhere. With $b=|B|$ the mean of $b f_B/\nu$ is
+$(m+y)/m$ by symmetry. Substitution in the Einstein derivative
+gives heating $A b\kappa[3+5R^2/m^2]/m$.
+Thus stock is $AN_1$ and return $AbR_1(t)$, where
+\[
+ N_1=\frac{4\pi f_B(h^2-l^2)}{c_0^3\,10^{20}},\qquad
+ R_1=(3\kappa+5g)/m .
+\]
+Use the scalar ray law with emission $gb^2$, rate $bR_1/N_1$
+and initial stock $S(0,x)$ for $S=N_1 b g/R_1$.
+This prescribes the spectral shape when converting ray energy
+to return (\lean{MovingGraphRelEinsteinInversePitch}{Observer.mean_inverse},
+\lean{MovingGraphRelEinsteinInverseReading}{Hue.core},
+\lean{MovingGraphRelEinsteinInverseSensor}{Record.inverse_reading}).
+
+Take $2\le b\le5300$ T throughout the protected tube. Then
+$N_1 B_+\le0.04$ and $15<g(0)/R_1(0)<16$, so $S(0,x)<0.64$.
+At large dilation $b$ varies by at most $N_1/21$ on each past
+ray from $\ell U'$. With $|(g/R_1)'|\le17$, comparison against
+$S(t,x)$ at the destination bounds the ray error by $41N_1^2$.
+The net loss has magnitude at most $0.7872$ keV/s per initial
+electron there. Adjusting the exhaust gives ten seconds with
+zero extra heat. Charging the initial stock on all of $\ell U$
+leaves gain at least $816.98/50.65$
+(\lean{MovingGraphRelEinsteinInverseBand}{Hue.affordable},
+\lean{MovingGraphRelEinsteinInverseRay}{Tint.ray_error},
+\lean{MovingGraphRelEinsteinInverseRun}{Record.inverse_budget},
+\lean{MovingGraphRelEinsteinInverseFinance}{Record.fund_profile}).
+
+A device with the normalized axis and tube bounds of
+\lean{MovingGraphCoreStrength}{CoreStrength} and
+$30\le\lambda\le11000$ would suffice at vacuum permittivity.
+Indeed the axis bound and $d<0.142$ give a strict margin
+below $5300$ T, allowing a narrower tube. Its existence remains
+open. The certificate on p.~\pageref{returncost} instead forces
+this profile to cost over $1.7\cdot10^{41}$ keV per electron
+there and the individual fundamental photon over $2.8\cdot10^{10}$
+keV in the classical extrapolation
+(\lean{MovingGraphRelEinsteinKAMWindow}{Device.moderate_target},
+\lean{MovingGraphRelEinsteinKAMDevice}{Device.analytic_price},
+\lean{MovingGraphRelEinsteinKAMDevice}{Device.analytic_recoil}).
 
 \paragraph{The cost of the initial radiation.}\label{greycost}
 We choose the $0.1$ keV allowance to limit the surcharge on
