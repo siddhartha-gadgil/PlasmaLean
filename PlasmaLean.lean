@@ -9123,6 +9123,9 @@ public import PlasmaLean.Design.CircularMovingGraphSolidAssembly
 public import PlasmaLean.Design.CircularMovingGraphSolidSection
 public import PlasmaLean.Design.CircularMovingGraphSolidCell
 public import PlasmaLean.Design.CircularMovingGraphSolidFilled
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeExact
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSmooth
+public import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeOrthogonal
 public import PlasmaLean.Design.CircularMovingGraphWallL2Uniform
 public import PlasmaLean.Design.CircularMovingGraphWallL2Compose
 public import PlasmaLean.Design.CircularMovingGraphWallL2Move

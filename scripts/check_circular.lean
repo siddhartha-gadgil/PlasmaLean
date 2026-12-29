@@ -1251,6 +1251,7 @@ import PlasmaLean.Design.CircularMovingGraphWallL2Pull
 import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeRegion
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCutBound
 import PlasmaLean.Design.CircularMovingGraphSolidFilled
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeOrthogonal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6548,3 +6549,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.solid
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.Filled.closure_homeomorph
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Solid.Filled.neighborhood
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.compact_primitive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.WeakClosed.orthogonal
