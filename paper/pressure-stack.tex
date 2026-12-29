@@ -4578,9 +4578,10 @@ For the two continuous periodic normal heights $f_j$ in the
 interface labels set
 \[
  N_s(f)=\sum_{k\in\Z^2}(1+|k_1|+|k_2|)^s|\widehat f(k)|,\qquad
- \epsilon=\sum_j N_7(f_j),\quad D=\sum_j\int f_j^2\,\dd S_j .
+ r_s=\sum_j N_s(f_j),\quad D=\sum_j\int f_j^2\,\dd S_j .
 \]
-Here $\dd S_j$ uses the reference area factors. Write $\mathcal H$
+Assume $r_7<\infty$ and put $\epsilon=r_4$. The measure $\dd S_j$
+uses the reference area factors. Write $\mathcal H$
 for the sum of the two squared half-order Fourier norms with the
 area and clock weights of Section~\ref{wallfourier}
 (\lean{MovingGraphWallSmall}{loadHalf}).
@@ -4620,18 +4621,23 @@ in vacuum. With $\mathcal E_0$ the value at $V=U=0$, $n=1$,
 \begin{proof}
 Lift the two heights in patches missing the other face and the
 wall. The $C^1$ size $h$ of $V$ is at most $C\sum_j N_1(f_j)$.
-For $R_k=1+|k_1|+|k_2|$, interpolation gives
+The key is to use the magnetic trace to absorb the cubic error.
+Put $R_k=1+|k_1|+|k_2|$. Dividing out the smooth positive area
+and clock weights is bounded in the half-order norm by convolution,
+since $R_k\le2R_j R_{k-j}$. Hence $\sum_k R_k|\widehat f(k)|^2
+\le C\mathcal H$ for either height. If $N_1(f)>0$, choose
+$K^3=2N_4(f)/N_1(f)$. Modes $R_k>K$ contribute at most half
+of $N_1(f)$. On the remainder use Cauchy--Schwarz and
+$\sum_{R_k\le K}R_k\le9K^3$. Thus
 \[
- N_1(f)^3\le N_7(f)\sum_k|\widehat f(k)|^2\sum_k R_k^{-4}.
+ h^3\le C r_1^3\le C r_4\mathcal H .
 \]
-Indeed interpolate first between orders $4,-2$, then between
-$7,1$ to bound the order-four term, and use Cauchy--Schwarz
-at order $-2$. Hence $h^3\le C\epsilon D$. Small $h$ gives a
-global diffeomorphism by contraction and the inverse function
-theorem
-(\lean{MovingGraphWallFiniteLiftInterpolation}{Regular.interpolate},
-\lean{MovingGraphWallFiniteLift}{FiniteLift.pair},
-\lean{MovingGraphWallFiniteChart}{charts}).
+Small $r_4$ gives a global diffeomorphism by contraction and the
+inverse function theorem. No bound on $r_7$ enters the constants
+(\lean{MovingGraphWallFiniteReducedMultiplier}{Reduced.multiplier},
+\lean{MovingGraphWallFiniteReducedFourth}{Reduced.fourth},
+\lean{MovingGraphWallFiniteReducedLift}{Reduced.lifted},
+\lean{MovingGraphWallFiniteReducedTrial}{Reduced.trial_charts}).
 
 The magnetic increments need no smallness. Use the supporting plane
 \[
@@ -4653,12 +4659,12 @@ The first variations cancel by pressure balance. The response
 in $M$ has the same closed-test pairings as the frozen field
 variation. Thus the wall estimate gives $\mathcal H\le CM$ and
 bounds $M$ plus the curvature terms below by $M/2+D$.
-As $h=O(\epsilon)$ and $h^3\le C\epsilon D$, taking $\epsilon$
-small bounds the error cost by $M/4+D/2$
+Since $h\le C\epsilon$ and $h^3\le C\epsilon\mathcal H$, the
+error costs at most $M/4$ for small $\epsilon$
 (\lean{MovingGraphWallSign}{WallLower},
 \lean{MovingGraphWallFiniteTrial}{Trial.estimate},
-\lean{MovingGraphWallFiniteSum}{summed},
-\lean{MovingGraphWallFiniteCoercive}{Nonlinear.coercive}).
+\lean{MovingGraphWallFiniteReducedMargin}{Reduced.combined},
+\lean{MovingGraphWallFiniteReducedSmall}{Reduced.small_lift}).
 \end{proof}
 
 \emph{Energy on the moving regions.}
@@ -4730,7 +4736,8 @@ full Jacobians equal one on the closed cells
 \lean{MovingGraphWallFiniteEulerCells}{Trial.advected_jacobian},
 \lean{MovingGraphWallFiniteEndpointMinimum}{endpoint_physical_minimum}).
 
-The density bound still holds if we replace $S$ by
+For the separate field estimate assume $r_7$ small. Then the
+density bound still holds if we replace $S$ by
 $S/2+\mathcal B/128$ in $R$. Here $\mathcal B$ is the sum of
 the three squared $L^2$ errors on the moving regions. Compare
 each transported plasma field and $Y_*$ with the corresponding
@@ -4741,8 +4748,10 @@ first-order extrapolation
 Each derivative comes from the region of origin. Indeed
 $J|B_{\rm mov}(\Phi x)-\widehat B(\Phi x)|^2$ is bounded by
 $16|U+\nabla\times(V\times B)|^2+O(h^3)$ by expanding the
-flux transport and using $J\ge1/2$. The cubic cost again fits
-in the shape bound. Any other $Y$ still pays $\|Y-Y_*\|_2^2$
+flux transport and using $J\ge1/2$. Here interpolation gives
+$h^3\le C r_7 D$
+(\lean{MovingGraphWallFiniteLiftInterpolation}{Regular.interpolate},
+\lean{MovingGraphWallFiniteLift}{FiniteLift.pair}). Any other $Y$ still pays $\|Y-Y_*\|_2^2$
 (\lean{MovingGraphWallFiniteMeasured}{Bounds.measured},
 \lean{MovingGraphWallFiniteFieldError}{Trial.moved_energy},
 \lean{MovingGraphWallFinitePhysicalFields}{physical_fields}).
@@ -4831,31 +4840,86 @@ which cancels across both sheets
 \lean{MovingGraphWallFiniteEvolutionRestJump}{Rest.jumps},
 \lean{MovingGraphWallFiniteEvolutionRest}{Rest.solution}).
 
-There are also smooth velocity data of arbitrarily small positive
-kinetic energy with nonzero velocity and divergence at an interior
-core point $x$. Take $V(y)=a\chi(y)(y-x+e_1)$ for small $a>0$
-and a smooth core bump $\chi$ equal to one near $x$. If a $C^2$
-material motion from the identity realizes $V$ at launch,
-remains fixed off a compact subset of a core patch and
-satisfies the local balance and orientation conditions there,
-it combines with the resting shell and gap to solve the full ideal
-equations. Indeed the change in stress and inertial work is supported
-inside the patch, so a cutoff reduces every test to a local one.
-The same argument allows independent patches in both cells.
-For all small $t>0$ the particle at $x$ travels more than
-$t|V(x)|/2$ from $x$ and its density changes, since the initial
-Jacobian derivative is $\operatorname{div}V(x)$. Existence of
-the interior motion remains open
-(\lean{MovingGraphWallFiniteEvolutionInteriorCells}{Interior.Cell},
-\lean{MovingGraphWallFiniteEvolutionInteriorTests}{Patch.compare},
-\lean{MovingGraphWallFiniteEvolutionInteriorGlue}{Interior.solution},
-\lean{MovingGraphWallFiniteEvolutionInteriorLaunch}{Interior.pulse_data}).
+\emph{A nonstationary interior solution (classical argument).}
+\label{corepulse}
+Fix positive reference densities, $\mu>0$, core pressure $p>0$
+and $\gamma>1$. There are $C^2$ ideal solutions on some $[0,T]$,
+$T>0$, of arbitrarily small positive initial kinetic energy, with
+actual compression and both interfaces fixed. We give the local
+Cauchy argument here. Lean verifies the passage from an interior
+Eulerian solution to the full material solution and its time scaling.
+
+Choose concentric balls $B_1\Subset B_2\Subset B_3$ about $x$
+inside the core. Its equilibrium field $F$ is smooth there since
+it is curl-free and solenoidal. On $B_3$ write $F=\nabla\times A$.
+Cut off $A$ inside $B_3$ keeping it unchanged near $\overline B_2$,
+then take the curl. This gives compactly supported solenoidal data
+$\widetilde F$. Take $V(y)=-a\chi(y)(y-x+e_1)$ with $a>0$ small
+and $\chi$ a smooth bump in $B_1$ equal to one near $x$. Thus
+$V(x)\ne0$ and $\operatorname{div}V(x)=-3a$.
+
+For core reference density $\rho$, use the whole-space ideal MHD
+theorem \cite[Theorem~3.4.1]{Tice} with $k\ge8$, zero entropy and
+zero pressure perturbation, background pressure $p$, gas constant
+$K=p/\rho^\gamma$, velocity $V$ and field $\widetilde F/\sqrt\mu$.
+All perturbations are in $H^k$ and the initial pressure perturbation
+lies strictly above $-p$. Write $P$ for gas pressure,
+$d=(P/K)^{1/\gamma}$, $u$ for velocity and $b$ for the scaled field.
+Entropy stays zero. The $L^\infty H^k$ and $W^{1,\infty}H^{k-1}$
+bounds give continuity into $H^{k-1}$ for the perturbations.
+Substitution in the equations gives $C^1_tH^{k-2}$ and then
+$C^2_tH^{k-3}$, hence joint $C^2$ by Sobolev embedding.
+Solve also with $-V$ and reverse time and velocity. The equations
+determine matching derivatives through order two at zero.
+
+On a collar of $\partial B_2$ the initial values agree with the
+local stationary solution $(p,0,F/\sqrt\mu)$. For completeness,
+the symmetric system for $(P,u,b)$ has time matrix
+$A^0=\operatorname{diag}((\gamma P)^{-1},dI,I)$ and spatial symbol
+\[
+ A(n)=(u\cdot n)A^0+
+ \begin{pmatrix}
+ 0&n^T&0\\
+ n&0&n b^T-(b\cdot n)I\\
+ 0&b n^T-(b\cdot n)I&0
+ \end{pmatrix}.
+\]
+The difference $w$ solves the corresponding linear system with
+a bounded zeroth-order term. Choose $c$ with $\pm A(n)\le c A^0$
+for every unit $n$ on the compact collar for short times. Integrate
+$w^TA^0w$ on balls in the collar shrinking at speed $c$. The
+boundary term is nonpositive and the derivative is at most a
+constant times the energy. Gronwall in both time directions gives
+agreement on a thinner collar.
+
+On $B_2$ we now have relative density $d/\rho$, field $\sqrt\mu\,b$
+and velocity supported in a fixed compact subset. Extend the
+velocity by zero in space and use a smooth time cutoff outside a
+shorter closed interval to obtain global flow maps. Along the
+flow, mass and induction give precisely $1/J$ and the transported
+flux. The change in stress and inertial work is supported in the
+patch, so cutting off tests there permits gluing to the resting
+shell and gap. At $x$ the initial Jacobian derivative is $-3a$,
+so the particle moves and its density increases for small $t>0$
+(\lean{MovingGraphWallFiniteEvolutionInteriorVelocity}{Interior.small_pulse},
+\lean{MovingGraphWallFiniteEvolutionInteriorEulerian}{System.realize},
+\lean{MovingGraphWallFiniteEvolutionInteriorGlue}{Interior.core_solution},
+\lean{MovingGraphWallFiniteEvolutionInteriorPerturb}{Interior.jac_launch}).
+
+For any $S>0$ run the core maps at time $(T/S)t$ on $[0,S]$.
+Acceleration acquires the factor $(T/S)^2$, so replacing only
+the reference core density by $\rho(S/T)^2$ preserves the balance
+and kinetic energy at corresponding times. This changes the
+material parameters. The result concerns the ideal problem with
+stationary interfaces, independently of kinetic release
+(\lean{MovingGraphWallFiniteEvolutionDilationInterior}{Cell.duration},
+\lean{MovingGraphWallFiniteEvolutionDilationInterior}{resting_energy_dilate}).
 
 \emph{A conditional bound on interface motion.}\label{wallnoexit}
 Consider any $C^2$ solution of these ideal equations on $[0,T]$
 starting with all three maps equal to the identity. Write $E_{\rm kin}(t)$
-for the sum of the two scaled kinetic energies and
-$r_s=\sum_j N_s(f_j)$. Whenever $r_7$ is sufficiently small and
+for the sum of the two scaled kinetic energies. Whenever the
+heights have finite $N_7$, $r_4$ is sufficiently small and
 the gap chart realizes the normal graphs pointwise with the
 support and $1/4$ bounds above, conservation and the finite
 minimum give
@@ -4874,50 +4938,37 @@ straight interpolation above allows a change to the controlled
 lift of the two graphs
 (\lean{MovingGraphWallFiniteEvolutionChain}{Chain.continuous_path},
 \lean{MovingGraphWallFiniteEvolutionHistory}{Evolution.history},
-\lean{MovingGraphWallFiniteEvolutionEstimate}{Evolution.estimate}).
+\lean{MovingGraphWallFiniteReducedControl}{Reduced.control}).
 
-\emph{One Fourier tail at prospective exit.}
-Fix a sufficiently small target radius $a>0$. Choose any finite
-set $\mathcal S\subset\Z^2$ once, and put
+In particular, with $E=E_{\rm kin}(0)$ the trace estimate gives
 \[
- m_k=R_k^7\sum_j|\widehat f_j(k)|,\quad
- P_{\mathcal S}=\sum_{k\in\mathcal S} R_k^{14},\quad
- R_k=1+|k_1|+|k_2|.
+ \left(\sum_j\max\{|f_j(x_j)|,\|Df_j(x_j)\|\}\right)^3
+ \le r_1^3\le B r_4 E
 \]
-At a contact $r_7=a$ assume continuous periodic heights with
-finite $N_7$ and the stated graph and chart bounds.
-Cauchy--Schwarz on $\mathcal S$ and Parseval bound the
-retained sum by $\sqrt{P_{\mathcal S}}$ times the sum of
-the $L^2$ norms in normalized angular measure. Using the
-positive area factors and the estimate on $D$ gives a constant
-$B_*$ depending only on the two faces such that
-\[
- \left(\sum_{k\in\mathcal S}m_k\right)^2
- \le B_*P_{\mathcal S} E_{\rm kin}(0).
-\]
-Suppose $r_7$ is continuous in time and starts below $a$. For
-any $0<r\le a$ the two inequalities
-\[
- B_*P_{\mathcal S} E_{\rm kin}(0)<r^2,\qquad
- \sum_{k\notin\mathcal S}m_k\le a-r
-\]
-exclude contact since $r_7=\sum_k m_k$. The tail bound is
-required only at prospective contacts. Thus $r_7<a$ throughout,
-with no dependence on $T$
-(\lean{MovingGraphWallFiniteEvolutionSpectrumFinite}{Spectrum.finite_bound},
-\lean{MovingGraphWallFiniteEvolutionSpectrumCrossing}{LowModes.crossing},
-\lean{MovingGraphWallFiniteEvolutionSpectrumTail}{LowModes.no_exit}).
+at arbitrary labels $x_j$, with $B$ fixed by the equilibrium
+(\lean{MovingGraphWallFiniteReducedSlope}{Reduced.slope},
+\lean{MovingGraphWallFiniteReducedExplicit}{Slope.pointwise}).
 
-For example suppose $\sum_k w_k m_k\le K$ at every prospective
-contact for a nonnegative weight $w_k\to\infty$ as $|k|\to\infty$.
-Any rate of divergence suffices. Choose $\mathcal S$ so that $w_k\ge 1+2K/a$
-outside it and take $r=a/2$. Logarithmic weights $\log R_k$ or
-any $R_k^\beta$ with $\beta>0$ suffice. The order-thirteen
-criterion is the case $\beta=6$. Existence for perturbed
-velocities and propagation of the tail and chart bounds remain open
-(\lean{MovingGraphWallFiniteEvolutionSpectrumWeight}{Spectrum.weighted_no_exit},
-\lean{MovingGraphWallFiniteEvolutionSpectrumExamples}{Spectrum.logarithmic},
-\lean{MovingGraphWallFiniteEvolutionSpectrumExamples}{Spectrum.fractional}).
+Take $r_4$ continuous in time, initially below a small $a>0$.
+Require the chart and finite $N_7$ hypotheses only at prospective
+contacts $r_4=a$. Fix $L>0$ and $0<r\le a$. A single tail bound
+at each such contact suffices under the indicated energy condition
+\[
+ \sum_j\sum_{R_k>L}R_k^4|\widehat f_j(k)|\le a-r,\qquad
+ L^9 B a E<r^3 .
+\]
+Indeed the retained modes would give $r\le L^3r_1$, a contradiction.
+Thus $r_4<a$ throughout, independently of the duration
+(\lean{MovingGraphWallFiniteReducedBarrier}{Slope.no_exit}).
+
+Any uniform bound at contact on the fourth moments with an extra
+nonnegative weight tending to infinity, even $\log R_k$, permits
+one such cutoff with $r=a/2$. For $r_5\le H$ and $H>0$, take
+$L=2H/a$. The energy condition becomes $4096 H^9 B E<a^{11}$.
+Propagation of these chart and tail bounds remains open
+(\lean{MovingGraphWallFiniteReducedWeighted}{Reduced.weighted_no_exit},
+\lean{MovingGraphWallFiniteReducedExamples}{Reduced.logarithmic},
+\lean{MovingGraphWallFiniteReducedExplicit}{Slope.no_exit_fifth}).
 
 \paragraph{Dilation.}
 For $L>0$, $x'=Lx$ and $\xi'(Lx)=L\xi(x)$, Lean verifies the factor
@@ -7514,8 +7565,8 @@ Laplacian sends $p$ to $-2p$. Almost surely for every $a\le b$
 Here $N$ is a continuous square-integrable martingale starting
 at zero. The tensor is $\sigma\sigma^T$ with square-integrable
 columns $\sqrt{2\nu_i}\,\Omega_j p$ in the occupation measure.
-This specifies the covariance without constructing a driving
-Brownian motion
+Here and below covariance rates are integrated on the active
+lifetime against bounded past weights
 (\lean{MovingGraphRelSpatialGrossTreeCouplingSdeRecord}{Record.kinetic_angular_system},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeAxis}{momentum_ito},
 \lean{MovingGraphRelSpatialGrossTreeCouplingSdeTensor}{diffusion_tensor}).
@@ -7543,6 +7594,33 @@ giving almost sure uniform convergence in time for each test
 \lean{MovingGraphRelSpatialGrossTreeCouplingItoMaximal}{maximal_bound},
 \lean{MovingGraphRelSpatialGrossTreeCouplingItoLaw}{Represented.countable},
 \lean{MovingGraphRelSpatialGrossTreeCouplingItoRecord}{Record.kinetic_representation}).
+
+For $\nu_i=\kappa/|p|^3$ there is a normalized angular martingale
+on this same law. Put
+\[
+ H_{\ell j}(p)=\frac{(\Omega_\ell p)_j}{\sqrt{2\kappa}\sqrt{|p|}},
+ \qquad T=\int H(p)\,\dd N ,
+\]
+setting $H=0$ at $\kappa=0$ or $p=0$. For fixed $\kappa>0$ the
+rows are $O(\sqrt{|p|})$ near zero, hence continuous and bounded
+on the support. The same left sums converge by the covariance
+isometry. Multiplying the covariance matrices gives
+$\Gamma(T,N)=\sigma^T$ and $\Gamma(T,T)=I-\widehat p\otimes\widehat p$
+on active phases with $\kappa|p|>0$, both zero otherwise
+(\lean{MovingGraphRelSpatialGrossTreeCouplingLiftInverse}{inverse_continuous},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLiftIntegral}{Covariation.integrate},
+\lean{MovingGraphRelSpatialGrossTreeCouplingLiftRecord}{Record.kinetic_tangential}).
+
+Conversely $N=\int\sigma\,\dd T$. Clip $\sqrt{2\nu_i}$ at $n$.
+The resulting rows are tangent and converge in the occupation
+$L^2$ norm by domination. The mixed covariance identity bounds
+the mean square error by the integrated squared row error,
+uniformly in time. The maximal inequality again gives uniform
+convergence in outer measure. A full Brownian driver would
+require additional noise
+(\lean{MovingGraphRelSpatialGrossTreeCouplingReconstructTruncate}{clipped_error},
+\lean{MovingGraphRelSpatialGrossTreeCouplingReconstructIntegral}{SquareRow},
+\lean{MovingGraphRelSpatialGrossTreeCouplingReconstructAngular}{TangentialDriver.recover}).
 
 If $\Gamma(f,f)=0$, continuity gives $M^f_t=M^f_0$ for all
 times almost surely. This proves the position and signed work
