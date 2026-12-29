@@ -1241,6 +1241,7 @@ import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCommon
 import PlasmaLean.Design.CircularMovingGraphAuditSeed
 import PlasmaLean.Design.CircularMovingGraphWallL2Potential
 import PlasmaLean.Design.CircularMovingGraphWallLinearAuditCriterion
+import PlasmaLean.Design.CircularMovingGraphWallL2Piola
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -6520,3 +6521,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.minimum_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.subtract_lift
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.domain_of_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.frame
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.normal
