@@ -1388,6 +1388,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitMagneticPair
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitMagneticDrift
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTransverse
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVacuumGateNumber
+import PlasmaLean.Design.CircularMovingGraphRelResolvedMaximalLocalized
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7268,3 +7269,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.small_integral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.low_electrons
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.low_reaction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.localized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.collarCost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.cost_integrable
