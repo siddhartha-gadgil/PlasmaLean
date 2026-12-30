@@ -1452,6 +1452,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltSupplies
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltAdmissible
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltSupply
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTen
+import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableMixedLimit
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7511,3 +7512,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_performance_all
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Fitted.instrumented_all
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.common_all
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.all_causal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.mixed_strengths
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.mixed_vanish
