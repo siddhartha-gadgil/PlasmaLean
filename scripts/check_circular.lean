@@ -1673,6 +1673,9 @@ import PlasmaLean.Design.CircularMovingGraphAuditCollarDeformation
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPlaced
 import PlasmaLean.Design.CircularMovingGraphAuditSweepBands
 import PlasmaLean.Design.CircularMovingGraphAuditReferenceCorrection
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPoisson
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationTraceJet
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationJetGlue
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8306,3 +8309,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.normal_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CalibratedVessel
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.CollarField.poisson_step
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.CollarField.Retraction.jet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.CollarField.indicator_jet
