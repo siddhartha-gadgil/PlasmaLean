@@ -1607,6 +1607,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHelium
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStationRealized
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHeliumConeGrowth
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHeliumProjectedSampling
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStationWindows
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8074,3 +8075,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.projected_growth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.Cone.patch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.projected_sampling
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Station.windows
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.simultaneous
