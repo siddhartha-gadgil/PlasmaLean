@@ -1,25 +1,22 @@
 \section{The problem}\label{sec:launch}
 
-Imagine an inner toroidal core and a surrounding shell filled
-with plasma at different pressures. Remove the partition between them.
-A jump in the tangential magnetic field can take the place of
-the partition. A second jump can do the same at the boundary
-between the outer plasma and vacuum. There is a cost. Each jump
-requires an electric current concentrated on a surface.
+A toroidal plasma with a high-pressure core, a lower-pressure
+shell and an exterior vacuum can be in force balance if the
+tangential magnetic field jumps at the two interfaces. Each
+jump requires an electric current concentrated on a surface.
 For stepped toroidal equilibria see \cite{ELP}. In a free
 boundary model of ideal magnetohydrodynamics this interface
 moves with the fluid \cite{STW}. In kinetic theory a resolved
 asymmetric sheet can itself be stationary when suitable
 shifted distributions carry the current \cite{AWN}.
 
-An isotropic launch can supply exactly the stipulated pressure
-at zero particle current. What will support the two magnetic jumps?
-
-We release both sheets, maintaining only the winding current.
-Maxwell's equations put the missing current in the time derivative
-of the electric field. Can a reacting plasma retain two twisted
-magnetic surfaces, burn over nine percent of its fuel and lose
-little by transport in a finite time?
+An isotropic launch can supply the stipulated pressure but
+carries zero particle current. We first release both sheets,
+maintaining only the winding current. Maxwell's equations put
+the missing current in the time derivative of the electric field.
+We ask how much energy this mismatch transfers across the two
+interfaces and how far its effects penetrate during a finite
+reacting pulse.
 
 Consider first the slab
 released in the simulations of Nishimura, Liang and Gary
@@ -42,8 +39,10 @@ For the subsequent burn we prescribe a deuterium--tritium
 channel, angular scattering, conversion of fast helium to ash
 and a local electron energy controller. We increase the length
 scale at fixed density and field. Light travels nearly three
-million kilometres in ten seconds. Even the elementary causality
-argument requires distances of this order. At laboratory scales
+million kilometres in ten seconds. The protected geometry used
+for the smooth pulse must itself contain a ball of radius
+$6\,895\,226\,534$ metres (Section~\ref{sec:contacts}), even
+without a cap on crossings. At laboratory scales
 a pulsed stellarator study such as i-ASTER \cite{iASTER} has
 to estimate the energy confinement time as well as coil and
 divertor loads. Neither an empirical confinement time nor an
@@ -140,23 +139,50 @@ discharge against arbitrary perturbations. We discuss stronger
 quantifiers for some measurements in Section~\ref{sec:limits}.
 
 \lead{What decides the first wave?}
-Electric energy grows linearly at abrupt release. A prescribed
-linear withdrawal of the sheets gives a cubic start on a short
-time interval (Theorem~\ref{thm:cubic}). Supplying the current
-entirely by particles changes this to a fourth power. The
-magnetic field still changes, even at zero angular diffusion.
-Theorems~\ref{thm:matcheddata} and \ref{thm:matched} and
-Proposition~\ref{prop:quartic} give the preparation, its pulse
-and its early response.
+Table~\ref{tab:starts} distinguishes the field of separated
+charges from the transverse wave. A linear withdrawal over time $T$ brings the
+two signals to the same order (Theorem~\ref{thm:cubic}). A smooth
+particle current cancels the initial electric derivative. Both
+signals then start one power later. The magnetic field still
+changes even without angular scattering
+(Theorems~\ref{thm:matcheddata}, \ref{thm:matched} and
+Corollary~\ref{cor:magnetic}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Supply of the sheet current & Longitudinal & Transverse & Duration proved\\
+\midrule
+Abrupt removal & $M_\ell t^3$ & $K_\ell t$ & $10$ s\\
+Linear withdrawal & $M_\ell t^3$ & $K_\ell t^3/(3T^2)$ & $T_*>0$\\
+Smooth particle layers & $C_{\ell,\rm L} t^4$ & $C_{\ell,\rm T} t^4$ & $10$ s\\
+\bottomrule
+\end{tabular}
+\caption{Leading terms of the two electric energies in joules
+as $t\downarrow0$ at fixed sufficiently large size. The split
+uses the gradient and divergence-free projections in all space.
+The first two rows use \eqref{eq:twoK}. In the third row
+$C_{\ell,k}=P_*c_0^3\|\mathbb P_k J_1\|_2^2/8$ by
+\eqref{eq:quartic}. All four coefficients grow as area,
+with the limits for the last row given by
+\eqref{eq:quarticsurface}.}\label{tab:starts}
+\end{table}
 
 \lead{What does the gain measure?}
 It counts $17589$ keV per accepted event on a stipulated absorbed
-energy. The mass defect is slightly larger. Converting this result
+energy. For both ten-second preparations the fraction of fuel
+ions consumed lies between $9.32\%$ and $11.54\%$ at sufficiently
+large size (Corollary~\ref{cor:burnwindow}). The mass defect is
+slightly larger than the assigned energy per event. Converting this result
 to scientific gain in the sense of Wurzel and Hsu~\cite{WH} would
 require the heating energy at the vessel boundary. We give no
-cost for the magnetic field, controller or electricity conversion. Even in the
-uniform plasma the controller removes more than $143$ keV per initial
-electron in addition to radiation. We count this energy separately.
+cost for the magnetic field, controller or electricity conversion.
+For either ten-second preparation the controller removes more
+than $147.5$ keV per initial electron in addition to radiation.
+In fact it removes more than $90\%$ of the conversion energy
+on every interval starting at launch
+(Proposition~\ref{prop:withdrawal}).
 The model has a free--free emission law and omits net cyclotron
 escape. The theorem addresses a finite pulse starting from prepared
 data. A method of preparing those data and a power plant would
@@ -174,13 +200,19 @@ We regularize the equations and stop at a prescribed momentum
 radius $L$. The boundedness of the fields up to this stop follows
 from the retarded wave formula, with a constant which grows with
 $L$. To remove the stop we have to bound the field \emph{before}
-choosing $L$. Near either sheet a translated launch tends to a
-plane step. The planar problem supplies a second radius, say $A$,
-fixed independently of $L$. A comparison theorem shows that the
-three-dimensional solution has little mass above $A$ even on
-backward light cones. Splitting the retarded formula at $A$
-then removes the dependence on $L$ on any strict time prefix.
-This last qualification is sufficient to exclude first contact.
+choosing $L$. In the abrupt experiment a translated launch
+near a sheet tends to a plane step. The planar problem supplies
+a second radius, say $A$, fixed independently of $L$. For the
+smooth experiment we can first test sequences with increasing
+layer width. Every translate then has a locally homogeneous
+limit along a subsequence. Such a limit may have an intermediate
+density and a different momentum scale, but the same argument
+needs only one support bound for all the resulting radial
+solutions. A diagonal argument recovers fixed widths. In either
+case comparison shows that the three-dimensional solutions have
+little mass above $A$ even on backward light cones. Splitting
+the retarded formula there bounds the fields independently
+of $L$ on strict time prefixes, enough to exclude first contact.
 
 This is related to three earlier uses of transport in the
 relativistic Vlasov--Maxwell system. Velocity averaging gives

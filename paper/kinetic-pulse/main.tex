@@ -113,33 +113,42 @@ Independent review is pending.}
 \date{}
 
 \begin{document}
+% Load the body-size maths fonts before the first page is shipped.
+\begingroup\setbox0=\hbox{$\displaystyle\R^3$}\endgroup
 \begin{abstract}
-What happens when the sheet currents supporting a stepped
-stellarator equilibrium are removed? The inward electromagnetic
-power exceeds six times the outward kinetic power in the limit
-of short time averages for the isotropic launch studied here.
-Charge separation produces an outward mean normal field on
-both sides of each sheet. For a finite linear switch we get
-a local solution whose electric energy starts cubically.
-We also resolve the sheets by smooth particle currents with
-zero net momentum and exact stress balance at launch. The
-electric energy then starts at fourth order.
-For both abrupt and resolved data we construct ten-second
-weak solutions of a six-population
-deuterium--tritium model coupled to Maxwell's equations, with
-angular diffusion at a rate proportional to inverse momentum
-cubed. Comparison with a plane problem at each sheet bounds
-the momenta as the device grows at fixed density and field.
-Two tori retain their transforms. In the undisturbed regions
-the burn is homogeneous and absolute crossings per particle
-on the tori decrease inversely with size. The pulse
-releases at least $816.98$ keV per initial electron on a stipulated
-absorbed input of $50$ keV. It requires local energy withdrawal,
-omits net cyclotron escape and has no practical size bound.
-The assumed fast-helium conversion leaves an empty intermediate
-energy band. We quantify how an energy response with tails can
-distinguish this prediction from continuous slowing on the same
-neutron birth history.
+How does the early electromagnetic response of a stepped
+stellarator equilibrium depend on the current supporting
+each pressure jump? We construct ten-second weak solutions
+of a six-species kinetic--Maxwell system on $\R^3$ with a gated
+deuterium--tritium reaction, angular diffusion at rates
+proportional to $|p|^{-3}$ and local energy withdrawal.
+Net cyclotron escape is omitted.
+On abrupt removal of both sheets at isotropic launch,
+inward electromagnetic power exceeds outward kinetic power
+by a factor greater than six at both interfaces in the limit
+of short time averages. Electric energy grows linearly.
+A prescribed linear withdrawal gives a cubic law in a local
+solution. For smooth particle currents supplying the required
+curl at zero total momentum density and exact initial stress balance,
+electric energy starts at fourth order. The longitudinal
+and transverse coefficients have positive surface limits
+inversely proportional to layer width. Only the transverse
+coefficient depends on scattering. Planar and homogeneous
+comparisons bound momenta as the device grows at fixed density
+and field. Two interior tori retain their transforms.
+For both ten-second preparations, sufficiently large devices
+consume between $9.32\%$ and $11.54\%$ of the fuel ions.
+Signed electron transport on either torus vanishes. Capping
+repeated crossings in both directions at $1\%$ of the
+enclosed initial count would nevertheless require over
+$5.13\times10^{33}\,\mathrm{m^3}$ inside it and more than
+$4.11\times10^{39}$ joules of prescribed launch input.
+This constraint counts returns. For a fuel or the electrons
+without angular scattering, trajectories reaching a torus at
+smooth launch or later start within a layer controlled by
+the maximum gyroradius. A spectral test
+with specified errors distinguishes fast-helium conversion
+from continuous slowing on the same neutron birth history.
 \end{abstract}
 \maketitle
 \input{launch}

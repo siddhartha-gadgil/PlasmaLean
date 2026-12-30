@@ -2,24 +2,35 @@
 
 [Read the printable draft](main.pdf) · [LaTeX source](main.tex) · [Companion article on finite coils and the ideal energy minimum](../finite-coils/)
 
-AI-assisted working draft for review. OpenAI Codex (GPT-6) and ChatGPT assisted with research, mathematical development, Lean proof generation, writing and editing. Codex generated the figure code. This revision used Codex CLI 0.180.0 on 29 December 2026. Independent review is pending.
+AI-assisted working draft for review. OpenAI Codex (GPT-6) and ChatGPT assisted with research, mathematical development, Lean proof generation, writing and editing. Codex generated the figure code. This revision used Codex CLI 0.180.0 on 30 December 2026. Independent review is pending.
 
 ## What to check
 
-The main result concerns a particular gated six-population model. Two pressure sheets of a coil-supported magnetic equilibrium are released into the kinetic–Maxwell equations. In the abrupt experiment the discharge starts with zero particle current. A second preparation assigns the current to the particles in smooth layers with zero initial momentum and exact stress balance. A comparison near the sheets gives a momentum bound independent of the spatial enlargement. Causal separation protects the homogeneous reacting regions for ten seconds.
+The main result concerns a particular gated six-population model. Two pressure sheets of a coil-supported magnetic equilibrium are released into the kinetic–Maxwell equations. In the abrupt experiment the discharge starts with zero particle current. A second preparation assigns the current to the particles in smooth layers with zero total momentum density and exact stress balance at launch. Planar comparison in the first case and locally homogeneous comparison in the second give momentum bounds independent of the spatial enlargement. Causal separation protects the homogeneous reacting regions for ten seconds.
 
 | Question | Reading |
 |---|---|
 | What is prescribed at launch and what moves? | [Theorem 1.1 and magnetic input](launch.tex) |
 | Which collision rates, active windows and sources enter the weak equations? | [Model and energy identities](model.tex) |
 | How is the burn certified beyond a rate at the initial temperature? | [Incident windows, depletion and stored fast-ion energy](calibration.tex) |
-| What removes the auxiliary momentum stop? | [Compactness](compactness.tex), [planar solution](sheet.tex), [three-dimensional comparison](comparison.tex) |
+| What removes the auxiliary momentum stop? | [Compactness](compactness.tex), [planar solution](sheet.tex), [three-dimensional comparison](comparison.tex), [broad layers and fixed widths](matched.tex) |
 | Which counts and fluxes are measured on the same solutions? | [Spatial estimates, cuts and energy](observations.tex) |
+| Which distinct particles can reach the marked tori? | [First exits, contacts and the magnetic orbit estimate](matched.tex) |
 | How does the initial electric energy depend on the preparation? | [Prescribed release and the cubic law](switch.tex), [smooth current matching and the quartic law](matched.tex) |
 | What is testable, and what changes for a longer pulse? | [Fast helium, local heat extraction, radiation and dilution](physics.tex) |
 | What does a formal statement about a common device give? | [Quantifiers, assumptions and Lean guide](proofs.tex) |
 
+For either launch the manuscript bounds the consumed fraction between 9.32% and 11.54% at sufficiently large size. The sharper bounds in the paper weight the core and shell by their reference electron counts. The matched launch has a fourth-order electric energy law. Taking the short-time limit first and then enlarging the geometry at fixed layer width gives separate positive surface integrals for the longitudinal and transverse parts. Both limits scale inversely with layer thickness. The longitudinal coefficient is independent of angular scattering. The transverse coefficient increases with deuteron and electron scattering. The whole-vessel argument in [Section 10](physics.tex) bounds contamination of the intermediate band by the transition layers and extends the measured comparison to either launch at sufficiently large size.
+
+Signed electron transport vanishes on both marked tori and on interior balls. If repeated passages in both directions are capped at 1% of the initial electron count inside even one such surface, the model requires an enclosing radius of at least 107,025,907,506 metres, an enclosed volume above 5.132 × 10³³ m³ and a prescribed launch input above 4.11 × 10³⁹ J. This optional test uses the isotropic core spectra. It gives no minimum loss or first-exit probability.
+
+For the smooth launch the model also counts distinct histories reaching either magnetic surface. The number exiting, and the kinetic energy carried out, are each bounded by half the corresponding two-way flux. For either fuel or electrons with zero angular scattering, the Lorentz equation bounds the starting distance of visitors up to a null set. With a 1 T floor on the marks, 18.3 cm for D, 22.5 cm for T and 1.27 mm for electrons suffice at sufficiently large size. These are upper bounds on distance from a protected surface. Entry and occupation bounds include histories starting during the pulse.
+
+Protecting the background field by causal separation forces a ball of radius 6,895,226,534 m inside the inner pressure region. This excludes sub-metre, 10 m and kilometre enclosures for the smooth construction, independently of the gross cap. No inference about a laboratory device where waves reach the marked surfaces follows from this size test.
+
 The gain counts accepted events at 17,589 keV each on an absorbed input of 50 keV per initial electron, including preparation loss. It excludes plant costs, field preparation, extraction power and electricity conversion. The model specifies the controller, free–free loss, angular diffusion, product directions and conversion clock. Net cyclotron escape is absent from the main law. The additional cooling and photon tests state their own assumptions. There is no effective laboratory size estimate, solution uniqueness theorem or engineering claim.
+
+In the model the pressure controller withdraws more than 90% of the kinetic energy transferred by fast-helium conversion on every interval from launch. The two cumulative amounts cross once, between three and eight seconds. The controller acts on the electrons, so this comparison does not identify which particles supplied the heat. See Proposition 10.5 for the integrated energy balances.
 
 ## Revision ledger
 
@@ -49,8 +60,31 @@ Each article link points to the source file at its own immutable revision. Searc
 - At [6a72b9a2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6a72b9a2f6c96930332d5568f427b29a36c71bf9/PlasmaLean/Design/CircularMovingGraphMaxwellPromptDelayedRelease.lean) the two prescribed squared-field asymptotics use the mean of the minimum of two release ages.
 - At [ec8cb548](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ec8cb5489c4780f17d819a19d3b1fb26320298a4/PlasmaLean/Design/CircularMovingGraphRelFirstFluxSample.lean) the charge and kinetic transfer inequalities hold on a common short interval for both interfaces of a scaled pulse.
 - At [462bff63](https://github.com/siddhartha-gadgil/PlasmaLean/blob/462bff63371893d3e661182d7e8b6081a900c491/PlasmaLean/Design/CircularMovingGraphRelFirstFluxFixedNormal.lean) interior smooth probes give the initial electric flux derivative on each fixed face at vacuum permittivity.
-- At [63440ac8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/63440ac8b7177a7397942fa22ae10c615ee31df3/PlasmaLean/Design/CircularMovingGraphMaxwellPromptLinearSwitch.lean) a prescribed linear switch gives the cubic coefficient for both field readings on the actual geometry. The kinetic response and matched launch are separate paper proofs.
-- At [07fc54a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRelMatchedTolerance.lean) the matched-launch moment calculation has a relative smallness criterion. The smooth spatial construction, continuation and field laws remain manuscript results.
+- At [63440ac8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/63440ac8b7177a7397942fa22ae10c615ee31df3/PlasmaLean/Design/CircularMovingGraphMaxwellPromptLinearSwitch.lean) a prescribed linear switch gives the cubic coefficient for both field readings on the actual geometry. The kinetic response to the prescribed switch is a paper proof.
+- At [07fc54a8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/07fc54a84732580135a0356ef46b51743cd4f5be/PlasmaLean/Design/CircularMovingGraphRelMatchedTolerance.lean) the matched-launch moment calculation has a relative smallness criterion. See the later spatial result below for the assumptions needed to assemble these densities.
+- At [6e03e866](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6e03e8662a3206f809a1d42368389f15e0d69e58/PlasmaLean/Design/CircularMovingGraphRelLayerPressure.lean) the scaled radial packet with dipole and traceless quadrupole corrections has exact directional stress, count, charge, momentum and velocity moments. Positivity requires the shape to be nonnegative on the radial support.
+- At [928a413c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/928a413ccdc829623a801cee04cd485549eb5461/PlasmaLean/Design/CircularMovingGraphRelMatchedUniform.lean) a single relative tolerance gives all three nonnegative densities, the exact charge, momentum, current and stress readings, and uniform support and phase bounds at every local momentum scale in (0,1]. The scalar pressure input precedes the symmetric stress correction.
+- At [ba8037a6](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRelMatchedPreparation.lean) the calibrated data recover the original radial profile off a corrected region. [The charge and current identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ba8037a68759c1182bfb08539b9e3c6c610f4be6/PlasmaLean/Design/CircularMovingGraphRelMatchedObservable.lean) apply to a phase density agreeing with those data almost everywhere.
+- At [b9f437e6](https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRelMatchedRealize.lean) the [reference conditions](https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRelMatchedInput.lean) suffice for the smooth six-species launch. They include two-sided rolling balls, a local sheet area estimate, bounded sheet and pressure data and a small symmetric stress. The actual device now supplies the geometric and current inputs as described below.
+- At [ed4ca6fa](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurface.lean) the two corrected interfaces have a common positive rolling radius. [Local area bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ed4ca6fa7dea1cbcb8a94286937d4f8115f3a36f/PlasmaLean/Design/CircularMovingGraphRelMatchedSurfaceArea.lean) hold at every centre and every sufficiently small positive radius.
+- At [d3d7a1e8](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRelWithdrawalSample.lean) the abrupt experiment realizes Proposition 10.5, including the unique crossing of the two cumulative energies. The [whole-vessel estimates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRelWithdrawalEnergy.lean) use the actual initial number of electrons. The [energy balance](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRelWithdrawalExact.lean) includes [electrical work](https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRelWithdrawalNegligible.lean) on electrons and slow helium.
+- At [e91b8aef](https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRelMatchedDeviceRealize.lean) the corrected coil geometry supplies the smooth spatial launch for zero stress correction and for every admissible smooth symmetric correction. The current [equals the curl](https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRelMatchedDevicePhysical.lean) of the smoothed self-field. The [patch construction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/e91b8aef7c18440f69cf4b64fcd283d5a6b87c44/PlasmaLean/Design/CircularMovingGraphRelMatchedRaySupport.lean) gives the symmetric divergence equation and support on joining segments for zero resultant and torque.
+- At [38a129df](https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRelSurvivorSample.lean) the abrupt experiment realizes Corollary 7.6 and Proposition 10.5 on the same pulse. The [variance identity](https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRelSurvivorSelection.lean) and [strict selection](https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRelSurvivorStrict.lean) give the [instantaneous bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRelSurvivorFrozen.lean). The [measured event and launch counts](https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRelSurvivorWindow.lean) give the two-density burn window, a gain strictly between 16.39 and 20.30 on the prescribed input and a source error of order inverse device size uniformly over the pulse.
+- At [c12a901e](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRelMatchedImbalanceReady.lean) each layer of the actual device has zero resultant and torque. The estimates include the relative bound and first derivative of the residual force. The [symmetric divergence equation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRelMatchedRayDomain.lean) has a compactly supported solution in a connected open neighbourhood of the load. The bounds on the correcting stress follow in the next stage.
+- At [795474e2](https://github.com/siddhartha-gadgil/PlasmaLean/blob/795474e2509a3b6cc95e10e4948abc382ef162b0/PlasmaLean/Design/CircularMovingGraphRelResolvedShort.lean) the smooth launch gives weak solutions on a common positive interval for every admissible correction, including zero. The [limit equations and energy identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/795474e2509a3b6cc95e10e4948abc382ef162b0/PlasmaLean/Design/CircularMovingGraphRelResolvedSolution.lean) use the magnetic energy with and without the stationary winding field. The stopping argument below extends this interval to ten seconds.
+- At [55e9a47e](https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRelMatchedRayLaunch.lean) the [twelve transfers](https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRelMatchedRayComponents.lean) and [weighted estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRelMatchedRayBalance.lean) give a smooth symmetric stress with both bounds in the stress lemma. [The launch identities](https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRelMatchedLaunchStressInitial.lean) apply at every spatial point, with force balance on the closed vessel and the original marked magnetic tori.
+- [Isotropic.reference](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelIsotropicCell.lean) produces the homogeneous comparison at intermediate densities, including vacuum. [Translated limits](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedCells.lean), [shrinking cones](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedBulk.lean) and the [high-momentum estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedScan.lean) give [continuation for every admissible correction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedTen.lean).
+- At [6eb1a457](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedBalancedTen.lean) the ten-second weak solution starts from the [same smooth force-balanced launch](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelResolvedBalancedPulse.lean). The geometric correction precedes the spectra and charge scale. The nonnegative scattering coefficients precede the auxiliary momentum radii, then come sufficiently large widths and finally sufficiently large lengths for each width. [The six equations](https://github.com/siddhartha-gadgil/PlasmaLean/blob/6eb1a45729e46427930a1ceb275204d20ac1a5a9/PlasmaLean/Design/CircularMovingGraphRelRetardedWhole.lean) use the original gate and fast-helium window, with the outer aperture inactive on the momentum support.
+- At [47971b8c](https://github.com/siddhartha-gadgil/PlasmaLean/blob/47971b8ca555ab84f062181dcfc06c61ce75421d/PlasmaLean/Design/CircularMovingGraphRelResolvedDevice.lean) a single winding and wall serve the two experiments with separate data and solutions. For the smooth experiment [the time representative](https://github.com/siddhartha-gadgil/PlasmaLean/blob/47971b8ca555ab84f062181dcfc06c61ce75421d/PlasmaLean/Design/CircularMovingGraphRelResolvedTraces.lean) gives [the kinetic identity at every endpoint](https://github.com/siddhartha-gadgil/PlasmaLean/blob/47971b8ca555ab84f062181dcfc06c61ce75421d/PlasmaLean/Design/CircularMovingGraphRelEveryData.lean), including 0 and 10 seconds.
+- At [69467bcb](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedMeasuredTen.lean) the same smooth ten-second pulse has [bounded SI field representatives](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedMeasuredFields.lean), [six physical equations and powers](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedSix.lean), [Gauss and both energy balances](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedConservation.lean) and [pointwise fields and charged stress](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedPreserved.lean) in the protected regions. At each fixed time the [field lines](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedLines.lean) starting inside either marked torus exist for all parameters and stay inside. The statement concerns magnetic lines at frozen time.
+- On the same data the [local comparison](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelMatchedMeasureClosed.lean) gives [global bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelMatchedMeasureJoint.lean) on the phase error in L¹ and the field error in L¹ plus squared L² at every time, with a constant fixed before layer width and length. The [actual six-species preparation budget](https://github.com/siddhartha-gadgil/PlasmaLean/blob/69467bcb6432bef1302f57bbe1fc875d973d7d2e/PlasmaLean/Design/CircularMovingGraphRelResolvedSetupPaid.lean) charges the difference between 50 keV per initial electron and the kinetic stock as loss.
+- At [c3cc6cff](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedPerformanceTen.lean) one smooth pulse has SI bounds for squared field and charged stress changes, the weak force residual and an absorbed gain above 16.398 counting even just the [events inside the original pressure region](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelMatchedMeasureAbsorbed.lean). The [all-space power measurements](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelMatchedMeasureProduction.lean) include a deposition reserve on every prefix. The [controller and conversion bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatTen.lean) include their unique crossing.
+- The [directional counts on both tori and interior balls](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedGrossTen.lean) scale with [area](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedGrossArea.lean) and give [unbounded fractions on shrinking balls](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedGrossSmall.lean). The [electron speed bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedSizeSpeed.lean) gives the [one-percent radius constraint](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedSizeSphere.lean).
+- The [frontier inequality](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatIsoperimetric.lean) and [gross-passage bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatVolume.lean) yield a shape-independent lower volume. [A single ten-second pulse](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatEnclosure.lean) realizes both tests on the marked tori, with the [vessel energy balance](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatChamberSI.lean) and [storage requirement](https://github.com/siddhartha-gadgil/PlasmaLean/blob/c3cc6cffb25a32769d9732e7dfba759cb8e57e04/PlasmaLean/Design/CircularMovingGraphRelResolvedHeatCapacity.lean). The controller alone removes more than 1.21 × 10⁴⁰ J on this pulse.
+- [Thermal exit measurements](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedExitHeatTen.lean) use a single stochastic law per species for the two marked cells and all protected balls in a fixed band. [Outward variation](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedExitHeatTotal.lean) bounds the total energy carried out when each path contributes at most once. The [occupation estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedContactLayer.lean) and [contact argument](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedContactAgreement.lean) include paths reaching the boundary from inside.
+- On a species with zero angular scattering the [corrected orbit coordinate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitIdentity.lean) and [backwards estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitContact.lean) restrict the possible starting positions. Both [magnetic collars](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitBothMarks.lean) precede the [choice of scales](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitPairFit.lean). The [initial visitor fraction](https://github.com/siddhartha-gadgil/PlasmaLean/blob/2c1d0164d003effed584b0a3948efd0e2e5af469/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitVisitors.lean) includes arrivals from either side, compared with the initial population in the corresponding enclosed cell. The [same four laws](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedContactTen.lean) also give carried energy at first contact from inside. A [small-ball test](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedDeparturePrompt.lean) bounds the initial fast population failing to escape promptly.
+- The [physical orbit estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitGyro.lean) uses [momentum bounds](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitSpectra.lean) and [normal coordinates](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitUnit.lean). A common [positive field floor](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitFloor.lean) exists. Its value need not be 1 T. The [transit estimate](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitExposure.lean) counts later births using [time spent in the strip](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitRecent.lean). The [geometric lower bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedOrbitShieldBall.lean) applies regardless of angular rates.
+- The [phase expansion and fourth-order energy law](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedAngularQuartic.lean) at fixed size use time representatives for phase and current. The field and energy limits hold without exceptional times. The [projection bound](https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRelResolvedAngularLine.lean) rules out a zero quartic coefficient off one line in the deuteron and electron rate plane. The large-size surface limits, signed estimates on the nested cuts and centred temperatures for this launch remain manuscript arguments.
 
 ## Reproducibility
 
@@ -65,6 +99,7 @@ For a local proof replay use a separate checkout at the desired revision, with t
 
 ~~~sh
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialCommonDevice
+lake build PlasmaLean.Design.CircularMovingGraphAuditPrescribed PlasmaLean.Design.CircularMovingGraphAuditSeed PlasmaLean.Design.CircularMovingGraphSolidAll
 lake env lean scripts/circular/check_articles.lean
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionNominal
 lake build PlasmaLean.Design.CircularMovingGraphRelSpatialDiluteReactionPulse
@@ -96,9 +131,34 @@ lake build PlasmaLean.Design.CircularMovingGraphRelFirstFluxFixedNormal
 lake build PlasmaLean.Design.CircularMovingGraphMaxwellPromptLinearSwitch
 lake build PlasmaLean.Design.CircularMovingGraphRelMatchedTolerance
 lake build PlasmaLean.Design.CircularMovingGraphRelLayerDipole
+lake build PlasmaLean.Design.CircularMovingGraphRelLayerPressure
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedUniform
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedObservable
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedRealize
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedSurfaceArea
+lake build PlasmaLean.Design.CircularMovingGraphRelWithdrawalSample
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedDeviceRealize
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedRaySupport
+lake build PlasmaLean.Design.CircularMovingGraphRelSurvivorSample
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedImbalanceReady
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedRayDomain
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedShort
+lake build PlasmaLean.Design.CircularMovingGraphRelMatchedRayLaunch
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedBalancedTen
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedDevice PlasmaLean.Design.CircularMovingGraphRelResolvedTraces
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedPreservedTen PlasmaLean.Design.CircularMovingGraphRelResolvedMeasuredTen
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedSetupPaid PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureJoint
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedPerformanceTen PlasmaLean.Design.CircularMovingGraphRelMatchedMeasureProduction PlasmaLean.Design.CircularMovingGraphRelResolvedHeatTen
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedGrossTen PlasmaLean.Design.CircularMovingGraphRelResolvedGrossSmall
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedHeatEnclosure
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedExitHeatTen PlasmaLean.Design.CircularMovingGraphRelResolvedContactAgreement PlasmaLean.Design.CircularMovingGraphRelResolvedContactLayer
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedContactTorus PlasmaLean.Design.CircularMovingGraphRelResolvedContactBall
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedContactTen PlasmaLean.Design.CircularMovingGraphRelResolvedDeparturePrompt
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitExposureFinite PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitGyro PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitShieldBall
+lake build PlasmaLean.Design.CircularMovingGraphRelResolvedAngularLine
 ~~~
 
-The article audit script checks selected ingredient theorems. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
+The [article audit script](https://github.com/siddhartha-gadgil/PlasmaLean/blob/4d44466f1adff87cf001785068a08aee4bd4d888/scripts/circular/check_articles.lean) checks selected earlier theorems. The more recent launch, controller and burn theorems have separate build commands above. The more extensive local audit uses the imports in [scripts/check_circular.lean](../../scripts/check_circular.lean). It is a large computation. Link checks compare cited declaration names against the imported Lean modules at the respective revisions and the actual URLs emitted into the PDF. They cannot establish the correctness of the prose or validate a constitutive law. The paper proves a quadratic remainder for cumulative particle transfer at each pressure interface by averaging rotations in an adjoint test. This part has no Lean pin. The comparison with a continuously slowing population applies the mixture result to the same neutron-source history. The Maxwellian reactivity is a separate scale check.
 
 ### Numerical checks at release
 
@@ -108,6 +168,25 @@ The pressure jumps and the initial time averages in [the wave calculation](compa
 from fractions import Fraction as Q
 c, e, density = 299792458, Q('1.602176634e-19'), 10**20
 scale = e * 1000 * density
+# The physical estimates use a one-tesla field floor and 0.1% slack.
+for m, k, p, h in [('3343.5837768',200,27400,'.183'),
+                   ('5007.3567512',200,33600,'.225'),
+                   ('.91093837139',34,190,'.00127')]:
+    rest = Q(m)*c**2 / (10**30*e*1000)
+    assert k*(2*rest+k) < p**2
+    assert 2*Q('1.001')*p*1000/Q(c) < Q(h)
+assert 23*c == 6895226534
+# One-percent gross electron passage cap on a single protected cell.
+f = Q('3.74')/18
+assert Q(26,121)*(1-f) + Q(62,190)*f > Q('.238')
+d = c * Q('.238') * 10 / 2
+assert 3*d / Q('.01') == 107025907506
+volume = 36 * Q('3.14') * (d / Q('.01'))**3
+assert volume > Q('5.132e33')
+launch = Q('5.132e33') * scale * 50
+assert launch > Q('4.11e39')
+assert Q('2.95') * launch > Q('1.21e40')
+assert Q('16.398') * launch > Q('6.73e40')
 assert 32 * scale == Q('512696.52288')
 assert 32 * scale * Q('.9') == Q('461426.870592')
 assert (Q(51)**2 / (34*(2*512+34))) > Q('.268')**2
@@ -136,12 +215,18 @@ assert Q('22.5') + Q('26.34') == Q('48.84')
 mD = Q('3343.5837768e-30') * c**2 / Q('1.602176634e-16')
 me = Q('0.91093837139e-30') * c**2 / Q('1.602176634e-16')
 assert 510 < me < 512 and 1875000 < mD < 1876000
-assert Q('53.5')**2 * 17 > (Q('0.04')*Q('160.2176634')*34)**2
+# At any depth where the reaction gate is open, 14 < mean K_e < 26.34.
+assert 34*(1 + 34/(2*me)) < 36 and Q('.6')**2 * 36 < 14
+assert Q('53.5')**2 * Q(28,3) > (Q('.075')*Q('160.2176634')*Q('13.34'))**2
 assert 15*mD/(2*(me+34)) > 25500
 assert (Q('0.01')*Q('16.9')*Q('2.1')/4)**2 * 45*mD < 830**2
-assert (Q('0.04') * 25500) > 1000 > 830
+assert Q('.6') * Q('.075') * 25500 > 1140
+assert 15*mD*(1/mD+1/me)/2 < 28000
+assert 1140 - 830 > Q('.01') * 28000
+assert Q(2,3) * Q('26.34') * (1 + 34/(2*me)) < Q('18.2')
+assert (Q('7.5')+Q('18.2'))/mD - 15/me < 0
 assert (Q('.35')*Q('26.34')+Q('.015')*Q('22.5'))/4 < Q('2.44') < 16/Q('6.5')
-print('Launch pressure, field flux, charge and kinetic bounds passed.')
+print('Launch pressure, field flux, charge, kinetic and matched-current bounds passed.')
 ~~~
 
 <details>
@@ -184,9 +269,30 @@ assert 1000*Q('.00004')*Q('12.5') == Q('.5')
 assert 1000*Q('.9')*Q('.13')*Q('.1') == Q('11.7')
 assert (Q('1.07')*Q('.5')+3)/Q('.9') < 4
 assert (Q('.93')*Q('11.7')-3)/Q('1.1') > 7
-for eta,upper in [(1,'.1154'),(Q('.9'),'.1050')]:
-    x=Q('.05')*eta*Q('2.607')
-    assert x/(1+x) < Q(upper)
-print('Threshold, response, background and fuel checks passed.')
+for eta,lower,upper in [(1,'.1035','.1154'),(Q('.9'),'.0932','.1050')]:
+    zeta=Q('.01')*eta
+    x=5*zeta*Q('2.607')
+    assert x < 1 and x/(1+x) < Q(upper)
+    lo=zeta*Q('2.549')*(1-1/e('.43')[0])/(2*Q('.043'))
+    assert lo > Q(lower) and Q('175.89')*lo > Q('16.398')
+assert Q('16.39') < Q('175.89')*Q('.0932') < Q('175.89')*Q('.1154') < Q('20.30')
+# Prefix heat withdrawals per initial electron in a uniform region.
+avg=Q('.01')*Q('2.549')*(1-1/e('.43')[0])/(4*Q('.43'))
+rmin=Q('.01')*Q('2.549')/(4*e('.43')[1])
+assert avg > Q('.005179')
+assert 3556*rmin*(1-1/e(1)[0]**30)/30 > Q('.491')
+assert Q('.491')-Q('.4525')-Q('.003')*Q('.00652') > Q('.038')
+assert (Q('53.5')*Q('1.1154')/Q('160.2176634'))**2*Q('26.34')*2/3 < Q('1.562')**2
+for target,margin in [(0,'16.40'),(3150,'.088')]:
+    assert (Q('3555.997')-target)*Q('.005179')-Q('.4525')-Q('1.562') > Q(margin)
+assert Q('.9')*Q('16.40') > Q('14.75') and Q('.9')*Q('.088') > Q('.07')
+assert (Q('53.5')/Q('160.2176634'))**2*Q('16.74')*2/3 > Q('1.11')**2
+r3=Q('.01')*Q('2.549')/(4*e('.129')[1])
+assert 3556*r3*(1-1/e(1)[0]**9)/9 > Q('2.21')
+assert Q('2.21')-Q('.4525')-Q('.003')*Q('.00652')-Q('1.562') > 0
+loss=Q('2.025')*Q('.00652')-Q('1.11')
+assert Q('1.09')*Q('7.81')+8*loss < -Q('.26')
+assert Q('1.09')*Q('23.43')/e(1)[0]**9+loss < -1
+print('Threshold, response, background, fuel and heat checks passed.')
 ~~~
 </details>

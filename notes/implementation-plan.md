@@ -11130,6 +11130,912 @@ The periodic Fourier projections converge in the full angular L² space. Directi
 
 The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 73,796 project declarations across 8,845 modules.
 
+### 29 December 2026 — Bound the physical energy of independent Fourier lifts at the two sheets
+
+Each finite weighted Fourier label has a compactly supported C² vector lifting near the selected physical interface with zero trace on the other. Its H¹ cost is controlled by the half-order Fourier mass. The graph norm is bounded directly in terms of unprojected volume costs, so this construction controls the completed energy norm.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 73,828 project declarations across 8,850 modules.
+
+### 29 December 2026 — State the analytic reference conjugacy and both Diophantine conventions
+
+For every InteriorSeed the twist chart and lifted return are analytic on a band. Its analytic degree-one invariant parametrization has angular derivative between one half and three halves and obeys the exact rigid-shift equation. The physical transform and the normalized section shift satisfy the same integer-distance bound. The radian shift satisfies the exponential chord bound.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 73,830 project declarations across 8,851 modules.
+
+### 29 December 2026 — Extend all three closed-test wall estimates to arbitrary square-integrable angular heights
+
+The two gradient tests on each interface recover the full weighted half-order costs. Fourier truncations satisfy all three closed tests with energy allowance converging to the prescribed energy. The sharp lower and half-order estimates pass to L² heights, with explicit summability and both continuous curvature terms, for each pair of pulled frames with the smooth wall bound.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 73,876 project declarations across 8,859 modules.
+
+### 29 December 2026 — Realize every pair of half-order normal traces and reduce the domain converse to interior approximation
+
+The normal traces of the completed displacement space cover the two weighted half-order spaces. A canonical linear lift minimizes shifted energy for prescribed traces. Subtracting it reduces the converse distributional domain implication to bounded local approximation of zero-normal states separately in each region.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 73,920 project declarations across 8,867 modules.
+
+### 29 December 2026 — Transport tangent frames at twice differentiable surfaces
+
+For a C² change of coordinates, prove regularity and nondegeneracy of the surface Jacobian and the moved unit normal, and transport two independent tangent fields to a periodic C¹ frame on the reference chart. The result uses the physical area ratio in the pulled surface fluxes.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 73,931 project declarations across 8,869 modules.
+
+### 29 December 2026 — Identify the boundary of a core and follow its meridians
+
+Identify the whole frontier from a point in the core and boundedness, including both corrected faces. Extend each meridian to a planar disk at one angle by Schoenflies and construct a continuous family of ambient homeomorphisms following the labelled curves for a full turn. The proof that the disks close up to a solid torus is separate.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 74,004 project declarations across 8,876 modules.
+
+### 29 December 2026 — Extend fixed-wall coercivity to measurable heights on the corrected sheets
+
+On both physical faces any square-integrable heights satisfying the finite-energy tests have convergent weighted Fourier sums and satisfy the same wall lower bounds. Use the quantitative trace gaps to build both transported frames. Choose the two strict curvature weights to work also on the reference stack.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,011 project declarations across 8,878 modules.
+
+### 29 December 2026 — Keep compact support, physical labels and square-integrable coercivity in the fixed-wall theorem
+
+Choose strict bounds for the reference traces with the vessel before the winding. For every admissible thickness in the family, retain the compact support of the labelling map inside the wall and its two exact normal-graph charts. The same coercivity constant works for all square-integrable heights with finite-energy tests on these sheets.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 74,011 project declarations across 8,878 modules.
+
+### 29 December 2026 — Construct defining functions and tangency bounds on both plasma regions
+
+Build C² defining functions for the physical core and the two-sided shell. Their derivatives are nonzero on the frontier, and the directional derivative along the equilibrium field is bounded near the boundary by a constant times the absolute defining function. This supplies the boundary input to graph approximation.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 74,048 project declarations across 8,882 modules.
+
+### 29 December 2026 — Control the pulled loads uniformly for small C² changes of the surfaces
+
+For a twice continuously differentiable change of coordinates fixed off the wall, transfer the physical energy tests using the Jacobian and inverse derivative. Control both tangential coefficients and their first derivatives from uniform smallness of the physical trace errors and the first two derivatives of the displacement.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 74,097 project declarations across 8,890 modules.
+
+### 29 December 2026 — Identify the regions of arbitrary common lifts by local separation
+
+Two ambient homeomorphisms agreeing on an embedded torus give the same image of its nonempty bounded core. If two such regions were disjoint they would fill both local sides, contradicting exterior accumulation for their bounded union. No displacement or derivative bound enters this argument.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 74,102 project declarations across 8,891 modules.
+
+### 29 December 2026 — Obtain uniform interior shifts and tangential cutoff estimates
+
+Move the whole closure of either plasma cell inward by a differentiable vector field with room for convolution at the same scale. Build compact interior cutoffs tending locally to one and bound their derivatives along the magnetic field independently of strip width.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 74,126 project declarations across 8,895 modules.
+
+### 29 December 2026 — Fill bounded toroidal cores with their actual boundary labels
+
+A positive-radius embedded cylindrical torus with bounded, nonempty core bounds a solid torus. Use a disk isotopy to close the meridian family after one turn. A single closed embedding of Tau Ceti's solid torus sends the open disk product to the core, its range to the closure, and the prescribed boundary coordinates to the given torus map.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 74,209 project declarations across 8,902 modules.
+
+### 29 December 2026 — Pair compactly supported weakly closed forms against global solenoidal fields
+
+A compactly supported weakly curl-free L² field in three-space is orthogonal to every distributionally solenoidal L² field. Smooth by spatial convolution, normalize a Poincaré primitive to zero in the connected exterior of a large ball, then pass to the strong L² limit. This step allows jumps of tangential magnetic field across current sheets.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 74,219 project declarations across 8,905 modules.
+
+### 29 December 2026 — Identify both chosen magnetic regions and both pressure regions as solid tori
+
+For the same pair with rotation measured about the unit circle in a bounded ambient region, obtain labelled solid tori and retain every original conclusion. Prove the result on each reference and corrected pressure sheet as well. The open regions, their closures and their frontiers have the respective standard disk products and boundary tori.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 74,239 project declarations across 8,908 modules.
+
+### 29 December 2026 — Prove uniform fixed-wall coercivity for C² perturbations and physical L² heights
+
+From the reference stack and its fixed buffer, choose one perturbation radius. All C² changes of coordinates of that size fixed off the wall and all sufficiently close C¹ tangent traces, curl-free on the faces, retain the wall inequalities with the same constant. Prove this for tests in chart coordinates and for physical area densities and three volume fields on the open cells, including summability of both half-order norms.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 74,314 project declarations across 8,918 modules.
+
+### 29 December 2026 — Check the complete field and the actual physical L² flux conditions
+
+The full corrected field is globally solenoidal and square-integrable through the winding and both sheets. On the two actual charts, L² volume variations with the prescribed three regional moments of physical L² heights satisfy both wall bounds and the two Fourier summability conclusions without a choice of smooth representatives.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,323 project declarations across 8,920 modules.
+
+### 29 December 2026 — Choose both fillings with the given unit circle as centre line
+
+Use a boundary-fixing homeomorphism of each planar disk, continuous in the azimuth. Both labelled embedded solid tori have the same specified parametrized centre line, the reference circle, while all boundary labels, rotation readings and strict nesting are preserved.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 74,354 project declarations across 8,923 modules.
+
+### 29 December 2026 — Combine the centred solid tori, physical wall estimates and normal traces
+
+The signed finite-coil theorem now gives the centred analytic pair and both reference and corrected solid pressure regions. Choose the wall and its uniform C² neighbourhood before the winding. Each corrected configuration has the physical area L² flux bounds and a globally solenoidal finite-energy field. Its energy group includes the strong generator characterization and the two Green trace identities with equality of every measured Fourier coefficient.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 74,376 project declarations across 8,924 modules.
+
+### 29 December 2026 — Differentiate the inward-shifted regularization of a displacement
+
+For the zero-trace remainder, extend the weak transport identity to all C¹ tests through the boundary. Shift the convolution centres along an inward field and prove compact interior support, C¹ regularity and exact formulas for the divergence and the derivative along the magnetic field, including the derivatives of the inward shift.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 74,469 project declarations across 8,933 modules.
+
+### 29 December 2026 — Compare the moments of large lifts without interpolating through the plasma
+
+Agreement of the two maps along a sheet makes the difference of the two pullbacks tangentially zero. Pair against the physical area normal, apply Gauss, extend the difference by zero, and pass to global orthogonality. On a common image of a cell this yields equal moments for every test that is closed in the image and C¹ up to its boundary, under the stated zero-boundary condition.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 74,490 project declarations across 8,937 modules.
+
+### 29 December 2026 — Characterize the closed displacement domain in both directions
+
+The completed form domain is exactly the space with distributional divergence and frozen variations in L² in each cell, with common half-order Green normal traces. For sufficiency, subtract the common trace lift, approximate the remainder by inward convolution, and pass to a weak limit using uniform bounds in the graph norm. No boundary reflection lemma or auxiliary density hypothesis is required.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 74,573 project declarations across 8,946 modules.
+
+### 29 December 2026 — Give the four time-tested pressures as continuous half-order duals
+
+The residuals factor through normal heights. For every smooth time test, the four one-sided pressure functionals act continuously on the full half-order trace spaces, with the two signed pressure jumps and the three regional work identities. The Fourier estimate uses the reference labels and applies to all half-order data.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 74,630 project declarations across 8,956 modules.
+
+### 29 December 2026 — Remove all size restrictions in the transfer between two common lifts
+
+For the globally solenoidal finite-energy magnetic field of the coil construction, any two common lifts with the same interface data produce the same three physical regions. Their closed-form flux constraints agree. Every field and mass trial admits a relabelling preserving all five physical fields, the total and internal energies and the density error. The only size bound used for integrability follows from compact support, with no prescribed upper limit.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 74,662 project declarations across 8,959 modules.
+
+### 29 December 2026 — Choose one uniform physical tolerance for three actual kinetic densities
+
+For every triple of compact continuous spherical probability packets with positive masses a single tolerance works down to arbitrarily cold scales. Under the scaled current and relative stress bounds, the three continuous nonnegative distributions have the prescribed counts, neutrality, rest momentum, current and stress, with support and maximum bounds. The radial coefficients are smooth and strictly positive through zero scale.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 74,824 project declarations across 8,968 modules.
+
+### 29 December 2026 — Recover the exact two C mu estimate for the normal traces
+
+Use the original half-order Fourier weight in each finite sum before passing to the completion. This gives the wall estimate with the very same wall constant C on the physical heights and, along the linear evolution, the factor 2 C μ times the conserved energy less the instantaneous kinetic term. The bound on the stronger sequence norm remains valid.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,834 project declarations across 8,970 modules.
+
+### 29 December 2026 — Prove strict minimality for data described through every common lift
+
+For each fixed choice of collars, use the same smallness threshold on the graph heights to compare every common lift. Relabelling through the named lift gives the exact same physical data and energy. Zero excess forces both heights to vanish and all three physical magnetic fields and both densities to agree with equilibrium almost everywhere, without constraining the interior coordinates.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,850 project declarations across 8,972 modules.
+
+### 29 December 2026 — State unrestricted lift independence in the single finite-coil theorem
+
+Each prescribed pair of collars gives the strict minimum for data through every common lift at the same height threshold. The named lift may be made arbitrarily small, while neither comparing lift in the flux equivalence and transfer clause has a numerical size restriction. Both signed currents, all the fixed-wall conclusions and strictness concern the very same coil family.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 74,849 project declarations across 8,972 modules.
+
+### 29 December 2026 — Give the reference fillings before any choice of coils or vessel
+
+Every admissible enclosing pressure torus in the reference tube bounds a labelled solid torus. The same statement applies to any outer witness of the cancelling return construction. On both reference suspensions the solid fillings may have the prescribed unit circle as centre line. The conclusions require only the original radial separation bounds.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 74,853 project declarations across 8,973 modules.
+
+### 29 December 2026 — Identify the time-tested stress tensors and Green normal tractions
+
+Each of the three physical responses has square-integrable rows and the prescribed distributional row divergence. Their normal boundary actions agree with the four continuous half-order pressure functionals, with the signed jumps at both interfaces. The stress and pressure statements hold for the same time-tested displacement and acceleration.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 74,906 project declarations across 8,978 modules.
+
+### 29 December 2026 — Prove uniqueness directly in the time-distribution formulation
+
+Test the scalar second-order equation against every form-domain vector and every compactly supported smooth temporal function. Tau Ceti's du Bois-Reymond theorem upgrades the distributional derivative of the adjoint velocity to a strong derivative. The exact equivalence with the first-order group gives existence and uniqueness among displacements continuous in the form norm and continuously differentiable in the mass norm.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 74,929 project declarations across 8,982 modules.
+
+### 29 December 2026 — Realize calibrated Maxwell data and match the unperturbed fuel exactly
+
+Use the normalized radial zone packets to realize the same number, charge, momentum, current, stress and Maxwell weight in three actual seed distributions. At unit scale the unperturbed radial normalization is exactly 32, and at zero current and stress correction the original launch is recovered. A quantitative estimate controls the nonzero stress correction.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 75,025 project declarations across 8,990 modules.
+
+### 29 December 2026 — Join the full weak linear Cauchy theorem, normal estimates and stresses
+
+One evolution and one labelling now give the intrinsic form domain, the unique time-distribution solution for every initial pair, agreement with the group, the physical energy and magnetic and pressure estimates with the exact trace constant, and the time-tested stress identities.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 75,047 project declarations across 8,991 modules.
+
+### 29 December 2026 — Use intrinsic curvature for wall perturbations without curl assumptions
+
+The wall estimate holds for four arbitrary C¹ tangential traces in the prescribed neighbourhood. The proof uses their surface derivatives and the outward second fundamental form directly. No differentiability, curl or divergence condition is imposed on extensions in the adjacent volumes. Both the coercive and half-order estimates retain the fixed wall and original constant.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 75,098 project declarations across 8,996 modules.
+
+### 29 December 2026 — Use a single evolution for the generator, stresses, observed solution and neutral motion
+
+For all positive masses and exponents, the single group has the intrinsic domain, both Green trace identities, the generator with tensor conditions, uniqueness in the time-distribution class, and the sharp estimates. A core-directed velocity produces exact linear displacement growth with vanishing heights and strains. This records the limit on what the conserved energy controls.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 75,178 project declarations across 9,003 modules.
+
+### 29 December 2026 — Prove the fixed-wall estimate for arbitrary one-sided traces
+
+Test the full unprojected flux equations with gradients of flattened defining functions. Tau Ceti supplies the almost-everywhere level-set result that makes the bulk Dirichlet cost vanish. Fourier density now forces the product of each height with both normal components to vanish almost everywhere. Consequently tangential projection leaves the loads unchanged, and the wall estimate with the outward second fundamental form and the original C holds for every nearby set of four C¹ traces.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 75,234 project declarations across 9,013 modules.
+
+### 29 December 2026 — Include the general wall estimate and the full weak evolution in the headline
+
+The fixed-wall family now carries the estimate for arbitrary nearby traces in the original fixed vessel, before the coil thickness is chosen. For the actual equilibrium one linear evolution provides the intrinsic domain, normal traces, generator, uniqueness in the scalar time-distribution class, the sharp 2 C μ estimate, time-tested tensor tractions and the neutral motion.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 75,234 project declarations across 9,013 modules.
+
+### 29 December 2026 — Assemble the matched six-species pulse data under spatial interface bounds
+
+Use flat pressure, current and stress against moderately growing packet derivatives to extend across the support boundary. The spatial assembly produces compact smooth neutral data with the prescribed Maxwell-weighted current, six-species moments and a common integrated particle cap. The regularity and pointwise bounds on the spatial input remain hypotheses here.
+
+The targeted rebuild checked 12 modules with warnings treated as errors. The axiom audit passed for 75,388 project declarations across 9,025 modules.
+
+### 29 December 2026 — Relate the pressure controller to burn, converted energy and thermal cooling
+
+Integrate the exact controller law and identify the change in electron and slow-helium energies. For the calibrated homogeneous histories, bound the burn and fast-ion pressure from below on every prefix of the pulse, and quantify the lag between pressure production and conversion. These are local inputs to the whole-vessel comparison.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 75,428 project declarations across 9,032 modules.
+
+### 29 December 2026 — Realize the smooth pulse with the logarithmic momentum scale under explicit layer estimates
+
+The cold-end cutoff converts mass and derivative estimates into a smooth compact launch of all six populations with exact charge, current, momentum and pressure moments. One width threshold works at every sufficiently large dilation. In the undisturbed gas the radial packet is recovered. The estimates on the mollifier, spatial stress and current remain hypotheses of this theorem.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 75,549 project declarations across 9,042 modules.
+
+### 29 December 2026 — Prove the cumulative heat bounds and the unique crossing on every quiet core cell
+
+For densities from 0.9 through 1, the homogeneous controller extracts more than 90 percent of the conversion energy on every prefix, and their cumulative energies coincide just once between three and eight seconds. Integrating the stipulated channels of a metered solution proves the balance, bounds and crossing on every positive finite cell in the undisturbed core. Extending this claim to the whole vessel requires separate estimates on the layers.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 75,599 project declarations across 9,050 modules.
+
+### 29 December 2026 — Identify the measured rotational transform with the positive-speed straight slope
+
+The reference speed is 2 minus cosine on the unit circle. A compactness argument preserves positivity under uniform value errors in a smaller tube. Both realized tori solve the differential equation with the measured rotation numbers in the same coordinates, retaining both physical-time limits, the unit-circle winding convention, the centred solids and both meridional periods.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 75,606 project declarations across 9,052 modules.
+
+### 29 December 2026 — Use the positively oriented coordinates in the fixed-wall existence theorem
+
+The nested tori belong to fixed collars where the physical field advances in geometric azimuth. Apply AxisAudit.CenteredPair.slopes to the centred pair, core vacuum field and orientation from VesselFamily to obtain the straight equation and the polar limits for those same coordinates.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 75,606 project declarations across 9,052 modules.
+
+### 29 December 2026 — Prove the edge mass and derivative bounds for the exponential smoothing kernel
+
+The normalized exponential kernel has a smooth averaged profile over a bounded open set with a two-sided rolling ball radius larger than the smoothing radius. The positivity set is the open thickening. Upper and lower bounds on its approach to zero give the tail estimates needed for the logarithmic momentum scale.
+
+The targeted rebuild checked 12 modules with warnings treated as errors. The axiom audit passed for 75,746 project declarations across 9,064 modules.
+
+### 29 December 2026 — Identify the classical bulk equations and pointwise sheet tractions
+
+For a twice differentiable mass trajectory with C² representatives of the plasma displacements and C¹ vacuum variation, the weak time-tested equation is equivalent to the bulk momentum equation almost everywhere and the pointwise pressure balances on both sheets. Splitting the magnetic variation into a C¹ field and a gradient avoids an extra derivative on the equilibrium magnetic field.
+
+The targeted rebuild checked 26 modules with warnings treated as errors. The axiom audit passed for 75,985 project declarations across 9,090 modules.
+
+### 29 December 2026 — Give the single thick circular winding lemma with its uniform limit
+
+Collect the Cartesian current, half-plane cut, weak solenoidality, global field bound, exterior vacuum field, inverse-cube far-field decay and exact disk average for a single winding. For a centre circle missing a compact set the whole tube eventually misses it, and the volume fields converge uniformly there to the filament field with the prescribed current, in fact in every finite jet norm.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 75,992 project declarations across 9,092 modules.
+
+### 29 December 2026 — Control the heat removed on every prefix of the abrupt vessel pulse
+
+Integrate the actual gated powers over the fixed physical vessel in SI coordinates and compare to the measured initial electron count. Uniform estimates on the transition layers imply all controller, conversion and radiation margins and exactly one sign reversal between three and eight seconds, for all sufficiently large lengths. The thermal inventory estimate also needs control of electric work.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 76,072 project declarations across 9,102 modules.
+
+### 29 December 2026 — Preserve the pullback periods on the three open cells under fixed sheets
+
+A C² ambient homeomorphism supported in a compact subset of the vessel and fixing the outer face carries the open vacuum region onto itself. Exterior tests retain a closed extension past its closure and their pairing with the field is unchanged. If the inner face is also fixed, the corresponding conclusions hold for both open plasma cells and tests closed only in each cell. This uses the global magnetic property of the actual equilibrium without requiring any size or derivative bound on the change of coordinates.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 76,086 project declarations across 9,105 modules.
+
+### 29 December 2026 — Allow independent small slips or isotopies on the open plasma cells
+
+One displacement threshold depends only on the two cells and imposes no smallness on derivatives. Closed test moments and relative mass hold for all tests on the open core and the open annulus, allowing either alternative on each cell. Adjoining the volume-null inner boundary gives admissible trial data and the two material transport formulas.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 76,105 project declarations across 9,109 modules.
+
+### 29 December 2026 — Reduce the matched launch to reference-scale geometry and a relative stress bound
+
+The exponential mollifier, two sheet currents and corrected trial pressure give the required tail, pressure and current bounds. In reference coordinates the smoothing radius is w/L. Dilation carries the surface measure by L² and the kernel by L⁻³, with stress transported unscaled and current divided by L. Subject to the stated reference geometry and stress estimates this yields the smooth six-species launch at any fixed sufficiently large width and for all sufficiently large lengths.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 76,245 project declarations across 9,120 modules.
+
+### 29 December 2026 — Control the electron and slow-helium inventory on the full abrupt pulse
+
+Integrate the physical kinetic equations on the vessel and identify the electric work in joules. The carrier current vanishes in the undisturbed zones, and control of the field and current in the remaining layers makes this work negligible on all time prefixes at once. The electron and slow-helium kinetic inventory falls by more than 0.0339 keV per initial electron per elapsed second for every sufficiently enlarged metered run under the stated sampling hypotheses.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 76,301 project declarations across 9,128 modules.
+
+### 29 December 2026 — Obtain a ten-second sampled pulse with the heat and electric work bounds
+
+For each device with the calibrated homogeneous reacting preparations and compatible launch jump data, all sufficiently large lengths admit a sampled run for each draw and each fixed vector of nonnegative scattering rates. The same run realizes the energy ledgers, unique conversion crossing, thermal inventory bound and the four requested tolerances.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 76,303 project declarations across 9,129 modules.
+
+### 29 December 2026 — Prove rolling balls and local area estimates on the actual two faces
+
+Use compact defining functions for the corrected device to obtain two-sided tangent balls of common positive radius. Gauss testing against a scaled cutoff in a direction aligned with the nearby normal gives a uniform quadratic area bound. This supplies geometric inputs to the smoothing of both physical current sheets.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 76,345 project declarations across 9,136 modules.
+
+### 29 December 2026 — Prove the symmetric segment kernel cancellation and smooth endpoint exchange
+
+For the local stress correction, compute the divergence of each contracted symmetric row. The Hessian terms cancel by symmetry and leave a scalar primitive. Changing variables exchanges the two endpoints of the segment and gives smooth densities through both ends for compactly localized smooth data. This step does not yet assert a bound on the completed stress.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 76,392 project declarations across 9,140 modules.
+
+### 29 December 2026 — Identify the mollified physical curl with the two measured sheet currents
+
+Obtain regular extensions of the actual corrected traces and write the distributional curl of the device field relative to its background as the sum of the two oriented jumps. Convolution gives the reference curl and divergence and the exact current in physical coordinates, with the spatial dilation factor. The local area and jump constants are uniform for small smoothing radii.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 76,505 project declarations across 9,147 modules.
+
+### 29 December 2026 — Prove the circular coil span, dipole limit and signed linking period in the article norms
+
+Work in the closed space of continuous fields with vacuum interior. Show area-normalized convergence of exterior circles to every unit dipole, identify the sign of a meridional coil by the oriented Gauss integral and reverse its orientation for positive period. Both the reference field and all exterior dipoles lie in the closed span of circular windings on the same compact set.
+
+The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 76,626 project declarations across 9,160 modules.
+
+### 29 December 2026 — Construct localized symmetric stresses for all balanced smooth forces
+
+For a smooth compact force with zero resultant and zero torque, and any unit-mass compact smooth anchor, construct a smooth symmetric linear stress whose row divergence cancels the force everywhere. The support lies in the region swept out by segments joining the anchor and the load. Prove the exact density equation before integrating, justify differentiation on compact sets, compute both endpoint terms and remove the first moment explicitly. Relative stress bounds and balancing on the physical patches are separate requirements.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 76,726 project declarations across 9,169 modules.
+
+### 29 December 2026 — Prepare the neutral kinetic current for the actual mollified two-interface field
+
+On each calibrated device choose compact regular extensions of the squared jumps. For every sufficiently wide physical layer and large dilation, realize the exact Maxwell current and zero charge with smooth solenoidal self field, unchanged total field away from the layers, and controlled bulk density. Include zero stress and every admissible small symmetric stress. Matching the divergence of the latter to the residual is an additional requirement for force balance.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 76,812 project declarations across 9,175 modules.
+
+### 29 December 2026 — Bound the survivor bias, burn fraction and gain on a single ten-second run
+
+Use the variance identity for the surviving population to obtain strict comparisons and time-dependent envelopes for the gated rate and for fuel depletion. At the calibrated densities the core fuel fraction consumed is in [0.10358, 0.115319] and the shell fraction in [0.093222, 0.104998]. Transfer the envelopes to the actual measured totals and all time subintervals, with a single size-dependent error uniform in the draw. The launch, energy, measured window and field tolerances hold on the same dilated sample.
+
+The targeted rebuild checked 20 modules with warnings treated as errors. The axiom audit passed for 76,936 project declarations across 9,195 modules.
+
+### 29 December 2026 — Isolate the smoothed pressure and magnetic force cancellation at each contact
+
+The two calibrated interfaces supply tangency, unit normals and the required pressure jumps in the normalized variables. For either smooth one-face extension the force has compact layer support. Its integral formula cancels the full leading jump pointwise on the face and leaves differences of the profiles plus the gradient of the smoothed squared jump. Uniform small-layer estimates and identification with the total force remain separate steps.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 77,021 project declarations across 9,200 modules.
+
+### 29 December 2026 — Bound the force and its derivative uniformly through both thin current layers
+
+On each actual contact, the smooth residual of the extended one-face calculation vanishes beyond the closed layer and is bounded by a common constant times the sum of the gas fraction and thickness times smoothed area density. Both the area density and the derivative of the force are bounded by a constant divided by the reference thickness. The proof compares surface integrands at two nearby points before estimating their variation.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 77,171 project declarations across 9,211 modules.
+
+### 29 December 2026 — Move balanced forces through any connected open collar and test weak stresses
+
+A signed kernel moves a smooth compact load into a prescribed interior ball while preserving the full resultant and first moment. Consecutive moves differ by a balanced load. Use local convex neighbourhoods, connectedness and smooth splitting to produce compact symmetric stresses in any connected open domain. Conversely a weak divergence identity for a compact integrable symmetric stress, even one with jumps, forces zero resultant and torque. This qualitative construction does not yet control the correction relative to vanishing pressure.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 77,257 project declarations across 9,220 modules.
+
+### 29 December 2026 — Prove the two uniform half-derivative estimates in the article norms
+
+Choose one control constant before the neighbourhood, heights and fields vary. Smooth periodic tests in the two frame directions give the full half-order Fourier bound. Closed field tests in any open neighbourhood give the signed two-volume flux bound with the same control constant, using tangential projections of the supplied traces. Compact C² lifts and localized tests eliminate the normal terms. The separate all-orders extension formula is not needed for these estimates.
+
+The targeted rebuild checked 22 modules with warnings treated as errors. The axiom audit passed for 77,438 project declarations across 9,242 modules.
+
+### 29 December 2026 — State the reference period lemmas with the original secant bounds
+
+The two Hamiltonian graphs give equal poloidal periods for equal windings and the stated ratio bounds for distinct windings in either order. Combine measurable density-one zero selection and linear drift in one theorem. Give the simultaneous choice for unscaled separate secants with an explicit retained-set threshold, producing arbitrarily small increments with either common sign.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 77,441 project declarations across 9,243 modules.
+
+### 29 December 2026 — Identify the two compact layer forces with the actual smoothed device stress
+
+Choose one small reference radius valid across the closed vessel. The winding is harmonic on the required neighbourhood. The total of the two local forces is the zero extension of the smoothed pressure gradient minus the curl force there. Each classical row divergence of the nominal stress on the closed vessel has the corresponding scalar value.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 77,486 project declarations across 9,249 modules.
+
+### 29 December 2026 — Start the resolved kinetic approximations with the measured smoothed curl
+
+Construct the smoothed Maxwell state and check Gauss compatibility for the actual prepared radial and current-carrying distributions. A common controller box gives stopped solutions. Commuting the free probes through the smoothing gives a uniform free signal bound and a common strictly positive lower bound for the lifetimes at fixed momentum cap. Continuation to the full pulse remains separate.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 77,597 project declarations across 9,259 modules.
+
+### 29 December 2026 — Verify the force and torque conditions separately at the two corrected sheets
+
+Localize the exact compact symmetric stress difference with disjoint cutoffs at the two physical interfaces. Each smoothed force has zero total force and torque. The same profiles satisfy the uniform layer estimates and row divergence equation. The unbalanced patch operator moves the load to an interior bump and the two compact half integrals use weights between one half and one. The collar estimates for these integrals still have to be established.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 77,701 project declarations across 9,269 modules.
+
+### 29 December 2026 — Obtain actual weak kinetic solutions from the resolved current on a common short interval
+
+Pass the regularized runs to a weak solution with field dynamics, whole-space energy and coil work for every prepared profile at fixed interaction parameters. One positive duration works for every admissible stress, every sufficiently wide layer and all sufficiently large dilations. The zero correction is a nonempty example. It matches the current but makes no assertion of initial force cancellation or continuation for ten seconds.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 77,756 project declarations across 9,278 modules.
+
+### 29 December 2026 — Construct the homogeneous bounded-gate comparison and its scalar evolution
+
+The local homogeneous evolution with the original bounded source stays within the fuel, growth and momentum bounds. It has an interior time derivative. Variation of constants and uniqueness for the associated linear equation give agreement and invariance of the scalar reconstruction. Applying the comparison to the six specific radial populations and using it for continuation are further steps.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 77,844 project declarations across 9,287 modules.
+
+### 29 December 2026 — Control inward line integrals in arbitrarily narrow gas-side collars
+
+Cover each regular face by small patches with inward balls in a common connected region of full gas density. For every point in the layer the later points on the integration path move transversally towards the gas. A one-dimensional duration estimate and the integral of the gas fraction derivative control both the load and its derivative, with the vanishing fraction retained in the load bound.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 77,919 project declarations across 9,296 modules.
+
+### 29 December 2026 — Prove the pressure-relative stress bound and uniform derivative estimate on each patch
+
+Move a possibly unbalanced load from a surface patch to an interior ball. On the first half of each segment use its integrated mass and the full gas fraction. On the second half use one-dimensional line estimates and exchange the order of integration. Both Jacobians stay bounded. The symmetric correction is bounded by a constant times thickness times local gas fraction and its derivative has a thickness-independent bound. Moving the remaining moments between balls is separate.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 77,965 project declarations across 9,305 modules.
+
+### 29 December 2026 — Control the local evolving kinetic discrepancy inside resolved transition layers
+
+Include a squared initial curl contribution in the moving-cone estimate. The smoothed curl is uniformly bounded by a constant divided by physical thickness. For translated data converging to an isotropic reference, growing physical width and vanishing relative width give strong local convergence on each strict prefix. The initial subsequence and tail control are separate requirements for continuation.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 78,000 project declarations across 9,314 modules.
+
+### 29 December 2026 — Identify the physical six-species stress and its launch balance
+
+For a corrected launch, integrate the actual particle distribution to recover the current and the full momentum-flux tensor. The divergence equation for the correction gives balance with the magnetic stress. Bound the departure from isotropy by the trace times relative thickness even at vacuum, and recover the original data off the transition layers. Constructing the uniformly small correction is a separate step.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 78,046 project declarations across 9,321 modules.
+
+### 29 December 2026 — Prove simultaneous radial symmetry of the two homogeneous fuel populations
+
+For bounded kinetic gating, compare the deuterium and tritium orbits under every orthogonal change of momentum. A coupled integral bound and Grönwall give simultaneous invariance for radial input. Recover classical time derivatives and a comparison packet for the other populations. The six-species comparison and its use in continuation remain separate.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 78,139 project declarations across 9,331 modules.
+
+### 29 December 2026 — Transfer all surface patches to a common interior ball with uniform estimates
+
+The difference between two deposited forces is a linear combination of twelve fixed balanced loads, indexed by three force components and four affine coordinates. Their coefficients are controlled by the integral of the load on a fixed compact set. This gives uniform stress and derivative bounds for the transfers. A direct first-moment stress handles the total balanced force at the common ball.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 78,193 project declarations across 9,336 modules.
+
+### 29 December 2026 — Continue resolved kinetics under a local compactness condition at launch
+
+Choose the rate gate before the physical transition width and the dilation. Close the large-momentum and local mass estimates through the prescribed final time using the bulk discrepancy and a diagonal argument. The remaining hypothesis asks that translated launch data along a subsequence converge locally to a supported homogeneous isotropic comparison.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 78,222 project declarations across 9,344 modules.
+
+### 29 December 2026 — Construct the isotropic six-population comparison for resolved kinetics
+
+For bounded spherical initial data with the required regularity and support, assemble the homogeneous solution for both fuels, electrons, products and the remaining species under the same six-slot source and reset law. Retain the support radius and the exact initial trace through the prescribed time. Applying the result to limits of translated spatial launches is a separate step.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 78,269 project declarations across 9,350 modules.
+
+### 29 December 2026 — Prove the relative symmetric stress estimate on a complete interface
+
+A compact gluing argument combines the patch estimates and uniformly controlled transfers. For any prescribed neighbourhood of the interface, the stress vanishes outside that neighbourhood, has bounded first derivative, and is bounded pointwise by thickness times the local gas fraction, with one constant for all sufficiently small thicknesses. Force and torque balance are imposed only on the complete interface.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 78,281 project declarations across 9,354 modules.
+
+### 29 December 2026 — Connect a single reference stress to the entire family of kinetic launches
+
+Starting from a family of admissible reference stresses solving the force equation, choose a single correction before the launch spectrum, charge and physical lengths. The resulting smooth compact data have the required current, momentum balance, pressure and vacuum support. Both protected regions remain in the unchanged core.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 78,347 project declarations across 9,360 modules.
+
+### 29 December 2026 — Pass pointwise local launch limits to the kinetic discrepancy
+
+Use the compact momentum budget and a uniform majorant to turn convergence of the translated phase densities into the integral comparison required by the cone estimate.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 78,348 project declarations across 9,361 modules.
+
+### 29 December 2026 — Prove smooth current-carrying and force-balanced kinetic launch on the device
+
+Use both actual surface forces, choosing the stress before all particle spectra and charges. In any prescribed neighbourhood of the interfaces, a smooth symmetric correction has size bounded by the relative width times the interpolated pressure and a uniformly bounded derivative. For sufficiently wide physical transitions and large dilations, the smooth compact launch realizes the entire curl, has zero charge and momentum and balances the magnetic stress throughout the vessel. Both marked magnetic tori persist. This is a launch theorem, separate from ten-second continuation.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 78,357 project declarations across 9,364 modules.
+
+### 29 December 2026 — Prove full ten-second continuation from smoothed current-carrying data
+
+Compactness of the pressure and smoothed fractions gives local isotropic limits of arbitrary translated launch sequences as physical width grows and relative thickness shrinks. The odd current and small stress disappear in this local limit. The homogeneous comparison closes the six-species weak kinetic and Maxwell evolution through ten seconds for every allowed correction, at the chosen gate and inverse-cube rates. The apparatus still requires unbounded dilation.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 78,397 project declarations across 9,375 modules.
+
+### 29 December 2026 — Choose launch bounds compatible with both homogeneous pressure regions
+
+Allow any prescribed lower bounds on the phase-density and support caps before fixing the source and sensors. This permits comparison with the homogeneous burn in both interior regions using a single kinetic law.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 78,398 project declarations across 9,376 modules.
+
+### 29 December 2026 — Propagate local agreement through the smooth-launch approximations
+
+On any ball clear of both transition layers the squared phase discrepancy at launch is bounded by a constant times the squared relative width. It vanishes where the stress correction vanishes. The cone comparison transports the estimate to the approximating evolutions on each strict prefix with a common amplification bound.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 78,456 project declarations across 9,383 modules.
+
+### 29 December 2026 — Start the ten-second weak pulse from the same smooth force-balanced data
+
+For each device and prescribed neighbourhood of its two interfaces choose a single stress family before the spectra, charge and angular scattering rates. Match both the particle and magnetic initial data to the weak kinetic and Maxwell solution through ten seconds, with its exact energy accounting. Both homogeneous comparisons fit the same bounds. The momentum gate can depend on the inputs. This result still takes the physical width large, then the device length large compared to the width.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 78,498 project declarations across 9,386 modules.
+
+### 29 December 2026 — Exhibit one finite winding with both sharp and smooth kinetic experiments
+
+Choose the actual two-interface device with its conducting wall and ideal stability conclusions. For each prescribed neighbourhood choose the same stress family for the entire calibrated reaction interval. The smooth launch and ten-second solution share all data. The original sharp experiment keeps its own measurements and solution.
+
+The targeted rebuild checked 1 modules with warnings treated as errors. The axiom audit passed for 78,505 project declarations across 9,387 modules.
+
+### 29 December 2026 — Recover simultaneous time traces and exact local agreement for resolved pulses
+
+Extend the compact kinetic test identities to all times including both endpoints. Transfer exact homogeneous comparison on clear backward cones to this same family of traces. Where the magnetic convolution and the stress correction both leave the data unchanged, the balanced launch supplies the required initial agreement.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 78,519 project declarations across 9,392 modules.
+
+### 29 December 2026 — Keep the local comparison in the kinetic limit through both endpoints
+
+The phase-space discrepancy, electromagnetic field discrepancy and cell discrepancy on each unit ball clear of the two transitions obey squared bounds proportional to the squared relative width. The estimates hold at every time up to and including ten seconds, for all admissible representatives of the kinetic traces.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 78,561 project declarations across 9,401 modules.
+
+### 29 December 2026 — Keep the exact homogeneous evolution outside the causal reach of the corrected layers
+
+For the balanced ten-second solution use the shared homogeneous parameters at every time to identify the phase densities where the initial correction cannot arrive. Vanishing local current and finite propagation then identify the actual electromagnetic self-field there with its smooth initial value.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 78,569 project declarations across 9,405 modules.
+
+### 29 December 2026 — Recover all six SI equations and measured source powers for the smooth ten-second pulse
+
+Pass the uniform field bound through the weak solution construction and recover measurable electromagnetic fields on every time slice. The thermal equations and the fast helium and neutron equations use these same fields and particle traces. Their measured power channels use the same local reaction law. The field bound is uniform in the width and eventual device scale.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 78,611 project declarations across 9,411 modules.
+
+### 29 December 2026 — Preserve the two marked magnetic tori throughout the smooth ten-second pulse
+
+Use exact field agreement in the protected core to choose representatives for every time. The two marked tori keep their transforms and zero enclosed current. The same holds for continuous representatives in the quiet region. The global magnetic field lines starting in each marked core remain there at every fixed time. This is a field-line statement distinct from the particle loss measurements.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 78,659 project declarations across 9,417 modules.
+
+### 29 December 2026 — Bound the actual launch kinetic energy per electron for the resolved pulse
+
+Angular averaging removes the dipole and trace-free quadratic corrections for the radial tests. On the actual initial trace the deuterium and tritium counts are each half the electron count, the product channels start empty and the kinetic energy is bounded by 48.84 keV times the electron count. This leaves room within the stated preparation budget.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 78,696 project declarations across 9,423 modules.
+
+### 29 December 2026 — Bound the global phase error of the balanced pulse against both homogeneous zones
+
+Sum the estimates on clear unit balls by integration over their centres. Cover the remaining band by the layer volume estimate and the uniform momentum and density bounds. For all times through ten seconds, the integral of the norm of the cell discrepancy is bounded by a constant times the surface scale and the physical layer width plus a fixed margin.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 78,781 project declarations across 9,431 modules.
+
+### 29 December 2026 — Choose the smooth launch and exact pulse representatives on both protected regions
+
+One family of kinetic densities and fields realizes the pointwise launch and all endpoint tests, with exact homogeneous histories on the undisturbed sets. Recover the vacuum fields, isotropic charged stress, fixed-region stability, marked tori and their global field lines throughout the pulse. The width and dilation remain large.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 78,874 project declarations across 9,440 modules.
+
+### 29 December 2026 — Combine all-time SI fields and kinetic comparisons on one measured pulse
+
+Choose representatives bounded uniformly before the length scales and fixed pointwise on both protected tori. One ten-second solution has the six SI equations, recorded reaction powers, Gauss law and energy balance including the coil field, and keeps both transforms and zero loop currents. Its measured densities have the global phase error bound and exact protected histories.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 78,907 project declarations across 9,448 modules.
+
+### 29 December 2026 — Reconcile the smooth launch energy and the absorbed-input budget in SI
+
+For the actual particle inventories, integrate the 48.84 keV launch bound and charge the remaining nonnegative margin in a 50 keV per electron preparation budget. Give gain conditional on a measured yield, with no dynamics assumed for the preparation.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 79,017 project declarations across 9,454 modules.
+
+### 29 December 2026 — Bound the integrated field errors of the balanced pulse for every time
+
+Pack the exceptional layer separately from the clear balls. The whole-space integral of the norm of the induced field change and its square are both of surface order for fixed physical transition width. Include the phase error with the same constant and scale threshold.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 79,091 project declarations across 9,463 modules.
+
+### 29 December 2026 — Count gross thermal crossings on the marked tori and inner spheres of a smooth pulse
+
+For both orientations of each protected cut the positive number and energy fluxes equal half the two-way flux on every measurable time subset. Compare the full pulse with the initial inventories of this same solution. The counts include recrossings.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 79,151 project declarations across 9,472 modules.
+
+### 29 December 2026 — Control the all-time SI charged stress variation on the smooth pulse
+
+For every pair of unit test directions, estimate the spatially integrated squared stress change from the actual smooth launch. The two reference histories have exactly constant charged pressure. Test the cell discrepancy on the common momentum support and use the pointwise stress ceiling.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 79,192 project declarations across 9,477 modules.
+
+### 29 December 2026 — Prove absorbed gain above 16.398 for the smooth balanced pulse
+
+Charge 50 keV per actual initial electron including preparation loss. Bound the difference from the two homogeneous reacting histories on each spatial cut and time window, and control the denominator as well as the total released fusion energy. The strict gain needs sufficiently large dilation at fixed width and gate.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 79,277 project declarations across 9,488 modules.
+
+### 29 December 2026 — Relate controller deposition to the homogeneous readings of a smooth pulse
+
+Use the common all-time phase comparison to control the controller channel, with measurable and integrable readings for the two homogeneous comparison regions.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 79,287 project declarations across 9,490 modules.
+
+### 29 December 2026 — Compute the gross thermal crossing fractions on arbitrary protected spheres
+
+On an isotropic homogeneous part of this same solution each orientation gives one quarter of the SI speed moment times the physical area. Deduce exact inverse-radius fractions relative to the actual initial stocks and their divergence on small balls even though signed transport vanishes.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 79,346 project declarations across 9,499 modules.
+
+### 29 December 2026 — Prove the SI bulk and weak force estimates on the same smooth pulse as the absorbed gain
+
+Subtract the sharp equilibrium stress, bound the launch-field discrepancy in the smoothed layer and convert the simultaneous phase and electromagnetic estimates to physical units. At fixed width the normalized squared variations of E, B and charged stress and the weak force residual decay as inverse length. One choice of representatives has all these properties and absorbed gain above 16.398 including the full preparation allowance.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 79,434 project declarations across 9,509 modules.
+
+### 29 December 2026 — Measure the heat crossover on the same smooth ten-second pulse
+
+Use the global comparison to read controller, radiation and conversion powers on the actual six-species trajectory. Establish quantitative repair margins and the unique crossover in cumulative heat accounting for all nonnegative angular rates at sufficiently large scale.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 79,495 project declarations across 9,516 modules.
+
+### 29 December 2026 — Charge the actual SI powers and control the helium reserve at every prefix
+
+Read the total released fusion energy from the measured smooth burn and compare it to the full preparation cost in joules. The cumulative energy in the helium channel exceeds the deposition by a strict linear margin throughout the burn. Give absolute errors on arbitrary cuts and relative bounds on cuts with sufficient reference stock.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 79,612 project declarations across 9,524 modules.
+
+### 29 December 2026 — Prove a quantitative size obstruction for a gross electron crossing requirement
+
+The calibrated core electron speeds force a lower bound on the ratio of enclosed volume to area when both signs of thermal crossing count toward the same ten-second cap. In a protected ball the one-percent condition requires a radius of at least 107025907506 metres. This calculation counts repeat crossings and gives no such constraint on net loss.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 79,642 project declarations across 9,528 modules.
+
+### 29 December 2026 — Extend the gross crossing size obstruction to the two marked tori
+
+Estimate three times enclosed volume by radius times chart area using the covering cone, allowing seams and multiple coverage. Under the one-percent cap on all electron crossings, any ball containing either marked torus has radius at least 107025907506 metres. This is a condition on repeated crossings in a homogeneous core.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 79,663 project declarations across 9,533 modules.
+
+### 29 December 2026 — Split the smooth launch into exact angular modes and compute the four jump rates
+
+Separate the dipole, radial, diagonal and mixed quadratic modes by finite rotations. Use their eigenvalues for the regularized angular equation and pass to the limiting angular profile. This supplies the angular part of the small-time argument.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 79,870 project declarations across 9,542 modules.
+
+### 29 December 2026 — Give the smooth pulse a separated collector and a full SI account
+
+Choose the installation in advance, bound its capacity and express the time-slice energy balances with and without the prescribed winding. One solution has the bulk and force estimates, measured gain, controller crossover and reservoir bounds. The gap exceeds ten light-seconds and collection of emitted radiation would require perfect local capture.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 79,919 project declarations across 9,548 modules.
+
+### 29 December 2026 — Derive the quartic electric energy law from a strong launch current derivative
+
+Identify the actual particle launch current as an energy-space curl and prove that holding it stationary fixes the magnetic field, by localization on backward cones. For a current with a strong one-sided L² derivative, the driven field has a quadratic expansion with the exact half coefficient, giving the electric energy coefficient in joules. The current derivative is a separate kinetic question.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 79,991 project declarations across 9,556 modules.
+
+### 29 December 2026 — Control each angular launch mode at zero momentum and at the edge of its support
+
+Finite projections of the smooth compact launch preserve support and regularity. Prove parity, uniform Lipschitz control, and linear vanishing in the momentum radius for all nonconstant angular modes.
+
+The targeted rebuild checked 2 modules with warnings treated as errors. The axiom audit passed for 80,003 project declarations across 9,558 modules.
+
+### 29 December 2026 — Control first exits and source cohorts for the smooth kinetic pulse
+
+Realize the measured number and energy stocks by spatial histories with prescribed births and removals. Give an independent first-exit tolerance for both marked cores and for a family of protected balls. The proof uses the geometric separation and finite travel distance, independently of the gross crossing estimate.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 80,049 project declarations across 9,565 modules.
+
+### 29 December 2026 — Control the regularized Lorentz fields uniformly at the smooth launch
+
+Use the exact stationary comparison and Duhamel localization to control the field change by time times a common current bound. Handle the two regularized readings together using the applied winding field and local convergence of the approximate identity. The short-time L² window is independent of the angular regularization after finitely many terms.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 80,091 project declarations across 9,570 modules.
+
+### 29 December 2026 — Account for electron and helium energy on the smooth pulse including electrical work
+
+Prove the prefix energy decrease for the pair, control its electrical work absolutely and read the crossover on the physical vessel. The capacity times temperature increment of a store that receives all controller heat must exceed 2.95 times the paid preparation energy.
+
+The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 80,212 project declarations across 9,583 modules.
+
+### 29 December 2026 — Prove the angular current derivative despite singular scattering
+
+For the actual smooth launch, the nonscalar modes vanish linearly at zero momentum. Dominate the difference quotients by an integrable inverse square, average over momentum and then pass to the strong spatial L² limit. Parity leaves only the dipole term.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 80,254 project declarations across 9,591 modules.
+
+### 29 December 2026 — Control angular smoothing and the six phase derivatives through launch
+
+The damped linear and quadratic angular modes extend across the momentum origin. Use linear vanishing of each nonscalar piece to bound the spatial and momentum derivatives uniformly, and compact support to pass to the strong limit.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 80,356 project declarations across 9,600 modules.
+
+### 29 December 2026 — Realize thermal trajectories and charge first passages to one-way variation
+
+For each thermal species of the measured pulse obtain a continuous kinetic path law and a Brownian realization. Approximate a spherical crossing by monotone smooth gates and use occupation densities and Fatou to count even a path that just touches the boundary.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 80,402 project declarations across 9,607 modules.
+
+### 29 December 2026 — Bound first exits on the continuous kinetic histories by one-way thermal crossings
+
+For each protected sphere and measurable observation window, control the mass of histories reaching the outside while alive by the actual outward count. One law works on the entire band. At the gross tolerance the bound is half this fraction of the initial active stock.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 80,421 project declarations across 9,614 modules.
+
+### 29 December 2026 — Derive a shape-independent size and energy floor from the gross electron crossing cap
+
+Use the area formula and sharp isoperimetry in Tau Ceti to remove the spherical restriction. A one-percent two-way crossing cap on a protected chart forces more than 5.132 × 10³³ cubic metres and 4.11 × 10³⁹ joules of paid preparation. Read the conditional storage and release floors on the same measured pulse. This argument counts repeated crossings.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 80,486 project declarations across 9,622 modules.
+
+### 29 December 2026 — Compare regularized kinetic evolution with smooth trial profiles
+
+Use the capped quadratic entropy in transported coordinates. Jump averaging dissipates the squared error and yields a short-time bound controlled by the initial discrepancy and the residual on a compact trial profile.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 80,578 project declarations across 9,630 modules.
+
+### 29 December 2026 — Connect a phase expansion to the uncut launch current and electric energy
+
+Use velocity averaging in the Maxwell energy space and close the support in the strong limit to remove the auxiliary velocity cutoff. On the measured pulse a first-order expansion relative to the angular flow gives the current derivative, the second-order Maxwell response and the quartic electric coefficient. The kinetic expansion remains a hypothesis.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 80,645 project declarations across 9,641 modules.
+
+### 29 December 2026 — Control the launch reaction and Lorentz transport in phase space
+
+Lift the bounded reaction source estimate to six species, identify the common source on all approximations and control advection using the uniform local field estimate and derivative bounds.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 80,710 project declarations across 9,648 modules.
+
+### 29 December 2026 — Bound thermal first exits on both magnetic tori and a band of balls with one path law
+
+Use mollified indicators, the total variation bound and the exact one-way isotropic flux. The estimate counts paths with a live interior point followed by an exterior point, including new births. A pure tangency is only included in the spherical bound.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 80,749 project declarations across 9,658 modules.
+
+### 29 December 2026 — Pass short-time bounds on the regularizations to the measured current and fields
+
+Recover time slices against continuous phase tests from the common sampling subsequence. Lower semicontinuity of the squared error preserves the approximation estimate even for an index threshold depending on time. Work with representatives for the current and obtain the field and energy limits without exceptional times.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 80,804 project declarations across 9,668 modules.
+
+### 29 December 2026 — Control the residual against annular tests near the singular momentum origin
+
+Approximate an arbitrary square-integrable phase coefficient by compact twice differentiable functions supported away from the origin. Bound their angular jumps uniformly and establish the residual estimate against the shifted launch profile.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 80,880 project declarations across 9,679 modules.
+
+### 29 December 2026 — Bound the energy carried on thermal first exits from both magnetic cells
+
+Use the electric work identity on the protected part of each continuous kinetic history. For paths that reach the strict exterior, bound the expected escaping kinetic energy by one directional heat integral. Recover thermal counts and energy with a single weak stochastic law per species across both tori and all fitted spheres.
+
+The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 80,931 project declarations across 9,692 modules.
+
+### 29 December 2026 — Use gyromotion to limit first contacts with a magnetic surface
+
+For collisionless histories in a protected collar, differentiate a corrected radial coordinate to cancel the perpendicular velocity. A backward estimate bounds how far from the surface an initial thermal history reaching it could have started. The conditional estimate uses the charge, momentum and magnetic geometry.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 81,043 project declarations across 9,703 modules.
+
+### 29 December 2026 — Prove the fourth-order electric energy law on the smooth kinetic pulse
+
+Close the short-time comparison on the regularized family, then pass to the observed solution. For arbitrary nonnegative scattering coefficients the full current derivative is the velocity moment of the launch reaction, transport and angular terms. Deduce the quadratic Maxwell response and the exact quartic coefficient in joules. Positivity of surface limits is a separate question.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 81,085 project declarations across 9,711 modules.
+
+### 29 December 2026 — Construct controlled magnetic collars of both analytic tori before scaling
+
+Descend constant directions in the analytic parametrization and use normal coordinates to produce a scalar defining function. Bound the layer volume, the Lorentz correction and its derivative, and prove that the normal field vanishes at least linearly in this coordinate. Apply the construction to both tori of the same finite winding.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 81,114 project declarations across 9,719 modules.
+
+### 29 December 2026 — Rule out missed grazing contacts of thermal trajectories at a protected surface
+
+A grazing path spends arbitrarily long in thin boundary layers relative to their thickness. A uniform occupation bound from the kinetic density and Fatou's lemma give zero mass for this event. The endpoint marginals also exclude contacts at removal or at the end of the pulse. Thus the strict-exit and contact readings agree for each fixed torus or sphere.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 81,156 project declarations across 9,729 modules.
+
+### 29 December 2026 — Apply the magnetic contact estimate to the two tori of the same smooth pulse
+
+Choose the collars and their strip constants before choosing the physical size. Bound momentum locally by the protected thermal support, and obtain an inverse-length bound on initial collisionless histories touching either magnetic torus, normalized by its own initial enclosed population.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 81,255 project declarations across 9,738 modules.
+
+### 29 December 2026 — Identify the two scattering coefficients in the electric energy onset
+
+The current derivative is affine in deuteron and electron angular scattering. Its contribution to the fourth-order electric energy coefficient is an explicit quadratic polynomial in those two rates. It is fixed by the launch data, independent of the realized branch and solver cutoffs.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 81,311 project declarations across 9,743 modules.
+
+### 29 December 2026 — Count first boundary hits and their carried energy on the smooth pulse
+
+Use one path law per thermal species for both tori and the fitted spheres. Include contacts that never reach the strict exterior and particles born in the pulse. Each fixed surface has its own null exceptional set.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 81,354 project declarations across 9,749 modules.
+
+### 29 December 2026 — Confine any zero of the quartic energy coefficient to a decreasing line
+
+Exclude vanishing particle current by a compact stress virial argument. Prove both angular coefficients oppose this current and give strictly positive pure and mixed quadratic terms. This gives an early electric energy lower bound at every nonnegative rate pair away from a single decreasing line, for each smooth device.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 81,422 project declarations across 9,760 modules.
+
+### 29 December 2026 — Bound magnetic contacts of all collisionless histories by entries and residence time
+
+Trace back from each contact by a freely chosen fraction of a transit time. Either the particle entered the ensemble inside one magnetic strip or it spent that interval there. Use the positive kinetic source and the time-integrated active marginals to count contacts, including births, from both sides of either torus. The explicit bound is linear in exposure and avoids an exponential in the full transit count. The application to the smooth pulse still uses protected fields.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 81,495 project declarations across 9,768 modules.
+
+### 29 December 2026 — Show fast particles promptly leave sufficiently small launch balls
+
+Use the initial path velocity and Lebesgue differentiation at almost every observer location. The mass of initially fast particles which stay longer than the diameter divided by the speed threshold, with arbitrary positive slack, is little-o of the launch volume. This is a local small-radius obstruction, without a finite-radius threshold.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 81,528 project declarations across 9,772 modules.
+
+### 29 December 2026 — Give orbit widths in metres and isolate a causal lower bound on radius
+
+For a field floor of H tesla on the marked tori, at sufficiently large scale a collisionless path reaching a torus has remained within 0.183/H, 0.225/H or 0.00127/H metres for deuterons, tritons or electrons, respectively. Independently the protected pulse contains a ball of radius 23 light seconds, even with no limit on gross recrossings.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 81,592 project declarations across 9,780 modules.
+
+### 29 December 2026 — Evaluate anisotropic launch velocity moments at the cold edge
+
+Derive the charge-weighted kinetic velocity stress and magnetic forcing for the corrected six-population launch, keeping the full trace correction. The calibrated electron support and total launch pressure give a strict ordering of the two cold-edge response coefficients.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 81,685 project declarations across 9,790 modules.
+
+### 29 December 2026 — Bound pathwise hitting events by the kinetic generator and incoming particles
+
+Use finite sets of observation times and the martingale law along the full particle lifetime. Pass to all times and to a twice continuously differentiable scalar function of any admissible test by polynomial approximation of its second derivative. The quadratic variation term is integrable by the test algebra, with no upper bound on the angular frequency.
+
+The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 81,732 project declarations across 9,803 modules.
+
+### 29 December 2026 — Build a smooth stochastic contact test and compute its magnetic cancellation
+
+Choose smooth normal coordinates and a localized Lorentz correction for each torus. The square of the corrected coordinate plus a cutoff penalty is a single admissible kinetic test. Its small sublevel contains contacts and lies inside a thin strip under the local momentum bound. The exact drift retains angular diffusion and allows a nonzero electric field and a changing magnetic field.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 81,809 project declarations across 9,812 modules.
+
+### 29 December 2026 — Derive a rate-independent transverse test for a vanishing electric response
+
+On every part of the launch where the gate is inactive, project the current slope perpendicular to the magnetic current. Both angular scattering terms cancel. The resulting necessary condition for a zero energy coefficient is expressed in terms of velocity stress and magnetic forcing.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 81,907 project declarations across 9,822 modules.
+
+### 29 December 2026 — Prove a uniform inactive band for the outer launch layer
+
+Bound the electron population directly from the launch distributions. For a sufficiently small outer occupancy all six reaction terms vanish at launch. The threshold for a fixed family is independent of smoothing width, device size, angular rates and solver momentum cutoff.
+
+The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 81,912 project declarations across 9,825 modules.
+
+### 29 December 2026 — Localize the kinetic path inequality to the transition of a smooth detector
+
+Apply a twice differentiable decreasing cutoff to any scalar kinetic test. A trajectory entering the small sublevel is counted once, using only the incoming measure and the generator and angular variation between two levels.
+
+The targeted rebuild checked 6 modules with warnings treated as errors. The axiom audit passed for 81,973 project declarations across 9,831 modules.
+
+### 29 December 2026 — Integrate singular angular diffusion costs against the protected phase density
+
+Compute local occupation with the measured phase profile. The inverse momentum and inverse squared momentum factors arising in the angular variation and drift are integrable in three dimensions. The resulting coefficients are independent of the size of the device.
+
+The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 82,029 project declarations across 9,838 modules.
+
+### 29 December 2026 — Control first magnetic contacts with inverse-cube angular diffusion
+
+For every nonnegative scattering rate, count all kinetic histories that touch a marked torus from either side during their active lifetime, including positive sources. Localize the stochastic estimate to one magnetic strip. Use the exact angular quadratic variation and two finite inverse-momentum moments, without damping the singular rate. This estimate assumes protected fields on the collar.
+
+The targeted rebuild checked 10 modules with warnings treated as errors. The axiom audit passed for 82,095 project declarations across 9,848 modules.
+
+### 29 December 2026 — Control the outer gas fraction beyond a supporting plane
+
+Beyond a suitable plane in any fixed direction the smoothed gas fraction takes arbitrarily small positive values and its full gradient is bounded by twice its inward directional derivative. This uses only a bounded nonempty open launch region and the radial smoothing kernel.
+
+The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 82,116 project declarations across 9,852 modules.
+
+### 29 December 2026 — Normalize the angular scattering coefficient up to the vacuum edge
+
+For arbitrary nonnegative rates the singular coefficient has a reciprocal given by a smooth positive factor times a fixed power of the cold scale. Its logarithmic slope in gas fraction, and the corresponding slope of the magnetic weight, tend to zero.
+
+The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 82,212 project declarations across 9,860 modules.
+
+### 29 December 2026 — Bound the moving-field contribution to a first-contact estimate
+
+On any compact collar the electric field and the magnetic deviation from a reference field contribute via the integral of the local number density against their force envelope. Control this integral by two space-time L² norms using the kinetic system, without assuming pointwise electromagnetic error bounds.
+
+The targeted rebuild checked 11 modules with warnings treated as errors. The axiom audit passed for 82,296 project declarations across 9,871 modules.
+
+### 29 December 2026 — Separate projected velocity stress from magnetic forcing near vacuum
+
+For each unit direction the projected stress difference in a sufficiently dilute launch layer is bounded below by 0.000432 times the gas fraction. Both rows extend through vacuum as compactly supported C¹ fields with norm bounded by a constant times the fraction.
+
+The targeted rebuild checked 13 modules with warnings treated as errors. The axiom audit passed for 82,326 project declarations across 9,884 modules.
+
+### 29 December 2026 — Reduce vanishing electric acceleration to a weighted divergence identity
+
+Convert a vanishing projected electric coefficient in the cold band into a weighted difference of divergences equal to a component of a compact divergence-free current. This uses the launch pressure equation and works for every nonnegative pair of angular scattering parameters.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 82,342 project declarations across 9,889 modules.
+
+### 29 December 2026 — Bound magnetic contacts in moving fields without a protected collar
+
+For any kinetic process in the chamber, count arrivals into a narrow shell, angular and geometric costs in the shell and the electromagnetic discrepancy from the tangent reference field. The estimate uses only local cap information in its integral form, or the chamber momentum bound in the L² form.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 82,365 project declarations across 9,894 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.

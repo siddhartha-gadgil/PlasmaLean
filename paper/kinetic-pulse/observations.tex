@@ -474,40 +474,108 @@ weight define the absolute kinetic flux integral
  G_{i,w}=\int_{\mathbb T^2}\int_0^{10}\int
    w(p)|V_i(p)\cdot n_Z(q)|\,\dd\mu_{i,t}(p)\,\dd t\,\dd q .
 \end{equation}
-Take $w=1$ for particles and $w=jK_i$ for energy. Radial
-symmetry gives a useful check on this formula. At each radius
-the average absolute cosine with a fixed normal is $1/2$.
-Thus, writing $U$ for the cell inside the surface,
+Take $w=1$ for particles and $w=jK_i$ for energy. Denote the
+two one-way counts by $G_{i,w}^\pm$, with the absolute value
+replaced by $(\pm V_i\cdot n_Z)_+$. At every radius the
+spherical average of the positive part of a direction cosine
+is $1/4$. Thus for a radial weight, writing $U$ for the cell,
 \begin{equation}\label{eq:area}
- G_{i,w}=\tfrac12|\pa U|\int_0^{10}\int w|V_i|\,\dd\mu_{i,t}\,\dd t .
+ G_{i,w}^+=G_{i,w}^-=\tfrac12G_{i,w}
+ =\tfrac14|\pa U|\int_0^{10}\int w|V_i|\,\dd\mu_{i,t}\,\dd t .
 \end{equation}
-The integral is independent of $\ell$. For the fuels and
-electrons it is strictly positive for $w=1$, since the
-distributions give positive mass away from zero at launch and
-are weakly continuous. The area scales as $\ell^2$ and the initial
-inventories as $\ell^3$. This proves the absolute number assertion
-of Theorem~\ref{thm:main} and
+The identity holds with any measurable subset of the time
+interval on both sides. The integral is independent of $\ell$.
+It is positive over the pulse for each fuel and the electrons
+with $w=1$ or $jK_i$, by weak continuity and positive mass
+away from zero at launch. Area scales as $\ell^2$ and initial
+inventory as $\ell^3$. This proves the crossing assertion of
+Theorem~\ref{thm:main} and
 $\sum_{\mathcal I_h}G_{i,jK_i}/M_e(0,U)=C_H/\ell$.
-The small ratios are a finite-flight, large-volume effect.
-No bound on a guiding-centre drift has been used.
 
-There is a sharp difference between \eqref{eq:net} and
-\eqref{eq:area}. Insert a concentric ball sweep in a small
-neighbourhood strictly inside $\ell Z_1$ before continuing the
-construction of \eqref{eq:cuts}. For balls of physical radius
-$h$ the ratio $|\pa U|/|U|$ is $3/h$. Thus all three absolute
-number ratios are unbounded as the labels tend to zero, even
-though all three signed fluxes vanish identically there.
+The same calculation holds on every sphere with closed ball
+inside $\ell Z_1$. For a physical radius $h$, divide by the
+initial count in the ball. Each directional number ratio is the
+integral in \eqref{eq:area} times $3/(4h\,n_{i,0})$, where
+$n_{D,0}=n_{T,0}=n_*/2$ and $n_{e,0}=n_*$. For thermal joules
+per initial electron sum the energy integrals over $\mathcal I_h$
+and use $n_{e,0}$. The bounds are uniform in the centre and
+$O(\ell^{-1})$ when $h/\ell$ is bounded below. At fixed machine
+size all these ratios diverge as $h\downarrow0$, even though
+the signed fluxes vanish. A concentric sweep can be included
+in \eqref{eq:cuts}.
 
-Repeated crossings and a first exit give different counts.
-Any path of speed at most $c_0$ which starts inside $U$ and
-leaves by ten seconds starts within $10c_0$ of $\pa U$.
-On either marked cell the initial distribution in space is
-uniform. Hence the fraction of the initial inventory exposed to
-a first exit is at most the relative volume of this inner layer,
-$O(\ell^{-1})$ by the tube calculation. This last inference
-applies to any path law with such speeds and initial counts.
-The proof of the flux formulas requires no choice of paths.
+\lead{A size constraint independent of shape.}
+The two electron components $M_-,M_+$ have $|p|$ bounded by
+$121,190$ respectively, by $|p|^2=K_e(2m_e+K_e)$ and their
+$14,34$ keV cutoffs. Since $2U_e=|p||v_e|$, their mean speeds
+in units of $c_0$ are at least $26/121,62/190$. The hot fraction
+$(u-13)/18$ exceeds $3.74/18$ by \eqref{eq:urange}, so the
+electron mean speed exceeds $0.238c_0$ throughout the pulse.
+Write $d_*=(10\,\mathrm s)\,0.238c_0/2=356\,753\,025.02\ \mathrm m$.
+If both directions together contribute at most a fraction
+$\xi$ of the initial stock in $U$, then \eqref{eq:area} gives
+$d_*|\pa U|\le\xi|U|$. Hence
+\begin{equation}\label{eq:crossvolume}
+ 36\pi d_*^3\le \xi^3 |U|,
+ \qquad 3d_*\le \xi h
+ \quad\text{if $\pa U$ fits in a ball of radius $h$}.
+\end{equation}
+Indeed $36\pi|U|^2\le|\pa U|^3$ by the isoperimetric
+inequality. Integrating the divergence of $X$ minus the
+centre gives $3|U|\le h|\pa U|$. The constants in these
+two geometric inequalities are attained by a ball.
+
+The optional test $\xi=0.01$ on \emph{one} marked torus
+or one interior ball thus forces
+\[
+ h\ge107\,025\,907\,506\ \mathrm m,\qquad
+ |U|>5.132\times10^{33}\ \mathrm{m^3},\qquad
+ 50 j N>4.11\times10^{39}\ \mathrm J .
+\]
+Here $N\ge n_*|U|$. Even exact cancellation of signed
+particle flux leaves this cost. The bound uses the
+prescribed isotropic spectra and counts every crossing.
+It places no lower bound on losses or on the number of
+distinct particles that leave.
+
+\lead{First exits.}
+A path of speed at most $c_0$ starting inside $U$ and
+leaving by ten seconds starts within $10c_0$ of $\pa U$.
+On either marked cell this bounds the exposed fraction of a
+uniform initial population by $O(\ell^{-1})$. It also applies
+to any later cohort born uniformly within the cell.
+
+For a ball $U$ of radius $h$ with closure in the undisturbed
+core, one can charge exits directly to the outward flux.
+Take a measure $\mathsf P_i$ on particle histories of thermal
+species $i$. Require an interval of activity for each history,
+continuous momentum and $\dot X=V_i(p)$ during activity, and
+the actual phase measure as its active marginal at each time.
+For measurable $T\subset[0,10]$ let $A_T$ consist of histories
+with an active subinterval $[a,b]\subset T$ on which
+$X(a)\in U$ and $X(b)\notin U$. Then, using outer measure,
+\begin{equation}\label{eq:exitflux}
+ \mathsf P_i^*(A_T)\le G_{i,1}^+(T)=\tfrac12 G_{i,1}(T).
+\end{equation}
+Indeed take smooth nondecreasing radial functions $\chi_n(r)$
+zero for $r\le h-1/n$ and one from $h$ onwards. On $A_T$,
+for large $n$, the integral of
+$\chi_n'(r)(\dot r)_+$ over the active part of $T$ is at least
+one. Here $r$ measures distance from the centre. Integrating
+over histories and using the marginal condition and isotropy
+gives the bound
+\[
+ \int_0^h 4\pi r^2\chi_n'(r)\,\dd r\,
+ \frac14\int_T\int |V_i|\,\dd\mu_{i,t}\,\dd t
+ \le G_{i,1}^+(T) .
+\]
+Fatou's lemma proves \eqref{eq:exitflux}, including contacts
+with the boundary. Each history is counted once, even if it
+was born or entered during the pulse.
+
+For the smooth launch we return in Section~\ref{sec:contacts}
+to the actual path laws, including the corresponding bound on
+both tori and on the energy carried out.
 
 \subsection{Particle and heat inventories}
 
@@ -660,3 +728,48 @@ cumulative signals. The difference need not be the instantaneous
 kinetic inventory of fast helium. The birth energy is distributed
 over momenta, and the ions can exchange energy with the electric
 field in the layers.
+
+\begin{corollary}[Burn fraction for either launch]\label{cor:burnwindow}
+Fix the coefficients and put
+$\omega_A=|A|/(|A|+0.9|O\setminus A|)$. For all sufficiently
+large devices in Theorem~\ref{thm:main} or Theorem~\ref{thm:matched},
+the fraction of the original fuel ions consumed satisfies
+\begin{equation}\label{eq:burnwindow}
+ 0.1035\omega_A+0.0932(1-\omega_A)
+ <\frac{2\mathcal N(10)}{N}
+ <0.1154\omega_A+0.1050(1-\omega_A).
+\end{equation}
+In particular $16.39<17589\,\mathcal N(10)/(50N)<20.30$.
+The instantaneous source per initial electron satisfies
+\begin{equation}\label{eq:devicebirth}
+ \frac{n_*}{N}\int_{\ell W}\theta R\,\dd X
+ =\omega_A r_1(t)+(1-\omega_A)r_{0.9}(t)+O(\ell^{-1})
+\end{equation}
+uniformly on $[0,10]$, where $r_\eta$ is the homogeneous
+rate at density $\eta$ bounded in \eqref{eq:ratewindow}.
+\end{corollary}
+\begin{proof}
+In a homogeneous region the consumed fraction is $2b(t)$
+in the notation of Lemma~\ref{lem:clock}. Integrating
+\eqref{eq:ratewindow} bounds $2b(10)$ between
+\[
+ \frac{\zeta\cdot2.549(1-\e^{-0.43})}{2\cdot0.043}
+ \quad\text{and}\quad
+ \frac{5\zeta\cdot2.607}{1+5\zeta\cdot2.607}.
+\]
+For $\zeta=0.01,0.009$ these bounds lie inside
+$[0.10358,0.115319]$ and $[0.093222,0.104998]$, respectively.
+Weight the regions by their reference electron counts. The
+layer estimate above and the measurement argument in
+Theorem~\ref{thm:matched} change the integrated rate on
+each slice and the initial count by at most $O(\ell^2)$
+on totals of order $\ell^3$. This proves \eqref{eq:devicebirth}.
+On integrating over any $[s,t]\subset[0,10]$, the resulting
+error in $(\mathcal N(t)-\mathcal N(s))/N$ is $O((t-s)/\ell)$.
+For example, take $\ell$ large enough that the absolute error
+in \eqref{eq:devicebirth} is at most $4\times10^{-8}\,{\rm s}^{-1}$.
+The error in the ten-second fraction is then at most
+$8\times10^{-7}$, within both margins in \eqref{eq:burnwindow}.
+Both preparations have $N/2$ ions of each fuel and each
+event consumes one of each, even in the transition layers.
+\end{proof}
