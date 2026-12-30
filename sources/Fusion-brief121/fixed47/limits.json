@@ -1,0 +1,31 @@
+{
+  "version":"STELLARATOR-1.0-20261227",
+  "units":"SI except as marked. All upper and lower bounds on the candidate must include errors. Use exact decimals.",
+  "P":{"max_abs_net_plasma_A":100000, "design_requires_strict_current_clearance":true, "all_meridians":true, "transform_frame":"laboratory R,Z, increasing toroidal angle, continuous lift"},
+  "Q":{"seconds":20, "fuel":["DT"], "strict_positive_gross_margin":true},
+  "R":{"seconds":120, "fuel":["H","D","DT"], "central_m3":"0.50", "lab_cut_keV":120, "J_per_keV":"1.602176634e-16","reference_floor_keV_s_m3":"1.53e21", "multiplier":2},
+  "fixed_build":{
+    "topology":"ground-supported external stellarator", "design_periods":5, "nonplanar_groups":5, "planar_groups":2, "coils_per_main_group":10, "nonplanar_turns":108, "planar_turns":36, "trim_turns":[48,48,48,48,72], "divertor_control_coils":10, "control_turns":8, "main_conductor":"NbTi, helium, 16 mm square jacket", "PFC":"CFC/CuCrZr targets, graphite-armored baffles and shields, water", "RF_Hz":140000000000, "DC_hold":true, "transformer":false, "internal_free_body":false,"neutral_beam":false
+  },
+  "upper":{
+    "mean_axis_radius_m":"5.5","core_diameter_m":16,"core_height_m":5,
+    "max_abs_nonplanar_A":13470,"max_abs_planar_A":5000,"max_abs_trim_A":1100,"max_abs_divertor_A":2000,"max_abs_main_supply_V":30,
+    "coil_axis_max_T":"2.62","main_winding_max_T":6,"quench_hotspot_K":130,
+    "target_centre_W_m2":3500000,"target_end_top_W_m2":2000000,"target_end_side_W_m2":1000000,"baffle_W_m2":200000,"shield_W_m2":120000,"panel_W_m2":80000,
+    "target_element_W":100000,"water_delta_K":40,"target_water_drop_Pa":1200000,"other_water_drop_Pa":800000,
+    "T_torus_panels_g":10,"processed_bar_L_24h_at300K":80,
+    "gyrotron_count":9, "unit_mirror_W":1000000,"summed_command_W":4900000,"mirror_full_pulse_J":1800000000,
+    "gas_channels":11,"fuel_molecules_s":"1e21","neon_atoms_s":"1e19","valve_backing_abs_Pa":150000,
+    "RF_updates_Hz":1000,"gas_updates_Hz":100,"pellet_injectors":1
+  },
+  "lower":{
+    "min_current_sharing_margin_K":1, "bare_nonplanar_rows_mm":144,"bare_nonplanar_columns_mm":192,"bare_planar_rows_mm":96,"bare_planar_columns_mm":96
+  },
+  "pellets":{"fuel":["H","D"],"diameter_mm":[2,3],"length_mm":[2,3],"velocity_m_s":[400,600],"min_spacing_s":"0.250","trigger":"programmed","propellant":"He"},
+  "cooling_reference":{"target_C":30,"other_C":35,"target_Pa":2800000,"other_Pa":2000000,"target_m_s":[8,10],"baffles_shields_m_s":6,"panels_m_s":2},
+  "minimum_challenges":{
+    "fabrication_mm":5,"placement_pin_mm":"1.5","survey_pins_per_coil":3,"main_ripple_fraction_of_limit":"0.001","thermal_density_fraction":"0.01","thermal_temperature_fraction":"0.01","sensor_combined_fraction_span":"0.01","fuel_delivery_fraction":"0.05","heat_delivery_fraction":"0.05","divertor_valve_ms":10,"radiation_response_ms":25,"main_gas_ms":100,"RF_recovery_ms":100,
+    "one_scheduled_pellet_missed_if_used":true,"any_one_active_gyrotron_lost_at_any_time":true,"no_restart_credit":true,"simultaneous_feasible_combinations":true
+  },
+  "evidence":["geometry_and_build","electrical_and_transform","plasma_and_distribution","initial_preparation_and_shutdown","charges_currents_and_stress","joint_input_uncertainty","physical_operators_and_data","fields_and_wave_access","edge_sheath_and_material","nuclear_safety_and_stocks","thermal_and_mechanical","causal_policy_and_fault_protection","perturbed_evolution_and_continuation","calibrated_time_and_errors","full_energy_and_particle_ledgers","route_specific_score_and_comparator"]
+}

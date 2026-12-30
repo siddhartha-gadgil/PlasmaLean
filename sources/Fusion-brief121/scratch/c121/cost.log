@@ -1,0 +1,15 @@
+Width m 1e-5 rate lower 1126034392752571393196552062153 N lower 22447444681812636478
+20 s, exposure s (approx) 1.8000515908268391e-06 stress > 2565364 Pa or effective jump < 9851 microT (distinct tests)
+120 s, exposure s (approx) 1.6771246172895259e-06 stress > 3723258 Pa or effective jump < 7550 microT (distinct tests)
+Width m 1e-4 rate lower 1126034392752571393196552 N lower 2244744468181263647
+20 s, exposure s (approx) 1.8000515908268393 stress > 161863 Pa or effective jump < 70894 microT (distinct tests)
+120 s, exposure s (approx) 1.677124617289526 stress > 234921 Pa or effective jump < 54332 microT (distinct tests)
+Width m .001 rate lower 1126034392752571393 N lower 224474446818126364
+20 s, exposure s (approx) 1800051.5908268392 stress > 10212 Pa or effective jump < 510213 microT (distinct tests)
+120 s, exposure s (approx) 1677124.617289526 stress > 14822 Pa or effective jump < 391019 microT (distinct tests)
+Width m .01 rate lower 1126034392752 N lower 22447444681812636
+20 s, exposure s (approx) 1800051590826.839 stress > 644 Pa or effective jump < 3671923 microT (distinct tests)
+120 s, exposure s (approx) 1677124617289.526 stress > 935 Pa or effective jump < 2814107 microT (distinct tests)
+width must exceed 149 micrometres at T 20
+width must exceed 203 micrometres at T 120
+Passed exact exposure checks

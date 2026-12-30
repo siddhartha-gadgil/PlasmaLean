@@ -1,0 +1,34 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=21mm,bottom=20mm,left=21mm,right=21mm,headheight=15pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,longtable,array,enumitem,fancyhdr,titlesec,xcolor}
+\setmainfont{P052}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.80]
+\definecolor{ink}{HTML}{162F44}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{sub}{HTML}{486278}
+\definecolor{hair}{HTML}{B8CCD4}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea,pdftitle={The fixed stellarator problem | Version 1.0}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}STELLARATOR\quad /\quad RESEARCH STANDARD\quad 1.0}
+\fancyhead[R]{\sffamily\footnotesize\color{sub}PRIVATE\qquad 27 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{sub}One discharge \enspace / \enspace Common physics and hardware \enspace / \enspace Continuous margins}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}\vskip 5pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont}{\color{sea}\thesection\quad}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries\fontsize{12.1}{14}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{5pt}{9pt}
+\titlespacing{\subsection}{0pt}{6pt}{2pt}
+\setcounter{secnumdepth}{1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .2pt minus .5pt}
+\setlist[itemize]{leftmargin=14pt,topsep=2pt,itemsep=5pt,parsep=1pt,label={\color{sea}\small\textbullet}}
+\newcommand{\tightlist}{}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\begin{document}
+\color{ink}
+\fontsize{10.7}{14.0}\selectfont

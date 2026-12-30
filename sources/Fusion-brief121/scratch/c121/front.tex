@@ -1,0 +1,365 @@
+\newcommand{\topic}[2]{\clearpage{\sffamily\bfseries\color{sea}\footnotesize #1\par}\section*{#2}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\key}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\source}[4]{\par\hangindent=25pt\noindent\makebox[25pt][l]{\href{#2}{\bfseries\sffamily #1}}\href{#2}{\textbf{#3}} #4\par}
+\newcommand{\ft}[1]{{\color{sub}\sffamily\small #1\par}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\ke}{j_{\rm keV}}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{rust}{HTML}{A24725}
+\setlength{\tabcolsep}{5pt}
+\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{empty}
+{\sffamily\bfseries\footnotesize\color{sea}FUSION RESEARCH\hfill PRIVATE\quad / \quad 30 DECEMBER 2026\par}
+\vspace{7mm}
+{\sffamily\bfseries\fontsize{29}{34}\selectfont A compact stellarator\\[2pt] for one continuous discharge\par}
+\vspace{1mm}
+{\sffamily\large\color{sub}Physical equations, engineering limits and research results\par}
+\vspace{4mm}
+\boxtext{\key{Both operating tests remain open.} The project has constructed finite gases with magnetic support at launch and proved restrictions on their later behavior. We have yet to demonstrate either complete discharge or rule out both for all admissible designs.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ink] (0,0) rectangle (8.05,2.85);
+\fill[sea] (8.25,0) rectangle (16.3,2.85);
+\foreach \x/\a/\b/\c in {0/Q/20 seconds/D--T gain,8.25/R/120 seconds/Triple product}{
+\node[anchor=west,font=\sffamily\bfseries\small,text=white] at (\x+.38,2.35) {\a\quad / \quad\c};
+\node[anchor=west,font=\sffamily\bfseries\LARGE,text=white] at (\x+.38,1.5) {\b};}
+\node[anchor=west,text=white] at (.38,.58) {$\inf_t(P_{\rm fus}-P_{\rm in})>0$};
+\node[anchor=west,text=white] at (8.63,.58) {$b_c W\ge L P_{\rm loss},\quad P_{\rm loss}>0$};
+\end{tikzpicture}
+\end{center}
+\key{Either route must also pass P.} The same prepared machine, gas, field, wall, diagnostics and causal controller must survive the whole interval. A gain result alone says nothing about net electricity. The provisional $L$ is $3.06\times10^{21}$ keV s m$^{-3}$ and can increase.
+
+\sub{What the new manuscript changes}
+Gadgil and Pingali use two pressure jumps and a close conducting wall to obtain an ideal energy minimum. Their construction suggests a way to keep magnetic support when both currents are spread over finite layers. Our analysis gives a price for doing this. With a fixed nonzero magnetic jump and bounded stress, the initial reference collision entropy production grows at least as the inverse sixth power of thickness. A constructed family attains this order. Opposing currents cannot cancel this cost.
+
+\sub{Reading guide}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{24mm}p{133mm}@{}}
+\toprule
+\key{R2--R4} & How to test a design, established comparisons and failed approaches\\
+\key{R5--R9} & Assessment of the supplied paper, new construction, stability and collision bounds\\
+\key{R10--R12} & Source map for physical laws, hardware, operating data and project choices\\
+\key{1--15} & Complete fixed standard, version 1.0, with equations and numerical limits\\
+\key{A1--A5} & Required application rules for uncertainties, accounting and continuous time\\
+\bottomrule
+\end{tabular}
+
+\ft{Prepared as a standalone research handoff. The controlling brief is dated 21 December 2026. The standard and its application audit were frozen on 27 December. Report R1--R12 summarizes work through research cycle 121.}
+
+
+\topic{01\quad / \quad DECISION RULE}{One history must satisfy every constraint}
+
+\sub{What a solution has to deliver}
+Choose a built configuration, a reachable preparation, a time window, one route and a causal policy $\pi$ before uncertainty is realized. Denote all these choices by $d$. For robust design, the normal uncertainty set $\mathcal U(d)$ must be physically justified, nonempty and cover all mandatory tests. For every $u\in\mathcal U(d)$, require existence through the interval and success for every admissible solution branch $x$. Write $\mathcal H(d,u)$ for the coupled trajectories. The mathematical target includes
+\[
+ \exists d\;\;\forall u\in\mathcal U(d)\quad
+ \mathcal H(d,u)\ne\varnothing,\qquad
+ \forall x\in\mathcal H(d,u)\quad P(x)\ \land\ \mathrm{route}_d(x)\ \land\ \mathrm{limits}(x).
+\]
+Add fault protection and safe shutdown. A record of a realized discharge has to identify the actual history. A universal negative answer to the original brief would have to exclude both routes across the broader physical class. The compact project adds restrictions that cannot establish that stronger conclusion alone.
+
+\sub{P \quad Magnetic support and current}
+Require a continuous magnetic field, a finite transition to exhaust, bounded volume currents, finite physical windings and no transformer drive. Reconstruct the closed circuits including leads and returns. Their field alone must have a regular elliptic axis with monotone traversal and a continuously lifted, nonzero rotation number in laboratory $(R,Z)$ at increasing azimuth. Keep the sign across errors and times. At every complete plasma meridian and time,
+\[
+ \left|\int_{S_\phi}j_p\cdot n_\phi\,dA\right|\le100\,000\ {\rm A}.
+\]
+Report interior, unsigned, peak, displacement and metal currents separately. A design needs a positive margin after errors. A cancellation at the edge can conceal large counterflows.
+
+\sub{Q \quad The 20 s route}
+Count each D--T nuclear mass defect once, including the neutron share. Debit forward launched power, energetic supplies, diagnostic input and all other positive external contributions at declared surfaces, including stored energy of external origin when chargeable. Declare preparation, absorption, replacement, drawdown and shutdown separately. The minimum net plasma power must be strictly positive even during a trip. See pp. 4--6 and A2.
+
+\sub{R \quad The 120 s route}
+Use the time-dependent global charged kinetic stock $W$, including flow and fast energy. Credit only evidenced thermal main fuel ions in the fixed $0.50$ m$^3$ laboratory tube. Subtract local species flow and exclude ions above 120 keV from that central credit. Apply the gross transfer signs on p. 6 with A2. Require both inequalities on R1 continuously with
+\[
+ L=2\max(1.53\times10^{21},\Pi_{\rm best})\quad {\rm keV\,s\,m^{-3}}.
+\]
+Recheck comparable earlier discharges, including short peaks. Hydrogen, deuterium or D--T can qualify. No reset of gas, wall, actuator memory or diagnostic clock is allowed. The 60 s gain extension is a stretch goal.
+
+\topic{02\quad / \quad STATUS BEFORE THE NEW PAPER}{What has been achieved on each history}
+\ft{These are project calculations. Each row has its own assumptions. A result from one configuration cannot fill an unproved requirement of another. The italic identifiers refer to the private proof records.}
+\sub{A compact field with finite turns}
+In a family centered on a 5 m circle, the integrated field of 6,120 modeled principal turns is below 5.60 T throughout space under the specified two error models. On the paired perturbation branch the coil model has a regular elliptic axis, a lifted transform between 0.207 and 0.430 and axis field below 2.62 T. Opposite perturbations of paired turns can be as large as 0.14 mm with derivative restrictions. Both results use particular current boxes and a radial volume model of the cable.
+
+The 6 T installed ceiling concerns the total field. The remaining circuits, supports, actual cable distribution, plasma response and independent errors are unresolved. The paired estimate does not cover all 5 mm contour errors. \emph{Geometry104 §§1--12 and Axis104 §§1--3.}
+
+\sub{A finite launch that balances the magnetic force pointwise}
+A different 5,400-turn comparison couples the self-field, particle stress, current and collision rates. Initially $\divg\Pi_p=j_p\times B$ and the signed complete meridian current lies between $-17\,410$ and $-17\,400$ A. In the core the current derivative vanishes and the stress derivative is spatially constant. The two launches below are distinct.
+\begin{center}
+\begin{tabular}{@{}p{18mm}p{68mm}p{67mm}@{}}
+\toprule
+\key{Gas}&\key{At launch in the model}&\key{Missing evidence}\\
+\midrule
+D--T & Fitted release in the sample exceeds 3,000 W. Its derivative exceeds 200 W/s. & Physical pair and nuclear law, all external input and sustained overlap.\\[3pt]
+H & Trial proton pressure exceeds 14,300 Pa and rises faster than 1,000 Pa/s. Model loss is 54--56 W against a provisional allowance above 695 W. & Physical thermal attribution, radiation, neutral and wall losses, and persistence for 120 s.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Electron cooling feeds the initial increases. The strict signs persist for a positive interval whose duration has no useful numerical lower bound. The local inverse can change a finite list of rates modulo the collision invariants with moment-preserving electron corrections after small ion adjustments. Repeating that operation in time would require a real actuator and payment. \emph{Inverse120 §§1--6, Heating120 §§1--6, Local120 §§1--9, Geometry91 and Geometry93.}
+
+\sub{What exists for 20 s and 120 s}
+There are finite reacting comparison gases with renormalized evolutions, moving edges, ordered reference collisions, products, material stocks and field response through both clocks. Local momentum and work balances retain a shared stress defect. The comparison uses isotropic center-of-momentum emission and extends a neutron D--D fit from 4,900 to 5,000 keV. Residual energy, diffusion and stress and the physical data still matter. Existence supplies no continuous performance margin. \emph{Construction116 §§1--8, Continuation116, Phase117, Defect117 and the viscosity argument.}
+
+\topic{03\quad / \quad WHAT ELIMINATES A DESIGN}{Bounds that change the search}
+\sub{An inventory test independent of the controller}
+Let $a=b_c/L$ and $A(s,t)=\int_s^t a(r)\,dr$. Every R trajectory satisfies $\dot W+aW\ge P_{\rm src}$. On every subinterval it follows that
+\[
+ W(t)\ \ge\ e^{-A(s,t)}W(s)+\int_s^t e^{-A(r,t)}P_{\rm src}(r)\,dr .
+\]
+The rest-frame trace is at most the laboratory trace, and $p\cdot v=K(1+1/\gamma)\le2K$. Consequently $3\ke V_c b_c\le2W$, where $\ke=1.602176634\,10^{-16}$ J/keV. At the provisional floor, with power in MW and stock in MJ,
+\[
+ 0<P_{\rm loss}\le W^2/0.367699537503 .
+\]
+For example, $W\le1$ MJ through 120 s forces mean source below 2.729 MW even allowing storage from zero. This is a rejection test. It grants no retention. \emph{Brief §08 and standard p. 13.}
+
+\sub{Three ways to obtain a misleading duration}
+\key{Supply from outside the model.} Open interior comparisons sustain fitted D--T release above 1.07 or 5.23 MW over 20 s, or trial H--D gross event loss below 1,270 W for 120 s. Matching the respective outer traces requires opposing electron flows exceeding 370, 2,500 or 1,500 TW in each direction. These are one-way kinetic powers. Counting them as net plant power would be wrong. No matching exterior is known. \emph{Construction115, Continuation115, Support115.}
+
+\key{Reusing a short sign.} One separate finite-gas comparison at 550 keV guarantees fitted D--T release above 1.297 MW for 10 ns, starting with over 666 MJ. A different moving estimate exceeds 2.49 MW through 19 ns on another gas with over 1.074 GJ and missing launch support. A lower on release does not control input. These clocks cannot be concatenated. \emph{Gain116 and Construction117.}
+
+\key{Treating a continuation criterion as a time estimate.} For the smooth forward comparison, use $s=ct$ in fixed scales, $m_j=\sum_i\int\gamma^j F_i\,du$ in $u=p/(m_ic)$, and $U\ge1$ the running phase peak including charged marks. For every shorter interval the analysis gives
+\[
+ D=1+\sup_{|\dot\xi|\le1}\int_0^b [1+\min(m_0^{.84},m_{-1/8}^{.88})](s,\xi(s))\,ds,\qquad
+ \sup_{s\le b,i}\|\gamma^4 F_i\|_\infty\le C(DU^2)^{405}.
+\]
+This is a conditional continuation tool for regular solutions with the specified extension data. The path integral, peak, constants and physical remainders have no useful operating bounds yet. \emph{Bkm109 §2 and Duration120 §§1--8.}
+
+\sub{Geometry can reject a whole class before a profile search}
+For regular nested static scalar equilibria in straight angles, bounded conserved current requires $p'(s)\widehat G_{mn}(s)=0$ at $m\iota(s)=n$, $m\ne0$, where $G$ is the volume Jacobian. A nonzero resonant numerator rules out that reconstruction. Irrational transform still leaves Ampère's equation and the normal force balance. Changing the stress changes the test. \emph{Brief §§02, 04 and 12.}
+
+\boxtext{\key{Design priority.} Vary geometry, the actual turn paths, the kinetic preparation, layer width and permitted policy in the same search. Keep signed forces, transport, reaction overlap and the error of the collision and wall laws in that same evolution.}
+
+
+\topic{04\quad / \quad SUPPLIED MANUSCRIPT}{What the finite-coil construction gives us}
+\ft{S. Gadgil and V. P. Pingali, \emph{A stellarator model with finite coils and an ideal energy minimum}, supplied working draft, 50 pages. Page references on R5--R7 refer to this copy. The authors flag pending review. Their discussion of formal verification in §7 has not been independently replayed here.}
+
+\sub{What Theorem 1.1 actually constructs}
+For fixed pressures $p>q>0$, the authors construct a core, annulus and exterior with pressures $p,q,0$. The magnetic field is curl-free between two interfaces. Opposite meridional circulations permit the two tangent traces on each interface to be independent everywhere. A finite set of circular windings of positive thickness approximates the analytic reference and a correction restores the equations. Two nested analytic tori have irrational transform of magnitude at least $1/3$ in the \emph{total} core field. See pp. 4--6, Theorem 2.1 and Proposition 3.8, pp. 20--21.
+
+A thin annulus and sufficiently close fixed conducting wall yield a coercive estimate on interface heights (Proposition 4.6, p. 28). Theorem 5.1 (p. 31) gives an ideal energy minimum for small normal graphs with transport constraints and adiabatic exponent $\gamma>1$. Theorem 6.6 (p. 41) treats the unforced linearized evolution for $\gamma>0$. The height norm is $H^{1/2}$. There is no particle transport or nonlinear time-of-existence bound in these conclusions.
+
+\sub{A separate deduction about the coil-only axis}
+Theorem 1.1 leaves the coil-only diagnostic open. For its small-parameter reference branch we can go further, conditional on the uniform estimates in §§2--3. Keep the pressure normalization fixed and put $\ell=\sqrt{\mu_0(p-q)}\,\lambda^{-3/2}$. The first relative jump is $O(\lambda^2)$ by (2.4). The second has cancelling meridional coefficient $-b_*=O(\lambda^2)$ and the Hamilton--Jacobi correction is $O(\mu_0 q/\ell^2)$ in the transverse derivative estimate on pp. 13--14. Bounded metrics give both physical jumps $O(\sqrt\lambda)$. Choose the coil approximation after fixing $\lambda$, with field errors smaller than this scale.
+
+Surface area is bounded and both sheets stay away from a smaller axis tube. Their Biot--Savart contribution there is $O(\sqrt\lambda)$ in $C^1$. The coil field divided by $\ell$ therefore tends in $C^1$ to the analytic reference. On its circle the azimuthal component is $2-\cos\phi$. In scaled axes rotating through $3\phi$ the variational matrix is
+\[
+ \begin{pmatrix}0&11/2\\-1/2&0\end{pmatrix},\qquad
+ \iota_{\rm axis}\longrightarrow 3-\sqrt{11}/2 .
+\]
+The elliptic return has no unit eigenvalue. The fixed point and its signed lift persist under these small perturbations. This uses the path of derivatives in the laboratory frame.
+
+\boxtext{\key{Engineering consequence.} The axis field grows like $\ell(2-\cos\phi)$ and eventually exceeds 2.62 T. Scaling the field down rescales pressure quadratically. The family supplies neither the required five-period winding layout nor a lower bound on practical clearance. No exclusion at moderate parameters follows.}
+
+\topic{05\quad / \quad NEW CONSTRUCTION}{From surface currents to a finite gas}
+\ft{A conditional launch construction on the paper's geometry. The proof uses one fixed sharp solution, separated surfaces and a winding-free collar. The limits below hold as the layer shrinks with that solution fixed.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, font=\sffamily\footnotesize]
+\foreach \x/\labeltext in {0/Sharp ideal interface,8.4/Finite gas at launch}{
+\begin{scope}[shift={(\x,0)}]
+\fill[pale] (0,0) rectangle (3.65,1.63);
+\draw[hair] (0,0) rectangle (7.3,1.63);
+\node[anchor=west,text=ink,font=\sffamily\small\bfseries] at (0,1.98){\labeltext};
+\node[text=sub] at (1.04,.29){gas};
+\node[text=sub] at (6.23,.29){vacuum};
+\end{scope}}
+\fill[sea!20] (11.12,0) rectangle (12.98,1.63);
+\draw[line width=1.3pt,sea] (.3,1.21)--(3.65,1.21)--(3.65,.66)--(7,.66);
+\draw[rust,very thick,dashed] (3.65,.03)--(3.65,1.60);
+\node[anchor=west,text=rust] at (3.8,1.32){sheet current};
+\draw[line width=1.3pt,sea] (8.7,1.21)--(11.12,1.21) .. controls (12.28,1.21) and (11.82,.66) .. (12.98,.66)--(15.4,.66);
+\draw[<->,rust,thick] (11.12,.32)--(12.98,.32);
+\node[text=rust,font=\sffamily\scriptsize,fill=sea!20,inner sep=1pt] at (12.05,.32){$2h$};
+\end{tikzpicture}\par
+\ft{Schematic of one tangential field component. Green shading marks the smoothed collar at right.}
+\end{center}
+\sub{Preserve force balance before choosing the particles}
+Put $\mathcal T(B)=(|B|^2I/2-B\otimes B)/\mu_0$. Across a static tangent interface continuity of total normal pressure gives $\divg S=0$ distributionally for $S=pI+\mathcal T(B)$. Smooth in ordinary Cartesian space by a radial probability $K_h$ proportional to $(1-|x/h|^2)_+^k$ with $k\ge20$. In the collar put $B_h=K_h*B$ and $j_h=\curl B_h/\mu_0$. Outside one kernel radius the field is unchanged by harmonic mean value. Keep the original field near windings. The field is solenoidal, the volume current bounded for each $h>0$, and complete meridian currents are preserved by Stokes on unchanged loops.
+
+The candidate particle tensor $K_h*S-\mathcal T(B_h)$ contains a covariance term. For a flat jump between constants, let $\theta$ be the inner fraction. The eigenvalue in the jump direction is
+\[
+ \theta p_-+(1-\theta)p_+-\theta(1-\theta)|B_--B_+|^2/(2\mu_0).
+\]
+It stays nonnegative for all fractions precisely when $|B_--B_+|^2/(2\mu_0)\le(\sqrt{p_-}+\sqrt{p_+})^2$. At an outer vacuum face this requires $B_+\cdot B_-\ge |B_-|^2$. Even with a good angle, raw smoothing can leave spurious particle stress in a curved vacuum.
+
+\sub{Remove the vacuum stress and keep the tensor positive}
+Extend the smooth exterior stress into the collar as $S^r$, continuing it to match the sharp stress in the deep core. Solve $\Delta H_h=K_h-\delta_0$ with radial potential zero outside radius $h$. Define
+\[
+ \mathcal L U=\Delta U-\nabla\divg U-(\nabla\divg U)^t+I\divg\divg U,\quad
+ \Pi^0_h=K_h*S-\mathcal L(H_h*S^r)-\mathcal T(B_h).
+\]
+The correction is divergence-free on symmetric tensors and cancels the vacuum residual exactly outside the smoothed edge. Its bulk size is $O(h^2)$. In the outer layer the remaining error relative to the flat formula is $O(h\theta)$, using the radial kernel tail and the smooth exterior extension.
+
+If tangential stress is too small, add $(I\Delta-D^2)\psi$ to $\Pi_h^0$. For scaled signed distance $t=d/h$, choose $\psi=A h^2\zeta(t/R)\int_t^1(z-t)G(z)\,dz$ on $t<1$, zero otherwise. Take $G=(1-t)^{k+2}$ on $[-1,1]$, taper to zero by $-2$, and $\zeta$ zero below $-2$, one above $-1$. This adds positive tangential stress $A G$ to leading order where needed. Its compensating cost $O(A/R+Ah)$ is borne in warm gas. Choose $A$, then $R$, then small $h$.
+
+\key{Result.} The corrected $\Pi_h$ is positive in the gas, vanishes outside, and obeys $\divg\Pi_h=j_h\times B_h$. This is magnetic support at launch. The stress must be realized by particle distributions, as on R7. No membrane or external body force has been introduced.
+
+\ft{With the R3 local kinetic laws inserted into a uniform 32 kPa core, two separate forward comparisons give rising fitted D--T power density starting above 6,000 W/m$^3$ or rising trial H pressure starting above 14,300 Pa. The duration and usable core volume remain unquantified. See the construction audit §§7--8.}
+
+\topic{06\quad / \quad NEW STABILITY TESTS}{Which displacements can be controlled?}
+\sub{Realizing the stress and current with the same gas}
+Take an electron population and singly charged ions of mean mass $m_i$. Set $D=\Pi_h/\tr\Pi_h$ and $v=\lambda D^{1/2}Y$ for a smooth compact radial law with $\mathbb E YY^t=I$. Put $z=v/\lambda$, $\gamma=(1-|v|^2/c^2)^{-1/2}$ and $\eta=\tr\Pi_h/((m_e+m_i)\lambda^2)$. Push the measures $\eta\gamma^{-1}(1+a_s\cdot z)\,d\mathbb P(Y)$ to $p=m_s\gamma v$. Use a common ion coefficient and split by number fractions. With $M=\mathbb E[\gamma^{-1}zz^t]$, choose
+\[
+ a_e=-\frac{M^{-1}j_h}{e\eta\lambda(1+m_e/m_i)},\qquad a_i=-(m_e/m_i)a_e .
+\]
+Parity gives neutrality, the prescribed current and tensor, zero momentum and zero rest-mass flux. Choose speed scale proportional to $h$ in the current layer and to remaining distance at the outer tail, with sufficiently small dimensional coefficients. The laws stay nonnegative and cool to vacuum. The high density can invalidate a physical weak-coupling approximation. No preparation or ionization budget follows.
+
+\sub{A positive result for prescribed layer motion}
+On fixed-width normal extensions of the two height functions $f_j$ in the paper's Eq. (5.1), transport momentum by $F^{-t}p$ and field by $FB/\det F$, where $F$ is the deformation gradient. The virtual kinetic plus magnetic energy increase at launch controls $\sum_j\|f_j\|_{H^1}^2$ uniformly for small $h$ at fixed geometry, small weighted Fourier norm $r_4$ and finite $r_7$ as in the paper.
+
+For isotropic data convexity bounds the kinetic increment below by $3p((\det F)^{-1/3}-1)$. Use the sharp estimate (5.10) with $\gamma=4/3$ and subtract the balanced linear parts. Smoothing loses at most $Ch\sum\|f_j\|_{H^1}^2$. A second estimate uses the exact shear $I+n\otimes w$, $n\cdot w=0$, in the lift. The isotropic interior gives a positive gradient square up to a multiple of the height square. Combining the estimates absorbs the loss. The same restricted estimate after subtracting the linear term holds for a short, uncalibrated model interval.
+
+\sub{Why arbitrary disturbances are different}
+In a smooth field tangent to a surface, $\|u\|_2^2+\|\divg u\|_2^2+\|\curl(u\times B)\|_2^2$ cannot control even the $L^2$ normal height there. A divergence-free oscillation across the field, localized to depth $1/k$, has cost $O(1/k)$ for order-one trace. This does not imply dynamical instability.
+
+A smooth depth average $A f(y)=\int a(y,z)f(y,z)\,dz$ instead satisfies locally
+\[
+ \|A f\|_{H^{1/2}}^2\le C(\|f\|_2^2+\|B\cdot\nabla f\|_2^2)
+\]
+when the tangential projection $V$ obeys $\det(V,\partial_z V)\ne0$ on the weight support. The change of variables along field lines gives a kernel of order $|y-y'|^{-1}$ for the operator times its adjoint. Actual transport also requires a bound on the departure from frozen flux.
+
+
+\sub{An exact quantity to track in a kinetic flow}
+For a smooth species with density $n>0$, velocity $U$, momentum density $g$ and charge $q$, put $P=g/n$ and $\Sigma=\Pi-g\otimes U$. Let $S,F$ be the number and momentum sources apart from Lorentz force. For $\Omega=B+\curl P/q$, the moment equation gives
+\[
+ \partial_t\Omega-\curl(U\times\Omega)=
+ \frac1q\curl\left[(DU)^tP+(F-PS-\divg\Sigma)/n\right].
+\]
+This removes electric force explicitly. Control the right side including collisions and reactions, then check that $\Omega$ turns on the tested region. \emph{Stress121 §§6--7.}
+
+\topic{07\quad / \quad NEW KINETIC BOUND}{The collision cost of counterflow}
+\ft{Reference Beliaev--Budker operator, p. 4. Units are SI. Entropy is counted in units of $k_B$ with dimensionless logarithms. The bound applies to general velocity laws with the required entropy form and finite moments.}
+
+\sub{Keep the current that requires relative motion}
+Write $m=m_e$, $m_i\ge1800m$ for positive ion masses, $Z_i e$ for their charges, $n_+=\sum Z_i n_i$ and $N=\max(n_e,n_+)$. Bars denote species mean velocities. Define
+\[
+ J=\frac{n_e}{N}\left|\sum_i Z_i n_i(\bar v_i-\bar v_e)\right|,\qquad
+ S=\tr(\Pi_e+\sum_i Z_i\Pi_i)/m .
+\]
+Use zero in vacuum. In neutral gas $eJ=|j_p|$. With charge imbalance $eJ\ge(|j_p|-c|\rho_p|)_+$ for these species. Thus convecting excess charge and making two species stream relative to one another have different costs.
+
+\boxtext{Let $D$ denote the local reference collision entropy production. With $\Gamma=30\pi(e^2/(4\pi\epsilon_0))^2$ and $\alpha=1+1/1800$,
+\[
+ D\ge\frac{\Gamma J^7}{0.251m^2 S^5},\qquad
+ N\ge\frac{J^2}{\alpha S}.
+\]
+For integrals $D_*,J_*,S_*,N_*$ over a common spacetime region of measure $\mathcal V$, replace each variable by its integral and divide the first right side by $\mathcal V$. The second needs no divisor.}
+
+\sub{Why the velocity tails require no imposed cutoff}
+For $d=v_i-v_e$, put $x=(K_i+K_e)/(mc^2)$ and $w^2=c^2 x(1+1/(1+x))$. Fix total four-momentum. The relative directions form a sphere on which $w$ is constant. Denote the ordinary product measure density on that sphere by $F$, including the momentum Jacobian. Let $A=\int F$, $F_2=\int |d|^2F$, $g=|\int dF|$ and $D_i$ be that shell's contribution to the entropy production.
+
+The Jacobian times $d$ is a first spherical harmonic. Integration by parts with $-\Delta_{S^2}\omega=2\omega$ and the exact angular collision form yields $(Z_i g)^2\le(C_0m^2/\Gamma)D_i A w^5$. Here $C_0=\sqrt{1+2/1800}\,\alpha^{5/2}/4$. The estimate keeps the boost and invariant mass correlated at all energies. Combining this with $g^2\le AF_2$ gives
+\[
+ (Z_i g)^5\le (C_0m^2/\Gamma)D_i (Z_i A w^2)^{5/2}(Z_i F_2)^{3/2}.
+\]
+Take fifth roots and use Hölder with exponents $5,2,10/3$ across all spheres and ions. The integrated last two moments are bounded by $NS$ and $\alpha NS$ by mass-weighted Cauchy. The count estimate follows by Cauchy. Use $C_0\alpha^{5/2}<0.251$. Hölder in spacetime gives
+\[
+ \|J\|_{L^{7/6}}\le (0.251 m^2 D_*/\Gamma)^{1/7} S_*^{5/7}.
+\]
+With bounded total reference production, charge states and integrated kinetic stock, the relative current cannot concentrate on a set of zero spacetime volume, even when local pressure can diverge. This supplies weak compactness. It leaves charge convection, field defects and single-surface traces open.
+
+\key{Sharp thickness order.} At a fixed nonzero sheet jump, $J_*$ on a spatial slice is bounded below. Bounded weighted stress gives $S_*=O(h)$ and volume $O(h)$. Counts must grow at least as $h^{-1}$ and integrated reference production as $h^{-6}$. For the scaled smooth bumps of R7, density is of order $h^{-2}$ and speed width of order $h$ in the main layer. The matching entropy upper follows from the scaled velocity gradient and Coulomb kernel, including the vanishing outer tail.
+
+\topic{08\quad / \quad BOTH CLOCKS}{What the bound excludes}
+\sub{Two quantitative tests on a different pair of histories}
+Use only the earlier 5,400-turn comparisons with the 1.48 m processing boundary, no subsequent supply commands, the finite reacting gas of R3 and its full transfer and weak-limit conditions. On 40 keV D--T the total reference production is at most $33782(6\times10^{19})$ over 20 s. On screened 10 keV H--D it is at most $18885(10^{20})$ over 120 s. These bounds use the earlier entropy and count ledgers. They cannot be transferred to the paper's coils.
+
+On any selected spacetime set of measure at most $A d T$, put $A=100$ m$^2$ and $T$ equal to exposure time in seconds. Normalize the integrated relative current and weighted stress trace by
+\[
+ b_{\eff}=\frac{\mu_0 e J_*}{A T}\quad\text{in tesla},\qquad
+ P_{\eff}=\frac{m S_*}{A d T}\quad\text{in pascals}.
+\]
+These are integral tests. $b_{\eff}$ need not equal a measured field jump, and $P_{\eff}$ uses the charge-weighted laboratory trace. At $d=100\,\mu{\rm m}$, $b_{\eff}\ge0.10$ T and $P_{\eff}\le100$ kPa force production above $1.126\times10^{24}T$. Even spending the entire budget there gives \textbf{$T<1.801$ s on D--T and $T<1.678$ s on H--D}. This limits exposure to that combination, including disjoint bursts. It is no estimate of the lifetime of either gas.
+
+\begin{center}
+{\setlength{\tabcolsep}{11pt}\normalsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\key{At $b_{\eff}\ge0.10$ T}}&\multicolumn{2}{c}{\key{At $P_{\eff}\le100$ kPa}}\\
+&\multicolumn{2}{c}{$P_{\eff}$ must exceed, kPa}&\multicolumn{2}{c}{$b_{\eff}$ must be below, T}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$d$ & D--T, 20 s & H--D, 120 s & D--T, 20 s & H--D, 120 s\\
+\midrule
+10 $\mu$m &2,565.364&3,723.258&0.009851&0.007550\\
+100 $\mu$m &161.863&234.921&0.070894&0.054332\\
+1 mm &10.212&14.822&0.510213&0.391019\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\ft{Each pair of columns is a separate full-clock test. Thresholds were rounded outward and rechecked with rational arithmetic. At $0.10$ T or higher and $100$ kPa or lower, full-clock exposure requires effective width above $149\,\mu$m on D--T and $203\,\mu$m on H--D. These examples set no universal physical width.}
+
+\sub{A geometric reason for paying the cost even with no net jump}
+In a flat periodic slab with smooth horizontal $B(z)$, constant total pressure and normalized depth weight $a(z)$, suppose the ideal energy excess per area controls the squared homogeneous $H^{1/2}$ norm of averaged height with constant $C$ for all allowed small displacements. High-frequency transverse incompressible packets force
+\[
+ |B\cdot\curl B|/|B|\ \ge\ \pi\sqrt{\mu_0/C}\,|a(z)|.
+\]
+Thus keeping that estimate uniform as a layer narrows requires parallel curl. To infer plasma current use signed Ampère tests, paying displacement current, nonplasma currents and excess charge. If a fixed fraction remains and stress stays bounded, the same sixth-power cost follows even when the two outer fields agree. A finite frequency test or a deteriorating constant changes the conclusion.
+
+\ft{Proof records include Collision121 §§1--8, Stress121 §§1--9, Obstruction121 §§1--6, Application118, Obstruction119 §§1--5 and Obstruction120 §2. Entropy production is not a debit in watts.}
+
+
+\topic{09\quad / \quad EVIDENCE MAP}{Physics, meters and provenance}
+\ft{The numbered titles on R10--R12 link to the 27 public records in the frozen source register. Numbers preserve that register's order. The supplied brief and the two private standards are the authority for the rules. A citation identifies evidence for a choice, with no implied guarantee for a new machine.}
+\sub{Which source defines which equations?}
+The 21 December brief §§01 and 22 fixes the alternatives and the need for one physical history. Standard pp. 2--7 fixes the lift, sample, averaging, reference equations and meters. A1--A2 defines coverage, pre-existing energy and sign splitting. For vessel-crossing heating conventions see \href{https://doi.org/10.1063/5.0297357}{Wurzel and Hsu (2025)} and \href{https://arxiv.org/pdf/2505.03834v6}{their v6 tables and Fig. 4}. Q adds energetic fuel and other external supply and tests every time. The 100 kA limit, 20 s, 120 s, the factor two and numerical floor come from the project. The fixed tube and thermal cutoff are project conventions.
+
+Pages 3, 5, 9 and 12 use laboratory phase continuity, Maxwell--Lorentz dynamics, balance of energy and momentum, and continuum balances for solids and fluids. The event flux in p. 4 follows from the Lorentz invariant two-body flux with the stated phase measure. These equations and the circuit convention are the project's coupled mathematical specification. Component response, scattering, emissivity, current sharing, actuator delays and joint uncertainties require separate constitutive or qualification evidence.
+\sub{Reference laws and their limits}
+{\fontsize{10.05}{12.55}\selectfont
+\source{18}{Braams \& Karney, Phys. Rev. Lett. 59, 1817--1820 (1987), Eqs. 1--4.}{Differential form of the relativistic collision integral. Convert momentum per mass to mechanical momentum. The fixed reference $\ln\Lambda=15$ requires a physical discrepancy term.}
+\source{19}{Strain \& Tasković, arXiv 1806.08720, Lemma 7.}{Entropy dissipation estimates for the relativistic Landau equation. Used for the singular positive tensor and null direction.}
+\source{20}{Dong, Guo \& Yastrzhembskiy, arXiv 2401.00554v2.}{Asymptotic stability for the relativistic Vlasov--Maxwell--Landau system in a bounded domain. Reflecting boundaries, small data and flux restrictions limit transfer to this problem.}
+\source{21}{de Souza et al., arXiv 1901.04857v1, §§III--VII.}{Bayesian D--T fusion evaluation. A statistical total cross section alone cannot close product angles, incident correlations or the tails.}
+\source{22}{Schnabel et al., arXiv 2311.10063v2, §§II.A, II.D, III.A, IV--V.}{FENDL library and evaluation limitations. Use matching FENDL-3.2b neutron channels with uncertainties.}
+\source{23}{Reiter, EIRENE Code User Manual 1.0.0, §§1.3--1.5.}{Neutral kinetic transport, collision data and surface models, including the B2 interface.}
+\source{24}{Reiter, AMJUEL, 13 January 2020, II.3, p. XXIV onward.}{Separate interaction potentials, energy-dependent cross sections and averaged rate data.}
+\source{25}{OPEN-ADAS, public database.}{Atomic and charge-state data. A new calculation must identify the particular files, versions, validity ranges and interpolation it uses.}
+}
+\ft{Use \href{https://physics.nist.gov/cuu/Constants/}{NIST CODATA 2022} with uncertainties. The SI values of $e$ and $c$ are exact. A missing physical envelope leaves the affected inference unresolved.}
+
+\topic{10\quad / \quad EVIDENCE MAP}{Windings, structures and heat removal}
+\ft{The equipment class and numerical screens on pp. 8--11 are project choices. Installed ratings can tighten them. A collection of separate published maxima has never been qualified as one operating point here.}
+\sub{What the magnet studies support}
+{\fontsize{10.2}{12.8}\selectfont
+\source{01}{Bozhenkov et al., Plasma Phys. Control. Fusion 68, 055015 (2026), §2 and p. 10.}{Routes to high-performance operation in Wendelstein 7-X. Five periods, major radius near 5.5 m, ten divertor units, heating, pellet system and the 2.5--2.62 T field scale inform the search.}
+\source{08}{Rummel et al., Commissioning Results of the Superconducting Magnet System of Wendelstein 7-X, §§II and II.A.}{NbTi, forced helium, 16 mm jackets, support and 30 V / 20 kA supplies. Jacket counts give bare stack dimensions. Include cases and services.}
+\source{09}{Rummel et al., Challenges for the Wendelstein 7-X Magnet Systems during the next Operation Phase, §§II--III.}{Current experience underlies 13.47 kA nonplanar and 5 kA planar screens. §III covers trim currents. §§II.F--G discuss 1 K margin and 130 K protected hot spot.}
+\source{10}{Jaksic et al., Analysis of the magnet support structure for Wendelstein 7-X, Table 1 and §§4--5.}{A 6.7 T winding value belongs to a 3 T axis design. The project limits actual winding field to 6 T and demands separate contact, stress and fatigue checks.}
+\source{11}{Bykov et al., Cyclic Behavior of Wendelstein 7-X Magnet System, Fig. 2 and §§III--V.}{Pack layout, support nonlinearity and operational movement. Recompute in the loaded pose.}
+\source{12}{Wanner et al., Accuracy of the Magnet Configuration of Wendelstein 7-X, §§2--5.}{Separate manufacturing and installation surveys. The project tests up to 5 mm contour error and 1.5 mm pin errors separately, then adds current, load, cooling and alignment uncertainties.}
+\source{13}{Füllenbach et al., Commissioning of the Wendelstein 7-X In Vessel Control Coils, §§II--III, Table 3.}{Water-cooled copper and a 2.5 kA DC specification. Project ceiling 2.00 kA with fixed commands.}
+}
+\sub{What the heat-load studies support}
+{\fontsize{10.2}{12.8}\selectfont
+\source{14}{Boscary et al., Design improvement of the target elements of Wendelstein 7-X divertor, abstract and conclusion.}{The tested technology distinguishes 10, 5 and 2 MW/m$^2$ central, top and side capacities. Project combined-load limits are 3.50, 2.00 and 1.00 respectively.}
+\source{15}{Boscary et al., Fabrication and testing of W7-X pre-series target elements, abstract and §2.}{100 kW on the whole element. See A3 for volumetric contributions and indivisible components.}
+\source{16}{Boscary et al., Design and Technological Solutions for the Plasma Facing Components of Wendelstein 7-X, Table 2 and following text.}{Water inlet conditions, velocities, temperature rise and pressure drop. See p. 9 for the exact project selections.}
+\source{17}{Smirnow et al., Hydraulic Analysis of the Wendelstein 7-X Cooling loops, Table 1.}{Design inputs for baffles, shields and panels motivate tighter project limits of 0.20, 0.12 and 0.08 MW/m$^2$.}
+}
+\ft{The 16 m diameter by 5 m high core cylinder, the permitted equipment list and the additional error combinations are search decisions. The full site footprint must also be reported.}
+
+\topic{11\quad / \quad EVIDENCE MAP}{Operations, control and comparisons}
+{\fontsize{10.05}{12.65}\selectfont
+\source{02}{Grulke et al., Nucl. Fusion 66, 116003 (2026), §§2--4.}{Overview of Wendelstein 7-X high-performance operation. A 363 s pulse, about 1.8 GJ, X2 heating, current drive and controlled detached exhaust support the hardware choice. The reported convective load below 3.5 MW/m$^2$ motivates a project cap on the combined incident load.}
+\source{03}{Krier et al., Nucl. Fusion 66, 106038 (2026), §§2--4, Fig. 5.}{Real-time total ECRH power control. W7-X program 20250520.011 used nine gyrotrons, 4.9 MW output demand, a 4.5 MW radiation target and 1 ms updates. One recovery within 100 ms does not guarantee recovery from every trip.}
+\source{04}{Wegner et al., Plasma Phys. Control. Fusion 68, 105041 (2026), §§3--4, Table 1.}{Feedback control systems for plasma operation. Distinguish valve response, sensor latency and end-to-end response. Project stress tests use 10, 25 and 100 ms times and adverse sampling phase.}
+\source{05}{Schlisio, Analysis of the gas balance for Wendelstein 7-X, IPP 2021-09, reproduced valve study, Table 1.}{Typical one-valve maximum $1.7\times10^{21}$ hydrogen molecules/s, with individual variation. The project total cap is $10^{21}$ per second. Calibration by isotope and valve remains mandatory.}
+\source{06}{Yoshimura et al., Nucl. Fusion 56, 046005, Figs. 6--7.}{LHD 131059 demonstrates feedback and practical limits near 2,351 s. Duration alone says little about either performance test.}
+\source{07}{Maggi et al., Nucl. Fusion 64, 112012 (2024), pp. 8 and 15.}{JET D--T operation, calibration, 11 g torus/panel allowance and 90 bar L daily processing. The project uses 10 g and 80 bar L per rolling 24 h at 300 K, with independent safety qualification.}
+}
+\sub{Which operating settings are specific to this search?}
+Reference 01 on R11 describes hydrogen pellets around 3 mm in diameter, 2--3 mm long and a speed range of 250--1,000 m/s. The project permits programmed H or D only, 400--600 m/s with at least 250 ms spacing. The 11-channel ceiling, neon cap, diagnostic set, combined error amplitudes and full-duration single-trip test are project restrictions. See pp. 10--11 and A1--A3 for the complete rules.
+
+\sub{Why the R threshold is provisional}
+{\fontsize{10.05}{12.65}\selectfont
+\source{26}{IAEA, 16th Fusion Energy Conference, Montréal (1996), Vol. 1.}{JT-60U E26939. Ushigusa et al., printed p. 39, Table I (PDF p. 55), report 1.53 in units of $10^{21}$. Ishida et al., p. 319, Table I (PDF p. 335), give a different density. The listed factors multiply to 1.468125 and 1.5525. Neither product of rounded values resolves comparability.}
+\source{27}{Litaudon et al., LLNL-JRNL-856150, Annex 2, manuscript p. 39.}{CICLOP long-duration database. Phase averages and maximum injected power cannot determine the required short peak. For transient conversion see also \href{https://arxiv.org/pdf/2105.10954}{Wurzel and Hsu, §IV A 6, Eqs. 47--53}.}
+}
+\boxtext{\key{For the next independent review.} Seek a pressure-bearing, finite-width, turning layer on the allowed windings. Use the same kinetic solution to bound the signed transport, physical entropy and errors, wall return and deposition, and control response. A construction must close the actual power meter through a trip. An obstruction must state its class and retain every admissible alternative.}
+\ft{The following pages reproduce the complete 15-page standard and five-page application audit. The original page references are preserved. The optional companion archive includes the corrected screen and proof notes.}
+\end{document}
