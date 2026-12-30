@@ -9018,6 +9018,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "30 December 2026 — Finite-coils reference fields and the revised concordance (N-538)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-finite-coils-reference-fields-and-the-revised-concordance-n-538",
+    "text": "30 december 2026 — finite-coils reference fields and the revised concordance (n-538) implementation plan"
+  },
+  {
     "title": "29 December 2026 — Measuring the first signal after release (N-532 to N-537)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-measuring-the-first-signal-after-release-n-532-to-n-537",
@@ -11218,6 +11224,2574 @@
     "section": "Implementation plan",
     "url": "implementation-plan.html#29-december-2026-constrain-the-second-pressure-derivative-of-a-moving-material-interface",
     "text": "29 december 2026 — constrain the second pressure derivative of a moving material interface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the one-sided swept volume formula on the two corrected surfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-one-sided-swept-volume-formula-on-the-two-corrected-surfaces",
+    "text": "29 december 2026 — prove the one-sided swept volume formula on the two corrected surfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Read the second pressure test from the prescribed vacuum motion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-read-the-second-pressure-test-from-the-prescribed-vacuum-motion",
+    "text": "29 december 2026 — read the second pressure test from the prescribed vacuum motion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Integrate the translated launch law and test the actual balance with a moving probe",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-integrate-the-translated-launch-law-and-test-the-actual-balance-with-a-moving-probe",
+    "text": "29 december 2026 — integrate the translated launch law and test the actual balance with a moving probe implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove that magnetic energy supplies the initial electric signal",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-that-magnetic-energy-supplies-the-initial-electric-signal",
+    "text": "29 december 2026 — prove that magnetic energy supplies the initial electric signal implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compare a local material balance with a probe moving at fixed velocity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compare-a-local-material-balance-with-a-probe-moving-at-fixed-velocity",
+    "text": "29 december 2026 — compare a local material balance with a probe moving at fixed velocity implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct an outer velocity that makes both pressure derivatives adjustable",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-an-outer-velocity-that-makes-both-pressure-derivatives-adjustable",
+    "text": "29 december 2026 — construct an outer velocity that makes both pressure derivatives adjustable implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate helium spectra in a single energy band with measurement and background errors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-helium-spectra-in-a-single-energy-band-with-measurement-and-background-errors",
+    "text": "29 december 2026 — separate helium spectra in a single energy band with measurement and background errors implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control translation errors at nested interfaces and split the momentum balance",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-translation-errors-at-nested-interfaces-and-split-the-momentum-balance",
+    "text": "29 december 2026 — control translation errors at nested interfaces and split the momentum balance implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Verify the helium test with a Gaussian spectrometer and background subtraction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-verify-the-helium-test-with-a-gaussian-spectrometer-and-background-subtraction",
+    "text": "29 december 2026 — verify the helium test with a gaussian spectrometer and background subtraction implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate cumulative release directly for bounded kinetic laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-cumulative-release-directly-for-bounded-kinetic-laws",
+    "text": "29 december 2026 — differentiate cumulative release directly for bounded kinetic laws implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Match both pressure derivatives along a moving outer interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-match-both-pressure-derivatives-along-a-moving-outer-interface",
+    "text": "29 december 2026 — match both pressure derivatives along a moving outer interface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Move the outer sheet with exact boundary pressure throughout a short interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-move-the-outer-sheet-with-exact-boundary-pressure-throughout-a-short-interval",
+    "text": "29 december 2026 — move the outer sheet with exact boundary pressure throughout a short interval implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the launch jumps on both scaled physical interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-launch-jumps-on-both-scaled-physical-interfaces",
+    "text": "29 december 2026 — identify the launch jumps on both scaled physical interfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Solve the finite system of interior momentum tests at launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-solve-the-finite-system-of-interior-momentum-tests-at-launch",
+    "text": "29 december 2026 — solve the finite system of interior momentum tests at launch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compute the Maxwell response to a distribution of release times",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compute-the-maxwell-response-to-a-distribution-of-release-times",
+    "text": "29 december 2026 — compute the maxwell response to a distribution of release times implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the onset of kinetic export at both physical faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-onset-of-kinetic-export-at-both-physical-faces",
+    "text": "29 december 2026 — measure the onset of kinetic export at both physical faces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Impose the interior momentum equation on any finite test space",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-impose-the-interior-momentum-equation-on-any-finite-test-space",
+    "text": "29 december 2026 — impose the interior momentum equation on any finite test space implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the initial growth of the normal electric field at both faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-initial-growth-of-the-normal-electric-field-at-both-faces",
+    "text": "29 december 2026 — measure the initial growth of the normal electric field at both faces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate the density, drift and pressure terms of a current layer",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-the-density-drift-and-pressure-terms-of-a-current-layer",
+    "text": "29 december 2026 — separate the density, drift and pressure terms of a current layer implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the cubic energy response to linear removal of support current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-cubic-energy-response-to-linear-removal-of-support-current",
+    "text": "29 december 2026 — prove the cubic energy response to linear removal of support current implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prescribe neutral current and stress with nonnegative angular densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prescribe-neutral-current-and-stress-with-nonnegative-angular-densities",
+    "text": "29 december 2026 — prescribe neutral current and stress with nonnegative angular densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Integrate the angular drift and pressure correction on a radial spectrum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-integrate-the-angular-drift-and-pressure-correction-on-a-radial-spectrum",
+    "text": "29 december 2026 — integrate the angular drift and pressure correction on a radial spectrum implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Integrate the cold radial layer density against the five kinetic observables",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-integrate-the-cold-radial-layer-density-against-the-five-kinetic-observables",
+    "text": "29 december 2026 — integrate the cold radial layer density against the five kinetic observables implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive the along-field rate obstruction for straight material labels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-the-along-field-rate-obstruction-for-straight-material-labels",
+    "text": "29 december 2026 — derive the along-field rate obstruction for straight material labels implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Fix the unit circle in the two transforms and quantify persistence over nearby vacuum fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fix-the-unit-circle-in-the-two-transforms-and-quantify-persistence-over-nearby-vacuum-fields",
+    "text": "29 december 2026 — fix the unit circle in the two transforms and quantify persistence over nearby vacuum fields implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the ideal generator domain and normal traces of all energy displacements",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-ideal-generator-domain-and-normal-traces-of-all-energy-displacements",
+    "text": "29 december 2026 — identify the ideal generator domain and normal traces of all energy displacements implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Select one conducting vessel and the unit-circle tori before all small tube radii",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-select-one-conducting-vessel-and-the-unit-circle-tori-before-all-small-tube-radii",
+    "text": "29 december 2026 — select one conducting vessel and the unit-circle tori before all small tube radii implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Read both unit-circle transforms on global physical field lines",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-read-both-unit-circle-transforms-on-global-physical-field-lines",
+    "text": "29 december 2026 — read both unit-circle transforms on global physical field lines implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate the two weak sheet traction balances on the full linear energy domain",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-the-two-weak-sheet-traction-balances-on-the-full-linear-energy-domain",
+    "text": "29 december 2026 — separate the two weak sheet traction balances on the full linear energy domain implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove exact opposite signed sheet currents after finite-coil correction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-exact-opposite-signed-sheet-currents-after-finite-coil-correction",
+    "text": "29 december 2026 — prove exact opposite signed sheet currents after finite-coil correction implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Approximate C¹ torus multipliers uniformly with their first derivatives",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-approximate-c-torus-multipliers-uniformly-with-their-first-derivatives",
+    "text": "29 december 2026 — approximate c¹ torus multipliers uniformly with their first derivatives implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Fix the Euclidean collar lifts and prove the sharp physical minimum and equality case",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fix-the-euclidean-collar-lifts-and-prove-the-sharp-physical-minimum-and-equality-case",
+    "text": "29 december 2026 — fix the euclidean collar lifts and prove the sharp physical minimum and equality case implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify all necessary distributional strains and build bounded Fourier liftings",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-all-necessary-distributional-strains-and-build-bounded-fourier-liftings",
+    "text": "29 december 2026 — identify all necessary distributional strains and build bounded fourier liftings implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the surface work for C¹ tangential multipliers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-surface-work-for-c-tangential-multipliers",
+    "text": "29 december 2026 — control the surface work for c¹ tangential multipliers implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transfer all physical trial data between small common lifts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transfer-all-physical-trial-data-between-small-common-lifts",
+    "text": "29 december 2026 — transfer all physical trial data between small common lifts implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Extend the reference wall bound to C¹ field traces at unchanged constants",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-extend-the-reference-wall-bound-to-c-field-traces-at-unchanged-constants",
+    "text": "29 december 2026 — extend the reference wall bound to c¹ field traces at unchanged constants implementation plan"
+  },
+  {
+    "title": "29 December 2026 — State the prescribed strict minimum and every admissible collar in the signed headline",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-state-the-prescribed-strict-minimum-and-every-admissible-collar-in-the-signed-headline",
+    "text": "29 december 2026 — state the prescribed strict minimum and every admissible collar in the signed headline implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover weighted half-order regularity from two directional tests on L² labels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-weighted-half-order-regularity-from-two-directional-tests-on-l-labels",
+    "text": "29 december 2026 — recover weighted half-order regularity from two directional tests on l² labels implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the physical energy of independent Fourier lifts at the two sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-physical-energy-of-independent-fourier-lifts-at-the-two-sheets",
+    "text": "29 december 2026 — bound the physical energy of independent fourier lifts at the two sheets implementation plan"
+  },
+  {
+    "title": "29 December 2026 — State the analytic reference conjugacy and both Diophantine conventions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-state-the-analytic-reference-conjugacy-and-both-diophantine-conventions",
+    "text": "29 december 2026 — state the analytic reference conjugacy and both diophantine conventions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Extend all three closed-test wall estimates to arbitrary square-integrable angular heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-extend-all-three-closed-test-wall-estimates-to-arbitrary-square-integrable-angular-heights",
+    "text": "29 december 2026 — extend all three closed-test wall estimates to arbitrary square-integrable angular heights implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize every pair of half-order normal traces and reduce the domain converse to interior approximation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-every-pair-of-half-order-normal-traces-and-reduce-the-domain-converse-to-interior-approximation",
+    "text": "29 december 2026 — realize every pair of half-order normal traces and reduce the domain converse to interior approximation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transport tangent frames at twice differentiable surfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transport-tangent-frames-at-twice-differentiable-surfaces",
+    "text": "29 december 2026 — transport tangent frames at twice differentiable surfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the boundary of a core and follow its meridians",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-boundary-of-a-core-and-follow-its-meridians",
+    "text": "29 december 2026 — identify the boundary of a core and follow its meridians implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Extend fixed-wall coercivity to measurable heights on the corrected sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-extend-fixed-wall-coercivity-to-measurable-heights-on-the-corrected-sheets",
+    "text": "29 december 2026 — extend fixed-wall coercivity to measurable heights on the corrected sheets implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep compact support, physical labels and square-integrable coercivity in the fixed-wall theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-compact-support-physical-labels-and-square-integrable-coercivity-in-the-fixed-wall-theorem",
+    "text": "29 december 2026 — keep compact support, physical labels and square-integrable coercivity in the fixed-wall theorem implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct defining functions and tangency bounds on both plasma regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-defining-functions-and-tangency-bounds-on-both-plasma-regions",
+    "text": "29 december 2026 — construct defining functions and tangency bounds on both plasma regions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the pulled loads uniformly for small C² changes of the surfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-pulled-loads-uniformly-for-small-c-changes-of-the-surfaces",
+    "text": "29 december 2026 — control the pulled loads uniformly for small c² changes of the surfaces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the regions of arbitrary common lifts by local separation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-regions-of-arbitrary-common-lifts-by-local-separation",
+    "text": "29 december 2026 — identify the regions of arbitrary common lifts by local separation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Obtain uniform interior shifts and tangential cutoff estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-obtain-uniform-interior-shifts-and-tangential-cutoff-estimates",
+    "text": "29 december 2026 — obtain uniform interior shifts and tangential cutoff estimates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Fill bounded toroidal cores with their actual boundary labels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-fill-bounded-toroidal-cores-with-their-actual-boundary-labels",
+    "text": "29 december 2026 — fill bounded toroidal cores with their actual boundary labels implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Pair compactly supported weakly closed forms against global solenoidal fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pair-compactly-supported-weakly-closed-forms-against-global-solenoidal-fields",
+    "text": "29 december 2026 — pair compactly supported weakly closed forms against global solenoidal fields implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify both chosen magnetic regions and both pressure regions as solid tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-both-chosen-magnetic-regions-and-both-pressure-regions-as-solid-tori",
+    "text": "29 december 2026 — identify both chosen magnetic regions and both pressure regions as solid tori implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove uniform fixed-wall coercivity for C² perturbations and physical L² heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-uniform-fixed-wall-coercivity-for-c-perturbations-and-physical-l-heights",
+    "text": "29 december 2026 — prove uniform fixed-wall coercivity for c² perturbations and physical l² heights implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Check the complete field and the actual physical L² flux conditions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-check-the-complete-field-and-the-actual-physical-l-flux-conditions",
+    "text": "29 december 2026 — check the complete field and the actual physical l² flux conditions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose both fillings with the given unit circle as centre line",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-both-fillings-with-the-given-unit-circle-as-centre-line",
+    "text": "29 december 2026 — choose both fillings with the given unit circle as centre line implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Combine the centred solid tori, physical wall estimates and normal traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-combine-the-centred-solid-tori-physical-wall-estimates-and-normal-traces",
+    "text": "29 december 2026 — combine the centred solid tori, physical wall estimates and normal traces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Differentiate the inward-shifted regularization of a displacement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-differentiate-the-inward-shifted-regularization-of-a-displacement",
+    "text": "29 december 2026 — differentiate the inward-shifted regularization of a displacement implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compare the moments of large lifts without interpolating through the plasma",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compare-the-moments-of-large-lifts-without-interpolating-through-the-plasma",
+    "text": "29 december 2026 — compare the moments of large lifts without interpolating through the plasma implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Characterize the closed displacement domain in both directions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-characterize-the-closed-displacement-domain-in-both-directions",
+    "text": "29 december 2026 — characterize the closed displacement domain in both directions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give the four time-tested pressures as continuous half-order duals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-the-four-time-tested-pressures-as-continuous-half-order-duals",
+    "text": "29 december 2026 — give the four time-tested pressures as continuous half-order duals implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Remove all size restrictions in the transfer between two common lifts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-remove-all-size-restrictions-in-the-transfer-between-two-common-lifts",
+    "text": "29 december 2026 — remove all size restrictions in the transfer between two common lifts implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose one uniform physical tolerance for three actual kinetic densities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-one-uniform-physical-tolerance-for-three-actual-kinetic-densities",
+    "text": "29 december 2026 — choose one uniform physical tolerance for three actual kinetic densities implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover the exact two C mu estimate for the normal traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-the-exact-two-c-mu-estimate-for-the-normal-traces",
+    "text": "29 december 2026 — recover the exact two c mu estimate for the normal traces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove strict minimality for data described through every common lift",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-strict-minimality-for-data-described-through-every-common-lift",
+    "text": "29 december 2026 — prove strict minimality for data described through every common lift implementation plan"
+  },
+  {
+    "title": "29 December 2026 — State unrestricted lift independence in the single finite-coil theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-state-unrestricted-lift-independence-in-the-single-finite-coil-theorem",
+    "text": "29 december 2026 — state unrestricted lift independence in the single finite-coil theorem implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give the reference fillings before any choice of coils or vessel",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-the-reference-fillings-before-any-choice-of-coils-or-vessel",
+    "text": "29 december 2026 — give the reference fillings before any choice of coils or vessel implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the time-tested stress tensors and Green normal tractions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-time-tested-stress-tensors-and-green-normal-tractions",
+    "text": "29 december 2026 — identify the time-tested stress tensors and green normal tractions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove uniqueness directly in the time-distribution formulation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-uniqueness-directly-in-the-time-distribution-formulation",
+    "text": "29 december 2026 — prove uniqueness directly in the time-distribution formulation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize calibrated Maxwell data and match the unperturbed fuel exactly",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-calibrated-maxwell-data-and-match-the-unperturbed-fuel-exactly",
+    "text": "29 december 2026 — realize calibrated maxwell data and match the unperturbed fuel exactly implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Join the full weak linear Cauchy theorem, normal estimates and stresses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-join-the-full-weak-linear-cauchy-theorem-normal-estimates-and-stresses",
+    "text": "29 december 2026 — join the full weak linear cauchy theorem, normal estimates and stresses implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use intrinsic curvature for wall perturbations without curl assumptions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-intrinsic-curvature-for-wall-perturbations-without-curl-assumptions",
+    "text": "29 december 2026 — use intrinsic curvature for wall perturbations without curl assumptions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use a single evolution for the generator, stresses, observed solution and neutral motion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-a-single-evolution-for-the-generator-stresses-observed-solution-and-neutral-motion",
+    "text": "29 december 2026 — use a single evolution for the generator, stresses, observed solution and neutral motion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the fixed-wall estimate for arbitrary one-sided traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-fixed-wall-estimate-for-arbitrary-one-sided-traces",
+    "text": "29 december 2026 — prove the fixed-wall estimate for arbitrary one-sided traces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Include the general wall estimate and the full weak evolution in the headline",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-include-the-general-wall-estimate-and-the-full-weak-evolution-in-the-headline",
+    "text": "29 december 2026 — include the general wall estimate and the full weak evolution in the headline implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Assemble the matched six-species pulse data under spatial interface bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-assemble-the-matched-six-species-pulse-data-under-spatial-interface-bounds",
+    "text": "29 december 2026 — assemble the matched six-species pulse data under spatial interface bounds implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Relate the pressure controller to burn, converted energy and thermal cooling",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-relate-the-pressure-controller-to-burn-converted-energy-and-thermal-cooling",
+    "text": "29 december 2026 — relate the pressure controller to burn, converted energy and thermal cooling implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize the smooth pulse with the logarithmic momentum scale under explicit layer estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-the-smooth-pulse-with-the-logarithmic-momentum-scale-under-explicit-layer-estimates",
+    "text": "29 december 2026 — realize the smooth pulse with the logarithmic momentum scale under explicit layer estimates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the cumulative heat bounds and the unique crossing on every quiet core cell",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-cumulative-heat-bounds-and-the-unique-crossing-on-every-quiet-core-cell",
+    "text": "29 december 2026 — prove the cumulative heat bounds and the unique crossing on every quiet core cell implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the measured rotational transform with the positive-speed straight slope",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-measured-rotational-transform-with-the-positive-speed-straight-slope",
+    "text": "29 december 2026 — identify the measured rotational transform with the positive-speed straight slope implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use the positively oriented coordinates in the fixed-wall existence theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-the-positively-oriented-coordinates-in-the-fixed-wall-existence-theorem",
+    "text": "29 december 2026 — use the positively oriented coordinates in the fixed-wall existence theorem implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the edge mass and derivative bounds for the exponential smoothing kernel",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-edge-mass-and-derivative-bounds-for-the-exponential-smoothing-kernel",
+    "text": "29 december 2026 — prove the edge mass and derivative bounds for the exponential smoothing kernel implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the classical bulk equations and pointwise sheet tractions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-classical-bulk-equations-and-pointwise-sheet-tractions",
+    "text": "29 december 2026 — identify the classical bulk equations and pointwise sheet tractions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give the single thick circular winding lemma with its uniform limit",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-the-single-thick-circular-winding-lemma-with-its-uniform-limit",
+    "text": "29 december 2026 — give the single thick circular winding lemma with its uniform limit implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the heat removed on every prefix of the abrupt vessel pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-heat-removed-on-every-prefix-of-the-abrupt-vessel-pulse",
+    "text": "29 december 2026 — control the heat removed on every prefix of the abrupt vessel pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preserve the pullback periods on the three open cells under fixed sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preserve-the-pullback-periods-on-the-three-open-cells-under-fixed-sheets",
+    "text": "29 december 2026 — preserve the pullback periods on the three open cells under fixed sheets implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Allow independent small slips or isotopies on the open plasma cells",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-allow-independent-small-slips-or-isotopies-on-the-open-plasma-cells",
+    "text": "29 december 2026 — allow independent small slips or isotopies on the open plasma cells implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce the matched launch to reference-scale geometry and a relative stress bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-the-matched-launch-to-reference-scale-geometry-and-a-relative-stress-bound",
+    "text": "29 december 2026 — reduce the matched launch to reference-scale geometry and a relative stress bound implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the electron and slow-helium inventory on the full abrupt pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-electron-and-slow-helium-inventory-on-the-full-abrupt-pulse",
+    "text": "29 december 2026 — control the electron and slow-helium inventory on the full abrupt pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Obtain a ten-second sampled pulse with the heat and electric work bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-obtain-a-ten-second-sampled-pulse-with-the-heat-and-electric-work-bounds",
+    "text": "29 december 2026 — obtain a ten-second sampled pulse with the heat and electric work bounds implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove rolling balls and local area estimates on the actual two faces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-rolling-balls-and-local-area-estimates-on-the-actual-two-faces",
+    "text": "29 december 2026 — prove rolling balls and local area estimates on the actual two faces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the symmetric segment kernel cancellation and smooth endpoint exchange",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-symmetric-segment-kernel-cancellation-and-smooth-endpoint-exchange",
+    "text": "29 december 2026 — prove the symmetric segment kernel cancellation and smooth endpoint exchange implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the mollified physical curl with the two measured sheet currents",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-mollified-physical-curl-with-the-two-measured-sheet-currents",
+    "text": "29 december 2026 — identify the mollified physical curl with the two measured sheet currents implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the circular coil span, dipole limit and signed linking period in the article norms",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-circular-coil-span-dipole-limit-and-signed-linking-period-in-the-article-norms",
+    "text": "29 december 2026 — prove the circular coil span, dipole limit and signed linking period in the article norms implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct localized symmetric stresses for all balanced smooth forces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-localized-symmetric-stresses-for-all-balanced-smooth-forces",
+    "text": "29 december 2026 — construct localized symmetric stresses for all balanced smooth forces implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prepare the neutral kinetic current for the actual mollified two-interface field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prepare-the-neutral-kinetic-current-for-the-actual-mollified-two-interface-field",
+    "text": "29 december 2026 — prepare the neutral kinetic current for the actual mollified two-interface field implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the survivor bias, burn fraction and gain on a single ten-second run",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-survivor-bias-burn-fraction-and-gain-on-a-single-ten-second-run",
+    "text": "29 december 2026 — bound the survivor bias, burn fraction and gain on a single ten-second run implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Isolate the smoothed pressure and magnetic force cancellation at each contact",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-isolate-the-smoothed-pressure-and-magnetic-force-cancellation-at-each-contact",
+    "text": "29 december 2026 — isolate the smoothed pressure and magnetic force cancellation at each contact implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the force and its derivative uniformly through both thin current layers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-force-and-its-derivative-uniformly-through-both-thin-current-layers",
+    "text": "29 december 2026 — bound the force and its derivative uniformly through both thin current layers implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Move balanced forces through any connected open collar and test weak stresses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-move-balanced-forces-through-any-connected-open-collar-and-test-weak-stresses",
+    "text": "29 december 2026 — move balanced forces through any connected open collar and test weak stresses implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the two uniform half-derivative estimates in the article norms",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-two-uniform-half-derivative-estimates-in-the-article-norms",
+    "text": "29 december 2026 — prove the two uniform half-derivative estimates in the article norms implementation plan"
+  },
+  {
+    "title": "29 December 2026 — State the reference period lemmas with the original secant bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-state-the-reference-period-lemmas-with-the-original-secant-bounds",
+    "text": "29 december 2026 — state the reference period lemmas with the original secant bounds implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the two compact layer forces with the actual smoothed device stress",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-two-compact-layer-forces-with-the-actual-smoothed-device-stress",
+    "text": "29 december 2026 — identify the two compact layer forces with the actual smoothed device stress implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Start the resolved kinetic approximations with the measured smoothed curl",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-start-the-resolved-kinetic-approximations-with-the-measured-smoothed-curl",
+    "text": "29 december 2026 — start the resolved kinetic approximations with the measured smoothed curl implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Verify the force and torque conditions separately at the two corrected sheets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-verify-the-force-and-torque-conditions-separately-at-the-two-corrected-sheets",
+    "text": "29 december 2026 — verify the force and torque conditions separately at the two corrected sheets implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Obtain actual weak kinetic solutions from the resolved current on a common short interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-obtain-actual-weak-kinetic-solutions-from-the-resolved-current-on-a-common-short-interval",
+    "text": "29 december 2026 — obtain actual weak kinetic solutions from the resolved current on a common short interval implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct the homogeneous bounded-gate comparison and its scalar evolution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-the-homogeneous-bounded-gate-comparison-and-its-scalar-evolution",
+    "text": "29 december 2026 — construct the homogeneous bounded-gate comparison and its scalar evolution implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control inward line integrals in arbitrarily narrow gas-side collars",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-inward-line-integrals-in-arbitrarily-narrow-gas-side-collars",
+    "text": "29 december 2026 — control inward line integrals in arbitrarily narrow gas-side collars implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the pressure-relative stress bound and uniform derivative estimate on each patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-pressure-relative-stress-bound-and-uniform-derivative-estimate-on-each-patch",
+    "text": "29 december 2026 — prove the pressure-relative stress bound and uniform derivative estimate on each patch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the local evolving kinetic discrepancy inside resolved transition layers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-local-evolving-kinetic-discrepancy-inside-resolved-transition-layers",
+    "text": "29 december 2026 — control the local evolving kinetic discrepancy inside resolved transition layers implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the physical six-species stress and its launch balance",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-physical-six-species-stress-and-its-launch-balance",
+    "text": "29 december 2026 — identify the physical six-species stress and its launch balance implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove simultaneous radial symmetry of the two homogeneous fuel populations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-simultaneous-radial-symmetry-of-the-two-homogeneous-fuel-populations",
+    "text": "29 december 2026 — prove simultaneous radial symmetry of the two homogeneous fuel populations implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transfer all surface patches to a common interior ball with uniform estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transfer-all-surface-patches-to-a-common-interior-ball-with-uniform-estimates",
+    "text": "29 december 2026 — transfer all surface patches to a common interior ball with uniform estimates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Continue resolved kinetics under a local compactness condition at launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-continue-resolved-kinetics-under-a-local-compactness-condition-at-launch",
+    "text": "29 december 2026 — continue resolved kinetics under a local compactness condition at launch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct the isotropic six-population comparison for resolved kinetics",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-the-isotropic-six-population-comparison-for-resolved-kinetics",
+    "text": "29 december 2026 — construct the isotropic six-population comparison for resolved kinetics implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the relative symmetric stress estimate on a complete interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-relative-symmetric-stress-estimate-on-a-complete-interface",
+    "text": "29 december 2026 — prove the relative symmetric stress estimate on a complete interface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Connect a single reference stress to the entire family of kinetic launches",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-connect-a-single-reference-stress-to-the-entire-family-of-kinetic-launches",
+    "text": "29 december 2026 — connect a single reference stress to the entire family of kinetic launches implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Pass pointwise local launch limits to the kinetic discrepancy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pass-pointwise-local-launch-limits-to-the-kinetic-discrepancy",
+    "text": "29 december 2026 — pass pointwise local launch limits to the kinetic discrepancy implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove smooth current-carrying and force-balanced kinetic launch on the device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-smooth-current-carrying-and-force-balanced-kinetic-launch-on-the-device",
+    "text": "29 december 2026 — prove smooth current-carrying and force-balanced kinetic launch on the device implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove full ten-second continuation from smoothed current-carrying data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-full-ten-second-continuation-from-smoothed-current-carrying-data",
+    "text": "29 december 2026 — prove full ten-second continuation from smoothed current-carrying data implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose launch bounds compatible with both homogeneous pressure regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-launch-bounds-compatible-with-both-homogeneous-pressure-regions",
+    "text": "29 december 2026 — choose launch bounds compatible with both homogeneous pressure regions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Propagate local agreement through the smooth-launch approximations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-propagate-local-agreement-through-the-smooth-launch-approximations",
+    "text": "29 december 2026 — propagate local agreement through the smooth-launch approximations implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Start the ten-second weak pulse from the same smooth force-balanced data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-start-the-ten-second-weak-pulse-from-the-same-smooth-force-balanced-data",
+    "text": "29 december 2026 — start the ten-second weak pulse from the same smooth force-balanced data implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Exhibit one finite winding with both sharp and smooth kinetic experiments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-exhibit-one-finite-winding-with-both-sharp-and-smooth-kinetic-experiments",
+    "text": "29 december 2026 — exhibit one finite winding with both sharp and smooth kinetic experiments implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover simultaneous time traces and exact local agreement for resolved pulses",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-simultaneous-time-traces-and-exact-local-agreement-for-resolved-pulses",
+    "text": "29 december 2026 — recover simultaneous time traces and exact local agreement for resolved pulses implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep the local comparison in the kinetic limit through both endpoints",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-the-local-comparison-in-the-kinetic-limit-through-both-endpoints",
+    "text": "29 december 2026 — keep the local comparison in the kinetic limit through both endpoints implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Keep the exact homogeneous evolution outside the causal reach of the corrected layers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-keep-the-exact-homogeneous-evolution-outside-the-causal-reach-of-the-corrected-layers",
+    "text": "29 december 2026 — keep the exact homogeneous evolution outside the causal reach of the corrected layers implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Recover all six SI equations and measured source powers for the smooth ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-recover-all-six-si-equations-and-measured-source-powers-for-the-smooth-ten-second-pulse",
+    "text": "29 december 2026 — recover all six si equations and measured source powers for the smooth ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Preserve the two marked magnetic tori throughout the smooth ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-preserve-the-two-marked-magnetic-tori-throughout-the-smooth-ten-second-pulse",
+    "text": "29 december 2026 — preserve the two marked magnetic tori throughout the smooth ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the actual launch kinetic energy per electron for the resolved pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-actual-launch-kinetic-energy-per-electron-for-the-resolved-pulse",
+    "text": "29 december 2026 — bound the actual launch kinetic energy per electron for the resolved pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the global phase error of the balanced pulse against both homogeneous zones",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-global-phase-error-of-the-balanced-pulse-against-both-homogeneous-zones",
+    "text": "29 december 2026 — bound the global phase error of the balanced pulse against both homogeneous zones implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose the smooth launch and exact pulse representatives on both protected regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-the-smooth-launch-and-exact-pulse-representatives-on-both-protected-regions",
+    "text": "29 december 2026 — choose the smooth launch and exact pulse representatives on both protected regions implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Combine all-time SI fields and kinetic comparisons on one measured pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-combine-all-time-si-fields-and-kinetic-comparisons-on-one-measured-pulse",
+    "text": "29 december 2026 — combine all-time si fields and kinetic comparisons on one measured pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reconcile the smooth launch energy and the absorbed-input budget in SI",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reconcile-the-smooth-launch-energy-and-the-absorbed-input-budget-in-si",
+    "text": "29 december 2026 — reconcile the smooth launch energy and the absorbed-input budget in si implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the integrated field errors of the balanced pulse for every time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-integrated-field-errors-of-the-balanced-pulse-for-every-time",
+    "text": "29 december 2026 — bound the integrated field errors of the balanced pulse for every time implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Count gross thermal crossings on the marked tori and inner spheres of a smooth pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-count-gross-thermal-crossings-on-the-marked-tori-and-inner-spheres-of-a-smooth-pulse",
+    "text": "29 december 2026 — count gross thermal crossings on the marked tori and inner spheres of a smooth pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the all-time SI charged stress variation on the smooth pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-all-time-si-charged-stress-variation-on-the-smooth-pulse",
+    "text": "29 december 2026 — control the all-time si charged stress variation on the smooth pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove absorbed gain above 16.398 for the smooth balanced pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-absorbed-gain-above-16398-for-the-smooth-balanced-pulse",
+    "text": "29 december 2026 — prove absorbed gain above 16.398 for the smooth balanced pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Relate controller deposition to the homogeneous readings of a smooth pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-relate-controller-deposition-to-the-homogeneous-readings-of-a-smooth-pulse",
+    "text": "29 december 2026 — relate controller deposition to the homogeneous readings of a smooth pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compute the gross thermal crossing fractions on arbitrary protected spheres",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compute-the-gross-thermal-crossing-fractions-on-arbitrary-protected-spheres",
+    "text": "29 december 2026 — compute the gross thermal crossing fractions on arbitrary protected spheres implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the SI bulk and weak force estimates on the same smooth pulse as the absorbed gain",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-si-bulk-and-weak-force-estimates-on-the-same-smooth-pulse-as-the-absorbed-gain",
+    "text": "29 december 2026 — prove the si bulk and weak force estimates on the same smooth pulse as the absorbed gain implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the heat crossover on the same smooth ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-heat-crossover-on-the-same-smooth-ten-second-pulse",
+    "text": "29 december 2026 — measure the heat crossover on the same smooth ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Charge the actual SI powers and control the helium reserve at every prefix",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-charge-the-actual-si-powers-and-control-the-helium-reserve-at-every-prefix",
+    "text": "29 december 2026 — charge the actual si powers and control the helium reserve at every prefix implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a quantitative size obstruction for a gross electron crossing requirement",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-quantitative-size-obstruction-for-a-gross-electron-crossing-requirement",
+    "text": "29 december 2026 — prove a quantitative size obstruction for a gross electron crossing requirement implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Extend the gross crossing size obstruction to the two marked tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-extend-the-gross-crossing-size-obstruction-to-the-two-marked-tori",
+    "text": "29 december 2026 — extend the gross crossing size obstruction to the two marked tori implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Split the smooth launch into exact angular modes and compute the four jump rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-split-the-smooth-launch-into-exact-angular-modes-and-compute-the-four-jump-rates",
+    "text": "29 december 2026 — split the smooth launch into exact angular modes and compute the four jump rates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give the smooth pulse a separated collector and a full SI account",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-the-smooth-pulse-a-separated-collector-and-a-full-si-account",
+    "text": "29 december 2026 — give the smooth pulse a separated collector and a full si account implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive the quartic electric energy law from a strong launch current derivative",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-the-quartic-electric-energy-law-from-a-strong-launch-current-derivative",
+    "text": "29 december 2026 — derive the quartic electric energy law from a strong launch current derivative implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control each angular launch mode at zero momentum and at the edge of its support",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-each-angular-launch-mode-at-zero-momentum-and-at-the-edge-of-its-support",
+    "text": "29 december 2026 — control each angular launch mode at zero momentum and at the edge of its support implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control first exits and source cohorts for the smooth kinetic pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-first-exits-and-source-cohorts-for-the-smooth-kinetic-pulse",
+    "text": "29 december 2026 — control first exits and source cohorts for the smooth kinetic pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the regularized Lorentz fields uniformly at the smooth launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-regularized-lorentz-fields-uniformly-at-the-smooth-launch",
+    "text": "29 december 2026 — control the regularized lorentz fields uniformly at the smooth launch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Account for electron and helium energy on the smooth pulse including electrical work",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-account-for-electron-and-helium-energy-on-the-smooth-pulse-including-electrical-work",
+    "text": "29 december 2026 — account for electron and helium energy on the smooth pulse including electrical work implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the angular current derivative despite singular scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-angular-current-derivative-despite-singular-scattering",
+    "text": "29 december 2026 — prove the angular current derivative despite singular scattering implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control angular smoothing and the six phase derivatives through launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-angular-smoothing-and-the-six-phase-derivatives-through-launch",
+    "text": "29 december 2026 — control angular smoothing and the six phase derivatives through launch implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Realize thermal trajectories and charge first passages to one-way variation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-realize-thermal-trajectories-and-charge-first-passages-to-one-way-variation",
+    "text": "29 december 2026 — realize thermal trajectories and charge first passages to one-way variation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound first exits on the continuous kinetic histories by one-way thermal crossings",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-first-exits-on-the-continuous-kinetic-histories-by-one-way-thermal-crossings",
+    "text": "29 december 2026 — bound first exits on the continuous kinetic histories by one-way thermal crossings implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive a shape-independent size and energy floor from the gross electron crossing cap",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-a-shape-independent-size-and-energy-floor-from-the-gross-electron-crossing-cap",
+    "text": "29 december 2026 — derive a shape-independent size and energy floor from the gross electron crossing cap implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Compare regularized kinetic evolution with smooth trial profiles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-compare-regularized-kinetic-evolution-with-smooth-trial-profiles",
+    "text": "29 december 2026 — compare regularized kinetic evolution with smooth trial profiles implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Connect a phase expansion to the uncut launch current and electric energy",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-connect-a-phase-expansion-to-the-uncut-launch-current-and-electric-energy",
+    "text": "29 december 2026 — connect a phase expansion to the uncut launch current and electric energy implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the launch reaction and Lorentz transport in phase space",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-launch-reaction-and-lorentz-transport-in-phase-space",
+    "text": "29 december 2026 — control the launch reaction and lorentz transport in phase space implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound thermal first exits on both magnetic tori and a band of balls with one path law",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-thermal-first-exits-on-both-magnetic-tori-and-a-band-of-balls-with-one-path-law",
+    "text": "29 december 2026 — bound thermal first exits on both magnetic tori and a band of balls with one path law implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Pass short-time bounds on the regularizations to the measured current and fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-pass-short-time-bounds-on-the-regularizations-to-the-measured-current-and-fields",
+    "text": "29 december 2026 — pass short-time bounds on the regularizations to the measured current and fields implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the residual against annular tests near the singular momentum origin",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-residual-against-annular-tests-near-the-singular-momentum-origin",
+    "text": "29 december 2026 — control the residual against annular tests near the singular momentum origin implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the energy carried on thermal first exits from both magnetic cells",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-energy-carried-on-thermal-first-exits-from-both-magnetic-cells",
+    "text": "29 december 2026 — bound the energy carried on thermal first exits from both magnetic cells implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Use gyromotion to limit first contacts with a magnetic surface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-use-gyromotion-to-limit-first-contacts-with-a-magnetic-surface",
+    "text": "29 december 2026 — use gyromotion to limit first contacts with a magnetic surface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the fourth-order electric energy law on the smooth kinetic pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-fourth-order-electric-energy-law-on-the-smooth-kinetic-pulse",
+    "text": "29 december 2026 — prove the fourth-order electric energy law on the smooth kinetic pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Construct controlled magnetic collars of both analytic tori before scaling",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-construct-controlled-magnetic-collars-of-both-analytic-tori-before-scaling",
+    "text": "29 december 2026 — construct controlled magnetic collars of both analytic tori before scaling implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Rule out missed grazing contacts of thermal trajectories at a protected surface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-rule-out-missed-grazing-contacts-of-thermal-trajectories-at-a-protected-surface",
+    "text": "29 december 2026 — rule out missed grazing contacts of thermal trajectories at a protected surface implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Apply the magnetic contact estimate to the two tori of the same smooth pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-apply-the-magnetic-contact-estimate-to-the-two-tori-of-the-same-smooth-pulse",
+    "text": "29 december 2026 — apply the magnetic contact estimate to the two tori of the same smooth pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Identify the two scattering coefficients in the electric energy onset",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-identify-the-two-scattering-coefficients-in-the-electric-energy-onset",
+    "text": "29 december 2026 — identify the two scattering coefficients in the electric energy onset implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Count first boundary hits and their carried energy on the smooth pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-count-first-boundary-hits-and-their-carried-energy-on-the-smooth-pulse",
+    "text": "29 december 2026 — count first boundary hits and their carried energy on the smooth pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Confine any zero of the quartic energy coefficient to a decreasing line",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-confine-any-zero-of-the-quartic-energy-coefficient-to-a-decreasing-line",
+    "text": "29 december 2026 — confine any zero of the quartic energy coefficient to a decreasing line implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound magnetic contacts of all collisionless histories by entries and residence time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-magnetic-contacts-of-all-collisionless-histories-by-entries-and-residence-time",
+    "text": "29 december 2026 — bound magnetic contacts of all collisionless histories by entries and residence time implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Show fast particles promptly leave sufficiently small launch balls",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-show-fast-particles-promptly-leave-sufficiently-small-launch-balls",
+    "text": "29 december 2026 — show fast particles promptly leave sufficiently small launch balls implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give orbit widths in metres and isolate a causal lower bound on radius",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-orbit-widths-in-metres-and-isolate-a-causal-lower-bound-on-radius",
+    "text": "29 december 2026 — give orbit widths in metres and isolate a causal lower bound on radius implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Evaluate anisotropic launch velocity moments at the cold edge",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-evaluate-anisotropic-launch-velocity-moments-at-the-cold-edge",
+    "text": "29 december 2026 — evaluate anisotropic launch velocity moments at the cold edge implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound pathwise hitting events by the kinetic generator and incoming particles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-pathwise-hitting-events-by-the-kinetic-generator-and-incoming-particles",
+    "text": "29 december 2026 — bound pathwise hitting events by the kinetic generator and incoming particles implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Build a smooth stochastic contact test and compute its magnetic cancellation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-build-a-smooth-stochastic-contact-test-and-compute-its-magnetic-cancellation",
+    "text": "29 december 2026 — build a smooth stochastic contact test and compute its magnetic cancellation implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive a rate-independent transverse test for a vanishing electric response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-a-rate-independent-transverse-test-for-a-vanishing-electric-response",
+    "text": "29 december 2026 — derive a rate-independent transverse test for a vanishing electric response implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove a uniform inactive band for the outer launch layer",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-a-uniform-inactive-band-for-the-outer-launch-layer",
+    "text": "29 december 2026 — prove a uniform inactive band for the outer launch layer implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Localize the kinetic path inequality to the transition of a smooth detector",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-localize-the-kinetic-path-inequality-to-the-transition-of-a-smooth-detector",
+    "text": "29 december 2026 — localize the kinetic path inequality to the transition of a smooth detector implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Integrate singular angular diffusion costs against the protected phase density",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-integrate-singular-angular-diffusion-costs-against-the-protected-phase-density",
+    "text": "29 december 2026 — integrate singular angular diffusion costs against the protected phase density implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control first magnetic contacts with inverse-cube angular diffusion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-first-magnetic-contacts-with-inverse-cube-angular-diffusion",
+    "text": "29 december 2026 — control first magnetic contacts with inverse-cube angular diffusion implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Control the outer gas fraction beyond a supporting plane",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-control-the-outer-gas-fraction-beyond-a-supporting-plane",
+    "text": "29 december 2026 — control the outer gas fraction beyond a supporting plane implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Normalize the angular scattering coefficient up to the vacuum edge",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-normalize-the-angular-scattering-coefficient-up-to-the-vacuum-edge",
+    "text": "29 december 2026 — normalize the angular scattering coefficient up to the vacuum edge implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the moving-field contribution to a first-contact estimate",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-moving-field-contribution-to-a-first-contact-estimate",
+    "text": "29 december 2026 — bound the moving-field contribution to a first-contact estimate implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate projected velocity stress from magnetic forcing near vacuum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-projected-velocity-stress-from-magnetic-forcing-near-vacuum",
+    "text": "29 december 2026 — separate projected velocity stress from magnetic forcing near vacuum implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce vanishing electric acceleration to a weighted divergence identity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-vanishing-electric-acceleration-to-a-weighted-divergence-identity",
+    "text": "29 december 2026 — reduce vanishing electric acceleration to a weighted divergence identity implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound magnetic contacts in moving fields without a protected collar",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-magnetic-contacts-in-moving-fields-without-a-protected-collar",
+    "text": "29 december 2026 — bound magnetic contacts in moving fields without a protected collar implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove the one-sided divergence obstruction through a cold vacuum edge",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-the-one-sided-divergence-obstruction-through-a-cold-vacuum-edge",
+    "text": "29 december 2026 — prove the one-sided divergence obstruction through a cold vacuum edge implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Exclude the weighted balance in the dilute part of any smoothed bounded region",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-exclude-the-weighted-balance-in-the-dilute-part-of-any-smoothed-bounded-region",
+    "text": "29 december 2026 — exclude the weighted balance in the dilute part of any smoothed bounded region implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Measure the moving-field contact error in field energy and particle time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-measure-the-moving-field-contact-error-in-field-energy-and-particle-time",
+    "text": "29 december 2026 — measure the moving-field contact error in field energy and particle time implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Prove strictly positive quartic electric energy for every nonnegative scattering rate",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-prove-strictly-positive-quartic-electric-energy-for-every-nonnegative-scattering-rate",
+    "text": "29 december 2026 — prove strictly positive quartic electric energy for every nonnegative scattering rate implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Normalize all magnetic contacts by the enclosed launch population",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-normalize-all-magnetic-contacts-by-the-enclosed-launch-population",
+    "text": "29 december 2026 — normalize all magnetic contacts by the enclosed launch population implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Include the directional electric response in the ten-second pulse theorem",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-include-the-directional-electric-response-in-the-ten-second-pulse-theorem",
+    "text": "29 december 2026 — include the directional electric response in the ten-second pulse theorem implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Exclude cancellations by a transverse component of the launch current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-exclude-cancellations-by-a-transverse-component-of-the-launch-current",
+    "text": "29 december 2026 — exclude cancellations by a transverse component of the launch current implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Derive lifetime and momentum bounds on the unprotected kinetic histories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-derive-lifetime-and-momentum-bounds-on-the-unprotected-kinetic-histories",
+    "text": "29 december 2026 — derive lifetime and momentum bounds on the unprotected kinetic histories implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Give a common positive directional floor on the entire scattering quadrant",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-give-a-common-positive-directional-floor-on-the-entire-scattering-quadrant",
+    "text": "29 december 2026 — give a common positive directional floor on the entire scattering quadrant implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Reduce rapid-scattering contact control to a localized test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-reduce-rapid-scattering-contact-control-to-a-localized-test",
+    "text": "29 december 2026 — reduce rapid-scattering contact control to a localized test implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Combine magnetic histories and the uniform electric onset on one ten-second pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-combine-magnetic-histories-and-the-uniform-electric-onset-on-one-ten-second-pulse",
+    "text": "29 december 2026 — combine magnetic histories and the uniform electric onset on one ten-second pulse implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Transfer the directional quartic bounds to the measured SI electric field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-transfer-the-directional-quartic-bounds-to-the-measured-si-electric-field",
+    "text": "29 december 2026 — transfer the directional quartic bounds to the measured si electric field implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Normalize moving-field contacts with an unprotected target",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-normalize-moving-field-contacts-with-an-unprotected-target",
+    "text": "29 december 2026 — normalize moving-field contacts with an unprotected target implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Separate rapid-scattering contact estimates from the angular test construction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-separate-rapid-scattering-contact-estimates-from-the-angular-test-construction",
+    "text": "29 december 2026 — separate rapid-scattering contact estimates from the angular test construction implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Cancel normal velocity with a smooth rapid-scattering test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-cancel-normal-velocity-with-a-smooth-rapid-scattering-test",
+    "text": "29 december 2026 — cancel normal velocity with a smooth rapid-scattering test implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Bound the initial field and lifetime uniformly on bounded rate intervals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-bound-the-initial-field-and-lifetime-uniformly-on-bounded-rate-intervals",
+    "text": "29 december 2026 — bound the initial field and lifetime uniformly on bounded rate intervals implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Obtain inverse-square-root attenuation for rapid angular scattering on both tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-obtain-inverse-square-root-attenuation-for-rapid-angular-scattering-on-both-tori",
+    "text": "29 december 2026 — obtain inverse-square-root attenuation for rapid angular scattering on both tori implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Choose a common observation and tail budget for bounded scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-choose-a-common-observation-and-tail-budget-for-bounded-scattering-rates",
+    "text": "29 december 2026 — choose a common observation and tail budget for bounded scattering rates implementation plan"
+  },
+  {
+    "title": "29 December 2026 — Build magnetic collars around the two pressure interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#29-december-2026-build-magnetic-collars-around-the-two-pressure-interfaces",
+    "text": "29 december 2026 — build magnetic collars around the two pressure interfaces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Specify the rapid-scattering estimate in a changing field",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-specify-the-rapid-scattering-estimate-in-a-changing-field",
+    "text": "30 december 2026 — specify the rapid-scattering estimate in a changing field implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Derive common performance estimates on bounded sets of rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-derive-common-performance-estimates-on-bounded-sets-of-rates",
+    "text": "30 december 2026 — derive common performance estimates on bounded sets of rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Apply the first-contact estimate at finite-regularity pressure interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-apply-the-first-contact-estimate-at-finite-regularity-pressure-interfaces",
+    "text": "30 december 2026 — apply the first-contact estimate at finite-regularity pressure interfaces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Attenuate the force error on the moving pulse at large scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-attenuate-the-force-error-on-the-moving-pulse-at-large-scattering-rates",
+    "text": "30 december 2026 — attenuate the force error on the moving pulse at large scattering rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate the angular polynomial problem and its physical scaling",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-the-angular-polynomial-problem-and-its-physical-scaling",
+    "text": "30 december 2026 — separate the angular polynomial problem and its physical scaling implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control high momentum on light cones even when scattering varies along a sequence",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-high-momentum-on-light-cones-even-when-scattering-varies-along-a-sequence",
+    "text": "30 december 2026 — control high momentum on light cones even when scattering varies along a sequence implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Count distinct histories meeting either launch pressure interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-count-distinct-histories-meeting-either-launch-pressure-interface",
+    "text": "30 december 2026 — count distinct histories meeting either launch pressure interface implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the transverse angular Laplacian and control the discrete rotations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-transverse-angular-laplacian-and-control-the-discrete-rotations",
+    "text": "30 december 2026 — identify the transverse angular laplacian and control the discrete rotations implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Choose one ten-second launch for any prescribed finite range of scattering strengths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-choose-one-ten-second-launch-for-any-prescribed-finite-range-of-scattering-strengths",
+    "text": "30 december 2026 — choose one ten-second launch for any prescribed finite range of scattering strengths implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the integrated angular correction independently of scattering strength",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-integrated-angular-correction-independently-of-scattering-strength",
+    "text": "30 december 2026 — bound the integrated angular correction independently of scattering strength implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Measure performance and electric onset on a launch shared by bounded scattering strengths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-measure-performance-and-electric-onset-on-a-launch-shared-by-bounded-scattering-strengths",
+    "text": "30 december 2026 — measure performance and electric onset on a launch shared by bounded scattering strengths implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Specify the time-shift identity for a corrected angular test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-specify-the-time-shift-identity-for-a-corrected-angular-test",
+    "text": "30 december 2026 — specify the time-shift identity for a corrected angular test implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound contacts with either pressure face at high scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-contacts-with-either-pressure-face-at-high-scattering-rates",
+    "text": "30 december 2026 — bound contacts with either pressure face at high scattering rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Build polynomial angular approximations and their energy estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-build-polynomial-angular-approximations-and-their-energy-estimates",
+    "text": "30 december 2026 — build polynomial angular approximations and their energy estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Direct the correction along a light ray and control its angular dependence",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-direct-the-correction-along-a-light-ray-and-control-its-angular-dependence",
+    "text": "30 december 2026 — direct the correction along a light ray and control its angular dependence implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control all needed derivatives of the angular expansion through both poles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-all-needed-derivatives-of-the-angular-expansion-through-both-poles",
+    "text": "30 december 2026 — control all needed derivatives of the angular expansion through both poles implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the angular correction down to zero momentum",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-angular-correction-down-to-zero-momentum",
+    "text": "30 december 2026 — control the angular correction down to zero momentum implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Scale the transverse angular response to relativistic velocity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-scale-the-transverse-angular-response-to-relativistic-velocity",
+    "text": "30 december 2026 — scale the transverse angular response to relativistic velocity implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct an angular response with uniform decay and arbitrarily small residual",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-an-angular-response-with-uniform-decay-and-arbitrarily-small-residual",
+    "text": "30 december 2026 — construct an angular response with uniform decay and arbitrarily small residual implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Estimate the light cone after cancelling the angular generator",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-estimate-the-light-cone-after-cancelling-the-angular-generator",
+    "text": "30 december 2026 — estimate the light cone after cancelling the angular generator implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the shift identity for the angular correction on each light cone",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-shift-identity-for-the-angular-correction-on-each-light-cone",
+    "text": "30 december 2026 — prove the shift identity for the angular correction on each light cone implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the rescaled correction and pass to finite angular jumps",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-rescaled-correction-and-pass-to-finite-angular-jumps",
+    "text": "30 december 2026 — control the rescaled correction and pass to finite angular jumps implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Verify cancellation at the initial impulse and at positive shifts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-verify-cancellation-at-the-initial-impulse-and-at-positive-shifts",
+    "text": "30 december 2026 — verify cancellation at the initial impulse and at positive shifts implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct angular corrections for both Maxwell observables at unrestricted rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-angular-corrections-for-both-maxwell-observables-at-unrestricted-rates",
+    "text": "30 december 2026 — construct angular corrections for both maxwell observables at unrestricted rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Remove the angular-rate ceiling from both Maxwell cone estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-remove-the-angular-rate-ceiling-from-both-maxwell-cone-estimates",
+    "text": "30 december 2026 — remove the angular-rate ceiling from both maxwell cone estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Place the ten-second launch and measurement constants before every scattering strength",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-place-the-ten-second-launch-and-measurement-constants-before-every-scattering-strength",
+    "text": "30 december 2026 — place the ten-second launch and measurement constants before every scattering strength implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Use one contact budget for all scattering strengths on both pressure interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-use-one-contact-budget-for-all-scattering-strengths-on-both-pressure-interfaces",
+    "text": "30 december 2026 — use one contact budget for all scattering strengths on both pressure interfaces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Fix one launch before all six coefficients and obtain both contact and electric estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-fix-one-launch-before-all-six-coefficients-and-obtain-both-contact-and-electric-estimates",
+    "text": "30 december 2026 — fix one launch before all six coefficients and obtain both contact and electric estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Realize the joint all-rate ten-second theorem without a prescribed magnetic device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-realize-the-joint-all-rate-ten-second-theorem-without-a-prescribed-magnetic-device",
+    "text": "30 december 2026 — realize the joint all-rate ten-second theorem without a prescribed magnetic device implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Compare the electric coefficients and energy bounds across all six scattering strengths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-compare-the-electric-coefficients-and-energy-bounds-across-all-six-scattering-strengths",
+    "text": "30 december 2026 — compare the electric coefficients and energy bounds across all six scattering strengths implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Distinguish constant and growing directional coefficients and bound the quartic time window",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-distinguish-constant-and-growing-directional-coefficients-and-bound-the-quartic-time-window",
+    "text": "30 december 2026 — distinguish constant and growing directional coefficients and bound the quartic time window implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the electric energy by a quadratic independent of all scattering strengths",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-electric-energy-by-a-quadratic-independent-of-all-scattering-strengths",
+    "text": "30 december 2026 — bound the electric energy by a quadratic independent of all scattering strengths implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Quantify the rate dependence of the electric onset on a common finite pulse launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-quantify-the-rate-dependence-of-the-electric-onset-on-a-common-finite-pulse-launch",
+    "text": "30 december 2026 — quantify the rate dependence of the electric onset on a common finite pulse launch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control electric energy by area times squared time on the common matched launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-electric-energy-by-area-times-squared-time-on-the-common-matched-launch",
+    "text": "30 december 2026 — control electric energy by area times squared time on the common matched launch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give a uniform lower bound for smooth transitions at a regular level",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-a-uniform-lower-bound-for-smooth-transitions-at-a-regular-level",
+    "text": "30 december 2026 — give a uniform lower bound for smooth transitions at a regular level implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Show that at most one polarization axis misses the rate-dependent signal",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-show-that-at-most-one-polarization-axis-misses-the-rate-dependent-signal",
+    "text": "30 december 2026 — show that at most one polarization axis misses the rate-dependent signal implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound a signed passage flux by the mass of distinct visitors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-a-signed-passage-flux-by-the-mass-of-distinct-visitors",
+    "text": "30 december 2026 — bound a signed passage flux by the mass of distinct visitors implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Lower-bound occupation in a fixed band of transverse velocities",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-lower-bound-occupation-in-a-fixed-band-of-transverse-velocities",
+    "text": "30 december 2026 — lower-bound occupation in a fixed band of transverse velocities implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Localize the lower bound on distinct visits to one regular patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-localize-the-lower-bound-on-distinct-visits-to-one-regular-patch",
+    "text": "30 december 2026 — localize the lower bound on distinct visits to one regular patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate odd and even velocity weights in the protected core",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-odd-and-even-velocity-weights-in-the-protected-core",
+    "text": "30 december 2026 — separate odd and even velocity weights in the protected core implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Expose a regular patch on each of the two protected magnetic tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-expose-a-regular-patch-on-each-of-the-two-protected-magnetic-tori",
+    "text": "30 december 2026 — expose a regular patch on each of the two protected magnetic tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Transfer a missing launch current projection to the sharp interface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-transfer-a-missing-launch-current-projection-to-the-sharp-interface",
+    "text": "30 december 2026 — transfer a missing launch current projection to the sharp interface implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give a positive lower bound on transverse phase transport through one small patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-a-positive-lower-bound-on-transverse-phase-transport-through-one-small-patch",
+    "text": "30 december 2026 — give a positive lower bound on transverse phase transport through one small patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Compare directional gross flux and distinct histories under two-sided contact bounds",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-compare-directional-gross-flux-and-distinct-histories-under-two-sided-contact-bounds",
+    "text": "30 december 2026 — compare directional gross flux and distinct histories under two-sided contact bounds implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Test the kinetic martingale at the inverse square root scattering scale",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-test-the-kinetic-martingale-at-the-inverse-square-root-scattering-scale",
+    "text": "30 december 2026 — test the kinetic martingale at the inverse square root scattering scale implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Characterize the possible exceptional axis by the original outer sheet current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-characterize-the-possible-exceptional-axis-by-the-original-outer-sheet-current",
+    "text": "30 december 2026 — characterize the possible exceptional axis by the original outer sheet current implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the matching lower bound on distinct torus visits by fuels and electrons",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-matching-lower-bound-on-distinct-torus-visits-by-fuels-and-electrons",
+    "text": "30 december 2026 — prove the matching lower bound on distinct torus visits by fuels and electrons implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Include thermal helium in the two-sided passage estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-include-thermal-helium-in-the-two-sided-passage-estimates",
+    "text": "30 december 2026 — include thermal helium in the two-sided passage estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Fix sharp two-sided visitor bounds for both tori and all four thermal species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-fix-sharp-two-sided-visitor-bounds-for-both-tori-and-all-four-thermal-species",
+    "text": "30 december 2026 — fix sharp two-sided visitor bounds for both tori and all four thermal species implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Realize both sharp transport and electric time estimates on a single family of launches",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-realize-both-sharp-transport-and-electric-time-estimates-on-a-single-family-of-launches",
+    "text": "30 december 2026 — realize both sharp transport and electric time estimates on a single family of launches implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give a geometric test for all electric polarizations to see the sheet current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-a-geometric-test-for-all-electric-polarizations-to-see-the-sheet-current",
+    "text": "30 december 2026 — give a geometric test for all electric polarizations to see the sheet current implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Define oriented passage counts and their grid tests on active histories",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-define-oriented-passage-counts-and-their-grid-tests-on-active-histories",
+    "text": "30 december 2026 — define oriented passage counts and their grid tests on active histories implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the kinetic angular layer uniformly over all six rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-kinetic-angular-layer-uniformly-over-all-six-rates",
+    "text": "30 december 2026 — control the kinetic angular layer uniformly over all six rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Express the polarization criterion using physical periods of the traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-express-the-polarization-criterion-using-physical-periods-of-the-traces",
+    "text": "30 december 2026 — express the polarization criterion using physical periods of the traces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound actual repeated passages by the one-way kinetic flux",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-actual-repeated-passages-by-the-one-way-kinetic-flux",
+    "text": "30 december 2026 — bound actual repeated passages by the one-way kinetic flux implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Resolve the two relaxing currents and bound the retarded field on the inverse-rate scale",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-resolve-the-two-relaxing-currents-and-bound-the-retarded-field-on-the-inverse-rate-scale",
+    "text": "30 december 2026 — resolve the two relaxing currents and bound the retarded field on the inverse-rate scale implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the one-way boundary limit of the kinetic tests on both marked tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-one-way-boundary-limit-of-the-kinetic-tests-on-both-marked-tori",
+    "text": "30 december 2026 — identify the one-way boundary limit of the kinetic tests on both marked tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Recover kinetic transfer from the material passage count",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-recover-kinetic-transfer-from-the-material-passage-count",
+    "text": "30 december 2026 — recover kinetic transfer from the material passage count implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the sharp reciprocal duration of the quartic electric onset",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-sharp-reciprocal-duration-of-the-quartic-electric-onset",
+    "text": "30 december 2026 — prove the sharp reciprocal duration of the quartic electric onset implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect every polarization on a sufficiently narrow reference return torus",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-every-polarization-on-a-sufficiently-narrow-reference-return-torus",
+    "text": "30 december 2026 — detect every polarization on a sufficiently narrow reference return torus implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify repeated passages with one-way flux on both tori for every thermal species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-repeated-passages-with-one-way-flux-on-both-tori-for-every-thermal-species",
+    "text": "30 december 2026 — identify repeated passages with one-way flux on both tori for every thermal species implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Select a finite-coil launch whose sharp return sheet spans all spatial directions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-select-a-finite-coil-launch-whose-sharp-return-sheet-spans-all-spatial-directions",
+    "text": "30 december 2026 — select a finite-coil launch whose sharp return sheet spans all spatial directions implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove sharp mean passage multiplicities conditional on reaching the marked torus",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-sharp-mean-passage-multiplicities-conditional-on-reaching-the-marked-torus",
+    "text": "30 december 2026 — prove sharp mean passage multiplicities conditional on reaching the marked torus implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the two transient current deficits and their saturation limit",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-two-transient-current-deficits-and-their-saturation-limit",
+    "text": "30 december 2026 — identify the two transient current deficits and their saturation limit implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Recover phase-resolved passage fluxes and kinetic heat on both marked tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-recover-phase-resolved-passage-fluxes-and-kinetic-heat-on-both-marked-tori",
+    "text": "30 december 2026 — recover phase-resolved passage fluxes and kinetic heat on both marked tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Realize sharp electric response and reciprocal duration simultaneously in all polarizations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-realize-sharp-electric-response-and-reciprocal-duration-simultaneously-in-all-polarizations",
+    "text": "30 december 2026 — realize sharp electric response and reciprocal duration simultaneously in all polarizations implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Join thermal return statistics and weighted passage laws on a single realization",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-join-thermal-return-statistics-and-weighted-passage-laws-on-a-single-realization",
+    "text": "30 december 2026 — join thermal return statistics and weighted passage laws on a single realization implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove an all-rate electric crossover law and a positive saturation coefficient",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-an-all-rate-electric-crossover-law-and-a-positive-saturation-coefficient",
+    "text": "30 december 2026 — prove an all-rate electric crossover law and a positive saturation coefficient implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the finite transverse hits and their actual phase-space marks",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-finite-transverse-hits-and-their-actual-phase-space-marks",
+    "text": "30 december 2026 — identify the finite transverse hits and their actual phase-space marks implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give a simultaneous quartic accuracy interval for every six-species rate vector",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-a-simultaneous-quartic-accuracy-interval-for-every-six-species-rate-vector",
+    "text": "30 december 2026 — give a simultaneous quartic accuracy interval for every six-species rate vector implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the passage measure for all nonnegative Borel marks",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-passage-measure-for-all-nonnegative-borel-marks",
+    "text": "30 december 2026 — identify the passage measure for all nonnegative borel marks implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove strict electric growth and partial saturation with one rapidly scattering species",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-strict-electric-growth-and-partial-saturation-with-one-rapidly-scattering-species",
+    "text": "30 december 2026 — prove strict electric growth and partial saturation with one rapidly scattering species implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove suppression of the integrated signed velocity at large scattering rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-suppression-of-the-integrated-signed-velocity-at-large-scattering-rates",
+    "text": "30 december 2026 — prove suppression of the integrated signed velocity at large scattering rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control repeated changes of a kinetic test near either protected surface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-repeated-changes-of-a-kinetic-test-near-either-protected-surface",
+    "text": "30 december 2026 — control repeated changes of a kinetic test near either protected surface implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the sharp two-sided electric energy law on a fixed initial interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-sharp-two-sided-electric-energy-law-on-a-fixed-initial-interval",
+    "text": "30 december 2026 — prove the sharp two-sided electric energy law on a fixed initial interval implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound slow and terminal returns by a time-localized visitor estimate",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-slow-and-terminal-returns-by-a-time-localized-visitor-estimate",
+    "text": "30 december 2026 — bound slow and terminal returns by a time-localized visitor estimate implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Charge rapid reversals to a finite family of momentum tests",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-charge-rapid-reversals-to-a-finite-family-of-momentum-tests",
+    "text": "30 december 2026 — charge rapid reversals to a finite family of momentum tests implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Compare the remaining velocity moments on a cold observation patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-compare-the-remaining-velocity-moments-on-a-cold-observation-patch",
+    "text": "30 december 2026 — compare the remaining velocity moments on a cold observation patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the long tail of return delays on both protected tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-long-tail-of-return-delays-on-both-protected-tori",
+    "text": "30 december 2026 — bound the long tail of return delays on both protected tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect a positive tritium derivative with an oblique cap test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-a-positive-tritium-derivative-with-an-oblique-cap-test",
+    "text": "30 december 2026 — detect a positive tritium derivative with an oblique cap test implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the number of actual short returns for both magnetic tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-number-of-actual-short-returns-for-both-magnetic-tori",
+    "text": "30 december 2026 — control the number of actual short returns for both magnetic tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Locate almost all next crossings on the reciprocal scattering time scale",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-locate-almost-all-next-crossings-on-the-reciprocal-scattering-time-scale",
+    "text": "30 december 2026 — locate almost all next crossings on the reciprocal scattering time scale implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Compare integrated cold velocity fluxes through second order",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-compare-integrated-cold-velocity-fluxes-through-second-order",
+    "text": "30 december 2026 — compare integrated cold velocity fluxes through second order implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Realize the return window and directional observations on the same device",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-realize-the-return-window-and-directional-observations-on-the-same-device",
+    "text": "30 december 2026 — realize the return window and directional observations on the same device implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect opposing tritium and sheet directions on arbitrarily thin rims",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-opposing-tritium-and-sheet-directions-on-arbitrarily-thin-rims",
+    "text": "30 december 2026 — detect opposing tritium and sheet directions on arbitrarily thin rims implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the missing tritium moment in the weak electric response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-missing-tritium-moment-in-the-weak-electric-response",
+    "text": "30 december 2026 — identify the missing tritium moment in the weak electric response implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Locate the unique limiting accuracy threshold and compare the entire pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-locate-the-unique-limiting-accuracy-threshold-and-compare-the-entire-pulse",
+    "text": "30 december 2026 — locate the unique limiting accuracy threshold and compare the entire pulse implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Localize the test for distinct visitors to each time interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-localize-the-test-for-distinct-visitors-to-each-time-interval",
+    "text": "30 december 2026 — localize the test for distinct visitors to each time interval implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Tune oscillatory passage tests to the duration of observation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-tune-oscillatory-passage-tests-to-the-duration-of-observation",
+    "text": "30 december 2026 — tune oscillatory passage tests to the duration of observation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove directional energy excess for fast tritium on a thin observation window",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-directional-energy-excess-for-fast-tritium-on-a-thin-observation-window",
+    "text": "30 december 2026 — prove directional energy excess for fast tritium on a thin observation window implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Determine the first and last quartic accuracy times for all electric observations",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-determine-the-first-and-last-quartic-accuracy-times-for-all-electric-observations",
+    "text": "30 december 2026 — determine the first and last quartic accuracy times for all electric observations implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the entire capped waiting time by the number of visitors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-entire-capped-waiting-time-by-the-number-of-visitors",
+    "text": "30 december 2026 — bound the entire capped waiting time by the number of visitors implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Lower-bound the number of distinct visitors on short time intervals",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-lower-bound-the-number-of-distinct-visitors-on-short-time-intervals",
+    "text": "30 december 2026 — lower-bound the number of distinct visitors on short time intervals implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Determine the sharp tritium time scale for a directional observation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-determine-the-sharp-tritium-time-scale-for-a-directional-observation",
+    "text": "30 december 2026 — determine the sharp tritium time scale for a directional observation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove a lower bound for the mean capped return delay at variable cutoffs",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-a-lower-bound-for-the-mean-capped-return-delay-at-variable-cutoffs",
+    "text": "30 december 2026 — prove a lower bound for the mean capped return delay at variable cutoffs implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove sharp timing from the measured coefficient alone by strict convexity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-sharp-timing-from-the-measured-coefficient-alone-by-strict-convexity",
+    "text": "30 december 2026 — prove sharp timing from the measured coefficient alone by strict convexity implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Extend the short-interval visitor estimate through the pulse",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-extend-the-short-interval-visitor-estimate-through-the-pulse",
+    "text": "30 december 2026 — extend the short-interval visitor estimate through the pulse implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the exact tritium orbit at finite exposure",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-exact-tritium-orbit-at-finite-exposure",
+    "text": "30 december 2026 — identify the exact tritium orbit at finite exposure implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Integrate the exponentially damped tritium current operator",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-integrate-the-exponentially-damped-tritium-current-operator",
+    "text": "30 december 2026 — integrate the exponentially damped tritium current operator implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate actual late returns from terminal crossings",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-actual-late-returns-from-terminal-crossings",
+    "text": "30 december 2026 — separate actual late returns from terminal crossings implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the physical forcing along tritium angular relaxation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-physical-forcing-along-tritium-angular-relaxation",
+    "text": "30 december 2026 — control the physical forcing along tritium angular relaxation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Isolate the tritium contribution on a common cold rim at all exposures",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-isolate-the-tritium-contribution-on-a-common-cold-rim-at-all-exposures",
+    "text": "30 december 2026 — isolate the tritium contribution on a common cold rim at all exposures implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Show exponential relaxation of the physical source at finite tritium exposure",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-show-exponential-relaxation-of-the-physical-source-at-finite-tritium-exposure",
+    "text": "30 december 2026 — show exponential relaxation of the physical source at finite tritium exposure implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the inverse square root return tail and separate mean from median",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-inverse-square-root-return-tail-and-separate-mean-from-median",
+    "text": "30 december 2026 — prove the inverse square root return tail and separate mean from median implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Solve the angular response equation on radial packets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-solve-the-angular-response-equation-on-radial-packets",
+    "text": "30 december 2026 — solve the angular response equation on radial packets implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect the static tritium moment in every direction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-the-static-tritium-moment-in-every-direction",
+    "text": "30 december 2026 — detect the static tritium moment in every direction implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the integrated tritium response by a quadratic and an exponential tail",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-integrated-tritium-response-by-a-quadratic-and-an-exponential-tail",
+    "text": "30 december 2026 — control the integrated tritium response by a quadratic and an exponential tail implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove density of smooth radial packets in the forced angular equation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-density-of-smooth-radial-packets-in-the-forced-angular-equation",
+    "text": "30 december 2026 — prove density of smooth radial packets in the forced angular equation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Exclude every quartic fit to a quadratic signal at five sample times",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-exclude-every-quartic-fit-to-a-quadratic-signal-at-five-sample-times",
+    "text": "30 december 2026 — exclude every quartic fit to a quadratic signal at five sample times implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect a uniform discrepancy in the tritium exposure profile",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-a-uniform-discrepancy-in-the-tritium-exposure-profile",
+    "text": "30 december 2026 — detect a uniform discrepancy in the tritium exposure profile implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Approximate the scaled phase density and current by forced angular trials",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-approximate-the-scaled-phase-density-and-current-by-forced-angular-trials",
+    "text": "30 december 2026 — approximate the scaled phase density and current by forced angular trials implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Transfer scaled current convergence through the retarded Maxwell solution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-transfer-scaled-current-convergence-through-the-retarded-maxwell-solution",
+    "text": "30 december 2026 — transfer scaled current convergence through the retarded maxwell solution implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the physical current of every angular trial exactly",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-physical-current-of-every-angular-trial-exactly",
+    "text": "30 december 2026 — identify the physical current of every angular trial exactly implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Specify the oriented endpoint test on a magnetic patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-specify-the-oriented-endpoint-test-on-a-magnetic-patch",
+    "text": "30 december 2026 — specify the oriented endpoint test on a magnetic patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Derive the measured electromagnetic limit at fixed tritium exposure",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-derive-the-measured-electromagnetic-limit-at-fixed-tritium-exposure",
+    "text": "30 december 2026 — derive the measured electromagnetic limit at fixed tritium exposure implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Charge each directed change of side to its last excursion",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-charge-each-directed-change-of-side-to-its-last-excursion",
+    "text": "30 december 2026 — charge each directed change of side to its last excursion implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Align a buffered observation patch with each magnetic region",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-align-a-buffered-observation-patch-with-each-magnetic-region",
+    "text": "30 december 2026 — align a buffered observation patch with each magnetic region implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Balance the two directions for every pair of observation times",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-balance-the-two-directions-for-every-pair-of-observation-times",
+    "text": "30 december 2026 — balance the two directions for every pair of observation times implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Determine the quartic validity time for every detector at high tritium rate",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-determine-the-quartic-validity-time-for-every-detector-at-high-tritium-rate",
+    "text": "30 december 2026 — determine the quartic validity time for every detector at high tritium rate implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Compare the launch orbit at bounded background dipole rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-compare-the-launch-orbit-at-bounded-background-dipole-rates",
+    "text": "30 december 2026 — compare the launch orbit at bounded background dipole rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate the bounded dipole shift from the fast tritium current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-the-bounded-dipole-shift-from-the-fast-tritium-current",
+    "text": "30 december 2026 — separate the bounded dipole shift from the fast tritium current implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the time spent after crossings in each direction from below",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-time-spent-after-crossings-in-each-direction-from-below",
+    "text": "30 december 2026 — bound the time spent after crossings in each direction from below implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the long-wait tail and mean separately for inward and outward passages",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-long-wait-tail-and-mean-separately-for-inward-and-outward-passages",
+    "text": "30 december 2026 — prove the long-wait tail and mean separately for inward and outward passages implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate finite and infinite angular rate ratios in the current response",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-finite-and-infinite-angular-rate-ratios-in-the-current-response",
+    "text": "30 december 2026 — separate finite and infinite angular rate ratios in the current response implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the fixed-ratio response retains exponential relaxation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-fixed-ratio-response-retains-exponential-relaxation",
+    "text": "30 december 2026 — prove the fixed-ratio response retains exponential relaxation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Transfer the bounded dipole correction and approximate sources by packets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-transfer-the-bounded-dipole-correction-and-approximate-sources-by-packets",
+    "text": "30 december 2026 — transfer the bounded dipole correction and approximate sources by packets implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the electric limit for bounded dipole rates and sublinear product rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-electric-limit-for-bounded-dipole-rates-and-sublinear-product-rates",
+    "text": "30 december 2026 — prove the electric limit for bounded dipole rates and sublinear product rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the cold-rim kernel for all product rate ratios",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-cold-rim-kernel-for-all-product-rate-ratios",
+    "text": "30 december 2026 — identify the cold-rim kernel for all product rate ratios implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Transfer profiles with diverging rate ratios through Maxwell evolution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-transfer-profiles-with-diverging-rate-ratios-through-maxwell-evolution",
+    "text": "30 december 2026 — transfer profiles with diverging rate ratios through maxwell evolution implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove sharp tritium timing uniformly with bounded background dipoles",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-sharp-tritium-timing-uniformly-with-bounded-background-dipoles",
+    "text": "30 december 2026 — prove sharp tritium timing uniformly with bounded background dipoles implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the dipole identity for angular trials with diverging rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-dipole-identity-for-angular-trials-with-diverging-rates",
+    "text": "30 december 2026 — prove the dipole identity for angular trials with diverging rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Approximate the forced angular equation with arbitrary scattering ratios",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-approximate-the-forced-angular-equation-with-arbitrary-scattering-ratios",
+    "text": "30 december 2026 — approximate the forced angular equation with arbitrary scattering ratios implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the angular trial residual at diverging rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-angular-trial-residual-at-diverging-rates",
+    "text": "30 december 2026 — control the angular trial residual at diverging rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the tritium-scale electric limit with unrestricted products",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-tritium-scale-electric-limit-with-unrestricted-products",
+    "text": "30 december 2026 — prove the tritium-scale electric limit with unrestricted products implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate the stationary tritium limit on faster clocks",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-the-stationary-tritium-limit-on-faster-clocks",
+    "text": "30 december 2026 — separate the stationary tritium limit on faster clocks implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect the tritium obstruction uniformly at all product rates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-the-tritium-obstruction-uniformly-at-all-product-rates",
+    "text": "30 december 2026 — detect the tritium obstruction uniformly at all product rates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Locate the low-energy sector of newborn helium",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-locate-the-low-energy-sector-of-newborn-helium",
+    "text": "30 december 2026 — locate the low-energy sector of newborn helium implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Eliminate ash and neutron rates from the initial current test",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-eliminate-ash-and-neutron-rates-from-the-initial-current-test",
+    "text": "30 december 2026 — eliminate ash and neutron rates from the initial current test implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Approximate the electric response on clocks faster than tritium scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-approximate-the-electric-response-on-clocks-faster-than-tritium-scattering",
+    "text": "30 december 2026 — approximate the electric response on clocks faster than tritium scattering implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the phase transition in all positive moments of return time",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-phase-transition-in-all-positive-moments-of-return-time",
+    "text": "30 december 2026 — prove the phase transition in all positive moments of return time implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the electric response with sublinear tritium scattering",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-electric-response-with-sublinear-tritium-scattering",
+    "text": "30 december 2026 — identify the electric response with sublinear tritium scattering implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect the current of the low-energy tail of newborn helium",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-the-current-of-the-low-energy-tail-of-newborn-helium",
+    "text": "30 december 2026 — detect the current of the low-energy tail of newborn helium implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Eliminate ash and neutron rates from the quartic accuracy interval",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-eliminate-ash-and-neutron-rates-from-the-quartic-accuracy-interval",
+    "text": "30 december 2026 — eliminate ash and neutron rates from the quartic accuracy interval implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove overlap of active fusion and launch current on an open patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-overlap-of-active-fusion-and-launch-current-on-an-open-patch",
+    "text": "30 december 2026 — prove overlap of active fusion and launch current on an open patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the signed helium source of the actual kinetic launch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-signed-helium-source-of-the-actual-kinetic-launch",
+    "text": "30 december 2026 — identify the signed helium source of the actual kinetic launch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Integrate and analytically continue the angular kernel at release",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-integrate-and-analytically-continue-the-angular-kernel-at-release",
+    "text": "30 december 2026 — integrate and analytically continue the angular kernel at release implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Separate the low-energy helium reading from zero in field norm",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-separate-the-low-energy-helium-reading-from-zero-in-field-norm",
+    "text": "30 december 2026 — separate the low-energy helium reading from zero in field norm implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove exponential growth of the auxiliary helium response in negative exposure",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-exponential-growth-of-the-auxiliary-helium-response-in-negative-exposure",
+    "text": "30 december 2026 — prove exponential growth of the auxiliary helium response in negative exposure implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Extract a helium-scale limit and propagate equality from accumulating samples",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-extract-a-helium-scale-limit-and-propagate-equality-from-accumulating-samples",
+    "text": "30 december 2026 — extract a helium-scale limit and propagate equality from accumulating samples implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Reduce the helium obstruction to finitely many samples",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-reduce-the-helium-obstruction-to-finitely-many-samples",
+    "text": "30 december 2026 — reduce the helium obstruction to finitely many samples implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the distinct accuracy scale of detectors confined to the cold rim",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-distinct-accuracy-scale-of-detectors-confined-to-the-cold-rim",
+    "text": "30 december 2026 — prove the distinct accuracy scale of detectors confined to the cold rim implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the sharp total electric energy time scale with all product rates free",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-sharp-total-electric-energy-time-scale-with-all-product-rates-free",
+    "text": "30 december 2026 — prove the sharp total electric energy time scale with all product rates free implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Realize the two electric time scales and the passage laws on one family",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-realize-the-two-electric-time-scales-and-the-passage-laws-on-one-family",
+    "text": "30 december 2026 — realize the two electric time scales and the passage laws on one family implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Detect the helium response from a signed directional patch",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-detect-the-helium-response-from-a-signed-directional-patch",
+    "text": "30 december 2026 — detect the helium response from a signed directional patch implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Select a common finite helium test over varying directions and windows",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-select-a-common-finite-helium-test-over-varying-directions-and-windows",
+    "text": "30 december 2026 — select a common finite helium test over varying directions and windows implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Combine warm and cold detector bounds under a single patch hypothesis",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-combine-warm-and-cold-detector-bounds-under-a-single-patch-hypothesis",
+    "text": "30 december 2026 — combine warm and cold detector bounds under a single patch hypothesis implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Read the newborn helium signal at an angle to the current",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-read-the-newborn-helium-signal-at-an-angle-to-the-current",
+    "text": "30 december 2026 — read the newborn helium signal at an angle to the current implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Transfer the angular comparison to the activated kinetic source",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-transfer-the-angular-comparison-to-the-activated-kinetic-source",
+    "text": "30 december 2026 — transfer the angular comparison to the activated kinetic source implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control charged production by local electron occupation",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-charged-production-by-local-electron-occupation",
+    "text": "30 december 2026 — control charged production by local electron occupation implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the sharp electric time scale for every direction seeing both gas layers",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-sharp-electric-time-scale-for-every-direction-seeing-both-gas-layers",
+    "text": "30 december 2026 — prove the sharp electric time scale for every direction seeing both gas layers implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Build nested smooth cutoffs between the initial gas and a wall",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-build-nested-smooth-cutoffs-between-the-initial-gas-and-a-wall",
+    "text": "30 december 2026 — build nested smooth cutoffs between the initial gas and a wall implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Reduce thermal contacts and electron occupation to common test estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-reduce-thermal-contacts-and-electron-occupation-to-common-test-estimates",
+    "text": "30 december 2026 — reduce thermal contacts and electron occupation to common test estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Combine electron balance with the first-contact bound",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-combine-electron-balance-with-the-first-contact-bound",
+    "text": "30 december 2026 — combine electron balance with the first-contact bound implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give the cutoff derivative bounds explicitly in the physical gap",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-the-cutoff-derivative-bounds-explicitly-in-the-physical-gap",
+    "text": "30 december 2026 — give the cutoff derivative bounds explicitly in the physical gap implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound thermal path budgets by integrated field energy and launch data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-thermal-path-budgets-by-integrated-field-energy-and-launch-data",
+    "text": "30 december 2026 — bound thermal path budgets by integrated field energy and launch data implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove equality of the full differential for equal pressure slopes",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-equality-of-the-full-differential-for-equal-pressure-slopes",
+    "text": "30 december 2026 — prove equality of the full differential for equal pressure slopes implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the general magnetic strength lemma on the two plasma regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-general-magnetic-strength-lemma-on-the-two-plasma-regions",
+    "text": "30 december 2026 — prove the general magnetic strength lemma on the two plasma regions implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the vacuum minimizer and prove both plasma test classes coincide",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-vacuum-minimizer-and-prove-both-plasma-test-classes-coincide",
+    "text": "30 december 2026 — identify the vacuum minimizer and prove both plasma test classes coincide implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Carry the analytic pressure lifts through both signs of the jump",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-carry-the-analytic-pressure-lifts-through-both-signs-of-the-jump",
+    "text": "30 december 2026 — carry the analytic pressure lifts through both signs of the jump implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the linear normal extension and its ambient diffeomorphism through order fifteen",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-linear-normal-extension-and-its-ambient-diffeomorphism-through-order-fifteen",
+    "text": "30 december 2026 — bound the linear normal extension and its ambient diffeomorphism through order fifteen implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Allow arbitrary smooth collar cutoffs and fourth-order absolute Fourier data",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-allow-arbitrary-smooth-collar-cutoffs-and-fourth-order-absolute-fourier-data",
+    "text": "30 december 2026 — allow arbitrary smooth collar cutoffs and fourth-order absolute fourier data implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Fix both winding numbers in the cancelling pressure construction",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-fix-both-winding-numbers-in-the-cancelling-pressure-construction",
+    "text": "30 december 2026 — fix both winding numbers in the cancelling pressure construction implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct the uniform holomorphic pressure family and common vacuum collar",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-the-uniform-holomorphic-pressure-family-and-common-vacuum-collar",
+    "text": "30 december 2026 — construct the uniform holomorphic pressure family and common vacuum collar implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the physical second variation for every permitted material path",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-physical-second-variation-for-every-permitted-material-path",
+    "text": "30 december 2026 — identify the physical second variation for every permitted material path implementation plan"
+  },
+  {
+    "title": "30 December 2026 — State the analytic reference theorem with a single choice of first surface",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-state-the-analytic-reference-theorem-with-a-single-choice-of-first-surface",
+    "text": "30 december 2026 — state the analytic reference theorem with a single choice of first surface implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Join the calibrated analytic reference, finite coils and classical sheet laws",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-join-the-calibrated-analytic-reference-finite-coils-and-classical-sheet-laws",
+    "text": "30 december 2026 — join the calibrated analytic reference, finite coils and classical sheet laws implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Preserve both prescribed section curves from field value control",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-preserve-both-prescribed-section-curves-from-field-value-control",
+    "text": "30 december 2026 — preserve both prescribed section curves from field value control implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the sharp period secant and pointwise relative momentum estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-sharp-period-secant-and-pointwise-relative-momentum-estimates",
+    "text": "30 december 2026 — prove the sharp period secant and pointwise relative momentum estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the exterior gradient decays at least cubically",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-exterior-gradient-decays-at-least-cubically",
+    "text": "30 december 2026 — prove the exterior gradient decays at least cubically implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Give the two interior twist curves and return on their full closed disks",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-give-the-two-interior-twist-curves-and-return-on-their-full-closed-disks",
+    "text": "30 december 2026 — give the two interior twist curves and return on their full closed disks implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Choose a common analytic strip for the moving pressure estimates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-choose-a-common-analytic-strip-for-the-moving-pressure-estimates",
+    "text": "30 december 2026 — choose a common analytic strip for the moving pressure estimates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the two Friedrichs approximation lemmas for Lipschitz drifts",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-two-friedrichs-approximation-lemmas-for-lipschitz-drifts",
+    "text": "30 december 2026 — prove the two friedrichs approximation lemmas for lipschitz drifts implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Apply the common strip and secant bounds to moving magnetic tori",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-apply-the-common-strip-and-secant-bounds-to-moving-magnetic-tori",
+    "text": "30 december 2026 — apply the common strip and secant bounds to moving magnetic tori implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct the incident field without an assumed coercive shell",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-the-incident-field-without-an-assumed-coercive-shell",
+    "text": "30 december 2026 — construct the incident field without an assumed coercive shell implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Bound the vacuum response by the half-order norm of the height",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-bound-the-vacuum-response-by-the-half-order-norm-of-the-height",
+    "text": "30 december 2026 — bound the vacuum response by the half-order norm of the height implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the exterior completion and approximate the incident field on the prescribed compact set",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-exterior-completion-and-approximate-the-incident-field-on-the-prescribed-compact-set",
+    "text": "30 december 2026 — identify the exterior completion and approximate the incident field on the prescribed compact set implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Quantify the moving family before the physical scales and identify the measured period",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-quantify-the-moving-family-before-the-physical-scales-and-identify-the-measured-period",
+    "text": "30 december 2026 — quantify the moving family before the physical scales and identify the measured period implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the local analytic Newton correction for arbitrary first-power rotation divisors",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-local-analytic-newton-correction-for-arbitrary-first-power-rotation-divisors",
+    "text": "30 december 2026 — prove the local analytic newton correction for arbitrary first-power rotation divisors implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove symmetry and detect the kernel from the outer pressure row",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-symmetry-and-detect-the-kernel-from-the-outer-pressure-row",
+    "text": "30 december 2026 — prove symmetry and detect the kernel from the outer pressure row implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct differentiable traces on the true normal graphs of both interfaces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-differentiable-traces-on-the-true-normal-graphs-of-both-interfaces",
+    "text": "30 december 2026 — construct differentiable traces on the true normal graphs of both interfaces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Recover the exact physical current multiplier on the corrected shell",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-recover-the-exact-physical-current-multiplier-on-the-corrected-shell",
+    "text": "30 december 2026 — recover the exact physical current multiplier on the corrected shell implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Differentiate the two pressure jumps for the normal lift and vary all incident jets",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-differentiate-the-two-pressure-jumps-for-the-normal-lift-and-vary-all-incident-jets",
+    "text": "30 december 2026 — differentiate the two pressure jumps for the normal lift and vary all incident jets implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the Gaussian half-order lift estimate in physical coordinates",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-gaussian-half-order-lift-estimate-in-physical-coordinates",
+    "text": "30 december 2026 — prove the gaussian half-order lift estimate in physical coordinates implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Extend the Gaussian lift to every half-order height",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-extend-the-gaussian-lift-to-every-half-order-height",
+    "text": "30 december 2026 — extend the gaussian lift to every half-order height implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the order-one elliptic estimate and characterize the range of the shape derivative",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-order-one-elliptic-estimate-and-characterize-the-range-of-the-shape-derivative",
+    "text": "30 december 2026 — prove the order-one elliptic estimate and characterize the range of the shape derivative implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Keep the period and all four physical trace bounds on one corrected pair",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-keep-the-period-and-all-four-physical-trace-bounds-on-one-corrected-pair",
+    "text": "30 december 2026 — keep the period and all four physical trace bounds on one corrected pair implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct the differentiable normal-graph family with incident controls",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-the-differentiable-normal-graph-family-with-incident-controls",
+    "text": "30 december 2026 — construct the differentiable normal-graph family with incident controls implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove exact weak stress balance on arbitrary regular images of the two cells",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-exact-weak-stress-balance-on-arbitrary-regular-images-of-the-two-cells",
+    "text": "30 december 2026 — prove exact weak stress balance on arbitrary regular images of the two cells implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the shrinking-layer lemma and compactness of bounded-energy interface heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-shrinking-layer-lemma-and-compactness-of-bounded-energy-interface-heights",
+    "text": "30 december 2026 — prove the shrinking-layer lemma and compactness of bounded-energy interface heights implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the Neumann corrections on the moved plasma regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-neumann-corrections-on-the-moved-plasma-regions",
+    "text": "30 december 2026 — identify the neumann corrections on the moved plasma regions implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the reference wall estimates with the factors eight and four",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-reference-wall-estimates-with-the-factors-eight-and-four",
+    "text": "30 december 2026 — prove the reference wall estimates with the factors eight and four implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Solve the finite-coil equations in the two outward normal heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-solve-the-finite-coil-equations-in-the-two-outward-normal-heights",
+    "text": "30 december 2026 — solve the finite-coil equations in the two outward normal heights implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Differentiate the normal graph residual on the full uniform space of vacuum fields",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-differentiate-the-normal-graph-residual-on-the-full-uniform-space-of-vacuum-fields",
+    "text": "30 december 2026 — differentiate the normal graph residual on the full uniform space of vacuum fields implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Use one uniform incident-field space for the corrected equilibrium and linearization",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-use-one-uniform-incident-field-space-for-the-corrected-equilibrium-and-linearization",
+    "text": "30 december 2026 — use one uniform incident-field space for the corrected equilibrium and linearization implementation plan"
+  },
+  {
+    "title": "30 December 2026 — State the normal-graph trace theorem and the coil correction together",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-state-the-normal-graph-trace-theorem-and-the-coil-correction-together",
+    "text": "30 december 2026 — state the normal-graph trace theorem and the coil correction together implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove the exact calibration identity for a common three-cell comparison",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-the-exact-calibration-identity-for-a-common-three-cell-comparison",
+    "text": "30 december 2026 — prove the exact calibration identity for a common three-cell comparison implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the bulk remainder for arbitrary finite-energy increments",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-bulk-remainder-for-arbitrary-finite-energy-increments",
+    "text": "30 december 2026 — control the bulk remainder for arbitrary finite-energy increments implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Retain the moving family on the very reference used for the fixed wall",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-retain-the-moving-family-on-the-very-reference-used-for-the-fixed-wall",
+    "text": "30 december 2026 — retain the moving family on the very reference used for the fixed wall implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Prove exact layer integrals for continuous normal heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-prove-exact-layer-integrals-for-continuous-normal-heights",
+    "text": "30 december 2026 — prove exact layer integrals for continuous normal heights implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Fix both corrected meridional periods in the positive reference labels",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-fix-both-corrected-meridional-periods-in-the-positive-reference-labels",
+    "text": "30 december 2026 — fix both corrected meridional periods in the positive reference labels implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Derive the signed curvature term and its error for continuous heights",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-derive-the-signed-curvature-term-and-its-error-for-continuous-heights",
+    "text": "30 december 2026 — derive the signed curvature term and its error for continuous heights implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Measure the full half-order gain for the actual normal-graph chart",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-measure-the-full-half-order-gain-for-the-actual-normal-graph-chart",
+    "text": "30 december 2026 — measure the full half-order gain for the actual normal-graph chart implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Control the moving graph height for arbitrary compactly supported C¹ motions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-control-the-moving-graph-height-for-arbitrary-compactly-supported-c-motions",
+    "text": "30 december 2026 — control the moving graph height for arbitrary compactly supported c¹ motions implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Keep both prescribed suspensions in any admissible open radial bands",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-keep-both-prescribed-suspensions-in-any-admissible-open-radial-bands",
+    "text": "30 december 2026 — keep both prescribed suspensions in any admissible open radial bands implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Retain both reference faces for the normal correction and all four wall trace series",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-retain-both-reference-faces-for-the-normal-correction-and-all-four-wall-trace-series",
+    "text": "30 december 2026 — retain both reference faces for the normal correction and all four wall trace series implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Recover the first boundary jet from the actual coil traces",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-recover-the-first-boundary-jet-from-the-actual-coil-traces",
+    "text": "30 december 2026 — recover the first boundary jet from the actual coil traces implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Identify the four differentiable trace maps on the very same finite-coil solution",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-identify-the-four-differentiable-trace-maps-on-the-very-same-finite-coil-solution",
+    "text": "30 december 2026 — identify the four differentiable trace maps on the very same finite-coil solution implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Choose the actual plasma fields before the compact set in the trace lemma",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-choose-the-actual-plasma-fields-before-the-compact-set-in-the-trace-lemma",
+    "text": "30 december 2026 — choose the actual plasma fields before the compact set in the trace lemma implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Construct the closed comparison extension and prove third-order boundary regularity",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-construct-the-closed-comparison-extension-and-prove-third-order-boundary-regularity",
+    "text": "30 december 2026 — construct the closed comparison extension and prove third-order boundary regularity implementation plan"
+  },
+  {
+    "title": "30 December 2026 — Apply the closed extensions and calibration to the three actual coil regions",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#30-december-2026-apply-the-closed-extensions-and-calibration-to-the-three-actual-coil-regions",
+    "text": "30 december 2026 — apply the closed extensions and calibration to the three actual coil regions implementation plan"
   },
   {
     "title": "24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)",

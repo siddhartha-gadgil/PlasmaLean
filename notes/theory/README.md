@@ -357,6 +357,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 - [How much extra cooling can the feedback absorb?](circular-cooling-allowance.md) (N-536). An explicit transfer of prescribed power from the controller to an additional cooling term.
 - [Why charge and kinetic energy point in opposite directions](circular-launch-flux.md) (N-537). Explicit signs and magnitudes for the half-space launch coefficients.
 
+- [Finite coils and a fixed wall, revised proof concordance](../audit/2026-12-30-finite-coils-revision.md) (N-538). All 26 questions at one Lean revision, including the reference fields, a secant estimate and the fixed-wall energy proof.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
