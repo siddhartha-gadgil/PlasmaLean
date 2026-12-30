@@ -1605,6 +1605,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserv
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserveColdTiming
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHeliumSharp
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStationRealized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHeliumConeGrowth
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8067,3 +8068,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.realized_station
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.StationFamily.with_property
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.PolarizedFamily.station
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.tolerance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.projected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.projected_growth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Helium.Cone.patch
