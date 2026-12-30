@@ -1439,6 +1439,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltInput
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltEnergy
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltSlice
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltImpulseFamily
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltDecay
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltInitial
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7468,3 +7470,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.exists_chain
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.directed_smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.change_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Chain.decay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Chain.initial_bound
