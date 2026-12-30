@@ -1412,6 +1412,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitMagneticTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularMeterLaw
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableLaw
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitMagneticRapidLength
+import PlasmaLean.Design.CircularMovingGraphRelResolvedRapidReady
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7395,3 +7396,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.lengths
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.high_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.Rates.both
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.ready
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.residual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.cost
