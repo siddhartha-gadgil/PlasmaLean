@@ -1444,6 +1444,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltInitial
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapOrigin
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltScaleInner
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltApproximation
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltConeBill
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7481,3 +7482,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Scale.launch
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Scale.residual
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.approximable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Controlled.cone
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Controlled.combined
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Controlled.normal_estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Majorant.split
