@@ -1628,6 +1628,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditLabelledJumps
 import PlasmaLean.Design.CircularMovingGraphAuditWindingFirst
 import PlasmaLean.Design.CircularMovingGraphWallReviewPhysicalVariation
 import PlasmaLean.Design.CircularMovingGraphAuditReference
+import PlasmaLean.Design.CircularMovingGraphAuditReferenceWall
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8156,3 +8157,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.reference
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.of_polynomial
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.scaled_frame
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CalibratedVessel.prescribed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Stress.all_sheets
