@@ -1407,6 +1407,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetPlaneSkew
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableDenominator
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularSkewLaw
+import PlasmaLean.Design.CircularMovingGraphRelResolvedRapidTransfer
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7366,3 +7367,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.uniform_electric_law
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.weighted_floor
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.all_rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.detect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.localized_entries
