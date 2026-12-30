@@ -1626,6 +1626,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditPsi
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewAnyLift
 import PlasmaLean.Design.CircularMovingGraphAuditLabelledJumps
 import PlasmaLean.Design.CircularMovingGraphAuditWindingFirst
+import PlasmaLean.Design.CircularMovingGraphWallReviewPhysicalVariation
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8150,3 +8151,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.clock_phase
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.normalized_face
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.pressure_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Review.material_path
