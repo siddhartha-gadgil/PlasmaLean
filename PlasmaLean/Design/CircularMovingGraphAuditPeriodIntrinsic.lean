@@ -51,8 +51,9 @@ def Coils {h : X K} (d : Data i o h) (l μ p q η τ I₀ ζ : ℝ) (T L : Set S
       ∃ (amps : Fin N → ℝ) (w : Parameter K), w ∈ W ∧
         d.models l D L i.X i.Y H w ∧ d.pressure l μ p q w = 0 ∧ Hardware m ρ amps μ w.2 ∧
         |(1+w.1.2)*I₀| ∈ Ioo 0 τ ∧
-        Nonempty (Realization i o l μ p q η I₀ 1 ζ L T (⋃ r, (m r).tube ρ)ᶜ D
-          i.X (volumeField μ (totalCurrent m ρ amps)) w.1.1 w.1.2)
+        ∃ R : Realization i o l μ p q η I₀ 1 ζ L T (⋃ r, (m r).tube ρ)ᶜ D
+          i.X (volumeField μ (totalCurrent m ρ amps)) w.1.1 w.1.2,
+          R.Matches K i.Y (d.A w) (d.B w) (d.C w) (d.E w)
 
 theorem hardware {N : ℕ} {m : Fin N → Mount} {ρ : ℝ} {amps : Fin N → ℝ}
     (h : Tubes m ρ amps j) : Hardware m ρ amps μ (restrictJet K n μ j) := by
@@ -84,7 +85,9 @@ theorem intrinsic_coils (r : ReferenceStack i o l μ p q U V Z) (hp : 0 < μ) (p
   filter_upwards [run] with ρ h
   obtain ⟨clear,pair,amps,w,⟨z,model⟩,zero,wind,allow,fields⟩ := h
   rw [g.pressure] at zero
-  exact ⟨clear,pair,amps,embed K n μ w,z,model,zero,hardware wind,allow,fields⟩
+  obtain ⟨R,agree⟩ := fields
+  rw [g.a,g.b,g.c,g.e] at agree
+  exact ⟨clear,pair,amps,embed K n μ w,z,model,zero,hardware wind,allow,R,agree⟩
 end PeriodAudit
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

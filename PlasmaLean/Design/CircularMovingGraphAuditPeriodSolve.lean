@@ -38,8 +38,10 @@ def Solves (v : Values i o j) (l p q η τ I ζ : ℝ) (T L : Set Space)
       ∃ (amps : Fin N → ℝ) (w : Knobs K n μ), w ∈ W ∧
         v.physical l p q w = 0 ∧ Tubes m ρ amps w.2 ∧
         |(1+w.1.2)*I| ∈ Ioo 0 τ ∧
-        Nonempty (Realization i o l μ p q η I 1 ζ L T (⋃ h, (m h).tube ρ)ᶜ D
-          i.X (volumeField μ (totalCurrent m ρ amps)) w.1.1 w.1.2)
+        ∃ R : Realization i o l μ p q η I 1 ζ L T (⋃ h, (m h).tube ρ)ᶜ D
+          i.X (volumeField μ (totalCurrent m ρ amps)) w.1.1 w.1.2,
+          R.Matches K i.Y (v.A (outward i l w)) (v.B (outward i l w))
+            (v.C (outward i l w)) (v.D (outward i l w))
 
 def Linearized (v : Values i o j) (l p q : ℝ) : Prop :=
   let F := v.physical l p q
@@ -62,14 +64,20 @@ theorem solve (r : ReferenceStack i o l μ p q U V Z) (hp : 0 < μ) (pl : 0 < l)
   have cal₁ (φ) : 1 * Stress.meridional i.toTestFace.map (l • i.Y) φ = μ*I := by rw [one_mul,cal]
   have prep := pending b d ev ct su pl pe
   have t : Tendsto (fun w : Knobs K n μ => w.1.2) (𝓝 (0,j)) (𝓝 (0:ℝ)) := continuousAt_fst.snd
+  have at0 : Tendsto (fun w : Knobs K n μ => -w.1.1) (𝓝 (0,j)) (𝓝 (0 : SurfacePair)) := by
+    simpa only [Prod.fst_zero, neg_zero] using
+      (show Continuous (fun w : Knobs K n μ => -w.1.1) by fun_prop).continuousAt
+        (x := (0,j)) |>.tendsto
+  have nu : ∀ᶠ w : Knobs K n μ in 𝓝 (0,j), PlasmaAt i o D i.X i.Y l (-w.1.1) :=
+    at0.eventually (d.plasma r)
   obtain ⟨N,m,ok,go⟩ := fixed_circles a.2.2.1 a.2.2.2 a.1 a.2.1 aj nj
-    (inter_mem nw (inter_mem prep (t.eventually (allow limit))))
+    (inter_mem (inter_mem nw nu) (inter_mem prep (t.eventually (allow limit))))
   refine ⟨ζ,pos,orient,N,m,ok,?_⟩
   filter_upwards [go] with ρ h
-  obtain ⟨clear,dis,amps,w,⟨e,pnd,tiny⟩,zero,valid⟩ := h
+  obtain ⟨clear,dis,amps,w,⟨⟨e,cell⟩,pnd,tiny⟩,zero,valid⟩ := h
   have ⟨_,_,_,_,_,sub,_,vac,eq⟩ := valid
   exact ⟨clear,dis,amps,w,e,zero,valid,tiny,
-    finish b hp pl away su r.po r.thin s out cp inc (zero_inner r) cal₁ cal₂ pnd zero vac sub eq⟩
+    finish b hp pl away su r.po r.thin s out cp inc (zero_inner r) cal₁ cal₂ cell pnd zero vac sub eq⟩
 end PeriodAudit
 
 end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
