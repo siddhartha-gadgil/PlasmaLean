@@ -1401,6 +1401,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableMoving
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetPlaneObstruct
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetPlaneExclude
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableCalibrate
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularPositive
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7335,3 +7336,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.moving_measured
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.launch_exact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Occupation.Variable.exposure_energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.positive_quartic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.cold_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.affine_nonzero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.quadrant_bounds
