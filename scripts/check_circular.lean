@@ -1529,6 +1529,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceWindowBalance
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumExcess
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRelaxationHorizons
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceCapHits
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceWindowPaired
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7803,3 +7804,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.integral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.cost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Capped.span
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.paired_bins
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.criterion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.ReadyAt
