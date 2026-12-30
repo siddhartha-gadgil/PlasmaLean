@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/100f725e7a7b26b75c88c12132b79ace923fed89/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/72206b85d21602a408e9d916a2bee73e28c90208/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -641,20 +641,21 @@ and \smoothproof{ResolvedPassageRiceLatePaired}{Encounter.paired_late}.
 combines them with the count in the denominator.
 
 \begingroup\emergencystretch=4em
-For Theorem~\ref{thm:returntail} the localized martingale test is
-\smoothproof{ResolvedPassageRiceBinTarget}{Passage.bin_visitors}.
-The lower bound on distinct visitors in each time bin follows from
-\smoothproof{ResolvedPassageRiceWindowPaired}{IntervalTest.paired_bins}.
-Then \smoothproof{ResolvedPassageRicePocketPaired}{Encounter.paired_cost}
-adds separated bins. For the two truncations see
-\smoothproof{ResolvedPassageRiceLongGeometric}{ClockData.root_cost}
-and \smoothproof{ResolvedPassageRiceLongRecover}{ClockData.recover}.
-The fraction of terminal passages discarded is denoted by $w$ in
-\smoothproof{ResolvedPassageRiceLongLaw}{ReturnLaw.fractions}
-and \smoothproof{ResolvedPassageRiceLongLaw}{ReturnLaw.means}.
-Take $w=0$ for all passages or $w=1$ for conditioning on a return.
-Uniformity follows from
-\smoothproof{ResolvedPassageRiceLongPaired}{Encounter.paired_returns}.\par\endgroup
+For Theorem~\ref{thm:returntail} see
+\smoothproof{ResolvedPassagePatchSideSurfaces}{Passage.surfaces_side}
+for agreement of signs on a patch and
+\smoothproof{ResolvedPassageRiceFlipBalanced}{Encounter.side_balance}
+for the side balance of the held paths.
+Inequality~\eqref{eq:twosides} follows from
+\smoothproof{ResolvedPassageRiceFlipCriterion}{Encounter.signed_criterion}.
+Then \smoothproof{ResolvedPassageRiceFlipBudget}{Encounter.directional_payment}
+gives the capped delay estimate. For the tails and means see
+\smoothproof{ResolvedPassageRiceFlankLaw}{Directed.fractions}
+and \smoothproof{ResolvedPassageRiceFlankLaw}{Directed.means},
+with $w=0$ for all passages and $w=1$ for conditioning on a return.
+The structure extends the corresponding two-sign law.
+See \smoothproof{ResolvedPassageRiceFlankPaired}{Encounter.paired_directed}
+for uniformity.\par\endgroup
 
 \lead{Order of onset.}
 For every such smooth pulse,
@@ -751,10 +752,10 @@ with the coefficient floor. For the total and the direction
 selected from each separated pair see
 \smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
 The joint realization
-\smoothproof{ResolvedPassageRiceLongRealized}{Removal.realized_return_times}
+\smoothproof{ResolvedPassageRiceFlankRealized}{Removal.realized_directed_times}
 gives \eqref{eq:span}, the electric estimates and the
 return laws together.
-\smoothproof{ResolvedPassageRiceLongRecorded}{Recorded.return_times}
+\smoothproof{ResolvedPassageRiceFlankRecorded}{Recorded.directed_times}
 uses one set of histories for the quantiles, tails and means. For the remaining readings
 use \smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
 The \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}

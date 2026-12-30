@@ -1497,11 +1497,11 @@ uniformly over the finitely many species and marks.
 \end{proof}
 
 \lead{The mean delay and the tail.}
-Pool both orientations and write $\langle\cdot\rangle$ for
-the average over passages, dividing the integral of the
-sum by $2\ell^2 Z_i$. Write $\langle\cdot\rangle_f$
-for the same average restricted and renormalized to the
-passages with a finite return time.
+Fix the direction $\sigma$ of the starting passage. Write
+$\langle\cdot\rangle$ for the integral of the sum over
+$\mathcal T_\sigma$ divided by $\ell^2 Z_i$, and
+$\langle\cdot\rangle_f$ for the average restricted and
+renormalized to passages with a finite return time.
 
 \begin{theorem}\label{thm:returntail}
 There is a $\delta\in(0,1]$ such that, for $\alpha=\alpha_i$
@@ -1516,77 +1516,120 @@ Moreover, in seconds,
  \langle\tau\rangle_f\asymp\langle\min(\tau,10)\rangle
  \asymp\frac1{\sqrt\alpha}.
 \end{equation}
-All comparison constants and $\delta$ are fixed before
+Both estimates hold for each direction and for the two combined.
+The comparison constants and $\delta$ are fixed before
 the smoothing width, length and angular rates, with the same
 large-size convention as in Proposition~\ref{prop:delay}.
 \end{theorem}
 
 Thus the mean decays more slowly than every fixed quantile,
-even after the last passage of each path is removed. Indeed,
-pooling \eqref{eq:delay} over signs and then conditioning on
-a return only increases the fraction in the stated interval.
+even after the last passage of each path is removed.
+Indeed conditioning on a return only increases the fraction
+in \eqref{eq:delay}.
 
 \begin{proof}
-Write $T(u)$ for the integrated count with delay $>u$,
-including terminal passages. Put
+For this direction let $T(u)$ be the integrated count with
+delay $>u$, including terminal passages. Put
 \[
- M(u)=\int\sum_{t\in\mathcal T_+\cup\mathcal T_-}
+ M(u)=\int\sum_{t\in\mathcal T_\sigma}
        \min(\tau(t),u)\,\dd\mathsf P_i,\qquad A_\alpha=\ell^2/\sqrt\alpha .
 \]
 These sums are measurable in the completion by the grid
-argument, using Riemann sums of the tail counts for the capped
-delay. Write $N$ for the mass of visitors. Each visiting path has
-one terminal passage, so $T(10)=N$. For $1/\alpha\le u\le1$,
-the long-gap estimate with $B=\alpha u$ gives
-$T(u)\le C A_\alpha/\sqrt u$. For $\alpha u<1$ use the total count
-$2\ell^2 Z_i$, which also gives this bound. Since
+argument, using Riemann sums of tail counts for the capped
+delay. Let $N$ be the total mass of visitors, so $T(10)\le N$.
+For $1/\alpha\le u\le1$ the long-gap estimate with $B=\alpha u$
+gives $T(u)\le C A_\alpha/\sqrt u$. For $\alpha u<1$ use
+the count $\ell^2 Z_i$, which also gives this bound. Since
 \[
- M(u)\le M(u/4)+uT(u/4),\qquad M(u)\le 2u\ell^2 Z_i,
+ M(u)\le M(u/4)+uT(u/4),\qquad M(u)\le u\ell^2 Z_i,
 \]
 iteration gives $M(u)\le4C A_\alpha\sqrt u$.
 
-We claim $M(u)\ge c A_\alpha\sqrt u$ for $1/\alpha\le u\le u_0$
-with $u_0>0$ fixed and small. Restrict the calculation
-\eqref{eq:testedcontact} to $[s-u,s+u]$ with
-$1\le s\le1+u_0$, clipping to each lifetime and using the
-side observed at the clipped left endpoint. Replace the
-frequency by $a=\ell\sqrt{\alpha/u}$. The bounds for $F$
-and $u\cL F$ remain uniform, since $a/(\alpha\ell)\le1$
-and $a^2/(\alpha\ell^2)=1/u$.
+\emph{Separating the directions.}
+Let $I_t=\ind_{\ell V}(X(t))$, holding each path fixed
+before entry and after removal. For fixed $s\le t$ the
+integral of $I_t-I_s$ is zero. Indeed, approximate the
+indicator by smooth spatial tests supported in the protected
+core. Their drifts integrate to zero by momentum inversion
+there. At each fixed time the held position gives zero mass
+to the boundary, by the active, entry and removal laws.
+Hence if $S_\sigma(s,t)$ is the mass switching from inside
+to outside for $\sigma=+$, or from outside to inside for
+$\sigma=-$, then
+\[
+ \int |I_t-I_s|\,\dd\mathsf P_i=2S_\sigma(s,t).
+\]
+This counts a switch of sides between the endpoints,
+allowing any number of intermediate crossings.
 
-The same Fatou argument bounds the mass of visitors to
-the time bin from below. The positive term on the patch
-has prefactor $1/(\ell\sqrt{\alpha u})$. The transverse
-momentum ball can be fixed with positive mass throughout
-$[1-u_0,1+2u_0]$ by continuity at one second. Multiplying
-by the time length $2u$ and the spatial factor $\ell^3$
-gives at least $c' A_\alpha\sqrt u$ visitors to every such bin.
-Use centres $1+3ju$ for integers $0\le j\le u_0/(3u)$.
-On each path the union of the intervals $[t,t+u)$ from
-its passage times has length $\sum_t\min(\tau(t),u)$.
-Every occupied bin supplies one such interval disjoint
-from those supplied by the others. Integrating proves
-the claim.
+Choose a small fixed $u_0\le1$. For $1/\alpha\le u\le u_0$
+and $1\le s\le1+u_0$ we claim
+\begin{equation}\label{eq:twosides}
+ c A_\alpha\sqrt u
+ \le S_\sigma(s,s+2u)+
+     u^{-1}\int_0^{2u} S_\sigma(s,s+v)\,\dd v .
+\end{equation}
+Apply \eqref{eq:testedcontact} on $[s,s+2u]$, clipping to
+each active lifetime and taking $q$ at the held position
+at $s$. Use $a=\ell\sqrt{\alpha/u}$.
+The bounds for $F$ and $u\cL F$ remain uniform because
+$a/(\alpha\ell)\le1$ and $a^2/(\alpha\ell^2)=1/u$.
+The positive term on the patch has prefactor
+$1/(\ell\sqrt{\alpha u})$. By continuity at one second,
+the transverse momentum ball has uniformly positive mass
+throughout $[1,1+3u_0]$ for $u_0$ small. The spatial estimate
+above and the time factor $2u$ give a lower bound
+$c' A_\alpha\sqrt u$.
 
-Choose a fixed $b>1$ with $cb\ge4C+2$.
-For $1/\alpha\le u\le u_0/b^2$, we obtain
+Shrink the patch so that the two signs of $h$ distinguish
+the two sides of the torus, in either order, throughout a
+neighbourhood of $\supp\eta$. This follows by straightening
+the regular level set in a ball. Its two half-balls are
+connected and the torus bounds the cell. For large $\ell$
+any path meeting the patch stays in this neighbourhood
+in reference coordinates. Hence wherever $F$ or $\cL F$
+contributes at time $t$, $|\chi-q|$ tends to $|I_t-I_s|$
+as $\kappa\downarrow0$, almost surely at fixed $t$.
+Use the held path for the endpoint terms and the active
+interval for the drift. Dominated convergence and the
+switch identity give \eqref{eq:twosides}.
+
+Integrate in $s$ over $[1,1+u_0]$. For fixed
+$0<v\le2u$, a switch from $s$ to $s+v$ means the
+\emph{last} crossing $t$ between them had direction $\sigma$.
+Thus $s+v\in[t,t+\min(\tau(t),2u)]$. Summing lengths on
+each path gives
+\[
+ \int_1^{1+u_0} S_\sigma(s,s+v)\,\dd s
+ \le M(2u)\le2M(u).
+\]
+Fubini in \eqref{eq:twosides} now gives
+$M(u)\ge c_0' A_\alpha\sqrt u$ for $1/\alpha\le u\le u_0$.
+
+Choose $b>1$ with $c_0'b\ge4C+2$. For
+$1/\alpha\le u\le u_0/b^2$ we obtain
 \[
  b^2u\,T(u)\ge M(b^2u)-M(u)\ge 2 A_\alpha\sqrt u .
 \]
-Moreover $N\le T(1)\le C A_\alpha$. By decreasing $\delta>0$ we
-have $T(u)-N\ge A_\alpha/(b^2\sqrt u)$ up to $\delta$.
+Since $T(10)\le N=O(A_\alpha)$ by \eqref{eq:rapid},
+we can fix $\delta>0$ small enough that
+$T(u)-T(10)\ge A_\alpha/(b^2\sqrt u)$ up to $\delta$.
 For $u<1/\alpha$ use monotonicity and the lower bound
-at $1/\alpha$. In particular the number of passages with a
-finite successor is at least $\ell^2/b^2$. Normalization
-gives \eqref{eq:returntail}.
+at $1/\alpha$. Thus the count with a finite successor
+is at least $\ell^2/b^2$. Normalization gives
+\eqref{eq:returntail}.
 
-Finally the finite delays on a visiting path sum to the
-time from its first passage to its last. Hence
+All finite gaps on a visiting path have disjoint interiors,
+and their lengths sum to at most ten. Consequently
 \[
- \delta(T(\delta)-N)\le M(10)-10N\le 10N .
+ \delta(T(\delta)-T(10))
+ \le M(10)-10T(10)\le M(10)\le20N .
 \]
-The lower bound is at least $A_\alpha\sqrt\delta/b^2$. Dividing
-by the respective passage counts gives \eqref{eq:returnmean}.
+The left side is at least $A_\alpha\sqrt\delta/b^2$.
+Divide by the respective passage counts for
+\eqref{eq:returnmean}. Adding the two numerators and the
+two denominators gives each assertion for both directions
+combined.
 \end{proof}
 
 \lead{A moving electromagnetic field.}
