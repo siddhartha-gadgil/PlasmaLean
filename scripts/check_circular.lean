@@ -1399,6 +1399,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedVacuumStressRows
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularPlaneBalance
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableMoving
 import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetPlaneObstruct
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOnsetPlaneExclude
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7324,3 +7325,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.smooth
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.continuous_jet
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.test_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.exclude
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.absorb
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.loss_small
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.div_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Plane.row_smooth
