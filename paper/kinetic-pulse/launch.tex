@@ -140,7 +140,9 @@ on the collision time scale. This lets us ask how scattering
 affects the number of distinct histories visiting a mark at
 fixed size. Section~\ref{sec:contacts} gives matching bounds
 and identifies the one-way flux with the expected number of
-passages, allowing returns.
+passages. At high rates each visitor makes order
+$\sqrt{\alpha_i}$ passages on average, even for thermal helium
+produced during the pulse.
 The assertion selects a solution by approximation. It gives neither
 uniqueness among weak solutions nor stability of the reacting
 discharge against arbitrary perturbations. We discuss stronger
@@ -158,6 +160,9 @@ $R_*=1+\alpha_D+\alpha_e$ large, the duration of agreement
 at any fixed relative tolerance in $(0,1)$ is of order
 $1/R_*$ for total electric energy at this launch, uniformly
 in the other four rates (Proposition~\ref{prop:early}).
+The outer current sheet can be chosen to span all three
+directions. Then the same time estimate holds for every
+component energy with common constants.
 The magnetic field still changes even without scattering
 (Theorems~\ref{thm:matcheddata}, \ref{thm:matched} and
 Corollary~\ref{cor:magnetic}).
@@ -285,18 +290,70 @@ $|\iota_i|\ge1/3$. The field is a vacuum field throughout $A$.
 In particular the circulations around the marked meridians vanish.
 \end{enumerate}
 Here $b$ bounds the wall offset in the reference construction
-before the coil correction.
+before the coil correction. We may also require
+\begin{equation}\label{eq:span}
+ \operatorname{span}\{n(y)\times\jump{B_*}(y):y\in\pa O\}=\R^3 .
+\end{equation}
 \end{theorem}
 
 We use this theorem from the verified two-interface construction
 \cite{edition}. A companion article \cite{A} treats the ideal
 problem. More precisely the \lean{SpatialDevice}{Device}
-data supplied by \lean{SpatialDevice}{device_exists} have the stated
-properties. The geometric requirements concern the launch alone.
+data supplied by \lean{SpatialDevice}{device_exists} give the
+first three properties. We explain the extra choice
+\eqref{eq:span} below. The geometric requirements concern the launch alone.
 The analytic argument below uses compact embedded faces with
 uniform tubular charts, bounded one-sided derivatives near them,
 and the stated vacuum and separation properties. The periods and
 marked tori enter in interpreting the solution.
+
+\lead{Selecting the outer sheet.}
+The following argument uses the intermediate tori in the
+geometric construction. The shell vacuum field $G$ is tangent
+to a generating torus and to a nearby enclosing torus chosen
+for the outer face. There the exterior field $Y$ is tangent
+and nowhere parallel to $G$. Write $F^\flat=F\cdot\dd x$ and
+measure periods in units of $2\pi$ in poloidal and toroidal
+angles, with longitude $\phi$. The periods of $G^\flat$ are
+$(m,s)$ on the generating torus and $(m,s_-)$ on the outer
+one. Those of $Y^\flat$ are $(0,s_+)$. The three respective
+slopes in straightened angles are $x,\xi,\eta$, all with
+positive longitudinal speed. The last two can be chosen
+arbitrarily close to $x,y$, respectively, where $my>0$.
+
+First $s_+>s$. On the generating torus write
+$G^\flat=m\,\dd\theta+s\,\dd\phi+\dd u$ in its straightened
+angle. Extend the periodic $u$ smoothly into a collar.
+There $(G^\flat-s\,\dd\phi-\dd u)(G)/\dd\phi(G)$ stays
+above $mx-my/2$ by continuity. On the enclosing torus
+subtract $m\,\dd\theta_-+(s_--s)\,\dd\phi$ from this
+numerator one-form, using the new straightened angle for $G$.
+The difference is exact, so vanishes somewhere. Hence
+$m\xi+s_--s>mx-my/2$. Likewise
+$(Y-G)\cdot Y>0$ by the pressure jump. Evaluating the
+difference of the two forms at a critical point after
+subtracting its periods in $Y$ coordinates gives
+$s_+-s_->m\eta$. These inequalities imply the claim.
+
+Fix a unit $e$. A high cap in $e$-height above the unit
+axis circle cuts the generating torus and omits a poloidal
+ray, since the meridional sections surround the circle.
+Take a vertical ray with nonpositive $e$-component. The
+poloidal winding therefore vanishes on loops in
+the cap. Hence $G^\flat-s\,\dd\phi=\dd f$ there, and in the
+corresponding part of a thin collar by normal projection,
+raising the cut slightly. Strict margins and compactness give
+one collar for all $e$. The enclosing torus still meets the
+cap and $Y^\flat-s_+\,\dd\phi=\dd v$ globally on it.
+If $J=n\times(Y-G)$ were perpendicular to $e$ everywhere,
+its flow would preserve the compact set of points of maximum
+height. But there
+\[
+ \dd(s_+ f-s v)(J)=(s_+-s)Y\cdot J\ne0 ,
+\]
+impossible at a maximum of $s_+f-sv$ on that set.
+This proves spanning, an open condition under the small
+changes of the traces and normals in the finite coil correction.
 
 \lead{Changing units and size.}
 Fix $\varepsilon>0$ and put

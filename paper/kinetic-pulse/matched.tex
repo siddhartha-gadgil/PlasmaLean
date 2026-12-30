@@ -898,18 +898,19 @@ may take the supremum before applying Fatou's lemma.
 
 For clarity about measurability, first use strict departures
 to the exterior of $\overline U$. Rational endpoints suffice
-by continuity. Almost surely every contact from inside admits
-such a departure after the same starting time. Indeed terminal
-positions have zero mass on the boundary by the volume densities
-of removals and final stock. At an interior contact with the
-path locally in $\overline U$, differentiability of $X$ gives
-$\dot r=0$. For every $\eta>0$ and all sufficiently small
+by continuity. Almost surely every contact is transversal and lies in
+the interior of the active interval. Indeed the positions at
+either endpoint have zero mass on the boundary by the volume
+densities of entries, removals and endpoint stock. Along a
+live path $\dot X=V_i(p)$ is continuous. At a tangency the
+signed distance would satisfy $\dot r=0$. For every $\eta>0$ and all sufficiently small
 $\delta$ such a path spends at least time $\delta$ in
 $|r|<\eta\delta$. By the active marginals the integral of this
 occupation time is $O(\eta\delta)$. Divide by $\delta$, use
-Fatou and send $\eta$ to zero. This argument is for each fixed
-surface. No common exceptional set of paths over all balls is
-needed.
+Fatou and send $\eta$ to zero. Thus each hit changes sides
+and is isolated. There are only finitely many hits by compactness
+of their set. This argument is for each fixed surface. No common
+exceptional set of paths over all balls is needed.
 
 \lead{Counting returns.}
 Rice formulae express crossing counts by local flux.
@@ -934,7 +935,19 @@ For each of the four thermal species,
 \begin{equation}\label{eq:rice}
  \int C_\sigma\,\dd\mathsf P_i=G_{i,1}^{\sigma}.
 \end{equation}
-In particular these counts are finite almost surely.
+More generally, for any continuous real $g(t,X,p)$ write
+$C_\sigma[g]$ for the sum of its values at all passages that
+way. With $n$ outward,
+\begin{equation}\label{eq:markedrice}
+ \int C_\sigma[g]\,\dd\mathsf P_i
+ =\int_0^{10}\!\int_{\pa U}\!\int
+  g(t,X,p)\,(\sigma V_i(p)\cdot n)_+
+                \,\dd\mu_{i,t}(p)\,\dd S_X\,\dd t .
+\end{equation}
+Taking $g=jK_i$ and summing over $\mathcal I_h$ gives
+$\tfrac12\sum_{i\in\mathcal I_h} G_{i,jK_i}$ joules in each direction.
+Here every passage contributes, including returns after
+a first exit in \eqref{eq:heatpassage}.
 \end{proposition}
 
 \begin{proof}
@@ -959,21 +972,22 @@ $\int|\nabla\chi_\delta|\le|\pa U|$ by the divergence theorem.
 Taking the liminf in $\delta$ bounds each grid sum, hence
 their supremum. Fatou gives the upper bound.
 
-For the reverse inequality take a smooth kinetic test
-$0\le F\le1$ on the compact state region. Use the held
-state, including its clock, in the notation $F_t$. For each
-grid,
+For a smooth kinetic test $F$, write $F_t$ for its value
+on the held state, including the stopped clock. On each grid
 \[
- C_\sigma\ge
  \sum_{j<m}\sigma(a_{t_j}-a_{t_{j+1}})F_{t_{j+1}}
  =\sigma\left(a_0 F_0-a_{10} F_{10}
      +\sum_{j<m}a_{t_j}(F_{t_{j+1}}-F_{t_j})\right).
 \]
-The last sum uses only past information as multiplier.
-On integrating we may replace the increments by the drift
-integrals on the active portions. The drift is integrable,
-and boundary occupation vanishes. As the mesh tends to zero
-dominated convergence therefore gives the lower bound
+On sufficiently fine grids each hit lies alone in one
+interval. Along dyadic refinements the left side therefore
+converges to $C_\sigma[F]-C_{-\sigma}[F]$, dominated by
+$\sup |F|$ on the compact state region times the integrable
+total count. The last sum uses only past information as
+multiplier. On integrating we may replace increments by drift
+integrals on active portions. The drift is integrable and
+boundary occupation vanishes. By dominated convergence the
+integral of the signed sum thus equals
 \[
  \sigma\int\left(a_b F_b-a_d F_d+
             \int_b^d a_t\cL F_t\,\dd t\right)\dd\mathsf P_i .
@@ -991,11 +1005,13 @@ where $\mathcal O_i$ is occupation on active intervals and
 $n$ is the outward unit normal. The equality follows by
 convolving the surface measure times $-n$ and using the
 spatially constant phase law near the surface.
-Take continuous ramps selecting $\sigma V_i\cdot n>0$ there.
-They extend to the compact state region and can be uniformly
-approximated by polynomial tests, rescaled into $[0,1]$.
-Dominated convergence gives the positive part of the flux.
-Either chart orientation gives \eqref{eq:rice} by isotropy.
+Uniform approximation by polynomial tests extends this identity
+to continuous $F$ on the compact state region. Multiply $g$
+by continuous ramps selecting $\sigma V_i\cdot n>0$, extending
+$n$ off the surface with a cutoff. At every transversal hit
+the ramp tends to the indicator of the required orientation.
+Dominated convergence gives \eqref{eq:markedrice}, hence
+\eqref{eq:rice} by isotropy.
 \end{proof}
 
 \lead{Small balls.}
@@ -1232,7 +1248,7 @@ for all four thermal species,
 \end{equation}
 Dividing by $M_e(0,\ell V)=n_*|V|\ell^3$ gives order
 $1/(\ell\sqrt{\lambda_i})$ even for ash, absent at launch.
-For $i=D,T,e$ put
+For each of the four species put
 $Z_i=\tfrac14|\pa V|\int_0^{10}\!\int |V_i|\,\dd\mu_{i,t}\,\dd t$.
 Then
 \begin{equation}\label{eq:turnover}
@@ -1240,6 +1256,9 @@ Then
  \le\frac{G_{i,1}^\pm}{N_i(V)}
  \le\frac{Z_i}{c_1}\sqrt{\lambda_i}.
 \end{equation}
+For $0<\xi<1$, histories with more than
+$\xi Z_i\sqrt{\lambda_i}/c_2$ passages in a given direction
+supply at least a fraction $1-\xi$ of its one-way count.
 \end{proposition}
 
 By \eqref{eq:rice}, $G_{i,1}^\pm/N_i(V)$ is the mean count
@@ -1251,6 +1270,8 @@ its distance there has infimum zero over rational times.
 The one-way flux \eqref{eq:area} stays fixed as scattering
 increases. The mass of visitors tends to zero while their
 mean number of passages grows as $\sqrt{\alpha_i}$.
+The fraction $1-\xi$ samples passages, giving greater weight
+to histories with many returns.
 
 \begin{proof}
 For $\alpha=\alpha_i\ge1$ replace $H$ by
@@ -1360,6 +1381,13 @@ $1/\sup|\nabla h|$ per segment, using arc length.
 Integrate over the starting ball and use translation invariance.
 Thus the left side is at least $c\ell^2/\sqrt\lambda$ for
 some $c>0$. This proves the lower bound in \eqref{eq:rapid}.
+
+The same transverse momentum ball gives $Z_i>0$, including
+for ash. Now $G_{i,1}^\pm=\ell^2 Z_i$ by \eqref{eq:area},
+so division gives \eqref{eq:turnover}. By \eqref{eq:rice}
+the histories contributing at most $\xi Z_i\sqrt{\lambda_i}/c_2$
+passages that way supply at most this threshold times $N_i(V)$,
+which is at most $\xi G_{i,1}^\pm$.
 \end{proof}
 
 \lead{A moving electromagnetic field.}
@@ -1641,7 +1669,9 @@ in that band. Its coefficient is then a positive constant.
 For any $\rho<1$, of two unit directions with $|e\cdot f|\le\rho$,
 one chosen before the rates has the quadratic lower bound
 with a common constant depending only on the launch, $\rho$
-and the band.
+and the band. Under \eqref{eq:span} both bounds hold with
+common constants for \emph{all} unit directions at fixed
+launch and band.
 \end{proposition}
 
 \begin{proof}
@@ -1823,6 +1853,10 @@ In any orthonormal triad at least two directions have the
 quadratic lower bound. A single such direction suffices for
 the whole-space lower bound in \eqref{eq:rateline}. Its upper
 bound follows from the affine formula for $J_1$.
+When \eqref{eq:span} holds there is no exception on any band,
+using a smaller band if necessary. Now
+$\max_i\|e\cdot S_i\|_{L^2(D)}$ itself has positive minimum
+on the unit sphere.
 \end{proof}
 
 \lead{How long can the quartic law hold?}
@@ -1884,7 +1918,10 @@ meeting this coefficient bound. In particular, by
 Proposition~\ref{prop:quarticgap} they apply to total energy
 and to one component chosen before the rates from each
 separated pair, at fixed band and separation. The other
-four rates have no upper restriction.
+four rates have no upper restriction. Under \eqref{eq:span}
+the same $a,b,R_0$ work for \emph{every} component on every
+measurable part of the vessel containing the fixed band, since
+enlarging the observation region preserves the lower bound.
 \end{proposition}
 
 \begin{proof}
