@@ -1496,6 +1496,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLower
 import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerSharp
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceNearby
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceResolved
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceDevice
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7659,3 +7660,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Chart.exact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.marked_exact
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Observations.passage_counts
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.active_device
