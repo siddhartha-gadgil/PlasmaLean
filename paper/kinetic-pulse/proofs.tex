@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3ef74e1c49804057bd673a537d8ff9b912740c3/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/100f725e7a7b26b75c88c12132b79ace923fed89/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -822,6 +822,25 @@ For the failure of a common interval set by the dipole rates
 alone see
 \smoothproof{ResolvedAngularTiltTritiumNoUniform}{Obstruction.failure}
 and \smoothproof{ResolvedAngularTiltTritiumRealized}{Removal.realized_tritium}.
+
+\begingroup\sloppy
+For Theorem~\ref{thm:five}, smooth approximation uses
+\smoothproof{ResolvedAngularTiltExposureConvergence}{Exposure.trial_exists}.
+The dipole identity
+\smoothproof{ResolvedAngularTiltExposureTrialCorrect}{Trial.correct}
+enters \smoothproof{ResolvedAngularTiltExposureConvergence}{Exposure.current_limit}.
+For \eqref{eq:forcedfield} see
+\smoothproof{ResolvedAngularTiltExposureLimit}{Exposure.electric}.
+The linear term in
+\smoothproof{ResolvedAngularTiltExposureTailExpansion}{Damped.expansion}
+is detected by
+\smoothproof{ResolvedAngularTiltExposureVirialOpen}{Exposure.pressure_patch}
+and \smoothproof{ResolvedAngularTiltExposureTailFloor}{Exposure.signal_floor}.
+For interpolation and the measured discrepancy see
+\smoothproof{ResolvedAngularTiltExposureVirialGridNorm}{Exposure.five_gap},
+\smoothproof{ResolvedAngularTiltExposureTestPulse}{Exposure.five_times},
+\smoothproof{ResolvedAngularTiltExposureTestDuration}{Obstruction.duration}
+and \smoothproof{ResolvedAngularTiltExposureTestSharp}{Exposure.sharp}.\par\endgroup
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
