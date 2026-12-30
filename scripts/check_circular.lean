@@ -1648,6 +1648,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditPeriodStack
 import PlasmaLean.Design.CircularMovingGraphAuditNormalPaths
 import PlasmaLean.Design.CircularMovingGraphAuditNormalIncident
 import PlasmaLean.Design.CircularMovingGraphWallReviewGaussianClassical
+import PlasmaLean.Design.CircularMovingGraphWallReviewGaussianHalf
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8217,3 +8218,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.normal_incident_family
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Ground.exterior
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.Gaussian.classical
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.HalfAudit.Gaussian.half
