@@ -1644,6 +1644,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNewton
 import PlasmaLean.Design.CircularMovingGraphAuditShapeAudit
 import PlasmaLean.Design.CircularMovingGraphAuditNormalGround
 import PlasmaLean.Design.CircularMovingGraphAuditNormalObservation
+import PlasmaLean.Design.CircularMovingGraphAuditPeriodStack
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8205,3 +8206,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Base.deform
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Base.traces
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ShiftEnergy.normal_observation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PeriodAudit.stack_coil_equilibrium
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PeriodAudit.Ratios.calibrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PeriodAudit.pull_period
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PeriodAudit.Approach.period
