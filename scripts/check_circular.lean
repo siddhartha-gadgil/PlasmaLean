@@ -1389,6 +1389,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedOrbitMagneticDrift
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTransverse
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVacuumGateNumber
 import PlasmaLean.Design.CircularMovingGraphRelResolvedMaximalLocalized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedOccupationContact
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7272,3 +7273,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.localized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.collarCost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Maximal.cost_integrable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Occupation.on_protected
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Occupation.finite_power
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Occupation.integral_power
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Occupation.localized
