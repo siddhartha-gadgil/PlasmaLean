@@ -1540,6 +1540,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLongBand
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTailDrive
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureVirialSlow
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTailDecay
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLongRealized
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7851,3 +7852,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.transport_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.stream_eq
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.phase_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.realized_return_times
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Recorded.return_times
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ReturnLaw.means
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ReturnLaw.fractions
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_returns
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.terminal
