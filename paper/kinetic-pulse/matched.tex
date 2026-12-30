@@ -911,6 +911,93 @@ Fatou and send $\eta$ to zero. This argument is for each fixed
 surface. No common exceptional set of paths over all balls is
 needed.
 
+\lead{Counting returns.}
+Rice formulae express crossing counts by local flux.
+Borovkov and Last~\cite{BL} treat stationary piecewise smooth
+processes on surfaces, and Aza\"{\i}s and Genadot~\cite{AG}
+give a nonstationary version. Here the velocity is itself
+random, with angular diffusion, and the law has entries and
+terminations. We use the conditioned kinetic tests to identify
+the count at each of our two prescribed surfaces.
+
+\begin{proposition}\label{prop:rice}
+Let $U$ be either marked physical cell. Extend each history
+by holding both endpoints fixed. Write $a_t=\ind_U(X(t))$
+and, for $\sigma=\pm1$, put
+\[
+ C_\sigma=\sup_{t_0<\cdots<t_m}
+ \sum_{j<m}\big[\sigma(a_{t_j}-a_{t_{j+1}})\big]_+ ,
+\]
+using finite lists in $[0,10]$ with $X(t_j)\notin\pa U$.
+Thus $C_+$ counts outward passages and $C_-$ inward ones.
+For each of the four thermal species,
+\begin{equation}\label{eq:rice}
+ \int C_\sigma\,\dd\mathsf P_i=G_{i,1}^{\sigma}.
+\end{equation}
+In particular these counts are finite almost surely.
+\end{proposition}
+
+\begin{proof}
+The marginal at every fixed time, including histories held
+at an endpoint, gives zero mass to the boundary. Almost
+surely the supremum over uniform grids of step $1/n$
+therefore gives the same count. Indeed each finite list
+off the boundary retains all its signs at nearby grid
+points by continuity. Refinement cannot decrease the sum.
+
+Let $\chi_\delta$ be the convolution of $\ind_U$ with a
+smooth probability kernel supported in the ball of radius
+$\delta$. On every grid the corresponding changes with
+$\chi_\delta$ in place of $\ind_U$ are bounded in sum by
+\[
+ \int_b^d[-\sigma V_i\cdot\nabla\chi_\delta(X(t))]_+\,\dd t
+\]
+on a path active from $b$ to $d$. Its integral over histories
+is at most $G_{i,1}^{\sigma}$ by the homogeneous radial law
+in the collar, \eqref{eq:area} and
+$\int|\nabla\chi_\delta|\le|\pa U|$ by the divergence theorem.
+Taking the liminf in $\delta$ bounds each grid sum, hence
+their supremum. Fatou gives the upper bound.
+
+For the reverse inequality take a smooth kinetic test
+$0\le F\le1$ on the compact state region. Use the held
+state, including its clock, in the notation $F_t$. For each
+grid,
+\[
+ C_\sigma\ge
+ \sum_{j<m}\sigma(a_{t_j}-a_{t_{j+1}})F_{t_{j+1}}
+ =\sigma\left(a_0 F_0-a_{10} F_{10}
+     +\sum_{j<m}a_{t_j}(F_{t_{j+1}}-F_{t_j})\right).
+\]
+The last sum uses only past information as multiplier.
+On integrating we may replace the increments by the drift
+integrals on the active portions. The drift is integrable,
+and boundary occupation vanishes. As the mesh tends to zero
+dominated convergence therefore gives the lower bound
+\[
+ \sigma\int\left(a_b F_b-a_d F_d+
+            \int_b^d a_t\cL F_t\,\dd t\right)\dd\mathsf P_i .
+\]
+Replace $a$ here by $\chi_\delta(X)$ and take the limit.
+The product rule for $\chi_\delta F$ turns the expression
+into
+\[
+ \lim_{\delta\downarrow0}
+   -\sigma\int F V_i\cdot\nabla\chi_\delta\,\dd\mathcal O_i
+ = \int_0^{10}\!\int_{\pa U}\!\int
+       F\,\sigma V_i\cdot n\,\dd\mu_{i,t}\,\dd S\,\dd t,
+\]
+where $\mathcal O_i$ is occupation on active intervals and
+$n$ is the outward unit normal. The equality follows by
+convolving the surface measure times $-n$ and using the
+spatially constant phase law near the surface.
+Take continuous ramps selecting $\sigma V_i\cdot n>0$ there.
+They extend to the compact state region and can be uniformly
+approximated by polynomial tests, rescaled into $[0,1]$.
+Dominated convergence gives the positive part of the flux.
+Either chart orientation gives \eqref{eq:rice} by isotropy.
+\end{proof}
+
 \lead{Small balls.}
 At the opposite extreme, fix $v>0$. At almost every centre
 $X_0$, among paths starting in $B_r(X_0)$ at launch with
@@ -1132,7 +1219,7 @@ the count uniformly over all rates. Here and below use
 numerical values in metres, seconds and $\keV/c_0$.
 
 \begin{proposition}\label{prop:rapid}
-For a marked reference cell $V$ let $N_i(V)$ be the outer
+For a marked reference cell $V$ let $N_i(V)$ be the
 $\mathsf P_i$-measure of histories reaching $\ell\pa V$ while active, counted once
 per history, from either side and including later entries.
 There are $0<c_1\le c_2$, fixed before $w$, $\ell$ and the
@@ -1155,12 +1242,15 @@ Then
 \end{equation}
 \end{proposition}
 
-The last comparison follows from \eqref{eq:area}. The one-way
-flux integral stays fixed as the angular rates increase at fixed
-launch. The mass of distinct histories reaching the surface
-tends to zero as $\alpha_i\to\infty$. Equation~\eqref{eq:turnover}
-compares these two observables without assigning a crossing
-multiplicity to a history.
+By \eqref{eq:rice}, $G_{i,1}^\pm/N_i(V)$ is the mean count
+in that direction among visitors, including those who pass
+only the other way. Indeed the count vanishes off the visitor
+event by continuity. This event is measurable in the completion
+since a held path reaches the compact surface exactly when
+its distance there has infimum zero over rational times.
+The one-way flux \eqref{eq:area} stays fixed as scattering
+increases. The mass of visitors tends to zero while their
+mean number of passages grows as $\sqrt{\alpha_i}$.
 
 \begin{proof}
 For $\alpha=\alpha_i\ge1$ replace $H$ by
@@ -1775,10 +1865,77 @@ the rates. For any relative error $0\le\epsilon<1$,
  \left(\frac{U_{\max}}{(1-\epsilon)c R_*^2}\right)^{1/4},
  \frac{1}{R_*}\sqrt{\frac{N_2}{(1-\epsilon)c}}\right\}.
 \end{equation}
-Indeed $(1-\epsilon)Ht^4\le Y(t)\le\cE_E(t)$. Even agreement
-at a single time therefore forces $t=O(R_*^{-1})$ as $R_*$
-increases at fixed launch. The estimate gives no matching
-lower bound on the duration of agreement.
+Indeed $(1-\epsilon)Ht^4\le Y(t)\le\cE_E(t)$. The converse
+requires a uniform estimate on the current. The little-oh
+term in \eqref{eq:quartic} was obtained at fixed rates.
+
+\begin{proposition}\label{prop:early}
+Fix the common smooth launch and momentum cap. For
+$0<\epsilon<1$ and $c>0$ there are $a,b,R_0>0$ such that
+whenever $R_*\ge R_0$ and $H\ge cR_*^2$,
+\begin{equation}\label{eq:clock}
+ (0,a/R_*]\subset
+ \{0<t\le10:|Y(t)-Ht^4|\le\epsilon Ht^4\}
+ \subset (0,b/R_*].
+\end{equation}
+The constants work simultaneously for the total energy and
+for any component in any measurable subregion of the vessel
+meeting this coefficient bound. In particular, by
+Proposition~\ref{prop:quarticgap} they apply to total energy
+and to one component chosen before the rates from each
+separated pair, at fixed band and separation. The other
+four rates have no upper restriction.
+\end{proposition}
+
+\begin{proof}
+The second inclusion is \eqref{eq:priceduration}. For the
+first, let $g_\alpha(t)$ denote the first three terms of
+\eqref{eq:angulartrace}. Uniformly over rates, on a common
+short interval,
+\[
+ \|f(t)-g_\alpha(t)\|_{L^2_{x,p}}\le C t
+\]
+for almost every $t$. Indeed in the proof of
+\eqref{eq:angulartrace} use just the square estimate for
+$u_j$. Its source is bounded independently of the rates.
+The collision terms use the common phase and support bounds.
+For the drift, $\nabla_p g_{\gamma_j}$ is bounded on a fixed
+compact set and zero outside. The extra factor $C/r$ above
+multiplies only modes vanishing at least linearly at zero.
+Thus a local $L^2$ field bound suffices. This follows from
+the fixed launch and winding, the uniform current cap and
+unitarity in Duhamel's formula. The weak limit is taken
+separately at each setting.
+
+Only the deuteron and electron dipoles contribute to the
+current of $g_\alpha$. For $i=D,e$ put
+\[
+ S_i(u)=q_i\int v_i\,g_{i,1}
+       \frac{\e^{-2u/|p|^3}-1}{u}\,\dd p,\qquad u>0 .
+\]
+By the majorant used for \eqref{eq:currentslope},
+$S_i(u)\to S_i$ in $L^2_x$ as $u\downarrow0$. Use this
+limit at zero. Taking the current moment yields
+\[
+ \left\|\frac{J(t)-J_0}{t}
+       -\sum_{i=D,e}\alpha_i S_i(\alpha_i t)\right\|_2\le C'
+\]
+almost everywhere. For any $\delta>0$, strong continuity of
+the free Maxwell group on the two fixed vectors $(S_i,0)$
+now gives, for $0<R_*t\le a(\delta)$,
+\[
+ \left\|-2E(t)/t^2-J_1\right\|_2
+ \le C'+\|J_{\rm reg}\|_2+\delta(\alpha_D+\alpha_e).
+\]
+Indeed each propagated $(S_i(\alpha_i s),0)$ at age $t-s$
+is within $\delta$ of $(S_i,0)$ for $0<s\le t$.
+Integrate with weight $2s/t^2$. This bound holds at every
+such time. Projection onto the measured component and
+restriction in space are contractions. In the measured norm
+$J_1$ has size at least $\sqrt{8c/(P_*c_0^3)}\,R_*$.
+Take $\delta$ small, then $R_0$ large, making the relative
+norm error at most $\epsilon/3$. Squaring proves the claim.
+\end{proof}
 
 \subsection{Two surface contributions to the electric energy}
 

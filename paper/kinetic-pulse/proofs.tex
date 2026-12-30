@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0aa80bec1fb108e7e1dd5d51c273955d9a7e6d1f/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d054f6fee8f309ab22b6cca27b31c5498685e5cd/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -592,6 +592,20 @@ on both tori. For the two orientations see
 \smoothproof{ResolvedPassageRatioTorus}{Passage.reference_area}
 and \smoothproof{ResolvedPassageRatioTorus}{Passage.torus_ratio}.
 
+For \eqref{eq:rice},
+\smoothproof{ResolvedPassageRiceAlternations}{Rice.ordered_count}
+identifies the countable observable with arbitrary ordered
+observations. Its integral is bounded above by
+\smoothproof{ResolvedPassageRiceUpper}{Rice.counted_upper}.
+For the reverse bound
+\smoothproof{ResolvedPassageRiceLower}{Rice.counted_lower}
+uses the phase tests of
+\smoothproof{ResolvedPassageRiceEulerMeasured}{Chart.transfer_approx}.
+See \smoothproof{ResolvedPassageRiceTorus}{Rice.marked_exact}
+for both tori and
+\smoothproof{ResolvedPassageRiceMean}{Rice.mean_per_visitor}
+for the conditional mean in \eqref{eq:turnover}.
+
 \lead{Order of onset.}
 For every such smooth pulse,
 \smoothproof{ResolvedAngularQuartic}{Onset.matched_phase}
@@ -654,10 +668,10 @@ At each setting
 \smoothproof{ResolvedPassageResolved}{Removal.Observations}
 includes the electric law, performance, preparation and heat
 budgets of \smoothproof{ResolvedFleetData}{Removal.Fleet}.
-\smoothproof{ResolvedPassageResolved}{Observations.simultaneous}
+\smoothproof{ResolvedPassageRiceResolved}{Observations.passage_counts}
 uses one set of four laws for both marks, the surveyed balls
 and both pressure faces. This includes \eqref{eq:rapid},
-\eqref{eq:turnover} and
+\eqref{eq:turnover}, \eqref{eq:rice} and
 \smoothproof{ResolvedFleetPrice}{InterfacePrice.Check}
 for \eqref{eq:pressurecontacts}.
 
@@ -669,6 +683,15 @@ For the sharper prefactor in \eqref{eq:pricearea} use
 and \smoothproof{ResolvedOnsetLinearAreaField}{Onset.electric_area}
 with \smoothproof{ResolvedAngularTiltPriceWindow}{Onset.duration_of_error}.
 For pairs see \smoothproof{ResolvedAngularTiltPriceClock}{Sensor.pair_clock}.
+For the matching lower duration in \eqref{eq:clock} the
+estimates are \smoothproof{ResolvedBoundaryLayerPhase}{Onset.phase_uniform},
+\smoothproof{ResolvedBoundaryLayerCurrent}{Onset.current_uniform}
+and \smoothproof{ResolvedBoundaryLayerElectric}{Onset.electric_uniform}.
+\smoothproof{ResolvedBoundaryLayerTiming}{Onset.joint_timing}
+works over all measurable observation regions in the vessel
+with the coefficient floor. For the total and the direction
+selected from each separated pair see
+\smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
@@ -689,10 +712,20 @@ D.~Ars\'enio and L.~Saint-Raymond,
 \href{https://www.numdam.org/articles/10.1016/j.crma.2013.04.025/}{Solutions of the Vlasov--Maxwell--Boltzmann system with long-range interactions},
 C. R. Math. Acad. Sci. Paris \textbf{351} (2013), 357--360.
 
+\bibitem{AG}
+R.~Aza\"{\i}s and A.~Genadot,
+\href{https://doi.org/10.1016/j.jspi.2018.04.002}{Estimation of the average number of continuous crossings for non-stationary non-diffusion processes},
+J. Statist. Plann. Inference \textbf{198} (2019), 119--138.
+
 \bibitem{FILD}
 P.~J.~Bonofiglo et al.,
 \href{https://doi.org/10.1088/1741-4326/ad69a1}{Alpha particle loss measurements and analysis in JET DT plasmas},
 Nucl. Fusion \textbf{64} (2024), 096038.
+
+\bibitem{BL}
+K.~Borovkov and G.~Last,
+\href{https://doi.org/10.1239/jap/1339878791}{On Rice's formula for stationary multivariate piecewise smooth processes},
+J. Appl. Probab. \textbf{49} (2012), 351--363.
 
 \bibitem{BH}
 H.-S.~Bosch and G.~M.~Hale,
