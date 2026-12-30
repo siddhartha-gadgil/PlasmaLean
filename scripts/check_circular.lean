@@ -1544,6 +1544,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLongRealized
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureRange
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureVirialNonzero
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTailExpansion
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureVirialDenseTotal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7868,3 +7869,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Damped.expansion
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Damped.split
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Decaying.remainder
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.dense
