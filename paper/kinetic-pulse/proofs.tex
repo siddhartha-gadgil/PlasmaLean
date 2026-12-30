@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0ca2f4c967543b2435d1bc4c382a3dac3cac2981/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5edddabf40d0a99769cf6679a2d86ac66ee46ad8/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -608,8 +608,16 @@ dyadic counts in
 \smoothproof{ResolvedPassageRiceEulerContinuous}{Tally.Trace}
 and \smoothproof{ResolvedPassageRiceEulerDevice}{Tally.device},
 including \smoothproof{ResolvedPassageRiceEulerHeat}{Tally.Law.energy}.
-The identification with the finite sum at transversal hits
-above uses the occupation argument in the text.
+The occupation argument in
+\smoothproof{ResolvedPassageRiceEulerTangency}{Encounter.no_tangencies}
+excludes tangencies. Thus
+\smoothproof{ResolvedPassageRiceEulerActual}{Good.grid_limit}
+identifies the limit with the finite sum at the hits.
+\smoothproof{ResolvedPassageRiceEulerCrossings}{Encounter.survey}
+uses the same histories on both surfaces.
+For nonnegative Borel marks and the phase density at the
+hits see \smoothproof{ResolvedPassageRiceEulerBorel}{Encounter.Law.borel}
+and \smoothproof{ResolvedPassageRiceEulerDirection}{Formula.realized}.
 For \eqref{eq:turnover} see
 \smoothproof{ResolvedPassageRicePopulation}{Rice.flux_positive}
 and \smoothproof{ResolvedPassageRiceThermal}{Rice.thermal},
@@ -719,6 +727,31 @@ Its \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
 bounds and
 \smoothproof{ResolvedAngularTiltPriceTiming}{Synchronized.rim_band}
 work for all directions together.
+
+\begingroup\emergencystretch=2em
+Use \smoothproof{ResolvedRelaxationProfile}{Relaxation.uniform_profile}
+for \eqref{eq:relaxation}. The derivative of the average
+deficit with respect to exposure at zero is
+\smoothproof{ResolvedRelaxationFinite}{Relaxation.small_slope}.
+For two finite limiting exposures the field converges by
+\smoothproof{ResolvedRelaxationFinite}{Relaxation.finite_field},
+and
+\smoothproof{ResolvedRelaxationEnergy}{Relaxation.meter_limit}
+transfers it to local readings. When both exposures diverge see
+\smoothproof{ResolvedRelaxationStrong}{Relaxation.saturated_field}
+for the field and
+\smoothproof{ResolvedRelaxationEnergy}{Relaxation.saturated_energy}
+for positivity in the limit.\par\endgroup
+
+To cover small $R_*$ as well in \eqref{eq:clock} see
+\smoothproof{ResolvedAngularTiltClockPhase}{Onset.phase_six},
+\smoothproof{ResolvedAngularTiltClockCurrent}{Onset.current_six}
+and \smoothproof{ResolvedAngularTiltClockMaxwell}{Onset.field_six}.
+\smoothproof{ResolvedAngularTiltClockTiming}{Onset.joint_clock}
+uses the coefficient floor.
+\smoothproof{ResolvedAngularTiltClockAll}{Polarized.all_timing}
+and \smoothproof{ResolvedAngularTiltClockPolarized}{Polarized.cone_timing}
+give the bounds simultaneously for all directions under \eqref{eq:span}.
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}

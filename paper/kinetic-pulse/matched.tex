@@ -935,8 +935,8 @@ For each of the four thermal species,
 \begin{equation}\label{eq:rice}
  \int C_\sigma\,\dd\mathsf P_i=G_{i,1}^{\sigma}.
 \end{equation}
-More generally, for any continuous real $g(t,X,p)$ write
-$C_\sigma[g]$ for the sum of its values at all passages that
+More generally, for any continuous real or nonnegative Borel
+$g(t,X,p)$ write $C_\sigma[g]$ for the sum of its values at all passages that
 way. With $n$ outward,
 \begin{equation}\label{eq:markedrice}
  \int C_\sigma[g]\,\dd\mathsf P_i
@@ -1010,8 +1010,17 @@ to continuous $F$ on the compact state region. Multiply $g$
 by continuous ramps selecting $\sigma V_i\cdot n>0$, extending
 $n$ off the surface with a cutoff. At every transversal hit
 the ramp tends to the indicator of the required orientation.
-Dominated convergence gives \eqref{eq:markedrice}, hence
-\eqref{eq:rice} by isotropy.
+Dominated convergence gives \eqref{eq:markedrice} for
+continuous marks, hence \eqref{eq:rice} by isotropy.
+
+The marked sum is measurable for the completed law by its
+dyadic representation. Both measurability and the identity
+extend first to bounded Borel marks by the functional monotone
+class theorem, then to nonnegative marks by truncation.
+Thus we may impose sharp gates in time and momentum. Taking
+the indicator of zero phase density or of $\sigma V_i\cdot n\le0$
+shows that almost surely every actual passage has positive
+phase density and the prescribed strict velocity sign.
 \end{proof}
 
 \lead{Small balls.}
@@ -1903,75 +1912,139 @@ Indeed $(1-\epsilon)Ht^4\le Y(t)\le\cE_E(t)$. The converse
 requires a uniform estimate on the current. The little-oh
 term in \eqref{eq:quartic} was obtained at fixed rates.
 
-\begin{proposition}\label{prop:early}
-Fix the common smooth launch and momentum cap. For
-$0<\epsilon<1$ and $c>0$ there are $a,b,R_0>0$ such that
-whenever $R_*\ge R_0$ and $H\ge cR_*^2$,
-\begin{equation}\label{eq:clock}
- (0,a/R_*]\subset
- \{0<t\le10:|Y(t)-Ht^4|\le\epsilon Ht^4\}
- \subset (0,b/R_*].
+\lead{The transition at high scattering rates.}
+Hold the smooth launch and momentum cap fixed.
+Under angular diffusion alone the dipole loses the fraction
+$1-\e^{-2u/|p|^3}$ at exposure $u=\alpha_i t$.
+Define its current deficit $D_i$ and the average of that
+deficit over the interval by
+\[
+ D_i(u)=q_i\int v_i g_{i,1}(1-\e^{-2u/|p|^3})\,\dd p,\qquad
+ \bar D_i(u)=\int_0^1 D_i(us)\,\dd s,\qquad i=D,e .
+\]
+These $L^2_x$ curves extend continuously to both ends of
+$[0,\infty]$. Indeed the integrals are dominated by the
+compact launch profiles. At zero,
+$D_i(u)/u\to-S_i$ by the majorant in \eqref{eq:currentslope},
+so $\bar D_i(u)/u\to-S_i/2$. At infinity each $\bar D_i$ tends to
+its full launch current. Thus $\bar D_D(\infty)+\bar D_e(\infty)=J_0$.
+
+\begin{proposition}\label{prop:relaxation}
+Uniformly over all six rates, as $t\downarrow0$,
+\begin{equation}\label{eq:relaxation}
+ \left\|\frac{\Delta U(t)}t-
+       \big(\bar D_D(\alpha_Dt)+\bar D_e(\alpha_e t),0\big)\right\|_2
+ \le Ct+o(1)\min\{1,(\alpha_D+\alpha_e)t\}.
 \end{equation}
-The constants work simultaneously for the total energy and
-for any component in any measurable subregion of the vessel
-meeting this coefficient bound. In particular, by
+Consequently if $\alpha_i t\to u_i\in[0,\infty]$ for
+$i=D,e$, then
+\[
+ \frac{\cE_E(t)}{t^2}\longrightarrow
+ \frac{P_* c_0^3}{2}\|\bar D_D(u_D)+\bar D_e(u_e)\|_2^2 .
+\]
+For both exposures tending to infinity the limit is
+$P_* c_0^3\|J_0\|_2^2/2>0$. A component measurement uses
+the same projection and restriction on the limiting current.
+\end{proposition}
+
+\begin{proof}
+Let $g_\alpha(t)$ be the sum of the first three terms of
+\eqref{eq:angulartrace}. Uniformly over rates on a common
+short interval, $\|f(t)-g_\alpha(t)\|_{L^2_{x,p}}\le Ct$
+for almost every $t$. Indeed the square estimate for $u_j$
+there has source bounded independently of the rates.
+The collision terms use the common phase and support bounds.
+For the drift, $\nabla_p g_{\gamma_j}$ is uniformly bounded
+with fixed compact support. The extra multiplier $C/r$
+acts only on modes vanishing at least linearly at zero.
+A local $L^2$ field bound suffices and follows from unitarity,
+the fixed launch and the current cap. One takes the weak
+limit separately for each setting.
+
+Only the two dipoles contribute to the current moment of
+$g_\alpha$. Thus $J_0-J(s)=\sum_{i=D,e}D_i(\alpha_i s)+O(s)$
+in $L^2_x$ almost everywhere. In Duhamel's formula the error
+costs $O(t)$ after division by $t$. The free Maxwell group
+converges strongly to the identity at zero, uniformly on
+the compact curves $(D_i(u),0)/\min(1,u)$ with their endpoint
+limits. Replacing the group by the identity therefore costs
+at most $o(1)\sum_i\min(1,\alpha_i t)$. Averaging gives
+\eqref{eq:relaxation}. The full launch current is nonzero by
+the supporting plane argument above.
+\end{proof}
+
+\begin{proposition}\label{prop:early}
+Fix the common smooth launch and momentum cap.
+For $0<\epsilon<1$ and $c>0$ there are $a,b,R_0>0$ such that
+for every rate vector with $H\ge cR_*^2$,
+\begin{equation}\label{eq:clock}
+ (0,a/R']\subset
+ \{0<t\le10:|Y(t)-Ht^4|\le\epsilon Ht^4\}
+ \subset (0,b/R_*],
+\end{equation}
+where $R'=R_*$ if $R_*\ge R_0$ and otherwise
+$R'=\max(R_*,\|\alpha\|_\infty)$. Thus the bounds match in
+order at large $R_*$ regardless of the other four rates.
+They also match up to a factor $U$ on each cone
+$\|\alpha\|_\infty\le U R_*$, $U\ge1$.
+
+The constants work simultaneously for total energy and
+any component in any measurable part of the vessel meeting
+the coefficient bound. In particular, by
 Proposition~\ref{prop:quarticgap} they apply to total energy
 and to one component chosen before the rates from each
-separated pair, at fixed band and separation. The other
-four rates have no upper restriction. Under \eqref{eq:span}
-the same $a,b,R_0$ work for \emph{every} component on every
-measurable part of the vessel containing the fixed band, since
-enlarging the observation region preserves the lower bound.
+separated pair, at fixed band and separation. Under
+\eqref{eq:span} they apply to every component on every
+measurable part of the vessel containing the fixed band.
 \end{proposition}
 
 \begin{proof}
 The second inclusion is \eqref{eq:priceduration}. For the
-first, let $g_\alpha(t)$ denote the first three terms of
-\eqref{eq:angulartrace}. Uniformly over rates, on a common
-short interval,
+first we need, for arbitrarily small $\delta>0$,
 \[
- \|f(t)-g_\alpha(t)\|_{L^2_{x,p}}\le C t
+ \left\|-2E(t)/t^2-J_1\right\|_2\le\delta R_*
+ \qquad(0<t\le a/R').
 \]
-for almost every $t$. Indeed in the proof of
-\eqref{eq:angulartrace} use just the square estimate for
-$u_j$. Its source is bounded independently of the rates.
-The collision terms use the common phase and support bounds.
-For the drift, $\nabla_p g_{\gamma_j}$ is bounded on a fixed
-compact set and zero outside. The extra factor $C/r$ above
-multiplies only modes vanishing at least linearly at zero.
-Thus a local $L^2$ field bound suffices. This follows from
-the fixed launch and winding, the uniform current cap and
-unitarity in Duhamel's formula. The weak limit is taken
-separately at each setting.
+Indeed the observed norm of $J_1$ is at least
+$\sqrt{8c/(P_*c_0^3)}\,R_*$. Restriction and projection
+are contractions, so a relative norm error $\epsilon/3$
+suffices after squaring.
 
-Only the deuteron and electron dipoles contribute to the
-current of $g_\alpha$. For $i=D,e$ put
+For $R_*$ large, use \eqref{eq:relaxation} and
+$\bar D_i(u)=-uS_i/2+o(u)$. On $0<R_* t\le a$ the norm
+error above is at most $2C+\|J_{\rm reg}\|_2+o(1)R_*$ as
+$a\downarrow0$. Choose $a$ small and then $R_0$ large.
+
+For all rates put $M=\max(R_*,\|\alpha\|_\infty)$. We claim
+that \eqref{eq:angulartrace} holds with remainder $o(t)$
+uniformly as $Mt\to0$. In its proof, for $s\le t$, the
+angular multipliers satisfy
 \[
- S_i(u)=q_i\int v_i\,g_{i,1}
-       \frac{\e^{-2u/|p|^3}-1}{u}\,\dd p,\qquad u>0 .
+ s a_k(r)+sr|a'_k(r)|\le C Mt/r^3 .
 \]
-By the majorant used for \eqref{eq:currentslope},
-$S_i(u)\to S_i$ in $L^2_x$ as $u\downarrow0$. Use this
-limit at zero. Taking the current moment yields
+Hence the same annular convergence and Hardy bound give
+$g_\gamma(s)\to f^0$ in $H^1$ uniformly as $Mt\to0$.
+The bounded launch derivatives and the vanishing of the
+nonconstant modes at $r=0$ also give the uniform momentum
+gradient bound used above. In the proof of $h_j\to h^0$,
+one can now use this bound against the local $L^2$ field
+difference and use the bounded launch field against the
+gradient difference. The limiting field error as $j\to\infty$
+is $O(t)$ by comparison with the stationary launch. The
+angular term on the fixed annular test $s\psi$ costs
+$O_\psi(Mt)$ by \eqref{eq:spinbound}. All errors therefore
+tend to zero as claimed, taking the approximation limit
+separately at each setting.
+In particular,
 \[
- \left\|\frac{J(t)-J_0}{t}
-       -\sum_{i=D,e}\alpha_i S_i(\alpha_i t)\right\|_2\le C'
+ J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
+          =sJ_1+o(s R_*)
 \]
-almost everywhere. For any $\delta>0$, strong continuity of
-the free Maxwell group on the two fixed vectors $(S_i,0)$
-now gives, for $0<R_*t\le a(\delta)$,
-\[
- \left\|-2E(t)/t^2-J_1\right\|_2
- \le C'+\|J_{\rm reg}\|_2+\delta(\alpha_D+\alpha_e).
-\]
-Indeed each propagated $(S_i(\alpha_i s),0)$ at age $t-s$
-is within $\delta$ of $(S_i,0)$ for $0<s\le t$.
-Integrate with weight $2s/t^2$. This bound holds at every
-such time. Projection onto the measured component and
-restriction in space are contractions. In the measured norm
-$J_1$ has size at least $\sqrt{8c/(P_*c_0^3)}\,R_*$.
-Take $\delta$ small, then $R_0$ large, making the relative
-norm error at most $\epsilon/3$. Squaring proves the claim.
+uniformly up to time $t$, apart from null sets in time.
+Strong continuity of the free group on the three fixed
+vectors $(J_{\rm reg},0),(S_D,0),(S_e,0)$ gives the desired
+field bound for $Mt$ sufficiently small. This supplies the
+remaining range of \eqref{eq:clock}.
 \end{proof}
 
 \subsection{Two surface contributions to the electric energy}
