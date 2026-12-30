@@ -1973,6 +1973,49 @@ at most $o(1)\sum_i\min(1,\alpha_i t)$. Averaging gives
 the supporting plane argument above.
 \end{proof}
 
+\begin{corollary}\label{cor:crossover}
+Put $R=\alpha_D+\alpha_e$. Assume \eqref{eq:span} and fix
+any outer band as in Proposition~\ref{prop:quarticgap}.
+For $R$ sufficiently large and $0<t\le\sigma$,
+\begin{equation}\label{eq:crossover}
+ a\,t^2\min(1,Rt)^2\le Y(t)\le b\,t^2\min(1,Rt)^2 .
+\end{equation}
+Here $a,b,\sigma>0$ are independent of the rates. The bounds
+hold for total electric energy and for every component on
+every measurable part of the vessel containing the band.
+\end{corollary}
+
+\begin{proof}
+Let $Q$ be the identity or the indicated restriction and
+projection. By \eqref{eq:span} and the rolling ball argument
+in Proposition~\ref{prop:quarticgap}, $QJ_0\ne0$.
+Consider the norm
+\[
+ F(u,v)=\|Q(\bar D_D(u)+\bar D_e(v))\|_2 .
+\]
+Both deficits are pointwise multiples of $J_0$ in its own
+direction. Indeed in \eqref{eq:momentansatz} each $q_i a_i$
+for $i=D,e$ is a strictly positive multiple of $J_0$ in the
+gas. Radial averaging inserts the factor
+$1-\exp(-2us/|p|^3)$ into a positive second moment.
+Consequently $F$ increases strictly in either exposure.
+Saturating just one while the other stays finite gives
+$0<F<\|QJ_0\|_2$. On each nonzero ray in the nonnegative
+quadrant $F(su,sv)/s$ decreases strictly for $s>0$,
+by strict concavity of the scalar exponential deficit.
+These monotonicity statements concern the limiting profile.
+
+At unit exposure $F(1,0)$ and $F(0,1)$ have a common
+positive lower bound $m$ by compactness of the unit sphere
+on the fixed band. Using the larger exposure gives
+$F(u,v)\ge\tfrac12m\min(1,u+v)$. The slopes at zero and the
+full current give an upper bound of the same form.
+Finally the error in \eqref{eq:relaxation} is at most
+$m\min(1,Rt)/4$ by first taking $\sigma$ small and then $R$
+large, since $t/\min(1,Rt)=\max(t,1/R)$.
+Squaring gives \eqref{eq:crossover}.
+\end{proof}
+
 \begin{proposition}\label{prop:early}
 Fix the common smooth launch and momentum cap.
 For $0<\epsilon<1$ and $c>0$ there are $a,b,R_0>0$ such that

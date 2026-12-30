@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/5edddabf40d0a99769cf6679a2d86ac66ee46ad8/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d35f2155fca8a2440b35df472a124c57d003111c/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -741,7 +741,19 @@ transfers it to local readings. When both exposures diverge see
 \smoothproof{ResolvedRelaxationStrong}{Relaxation.saturated_field}
 for the field and
 \smoothproof{ResolvedRelaxationEnergy}{Relaxation.saturated_energy}
-for positivity in the limit.\par\endgroup
+for positivity in the limit.
+For partial saturation see
+\smoothproof{ResolvedRelaxationMixed}{Relaxation.mixed_energy}.
+Monotonicity uses
+\smoothproof{ResolvedRelaxationIncrease}{Relaxation.profile_increase}
+and \smoothproof{ResolvedRelaxationDecrease}{Relaxation.secant_decreases}.
+For the common estimate \eqref{eq:crossover} see
+\smoothproof{ResolvedRelaxationWindow}{Relaxation.all_visible}
+for the direction test,
+\smoothproof{ResolvedRelaxationRelative}{Relaxation.relative_profile}
+for the error, and
+\smoothproof{ResolvedRelaxationCrossover}{Relaxation.crossover}
+for the energy bounds.\par\endgroup
 
 To cover small $R_*$ as well in \eqref{eq:clock} see
 \smoothproof{ResolvedAngularTiltClockPhase}{Onset.phase_six},
