@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/dc5d6df86ed44d52d0a6628d466eed684ec48ea2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3ef74e1c49804057bd673a537d8ff9b912740c3/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -640,6 +640,22 @@ and \smoothproof{ResolvedPassageRiceLatePaired}{Encounter.paired_late}.
 \smoothproof{ResolvedPassageRiceLateFinal}{Encounter.paired_interval}
 combines them with the count in the denominator.
 
+\begingroup\emergencystretch=4em
+For Theorem~\ref{thm:returntail} the localized martingale test is
+\smoothproof{ResolvedPassageRiceBinTarget}{Passage.bin_visitors}.
+The lower bound on distinct visitors in each time bin follows from
+\smoothproof{ResolvedPassageRiceWindowPaired}{IntervalTest.paired_bins}.
+Then \smoothproof{ResolvedPassageRicePocketPaired}{Encounter.paired_cost}
+adds separated bins. For the two truncations see
+\smoothproof{ResolvedPassageRiceLongGeometric}{ClockData.root_cost}
+and \smoothproof{ResolvedPassageRiceLongRecover}{ClockData.recover}.
+The fraction of terminal passages discarded is denoted by $w$ in
+\smoothproof{ResolvedPassageRiceLongLaw}{ReturnLaw.fractions}
+and \smoothproof{ResolvedPassageRiceLongLaw}{ReturnLaw.means}.
+Take $w=0$ for all passages or $w=1$ for conditioning on a return.
+Uniformity follows from
+\smoothproof{ResolvedPassageRiceLongPaired}{Encounter.paired_returns}.\par\endgroup
+
 \lead{Order of onset.}
 For every such smooth pulse,
 \smoothproof{ResolvedAngularQuartic}{Onset.matched_phase}
@@ -734,12 +750,12 @@ works over all measurable observation regions in the vessel
 with the coefficient floor. For the total and the direction
 selected from each separated pair see
 \smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
-With \eqref{eq:span},
-\smoothproof{ResolvedPassageRiceLateDevice}{Removal.realized_recrossing}
-gives \smoothproof{ResolvedAngularTiltPriceJoint}{Removal.PolarizedFamily}
-and the delay estimates together.
-\smoothproof{ResolvedPassageRiceLateRecorded}{Recorded.delays}
-applies them to the same histories. For the remaining readings
+The joint realization
+\smoothproof{ResolvedPassageRiceLongRealized}{Removal.realized_return_times}
+gives \eqref{eq:span}, the electric estimates and the
+return laws together.
+\smoothproof{ResolvedPassageRiceLongRecorded}{Recorded.return_times}
+uses one set of histories for the quantiles, tails and means. For the remaining readings
 use \smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
 The \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
 bounds and
@@ -777,7 +793,10 @@ For Theorem~\ref{thm:horizons} see
 \smoothproof{ResolvedRelaxationThreshold}{Relaxation.threshold_unique}
 and \smoothproof{ResolvedRelaxationHorizons}{Relaxation.all_horizons},
 with \smoothproof{ResolvedRelaxationHorizon}{Bracket}
-giving both time bounds.\par\endgroup
+giving both time bounds. The extension with only a coefficient
+floor uses \smoothproof{ResolvedRelaxationConvexCurve}{Relaxation.curve_convex},
+\smoothproof{ResolvedRelaxationMargins}{Relaxation.margins}
+and \smoothproof{ResolvedRelaxationCoefficientHorizons}{Relaxation.coefficient_horizons}.\par\endgroup
 
 To cover small $R_*$ as well in \eqref{eq:clock} see
 \smoothproof{ResolvedAngularTiltClockPhase}{Onset.phase_six},

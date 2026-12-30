@@ -1496,6 +1496,99 @@ bound. Each excluded fraction is then at most $\eta/2$,
 uniformly over the finitely many species and marks.
 \end{proof}
 
+\lead{The mean delay and the tail.}
+Pool both orientations and write $\langle\cdot\rangle$ for
+the average over passages, dividing the integral of the
+sum by $2\ell^2 Z_i$. Write $\langle\cdot\rangle_f$
+for the same average restricted and renormalized to the
+passages with a finite return time.
+
+\begin{theorem}\label{thm:returntail}
+There is a $\delta\in(0,1]$ such that, for $\alpha=\alpha_i$
+and $\alpha\delta\ge1$, uniformly for $0<u\le\delta$,
+\begin{equation}\label{eq:returntail}
+ \big\langle\ind_{\{\tau>u\}}\big\rangle_f
+ \asymp \big\langle\ind_{\{\tau>u\}}\big\rangle
+ \asymp \frac{1}{\sqrt{\max(1,\alpha u)}} .
+\end{equation}
+Moreover, in seconds,
+\begin{equation}\label{eq:returnmean}
+ \langle\tau\rangle_f\asymp\langle\min(\tau,10)\rangle
+ \asymp\frac1{\sqrt\alpha}.
+\end{equation}
+All comparison constants and $\delta$ are fixed before
+the smoothing width, length and angular rates, with the same
+large-size convention as in Proposition~\ref{prop:delay}.
+\end{theorem}
+
+Thus the mean decays more slowly than every fixed quantile,
+even after the last passage of each path is removed. Indeed,
+pooling \eqref{eq:delay} over signs and then conditioning on
+a return only increases the fraction in the stated interval.
+
+\begin{proof}
+Write $T(u)$ for the integrated count with delay $>u$,
+including terminal passages. Put
+\[
+ M(u)=\int\sum_{t\in\mathcal T_+\cup\mathcal T_-}
+       \min(\tau(t),u)\,\dd\mathsf P_i,\qquad A_\alpha=\ell^2/\sqrt\alpha .
+\]
+These sums are measurable in the completion by the grid
+argument, using Riemann sums of the tail counts for the capped
+delay. Write $N$ for the mass of visitors. Each visiting path has
+one terminal passage, so $T(10)=N$. For $1/\alpha\le u\le1$,
+the long-gap estimate with $B=\alpha u$ gives
+$T(u)\le C A_\alpha/\sqrt u$. For $\alpha u<1$ use the total count
+$2\ell^2 Z_i$, which also gives this bound. Since
+\[
+ M(u)\le M(u/4)+uT(u/4),\qquad M(u)\le 2u\ell^2 Z_i,
+\]
+iteration gives $M(u)\le4C A_\alpha\sqrt u$.
+
+We claim $M(u)\ge c A_\alpha\sqrt u$ for $1/\alpha\le u\le u_0$
+with $u_0>0$ fixed and small. Restrict the calculation
+\eqref{eq:testedcontact} to $[s-u,s+u]$ with
+$1\le s\le1+u_0$, clipping to each lifetime and using the
+side observed at the clipped left endpoint. Replace the
+frequency by $a=\ell\sqrt{\alpha/u}$. The bounds for $F$
+and $u\cL F$ remain uniform, since $a/(\alpha\ell)\le1$
+and $a^2/(\alpha\ell^2)=1/u$.
+
+The same Fatou argument bounds the mass of visitors to
+the time bin from below. The positive term on the patch
+has prefactor $1/(\ell\sqrt{\alpha u})$. The transverse
+momentum ball can be fixed with positive mass throughout
+$[1-u_0,1+2u_0]$ by continuity at one second. Multiplying
+by the time length $2u$ and the spatial factor $\ell^3$
+gives at least $c' A_\alpha\sqrt u$ visitors to every such bin.
+Use centres $1+3ju$ for integers $0\le j\le u_0/(3u)$.
+On each path the union of the intervals $[t,t+u)$ from
+its passage times has length $\sum_t\min(\tau(t),u)$.
+Every occupied bin supplies one such interval disjoint
+from those supplied by the others. Integrating proves
+the claim.
+
+Choose a fixed $b>1$ with $cb\ge4C+2$.
+For $1/\alpha\le u\le u_0/b^2$, we obtain
+\[
+ b^2u\,T(u)\ge M(b^2u)-M(u)\ge 2 A_\alpha\sqrt u .
+\]
+Moreover $N\le T(1)\le C A_\alpha$. By decreasing $\delta>0$ we
+have $T(u)-N\ge A_\alpha/(b^2\sqrt u)$ up to $\delta$.
+For $u<1/\alpha$ use monotonicity and the lower bound
+at $1/\alpha$. In particular the number of passages with a
+finite successor is at least $\ell^2/b^2$. Normalization
+gives \eqref{eq:returntail}.
+
+Finally the finite delays on a visiting path sum to the
+time from its first passage to its last. Hence
+\[
+ \delta(T(\delta)-N)\le M(10)-10N\le 10N .
+\]
+The lower bound is at least $A_\alpha\sqrt\delta/b^2$. Dividing
+by the respective passage counts gives \eqref{eq:returnmean}.
+\end{proof}
+
 \lead{A moving electromagnetic field.}
 The detector also works where magnetic lines can change.
 Keep the same smooth reference collar and geometry and let
@@ -2213,7 +2306,9 @@ of $\{0\}\cup\mathcal A$. Then as $R\to\infty$,
 The errors are uniform in the other four rates and in all
 the readings of Corollary~\ref{cor:crossover}. The observation
 region, direction and proportions $\theta$ may vary with $R$.
-Each uses its own root.
+Each uses its own root. More generally both conclusions
+hold without \eqref{eq:span} or any band requirement for
+all readings with $H\ge cR^2$, at any fixed $c>0$.
 \end{theorem}
 
 \begin{proof}
@@ -2231,15 +2326,26 @@ by \eqref{eq:pricearea} and the bounded deficits. The slopes at
 zero bound the comparison field on the entire interval,
 so we may square.
 
-The roots are uniformly bounded above since $\Phi(0)$ has
-a common positive lower bound on the fixed band and
-$\Phi(z)=O(z^{-2})$ at infinity. For each $\gamma>0$ the drop
-$\Phi(z)-\Phi(z+\gamma)$ is bounded away from zero for $z$
-in any fixed compact interval of $[0,\infty)$. Indeed the
-pointwise drop is nonnegative. Its integral over just the
-band is strictly positive and continuous in $z$, the unit
-direction and the proportions on the closed simplex. The
-same argument applies to the total energy.
+Under \eqref{eq:span}, Proposition~\ref{prop:quarticgap}
+supplies $H\ge cR^2$ at fixed band. Under this bound alone
+\eqref{eq:uniformcurve} gives $\Phi(0)\ge c/2$ for large $R$.
+Thus $QJ_0\ne0$ by the pointwise alignment of the two
+slopes, so the unique root exists. Moreover $\Phi$ is
+strictly convex on the positive axis. Indeed for $\lambda>0$,
+$(1-\e^{-\lambda z})/z=\int_0^\lambda\e^{-uz}\,\dd u$
+is strictly convex, the two currents are aligned pointwise
+and squaring is increasing and convex on $[0,\infty)$.
+For any $\gamma>0$, take $B>\gamma$ so large that
+$\Phi(B)\le(1-\epsilon)c/4$ uniformly, using
+$\Phi(z)=O(z^{-2})$ at infinity. Then $z_\epsilon<B$.
+The chord from $z_\epsilon$ to $B$ and its extension to
+the left give
+\[
+ |\Phi(z)-\Phi(z_\epsilon)|\ge
+ \frac{\gamma(1-\epsilon)c}{4B}
+ \qquad (|z-z_\epsilon|\ge\gamma),
+\]
+using monotonicity beyond $B$.
 Thus \eqref{eq:uniformcurve} gives, throughout $0<t\le10$
 for large $R$,
 \[
