@@ -1562,6 +1562,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipData
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTestSharp
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureMixedStaticFree
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureMixedCurrent
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipPaired
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7921,3 +7922,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Mixed.current_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Mixed.current_scaled
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Mixed.scaled_jump
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_cost_signed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_cost_unit
