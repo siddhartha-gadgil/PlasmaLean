@@ -1541,6 +1541,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTailDr
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureVirialSlow
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTailDecay
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLongRealized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureRange
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7858,3 +7859,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ReturnLaw.fractions
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_returns
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.terminal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Radial.packet_reachable
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.SpatialDensity.uniform
