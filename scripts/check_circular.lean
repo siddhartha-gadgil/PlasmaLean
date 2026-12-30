@@ -1616,6 +1616,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthBarrier
 import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingIntegrated
 import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingTransport
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthLocalization
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBudgetMeasured
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8111,3 +8112,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.localized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.compact_strips
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.strips_disjoint
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBudget.measured
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBudget.acceleration_occ
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBudget.population
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBudget.electron_time
