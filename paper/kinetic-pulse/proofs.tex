@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6fbc0eff277f1d2398af4a8abd94e0a7b799f4d2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -758,9 +758,11 @@ with the coefficient floor. For the total and the direction
 selected from each separated pair see
 \smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
 The joint realization
-\smoothproof{ResolvedPassageRiceFlankRealized}{Removal.realized_directed_times}
+\smoothproof{ResolvedAngularTiltExposureStationRealized}{Removal.realized_station}
 gives \eqref{eq:span}, the electric estimates and the
-return laws together.
+return laws on the same family.
+See \smoothproof{ResolvedAngularTiltExposureStationData}{Station}
+for the launch shared by all rates.
 \smoothproof{ResolvedPassageRiceFlankRecorded}{Recorded.directed_times}
 uses one set of histories for the quantiles, tails and means. For the remaining readings
 use \smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
@@ -870,6 +872,26 @@ and \eqref{eq:clock}. Under \eqref{eq:span},
 \smoothproof{ResolvedAngularTiltExposureHeliumSharp}{Helium.sharp}
 includes a common lower interval also for component readings.
 
+For the directional extension,
+\smoothproof{ResolvedAngularTiltExposureHeliumAxisSwap}{Axis.swap}
+and \smoothproof{ResolvedAngularTiltExposureHeliumAxisDirection}{Fuel.direction}
+give the reflection comparison and sign.
+Use \smoothproof{ResolvedAngularTiltExposureHeliumConeSignal}{Helium.directional}
+and \smoothproof{ResolvedAngularTiltExposureHeliumConeGrowth}{Helium.projected_growth}
+on the activated patch. The open observation region is
+\smoothproof{ResolvedAngularTiltExposureHeliumBand}{Helium.band}.
+The patches follow from \smoothproof{ResolvedAngularTiltExposureHeliumCaps}{Helium.caps},
+\smoothproof{ResolvedAngularTiltExposureHeliumCones}{Helium.cones},
+\smoothproof{ResolvedAngularTiltExposureHeliumWarmPatch}{Helium.warm_patch}
+and \smoothproof{ResolvedAngularTiltExposureHeliumBandSign}{Helium.band_sign}.
+In \smoothproof{ResolvedAngularTiltExposureHeliumProjectedSampling}{Helium.projected_sampling}
+the formal proof takes a limit of bounded bilinear forms,
+via \smoothproof{ResolvedAngularTiltExposureHeliumProjectedForm}{Sampling.compact_form}.
+It retains the lower bound on $U$ by
+\smoothproof{ResolvedAngularTiltExposureHeliumProjectedLimit}{Sampling.dominates}.
+For the joint statement see
+\smoothproof{ResolvedAngularTiltExposureStationTimed}{StationFamily.timed}
+and \smoothproof{ResolvedAngularTiltExposureStationTimed}{Timed}.
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}

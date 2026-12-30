@@ -2783,6 +2783,15 @@ $\alpha_T\le cy$, the total energy satisfies
 \begin{equation}\label{eq:mesh}
  t_m=(1+1/(m+1))/y,\qquad 0\le m\le N .
 \end{equation}
+Under \eqref{eq:span} the same mesh and tolerance can be
+used for every unit component on every measurable vessel
+region containing
+\[
+ U=\{x:\Theta_{\pa O}(x)>1/2,\ \dist(x,\pa(\Lambda O))<w\}.
+\]
+If the region also contains $\{0<\Theta_{\pa O}\le\delta\}$,
+the first line of \eqref{eq:heliumclocks} holds for that
+component, with the same uniformity.
 \end{theorem}
 
 \begin{proof}
@@ -2861,6 +2870,48 @@ gives $x_D,x_T<199$, $12<E_c<13$ and $1932<K_F<1933$.
 The rate, the radial multiplier and $f_T^0(q)$ are positive
 on a neighbourhood, as is the displayed factor.
 
+\lead{A warm patch for each polarization.}
+Under \eqref{eq:span}, choose three outer sheet current
+vectors spanning space. Each unit $e$, up to sign, has a
+uniformly positive projection on one of the normalized
+vectors. Apply the open patch argument there. The
+convolution direction lies in the same cone after slightly
+widening it, since all contributing vectors are close in
+direction. Thus on some open patch in $U$,
+$e\cdot j_0\ge\kappa|j_0|$ for a common $\kappa\in(0,1]$.
+By \eqref{eq:momentansatz}, on this patch the tritium
+density $T$ satisfies
+\[
+ |T(q')-T(q)|\le(\kappa/24)T(q)\qquad (|q'|=|q|)
+\]
+for large $\Lambda$. Indeed its relative quadrupole is
+$O(w/\Lambda)$ on the fixed momentum support.
+
+We show $|j_0|e\cdot\mathcal J[b]\le
+(\kappa/2)j_0\cdot\mathcal J[b]$ for every weight in
+\eqref{eq:borndirection}. Put $l=|j_0|e-(\kappa/2)j_0$,
+$u=j_0+l$, $v=j_0-l$. Then $|u|^2-|v|^2\ge2\kappa|j_0|^2$
+and $|v|\le3|j_0|$. By polarization the half-turn
+calculation for $l\cdot\mathcal J[b]$ replaces the displayed
+quadratic factor by $(A(u)-A(v))/4$, where
+\[
+ A(z)=((p-aq)\cdot z)^2+a(1+a)(q\cdot z)^2 .
+\]
+The other factors have the same sign as before.
+When $v\ne0$ reflect both momenta by the orthogonal map
+interchanging $u/|u|$ and $v/|v|$ and fixing the orthogonal
+complement of their difference. Denote reflected values by
+primes. With $\rho=|v|^2/|u|^2$, we have
+$A'(v)=\rho A(u)$, $A(v)=\rho A'(u)$. Only $T$ among
+the other factors may change. The sum of the two
+integrands, apart from a common nonpositive multiplier, is
+\[
+ (T-\rho T')A(u)+(T'-\rho T)A'(u)\ge0 ,
+\]
+since $\rho(1+\kappa/24)\le1$. For $v=0$ the sign is
+immediate. This proves the claim, including strict
+negativity in direction $e$ below $1950$ keV.
+
 \lead{Continuation in exposure.}
 If the finite test failed, take $N\to\infty$ in its
 negation, with $y=\alpha_F\to\infty$, $\alpha_T/y\to0$
@@ -2897,7 +2948,22 @@ nonnegative, and bounded below by a common positive
 constant below $1950$. By \eqref{eq:borndirection} the
 projection onto $j_0/|j_0|$ stays strictly negative on the
 patch, bounded away from zero in $L^2$. This contradiction
-proves \eqref{eq:mesh}.
+proves \eqref{eq:mesh} for total energy.
+
+For varying component readings pass to a subsequence on
+which $e_n\to e$ and $\ind_{D_n}$ converges weak-star in
+$L^\infty$ to a function $0\le\rho\le1$. This uses
+separability of $L^1$. We have $\rho=1$ a.e. on $U$.
+Strong $L^2$ convergence of fields gives $L^1$ convergence
+of squared components, so the limiting squared norm
+is now that of the field after applying
+$X\mapsto\sqrt\rho\,e\cdot X$. This bounded operator
+preserves analyticity. The warm patch for $e$ or $-e$
+gives the same contradiction. Combining the two meshes by
+taking the larger $N$ and decreasing the tolerance and $c$
+proves the simultaneous claim. Including the cold band
+also gives the tritium test and the coefficient floor
+needed for both duration bounds.
 \end{proof}
 
 Only the analytic expression is evaluated at negative
