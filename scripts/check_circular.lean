@@ -1533,6 +1533,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceWindowPaired
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumRealized
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRicePocketPaired
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRelaxationCoefficientHorizons
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceInteriorPaired
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7820,3 +7821,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Relaxation.curve_convex
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Relaxation.margins
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Relaxation.lost_convex
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.Interior.paired_bins
