@@ -1615,6 +1615,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStatio
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthBarrier
 import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingIntegrated
 import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingTransport
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthLocalization
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8106,3 +8107,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.hit_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.active_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.transport
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.gap_barriers
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.localized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.compact_strips
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.strips_disjoint
