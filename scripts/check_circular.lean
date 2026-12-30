@@ -1589,6 +1589,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserv
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserveCurrent
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserveSlow
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceMomentBoth
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureObserveLimit
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8008,3 +8009,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.finite_moment
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Directed.moments
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Directed.pooled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.resting_subsequence
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Observe.Path.electric
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Observe.Path.current_limit
