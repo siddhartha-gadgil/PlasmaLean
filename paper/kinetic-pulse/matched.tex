@@ -363,14 +363,226 @@ the theorem.
 \end{proof}
 
 
+\subsection{A field estimate uniform in the scattering strength}\label{sec:tilt}
+
+In \eqref{eq:retarded}, estimating $G_{\delta,i}A$ by its
+absolute value costs a factor $\alpha_i$. At large rates the
+angular distribution can also change rapidly just behind the
+light cone. We use the particle equation on a family of
+shorter rays to exploit this change.
+
+\begin{lemma}\label{lem:tilt}
+For the stopped regularizations, \eqref{eq:capbound} holds
+with $C_L$ independent of all six angular strengths, for
+sufficiently small $\delta$ depending on $L$ and the strengths.
+When \eqref{eq:scan} holds along a sequence, the constant $X$
+in \eqref{eq:prior} can likewise be chosen independently of the
+strengths, even when they vary along the sequence.
+\end{lemma}
+\begin{proof}
+Write $r=|p|$, $\nu=\alpha_i/r^3$, $G=G_{\delta,i}$ and
+$\beta=1+v\cdot\omega$ for one species. For each electric or
+magnetic component the multiplier in \eqref{eq:lightsplit}
+has the form
+\[
+ A=c(\omega)+v\cdot a_\perp(\omega)/\beta,\qquad
+ a_\perp\cdot\omega=0 .
+\]
+Indeed in the electric case split the measuring direction
+into its radial and tangential parts. The magnetic numerator
+is already transverse by the cross product.
+
+\lead{The shortened rays.}
+Pair the angular term with a smooth vertex test $\phi$ of
+compact support and $L^1$ norm at most one. Put
+$R_\xi=t-\xi-s$, $K_\xi=\phi(y-R_\xi\omega)$. Write
+$\langle\cdot\rangle_\xi$ for integration over $0<s<t-\xi$,
+the normalized sphere in $\omega$ and all $y,p$. Thus the
+angular contribution is $\langle R_0 K_0 f G A\rangle_0$.
+We seek a smooth weight $b=b(\xi,\omega,p)$ making
+\begin{equation}\label{eq:shiftres}
+ d_0=G A-\beta b(0),\qquad d=\beta\pa_\xi b-Gb
+\end{equation}
+small. For $I(\xi)=\langle R_\xi K_\xi f\beta b\rangle_\xi$
+the contribution is exactly
+$\langle R_0 K_0 f d_0\rangle_0-\int_0^t I'(\xi)\,\dd\xi$,
+as $I(t)=0$. Testing the kinetic equation with $R_\xi K_\xi b$
+gives, with $F=q_i(E^h+v\times B^h)$ and
+$v_\perp=v-(v\cdot\omega)\omega$,
+\begin{align}
+ I'(\xi)={}&-\int (R_\xi K_\xi f b)|_{s=0}\,
+       \dd y\,\dd p\,\dd\bar\omega
+    -\langle R_\xi K_\xi b\,\cC_i(f)\rangle_\xi \notag\\
+ &+\left\langle K_\xi f\left[(1-\beta)b
+  -\dv_{\Sph}(b v_\perp)
+  +R_\xi(d-F\cdot\nabla_p b)\right]\right\rangle_\xi .
+ \label{eq:shiftbalance}
+\end{align}
+Indeed differentiation gives the spatial derivative in direction
+$\beta\omega=(v+\omega)-v_\perp$. The first term is supplied by
+streaming. For the second, $\nabla_{\Sph} K_\xi=-R_\xi
+\nabla^\perp\phi$ and we integrate by parts on the sphere.
+The moving endpoint contributes zero by the length factor.
+Equivalently, first integrate the derivative over
+$0\le\xi\le t-s$ at fixed $s$ and then use Fubini. At fixed
+regularization the stopped phase support is compact. One
+can therefore cut the weight off smoothly beyond the cap.
+
+\lead{A scalar angular equation.}
+For $r>0$ set $u=|v|$, $z=-p\cdot\omega/r$.
+Then $\beta=1-uz$, and
+\[
+ \Delta_{\!p/|p|}\big[(v\cdot a_\perp)g(z)\big]
+     =(v\cdot a_\perp)\cL_0g,\qquad
+ \cL_k=(1-z^2)\pa_z^2-(4+2k)z\pa_z-(k+1)(k+2).
+\]
+This follows from the product rule and $a_\perp\perp\omega$.
+Use collision time $\theta=\nu\xi$. For the differential
+angular generator, the choice $b=\nu(v\cdot a_\perp)g$
+would give zero errors in \eqref{eq:shiftres} if
+\[
+ (1-uz)g_\theta=\cL_0g,\qquad
+ (1-uz)g(u,0,z)=\cL_0\big[(1-uz)^{-1}\big].
+\]
+We need smooth approximate solutions with bounds on their
+first derivatives up to both poles, uniform in the accuracy.
+
+Write $y_{-1}=0$. Solve successively for polynomials in $z$
+of degree at most $n$,
+\[
+ y_n(0,z)=z^n,\qquad
+ \dot y_n=\cL_0 y_n+z\dot y_{n-1},\qquad n\ge0 ,
+\]
+where the dot denotes $\pa_\theta$. These are finite triangular
+linear systems. For every $0<a<1$ and fixed $j,k$,
+\begin{equation}\label{eq:jetbound}
+ a^n|\pa_\theta^j\pa_z^k y_n(\theta,z)|\le C_{a,j,k}\e^{-\theta}
+ \qquad(\theta\ge0,\ |z|\le1).
+\end{equation}
+To prove this, put $w_k=(1-z^2)^{k+1}$ and use the norm and
+inner product with weight $w_k$. Then $-\cL_k$ has energy
+\[
+ \cE_k(h)=\|h'\|_{k+1}^2+(k+1)(k+2)\|h\|_k^2 .
+\]
+If $\dot h-\cL_k h=f$, integration by parts gives
+\[
+ (\e^{2\theta}\cE_k(h))'+\e^{2\theta}\|\dot h\|_k^2
+ \le \e^{2\theta}\|f\|_k^2 .
+\]
+The difference is $\e^{2\theta}(\|\cL_k h\|_k^2-2\cE_k(h))\ge0$
+by Cauchy--Schwarz and $\cE_k(h)\ge2\|h\|_k^2$. Boundary terms
+vanish. For
+$h=\pa_\theta^j\pa_z^k y_n$, $f$ is $z$ times the time
+derivative of the previous row plus $k$ times that derivative
+with one fewer $z$ derivative. The initial energies grow at
+most polynomially in $n$. Indeed at $\theta=0$ the row
+recursion expresses each next time derivative as a sum of
+at most $n+1$ products of powers of $z$ with $\cL_0$ applied
+to the preceding time derivative. Induct on $j$ for each
+fixed spatial order.
+
+Let $B_{n,k}$ be the sum of the energy at $\theta$ and the
+integrated dissipation, both with the exponential weights and
+multiplied by $a^{2n}$. By
+$(x+y)^2\le x^2/a+y^2/(1-a)$ and $w_k\le w_{k-1}$,
+\[
+ B_{n,k}\le C + a B_{n-1,k}
+       +\frac{a^2 k^2}{1-a} B_{n-1,k-1}.
+\]
+Omit the last term for $k=0$. Induction on $k$ bounds all
+rows. This gives pointwise control near zero by one-dimensional
+Sobolev embedding. For the endpoints use Taylor's formula
+from zero to order $N-1$ with $N>k+2$. Cauchy--Schwarz on
+the integral remainder costs at most a constant times
+\(
+ (\int_0^1(1-s)^{2N-2}/w_{k+N}(s)\,\dd s)^{1/2}<\infty
+\)
+by symmetry and $|z-s|\le1-|s|$ on the segment.
+This proves \eqref{eq:jetbound}.
+
+\lead{Approximating the weight.}
+For $g_N=\sum_{n=0}^N u^n\dot y_n$ the two errors
+$(1-uz)\pa_\theta g_N-\cL_0g_N$ and
+$(1-uz)g_N(u,0,z)-\cL_0[(1-uz)^{-1}]$ are
+\[
+ -u^{N+1}z\ddot y_N,\qquad
+ -u^{N+1}z\dot y_N(0,z)-\cL_0\sum_{n>N}(uz)^n
+\]
+respectively. For $u\le v_L<a<1$ they tend uniformly to zero by
+\eqref{eq:jetbound}. On $u\le v_P$ with $1\le P\le L$,
+$g_N$ and its first derivatives are bounded by
+$C_P\e^{-\theta}$ independently of $N$, by the same argument
+with $v_P<a<1$.
+
+Take a smooth cutoff $\chi_\rho$ zero for $r\le\rho$, one for
+$r\ge 2\rho$, with $|r\chi_\rho'|\le C$, $2\rho\le1$ and
+$\alpha_i\rho\le1$. Set
+\[
+ b=\chi_\rho(r)\nu(v\cdot a_\perp)g_N(u,\nu\xi,z).
+\]
+On the compact annulus $\rho\le r\le L$ first choose $N$ so
+the errors, including the factors $\nu$ and $\nu^2$, cost at
+most one. Then choose $\delta$ small enough for the replacement
+of the angular Laplacian times $\nu$ by $G$ on $A$ and $b$ to
+cost at most one on each. Taylor convergence is uniform since
+$\xi\in[0,S]$ and $\omega\in\Sph$. The cutoff commutes with
+both operators. Thus $|d|\le C$ throughout the ball and
+\[
+ |d_0|\le C(1+\alpha_i r^{-2}\ind_{r\le 2\rho})
+\]
+by \eqref{eq:spinbound} on the remaining part of $A$.
+This bound has uniformly finite integral on every fixed ball.
+
+For $0<r\le P$ use $|v|\le C r$, $r|\nabla_p z|\le1$
+and $r|\nu'|=3\nu$ to get
+\[
+ |b|+|\nabla_{\Sph} b|+|\nabla_p b|
+ \le C_P\nu(1+\nu\xi)\e^{-\nu\xi}.
+\]
+For $\xi>0$ a common envelope over these radii is obtained from
+\[
+ r^2\nu(1+\nu\xi)\e^{-\nu\xi}
+ \le C\alpha_i^{2/3}\xi^{-1/3}
+       \exp[-\alpha_i\xi/(2P^3)] .
+\]
+Indeed $q^{1/3}(1+q)\e^{-q/2}$ is bounded for $q\ge0$.
+The right side integrates to at most $C P^2$ in $\xi$,
+including for $\alpha_i=0$. The remaining $r^{-2}$ is integrable
+in momentum.
+
+\lead{Returning to the cones.}
+Take $P=L$ in these estimates. In \eqref{eq:shiftbalance}
+integrate $|K_\xi|$ in $y$, use the phase bound and
+Lemma~\ref{lem:box}, and integrate the envelope in $\xi$.
+Only the force costs a factor $Y(s)$ and there $R_\xi\le t-s$.
+The initial and source terms are bounded by $C_L$.
+Taking the supremum over vertex tests proves the same estimate
+for the angular term as needed in \eqref{eq:capbound}.
+It gives the crude $C_L$ bound for the fields.
+
+Next use $P=P_\star$ on the low part. On $r>P_\star$ all gains
+vanish and $f(0)=0$. The loss is bounded by $C_L f$.
+Use the envelope for $P=L$ here, with $r^{-2}\le1$.
+Thus the high part is bounded by $C_L$ times the essential
+supremum of the integral in \eqref{eq:apex} over vertices with
+times up to $t$. Indeed at each shift the same integral occurs
+at time $t-\xi$, paired against $|\phi|$, and the multiplier
+just bounded has uniformly bounded integral in $\xi$.
+The split is made after moving derivatives off the density,
+so there is no momentum boundary term. Under \eqref{eq:scan}
+this cost tends to zero by the same cut near the vertex as in
+Proposition~\ref{prop:prior}. The low part now gives
+\eqref{eq:prior} by Gronwall, with the asserted uniformity.
+\end{proof}
+
 \subsection{Continuation with these data}
 
 \begin{theorem}[A pulse supplied by the particles]\label{thm:matched}
 Fix the settings of Theorem~\ref{thm:main} except the six angular
-coefficients. Prescribe $U\ge0$. For each sufficiently large
+coefficients. For each sufficiently large
 fixed $w$ and all sufficiently large $\Lambda$ depending
 on $w$, choose one set of data in Theorem~\ref{thm:matcheddata}.
-For every $\alpha\in[0,U]^6$ these data admit a ten-second
+For every $\alpha\in[0,\infty)^6$ these data admit a ten-second
 solution of Definition~\ref{def:solution} with the modified
 launch and no additional Maxwell source. It satisfies parts \textup{(i)},
 \textup{(iv)} and \textup{(v)} of Theorem~\ref{thm:main},
@@ -394,9 +606,9 @@ with the phase norm summed over all six populations,
  +\|\Delta U(t)\|_{L^1_x}+\|\Delta U(t)\|_{L^2_x}^2\right)
  \le C(w+14)\Lambda^2 .
 \end{equation}
-Here $C$ is independent of $w,\Lambda$ and the choice in
-$[0,U]^6$. The momentum cap and scale thresholds may depend on
-$U$. The solutions can differ even though their initial data agree.
+Here $C$ is independent of $w,\Lambda,\alpha$. The momentum cap
+and both scale thresholds precede the choice of $\alpha$.
+The solutions can differ even though their initial data agree.
 \end{theorem}
 
 \begin{proof}
@@ -466,12 +678,14 @@ of Lemma~\ref{lem:free}. Retain the initial velocity term following
 launch momentum ball.
 
 Fix a trial radius $L>P_\star>P_0$. Allow a different
-$\alpha^{(j)}\in[0,U]^6$ at each step of a sequence with
+$\alpha^{(j)}\in[0,\infty)^6$ at each step of a sequence with
 \[
  w_j\to\infty,\qquad w_j/\Lambda_j\to0,\qquad
  \text{both regularization parameters tending to zero}.
 \]
-Translate by arbitrary centres. The two fractions $\Theta_\Gamma$
+Require also $\delta_j$ sufficiently small for
+Lemma~\ref{lem:tilt} at $L,\alpha^{(j)}$. Translate by
+arbitrary centres. The two fractions $\Theta_\Gamma$
 and the two smoothed squared jumps $g_\Gamma$ are bounded, with
 gradients in $x$ of size $O(1/w_j)$ by the $L^1$ gradient
 bound for the kernel. After passing to a subsequence they
@@ -494,40 +708,44 @@ energy inequality has just one extra term,
  \le |E|^2/2+C/w^2 .
 \]
 Indeed $\|\curl b^w_\Lambda\|_\infty\le C/w$ by convolution.
-Equivalently the initial fields have locally constant
-subsequential limits, since the self-field has gradient
-$O(1/w)$ and the winding is uniformly continuous before
-dilation. Thus the limiting cone inequalities have zero
-initial error and zero extra term. We get strong local
-$L^2$ convergence of the densities to the homogeneous
-profile on each strict prefix. In this argument we can
-compare the approximants directly to the extracted profile.
-Each centred angular difference annihilates the radial profile
-and gives a nonpositive contribution on the error by rotation
-invariance of the measure. Thus no limit of the angular
-operators with varying coefficients is needed. The derivative
-bounds on the profile need only hold for the extracted seed.
+Here it matters that we compare the approximants directly to
+the extracted profile. Each angular difference annihilates that
+profile and dissipates the squared error. For the sum $D_j$
+of particle discrepancy $d_j$ and relative Maxwell energy,
+with total flux $U_j$, we have
+\[
+ \pa_t D_j+\dv U_j\le C_L(D_j+S_{h_j}D_j)+C/w_j^2,\qquad
+ |U_j|\le D_j .
+\]
+Indeed Jensen bounds $|E_j^h|^2$ by $S_{h_j}|E_j|^2$
+and $|S_{h_j}J_j|^2$ by $C_L S_{h_j}d_j$. The constants may
+use the momentum derivative bound of the extracted profile.
+Lemma~\ref{lem:tilt} gives local boundedness. In weak star
+limits move $S_{h_j}$ to the compact test, where it tends
+uniformly to the identity. The initial error and extra term
+vanish. The cone argument now gives strong local $L^2$ phase
+convergence on strict prefixes, without passing to a limit
+in the varying angular operators.
 
 \lead{Choice of width and length.}
 The proof of Lemma~\ref{lem:high} now gives \eqref{eq:scan}
 with the same $P_\star$ for all these limits. If a sequence
 of unit balls violated it, translate to their centres and
-use the homogeneous comparison above. Proposition~\ref{prop:prior}
+use the homogeneous comparison above. Lemma~\ref{lem:tilt}
 therefore gives an $X$ independent of $L$ and of the sequence.
-In the absolute estimate on the angular term of
-\eqref{eq:retarded} use $U$ in place of each $\alpha_i$
-before choosing $L>\max\{P_\star,P_0+q_{\max}SX\}$.
+Choose $L>\max\{P_\star,P_0+q_{\max}SX\}$.
 Suppose arbitrarily large widths admitted arbitrarily large
 lengths with contact at arbitrarily fine regularization.
-Choose $w_j\ge j$, then $\Lambda_j\ge j w_j$, then a violating
-approximation with both parameters below $1/j$. The strict
+Choose $w_j\ge j$, then $\Lambda_j\ge j w_j$, then a rate vector
+admitting such contacts and finally a violating approximation
+with both parameters below $1/j$ and $\delta_j$ as above. The strict
 prefix and final short interval estimates of
 Theorem~\ref{thm:continuation} give $L\le P_0+q_{\max}SX$,
 a contradiction. Hence for every sufficiently large fixed
 $w$ and every sufficiently large $\Lambda$ depending on it,
-the stop is avoided for each choice of the coefficients in
-the box. Take the weak limit with width, length and coefficients
-now fixed as in that theorem. This proves part \textup{(i)},
+each rate vector permits arbitrarily fine regularizations
+avoiding the stop. Take the weak limit with width, length and
+all rates now fixed as in that theorem. This proves part \textup{(i)},
 including Proposition~\ref{prop:energy} for the new launch.
 
 \lead{Measurements.}
@@ -641,11 +859,12 @@ unchanged homogeneous launch region.
 Use the smooth launch of Theorem~\ref{thm:matched} and the
 thermal histories in Section~\ref{sec:proofs}. Each species
 has a finite measure $\mathsf P_i$ on paths with an active
-interval. Initial stock and the positive part of the phase source supply
+interval. Initial stock and the positive part of the net phase source supply
 entries. Final stock and the negative part supply terminations.
-In particular, an electron reset can start a new history. The
-phase measure of the active
-paths at each time is the measured one. We use a single law
+An electron reset can start a new history. Rates here are taken
+after local cancellation, so there is no count of every
+microscopic reset. Active paths at each time have the measured
+phase distribution. We use a single law
 per species for all the tests below. All positions and fields
 in this subsection are in SI units.
 
@@ -918,7 +1137,6 @@ and for the electrons on either marked torus we have
 \end{equation}
 The constant precedes the choice of all six rates. Momentum
 and time here use the numerical units of Section~\ref{sec:model}.
-The threshold in length can still depend on the rates.
 Quadrupling $\alpha_i\ge1$ halves the upper bound. The actual
 number of visits, which may include many by one particle,
 need not decrease.
@@ -1029,17 +1247,25 @@ applies despite the initial field discrepancy in each layer.
 
 Let $V_+$ be the larger protected marked cell and
 $\mathcal H$ the event of reaching either pressure surface
-while active. At prescribed rates, for any $f>0$ one can
-obtain a smooth pulse with
+while active. With the same four laws used at the marks,
+for $j=D,T,e$ we have
 \begin{equation}\label{eq:pressurecontacts}
- \sum_{i\in\{D,T,e,\text{thermal He}\}}\mathsf P_i^*(\mathcal H)
- \le f M_j(0,\ell V_+)\qquad (j=D,T,e).
+ \frac{\sum_{i\in\mathcal I_h}\mathsf P_i^*(\mathcal H)}
+      {M_j(0,\ell V_+)}
+ \le\frac{C}{\ell},\qquad
+ \frac{\mathsf P_i^*(\mathcal H)}{M_j(0,\ell V_+)}
+ \le\frac{D_{ij}\alpha_i^{-1/2}+F_{ij}\alpha_i^{-3/4}}{\ell}
+ \quad(\alpha_i\ge1).
 \end{equation}
-Indeed the union costs at most the sum of two area bounds,
-whereas each denominator grows as $\ell^3$. Each path
-counts once, even if it reaches both faces. This comparison
-includes later births and avoids dividing by the zero launch
-stock of helium. The surfaces are fixed observation sets.
+The constants can depend on $w$ and the phase cap. They
+precede the length and the rates. Indeed each contact requires
+an entry within $10c_0$ metres of a face, an $O(\ell^2)$
+count by the uniform source and phase bounds. For the second
+bound add the rapid estimates on the two faces, including
+the field cost above. Each denominator grows as $\ell^3$.
+Each history counts once even if it touches both surfaces.
+This includes thermal helium and avoids dividing by its zero
+initial stock. The surfaces are fixed observation sets.
 Tangency of the evolving field there is unnecessary.
 
 \lead{Which lengths are excluded?}
@@ -1217,8 +1443,9 @@ By \eqref{eq:quartic} its fourth-order coefficient is the left
 side of \eqref{eq:directiongap}. At fixed rates the energy there exceeds
 $m_\eta t^4/2$ for all sufficiently small positive $t$,
 simultaneously in all directions, since projection is an
-$L^2$ contraction. Existence up to ten seconds may require a
-larger size as the rates change.
+$L^2$ contraction. The length in Theorem~\ref{thm:matched} is
+common to all rates. The interval of validity of the leading
+term in \eqref{eq:quartic} can depend on the rates.
 \end{proposition}
 
 \begin{proof}

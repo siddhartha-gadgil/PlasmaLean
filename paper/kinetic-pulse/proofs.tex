@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6a62d1a459bbe7336b6b9884c70278f2c39188cb/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ad35111cba2e5a80f091cb912348e081a6507989/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -369,38 +369,44 @@ and compact momentum support. The translated limits in
 yield \smoothproof{ResolvedCells}{Family.limits}.
 The comparison includes the launch curl via
 \smoothproof{ResolvedCurrent}{Resolved.curl_uniform}
-and \smoothproof{ResolvedBulk}{Run.bulk}. For coefficients varying in a box, radial cancellation
-in \smoothproof{ResolvedUniformResidual}{Uniform.rotation_zero}
-gives the comparison in
-\smoothproof{ResolvedUniformLimit}{Run.drifting_limit}.
-The scan in \smoothproof{ResolvedUniformScan}{Run.drifting_scan}
-again includes the two convolutions.
-\smoothproof{ResolvedAngularBoxTailField}{Tail.field_box}
-and \smoothproof{ResolvedUniformBudget}{common_box}
-bound the field uniformly. The limit in
-\smoothproof{ResolvedSolution}{Run.weak} fixes the rates and
-both spatial scales.
-\smoothproof{ResolvedUniformTen}{Family.ten_seconds_box}
-allows every admissible correction, including zero. Force balance at launch
-requires the particular divergence equation above.
+and \smoothproof{ResolvedBulk}{Run.bulk}. For varying rates see
+\smoothproof{ResolvedUniformResidual}{Uniform.rotation_zero},
+\smoothproof{ResolvedUniformLimit}{Run.drifting_limit}
+and \smoothproof{ResolvedUniformScan}{Run.drifting_scan}.
+The scan includes both convolutions.
+
+For Lemma~\ref{lem:tilt}, the shortened rays in
+\smoothproof{ResolvedAngularTiltLapShiftLaw}{Tilt.shift_law}
+enter \smoothproof{ResolvedAngularTiltSupply}{Tilt.split_law}.
+The polynomial construction uses
+\smoothproof{ResolvedAngularTiltChain}{Tilt.exists_chain},
+\smoothproof{ResolvedAngularTiltEstimate}{Chain.estimate},
+\smoothproof{ResolvedAngularTiltDecay}{Chain.decay} and
+\smoothproof{ResolvedAngularTiltTelescoping}{Chain.telescope}.
+For the angular operator see
+\smoothproof{ResolvedAngularTiltLapEquality}{Tilt.lap_eq}
+and \smoothproof{ResolvedAngularTiltLapUniform}{Tilt.operator_uniform}.
+Lean takes a continuous majorant at zero shift in
+\smoothproof{ResolvedAngularTiltLapEnvelope}{Tilt.envelope}.
+The estimate in
+\smoothproof{ResolvedAngularTiltRecover}{Control.recover}
+gives the field bound via
+\smoothproof{ResolvedAngularTiltSupply}{Tilt.supplies}
+and \smoothproof{ResolvedAngularTiltBudget}{common_all}.
+The weak limit in \smoothproof{ResolvedSolution}{Run.weak}
+fixes the rates and spatial scales.
 
 \smoothproof{ResolvedDevice}{GraphMetric.smooth_current_device}
-gives one winding and wall for the two experiments, with separate
-initial data and solutions. For every device and every open
-neighbourhood of the faces,
-\smoothproof{ResolvedAngularBoxTen}{Resolved.ten_second_performance_box}
-chooses the correcting stress family first. For two zones at
-the same $A_4$ and each $\varepsilon>0$ it fixes bounds covering
-both zones. For every $U\ge0$ there is $L_0$ such that
-for each stopping radius $L\ge L_0$ and each auxiliary aperture
-$F\ge\max(L,m_a+7000)$ the conclusion holds for all sufficiently
-large $w$, then all sufficiently large $\Lambda$ depending on $w$.
-At each such size one launch works for every $\alpha\in[0,U]^6$,
-with a measured solution, electric onset and performance bounds
-for each choice. The identifications in
+gives one winding and wall for the two preparations.
+For every device and every open neighbourhood of its faces
+within a sufficiently thin collar,
+\smoothproof{ResolvedAngularTiltTen}{Resolved.ten_second_performance_all}
+with the preceding estimates chooses the correcting stress
+family before the two zones and $\varepsilon>0$. The pulse
+uses that particular correction for force balance.
 \smoothproof{ResolvedBalancedPulse}{BalancedPulse.matching}
-give the prescribed smooth density and magnetic self-field
-almost everywhere as the actual Cauchy data.
+identifies the actual initial density and magnetic self-field
+almost everywhere.
 
 The outer window $s(1+F^2-|p|^2)$ is one throughout the occupied
 ball. The fast window is $\chi$ of \eqref{eq:source}.
@@ -411,9 +417,8 @@ traces through both endpoints.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
-uses sufficiently thin reference collars and the same order
-of choices. It fixes the field bound and phase comparison
-constant before $w$. In
+uses sufficiently thin reference collars. It fixes the field
+bound and phase comparison constant before $w$. In
 \smoothproof{ResolvedMeasuredFields}{exact_measurements}
 the pointwise fields equal the launch readings at time zero
 and throughout the protected set. For the same trace,
@@ -555,8 +560,7 @@ allows $C^1$ spatial tests. The collars are \smoothproof{ResolvedVariableInner}{
 and \smoothproof{ResolvedVariableOuter}{Interface.outer}.
 For \eqref{eq:pressurecontacts} see
 \smoothproof{ResolvedVariableInterfaces}{Interface.Summary}
-and the separate existence theorem
-\smoothproof{ResolvedVariableRealized}{Interface.realized}.
+and \smoothproof{ResolvedVariableAllStrengths}{Interface.all_causal}.
 
 For \eqref{eq:rapid} see
 \smoothproof{ResolvedRapidResidue}{Rapid.residual},
@@ -564,7 +568,9 @@ For \eqref{eq:rapid} see
 and \smoothproof{ResolvedRapidReady}{Rapid.ready}.
 The moving-field test is
 \smoothproof{ResolvedRapidForceMoving}{Rapid.moving}.
-We give the final rapid scaling with field discrepancy here.
+For its application see
+\smoothproof{ResolvedVariableRapidFaces}{Rapid.pressure_faces}
+and \smoothproof{ResolvedFleetFaces}{Removal.face_prices}.
 
 \lead{Order of onset.}
 For every such smooth pulse,
@@ -602,17 +608,27 @@ For the full energy,
 \smoothproof{ResolvedAngularPrice}{Onset.coefficient_growth}
 gives \eqref{eq:rateline} on the entire quadrant.
 
-In \smoothproof{ResolvedOrbitMagneticRapidTen}{Removal.ten_second_rapid}
-one smooth pulse satisfies
-\smoothproof{ResolvedAngularSkewLaw}{Onset.UniformElectricLaw},
-the performance and energy budgets, and
-\smoothproof{ResolvedOrbitMagneticRapidSurvey}{Rapid.Survey}.
-The last clause uses one set of four path laws on both tori
-and the ball survey. The constant in \eqref{eq:rapid} is
-chosen before the rates. One can prescribe any positive contact
-fraction for both fuels and electrons before choosing the
-length. The surface limits \eqref{eq:quarticsurface} remain
-manuscript arguments.
+\lead{One smooth launch.}
+\smoothproof{ResolvedFleetRealized}{Removal.realized_all}
+selects the device and stress family before the choice of
+$A_4$ in $[52000,52002]$. For Theorem~\ref{thm:matched}
+use \smoothproof{ResolvedFleetAll}{Removal.ten_second_fleet_all}
+with \smoothproof{ResolvedFleetRateSet}{Removal.Combined}
+to cover every sufficiently large size.
+Each calibration gives a threshold $L_0$ for the momentum cap.
+Choose $L\ge L_0$, $F\ge\max(L,m_a+7000)$, any sufficiently
+large $w$, then the measurement tolerances. Then at every
+sufficiently large $\Lambda$ the initial profile is fixed before
+any of the six nonnegative coefficients. At each setting
+\smoothproof{ResolvedFleetData}{Removal.Fleet} gives the same
+pulse for \smoothproof{ResolvedAngularSkewLaw}{Onset.UniformElectricLaw},
+performance, preparation and heat budgets.
+\smoothproof{ResolvedFleetData}{Reach.paths} uses one set of
+four thermal laws for both tori, the surveyed balls and both
+pressure faces. This includes \eqref{eq:rapid} and
+\smoothproof{ResolvedFleetPrice}{InterfacePrice.Check}
+for \eqref{eq:pressurecontacts}. The surface limits
+\eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
