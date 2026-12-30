@@ -1566,6 +1566,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipPaired
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlankRealized
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureRatesOperators
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureRatesDamped
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureMixedMaxwell
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureRatesDense
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7939,3 +7941,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Rates.damped
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Rates.fast_cont
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Rates.decay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Mixed.maxwell
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.packet_dense
