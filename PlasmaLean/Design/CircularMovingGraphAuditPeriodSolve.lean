@@ -32,7 +32,7 @@ variable {U V L T Z : Set Space} {F G H Y : Space → Space}
 
 def Solves (v : Values i o j) (l p q η τ I ζ : ℝ) (T L : Set Space)
     (D : SurfacePair →ₗ[ℝ] (Space → Space)) (W : Set (Knobs K n μ)) : Prop :=
-  ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
+  Aligned i o ζ ∧ ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
     ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
       Pairwise (fun a b => Disjoint ((m a).tube ρ) ((m b).tube ρ)) ∧
       ∃ (amps : Fin N → ℝ) (w : Knobs K n μ), w ∈ W ∧
@@ -58,13 +58,13 @@ theorem solve (r : ReferenceStack i o l μ p q U V Z) (hp : 0 < μ) (pl : 0 < l)
     (cal : ∀ φ, Stress.meridional i.toTestFace.map (l • i.Y) φ = μ*I)
     {W : Set (Knobs K n μ)} (nw : W ∈ 𝓝 (0,j)) :
     ∃ ζ : ℝ, |ζ| = 1 ∧ Solves v l p q η τ I ζ T L D W := by
-  obtain ⟨ζ,pos,cal₂⟩ := align r cal
+  obtain ⟨ζ,pos,orient,cal₂⟩ := oriented_align r cal
   have cal₁ (φ) : 1 * Stress.meridional i.toTestFace.map (l • i.Y) φ = μ*I := by rw [one_mul,cal]
   have prep := pending b d ev ct su pl pe
   have t : Tendsto (fun w : Knobs K n μ => w.1.2) (𝓝 (0,j)) (𝓝 (0:ℝ)) := continuousAt_fst.snd
   obtain ⟨N,m,ok,go⟩ := fixed_circles a.2.2.1 a.2.2.2 a.1 a.2.1 aj nj
     (inter_mem nw (inter_mem prep (t.eventually (allow limit))))
-  refine ⟨ζ,pos,N,m,ok,?_⟩
+  refine ⟨ζ,pos,orient,N,m,ok,?_⟩
   filter_upwards [go] with ρ h
   obtain ⟨clear,dis,amps,w,⟨e,pnd,tiny⟩,zero,valid⟩ := h
   have ⟨_,_,_,_,_,sub,_,vac,eq⟩ := valid

@@ -31,9 +31,14 @@ variable {i o : CurvedFace} {K : Set Space} [CompactSpace ↥K] {n : ℕ} {μ : 
 
 variable {U V Z : Set Space}
 
-theorem align (r : ReferenceStack i o l μ p q U V Z) {I : ℝ}
+/-- Relative orientation of the two poloidal labels. This is retained
+when the fields and the interfaces are corrected. -/
+def Aligned (i o : CurvedFace) (ζ : ℝ) : Prop :=
+  ∃ σ τ : ℝ, Meridian.Orientation i σ ∧ Meridian.Orientation o τ ∧ ζ = σ * τ
+
+theorem oriented_align (r : ReferenceStack i o l μ p q U V Z) {I : ℝ}
     (cal : ∀ φ, Stress.meridional i.toTestFace.map (l • i.Y) φ = μ*I) :
-    ∃ ζ : ℝ, |ζ| = 1 ∧ ∀ φ, ζ * Stress.meridional o.toTestFace.map (l • i.Y) φ = μ*I := by
+    ∃ ζ : ℝ, |ζ| = 1 ∧ Aligned i o ζ ∧ ∀ φ, ζ * Stress.meridional o.toTestFace.map (l • i.Y) φ = μ*I := by
   obtain ⟨σ,ai⟩ := i.flux_orientation
   obtain ⟨τ,ao⟩ := o.flux_orientation
   have vi : Meridian.Orientation i σ := ai
@@ -54,11 +59,17 @@ theorem align (r : ReferenceStack i o l μ p q U V Z) {I : ℝ}
     dsimp only
     rw [(e _ (s (mem_range_self (t,φ)))).eq_of_nhds]
   have sq : σ * σ = 1 := by rw [← sq,← sq_abs,vi.1,one_pow]
-  refine ⟨σ*τ,by rw [abs_mul,vi.1,vo.1,one_mul],fun φ => ?_⟩
+  refine ⟨σ*τ,by rw [abs_mul,vi.1,vo.1,one_mul],⟨σ,τ,vi,vo,rfl⟩,fun φ => ?_⟩
   have g := Meridian.shell_equal r (FarAudit.axis_inside i r.oi) vi vo c h φ φ
   obtain ⟨mi,mo⟩ := Meridian.boundary r
   rw [change i mi,change o mo,cal] at g
   rw [mul_assoc,← g,← mul_assoc,sq,one_mul]
+
+theorem align (r : ReferenceStack i o l μ p q U V Z) {I : ℝ}
+    (cal : ∀ φ, Stress.meridional i.toTestFace.map (l • i.Y) φ = μ*I) :
+    ∃ ζ : ℝ, |ζ| = 1 ∧ ∀ φ, ζ * Stress.meridional o.toTestFace.map (l • i.Y) φ = μ*I := by
+  obtain ⟨ζ,h,_,per⟩ := oriented_align r cal
+  exact ⟨ζ,h,per⟩
 
 theorem zero_inner (r : ReferenceStack i o l μ p q U V Z) :
     Stress.ZeroPeriod i.toTestFace.map (l • i.X) :=

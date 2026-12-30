@@ -45,7 +45,7 @@ def Hardware {N : ℕ} (m : Fin N → Mount) (ρ : ℝ) (amps : Fin N → ℝ)
 
 def Coils {h : X K} (d : Data i o h) (l μ p q η τ I₀ ζ : ℝ) (T L : Set Space)
     (D : SurfacePair →ₗ[ℝ] (Space → Space)) (H : Space → Space) (W : Set (Parameter K)) : Prop :=
-  ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
+  Aligned i o ζ ∧ ∃ (N : ℕ) (m : Fin N → Mount), (∀ i, LoopOK K (m i).line) ∧
     ∀ᶠ ρ : ℝ in 𝓝[>] 0, (∀ i, (m i).Clear K ρ) ∧
       Pairwise (fun a b => Disjoint ((m a).tube ρ) ((m b).tube ρ)) ∧
       ∃ (amps : Fin N → ℝ) (w : Parameter K), w ∈ W ∧
@@ -77,10 +77,10 @@ theorem intrinsic_coils (r : ReferenceStack i o l μ p q U V Z) (hp : 0 < μ) (p
     ∃ ζ : ℝ, |ζ| = 1 ∧ Coils e l μ p q η τ I₀ ζ T L D H W := by
   have t : Tendsto (embed K n μ) (𝓝 (0,j)) (𝓝 (0,restrictJet K n μ j)) :=
     (embed K n μ).continuous.continuousAt
-  obtain ⟨ζ,u,N,m,ok,run⟩ := solve r hp pl b d away ev a aj nj s out cp inc ct su pe limit cal
+  obtain ⟨ζ,u,orient,N,m,ok,run⟩ := solve r hp pl b d away ev a aj nj s out cp inc ct su pe limit cal
     (show (embed K n μ) ⁻¹' (W ∩ {w | e.models l D L i.X i.Y H w}) ∈ 𝓝 (0,j) from
       t (inter_mem nw em))
-  refine ⟨ζ,u,N,m,ok,?_⟩
+  refine ⟨ζ,u,orient,N,m,ok,?_⟩
   filter_upwards [run] with ρ h
   obtain ⟨clear,pair,amps,w,⟨z,model⟩,zero,wind,allow,fields⟩ := h
   rw [g.pressure] at zero
