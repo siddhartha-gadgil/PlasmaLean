@@ -1457,6 +1457,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedFleetAll
 import PlasmaLean.Design.CircularMovingGraphRelResolvedFleetRealized
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceBound
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPrices
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceWindow
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceDirection
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7527,3 +7529,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.common_prices
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.electric_bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.joules_le
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.duration_of_error
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.duration_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.duration_lt
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.constant_price
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.quadratic_price
