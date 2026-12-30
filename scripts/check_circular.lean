@@ -1453,6 +1453,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltAdmissible
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltSupply
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableMixedLimit
+import PlasmaLean.Design.CircularMovingGraphRelResolvedFleetAll
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7515,3 +7516,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.all_causal
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.mixed_strengths
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.mixed_vanish
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.ten_second_fleet_all
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Reach.rapid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.ten_second_fleet_box
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Combined
