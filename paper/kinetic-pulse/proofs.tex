@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d35f2155fca8a2440b35df472a124c57d003111c/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/794e85322c17b5880431fa3870b58234d3afd3fe/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -624,6 +624,22 @@ and \smoothproof{ResolvedPassageRiceThermal}{Rice.thermal},
 including thermal helium. The fraction of passages is bounded
 in \smoothproof{ResolvedPassageRiceReturn}{Returns.tail}.
 
+For \eqref{eq:delay},
+\smoothproof{ResolvedPassageRiceLateMiddle}{Good.immediate}
+identifies the next hit.
+\smoothproof{ResolvedPassageRiceShortMeasurable}{Encounter.integrable_quick}
+uses grids with the endpoint convention in the proof.
+The short-gap estimate follows from
+\smoothproof{ResolvedPassageRiceShortDetector}{Detector.budget},
+\smoothproof{ResolvedPassageRiceShortUniform}{Budget.uniform}
+and \smoothproof{ResolvedPassageRiceShortPaired}{Encounter.paired_quick}.
+For the other tail see
+\smoothproof{ResolvedPassageRiceLateMesh}{Good.charge},
+\smoothproof{ResolvedPassageRiceLateMajorant}{Wait.majorant}
+and \smoothproof{ResolvedPassageRiceLatePaired}{Encounter.paired_late}.
+\smoothproof{ResolvedPassageRiceLateFinal}{Encounter.paired_interval}
+combines them with the count in the denominator.
+
 \lead{Order of onset.}
 For every such smooth pulse,
 \smoothproof{ResolvedAngularQuartic}{Onset.matched_phase}
@@ -719,11 +735,13 @@ with the coefficient floor. For the total and the direction
 selected from each separated pair see
 \smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
 With \eqref{eq:span},
-\smoothproof{ResolvedAngularTiltPriceRealized}{Removal.realized_polarized}
-gives \smoothproof{ResolvedAngularTiltPriceJoint}{Removal.PolarizedFamily},
-retaining all previous measurements by
-\smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
-Its \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
+\smoothproof{ResolvedPassageRiceLateDevice}{Removal.realized_recrossing}
+gives \smoothproof{ResolvedAngularTiltPriceJoint}{Removal.PolarizedFamily}
+and the delay estimates together.
+\smoothproof{ResolvedPassageRiceLateRecorded}{Recorded.delays}
+applies them to the same histories. For the remaining readings
+use \smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
+The \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
 bounds and
 \smoothproof{ResolvedAngularTiltPriceTiming}{Synchronized.rim_band}
 work for all directions together.
