@@ -1635,6 +1635,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditFarTraces
 import PlasmaLean.Design.CircularMovingGraphAuditReferenceTori
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMetric
 import PlasmaLean.Design.CircularMovingGraphWallReviewFExtension
+import PlasmaLean.Design.CircularMovingGraphAuditOuterMoving
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8180,3 +8181,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.Friedrichs.Profile.whole
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.Friedrichs.Tangent.half
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallLinear.Audit.Friedrichs.Whole.converges
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.moving_family
