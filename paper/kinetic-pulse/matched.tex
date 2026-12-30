@@ -2187,6 +2187,191 @@ field bound for $Mt$ sufficiently small. This supplies the
 remaining range of \eqref{eq:clock}.
 \end{proof}
 
+\lead{An exposure threshold for a prescribed accuracy.}
+In Corollary~\ref{cor:crossover} fix $0<\epsilon<1$. Put
+$\theta=(\alpha_D,\alpha_e)/R$ for $R>0$ and, for the reading
+with projection $Q$, write
+\[
+ \Phi(z)=\frac{P_*c_0^3}{2}
+ \frac{F(z\theta_D,z\theta_e)^2}{z^2},\qquad
+ \Phi(0)=\frac{P_*c_0^3}{8}
+ \|Q(\theta_D S_D+\theta_e S_e)\|_2^2 .
+\]
+This continuous function decreases strictly to zero. Thus
+there is a unique $z_\epsilon=z_\epsilon(Q,\theta)>0$ with
+$\Phi(z_\epsilon)=(1-\epsilon)\Phi(0)$.
+
+\begin{theorem}\label{thm:horizons}
+Let $\mathcal A$ be the set of accurate times in
+\eqref{eq:clock}, $t_{\rm first}$ the supremum of $s\in[0,10]$
+with $(0,s]\subset\mathcal A$ and $t_{\rm last}$ the supremum
+of $\{0\}\cup\mathcal A$. Then as $R\to\infty$,
+\[
+ R t_{\rm first}=z_\epsilon+o(1),\qquad
+ R t_{\rm last}=z_\epsilon+o(1).
+\]
+The errors are uniform in the other four rates and in all
+the readings of Corollary~\ref{cor:crossover}. The observation
+region, direction and proportions $\theta$ may vary with $R$.
+Each uses its own root.
+\end{theorem}
+
+\begin{proof}
+As $R\to\infty$ we have, uniformly,
+\begin{equation}\label{eq:uniformcurve}
+ \left|H/R^2-\Phi(0)\right|
+ +\sup_{0<t\le10}
+ \left|\frac{Y(t)}{R^2 t^4}-\Phi(Rt)\right|\longrightarrow0.
+\end{equation}
+Use the affine formula for $J_1$ in the first term. For the
+second, divide \eqref{eq:relaxation} by $Rt$. On $(0,s]$ the
+field error is at most $C/R+o_{s\downarrow0}(1)$. On
+$[s,10]$ both fields in this comparison are $O(1/(Rs))$
+by \eqref{eq:pricearea} and the bounded deficits. The slopes at
+zero bound the comparison field on the entire interval,
+so we may square.
+
+The roots are uniformly bounded above since $\Phi(0)$ has
+a common positive lower bound on the fixed band and
+$\Phi(z)=O(z^{-2})$ at infinity. For each $\gamma>0$ the drop
+$\Phi(z)-\Phi(z+\gamma)$ is bounded away from zero for $z$
+in any fixed compact interval of $[0,\infty)$. Indeed the
+pointwise drop is nonnegative. Its integral over just the
+band is strictly positive and continuous in $z$, the unit
+direction and the proportions on the closed simplex. The
+same argument applies to the total energy.
+Thus \eqref{eq:uniformcurve} gives, throughout $0<t\le10$
+for large $R$,
+\[
+ Rt\le z_\epsilon-\gamma \ \Longrightarrow\ t\in\mathcal A
+ \ \Longrightarrow\ Rt\le z_\epsilon+\gamma .
+\]
+For the upper tolerance on $Y$ use $\Phi(z)\le\Phi(0)$.
+This proves both assertions without assuming that the
+actual energy ratio is monotone.
+\end{proof}
+
+\lead{Why tritium can set the time scale.}
+Tritium has no launch dipole. Its streaming can nevertheless
+generate current which opposes the loss of deuteron current
+in an oblique projection. Rapid tritium scattering suppresses
+this cancellation.
+
+\begin{proposition}\label{prop:tritium}
+At the smooth launch with \eqref{eq:span} one can choose a
+unit direction $e$ as follows. In any prescribed outer band
+there is a nonempty open patch $U$ such that for all sufficiently
+large \emph{fixed} $\alpha_D=R$, all sufficiently small
+$\delta>0$ and then all sufficiently small tolerances
+$\epsilon>0$, take
+\[
+ D=U\cup\{0<\Theta_{\pa O}\le\delta\},\qquad \alpha_e=0 .
+\]
+Fix the other coefficients except for $y=\alpha_T$. For some
+$c,K,\sigma>0$ and all sufficiently large $y$, every measured
+solution at this launch satisfies
+\[
+ (0,c/y]\subset\mathcal A,\qquad
+ Y(t)>(1+\epsilon)Ht^4\quad(K/y\le t<\sigma)
+\]
+for the component in direction $e$ on $D$. In particular
+$t_{\rm first}$ has order $1/y$. The lower interval works
+simultaneously for total energy and all component readings
+containing the $\delta$ band.
+\end{proposition}
+
+Here the band width and tolerance are chosen \emph{after}
+$R$. The example leaves open how long the quartic prediction
+can hold for total energy alone or for the band alone.
+
+\begin{proof}
+Take a point $p$ of maximum radius on $\overline O$ and let
+$n=p/|p|$. This direction exposes just $p$. The outer sheet
+current there is nonzero and tangential, by the pressure
+jump. Let $\tau$ be its unit direction and take $e$ parallel
+to $n+\tau/4$ with positive $n$ component. On the gas in a
+sufficiently thin supporting cap normal to $n$, $e\cdot J_0>0$.
+Indeed only a neighbourhood of $\Lambda p$ contributes to
+the convolution of the sheet current there. Consequently
+$e\cdot S_D<0$ by the dipole formula.
+
+Thin the cap until $n_e(0)<0.3$ there. Put
+\[
+ M_T=q_T\int v_T\otimes v_T f_T^0\,\dd p,\qquad
+ J_{1,T}=q_T\int v_T h_T^0\,\dd p .
+\]
+In this cap $J_{1,T}=-\dv M_T$ by parity and the closed
+gate. In the gas the eigenvalues of $M_T$ lie in $[b,3b]$
+for some pointwise $b>0$. Indeed the trace-free correction
+to its isotropic part has relative bounds $-2/5,4/5$ as in
+Proposition~\ref{prop:quarticgap}, now with the radial weight
+$|u|^2F_T^0/H_T^2$. Thus $n\cdot M_T e>0$. Testing
+$-\dv(M_T e)$ against the squared positive part of height
+above the cutting plane gives a strictly positive integral.
+There is therefore an open patch $U$ in the cap where
+$e\cdot J_{1,T}>0$.
+
+On $U$ the two projections $e\cdot J_{1,T}$ and $e\cdot S_D$
+have strictly negative product. Since $J_1=J_{\rm reg}+R S_D$,
+expanding the squares and then shrinking the added band gives
+\begin{equation}\label{eq:tritiumgap}
+ \|e\cdot(J_1-J_{1,T})\|_{L^2(U)}^2
+ >(1+\epsilon)\|e\cdot J_1\|_{L^2(D)}^2
+\end{equation}
+in the indicated order of choices. Here the band contribution
+tends to zero by dominated convergence.
+
+We show that as $t\downarrow0$, $yt\to\infty$,
+\begin{equation}\label{eq:tritiumlimit}
+ -2 E(t)/t^2\ \longrightarrow\ J_1-J_{1,T}
+ \quad\text{in distributions on }U .
+\end{equation}
+The angular orbit of the tritium data is even. Its odd
+moments therefore vanish, and those of the evolving tritium
+against fixed compact tests are $O(s)$ by the uniform phase
+estimate in Proposition~\ref{prop:relaxation}. This extends
+to every endpoint by weak continuity. Test the tritium
+equation with a spatial probe times
+$-|p|^3 v_T/2$, cut off radially beyond the momentum cap.
+This $C^2$ test has angular image $y v_T$ on the support.
+The endpoint term is $O(t)$, as are the integrated drift
+and reaction terms by the uniform phase and field bounds.
+Thus the spatially tested integral of tritium current over
+$[0,t]$, divided by $t^2$, is $O(1/(yt))$.
+
+Compare the other five species with a fixed run differing
+only in $y$. At time $s$ their phase differences are
+$O(s)$ in $L^2$ almost everywhere in time, since their angular
+orbits agree. The field differences have the same bound by
+\eqref{eq:pricearea} and its proof. For a smooth compact probe
+in $U$ test each difference equation against the corresponding
+velocity, again with an outer cutoff. The streaming and force
+terms cost $O(s)$ by Cauchy--Schwarz. In each run
+$\|n_e(s)-n_e(0)\|_2=O(s)$ since $\alpha_e=0$.
+Inside the patch the gate can open only where this change
+exceeds $0.3$, so bounded local sources cost $O(s^2)$.
+The angular difference tends to zero. Indeed on $|p|\ge r$
+it costs $O_r(s)$, and on $|p|<r$ it is bounded by
+$C\int_{|p|<r}|p|^{-2}\,\dd p$ at the fixed rate.
+Thus the tested current differences for these species are
+$o(s)$ and their time integrals are $o(t^2)$.
+
+The full source current difference between the runs is
+$O(s)$ in $L^2_x$ by tritium parity and the same phase bound.
+In the difference of the Maxwell formulas move the free
+group onto the test. Replacing it by the identity costs
+$o(t^2)$ by strong continuity. Subtracting the fixed run's
+tritium term in \eqref{eq:quartic} gives \eqref{eq:tritiumlimit}.
+
+By \eqref{eq:tritiumgap} one smooth unit $L^2$ test supported
+in $U$ detects the strict excess in \eqref{eq:tritiumlimit}.
+Thus it holds whenever $t<\sigma$ and $yt\ge K$ for suitable
+$\sigma,K>0$. Otherwise we could take $t\to0$ and $yt\to\infty$
+along counterexamples. The common lower interval follows
+from Proposition~\ref{prop:early} with the fixed band and
+tolerance.
+\end{proof}
+
 \subsection{Two surface contributions to the electric energy}
 
 The longitudinal electric field is fixed by the charge through

@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/794e85322c17b5880431fa3870b58234d3afd3fe/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/dc5d6df86ed44d52d0a6628d466eed684ec48ea2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -771,7 +771,13 @@ for the direction test,
 \smoothproof{ResolvedRelaxationRelative}{Relaxation.relative_profile}
 for the error, and
 \smoothproof{ResolvedRelaxationCrossover}{Relaxation.crossover}
-for the energy bounds.\par\endgroup
+for the energy bounds. Equation~\eqref{eq:uniformcurve} is
+\smoothproof{ResolvedRelaxationUniformEnergy}{Relaxation.uniform_energy}.
+For Theorem~\ref{thm:horizons} see
+\smoothproof{ResolvedRelaxationThreshold}{Relaxation.threshold_unique}
+and \smoothproof{ResolvedRelaxationHorizons}{Relaxation.all_horizons},
+with \smoothproof{ResolvedRelaxationHorizon}{Bracket}
+giving both time bounds.\par\endgroup
 
 To cover small $R_*$ as well in \eqref{eq:clock} see
 \smoothproof{ResolvedAngularTiltClockPhase}{Onset.phase_six},
@@ -782,6 +788,21 @@ uses the coefficient floor.
 \smoothproof{ResolvedAngularTiltClockAll}{Polarized.all_timing}
 and \smoothproof{ResolvedAngularTiltClockPolarized}{Polarized.cone_timing}
 give the bounds simultaneously for all directions under \eqref{eq:span}.
+
+In Proposition~\ref{prop:tritium} use
+\smoothproof{ResolvedAngularTiltTritiumEdgeOpposed}{EdgeDirection.detect}
+for the patch,
+\smoothproof{ResolvedAngularTiltTritiumLoss}{FastPath.tested}
+for \eqref{eq:tritiumlimit} and
+\smoothproof{ResolvedAngularTiltTritiumExcess}{Tritium.excess}
+for the order of choices.
+\smoothproof{ResolvedAngularTiltTritiumReciprocal}{EdgeDirection.sharp}
+gives the two intervals in
+\smoothproof{ResolvedAngularTiltTritiumJoint}{Tritium.Reciprocal}.
+For the failure of a common interval set by the dipole rates
+alone see
+\smoothproof{ResolvedAngularTiltTritiumNoUniform}{Obstruction.failure}
+and \smoothproof{ResolvedAngularTiltTritiumRealized}{Removal.realized_tritium}.
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
