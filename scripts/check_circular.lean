@@ -1640,6 +1640,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditIncident
 import PlasmaLean.Design.CircularMovingGraphWallReviewResponseProjection
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentSpan
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMeasured
+import PlasmaLean.Design.CircularMovingGraphAuditNewton
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8194,3 +8195,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.IncidentAudit.smooth_dense
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.moving_scales
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.measured_outer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.newton
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.improve
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Divisors.inverse
