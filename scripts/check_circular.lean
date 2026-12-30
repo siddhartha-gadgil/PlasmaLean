@@ -1466,6 +1466,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageSliceSteps
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceClock
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageDemand
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageMassArea
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageTarget
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassagePatchData
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7561,3 +7563,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.exists_band
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Band.lower
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Band.area
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.visitors
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.same_side
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Patch
