@@ -1559,6 +1559,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassagePatchSideSurfaces
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipTurns
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipPath
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipData
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureTestSharp
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7909,3 +7910,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Patch.signs
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.side_balance
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.mismatch_mean
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.five_times
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Obstruction.duration
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.robust
