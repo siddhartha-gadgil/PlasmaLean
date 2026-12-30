@@ -1618,6 +1618,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingTransport
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthLocalization
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBudgetMeasured
 import PlasmaLean.Design.CircularMovingGraphAuditSlopeFull
+import PlasmaLean.Design.CircularMovingGraphAuditStrength
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8121,3 +8122,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.equal_slope
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.straight_labels
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.no_dissipation
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StrengthAudit.strength
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StrengthAudit.given_reference
