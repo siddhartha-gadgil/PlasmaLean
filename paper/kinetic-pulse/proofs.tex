@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ad35111cba2e5a80f091cb912348e081a6507989/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/24c8c41e2cba16a510f9bc75286dbc7d346132fa/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -607,6 +607,11 @@ and \smoothproof{ResolvedAngularMeterLaw}{Sensor.measured_floor}.
 For the full energy,
 \smoothproof{ResolvedAngularPrice}{Onset.coefficient_growth}
 gives \eqref{eq:rateline} on the entire quadrant.
+For the exceptional direction use
+\smoothproof{ResolvedAngularTiltPriceForce}{Onset.force_occurs}
+and \smoothproof{ResolvedAngularTiltPriceAxis}{Sensor.at_most_one_axis}.
+\smoothproof{ResolvedAngularTiltPricePair}{Sensor.pair_floor}
+selects a direction before all rates in each separated pair.
 
 \lead{One smooth launch.}
 \smoothproof{ResolvedFleetRealized}{Removal.realized_all}
@@ -627,8 +632,20 @@ performance, preparation and heat budgets.
 four thermal laws for both tori, the surveyed balls and both
 pressure faces. This includes \eqref{eq:rapid} and
 \smoothproof{ResolvedFleetPrice}{InterfacePrice.Check}
-for \eqref{eq:pressurecontacts}. The surface limits
-\eqref{eq:quarticsurface} remain manuscript arguments.
+for \eqref{eq:pressurecontacts}.
+
+\smoothproof{ResolvedAngularTiltPriceFleet}{Removal.ten_second_calibrated}
+keeps the zero-rate launch as a common reference for the
+directional bounds and relative errors. In
+\smoothproof{ResolvedAngularTiltPriceLimits}{Onset.Validity}
+the quadratic bound uses
+\smoothproof{ResolvedOnsetLinearPrice}{Onset.linearPrice}.
+For the sharper prefactor in \eqref{eq:pricearea} use
+\smoothproof{ResolvedOnsetLinearAreaCurrent}{Onset.area_source}
+and \smoothproof{ResolvedOnsetLinearAreaField}{Onset.electric_area}
+with \smoothproof{ResolvedAngularTiltPriceWindow}{Onset.duration_of_error}.
+For pairs see \smoothproof{ResolvedAngularTiltPriceClock}{Sensor.pair_clock}.
+The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)

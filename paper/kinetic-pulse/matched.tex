@@ -1443,9 +1443,17 @@ By \eqref{eq:quartic} its fourth-order coefficient is the left
 side of \eqref{eq:directiongap}. At fixed rates the energy there exceeds
 $m_\eta t^4/2$ for all sufficiently small positive $t$,
 simultaneously in all directions, since projection is an
-$L^2$ contraction. The length in Theorem~\ref{thm:matched} is
-common to all rates. The interval of validity of the leading
-term in \eqref{eq:quartic} can depend on the rates.
+$L^2$ contraction.
+
+Except possibly along a single axis, the directional coefficient
+in \eqref{eq:directiongap} also satisfies two-sided bounds as in
+\eqref{eq:rateline} for each fixed direction and band. The
+exception occurs precisely when $e\cdot J(0)=0$ almost everywhere
+in that band. Its coefficient is then a positive constant.
+For any $\rho<1$, of two unit directions with $|e\cdot f|\le\rho$,
+one chosen before the rates has the quadratic lower bound
+with a common constant depending only on the launch, $\rho$
+and the band.
 \end{proposition}
 
 \begin{proof}
@@ -1589,17 +1597,77 @@ in the first at fixed launch. Consequently that lower bound
 can be strengthened, reducing $m_\eta$ and multiplying it by
 $(1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D)})^2$.
 
-For the full-space estimate, $J_0$ cannot vanish identically. Otherwise $\dv\Pi=0$ everywhere
-and testing with position gives $\int\operatorname{tr}\Pi=0$.
+\lead{The possible exceptional axis.}
+The directional upper bound is immediate. The coefficient is
+constant if $e\cdot J_0=0$ on $D$, since then both projected
+$S_i$ vanish there. Otherwise the strengthened lower bound
+grows quadratically. To see that two independent exceptions
+are impossible, take any unit $b$ and form the supporting cap
+above with $e=b$. In that cap $b\cdot\Pi b\ge3P/5\ge8.64\Theta$.
+Thus
+\[
+ \int\phi\, b\cdot(J_0\times B_0)
+ =-\int\phi'\,b\cdot\Pi b\le -8.64\int\phi'\Theta<0 .
+\]
+Two exceptions $e,f$, even in different bands, would make the
+left side zero for $b$ parallel to $e\times f$, by taking the
+cap in the narrower band.
 
-On the closed triangle $u,v\ge0$, $u+v\le1$ the continuous
-$L^2$ norm of $(1-u-v)J_{\rm reg}+u S_D+v S_e$ never
-vanishes. For $u+v<1$ use the cap argument after division
-by $1-u-v$. For $u+v=1$ take the inner product with $J_0$.
-The minimum and maximum on this triangle, with
-$(u,v)=(\alpha_D,\alpha_e)/(1+\alpha_D+\alpha_e)$, give
-\eqref{eq:rateline}.
+On the compact set of unit pairs with $|e\cdot f|\le\rho$,
+$0\le\rho<1$, the larger of the two quantities
+$\max_i\|e\cdot S_i\|_{L^2(D)}$ and
+$\max_i\|f\cdot S_i\|_{L^2(D)}$ therefore has a positive
+minimum by continuity. This gives the assertion for pairs.
+In any orthonormal triad at least two directions have the
+quadratic lower bound. A single such direction suffices for
+the whole-space lower bound in \eqref{eq:rateline}. Its upper
+bound follows from the affine formula for $J_1$.
 \end{proof}
+
+\lead{How long can the quartic law hold?}
+At the single launch of Theorem~\ref{thm:matched} put
+$R_*=1+\alpha_D+\alpha_e$. For $0\le t\le10$ the whole
+electric energy in joules satisfies
+\begin{equation}\label{eq:pricearea}
+ \cE_E(t)=\tfrac12 P_* c_0^3\|E(t)\|_2^2
+ \le \min\{U_{\max},N_2t^2\},\qquad
+ U_{\max},N_2=O((w+14)\Lambda^2)
+\end{equation}
+with both constants fixed before the rates. The first bound is
+\eqref{eq:matchedcost}. For the second let $B$ bound the
+total local number density in normalized units, using the
+phase and momentum caps. The reference $\bar f_\Lambda$
+has zero current pointwise. Bounding one factor directly and
+the other after subtracting the reference gives
+\[
+ |J(t,x)|^2\le B q_{\max}^2\sum_i
+ \int|f_i(t,x,p)-\bar f_{\Lambda,i}(t,x,p)|\,\dd p .
+\]
+By \eqref{eq:matchedcost} the squared $L^2$ norm of the launch
+current and, for almost every time, of the Maxwell source current
+is at most $A=B q_{\max}^2 C(w+14)\Lambda^2$. Maintaining $J_0$
+would keep the fields stationary. Subtract this solution in
+Duhamel's formula. Unitarity gives
+\[
+ \|\Delta U(t)\|_2\le\int_0^t\|J(s)-J_0\|_2\,\dd s
+ \le2t\sqrt A ,
+\]
+so $N_2=2P_*c_0^3 A$ works.
+
+Let $Y(t)$ measure the total electric energy, or a component
+on $D$ with coefficient $H\ge c R_*^2$, $c>0$ independent of
+the rates. For any relative error $0\le\epsilon<1$,
+\begin{equation}\label{eq:priceduration}
+ |Y(t)-Ht^4|\le\epsilon Ht^4,\quad 0<t\le10
+ \ \Longrightarrow\
+ t\le\min\left\{
+ \left(\frac{U_{\max}}{(1-\epsilon)c R_*^2}\right)^{1/4},
+ \frac{1}{R_*}\sqrt{\frac{N_2}{(1-\epsilon)c}}\right\}.
+\end{equation}
+Indeed $(1-\epsilon)Ht^4\le Y(t)\le\cE_E(t)$. Even agreement
+at a single time therefore forces $t=O(R_*^{-1})$ as $R_*$
+increases at fixed launch. The estimate gives no matching
+lower bound on the duration of agreement.
 
 \subsection{Two surface contributions to the electric energy}
 
