@@ -1613,6 +1613,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureHelium
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthIntegral
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStationTimed
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthBarrier
+import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingIntegrated
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8099,3 +8100,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.barriers
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.Barrier.hess_zero
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallBirth.Barrier.grad_zero
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.electron_integrated
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.electron_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.hit_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.active_limit
