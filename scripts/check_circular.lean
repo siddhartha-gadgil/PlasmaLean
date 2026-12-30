@@ -1501,6 +1501,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceMean
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRelaxationLaunch
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceEulerDevice
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceRealized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceStatistics
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7678,3 +7679,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.ten_second_polarized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.SharpSpan.timing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.Synchronized.rim_band
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.flux_positive
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.thermal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Observations.return_statistics

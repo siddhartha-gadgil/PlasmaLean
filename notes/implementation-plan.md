@@ -12456,9 +12456,9 @@ A physical poloidal angle, an outer flux frame and lifted trace potentials with 
 
 The targeted rebuild checked 7 modules with warnings treated as errors. The axiom audit passed for 84,894 project declarations across 10,312 modules.
 
-### 30 December 2026 — Define oriented passage counts and their dyadic tests on active histories
+### 30 December 2026 — Define oriented passage counts and their grid tests on active histories
 
-The supremum of counts on dyadic grids is measurable in the clamped history. Null boundary mass at each sampled time permits simultaneous replacement by smoothed indicators on every fixed grid. A discrete integration-by-parts formula isolates the predicted increments of a test. The Eulerian approximation condition and the flux identity are separate steps.
+The supremum of counts on uniform grids of step 1/n for n ≥ 1 is measurable in the clamped history. Null boundary mass at each sampled time permits simultaneous replacement by smoothed indicators on every fixed grid. A discrete integration-by-parts formula isolates the predicted increments of a test. The Eulerian approximation condition and the flux identity are separate steps.
 
 The targeted rebuild checked 3 modules with warnings treated as errors. The axiom audit passed for 84,913 project declarations across 10,315 modules.
 
@@ -12476,7 +12476,7 @@ The targeted rebuild checked 3 modules with warnings treated as errors. The axio
 
 ### 30 December 2026 — Bound actual repeated passages by the one-way kinetic flux
 
-For a regular protected cut with a smooth chart and either orientation, the integral of directional passage counts is at most the corresponding one-way kinetic flux. The proof uses monotone refinement of dyadic partitions, smoothing of the side indicator, and Fatou. It requires no assumption of transversality of every encounter.
+For a regular protected cut with a smooth chart and either orientation, the integral of directional passage counts is at most the corresponding one-way kinetic flux. A single bound on the positive variation of each smoothed indicator controls every grid, so Fatou gives the upper bound. It requires no assumption of transversality of every encounter.
 
 The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 84,953 project declarations across 10,328 modules.
 
@@ -12518,7 +12518,7 @@ The targeted rebuild checked 4 modules with warnings treated as errors. The axio
 
 ### 30 December 2026 — Select a finite-coil launch whose sharp return sheet spans all spatial directions
 
-For every pair of positive current and geometry tolerances, the reference selection and coil correction can retain full directional sensitivity of the return sheet. The selected device retains the complete wall theorem. This removes the geometric source of a possible exceptional polarization for sufficiently thin smoothed launches.
+For every positive current tolerance and wall gap ceiling, the reference selection and coil correction can retain full directional sensitivity of the return sheet. The selected device retains the complete wall theorem. This removes the geometric source of a possible exceptional polarization for sufficiently thin smoothed launches.
 
 The targeted rebuild checked 8 modules with warnings treated as errors. The axiom audit passed for 85,293 project declarations across 10,386 modules.
 
@@ -12545,6 +12545,12 @@ The targeted rebuild checked 14 modules with warnings treated as errors. The axi
 A single selected finite-coil device admits the matched all-rate launches and records the sharp visit bounds and exact passage counts. At each fixed launch, positive rim width and relative tolerance the directional quartic coefficients have a common quadratic lower bound. For sufficiently large combined deuteron and electron scattering, the matching duration bounds apply to every unit direction and every measurable window containing that rim inside the vessel.
 
 The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 85,522 project declarations across 10,416 modules.
+
+### 30 December 2026 — Join thermal return statistics and weighted passage laws on a single realization
+
+The conditional mean count is bounded above and below by positive multiples of √max(1,α) for all four thermal populations, including helium. A quantitative tail estimate controls how much flux comes from histories with many passages. The denominator in this fraction is the total passage count. The very same histories record the weighted one-way thermal energy.
+
+The targeted rebuild checked 5 modules with warnings treated as errors. The axiom audit passed for 85,545 project declarations across 10,421 modules.
 
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
