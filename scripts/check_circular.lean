@@ -1518,6 +1518,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumPrefix
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLatePaired
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumNegative
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceShortMeasurable
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLateFinal
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7749,3 +7750,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.divergence
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_quick
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.integrable_quick
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.paired_interval
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Law.fractions
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Good.immediate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.return_window
