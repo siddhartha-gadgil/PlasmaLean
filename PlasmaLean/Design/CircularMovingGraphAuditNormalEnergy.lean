@@ -28,7 +28,7 @@ theorem CurvedFace.normal_band_square (i : CurvedFace) {n m : ℕ} (pm : 1 ≤ m
     {K : Set Space} (ck : IsClosed K) (off : Disjoint K (range i.toTestFace.map))
     {ε : ℝ} (pe : 0 < ε) :
     ∃ (D : ScalarModes →ₗ[ℝ] (Space → Space)) (d : ℝ),
-      0 < d ∧ d < ε ∧ Disjoint K (i.tube '' cellBand d) ∧
+      0 < d ∧ d < ε ∧ i.Profile (n+1) d D ∧ Disjoint K (i.tube '' cellBand d) ∧
       ContDiff ℝ m (fun p : ScalarModes × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ range i.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
       (∀ x y, y ∉ i.tube '' cellBand (d/2) → D x y = 0) ∧
@@ -38,9 +38,9 @@ theorem CurvedFace.normal_band_square (i : CurvedFace) {n m : ℕ} (pm : 1 ≤ m
       ∀ x, Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) *
         motionEnergy (shiftedMotion P (D x) (n+1) j)) := by
   obtain ⟨δ,pδ,bd⟩ := i.translated_motion
-  obtain ⟨D,d,β,pd,hd,cb,kb,_,_,dis,cd,away,zero,trace,band⟩ :=
+  obtain ⟨D,d,β,pd,hd,ab,cb,kb,zβ,sβ,dis,cd,away,zero,trace,band⟩ :=
     i.normal_extension_band hs ck off (lt_min pe pδ)
-  refine ⟨D,d,pd,(lt_min_iff.mp hd).1,dis,cd,away,zero,trace,?_⟩
+  refine ⟨D,d,pd,(lt_min_iff.mp hd).1,⟨pd,ab,zero,β,cb,kb,zβ,sβ,band⟩,dis,cd,away,zero,trace,?_⟩
   intro e he P sh x
   have cu : ContDiff ℝ 1 (D x) :=
     (cd.of_le (by exact_mod_cast pm : (1 : WithTop ℕ∞) ≤ m)).comp
@@ -49,6 +49,14 @@ theorem CurvedFace.normal_band_square (i : CurvedFace) {n m : ℕ} (pm : 1 ≤ m
     i.normal_analytic.contDiff _ cu (zero x) (band x) P sh
 
 namespace CurvedFace
+
+/-- Two extensions on disjoint analytic collars. -/
+def Profiles (i o : CurvedFace) (s : ℕ) (L : Set Space)
+    (D : SurfacePair →ₗ[ℝ] (Space → Space)) : Prop :=
+  ∃ F G a b, i.Profile s a F ∧ o.Profile s b G ∧
+    i.tube '' cellBand a ⊆ L ∧ o.tube '' cellBand b ⊆ L ∧
+    Disjoint (i.tube '' cellBand a) (o.tube '' cellBand b) ∧
+    ∀ x, D x = F x.1 + G x.2
 
 /-- Fix the two disjoint graph lifts before choosing velocities. Each pair of
 allowed velocities admits a common shift whose own support remains in the same
@@ -59,7 +67,8 @@ theorem normal_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
     (ai : Disjoint A (range i.toTestFace.map)) (ao : Disjoint A (range o.toTestFace.map))
     (sep : Disjoint (range i.toTestFace.map) (range o.toTestFace.map)) :
     ∃ (D : SurfacePair →ₗ[ℝ] (Space → Space)) (L : Set Space),
-      IsCompact L ∧ Disjoint A L ∧ ContDiff ℝ m (fun p : SurfacePair × Space => D p.1 p.2) ∧
+      IsCompact L ∧ Disjoint A L ∧ Profiles i o (n+1) L D ∧
+      ContDiff ℝ m (fun p : SurfacePair × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ L → D x y = 0) ∧
       (∀ x q, (i.toTestFace.map q + D x (i.toTestFace.map q) = i.normalChart (synthesis (n+1) x.1) q) ∧
         (o.toTestFace.map q + D x (o.toTestFace.map q) = o.normalChart (synthesis (n+1) x.2) q)) ∧
@@ -71,8 +80,8 @@ theorem normal_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
         ∀ x, Summable (fun j : ℕ => ((2:ℝ)^j)^(2*n+1) *
           motionEnergy (shiftedMotion P (D x) (n+1) j)) := by
   obtain ⟨d,g,pd,pg,ad,ag,dis,shift⟩ := i.uniform_shift_pair o ca ai ao sep
-  obtain ⟨F,a,pa,ha,_,cf,af,zf,fi,sf⟩ := i.normal_band_square pm hs ca ai (half_pos pd)
-  obtain ⟨G,b,pb,hb,_,cg,ag₁,zg,go,sg⟩ := o.normal_band_square pm hs ca ao (half_pos pg)
+  obtain ⟨F,a,pa,ha,fa,_,cf,af,zf,fi,sf⟩ := i.normal_band_square pm hs ca ai (half_pos pd)
+  obtain ⟨G,b,pb,hb,fb,_,cg,ag₁,zg,go,sg⟩ := o.normal_band_square pm hs ca ao (half_pos pg)
   let L := i.tube '' cellBand d
   let M := o.tube '' cellBand g
   have cl : IsCompact L := (compact_cellBand d).image (i.tube_analytic i.normal_analytic).continuous
@@ -85,7 +94,11 @@ theorem normal_pair_square (i o : CurvedFace) {n m : ℕ} (pm : 1 ≤ m)
   have gm (x y) (hy : y ∉ M) := zg x y (fun h => hy (incm h))
   let D : SurfacePair →ₗ[ℝ] (Space → Space) :=
     F.comp (LinearMap.fst _ _ _) + G.comp (LinearMap.snd _ _ _)
-  refine ⟨D,L ∪ M,cl.union cm,disjoint_union_right.mpr ⟨ad,ag⟩,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨D,L ∪ M,cl.union cm,disjoint_union_right.mpr ⟨ad,ag⟩,?_,?_,?_,?_,?_,?_,?_⟩
+  · have l := i.tube_band_mono (ha.le.trans (half_le_self pd.le))
+    have r := o.tube_band_mono (hb.le.trans (half_le_self pg.le))
+    exact ⟨F,G,a,b,fa,fb,l.trans subset_union_left,r.trans subset_union_right,
+      Disjoint.mono l r dis,fun _ => rfl⟩
   · exact (cf.comp ((contDiff_fst.fst).prodMk contDiff_snd)).add
       (cg.comp ((contDiff_fst.snd).prodMk contDiff_snd))
   · intro x y hy

@@ -58,6 +58,7 @@ structure Deformation (i o : CurvedFace) (K L : Set Space)
   shift : ShiftEnergy i o 19 D L
   first : ∀ x q, D x (i.toTestFace.map q) = synthesis 19 x.1 q • i.N q
   second : ∀ x q, D x (o.toTestFace.map q) = synthesis 19 x.2 q • o.N q
+  profiles : Profiles i o 19 L D
 
 theorem Base.axis (h : Base i o U V K F G H) : circle 0 ∈ core i.R i.z := by
   obtain ⟨δ,pδ,go'⟩ := h.oi
@@ -76,12 +77,12 @@ theorem Base.separate (h : Base i o U V K F G H) :
 theorem Base.deform (h : Base i o U V K F G H) {W : Set Space} (w : IsOpen W)
     (sk : W ⊆ interior K) (si : range i.toTestFace.map ⊆ W) (so : range o.toTestFace.map ⊆ W) :
     ∃ D L, L ⊆ W ∧ Deformation i o K L D := by
-  obtain ⟨D,L,cp,off,c,fix,fg,_,sm,sh⟩ :=
+  obtain ⟨D,L,cp,off,pr,c,fix,fg,_,sm,sh⟩ :=
     i.normal_pair_square o (m := 15) (n := 18) (by decide) (by decide) w.isClosed_compl
       (disjoint_compl_left_iff_subset.mpr si) (disjoint_compl_left_iff_subset.mpr so) h.separate
   have sub := disjoint_compl_left_iff_subset.mp off
   exact ⟨D,L,sub,cp,sub.trans sk,c,fix,⟨sm,sh⟩,
-    fun x q => add_left_cancel (fg x q).1,fun x q => add_left_cancel (fg x q).2⟩
+    fun x q => add_left_cancel (fg x q).1,fun x q => add_left_cancel (fg x q).2,pr⟩
 
 
 end TraceAudit

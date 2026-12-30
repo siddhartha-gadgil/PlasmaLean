@@ -39,6 +39,22 @@ theorem normalChart_zero : i.normalChart (synthesis 19 0) = i.toTestFace.map := 
   funext q
   simp [normalChart,← evaluate_apply (s := 19) (by norm_num) q]
 
+/-- The collar has a larger tubular neighbourhood with analytic local
+inverse maps. Angular coordinates are identified only by their periods. -/
+def AnalyticBand (d : ℝ) : Prop :=
+  ∃ a > d, (∀ r s : ℝ, |r| < a → |s| < a → ∀ q p,
+    i.tube (r,q) = i.tube (s,p) → r = s ∧ i.toTestFace.map q = i.toTestFace.map p) ∧
+    ∀ x ∈ i.tube '' cellBand d, ∃ D : Space → BoxPoint, AnalyticAt ℝ D x ∧
+      ∀ᶠ y in 𝓝 x, |(D y).1| < a ∧ i.tube (D y) = y
+
+/-- The actual extension profile, including the normal coordinate and
+the fixed compact support, kept for measuring its fractional order. -/
+def Profile (s : ℕ) (d : ℝ) (F : ScalarModes →ₗ[ℝ] (Space → Space)) : Prop :=
+  0 < d ∧ i.AnalyticBand d ∧ (∀ x y, y ∉ i.tube '' cellBand (d/2) → F x y = 0) ∧
+  ∃ β : ℝ → ℝ, ContDiff ℝ ∞ β ∧ HasCompactSupport β ∧ β 0 = 1 ∧
+    Function.support β = ball 0 (d/2) ∧ ∀ x r, |r| ≤ d → ∀ q,
+      F x (i.tube (r,q)) = (damped s β x r q).re • i.N q
+
 private def normalPatch (a : ℝ) := {x : Space | ∃ D : Space → BoxPoint,
   AnalyticAt ℝ D x ∧ ∀ᶠ y in 𝓝 x, |(D y).1| < a ∧ i.tube (D y) = y}
 
@@ -61,7 +77,7 @@ theorem normal_extension_band {s m : ℕ} (hs : m + 4 ≤ s)
     {K : Set Space} (ck : IsClosed K) (off : Disjoint K (range i.toTestFace.map))
     {ε : ℝ} (pe : 0 < ε) :
     ∃ (D : ScalarModes →ₗ[ℝ] (Space → Space)) (d : ℝ) (β : ℝ → ℝ),
-      0 < d ∧ d < ε ∧ ContDiff ℝ ∞ β ∧ HasCompactSupport β ∧ β 0 = 1 ∧
+      0 < d ∧ d < ε ∧ i.AnalyticBand d ∧ ContDiff ℝ ∞ β ∧ HasCompactSupport β ∧ β 0 = 1 ∧
       Function.support β = ball 0 (d/2) ∧ Disjoint K (i.tube '' cellBand d) ∧
       ContDiff ℝ m (fun p : ScalarModes × Space => D p.1 p.2) ∧
       (∀ x y, y ∉ range i.toTestFace.map → ContDiffAt ℝ ∞ (D x) y) ∧
@@ -174,7 +190,7 @@ theorem normal_extension_band {s m : ℕ} (hs : m + 4 ≤ s)
         funext x
         by_cases hx : Has x <;> simp [F,T,hx,mul_smul] }
 
-  refine ⟨D,d,β,pd,de,cβ,kβ,zβ,sβ,disjoint_left.mpr (fun _ hk hl => (sub hl).1 hk),
+  refine ⟨D,d,β,pd,de,⟨a,da,sep,fun _ hy => interior_subset (sub hy).2⟩,cβ,kβ,zβ,sβ,disjoint_left.mpr (fun _ hk hl => (sub hl).1 hk),
     smooth,away,fixed,?_,fun x r hr q => ev x _ (hr.trans_lt da)⟩
   intro x q
   simpa [tube,ray,T,D,dampedValue,damped_zero _ zβ] using
