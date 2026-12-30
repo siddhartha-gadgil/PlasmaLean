@@ -1619,6 +1619,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthLocalization
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBudgetMeasured
 import PlasmaLean.Design.CircularMovingGraphAuditSlopeFull
 import PlasmaLean.Design.CircularMovingGraphAuditStrength
+import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewVacuumMaps
+import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewCells
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8124,3 +8126,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.no_dissipation
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StrengthAudit.strength
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.StrengthAudit.given_reference
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.vacuum_maps
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.vacuum_open_identity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.vacuum_identity
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.vacuum_outer
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.plasma_classes
