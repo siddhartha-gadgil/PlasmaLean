@@ -13206,6 +13206,12 @@ Paper A items A1 and D4. The polynomial, exponent-one transform, signed period, 
 
 The targeted rebuild checked 4 modules with warnings treated as errors. The axiom audit passed for 90,567 project declarations across 11,237 modules.
 
+### 30 December 2026 — Preserve both prescribed section curves from field value control
+
+Paper A item B7. A vector potential on the filled tube and its action along a swept annulus avoid any auxiliary hypothesis of a full disk of returning trajectories for the perturbed field. Value control on the protected compact set suffices for each prescribed reference seed.
+
+The targeted rebuild checked 15 modules with warnings treated as errors. The axiom audit passed for 90,658 project declarations across 11,252 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
