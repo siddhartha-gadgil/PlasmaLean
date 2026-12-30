@@ -1623,6 +1623,7 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewVacuumMaps
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewCells
 import PlasmaLean.Design.CircularMovingGraphAuditWindingLift
 import PlasmaLean.Design.CircularMovingGraphAuditPsi
+import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewAnyLift
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8137,3 +8138,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.psi
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.Extension.bound
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.controlled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Fourth.smooth
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Custom.Bands.formula
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Custom.Bands.interpolate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Custom.Bands.finite
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Audit.Custom.Comparison.transfer
