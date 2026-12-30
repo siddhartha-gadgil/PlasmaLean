@@ -1513,6 +1513,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceShortPrompt
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceShortAlternate
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRelaxationCrossover
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLateMesh
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceShortIntegrate
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7730,3 +7731,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Wait.summed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Wait.debt_integral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Wait.sized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Screen.estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.screen
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Detector.rotation_bound
