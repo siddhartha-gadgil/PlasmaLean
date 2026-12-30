@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
 module
+public import PlasmaLean.Design.CircularMovingGraphAuditReferenceCorrection
 public import PlasmaLean.Design.CircularMovingGraphAuditReferencePulse
 public import PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws
 
@@ -38,6 +39,7 @@ def CalibratedVessel (Q : Poly) (l μ p q τ b I : ℝ) (i : CurvedFace)
       IsHarmonic Q ∧ Seed.Fits Q ∧ IsCompact K ∧
     ∃ (o : CurvedFace) (V D W : Set Space) (a c C : ℝ),
       ReferenceAudit.Outer l μ p q τ I i o Ω V D ∧
+      TraceAudit.NormalFamily i o l μ p q τ I D ∧
       closure (core o.R o.z) \ core i.R i.z ⊆ N₀ ∧
       ReferenceStack i o l μ p q domain V D ∧
       a ∈ Ioo 0 b ∧ W = thickening a (closure (core o.R o.z)) ∧
@@ -54,7 +56,8 @@ def CalibratedVessel (Q : Poly) (l μ p q τ b I : ℝ) (i : CurvedFace)
         let H := volumeField μ J
         let O := ⋃ k, (m k).tube ρ
         0 < volume (Function.support J) ∧
-        ∃ (j : Jet K 0) (A B G F : AnglePoint → Space) (v : TraceVacuum l j A B G F),
+        ∃ (j : Jet K 0) (A B G F : VectorModes)
+            (v : TraceVacuum l j (evaluated A) (evaluated B) (evaluated G) (evaluated F)),
           let X := v.field H
           let T := core v.R v.z
           let L := torusMap v.R v.z
@@ -130,7 +133,8 @@ theorem calibrated_wall {Q : Poly} {R z : ℝ → ℝ → ℝ} {κ η l μ p q �
     (disjoint_left.mpr fun _ h g => h (ball (.inl g)))
     (disjoint_left.mpr fun _ h g => h (ball (.inr g))) S cS sS 0 ε pε
   obtain ⟨_,_,_,_,_,_,_,_,_,_,nz,_⟩ := coils.exists
-  refine ⟨s,o₁,K,pl,base.harmonic,base.fits,cp,o,V,D,W,a,c,C,outer₀,local₀,r,pa,ew,u,pc,pc',
+  refine ⟨s,o₁,K,pl,base.harmonic,base.fits,cp,o,V,D,W,a,c,C,outer₀,
+    TraceAudit.normal_family base first outer₀ hp ctrl,local₀,r,pa,ew,u,pc,pc',
     ⟨M,δ,pδ,stable,b₁,b₂⟩,WallL2.nearby r u stable pδ pl b₁ b₂,
     WallL2.all_traces r u stable pδ pl b₁ b₂,N,m,nz.1,ok,?_⟩
   filter_upwards [coils,self_mem_nhdsWithin] with ρ h pos

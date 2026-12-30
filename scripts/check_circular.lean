@@ -1672,6 +1672,7 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCurvature
 import PlasmaLean.Design.CircularMovingGraphAuditCollarDeformation
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPlaced
 import PlasmaLean.Design.CircularMovingGraphAuditSweepBands
+import PlasmaLean.Design.CircularMovingGraphAuditReferenceCorrection
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8301,3 +8302,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.bands
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.shrink_seed
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.AxisAudit.InBands
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.NormalFamily
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.normal_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.CalibratedVessel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_reference

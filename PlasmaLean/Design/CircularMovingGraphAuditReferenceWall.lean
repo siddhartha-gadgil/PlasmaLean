@@ -56,7 +56,7 @@ theorem CalibratedVessel.prescribed {P : Poly} {l μ p q τ b I : ℝ}
       Meridian.Signed μ τ v H i o Ψ W C ∧
       MemLp v.correction.Y 2 (volume.restrict (core v.S v.w)ᶜ) ∧
       NamedMinimum μ p q v H i o Ψ W C) := by
-  obtain ⟨s,t,K,pl,hP,fP,cp,o,V,D,W,a,c,C,_,_,r,pa,ew,u,pc,pc',
+  obtain ⟨s,t,K,pl,hP,fP,cp,o,V,D,W,a,c,C,_,_,_,r,pa,ew,u,pc,pc',
     loads,near,allT,N,m,pn,ok,coils⟩ := h
   refine ⟨l,P,s,t,K,pl,hP,fP,cp,i,o,domain,V,D,W,a,c,C,r,pa,ew,u,pc,pc',
     loads,near,allT,N,m,pn,ok,?_⟩
@@ -64,7 +64,7 @@ theorem CalibratedVessel.prescribed {P : Poly} {l μ p q τ b I : ℝ}
   obtain ⟨pos,dis,clear,b₀,pv,j,A,B,G,F,v,jet,sp,bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,na,
     coreVac,full,axes,orientation,sref,scor,gap,Ψ,wd,support,moved,low,flux,beta,lin,group,
     stable',path,coercive,signed,energy,strict,_⟩ := h
-  exact ⟨pos,dis,clear,b₀,pv,j,A,B,G,F,v,jet,sp,bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,na,
+  exact ⟨pos,dis,clear,b₀,pv,j,_,_,_,_,v,jet,sp,bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,na,
     coreVac,full,axes,orientation,sref,scor,gap,Ψ,wd,support,moved,low,flux,beta,lin,group,
     stable',path,coercive,signed,energy,strict⟩
 
