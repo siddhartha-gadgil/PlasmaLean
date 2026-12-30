@@ -1656,6 +1656,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNormalBalance
 import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCompact
 import PlasmaLean.Design.CircularMovingGraphAuditNormalPlasma
 import PlasmaLean.Design.CircularMovingGraphAuditNormalIntegral
+import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCombined
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8244,3 +8245,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Deformation.plasma
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Deformation.neumann
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.moved_div
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.firstgap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.small_gap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.secondgap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.gaps
