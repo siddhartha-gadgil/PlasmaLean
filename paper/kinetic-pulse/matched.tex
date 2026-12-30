@@ -803,6 +803,142 @@ volume is at most $\ell^2 ML_\sigma$. This includes every
 history, even one entering after launch, at the price of the
 term $Dv/(\sigma\ell)$.
 
+\lead{First contacts with angular diffusion.}
+For any of the four thermal populations the occupation measure
+of a thin strip controls first contacts even when $\alpha_i>0$.
+Use smooth collars as above. Take $P$ to bound momenta there
+both for the active population and for all entries, including
+births. Such a common bound exists by the support of the
+homogeneous phase and source laws. Put
+\[
+ a=\frac{A}{|Q_i|\ell},\qquad aP\le r,\qquad 0<10r<\delta_0,\qquad
+ U_r=\{y\text{ in the collar}:|h(y)|\le3r\}.
+\]
+Use the homogeneous phase density $f_i^{\SI}$ in physical
+number units and put
+\[
+ D_j=\int_0^{10}\!\!\int |p|^{-j} f_i^{\SI}(t,p)\,\dd p\,\dd t
+ \quad(j=0,1,2).
+\]
+These are finite by the phase bound in three dimensions.
+For $j=0$ this gives $D$ in \eqref{eq:transit}.
+
+\begin{proposition}\label{prop:diffusive}
+All entries over the ten seconds are included in the bound
+\begin{align}
+ \mathsf P_i^*(\text{ever reaching }\ell\pa V)
+ &\le \ell^3 |U_r|
+ \left(N_{\rm in}+\frac{5b_r D_0}{2r}
+ +\frac{5a\alpha_i D_2}{r}
+ +\frac{32 a^2\alpha_i D_1}{3r^2}\right),\label{eq:diffusive}\\
+ b_r&=\frac{v}{\ell}\left(3Gr+\frac{PC}{|Q_i|\ell}\right).
+ \notag
+\end{align}
+For fixed rates take $r$ proportional to $\ell^{-1}$
+with $\ell r$ sufficiently large. The right side is then
+$O(\ell^2)$. For the fuels and electrons this is $O(1/\ell)$
+relative to initial stock in $\ell V$. More precisely, for
+$\ell r$ fixed this fraction is at most
+$(C_1+C_2\alpha_i)/\ell+C_3/\ell^2$ with constants independent
+of $\ell$. Thus any positive fraction can be met on both
+tori at once for all sufficiently large lengths. The same
+smooth pulse has the electric response proved below.
+\end{proposition}
+
+\begin{proof}
+Write $\cL$ for the active path generator, with angular part
+$\nu_i\Delta_\omega$, and
+$\Gamma(F)=\nu_i|\nabla_\omega F|^2$ for half the rate of
+quadratic variation. Write $H=h+p\cdot K/(Q_i\ell)$.
+On $\ell U_r$ the Lorentz cancellation in
+Proposition~\ref{prop:visitors} and
+$\Delta_\omega p=-2p$ give
+\[
+ |\cL H|\le b_r+2a\nu_i|p|,\qquad
+ \Gamma(H)\le a^2\nu_i|p|^2 .
+\]
+To use this local calculation globally, take a smooth mask
+$0\le\zeta\le1$ in the collar, equal to one wherever
+$|h|\le\delta_0/2$ there, and zero outside. Use the detector
+\[
+ Y=(\zeta H)^2+\delta_0^2(1-\zeta)^2 .
+\]
+At a contact $Y\le r^2$. Wherever $Y\le4r^2$, necessarily
+$\zeta>4/5$ and $|H|<5r/2$. Hence $|h|<\delta_0/2$,
+$\zeta=1$ and in fact $|h|\le3r$. Here we used the momentum
+bound along active paths. Continuity and the active
+marginals suffice on positive lifetimes, and the entry law
+covers a possible zero lifetime.
+
+Take $F(Y)=1-10u^3+15u^4-6u^5$ with
+$u=(Y-r^2)/(3r^2)$ truncated to $[0,1]$.
+This $C^2$ cutoff satisfies $-5/(8r^2)\le F'\le0$ and
+$|F''|\le2/(3r^4)$. Its derivatives are supported where
+$Y=H^2$, so
+\[
+ \cL F(Y)=2F'H\,\cL H+(2F'+4H^2F'')\Gamma(H)
+ \le \frac{5 b_r}{2r}+\frac{5a}{r}\nu_i|p|
+     +\frac{32a^2}{3r^2}\nu_i|p|^2
+\]
+there, and the generator vanishes outside the strip.
+Stop the bounded test at first contact or the end of the
+active interval, whichever comes first. Its terminal reading
+is nonnegative and equals one at a contact. The stochastic
+integral has zero mean by the same occupation bounds on
+$\Gamma(H)$. Alternatively one can apply the path martingale
+identities on finite grids and pass to the limit, approximating
+$F''$ uniformly by polynomials and integrating twice.
+The entry charge is at most $\ell^3|U_r|N_{\rm in}$. Integrate
+the nonnegative majorant with the full occupation law and use
+$\nu_i|p|=\alpha_i/|p|^2$ and
+$\nu_i|p|^2=\alpha_i/|p|$ to obtain \eqref{eq:diffusive}.
+\end{proof}
+
+\lead{A moving electromagnetic field.}
+The detector also works where magnetic lines can change.
+Keep the same smooth reference collar and geometry and let
+$\mathcal S$ be $[0,10]\times\ell U_r$ restricted to the
+observed plasma domain. Use the measured entry count in
+$\ell U_r$ in place of $\ell^3|U_r|N_{\rm in}$ in
+\eqref{eq:diffusive}. Replace $\ell^3|U_r|D_j$ by
+$M_j=\int_{\mathcal S}|p|^{-j}\,\dd\mathcal O_i$, where
+$\mathcal O_i$ is the phase occupation measure including
+momentum. Assume the same local support and speed bounds
+on entries and occupation. The only additional drift of
+$H$ is
+\[
+ \ell^{-1} K\cdot(E_{\SI}+V_i\times\Delta B),\qquad
+ \Delta B=B_{\SI}-\mathcal B(X/\ell).
+\]
+Thus add at most
+\begin{equation}\label{eq:fieldprice}
+ \frac{5A}{2r\ell}\int_{\mathcal S}|E_{\SI}+V_i\times\Delta B|\,\dd\mathcal O_i
+ \le\frac{5A}{2r\ell}
+ \sqrt{(1+v^2/c_0^2)\,\mathcal E_{\mathcal S}\,n_{\max} M_0}
+\end{equation}
+by Cauchy--Schwarz, where $n_{\max}$ bounds physical number
+density and $\mathcal E_{\mathcal S}=
+\int_{\mathcal S}(|E_{\SI}|^2+c_0^2|\Delta B|^2)\,\dd t\,\dd X$.
+
+For the smooth pulse take the whole momentum cap, so a
+density bound follows from the phase cap. Suppose
+$\eta\ell^2,\zeta\ell^2$ bound the squared electric and
+magnetic changes in \eqref{eq:bulk} at each time, and
+$\xi\ell^2$ bounds the launch integral of $|\Delta B|^2$
+on the strip. Such a $\xi$ follows from bounded launch and
+reference fields when the strip volume is $O(\ell^2)$.
+Since $E_{\SI}(0)=0$, the triangle inequality gives
+\[
+ \mathcal E_{\mathcal S}\le
+ 10\ell^2\big[\eta+c_0^2(\sqrt\zeta+\sqrt\xi)^2\big].
+\]
+For fixed budgets, phase and source caps and $\ell r$ fixed,
+the strip volume is $O(\ell^2)$. So are its entry count and
+all three $M_j$, by integrating $|p|^{-j}$ on the momentum ball.
+Thus \eqref{eq:fieldprice} still gives an $O(\ell^2)$ count
+even without exact field agreement in the collar. Only the
+reference field must be tangent to the surface.
+
 \lead{Which lengths are excluded?}
 A large right side in \eqref{eq:transit} gives no obstruction.
 Protection of the background field is a separate requirement.
@@ -946,38 +1082,189 @@ second expansion of \eqref{eq:quartic}.
 
 \end{proof}
 
-\lead{A finite-size test for strict positivity.}
-Fix the smooth preparation including its width and scale.
-By \eqref{eq:currentslope},
-\[
- J_1=J_{\rm reg}+\alpha_D S_D+\alpha_e S_e,\qquad
- S_i=-2q_i\int v_i\,g_{i,1}|p|^{-3}\,\dd p .
-\]
-Only these two species have dipoles. Where $J(0)$ is nonzero
-each $S_i$ is a strictly negative multiple of $J(0)$ by
-\eqref{eq:momentansatz}. Indeed $q_i a_i$ is a positive
-multiple of $J(0)$ and the radial integral of
-$u\otimes u$ with the additional speed and rate factors
-is a positive scalar matrix. Elsewhere both terms vanish.
-Also $J(0)$ cannot vanish identically. Otherwise the magnetic
-stress would have zero divergence throughout the gas, and by
-\eqref{eq:matched} the smooth compactly supported particle
-stress would be divergence free. Testing with the position
-vector cut off beyond its support would give
-$\int\operatorname{tr}\Pi=0$, contrary to the positive gas
-pressure.
+\subsection{Why the fourth-order coefficient cannot vanish}\label{sec:quarticgap}
 
-Thus $a_i^*=-\langle S_i,J(0)\rangle_{L^2_x}>0$ for $i=D,e$,
-and Cauchy--Schwarz bounds the quartic coefficient below by
-\begin{equation}\label{eq:rateline}
- \frac{P_*c_0^3}{8\|J(0)\|_2^2}
- \left(a_D^*\alpha_D+a_e^*\alpha_e
-       -\langle J_{\rm reg},J(0)\rangle_{L^2_x}\right)^2 .
+The sign at fixed size can be found without replacing the
+layers by planes. The decisive region is the dilute gas
+next to vacuum, where \eqref{eq:source} is switched off.
+
+\begin{proposition}\label{prop:quarticgap}
+Fix any balanced launch of Theorem~\ref{thm:matcheddata}.
+For each $\eta>0$ there is $m_\eta>0$ such that
+for all unit vectors $e$ and nonnegative scattering coefficients
+\begin{equation}\label{eq:directiongap}
+ \frac{P_*c_0^3}8
+ \int_{0<\Theta_{\pa O}\le\eta}|e\cdot J_1|^2\,\dd x\ge m_\eta.
 \end{equation}
-At this fixed launch any zero must lie on a single line
-of negative slope. The test allows a positive coefficient
-even on the line. It does not assert continuation for all
-rates at a fixed size.
+For the whole electric energy there are $0<m\le M$ depending
+on the launch such that
+\begin{equation}\label{eq:rateline}
+ m(1+\alpha_D+\alpha_e)^2\le
+ \frac{P_* c_0^3}{8}\|J_1\|_2^2\le
+ M(1+\alpha_D+\alpha_e)^2 .
+\end{equation}
+These bounds test \eqref{eq:currentslope} at fixed size.
+By \eqref{eq:quartic} the left side of \eqref{eq:directiongap}
+is the coefficient for the electric component along $e$ in
+the indicated region. At fixed rates the energy there exceeds
+$m_\eta t^4/2$ for all sufficiently small positive $t$,
+simultaneously in all directions, since projection is an
+$L^2$ contraction. Existence up to ten seconds may require a
+larger size as the rates change.
+\end{proposition}
+
+\begin{proof}
+Write $J_0=J(0)$ and $\Theta=K_w*\ind_{\Lambda O}$
+in the coordinates $x$ of \eqref{eq:sicurrent}. Put
+$\Pi=P I+T$ as in \eqref{eq:momentansatz}, and
+\[
+ \mathcal Q=\sum_i(q_i/q_*)\int v_i\otimes v_i f_i^0\,\dd p .
+\]
+Both tensors are smooth and compactly supported. With
+\begin{align*}
+ W_i&=\tfrac13\int\frac{|u|^2 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u,
+ & W_{i,2}&=\tfrac2{15}\int\frac{|u|^4 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u,\\
+ Z&=\frac{(W_D+W_T)/2-W_e}{R_0},
+ & Z_2&=\frac{(W_{D,2}+W_{T,2})/2-W_{e,2}}{R_2},
+\end{align*}
+the same angular averages as in \eqref{eq:momentansatz}
+give $\mathcal Q=ZP I+Z_2T$. Put
+\[
+ b=A_e/A_D,\qquad Z_B=\frac{b W_D-W_e}{b R_D+R_e}.
+\]
+Integration by parts in momentum gives the magnetic term of
+\eqref{eq:currentslope} as
+$\sum_i q_i^2\int(v_i\times B_0)f_i^0/H_i\,\dd p$,
+since $D_pv_i=(I-v_i\otimes v_i)/H_i$.
+The dipoles reduce this to $q_*Z_B J_0\times B_0$.
+By \eqref{eq:matched}, $J_0\times B_0=\dv\Pi$ in the gas.
+
+\lead{A directional gap.}
+For every unit vector $e$, nonnegativity at $u=\pm r e$ in
+\eqref{eq:momentansatz} gives $r^2 e\cdot M'e\ge-\mathfrak n$
+on each occupied sphere. Multiply by $r^2 F_i^0/H_i$,
+integrate and sum with the weights $d_i$. The factors
+$2/15$ and $1/3$ in $R_2,R_0$ give
+\[
+ -\tfrac25 P\le e\cdot T e\le \tfrac45 P ,
+\]
+where the upper bound uses the lower bound in the two
+perpendicular directions and the zero trace.
+
+At $\lambda=0$, $R_i=A_i/m_i$, $W_i=A_i/m_i^2$ and
+$Z_B=1/m_D-1/m_e$. With $s_i=d_i A_i/m_i$,
+\[
+ (Z-Z_B)R_0=\frac{s_D+s_T}{m_e}+
+ \frac{s_T}{m_T}-\frac{s_T+s_e}{m_D}.
+\]
+Here $R_0(0)=\sum s_i\ge R_0(1)=32$ and
+$s_e<18.2$ by $u_0<25.51$ and $K_e\le34$.
+Thus $Z-Z_B\ge(1-18.2/32)/511-1/1875000>0.00083$.
+At the same point $Z_2$ is a weighted average of $1/m_D$,
+$1/m_T$ and $-1/m_e$, so $-0.00001<Z_2-Z_B<0.002$.
+These strict margins persist for small $\lambda$.
+Since $14.4\,\Theta\le P\le C\Theta$, we have throughout
+a sufficiently dilute part of the gas
+\begin{equation}\label{eq:vacuumstress}
+ e\cdot(\mathcal Q-Z_B\Pi)e\ge 0.00003P\ge a\Theta,\qquad
+ a=0.000432,\quad |\Pi e|+|\mathcal Q e|\le C'\Theta .
+\end{equation}
+
+\lead{Eliminating the angular term.}
+The electron density $P/(\lambda^2 R_0)$ tends uniformly
+to zero with $\Theta$, hence $\theta=0$ there by
+\eqref{eq:activation}. On this part of the gas,
+\begin{align*}
+ J_1&=q_*(Z_B\dv\Pi-\dv\mathcal Q)-\gamma J_0,\\
+ \gamma&=\frac{2(b\alpha_D I_D+\alpha_e I_e)}
+                  {\lambda^3(b R_D+R_e)},\qquad
+ I_i=\tfrac13\int\frac{F_i^0(u)}{|u| H_i(\lambda u)}\,\dd u .
+\end{align*}
+Indeed only the dipoles contribute to the angular term of
+\eqref{eq:currentslope}.
+Write $(\alpha_D,\alpha_e)=R(\sigma_D,\sigma_e)$,
+$R\ge0$ and $\sigma_D,\sigma_e\ge0$ with sum one, using any
+such pair when $R=0$. Take $h$ to be the reciprocal of
+$\gamma$ evaluated at $\sigma$ in place of $\alpha$.
+Then $h\gamma=R$. We have $h=\lambda^3 H(\sigma,\lambda)$
+with $H$ positive and smooth up to $\lambda=0$, since
+$|u|^{-1}$ is locally integrable. The denominator of $H$
+is bounded below by a positive constant on the closed
+simplex times $[0,1]$. Regard $h$ and $g=Z_B h$ as functions
+of $\Theta$, extended continuously by zero to vacuum.
+Uniformly in $\sigma$, as $\Theta\downarrow0$,
+\[
+ \Theta(|h'|+|g'|)/h=O(\Theta\lambda'/\lambda)
+  =O\big((1-\log\Theta)^{-1}\big).
+\]
+
+\lead{A test near a supporting plane.}
+Take $s=e\cdot x-d(e)$ with
+$d(e)=\sup_{y\in\Lambda O} e\cdot y+w-\xi$.
+In the cap $s>0$, every contributing $y\in\Lambda O$
+satisfies $w-\xi<e\cdot(x-y)\le |x-y|<w$.
+For small $\xi>0$, uniform in $e$, we have
+$\Theta\le\eta$ there since
+$\Theta\le|\Lambda O|\sup_{|z|>w-\xi}K_w(z)$.
+Differentiating the decreasing radial kernel also gives
+$|\nabla\Theta|\le-2\pa_e\Theta$ for $\xi<w/2$.
+
+Put $\Psi=h(\mathcal Q e-\tfrac12 a\Theta e)-g\Pi e$ on the
+cap. The weighted rows are $C^1$ across vacuum. Indeed at any
+zero of $\Theta$ its gradient vanishes, and so do both rows
+and their derivatives by \eqref{eq:vacuumstress}. Terms
+from differentiating the weights are $o(h)|\nabla\Theta|$.
+Thus $e\cdot\Psi\ge ah\Theta/2$ and
+\[
+ \dv\Psi+(h\,e\cdot J_1+R\,e\cdot J_0)/q_*
+ =-\tfrac12 a h\pa_e\Theta+o(h)|\nabla\Theta|\ge0
+\]
+for sufficiently small $\xi$, independent of $e$ and $\sigma$.
+Set $\phi=s_+^2/2$ and $\chi=s_+^3/6$. Integrate the
+divergence of $\phi\Psi+(R/q_*)\chi J_0$, a compactly
+supported $C^1$ field when extended by zero. Since
+$\dv J_0=0$, this gives
+\[
+ \frac1{q_*}\int\phi h\, e\cdot J_1
+ \ge\tfrac12 a\int\phi' h\Theta>0 .
+\]
+Each cap meets the gas in a nonempty open set. Since $d(e)$
+is continuous, dominated convergence gives continuity in
+$(e,\sigma)$ of both the last integral and $\|\phi h\|_2$.
+The first has positive minimum and the second finite maximum.
+Cauchy--Schwarz gives \eqref{eq:directiongap} independently
+of the rate magnitude $R$.
+
+\lead{Uniformity over rates at fixed launch.}
+By \eqref{eq:currentslope},
+$J_1=J_{\rm reg}+\alpha_D S_D+\alpha_e S_e$,
+where $J_{\rm reg}$ is the value at zero rates and
+$S_i=-2q_i\int v_i g_{i,1}|p|^{-3}\,\dd p$. Each $S_i$
+is a strictly negative multiple of $J_0$ wherever the latter
+is nonzero by the computation of $\gamma$. For the two unit rate
+pairs the multipliers have bounded ratio in both directions,
+since $I_D,I_e$ have positive minima on $[0,1]$.
+Thus on $D=\{0<\Theta\le\eta\}$,
+\[
+ R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D)}
+ \le C(\|e\cdot J_1\|_{L^2(D)}+\|J_{\rm reg}\|_2).
+\]
+By \eqref{eq:directiongap} the last summand can be absorbed
+in the first at fixed launch. Consequently that lower bound
+can be strengthened, reducing $m_\eta$ and multiplying it by
+$(1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D)})^2$.
+
+For the full-space estimate, $J_0$ cannot vanish identically. Otherwise $\dv\Pi=0$ everywhere
+and testing with position gives $\int\operatorname{tr}\Pi=0$.
+
+On the closed triangle $u,v\ge0$, $u+v\le1$ the continuous
+$L^2$ norm of $(1-u-v)J_{\rm reg}+u S_D+v S_e$ never
+vanishes. For $u+v<1$ use the cap argument after division
+by $1-u-v$. For $u+v=1$ take the inner product with $J_0$.
+The minimum and maximum on this triangle, with
+$(u,v)=(\alpha_D,\alpha_e)/(1+\alpha_D+\alpha_e)$, give
+\eqref{eq:rateline}.
+\end{proof}
 
 \subsection{Two surface contributions to the electric energy}
 
@@ -1044,40 +1331,17 @@ parallel to $a_e$. The activation and electron coefficients
 are independent of the dipoles. Finally the radial angular
 rate damps only tangential dipoles in the current moment.
 
-Set
-\begin{align*}
- W_i(\lambda)&=\tfrac13\int
- \frac{|u|^2 F_i^0(u)}{H_i(\lambda u)^2}\,\dd u,\qquad
- Z(\lambda)=\frac{W_D/2+W_T/2-W_e}{R_0},\\
- Z_B(\lambda)&=\frac{(A_e/A_D)W_D-W_e}{(A_e/A_D)R_D+R_e}.
-\end{align*}
-Thus throughout either transition \eqref{eq:currentslope} gives
+The velocity and magnetic terms computed in
+Proposition~\ref{prop:quarticgap} therefore give
 \begin{equation}\label{eq:nonzero}
  \frac{n\cdot\mathcal J}{q_*}=-(\sigma Z)' + Z_B\sigma' .
 \end{equation}
-Indeed the charge-weighted velocity tensor
-$\sum q_i\int v_i\otimes v_i f_i^0$ is $q_*\sigma Z I$.
-Integration by parts gives the magnetic force
-contribution $\sum q_i^2\int (v_i\times B_0)f_i^0/H_i$,
-using $D_pv_i=(I-v_i\otimes v_i)/H_i$. Substituting $a_D,a_e$
-reduces this to $q_* Z_B J_0\times B_0$.
-
-At the vacuum end of the outer transition,
-$\sigma=c\Theta+O(\Theta^2)$ with $c>0$ by
+Near vacuum, $\sigma=c\Theta+O(\Theta^2)$ with $c>0$ by
 \eqref{eq:trialpressure}. As $\Theta\to0$ one has
-$\sigma\lambda'/\sigma'=O(\lambda/(1-\log\Theta))\to0$
-and $\dd Z/\dd\lambda$ is bounded.
-Since $R_i(0)=A_i/m_i$, $W_i(0)=A_i/m_i^2$,
-one gets $Z_B(0)=1/m_D-1/m_e$. Write $s_i=d_i A_i/m_i$.
-The preparation gives $s_D=s_T=7.5$ and $s_e<18.2$,
-the latter by $u_0<25.51$ and $K_e\le34$. Hence
-\[
- R_0(0)(Z_B(0)-Z(0))=
- \frac{s_T+s_e}{m_D}-\frac{s_D+s_T}{m_e}-\frac{s_T}{m_T}<0 .
-\]
-Thus $(n\cdot\mathcal J)/(q_*\sigma')$ has a strictly
-negative limit. In particular $n\cdot\mathcal J>0$ near the
-vacuum edge since $\sigma'<0$ there.
+$\sigma\lambda'/\sigma'=O(\lambda/(1-\log\Theta))\to0$.
+Thus $(n\cdot\mathcal J)/(q_*\sigma')$ tends to
+$Z_B(0)-Z(0)<0$. In particular $n\cdot\mathcal J>0$
+near this edge since $\sigma'<0$ there.
 
 \lead{The tangential current initially decreases.}
 The streaming and magnetic terms just computed are normal.

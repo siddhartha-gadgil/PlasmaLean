@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7208d0049db879589699e2f105c575f04d0a0134/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/63de406ea288c3d4e9ba8e020bfac56e29ccba77/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -520,6 +520,27 @@ with finite integrals in
 The independent lower bound on enclosing radius is
 \smoothproof{ResolvedOrbitShieldBall}{Orbit.geometry_radius}.
 
+For angular diffusion, use
+\smoothproof{ResolvedOrbitMagneticPair}{Magnetic.smooth_pair}
+for the two collars,
+\smoothproof{ResolvedMaximalLocalized}{Maximal.localized}
+for the stopped detector and
+\smoothproof{ResolvedOccupationInverse}{Occupation.finite_inv_sq}
+for the singular weight. The resulting count \eqref{eq:diffusive}
+is \smoothproof{ResolvedOrbitMagneticMeasured}{Magnetic.measured_contacts}.
+\smoothproof{ResolvedOrbitMagneticRelative}{Magnetic.relative}
+divides by the enclosed launch population. For a moving field
+see \smoothproof{ResolvedVariableZeroth}{Variable.exposure_energy}
+for \eqref{eq:fieldprice} and
+\smoothproof{ResolvedVariableCalibrate}{Magnetic.moving_calibrated}
+for the use of measured field budgets.
+\smoothproof{ResolvedVariableCeiling}{Magnetic.moving_ceiling}
+includes local caps on entries and occupation.
+\smoothproof{ResolvedVariableDenominator}{Magnetic.fraction_le}
+normalizes any such bound by positive initial stock in a
+protected comparison region. The last scaling argument
+after \eqref{eq:fieldprice} is given here.
+
 \lead{Order of onset.}
 For every such smooth pulse,
 \smoothproof{ResolvedAngularQuartic}{Onset.matched_phase}
@@ -531,12 +552,38 @@ identifies \eqref{eq:currentslope}, proves \eqref{eq:quartic}
 and gives the full-space energy coefficient in joules. The phase
 and current expansions use time representatives. The field
 and energy limits hold without exceptional times.
-\smoothproof{ResolvedAngularNonzero}{Onset.exists_current}
-and \smoothproof{ResolvedAngularAcute}{Onset.coefficients_pos}
-give the nondegeneracy needed in
-\smoothproof{ResolvedAngularLine}{Onset.quartic_off_line},
-which proves \eqref{eq:rateline} off the line. The surface
-limits \eqref{eq:quarticsurface} remain manuscript arguments.
+
+The sign proof uses
+\smoothproof{ResolvedVacuumGateNumber}{Onset.low_reaction}
+and \smoothproof{ResolvedVacuumStressSign}{Onset.vacuum_stress}
+in the dilute gas. For the supporting plane argument see
+\smoothproof{ResolvedAngularTestWeights}{Reciprocal.test_weights},
+\smoothproof{ResolvedOnsetPlaneSupport}{Onset.support_plane}
+and \smoothproof{ResolvedOnsetPlaneExclude}{Onset.exclude}.
+At a fixed measured launch
+\smoothproof{ResolvedAngularPlanePositive}{Onset.cold_positive}
+gives a nonzero response on positive volume for every direction
+and every nonnegative rate pair. For \eqref{eq:directiongap}, Lean compactifies the rates
+and projected currents together.
+\smoothproof{ResolvedAngularSkewPrice}{Sensor.weighted_floor}
+includes the stronger factor depending on the projected
+dipoles. The short-time threshold is common to all directions
+at fixed rates by
+\smoothproof{ResolvedAngularSkewLaw}{Onset.uniform_electric_law}.
+For the full energy,
+\smoothproof{ResolvedAngularPrice}{Onset.coefficient_growth}
+gives \eqref{eq:rateline} on the entire quadrant.
+
+In \smoothproof{ResolvedOrbitMagneticTen}{Removal.ten_second_magnetic}
+one smooth pulse satisfies
+\smoothproof{ResolvedAngularSkewLaw}{Onset.UniformElectricLaw},
+the performance and energy budgets, and
+\smoothproof{ResolvedOrbitMagneticWitness}{Magnetic.Witnesses}.
+The last clause uses one set of four path laws on both tori
+and the ball survey. One can prescribe any positive contact
+fraction for both fuels and electrons before choosing the
+length. The surface limits \eqref{eq:quarticsurface} remain
+manuscript arguments.
 
 \lead{Use of generative AI.}
 OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
