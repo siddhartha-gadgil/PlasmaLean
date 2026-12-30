@@ -1614,6 +1614,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthIntegral
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureStationTimed
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallBirthBarrier
 import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingIntegrated
+import PlasmaLean.Design.CircularMovingGraphRelResolvedStoppingTransport
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8104,3 +8105,4 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.electron_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.hit_limit
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.active_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Gross.Tree.Kinetic.Process.transport
