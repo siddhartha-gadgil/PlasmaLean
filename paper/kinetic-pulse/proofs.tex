@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6c1ac1985f7b3c5059985148847e099a067378f7/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6fbc0eff277f1d2398af4a8abd94e0a7b799f4d2/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -805,15 +805,15 @@ floor uses \smoothproof{ResolvedRelaxationConvexCurve}{Relaxation.curve_convex},
 \smoothproof{ResolvedRelaxationMargins}{Relaxation.margins}
 and \smoothproof{ResolvedRelaxationCoefficientHorizons}{Relaxation.coefficient_horizons}.\par\endgroup
 
-To cover small $R_*$ as well in \eqref{eq:clock} see
-\smoothproof{ResolvedAngularTiltClockPhase}{Onset.phase_six},
-\smoothproof{ResolvedAngularTiltClockCurrent}{Onset.current_six}
-and \smoothproof{ResolvedAngularTiltClockMaxwell}{Onset.field_six}.
-\smoothproof{ResolvedAngularTiltClockTiming}{Onset.joint_clock}
-uses the coefficient floor.
-\smoothproof{ResolvedAngularTiltClockAll}{Polarized.all_timing}
-and \smoothproof{ResolvedAngularTiltClockPolarized}{Polarized.cone_timing}
-give the bounds simultaneously for all directions under \eqref{eq:span}.
+For \eqref{eq:clock}, the formal proof at small $R_*$
+uses a rescaled limit at the time in question.
+See \smoothproof{ResolvedAngularTiltExposureObserveLimit}{Exposure.resting_subsequence}
+and \smoothproof{ResolvedAngularTiltExposureObserveFour}{Exposure.hit}.
+The ash and neutron rates drop out by
+\smoothproof{ResolvedAngularTiltExposureObserveIntercept}{Exposure.frozen_affine}.
+The bounds are \smoothproof{ResolvedAngularTiltExposureObserveJoint}{Exposure.joint}
+and, under \eqref{eq:span},
+\smoothproof{ResolvedAngularTiltExposureObserveTiming}{Polarized.four_timing}.
 
 In Proposition~\ref{prop:tritium} use
 \smoothproof{ResolvedAngularTiltTritiumEdgeOpposed}{EdgeDirection.detect}
@@ -847,6 +847,29 @@ with \smoothproof{ResolvedAngularTiltExposureRatesSignalSharp}{Rates.sharp}
 for the lower interval under spanning. For a single spacing see
 \smoothproof{ResolvedAngularTiltExposureMixedTestFive}{Mixed.five_times}
 and \smoothproof{ResolvedAngularTiltExposureMixedTestSharp}{Mixed.sharp}.\par\endgroup
+
+For the cold component in Theorem~\ref{thm:helium} see
+\smoothproof{ResolvedAngularTiltExposureObserveColdLower}{Off.electric_lower}.
+The matching upper bound, including refits, is part of
+\smoothproof{ResolvedAngularTiltExposureObserveColdDuration}{Sensor.cold_duration_uniform}.
+For the open patch and \eqref{eq:borndirection} see
+\smoothproof{ResolvedAngularTiltExposureHeliumOverlap}{Helium.overlap},
+\smoothproof{ResolvedAngularTiltExposureHeliumLow}{Helium.low},
+\smoothproof{ResolvedAngularTiltExposureHeliumPair}{Weight.paired_eq}
+and \smoothproof{ResolvedAngularTiltExposureHeliumSignal}{Helium.signal}.
+The rescaled field and its continuation use
+\smoothproof{ResolvedAngularTiltExposureHeliumAnalyticExtract}{Helium.extract},
+\smoothproof{ResolvedAngularTiltExposureHeliumFormula}{Helium.formula},
+\smoothproof{ResolvedAngularTiltExposureHeliumAnalyticExtractMesh}{Helium.flat_reciprocal}
+and \smoothproof{ResolvedAngularTiltExposureHeliumGrowth}{Helium.growth}.
+Equation~\eqref{eq:mesh} is
+\smoothproof{ResolvedAngularTiltExposureHeliumTest}{Helium.finite_test}.
+For the first line of \eqref{eq:heliumclocks} use
+\smoothproof{ResolvedAngularTiltExposureHeliumDuration}{Helium.duration}
+and \eqref{eq:clock}. Under \eqref{eq:span},
+\smoothproof{ResolvedAngularTiltExposureHeliumSharp}{Helium.sharp}
+includes a common lower interval also for component readings.
+
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
