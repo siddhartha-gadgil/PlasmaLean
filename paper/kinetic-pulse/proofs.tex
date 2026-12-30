@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/63de406ea288c3d4e9ba8e020bfac56e29ccba77/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/6a62d1a459bbe7336b6b9884c70278f2c39188cb/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -369,28 +369,35 @@ and compact momentum support. The translated limits in
 yield \smoothproof{ResolvedCells}{Family.limits}.
 The comparison includes the launch curl via
 \smoothproof{ResolvedCurrent}{Resolved.curl_uniform}
-and \smoothproof{ResolvedBulk}{Run.bulk}. The scan in
-\smoothproof{ResolvedScan}{Run.high_scan} again includes the
-two convolutions. The diagonal step in
-\smoothproof{ResolvedWidth}{Family.span} first keeps both
-width and length variable. The limit in
-\smoothproof{ResolvedSolution}{Run.weak} fixes both.
-\smoothproof{ResolvedTen}{Family.ten_seconds} allows every
-admissible correction, including zero. Force balance at launch
+and \smoothproof{ResolvedBulk}{Run.bulk}. For coefficients varying in a box, radial cancellation
+in \smoothproof{ResolvedUniformResidual}{Uniform.rotation_zero}
+gives the comparison in
+\smoothproof{ResolvedUniformLimit}{Run.drifting_limit}.
+The scan in \smoothproof{ResolvedUniformScan}{Run.drifting_scan}
+again includes the two convolutions.
+\smoothproof{ResolvedAngularBoxTailField}{Tail.field_box}
+and \smoothproof{ResolvedUniformBudget}{common_box}
+bound the field uniformly. The limit in
+\smoothproof{ResolvedSolution}{Run.weak} fixes the rates and
+both spatial scales.
+\smoothproof{ResolvedUniformTen}{Family.ten_seconds_box}
+allows every admissible correction, including zero. Force balance at launch
 requires the particular divergence equation above.
 
 \smoothproof{ResolvedDevice}{GraphMetric.smooth_current_device}
 gives one winding and wall for the two experiments, with separate
 initial data and solutions. For every device and every open
 neighbourhood of the faces,
-\smoothproof{ResolvedBalancedTen}{Resolved.ten_second_balanced}
+\smoothproof{ResolvedAngularBoxTen}{Resolved.ten_second_performance_box}
 chooses the correcting stress family first. For two zones at
 the same $A_4$ and each $\varepsilon>0$ it fixes bounds covering
-both zones. For every choice of $\alpha_i\ge0$ there is $L_0$ such that
+both zones. For every $U\ge0$ there is $L_0$ such that
 for each stopping radius $L\ge L_0$ and each auxiliary aperture
 $F\ge\max(L,m_a+7000)$ the conclusion holds for all sufficiently
 large $w$, then all sufficiently large $\Lambda$ depending on $w$.
-The identifications in
+At each such size one launch works for every $\alpha\in[0,U]^6$,
+with a measured solution, electric onset and performance bounds
+for each choice. The identifications in
 \smoothproof{ResolvedBalancedPulse}{BalancedPulse.matching}
 give the prescribed smooth density and magnetic self-field
 almost everywhere as the actual Cauchy data.
@@ -538,8 +545,26 @@ for the use of measured field budgets.
 includes local caps on entries and occupation.
 \smoothproof{ResolvedVariableDenominator}{Magnetic.fraction_le}
 normalizes any such bound by positive initial stock in a
-protected comparison region. The last scaling argument
-after \eqref{eq:fieldprice} is given here.
+protected comparison region. The scaling in
+\smoothproof{ResolvedVariableScaled}{Magnetic.moving_relative}
+gives \smoothproof{ResolvedVariableLaw}{Magnetic.moving_law}.
+
+At each pressure face,
+\smoothproof{ResolvedVariableSpatial}{Variable.localized_spatial}
+allows $C^1$ spatial tests. The collars are \smoothproof{ResolvedVariableInner}{Interface.inner}
+and \smoothproof{ResolvedVariableOuter}{Interface.outer}.
+For \eqref{eq:pressurecontacts} see
+\smoothproof{ResolvedVariableInterfaces}{Interface.Summary}
+and the separate existence theorem
+\smoothproof{ResolvedVariableRealized}{Interface.realized}.
+
+For \eqref{eq:rapid} see
+\smoothproof{ResolvedRapidResidue}{Rapid.residual},
+\smoothproof{ResolvedRapidVariance}{Rapid.noise_cap}
+and \smoothproof{ResolvedRapidReady}{Rapid.ready}.
+The moving-field test is
+\smoothproof{ResolvedRapidForceMoving}{Rapid.moving}.
+We give the final rapid scaling with field discrepancy here.
 
 \lead{Order of onset.}
 For every such smooth pulse,
@@ -570,17 +595,21 @@ includes the stronger factor depending on the projected
 dipoles. The short-time threshold is common to all directions
 at fixed rates by
 \smoothproof{ResolvedAngularSkewLaw}{Onset.uniform_electric_law}.
+The physical readings in joules are
+\smoothproof{ResolvedAngularMeterLaw}{Sensor.measured_quartic}
+and \smoothproof{ResolvedAngularMeterLaw}{Sensor.measured_floor}.
 For the full energy,
 \smoothproof{ResolvedAngularPrice}{Onset.coefficient_growth}
 gives \eqref{eq:rateline} on the entire quadrant.
 
-In \smoothproof{ResolvedOrbitMagneticTen}{Removal.ten_second_magnetic}
+In \smoothproof{ResolvedOrbitMagneticRapidTen}{Removal.ten_second_rapid}
 one smooth pulse satisfies
 \smoothproof{ResolvedAngularSkewLaw}{Onset.UniformElectricLaw},
 the performance and energy budgets, and
-\smoothproof{ResolvedOrbitMagneticWitness}{Magnetic.Witnesses}.
+\smoothproof{ResolvedOrbitMagneticRapidSurvey}{Rapid.Survey}.
 The last clause uses one set of four path laws on both tori
-and the ball survey. One can prescribe any positive contact
+and the ball survey. The constant in \eqref{eq:rapid} is
+chosen before the rates. One can prescribe any positive contact
 fraction for both fuels and electrons before choosing the
 length. The surface limits \eqref{eq:quarticsurface} remain
 manuscript arguments.

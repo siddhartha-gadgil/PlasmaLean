@@ -366,11 +366,13 @@ the theorem.
 \subsection{Continuation with these data}
 
 \begin{theorem}[A pulse supplied by the particles]\label{thm:matched}
-Fix the settings of Theorem~\ref{thm:main}. For each sufficiently
-large fixed $w$ and all sufficiently large $\Lambda$ depending
-on $w$, the data in Theorem~\ref{thm:matcheddata} can be chosen
-to give a ten-second solution of Definition~\ref{def:solution}
-with the modified launch and no additional Maxwell source. It satisfies parts \textup{(i)},
+Fix the settings of Theorem~\ref{thm:main} except the six angular
+coefficients. Prescribe $U\ge0$. For each sufficiently large
+fixed $w$ and all sufficiently large $\Lambda$ depending
+on $w$, choose one set of data in Theorem~\ref{thm:matcheddata}.
+For every $\alpha\in[0,U]^6$ these data admit a ten-second
+solution of Definition~\ref{def:solution} with the modified
+launch and no additional Maxwell source. It satisfies parts \textup{(i)},
 \textup{(iv)} and \textup{(v)} of Theorem~\ref{thm:main},
 the inventory and temperature bounds of
 Proposition~\ref{prop:readings}, and \eqref{eq:bulk} and
@@ -392,7 +394,9 @@ with the phase norm summed over all six populations,
  +\|\Delta U(t)\|_{L^1_x}+\|\Delta U(t)\|_{L^2_x}^2\right)
  \le C(w+14)\Lambda^2 .
 \end{equation}
-Here $C$ is independent of both $w$ and $\Lambda$.
+Here $C$ is independent of $w,\Lambda$ and the choice in
+$[0,U]^6$. The momentum cap and scale thresholds may depend on
+$U$. The solutions can differ even though their initial data agree.
 \end{theorem}
 
 \begin{proof}
@@ -461,7 +465,8 @@ of Lemma~\ref{lem:free}. Retain the initial velocity term following
 \eqref{eq:retarded}. It costs $O(t)$ and involves only the
 launch momentum ball.
 
-Fix a trial radius $L>P_\star>P_0$. Consider any sequence with
+Fix a trial radius $L>P_\star>P_0$. Allow a different
+$\alpha^{(j)}\in[0,U]^6$ at each step of a sequence with
 \[
  w_j\to\infty,\qquad w_j/\Lambda_j\to0,\qquad
  \text{both regularization parameters tending to zero}.
@@ -495,9 +500,13 @@ $O(1/w)$ and the winding is uniformly continuous before
 dilation. Thus the limiting cone inequalities have zero
 initial error and zero extra term. We get strong local
 $L^2$ convergence of the densities to the homogeneous
-profile on each strict prefix. No bound uniform in the
-momentum derivatives of all possible seeds is needed. Each
-comparison is made after extracting its seed.
+profile on each strict prefix. In this argument we can
+compare the approximants directly to the extracted profile.
+Each centred angular difference annihilates the radial profile
+and gives a nonpositive contribution on the error by rotation
+invariance of the measure. Thus no limit of the angular
+operators with varying coefficients is needed. The derivative
+bounds on the profile need only hold for the extracted seed.
 
 \lead{Choice of width and length.}
 The proof of Lemma~\ref{lem:high} now gives \eqref{eq:scan}
@@ -505,7 +514,9 @@ with the same $P_\star$ for all these limits. If a sequence
 of unit balls violated it, translate to their centres and
 use the homogeneous comparison above. Proposition~\ref{prop:prior}
 therefore gives an $X$ independent of $L$ and of the sequence.
-Choose $L>\max\{P_\star,P_0+q_{\max}SX\}$.
+In the absolute estimate on the angular term of
+\eqref{eq:retarded} use $U$ in place of each $\alpha_i$
+before choosing $L>\max\{P_\star,P_0+q_{\max}SX\}$.
 Suppose arbitrarily large widths admitted arbitrarily large
 lengths with contact at arbitrarily fine regularization.
 Choose $w_j\ge j$, then $\Lambda_j\ge j w_j$, then a violating
@@ -514,8 +525,9 @@ prefix and final short interval estimates of
 Theorem~\ref{thm:continuation} give $L\le P_0+q_{\max}SX$,
 a contradiction. Hence for every sufficiently large fixed
 $w$ and every sufficiently large $\Lambda$ depending on it,
-the stop is avoided. Take the weak limit at these fixed
-parameters as in that theorem. This proves part \textup{(i)},
+the stop is avoided for each choice of the coefficients in
+the box. Take the weak limit with width, length and coefficients
+now fixed as in that theorem. This proves part \textup{(i)},
 including Proposition~\ref{prop:energy} for the new launch.
 
 \lead{Measurements.}
@@ -894,6 +906,56 @@ $\nu_i|p|=\alpha_i/|p|^2$ and
 $\nu_i|p|^2=\alpha_i/|p|$ to obtain \eqref{eq:diffusive}.
 \end{proof}
 
+\lead{Rapid angular diffusion.}
+Large scattering makes the right side of \eqref{eq:diffusive}
+large. The paths, however, turn more rapidly. Correcting
+for this turning gives a decreasing bound. For each fuel
+and for the electrons on either marked torus we have
+\begin{equation}\label{eq:rapid}
+ \frac{\mathsf P_i^*(\text{ever reaching }\ell\pa V)}
+      {M_i(0,\ell V)}
+ \le\frac{C}{\ell\sqrt{\max(1,\alpha_i)}}.
+\end{equation}
+The constant precedes the choice of all six rates. Momentum
+and time here use the numerical units of Section~\ref{sec:model}.
+The threshold in length can still depend on the rates.
+Quadrupling $\alpha_i\ge1$ halves the upper bound. The actual
+number of visits, which may include many by one particle,
+need not decrease.
+
+For $\alpha=\alpha_i\ge1$ replace $H$ by
+\[
+ H=h+\ell^{-1}\omega(p)\,p\cdot\nabla h,\qquad
+ \omega(p)=\frac{c_0 |p|^4}
+ {2\alpha H_i(p)\sqrt{|p|^2+\alpha^{-2}}}.
+\]
+This smooth radial factor is constant under magnetic rotation.
+Writing $s=\sqrt{|p|^2+\alpha^{-2}}$, the degree-one angular
+identity cancels streaming up to
+\[
+ |V_i-2\nu_i\omega p|
+ =\frac{c_0|p|}{H_i(p)}(1-|p|/s)\le\frac{c_0}{m_i\alpha}.
+\]
+The estimate extends to $p=0$. Since
+$0\le\omega\le c_0|p|^2/(2\alpha)$ and $|p|\le P$,
+the remaining terms from $D^2 h$ and magnetic rotation are
+$O(1/(\alpha\ell))$ for $\ell\ge1$, and
+\[
+ \Gamma(H)\le\nu_i\omega^2|p|^2|\nabla h|^2/\ell^2
+ \le C'/(\alpha\ell^2).
+\]
+Take $r=b/(\ell\sqrt\alpha)$ with $b$ a sufficiently large
+fixed length. Thus $|H-h|\le r$, $|\cL H|\le r/10$ and
+$\Gamma(H)\le r^2/32$. Use the same mask and $F$ for
+$10r<\delta_0$. The positive part of the generator is bounded
+by $1/4+1/3<1$ on the strip and vanishes off it. Hence the
+contact count costs at most the entries there plus one
+per second of occupation. Both scale as
+$O(\ell^2/\sqrt\alpha)$ because $|U_r|\le3Mr$ and the
+protected phase and source densities are independent of
+the angular rates. For $\alpha_i\le1$ use \eqref{eq:diffusive}.
+This proves \eqref{eq:rapid}.
+
 \lead{A moving electromagnetic field.}
 The detector also works where magnetic lines can change.
 Keep the same smooth reference collar and geometry and let
@@ -938,6 +1000,47 @@ all three $M_j$, by integrating $|p|^{-j}$ on the momentum ball.
 Thus \eqref{eq:fieldprice} still gives an $O(\ell^2)$ count
 even without exact field agreement in the collar. Only the
 reference field must be tangent to the surface.
+
+For the rapid test $|p|\|D\omega\|\le4\omega$, by logarithmic
+differentiation. Thus the extra drift of $H$ costs at most
+$C|E_{\SI}+V_i\times\Delta B|/(\alpha\ell)$.
+After applying $F$, the additional count costs at most
+\[
+ \frac{C'}{\sqrt\alpha}
+ \sqrt{(1+v^2/c_0^2)\,\mathcal E_{\mathcal S}\,n_{\max} M_0}.
+\]
+With the same area budgets and uniform phase, momentum and
+source caps, $M_0=O(\ell^2/\sqrt\alpha)$, so this cost is
+$O(\ell^2/\alpha^{3/4})$. Uniformity in this last estimate
+requires the indicated bounds to be uniform.
+
+\lead{Both pressure interfaces.}
+Take the two fixed surfaces $\ell\pa A,\ell\pa O$ of the
+original equilibrium. Each has a $C^2$ defining function.
+For $\mathcal B$ extend the lower-pressure trace from the
+shell at the first face and from the corrected exterior
+at the second. Each is tangent and nonzero. The detector
+needs only $C^1$ spatial coefficients. Indeed smooth them
+on compact subsets of the collar, with a mask supported
+there. Uniform convergence of the coefficients and first
+derivatives suffices in the stopped identity by the same
+occupation bounds. Thus the two-sided collar estimate
+applies despite the initial field discrepancy in each layer.
+
+Let $V_+$ be the larger protected marked cell and
+$\mathcal H$ the event of reaching either pressure surface
+while active. At prescribed rates, for any $f>0$ one can
+obtain a smooth pulse with
+\begin{equation}\label{eq:pressurecontacts}
+ \sum_{i\in\{D,T,e,\text{thermal He}\}}\mathsf P_i^*(\mathcal H)
+ \le f M_j(0,\ell V_+)\qquad (j=D,T,e).
+\end{equation}
+Indeed the union costs at most the sum of two area bounds,
+whereas each denominator grows as $\ell^3$. Each path
+counts once, even if it reaches both faces. This comparison
+includes later births and avoids dividing by the zero launch
+stock of helium. The surfaces are fixed observation sets.
+Tangency of the evolving field there is unnecessary.
 
 \lead{Which lengths are excluded?}
 A large right side in \eqref{eq:transit} gives no obstruction.
@@ -1104,9 +1207,14 @@ on the launch such that
  M(1+\alpha_D+\alpha_e)^2 .
 \end{equation}
 These bounds test \eqref{eq:currentslope} at fixed size.
-By \eqref{eq:quartic} the left side of \eqref{eq:directiongap}
-is the coefficient for the electric component along $e$ in
-the indicated region. At fixed rates the energy there exceeds
+Indeed, write $D=\{0<\Theta_{\pa O}\le\eta\}$ in normalized
+coordinates. The measured energy in joules is
+\[
+ \frac{\varepsilon}{2}\int_{c_0 D}|e\cdot E_{\SI}|^2\,\dd X
+ =\frac{P_* c_0^3}{2}\int_D |e\cdot E|^2\,\dd x .
+\]
+By \eqref{eq:quartic} its fourth-order coefficient is the left
+side of \eqref{eq:directiongap}. At fixed rates the energy there exceeds
 $m_\eta t^4/2$ for all sufficiently small positive $t$,
 simultaneously in all directions, since projection is an
 $L^2$ contraction. Existence up to ten seconds may require a
