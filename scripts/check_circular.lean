@@ -1555,6 +1555,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassagePatchSideData
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlipSign
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureLimit
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceFlankIntegral
+import PlasmaLean.Design.CircularMovingGraphRelResolvedPassagePatchSideSurfaces
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7901,3 +7902,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Good.switch_integral
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.ClockData.dirCost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.Encounter.Good.switch_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.surfaces_side
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Patch.signs
