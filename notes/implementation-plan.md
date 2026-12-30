@@ -12708,6 +12708,12 @@ The same positive constants L and δ work for both protected tori and all four t
 
 The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 87,158 project declarations across 10,644 modules.
 
+### 30 December 2026 — Determine the sharp tritium time scale for a directional observation
+
+A geometry-fixed direction and a permitted window give the sharp order 1/α_T for the longest initial interval of quartic accuracy. Fix sufficiently large deuterium scattering and zero electron scattering, then choose the thin rim and small relative tolerance. For fixed remaining rates, every measured solution is accurate until c/α_T and overshoots throughout [K/α_T,σ) for large α_T. Hence even favorable choices of solution cannot guarantee a uniform interval from the two active rates alone. This obstruction concerns the specified window, leaving the total-only and bare-rim questions separate.
+
+The targeted rebuild checked 9 modules with warnings treated as errors. The axiom audit passed for 87,206 project declarations across 10,653 modules.
+
 ### 24 December 2026 — Zero-mean identity for the action of closed orbits (N-222)
 
 `Kinetic.LoopAction` (default build, standard axioms). `hasFDerivAt_action`: for a family of closed curves (χ C², p C¹ in parameter and curve variable) on the levels h = e(u) of a one-degree-of-freedom Hamiltonian, which at u₀ satisfies the Hamilton equations with speed c, the action J = ∮ p dχ is Fréchet differentiable at u₀ and dJ·v = ∫₀¹ c (de·v − ∂h/∂u·v) ds. `zero_mean`: for the canonical system on (α, β, χ, p) with slow field (−∂H/∂β, ∂H/∂α, 0, 0), ∂J/∂E is the period, ∂J/∂α = −∮ ∂H/∂α dt, ∂J/∂β = −∮ ∂H/∂β dt, and the derivative of J(α, β, H) along the slow field has zero integral over the closed frozen orbit; along the frozen field it vanishes identically (`dInvariant_frozen`). `zero_mean_time` and `exists_primitive` give the hypotheses `invariant`, `primitive` and `mean` of `PeriodAveraging.Segment`. Sanity: `example_circle` (dJ/dr = 2πr) and `example_shifted` (logarithmic Hamiltonian centred at the label, nonzero slow field, zero mean). The family of closed orbits, the canonical coordinates for a vacuum field and the identification with the first-well action are hypotheses or informal; the Lipschitz constant of the forcing is still open. C2 remains open.
