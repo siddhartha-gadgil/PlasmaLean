@@ -1428,6 +1428,8 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltScaledData
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPoly
 import PlasmaLean.Design.CircularMovingGraphRelResolvedUniformScan
 import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableRealized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapEquality
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapUniform
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7438,3 +7440,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.realized
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.both
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Interface.relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.lap_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.operator_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.operator_bounded
