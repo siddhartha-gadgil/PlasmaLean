@@ -30,7 +30,7 @@ budget, with the same signed current and the same middle field. -/
 theorem reference : ∃ (P : Poly) (S w : ℝ → ℝ → ℝ) (κ η₀ : ℝ),
     Basis P S w κ η₀ ∧ Launches P S w κ := by
   obtain ⟨P,ι,κ,η,R,z,S,w,a,b,δ,N,hh,fit,vac,ap,pe,pd,_,_,ref,_,cores,small,_,_,
-    ⟨γ,pγ,mι⟩,ak,dioph,inner,get⟩ := labelled_jumps (1/2) (by norm_num) (by norm_num)
+    ⟨γ,pγ,mι⟩,ak,dioph,src,inner,get⟩ := labelled_jumps (1/2) (by norm_num) (by norm_num)
   have co := (cores 1 one_pos).outer
   have inside := (cores 1 one_pos).inner.inner.trans (cores 1 one_pos).strict.subset
   have axis : mirrorAxis ⊆ core S w :=
@@ -38,7 +38,7 @@ theorem reference : ∃ (P : Poly) (S w : ℝ → ℝ → ℝ) (κ η₀ : ℝ),
   refine ⟨P,S,w,κ,2*η,?_,?_⟩
   · refine ⟨hh,fit,vac,ref,ak,small,⟨a,ap,inside⟩,
       Solid.centered ref.2.2.2.2.1 (ref.2.1 1 one_pos).R_pos co.compact axis,
-      ?_,co.regular,by positivity,fun j hj k => by simpa only [pow_one] using dioph j hj k⟩
+      ?_,co.regular,by positivity,(fun j hj k => by simpa only [pow_one] using dioph j hj k),src⟩
     have thin : closure (core S w) ⊆ {y | infDist y mirrorAxis ≤ 1/2} :=
       closure_minimal (fun _ hy => (show infDist _ mirrorAxis < 1/2 from co.outer hy).le)
         (isClosed_le (continuous_infDist_pt _) continuous_const)

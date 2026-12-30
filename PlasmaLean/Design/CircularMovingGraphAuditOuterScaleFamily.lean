@@ -42,6 +42,9 @@ theorem moving_scales (d : SectionWitness F R z ι) (o : IrrationalTorus p R z �
     ∃ (g : Surface (induced (torusMap R z) (target p ∘ torusMap R z)) ι)
       (ρ s₀ C₀ r m₀ M₀ L D δ N : ℝ) (J : ℝ → Lift) (A : ℝ → ℂ → Angular),
       WindingAudit.Family g η ρ s₀ C₀ r m₀ M₀ L D J A ∧
+      patch ι (2*η) ρ = retained η 3 ∩ Icc (ι-ρ) (ι+ρ) ∧
+      m₀ ≤ M₀ ∧ (∃ seed : ImmersedSeed (torusMap R z) (target p ∘ torusMap R z) ι,
+        physical J A ι 0 = seed.F) ∧ (J ι 0).b = 0 ∧
       0 < δ ∧ 0 < N ∧ WindingCollar R z (target p) ι η ρ r δ N J A ∧
       ∃ m M : ℝ, 0 < m ∧ m ≤ M ∧ ∀ γ ∈ Ioc (0:ℝ) η,
         ∃ s C : ℝ, 0 < s ∧ 0 < C ∧ ∀ μ P Q K : ℝ, 0 < μ → Q < P → 0 < Q → 0 < K →
@@ -58,11 +61,12 @@ theorem moving_scales (d : SectionWitness F R z ι) (o : IrrationalTorus p R z �
             ‖fderiv ℝ B q-fderiv ℝ (target p) q‖ ≤ N*(|x-ι|+|u^3|)) ∧
           Moving R z V B (t-u^3) x y β γ s C m M := by
   obtain ⟨seed⟩ := o.immersed ak
-  obtain ⟨g,ρ,s₀,C₀,r,m₀,M₀,L,D,δ,N,J,A,f,patchEq,_,_,_,pδ,pN,col⟩ :=
+  obtain ⟨g,ρ,s₀,C₀,r,m₀,M₀,L,D,δ,N,J,A,f,patchEq,order,fix,zero,pδ,pN,col⟩ :=
     pressure_family o.2.2.2.2.1 vac o.in_domain seed k pg lg
   obtain ⟨le,ret⟩ := WindingAudit.threshold k pg lg
   obtain ⟨m,M,pm,ord,all⟩ := central_motion d o inside vac ak pδ cc (by linarith : 0 < η) le ret
-  refine ⟨g,ρ,s₀,C₀,r,m₀,M₀,L,D,δ,N,J,A,f,pδ,pN,col,m,M,pm,ord,?_⟩
+  refine ⟨g,ρ,s₀,C₀,r,m₀,M₀,L,D,δ,N,J,A,f,patchEq,order,⟨seed,fix⟩,zero,pδ,pN,col,
+    m,M,pm,ord,?_⟩
   intro γ hg
   obtain ⟨s,C,ε,ps,pC,pe,fit⟩ := all γ hg
   refine ⟨s,C,ps,pC,?_⟩

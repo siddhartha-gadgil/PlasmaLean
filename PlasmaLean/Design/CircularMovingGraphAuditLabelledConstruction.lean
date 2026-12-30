@@ -56,6 +56,12 @@ theorem restrict_labelled {Z : ℝ → Plane} (go : MovingLaunch d V B x β Z)
 
 end
 
+/-- The section and the domain of its launch are fixed along with the
+first reference torus. This retains the data needed for the moving family. -/
+def SectionData (p : Poly) (R z : ℝ → ℝ → ℝ) (ι : ℝ) : Prop :=
+  ∃ (F : Flow p (2*π)) (d : SectionWitness F R z ι) (a l : ℝ),
+    (∀ x, d.Z x ∈ F.LaunchDomain) ∧ ConfiningCore ((1:ℝ) • target p) R z a l
+
 theorem labelled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     ∃ (p : Poly) (ι κ η : ℝ) (R z S w : ℝ → ℝ → ℝ) (a b δ N : ℝ),
       IsHarmonic p ∧ Seed.Fits p ∧ VacuumField domain (target p) ∧
@@ -64,7 +70,7 @@ theorem labelled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
       SmallInterior p ∧ (∃ θ, WidthPair p θ a) ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
       (∃ γ : ℝ, 0 < γ ∧ ι ∈ retained γ 1) ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      κ ∈ retained (2*η) 1 ∧
+      κ ∈ retained (2*η) 1 ∧ SectionData p S w κ ∧
       ∀ μ P Q H τ M : ℝ, 0 < μ → Q < P → H < Q → 0 < τ →
       ∃ L : ℝ, 0 < L ∧ M < L ∧ ∃ u t : ℝ, 0 < u ∧ u^3 < t ∧
         L^2*u^3 = μ*(P-Q) ∧ L^2*t = μ*(P-H) ∧
@@ -85,7 +91,8 @@ theorem labelled_construction (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
     K,δ,N,ε',E,g,d',r',s₀,pk,pδ,pN,pε,pE,pg,pd',pr',ps₀,F,d,ρ,pr,sub,stable,f,r,σ,c,cf,af,pf,eq,rad,ins,sg,pc,seed,out⟩ :=
     centered_return_radius ε he small
   refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,in2.1,pδ,pN,i,o,pair,cores,interior,⟨θ,width⟩,ar,
-    ⟨2*γ,by linarith only [in1.1],in1.2.2⟩,as',in2.2.2,?_⟩
+    ⟨2*γ,by linarith only [in1.1],in1.2.2⟩,as',in2.2.2,
+    ⟨F,d,b,ε,fun x => sub (self_subset_cthickening _ (mem_range_self x)),(cores 1 one_pos).outer⟩,?_⟩
   have inside (x) : d.Z x ∈ F.LaunchDomain := sub (self_subset_cthickening _ (mem_range_self x))
   obtain ⟨sgn,st,ex⟩ := exterior_side d o (cores 1 one_pos).outer inside cf pf eq rad ins
   obtain ⟨imm⟩ := o.immersed as'

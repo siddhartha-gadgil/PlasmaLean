@@ -35,7 +35,7 @@ theorem labelled_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
       (∀ L : ℝ, 0 < L → NestedCores (L • target p) R z S w a b ε) ∧
       SmallInterior p ∧ (∃ θ, WidthPair p θ a) ∧ AnalyticOnNhd ℝ (torusMap R z) univ ∧
       (∃ γ : ℝ, 0 < γ ∧ ι ∈ retained γ 1) ∧ AnalyticOnNhd ℝ (torusMap S w) univ ∧
-      κ ∈ retained (2*η) 1 ∧
+      κ ∈ retained (2*η) 1 ∧ SectionData p S w κ ∧
       (∃ (A h : ℝ → ℝ → ℝ) (ω γ : ℝ), IrrationalTorus p A h ω ∧
         AnalyticOnNhd ℝ (torusMap A h) univ ∧ 0 < γ ∧ γ ≤ 1 ∧
         ω ∈ retained (2*γ) 1 ∧ PairC1 p A h R z ω ι ∧
@@ -87,9 +87,9 @@ theorem labelled_jumps (ε : ℝ) (he : 0 < ε) (small : ε < 1) :
                   ((core A c).piecewise (L • V) (L • j.Y))) ∧
               CoerciveShells i P Q μ L j D σ ∧
               closure (core j.R j.z) \ core i.R i.z ⊆ W := by
-  obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,dioph,get⟩ :=
+  obtain ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,dioph,src,get⟩ :=
     labelled_construction ε he small
-  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,dioph,?_,?_⟩
+  refine ⟨p,ι,κ,η,R,z,S,w,a,b,δ,N,hh,hp,vac,ap,pη,pδ,pN,i,o,pair,cores,interior,width,ar,freq,ak,dioph,src,?_,?_⟩
   · obtain ⟨A,h,ω,γ,tor,an,pg,lg,ret,pa,cl,surf,strict,dis,sub,inc,fields⟩ :=
       interior.pair hh ap i (cores 1 one_pos)
     refine ⟨A,h,ω,γ,tor,an,pg,lg,ret,pa,cl,surf,strict,dis,sub,inc,?_⟩

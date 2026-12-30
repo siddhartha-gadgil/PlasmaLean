@@ -37,6 +37,7 @@ structure Basis (P : Poly) (S w : ℝ → ℝ → ℝ) (κ η : ℝ) : Prop wher
   regular : closure (core S w) ⊆ domain
   positive : 0 < η
   diophantine : ∀ j : ℕ, 0 < j → ∀ k : ℤ, η/(j:ℝ) ≤ |j*κ-k|
+  sectionData : SectionData P S w κ
 
 /-- Once the data of the inner interface are chosen, they remain fixed when
 the outer interface is brought arbitrarily close to the inner one. -/
