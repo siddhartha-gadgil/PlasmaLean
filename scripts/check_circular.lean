@@ -1432,6 +1432,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapEquality
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapUniform
 import PlasmaLean.Design.CircularMovingGraphRelResolvedUniformTen
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltLapEnvelope
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularBoxTen
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7450,3 +7451,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Common.full
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.common_box
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.envelope
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.ten_second_performance_box
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Fitted.instrumented_box
