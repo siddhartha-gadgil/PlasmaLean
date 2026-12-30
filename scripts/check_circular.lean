@@ -1493,6 +1493,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceClock
 import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerMaxwell
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceEulerTori
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLower
+import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerSharp
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7647,3 +7648,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.normalized_estimate
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.marked_approx
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.counted_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.sharp_timing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.joint_timing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.TimeBand
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.electric_uniform
