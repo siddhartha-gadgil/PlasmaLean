@@ -1670,6 +1670,7 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationLayers
 import PlasmaLean.Design.CircularMovingGraphAuditPolarCoils
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCurvature
 import PlasmaLean.Design.CircularMovingGraphAuditCollarDeformation
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPlaced
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8294,3 +8295,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.Collar.HalfOrder
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.Collar.half_order
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.LiftAudit.Collar.cost_scale
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.graphheight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.Fields.placed
