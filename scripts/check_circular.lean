@@ -1426,6 +1426,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedVariableSpatial
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRapidForceMoving
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltScaledData
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPoly
+import PlasmaLean.Design.CircularMovingGraphRelResolvedUniformScan
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7430,3 +7431,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Rapid.moving_cost
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Scales
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.Bath.Burn.Rel.Mild.Pulse.Retarded.Tilt.Poly.commute
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Run.drifting_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Run.drifting_cone
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Run.drifting_limit
