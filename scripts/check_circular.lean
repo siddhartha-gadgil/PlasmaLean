@@ -1521,6 +1521,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceShortMeasurabl
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLateFinal
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumTotal
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLateDevice
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumEdgeOpposed
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7762,3 +7763,7 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.realized_recrossing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.Recorded.delays
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Removal.DelayControl
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.opposed_edge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.edge_direction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.EdgeDirection.detect
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.Radial.patch
