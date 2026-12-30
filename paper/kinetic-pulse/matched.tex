@@ -1126,21 +1126,43 @@ $\nu_i|p|^2=\alpha_i/|p|$ to obtain \eqref{eq:diffusive}.
 \end{proof}
 
 \lead{Rapid angular diffusion.}
-Large scattering makes the right side of \eqref{eq:diffusive}
-large. The paths, however, turn more rapidly. Correcting
-for this turning gives a decreasing bound. For each fuel
-and for the electrons on either marked torus we have
-\begin{equation}\label{eq:rapid}
- \frac{\mathsf P_i^*(\text{ever reaching }\ell\pa V)}
-      {M_i(0,\ell V)}
- \le\frac{C}{\ell\sqrt{\max(1,\alpha_i)}}.
-\end{equation}
-The constant precedes the choice of all six rates. Momentum
-and time here use the numerical units of Section~\ref{sec:model}.
-Quadrupling $\alpha_i\ge1$ halves the upper bound. The actual
-number of visits, which may include many by one particle,
-need not decrease.
+The bound \eqref{eq:diffusive} grows with $\alpha_i$, whereas
+the paths turn more rapidly. We can determine the order of
+the count uniformly over all rates. Here and below use
+numerical values in metres, seconds and $\keV/c_0$.
 
+\begin{proposition}\label{prop:rapid}
+For a marked reference cell $V$ let $N_i(V)$ be the outer
+$\mathsf P_i$-measure of histories reaching $\ell\pa V$ while active, counted once
+per history, from either side and including later entries.
+There are $0<c_1\le c_2$, fixed before $w$, $\ell$ and the
+six rates, such that for the smooth pulse, on both tori and
+for all four thermal species,
+\begin{equation}\label{eq:rapid}
+ c_1\frac{\ell^2}{\sqrt{\lambda_i}}\le N_i(V)\le
+ c_2\frac{\ell^2}{\sqrt{\lambda_i}},\qquad
+ \lambda_i=\max(1,\alpha_i).
+\end{equation}
+Dividing by $M_e(0,\ell V)=n_*|V|\ell^3$ gives order
+$1/(\ell\sqrt{\lambda_i})$ even for ash, absent at launch.
+For $i=D,T,e$ put
+$Z_i=\tfrac14|\pa V|\int_0^{10}\!\int |V_i|\,\dd\mu_{i,t}\,\dd t$.
+Then
+\begin{equation}\label{eq:turnover}
+ 0<\frac{Z_i}{c_2}\sqrt{\lambda_i}
+ \le\frac{G_{i,1}^\pm}{N_i(V)}
+ \le\frac{Z_i}{c_1}\sqrt{\lambda_i}.
+\end{equation}
+\end{proposition}
+
+The last comparison follows from \eqref{eq:area}. The one-way
+flux integral stays fixed as the angular rates increase at fixed
+launch. The mass of distinct histories reaching the surface
+tends to zero as $\alpha_i\to\infty$. Equation~\eqref{eq:turnover}
+compares these two observables without assigning a crossing
+multiplicity to a history.
+
+\begin{proof}
 For $\alpha=\alpha_i\ge1$ replace $H$ by
 \[
  H=h+\ell^{-1}\omega(p)\,p\cdot\nabla h,\qquad
@@ -1172,7 +1194,83 @@ per second of occupation. Both scale as
 $O(\ell^2/\sqrt\alpha)$ because $|U_r|\le3Mr$ and the
 protected phase and source densities are independent of
 the angular rates. For $\alpha_i\le1$ use \eqref{eq:diffusive}.
-This proves \eqref{eq:rapid}.
+This proves the upper bound.
+
+\lead{Why this order is necessary.}
+Use one small patch of the torus and a smooth cutoff
+$0\le\eta(y)\le1$ supported there in the collar, equal to one
+near a point with $\nabla h\ne0$. Extend $h$ smoothly so its
+only zeros near $\supp\eta$ are on the torus. Fix
+$\lambda=\lambda_i$ and use $H$ above with $\omega=\omega_\lambda$,
+replacing $\alpha$ by $\lambda$ in the corrector alone. Then
+\[
+ |H-h|+|\cL H|\le C/(\lambda\ell).
+\]
+For $\alpha_i<1$ this uses
+$|V_i-2\nu_i\omega_1 p|\le c_0$ by convexity between rates
+zero and one. Set $a=\ell\sqrt\lambda$ and test with
+\[
+ F=\eta\big[\sin(ah)+a\cos(ah)(H-h)\big].
+\]
+Both $F$ and $\cL F$ have a common bound $B$ on active states.
+Indeed the drift of the bracket is
+\[
+ a\cos(ah)\cL H-a^2\sin(ah)(H-h)\cL h
+\]
+and $|\cL h|+|\cL\eta|=O(1/\ell)$. Angular diffusion
+does not differentiate a spatial factor.
+
+Let $\psi$ increase smoothly from zero to one on
+$[-\kappa,\kappa]$, constant elsewhere. Set $\chi=\psi(h)$.
+Both $F$ and $\chi F$ are finite sums of smooth spatial and
+momentum products. On each active interval $[b,d]$ put
+$q=\ind_{\{h(X(b)/\ell)>0\}}$. Test the martingale identity
+with $\chi F$ and subtract the identity for $F$ multiplied
+by the initial observation $q$. Since
+$\cL(\chi F)=\chi\cL F+F\cL\chi$, this gives
+\begin{equation}\label{eq:testedcontact}
+ \int F\cL\chi\,\dd\mathcal O_i
+ =\int\left(\big[(\chi-q)F\big]_b^d
+       -\int_b^d(\chi-q)\cL F\,\dd t\right)\dd\mathsf P_i
+\end{equation}
+with $\mathcal O_i$ the active phase occupation measure.
+The integrand on the right is bounded in absolute value
+by $12B$.
+Any history meeting $\supp\eta$ stays within $10c_0/\ell$
+of it in reference coordinates. For large $\ell$ a history
+there missing the torus has $h$ of constant sign, bounded
+away from zero along that path. Thus the integrand eventually
+vanishes on almost every nonvisitor as $\kappa\downarrow0$.
+The measure is finite. Apply Fatou's lemma to $12B$ minus
+this integrand to bound the limsup by $12B N_i(V)$.
+
+On the left the sine term integrates to zero by momentum
+inversion. With $n=\nabla h(y)$ the remaining integrand is
+\[
+ \frac{\eta\,\psi'(h)\cos(ah)}{\ell\sqrt\lambda}
+ \frac{|p|^4(V_i\cdot n)^2}{2\sqrt{|p|^2+\lambda^{-2}}}.
+\]
+For each fixed $\ell,\lambda$ take $\kappa$ so small that the
+cosine is at least $1/2$ on the support of $\psi'$. The last
+factor has a positive lower bound, uniform for $\lambda\ge1$,
+on a small momentum ball transverse to the patch. Such a ball
+can be chosen with positive mass for $\int_0^{10}\mu_{i,t}\,\dd t$.
+Indeed at one second all four core densities exceed $0.003n_*$.
+For ash use
+$\int_0^1(1-\e^{-3(1-t)})r(t)\,\dd t>0.003$
+by \eqref{eq:ratewindow} with $\zeta=0.01$. The phase densities
+are radial and continuous in time and momentum.
+In the patch $\dd\mathcal O_i=\ell^3\dd y\,\dd t\,\dd\mu_{i,t}$.
+On a smaller patch with $\eta=1$ the integral of
+$\psi'(h)$ in $y$ is bounded below independently of $\kappa$.
+Indeed integrate along parallel segments of fixed length
+joining two small translated balls with opposite strict signs
+of $h$. The fundamental theorem of calculus gives at least
+$1/\sup|\nabla h|$ per segment, using arc length.
+Integrate over the starting ball and use translation invariance.
+Thus the left side is at least $c\ell^2/\sqrt\lambda$ for
+some $c>0$. This proves the lower bound in \eqref{eq:rapid}.
+\end{proof}
 
 \lead{A moving electromagnetic field.}
 The detector also works where magnetic lines can change.
@@ -1181,9 +1279,7 @@ $\mathcal S$ be $[0,10]\times\ell U_r$ restricted to the
 observed plasma domain. Use the measured entry count in
 $\ell U_r$ in place of $\ell^3|U_r|N_{\rm in}$ in
 \eqref{eq:diffusive}. Replace $\ell^3|U_r|D_j$ by
-$M_j=\int_{\mathcal S}|p|^{-j}\,\dd\mathcal O_i$, where
-$\mathcal O_i$ is the phase occupation measure including
-momentum. Assume the same local support and speed bounds
+$M_j=\int_{\mathcal S}|p|^{-j}\,\dd\mathcal O_i$. Assume the same local support and speed bounds
 on entries and occupation. The only additional drift of
 $H$ is
 \[
@@ -1265,7 +1361,9 @@ bound add the rapid estimates on the two faces, including
 the field cost above. Each denominator grows as $\ell^3$.
 Each history counts once even if it touches both surfaces.
 This includes thermal helium and avoids dividing by its zero
-initial stock. The surfaces are fixed observation sets.
+initial stock. The lower bound in \eqref{eq:rapid} uses an
+isotropic collar and is asserted only on the marks.
+The pressure surfaces are fixed observation sets.
 Tangency of the evolving field there is unnecessary.
 
 \lead{Which lengths are excluded?}
@@ -1612,6 +1710,19 @@ Thus
 Two exceptions $e,f$, even in different bands, would make the
 left side zero for $b$ parallel to $e\times f$, by taking the
 cap in the narrower band.
+
+For $0<\eta<1$ the exception occurs precisely when
+$e\cdot[n\times(B_*^+-B_*^-)]=0$ on the sharp outer sheet.
+In this band only that sheet contributes to the convolution
+giving $J_0$. Conversely suppose the projection is nonzero
+at $y$ on the sheet. Centre a ball of radius $\delta=w/\Lambda$
+at $y+s n(y)$, $s\uparrow\delta$. For $\delta$ below the
+exterior rolling radius the ball meets $\overline O$ in a set
+shrinking to $y$. Its intersection with the sheet has positive
+area and the kernel is positive there. Thus the projected
+current keeps one strict sign while the smoothed indicator
+tends to zero from above. Continuity gives nonvanishing on
+an open subset of the band.
 
 On the compact set of unit pairs with $|e\cdot f|\le\rho$,
 $0\le\rho<1$, the larger of the two quantities

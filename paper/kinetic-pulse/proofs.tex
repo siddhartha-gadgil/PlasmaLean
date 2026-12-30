@@ -258,7 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/24c8c41e2cba16a510f9bc75286dbc7d346132fa/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0aa80bec1fb108e7e1dd5d51c273955d9a7e6d1f/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -562,7 +562,7 @@ For \eqref{eq:pressurecontacts} see
 \smoothproof{ResolvedVariableInterfaces}{Interface.Summary}
 and \smoothproof{ResolvedVariableAllStrengths}{Interface.all_causal}.
 
-For \eqref{eq:rapid} see
+For the upper bound in \eqref{eq:rapid} see
 \smoothproof{ResolvedRapidResidue}{Rapid.residual},
 \smoothproof{ResolvedRapidVariance}{Rapid.noise_cap}
 and \smoothproof{ResolvedRapidReady}{Rapid.ready}.
@@ -571,6 +571,26 @@ The moving-field test is
 For its application see
 \smoothproof{ResolvedVariableRapidFaces}{Rapid.pressure_faces}
 and \smoothproof{ResolvedFleetFaces}{Removal.face_prices}.
+
+For the lower bound use
+\smoothproof{ResolvedPassagePatchSurfaces}{Passage.surfaces}
+and \smoothproof{ResolvedPassageSliceLower}{Passage.slice_lower}.
+\smoothproof{ResolvedPassageProbe}{Patch.signal_bound} controls
+both the oscillating test and its drift at every rate.
+For \eqref{eq:testedcontact} use
+\smoothproof{ResolvedPassageBridge}{Passage.charge_eq} and
+\smoothproof{ResolvedPassageTarget}{Passage.visitors}.
+The population at one second in
+\smoothproof{ResolvedPassageMassAllOne}{Passage.one_second}
+gives the lower estimate in
+\smoothproof{ResolvedPassageMassAllPatch}{Patch.lower_all}.
+\smoothproof{ResolvedPassageSize}{Passage.paired}
+chooses constants before both scales.
+\smoothproof{ResolvedPassageBoth}{Paired.sharp} gives
+\smoothproof{ResolvedPassageIndicators}{Passage.Readings}
+on both tori. For the two orientations see
+\smoothproof{ResolvedPassageRatioTorus}{Passage.reference_area}
+and \smoothproof{ResolvedPassageRatioTorus}{Passage.torus_ratio}.
 
 \lead{Order of onset.}
 For every such smooth pulse,
@@ -612,34 +632,38 @@ For the exceptional direction use
 and \smoothproof{ResolvedAngularTiltPriceAxis}{Sensor.at_most_one_axis}.
 \smoothproof{ResolvedAngularTiltPricePair}{Sensor.pair_floor}
 selects a direction before all rates in each separated pair.
+For the criterion on the sharp outer sheet see
+\smoothproof{ResolvedAngularTiltPriceExact}{Sensor.trace_iff}.
 
 \lead{One smooth launch.}
-\smoothproof{ResolvedFleetRealized}{Removal.realized_all}
+For Theorem~\ref{thm:matched},
+\smoothproof{ResolvedPassageDevice}{Removal.realized_sharp}
 selects the device and stress family before the choice of
-$A_4$ in $[52000,52002]$. For Theorem~\ref{thm:matched}
-use \smoothproof{ResolvedFleetAll}{Removal.ten_second_fleet_all}
-with \smoothproof{ResolvedFleetRateSet}{Removal.Combined}
-to cover every sufficiently large size.
-Each calibration gives a threshold $L_0$ for the momentum cap.
+$A_4$ in $[52000,52002]$.
+\smoothproof{ResolvedPassageDevice}{Removal.ten_second_sharp}
+also applies to a given device with sufficiently narrow
+correction collars. In
+\smoothproof{ResolvedPassageLaunch}{Removal.SharpFamily}
+the constants in \eqref{eq:rapid} and a threshold $L_0$
+for the momentum cap depend on the calibration.
 Choose $L\ge L_0$, $F\ge\max(L,m_a+7000)$, any sufficiently
-large $w$, then the measurement tolerances. Then at every
-sufficiently large $\Lambda$ the initial profile is fixed before
-any of the six nonnegative coefficients. At each setting
-\smoothproof{ResolvedFleetData}{Removal.Fleet} gives the same
-pulse for \smoothproof{ResolvedAngularSkewLaw}{Onset.UniformElectricLaw},
-performance, preparation and heat budgets.
-\smoothproof{ResolvedFleetData}{Reach.paths} uses one set of
-four thermal laws for both tori, the surveyed balls and both
-pressure faces. This includes \eqref{eq:rapid} and
+large $w$, then the measurement tolerances. At every
+sufficiently large $\Lambda$ the initial profile and the
+zero-rate reference precede all six nonnegative coefficients.
+At each setting
+\smoothproof{ResolvedPassageResolved}{Removal.Observations}
+includes the electric law, performance, preparation and heat
+budgets of \smoothproof{ResolvedFleetData}{Removal.Fleet}.
+\smoothproof{ResolvedPassageResolved}{Observations.simultaneous}
+uses one set of four laws for both marks, the surveyed balls
+and both pressure faces. This includes \eqref{eq:rapid},
+\eqref{eq:turnover} and
 \smoothproof{ResolvedFleetPrice}{InterfacePrice.Check}
 for \eqref{eq:pressurecontacts}.
 
-\smoothproof{ResolvedAngularTiltPriceFleet}{Removal.ten_second_calibrated}
-keeps the zero-rate launch as a common reference for the
-directional bounds and relative errors. In
-\smoothproof{ResolvedAngularTiltPriceLimits}{Onset.Validity}
-the quadratic bound uses
-\smoothproof{ResolvedOnsetLinearPrice}{Onset.linearPrice}.
+\smoothproof{ResolvedPassageArea}{Onset.validity_area}
+gives \smoothproof{ResolvedAngularTiltPriceLimits}{Onset.Validity}
+relative to the common reference.
 For the sharper prefactor in \eqref{eq:pricearea} use
 \smoothproof{ResolvedOnsetLinearAreaCurrent}{Onset.area_source}
 and \smoothproof{ResolvedOnsetLinearAreaField}{Onset.electric_area}
