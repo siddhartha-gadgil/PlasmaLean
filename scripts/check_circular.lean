@@ -1663,6 +1663,8 @@ import PlasmaLean.Design.CircularMovingGraphAuditPeriodNormal
 import PlasmaLean.Design.CircularMovingGraphAuditNormalCoils
 import PlasmaLean.Design.CircularMovingGraphAuditPeriodRoom
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationIdentity
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationMaterial
+import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationBulk
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8272,3 +8274,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.TraceAudit.Data.Solution
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PeriodAudit.auxiliary
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.Fields.calibration
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.Fields.material
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.Fields.shapeerror
