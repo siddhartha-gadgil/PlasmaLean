@@ -1526,6 +1526,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumLoss
 import PlasmaLean.Design.CircularMovingGraphRelResolvedRelaxationUniformEnergy
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceBinTarget
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceWindowBalance
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumExcess
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7785,3 +7786,8 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.bounded
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.weighted_time
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.IntervalTest.balance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.EdgeDirection.excess
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.test_dense
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.flux_linear
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Tritium.FastPath.tested

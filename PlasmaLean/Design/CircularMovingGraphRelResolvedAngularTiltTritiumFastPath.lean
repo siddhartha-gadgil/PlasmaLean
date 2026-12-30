@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PlasmaLean contributors
 -/
 module
-public import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumAverage
+public import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltTritiumShort
 
 /-! # The fast-tritium limit at bounded deuterium rate -/
 
@@ -76,25 +76,25 @@ structure FastPath (α : Fin 6 → ℝ) (θ : ℝ → Fin 6 → ℝ) : Prop wher
   zero : α 2 = 0
   nonneg : ∀ t i, 0 ≤ θ t i
   same : ∀ t i, i ≠ 1 → α i = θ t i
-  fast : Tendsto (fun t => θ t 1*t^2) (𝓝[>] 0) atTop
+  fast : Tendsto (fun t => θ t 1*t) (𝓝[>] 0) atTop
 
 theorem FastPath.suppressed (f : FastPath α θ)
     (r : Measurement dc) (lim : ∀ t, Measurement (device t))
     (ca : ContDiff ℝ ∞ a) (ka : HasCompactSupport a) (E : Space) :
     Tendsto (fun t => scaledFlux (lim t) 1 a E t) (𝓝[>] 0) (𝓝 0) := by
-  obtain ⟨B,p,g⟩ := flux_suppression dc r 1 E ca ka
+  obtain ⟨σ,h,B,_,g⟩ := flux_linear dc r ca ka E
   refine squeeze_zero_norm' ?_ (by simpa using
     (f.fast.inv_tendsto_atTop.const_mul (2*B)))
-  filter_upwards [Ioc_mem_nhdsGT (show 0 < (10:ℝ) by norm_num),
+  filter_upwards [Ioc_mem_nhdsGT h.1,
     f.fast.eventually (eventually_gt_atTop (0:ℝ))] with t ht j
-  have y : 0 < θ t 1 := pos_of_mul_pos_left j (sq_nonneg _)
+  have y : 0 < θ t 1 := pos_of_mul_pos_left j ht.1.le
   have m := ht.1
   rw [scaledFlux,norm_mul,Real.norm_of_nonneg (by positivity : 0 ≤ 2/t^2)]
-  have u : θ t 1 * ‖totalFlux (lim t) 1 a E t‖ ≤ B :=
+  have u : θ t 1 * ‖totalFlux (lim t) 1 a E t‖ ≤ B*t :=
     g _ (f.nonneg t) _ (lim t) _ ⟨m.le,ht.2⟩
   field_simp
   rw [mul_comm]
-  exact u
+  rwa [mul_comm t]
 
 theorem FastPath.other (f : FastPath α θ)
     (r : Measurement dc) (lim : ∀ t, Measurement (device t))
