@@ -151,7 +151,9 @@ a return, the fraction of delays longer than $u$ seconds
 scales as $(\alpha_i u)^{-1/2}$ from $1/\alpha_i$ to a fixed
 positive time. Thus the mean delay is of order
 $1/\sqrt{\alpha_i}$ for each direction and for both combined
-(Theorem~\ref{thm:returntail}).
+(Theorem~\ref{thm:returntail}). The change of exponent in
+the moments occurs at order $1/2$, with a logarithmic factor
+there (Corollary~\ref{cor:moment}).
 The assertion selects a solution by approximation. It gives neither
 uniqueness among weak solutions nor stability of the reacting
 discharge against arbitrary perturbations. We discuss stronger
@@ -178,11 +180,13 @@ also covers partial loss of the launch current. When the
 two rates are held fixed, rapid tritium scattering can shorten
 the initial interval of agreement for a local reading to
 order $1/\alpha_T$ (Proposition~\ref{prop:tritium}).
-With tritium scattering alone, five equally spaced readings
-at this scale exclude every quartic fit at sufficiently small
-relative tolerance, for total energy and each component
-on any region containing a fixed outer band
-(Theorem~\ref{thm:five}).
+With $\alpha_D,\alpha_e$ bounded and $\alpha_T$ large,
+one of finitely many five-point tests at this scale excludes
+every quartic fit at sufficiently small relative tolerance.
+The same sampling times work for total energy and every
+component on every region containing a fixed outer band.
+The choice may depend on the rates, including arbitrarily
+large product rates (Theorem~\ref{thm:five}).
 The magnetic field still changes even without scattering
 (Theorems~\ref{thm:matcheddata}, \ref{thm:matched} and
 Corollary~\ref{cor:magnetic}).
