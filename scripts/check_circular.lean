@@ -1486,6 +1486,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageDevice
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceFrame
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceApprox
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceSample
+import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerPhase
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7627,3 +7628,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.passages
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.by_parts
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Orbit.Magnetic.Passage.Rice.avoid_grid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.phase_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.phase_uniform_approx
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.uniform_local_force
