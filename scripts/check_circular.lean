@@ -1494,6 +1494,7 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerMaxwell
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceEulerTori
 import PlasmaLean.Design.CircularMovingGraphRelResolvedPassageRiceLower
 import PlasmaLean.Design.CircularMovingGraphRelResolvedBoundaryLayerSharp
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltPriceNearby
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -7652,3 +7653,5 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.joint_timing
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.TimeBand
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.electric_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.Collar.nearby
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Sensor.Collar.probe_normal
