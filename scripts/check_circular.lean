@@ -1690,6 +1690,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve
 import PlasmaLean.Design.CircularMovingGraphAuditPressureStripSolve
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Result
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripResult
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8392,3 +8393,6 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Start.joint
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Separate.jointly
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Test.parameter_open
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.hjsolve_local
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Varies.extend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Separate.extend
