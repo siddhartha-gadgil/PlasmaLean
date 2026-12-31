@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## A rate through the launch layer and a fixed electric coefficient
+
+[The hypotheses and conclusions](circular-quantitative-relaxation.md) are recorded in N-546. [The comparison](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastCompositeActual.lean) includes the initial angular transient. [The electric coefficient](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetTiming.lean) determines the onset and [a converse](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRefit.lean) limits the duration of even a fitted quartic law.
+
 ## Five charged rates and the heat reserve from launch
 
 [The hypotheses and conclusions](circular-charged-pulse.md) are recorded in N-545. [Charged.fixed_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueJoint.lean) combines the gain and prefix accounts, arrivals and field bounds. [Charged.profitable](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueFamily.lean) verifies the launch tests. [Release.physical_quadratic](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveIncrement.lean) treats the electric transient at all rates.

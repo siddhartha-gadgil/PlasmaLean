@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-161.md",
+  "report": "2026-12-31-progress-162.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Paying for every prefix with freely streaming neutrons"
+    "headline": "Quantitative relaxation and the electric signal at fixed geometry"
   },
-  "summary": "A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
+  "summary": "At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

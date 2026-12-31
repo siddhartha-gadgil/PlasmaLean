@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
+    "section": "Evidence updated 2026-12-31 · At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Quantitative relaxation and the electric signal at fixed geometry",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-quantitative-relaxation",
+    "text": "quantitative relaxation and the electric signal at fixed geometry how quickly do charged inventories approach local burn, and what starts the electric signal? the charged distribution now has a quantitative error bound through the release layer. a second-order electric field gives positive fourth-order energy in every measured direction."
   },
   {
     "title": "Paying for every prefix with freely streaming neutrons",
@@ -9054,6 +9060,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — A rate through the launch layer and a fixed electric coefficient (N-546)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-a-rate-through-the-launch-layer-and-a-fixed-electric-coefficient-n-546",
+    "text": "31 december 2026 — a rate through the launch layer and a fixed electric coefficient (n-546) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Five charged rates and the heat reserve from launch (N-545)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-five-charged-rates-and-the-heat-reserve-from-launch-n-545",
@@ -14131,9 +14143,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
+    "section": "At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.",
     "url": "progress.html",
-    "text": "verified progress a single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. neutrons may stream freely. the launch size and charged scattering rates still have no practical upper bound."
+    "text": "verified progress at a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. the first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. the constants still depend on the launch."
+  },
+  {
+    "title": "Charged error",
+    "section": "Verified progress",
+    "url": "progress.html#charged-error",
+    "text": "charged error verified progress"
+  },
+  {
+    "title": "Fixed signal",
+    "section": "Verified progress",
+    "url": "progress.html#fixed-signal",
+    "text": "fixed signal verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Paying for every prefix with freely streaming neutrons, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#paying-for-every-prefix-with-freely-streaming-neutrons-31-december-2026",
+    "text": "paying for every prefix with freely streaming neutrons, 31 december 2026 verified progress"
   },
   {
     "title": "Heat allowance",
@@ -14146,12 +14182,6 @@
     "section": "Verified progress",
     "url": "progress.html#electric-transient",
     "text": "electric transient verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Yield and field escape at a fixed launch, 31 December 2026",

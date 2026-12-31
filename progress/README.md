@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Quantitative relaxation and the electric signal at fixed geometry](2026-12-31-progress-162.md)
+
 [31 December 2026 — Paying for every prefix with freely streaming neutrons](2026-12-31-progress-161.md)
 
 [31 December 2026 — Yield and field escape at a fixed launch](2026-12-31-progress-160.md)

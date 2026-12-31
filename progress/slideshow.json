@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-161.md",
- "status": "Paying for every prefix with freely streaming neutrons",
+ "report": "2026-12-31-progress-162.md",
+ "status": "Quantitative relaxation and the electric signal at fixed geometry",
  "slides": [
+  {
+   "id": "circular-quantitative-relaxation",
+   "eyebrow": "Kinetic evolution",
+   "title": "Quantitative relaxation and the electric signal at fixed geometry",
+   "lead": "How quickly do charged inventories approach local burn, and what starts the electric signal?",
+   "progress": "The charged distribution now has a quantitative error bound through the release layer. A second-order electric field gives positive fourth-order energy in every measured direction.",
+   "boundary": "The constants depend on the preparation. A zero-rate measurement theorem presupposes existence at that rate.",
+   "metrics": [
+    {
+     "value": "1/√A",
+     "label": "error scale for minimum charged rate A"
+    },
+    {
+     "value": "t⁴",
+     "label": "initial electric energy scale"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Charged inventories",
+     "text": "Angular averaging cancels the initial layer for radial tests.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric onset",
+     "text": "A spatial test detects the coefficient even at zero scattering.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Duration",
+     "text": "The two active rates limit the duration of any quartic fit.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Quantitative error",
+     "href": "progress.html#charged-error"
+    },
+    {
+     "label": "Measured signal",
+     "href": "progress.html#fixed-signal"
+    }
+   ]
+  },
   {
    "id": "circular-charged-pulse",
    "eyebrow": "Kinetic evolution",
