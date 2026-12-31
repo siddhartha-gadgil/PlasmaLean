@@ -22,7 +22,7 @@ open Edge
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Ω : Set E} {a : E → ℝ} {s : ℝ}
 
-def ceiling := Real.exp 1 * (Nat.factorial 30 : ℝ)
+def ceiling : ℝ := 1
 
 theorem ceiling_pos : 0 < ceiling := by unfold ceiling; positivity
 
@@ -31,14 +31,30 @@ theorem cold_bound (h : s ∈ Icc (0:ℝ) 1) :
   rcases h.1.eq_or_lt with e|p
   · rw [← e,zero_div]
     exact ceiling_pos.le
-  have r := slow_range h
-  have a := Real.pow_div_factorial_le_exp (1 - Real.log s)
-    ((zero_le_one.trans r.1).trans r.2) 30
-  rw [Real.exp_sub,Real.exp_log p] at a
-  have t := (div_le_div_iff₀ (by positivity) p).mp a
-  rw [cold,← pow_mul, inv_pow,div_inv_eq_mul,mul_comm]
-  exact (mul_le_mul_of_nonneg_right
-    (pow_le_pow_left₀ (zero_le_one.trans r.1) r.2 30) p.le).trans t
+  have b := zero_lt_one.trans_le (slow_range h).1
+  have e : Real.log (slow s ^ 30 * s) ≤ 0 := by
+    rw [Real.log_mul (pow_pos b 30).ne' p.ne',Real.log_pow]
+    push_cast
+    have k : switch s ≤ 1 := sub_le_self _ (Real.smoothTransition.nonneg _)
+    have m := mul_le_mul_of_nonpos_right k (Real.log_nonpos h.1 h.2)
+    refine (add_le_add_left (mul_le_mul_of_nonneg_left
+      (Real.log_le_sub_one_of_pos b) (by norm_num : (0:ℝ) ≤ 30)) _).trans ?_
+    unfold slow
+    linarith only [m]
+  rw [cold,← pow_mul,inv_pow,div_inv_eq_mul,mul_comm]
+  exact (Real.log_nonpos_iff (by positivity : 0 ≤ slow s ^ 30 * s)).mp e
+
+/-- The density factor is at most the three-fifths power of
+the local gas fraction. -/
+theorem cold_density (h : s ∈ Icc (0:ℝ) 1) : (s / cold s ^ 2) ^ 5 ≤ s ^ 3 := by
+  have k : s / cold s ^ 5 ≤ 1 := cold_bound h
+  have p := h.1
+  have l := (cold_range h).1
+  have e : 0 ≤ s / cold s ^ 5 := by positivity
+  calc
+    _ = s ^ 3 * (s / cold s ^ 5) ^ 2 := by ring
+    _ ≤ _ := mul_le_of_le_one_right (by positivity) (pow_le_one₀ e k)
+
 
 theorem cold_cap {P H : ℝ} (h : s ∈ Icc (0:ℝ) 1) (c : 0 ≤ H) (e : P ≤ H*s) :
     P / cold s ^ 5 ≤ H * ceiling := by
@@ -46,10 +62,10 @@ theorem cold_cap {P H : ℝ} (h : s ∈ Icc (0:ℝ) 1) (c : 0 ≤ H) (e : P ≤ 
   rw [mul_div_assoc]
   exact mul_le_mul_of_nonneg_left (cold_bound h) c
 
-theorem log_slow (h : s ∈ Ioc (0:ℝ) 1) : -Real.log s ≤ 4 * slow s := by
+theorem log_slow (h : s ∈ Ioc (0:ℝ) 1) : -Real.log s ≤ 30 * slow s := by
   have t := (slow_range (Ioc_subset_Icc_self h)).1
   rcases le_total s (1/4) with a|a
-  · have b : slow s = 1 - Real.log s := by
+  · have b : slow s = 1 - 1 / 30 * Real.log s := by
       simp [slow,switch,Real.smoothTransition.zero_of_nonpos (show 4*s-1 ≤ 0 by linarith)]
     linarith
   have b := Real.log_le_log (by norm_num) a

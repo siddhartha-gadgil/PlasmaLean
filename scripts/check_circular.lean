@@ -1917,6 +1917,12 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalWidthMoment
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalWidthRadii
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionBand
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastWaveJetForecastLaw
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastColdTwenty
+import PlasmaLean.Design.CircularMovingGraphRelMatchedVirialSI
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastFreezeExterior
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastFreezeFuelPaid
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastColdCapIntegral
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalWidthGateExterior
 import Lean.Util.CollectAxioms
 
 /-! Audit all declarations from the circular construction and imported project modules, including definitions and generated
@@ -8919,3 +8925,45 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Wave.Release.Moment.retainedLoss_cont
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Wave.Release.Moment.positive_overlap
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Wave.Release.Moment.retainedLoss_pos
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.gain
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.strict_lower
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.decomposition
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.margin
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.relative
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.actual
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.tempered_eq
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.PatchControl.universal
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.Fixed.absolute_sharp
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.Fixed.two_mm
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.CurrentPrice.two_mm
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.Cap.Geometry.gradient_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.number_squeeze
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.cooling_increase
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.temper_gate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.exterior_fraction
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.exterior_quiet
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.full_fuel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.gate_eventually
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Quiet.frozen
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.quiet_rate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.discount_paid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.exterior_paid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.fuel_decrease
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.fuel_paid
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.winding_cancel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.strict_mixing
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.surplus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.quarter
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Virial.edge_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.Fixed.at_price
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.Fixed.absolute
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.universal_current
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.CurrentPrice.sign
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.charge_gate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.pressure_cap
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.transition_cost
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.exterior_half
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Width.fuel_bound
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.quiet_budget
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.Controlled.fuel_invoice
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.Charged.FuelLimit.ceiling

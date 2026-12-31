@@ -37,11 +37,11 @@ theorem inv_scale_tail (h : s ∈ Ioc (0:ℝ) 1) :
 
 theorem cold_suppression (h : s ∈ Ioc (0:ℝ) 1) (m : t ∈ Ioc (0:ℝ) 1)
     (a : 0 < A) (u : t ≤ A * tail s) :
-    cold t ≤ (2*(A+4)) ^ 6 * s^6 := by
+    cold t ≤ (2*(A+30)) ^ 6 * s^6 := by
   have e := Real.log_le_log m.1 u
   rw [Real.log_mul a.ne' (tail_pos s).ne',tail,Real.log_exp] at e
   have b := (slow_range (Ioc_subset_Icc_self m)).1
-  have r : (s*(2-s))⁻¹ ≤ (A+4)*slow t := by
+  have r : (s*(2-s))⁻¹ ≤ (A+30)*slow t := by
     nlinarith [log_slow m,Real.log_le_sub_one_of_pos a]
   rw [cold,← mul_pow]
   apply pow_le_pow_left₀ (inv_nonneg.mpr (zero_le_one.trans b))

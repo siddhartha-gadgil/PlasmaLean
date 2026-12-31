@@ -61,18 +61,6 @@ theorem scale_of_cold (c : 40.5 ≤ C)
   rw [← Real.exp_add,show (3.1:ℝ) + -(3.1-Real.log θ) = Real.log θ from by ring,
     Real.exp_log t.1]
 
-theorem scale_cold : Scale cold 40.5 := by
-  apply scale_of_cold le_rfl cold_range
-  intro θ p a
-  have l := Real.log_nonpos p.le (show θ ≤ 1 from by linarith)
-  have h : 1 ≤ 1 - Real.log θ := by linarith
-  have i := one_le_pow₀ h (n:=2)
-  have w : 3.1 - Real.log θ ≤ 4.5 * (1-Real.log θ)^3 := by
-    linarith only [l,mul_le_mul_of_nonneg_right i (show 0 ≤ 1-Real.log θ from by linarith)]
-  have s := pow_le_pow_left₀ (by linarith) w 2
-  rw [cold_low a,inv_pow,inv_mul_le_iff₀ (by positivity)]
-  linarith only [s]
-
 theorem Scale.gradient (h : Scale g C) {O : Set Space}
     (b : Bornology.IsBounded O) (p : 0 < r) {z : Space}
     (t : θ ∈ Icc (0:ℝ) 1) (m : fraction r O z ≤ θ) :

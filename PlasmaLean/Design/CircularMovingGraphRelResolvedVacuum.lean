@@ -64,11 +64,11 @@ theorem cold_cont {s : ℕ → ℝ} {t : ℝ} (pos : 0 < t)
     Tendsto (fun n => cold (s n)) atTop (𝓝 (cold t)) := by
   have c := (smooth_switch.continuous.tendsto t).comp lim
   have j := (Real.continuousAt_log pos.ne').tendsto.comp lim
-  have p : 1 - switch t * Real.log t ≠ 0 := by
+  have p : 1 - (1 / 30 * switch t) * Real.log t ≠ 0 := by
     rcases le_total t 1 with g|g
     · exact (zero_lt_one.trans_le (slow_range ⟨pos.le,g⟩).1).ne'
     simp [switch,Real.smoothTransition.one_of_one_le (show 1 ≤ 4*t-1 by linarith)]
-  exact ((tendsto_const_nhds.sub (c.mul j)).inv₀ p).pow 6
+  exact ((tendsto_const_nhds.sub ((tendsto_const_nhds.mul c).mul j)).inv₀ p).pow 6
 
 end Resolved
 end Matched

@@ -30,7 +30,7 @@ def CurrentBound (A B w t j : ℝ) : Prop :=
   w * j ≤ B * t ∨ ∃ s ∈ Ioc (0:ℝ) 1,
     A * s ^ 6 * tail s ≤ t ∧ t ≤ B * tail s ∧ w * j ≤ B * tail s
 
-def gain (A B : ℝ) := B + (2*(B+4))^6 * B / A
+def gain (A B : ℝ) := B + (2*(B+30))^6 * B / A
 
 theorem current_control (h : t ∈ Icc (0:ℝ) 1) (a : 0 < A) (b : 0 < B)
     (e : CurrentBound A B w t j) :
@@ -49,7 +49,7 @@ theorem current_control (h : t ∈ Icc (0:ℝ) 1) (a : 0 < A) (b : 0 < B)
   apply (mul_le_mul_of_nonneg_left z (cold_range h).1.le).trans
   apply (mul_le_mul_of_nonneg_right u (mul_pos b (tail_pos s)).le).trans
   apply le_trans _ (mul_le_mul_of_nonneg_left l (by positivity :
-    0 ≤ (2 * (B + 4)) ^ 6 * B / A))
+    0 ≤ (2 * (B + 30)) ^ 6 * B / A))
   field_simp
   exact le_rfl
 

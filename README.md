@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Smoothing costs and a density test for the heating budget](notes/theory/circular-smoothing-costs.md) (31 December).** An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.
+
 **[A sufficient physical width and the electromagnetic energy change](notes/theory/circular-sufficient-width.md) (31 December).** At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.
 
 **[Magnetic self-energy and the minimum physical length](notes/theory/circular-magnetic-energy.md) (31 December).** The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.

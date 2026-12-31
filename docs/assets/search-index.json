@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.",
+    "section": "Evidence updated 2026-12-31 · An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Smoothing costs and a density test for the heating budget",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-smoothing-costs",
+    "text": "smoothing costs and a density test for the heating budget how much plasma does a thick current layer add? the launch can carry the current with a uniform sufficient smoothing radius. we now have a lower bound on the number of extra electrons."
   },
   {
     "title": "A sufficient physical width and the electromagnetic energy change",
@@ -9102,6 +9108,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — A revised launch and its inventory cost (N-554)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-a-revised-launch-and-its-inventory-cost-n-554",
+    "text": "31 december 2026 — a revised launch and its inventory cost (n-554) implementation plan"
+  },
+  {
     "title": "31 December 2026 — A physical upper width and the combined field energy (N-553)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-a-physical-upper-width-and-the-combined-field-energy-n-553",
@@ -14227,9 +14239,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.",
+    "section": "An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.",
     "url": "progress.html",
-    "text": "verified progress at vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. the admissible relative widths are still unquantified. at release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures."
+    "text": "verified progress an 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. the pressure increment equals one sixth of the self-field squared norm lost by smoothing. the density test removes a dilute exterior from the leading reserve budget."
+  },
+  {
+    "title": "Smoothing and inventory",
+    "section": "Verified progress",
+    "url": "progress.html#smoothing-and-inventory",
+    "text": "smoothing and inventory verified progress"
+  },
+  {
+    "title": "Heating test",
+    "section": "Verified progress",
+    "url": "progress.html#heating-test",
+    "text": "heating test verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "A sufficient physical width and the electromagnetic energy change, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#a-sufficient-physical-width-and-the-electromagnetic-energy-change-31-december-2026",
+    "text": "a sufficient physical width and the electromagnetic energy change, 31 december 2026 verified progress"
   },
   {
     "title": "Physical width",
@@ -14242,12 +14278,6 @@
     "section": "Verified progress",
     "url": "progress.html#combined-energy",
     "text": "combined energy verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Magnetic self-energy and the minimum physical length, 31 December 2026",

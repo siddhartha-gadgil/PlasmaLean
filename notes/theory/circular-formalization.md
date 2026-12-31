@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## A revised launch and its inventory cost
+
+[The hypotheses and conclusions](circular-smoothing-costs.md) are recorded in N-554. [Width.Fixed.absolute_sharp](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastColdSI.lean) controls the current. [Virial.margin](../../PlasmaLean/Design/CircularMovingGraphRelMatchedVirialRelative.lean) measures the cost. [Width.gate_eventually](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthGateExterior.lean) and [Controlled.fuel_paid](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastFreezeFuelPaid.lean) improve the collar estimate.
+
 ## A physical upper width and the combined field energy
 
 [The hypotheses and conclusions](circular-sufficient-width.md) are recorded in N-553. [Width.bounded_radii](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthRadii.lean) gives the sufficient length. [Release.selfEnergy_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionTotal.lean) gives the electromagnetic comparison. [Release.forecast_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetForecastLaw.lean) gives a common interval.

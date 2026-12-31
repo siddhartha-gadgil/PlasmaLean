@@ -37,15 +37,15 @@ variable {τ β c w Λ L M e : ℝ} {v : Device τ β}
 
 open InnerProductSpace Mollifier.Residual
 
-/-- A scalar comparison only. A preparation using this scale also needs
-the launch and continuation arguments for the changed cooling law. -/
+/-- Alternate notation for the tempered scale of the matched launch. -/
 def tempered (θ : ℝ) := (1 - Matched.switch θ * Real.log θ / 30)⁻¹ ^ 6
 
 theorem temper_range {θ : ℝ} (e : θ ∈ Icc (0:ℝ) 1) :
     1 - Matched.switch θ * Real.log θ / 30 ∈ Icc 1 (1 - Real.log θ / 30) := by
-  have h := slow_range e
-  unfold slow at h
-  constructor <;> linarith [h.1,h.2]
+  have b := Real.log_nonpos e.1 e.2
+  have p : 0 ≤ Matched.switch θ := sub_nonneg.mpr (Real.smoothTransition.le_one _)
+  have q : Matched.switch θ ≤ 1 := sub_le_self _ (Real.smoothTransition.nonneg _)
+  constructor <;> linarith [mul_nonpos_of_nonneg_of_nonpos p b,mul_le_mul_of_nonpos_right q b]
 
 theorem temper_bounds {θ : ℝ} (e : θ ∈ Icc (0:ℝ) 1) :
     tempered θ ∈ Ioc (0:ℝ) 1 := by
@@ -71,6 +71,13 @@ theorem scale_tempered : Scale tempered 61.2 := by
       Real.smoothTransition.zero_of_nonpos (show 4*θ-1 ≤ 0 from by linarith)]
   rw [j,inv_pow,inv_mul_le_iff₀ (by positivity)]
   linarith only [s,pow_nonneg g.le 6]
+
+theorem tempered_eq : tempered = cold := by
+  funext θ
+  unfold tempered cold slow
+  ring
+
+theorem scale_cold : Scale cold 61.2 := tempered_eq ▸ scale_tempered
 
 /-- The scalar factor entering a phase-space cap costs at most one. -/
 theorem temper_cap {θ : ℝ} (e : θ ∈ Icc (0:ℝ) 1) : θ / (tempered θ)^5 ≤ 1 := by

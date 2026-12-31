@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-169.md",
- "status": "A sufficient physical width and the electromagnetic energy change",
+ "report": "2026-12-31-progress-170.md",
+ "status": "Smoothing costs and a density test for the heating budget",
  "slides": [
+  {
+   "id": "circular-smoothing-costs",
+   "eyebrow": "Kinetic evolution",
+   "title": "Smoothing costs and a density test for the heating budget",
+   "lead": "How much plasma does a thick current layer add?",
+   "progress": "The launch can carry the current with a uniform sufficient smoothing radius. We now have a lower bound on the number of extra electrons.",
+   "boundary": "Relative widths still have to fit the device. The sharper heating estimate is conditional on density and the large charged scattering coefficients.",
+   "metrics": [
+    {
+     "value": "85.3 mm",
+     "label": "sufficient sharp smoothing radius at small relative width"
+    },
+    {
+     "value": "0.6",
+     "label": "normalized electron density threshold for inactive local burn"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Launch",
+     "text": "A factor of 1/30 in the cooling profile bounds the largest edge weight by one.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Energy",
+     "text": "The corrected pressure integral rises by one sixth of the decrease in the squared magnetic self-field norm.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Heating",
+     "text": "The local model stays inactive on a dilute set. The coupled model has a finite-rate error there.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Smoothing and inventory",
+     "href": "progress.html#smoothing-and-inventory"
+    },
+    {
+     "label": "Heating test",
+     "href": "progress.html#heating-test"
+    }
+   ]
+  },
   {
    "id": "circular-sufficient-width",
    "eyebrow": "Kinetic evolution",

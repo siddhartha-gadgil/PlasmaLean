@@ -75,7 +75,8 @@ theorem ice_pos {t : ℝ} (q : t ∈ Ioc (0:ℝ) 1) : 0 < ice t := by
 theorem ice_smooth {t : ℝ} (q : t ∈ Ioc (0:ℝ) 1) : ContDiffAt ℝ ∞ ice t := by
   apply ContDiffAt.congr_of_eventuallyEq _ (ice_agrees q.1)
   have a : ContDiffAt ℝ ∞ slow t :=
-    contDiffAt_const.sub (smooth_switch.contDiffAt.mul (contDiffAt_id.log q.1.ne'))
+    contDiffAt_const.sub ((contDiffAt_const.mul smooth_switch.contDiffAt).mul
+      (contDiffAt_id.log q.1.ne'))
   have p := zero_lt_one.trans_le (slow_range (Ioc_subset_Icc_self q)).1
   exact (a.inv p.ne').pow 6
 
@@ -97,11 +98,11 @@ theorem ice_cont : ContinuousOn ice (Icc (0:ℝ) 1) := by
 
 theorem log_slope :
     Tendsto (fun t => t * deriv ice t / ice t) (𝓝[>] 0) (𝓝 0) := by
-  apply (show Tendsto (fun t : ℝ => 6 * (1-Real.log t)⁻¹) (𝓝[>] 0) (𝓝 0)
-    from by simpa using Velocity.inverse_zero.const_mul 6).congr'
+  apply (show Tendsto (fun t : ℝ => 1 / 5 * (1 - 1 / 30 * Real.log t)⁻¹) (𝓝[>] 0) (𝓝 0)
+    from by simpa using Velocity.inverse_zero.const_mul ((5:ℝ)⁻¹)).congr'
   filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ) < 1/4)] with t h
-  have p : 0 < 1 - Real.log t := sub_pos.mpr
-    ((Real.log_nonpos h.1.le (h.2.le.trans (by norm_num))).trans_lt one_pos)
+  have p : 0 < 1 - 1 / 30 * Real.log t := sub_pos.mpr
+    (by linarith only [Real.log_nonpos h.1.le (h.2.le.trans (by norm_num))])
   rw [(ice_agrees h.1).deriv_eq,(Velocity.scale_derivative h).deriv,
     ice_pos_eq h.1,cold_low h.2.le]
   have q := h.1
