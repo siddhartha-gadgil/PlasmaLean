@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Arrival energy and all six angular clocks
+
+[The hypotheses and conclusions](circular-first-contact-energy.md) are recorded in N-542. [WallPhysical.Observed.joules](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalJoules.lean) gives a quadratic bound for kinetic energy at a closed target. [Spectrum.energy](../../PlasmaLean/Design/CircularMovingGraphRelResolvedAngularTiltExposureSpectrumEnergy.lean) covers all rates at short times. The field and cone estimates for fixed scale are separate from the measured pulse theorem.
+
 ## Thermal records and electric fits on one measured pulse
 
 [The estimates and hypotheses](circular-thermal-arrivals.md) are recorded in N-541. [WallPhysical.realized](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRealized.lean) and [WallPhysical.Installed.joint](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalJoint.lean) combine the path-contact and momentum analysis with the duration and accuracy estimates for the electric signal. The proof provides one measured evolution for each rate choice. The all-space path laws can differ from the original survey laws. The contact gap is free after launch. The launch itself still uses the large-size construction.

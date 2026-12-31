@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-157.md",
+  "report": "2026-12-31-progress-158.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Thermal arrivals and electric measurements"
+    "headline": "First-contact energy and the six angular exposures"
   },
-  "summary": "One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
+  "summary": "For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

@@ -1843,6 +1843,12 @@ import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltRefitCoefficie
 import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltRefitImprovement
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalSquare
 import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalRealized
+import PlasmaLean.Design.CircularMovingGraphRelResolvedAngularTiltExposureSpectrumEnergy
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastExterior
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalDecay
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallFiniteBudget
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalFastScan
+import PlasmaLean.Design.CircularMovingGraphRelResolvedWallPhysicalJoules
 import Lean.Util.CollectAxioms
 
 /-! Audit all declarations from the circular construction and imported project modules, including definitions and generated
@@ -8445,3 +8451,25 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Observed.small
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.observe
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.install
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Spectrum.all_rates
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Spectrum.energy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallDiffusion.quadratic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Observed.decay
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.exterior
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.fixed_uniform
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Spectrum.subsequence
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Onset.Exposure.Spectrum.Path.current_limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.absorb_dipoles
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Fast.entropy_deriv
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Global.quadratic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallDiffusion.square_charge
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.fixed_free
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.fixed_all
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Observed.joules
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallArrival.first_meas
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.Run.rapid_scan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallPhysical.Observed.carried
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallArrival.visitors_meas
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallArrival.measurable_firstEnergy
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallArrival.path_support
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.Matched.Resolved.WallArrival.specific_le

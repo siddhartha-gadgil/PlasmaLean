@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-157.md",
- "status": "Thermal arrivals and electric measurements",
+ "report": "2026-12-31-progress-158.md",
+ "status": "First-contact energy and the six angular exposures",
  "slides": [
+  {
+   "id": "circular-first-contact-energy",
+   "eyebrow": "Kinetic evolution",
+   "title": "First-contact energy and the six angular exposures",
+   "lead": "How much kinetic energy arrives at the first contact?",
+   "progress": "Each thermal history contributes its kinetic energy on first touching the target, even at tangency. The bound falls as the inverse square of the common scattering floor.",
+   "boundary": "The material response and the attainable scattering range remain open.",
+   "metrics": [
+    {
+     "value": "6",
+     "label": "independent rate parameters"
+    },
+    {
+     "value": "4",
+     "label": "thermal species"
+    }
+   ],
+   "cards": [
+    {
+     "title": "At contact",
+     "text": "The time and kinetic energy are measurable, including for records born at the target.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "In the bulk",
+     "text": "A squared force estimate and local electron balance control incoming records.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric signal",
+     "text": "A short-time model covers every nonnegative choice of angular coefficients.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Kinetic energy",
+     "href": "progress.html#energy-on-arrival"
+    },
+    {
+     "label": "Initial layers",
+     "href": "progress.html#independent-exposures"
+    }
+   ]
+  },
   {
    "id": "thermal-arrivals",
    "eyebrow": "Kinetic evolution",

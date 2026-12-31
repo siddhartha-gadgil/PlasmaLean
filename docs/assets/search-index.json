@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
+    "section": "Evidence updated 2026-12-31 · For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "First-contact energy and the six angular exposures",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-first-contact-energy",
+    "text": "first-contact energy and the six angular exposures how much kinetic energy arrives at the first contact? each thermal history contributes its kinetic energy on first touching the target, even at tangency. the bound falls as the inverse square of the common scattering floor."
   },
   {
     "title": "Thermal arrivals and electric measurements",
@@ -9030,6 +9036,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Arrival energy and all six angular clocks (N-542)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-arrival-energy-and-all-six-angular-clocks-n-542",
+    "text": "31 december 2026 — arrival energy and all six angular clocks (n-542) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Thermal arrivals and electric fits (N-541)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-thermal-arrivals-and-electric-fits-n-541",
@@ -14083,9 +14095,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
+    "section": "For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.",
     "url": "progress.html",
-    "text": "verified progress one measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. the result allows arbitrarily large thermal scattering rates."
+    "text": "verified progress for a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. a single short-time electric formula covers all six scattering rates. the launch is still large."
+  },
+  {
+    "title": "Energy on arrival",
+    "section": "Verified progress",
+    "url": "progress.html#energy-on-arrival",
+    "text": "energy on arrival verified progress"
+  },
+  {
+    "title": "Independent exposures",
+    "section": "Verified progress",
+    "url": "progress.html#independent-exposures",
+    "text": "independent exposures verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Thermal arrivals and electric measurements, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#thermal-arrivals-and-electric-measurements-31-december-2026",
+    "text": "thermal arrivals and electric measurements, 31 december 2026 verified progress"
   },
   {
     "title": "How many thermal records reach a target?",
@@ -14104,12 +14140,6 @@
     "section": "Verified progress",
     "url": "progress.html#what-is-still-open",
     "text": "what is still open? verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Moving tori and thin vessels, 31 December 2026",

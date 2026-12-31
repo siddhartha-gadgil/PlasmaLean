@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — First-contact energy and the six angular exposures](2026-12-31-progress-158.md)
+
 [31 December 2026 — Thermal arrivals and electric measurements](2026-12-31-progress-157.md)
 
 [31 December 2026 — Moving tori and thin vessels](2026-12-31-progress-156.md)

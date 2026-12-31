@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[First-contact energy and the six angular exposures](notes/theory/circular-first-contact-energy.md) (31 December).** For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.
+
 **[Thermal arrivals and electric measurements](notes/theory/circular-thermal-arrivals.md) (31 December).** On one measured pulse the number of thermal records reaching a target at any positive launch gap can be made arbitrarily small per initial electron by increasing angular scattering. The same choice shortens the time over which a quartic fits the electric energy. The large launch scale and unbounded scattering strengths still limit the physical conclusion.
 
 **[Moving tori and thin vessels](notes/audit/2026-12-31-finite-coils-winding-wall.md) (31 December).** The straight labels on every intermediate magnetic torus have poloidal winding numbers $(1,0)$. For the same reference faces, one wall estimate holds for every sufficiently small positive offset. The corrected equilibrium and linear evolution use the selected vessel.
