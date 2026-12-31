@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-163.md",
- "status": "One charged rate threshold for thermal contact, burn and radiation",
+ "report": "2026-12-31-progress-164.md",
+ "status": "Thermal displacement and first visits to internal surfaces",
  "slides": [
+  {
+   "id": "circular-thermal-displacement",
+   "eyebrow": "Kinetic evolution",
+   "title": "Thermal displacement and first visits to internal surfaces",
+   "lead": "How many thermal paths can reach a surface inside the burning region?",
+   "progress": "Following each particle from its own entry gives an exponential displacement bound. Summing by starting distance controls first visits even at zero gap from the gas.",
+   "boundary": "The estimate counts a path once. The scattering rates remain free, and the preparation may be large.",
+   "metrics": [
+    {
+     "value": "4",
+     "label": "thermal species tracked from birth"
+    },
+    {
+     "value": "1/√A",
+     "label": "visit bound for minimum charged rate A"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Internal surfaces",
+     "text": "A linear volume bound for thin neighbourhoods is enough.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Births",
+     "text": "The estimate follows particles created during the pulse too.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Neutrons",
+     "text": "Free flight transports the neutron birth spectrum throughout the pulse.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Path estimate",
+     "href": "progress.html#from-entry"
+    },
+    {
+     "label": "Internal visits",
+     "href": "progress.html#internal-visits"
+    }
+   ]
+  },
   {
    "id": "circular-quantitative-pulse",
    "eyebrow": "Kinetic evolution",

@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Internal first visits and freely streaming neutrons
+
+[The hypotheses and conclusions](circular-thermal-displacement.md) are recorded in N-548. [Shift.quantitative_transport](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftJoint.lean) and [Shift.four_surfaces](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftFour.lean) give the internal and external bounds. [Ballistic.duhamel](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronExact.lean) identifies the free neutron population. [Release.four_clock](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetFourClock.lean) removes two rates from the timing test.
+
 ## Gaussian thermal tails on a single measured pulse
 
 [The hypotheses and conclusions](circular-quantitative-pulse.md) are recorded in N-547. [Charged.quantitative_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueScale.lean) gives the joint threshold. [Release.universal_clock](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRange.lean) gives simultaneous electric timing. [Inventory.billed](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastInventoryWeighted.lean) sharpens the heat estimate on a fixed cut.

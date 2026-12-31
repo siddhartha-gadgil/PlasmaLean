@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Thermal displacement and first visits to internal surfaces](2026-12-31-progress-164.md)
+
 [31 December 2026 — One charged rate threshold for thermal contact, burn and radiation](2026-12-31-progress-163.md)
 
 [31 December 2026 — Quantitative relaxation and the electric signal at fixed geometry](2026-12-31-progress-162.md)
