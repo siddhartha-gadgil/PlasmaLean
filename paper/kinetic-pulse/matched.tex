@@ -1022,10 +1022,17 @@ by approximation for these data satisfies
  &\le C\xi &&(\xi\le t\le10).
  \label{eq:fixedlimit}
 \end{align}
-The norms are over the whole phase space. The source estimate
-includes neutron births. If also $\alpha_n\ge H/\xi^2$ one
-can remove $\Pi_c$ in both formulas. Otherwise we make no
-claim of convergence of the neutron density to $Y_n$.
+The norms are over the whole phase space. If also
+$\alpha_n\ge H/\xi^2$ one can remove $\Pi_c$ in both formulas.
+For freely streaming neutrons ($\alpha_n=0$), define
+\begin{equation}\label{eq:neutronflight}
+ \mathcal T Z(t,x,p)=\int_0^t Z_n(s,x-(t-s)v_n(p),p)\,\dd s .
+\end{equation}
+Then $f_n(t)=\mathcal T\cC(f)(t)$ and
+$\|f_n(t)-\mathcal T\cC(Y)(t)\|_2\le 10.5 C\xi$
+for $0\le t\le10$, increasing $C$ if necessary.
+Thus even here the radial solution predicts the neutron
+cloud, with transport applied to the birth spectrum.
 
 For every charged species and every square-integrable
 radial weight $a$ on the momentum ball $B_L$,
@@ -1187,10 +1194,26 @@ $Y$ with $P f^0$ separately by Lipschitz continuity. For $t\ge r$
 compare $f$ with $Y$ and $g_\alpha$ with $P f^0$. This gives
 \eqref{eq:fixedsource} without linearizing the source.
 Deposition vanishes on both angular launch profiles since
-neither contains fast helium. Finally,
-$g_{\alpha,i}-P f_i^0$ has zero angular average. Pairing
-\eqref{eq:fixedcomposite} with $a$ in momentum therefore
-gives \eqref{eq:fixedradial} even at launch.
+neither contains fast helium. The zero angular mean of
+$g_{\alpha,i}-P f_i^0$ gives \eqref{eq:fixedradial} directly.
+
+\lead{Neutron flight.}
+Take $H\ge L^3$. Every nonconstant charged launch harmonic
+decays at least as fast as $\exp(-2t/\xi^2)$. By
+\eqref{eq:fixedcomposite} and the source bound,
+\[
+ \|\cC(f(t))-\cC(Y(t))\|_2\le C(\xi+\e^{-2t/\xi^2}).
+\]
+For arbitrary neutron scattering its time integral up to any
+$t\le10$ is at most $10.5 C\xi$, and the integral of its
+square is at most $21(C\xi)^2$. If $\alpha_n=0$, test the
+neutron equation at time $s$ against
+$\psi(x+(t-s)v_n(p),p)$ for smooth compact $\psi$.
+The transport terms cancel and there are no neutrons at
+launch. Changing variables gives \eqref{eq:neutronflight}
+with the actual source by density of the tests. Each spatial
+translation at fixed $p$ preserves the norm, so the integrated
+source error bounds the error in the cloud.
 \end{proof}
 
 \begin{corollary}[Output and heat at fixed size]\label{cor:fixedyield}
@@ -1260,8 +1283,9 @@ Theorem~\ref{thm:matched}. For the reserve apply
 the comparison power is zero.
 
 \lead{Paying for the collar.}
-For each fixed measurable $D$ of finite volume we claim that,
-uniformly in $0\le t\le10$ at sufficiently high rates,
+For any fixed measurable $D$ of finite volume there is $H_D$
+such that $\alpha_i\ge H_D/\epsilon^2$ for $i\in\mathcal I_c$,
+$0<\epsilon\le1$, suffices for all $0\le t\le10$ in
 \begin{equation}\label{eq:birthdebit}
  \mathcal A_D(t)\le n_*\int_0^t\int_D\theta Y_{\rm birth}\,\dd X\,\dd s
              +\epsilon t\le3900\mathcal N_D(t)+\epsilon t.
@@ -1272,28 +1296,33 @@ For the first, let $B(t)$ be the fast kinetic inventory in
 $D$ for the radial solution, in keV. It is nonnegative and
 continuous, with $B(0)=0$. Testing the radial equation by
 $K_F$ on the momentum support gives $B'$ equal to birth power
-less deposition by \eqref{eq:account}. On each fixed $[s,10]$,
-$s>0$, the two actual powers integrated over $D$ converge
-uniformly to these limiting powers by \eqref{eq:fixedsource}.
-Near zero \eqref{eq:openingspin} gives
-$\mathcal A_D(t)\le C_Dt^2$ since $g_{\alpha,F}=0$.
-Choose $T>0$ with $C_DT<\epsilon/3$, then $0<s<T$ with
-$B(s)<\epsilon T/3$. For $t\le T$ the early bound suffices.
-For $t>T$ integrate from $s$ to $t$ with power error below
-$\epsilon/3$ and discard $-B(t)$.
+less deposition by \eqref{eq:account}. On the active gate
+$n_D+n_T\le4$, so
+$\theta R\le0.01\cdot16.9\,n_D n_T\le0.676$ by \eqref{eq:event}.
+Thus $-3B\le B'\le2636.4n_*|D|$, since conversion removes
+at most three times the inventory per second. For $0<s\le t$
+this gives
+\[
+ B(s)-B(t)\le(1-\e^{-3(t-s)})B(s)
+           \le3(t-s)\,2636.4n_*|D|s .
+\]
+Take rates at least $H/s^2$. For $t\le s$ the actual
+$\mathcal A_D(t)$ is $O_D(t^2)$ by \eqref{eq:openingspin}
+since $g_{\alpha,F}=0$. For $t>s$ integrate the difference
+of actual powers from $s$ to $t$ using \eqref{eq:fixedsource}.
+The excess of deposition over births is bounded by
+$B(s)-B(t)+O_D(s^2+s(t-s))$ including startup. In both
+cases the error is $O_D(st)$. Take $s$ a sufficiently
+small fixed multiple of $\epsilon$.
 
-On the active gate $n_D+n_T\le4$, so
-$\theta R\le0.01\cdot16.9\,n_D n_T\le0.676$ by
-\eqref{eq:event}. Apply \eqref{eq:birthdebit} separately to
+Apply \eqref{eq:birthdebit} separately to
 the two pieces of $\ell\mathcal G$. Outside $\ell O$ allow
 $3900\cdot0.676=2636.4$ per unit volume and time in model units.
 Inside, credit $3500$ per event, leaving
 $400\cdot0.676=270.4$. Multiplication by $n_*\ell^3$ converts
 reference volumes to the physical ledger. The strict margin in
 \eqref{eq:fixedheat} absorbs all errors proportional to
-$\epsilon t$. The simpler test charging $105000$ throughout
-the collar follows from $K_F\le7000$ on the conversion
-window and $\theta J_a\le12$ by \eqref{eq:activation}.
+$\epsilon t$.
 \end{proof}
 
 \lead{Checking both tests before the evolution.}
@@ -1442,9 +1471,11 @@ at most $18\exp[-\lambda(r/\xi)^2/2]$. For closed targets
 multiply this by $jL$ for a bound in joules at first contact.
 Indeed \eqref{eq:expfloor} with gap $rd$ and exponent
 $\lambda(r/\xi)^2$ costs at most $C/\xi^2$ uniformly in $r$.
-Here $C$ depends on $d$ and the fixed launch. This works without wave
-clearance. The preparation still has its own width and size
-conditions, and the proof gives no practical rate threshold.
+Here $C$ depends on $d$ and the fixed launch. With $\lambda\ge4$
+the same solution also controls arrivals on internal surfaces
+by Corollary~\ref{cor:shift}. No wave clearance is needed.
+The preparation still has width and size requirements, and the
+proof gives no practical rate threshold.
 
 \subsection{Which particles reach a magnetic surface?}\label{sec:contacts}
 
@@ -2623,6 +2654,80 @@ Using each test up to contact with $\{\chi=1\}$ or termination
 now gives \eqref{eq:expwall}. The energy estimate uses
 $K_i(p)\le L$ at the actual first contact as above.
 
+\begin{corollary}[Transport from the point of entry]\label{cor:shift}
+Fix $d>0$ in metres, $\lambda\ge\max(4,240K_b)$ and the
+preparation of Corollary~\ref{cor:fixedyield} satisfying
+\eqref{eq:fixedyield} and \eqref{eq:fixedheat}. Increase $H$
+as necessary. Under the five charged thresholds $H/\xi^2$,
+$0<\xi\le1$, take the same evolution as in \eqref{eq:wavecomposite}
+with the gain, reserve and external arrival bounds.
+For any realization of its four thermal path laws, write
+$b,b'$ for entry and termination. Simultaneously for
+$\xi\le r\le1$ and events $G$ known from the start, including
+selection by entry time, position and momentum,
+\begin{equation}\label{eq:cohort}
+ \mathsf P_i^*\!\left(G\cap
+ \left\{\sup_{b\le t\le b'} |X(t)-X(b)|\ge 2rd\right\}\right)
+ \le 3\e^{-\lambda(r/\xi)^2/2}\mathsf P_i(G).
+\end{equation}
+
+Let $U$ be any target, even inside the plasma, satisfying
+$|\{X:\dist(X,U)<s\}|\le A s$ for $0<s\le2d$.
+With $B=\max\{\sum_i N_i,2dA(1+10K_b)n_{\max}\}$,
+\begin{equation}\label{eq:skin}
+ \frac1N\sum_{i\in\mathcal I_h}
+ \mathsf P_i^*(\text{ever in }U)\le \frac{24B}N\,\xi .
+\end{equation}
+For closed targets multiply the right side by $jL$ to
+bound joules at first contact per initial electron.
+In particular, the two marked tori and the two pressure
+interfaces at their \emph{initial locations} admit this
+estimate for their union and every closed subset. Here
+the internal length $d$ may be chosen separately from the
+external gap.
+\end{corollary}
+\begin{proof}
+Cover the bounded set of possible entry positions by
+finitely many balls of radius $rd/2$. Partition by the first
+ball containing $X(b)$ and intersect each part with $G$.
+These events belong to every past used in the martingale
+identity, since records are frozen before entry. For each
+part use the preceding discounted test with $\lambda(r/\xi)^2$
+and gap $rd$, taking the closed ball for the starting set.
+An excursion of $2rd$ reaches distance at least $3rd/2$
+from its centre. At entry the test costs at most
+$3\e^{-\lambda(r/\xi)^2/2}$ even for $b>0$.
+Its drift is nonpositive. Restricting the stopped identity
+to each part and summing proves \eqref{eq:cohort}.
+
+For each species the entry measure in space has density
+at most $(1+10K_b)n_{\max}$, by the launch bound and the
+positive source estimate. Group entries by distance to $U$
+in intervals $[2n\xi d,2(n+1)\xi d)$, $n\ge0$, extending
+the first with $(n+1)\xi\ge1$ to infinity and stopping there.
+Each group has mass at most $B(n+1)\xi$, by the volume test
+or the total entry bound. The first costs at most $B\xi$.
+For $n\ge1$ a visit requires the excursion in \eqref{eq:cohort}
+with $r=n\xi$. Use $(n+1)\e^{-\lambda n^2/2}\le2^{-n}$
+and sum, allowing $6B\xi$ per species. This proves
+\eqref{eq:skin}.
+
+Each compact smooth surface is covered by finitely many
+Lipschitz images of bounded squares. Dividing each square
+into $O(s^{-2})$ pieces of diameter $O(s)$ covers its
+$s$-neighbourhood by that many balls of radius $O(s)$.
+This gives the volume test for the four reference surfaces.
+Scaling by $\ell$ gives a bound $C\ell^2s$ for $0<s\le a\ell$
+with fixed $C,a>0$. Take the larger of the two thresholds
+for the internal and external estimates.
+\end{proof}
+
+A record is counted once for the chosen target, including
+later entries from the positive part of the net source.
+The estimate involves neither the number of traversals nor
+absorption at the surface. It requires no persistence of a
+magnetic surface during the pulse.
+
 \lead{Momentum excursions.}
 The powers of $L$ in \eqref{eq:wall} can be costly. There
 is a separate bound on histories reaching high momenta which
@@ -3051,24 +3156,31 @@ on the unit sphere.
 \lead{Detection at a fixed preparation.}
 The preceding argument needs no clearance from the winding.
 In the setting of Theorem~\ref{thm:fixedlimit} put
-$R_*=1+R$, $M=\max(R_*,\max_i\alpha_i)$. As $Mt\to0$
-we have uniformly
+$R_*=1+R$, $M=\max(R_*,\alpha_T,\alpha_F)$.
+As $Mt\to0$ we have uniformly
 \begin{equation}\label{eq:jetshift}
  \frac{U(t)-U_0-t(D(t),0)}{t^2}
     =-\tfrac12(J_{\rm reg},0)+o_{L^2_x}(1).
 \end{equation}
 In particular, if $\alpha_D,\alpha_e$ approach finite limits,
 $(U(t)-U_0)/t^2$ approaches $-\tfrac12(J_1,0)$ evaluated
-at those limits. The other four rates need not converge.
+The other four rates need not converge. The exposures of
+thermal helium and neutrons need not even be bounded.
 
-Repeat the proof of \eqref{eq:angulartrace}. On momentum
-annuli, $s a_k(r)+sr|a'_k(r)|\le C Mt/r^3$ for $0\le s\le t$.
+Repeat the proof of \eqref{eq:angulartrace} on charged slots.
+Only the three launched species enter $g_\gamma$. On momentum
+annuli their eigenvalues satisfy
+$s a_k(r)+sr|a'_k(r)|\le C Mt/r^3$ for $0\le s\le t$.
 Thus $g_\gamma(s)$ tends to the launch in $H^1$ uniformly,
 using the same Hardy bound near zero. The retarded estimate
 at fixed $L$ supplies a uniform field cap on the stopped
-approximations. The cost of $G_\gamma(s\psi)$ is $O_\psi(Mt)$
-for each fixed annular test. Taking the mesh limit separately
-at each setting gives
+approximations. Thermal helium has zero initial data and
+$h_a^0=0$ since conversion requires fast helium. In the
+annular approximation to $h^0$ take $\psi_a=0$ and omit
+the neutral slot, which affects neither source nor current.
+The cost of $G_\gamma(s\psi)$ is now $O_\psi(Mt)$,
+including the newly produced fast helium. Taking the
+mesh limit separately at each setting gives
 \[
  J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
 \]
@@ -3295,28 +3407,12 @@ $\bar D_i(u)=-uS_i/2+o(u)$. On $0<R_* t\le a$ the norm
 error above is at most $2C+\|J_{\rm reg}\|_2+o(1)R_*$ as
 $a\downarrow0$. Choose $a$ small and then $R_0$ large.
 
-For bounded $R_*$ reduce the control parameter in
-\eqref{eq:jetshift} to $M=\max(R_*,\alpha_T,\alpha_F)$.
-We claim that \eqref{eq:angulartrace} for the charged species
-holds with remainder $o(t)$ uniformly as $Mt\to0$.
-Only $D,T,e$ occur at launch, so the new $M$ suffices for
-the $H^1$ convergence of $g_\gamma$ in that proof.
-The angular term on $s\psi$ still costs $O_\psi(Mt)$ for
-$D,T,e,F$. For ash take $\psi=0$, since its only gain is by conversion
-and $h_a^0=0$. The neutron carries no charge. In estimating
-the coupled reaction error one still uses the uniform
-$O(t)$ bound for $u_j$ on all six slots from the proof of
-\eqref{eq:openingspin}. Thus, taking the approximation limit
-separately at each setting,
-\[
- J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
-          =sJ_1+o(s R_*)
-\]
-uniformly up to time $t$, apart from null sets in time.
-Strong continuity of the free group on the three fixed
-vectors $(J_{\rm reg},0),(S_D,0),(S_e,0)$ gives the desired
-field bound for $Mt$ sufficiently small. This supplies the
-remaining range of \eqref{eq:clock}.
+For bounded $R_*$ use \eqref{eq:jetshift} with $M=R'$.
+Its proof applies on the common large device since the
+retarded estimate supplies the same rate-independent field
+cap there. The dipole error on $Mt\le a$ is $o(1)R_*$
+by the same secant limit as $a\downarrow0$. This proves the
+remaining inclusion in \eqref{eq:clock}.
 \end{proof}
 
 \lead{An exposure threshold for a prescribed accuracy.}

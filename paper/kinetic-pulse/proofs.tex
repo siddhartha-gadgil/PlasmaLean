@@ -260,6 +260,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
 \newcommand{\jointproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7fcbe51d41032fa633ea431c8debb4b7e0f9771b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
+\newcommand{\travelproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cdc495c14387c2d2b9b64d3ed152698fe500e5f6/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
 \newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -492,8 +493,12 @@ For \eqref{eq:fixedsource} see
 \jointproof{FastCompositeSpectra}{Controlled.spectra},
 \jointproof{FastCompositeBurn}{Controlled.power_rate} and
 \jointproof{FastCompositeHeat}{Controlled.deposit_rate}.
-Removing the charged projection on the density estimate
-when all rates are high is a paper deduction.
+
+For \eqref{eq:neutronflight} use \travelproof{PhysicalFastSourceRate}{Controlled.source_rate},
+\travelproof{PhysicalFastNeutronExact}{Ballistic.duhamel}
+and \travelproof{PhysicalFastNeutronRate}{Controlled.ballistic}.
+Removing the charged projection when all rates are high
+is a paper deduction.
 
 For Corollary~\ref{cor:fixedyield} the comparison
 \chargedproof{FastOpeningNear}{Controlled.near} gives
@@ -501,19 +506,19 @@ For Corollary~\ref{cor:fixedyield} the comparison
 preparation collar. The interval bounds
 \chargedproof{RevenueInterval}{Readings.burn_between} and
 \chargedproof{RevenueInterval}{Readings.deposited_between}
-lead to \chargedproof{RevenueInterior}{Readings.gain} and
-\chargedproof{RevenueReserve}{Readings.reserve_si} with
-the coarse debit $105000$ throughout the collar.
-The sharper test \eqref{eq:fixedheat} combines the two regions
-in the paper using
+lead to \chargedproof{RevenueInterior}{Readings.gain}.
+For \eqref{eq:birthdebit} see the inventory estimates
 \jointproof{FastInventorySlope}{Probe.slope},
-\jointproof{FastInventoryBudget}{Inventory.birth_budget} and
-\jointproof{FastInventoryWeighted}{Inventory.billed}.
+\travelproof{PhysicalFastInventoryRetention}{Store.retain}
+and \travelproof{PhysicalFastInventoryBillRate}{Inventory.birth_budget_rate}.
+Combine the two regions in
+\travelproof{PhysicalFastInventoryBilledRate}{Controlled.invoice_rate}
+and \travelproof{PhysicalFastInventoryPaid}{Controlled.weighted_paid}
+for \eqref{eq:fixedheat} and \eqref{eq:fixedreserve}.
 For the volume tests see
 \limitproof{WallPhysicalBurnStock}{Fast.number_cap},
-\limitproof{WallPhysicalBurnMargin}{Fast.surplus},
-\chargedproof{RevenueThin}{Charged.reserve} and
-\chargedproof{RevenueFamily}{Charged.profitable}.
+\limitproof{WallPhysicalBurnMargin}{Fast.surplus} and
+\travelproof{PhysicalFastInventoryThin}{Charged.weighted_reserve}.
 The formal proof uses a larger uniform ceiling in the cold
 layer, bounding the pressure divided by the fifth power of
 the momentum scale. Either ceiling suffices for the stated
@@ -529,11 +534,11 @@ see \chargedproof{FastWaveUniform}{Release.uniform_quadratic}
 and \chargedproof{FastWaveIncrement}{Release.physical_quadratic}.
 The remainder in \eqref{eq:wavecomposite} follows from
 \jointproof{FastWaveRateMatch}{Release.quantitative}.
-With the coarse heat test
-\jointproof{RevenueScale}{Charged.quantitative_gain}
-gives the gain, reserve, wave and thermal arrival conclusions
-on a single solution, including the simultaneous gaps in
-\jointproof{RevenueGaussian}{Charged.Gaussian}.
+The joint threshold in
+\travelproof{PhysicalFastInventoryJoint}{Charged.quantitative_weighted}
+gives the gain, weighted reserve, wave and thermal arrival
+conclusions on a single solution, including the simultaneous
+gaps in \jointproof{RevenueGaussian}{Charged.Gaussian}.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
@@ -745,6 +750,23 @@ Adding the four inequalities gives the total count in
 and the energy bound in
 \fixedproof{WallPhysicalExp}{Physical.exp_joules}.
 
+In Corollary~\ref{cor:shift} the bound for each entry cell is
+\travelproof{ShiftCell}{WallDiffusion.one_cell}.
+Summing over the partition gives \eqref{eq:cohort} in
+\travelproof{ShiftTail}{WallDiffusion.from_origin}. The spatial entry bound
+\travelproof{PhysicalShiftDensity}{Shift.entry_price} and
+\travelproof{ShiftSeries}{WallDiffusion.inside}
+give \eqref{eq:skin} via
+\travelproof{PhysicalShiftContact}{Shift.surface}.
+For the common threshold use
+\travelproof{PhysicalShiftJoint}{Shift.quantitative_transport}.
+The chart argument is in
+\travelproof{PhysicalFastSkinSurface}{Skin.surface}.
+See \travelproof{PhysicalFastSkinMarks}{Skin.all_targets},
+\travelproof{PhysicalShiftTargets}{Survey.on_targets}
+and \travelproof{PhysicalShiftFour}{Shift.four_surfaces}
+for the stationary union.
+
 For \eqref{eq:walltail}, the radial inequality in
 \reachproof{ResolvedWallTailHigh}{WallTail.high_le}
 charges excess at entry separately.
@@ -895,17 +917,17 @@ for the enclosing torus and
 \smoothproof{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
 for the finite winding.
 
-At fixed size without clearance see \speedproof{WaveCurrentSlope}{Release.current_six}
-and \speedproof{WaveJetRemainder}{Release.shifted_limit}
-for \eqref{eq:jetshift}, and
-\speedproof{WaveJetMeasured}{Release.measured_joint} for the
-SI limit when the two active rates converge.
+At fixed size without clearance see
+\travelproof{PhysicalFastWaveJetFour}{Release.shifted_four}
+for \eqref{eq:jetshift} and
+\travelproof{PhysicalFastWaveJetFourCompare}{Release.joint_four}
+for the field when the two active rates converge.
 The signs in \speedproof{WaveJetPlane}{Release.cold_positive}
 give \speedproof{WaveJetFloor}{Release.weighted_floor}
 and \speedproof{WaveJetGlobal}{Release.total_floor}.
 The limits in joules and the common initial interval are
 \speedproof{WaveJetTiming}{Release.polarized_limit} and
-\jointproof{FastWaveJetRange}{Release.universal_clock}.
+\travelproof{PhysicalFastWaveJetFourClock}{Release.four_clock}.
 For the band split see
 \jointproof{FastWaveJetPartition}{Release.precise_common}.
 For \eqref{eq:jetwindow} use
