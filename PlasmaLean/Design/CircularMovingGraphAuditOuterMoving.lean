@@ -23,7 +23,7 @@ open PhaseData Stress Metric Persist RotationSeries
 open PlasmaLean.Circular.Construction.Flow.Cauchy
 open Newton.OuterAudit
 
-variable {p : Poly} {F : Flow p (2*π)} {R z : ℝ → ℝ → ℝ} {ι : ℝ}
+variable {p : Poly} {F : Flow p (2 * π)} {R z : ℝ → ℝ → ℝ} {ι : ℝ}
   {c : ℝ} {f : ℝ → ℝ} {r : ℝ}
 
 def Moving (R z : ℝ → ℝ → ℝ) (V : Set Space) (B : Space → Space)
@@ -39,8 +39,8 @@ later constant γ, with no smallness buffer imposed on γ. -/
 theorem moving_family (d : SectionWitness F R z ι) (o : IrrationalTorus p R z ι)
     (inside : ∀ t, d.Z t ∈ F.LaunchDomain) (vac : VacuumField domain (target p))
     (ak : AnalyticOnNhd ℝ (torusMap R z) univ) {δ : ℝ} (pδ : 0 < δ)
-    (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2*π)) (pr : 0 < r)
-    (eq : range (fun x => d.chart.C (x,f x)) = range d.Z) (sub : band f r ⊆ strip d)
+    (af : AnalyticOnNhd ℝ f univ) (pf : Function.Periodic f (2 * π)) (pr : 0 < r)
+    (eq : range (fun x => d.chart.C (x, f x)) = range d.Z) (sub : band f r ⊆ strip d)
     (pc : 0 < c) {σ a l η s₀ r₀ : ℝ} {B₀ : Space → Space}
     (sg : |σ| = 1) (cc : ConfiningCore B₀ R z a l)
     (pe : 0 < η) (ps : 0 < s₀) (p₀ : 0 < r₀) :
@@ -73,7 +73,7 @@ theorem moving_family (d : SectionWitness F R z ι) (o : IrrationalTorus p R z �
   obtain ⟨H,branch,w,D,l',Y,pin,α,J,pα,seeds,geo,ac⟩ :=
     launch sg ex cc br (small.trans (min_le_left _ _)) ix p₀ ma tr inv val vv bd
   have cov := self_subset_thickening pδ (range (torusMap R z))
-  obtain ⟨a',Z,same,az,right,_,align⟩ :=
+  obtain ⟨a',Z,same,az,right,left,align⟩ :=
     branch.aligned inside o ak tr p₀ vv cov val (retained_irrational pe (retained_offset d mx))
   let K := stripSurface d B Y
   have base : (induced (K x) (B ∘ K x)).RealBounds (J x) R₀ C₀ := by
@@ -90,7 +90,10 @@ theorem moving_family (d : SectionWitness F R z ι) (o : IrrationalTorus p R z �
   obtain ⟨u,pu,ua,ctrl⟩ := ac (fun q _ => (base.determinant q).2)
   have side : -(τ*σ) ≠ 0 := neg_ne_zero.mpr (mul_ne_zero
     (by intro e'; simp [e'] at st) (by intro e'; simp [e'] at sg))
-  obtain ⟨d₁,p₁,fg⟩ := enclosed branch pin side
+  obtain ⟨px,pt⟩ := jump_inverse_periods a' left right
+  have labels := geo.1.normalized_window ph pα ma o (pin.physical.1.trans align)
+    (continuousOn_univ.mp az.continuousOn) px pt
+  obtain ⟨d₁,p₁,fg⟩ := enclosed branch pin labels side
   let v' := min u d₁
   have subset : threeWindow (auxiliary η γ) v' x ⊆ threeWindow (auxiliary η γ) u x :=
     fun _ z => ⟨z.1,le_trans z.2 (min_le_left u d₁)⟩

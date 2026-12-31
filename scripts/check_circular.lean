@@ -1657,6 +1657,7 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCompact
 import PlasmaLean.Design.CircularMovingGraphAuditNormalPlasma
 import PlasmaLean.Design.CircularMovingGraphAuditNormalIntegral
 import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCombined
+import PlasmaLean.Design.CircularMovingGraphWallReviewAllOffsets
 import PlasmaLean.Design.CircularMovingGraphAuditPeriodSolve
 import PlasmaLean.Design.CircularMovingGraphAuditNormalReference
 import PlasmaLean.Design.CircularMovingGraphAuditPeriodNormal
@@ -8396,3 +8397,21 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.hjsolve_local
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Varies.extend
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Separate.extend
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.torus_clearance
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.normalized_position
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.normalized_motion
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.MovingStraight.displacement
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.MovingStraight.normalized_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.Tori.swept
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.enclosed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.moving_family
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.Flux.extend_vessel
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.AllTraces.mono
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.AllTraces.thinner
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.all_thin
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.represent_loads
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.load_weight
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.weighted_estimate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.Second.wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.First.wall
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.gaps_all

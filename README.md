@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Moving tori and thin vessels](notes/audit/2026-12-31-finite-coils-winding-wall.md) (31 December).** The straight labels on every intermediate magnetic torus have poloidal winding numbers $(1,0)$. For the same reference faces, one wall estimate holds for every sufficiently small positive offset. The corrected equilibrium and linear evolution use the selected vessel.
+
 **[The first wave at release](notes/theory/circular-prompt-energies.md) (29 December).** The electric energy and the energy of the magnetic difference have the same strictly positive initial slope. [Two helium thresholds](notes/theory/circular-diagnostic-comparison.md) distinguish the prescribed conversion rule from continuous slowing of the same births. Read the [stellarator motivation and ideal equilibrium](paper/finite-coils/main.pdf) and the [kinetic pulse and diagnostic tests](paper/kinetic-pulse/main.pdf).
 
 **[Linear stability at the measured launch](notes/theory/circular-dilute-ideal.md) (29 December).** The same [pulse](notes/theory/circular-dilute-vessel.md) has two protected tori, whole-vessel root-mean-square field bounds, [measured helium counts](notes/theory/circular-dilute-helium.md) and [storage for the prescribed extraction](notes/theory/circular-dilute-reservoir.md). The ideal evolution has a unique global linear solution at release. New [nonzero motions](notes/theory/circular-launch-density.md) pass every first-order outer boundary test. Their nonlinear evolution over a time interval remains open.

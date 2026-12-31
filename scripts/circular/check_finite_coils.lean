@@ -1,16 +1,25 @@
+import PlasmaLean.Design.CircularBundleCurrent
+import PlasmaLean.Design.CircularCartesianDomain
+import PlasmaLean.Design.CircularCartesianTotal
+import PlasmaLean.Design.CircularCore
+import PlasmaLean.Design.CircularMagneticTwist
 import PlasmaLean.Design.CircularMovingGraphAuditCalibrated
+import PlasmaLean.Design.CircularMovingGraphAuditChoice
 import PlasmaLean.Design.CircularMovingGraphAuditCircleSpace
 import PlasmaLean.Design.CircularMovingGraphAuditClosedSection
 import PlasmaLean.Design.CircularMovingGraphAuditCollarDeformation
 import PlasmaLean.Design.CircularMovingGraphAuditCollarFourier
 import PlasmaLean.Design.CircularMovingGraphAuditCollarOrder
 import PlasmaLean.Design.CircularMovingGraphAuditCollarSlice
+import PlasmaLean.Design.CircularMovingGraphAuditHalfLift
+import PlasmaLean.Design.CircularMovingGraphAuditHalfSurface
 import PlasmaLean.Design.CircularMovingGraphAuditIncident
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentCompletion
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentDensity
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentGerm
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentSpan
 import PlasmaLean.Design.CircularMovingGraphAuditIncidentTrace
+import PlasmaLean.Design.CircularMovingGraphAuditLabelMotion
 import PlasmaLean.Design.CircularMovingGraphAuditLabelled
 import PlasmaLean.Design.CircularMovingGraphAuditLabelledConstruction
 import PlasmaLean.Design.CircularMovingGraphAuditNewton
@@ -31,6 +40,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNormalSelection
 import PlasmaLean.Design.CircularMovingGraphAuditNormalSolution
 import PlasmaLean.Design.CircularMovingGraphAuditNormalUnique
 import PlasmaLean.Design.CircularMovingGraphAuditOrderR3
+import PlasmaLean.Design.CircularMovingGraphAuditOriented
 import PlasmaLean.Design.CircularMovingGraphAuditOuterHamiltonian
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMeasured
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMoving
@@ -46,6 +56,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditPeriodSolution
 import PlasmaLean.Design.CircularMovingGraphAuditPolarCoils
 import PlasmaLean.Design.CircularMovingGraphAuditPolarPeriod
 import PlasmaLean.Design.CircularMovingGraphAuditPolarSign
+import PlasmaLean.Design.CircularMovingGraphAuditPrescribed
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Neighbour
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter
@@ -87,18 +98,40 @@ import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed
 import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Theorem
 import PlasmaLean.Design.CircularMovingGraphAuditShapeElliptic
 import PlasmaLean.Design.CircularMovingGraphAuditShapeResult
+import PlasmaLean.Design.CircularMovingGraphAuditSigned
 import PlasmaLean.Design.CircularMovingGraphAuditSlopeFull
 import PlasmaLean.Design.CircularMovingGraphAuditStraight
 import PlasmaLean.Design.CircularMovingGraphAuditStrength
 import PlasmaLean.Design.CircularMovingGraphAuditSweepBands
 import PlasmaLean.Design.CircularMovingGraphAuditSweepPrescribed
+import PlasmaLean.Design.CircularMovingGraphAuditWinding
 import PlasmaLean.Design.CircularMovingGraphAuditWindingBranch
 import PlasmaLean.Design.CircularMovingGraphAuditWindingCollar
 import PlasmaLean.Design.CircularMovingGraphAuditWindingFamily
 import PlasmaLean.Design.CircularMovingGraphAuditWindingFirst
 import PlasmaLean.Design.CircularMovingGraphAuditWindingSolution
 import PlasmaLean.Design.CircularMovingGraphAuditWindingUniform
+import PlasmaLean.Design.CircularMovingGraphAxisAuditPair
+import PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes
+import PlasmaLean.Design.CircularMovingGraphFluxPull
+import PlasmaLean.Design.CircularMovingGraphIdealTraceGap
+import PlasmaLean.Design.CircularMovingGraphInteriorSuspend
+import PlasmaLean.Design.CircularMovingGraphMovedFramePair
+import PlasmaLean.Design.CircularMovingGraphPulseFamily
 import PlasmaLean.Design.CircularMovingGraphReferenceStack
+import PlasmaLean.Design.CircularMovingGraphSolidFilled
+import PlasmaLean.Design.CircularMovingGraphSolidSpine
+import PlasmaLean.Design.CircularMovingGraphWallBeta
+import PlasmaLean.Design.CircularMovingGraphWallBuffer
+import PlasmaLean.Design.CircularMovingGraphWallEvolutionPhysical
+import PlasmaLean.Design.CircularMovingGraphWallFamily
+import PlasmaLean.Design.CircularMovingGraphWallFiniteAuditMinimum
+import PlasmaLean.Design.CircularMovingGraphWallFiniteEnergy
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeEquality
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMinimum
+import PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSheetFix
+import PlasmaLean.Design.CircularMovingGraphWallFiniteHarmonic
+import PlasmaLean.Design.CircularMovingGraphWallFiniteHodge
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewAnyLift
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewCells
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewCommon
@@ -107,9 +140,19 @@ import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewFourier
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewNormal
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewVacuumMaps
 import PlasmaLean.Design.CircularMovingGraphWallFiniteReviewVacuumOpen
+import PlasmaLean.Design.CircularMovingGraphWallFiniteSlipCells
 import PlasmaLean.Design.CircularMovingGraphWallL2AllTraces
 import PlasmaLean.Design.CircularMovingGraphWallL2Nearby
+import PlasmaLean.Design.CircularMovingGraphWallL2ProjectedLoads
+import PlasmaLean.Design.CircularMovingGraphWallL2Thinner
+import PlasmaLean.Design.CircularMovingGraphWallLinearAuditDomain
+import PlasmaLean.Design.CircularMovingGraphWallLinearAuditIdentify
+import PlasmaLean.Design.CircularMovingGraphWallLinearAuditTraction
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressObserved
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressPhysical
 import PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets
+import PlasmaLean.Design.CircularMovingGraphWallLinearStressStable
+import PlasmaLean.Design.CircularMovingGraphWallReviewAllOffsets
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationBulk
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCore
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCurvature
@@ -129,6 +172,9 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewFFull
 import PlasmaLean.Design.CircularMovingGraphWallReviewGaussianClassical
 import PlasmaLean.Design.CircularMovingGraphWallReviewGaussianHalf
 import PlasmaLean.Design.CircularMovingGraphWallReviewGaussianWeakTrace
+import PlasmaLean.Design.CircularMovingGraphWallReviewLoadGap
+import PlasmaLean.Design.CircularMovingGraphWallReviewLoadRiesz
+import PlasmaLean.Design.CircularMovingGraphWallReviewLoadWeight
 import PlasmaLean.Design.CircularMovingGraphWallReviewPhysicalVariation
 import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCombined
 import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapCompact
@@ -141,6 +187,13 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewReferenceGapZero
 import PlasmaLean.Design.CircularMovingGraphWallReviewResponseEstimate
 import PlasmaLean.Design.CircularMovingGraphWallReviewResponseLinear
 import PlasmaLean.Design.CircularMovingGraphWallReviewResponseProjection
+import PlasmaLean.Design.CircularMovingGraphWindingLimit
+import PlasmaLean.Design.CircularMovingGraphWindingThick
+import PlasmaLean.Design.CircularMovingTraceBalance
+import PlasmaLean.Design.CircularRotatingSections
+import PlasmaLean.Design.CircularStackEnergyMatch
+import PlasmaLean.Design.CircularTiltGraph
+import PlasmaLean.Design.CircularWallCoerciveShell
 import Lean.Util.CollectAxioms
 
 /-!
@@ -150,7 +203,7 @@ Run `lake env lean -DwarningAsError=true scripts/circular/check_finite_coils.lea
 with the imported modules built. The names below are resolved by Lean. Each
 must be defined in the named module and use only standard axioms. The check
 does not assess correspondence with the prose, which is addressed in
-N-538 and N-539.
+N-538, N-539 and N-540.
 -/
 
 open Lean Elab Command
@@ -338,6 +391,83 @@ run_cmd do
     (``WallLinear.Stress.SheetEquations, `PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws),
     (``WallLinear.Stress.all_sheets, `PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws),
     (``WallLinear.Stress.sheets, `PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets),
+    -- Other declarations linked in the concordance at PaperMorphism 19d9492.
+    (``VesselFamily, `PlasmaLean.Design.CircularMovingGraphAuditWinding),
+    (``Meridian.Signed, `PlasmaLean.Design.CircularMovingGraphAuditSigned),
+    (``NamedMinimum, `PlasmaLean.Design.CircularMovingGraphAuditPrescribed),
+    (``PlasmaLean.Circular.Construction.Flow.PhaseData.core, `PlasmaLean.Design.CircularCore),
+    (``Solid.Filled, `PlasmaLean.Design.CircularMovingGraphSolidFilled),
+    (``AxisAudit.CenteredPair, `PlasmaLean.Design.CircularMovingGraphSolidSpine),
+    (``WallData, `PlasmaLean.Design.CircularMovingGraphWallFamily),
+    (``RegularMove, `PlasmaLean.Design.CircularMovingGraphFluxPull),
+    (``totalCurrent, `PlasmaLean.Design.CircularCartesianTotal),
+    (``Mount.volumeCurrent, `PlasmaLean.Design.CircularCartesianDomain),
+    (``Mount.density, `PlasmaLean.Design.CircularBundleCurrent),
+    (``Mount.current_on_path, `PlasmaLean.Design.CircularCartesianDomain),
+    (``PlasmaLean.Circular.Construction.Flow.Persist.SpatialFamily, `PlasmaLean.Design.CircularMovingGraphPulseFamily),
+    (``FluxFrame, `PlasmaLean.Design.CircularMovingGraphMovedFramePair),
+    (``TraceGap, `PlasmaLean.Design.CircularMovingGraphIdealTraceGap),
+    (``PlasmaBeta, `PlasmaLean.Design.CircularMovingGraphWallBeta),
+    (``PlasmaLean.Circular.Construction.Flow.Persist.TraceVacuum, `PlasmaLean.Design.CircularMovingTraceBalance),
+    (``SmoothBoundary.HarmonicSide, `PlasmaLean.Design.CircularStackEnergyMatch),
+    (``Meridian.Oriented, `PlasmaLean.Design.CircularMovingGraphAuditOriented),
+    (``AxisAudit.Pair, `PlasmaLean.Design.CircularMovingGraphAxisAuditPair),
+    (``PlasmaLean.Circular.Construction.Flow.Persist.InteriorSeed.RealizedTorus, `PlasmaLean.Design.CircularMovingGraphInteriorSuspend),
+    (``AxisAudit.Reading, `PlasmaLean.Design.CircularMovingGraphAxisAuditPair),
+    (``AxisAudit.CenteredPair.slopes, `PlasmaLean.Design.CircularMovingGraphAxisAuditSlopes),
+    (``WallPath.Nonlinear.Audit.Custom.available, `PlasmaLean.Design.CircularMovingGraphWallFiniteReviewNormal),
+    (``WallLinear.Stress.Linear, `PlasmaLean.Design.CircularMovingGraphWallLinearStressStable),
+    (``TiltGraph, `PlasmaLean.Design.CircularTiltGraph),
+    (``ReferenceAudit.zero_period, `PlasmaLean.Design.CircularMovingGraphAuditChoice),
+    (``ReferenceAudit.choice, `PlasmaLean.Design.CircularMovingGraphAuditChoice),
+    (``PlasmaLean.Circular.Construction.Flow.Persist.CoerciveShells, `PlasmaLean.Design.CircularWallCoerciveShell),
+    (``Winding.thick, `PlasmaLean.Design.CircularMovingGraphWindingThick),
+    (``Winding.thin_limit, `PlasmaLean.Design.CircularMovingGraphWindingLimit),
+    (``HalfAudit.surface, `PlasmaLean.Design.CircularMovingGraphAuditHalfSurface),
+    (``HalfAudit.Lift.halfflux, `PlasmaLean.Design.CircularMovingGraphAuditHalfSurface),
+    (``HalfAudit.Lift, `PlasmaLean.Design.CircularMovingGraphAuditHalfLift),
+    (``WallL2.AllTraces, `PlasmaLean.Design.CircularMovingGraphWallL2AllTraces),
+    (``StableLoads, `PlasmaLean.Design.CircularMovingGraphWallBuffer),
+    (``WallL2.compatible_heights, `PlasmaLean.Design.CircularMovingGraphWallL2ProjectedLoads),
+    (``WallPath.Nonlinear.Audit.Prescribed, `PlasmaLean.Design.CircularMovingGraphWallFiniteAuditMinimum),
+    (``WallPath.Nonlinear.Slip.cells, `PlasmaLean.Design.CircularMovingGraphWallFiniteSlipCells),
+    (``WallPath.Nonlinear.Slip.threshold, `PlasmaLean.Design.CircularMovingGraphWallFiniteSlipCells),
+    (``WallPath.Nonlinear.Audit.sheet_fix, `PlasmaLean.Design.CircularMovingGraphWallFiniteFreeSheetFix),
+    (``WallPath.Nonlinear.Audit.FreeIndependent, `PlasmaLean.Design.CircularMovingGraphWallFiniteFreeEquality),
+    (``WallPath.Nonlinear.Audit.LiftFree, `PlasmaLean.Design.CircularMovingGraphWallFiniteFreeMinimum),
+    (``WallPath.Nonlinear.allowed_iff, `PlasmaLean.Design.CircularMovingGraphWallFiniteHodge),
+    (``WallPath.Nonlinear.least_vacuum, `PlasmaLean.Design.CircularMovingGraphWallFiniteHodge),
+    (``WallPath.Nonlinear.harmonic_vacuum, `PlasmaLean.Design.CircularMovingGraphWallFiniteHarmonic),
+    (``WallLinear.Evolution, `PlasmaLean.Design.CircularMovingGraphWallEvolutionPhysical),
+    (``WallLinear.Audit.identification, `PlasmaLean.Design.CircularMovingGraphWallLinearAuditIdentify),
+    (``WallLinear.Audit.intrinsic_domain, `PlasmaLean.Design.CircularMovingGraphWallLinearAuditDomain),
+    (``WallLinear.Stress.Dynamics, `PlasmaLean.Design.CircularMovingGraphWallLinearStressStable),
+    (``WallLinear.Stress.Observed, `PlasmaLean.Design.CircularMovingGraphWallLinearStressObserved),
+    (``WallLinear.Audit.time_tractions, `PlasmaLean.Design.CircularMovingGraphWallLinearAuditTraction),
+    (``WallLinear.Stress.time_tensors, `PlasmaLean.Design.CircularMovingGraphWallLinearStressPhysical),
+    (``PlasmaLean.Circular.Construction.magnetic_twist_construction, `PlasmaLean.Design.CircularMagneticTwist),
+    (``PlasmaLean.Circular.Construction.Flow.MagneticTwist.rotating_sections, `PlasmaLean.Design.CircularRotatingSections),
+    (``WallPath.Nonlinear.thermal_identity, `PlasmaLean.Design.CircularMovingGraphWallFiniteEnergy),
+    -- R1. Winding numbers on the entire moving window
+    (``ReferenceAudit.torus_clearance, `PlasmaLean.Design.CircularMovingGraphAuditLabelMotion),
+    (``ReferenceAudit.normalized_position, `PlasmaLean.Design.CircularMovingGraphAuditLabelMotion),
+    (``ReferenceAudit.normalized_motion, `PlasmaLean.Design.CircularMovingGraphAuditLabelMotion),
+    (``ReferenceAudit.MovingStraight.displacement, `PlasmaLean.Design.CircularMovingGraphAuditOuterTori),
+    (``ReferenceAudit.MovingStraight.normalized_window, `PlasmaLean.Design.CircularMovingGraphAuditOuterTori),
+    (``ReferenceAudit.Tori.swept, `PlasmaLean.Design.CircularMovingGraphAuditOuterTori),
+    (``ReferenceAudit.enclosed, `PlasmaLean.Design.CircularMovingGraphAuditOuterTori),
+    (``ReferenceAudit.moving_family, `PlasmaLean.Design.CircularMovingGraphAuditOuterMoving),
+    -- R2. A common annular volume threshold and all sufficiently small wall offsets
+    (``WallL2.Flux.extend_vessel, `PlasmaLean.Design.CircularMovingGraphWallL2Thinner),
+    (``WallL2.AllTraces.mono, `PlasmaLean.Design.CircularMovingGraphWallL2Thinner),
+    (``WallL2.AllTraces.thinner, `PlasmaLean.Design.CircularMovingGraphWallL2Thinner),
+    (``WallL2.all_thin, `PlasmaLean.Design.CircularMovingGraphWallL2Thinner),
+    (``ReferenceGap.represent_loads, `PlasmaLean.Design.CircularMovingGraphWallReviewLoadRiesz),
+    (``ReferenceGap.load_weight, `PlasmaLean.Design.CircularMovingGraphWallReviewLoadWeight),
+    (``ReferenceGap.weighted_estimate, `PlasmaLean.Design.CircularMovingGraphWallReviewLoadWeight),
+    (``ReferenceGap.Second.wall, `PlasmaLean.Design.CircularMovingGraphWallReviewLoadGap),
+    (``ReferenceGap.First.wall, `PlasmaLean.Design.CircularMovingGraphWallReviewLoadGap),
+    (``ReferenceGap.gaps_all, `PlasmaLean.Design.CircularMovingGraphWallReviewAllOffsets),
     -- R3. lem:newton
     (``NewtonAudit.scaled_newton, `PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled),
     (``NewtonAudit.Step, `PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled),
@@ -425,3 +555,33 @@ run_cmd do
         throwError "Unexpected axiom {ax} in {decl}"
   if refs.isEmpty then throwError "No finite-coil declarations were checked"
   logInfo m!"Verified module and axiom dependencies of {refs.size} finite-coil references."
+
+namespace PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric
+open Set Metric Fields MeasureTheory PhaseData CoilControl.Newton CoilControl.SmoothBoundary
+
+-- R1. Extract the actual normalized coordinates without supplying a sign for y - x.
+example {R z : ℝ → ℝ → ℝ} {V : Set Space} {B : Space → Space} {K : ℝ → Map3}
+    {x γ δ s C σ₀ y : ℝ} (t : ReferenceAudit.Tori R z V B K x γ δ s C σ₀)
+    (hy : y ∈ CoilControl.threeWindow γ δ x) :
+    ∃ A c, K y = Forms.torusMap A c ∧ ReferenceAudit.Normalized A c := by
+  obtain ⟨A, c, eq, _, deg, _⟩ := t.swept y hy
+  exact ⟨A, c, eq, deg⟩
+
+open ReferenceGap
+
+-- R2. Fix the volume threshold before the outer configuration. The requested
+-- constant may be chosen after the offset, even though gaps_all gives a uniform one.
+example {i : CurvedFace} {l : ℝ} {N : Set Space} (h : Collar i N) (pl : 0 < l) :
+    ∃ ε > (0 : ℝ), ∀ {o : CurvedFace} {μ p q : ℝ} {U V D : Set Space},
+      ReferenceStack i o l μ p q U V D →
+      closure (body o) \ body i ⊆ N → volume.real (middle i o) < ε →
+      ∀ r > (0 : ℝ), (∀ x ∈ cthickening r (range (ReferenceGap.chart o)), 0 < x 0 ^ 2 + x 1 ^ 2) →
+      ∃ a₀ ∈ Ioo (0 : ℝ) r, ∀ a ∈ Ioo (0 : ℝ) a₀, ∃ C > (0 : ℝ),
+        WallL2.AllTraces i o l (thickening a (closure (core o.R o.z))) C := by
+  obtain ⟨ε, pe, run⟩ := gaps_all h pl one_pos
+  refine ⟨ε, pe, ?_⟩
+  intro o μ p q U V D ref ann small r pr away
+  obtain ⟨a₀, ha, C, pC, all⟩ := (run ref ann small).2 1 one_pos r pr away
+  exact ⟨a₀, ha, fun a ha' => ⟨C, pC, (all a ha').2⟩⟩
+
+end PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric

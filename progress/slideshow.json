@@ -1,8 +1,56 @@
 {
- "updated": "2026-12-29",
- "report": "2026-12-29-progress-155.md",
- "status": "Two equal energy slopes at release",
+ "updated": "2026-12-31",
+ "report": "2026-12-31-progress-156.md",
+ "status": "Moving tori and thin vessels",
  "slides": [
+  {
+   "id": "moving-tori",
+   "eyebrow": "Finite coils",
+   "title": "Moving tori and thin vessels",
+   "lead": "Which parts of the proof hold as the magnetic torus or the conducting wall moves?",
+   "progress": "The poloidal winding numbers persist on both sides of the reference slope. One constant bounds the interface heights for every sufficiently small positive wall offset.",
+   "boundary": "The corrected equilibrium and its linear evolution use the selected wall.",
+   "metrics": [
+    {
+     "value": "(1, 0)",
+     "label": "poloidal winding numbers"
+    },
+    {
+     "value": "290",
+     "label": "declarations checked for the paper"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Labels",
+     "text": "The meridian keeps its positive orientation, and the other label has zero poloidal winding.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Offsets",
+     "text": "The second reference gap and the full wall estimate share one interval of offsets.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Weak flux",
+     "text": "Extending the exterior variation by zero preserves the flux identity and energy.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Winding numbers",
+     "href": "progress.html#winding-numbers-throughout-the-family"
+    },
+    {
+     "label": "Wall estimate",
+     "href": "progress.html#the-range-of-wall-offsets"
+    }
+   ]
+  },
   {
    "id": "wall-motion",
    "eyebrow": "Ideal stability",

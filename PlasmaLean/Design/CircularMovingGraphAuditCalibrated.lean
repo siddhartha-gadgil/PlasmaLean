@@ -7,6 +7,7 @@ module
 public import PlasmaLean.Design.CircularMovingGraphAuditReferenceCorrection
 public import PlasmaLean.Design.CircularMovingGraphAuditReferencePulse
 public import PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws
+public import PlasmaLean.Design.CircularMovingGraphWallL2Thinner
 
 /-! # The common wall family in an arbitrary prescribed reference neighbourhood -/
 
@@ -32,7 +33,9 @@ open AmbientShift TraceProduct
 
 /-- Realization at the same reference polynomial, first face, signed current
 and amplitude. The common vessel and the winding circles precede the
-radius quantifier. The height comparison allows arbitrary smooth cutoffs. -/
+radius quantifier. The same reference faces enjoy the wall estimate
+for every smaller positive offset, with the same constant. The height
+comparison allows arbitrary smooth cutoffs. -/
 def CalibratedVessel (Q : Poly) (l μ p q τ b I : ℝ) (i : CurvedFace)
     (Ω N₀ : Set Space) : Prop :=
     ∃ (s t : InteriorSeed Q) (K : Set Space), 0 < l ∧
@@ -47,6 +50,8 @@ def CalibratedVessel (Q : Poly) (l μ p q τ b I : ℝ) (i : CurvedFace)
       (∃ (M : CurvedFace → ℝ → ℝ) (δ : ℝ), 0 < δ ∧ StableLoads M i o l W δ C ∧
         ReferenceBounds i l (M i l) ∧ ReferenceBounds o l (M o l)) ∧
       WallL2.FixedNeighbourhood i o l W C ∧ WallL2.AllTraces i o l W C ∧
+      (∀ a' ∈ Ioo (0:ℝ) a,
+        WallL2.AllTraces i o l (thickening a' (closure (core o.R o.z))) C) ∧
     ∃ (N : ℕ) (m : Fin N → Mount), 0 < N ∧ (∀ k, LoopOK K (m k).line) ∧
       ∀ᶠ ρ : ℝ in 𝓝[>] 0, 0 < ρ ∧
         Pairwise (fun k h => Disjoint ((m k).tube ρ) ((m h).tube ρ)) ∧
@@ -71,7 +76,8 @@ def CalibratedVessel (Q : Poly) (l μ p q τ b I : ℝ) (i : CurvedFace)
           FluxFrame L (v.F ∘ L) (v.G ∘ L) ∧
           FluxFrame M (v.G ∘ M) ((H + v.correction.Y) ∘ M) ∧
           CoreStrength T (l⁻¹ • X) ∧
-          (¬ ∀ θ : ℝ, ∀ x ∈ T, Design.RationalStellarator.rotZ θ x ∈ T → ‖X (Design.RationalStellarator.rotZ θ x)‖ = ‖X x‖) ∧
+          (¬ ∀ θ : ℝ, ∀ x ∈ T, Design.RationalStellarator.rotZ θ x ∈ T →
+            ‖X (Design.RationalStellarator.rotZ θ x)‖ = ‖X x‖) ∧
           VacuumField T X ∧ GlobalMagnetic X ∧ AxisAudit.CenteredPair s t X T ∧
           AxisAudit.Oriented s t X ∧
           (Solid.Filled i.R i.z ∧ Solid.Filled o.R o.z) ∧
@@ -133,10 +139,11 @@ theorem calibrated_wall {Q : Poly} {R z : ℝ → ℝ → ℝ} {κ η l μ p q �
     (disjoint_left.mpr fun _ h g => h (ball (.inl g)))
     (disjoint_left.mpr fun _ h g => h (ball (.inr g))) S cS sS 0 ε pε
   obtain ⟨_,_,_,_,_,_,_,_,_,_,nz,_⟩ := coils.exists
+  have traces := WallL2.all_traces r u stable pδ pl b₁ b₂
   refine ⟨s,o₁,K,pl,base.harmonic,base.fits,cp,o,V,D,W,a,c,C,outer₀,
     TraceAudit.normal_family base first outer₀ hp ctrl,local₀,r,pa,ew,u,pc,pc',
     ⟨M,δ,pδ,stable,b₁,b₂⟩,WallL2.nearby r u stable pδ pl b₁ b₂,
-    WallL2.all_traces r u stable pδ pl b₁ b₂,N,m,nz.1,ok,?_⟩
+    traces,traces.thinner ew,N,m,nz.1,ok,?_⟩
   filter_upwards [coils,self_mem_nhdsWithin] with ρ h pos
   obtain ⟨clear,dis,b,x,y,t,z,w,dens,nz,pv,bnd,cp',away,supp,vac',eq,A,B,G,F,⟨e,trace⟩,
     ji,jo,v,inn,outer,mer,zero,moved,sc,vf,acc,d₁,d₂,f₁,f₂,ctr,flow,strong,pair,_,_,bal⟩ := h
@@ -151,13 +158,15 @@ theorem calibrated_wall {Q : Poly} {R z : ℝ → ℝ → ℝ} {κ η l μ p q �
   obtain ⟨Ψ,wd,support,lower⟩ := derive v _ trace inn outer ⟨pl,ctr,⟨_,vac',away,eq⟩,ji,jo⟩
   have full := wd.global_magnetic (coil_global ok clear μ b)
   have low := lower ⟨l*c,mul_pos pl pc,g₁,g₂⟩
-  have flux : WallL2.AtFlux i o Ψ v.F v.G (volumeField μ (totalCurrent m ρ b) + v.correction.Y) W C :=
+  have flux : WallL2.AtFlux i o Ψ v.F v.G
+      (volumeField μ (totalCurrent m ρ b) + v.correction.Y) W C :=
     WallL2.AtTests.flux (WallL2.actual_tests wd low) wd.ref wd.wall
     (wd.reg.smooth.of_le (by norm_num)) wd.reg.invert
   have lin := WallLinear.dynamic wd hp (qh.trans pq) qh
   refine ⟨pos,dis,fun k => (clear k).2.2.mono_right (u.inside.trans interior_subset),
     b,pv,_,_,_,_,_,v,eq,spatial_family pos ok clear dis nz.2.1 pv bal,
-    bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,?_,coreVac,full,axes.centered (v.dom.ci.isBounded.subset subset_closure),
+    bal,mer,zero,g₁,g₂,fr₁,fr₂,strong,?_,coreVac,full,
+    axes.centered (v.dom.ci.isBounded.subset subset_closure),
     orientation,Solid.reference wd,Solid.corrected wd,wd.gap,Ψ,wd,support,
     ⟨x,y,wd.first.trans inn,wd.last.trans outer⟩,low,flux,
     wd.pressure.positiveVolumeBeta hp pq qh,lin,WallLinear.Audit.physical_group wd lin hp,

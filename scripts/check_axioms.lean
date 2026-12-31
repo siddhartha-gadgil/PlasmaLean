@@ -4045,3 +4045,8 @@ run_cmd do
 #print axioms PlasmaLean.Kinetic.LoopAction.exists_primitive
 #print axioms PlasmaLean.Kinetic.LoopAction.example_circle
 #print axioms PlasmaLean.Kinetic.LoopAction.example_shifted
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.MovingStraight.normalized_window
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceAudit.Basis.moving
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.ReferenceGap.gaps_all
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallL2.AllTraces.thinner
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.coil_wall_reference

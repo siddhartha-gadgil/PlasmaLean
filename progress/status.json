@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-29",
-  "report": "2026-12-29-progress-155.md",
+  "updated": "2026-12-31",
+  "report": "2026-12-31-progress-156.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Two equal energy slopes at release"
+    "headline": "Moving tori and thin vessels"
   },
-  "summary": "The first electric signal and the squared change of the magnetic field have the same strictly positive energy slope. A second diagnostic separates two fast-helium laws under stated measurement errors.",
+  "summary": "The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-29 · The first electric signal and the squared change of the magnetic field have the same strictly positive energy slope. A second diagnostic separates two fast-helium laws under stated measurement errors.",
+    "section": "Evidence updated 2026-12-31 · The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Moving tori and thin vessels",
+    "section": "Progress slideshow",
+    "url": "slides.html#moving-tori",
+    "text": "moving tori and thin vessels which parts of the proof hold as the magnetic torus or the conducting wall moves? the poloidal winding numbers persist on both sides of the reference slope. one constant bounds the interface heights for every sufficiently small positive wall offset."
   },
   {
     "title": "The first wave at release",
@@ -9018,6 +9024,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Moving tori and thin vessels (N-540)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-moving-tori-and-thin-vessels-n-540",
+    "text": "31 december 2026 — moving tori and thin vessels (n-540) implementation plan"
+  },
+  {
     "title": "31 December 2026 — The finite-coils appendix (N-539)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-the-finite-coils-appendix-n-539",
@@ -14059,9 +14071,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "The first electric signal and the squared change of the magnetic field have the same strictly positive energy slope. A second diagnostic separates two fast-helium laws under stated measurement errors.",
+    "section": "The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
     "url": "progress.html",
-    "text": "verified progress the first electric signal and the squared change of the magnetic field have the same strictly positive energy slope. a second diagnostic separates two fast-helium laws under stated measurement errors."
+    "text": "verified progress the straight labels have winding numbers (1, 0) on every intermediate magnetic torus. one wall estimate holds for every sufficiently small positive offset from the outer reference face."
+  },
+  {
+    "title": "Winding numbers throughout the family",
+    "section": "Verified progress",
+    "url": "progress.html#winding-numbers-throughout-the-family",
+    "text": "winding numbers throughout the family verified progress"
+  },
+  {
+    "title": "The range of wall offsets",
+    "section": "Verified progress",
+    "url": "progress.html#the-range-of-wall-offsets",
+    "text": "the range of wall offsets verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Measuring the first signal after release, 29 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#measuring-the-first-signal-after-release-29-december-2026",
+    "text": "measuring the first signal after release, 29 december 2026 verified progress"
   },
   {
     "title": "The first wave",
@@ -14086,12 +14122,6 @@
     "section": "Verified progress",
     "url": "progress.html#verification",
     "text": "verification verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "A stable launch on the measured pulse, 29 December 2026",

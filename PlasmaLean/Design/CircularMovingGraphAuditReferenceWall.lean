@@ -57,7 +57,7 @@ theorem CalibratedVessel.prescribed {P : Poly} {l μ p q τ b I : ℝ}
       MemLp v.correction.Y 2 (volume.restrict (core v.S v.w)ᶜ) ∧
       NamedMinimum μ p q v H i o Ψ W C) := by
   obtain ⟨s,t,K,pl,hP,fP,cp,o,V,D,W,a,c,C,_,_,_,r,pa,ew,u,pc,pc',
-    loads,near,allT,N,m,pn,ok,coils⟩ := h
+    loads,near,allT,_,N,m,pn,ok,coils⟩ := h
   refine ⟨l,P,s,t,K,pl,hP,fP,cp,i,o,domain,V,D,W,a,c,C,r,pa,ew,u,pc,pc',
     loads,near,allT,N,m,pn,ok,?_⟩
   filter_upwards [coils] with ρ h

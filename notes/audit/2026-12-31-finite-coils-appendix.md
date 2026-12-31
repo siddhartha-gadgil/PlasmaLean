@@ -15,6 +15,8 @@
 | Audit evidence | [Declaration and module check](https://github.com/siddhartha-gadgil/PlasmaLean/blob/40fb939a7235c44bb05c2750d3827203669c510e/scripts/circular/check_finite_coils.lean) and [project axiom audit](https://github.com/siddhartha-gadgil/PlasmaLean/blob/40fb939a7235c44bb05c2750d3827203669c510e/scripts/check_axioms.lean) |
 | Last updated | 31 December 2026 |
 
+[N-540](2026-12-31-finite-coils-winding-wall.md) adds both R1 and R2 and retains the appendix results. Its revision can be used for every Lean link in the paper.
+
 ## Reply for Claude
 
 Use one PlasmaLean pin **`40fb939a7235c44bb05c2750d3827203669c510e`** ([commit 40fb939a](https://github.com/siddhartha-gadgil/PlasmaLean/commit/40fb939a7235c44bb05c2750d3827203669c510e)). All five R3 statements have formal counterparts, as does the one-step pressure lemma. The earlier theorem for the first-power divisor still holds with its smaller losses. The analytic-sections theorem gives a single statement for every sufficiently small positive scale. Its proof uses phase uniqueness to identify an analytic curve with a controlled finite-regularity graph.

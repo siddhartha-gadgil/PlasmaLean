@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Moving tori and thin vessels](2026-12-31-progress-156.md)
+
 [29 December 2026 — Measuring the first signal after release](2026-12-29-progress-155.md)
 
 [29 December 2026 — A stable launch on the measured pulse](2026-12-29-progress-154.md)
