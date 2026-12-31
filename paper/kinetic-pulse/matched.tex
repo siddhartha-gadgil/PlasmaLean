@@ -1028,11 +1028,17 @@ For freely streaming neutrons ($\alpha_n=0$), define
 \begin{equation}\label{eq:neutronflight}
  \mathcal T Z(t,x,p)=\int_0^t Z_n(s,x-(t-s)v_n(p),p)\,\dd s .
 \end{equation}
-Then $f_n(t)=\mathcal T\cC(f)(t)$ and
-$\|f_n(t)-\mathcal T\cC(Y)(t)\|_2\le 10.5 C\xi$
-for $0\le t\le10$, increasing $C$ if necessary.
-Thus even here the radial solution predicts the neutron
-cloud, with transport applied to the birth spectrum.
+Then $f_n(t)=\mathcal T\cC(f)(t)$. Put $\widetilde Y=Y$ on
+the charged slots and $\widetilde Y_n=\mathcal T\cC(Y)$.
+A single six-species prediction works at every $0\le t\le10$,
+\begin{align}
+ \|f(t)-\widetilde Y(t)-g_\alpha(t)+P f^0\|_2
+       &\le C\min(t,\xi),\label{eq:sixflight}\\
+ \|f(t)-\widetilde Y(t)\|_2
+       &\le C(\xi+\e^{-2t/\xi^2}).\notag
+\end{align}
+The neutron prediction transports the radial birth spectrum.
+There is no launch correction in this slot.
 
 For every charged species and every square-integrable
 radial weight $a$ on the momentum ball $B_L$,
@@ -1213,7 +1219,10 @@ The transport terms cancel and there are no neutrons at
 launch. Changing variables gives \eqref{eq:neutronflight}
 with the actual source by density of the tests. Each spatial
 translation at fixed $p$ preserves the norm, so the integrated
-source error bounds the error in the cloud.
+source error bounds the error in the cloud. It is also
+$O(t)$ by the uniform source cap on bounded support. Combining
+the two estimates with \eqref{eq:fixedcomposite} and the
+harmonic decay proves \eqref{eq:sixflight}.
 \end{proof}
 
 \begin{corollary}[Output and heat at fixed size]\label{cor:fixedyield}
@@ -1361,6 +1370,98 @@ One must still fit
 the data to the collar, then take the rates sufficiently high
 for that fixed preparation. No light travel distance enters
 the test.
+
+\lead{First exits of free neutrons.}
+Take $\alpha_n=0$. We can compare neutron exits with production
+without evaluating a density on the boundary.
+For a finite-volume measurable region $U$ in metres, weight
+each birth by a continuous $q(p)$. In normalized coordinates
+use the measure
+\[
+ n_*c_0^3\cC_n(f(s))(x,p)\,\dd x\,\dd p\,\dd s,\qquad 0<s\le t.
+\]
+Write $X_s=c_0 x$ and $X_t=X_s+(t-s)c_0 v_n(p)$.
+Denote the weighted births in $U$ by $B_q$ and the weighted
+stock there at $t$ by $I_q$. Write $O_q$ for the weight of
+particles born inside and now outside, $A_q$ for those born
+outside and now inside. Then
+\begin{equation}\label{eq:neutronpass}
+ O_q(t)-A_q(t)=B_q(t)-I_q(t).
+\end{equation}
+This follows by subtraction of indicators and
+\eqref{eq:neutronflight}. At the high charged rates of
+Theorem~\ref{thm:fixedlimit}, replacing $f$ in the birth law
+by $Y$ changes each of $O_q,A_q$ by at most
+\[
+ C\xi n_*c_0^3\left(|U/c_0|\int_{110000<|p|<215000}
+                          q(p)^2\,\dd p\right)^{1/2}.
+\]
+Indeed both birth spectra lie in this momentum band.
+For each $s,p$ the outgoing indicator is supported in $U/c_0$,
+the incoming one in its translate. Apply Cauchy--Schwarz and
+the time-integrated source estimate above. The constant works
+for all $t,U,q$.
+
+If $U$ is convex, $O_q$ counts first exits of internal births
+through time $t$. A line segment with endpoints in $U$ lies
+in $U$. The count $A_q$ omits outside births that passed
+through and left. For $q=1$ and $q=K_n$, even without a rate
+threshold on the charges,
+\begin{equation}\label{eq:neutronlag}
+ B_q(t-\delta)\le O_q(t)\le B_q(t),\qquad
+ \delta=21.53\cdot10^{-9}D ,
+\end{equation}
+where $D$ bounds the diameter in metres, time is in seconds
+and $B_q$ vanishes before launch. Indeed $11489<K_n<16290$
+in keV gives $1/6.454<|v_n|<0.184$. Hence every earlier birth
+in the region has left after this lag. The two emission
+rates per cubic metre are $n_*\theta R$ and
+$n_*\theta(QR+L_K-Y_{\rm birth})$, in particles and keV per
+second respectively.
+
+\begin{corollary}[A conditional escape fraction]\label{cor:leak}
+Assume $\alpha_n=0$, $N_0>0$ and the preparation in
+Corollary~\ref{cor:fixedyield}. Take the five charged rates
+sufficiently large for these fixed data. For every such
+convex receiver containing $\ell O\cup\ell\mathcal G$ set
+$\Gamma=n_*|\ell\mathcal G|/N_0$. For $0<t\le10$ suppose
+\begin{equation}\label{eq:escapetest}
+ \delta(0.00652+0.676\Gamma)\le 0.0095\cdot0.00466\,t .
+\end{equation}
+Write $G(t)=\mathcal N_{\R^3}(t)$ for all accepted events,
+including those outside $U$. Then $G(t)>0$ and
+\[
+ O_1(t)>0.99G(t),\qquad O_{K_n}(t)>0.77QG(t).
+\]
+Thus escaping neutrons carry kinetic energy exceeding $77\%$
+of the fusion mass release, even counting only internal births.
+\end{corollary}
+\begin{proof}
+Use the uniform rate comparison off the collar with error
+$10^{-6}N_0$ per second on every cut. There the reference
+burn by $t$ is at least $0.00466 N_0t$ and the instantaneous
+reference rate at most $0.00652 N_0$, using both densities.
+In the collar use $\theta R\le0.676$. Outside $U$ the
+reference rate vanishes. Consequently
+\begin{align*}
+ G(t)&\ge0.004659 N_0t,\\
+ G(t)-B_1(t-\delta)
+ &\le N_0\big[\delta(0.00652+0.676\Gamma)+10^{-6}t\big]
+ <0.01G(t).
+\end{align*}
+Here \eqref{eq:escapetest} gives $\delta<t$. We charged recent
+events everywhere and earlier events outside the receiver.
+The angular mean bound $Y_{\rm birth}\le3900R$ used in
+\eqref{eq:birthdebit} and nonnegative fuel energy give
+$B_{K_n}\ge(Q-3900)B_1$.
+Apply \eqref{eq:neutronlag} and $0.99(Q-3900)>0.77Q$.
+\end{proof}
+
+For example $\Gamma\le1$ and $D\le3000t$ suffice, as do
+$\Gamma\le0.01$ and $D\le150000t$. At ten seconds the former
+permits $30$ km. We have no proof that a matched preparation
+fits within either upper size bound. The receiver has no absorption, reflection or
+feedback on the solution.
 
 \begin{corollary}[Escape of the free wave]\label{cor:freewave}
 Under Theorem~\ref{thm:fixedlimit},
@@ -2728,6 +2829,85 @@ The estimate involves neither the number of traversals nor
 absorption at the surface. It requires no persistence of a
 magnetic surface during the pulse.
 
+\begin{proposition}[Mean square displacement]\label{prop:ends}
+Under the hypotheses of Corollary~\ref{cor:shift}, increase
+the minimum admissible $L$ and $H$ if needed. For the same pulse and every choice of the
+four thermal laws with the stated martingale covariances, put
+$\Delta X=X(b')-X(b)$ in metres. Then for $i=D,T,e,a$,
+\begin{equation}\label{eq:ends}
+ \left|\alpha_i\int|\Delta X|^2\,\dd\mathsf P_i-\mathcal D_i\right|
+      \le C\xi,\quad
+ \mathcal D_i=n_*c_0^3\int_0^{10}\!\int_{\mathcal B/c_0}\!
+   \int_{B_L}|p|^3|V_i(p)|^2Y_i(t,x,p)\,\dd p\,\dd x\,\dd t>0 .
+\end{equation}
+Here $\mathcal B$ is the physical observation ball containing
+the support, and $Y$ is the radial solution of
+Theorem~\ref{thm:fixedlimit}. Thus the leading coefficient
+of the integrated square is independent of the rates and the
+choice of history laws. For sufficiently small $\xi$ the
+root mean square per entry is comparable to
+$\alpha_i^{-1/2}$, even for thermal helium with zero initial
+stock. The displacement is measured over each active lifetime.
+It records the endpoint difference and allows returns.
+\end{proposition}
+\begin{proof}
+Write $\alpha=\alpha_i\ge1$, $a=1/\alpha$ and
+$\mathfrak m_i=\mathsf P_i(\text{all histories})\le N_i$. Apply the
+corrector in Proposition~\ref{prop:wall} to the three coordinate
+functions. Denote the vector of martingale increments by $Z$.
+The endpoint and drift estimates there give
+\[
+ |\Delta X_j-Z_j|\le A_i/\alpha,\qquad
+ A_i=c_0(2L)^3+10c_0(1/m_i+5L^2M_i/2),
+\]
+with the uniform force ceiling $M_i$ of \eqref{eq:expfloor}.
+The trace of the angular covariance is twice the frequency
+times the sum of the squared angular derivatives. Rotation
+about three orthogonal axes gives
+$\sum_k|e_k\times p|^2=2|p|^2$. Hence the covariances,
+integrated over the active intervals, give exactly
+\[
+ \alpha\int |Z|^2\,\dd\mathsf P_i
+ =\int\frac{|p|^2}{a^2+|p|^2}\,d_i(p)\,\dd\mathcal O_i,\qquad
+ d_i(p)=|p|^3|V_i(p)|^2 .
+\]
+Dropping the fraction costs at most $2aL^2c_0^2$ per unit
+occupation. For $0<\xi\le1$ and $1/\alpha\le\xi^2$,
+Young's inequality gives
+$\alpha\big||\Delta X|^2-|Z|^2\big|\le
+ \xi(\alpha |Z|^2+6A_i^2)$. Consequently
+\[
+ \left|\alpha\int|\Delta X|^2\,\dd\mathsf P_i-
+           \int d_i\,\dd\mathcal O_i\right|
+ \le \xi \mathfrak m_i T_i,\qquad
+ T_i=10L^3c_0^2+6A_i^2+20L^2c_0^2 .
+\]
+The second moment identities suffice here. In particular
+the estimate holds for every weak stochastic realization.
+
+Apply \eqref{eq:fixedradial} with $d_i$ and integrate over
+the observation ball and time to get \eqref{eq:ends}.
+Condition \eqref{eq:fixedyield} leaves a positive volume
+of homogeneous plasma outside the preparation collar.
+There the radial solution equals the corresponding comparison
+cell. Both fuels and the electrons have positive stock.
+For $1\le t\le10$ the burn is at least $0.005179\,n t$
+per initial electron at relative density $n=1,0.9$, while
+fast helium accounts for at most $0.00652\,n/3$. Thus
+thermal ash is also present. The weight vanishes only at the
+single momentum $p=0$, proving strict positivity.
+
+The estimate with $\xi=1$ before the radial comparison gives
+$\alpha\int|\Delta X|^2\,\dd\mathsf P_i\le
+ (10L^3c_0^2+T_i)\mathfrak m_i$. Hence when $C\xi\le\mathcal D_i/2$
+one has $\mathfrak m_i>0$ and
+\[
+ \frac{\mathcal D_i}{2(N_i+1)}
+ \le\frac{\alpha}{\mathfrak m_i}\int|\Delta X|^2\,\dd\mathsf P_i
+ \le 10L^3c_0^2+T_i .
+\]
+\end{proof}
+
 \lead{Momentum excursions.}
 The powers of $L$ in \eqref{eq:wall} can be costly. There
 is a separate bound on histories reaching high momenta which
@@ -3153,42 +3333,157 @@ $\max_i\|e\cdot S_i\|_{L^2(D)}$ itself has positive minimum
 on the unit sphere.
 \end{proof}
 
+\lead{Two exposures at a fixed preparation.}
+A measured field can be sensitive to tritium, which carries
+no launch current, and to fast helium, which is absent at
+launch. The following expansion resolves their separate
+contributions. Use either preparation of
+Proposition~\ref{prop:quartic} at fixed length, with
+$\Delta U=U-U_0$ and $R_*=1+\alpha_D+\alpha_e$.
+
+For $u\ge0$ multiply the tritium quadrupole $g_{T,2}$ in the
+launch by $\e^{-6u/|p|^3}$, leaving all other terms unchanged.
+Evaluate $h^0$ of \eqref{eq:angulartrace} on this distribution,
+keeping $B_0$ fixed, and call the result $G(u)$. At $u=\infty$
+delete the quadrupole. For a vector of exposures
+$k\in[0,\infty]^6$ define
+\begin{equation}\label{eq:responseclock}
+\begin{aligned}
+ A_k(s)F&=\sum_i q_i\int_{|p|\le L}
+       v_i \e^{-2k_i s/|p|^3}F_i\,\dd p,\\
+ I_k(s)&=\int_0^s A_k(s-u)G(k_Tu)\,\dd u,\qquad
+ Z_k(s)=\int_0^s I_k(u)\,\dd u .
+\end{aligned}
+\end{equation}
+An infinite exposure in $A_k$ gives zero at positive lags.
+For $k_T=\infty$ use $G(\infty)$ at positive times. Values at
+the endpoints of integration do not matter. Both maps
+$k\mapsto I_k(s),Z_k(s)$ are continuous into $L^2_x$ for
+each fixed $s$. Indeed $G$ is continuous and bounded in phase
+$L^2$ by the angular formulas and Lemma~\ref{lem:box}.
+The operators $A_k$ are uniformly bounded by the momentum
+cap and converge strongly at each positive lag by dominated
+convergence. Apply dominated convergence twice in time.
+
+Set $Z(u,v)=Z_k(1)$ when $k_T=u$, $k_F=v$ and the other
+exposures are zero. Changing $k_a,k_n$ has no effect here.
+The thermal helium source in $G$ vanishes because no fast
+helium has yet been created, and neutrons are neutral.
+
+\begin{proposition}\label{prop:pairshift}
+As $R_*t\to0$, uniformly over nonnegative rates admitting
+the stated approximations and over the resulting solutions,
+\begin{equation}\label{eq:pairshift}
+ \frac{\Delta U(t)-t(D(t),0)}{t^2}
+  =-\big(Z(\alpha_Tt,\alpha_Ft),0\big)+o_{L^2_x}(1).
+\end{equation}
+If $\alpha_D,\alpha_e$ converge to finite $a_D,a_e$ and
+$\alpha_Tt,\alpha_Ft\to u,v$ in $[0,\infty]$, then
+\[
+ \frac{\Delta U(t)}{t^2}\longrightarrow
+ -\big(\tfrac12(a_D S_D+a_e S_e)+Z(u,v),0\big).
+\]
+Thus total electric energy or its component on any fixed
+measurable window, divided by $t^4$, tends to $P_*c_0^3/2$
+times the squared norm of the corresponding electric limit.
+\end{proposition}
+\begin{proof}
+Take any clock $y\to\infty$ with $R_*/y\to0$, and pass to
+a subsequence with $\alpha_i/y\to k_i\in[0,\infty]$. Then
+$k_D=k_e=0$. For each fixed $s_0>0$ we show
+\begin{equation}\label{eq:residualclock}
+ \esssup_{0<t\le s_0/y}\left\|
+ y\left(J(t)-J_0+\sum_{i=D,e}D_i(\alpha_i t)\right)
+                 -I_k(yt)\right\|_2\longrightarrow0 .
+\end{equation}
+
+Write $\mathcal L=|p|^{-3}\Delta_{\Sph}$. Approximate
+$s\mapsto G(k_Ts)$ on $[0,s_0]$ within $\eta$ uniformly in
+phase $L^2$ by a finite sum of spherical harmonics with
+smooth coefficients in $(s,x,|p|)$ of compact spatial and
+annular momentum support. At $k_T=\infty$ use the constant
+$G(\infty)$ also at zero. Density and a smooth partition
+in time suffice.
+
+For $k_i<\infty$ write the approximant as
+$(\pa_s-k_i\mathcal L)X_i$, $X_i(0)=0$, by solving each mode
+with an integrating factor. For $k_i=\infty$ write it as
+$\pa_s X_i-\mathcal L Y_i$ by integrating the angular mean
+from zero and inverting $-\mathcal L$ on the other modes.
+Thus $X_i$ is radial on these slots. Replace it there by
+$X_i^{(y)}=X_i+(y/\alpha_i)Y_i$, keeping $X_i^{(y)}=X_i$
+elsewhere. Then $(\pa_s-(\alpha_i/y)\mathcal L)X_i^{(y)}$
+differs from the approximant by $o(1)$, and
+$X^{(y)}(0)=o(1)$. The truncated current of $X(s)$ is
+within $C_{s_0}\eta$ of $I_k(s)$ since velocity is a first
+harmonic and $\mathcal L$ is symmetric on every sphere.
+
+Compare the regularized solutions with the angular orbit
+$g_\alpha(t)$ in \eqref{eq:openingspin} plus
+$y^{-1}X^{(y)}(yt)$. First shift the orbit forward by
+$\rho>0$ to smooth it at zero momentum. Let $\rho\downarrow0$
+after the regularization limit at each fixed setting. The
+initial cost of this shift tends to zero. The jump generators
+converge on the shifted orbit by the eigenvalue formulas and
+on the trials by annular consistency.
+
+The drift of the trial correction costs $O(1/y)$ in phase
+$L^2$ by the local field bound, with constants allowed to
+depend on the trials. Replacing the fields in the drift
+of $g_\alpha$ by their launch values costs $O(1/y)$ by
+\eqref{eq:quadraticfield}, bounded momentum derivatives and
+fixed support. The derivative bound follows from the
+$C/r$ multiplier estimate above since each nonconstant launch
+harmonic is $O(r)$ at $r=|p|=0$. For the large launch one can
+use \eqref{eq:pricearea} below at its fixed length.
+By Lemma~\ref{lem:box} and the uniform phase bound
+in the proof of \eqref{eq:openingspin}, the collision term
+can be evaluated on $g_\alpha$ at the same cost.
+On $0\le s\le s_0$ the resulting forcing at time $s/y$
+differs from $G(\alpha_Ts/y)$ by $o(1)$ in phase $L^2$
+by the $H^1$ convergence of the two slowly evolving launch
+profiles. Now
+\[
+ \int_0^{s_0}\|G(\alpha_Ts/y)-G(k_Ts)\|_2\,\dd s=o(1).
+\]
+This integrated estimate handles the initial layer even for
+$k_T=\infty$. Angular dissipation therefore bounds the phase
+error after taking the regularization limit by
+$(C_{s_0}\eta+o(1))/y$ almost everywhere on $[0,s_0/y]$.
+Since $g_\alpha(t)$ carries exactly the current
+$J_0-\sum_{i=D,e}D_i(\alpha_i t)$, applying the bounded
+current map and letting $\eta$ decrease to zero gives
+\eqref{eq:residualclock}.
+
+Set $y=1/t$ at the observation time. In Duhamel's integral
+the free Maxwell group tends uniformly to the identity on
+the compact image of $(I_k(s),0)$ for $0\le s\le1$.
+Replacing it by the identity on the dipole deficits costs
+$o(t^2)$ in the integral. Indeed their curls tend uniformly
+to zero for arguments up to $Rt$, by differentiation of
+\eqref{eq:dipoledeficit} under the integral and dominated
+convergence. We get \eqref{eq:pairshift} by continuity of
+$Z$ and the subsequence criterion. The second assertion
+uses $\bar D_i(u)/u\to-S_i/2$ as $u\downarrow0$.
+\end{proof}
+
+In particular $Z(0,0)=J_{\rm reg}/2$. At $u=0$, letting
+$v\to\infty$ deletes the fast-helium current of the launch
+source from this half moment. At $u=\infty$ the source is
+$G(\infty)$ throughout the integral. If $v=0$ take its half
+current omitting tritium, and if $v=\infty$ omit fast helium
+as well. For intermediate exposures the two time integrals
+in \eqref{eq:responseclock} account for the age of a newly
+created current.
+
 \lead{Detection at a fixed preparation.}
-The preceding argument needs no clearance from the winding.
-In the setting of Theorem~\ref{thm:fixedlimit} put
-$R_*=1+R$, $M=\max(R_*,\alpha_T,\alpha_F)$.
-As $Mt\to0$ we have uniformly
+Put $M=\max(R_*,\alpha_T,\alpha_F)$. By continuity of $Z$,
+as $Mt\to0$ we have uniformly
 \begin{equation}\label{eq:jetshift}
- \frac{U(t)-U_0-t(D(t),0)}{t^2}
+ \frac{\Delta U(t)-t(D(t),0)}{t^2}
     =-\tfrac12(J_{\rm reg},0)+o_{L^2_x}(1).
 \end{equation}
-In particular, if $\alpha_D,\alpha_e$ approach finite limits,
-$(U(t)-U_0)/t^2$ approaches $-\tfrac12(J_1,0)$ evaluated
-The other four rates need not converge. The exposures of
-thermal helium and neutrons need not even be bounded.
-
-Repeat the proof of \eqref{eq:angulartrace} on charged slots.
-Only the three launched species enter $g_\gamma$. On momentum
-annuli their eigenvalues satisfy
-$s a_k(r)+sr|a'_k(r)|\le C Mt/r^3$ for $0\le s\le t$.
-Thus $g_\gamma(s)$ tends to the launch in $H^1$ uniformly,
-using the same Hardy bound near zero. The retarded estimate
-at fixed $L$ supplies a uniform field cap on the stopped
-approximations. Thermal helium has zero initial data and
-$h_a^0=0$ since conversion requires fast helium. In the
-annular approximation to $h^0$ take $\psi_a=0$ and omit
-the neutral slot, which affects neither source nor current.
-The cost of $G_\gamma(s\psi)$ is now $O_\psi(Mt)$,
-including the newly produced fast helium. Taking the
-mesh limit separately at each setting gives
-\[
- J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
-\]
-up to null sets. Propagating the deficits in Duhamel's formula
-instead of integrating them directly costs $o(t^2)$.
-Indeed $\|\curl D_i(u)\|_2\to0$ as $u\to0$ by dominated
-convergence on the differentiated launch. Strong continuity
-on $(J_{\rm reg},0)$ gives \eqref{eq:jetshift}.
+The exposures of thermal helium and neutrons can be arbitrary.
 
 Fix a relative tolerance $0<\epsilon<1$ and a band
 $D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$. A common $c>0$
@@ -3238,6 +3533,50 @@ which a solution with the stated approximation exists.
 The fixed-size theorem guarantees this at high charged
 rates. Evaluating the affine coefficient at zero requires
 no solution at zero rates.
+
+There are two improvements at fixed size. First, for a
+sufficiently small $\delta_0>0$, suppose
+$D_0\subset D\subset\{0<\Theta_{\pa O}\le\delta_0\}$.
+The gate is closed there at launch, so $h_F^0=0$ on $D$.
+Thus $Z(0,v)=Z(0,0)$ there for every $0\le v\le\infty$.
+By continuity on the compact exposure square, after
+restriction to $D$ the error in \eqref{eq:jetshift} is
+$o(1)$ already as $\max(R_*,\alpha_T)t\to0$. The guaranteed
+interval extends to $c/\max(R_*,\alpha_T)$ for these components.
+
+Second, let $P$ be restriction to a measurable window and
+projection onto a unit direction, or the identity. When
+$A=\|PJ_1\|_2$ exceeds a threshold depending on the launch
+and tolerance, the true coefficient works up to $c/R_*$
+and any fit on an initial interval requires $T\le C/R_*$.
+The lower constant can depend on the window but is common
+to all windows containing $D_0$. The upper constant is
+independent of the window. This covers total energy at
+all sufficiently large $R$.
+
+Indeed let $B$ be the remainder constant in
+\eqref{eq:quadraticfield}. The projected error in replacing
+$-2E(t)/t^2$ by $J_1$ on $0<t\le c/R_*$ is at most
+\[
+ 2B+\|J_{\rm reg}\|_2+o_{c\downarrow0}(1)
+                              (A+\|J_{\rm reg}\|_2).
+\]
+For the dipole term use the projected secant argument above
+on the whole fixed window if no rim is required. Take
+$A$ large and then $c$ small. Conversely put
+$u=\sqrt{(1-\epsilon)/(1+\epsilon)}$.
+The fit at zero and $T$, and the alignment of the deficits
+with $J_0$, give
+\[
+ TuA\le2(TB+\|PJ_0\|_2),\qquad
+ mR\|PJ_0\|_2\le A+\|J_{\rm reg}\|_2 .
+\]
+For the second inequality the two launch dipoles carry
+nonnegative shares of $J_0$, each a uniformly positive
+fraction in the gas by \eqref{eq:momentansatz}. The
+loss multiplier $2/|p|^3$ is at least $2/L^3$. Hence $m>0$
+is uniform. For $A\ge\max(4B/u,1+\|J_{\rm reg}\|_2)$
+we obtain $TR\le8/(mu)$ and use $T\le10$.
 
 \lead{The large device with all rates available.}
 We return to the single launch of Theorem~\ref{thm:matched}
@@ -3594,27 +3933,9 @@ $R=\alpha_D+\alpha_e$ is large. At bounded $R$ the current
 created during the observation interval can be just as
 important. Its relaxation depends on the species carrying it.
 
-For $u\ge0$ multiply the tritium quadrupole $g_{T,2}$ in the
-launch by $\e^{-6u/|p|^3}$, leaving all other terms unchanged.
-Evaluate $h^0$ of \eqref{eq:angulartrace} on this distribution,
-keeping $B_0$ fixed, and call the result $G(u)$. At $u=\infty$
-delete the quadrupole. For a vector of exposures
-$k\in[0,\infty]^6$ define
-\begin{align*}
- A_k(s)F&=\sum_i q_i\int_{|p|\le L}
-       v_i \e^{-2k_i s/|p|^3}F_i\,\dd p,\\
- I_k(s)&=\int_0^s A_k(s-u)G(k_Tu)\,\dd u,\qquad
- Z_k(s)=\int_0^s I_k(u)\,\dd u .
-\end{align*}
-An infinite exposure in $A_k$ gives zero at positive lags.
-For $k_T=\infty$ use $G(\infty)$ at positive times. Values at
-the endpoints of integration do not matter. Both maps
-$k\mapsto I_k(s),Z_k(s)$ are continuous into $L^2_x$ for
-each fixed $s$. Indeed $G$ is continuous and bounded in phase
-$L^2$ by the angular formulas and Lemma~\ref{lem:box}.
-The operators $A_k$ are uniformly bounded by the momentum
-cap and converge strongly at each positive lag by dominated
-convergence. Apply dominated convergence twice in time.
+Use $G,A_k,I_k,Z_k$ from \eqref{eq:responseclock}.
+Only tritium changes the source entering this leading
+profile. Newly created currents relax at their own rates.
 
 \begin{proposition}\label{prop:spectrum}
 At a fixed smooth launch let $k=t\alpha$ and put
@@ -3645,7 +3966,8 @@ interval. No products are present initially.
 For bounded $R$, use any clock $y\to\infty$ and pass to a
 subsequence with $\alpha_i/y\to k_i\in[0,\infty]$. Here
 $k_D=k_e=0$. Put $J_{\rm a}=\alpha_D S_D+\alpha_e S_e$.
-For fixed $s_0>0$ we claim
+For fixed $s_0>0$, the argument of
+\eqref{eq:pairshift} gives
 \begin{align}
  \esssup_{0<t\le s_0/y}\|y(J(t)-J_0)-ytJ_{\rm a}-I_k(yt)\|_2
      &\longrightarrow0,\label{eq:forcedcurrent}\\
@@ -3654,64 +3976,10 @@ For fixed $s_0>0$ we claim
  \quad\text{in }L^2_x\quad(0<s\le s_0\text{ fixed}).
  \label{eq:forcedfield}
 \end{align}
-
-Write $\mathcal L=|p|^{-3}\Delta_{\Sph}$. Approximate
-$s\mapsto G(k_Ts)$ on $[0,s_0]$ within $\eta$ uniformly in
-phase $L^2$ by a finite sum of spherical harmonics with
-smooth coefficients in $(s,x,|p|)$ of compact spatial and
-annular momentum support. At $k_T=\infty$ use the constant
-$G(\infty)$ also at zero. Density and a smooth partition
-in time suffice.
-
-For $k_i<\infty$ write the approximant as
-$(\pa_s-k_i\mathcal L)X_i$, $X_i(0)=0$, by solving each mode
-with an integrating factor. For $k_i=\infty$ write it as
-$\pa_s X_i-\mathcal L Y_i$ by integrating the angular mean
-from zero and inverting $-\mathcal L$ on the other modes.
-Thus $X_i$ is radial on these slots. Replace it there by
-$X_i^{(y)}=X_i+(y/\alpha_i)Y_i$, keeping $X_i^{(y)}=X_i$
-elsewhere. Then $(\pa_s-(\alpha_i/y)\mathcal L)X_i^{(y)}$
-differs from the approximant by $o(1)$, and
-$X^{(y)}(0)=o(1)$. The truncated current of $X(s)$ is
-within $C_{s_0}\eta$ of $I_k(s)$ since velocity is a first
-harmonic and $\mathcal L$ is symmetric on every sphere.
-
-Compare the regularized solutions with the angular orbit
-$g_\alpha(t)$ in \eqref{eq:openingspin} plus
-$y^{-1}X^{(y)}(yt)$. First shift the orbit forward by
-$\rho>0$ to smooth it at zero momentum. Let $\rho\downarrow0$
-after the regularization limit at each fixed setting. The
-initial cost of this shift tends to zero. The jump generators
-converge on the shifted orbit by the eigenvalue formulas and
-on the trials by annular consistency.
-
-The drift of the trial correction costs $O(1/y)$ in phase
-$L^2$ by the local field bound, with constants allowed to
-depend on the trials. Replacing the fields in the drift
-of $g_\alpha$ by their launch values costs $O(1/y)$ by
-\eqref{eq:pricearea}, bounded momentum derivatives and fixed
-support. By Lemma~\ref{lem:box} and the uniform phase bound
-in the proof of \eqref{eq:openingspin}, the collision term
-can be evaluated on $g_\alpha$ at the same cost.
-On $0\le s\le s_0$ the resulting forcing at time $s/y$
-differs from $G(\alpha_Ts/y)$ by $o(1)$ in phase $L^2$
-by the $H^1$ convergence of the two slowly evolving launch
-profiles. Now
-\[
- \int_0^{s_0}\|G(\alpha_Ts/y)-G(k_Ts)\|_2\,\dd s=o(1).
-\]
-This integrated estimate handles the initial layer even for
-$k_T=\infty$. Angular dissipation therefore bounds the phase
-error after taking the regularization limit by
-$(C_{s_0}\eta+o(1))/y$ almost everywhere on $[0,s_0/y]$.
-The current of $g_\alpha(t)$ is $J_0+tJ_{\rm a}+o(1/y)$
-uniformly there by \eqref{eq:currentslope}. Apply the bounded
-current map and let $\eta$ decrease to zero. This proves
-\eqref{eq:forcedcurrent}. Duhamel's formula gives
-\eqref{eq:forcedfield} by strong continuity of the Maxwell
-group, since $I_k$ has compact image on this interval of
-exposures and $J_{\rm a}$ ranges in a bounded finite-dimensional set.
-
+Indeed $J_0-\sum_{i=D,e}D_i(\alpha_i t)=
+J_0+tJ_{\rm a}+o(1/y)$ uniformly there by
+\eqref{eq:currentslope}. Insert this in
+\eqref{eq:residualclock} and use the same Duhamel argument.
 Take $y=1/t$, $s=1$. By continuity $Z_{t\alpha}(1)-Z_k(1)\to0$
 and $-2\sum_i\bar D_i(t\alpha_i)/t=J_{\rm a}+o(1)$, summing
 over $D,e$. This proves the first estimate in \eqref{eq:spectrum}.
@@ -4132,17 +4400,8 @@ component, with the same uniformity.
 Equation~\eqref{eq:clock} gives the first lower bound.
 Take $\delta_0$ so small that the gate is closed on
 $\Theta_{\pa O}\le 2\delta_0$, by the density estimate
-following \eqref{eq:tailcap}. To repeat the proof on the
-cold band, multiply the equation for $u_j$ by a fixed
-smooth spatial cutoff equal to one there, supported where
-the gate is initially closed. The commutator is $O(s)$
-in $L^2$ by the uniform bound for $u_j$. Here $h_F^0=0$
-as well as $h_a^0=0$, so both annular tests can be zero.
-Thus the localized current expansion only needs
-$\max(1,\alpha_T)t$ small. For the electric field this
-localization is legitimate by finite propagation, choosing
-the cutoff one on a neighbourhood of the band. Apply
-\eqref{eq:directiongap} to obtain the second lower bound.
+following \eqref{eq:tailcap}. The cold-band improvement following
+\eqref{eq:jetwindow} gives the second lower bound.
 
 For the upper bounds Theorem~\ref{thm:five} suffices except
 for the total energy when fast helium dominates. Indeed when

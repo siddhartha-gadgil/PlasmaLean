@@ -260,6 +260,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
 \newcommand{\jointproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7fcbe51d41032fa633ea431c8debb4b7e0f9771b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
+\newcommand{\diffproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0c932a79a7286e7ee598e653ed54112dba0ba9bd/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
 \newcommand{\travelproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cdc495c14387c2d2b9b64d3ed152698fe500e5f6/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
 \newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -497,6 +498,18 @@ For \eqref{eq:fixedsource} see
 For \eqref{eq:neutronflight} use \travelproof{PhysicalFastSourceRate}{Controlled.source_rate},
 \travelproof{PhysicalFastNeutronExact}{Ballistic.duhamel}
 and \travelproof{PhysicalFastNeutronRate}{Controlled.ballistic}.
+For \eqref{eq:sixflight} see
+\diffproof{PhysicalFastNeutronAll}{Controlled.six}. The detector
+estimate and \eqref{eq:neutronpass} use
+\diffproof{PhysicalFastNeutronDetected}{Controlled.neutron_flux}.
+For convexity and \eqref{eq:neutronlag} see
+\diffproof{PhysicalFastNeutronConvex}{Passage.first_exit},
+\diffproof{PhysicalFastNeutronPrompt}{Passage.prompt}
+and \diffproof{PhysicalFastNeutronHeat}{Passage.energy_release}.
+The count and energy estimates in
+\diffproof{PhysicalFastNeutronLeakBound}{Passage.leak_of_readings}
+give Corollary~\ref{cor:leak} via
+\diffproof{PhysicalFastNeutronLeak}{Passage.escape}.
 Removing the charged projection when all rates are high
 is a paper deduction.
 
@@ -767,6 +780,20 @@ See \travelproof{PhysicalFastSkinMarks}{Skin.all_targets},
 and \travelproof{PhysicalShiftFour}{Shift.four_surfaces}
 for the stationary union.
 
+For Proposition~\ref{prop:ends} use
+\diffproof{ShiftRate}{covTrace_identity} and
+\diffproof{ShiftVariance}{variance_trace} in \nom{WallDiffusion}.
+The estimate \diffproof{ShiftTrace}{spatial_variance}
+combines with \diffproof{PhysicalFastInventoryDiffRate}{Controlled.diffusion_rate}
+for the radial prediction. Positivity in
+\diffproof{PhysicalFastInventoryDiffPositive}{Chamber.diffusion_pos}
+uses both cell laws. The same pulse gives all estimates in
+\diffproof{PhysicalShiftSharp}{Shift.sharp_variance}.
+See \diffproof{PhysicalShiftEstimate}{Diffusive.brownian}
+for weak stochastic laws and
+\diffproof{PhysicalShiftMeanSquare}{Diffusive.normalized}
+for the per-entry bounds.
+
 For \eqref{eq:walltail}, the radial inequality in
 \reachproof{ResolvedWallTailHigh}{WallTail.high_le}
 charges excess at entry separately.
@@ -917,8 +944,15 @@ for the enclosing torus and
 \smoothproof{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
 for the finite winding.
 
-At fixed size without clearance see
-\travelproof{PhysicalFastWaveJetFour}{Release.shifted_four}
+At fixed size without clearance, the response in
+\eqref{eq:pairshift} is \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
+Its two exposure limits use
+\diffproof{PhysicalFastWaveJetPairSpectrum}{Release.transition_limit}
+and \diffproof{PhysicalFastWaveJetPredictionMeasured}{Release.pair_measured}.
+For saturation see
+\diffproof{PhysicalFastWaveJetOmitted}{Release.helium_saturated}
+and \diffproof{PhysicalFastWaveJetSaturated}{Release.tritium_saturated}.
+Use \travelproof{PhysicalFastWaveJetFour}{Release.shifted_four}
 for \eqref{eq:jetshift} and
 \travelproof{PhysicalFastWaveJetFourCompare}{Release.joint_four}
 for the field when the two active rates converge.
@@ -932,6 +966,10 @@ For the band split see
 \jointproof{FastWaveJetPartition}{Release.precise_common}.
 For \eqref{eq:jetwindow} use
 \speedproof{WaveJetRefit}{Release.upper_clock}.
+For the improvements see
+\diffproof{PhysicalFastWaveJetColdClock}{Release.cold_clock},
+\diffproof{PhysicalFastWaveJetBrightClock}{Release.bright_clock} and
+\diffproof{PhysicalFastWaveJetBrightTotal}{Release.high_total}.
 
 \lead{One smooth launch.}
 For Theorem~\ref{thm:matched},
