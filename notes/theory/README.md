@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-fixed-continuation.md](circular-fixed-continuation.md) | G-2, G-7, G-8, G-10, Q-43 | N-543. Fixed-launch continuation and exponential thermal arrivals | Compiled Lean theorems |
 | [circular-first-contact-energy.md](circular-first-contact-energy.md) | G-2, G-7, G-8, G-10, Q-43 | N-542. First-contact energy and the six angular exposures | Compiled Lean theorems |
 | [circular-thermal-arrivals.md](circular-thermal-arrivals.md) | G-2, G-7, G-8, G-10, Q-43 | N-541. Thermal arrivals and electric measurements on one pulse | Compiled Lean theorems |
 | [rigidity-coil-gap.md](rigidity-coil-gap.md) | Q-41 | A finite winding test for a uniform rank gap | Informal |

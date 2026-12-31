@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-158.md",
- "status": "First-contact energy and the six angular exposures",
+ "report": "2026-12-31-progress-159.md",
+ "status": "Fixed-launch continuation and exponential thermal arrivals",
  "slides": [
+  {
+   "id": "circular-fixed-continuation",
+   "eyebrow": "Kinetic evolution",
+   "title": "Fixed-launch continuation and exponential thermal arrivals",
+   "lead": "Can the evolution run for ten seconds at a given prepared geometry?",
+   "progress": "A uniform field bound keeps the kinetic evolution going for the full pulse under rapid charged scattering. The thermal visit estimate is exponential in the scattering strength.",
+   "boundary": "Producing a small prepared device, certifying its burn and attaining the rates remain open.",
+   "metrics": [
+    {
+     "value": "10 s",
+     "label": "weak evolution"
+    },
+    {
+     "value": "5",
+     "label": "charged slots for continuation"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Continuation",
+     "text": "The argument permits light signals to reach the winding.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Thermal arrivals",
+     "text": "A discounted test controls first visits and the energy they carry.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric signals",
+     "text": "On the measured burn, all six scattering rates share a relative prediction.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Prepared launch",
+     "href": "progress.html#fixed-launch-evolution"
+    },
+    {
+     "label": "Measurements",
+     "href": "progress.html#electric-and-thermal-measurements"
+    }
+   ]
+  },
   {
    "id": "circular-first-contact-energy",
    "eyebrow": "Kinetic evolution",

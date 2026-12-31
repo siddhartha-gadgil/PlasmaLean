@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Ten seconds at fixed launch and exponential arrivals
+
+[The hypotheses and conclusions](circular-fixed-continuation.md) are recorded in N-543. [WallPhysical.fixed_laws](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFreeLaws.lean) gives a ten-second evolution at fixed prepared geometry. [WallPhysical.realized_channels](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalChannels.lean) gives relative electric measurements and exponential bounds on the same large measured pulse.
+
 ## Arrival energy and all six angular clocks
 
 [The hypotheses and conclusions](circular-first-contact-energy.md) are recorded in N-542. [WallPhysical.Observed.joules](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalJoules.lean) gives a quadratic bound for kinetic energy at a closed target. [Spectrum.energy](../../PlasmaLean/Design/CircularMovingGraphRelResolvedAngularTiltExposureSpectrumEnergy.lean) covers all rates at short times. The field and cone estimates for fixed scale are separate from the measured pulse theorem.

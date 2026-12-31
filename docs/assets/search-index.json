@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.",
+    "section": "Evidence updated 2026-12-31 · A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Fixed-launch continuation and exponential thermal arrivals",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-fixed-continuation",
+    "text": "fixed-launch continuation and exponential thermal arrivals can the evolution run for ten seconds at a given prepared geometry? a uniform field bound keeps the kinetic evolution going for the full pulse under rapid charged scattering. the thermal visit estimate is exponential in the scattering strength."
   },
   {
     "title": "First-contact energy and the six angular exposures",
@@ -9036,6 +9042,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Ten seconds at fixed launch and exponential arrivals (N-543)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-ten-seconds-at-fixed-launch-and-exponential-arrivals-n-543",
+    "text": "31 december 2026 — ten seconds at fixed launch and exponential arrivals (n-543) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Arrival energy and all six angular clocks (N-542)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-arrival-energy-and-all-six-angular-clocks-n-542",
@@ -14095,9 +14107,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.",
+    "section": "A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.",
     "url": "progress.html",
-    "text": "verified progress for a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. a single short-time electric formula covers all six scattering rates. the launch is still large."
+    "text": "verified progress a given prepared launch lasts ten seconds at sufficiently rapid charged scattering. thermal arrivals at a separated target are exponentially suppressed. on the large measured launch the same evolution also gives uniform relative electric predictions. fixed-scale burn yield remains open."
+  },
+  {
+    "title": "Fixed-launch evolution",
+    "section": "Verified progress",
+    "url": "progress.html#fixed-launch-evolution",
+    "text": "fixed-launch evolution verified progress"
+  },
+  {
+    "title": "Electric and thermal measurements",
+    "section": "Verified progress",
+    "url": "progress.html#electric-and-thermal-measurements",
+    "text": "electric and thermal measurements verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "First-contact energy and the six angular exposures, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#first-contact-energy-and-the-six-angular-exposures-31-december-2026",
+    "text": "first-contact energy and the six angular exposures, 31 december 2026 verified progress"
   },
   {
     "title": "Energy on arrival",
@@ -14110,12 +14146,6 @@
     "section": "Verified progress",
     "url": "progress.html#independent-exposures",
     "text": "independent exposures verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Thermal arrivals and electric measurements, 31 December 2026",
