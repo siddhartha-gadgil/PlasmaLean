@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Thermal arrivals and electric measurements](notes/theory/circular-thermal-arrivals.md) (31 December).** On one measured pulse the number of thermal records reaching a target at any positive launch gap can be made arbitrarily small per initial electron by increasing angular scattering. The same choice shortens the time over which a quartic fits the electric energy. The large launch scale and unbounded scattering strengths still limit the physical conclusion.
+
 **[Moving tori and thin vessels](notes/audit/2026-12-31-finite-coils-winding-wall.md) (31 December).** The straight labels on every intermediate magnetic torus have poloidal winding numbers $(1,0)$. For the same reference faces, one wall estimate holds for every sufficiently small positive offset. The corrected equilibrium and linear evolution use the selected vessel.
 
 **[The first wave at release](notes/theory/circular-prompt-energies.md) (29 December).** The electric energy and the energy of the magnetic difference have the same strictly positive initial slope. [Two helium thresholds](notes/theory/circular-diagnostic-comparison.md) distinguish the prescribed conversion rule from continuous slowing of the same births. Read the [stellarator motivation and ideal equilibrium](paper/finite-coils/main.pdf) and the [kinetic pulse and diagnostic tests](paper/kinetic-pulse/main.pdf).

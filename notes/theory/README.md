@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-thermal-arrivals.md](circular-thermal-arrivals.md) | G-2, G-7, G-8, G-10, Q-43 | N-541. Thermal arrivals and electric measurements on one pulse | Compiled Lean theorems |
 | [rigidity-coil-gap.md](rigidity-coil-gap.md) | Q-41 | A finite winding test for a uniform rank gap | Informal |
 | [selective-well-construction.md](selective-well-construction.md) | Q-41 | Selective wells and a normal-current obstruction | Informal |
 | [closed-coil-realization.md](closed-coil-realization.md) | Q-41 | Two regular sheets and exponential closed-coil approximation | Informal |

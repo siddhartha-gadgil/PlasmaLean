@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-156.md",
+  "report": "2026-12-31-progress-157.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Moving tori and thin vessels"
+    "headline": "Thermal arrivals and electric measurements"
   },
-  "summary": "The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
+  "summary": "One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Thermal records and electric fits on one measured pulse
+
+[The estimates and hypotheses](circular-thermal-arrivals.md) are recorded in N-541. [WallPhysical.realized](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRealized.lean) and [WallPhysical.Installed.joint](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalJoint.lean) combine the path-contact and momentum analysis with the duration and accuracy estimates for the electric signal. The proof provides one measured evolution for each rate choice. The all-space path laws can differ from the original survey laws. The contact gap is free after launch. The launch itself still uses the large-size construction.
+
 ## Keep the pressure parameter theorem on moving phase domains
 
 Paper A, appendix R3. [PressureAudit.hjsolve_local](../../PlasmaLean/Design/CircularMovingGraphAuditPressureStripResult.lean) retains joint analyticity in the strip variables and parameter when only the strip and the union of the required open phase balls are given. A fixed phase point stays inside the moving polydisc at all sufficiently close parameters. This gives equality of the parameter germs used by the solution.

@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
+    "section": "Evidence updated 2026-12-31 · One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Thermal arrivals and electric measurements",
+    "section": "Progress slideshow",
+    "url": "slides.html#thermal-arrivals",
+    "text": "thermal arrivals and electric measurements can the target be close enough for light to reach it during the pulse? the thermal arrival bound applies at any positive gap. higher scattering reduces this bound and shortens the time over which a quartic fits the electric response."
   },
   {
     "title": "Moving tori and thin vessels",
@@ -9024,6 +9030,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Thermal arrivals and electric fits (N-541)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-thermal-arrivals-and-electric-fits-n-541",
+    "text": "31 december 2026 — thermal arrivals and electric fits (n-541) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Moving tori and thin vessels (N-540)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-moving-tori-and-thin-vessels-n-540",
@@ -14071,9 +14083,39 @@
   },
   {
     "title": "Verified progress",
-    "section": "The straight labels have winding numbers (1, 0) on every intermediate magnetic torus. One wall estimate holds for every sufficiently small positive offset from the outer reference face.",
+    "section": "One measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. The result allows arbitrarily large thermal scattering rates.",
     "url": "progress.html",
-    "text": "verified progress the straight labels have winding numbers (1, 0) on every intermediate magnetic torus. one wall estimate holds for every sufficiently small positive offset from the outer reference face."
+    "text": "verified progress one measured ten-second pulse admits a thermal contact bound at any positive target gap and an optimal electric fit. the result allows arbitrarily large thermal scattering rates."
+  },
+  {
+    "title": "How many thermal records reach a target?",
+    "section": "Verified progress",
+    "url": "progress.html#how-many-thermal-records-reach-a-target",
+    "text": "how many thermal records reach a target? verified progress"
+  },
+  {
+    "title": "How long does a quartic fit?",
+    "section": "Verified progress",
+    "url": "progress.html#how-long-does-a-quartic-fit",
+    "text": "how long does a quartic fit? verified progress"
+  },
+  {
+    "title": "What is still open?",
+    "section": "Verified progress",
+    "url": "progress.html#what-is-still-open",
+    "text": "what is still open? verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Moving tori and thin vessels, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#moving-tori-and-thin-vessels-31-december-2026",
+    "text": "moving tori and thin vessels, 31 december 2026 verified progress"
   },
   {
     "title": "Winding numbers throughout the family",
@@ -14086,12 +14128,6 @@
     "section": "Verified progress",
     "url": "progress.html#the-range-of-wall-offsets",
     "text": "the range of wall offsets verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Measuring the first signal after release, 29 December 2026",

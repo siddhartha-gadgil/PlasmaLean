@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-156.md",
- "status": "Moving tori and thin vessels",
+ "report": "2026-12-31-progress-157.md",
+ "status": "Thermal arrivals and electric measurements",
  "slides": [
+  {
+   "id": "thermal-arrivals",
+   "eyebrow": "Kinetic evolution",
+   "title": "Thermal arrivals and electric measurements",
+   "lead": "Can the target be close enough for light to reach it during the pulse?",
+   "progress": "The thermal arrival bound applies at any positive gap. Higher scattering reduces this bound and shortens the time over which a quartic fits the electric response.",
+   "boundary": "The launch is still large. The proof sets no upper limit on scattering strength.",
+   "metrics": [
+    {
+     "value": "4",
+     "label": "thermal species"
+    },
+    {
+     "value": "10 s",
+     "label": "observation time"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Contact",
+     "text": "Each record counts once, including a visit between any two prescribed sample times.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Momentum",
+     "text": "The electric field alone pays for excursions beyond the injection range.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Readout",
+     "text": "At high rates the longest quartic fit uses a unique coefficient and reaches the tolerance at its endpoint.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Contact",
+     "href": "progress.html#how-many-thermal-records-reach-a-target"
+    },
+    {
+     "label": "Fit",
+     "href": "progress.html#how-long-does-a-quartic-fit"
+    }
+   ]
+  },
   {
    "id": "moving-tori",
    "eyebrow": "Finite coils",
