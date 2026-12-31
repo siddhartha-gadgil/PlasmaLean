@@ -258,6 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
@@ -416,6 +417,33 @@ See \smoothproof{GateRaw}{Sensors.raw_eq},
 \smoothproof{ResolvedTraces}{Solution.every} and
 \smoothproof{EveryData}{Every.Traces} for the full rates and
 traces through both endpoints.
+
+\lead{A fixed preparation.}
+For Theorem~\ref{thm:fixedwave} see
+\fixedproof{WallFiniteKirchhoff}{FixedWave.free_bound}
+and \fixedproof{WallFiniteBudget}{fixed_uniform}.
+At a fixed initial profile
+\fixedproof{WallPhysicalFastEntropy}{Fast.entropy_deriv}
+and \fixedproof{WallPhysicalFastInverse}{Fast.absorb_dipoles}
+give \fixedproof{WallPhysicalFastExterior}{Fast.exterior}.
+The hard tail and lateral estimates enter
+\fixedproof{WallPhysicalFastScan}{Run.rapid_scan}.
+The uniform stop statement
+\fixedproof{WallFiniteSpan}{FixedCommon.rapid_span}
+requires only the run hypotheses. Combine
+\fixedproof{Run}{start_run} with
+\fixedproof{WallPhysicalFree}{Run.free} for prepared data.
+The ten-second theorem
+\fixedproof{WallPhysicalFreeTen}{WallPhysical.fixed_ten}
+packages the application with the launch assumptions
+\fixedproof{WallPhysicalFreeLaunch}{WallPhysical.Loaded}.
+Its cap precedes the length. The rate threshold follows
+the launch. See \fixedproof{WallPhysicalFreeLaunch}{WallPhysical.load}
+for the separate size conditions and
+\fixedproof{WallPhysicalFreeField}{FixedCommon.free_observed}
+for field representatives on every time slice.
+The energy statement is
+\smoothproof{RetardedEnergy}{RawEnergy}.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
@@ -600,13 +628,40 @@ with the summed estimate
 \spectrumproof{WallArrivalTotal}{WallArrival.specific_le}.
 The measured energy bound is
 \spectrumproof{WallPhysicalJoules}{Observed.joules}.
-The independent radial bound
-\reachproof{ResolvedWallTailHigh}{WallTail.high_le} charges any
-excess at entry separately. The entry support in
+
+For a fixed geometry with no separation from the future
+disturbance, the thermal laws are
+\fixedproof{WallPhysicalFreeLaws}{WallPhysical.fixed_laws}.
+For \eqref{eq:fixedforce} see
+\fixedproof{WallPhysicalFreeForce}{Physical.force_bound}
+and \fixedproof{WallPhysicalFreeSquare}{Physical.paid}.
+The arrival and energy estimates on this continuation are
+\fixedproof{WallPhysicalFreeQuadratic}{Physical.decay}
+and \fixedproof{WallPhysicalFreeQuadratic}{Physical.joules}.
+The bound using $\|H_\Lambda\|_2$ is a direct alternative in
+the text.
+
+For \eqref{eq:expwall} see the threshold and barrier in
+the namespace \nom{WallDiffusion}. The definition
+\fixedproof{WallExpPrice}{expPrice} bounds the coefficients
+needed in \fixedproof{WallExpTest}{exponential_test}.
+Subsequent entries are absorbed by
+\fixedproof{WallDampGate}{Discount.transfer},
+giving \fixedproof{WallExpContact}{WallDiffusion.exponential}.
+The physical threshold is \fixedproof{WallPhysicalExp}{WallPhysical.Guard}.
+For each species see \fixedproof{WallPhysicalExp}{Physical.species_tail}.
+Adding the four inequalities gives the total count in
+\fixedproof{WallPhysicalExp}{Physical.exp_visits}
+and the energy bound in
+\fixedproof{WallPhysicalExp}{Physical.exp_joules}.
+
+For \eqref{eq:walltail}, the radial inequality in
+\reachproof{ResolvedWallTailHigh}{WallTail.high_le}
+charges excess at entry separately.
 \reachproof{ResolvedWallTailMeasured}{WallTail.measured}
-gives \eqref{eq:walltail}. See also
+supplies the entry bound and
 \reachproof{ResolvedWallTailHigh}{WallTail.high_energy}
-for the density bound.
+bounds occupation.
 
 For the lower bound use
 \smoothproof{ResolvedPassagePatchSurfaces}{Passage.surfaces}
@@ -877,6 +932,22 @@ The bounded case is
 The uniform results are
 \spectrumproof{AngularTiltExposureSpectrumMain}{Spectrum.all_rates}
 and \spectrumproof{AngularTiltExposureSpectrumEnergy}{Spectrum.energy}.
+For Corollary~\ref{cor:fullprofile}, the corrected tritium row
+in \fixedproof{AngularTiltExposureSpectrumMargin}{Spectrum.margin}
+enters the common functional
+\fixedproof{AngularTiltExposureSpectrumSeparate}{Spectrum.separate},
+hence \fixedproof{AngularTiltExposureSpectrumAveraged}{Spectrum.signal_ne}.
+The lower bound at bounded $R$ is
+\fixedproof{AngularTiltExposureSpectrumSmallFloor}{Spectrum.small_floor}.
+For all rates under the spanning condition see
+\fixedproof{AngularTiltExposureSpectrumLaw}{Spectrum.law}.
+The time bounds are also recorded in
+\fixedproof{AngularTiltExposureSpectrumClocks}{Timing.clocks}.
+For the large measured pulse,
+\fixedproof{WallPhysicalChannels}{WallPhysical.realized_channels}
+combines both laws with \eqref{eq:expwall} and its energy
+bound. The \fixedproof{WallPhysicalPresent}{Extension} uses
+the same evolution and density cells as the measurements.
 
 For \eqref{eq:clock}, the formal proof at small $R_*$
 uses a rescaled limit at the time in question.

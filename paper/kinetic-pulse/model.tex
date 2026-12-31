@@ -334,7 +334,8 @@ $S=10$ except in intermediate arguments.
 
 This is an all-space Cauchy problem. The vessel delimits an
 observation region. There is no reflection condition at the
-wall, and the occupied region stays away from it. Weak
+wall. The large-scale constructions keep the occupied region
+away from it. Theorem~\ref{thm:fixedwave} allows contact. Weak
 continuity specifies each time slice as a measure. It gives
 no pointwise trace of the distribution on an interface.
 
@@ -357,8 +358,8 @@ order. It is skew-adjoint. Truncating frequencies proves
 ordinary differentiation and passage in $L^2$.
 
 \begin{proposition}\label{prop:energy}
-Suppose the occupied cone stays away from the winding throughout
-$[0,S]$. For either $b^\dagger=b$ or $b^\dagger=B$ put
+For $b^\dagger=b$, and also for $b^\dagger=B$ if the occupied
+cone stays away from the winding throughout $[0,S]$, put
 \[
  \cE^\dagger(t)=\tfrac12\int_{\R^3}(|E|^2+|b^\dagger|^2)\,\dd x+
        \sum_i\iint H_i f_i\,\dd p\,\dd x .
@@ -375,8 +376,14 @@ Take a compact test equal to $H_i$ on a neighbourhood of the
 common support. The angular term vanishes, as does magnetic work.
 By Lemma~\ref{lem:accounts} the particle energy derivative is
 $\int(E\cdot J-\theta L_c)$. The Maxwell derivative for $b$ is
-$-\int E\cdot J$. To add the winding it suffices to check that
-$\int b\cdot H_\Lambda$ is constant. By finite propagation $E$
+$-\int E\cdot J$. This proves the first assertion on all space.
+For $b^\dagger=B$ the exact extra term on the right of
+\eqref{eq:energy} is
+\[
+ \int_{\R^3}\big(b(t)-b(u)\big)\cdot H_\Lambda\,\dd x ,
+\]
+since the energy of the static winding cancels between endpoints.
+Under the separation hypothesis this term vanishes. By finite propagation $E$
 is supported away from the conductors. Pair Faraday's equation
 with $H_\Lambda$ cut off inside the coil-free region and equal to
 $H_\Lambda$ near the support of the disturbance. The derivative

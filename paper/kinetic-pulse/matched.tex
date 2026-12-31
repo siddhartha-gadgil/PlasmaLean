@@ -854,6 +854,143 @@ The pointwise homogeneous diagnostics below apply to this
 preparation only where a strict backward cone lies inside an
 unchanged homogeneous launch region.
 
+\subsection{Fixed geometry and rapid scattering}\label{sec:fixedwave}
+
+There is another way to keep the momentum support bounded.
+Rapid scattering damps just the angular moment that drives
+particles across a sphere in momentum. This gives a continuation
+argument in which the geometry stays fixed. In particular the
+disturbance may reach the winding.
+
+\begin{theorem}[A fixed preparation]\label{thm:fixedwave}
+Keep the winding and the bounds on the source and initial
+densities fixed. Take $w>0$, $\Lambda>0$ and initial fields
+$(0,b^w_\Lambda)$ with the prescribed $H_\Lambda$.
+The six initial densities may be any fixed nonnegative
+measurable data, neutral at almost every position, bounded by
+$M_0$ as in Proposition~\ref{prop:smooth} and supported in
+$|p|\le P_0$, $|x|\le\Lambda R_0$ for fixed $R_0$.
+There is a momentum cap $L$, chosen before $\Lambda$ and
+the densities, and then for each such preparation a finite
+threshold $H>0$. Whenever
+\[
+ \alpha_i\ge H\quad(q_i\ne0),\qquad \alpha_n\ge0 ,
+\]
+there is a solution of \eqref{eq:maxwell} and \eqref{eq:weak}
+through ten seconds with these data and the regularity of
+Definition~\ref{def:solution} and support in $|p|\le L$. The fields
+have a common bound over these rates. Equation~\eqref{eq:energy} holds for
+$b^\dagger=b$ without a clearance hypothesis.
+\end{theorem}
+
+For an actual launch satisfying \eqref{eq:matched} take the
+data of Theorem~\ref{thm:matcheddata}. More precisely, the
+preparation must supply $0<w\le\Lambda$, the stress correction
+at $w/\Lambda$, the admissible particle profile and the
+launch identities. The construction supplies them for $w$
+above a threshold and $\Lambda$ sufficiently large for that
+$w$. The continuation step imposes no further lower bound on
+$\Lambda$. Smoothness alone would imply neither the launch
+identities nor the bounds assumed here. This argument gives
+no size at which the preparation is feasible in a laboratory,
+and makes no assertion of gain or preservation of either torus.
+
+\begin{proof}
+\lead{The cap and the scale.}
+Write $b_0=b^w_\Lambda$. The free field in
+\eqref{eq:duhamel} has components given by spherical averages of
+$t\curl b_0$ and $b_0+t\,D b_0\,\omega$ at $x+t\omega$.
+Indeed $\dv b_0=0$, so both solve the wave equation with the
+indicated initial velocities. Thus the free field costs at most
+\[
+ C\big(\|b_0\|_\infty+S\|D b_0\|_\infty\big)
+ \le C\|b_\Lambda\|_\infty(1+S\|DK\|_1/w).
+\]
+This is uniform in $\Lambda$. The incident field is bounded
+independently of dilation as well. With $P_\star=P_0+2$,
+Lemma~\ref{lem:tilt} and the proof of Proposition~\ref{prop:prior}
+therefore give a conditional bound $X$ in \eqref{eq:prior}
+before choosing $L$. The condition is \eqref{eq:scan} on
+strict prefixes. Take $L>\max(P_\star,P_0+q_{\max}SX)$.
+We already have the crude bound $C_L$ up to each stop.
+
+\lead{The angular estimate.}
+Fix $\Lambda$ and the launch. Along a sequence let the five
+charged coefficients tend to infinity and $h,\delta\to0$,
+taking $\delta$ small enough for Lemma~\ref{lem:tilt} at the
+given rates. Suppress the sequence index. On each stopped
+interval write $G$ for \eqref{eq:jumps} and put
+\[
+ \zeta(p)=s(|p|^2-P_0^2),\qquad
+ V=\sum_i\iint\zeta f_i\,\dd p\,\dd x,\qquad \cD=-\br{f,Gf}\ge0 ,
+\]
+where $s$ is the smooth switch of \eqref{eq:activation}.
+Use all space and sum over the six slots in the phase norms.
+On the phase support the only transport term in $\dot V$ is
+$\br{f,D}$ with
+\[
+ D_i=2s'(|p|^2-P_0^2)q_i E^h\cdot p .
+\]
+Set $D_i=0$ outside $|x|\le\Lambda R_0+S$. Then
+$\|D\|_2^2\le C_{L,\Lambda}$ by the crude field bound.
+At each radius the dipole $D_i$ satisfies
+\[
+ -G_iD_i=\lambda_i D_i,\qquad
+ \lambda_i=\frac{2(1-\cos\beta_i)}{3\delta}
+\]
+by averaging the six rotations. For any $\kappa>0$,
+eventually $\lambda_i\ge\kappa^{-2}$ wherever $D_i\ne0$.
+Indeed there $0<|p|\le P_0+1$ and $q_i\ne0$.
+The eigenvalue is nondecreasing in $\nu_i$ and tends to
+$2\kappa^{-2}$ at $\nu_i=\kappa^{-2}$ as $\delta\downarrow0$.
+Set $D_i/\lambda_i=0$ where $D_i=0$.
+Cauchy--Schwarz for the form of $-G$ gives
+\[
+ |\br{f,D}|\le\sqrt{\cD}\,\br{D,D/\lambda}^{1/2}
+ \le \tfrac{\kappa}{2}(\cD+C_{L,\Lambda}).
+\]
+
+There are no gains on the support of $\zeta$.
+Moreover
+\[
+ \frac{\dd}{\dd t}\|f\|_2^2
+ =2\br{f,\cC(f)}-2\cD,\qquad
+ \|\cC(f)\|_1\le C_L\|f\|_1 .
+\]
+For the first equality pull the regularized equation along
+the volume preserving flow and differentiate the square there.
+One may extend the square linearly outside the phase box.
+Together with the number balance these estimates give
+\[
+ Y=V+\kappa(\|f\|_1+\|f\|_2^2+C_{L,\Lambda}),\qquad
+ \dot Y\le C_LY .
+\]
+Since $V(0)=0$, the total mass above $P_0+1$ is
+$O_{L,\Lambda}(\kappa)$ throughout the stopped interval.
+Taking $\kappa$ arbitrarily small proves convergence to zero.
+
+\lead{The second momentum shell.}
+Repeat the lateral flux argument of Lemma~\ref{lem:high}
+with $\psi=s(|p|^2-(P_0+1)^2)$ cut off beyond $L$.
+Its electric source is now small in spacetime $L^1$ by the
+preceding estimate and the crude field bound. Its angular
+and magnetic terms vanish. Since $1-v_L>0$ and $\psi=1$
+on $P_\star<|p|\le L$, this proves \eqref{eq:scan}.
+
+If the stopped radii reached $L$ along a subsequence, take
+a limit $S_0>0$ of the stopping times. Using \eqref{eq:prior}
+through $T<S_0$ and $C_L$ thereafter gives
+$L\le P_0+q_{\max}(TX+(S_0-T)C_L)$.
+Letting $T\uparrow S_0$ is a contradiction, even for
+$S_0=S$. Thus sufficiently high charged rates and sufficiently
+fine regularizations reach $S$. Otherwise one could take all
+five rates at least $j$ and both meshes at most $1/j$, still
+respecting the rate-dependent angular restriction, along a
+sequence of failures. Now \emph{fix} the rates and apply
+Proposition~\ref{prop:compact}. The energy assertion follows
+from the cancellation in Proposition~\ref{prop:energy}.
+\end{proof}
+
 \subsection{Which particles reach a magnetic surface?}\label{sec:contacts}
 
 Use the smooth launch of Theorem~\ref{thm:matched} and the
@@ -1766,10 +1903,12 @@ target beyond the plasma a different estimate applies, even
 when the gap is much less than $10c_0$ metres. It needs no
 regularity or tangency of a magnetic field at the target.
 
-Use the same pulse with smooth launch data, taking the thermal path laws on
-a ball containing the full support throughout the pulse.
-These laws use the all-space fields and the same phase
-densities and sources as the vessel readings. Indeed take
+Use either the pulse of Theorem~\ref{thm:matched} or a fixed
+launch satisfying \eqref{eq:matched} as prepared there, with the
+continuation of Theorem~\ref{thm:fixedwave}. In the latter case
+use the stated threshold on all five charged rates. The four
+thermal laws use the same all-space fields, phase densities
+and sources on a ball containing the support. Indeed take
 the support ball from finite propagation with a further
 metre of clearance. All momentum tests vanish against the
 phase and source near its boundary. The path construction
@@ -1801,7 +1940,7 @@ For $\alpha_i,\alpha_e>0$, with $L$ the common momentum cap,
              +\frac{5L^2b_1}{d}F_i\right].\notag
 \end{align}
 For each fixed launch the constants may be chosen before
-all six rates. The estimate holds simultaneously for all
+the rates in the respective ranges. The estimate holds simultaneously for all
 $d,U$ on the same four laws.
 \end{proposition}
 
@@ -1828,8 +1967,16 @@ momentum caps, Cauchy--Schwarz gives the choices
  \mathcal B=20 E_u^2 c_0^3\cE^B(0).
 \]
 Here $\mathcal B$ bounds the spacetime integral of
-$|E_{\SI}|^2+c_0^2|B_{\SI}|^2$ by \eqref{eq:energy}, including
-the winding field and counting particle rest energy at launch.
+$|E_{\SI}|^2+c_0^2|B_{\SI}|^2$ by \eqref{eq:energy} when
+the winding is protected. Particle energy includes rest energy.
+In Theorem~\ref{thm:fixedwave} use instead
+\[
+ \mathcal B=10 E_u^2 c_0^3
+   \big(\sqrt{2\cE^b(0)}+\|H_\Lambda\|_2\big)^2 .
+\]
+Indeed apply the triangle inequality to $(E,b)+(0,H_\Lambda)$
+at each time. No conservation of the energy including the
+winding has been assumed.
 
 Take two spatial tests $\psi,\chi$ by convolving the indicators
 of the exteriors of the $d/4$ and $11d/16$ neighbourhoods of
@@ -1877,7 +2024,12 @@ The same laws give a second bound using the integrated
 \]
 For $\mathcal F_i=Q_i(E_{\SI}+V_i\times B_{\SI})$ take
 $G_i\ge\int|\mathcal F_i|^2\,\dd\mathcal O_i$.
-One may use $G_i=2Q_i^2n_{\max}\mathcal B$.
+One may use $G_i=2Q_i^2n_{\max}\mathcal B$. Alternatively,
+for the common bound $|E|,|B|\le K_\infty$ from
+Theorem~\ref{thm:fixedwave}, take
+\begin{equation}\label{eq:fixedforce}
+ G_i=10N_i(2|Q_i| E_u K_\infty)^2 .
+\end{equation}
 Then
 \begin{align}
  \mathsf P_i^*(\text{ever in }U)
@@ -1896,8 +2048,10 @@ are at least $\gamma>0$, where
 \end{corollary}
 
 \begin{proof}
-The choice of $G_i$ follows by bounding the local number
-density in the field integral. The key to squaring the gain
+The first choice of $G_i$ bounds the local number density
+in the field integral. For \eqref{eq:fixedforce} use
+$|V_i|\le c_0$, the units of \eqref{eq:units} and the occupation
+mass bound $10N_i$. The key to squaring the gain
 is to retain a factor $\chi^2$ in both derivative estimates.
 Use the preceding correction with
 $g=(1+\kappa/2)\chi^4$, $\mu_i=c_0/(2\alpha_i)$ and
@@ -1958,6 +2112,62 @@ on almost every positive-length history by continuity.
 The entry bound covers singleton lifetimes. Use
 $K_i(p)\le |p|$ in these units and apply \eqref{eq:wall2}.
 
+\lead{Exponential suppression with a field ceiling.}
+A uniform pointwise force bound $|\mathcal F_i|\le M_i$ allows
+a stronger conclusion. In Theorem~\ref{thm:fixedwave} with
+the matched data take $M_i=2|Q_i|E_uK_\infty$. Put
+$u=b_1/d$, $v=b_2/d^2$ and take $\lambda\ge\max(1,240K_b)$.
+In the numerical units above assume, for all four thermal species,
+\begin{align}
+ A_i(\lambda)&=\frac{c_0u}{m_i}
+       +c_0L^3(v+\lambda u^2)+5L^2 uM_i,\notag\\
+ \alpha_i&\ge c_0\big(1+\lambda(2L)^3 u+40 A_i(\lambda)\big).
+ \label{eq:expfloor}
+\end{align}
+For every target $U$ at gap $d$, and with the same convention
+on births as before,
+\begin{equation}\label{eq:expwall}
+ \mathsf P_i^*(\text{ever in }U)
+       \le3(s_i+1)N\e^{-\lambda/2}.
+\end{equation}
+Thus the four rates need grow only linearly with $\lambda$.
+No additional condition on fast helium or neutrons enters
+\eqref{eq:expfloor}. The fixed-size continuation still needs
+the lower threshold on fast helium.
+The count per initial electron is at most $18\e^{-\lambda/2}$,
+and for closed targets the kinetic energy carried there is at
+most $18jL\e^{-\lambda/2}$ joules per initial electron.
+The sufficient rates in \eqref{eq:expfloor} grow as $d^{-2}$
+for small $d$ at fixed $\lambda$. The constants can be large
+even at macroscopic gaps.
+
+For the proof set $g=\e^{\lambda\chi}$. Then
+$|Dg|\le\lambda u g$ and
+$|D^2g|\le\lambda(v+\lambda u^2)g$. Use the corrected observable
+of Proposition~\ref{prop:wall} with $a=\mu_i=c_0/(2\alpha_i)$.
+It lies between $g/2$ and $3g/2$, and its drift is at most
+$\mu_i A_i(\lambda)\lambda g\le\lambda g/80$.
+Multiply by $2\e^{-\lambda/2-\lambda t/20}$. The resulting
+test lies between $V$ and $3V$, with drift at most
+$-\lambda V/40$, where
+\[
+ V(t,X)=\e^{\lambda(\chi(X)-1/2-t/20)}.
+\]
+It pays at least one upon reaching $\chi=1$, even at $t=10$,
+and $V(0,\cdot)=\e^{-\lambda/2}$ on $A_0$.
+
+Write $O_e=\int V\,\dd\mathcal O_e$. From the gate, the
+entry integral of $V$ for species $i$ is bounded by
+$s_iN\e^{-\lambda/2}+K_bO_e$. Use the electron test up to
+termination and discard its nonnegative endpoint. This gives
+\[
+ 6K_bO_e\le(\lambda/40)O_e
+       \le 3N\e^{-\lambda/2}+3K_bO_e .
+\]
+Using each test up to contact with $\{\chi=1\}$ or termination
+now gives \eqref{eq:expwall}. The energy estimate uses
+$K_i(p)\le L$ at the actual first contact as above.
+
 \lead{Momentum excursions.}
 The powers of $L$ in \eqref{eq:wall} can be costly. There
 is a separate bound on histories reaching high momenta which
@@ -1997,22 +2207,28 @@ The target is a measuring set in the free evolution. We model
 no reflection, absorption or heat deposition there.
 For the actual distant wall of
 Theorem~\ref{thm:matched}, finite propagation already gives
-zero arrivals.
+zero arrivals. For Theorem~\ref{thm:fixedwave} take $U$ to be
+the vessel boundary. The compact launch gas lies strictly
+inside, so $d>0$ exists even if it is smaller than $10c_0$
+metres. For this one preparation, increasing the five charged
+coefficients makes both the count and the first-contact energy
+per initial electron arbitrarily small. This says nothing about
+neutrons or fast helium arriving at the wall.
 
 \lead{Which lengths are excluded?}
 A large right side in \eqref{eq:transit} gives no obstruction.
 Protection of the background field is a separate requirement.
-In our smooth construction each point on a mark lies more
+In Theorem~\ref{thm:matched} each point on a mark lies more
 than $23c_0$ metres from the inner pressure boundary, since
 we keep it outside the closed $23$-neighbourhood of the
 modified set in light-seconds. Thus a closed ball of radius
 $23c_0=6\,895\,226\,534$ metres about that point lies entirely
 in the inner pressure region. Any enclosing ball for the
 vessel must be at least that large. This excludes sub-metre,
-ten-metre and kilometre radii for this construction regardless
-of the scattering rates or the gross cap. It gives no such
-lower bound for a discharge where the waves are allowed to
-reach the tori. The scale factor $\ell$ by itself need not
+ten-metre and kilometre radii under that protection requirement
+regardless of scattering rates or the gross cap. It gives no
+such lower bound in Theorem~\ref{thm:fixedwave}, where the waves
+may reach the tori. The scale factor $\ell$ by itself need not
 be an enclosing radius.
 
 \subsection{An initially quartic electric energy}
@@ -2905,6 +3121,66 @@ and $-2\sum_i\bar D_i(t\alpha_i)/t=J_{\rm a}+o(1)$, summing
 over $D,e$. This proves the first estimate in \eqref{eq:spectrum}.
 Since $\|J_{\rm app}\|_2=O(M)$ by the dipole bounds, projecting
 and squaring gives the second, even for varying $Q$.
+\end{proof}
+
+\begin{corollary}[Relative accuracy at all rates]\label{cor:fullprofile}
+Fix a rim $\{0<\Theta_{\pa O}\le\delta\}$, $\delta>0$.
+Under \eqref{eq:span}, for total electric energy and every
+component on every measurable vessel region containing this
+rim, uniformly over the six rates,
+\begin{equation}\label{eq:fullprofile}
+ Y(t)=(1+o(1))\,\frac{P_* c_0^3}{8}t^4\|QJ_{\rm app}\|_2^2
+ \asymp t^2\min\{1,(1+R)t\}^2 \qquad(t\downarrow0).
+\end{equation}
+The constants and the interval for any prescribed relative
+accuracy precede the rates and the reading. For bounded $R$
+the result holds even without \eqref{eq:span}.
+\end{corollary}
+
+\begin{proof}
+For $R\to\infty$ use \eqref{eq:crossover} and \eqref{eq:spectrum}.
+For bounded $R$ take limits of $\alpha_D,\alpha_e$, the unit
+direction and the exposures in $[0,\infty]^6$ along a subsequence.
+Then $k_D=k_e=0$ and
+\[
+ J_{\rm app}\longrightarrow 2Z_k(1)+J_{\rm a},\qquad
+ J_{\rm a}=a_D S_D+a_e S_e
+\]
+with $a_D,a_e$ the two rate limits. It suffices to rule out
+a vanishing projected limit on the rim itself.
+
+In the dilute cap of Proposition~\ref{prop:quarticgap} use
+the same test for \emph{every} integrand
+$A_k(s-u)G(k_Tu)+J_{\rm a}$, $0<u<s<1$.
+The gate is closed there. Only the tritium term in
+$\mathcal Q$ changes. Its new value is
+\[
+ \int v_T\otimes v_T\,
+ \e^{-2k_T(s-u)/|p|^3} f_T^{(k_Tu)}\,\dd p ,
+\]
+where the superscript denotes the quadrupole damping used in
+$G$. Indeed the magnetic contribution vanishes for tritium by
+parity and the spatial derivative commutes with the radial
+weight. Denote the resulting tensor by $\widetilde{\mathcal Q}$.
+The damped tritium density lies between zero and the sum of
+its launch density and angular mean. Since $H_T\ge10^6$ and
+$\operatorname{tr}\Pi=3P$, each of the old and new tritium
+terms has norm at most $6\cdot10^{-6}P$. Thus
+\eqref{eq:vacuumstress} holds for $\widetilde{\mathcal Q}$ with
+$a=0.00025$, using $P\ge14.4\Theta$ and
+$e\cdot(\widetilde{\mathcal Q}-Z_B\Pi)e\ge0.000018P$.
+The row bounds are uniform in both times and all exposures.
+
+Consequently the supporting plane proof with the weights
+for $a_D,a_e$ gives a single functional
+$J\mapsto\int\phi h\,e\cdot J$ supported on the rim up to
+vacuum, strictly positive on every such integrand. It is
+positive on their average $2Z_k(1)+J_{\rm a}$ as well.
+This contradicts convergence to zero in the projected norm.
+Hence $\|QJ_{\rm app}\|_2$ has a uniform positive lower bound
+when $R$ is bounded. Equation~\eqref{eq:spectrum} now gives the
+claim, since $t^4 M^2$ is comparable to the stated scale for
+$0<t\le1$.
 \end{proof}
 
 \lead{Why tritium can set the time scale.}
