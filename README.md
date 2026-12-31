@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Yield and field escape at a fixed launch](notes/theory/circular-fixed-yield.md) (31 December).** A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.
+
 **[Fixed-launch continuation and exponential thermal arrivals](notes/theory/circular-fixed-continuation.md) (31 December).** A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.
 
 **[First-contact energy and the six angular exposures](notes/theory/circular-first-contact-energy.md) (31 December).** For a closed target at a positive gap from the initial gas, the kinetic energy carried at first contact per launch electron is bounded by a constant times the inverse square of the thermal scattering floor. A single short-time electric formula covers all six scattering rates. The launch is still large.

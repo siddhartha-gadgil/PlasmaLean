@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## A volume condition for gain and the escape of the dynamic field
+
+[The hypotheses and conclusions](circular-fixed-yield.md) are recorded in N-544. [Fast.fixed_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalBurnJoint.lean) combines the yield, thermal contact and wave estimates on one pulse. [Fast.profitable](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalBurnFamily.lean) verifies the criterion for thin reference collars. [Timing.readings](../../PlasmaLean/Design/CircularMovingGraphRelResolvedAngularTiltExposureSpectrumInterval.lean) gives the full electric range after saturation on the measured family.
+
 ## Ten seconds at fixed launch and exponential arrivals
 
 [The hypotheses and conclusions](circular-fixed-continuation.md) are recorded in N-543. [WallPhysical.fixed_laws](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFreeLaws.lean) gives a ten-second evolution at fixed prepared geometry. [WallPhysical.realized_channels](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalChannels.lean) gives relative electric measurements and exponential bounds on the same large measured pulse.

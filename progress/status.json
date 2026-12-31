@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-159.md",
+  "report": "2026-12-31-progress-160.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Fixed-launch continuation and exponential thermal arrivals"
+    "headline": "Yield and field escape at a fixed launch"
   },
-  "summary": "A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.",
+  "summary": "A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

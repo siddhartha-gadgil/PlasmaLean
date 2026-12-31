@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.",
+    "section": "Evidence updated 2026-12-31 · A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Yield and field escape at a fixed launch",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-fixed-yield",
+    "text": "yield and field escape at a fixed launch can the prepared plasma burn if the magnetic field from its launch current escapes? a sufficient condition counts the yield only in unchanged regions and pays for the entire launch. at high scattering the current disappears in time integral and the dynamic field tends to a free wave."
   },
   {
     "title": "Fixed-launch continuation and exponential thermal arrivals",
@@ -9042,6 +9048,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — A volume condition for gain and the escape of the dynamic field (N-544)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-a-volume-condition-for-gain-and-the-escape-of-the-dynamic-field-n-544",
+    "text": "31 december 2026 — a volume condition for gain and the escape of the dynamic field (n-544) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Ten seconds at fixed launch and exponential arrivals (N-543)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-ten-seconds-at-fixed-launch-and-exponential-arrivals-n-543",
@@ -14107,9 +14119,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.",
+    "section": "A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
     "url": "progress.html",
-    "text": "verified progress a given prepared launch lasts ten seconds at sufficiently rapid charged scattering. thermal arrivals at a separated target are exponentially suppressed. on the large measured launch the same evolution also gives uniform relative electric predictions. fixed-scale burn yield remains open."
+    "text": "verified progress a static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. the same pulse has exponentially small thermal visits across a positive gap. the dynamic field approaches an outgoing free wave. attainable rates and dimensions remain open."
+  },
+  {
+    "title": "Volume test",
+    "section": "Verified progress",
+    "url": "progress.html#volume-test",
+    "text": "volume test verified progress"
+  },
+  {
+    "title": "Field escape",
+    "section": "Verified progress",
+    "url": "progress.html#field-escape",
+    "text": "field escape verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Fixed-launch continuation and exponential thermal arrivals, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#fixed-launch-continuation-and-exponential-thermal-arrivals-31-december-2026",
+    "text": "fixed-launch continuation and exponential thermal arrivals, 31 december 2026 verified progress"
   },
   {
     "title": "Fixed-launch evolution",
@@ -14122,12 +14158,6 @@
     "section": "Verified progress",
     "url": "progress.html#electric-and-thermal-measurements",
     "text": "electric and thermal measurements verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "First-contact energy and the six angular exposures, 31 December 2026",

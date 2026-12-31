@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Yield and field escape at a fixed launch](2026-12-31-progress-160.md)
+
 [31 December 2026 — Fixed-launch continuation and exponential thermal arrivals](2026-12-31-progress-159.md)
 
 [31 December 2026 — First-contact energy and the six angular exposures](2026-12-31-progress-158.md)

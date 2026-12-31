@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-159.md",
- "status": "Fixed-launch continuation and exponential thermal arrivals",
+ "report": "2026-12-31-progress-160.md",
+ "status": "Yield and field escape at a fixed launch",
  "slides": [
+  {
+   "id": "circular-fixed-yield",
+   "eyebrow": "Kinetic evolution",
+   "title": "Yield and field escape at a fixed launch",
+   "lead": "Can the prepared plasma burn if the magnetic field from its launch current escapes?",
+   "progress": "A sufficient condition counts the yield only in unchanged regions and pays for the entire launch. At high scattering the current disappears in time integral and the dynamic field tends to a free wave.",
+   "boundary": "The theorem requires a prepared launch and strong scattering. Practical dimensions, rates, heating and magnetic confinement remain open.",
+   "metrics": [
+    {
+     "value": "16.398",
+     "label": "strict lower bound on absorbed gain"
+    },
+    {
+     "value": "10 s",
+     "label": "duration of the joint pulse"
+    }
+   ],
+   "cards": [
+    {
+     "title": "One realization",
+     "text": "The gain, thermal contacts and field bounds hold together.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Initial layer",
+     "text": "The five charged populations approach radial cells, even with no neutron scattering.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Wave escape",
+     "text": "Past the wave front only the maintained winding field survives in the limit.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Gain criterion",
+     "href": "progress.html#volume-test"
+    },
+    {
+     "label": "Electric response",
+     "href": "progress.html#field-escape"
+    }
+   ]
+  },
   {
    "id": "circular-fixed-continuation",
    "eyebrow": "Kinetic evolution",
