@@ -269,6 +269,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\widthproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cec34d9b4668eda77fd9cb503aa7136e3615e053/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both large-scale preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -369,6 +370,31 @@ Finally \rayproof{MatchedRayLaunch}{Ray.smooth_family}
 gives \rayproof{MatchedLaunchStressInitial}{LaunchStress.Initial}
 with pointwise current, charge, momentum and stress balance
 on the device and both marked magnetic tori at launch.
+
+For Proposition~\ref{prop:minwidth},
+\widthproof{FastWidthRatio}{Width.sign_iff} reduces positivity to
+the even and odd parts. See \widthproof{FastWidthDouble}{Calibration.double}
+for the factor two. For \eqref{eq:jumpwidth} combine
+\widthproof{FastWidthSignal}{Width.signal} with
+\widthproof{FastWidthCapacity}{Width.capacity} and
+\widthproof{FastWidthEdge}{Width.edge}. The lower bound
+\widthproof{FastWidthJump}{Width.jump_barrier} gives
+\widthproof{FastWidthJump}{Fixed.lower}. The common choice of corrections is
+\widthproof{FastWidthEndpoint}{Width.device}. The endpoint and
+obstruction are \widthproof{FastWidthEndpoint}{Fixed.endpoint} and
+\widthproof{FastWidthEndpoint}{Fixed.negative}.
+\widthproof{FastWidthPulse}{Fixed.pulse} applies the fixed-size
+continuation at every admissible width.
+For Corollary~\ref{cor:fixedyield}, scaling the electron
+stock in \widthproof{WidthDensity}{Width.inventory} gives
+\widthproof{WidthMargins}{Width.same_tests}. The choice
+of collar in \widthproof{WidthFunded}{Width.funded}
+and \widthproof{ShiftSharpVisits}{Shift.reference_visits}
+gives \widthproof{ShiftSharpVisits}{Shift.SharpPulse} at
+every admissible width, including
+\widthproof{WidthFunded}{Range.endpoint}. One installation with
+\eqref{eq:span} precedes the calibrations in
+\widthproof{WidthInstalled}{Width.installed}.
 
 \lead{Continuation from the same data.}
 \smoothproof{IsotropicCell}{Isotropic.reference}
@@ -969,8 +995,20 @@ for the enclosing torus and
 \smoothproof{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
 for the finite winding.
 
-At fixed size without clearance, the response in
-\eqref{eq:pairshift} is \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
+For \eqref{eq:fullrelease} at fixed size see
+\widthproof{FastWaveJetFullLaw}{Release.full_law} and
+\widthproof{FastWaveJetFullSI}{Release.full_physical}.
+The signed second term in Lean includes the minus sign.
+Continuity on the exposure cube and simultaneous limits are
+\widthproof{FastWaveJetFullLimits}{Release.cubeJet_cont} and
+\widthproof{FastWaveJetFullLimits}{Release.full_limit}.
+Use \widthproof{FastWaveJetFullFour}{Release.full_independent}
+to drop the two inactive slots, and
+\widthproof{FastWaveJetFullSaturated}{Release.full_saturated}
+for complete damping.
+The restriction \widthproof{FastWaveJetFullPair}{Release.cubeJet_pair}
+gives the coefficient in \eqref{eq:pairshift}.
+See \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
 Its two exposure limits use
 \diffproof{PhysicalFastWaveJetPairSpectrum}{Release.transition_limit}
 and \diffproof{PhysicalFastWaveJetPredictionMeasured}{Release.pair_measured}.
