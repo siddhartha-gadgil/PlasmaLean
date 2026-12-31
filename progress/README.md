@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — A sufficient physical width and the electromagnetic energy change](2026-12-31-progress-169.md)
+
 [31 December 2026 — Magnetic self-energy and the minimum physical length](2026-12-31-progress-168.md)
 
 [31 December 2026 — Minimum launch width on a funded pulse](2026-12-31-progress-167.md)

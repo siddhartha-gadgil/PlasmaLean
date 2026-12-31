@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[A sufficient physical width and the electromagnetic energy change](notes/theory/circular-sufficient-width.md) (31 December).** At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.
+
 **[Magnetic self-energy and the minimum physical length](notes/theory/circular-magnetic-energy.md) (31 December).** The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.
 
 **[Minimum launch width on a funded pulse](notes/theory/circular-minimum-width.md) (31 December).** The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.

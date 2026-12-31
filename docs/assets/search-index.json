@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.",
+    "section": "Evidence updated 2026-12-31 · At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "A sufficient physical width and the electromagnetic energy change",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-sufficient-width",
+    "text": "a sufficient physical width and the electromagnetic energy change how do the jump in the field and its release affect the same pulse? a bound on the jumps sets a sufficient smoothing width. after release, the leading magnetic loss covers electric gain."
   },
   {
     "title": "Magnetic self-energy and the minimum physical length",
@@ -9096,6 +9102,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — A physical upper width and the combined field energy (N-553)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-a-physical-upper-width-and-the-combined-field-energy-n-553",
+    "text": "31 december 2026 — a physical upper width and the combined field energy (n-553) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Magnetic induction and a physical size test (N-552)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-magnetic-induction-and-a-physical-size-test-n-552",
@@ -14215,9 +14227,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.",
+    "section": "At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.",
     "url": "progress.html",
-    "text": "verified progress the magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. we also obtain an exact length test at fixed relative radius. checking it for a physical installation remains open."
+    "text": "verified progress at vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. the admissible relative widths are still unquantified. at release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures."
+  },
+  {
+    "title": "Physical width",
+    "section": "Verified progress",
+    "url": "progress.html#physical-width",
+    "text": "physical width verified progress"
+  },
+  {
+    "title": "Combined energy",
+    "section": "Verified progress",
+    "url": "progress.html#combined-energy",
+    "text": "combined energy verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Magnetic self-energy and the minimum physical length, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#magnetic-self-energy-and-the-minimum-physical-length-31-december-2026",
+    "text": "magnetic self-energy and the minimum physical length, 31 december 2026 verified progress"
   },
   {
     "title": "Magnetic loss",
@@ -14230,12 +14266,6 @@
     "section": "Verified progress",
     "url": "progress.html#length-test",
     "text": "length test verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Minimum launch width on a funded pulse, 31 December 2026",

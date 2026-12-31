@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## A physical upper width and the combined field energy
+
+[The hypotheses and conclusions](circular-sufficient-width.md) are recorded in N-553. [Width.bounded_radii](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthRadii.lean) gives the sufficient length. [Release.selfEnergy_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionTotal.lean) gives the electromagnetic comparison. [Release.forecast_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetForecastLaw.lean) gives a common interval.
+
 ## Magnetic induction and a physical size test
 
 [The hypotheses and conclusions](circular-magnetic-energy.md) are recorded in N-552. [Release.self_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionJoules.lean) gives the SI energy change and [Release.self_drop](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionDecrease.lean) gives its sign under the exposure condition. [Width.size_product](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthCharge.lean) and [Range.length_limit](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthBudget.lean) relate the minimum length to the magnetic field unit.

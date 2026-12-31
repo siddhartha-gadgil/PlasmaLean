@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-168.md",
- "status": "Magnetic self-energy and the minimum physical length",
+ "report": "2026-12-31-progress-169.md",
+ "status": "A sufficient physical width and the electromagnetic energy change",
  "slides": [
+  {
+   "id": "circular-sufficient-width",
+   "eyebrow": "Kinetic evolution",
+   "title": "A sufficient physical width and the electromagnetic energy change",
+   "lead": "How do the jump in the field and its release affect the same pulse?",
+   "progress": "A bound on the jumps sets a sufficient smoothing width. After release, the leading magnetic loss covers electric gain.",
+   "boundary": "The relative width still has to be small enough for the rest of the construction. The 20 m test may have an empty range.",
+   "metrics": [
+    {
+     "value": "1.93 cm",
+     "label": "sufficient radius per unit normalized jump bound"
+    },
+    {
+     "value": "2",
+     "label": "exposure pairs at which the leading combined loss vanishes"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Smoothing",
+     "text": "The pressure and the surface current share a factor at the vacuum edge.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Length",
+     "text": "At small relative radius the two length bounds have the same reciprocal dependence.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Combined energy",
+     "text": "The lost and surviving parts of both initial currents point along the initial current.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Physical width",
+     "href": "progress.html#physical-width"
+    },
+    {
+     "label": "Combined energy",
+     "href": "progress.html#combined-energy"
+    }
+   ]
+  },
   {
    "id": "circular-magnetic-energy",
    "eyebrow": "Kinetic evolution",
