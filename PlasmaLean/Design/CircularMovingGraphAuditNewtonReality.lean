@@ -21,7 +21,7 @@ open RotationSeries
 
 namespace NewtonAudit
 variable {P : Angles → Angles} {ρ : Angles → ℂ} {X X₀ : ℂ → Angles}
-  {Ω b b₀ σ m c e d : ℝ}
+  {Ω b b₀ σ m c e d s : ℝ}
 
 theorem line_real {f : ℂ → ℂ} {v : ℂ} {t : ℝ} (h : HasDerivAt f v (t:ℂ))
     (r : ∀ᶠ x : ℝ in 𝓝 t, (f x).im = 0) : v.im = 0 := by
@@ -32,7 +32,7 @@ theorem pair_real {f : ℂ → Angles} {v : Angles} {t : ℝ} (h : HasDerivAt f 
     (r : ∀ᶠ x : ℝ in 𝓝 t, RealPair (f x)) : RealPair v :=
   ⟨line_real h.fst (r.mono fun _ h => h.1),line_real h.snd (r.mono fun _ h => h.2)⟩
 
-theorem Tube.reality (a : Tube P ρ X Ω b σ m) (x : Curve X b)
+theorem Tube.reality (a : Tube P ρ X Ω b σ m s) (x : Curve X b)
     (ps : 0 < σ) (pb : 0 < b) : Reality P X (recArea ρ) := by
   have patch (t : ℝ) := a.patch t (by simpa) _ (Metric.mem_ball_self ps)
   refine ⟨x.real,fun t => pair_real (x.hol t (by simpa)).hasDerivAt

@@ -22,16 +22,16 @@ open RotationSeries
 
 namespace NewtonAudit
 variable {P : Angles → Angles} {ρ : Angles → ℂ} {X X₀ : ℂ → Angles}
-  {Ω b b₀ σ m c e d : ℝ}
+  {Ω b b₀ σ m c e d s : ℝ}
 
-theorem Data.tangent_bound (a : Data P ρ X₀ Ω b₀ σ m) (s : σ ≤ 1)
+theorem Data.tangent_bound (a : Data P ρ X₀ Ω b₀ σ m s) (unit : σ ≤ 1)
     (r : b ≤ b₀) (h : Near X X₀ b (2*σ)) {z : ℂ} (hz : |z.im| < b) :
     ‖deriv X z‖ ≤ m+2 := by
   obtain ⟨u,v,pu,_,small,hv⟩ := h
   exact (norm_le_norm_sub_add (deriv X z) (deriv X₀ z)).trans
     (by linarith [(hv z hz).2,a.tangent z (hz.trans_le r)])
 
-theorem Tube.crossing (a : Tube P ρ X Ω b σ m) (x : Curve X b) (pb : 0 < b)
+theorem Tube.crossing (a : Tube P ρ X Ω b σ m s) (x : Curve X b) (pb : 0 < b)
     (pm : 0 < m) (tan : ∀ t : ℝ, ‖deriv X t‖ ≤ m+2) :
     Crossing (residual P X Ω) ((m+2)*m) := by
   let H (s : ℝ) := (X s).1.re

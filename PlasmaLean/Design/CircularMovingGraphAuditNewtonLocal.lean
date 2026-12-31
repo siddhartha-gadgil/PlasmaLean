@@ -55,13 +55,19 @@ structure Annulus (V : Set Angles) (P : Angles → Angles) (ρ : Angles → ℂ)
   area : ∀ y ∈ V, P y ∈ V → ρ (P y) * (fderiv ℂ P y).det = ρ y
 
 structure Uniform (V : Set Angles) (P : Angles → Angles) (ρ : Angles → ℂ)
-    (X₀ : ℂ → Angles) (Ω b₀ σ m : ℝ) : Prop where
+    (X₀ : ℂ → Angles) (Ω b₀ σ m : ℝ) (s : ℝ := 1) : Prop where
   tangent : ∀ z : ℂ, |z.im| < b₀ → ‖deriv X₀ z‖ ≤ m
   bound : ∀ X b, 0 < b → b ≤ b₀ → StripCurve X b → Near X X₀ b (2*σ) →
     (∀ z : ℂ, |z.im| < b → ∀ y ∈ Metric.ball (X z) σ, y ∈ V ∧ Patch P ρ m y) ∧
     (∀ z : ℂ, |z.im| < b → 1/m ≤ (deriv X z).1.re) ∧
-    1/m ≤ ‖avg (twist P ρ X Ω)‖ ∧ ∃ t u : ℝ, P (X t) = X u
+    s/m ≤ ‖avg (twist P ρ X Ω)‖ ∧ ∃ t u : ℝ, P (X t) = X u
 
+/-- Uniform hypotheses in the small-twist regime, including a lower
+bound `s/m` for the absolute mean shear. -/
+structure Scaled (V : Set Angles) (P : Angles → Angles) (ρ : Angles → ℂ)
+    (X₀ : ℂ → Angles) (Ω b₀ σ m s : ℝ) : Prop extends Uniform V P ρ X₀ Ω b₀ σ m s where
+  small : ∀ X b, 0 < b → b ≤ b₀ → StripCurve X b → Near X X₀ b σ →
+    SmallTwist P X b σ m s
 
 end NewtonAudit
 

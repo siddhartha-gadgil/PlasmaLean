@@ -48,19 +48,24 @@ theorem final_defect (m c e d : ℝ) :
     (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _))
     (sq_nonneg _)) (by positivity)
 
-theorem fits {C : ℝ} (ps : 0 < σ) (one : 1 ≤ C) (p : 0 < d) (u : d ≤ 1)
-    (pe : 0 ≤ e) (sm : e ≤ σ/(2*C)*d^5) :
-    e < σ ∧ C*e/d^4 ≤ σ/2 ∧ C*e/d^5 ≤ σ/2 := by
+theorem fits_budget {C a : ℝ} (ps : 0 < σ) (one : 1 ≤ C) (p : 0 < d) (u : d ≤ 1)
+    (pa : 0 < a) (ua : a ≤ 1) (pe : 0 ≤ e) (sm : e ≤ σ/(2*C)*(a^4*d)) :
+    e < σ ∧ C*e/a^4 ≤ σ/2 ∧ C*e/a^4/d ≤ σ/2 := by
   have pc : 0 < C := by linarith
-  have a : C*e/d^5 ≤ σ/2 := by
-    rw [div_le_iff₀ (by positivity : 0 < d^5)]
+  have bd : C*e/a^4/d ≤ σ/2 := by
+    rw [div_div,div_le_iff₀ (by positivity : 0 < a^4*d)]
     apply (mul_le_mul_of_nonneg_left sm pc.le).trans
     exact le_of_eq (by field_simp)
   have le : e ≤ C*e := le_mul_of_one_le_left pe one
-  have b : C*e ≤ C*e/d^5 := le_div_self (by positivity) (by positivity) (pow_le_one₀ p.le u)
-  refine ⟨by linarith,?_,a⟩
-  exact (div_le_div_of_nonneg_left (by positivity) (by positivity)
-    (pow_le_pow_of_le_one p.le u (by norm_num : 4 ≤ 5))).trans a
+  have mv : C*e/a^4 ≤ C*e/a^4/d := le_div_self (by positivity) p u
+  have q : C*e ≤ C*e/a^4 := le_div_self (by positivity) (by positivity) (pow_le_one₀ pa.le ua)
+  exact ⟨by linarith,mv.trans bd,bd⟩
+
+theorem fits {C : ℝ} (ps : 0 < σ) (one : 1 ≤ C) (p : 0 < d) (u : d ≤ 1)
+    (pe : 0 ≤ e) (sm : e ≤ σ/(2*C)*d^5) :
+    e < σ ∧ C*e/d^4 ≤ σ/2 ∧ C*e/d^5 ≤ σ/2 := by
+  simpa only [div_div,← pow_succ] using
+    fits_budget ps one p u p u pe (by simpa only [← pow_succ] using sm)
 
 theorem Near.compose {Y : ℂ → Angles} {w U V : ℝ} (a : Near X X₀ b σ)
     (inc : w ≤ b) (pu : 0 ≤ U) (pv : 0 ≤ V) (hu : U ≤ σ/2) (hv : V ≤ σ/2)

@@ -21,11 +21,11 @@ open RotationSeries
 
 namespace NewtonAudit
 variable {P : Angles → Angles} {ρ : Angles → ℂ} {X X₀ : ℂ → Angles}
-  {Ω b b₀ σ m c e d : ℝ}
+  {Ω b b₀ σ m c e d s : ℝ}
 
 def frameBound (m : ℝ) := m^3+m+2
 
-theorem Tube.geometry (a : Tube P ρ X Ω b σ m) (x : Curve X b) (pm : 1 ≤ m)
+theorem Tube.geometry (a : Tube P ρ X Ω b σ m s) (x : Curve X b) (pm : 1 ≤ m)
     (ps : 0 < σ) (tan : ∀ z : ℂ, |z.im| < b → ‖deriv X z‖ ≤ m+2)
     (err : ∀ z : ℂ, |z.im| < b → ‖P (X z) - X (z+Ω)‖ < σ) :
     Geometry P X (recArea ρ) Ω b (frameBound m) := by

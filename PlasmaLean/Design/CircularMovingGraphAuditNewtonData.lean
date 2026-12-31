@@ -49,20 +49,39 @@ def twist (P : Angles → Angles) (ρ : Angles → ℂ) (X : ℂ → Angles) (Ω
   (fderiv ℂ P (X z) (0,1)).1 / (ρ (X z) * (deriv X z).1 * (deriv X (z+Ω)).1)
 
 structure Tube (P : Angles → Angles) (ρ : Angles → ℂ) (X : ℂ → Angles)
-    (Ω b σ m : ℝ) : Prop where
+    (Ω b σ m : ℝ) (s : ℝ := 1) : Prop where
   patch : ∀ z : ℂ, |z.im| < b → ∀ y ∈ Metric.ball (X z) σ, Patch P ρ m y
   area : ∀ z : ℂ, |z.im| < b → P (X z) ∈ Metric.ball (X (z+Ω)) σ →
     ρ (P (X z)) * (fderiv ℂ P (X z)).det = ρ (X z)
   slope : ∀ z : ℂ, |z.im| < b → 1/m ≤ (deriv X z).1.re
-  mean : 1/m ≤ ‖avg (twist P ρ X Ω)‖
+  mean : s/m ≤ ‖avg (twist P ρ X Ω)‖
   meet : ∃ t u : ℝ, P (X t) = X u
 
 structure Data (P : Angles → Angles) (ρ : Angles → ℂ) (X₀ : ℂ → Angles)
-    (Ω b₀ σ m : ℝ) : Prop where
+    (Ω b₀ σ m : ℝ) (s : ℝ := 1) : Prop where
   ret : ∀ a, P (a+((2*π,0):Angles)) = P a + ((2*π,0):Angles)
   density : Function.Periodic ρ ((2*π,0):Angles)
   tangent : ∀ z : ℂ, |z.im| < b₀ → ‖deriv X₀ z‖ ≤ m
-  tube : ∀ X b, 0 < b → b ≤ b₀ → Curve X b → Near X X₀ b (2*σ) → Tube P ρ X Ω b σ m
+  tube : ∀ X b, 0 < b → b ≤ b₀ → Curve X b → Near X X₀ b (2*σ) → Tube P ρ X Ω b σ m s
+
+/-- The two derivatives which scale with the twist in the shrinking-annulus
+problem. The radial bound is needed only at the curve. -/
+structure SmallTwist (P : Angles → Angles) (X : ℂ → Angles) (b σ m s : ℝ) : Prop where
+  shear : ∀ z : ℂ, |z.im| < b → ‖(fderiv ℂ P (X z) (0,1)).1‖ ≤ s*m
+  second : ∀ z : ℂ, |z.im| < b → ∀ y ∈ Metric.ball (X z) σ,
+    ‖fderiv ℂ (fderiv ℂ P) y‖ ≤ s*m
+
+theorem unit_twist {P : Angles → Angles} {ρ : Angles → ℂ} {X : ℂ → Angles}
+    {b σ m : ℝ} (ps : 0 < σ)
+    (a : ∀ z : ℂ, |z.im| < b → ∀ y ∈ Metric.ball (X z) σ, Patch P ρ m y) :
+    SmallTwist P X b σ m 1 := by
+  constructor
+  · intro z hz
+    have h := a z hz _ (Metric.mem_ball_self ps)
+    refine (norm_fst_le _).trans (((fderiv ℂ P (X z)).le_opNorm _).trans ?_)
+    simpa [Prod.norm_def] using h.first
+  · intro z hz y hy
+    simpa only [one_mul] using (a z hz y hy).second
 
 def recArea (ρ : Angles → ℂ) (y : Angles) := (ρ y)⁻¹
 

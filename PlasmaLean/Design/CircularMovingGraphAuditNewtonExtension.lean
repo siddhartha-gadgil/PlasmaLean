@@ -36,8 +36,8 @@ theorem Patch.congr {Q : Angles → Angles} {q : Angles → ℂ} {y : Angles}
   · rw [g.eq_of_nhds]; exact h.reciprocal
   · rw [g.fderiv_eq]; exact h.change
 
-theorem Annulus.extend {V : Set Angles} (a : Annulus V P ρ) (g : Uniform V P ρ X₀ Ω b₀ σ m)
-    (ps : 0 < σ) : ∃ Q q, EqOn Q P V ∧ Data Q q X₀ Ω b₀ σ m := by
+theorem Annulus.extend {s : ℝ} {V : Set Angles} (a : Annulus V P ρ) (g : Uniform V P ρ X₀ Ω b₀ σ m s)
+    (ps : 0 < σ) : ∃ Q q, EqOn Q P V ∧ Data Q q X₀ Ω b₀ σ m s := by
   classical
   let Q := fun y => if y ∈ V then P y else y
   let q := fun y => if y ∈ V then ρ y else 1

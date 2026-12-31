@@ -52,11 +52,24 @@ theorem shear {q : Angles → ℂ} {M : ℝ}
   refine (mul_le_mul top (a.angleInv (z+Ω) (by simpa)) (norm_nonneg _) (by positivity)).trans ?_
   exact le_of_eq (by ring)
 
-theorem Data.step (u : Data P ρ X₀ Ω b₀ σ m) (x : Curve X b)
+theorem SmallTwist.torsion_bound {s : ℝ}
+    (a : Geometry P X (recArea ρ) Ω b (frameBound m))
+    (u : SmallTwist P X b σ m s) (ps : 0 < s) (pm : 1 ≤ m) (z : ℂ) (hz : |z.im| < b) :
+    ‖torsion P X (recArea ρ) Ω z‖ ≤ s*(frameBound m)^4 := by
+  have h := frame_pos pm
+  have sub : m ≤ frameBound m := by unfold frameBound; linarith [pow_pos (show 0 < m by linarith) 3]
+  rw [torsion_eq,twist,div_eq_mul_inv,mul_inv,mul_inv,norm_mul,norm_mul,norm_mul]
+  refine (mul_le_mul ((u.shear z hz).trans (mul_le_mul_of_nonneg_left sub ps.le))
+    (mul_le_mul (mul_le_mul (a.density z hz) (a.angleInv z hz) (norm_nonneg _) h.le)
+      (a.angleInv (z+Ω) (by simpa)) (norm_nonneg _) (by positivity))
+    (by positivity) (by positivity)).trans (le_of_eq (by ring))
+
+theorem Data.scaled_step {s : ℝ} (u : Data P ρ X₀ Ω b₀ σ m s) (x : Curve X b)
+    (st : SmallTwist P X b σ m s) (hs : 0 < s)
     (pm : 1 ≤ m) (pc : 0 < c) (ps : 0 < σ) (unit : σ ≤ 1)
-    (pb : 0 < b) (r : b ≤ b₀) (h : Near X X₀ b (2*σ)) (sm : e < σ)
-    (err : ∀ z : ℂ, |z.im| < b → ‖P (X z) - X (z+Ω)‖ ≤ e) :
-    StepData P X (recArea ρ) Ω b (frameBound m) (shearBound m c) c
+    (pb : 0 < b) (r : b ≤ b₀) (h : Near X X₀ b (2*σ)) (sm : s*e < σ)
+    (err : ∀ z : ℂ, |z.im| < b → ‖P (X z) - X (z+Ω)‖ ≤ s*e) :
+    StepData P X (recArea ρ) Ω b (frameBound m) (shearBound m c) (s*c)
       (scale m c * e) (m/c) (σ/2) := by
   have pm' : 0 < m := by linarith
   have pf := frame_pos pm
@@ -71,21 +84,32 @@ theorem Data.step (u : Data P ρ X₀ Ω b₀ σ m) (x : Curve X b)
     exact d.dr.inv d.nz
   · intro z hz y hy
     have h' := a.patch z hz y (Metric.closedBall_subset_ball (by linarith : σ/2 < σ) hy)
-    exact ⟨h'.dp,h'.ddp,h'.second.trans (by field_simp; exact le_rfl)⟩
+    have v := st.second z hz y (Metric.closedBall_subset_ball (by linarith : σ/2 < σ) hy)
+    exact ⟨h'.dp,h'.ddp,v.trans (le_of_eq (by field_simp))⟩
   · intro z hz
-    apply (shear g z hz).trans
-    rw [shearBound,mul_add,mul_div_cancel₀ _ pc.ne']
-    exact le_add_of_nonneg_right (by positivity)
+    apply (st.torsion_bound g hs pm z hz).trans
+    rw [mul_assoc s c,shearBound,mul_add,mul_div_cancel₀ _ pc.ne']
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) hs.le
   · rw [torsion_eq]
     apply le_trans _ a.mean
-    rw [div_le_div_iff₀ pk pm',one_mul]
-    exact le_add_of_nonneg_left (by positivity)
+    rw [div_le_div_iff₀ pk pm',mul_assoc]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) hs.le
   intro z hz
   apply (err z hz).trans
   unfold scale
   field_simp
   exact le_rfl
 
+theorem Data.step (u : Data P ρ X₀ Ω b₀ σ m) (x : Curve X b)
+    (pm : 1 ≤ m) (pc : 0 < c) (ps : 0 < σ) (unit : σ ≤ 1)
+    (pb : 0 < b) (r : b ≤ b₀) (h : Near X X₀ b (2*σ)) (sm : e < σ)
+    (err : ∀ z : ℂ, |z.im| < b → ‖P (X z) - X (z+Ω)‖ ≤ e) :
+    StepData P X (recArea ρ) Ω b (frameBound m) (shearBound m c) c
+      (scale m c * e) (m/c) (σ/2) := by
+  have one := unit_twist ps (u.tube X b pb r x h).patch
+  simpa only [one_mul] using
+    u.scaled_step x one zero_lt_one pm pc ps unit pb r h (e := e)
+      (by simpa only [one_mul]) (fun z hz => by simpa only [one_mul] using err z hz)
 
 end NewtonAudit
 
