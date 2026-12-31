@@ -891,9 +891,9 @@ launch identities. The construction supplies them for $w$
 above a threshold and $\Lambda$ sufficiently large for that
 $w$. The continuation step imposes no further lower bound on
 $\Lambda$. Smoothness alone would imply neither the launch
-identities nor the bounds assumed here. This argument gives
-no size at which the preparation is feasible in a laboratory,
-and makes no assertion of gain or preservation of either torus.
+identities nor the bounds assumed here. Continuation alone gives neither gain nor preservation
+of either torus. No practical size or scattering threshold
+is established.
 
 \begin{proof}
 \lead{The cap and the scale.}
@@ -990,6 +990,238 @@ sequence of failures. Now \emph{fix} the rates and apply
 Proposition~\ref{prop:compact}. The energy assertion follows
 from the cancellation in Proposition~\ref{prop:energy}.
 \end{proof}
+
+\begin{theorem}[Relaxation at fixed size]\label{thm:fixedlimit}
+Fix the width $w>0$ and source calibration. Take $L$
+sufficiently large for these data and fix admissible radial
+sensor windows covering this cap. Now fix $\Lambda>0$ and
+a matched preparation $f^0$ satisfying the requirements above.
+As $\min_i\alpha_i\to\infty$ over \emph{all six} species,
+\begin{equation}\label{eq:fixedlimit}
+ \sup_{s\le t\le10}\|f(t)-Y(t)\|_{L^2_{x,p}}\longrightarrow0
+ \qquad(0<s<10).
+\end{equation}
+The convergence is uniform over the fixed-preparation solutions
+obtained by the approximation above, with no restriction on
+the relative growth of the six rates. The limiting curve is
+continuous on $[0,10]$, radial in momentum, and solves
+\[
+ Y_i(0,x,p)=\frac1{4\pi}\int_{\Sph} f_i^0(x,|p|\omega)\,\dd\omega,
+ \qquad Y'(t)=\cC(Y(t))\qquad(0<t<10)
+\]
+strongly in phase $L^2$, with the full gated source
+\eqref{eq:source}. On any measurable region where the initial
+mean agrees almost everywhere with a homogeneous radial cell
+as in Theorem~\ref{thm:matched}, $Y(t)$ agrees with that cell
+there for every $0\le t\le10$. There is no inward shrinkage
+of the region. When the launch current is nonzero, convergence
+in \eqref{eq:fixedlimit} cannot extend to $s=0$.
+\end{theorem}
+
+\begin{proof}
+Write $P f^0$ for the angular mean. It gives a neutral $C^1$
+launch at each position, with unchanged number densities and the same
+phase and momentum bounds. For $\eta>0$ choose a compactly supported $C^1$ trial
+$\chi$, radial in momentum and supported in $|p|\le L$, with
+\[
+ \|\chi(0)-P f^0\|_2\le\eta,\qquad
+ \|\dot\chi(t)-\cC(\chi(t))\|_2\le\eta\quad(0<t<10).
+\]
+Indeed cover a bounded open neighbourhood of the spatial
+support by finitely many small balls. At each centre solve the
+radial equation used in the proof of Theorem~\ref{thm:matched}.
+Use disjoint smooth spatial cutoffs in the balls, equal to one
+on compact pieces covering the neighbourhood except for
+arbitrarily small volume. To do this take the balls in order,
+exhausting the open part left after removing earlier cutoff
+supports up to an arbitrarily small error at each step.
+Multiply each solution by its cutoff and sum. Uniform continuity
+controls the initial sampling error. The equation is exact
+where a cutoff is one or all vanish. The cost elsewhere is
+bounded by a constant times the square root of the exceptional
+volume. The finite list of profiles is fixed before that volume
+is chosen.
+
+For a regularization write $u=f-\chi$. Besides the source
+error the only forcing in the square estimate is
+\[
+ D_i=v_i\cdot\nabla_x\chi_i+q_i E^h\cdot\nabla_p\chi_i .
+\]
+The magnetic term vanishes and $D_i$ is a first harmonic,
+now also for the streaming of uncharged particles. Its phase
+norm is bounded by $C_\chi$ independently of the rates.
+By the dipole estimate above, for sufficiently large rates
+and then sufficiently fine meshes,
+\[
+ 2|\br{u,D}|\le -2\br{u,Gu}+\eta^2,\qquad
+ \frac{\dd}{\dd t}\|u\|_2^2\le C_L\|u\|_2^2+2\eta^2 .
+\]
+Indeed $\br{D,D/\lambda}$ can be made arbitrarily small.
+The second inequality uses Lemma~\ref{lem:box}, and its
+constants no longer depend on the spatial cutoffs.
+
+To start this estimate compare first with $g_\alpha$, the sum of
+the first three terms of \eqref{eq:angulartrace}.
+At a small fixed $r>0$ the error costs at most $Cr+o(1)$
+in phase norm, with $o(1)$ taken in the mesh limit at fixed
+rates. The angular evolution of $g_\alpha$ is exact. The drift
+and collision terms cost $O(1)$ in phase norm by the common
+support and field bounds. The dissipative square estimate
+gives the claim as in Proposition~\ref{prop:relaxation}. One shifts
+the angular evolution forward by a small time, then removes the shift after the mesh
+limit. Differentiating the damping factors costs at worst
+$C/|p|$ on modes vanishing at least linearly at the origin.
+For each $r>0$, $g_\alpha(r)\to P f^0$ in phase norm by
+dominated convergence. Choose $r<s$ so small that
+$Cr+\|\chi(r)-\chi(0)\|_2<\eta$. Then for sufficiently high
+rates the initial error at $r$ is at most $3\eta$ in the
+limit superior.
+
+Gronwall gives a bound $C_L'\eta$ from $s$ through ten seconds.
+Weak passage preserves this closed ball estimate, first almost
+everywhere in time and then everywhere by continuity of the
+compact test pairings. Two trials may be compared with the
+same solution at sufficiently high rates. The resulting bound
+on their difference is independent of $s$, hence extends to
+zero by continuity. Taking $\eta\downarrow0$ gives a uniform
+limit $Y$ of the trials and proves \eqref{eq:fixedlimit}.
+Passing to the integral equation by Lemma~\ref{lem:box}
+gives the strong derivative. The phase and fuel ceilings
+and the support bound pass to the limit at each positive time
+by strong convergence, and hold for the angular mean at zero.
+Hence the density clipping is inactive and the outer sensor
+equals one on the occupied ball. The physical gates remain.
+Finally restrict the integral equation to a bounded measurable
+part of the region in the statement. The local Lipschitz
+estimate and Gronwall give equality with the homogeneous cell
+in $L^2$ there. Exhaust the region by bounded subsets.
+\end{proof}
+
+\begin{corollary}[A yield test at fixed size]\label{cor:fixedyield}
+Take the common phase and momentum bounds for both homogeneous
+burns. Let $\mathcal G$ be the measurable reference collar
+outside which the matched preparation equals the original
+two-zone data. Use physical regions $D\subset\ell(O\setminus
+\mathcal G)$ and write $\mathcal N_D(t)$ for the number of
+accepted reactions there up to $t$. In terms of the burns
+$b_1,b_{0.9}$ per initial electron in Section~\ref{sec:calibration},
+put
+\[
+ \mathcal N_D^0(t)=n_*\big(
+ |D\cap\ell A|b_1(t)+0.9|D\cap\ell(O\setminus A)|b_{0.9}(t)\big).
+\]
+As in Theorem~\ref{thm:fixedlimit},
+$\mathcal N_D(t)-\mathcal N_D^0(t)\to0$ uniformly in all
+measurable $D$ and $0\le t\le10$. Let $N$ be the actual
+initial electron count in the entire preparation. If
+\begin{equation}\label{eq:fixedyield}
+ 17589\mathcal N^0_{\ell(O\setminus\mathcal G)}(10)
+ >16.398\cdot50N ,
+\end{equation}
+then for all sufficiently large values of all six rates,
+\[
+ \frac{17589j\,\mathcal N_{\ell O}(10)}
+      {\text{initial kinetic energy}+\text{preparation loss}}
+ =\frac{17589j\,\mathcal N_{\ell O}(10)}{50jN}>16.398 .
+\]
+Both energies are in joules. This test discards all output
+in the correction region but pays for preparing it.
+\end{corollary}
+\begin{proof}
+On $[s,10]$ apply \eqref{eq:fixedlimit} and local agreement
+with the two cells. The event rate is Lipschitz in the phase
+densities on the fixed box by the estimates of
+Lemma~\ref{lem:box}. Cauchy--Schwarz on the entire bounded
+region and momentum ball therefore gives uniform convergence
+of the time integrals over all the cuts. The omitted initial
+interval costs $O(s)$ by the same bounds. Now take $s\downarrow0$.
+The strict surplus persists and all additional events have
+nonnegative weight. The launch calculation at the end of the
+proof of Theorem~\ref{thm:matched} gives the denominator
+without any estimate on the later evolution.
+\end{proof}
+
+\lead{Checking the surplus before the evolution.}
+One can choose the reference collar first so that
+\eqref{eq:fixedyield} follows from the launch bounds.
+Put
+\[
+ V=|A|+0.9|O\setminus A|,\qquad
+ m=\min_{n\in\{1,0.9\}}
+       \{17589 b_n(10)-16.398\cdot50\}>0
+\]
+by \eqref{eq:homgain}. Write $M$ for the stress constant
+in Lemma~\ref{lem:smallstress}. Require $M w/\Lambda\le1/2$
+so $|S|\le\sigma_\delta/2$. Then $\mathfrak n\le C$
+at launch with $C$ independent of the collar. Indeed
+$\sigma_\delta\le H\Theta_{\pa O}$ by the bounded extensions
+of the two jumps in \eqref{eq:trialpressure} and nesting.
+Taking the extensions before the collar, one may use
+\[
+ C=\frac{3H}{2\min_{[0,1]} R_0}
+       \sup_{0<u\le1}u(1-\log u)^{12}
+\]
+by \eqref{eq:momentansatz} and the definition of $\lambda$.
+A sufficient condition in reference volumes is
+\[
+ 16.398\cdot50 C|\mathcal G|<m(V-|\mathcal G|).
+\]
+In units of $n_*\ell^3$ the unchanged part contains at least
+$V-|\mathcal G|$ electrons and earns at least $m$ per electron
+above the required output, in keV. The changed part contains
+at most $C|\mathcal G|$ electrons. The condition holds for
+all sufficiently thin reference collars. One must still fit
+the data to the collar, then take the rates sufficiently high
+for that fixed preparation. No light travel distance enters
+the test.
+
+\begin{corollary}[Escape of the free wave]\label{cor:freewave}
+Under Theorem~\ref{thm:fixedlimit},
+\[
+ \int_0^{10}\|J(t)\|_2\,\dd t\longrightarrow0,\qquad
+ \sup_{0\le t\le10}
+ \|(E,b)(t)-\mathcal U(t)(0,b^w_\Lambda)\|_2\longrightarrow0 .
+\]
+In SI units set $\mathcal J=c_0\operatorname{supp}\curl b^w_\Lambda$.
+Uniformly over $0\le t\le10$ and measurable regions $D$
+with $|X-Z|<c_0t$ for all $X\in D$, $Z\in\mathcal J$,
+\[
+ \int_D|E_{\rm SI}(t)|^2\,\dd X\longrightarrow0,\qquad
+ \int_D|B_{\rm SI}(t)-B_{\rm coil}|^2\,\dd X\longrightarrow0 .
+\]
+Thus the field supplied by the initial plasma current can
+leave the plasma on a light crossing time. The prescribed
+winding field remains. We do not know that the whole vessel
+clears in ten seconds on a constructed device.
+\end{corollary}
+\begin{proof}
+The current moment has norm at most
+$|B_L|^{1/2}(\sum_i q_i^2)^{1/2}$ from phase $L^2$ on
+the momentum ball $B_L$ to spatial $L^2$ by $|v_i|\le1$.
+It vanishes on $Y$ by parity. The contribution
+of $[0,s]$ to \eqref{eq:duhamel} is $O(s)$ by the phase and
+support bounds. Apply \eqref{eq:fixedlimit} on the remainder
+and send $s$ to zero. For the free solution the electric
+spherical average above vanishes past the stated distance,
+also locally in space. Faraday's law then makes the dynamic
+magnetic field constant there in time. This constant is zero
+since $\cos(t|\nabla|)b^w_\Lambda$ decays locally in $L^2$
+as $t\to\infty$. Approximate the launch in $L^2$ by compact
+smooth fields and use the three-dimensional spherical means
+formula componentwise and contraction in $L^2$. The cleared
+set at each time is open by compactness of $\mathcal J$.
+The global norm error bounds the error on every subset
+after the fixed conversion to SI units.
+\end{proof}
+
+The conclusions concern a single evolution. Under
+\eqref{eq:fixedyield}, prescribe a positive target gap,
+a decay exponent as in \eqref{eq:expfloor} below and an
+accuracy in the free wave approximation. For all sufficiently
+large values of the six coefficients a solution has this
+accuracy, the stated gain and the thermal arrival bound
+\eqref{eq:expwall} together. The arrival estimate uses the
+common force bound and does not require wave clearance.
 
 \subsection{Which particles reach a magnetic surface?}\label{sec:contacts}
 
@@ -3182,6 +3414,102 @@ when $R$ is bounded. Equation~\eqref{eq:spectrum} now gives the
 claim, since $t^4 M^2$ is comparable to the stated scale for
 $0<t\le1$.
 \end{proof}
+
+\lead{When does a reading first reach a given level?}
+Stay with the common measured family of Theorem~\ref{thm:matched}.
+For $R>0$ put $x=\alpha_D/R$, $J_i=\bar D_i(\infty)$ for
+$i=D,e$ and define
+\[
+ L_Q(J)=\tfrac12 P_* c_0^3\|QJ\|_2^2,\qquad
+ F_Q(z,x)=L_Q\big(\bar D_D(xz)+\bar D_e((1-x)z)\big).
+\]
+Here $Q$ reads the entire electric field or one component
+on a measurable part of the vessel.
+
+\begin{proposition}\label{prop:sensortime}
+Assume \eqref{eq:span} and require the component windows to
+contain a fixed rim as in Corollary~\ref{cor:fullprofile}.
+For $a>1$, $U\ge1$ there exist $E_0,\sigma>0$ and $N$ such
+that for $R\ge N$ the following predictions hold simultaneously
+for all readings, all rate splits and all remaining rates.
+\begin{enumerate}
+\item For $0<E\le E_0$ let $T$ solve $T^2F_Q(RT,x)=E$.
+Then $Y(t)=E$ in $(0,\sigma]$ has a first and a last solution,
+both in $[T/a,aT]$.
+\item For $0<l\le F_Q(U,x)$ let $T=z/R$ where $F_Q(z,x)=l$.
+The same conclusion holds for $Y(t)/t^2=l$.
+The upper endpoint $F_Q(U,x)$ has a positive lower bound
+independent also of $U\ge1$.
+\end{enumerate}
+Both positive model roots are unique. A positive level $l$
+of $Y(t)/t^2$ is guaranteed for all these readings by time
+$U_0/R$ for some common finite $U_0$ and all sufficiently
+large $R$ if and only if
+\[
+ l<l_*=\min_{|e|=1,\ i\in\{D,e\}} L_{Q_{\rm rim,e}}(J_i).
+\]
+\end{proposition}
+
+\begin{proof}
+By the proof of Corollary~\ref{cor:crossover},
+$F_Q$ increases strictly from zero and
+$Y(t)/(t^2 F_Q(Rt,x))$ is uniformly close to one for small
+$t>0$ and large $R$. The absolute model grows by at least
+$a^2$ from $t$ to $at$. For the normalized model,
+\[
+ F_Q(az,x)\ge(1+b)F_Q(z,x)\quad (0<z\le U)
+\]
+for some $b>0$. Indeed, for either mode the increment
+$(\bar D_i(au)-\bar D_i(u))/u$ extends continuously to
+$-(a-1)S_i/2$ at zero. Its projected norm has a positive
+minimum on the rim over $[0,U]$ and the unit sphere by
+\eqref{eq:span} and the same positive radial weights.
+One mode has $u\ge z/2$. The increments and original profiles
+point along the same current at each position, so the squared
+increment contributes at least $c z^2$, while $F_Q(z,x)\le C z^2$.
+
+Choose the relative error smaller than these multiplicative
+margins. Take $N$ large enough that $aU/N\le\sigma$ and
+$E_0$ small enough that the absolute model already exceeds
+it at $\sigma/a$, using the common floor at unit exposure.
+The actual readings lie strictly below the target up to $T/a$
+and above it from $aT$ to $\sigma$. Continuity proves both
+claims without any monotonicity of the actual signal.
+
+For $l<l_*$ the larger exposure at $U$ is at least $U/2$,
+so its mode alone suffices for large $U$ by uniform convergence
+to its full current. Conversely take a minimizing rim direction
+and put the entire rate into the minimizing mode, available
+by Theorem~\ref{thm:matched}. For each fixed finite $U_0$ its
+model stays strictly below $l_*$ through exposure $U_0$.
+The same holds for the actual reading for sufficiently large
+$R$. This obstruction concerns bounded exposure only.
+\end{proof}
+
+\lead{What remains visible after saturation?}
+Drop both the spanning and rim assumptions. At each split of
+$R$ choose any one measured pulse, allowing the other four rates
+and the solution to vary with the split. Write $\operatorname{Ran}$
+for the range over splits. In Hausdorff distance, as $t\downarrow0$ and $Rt\to\infty$,
+\[
+ \begin{aligned}
+ \operatorname{Ran}(\Delta U(t)/t) &\ \longrightarrow\
+ \bigcup_{i\ne j,\ i,j\in\{D,e\}}
+ \{(J_i+\bar D_j(s),0):0\le s\le\infty\},\\
+ \operatorname{Ran}(Y(t)/t^2) &\ \longrightarrow\
+ [\min_i L_Q(J_i),\,L_Q(J_0)] .
+ \end{aligned}
+\]
+One upper time bound and one lower exposure bound suffice for
+any given tolerance in both inclusions and every window.
+Indeed, in \eqref{eq:relaxation} the larger exposure tends
+uniformly to infinity. Conversely assign $\min(s,Rt/2)$ to
+the second mode and the rest to the first. The two compact
+arcs meet at $(J_0,0)$. Their readings fill the displayed
+interval by continuity and the common current direction.
+Projection and squaring preserve uniform approximation on
+these bounded sets. No continuity in the split of the chosen
+pulses is needed.
 
 \lead{Why tritium can set the time scale.}
 Tritium has no launch dipole. Its streaming can nevertheless

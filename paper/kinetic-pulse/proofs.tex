@@ -258,12 +258,13 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
-Both preparations have formal ten-second solutions, absorbed
+Both large-scale preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
 the signed estimates over the whole nested family and the
 centred temperature bounds use Section~\ref{sec:matched}.
@@ -444,6 +445,45 @@ for the separate size conditions and
 for field representatives on every time slice.
 The energy statement is
 \smoothproof{RetardedEnergy}{RawEnergy}.
+
+For Theorem~\ref{thm:fixedlimit} the angular mean and local
+solutions in \limitproof{WallPhysicalFastRadialSeed}{Fast.radial_seed}
+and \limitproof{WallPhysicalFastRadialReference}{Fast.reference}
+give \limitproof{WallPhysicalFastRadialApprox}{Fast.approx}.
+Initially use
+\limitproof{WallPhysicalFastEarly}{Fast.early} and
+\limitproof{WallPhysicalFastCollapse}{Fast.spin_strong}.
+The estimates \limitproof{WallPhysicalFastEstimate}{Fast.estimate}
+and \limitproof{WallPhysicalFastFixed}{Controlled.comparison}
+control the error afterwards. The limit is unique by
+\limitproof{WallPhysicalFastLimit}{Controlled.unique}.
+See \limitproof{WallPhysicalFastPulse}{Fast.fixed_relaxation}
+for the simultaneous conclusion and
+\limitproof{WallPhysicalFastODE}{Chamber.ode} for the local
+equation. The physical gates and persistence of a matching
+cell are covered by \limitproof{WallPhysicalFastUncut}{Chamber.uncut}
+and \limitproof{WallPhysicalFastLocalize}{Chamber.localize}.
+For the uniform cut estimate see
+\limitproof{WallPhysicalBurnPatches}{Chamber.cuts}. The test
+\limitproof{WallPhysicalBurnTest}{Fast.Surplus} gives
+\limitproof{WallPhysicalBurnGain}{Chamber.gain} with the
+full cost of the preparation. For the volume condition use
+\limitproof{WallPhysicalBurnStock}{Fast.number_cap},
+\limitproof{WallPhysicalBurnMargin}{Fast.surplus} and
+\limitproof{WallPhysicalBurnFamily}{Fast.profitable}.
+The formal proof uses a larger uniform ceiling in the cold
+layer, bounding the pressure divided by the fifth power of
+the momentum scale. Either ceiling suffices for the stated
+existence of a collar.
+In Corollary~\ref{cor:freewave},
+the current and field convergence are
+\limitproof{WallPhysicalFastWaveLimit}{Fast.Wave.fixed_wave}.
+For the crossing-time deduction
+\limitproof{WallPhysicalFastWaveClearing}{Wave.clearing}
+uses time averaging of the free cosine propagator in place
+of compact approximation.
+See \limitproof{WallPhysicalBurnJoint}{Fast.fixed_gain} for
+the joint statement.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
@@ -949,6 +989,20 @@ combines both laws with \eqref{eq:expwall} and its energy
 bound. The \fixedproof{WallPhysicalPresent}{Extension} uses
 the same evolution and density cells as the measurements.
 
+In Proposition~\ref{prop:sensortime}, the two inverse estimates are
+\limitproof{AngularTiltExposureSpectrumSharp}{Timing.sharp}
+and \limitproof{AngularTiltExposureSpectrumInverse}{Inverse.exposure}.
+A rim detector attains the sharp level in
+\limitproof{AngularTiltExposureSpectrumThreshold}{Timing.threshold}
+by minimizing over unit directions and pure modes. Necessity in
+\limitproof{AngularTiltExposureSpectrumCutoff}{Threshold.criterion}
+uses availability of both pure modes. For the range over splits see
+\limitproof{AngularTiltExposureSpectrumSeries}{Series.exists},
+\limitproof{AngularTiltExposureSpectrumInterval}{Timing.readings}
+and \limitproof{AngularTiltExposureSpectrumSeries}{Near.hausdorff}.
+These timing results concern the measured family of
+Theorem~\ref{thm:matched}.
+
 For \eqref{eq:clock}, the formal proof at small $R_*$
 uses a rescaled limit at the time in question.
 See \smoothproof{ResolvedAngularTiltExposureObserveLimit}{Exposure.resting_subsequence}
@@ -1041,7 +1095,7 @@ OpenAI \href{https://github.com/openai/codex}{Codex} (GPT-6)
 and ChatGPT assisted with literature research, mathematical
 development, Lean proof generation, writing and editing.
 Codex also generated the \TeX\ figure code. This revision used
-Codex CLI 0.180.0 on 30 December 2026. Independent review is pending.
+Codex CLI 0.180.0 on 31 December 2026. Independent review is pending.
 
 \begin{thebibliography}{99}
 \bibitem{AWN}
