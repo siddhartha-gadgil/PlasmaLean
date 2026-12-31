@@ -259,6 +259,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
+\newcommand{\jointproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7fcbe51d41032fa633ea431c8debb4b7e0f9771b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -487,13 +488,12 @@ The quantitative estimates on charged densities in
 For \eqref{eq:fixedradial} see
 \speedproof{InventoryRate}{Controlled.radial_rate}
 and \speedproof{InventoryRate}{Controlled.inventory_rate}.
-The six-slot estimate when all rates are high and the rates
-for the source and power errors are paper deductions.
-For convergence of those observables see
-\chargedproof{FastChargedReaction}{Controlled.reaction},
-\chargedproof{FastChargedBirth}{Controlled.fusion} and
-\chargedproof{FastChargedReadings}{Controlled.powers}
-for the sources and their energy readings.
+For \eqref{eq:fixedsource} see
+\jointproof{FastCompositeSpectra}{Controlled.spectra},
+\jointproof{FastCompositeBurn}{Controlled.power_rate} and
+\jointproof{FastCompositeHeat}{Controlled.deposit_rate}.
+Removing the charged projection on the density estimate
+when all rates are high is a paper deduction.
 
 For Corollary~\ref{cor:fixedyield} the comparison
 \chargedproof{FastOpeningNear}{Controlled.near} gives
@@ -502,7 +502,13 @@ preparation collar. The interval bounds
 \chargedproof{RevenueInterval}{Readings.burn_between} and
 \chargedproof{RevenueInterval}{Readings.deposited_between}
 lead to \chargedproof{RevenueInterior}{Readings.gain} and
-\chargedproof{RevenueReserve}{Readings.reserve_si}.
+\chargedproof{RevenueReserve}{Readings.reserve_si} with
+the coarse debit $105000$ throughout the collar.
+The sharper test \eqref{eq:fixedheat} combines the two regions
+in the paper using
+\jointproof{FastInventorySlope}{Probe.slope},
+\jointproof{FastInventoryBudget}{Inventory.birth_budget} and
+\jointproof{FastInventoryWeighted}{Inventory.billed}.
 For the volume tests see
 \limitproof{WallPhysicalBurnStock}{Fast.number_cap},
 \limitproof{WallPhysicalBurnMargin}{Fast.surplus},
@@ -521,14 +527,13 @@ uses time averaging of the free cosine propagator in place
 of compact approximation. For \eqref{eq:quadraticfield}
 see \chargedproof{FastWaveUniform}{Release.uniform_quadratic}
 and \chargedproof{FastWaveIncrement}{Release.physical_quadratic}.
-For \eqref{eq:wavecomposite} see
-\chargedproof{FastWaveCharged}{Release.charged_measured}.
-The quantitative remainder after \eqref{eq:wavecomposite}
-is a paper deduction.
-Finally \chargedproof{RevenuePaid}{Controlled.paid}
-and \chargedproof{RevenueJoint}{Charged.fixed_gain}
-give the gain, reserve, wave and thermal arrival conclusions
-on a single solution.
+The remainder in \eqref{eq:wavecomposite} follows from
+\jointproof{FastWaveRateMatch}{Release.quantitative}.
+With the coarse heat test
+\jointproof{RevenueScale}{Charged.quantitative_gain}
+gives the gain, reserve, wave and thermal arrival conclusions
+on a single solution, including the simultaneous gaps in
+\jointproof{RevenueGaussian}{Charged.Gaussian}.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
@@ -900,9 +905,10 @@ give \speedproof{WaveJetFloor}{Release.weighted_floor}
 and \speedproof{WaveJetGlobal}{Release.total_floor}.
 The limits in joules and the common initial interval are
 \speedproof{WaveJetTiming}{Release.polarized_limit} and
-\speedproof{WaveJetTiming}{Release.clock}. Only the simultaneous
-component interval requires a bound on $R$. For
-\eqref{eq:jetwindow} use
+\jointproof{FastWaveJetRange}{Release.universal_clock}.
+For the band split see
+\jointproof{FastWaveJetPartition}{Release.precise_common}.
+For \eqref{eq:jetwindow} use
 \speedproof{WaveJetRefit}{Release.upper_clock}.
 
 \lead{One smooth launch.}

@@ -1035,12 +1035,20 @@ radial weight $a$ on the momentum ball $B_L$,
  \qquad (0\le t\le10).
 \end{equation}
 This includes number and kinetic energy throughout the
-preparation layers. The kinetic powers per unit volume of
-consumed fuel, fast helium at birth and neutrons at birth
-converge in spatial $L^2$ with error at most $C\xi$ on
-$[\xi,10]$. They are respectively
-$P_*\theta(L_K,Y_{\rm birth},QR+L_K-Y_{\rm birth})$, writing
-$Y_{\rm birth}$ for the energy moment $Y$ of \eqref{eq:account}.
+preparation layers. The signed source, the gated two-body source and
+the four readings $\theta(R,L_K,Y_{\rm birth},QR+L_K-Y_{\rm birth})$
+each satisfy
+\begin{equation}\label{eq:fixedsource}
+ G(f(t))=G(Y(t))+G(g_\alpha(t))-G(P f^0)
+             +O_{L^2}(\min(t,\xi)).
+\end{equation}
+Here $Y_{\rm birth}$ denotes the energy moment $Y$ of
+\eqref{eq:account}. Use phase $L^2$ for sources and spatial
+$L^2$ for readings. The latter give the event rate in units of
+$n_*$ per second and the powers in consumed fuel, newborn
+fast helium and newborn neutrons in units of $P_*$. On $[\xi,10]$ the
+correction can be dropped at cost $O(\xi)$. For deposition
+$G=\theta P_K$ the correction vanishes identically.
 \end{theorem}
 
 \begin{proof}
@@ -1171,11 +1179,15 @@ equations onto the charged slots. Streaming and scattering
 preserve the slots and the Maxwell current gives neutrons
 weight zero. The same proof therefore applies with $\Pi_c\chi$
 and $\Pi_c f$, using only charged dipole damping.
-Lemma~\ref{lem:box} now gives the source part of
-\eqref{eq:fixedlimit}, and applies separately to the two-body
-term before fast-helium conversion. Test the latter against
-the three kinetic energies on its fixed momentum support and
-use Cauchy--Schwarz for the power bounds. Finally,
+Lemma~\ref{lem:box} gives the source part of \eqref{eq:fixedlimit}
+and applies separately to the two-body term. Its number and
+energy integrals are bounded linear readings on the fixed
+momentum support. For $t\le r$ compare $f$ with $g_\alpha$ and
+$Y$ with $P f^0$ separately by Lipschitz continuity. For $t\ge r$
+compare $f$ with $Y$ and $g_\alpha$ with $P f^0$. This gives
+\eqref{eq:fixedsource} without linearizing the source.
+Deposition vanishes on both angular launch profiles since
+neither contains fast helium. Finally,
 $g_{\alpha,i}-P f_i^0$ has zero angular average. Pairing
 \eqref{eq:fixedcomposite} with $a$ in momentum therefore
 gives \eqref{eq:fixedradial} even at launch.
@@ -1206,7 +1218,8 @@ Consider two tests on the launch,
 \begin{align}
  17589\mathcal N^0_{D_0}(10)&>16.398\cdot50N,
  \label{eq:fixedyield}\\
- 0.0111N_0&>0.00004N+105000 n_*\ell^3|\mathcal G|.
+ 0.0111N_0&>0.00004N+n_*\ell^3
+   \big(270.4|\mathcal G\cap O|+2636.4|\mathcal G\setminus O|\big).
  \label{eq:fixedheat}
 \end{align}
 For sufficiently large charged rates \eqref{eq:fixedyield}
@@ -1244,15 +1257,43 @@ follows by using the count on $D_0$, the strict margin and
 the launch calculation at the end of the proof of
 Theorem~\ref{thm:matched}. For the reserve apply
 \eqref{eq:prefix} on $D_0$. Outside the collar and $\ell O$
-the comparison power is zero. In the collar use
-$\theta P_K\le105000$, since $K_F\le7000$ on the conversion
-window and $\theta J_a\le12$ by \eqref{eq:activation}. Hence
-the left side of \eqref{eq:fixedreserve} is at least
-\[
- \big(0.0111N_0-105000 n_*\ell^3|\mathcal G|-3501\epsilon\big)t .
-\]
-Choose $\epsilon$ using \eqref{eq:fixedheat}. This difference
-of cumulative signals need not equal the fast-ion inventory.
+the comparison power is zero.
+
+\lead{Paying for the collar.}
+For each fixed measurable $D$ of finite volume we claim that,
+uniformly in $0\le t\le10$ at sufficiently high rates,
+\begin{equation}\label{eq:birthdebit}
+ \mathcal A_D(t)\le n_*\int_0^t\int_D\theta Y_{\rm birth}\,\dd X\,\dd s
+             +\epsilon t\le3900\mathcal N_D(t)+\epsilon t.
+\end{equation}
+The second bound uses the angular \emph{mean}
+\eqref{eq:meana}, bounded by $3578+0.7965\cdot400<3900$.
+For the first, let $B(t)$ be the fast kinetic inventory in
+$D$ for the radial solution, in keV. It is nonnegative and
+continuous, with $B(0)=0$. Testing the radial equation by
+$K_F$ on the momentum support gives $B'$ equal to birth power
+less deposition by \eqref{eq:account}. On each fixed $[s,10]$,
+$s>0$, the two actual powers integrated over $D$ converge
+uniformly to these limiting powers by \eqref{eq:fixedsource}.
+Near zero \eqref{eq:openingspin} gives
+$\mathcal A_D(t)\le C_Dt^2$ since $g_{\alpha,F}=0$.
+Choose $T>0$ with $C_DT<\epsilon/3$, then $0<s<T$ with
+$B(s)<\epsilon T/3$. For $t\le T$ the early bound suffices.
+For $t>T$ integrate from $s$ to $t$ with power error below
+$\epsilon/3$ and discard $-B(t)$.
+
+On the active gate $n_D+n_T\le4$, so
+$\theta R\le0.01\cdot16.9\,n_D n_T\le0.676$ by
+\eqref{eq:event}. Apply \eqref{eq:birthdebit} separately to
+the two pieces of $\ell\mathcal G$. Outside $\ell O$ allow
+$3900\cdot0.676=2636.4$ per unit volume and time in model units.
+Inside, credit $3500$ per event, leaving
+$400\cdot0.676=270.4$. Multiplication by $n_*\ell^3$ converts
+reference volumes to the physical ledger. The strict margin in
+\eqref{eq:fixedheat} absorbs all errors proportional to
+$\epsilon t$. The simpler test charging $105000$ throughout
+the collar follows from $K_F\le7000$ on the conversion
+window and $\theta J_a\le12$ by \eqref{eq:activation}.
 \end{proof}
 
 \lead{Checking both tests before the evolution.}
@@ -1278,7 +1319,8 @@ by \eqref{eq:momentansatz} and the definition of $\lambda$.
 Sufficient conditions in reference volumes are
 \begin{align*}
  16.398\cdot50 C|\mathcal G|&<m(V-|\mathcal G|),\\
- (0.00004C+105000)|\mathcal G|&<0.01106(V-|\mathcal G|).
+ 0.00004C|\mathcal G|+270.4|\mathcal G\cap O|
+    +2636.4|\mathcal G\setminus O|&<0.01106(V-|\mathcal G|).
 \end{align*}
 In units of $n_*\ell^3$ the unchanged part contains at least
 $V-|\mathcal G|$ electrons and earns at least $m$ per electron
@@ -1388,15 +1430,21 @@ since the same exponential bounds the spatial curl up to a
 constant. Integrating $-J_g$ gives $t(D(t)-J_0)$. Dividing
 by $t\min(1,Rt)$ now costs $O(\max(\xi,1/R))=O(\xi)$.
 
-The conclusions concern a single evolution. Under
-\eqref{eq:fixedyield} and \eqref{eq:fixedheat}, prescribe a
-positive target gap, a decay exponent as in
-\eqref{eq:expfloor} below and an accuracy in the free wave
-approximation. For all sufficiently large charged rates and
-any nonnegative neutron rate a solution has this accuracy,
-the gain and reserve above and the thermal arrival bound
-\eqref{eq:expwall} together. The arrival estimate uses the
-common force bound and does not require wave clearance.
+These conclusions hold on a single evolution. Under
+\eqref{eq:fixedyield} and \eqref{eq:fixedheat}, fix a physical
+gap $d>0$ and $\lambda$ as in \eqref{eq:expfloor}. Increase
+$H$ in Theorem~\ref{thm:fixedlimit}. For each $0<\xi\le1$ the
+same five thresholds $H/\xi^2$ suffice for the gain, reserve,
+phase and field estimates and the following arrival bounds.
+Use one family of thermal path measures for all $\xi\le r\le1$.
+For any target at gap $rd$ the count per initial electron is
+at most $18\exp[-\lambda(r/\xi)^2/2]$. For closed targets
+multiply this by $jL$ for a bound in joules at first contact.
+Indeed \eqref{eq:expfloor} with gap $rd$ and exponent
+$\lambda(r/\xi)^2$ costs at most $C/\xi^2$ uniformly in $r$.
+Here $C$ depends on $d$ and the fixed launch. This works without wave
+clearance. The preparation still has its own width and size
+conditions, and the proof gives no practical rate threshold.
 
 \subsection{Which particles reach a magnetic surface?}\label{sec:contacts}
 
@@ -3030,17 +3078,36 @@ Indeed $\|\curl D_i(u)\|_2\to0$ as $u\to0$ by dominated
 convergence on the differentiated launch. Strong continuity
 on $(J_{\rm reg},0)$ gives \eqref{eq:jetshift}.
 
-Fix a relative tolerance $0<\epsilon<1$ and an outer band
-$D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$. The true quartic
-is accurate through $c/M$ for total electric energy without
-any bound on $R$. If $R$ is bounded in advance, a common
-$c>0$ works also for every direction on every measurable
-window containing $D_0$. Indeed
-$\bar D_i(u)/u\to-S_i/2$ as $u\downarrow0$ by the majorant
-in \eqref{eq:currentslope}. Consequently
-$\|-2E(t)/t^2-J_1\|_2=o(R_*)$ as $Mt\to0$.
-Use the coefficient floors of Proposition~\ref{prop:quarticgap}
-and contraction under projection and restriction.
+Fix a relative tolerance $0<\epsilon<1$ and a band
+$D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$. A common $c>0$
+gives quartic accuracy through $c/M$ for total electric
+energy and every component on every measurable window $D$
+containing $D_0$, without a bound on $R$. For total energy
+use $\bar D_i(u)/u\to-S_i/2$ from \eqref{eq:currentslope},
+hence $\|-2E(t)/t^2-J_1\|_2=o(R_*)$ as $Mt\to0$.
+
+For a component we need the stronger estimate
+\[
+ \|e\cdot(\bar D_i(u)/u+S_i/2)\|_{L^2(D)}
+       \le o(1)\|e\cdot S_i\|_{L^2(D)}\qquad(u\downarrow0)
+\]
+uniformly in $e,D$. On the fixed band the linear map
+$e\mapsto e\cdot S_i$ has kernel contained in the kernel
+of $e\mapsto e\cdot\bar D_i(u)$, by alignment with $J_0$.
+On the orthogonal complement use finite dimensionality and
+the norm limit. On $D\setminus D_0$ in the gas the momentum
+scale $\lambda$ is bounded away from zero. The dipole
+integrals for both projections have the same spatial factor
+$e\cdot J_0$. After cancelling it, dominated convergence for
+the radial multiplier is uniform on this compact scale range
+and the slope factor is strictly positive in magnitude.
+Outside the gas both projections vanish. The two projected
+slopes have nonnegative product. Thus the summed error is
+$o(1)$ times the norm of the projected angular part of $J_1$.
+This norm is at most $\|e\cdot J_1\|_{L^2(D)}+\|J_{\rm reg}\|_2$.
+Now use the uniform positive floors in
+Proposition~\ref{prop:quarticgap} to absorb the bounded term
+and the $o(1)$ in \eqref{eq:jetshift}.
 
 Conversely, let $Y(t)$ denote such an energy and suppose
 $|Y(t)-h t^4|\le\epsilon h t^4$ on $(0,T]$, $T\le10$,
