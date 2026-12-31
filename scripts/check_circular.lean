@@ -1686,6 +1686,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled
 import PlasmaLean.Design.CircularMovingGraphAuditNewtonIterate
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Constants
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Size
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8361,3 +8362,12 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Test.changes
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Change.size
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Test.real
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.realized
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.sections
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.Annulus
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.Disk
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.Returns
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.Chart.coefficient
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.analytic_graph
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.frequency
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.scaled
