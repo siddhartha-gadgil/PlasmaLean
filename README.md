@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[The thermal displacement scale and neutron escape](notes/theory/circular-thermal-variance.md) (31 December).** Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.
+
 **[Thermal displacement and first visits to internal surfaces](notes/theory/circular-thermal-displacement.md) (31 December).** The first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. Thermal paths are tracked from their own starting points. At zero neutron scattering the birth spectrum also determines the neutron population at every time. The required rates and device dimensions remain uncalibrated.
 
 **[One charged rate threshold for thermal contact, burn and radiation](notes/theory/circular-quantitative-pulse.md) (31 December).** One ten-second pulse now has quantitative field and reaction estimates together with a Gaussian bound on thermal contact across a range of distances from the launch gas. The model permits freely streaming neutrons. The result requires sufficiently strong angular scattering on a fixed prepared device.

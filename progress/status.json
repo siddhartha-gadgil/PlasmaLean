@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-164.md",
+  "report": "2026-12-31-progress-165.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Thermal displacement and first visits to internal surfaces"
+    "headline": "The thermal displacement scale and neutron escape"
   },
-  "summary": "The first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. Thermal paths are tracked from their own starting points. At zero neutron scattering the birth spectrum also determines the neutron population at every time. The required rates and device dimensions remain uncalibrated.",
+  "summary": "Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

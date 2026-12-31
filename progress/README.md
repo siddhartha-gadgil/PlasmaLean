@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — The thermal displacement scale and neutron escape](2026-12-31-progress-165.md)
+
 [31 December 2026 — Thermal displacement and first visits to internal surfaces](2026-12-31-progress-164.md)
 
 [31 December 2026 — One charged rate threshold for thermal contact, burn and radiation](2026-12-31-progress-163.md)

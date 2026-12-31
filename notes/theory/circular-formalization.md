@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Positive thermal displacement and free neutron exits
+
+[The hypotheses and conclusions](circular-thermal-variance.md) are recorded in N-549. [Shift.sharp_variance](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftSharp.lean) and [Diffusive.normalized](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftMeanSquare.lean) give the displacement scale. [Passage.escape](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronLeak.lean) gives conditional lower bounds on neutron exits. [Release.transition_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetTransition.lean) identifies the two additional exposures affecting the initial electric signal.
+
 ## Internal first visits and freely streaming neutrons
 
 [The hypotheses and conclusions](circular-thermal-displacement.md) are recorded in N-548. [Shift.quantitative_transport](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftJoint.lean) and [Shift.four_surfaces](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftFour.lean) give the internal and external bounds. [Ballistic.duhamel](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronExact.lean) identifies the free neutron population. [Release.four_clock](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetFourClock.lean) removes two rates from the timing test.

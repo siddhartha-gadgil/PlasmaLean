@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-thermal-variance.md](circular-thermal-variance.md) | G-2, G-7, G-8, G-10, Q-43 | N-549. The thermal displacement scale and neutron escape | Compiled Lean theorems |
 | [circular-thermal-displacement.md](circular-thermal-displacement.md) | G-2, G-7, G-8, G-10, Q-43 | N-548. Thermal displacement and first visits to internal surfaces | Compiled Lean theorems |
 | [circular-quantitative-pulse.md](circular-quantitative-pulse.md) | G-2, G-7, G-8, G-10, Q-43 | N-547. One charged rate threshold for thermal contact, burn and radiation | Compiled Lean theorems |
 | [circular-quantitative-relaxation.md](circular-quantitative-relaxation.md) | G-2, G-7, G-8, G-10, Q-43 | N-546. Quantitative relaxation and the electric signal at fixed geometry | Compiled Lean theorems |

@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-164.md",
- "status": "Thermal displacement and first visits to internal surfaces",
+ "report": "2026-12-31-progress-165.md",
+ "status": "The thermal displacement scale and neutron escape",
  "slides": [
+  {
+   "id": "circular-thermal-variance",
+   "eyebrow": "Kinetic evolution",
+   "title": "The thermal displacement scale and neutron escape",
+   "lead": "How far do particles actually travel between birth and removal?",
+   "progress": "The thermal displacement scale has a matching lower bound. Freely streaming neutrons carry energy out on a separate flight schedule.",
+   "boundary": "The neutron fraction needs a receiver size and collar test. The existence proof gives no such upper size bound.",
+   "metrics": [
+    {
+     "value": "4",
+     "label": "positive thermal variance coefficients"
+    },
+    {
+     "value": "21.53 ns/m",
+     "label": "upper neutron transit time per metre of diameter"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Thermal paths",
+     "text": "The mean square per entrant is proportional in order to the inverse angular scattering rate.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Free neutrons",
+     "text": "Under the size test more than 77 percent of fusion mass energy has left the convex receiver.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric signal",
+     "text": "Tritium and fast helium exposures can vary independently during the initial transient.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Displacement scale",
+     "href": "progress.html#displacement-scale"
+    },
+    {
+     "label": "Free flight",
+     "href": "progress.html#free-flight"
+    }
+   ]
+  },
   {
    "id": "circular-thermal-displacement",
    "eyebrow": "Kinetic evolution",

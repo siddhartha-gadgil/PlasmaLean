@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · The first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. Thermal paths are tracked from their own starting points. At zero neutron scattering the birth spectrum also determines the neutron population at every time. The required rates and device dimensions remain uncalibrated.",
+    "section": "Evidence updated 2026-12-31 · Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "The thermal displacement scale and neutron escape",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-thermal-variance",
+    "text": "the thermal displacement scale and neutron escape how far do particles actually travel between birth and removal? the thermal displacement scale has a matching lower bound. freely streaming neutrons carry energy out on a separate flight schedule."
   },
   {
     "title": "Thermal displacement and first visits to internal surfaces",
@@ -9072,6 +9078,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Positive thermal displacement and free neutron exits (N-549)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-positive-thermal-displacement-and-free-neutron-exits-n-549",
+    "text": "31 december 2026 — positive thermal displacement and free neutron exits (n-549) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Internal first visits and freely streaming neutrons (N-548)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-internal-first-visits-and-freely-streaming-neutrons-n-548",
@@ -14167,9 +14179,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "The first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. Thermal paths are tracked from their own starting points. At zero neutron scattering the birth spectrum also determines the neutron population at every time. The required rates and device dimensions remain uncalibrated.",
+    "section": "Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.",
     "url": "progress.html",
-    "text": "verified progress the first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. thermal paths are tracked from their own starting points. at zero neutron scattering the birth spectrum also determines the neutron population at every time. the required rates and device dimensions remain uncalibrated."
+    "text": "verified progress each thermal species has root mean square displacement of order one over the square root of its scattering rate. at zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. no device satisfying that size test has yet been constructed."
+  },
+  {
+    "title": "Displacement scale",
+    "section": "Verified progress",
+    "url": "progress.html#displacement-scale",
+    "text": "displacement scale verified progress"
+  },
+  {
+    "title": "Free flight",
+    "section": "Verified progress",
+    "url": "progress.html#free-flight",
+    "text": "free flight verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Thermal displacement and first visits to internal surfaces, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#thermal-displacement-and-first-visits-to-internal-surfaces-31-december-2026",
+    "text": "thermal displacement and first visits to internal surfaces, 31 december 2026 verified progress"
   },
   {
     "title": "From entry",
@@ -14182,12 +14218,6 @@
     "section": "Verified progress",
     "url": "progress.html#internal-visits",
     "text": "internal visits verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "One charged rate threshold for thermal contact, burn and radiation, 31 December 2026",
