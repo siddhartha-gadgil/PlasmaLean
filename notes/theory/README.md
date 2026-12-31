@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-charged-pulse.md](circular-charged-pulse.md) | G-2, G-7, G-8, G-10, Q-43 | N-545. Paying for every prefix with freely streaming neutrons | Compiled Lean theorems |
 | [circular-fixed-yield.md](circular-fixed-yield.md) | G-2, G-7, G-8, G-10, Q-43 | N-544. Yield and field escape at a fixed launch | Compiled Lean theorems |
 | [circular-fixed-continuation.md](circular-fixed-continuation.md) | G-2, G-7, G-8, G-10, Q-43 | N-543. Fixed-launch continuation and exponential thermal arrivals | Compiled Lean theorems |
 | [circular-first-contact-energy.md](circular-first-contact-energy.md) | G-2, G-7, G-8, G-10, Q-43 | N-542. First-contact energy and the six angular exposures | Compiled Lean theorems |

@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-160.md",
+  "report": "2026-12-31-progress-161.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Yield and field escape at a fixed launch"
+    "headline": "Paying for every prefix with freely streaming neutrons"
   },
-  "summary": "A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
+  "summary": "A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

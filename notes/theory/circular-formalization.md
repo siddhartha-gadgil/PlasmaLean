@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Five charged rates and the heat reserve from launch
+
+[The hypotheses and conclusions](circular-charged-pulse.md) are recorded in N-545. [Charged.fixed_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueJoint.lean) combines the gain and prefix accounts, arrivals and field bounds. [Charged.profitable](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueFamily.lean) verifies the launch tests. [Release.physical_quadratic](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveIncrement.lean) treats the electric transient at all rates.
+
 ## A volume condition for gain and the escape of the dynamic field
 
 [The hypotheses and conclusions](circular-fixed-yield.md) are recorded in N-544. [Fast.fixed_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalBurnJoint.lean) combines the yield, thermal contact and wave estimates on one pulse. [Fast.profitable](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalBurnFamily.lean) verifies the criterion for thin reference collars. [Timing.readings](../../PlasmaLean/Design/CircularMovingGraphRelResolvedAngularTiltExposureSpectrumInterval.lean) gives the full electric range after saturation on the measured family.

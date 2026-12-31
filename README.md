@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Paying for every prefix with freely streaming neutrons](notes/theory/circular-charged-pulse.md) (31 December).** A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.
+
 **[Yield and field escape at a fixed launch](notes/theory/circular-fixed-yield.md) (31 December).** A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.
 
 **[Fixed-launch continuation and exponential thermal arrivals](notes/theory/circular-fixed-continuation.md) (31 December).** A given prepared launch lasts ten seconds at sufficiently rapid charged scattering. Thermal arrivals at a separated target are exponentially suppressed. On the large measured launch the same evolution also gives uniform relative electric predictions. Fixed-scale burn yield remains open.

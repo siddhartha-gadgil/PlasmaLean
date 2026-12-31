@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
+    "section": "Evidence updated 2026-12-31 · A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Paying for every prefix with freely streaming neutrons",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-charged-pulse",
+    "text": "paying for every prefix with freely streaming neutrons can the model fund helium heating from the first instant, even if neutrons stream freely? a static margin on the unmodified fuel now pays for heating everywhere at each time through ten seconds. the same five charged rates control the electric transient and thermal contacts."
   },
   {
     "title": "Yield and field escape at a fixed launch",
@@ -9048,6 +9054,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Five charged rates and the heat reserve from launch (N-545)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-five-charged-rates-and-the-heat-reserve-from-launch-n-545",
+    "text": "31 december 2026 — five charged rates and the heat reserve from launch (n-545) implementation plan"
+  },
+  {
     "title": "31 December 2026 — A volume condition for gain and the escape of the dynamic field (N-544)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-a-volume-condition-for-gain-and-the-escape-of-the-dynamic-field-n-544",
@@ -14119,9 +14131,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "A static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. The same pulse has exponentially small thermal visits across a positive gap. The dynamic field approaches an outgoing free wave. Attainable rates and dimensions remain open.",
+    "section": "A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.",
     "url": "progress.html",
-    "text": "verified progress a static test on a prepared device suffices for absorbed gain above 16.398 at high scattering. the same pulse has exponentially small thermal visits across a positive gap. the dynamic field approaches an outgoing free wave. attainable rates and dimensions remain open."
+    "text": "verified progress a single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. neutrons may stream freely. the launch size and charged scattering rates still have no practical upper bound."
+  },
+  {
+    "title": "Heat allowance",
+    "section": "Verified progress",
+    "url": "progress.html#heat-allowance",
+    "text": "heat allowance verified progress"
+  },
+  {
+    "title": "Electric transient",
+    "section": "Verified progress",
+    "url": "progress.html#electric-transient",
+    "text": "electric transient verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Yield and field escape at a fixed launch, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#yield-and-field-escape-at-a-fixed-launch-31-december-2026",
+    "text": "yield and field escape at a fixed launch, 31 december 2026 verified progress"
   },
   {
     "title": "Volume test",
@@ -14134,12 +14170,6 @@
     "section": "Verified progress",
     "url": "progress.html#field-escape",
     "text": "field escape verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Fixed-launch continuation and exponential thermal arrivals, 31 December 2026",

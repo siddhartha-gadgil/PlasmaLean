@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-160.md",
- "status": "Yield and field escape at a fixed launch",
+ "report": "2026-12-31-progress-161.md",
+ "status": "Paying for every prefix with freely streaming neutrons",
  "slides": [
+  {
+   "id": "circular-charged-pulse",
+   "eyebrow": "Kinetic evolution",
+   "title": "Paying for every prefix with freely streaming neutrons",
+   "lead": "Can the model fund helium heating from the first instant, even if neutrons stream freely?",
+   "progress": "A static margin on the unmodified fuel now pays for heating everywhere at each time through ten seconds. The same five charged rates control the electric transient and thermal contacts.",
+   "boundary": "Prepared launches can still require large dilation. Attainable scattering, neutron wall loads and net electrical output remain open.",
+   "metrics": [
+    {
+     "value": "5",
+     "label": "charged rates above a common threshold"
+    },
+    {
+     "value": "0",
+     "label": "allowed neutron scattering rate"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Every prefix",
+     "text": "Event credit pays the helium heat debit with a positive reserve.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Ballistic neutrons",
+     "text": "Neutron production converges even as the particles can escape.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric field",
+     "text": "A uniform quadratic error controls how the current begins to relax.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Heat allowance",
+     "href": "progress.html#heat-allowance"
+    },
+    {
+     "label": "Electric transient",
+     "href": "progress.html#electric-transient"
+    }
+   ]
+  },
   {
    "id": "circular-fixed-yield",
    "eyebrow": "Kinetic evolution",
