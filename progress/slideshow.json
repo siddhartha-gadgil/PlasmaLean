@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-165.md",
- "status": "The thermal displacement scale and neutron escape",
+ "report": "2026-12-31-progress-166.md",
+ "status": "Sharp first visits to each interior torus",
  "slides": [
+  {
+   "id": "circular-thermal-visits",
+   "eyebrow": "Kinetic evolution",
+   "title": "Sharp first visits to each interior torus",
+   "lead": "How many distinct particles reach a prescribed torus during a ten-second pulse?",
+   "progress": "Upper and lower bounds agree in order at each mark. Both hold on the same funded solution.",
+   "boundary": "Multiple visits by one particle count once. The constants depend on the preparation and give no calibrated size or loss rate.",
+   "metrics": [
+    {
+     "value": "2",
+     "label": "marked tori"
+    },
+    {
+     "value": "4",
+     "label": "thermal species with sharp bounds"
+    }
+   ],
+   "cards": [
+    {
+     "title": "First visits",
+     "text": "The mass reaching each mark scales as the inverse square root of the species rate in the high-rate range.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Neutron flight",
+     "text": "Opposite momenta give a shorter delay estimate for half of the weighted source up to the relaxation error.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Electric response",
+     "text": "Tracking two exposures gives a uniform interval for measuring the initial energy.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Two-sided contact",
+     "href": "progress.html#first-visits"
+    },
+    {
+     "label": "Neutron and electric measurements",
+     "href": "progress.html#time-windows"
+    }
+   ]
+  },
   {
    "id": "circular-thermal-variance",
    "eyebrow": "Kinetic evolution",

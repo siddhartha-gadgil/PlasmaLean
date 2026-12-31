@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Sharp first visits to each interior torus](2026-12-31-progress-166.md)
+
 [31 December 2026 — The thermal displacement scale and neutron escape](2026-12-31-progress-165.md)
 
 [31 December 2026 — Thermal displacement and first visits to internal surfaces](2026-12-31-progress-164.md)

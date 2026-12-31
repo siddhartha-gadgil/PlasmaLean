@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Sharp first visits to each interior torus](notes/theory/circular-thermal-visits.md) (31 December).** On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.
+
 **[The thermal displacement scale and neutron escape](notes/theory/circular-thermal-variance.md) (31 December).** Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.
 
 **[Thermal displacement and first visits to internal surfaces](notes/theory/circular-thermal-displacement.md) (31 December).** The first-visit bound now covers the two launch tori and both pressure faces even when surrounded by gas. Thermal paths are tracked from their own starting points. At zero neutron scattering the birth spectrum also determines the neutron population at every time. The required rates and device dimensions remain uncalibrated.

@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Two-sided first visits at the thermal displacement scale
+
+[The hypotheses and conclusions](circular-thermal-visits.md) are recorded in N-550. [Shift.sharp_visits](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftSharpVisits.lean) applies [Touch.force](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallTouchInequality.lean) on both tori. [Passage.half](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronHalf.lean) pairs opposite neutron momenta. [Release.wavePair_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRimLaw.lean) measures the electric signal with two time-dependent exposures.
+
 ## Positive thermal displacement and free neutron exits
 
 [The hypotheses and conclusions](circular-thermal-variance.md) are recorded in N-549. [Shift.sharp_variance](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftSharp.lean) and [Diffusive.normalized](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftMeanSquare.lean) give the displacement scale. [Passage.escape](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronLeak.lean) gives conditional lower bounds on neutron exits. [Release.transition_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetTransition.lean) identifies the two additional exposures affecting the initial electric signal.

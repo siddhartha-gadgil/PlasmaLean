@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.",
+    "section": "Evidence updated 2026-12-31 · On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Sharp first visits to each interior torus",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-thermal-visits",
+    "text": "sharp first visits to each interior torus how many distinct particles reach a prescribed torus during a ten-second pulse? upper and lower bounds agree in order at each mark. both hold on the same funded solution."
   },
   {
     "title": "The thermal displacement scale and neutron escape",
@@ -9078,6 +9084,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Two-sided first visits at the thermal displacement scale (N-550)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-two-sided-first-visits-at-the-thermal-displacement-scale-n-550",
+    "text": "31 december 2026 — two-sided first visits at the thermal displacement scale (n-550) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Positive thermal displacement and free neutron exits (N-549)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-positive-thermal-displacement-and-free-neutron-exits-n-549",
@@ -14179,9 +14191,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.",
+    "section": "On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.",
     "url": "progress.html",
-    "text": "verified progress each thermal species has root mean square displacement of order one over the square root of its scattering rate. at zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. no device satisfying that size test has yet been constructed."
+    "text": "verified progress on a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. this holds for all four thermal species. the preparation size and required scattering rates still need physical calibration."
+  },
+  {
+    "title": "First visits",
+    "section": "Verified progress",
+    "url": "progress.html#first-visits",
+    "text": "first visits verified progress"
+  },
+  {
+    "title": "Time windows",
+    "section": "Verified progress",
+    "url": "progress.html#time-windows",
+    "text": "time windows verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "The thermal displacement scale and neutron escape, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#the-thermal-displacement-scale-and-neutron-escape-31-december-2026",
+    "text": "the thermal displacement scale and neutron escape, 31 december 2026 verified progress"
   },
   {
     "title": "Displacement scale",
@@ -14194,12 +14230,6 @@
     "section": "Verified progress",
     "url": "progress.html#free-flight",
     "text": "free flight verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Thermal displacement and first visits to internal surfaces, 31 December 2026",
