@@ -15,8 +15,14 @@ import PlasmaLean.Design.CircularMovingGraphAuditLabelled
 import PlasmaLean.Design.CircularMovingGraphAuditLabelledConstruction
 import PlasmaLean.Design.CircularMovingGraphAuditNewton
 import PlasmaLean.Design.CircularMovingGraphAuditNewtonData
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonIterate
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonLimit
 import PlasmaLean.Design.CircularMovingGraphAuditNewtonLocal
 import PlasmaLean.Design.CircularMovingGraphAuditNewtonModes
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonRun
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonSchedule
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonStep
 import PlasmaLean.Design.CircularMovingGraphAuditNormalCoils
 import PlasmaLean.Design.CircularMovingGraphAuditNormalPhysical
 import PlasmaLean.Design.CircularMovingGraphAuditNormalRegular
@@ -24,6 +30,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNormalRestrict
 import PlasmaLean.Design.CircularMovingGraphAuditNormalSelection
 import PlasmaLean.Design.CircularMovingGraphAuditNormalSolution
 import PlasmaLean.Design.CircularMovingGraphAuditNormalUnique
+import PlasmaLean.Design.CircularMovingGraphAuditOrderR3
 import PlasmaLean.Design.CircularMovingGraphAuditOuterHamiltonian
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMeasured
 import PlasmaLean.Design.CircularMovingGraphAuditOuterMoving
@@ -39,6 +46,22 @@ import PlasmaLean.Design.CircularMovingGraphAuditPeriodSolution
 import PlasmaLean.Design.CircularMovingGraphAuditPolarCoils
 import PlasmaLean.Design.CircularMovingGraphAuditPolarPeriod
 import PlasmaLean.Design.CircularMovingGraphAuditPolarSign
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Neighbour
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3ParameterLimit
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Result
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Schedule
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Size
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Step
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Terminal
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripDomain
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripInput
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripLift
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripResult
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripSolve
+import PlasmaLean.Design.CircularMovingGraphAuditPressureStripVaries
 import PlasmaLean.Design.CircularMovingGraphAuditPsi
 import PlasmaLean.Design.CircularMovingGraphAuditReference
 import PlasmaLean.Design.CircularMovingGraphAuditReferenceCorrection
@@ -54,6 +77,14 @@ import PlasmaLean.Design.CircularMovingGraphAuditSecantPeriod
 import PlasmaLean.Design.CircularMovingGraphAuditSecantResult
 import PlasmaLean.Design.CircularMovingGraphAuditSectionGeometry
 import PlasmaLean.Design.CircularMovingGraphAuditSectionTurn
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Annulus
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coefficient
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coordinates
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Disk
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Frequency
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Phase
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed
+import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Theorem
 import PlasmaLean.Design.CircularMovingGraphAuditShapeElliptic
 import PlasmaLean.Design.CircularMovingGraphAuditShapeResult
 import PlasmaLean.Design.CircularMovingGraphAuditSlopeFull
@@ -118,7 +149,8 @@ import Lean.Util.CollectAxioms
 Run `lake env lean -DwarningAsError=true scripts/circular/check_finite_coils.lean`
 with the imported modules built. The names below are resolved by Lean. Each
 must be defined in the named module and use only standard axioms. The check
-does not assess correspondence with the prose, which is addressed in N-538.
+does not assess correspondence with the prose, which is addressed in
+N-538 and N-539.
 -/
 
 open Lean Elab Command
@@ -305,7 +337,79 @@ run_cmd do
     -- D4. Sheet equations
     (``WallLinear.Stress.SheetEquations, `PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws),
     (``WallLinear.Stress.all_sheets, `PlasmaLean.Design.CircularMovingGraphAuditReferenceLaws),
-    (``WallLinear.Stress.sheets, `PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets)
+    (``WallLinear.Stress.sheets, `PlasmaLean.Design.CircularMovingGraphWallLinearStressSheets),
+    -- R3. lem:newton
+    (``NewtonAudit.scaled_newton, `PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled),
+    (``NewtonAudit.Step, `PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled),
+    (``NewtonAudit.Scaled, `PlasmaLean.Design.CircularMovingGraphAuditNewtonLocal),
+    (``NewtonAudit.SmallTwist, `PlasmaLean.Design.CircularMovingGraphAuditNewtonData),
+    (``NewtonAudit.Cubic, `PlasmaLean.Design.CircularMovingGraphAuditNewtonModes),
+    (``NewtonAudit.Cubic.inversion, `PlasmaLean.Design.CircularMovingGraphAuditNewtonModes),
+    (``NewtonAudit.polynomial_inverse, `PlasmaLean.Design.CircularMovingGraphAuditNewtonModes),
+    (``NewtonAudit.Data.scaled_step, `PlasmaLean.Design.CircularMovingGraphAuditNewtonStep),
+    -- R3. lem:iterate
+    (``NewtonAudit.iterate, `PlasmaLean.Design.CircularMovingGraphAuditNewtonIterate),
+    (``NewtonAudit.plan, `PlasmaLean.Design.CircularMovingGraphAuditNewtonSchedule),
+    (``NewtonAudit.Plan.quadratic, `PlasmaLean.Design.CircularMovingGraphAuditNewtonSchedule),
+    (``NewtonAudit.Plan.change, `PlasmaLean.Design.CircularMovingGraphAuditNewtonSchedule),
+    (``NewtonAudit.Plan.run, `PlasmaLean.Design.CircularMovingGraphAuditNewtonRun),
+    (``NewtonAudit.Plan.limit, `PlasmaLean.Design.CircularMovingGraphAuditNewtonLimit),
+    -- R3. lem:order
+    (``OrderAudit.order, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    (``OrderAudit.signed_order, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    (``OrderAudit.Twist.unique, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    (``OrderAudit.meeting, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    (``OrderAudit.Curve.meets_iff, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    (``OrderAudit.slope_order, `PlasmaLean.Design.CircularMovingGraphAuditOrderR3),
+    -- R3. lem:sections
+    (``SectionAudit.realized, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed),
+    (``SectionAudit.sections, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Theorem),
+    (``SectionAudit.Annulus, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Annulus),
+    (``SectionAudit.Disk, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Disk),
+    (``SectionAudit.Returns, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Disk),
+    (``SectionAudit.analytic_graph, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Phase),
+    (``SectionAudit.scaled, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coordinates),
+    (``SectionAudit.change, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coordinates),
+    (``SectionAudit.frequency, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Frequency),
+    (``SectionAudit.shift_scale, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Frequency),
+    (``SectionAudit.Coefficient, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coefficient),
+    (``SectionAudit.Chart.coefficient, `PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Coefficient),
+    -- R3. lem:hjstep
+    (``PressureAudit.hjstep, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Step),
+    (``PressureAudit.Correction, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Step),
+    (``PressureAudit.Test.formula, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Step),
+    -- R3. lem:hjsolve
+    (``PressureAudit.Controlled, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.ChartBounds, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.Frame, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.Disc, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.Solves, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.Errors, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.RealOn, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Data),
+    (``PressureAudit.Size, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Size),
+    (``PressureAudit.Change.size, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Size),
+    (``PressureAudit.threshold_pos, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Schedule),
+    (``PressureAudit.Controlled.neighbour, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Neighbour),
+    (``PressureAudit.hjsolve_single, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve),
+    (``PressureAudit.Solved, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve),
+    (``PressureAudit.Start.solves, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve),
+    (``PressureAudit.solution_fixed, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Terminal),
+    (``PressureAudit.StripLift, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripLift),
+    (``PressureAudit.LocalControlled, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripInput),
+    (``PressureAudit.LocalControlled.extend, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripInput),
+    (``PressureAudit.LocalControlled.restrict, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripInput),
+    (``PressureAudit.controlled_on_tube, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripDomain),
+    (``PressureAudit.hjsolve_open, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripSolve),
+    (``PressureAudit.Separate, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter),
+    (``PressureAudit.Varies, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter),
+    (``PressureAudit.Joint, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter),
+    (``PressureAudit.Separate.jointly, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Parameter),
+    (``PressureAudit.hjsolve_parameter, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3ParameterLimit),
+    (``PressureAudit.Start.joint, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3ParameterLimit),
+    (``PressureAudit.hjsolve, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Result),
+    (``PressureAudit.hjsolve_exists, `PlasmaLean.Design.CircularMovingGraphAuditPressureR3Result),
+    (``PressureAudit.Varies.extend, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripVaries),
+    (``PressureAudit.hjsolve_local, `PlasmaLean.Design.CircularMovingGraphAuditPressureStripResult)
   ]
   let mut seen : NameSet := {}
   for (decl, expected) in refs do
