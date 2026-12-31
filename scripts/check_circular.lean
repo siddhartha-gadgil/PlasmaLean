@@ -1687,6 +1687,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNewtonIterate
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Constants
 import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Size
 import PlasmaLean.Design.CircularMovingGraphAuditSectionsR3Seed
+import PlasmaLean.Design.CircularMovingGraphAuditPressureR3Solve
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8371,3 +8372,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.analytic_graph
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.frequency
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.SectionAudit.scaled
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.hjstep
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.hjsolve_single
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Start.solves
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Solved
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.solution_fixed
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.PressureAudit.Test.formula
