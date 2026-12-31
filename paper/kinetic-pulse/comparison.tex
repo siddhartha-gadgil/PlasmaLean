@@ -597,15 +597,15 @@ sheet.
 In the whole vessel the cross term
 $\mu^{-1}\int\chi_\ell^2 B_0\cdot\Delta B\,\dd X$ therefore
 cancels the leading sum in \eqref{eq:first}. At fixed scale
-\wavelean{MaxwellPromptEnergy}{Prompt.Data.both} proves
+\src{MaxwellPromptEnergy}{Prompt.Data.both} proves
 whole-space slopes for solenoidal magnetic data with the specified
 weak gradients, continuous $L^2$ forcing and tests resolving
 the free defect and transverse jumps. It pairs antipodal
 directions. For the undilated equilibrium with the incident
-field subtracted, \windlean{MaxwellPromptWinding}{Prompt.winding}
+field subtracted, \src{MaxwellPromptWinding}{Prompt.winding}
 supplies the launch hypotheses. More directly, for each
 metered run with the same wall data and fixed $\Lambda\ge1$,
-\meterwave{MaxwellPromptPulse}{MeteredRun.first_wave} proves
+\src{MaxwellPromptPulse}{MeteredRun.first_wave} proves
 in normalized coordinates that
 \[
  \lim_{t\downarrow0}\frac{\|E(t)\|_2^2}{2t}
@@ -619,12 +619,12 @@ has identical traces. The proof bounds the time integral of
 the nonlinear current in $L^2$ without assuming its continuity
 in that norm. Multiplying by $P_*c_0^3$ gives both rates
 in watts on $\ell W$
-(\siwave{MaxwellPromptVessel}{MeteredRun.first_wave_si}).
+(\src{MaxwellPromptVessel}{MeteredRun.first_wave_si}).
 Call this rate $K$. The signed magnetic energy change has
 initial slope $-K$, the total electromagnetic energy change
 has slope zero, and the cross term has slope $-2K$
-(\transferproof{MaxwellPromptTransfer}{MeteredRun.energy_transfer},
-\transferproof{MaxwellPromptCross}{MeteredRun.cross_transfer}).
+(\src{MaxwellPromptTransfer}{MeteredRun.energy_transfer},
+\src{MaxwellPromptCross}{MeteredRun.cross_transfer}).
 Finite propagation keeps the disturbance in the vessel for
 a short interval at each fixed scale.
 The profile, inward transfer and localized quadratic error
@@ -647,13 +647,13 @@ reverse triangle inequality. A pair of aligned vectors of
 lengths $M$ and $\sqrt{M^2-2\mu\Delta P}$ realizes the first
 bound. This sharpness is algebraic. No assertion of simultaneous
 attainment on an equilibrium surface is needed. See
-\capwave{MaxwellPromptDrop}{Prompt.pressure_jump} and
-\capwave{MaxwellPromptMinimum}{Prompt.attainable}. The
-surface bounds in \capwave{MaxwellPromptPressure}{Prompt.jump_estimates}
-and \capwave{MaxwellPromptMinimum}{Prompt.power_bound} allow
+\src{MaxwellPromptDrop}{Prompt.pressure_jump} and
+\src{MaxwellPromptMinimum}{Prompt.attainable}. The
+surface bounds in \src{MaxwellPromptPressure}{Prompt.jump_estimates}
+and \src{MaxwellPromptMinimum}{Prompt.power_bound} allow
 separate caps. Strict positivity of the total coefficient
 requires no supplied cap, by
-\capwave{MaxwellPromptPositive}{Prompt.coefficient_pos}.
+\src{MaxwellPromptPositive}{Prompt.coefficient_pos}.
 
 At vacuum permittivity the contribution of a one-tesla jump
 to the electric energy slope is about

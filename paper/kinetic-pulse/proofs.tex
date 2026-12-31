@@ -1,10 +1,11 @@
 \section{Hypotheses and correspondence with Lean}\label{sec:proofs}
 
-\lean{SpatialCommonDevice}{GraphMetric.ten_second_common_device}
-at \proofedition\ fixes a common winding for the results below.
-See \cite{edition} for the construction. The source links identify
-each formal result by file and revision. Build instructions and
-the revision list accompany this paper.
+The \proofedition\ for this article contains
+\lean{SpatialCommonDevice}{GraphMetric.ten_second_common_device},
+which fixes a common winding for the results below.
+See \cite{edition} for the geometric construction. All Lean links
+use this single snapshot, including the edge law
+\eqref{eq:edgecool}. Build instructions accompany the paper.
 
 \subsection{One choice of winding}
 
@@ -191,12 +192,12 @@ for signed and absolute readings and the small-cut limitation.
 A single event measure also gives a path interpretation of
 \eqref{eq:nreport}. Given any measured sample of
 Section~\ref{sec:dilute} with nonnegative angular rates,
-\mbox{\familylean{SpatialGrossTreeJointRestartGenealogySample}{Sample.lineage}}
+\mbox{\lean{SpatialGrossTreeJointRestartGenealogySample}{Sample.lineage}}
 joins the two reacting fuel histories to the outgoing neutron
 and fast helium. Families surviving to the end and those
 extended by a thermal helium history at conversion are put on
 disjoint copies. Projection and addition recover the event law
-(\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.mark_law}).
+(\lean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.mark_law}).
 Write $\mathbb L$ for the resulting finite measure in physical
 count units. Multiply each event time and position by $k$
 and the measure by $k^2$, keeping all four momenta unchanged.
@@ -206,19 +207,19 @@ marks $(t_b,X_b)$,
  \mathbb L\{0<t_b\le t,\ X_b\in kU_r\}
     =k^2\mathcal N_r(t/k),\qquad 0<r\le1,\quad 0\le t\le10k .
 \]
-See \familylean{SpatialGrossTreeJointRestartGenealogyReaction}{lab_sinks}
-and \familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.mark_prefix}.
+See \lean{SpatialGrossTreeJointRestartGenealogyReaction}{lab_sinks}
+and \lean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.mark_prefix}.
 
 On a time slice, the still active fast histories give the
 measured fast population. The conversion marks have the space,
 time and momentum law obtained by weighting this population
 with the local conversion rate
-(\familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.active},
-\familylean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.conversion_marks}).
+(\lean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.active},
+\lean{SpatialGrossTreeJointRestartGenealogyObserved}{Lineage.conversion_marks}).
 At conversion the individual helium energy drop lies almost
 surely in $(900,7000)$ keV
-(\taglean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.realized},
-\taglean{SpatialGrossTreeJointRestartGenealogyCooling}{Cooling}).
+(\lean{SpatialGrossTreeJointRestartGenealogyUnion}{Descendants.realized},
+\lean{SpatialGrossTreeJointRestartGenealogyCooling}{Cooling}).
 
 The same accounting extends beyond conversion. Let $t_d$ be the
 end of the fast track and let $p_a$ be the entry momentum of the
@@ -236,42 +237,23 @@ generator martingales are valid in this filtration, the latter
 starting at entry. For smooth $\psi$, adding the displayed process to the continuous
 thermal increment minus its integrated generator gives the
 martingale for ash with its injection term. See
-\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.simultaneous},
-\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.marked},
-\jointlean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.thermal_energy},
-\jointlean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_transport}
-and \jointlean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_injection}.
+\lean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.simultaneous},
+\lean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.marked},
+\lean{SpatialGrossTreeJointRestartGenealogyLaboratory}{Lineage.thermal_energy},
+\lean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_transport}
+and \lean{SpatialGrossTreeJointRestartGenealogyAshSample}{Lineage.ash_injection}.
 
 At every fixed time the descendants counted with $t_d<t$ have
 exactly the measured thermal law. Thus $k^2\mathcal N(t/k)$
 equals the total fast plus thermal helium inventory at $t$
-(\jointlean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.thermal},
-\jointlean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.inventory}).
+(\lean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.thermal},
+\lean{SpatialGrossTreeJointRestartGenealogyInventory}{Lineage.inventory}).
 This last identity counts the full population. Helium may cross
 an interior cut between birth and observation. There is no
 independence assertion for complete histories. The electron
 source \eqref{eq:source} transfers energy through local moments.
 
-\newcommand{\spatialproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/9080b6a5e67f75db50a9161dbd93e59134a591f7/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\heatproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/d3d7a1e8a6e0e0da2b2d99b2fd6336692ffe1c81/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\layerproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/b9f437e680bc1e0da7d54e41b3c858fc314e1596/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
-\newcommand{\jointproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7fcbe51d41032fa633ea431c8debb4b7e0f9771b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
-\newcommand{\diffproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0c932a79a7286e7ee598e653ed54112dba0ba9bd/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
-\newcommand{\pairproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3fd193f6ddda852d54fe924e7ff0ab01f9500dee/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
-\newcommand{\travelproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cdc495c14387c2d2b9b64d3ed152698fe500e5f6/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
-\newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
-\newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
-\newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
-\newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
-\newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
-\newcommand{\widthproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cec34d9b4668eda77fd9cb503aa7136e3615e053/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
-\newcommand{\inductionproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fcc1971456e3e989a39c7fa29566a79057a05d6b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
-\newcommand{\forecastproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cadc35bb643fe805bd7b2715059697edff337503/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
+
 \lead{Scope of verification.}
 Both large-scale preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -284,44 +266,44 @@ Proposition~\ref{prop:blur} and the full-vessel spectral comparison
 in Proposition~\ref{prop:unmasked} are paper arguments.
 
 For the homogeneous regions,
-\survivorproof{SurvivorSelection}{Selection.mean_deriv}
+\lean{SurvivorSelection}{Selection.mean_deriv}
 gives the two-variance identity.
-\survivorproof{SurvivorStrict}{Zone.selected_strict} and
-\survivorproof{SurvivorFrozen}{Zone.strict_rate}
+\lean{SurvivorStrict}{Zone.selected_strict} and
+\lean{SurvivorFrozen}{Zone.strict_rate}
 give strict decrease of the surviving reactivity and strict
 comparison with the frozen rate for $t>0$. See
-\survivorproof{SurvivorFrozen}{Zone.rate_window} and
-\survivorproof{SurvivorZone}{Zone.burn_window} for
+\lean{SurvivorFrozen}{Zone.rate_window} and
+\lean{SurvivorZone}{Zone.burn_window} for
 \eqref{eq:ratewindow} and its integrated bounds.
 For the abrupt preparation
-\survivorproof{SurvivorWindow}{Withdrawal.measured_window}
+\lean{SurvivorWindow}{Withdrawal.measured_window}
 gives Corollary~\ref{cor:burnwindow}. It uses the measured
 initial count and the two reference density weights.
 The same constant bounds the error per unit time in
 \eqref{eq:devicebirth} and in every interval average.
 
 The simultaneous result
-\survivorproof{SurvivorSample}{Withdrawal.burn_ten_seconds}
+\lean{SurvivorSample}{Withdrawal.burn_ten_seconds}
 realizes these bounds on the same recorded pulse as
 Proposition~\ref{prop:withdrawal}, at vacuum permittivity.
-It extends \heatproof{WithdrawalSample}{Withdrawal.ten_seconds}. The six nonnegative scattering
+It extends \lean{WithdrawalSample}{Withdrawal.ten_seconds}. The six nonnegative scattering
 coefficients and four accuracy requests precede the device
 threshold. The whole-vessel estimates in
-\heatproof{WithdrawalEnergy}{Withdrawal.energy_pulse}
+\lean{WithdrawalEnergy}{Withdrawal.energy_pulse}
 use the measured initial electron count and the activated
 rates. They include the unique crossing in $(3,8)$ seconds.
 In \eqref{eq:carrierbalance},
-\heatproof{WithdrawalExact}{Withdrawal.work_balance}
+\lean{WithdrawalExact}{Withdrawal.work_balance}
 subtracts the electrical work on electrons and slow helium.
-\heatproof{WithdrawalNegligible}{Withdrawal.small_work}
+\lean{WithdrawalNegligible}{Withdrawal.small_work}
 bounds its magnitude on every interval from launch. For
-the smooth launch \smoothproof{ResolvedHeatCarriers}{Removal.ten_second_carriers}
-and \smoothproof{ResolvedHeatChamberSI}{Pair.at_wall} give the
+the smooth launch \lean{ResolvedHeatCarriers}{Removal.ten_second_carriers}
+and \lean{ResolvedHeatChamberSI}{Pair.at_wall} give the
 vessel identity, the bounds on work and the same crossing,
 with \eqref{eq:netcooling} for every positive time.
-See \smoothproof{ResolvedHeatJoules}{Removal.controller_balance}
+See \lean{ResolvedHeatJoules}{Removal.controller_balance}
 for the local stores and
-\smoothproof{ResolvedHeatCapacity}{Pair.capacity_floor}
+\lean{ResolvedHeatCapacity}{Pair.capacity_floor}
 for their required capacity. The sharper burn windows on
 this launch use the manuscript argument.
 
@@ -331,360 +313,401 @@ is a manuscript result.
 
 \lead{The smooth launch.}
 For the radial integrals in \eqref{eq:momentansatz} see
-\matchproof{LayerDipole}{Radial.dipole} and
-\matchproof{LayerQuadrupole}{Radial.stress}.
+\lean{LayerDipole}{Radial.dipole} and
+\lean{LayerQuadrupole}{Radial.stress}.
 The scaled stress is given by
-\rayproof{LayerPressure}{Layer.density_stress}.
+\lean{LayerPressure}{Layer.density_stress}.
 For all $0<\lambda\le1$, the three densities have a common
 tolerance $\eta_m>0$ by
-\rayproof{MatchedUniform}{Mixture.one_tolerance}.
+\lean{MatchedUniform}{Mixture.one_tolerance}.
 The hypotheses on the current and tensor are
 $\lambda|J|\le\eta_m\sigma_\delta$ and
 $|x\cdot Sx|\le\eta_m\sigma_\delta|x|^2$ for all $x$.
 Under these conditions the densities are nonnegative with
 bound $C\sigma_\delta/\lambda^5$. The charge, momentum, current
 and quadratic stress are given in
-\rayproof{MatchedDensities}{Matched.Exact}.
+\lean{MatchedDensities}{Matched.Exact}.
 The spatial construction uses
-\layerproof{MatchedRealize}{Mollifier.realize} and
-\spatialproof{MatchedSpatialTotal}{Matched.spatial_launch}.
+\lean{MatchedRealize}{Mollifier.realize} and
+\lean{MatchedSpatialTotal}{Matched.spatial_launch}.
 For the actual interfaces see
-\rayproof{MatchedSurface}{Level.rolling} and
-\rayproof{MatchedSurfaceArea}{Level.area_estimate}.
+\lean{MatchedSurface}{Level.rolling} and
+\lean{MatchedSurfaceArea}{Level.area_estimate}.
 
 For Lemma~\ref{lem:smallstress} on the actual faces,
-\residualproof{MatchedImbalanceExtensions}{Residual.profiles} and
-\residualproof{MatchedImbalanceReady}{Residual.Profiles.ready}
+\lean{MatchedImbalanceExtensions}{Residual.profiles} and
+\lean{MatchedImbalanceReady}{Residual.Profiles.ready}
 identify the residual in \eqref{eq:trialpressure}, give
 \eqref{eq:layerR} and $|\nabla_y R|\le C/\delta$, and prove
 zero resultant and torque separately for each layer.
 The twelve terms in
-\rayproof{MatchedRayComponents}{Ray.exchange_sum}
+\lean{MatchedRayComponents}{Ray.exchange_sum}
 transfer each patch load to a common interior ball. See
-\rayproof{MatchedRayTransfer}{Ray.transfer} and
-\rayproof{MatchedRayRoot}{Ray.root_relative} for the estimates
-and \residualproof{MatchedRayDomain}{Ray.solve_open} for the
+\lean{MatchedRayTransfer}{Ray.transfer} and
+\lean{MatchedRayRoot}{Ray.root_relative} for the estimates
+and \lean{MatchedRayDomain}{Ray.solve_open} for the
 auxiliary divergence equation. The weighted ray argument gives
-\rayproof{MatchedRaySurface}{Ray.surface} and
-\rayproof{MatchedRayBalance}{Ray.small_stress}.
+\lean{MatchedRaySurface}{Ray.surface} and
+\lean{MatchedRayBalance}{Ray.small_stress}.
 The latter proves the two bounds on $S$ in reference coordinates.
-Finally \rayproof{MatchedRayLaunch}{Ray.smooth_family}
-gives \rayproof{MatchedLaunchStressInitial}{LaunchStress.Initial}
+Finally \lean{MatchedRayLaunch}{Ray.smooth_family}
+gives \lean{MatchedLaunchStressInitial}{LaunchStress.Initial}
 with pointwise current, charge, momentum and stress balance
 on the device and both marked magnetic tori at launch.
+For \eqref{eq:edgecool} and \eqref{eq:edgecap} see
+\lean{MatchedCooling}{Matched.cold},
+\lean{MatchedCoolingCap}{Matched.cold_bound} and
+\lean{MatchedCoolingCap}{Matched.cold_density}.
 
 For Proposition~\ref{prop:minwidth},
-\widthproof{FastWidthRatio}{Width.sign_iff} reduces positivity to
-the even and odd parts. See \widthproof{FastWidthDouble}{Calibration.double}
+\physicalproof{FastWidthRatio}{Width.sign_iff} reduces positivity to
+the even and odd parts. See \physicalproof{FastWidthDouble}{Calibration.double}
 for the factor two. For \eqref{eq:jumpwidth} combine
-\widthproof{FastWidthSignal}{Width.signal} with
-\widthproof{FastWidthCapacity}{Width.capacity} and
-\widthproof{FastWidthEdge}{Width.edge}. The lower bound
-\widthproof{FastWidthJump}{Width.jump_barrier} gives
-\widthproof{FastWidthJump}{Fixed.lower}. The common choice of corrections is
-\widthproof{FastWidthEndpoint}{Width.device}. The endpoint and
-obstruction are \widthproof{FastWidthEndpoint}{Fixed.endpoint} and
-\widthproof{FastWidthEndpoint}{Fixed.negative}.
-\widthproof{FastWidthPulse}{Fixed.pulse} applies the fixed-size
+\physicalproof{FastWidthSignal}{Width.signal} with
+\physicalproof{FastWidthCapacity}{Width.capacity} and
+\physicalproof{FastWidthEdge}{Width.edge}. The lower bound
+\physicalproof{FastWidthJump}{Width.jump_barrier} gives
+\physicalproof{FastWidthJump}{Fixed.lower}. The common choice of corrections is
+\physicalproof{FastWidthEndpoint}{Width.device}. The endpoint and
+obstruction are \physicalproof{FastWidthEndpoint}{Fixed.endpoint} and
+\physicalproof{FastWidthEndpoint}{Fixed.negative}.
+\physicalproof{FastWidthPulse}{Fixed.pulse} applies the fixed-size
 continuation at every admissible width.
 The numerical obstruction and its application are
-\inductionproof{FastWidthSI}{Width.obstruction_si} and
-\inductionproof{FastWidthSI}{Width.jump_loaded}.
+\physicalproof{FastWidthSI}{Width.obstruction_si} and
+\physicalproof{FastWidthSI}{Width.jump_loaded}.
 For \eqref{eq:fieldlength} see
-\inductionproof{WidthCharge}{Width.threshold_charge},
-\inductionproof{WidthCharge}{Width.size_product} and
-\inductionproof{WidthCharge}{Width.size_scaling}.
+\physicalproof{WidthCharge}{Width.threshold_charge},
+\physicalproof{WidthCharge}{Width.size_product} and
+\physicalproof{WidthCharge}{Width.size_scaling}.
 For Corollary~\ref{cor:fixedyield}, scaling the electron
-stock in \widthproof{WidthDensity}{Width.inventory} gives
-\widthproof{WidthMargins}{Width.same_tests}. The choice
-of collar in \widthproof{WidthFunded}{Width.funded}
-and \widthproof{ShiftSharpVisits}{Shift.reference_visits}
-gives \widthproof{ShiftSharpVisits}{Shift.SharpPulse} at
+stock in \physicalproof{WidthDensity}{Width.inventory} gives
+\physicalproof{WidthMargins}{Width.same_tests}. The choice
+of collar in \physicalproof{WidthFunded}{Width.funded}
+and \physicalproof{ShiftSharpVisits}{Shift.reference_visits}
+gives \physicalproof{ShiftSharpVisits}{Shift.SharpPulse} at
 every admissible width, including
-\widthproof{WidthFunded}{Range.endpoint}. One installation with
+\physicalproof{WidthFunded}{Range.endpoint}. One installation with
 \eqref{eq:span} precedes the calibrations in
-\widthproof{WidthInstalled}{Width.installed}.
+\physicalproof{WidthInstalled}{Width.installed}.
 The two length tests are
-\inductionproof{WidthBudget}{Range.length_limit} and
-\inductionproof{WidthBudget}{Range.product_limit}.
+\physicalproof{WidthBudget}{Range.length_limit} and
+\physicalproof{WidthBudget}{Range.product_limit}.
 For \eqref{eq:widthbracket} use
-\forecastproof{FastColdScale}{Scale.gradient},
-\forecastproof{FastColdFaces}{Scale.sheets_bound},
-\forecastproof{FastColdCoefficients}{Width.moment_ratios} and
-\forecastproof{FastColdReserve}{ElectronRadius.nonneg} in
-\forecastproof{FastColdMeters}{Fixed.meters_sharp}.
-See \forecastproof{WidthRadii}{Range.interval},
-\forecastproof{WidthRadii}{Width.bounded_radii} and
-\forecastproof{WidthRadii}{Range.twenty} for the two bounds
-and the conditional example.
+\physicalproof{FastColdScale}{Scale.gradient},
+\physicalproof{FastColdFaces}{Scale.sheets_bound},
+\physicalproof{FastColdCoefficients}{Width.moment_ratios} and
+\physicalproof{FastColdReserve}{ElectronRadius.nonneg} in
+\physicalproof{FastColdMeters}{Fixed.meters_sharp}.
+
+The bound independent of the jump uses the kernel estimate
+\physicalproof{FastColdVariance}{Width.grad_half}. The pressure
+comparison \physicalproof{FastColdQuadratic}{Width.pressure_quadratic}
+then gives the current bound
+\physicalproof{FastColdModulus}{Width.universal_current}.
+The fourth moment estimate
+\physicalproof{FastColdNumbers}{Width.fourth_floor} controls the
+quadratic correction in
+\physicalproof{FastColdMargin}{ElectronRadius.stress_reserve}.
+Conversion to metres gives $85.3$ mm at vacuum permittivity in
+\physicalproof{FastColdSI}{Fixed.absolute_sharp}.
+For the conditional $2$ mm test see
+\physicalproof{FastColdTwenty}{CurrentPrice.two_mm} for the sign
+and \physicalproof{FastColdTwenty}{Fixed.two_mm} for preparation.
+The length test using $B_J$ is
+\physicalproof{WidthRadii}{Width.bounded_radii}.
+
+For \eqref{eq:virialstock}, the compact stress test
+\lean{MatchedVirialTrace}{Virial.trace_balance} and the pole
+argument \lean{MatchedVirialWinding}{Virial.winding_cancel}
+give \lean{MatchedVirialGain}{Virial.gain}. Equality in the
+magnetic energy estimate is excluded by
+\lean{MatchedVirialStrict}{Virial.strict_mixing}.
+Apply the moment bounds of
+\physicalproof{WidthCooling}{Width.number_squeeze} to separate
+the two contributions in
+\lean{MatchedVirialCooling}{Virial.decomposition}.
+The cutoff estimate \lean{MatchedVirialFlux}{Virial.flux_bound}
+gives the excess in \lean{MatchedVirialRelative}{Virial.margin}
+and the SI comparison in \lean{MatchedVirialSI}{Virial.actual}.
 
 \lead{Continuation from the same data.}
-\smoothproof{IsotropicCell}{Isotropic.reference}
+\lean{IsotropicCell}{Isotropic.reference}
 gives the homogeneous comparison with spherical symmetry
 and compact momentum support. The translated limits in
-\smoothproof{ResolvedRadial}{Resolved.radial_seed} and
-\smoothproof{ResolvedPhaseLimit}{Resolved.phase_limit}
-yield \smoothproof{ResolvedCells}{Family.limits}.
+\lean{ResolvedRadial}{Resolved.radial_seed} and
+\lean{ResolvedPhaseLimit}{Resolved.phase_limit}
+yield \lean{ResolvedCells}{Family.limits}.
 The comparison includes the launch curl via
-\smoothproof{ResolvedCurrent}{Resolved.curl_uniform}
-and \smoothproof{ResolvedBulk}{Run.bulk}. For varying rates see
-\smoothproof{ResolvedUniformResidual}{Uniform.rotation_zero},
-\smoothproof{ResolvedUniformLimit}{Run.drifting_limit}
-and \smoothproof{ResolvedUniformScan}{Run.drifting_scan}.
+\lean{ResolvedCurrent}{Resolved.curl_uniform}
+and \lean{ResolvedBulk}{Run.bulk}. For varying rates see
+\lean{ResolvedUniformResidual}{Uniform.rotation_zero},
+\lean{ResolvedUniformLimit}{Run.drifting_limit}
+and \lean{ResolvedUniformScan}{Run.drifting_scan}.
 The scan includes both convolutions.
 
 For Lemma~\ref{lem:tilt}, the shortened rays in
-\smoothproof{ResolvedAngularTiltLapShiftLaw}{Tilt.shift_law}
-enter \smoothproof{ResolvedAngularTiltSupply}{Tilt.split_law}.
+\lean{ResolvedAngularTiltLapShiftLaw}{Tilt.shift_law}
+enter \lean{ResolvedAngularTiltSupply}{Tilt.split_law}.
 The polynomial construction uses
-\smoothproof{ResolvedAngularTiltChain}{Tilt.exists_chain},
-\smoothproof{ResolvedAngularTiltEstimate}{Chain.estimate},
-\smoothproof{ResolvedAngularTiltDecay}{Chain.decay} and
-\smoothproof{ResolvedAngularTiltTelescoping}{Chain.telescope}.
+\lean{ResolvedAngularTiltChain}{Tilt.exists_chain},
+\lean{ResolvedAngularTiltEstimate}{Chain.estimate},
+\lean{ResolvedAngularTiltDecay}{Chain.decay} and
+\lean{ResolvedAngularTiltTelescoping}{Chain.telescope}.
 For the angular operator see
-\smoothproof{ResolvedAngularTiltLapEquality}{Tilt.lap_eq}
-and \smoothproof{ResolvedAngularTiltLapUniform}{Tilt.operator_uniform}.
+\lean{ResolvedAngularTiltLapEquality}{Tilt.lap_eq}
+and \lean{ResolvedAngularTiltLapUniform}{Tilt.operator_uniform}.
 Lean takes a continuous majorant at zero shift in
-\smoothproof{ResolvedAngularTiltLapEnvelope}{Tilt.envelope}.
+\lean{ResolvedAngularTiltLapEnvelope}{Tilt.envelope}.
 The estimate in
-\smoothproof{ResolvedAngularTiltRecover}{Control.recover}
+\lean{ResolvedAngularTiltRecover}{Control.recover}
 gives the field bound via
-\smoothproof{ResolvedAngularTiltSupply}{Tilt.supplies}
-and \smoothproof{ResolvedAngularTiltBudget}{common_all}.
-The weak limit in \smoothproof{ResolvedSolution}{Run.weak}
+\lean{ResolvedAngularTiltSupply}{Tilt.supplies}
+and \lean{ResolvedAngularTiltBudget}{common_all}.
+The weak limit in \lean{ResolvedSolution}{Run.weak}
 fixes the rates and spatial scales.
 
-\smoothproof{ResolvedDevice}{GraphMetric.smooth_current_device}
+\lean{ResolvedDevice}{GraphMetric.smooth_current_device}
 gives one winding and wall for the two preparations.
 For every device and every open neighbourhood of its faces
 within a sufficiently thin collar,
-\smoothproof{ResolvedAngularTiltTen}{Resolved.ten_second_performance_all}
+\lean{ResolvedAngularTiltTen}{Resolved.ten_second_performance_all}
 with the preceding estimates chooses the correcting stress
 family before the two zones and $\varepsilon>0$. The pulse
 uses that particular correction for force balance.
-\smoothproof{ResolvedBalancedPulse}{BalancedPulse.matching}
+\lean{ResolvedBalancedPulse}{BalancedPulse.matching}
 identifies the actual initial density and magnetic self-field
 almost everywhere.
 
 The outer window $s(1+F^2-|p|^2)$ is one throughout the occupied
 ball. The fast window is $\chi$ of \eqref{eq:source}.
-See \smoothproof{GateRaw}{Sensors.raw_eq},
-\smoothproof{ResolvedTraces}{Solution.every} and
-\smoothproof{EveryData}{Every.Traces} for the full rates and
+See \lean{GateRaw}{Sensors.raw_eq},
+\lean{ResolvedTraces}{Solution.every} and
+\lean{EveryData}{Every.Traces} for the full rates and
 traces through both endpoints.
 
 \lead{A fixed preparation.}
 For Theorem~\ref{thm:fixedwave} see
-\fixedproof{WallFiniteKirchhoff}{FixedWave.free_bound}
-and \fixedproof{WallFiniteBudget}{fixed_uniform}.
+\resolvedproof{WallFiniteKirchhoff}{FixedWave.free_bound}
+and \resolvedproof{WallFiniteBudget}{fixed_uniform}.
 At a fixed initial profile
-\fixedproof{WallPhysicalFastEntropy}{Fast.entropy_deriv}
-and \fixedproof{WallPhysicalFastInverse}{Fast.absorb_dipoles}
-give \fixedproof{WallPhysicalFastExterior}{Fast.exterior}.
+\resolvedproof{WallPhysicalFastEntropy}{Fast.entropy_deriv}
+and \resolvedproof{WallPhysicalFastInverse}{Fast.absorb_dipoles}
+give \resolvedproof{WallPhysicalFastExterior}{Fast.exterior}.
 The hard tail and lateral estimates enter
-\fixedproof{WallPhysicalFastScan}{Run.rapid_scan}.
+\resolvedproof{WallPhysicalFastScan}{Run.rapid_scan}.
 The uniform stop statement
-\fixedproof{WallFiniteSpan}{FixedCommon.rapid_span}
+\resolvedproof{WallFiniteSpan}{FixedCommon.rapid_span}
 requires only the run hypotheses. Combine
-\fixedproof{Run}{start_run} with
-\fixedproof{WallPhysicalFree}{Run.free} for prepared data.
+\resolvedproof{Run}{start_run} with
+\resolvedproof{WallPhysicalFree}{Run.free} for prepared data.
 The ten-second theorem
-\fixedproof{WallPhysicalFreeTen}{WallPhysical.fixed_ten}
+\resolvedproof{WallPhysicalFreeTen}{WallPhysical.fixed_ten}
 packages the application with the launch assumptions
-\fixedproof{WallPhysicalFreeLaunch}{WallPhysical.Loaded}.
+\resolvedproof{WallPhysicalFreeLaunch}{WallPhysical.Loaded}.
 Its cap precedes the length. The rate threshold follows
-the launch. See \fixedproof{WallPhysicalFreeLaunch}{WallPhysical.load}
+the launch. See \resolvedproof{WallPhysicalFreeLaunch}{WallPhysical.load}
 for the separate size conditions and
-\fixedproof{WallPhysicalFreeField}{FixedCommon.free_observed}
+\resolvedproof{WallPhysicalFreeField}{FixedCommon.free_observed}
 for field representatives on every time slice.
 The energy statement is
-\smoothproof{RetardedEnergy}{RawEnergy}.
+\lean{RetardedEnergy}{RawEnergy}.
 
 For Theorem~\ref{thm:fixedlimit} the angular mean and local
-solutions in \limitproof{WallPhysicalFastRadialSeed}{Fast.radial_seed}
-and \limitproof{WallPhysicalFastRadialReference}{Fast.reference}
-give \limitproof{WallPhysicalFastRadialApprox}{Fast.approx}.
+solutions in \resolvedproof{WallPhysicalFastRadialSeed}{Fast.radial_seed}
+and \resolvedproof{WallPhysicalFastRadialReference}{Fast.reference}
+give \resolvedproof{WallPhysicalFastRadialApprox}{Fast.approx}.
 For the quantitative trials see
-\speedproof{SpacePrice}{Fast.spatial_price} and
-\speedproof{LipSeed}{Fast.uniform_reference} for dependence on
+\fastproof{SpacePrice}{Fast.spatial_price} and
+\fastproof{LipSeed}{Fast.uniform_reference} for dependence on
 position and momentum. The interpolation in
-\speedproof{MeshExistence}{Fast.mesh} gives
-\speedproof{SpaceError}{Fast.mesh_error}. The uniform derivative
-cost in \speedproof{MixUniform}{Fast.regular_mesh} gives
-\speedproof{CompositeActual}{Chamber.bounded_trials}.
+\fastproof{MeshExistence}{Fast.mesh} gives
+\fastproof{SpaceError}{Fast.mesh_error}. The uniform derivative
+cost in \fastproof{MixUniform}{Fast.regular_mesh} gives
+\fastproof{CompositeActual}{Chamber.bounded_trials}.
 Initially use
-\limitproof{WallPhysicalFastEarly}{Fast.early} and
-\limitproof{WallPhysicalFastCollapse}{Fast.spin_strong}.
-The estimates \limitproof{WallPhysicalFastEstimate}{Fast.estimate}
-and \limitproof{WallPhysicalFastFixed}{Controlled.comparison}
+\resolvedproof{WallPhysicalFastEarly}{Fast.early} and
+\resolvedproof{WallPhysicalFastCollapse}{Fast.spin_strong}.
+The estimates \resolvedproof{WallPhysicalFastEstimate}{Fast.estimate}
+and \resolvedproof{WallPhysicalFastFixed}{Controlled.comparison}
 control the error afterwards. The limit is unique by
-\limitproof{WallPhysicalFastLimit}{Controlled.unique}.
-See \limitproof{WallPhysicalFastPulse}{Fast.fixed_relaxation}
+\resolvedproof{WallPhysicalFastLimit}{Controlled.unique}.
+See \resolvedproof{WallPhysicalFastPulse}{Fast.fixed_relaxation}
 for the simultaneous conclusion and
-\limitproof{WallPhysicalFastODE}{Chamber.ode} for the local
+\resolvedproof{WallPhysicalFastODE}{Chamber.ode} for the local
 equation. The physical gates and persistence of a matching
-cell are covered by \limitproof{WallPhysicalFastUncut}{Chamber.uncut}
-and \limitproof{WallPhysicalFastLocalize}{Chamber.localize}.
-\chargedproof{FastOpeningLaw}{Fast.opening_law}
+cell are covered by \resolvedproof{WallPhysicalFastUncut}{Chamber.uncut}
+and \resolvedproof{WallPhysicalFastLocalize}{Chamber.localize}.
+\physicalproof{FastOpeningLaw}{Fast.opening_law}
 gives \eqref{eq:openingspin} at all times near launch.
 For charged species use
-\chargedproof{FastNeutronSource}{Fast.gain_without},
-\chargedproof{FastChargedPulse}{Independent.pulse}
-and \chargedproof{FastChargedPulseLaw}{Fast.fixed_charged}.
+\physicalproof{FastNeutronSource}{Fast.gain_without},
+\physicalproof{FastChargedPulse}{Independent.pulse}
+and \physicalproof{FastChargedPulseLaw}{Fast.fixed_charged}.
 The quantitative estimates on charged densities in
 \eqref{eq:fixedcomposite}--\eqref{eq:fixedlimit} follow from
-\speedproof{Modulus}{Controlled.modulus} and
-\speedproof{CompositeActual}{Controlled.composite_rate},
-\speedproof{CompositeActual}{Controlled.strong_rate}.
+\fastproof{Modulus}{Controlled.modulus} and
+\fastproof{CompositeActual}{Controlled.composite_rate},
+\fastproof{CompositeActual}{Controlled.strong_rate}.
 For \eqref{eq:fixedradial} see
-\speedproof{InventoryRate}{Controlled.radial_rate}
-and \speedproof{InventoryRate}{Controlled.inventory_rate}.
+\fastproof{InventoryRate}{Controlled.radial_rate}
+and \fastproof{InventoryRate}{Controlled.inventory_rate}.
 For \eqref{eq:fixedsource} see
-\jointproof{FastCompositeSpectra}{Controlled.spectra},
-\jointproof{FastCompositeBurn}{Controlled.power_rate} and
-\jointproof{FastCompositeHeat}{Controlled.deposit_rate}.
+\physicalproof{FastCompositeSpectra}{Controlled.spectra},
+\physicalproof{FastCompositeBurn}{Controlled.power_rate} and
+\physicalproof{FastCompositeHeat}{Controlled.deposit_rate}.
 
-For \eqref{eq:neutronflight} use \travelproof{PhysicalFastSourceRate}{Controlled.source_rate},
-\travelproof{PhysicalFastNeutronExact}{Ballistic.duhamel}
-and \travelproof{PhysicalFastNeutronRate}{Controlled.ballistic}.
+For \eqref{eq:neutronflight} use \wallproof{PhysicalFastSourceRate}{Controlled.source_rate},
+\wallproof{PhysicalFastNeutronExact}{Ballistic.duhamel}
+and \wallproof{PhysicalFastNeutronRate}{Controlled.ballistic}.
 For \eqref{eq:sixflight} see
-\diffproof{PhysicalFastNeutronAll}{Controlled.six}. The detector
+\wallproof{PhysicalFastNeutronAll}{Controlled.six}. The detector
 estimate and \eqref{eq:neutronpass} use
-\diffproof{PhysicalFastNeutronDetected}{Controlled.neutron_flux}.
+\wallproof{PhysicalFastNeutronDetected}{Controlled.neutron_flux}.
 For convexity and \eqref{eq:neutronlag} see
-\diffproof{PhysicalFastNeutronConvex}{Passage.first_exit},
-\diffproof{PhysicalFastNeutronPrompt}{Passage.prompt}
-and \diffproof{PhysicalFastNeutronHeat}{Passage.energy_release}.
+\wallproof{PhysicalFastNeutronConvex}{Passage.first_exit},
+\wallproof{PhysicalFastNeutronPrompt}{Passage.prompt}
+and \wallproof{PhysicalFastNeutronHeat}{Passage.energy_release}.
 Pairing opposite momenta gives \eqref{eq:neutronhalf} in
-\pairproof{PhysicalFastNeutronHalf}{Passage.half}.
+\wallproof{PhysicalFastNeutronHalf}{Passage.half}.
 The speed ceiling and the exterior reaction estimate give
 \eqref{eq:neutrondelay} in
-\pairproof{PhysicalFastNeutronNestedTime}{Passage.separated_delay}.
+\wallproof{PhysicalFastNeutronNestedTime}{Passage.separated_delay}.
 The count and energy estimates in
-\diffproof{PhysicalFastNeutronLeakBound}{Passage.leak_of_readings}
+\wallproof{PhysicalFastNeutronLeakBound}{Passage.leak_of_readings}
 give Corollary~\ref{cor:leak} via
-\diffproof{PhysicalFastNeutronLeak}{Passage.escape}.
+\wallproof{PhysicalFastNeutronLeak}{Passage.escape}.
 Removing the charged projection when all rates are high
 is a paper deduction.
 
 For Corollary~\ref{cor:fixedyield} the comparison
-\chargedproof{FastOpeningNear}{Controlled.near} gives
-\chargedproof{RevenueUniform}{Controlled.rates} off the
+\physicalproof{FastOpeningNear}{Controlled.near} gives
+\physicalproof{RevenueUniform}{Controlled.rates} off the
 preparation collar. The interval bounds
-\chargedproof{RevenueInterval}{Readings.burn_between} and
-\chargedproof{RevenueInterval}{Readings.deposited_between}
-lead to \chargedproof{RevenueInterior}{Readings.gain}.
+\physicalproof{RevenueInterval}{Readings.burn_between} and
+\physicalproof{RevenueInterval}{Readings.deposited_between}
+lead to \physicalproof{RevenueInterior}{Readings.gain}.
 For \eqref{eq:birthdebit} see the inventory estimates
-\jointproof{FastInventorySlope}{Probe.slope},
-\travelproof{PhysicalFastInventoryRetention}{Store.retain}
-and \travelproof{PhysicalFastInventoryBillRate}{Inventory.birth_budget_rate}.
+\physicalproof{FastInventorySlope}{Probe.slope},
+\wallproof{PhysicalFastInventoryRetention}{Store.retain}
+and \wallproof{PhysicalFastInventoryBillRate}{Inventory.birth_budget_rate}.
 Combine the two regions in
-\travelproof{PhysicalFastInventoryBilledRate}{Controlled.invoice_rate}
-and \travelproof{PhysicalFastInventoryPaid}{Controlled.weighted_paid}
+\wallproof{PhysicalFastInventoryBilledRate}{Controlled.invoice_rate}
+and \wallproof{PhysicalFastInventoryPaid}{Controlled.weighted_paid}
 for \eqref{eq:fixedheat} and \eqref{eq:fixedreserve}.
 For the volume tests see
-\limitproof{WallPhysicalBurnStock}{Fast.number_cap},
-\limitproof{WallPhysicalBurnMargin}{Fast.surplus} and
-\travelproof{PhysicalFastInventoryThin}{Charged.weighted_reserve}.
-The formal proof uses a larger uniform ceiling in the cold
-layer, bounding the pressure divided by the fifth power of
-the momentum scale. Either ceiling suffices for the stated
-existence of a collar.
+\resolvedproof{WallPhysicalBurnStock}{Fast.number_cap},
+\resolvedproof{WallPhysicalBurnMargin}{Fast.surplus} and
+\wallproof{PhysicalFastInventoryThin}{Charged.weighted_reserve}.
+
+For \eqref{eq:discount}, the stationary comparison
+\physicalproof{FastFreezeLimit}{Quiet.frozen} gives the
+finite-rate bounds in \physicalproof{FastFreezeRate}{Controlled.quiet_rate}.
+Monotonicity of each fuel in
+\physicalproof{FastFreezeFuelDecay}{Charged.fuel_decrease}
+bounds the count via \physicalproof{FastFreezeFuelFlux}{Controlled.fuel_flux},
+leading to \physicalproof{FastFreezeFuelPaid}{Controlled.fuel_paid}.
+In \eqref{eq:facegate}, combine the exterior geometry of
+\physicalproof{WidthTangent}{Width.exterior_fraction}
+with the cooling bound \physicalproof{WidthGateScale}{Width.temper_gate}.
+The pressure estimate \physicalproof{WidthGatePressure}{Width.pressure_cap}
+then supplies the count control in
+\physicalproof{WidthGateExterior}{Width.gate_eventually}.
 
 In Corollary~\ref{cor:freewave}, use
-\chargedproof{FastOpeningCurrent}{Wave.charged_current_small}
-and \chargedproof{FastOpeningClearing}{Wave.charged_clearing}.
-The proof of \limitproof{WallPhysicalFastWaveClearing}{Wave.clearing}
+\physicalproof{FastOpeningCurrent}{Wave.charged_current_small}
+and \physicalproof{FastOpeningClearing}{Wave.charged_clearing}.
+The proof of \resolvedproof{WallPhysicalFastWaveClearing}{Wave.clearing}
 uses time averaging of the free cosine propagator in place
 of compact approximation. For \eqref{eq:quadraticfield}
-see \chargedproof{FastWaveUniform}{Release.uniform_quadratic}
-and \chargedproof{FastWaveIncrement}{Release.physical_quadratic}.
+see \physicalproof{FastWaveUniform}{Release.uniform_quadratic}
+and \physicalproof{FastWaveIncrement}{Release.physical_quadratic}.
 The remainder in \eqref{eq:wavecomposite} follows from
-\jointproof{FastWaveRateMatch}{Release.quantitative}.
+\physicalproof{FastWaveRateMatch}{Release.quantitative}.
 The joint threshold in
-\travelproof{PhysicalFastInventoryJoint}{Charged.quantitative_weighted}
+\wallproof{PhysicalFastInventoryJoint}{Charged.quantitative_weighted}
 gives the gain, weighted reserve, wave and thermal arrival
 conclusions on a single solution, including the simultaneous
-gaps in \jointproof{RevenueGaussian}{Charged.Gaussian}.
+gaps in \physicalproof{RevenueGaussian}{Charged.Gaussian}.
 
 \lead{Measurements of the smooth pulse.}
-\smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}
+\lean{ResolvedMeasuredTen}{Resolved.ten_second_measured}
 uses sufficiently thin reference collars. It fixes the field
 bound and phase comparison constant before $w$. In
-\smoothproof{ResolvedMeasuredFields}{exact_measurements}
+\lean{ResolvedMeasuredFields}{exact_measurements}
 the pointwise fields equal the launch readings at time zero
 and throughout the protected set. For the same trace,
-\smoothproof{ResolvedMeasuredTen}{Measured.laws} combines
-\smoothproof{ResolvedSix}{Measurement.six} with the
+\lean{ResolvedMeasuredTen}{Measured.laws} combines
+\lean{ResolvedSix}{Measurement.six} with the
 Gauss constraint, energy balance and both physical transforms.
 The SI equations in the vessel use smooth momentum tests
 and smooth spatial tests supported compactly in the vessel.
 The same six populations determine the source powers.
 The energy balance in
-\smoothproof{ResolvedConservation}{Measurement.energy} uses
+\lean{ResolvedConservation}{Measurement.energy} uses
 normalized variables and holds both with and without the
 stationary winding field in the field energy.
 
-\smoothproof{ResolvedPreserved}{BalancedPulse.Preserved}
+\lean{ResolvedPreserved}{BalancedPulse.Preserved}
 specifies the two homogeneous regions with their exact
 charged stress, pointwise fields and magnetic lines at each
-time. See \smoothproof{ResolvedPreservedTen}{ten_second_preserved}
-and \smoothproof{ResolvedLines}{field_lines}.
+time. See \lean{ResolvedPreservedTen}{ten_second_preserved}
+and \lean{ResolvedLines}{field_lines}.
 The all-time local estimate
-\smoothproof{MatchedMeasureClosed}{Benchmark.closed_unit}
-leads to \smoothproof{MatchedMeasureUniform}{Radials.uniform}
+\lean{MatchedMeasureClosed}{Benchmark.closed_unit}
+leads to \lean{MatchedMeasureUniform}{Radials.uniform}
 for the six species. The simultaneous field estimates in
-\smoothproof{MatchedMeasureJoint}{Radials.joint} refer to the
+\lean{MatchedMeasureJoint}{Radials.joint} refer to the
 initial smooth self-field. Adding the common winding leaves
 the difference unchanged.
 
 The six launch inventories and local kinetic bound are in
-\smoothproof{ResolvedSetupTraces}{Setup.readings}. Together with
-\smoothproof{ResolvedSetupFloor}{Setup.integrated_floor}
+\lean{ResolvedSetupTraces}{Setup.readings}. Together with
+\lean{ResolvedSetupFloor}{Setup.integrated_floor}
 they give the positive energy budget in joules for the
-same trace by \smoothproof{ResolvedSetupPaid}{Setup.paid}.
-\smoothproof{MatchedMeasureAbsorbed}{Radials.paid_gain}
+same trace by \lean{ResolvedSetupPaid}{Setup.paid}.
+\lean{MatchedMeasureAbsorbed}{Radials.paid_gain}
 uses events in $\ell O$ alone. On one pulse
-\smoothproof{ResolvedPerformanceTen}{ten_second_performance}
+\lean{ResolvedPerformanceTen}{ten_second_performance}
 combines this gain in joules with
-\smoothproof{ResolvedMeasuredBulk}{Measurement.Bulk}
-and \smoothproof{ResolvedMeasuredForce}{Measurement.weak_force}.
+\lean{ResolvedMeasuredBulk}{Measurement.Bulk}
+and \lean{ResolvedMeasuredForce}{Measurement.weak_force}.
 The constants in \eqref{eq:bulk} and \eqref{eq:force} can
 depend on $w$. For the same measured traces at sufficiently
-large length, \smoothproof{MatchedMeasureProduction}{measured_output}
-gives \smoothproof{MatchedMeasureProduction}{Production.funded}
-and \smoothproof{MatchedMeasureProduction}{Production.reserve}
+large length, \lean{MatchedMeasureProduction}{measured_output}
+gives \lean{MatchedMeasureProduction}{Production.funded}
+and \lean{MatchedMeasureProduction}{Production.reserve}
 using all-space output and deposition.
 
 For both tori and the interior balls, see
-\smoothproof{ResolvedGrossTen}{ten_second_crossings} and
-\smoothproof{ResolvedGrossSimultaneous}{Measurement.survey}.
+\lean{ResolvedGrossTen}{ten_second_crossings} and
+\lean{ResolvedGrossSimultaneous}{Measurement.survey}.
 The latter applies to any preserved measurement satisfying
 the size bounds, so the thresholds may be imposed together.
-\smoothproof{ResolvedGrossArea}{Measurement.transfer_area}
+\lean{ResolvedGrossArea}{Measurement.transfer_area}
 gives \eqref{eq:area}. See
-\smoothproof{ResolvedGrossInverse}{Measurement.sphere_ratios},
-\smoothproof{ResolvedGrossSmall}{Measurement.tiny_crossings},
-\smoothproof{ResolvedSizeSpeed}{CrossingSize.electron_speed}
-and \smoothproof{ResolvedSizeSphere}{Measurement.sphere_one_percent}
+\lean{ResolvedGrossInverse}{Measurement.sphere_ratios},
+\lean{ResolvedGrossSmall}{Measurement.tiny_crossings},
+\lean{ResolvedSizeSpeed}{CrossingSize.electron_speed}
+and \lean{ResolvedSizeSphere}{Measurement.sphere_one_percent}
 for the dependence on physical radius.
 
 \lead{The volume obstruction.}
-\smoothproof{ResolvedSizeTori}{Measurement.marked_one_percent}
+\lean{ResolvedSizeTori}{Measurement.marked_one_percent}
 bounds the enclosing radius on either torus. In
-\smoothproof{ResolvedHeatIsoperimetric}{Shape.isoperimetric}
+\lean{ResolvedHeatIsoperimetric}{Shape.isoperimetric}
 the surface estimate uses Tau Ceti's area formula on the
 injective graph $q\mapsto(Z(q),r q)$, followed by projection
 and $r\downarrow0$. This avoids any regularity assumption
 on seams. The isoperimetric inequality for the frontier gives \eqref{eq:crossvolume}
-by \smoothproof{ResolvedHeatVolume}{Measurement.volume_obstruction}.
-\smoothproof{ResolvedHeatEnclosure}{Removal.ten_second_expense}
+by \lean{ResolvedHeatVolume}{Measurement.volume_obstruction}.
+\lean{ResolvedHeatEnclosure}{Removal.ten_second_expense}
 realizes both $1\%$ tests on the same pulse with the stated
 minimum launch input, controller storage and calibrated release
 above $6.73\times10^{40}$ joules.
 
 \lead{Histories of thermal particles.}
-\smoothproof{ResolvedExitThermal}{Measurement.kinetic_sde}
+\lean{ResolvedExitThermal}{Measurement.kinetic_sde}
 realizes the required active marginals on a regular observation
 domain containing the plasma. Initial stock and births supply the entry law.
 Removals and final stock supply the terminal law. The path construction
@@ -694,424 +717,424 @@ Brownian driver on a product extension realizes the angular
 diffusion on each active interval. This is a separate weak
 realization for each species. No joint coupling or uniqueness
 is required. In
-\smoothproof{ResolvedContactTen}{ten_second_contacts}
+\lean{ResolvedContactTen}{ten_second_contacts}
 the same four laws cover both marked cells and all balls
 in a prescribed band with closed upper ball inside $\ell Z_1$
 and a positive lower bound on radius divided by $\ell$. See
-\smoothproof{ResolvedExitHeatTotal}{Measurement.heatOut_le}
-and \smoothproof{ResolvedContactLayer}{Measurement.grazing_null}
+\lean{ResolvedExitHeatTotal}{Measurement.heatOut_le}
+and \lean{ResolvedContactLayer}{Measurement.grazing_null}
 for \eqref{eq:heatpassage} and
-\smoothproof{ResolvedDeparturePrompt}{Departure.microscopic}
+\lean{ResolvedDeparturePrompt}{Departure.microscopic}
 for the shrinking-ball test.
 
 The collars in \eqref{eq:visitors} come from
-\smoothproof{ResolvedOrbitBothMarks}{Orbit.both_marks}.
-\smoothproof{ResolvedOrbitContact}{Flight.contact} and
-\smoothproof{ResolvedOrbitVisitors}{PairFit.visitors}
+\lean{ResolvedOrbitBothMarks}{Orbit.both_marks}.
+\lean{ResolvedOrbitContact}{Flight.contact} and
+\lean{ResolvedOrbitVisitors}{PairFit.visitors}
 give the orbit and population bounds.
 For \eqref{eq:distances}, the momentum cap in
-\smoothproof{ResolvedOrbitSpectra}{Orbit.momentum_radius}
+\lean{ResolvedOrbitSpectra}{Orbit.momentum_radius}
 and field floor in
-\smoothproof{ResolvedOrbitFloor}{Orbit.positive_floor}
+\lean{ResolvedOrbitFloor}{Orbit.positive_floor}
 give the thresholds in
-\smoothproof{ResolvedOrbitGyro}{Orbit.gyro_fit}
+\lean{ResolvedOrbitGyro}{Orbit.gyro_fit}
 and the distances in
-\smoothproof{ResolvedOrbitGyro}{GyroFit.metric}.
+\lean{ResolvedOrbitGyro}{GyroFit.metric}.
 The count \eqref{eq:transit} is
-\smoothproof{ResolvedOrbitExposure}{Orbit.transit_relative},
+\lean{ResolvedOrbitExposure}{Orbit.transit_relative},
 with finite integrals in
-\smoothproof{ResolvedOrbitExposureFinite}{Orbit.exposure_eq}.
+\lean{ResolvedOrbitExposureFinite}{Orbit.exposure_eq}.
 The independent lower bound on enclosing radius is
-\smoothproof{ResolvedOrbitShieldBall}{Orbit.geometry_radius}.
+\lean{ResolvedOrbitShieldBall}{Orbit.geometry_radius}.
 
 For angular diffusion, use
-\smoothproof{ResolvedOrbitMagneticPair}{Magnetic.smooth_pair}
+\lean{ResolvedOrbitMagneticPair}{Magnetic.smooth_pair}
 for the two collars,
-\smoothproof{ResolvedMaximalLocalized}{Maximal.localized}
+\lean{ResolvedMaximalLocalized}{Maximal.localized}
 for the stopped detector and
-\smoothproof{ResolvedOccupationInverse}{Occupation.finite_inv_sq}
+\lean{ResolvedOccupationInverse}{Occupation.finite_inv_sq}
 for the singular weight. The resulting count \eqref{eq:diffusive}
-is \smoothproof{ResolvedOrbitMagneticMeasured}{Magnetic.measured_contacts}.
-\smoothproof{ResolvedOrbitMagneticRelative}{Magnetic.relative}
+is \lean{ResolvedOrbitMagneticMeasured}{Magnetic.measured_contacts}.
+\lean{ResolvedOrbitMagneticRelative}{Magnetic.relative}
 divides by the enclosed launch population. For a moving field
-see \smoothproof{ResolvedVariableZeroth}{Variable.exposure_energy}
+see \lean{ResolvedVariableZeroth}{Variable.exposure_energy}
 for \eqref{eq:fieldprice} and
-\smoothproof{ResolvedVariableCalibrate}{Magnetic.moving_calibrated}
+\lean{ResolvedVariableCalibrate}{Magnetic.moving_calibrated}
 for the use of measured field budgets.
-\smoothproof{ResolvedVariableCeiling}{Magnetic.moving_ceiling}
+\lean{ResolvedVariableCeiling}{Magnetic.moving_ceiling}
 includes local caps on entries and occupation.
-\smoothproof{ResolvedVariableDenominator}{Magnetic.fraction_le}
+\lean{ResolvedVariableDenominator}{Magnetic.fraction_le}
 normalizes any such bound by positive initial stock in a
 protected comparison region. The scaling in
-\smoothproof{ResolvedVariableScaled}{Magnetic.moving_relative}
-gives \smoothproof{ResolvedVariableLaw}{Magnetic.moving_law}.
+\lean{ResolvedVariableScaled}{Magnetic.moving_relative}
+gives \lean{ResolvedVariableLaw}{Magnetic.moving_law}.
 
 At each pressure face,
-\smoothproof{ResolvedVariableSpatial}{Variable.localized_spatial}
-allows $C^1$ spatial tests. The collars are \smoothproof{ResolvedVariableInner}{Interface.inner}
-and \smoothproof{ResolvedVariableOuter}{Interface.outer}.
+\lean{ResolvedVariableSpatial}{Variable.localized_spatial}
+allows $C^1$ spatial tests. The collars are \lean{ResolvedVariableInner}{Interface.inner}
+and \lean{ResolvedVariableOuter}{Interface.outer}.
 For \eqref{eq:pressurecontacts} see
-\smoothproof{ResolvedVariableInterfaces}{Interface.Summary}
-and \smoothproof{ResolvedVariableAllStrengths}{Interface.all_causal}.
+\lean{ResolvedVariableInterfaces}{Interface.Summary}
+and \lean{ResolvedVariableAllStrengths}{Interface.all_causal}.
 
 For the upper bound in \eqref{eq:rapid} see
-\smoothproof{ResolvedRapidResidue}{Rapid.residual},
-\smoothproof{ResolvedRapidVariance}{Rapid.noise_cap}
-and \smoothproof{ResolvedRapidReady}{Rapid.ready}.
+\lean{ResolvedRapidResidue}{Rapid.residual},
+\lean{ResolvedRapidVariance}{Rapid.noise_cap}
+and \lean{ResolvedRapidReady}{Rapid.ready}.
 The moving-field test is
-\smoothproof{ResolvedRapidForceMoving}{Rapid.moving}.
+\lean{ResolvedRapidForceMoving}{Rapid.moving}.
 For its application see
-\smoothproof{ResolvedVariableRapidFaces}{Rapid.pressure_faces}
-and \smoothproof{ResolvedFleetFaces}{Removal.face_prices}.
+\lean{ResolvedVariableRapidFaces}{Rapid.pressure_faces}
+and \lean{ResolvedFleetFaces}{Removal.face_prices}.
 
-For targets at a gap, \reachproof{ResolvedWallPhysicalReadings}{WallPhysical.simultaneous}
+For targets at a gap, \lean{ResolvedWallPhysicalReadings}{WallPhysical.simultaneous}
 gives one all-space system and four thermal laws on a ball
 containing the support. The physical cells are unchanged.
-See \reachproof{ResolvedWallBirthLaw}{WallBirth.inheritance} for the
-positive source bound, \reachproof{ResolvedWallPhysicalBudget}{Global.budget}
-for the constants, \reachproof{ResolvedWallDiffusionContact}{WallDiffusion.contact}
-for the two tests and \reachproof{ResolvedWallPhysicalPrice}{Global.arrivals}
+See \lean{ResolvedWallBirthLaw}{WallBirth.inheritance} for the
+positive source bound, \lean{ResolvedWallPhysicalBudget}{Global.budget}
+for the constants, \lean{ResolvedWallDiffusionContact}{WallDiffusion.contact}
+for the two tests and \lean{ResolvedWallPhysicalPrice}{Global.arrivals}
 for \eqref{eq:wall}. The fourth power in \eqref{eq:wall2}
-is used by \spectrumproof{WallSquarePoint}{WallDiffusion.drift_square}.
+is used by \resolvedproof{WallSquarePoint}{WallDiffusion.drift_square}.
 The electron cancellation in
-\spectrumproof{WallTwoGate}{Charged.electrons}
-gives \spectrumproof{WallSquareContact}{WallDiffusion.quadratic}.
+\resolvedproof{WallTwoGate}{Charged.electrons}
+gives \resolvedproof{WallSquareContact}{WallDiffusion.quadratic}.
 The physical constants follow from
-\spectrumproof{WallPhysicalSquare}{Global.square},
-\spectrumproof{WallPhysicalQuadratic}{Global.quadratic}
-and \spectrumproof{WallPhysicalDecay}{Observed.decay}.
+\resolvedproof{WallPhysicalSquare}{Global.square},
+\resolvedproof{WallPhysicalQuadratic}{Global.quadratic}
+and \resolvedproof{WallPhysicalDecay}{Observed.decay}.
 
 For \eqref{eq:targetjoules} the first time is measurable by
-\spectrumproof{WallArrivalTime}{WallArrival.first_meas}.
+\resolvedproof{WallArrivalTime}{WallArrival.first_meas}.
 The kinetic energy read there is
-\spectrumproof{WallArrivalEnergy}{WallArrival.firstEnergy}.
-Combine \spectrumproof{WallArrivalSupport}{WallArrival.path_support}
+\resolvedproof{WallArrivalEnergy}{WallArrival.firstEnergy}.
+Combine \resolvedproof{WallArrivalSupport}{WallArrival.path_support}
 with the summed estimate
-\spectrumproof{WallArrivalTotal}{WallArrival.specific_le}.
+\resolvedproof{WallArrivalTotal}{WallArrival.specific_le}.
 The measured energy bound is
-\spectrumproof{WallPhysicalJoules}{Observed.joules}.
+\resolvedproof{WallPhysicalJoules}{Observed.joules}.
 
 For a fixed geometry with no separation from the future
 disturbance, the thermal laws are
-\fixedproof{WallPhysicalFreeLaws}{WallPhysical.fixed_laws}.
+\resolvedproof{WallPhysicalFreeLaws}{WallPhysical.fixed_laws}.
 For \eqref{eq:fixedforce} see
-\fixedproof{WallPhysicalFreeForce}{Physical.force_bound}
-and \fixedproof{WallPhysicalFreeSquare}{Physical.paid}.
+\resolvedproof{WallPhysicalFreeForce}{Physical.force_bound}
+and \resolvedproof{WallPhysicalFreeSquare}{Physical.paid}.
 The arrival and energy estimates on this continuation are
-\fixedproof{WallPhysicalFreeQuadratic}{Physical.decay}
-and \fixedproof{WallPhysicalFreeQuadratic}{Physical.joules}.
+\resolvedproof{WallPhysicalFreeQuadratic}{Physical.decay}
+and \resolvedproof{WallPhysicalFreeQuadratic}{Physical.joules}.
 The bound using $\|H_\Lambda\|_2$ is a direct alternative in
 the text.
 
 For \eqref{eq:expwall} see the threshold and barrier in
 the namespace \nom{WallDiffusion}. The definition
-\fixedproof{WallExpPrice}{expPrice} bounds the coefficients
-needed in \fixedproof{WallExpTest}{exponential_test}.
+\resolvedproof{WallExpPrice}{expPrice} bounds the coefficients
+needed in \resolvedproof{WallExpTest}{exponential_test}.
 Subsequent entries are absorbed by
-\fixedproof{WallDampGate}{Discount.transfer},
-giving \fixedproof{WallExpContact}{WallDiffusion.exponential}.
-The physical threshold is \fixedproof{WallPhysicalExp}{WallPhysical.Guard}.
-For each species see \fixedproof{WallPhysicalExp}{Physical.species_tail}.
+\resolvedproof{WallDampGate}{Discount.transfer},
+giving \resolvedproof{WallExpContact}{WallDiffusion.exponential}.
+The physical threshold is \resolvedproof{WallPhysicalExp}{WallPhysical.Guard}.
+For each species see \resolvedproof{WallPhysicalExp}{Physical.species_tail}.
 Adding the four inequalities gives the total count in
-\fixedproof{WallPhysicalExp}{Physical.exp_visits}
+\resolvedproof{WallPhysicalExp}{Physical.exp_visits}
 and the energy bound in
-\fixedproof{WallPhysicalExp}{Physical.exp_joules}.
+\resolvedproof{WallPhysicalExp}{Physical.exp_joules}.
 
 In Corollary~\ref{cor:shift} the bound for each entry cell is
-\travelproof{ShiftCell}{WallDiffusion.one_cell}.
+\wallproof{ShiftCell}{WallDiffusion.one_cell}.
 Summing over the partition gives \eqref{eq:cohort} in
-\travelproof{ShiftTail}{WallDiffusion.from_origin}. The spatial entry bound
-\travelproof{PhysicalShiftDensity}{Shift.entry_price} and
-\travelproof{ShiftSeries}{WallDiffusion.inside}
+\wallproof{ShiftTail}{WallDiffusion.from_origin}. The spatial entry bound
+\wallproof{PhysicalShiftDensity}{Shift.entry_price} and
+\wallproof{ShiftSeries}{WallDiffusion.inside}
 give \eqref{eq:skin} via
-\travelproof{PhysicalShiftContact}{Shift.surface}.
+\wallproof{PhysicalShiftContact}{Shift.surface}.
 For the common threshold use
-\travelproof{PhysicalShiftJoint}{Shift.quantitative_transport}.
+\wallproof{PhysicalShiftJoint}{Shift.quantitative_transport}.
 The chart argument is in
-\travelproof{PhysicalFastSkinSurface}{Skin.surface}.
-See \travelproof{PhysicalFastSkinMarks}{Skin.all_targets},
-\travelproof{PhysicalShiftTargets}{Survey.on_targets}
-and \travelproof{PhysicalShiftFour}{Shift.four_surfaces}
+\wallproof{PhysicalFastSkinSurface}{Skin.surface}.
+See \wallproof{PhysicalFastSkinMarks}{Skin.all_targets},
+\wallproof{PhysicalShiftTargets}{Survey.on_targets}
+and \wallproof{PhysicalShiftFour}{Shift.four_surfaces}
 for the stationary union.
 
 For Proposition~\ref{prop:ends} use
-\diffproof{ShiftRate}{covTrace_identity} and
-\diffproof{ShiftVariance}{variance_trace} in \nom{WallDiffusion}.
-The estimate \diffproof{ShiftTrace}{spatial_variance}
-combines with \diffproof{PhysicalFastInventoryDiffRate}{Controlled.diffusion_rate}
+\wallproof{ShiftRate}{covTrace_identity} and
+\wallproof{ShiftVariance}{variance_trace} in \nom{WallDiffusion}.
+The estimate \wallproof{ShiftTrace}{spatial_variance}
+combines with \wallproof{PhysicalFastInventoryDiffRate}{Controlled.diffusion_rate}
 for the radial prediction. Positivity in
-\diffproof{PhysicalFastInventoryDiffPositive}{Chamber.diffusion_pos}
+\wallproof{PhysicalFastInventoryDiffPositive}{Chamber.diffusion_pos}
 uses both cell laws. The same pulse gives all estimates in
-\diffproof{PhysicalShiftSharp}{Shift.sharp_variance}.
-See \diffproof{PhysicalShiftEstimate}{Diffusive.brownian}
+\wallproof{PhysicalShiftSharp}{Shift.sharp_variance}.
+See \wallproof{PhysicalShiftEstimate}{Diffusive.brownian}
 for weak stochastic laws and
-\diffproof{PhysicalShiftMeanSquare}{Diffusive.normalized}
+\wallproof{PhysicalShiftMeanSquare}{Diffusive.normalized}
 for the per-entry bounds.
 
 For Proposition~\ref{prop:localvisits}, use
-\pairproof{PhysicalShiftLocalMarks}{Shift.local_marks} for the
-probes and \pairproof{PhysicalShiftLocalLower}{Local.lower}
+\wallproof{PhysicalShiftLocalMarks}{Shift.local_marks} for the
+probes and \wallproof{PhysicalShiftLocalLower}{Local.lower}
 for the strip volume. The phase comparison in
-\pairproof{PhysicalFastOccupyMass}{Occupy.mass} gives
+\wallproof{PhysicalFastOccupyMass}{Occupy.mass} gives
 \eqref{eq:localoccupy} via
-\pairproof{PhysicalShiftLocalMass}{Local.mass}.
+\wallproof{PhysicalShiftLocalMass}{Local.mass}.
 The endpoint and occupation bound is
-\pairproof{PhysicalShiftBound}{Shift.spatial_bound}.
+\wallproof{PhysicalShiftBound}{Shift.spatial_bound}.
 For the curvature estimate and the excursion error see
-\pairproof{TouchInequality}{Touch.force} and
-\pairproof{PhysicalShiftOrder}{Local.lower_visits}.
+\wallproof{TouchInequality}{Touch.force} and
+\wallproof{PhysicalShiftOrder}{Local.lower_visits}.
 The local result in
-\pairproof{PhysicalShiftOrderUniform}{Shift.local_uniform}
+\wallproof{PhysicalShiftOrderUniform}{Shift.local_uniform}
 gives the two torus estimates in
-\pairproof{PhysicalShiftMarkOrder}{Shift.mark_order} and
-\pairproof{PhysicalShiftSharpVisits}{Shift.sharp_visits}
+\wallproof{PhysicalShiftMarkOrder}{Shift.mark_order} and
+\wallproof{PhysicalShiftSharpVisits}{Shift.sharp_visits}
 on a common pulse.
 
 For \eqref{eq:walltail}, the radial inequality in
-\reachproof{ResolvedWallTailHigh}{WallTail.high_le}
+\lean{ResolvedWallTailHigh}{WallTail.high_le}
 charges excess at entry separately.
-\reachproof{ResolvedWallTailMeasured}{WallTail.measured}
+\lean{ResolvedWallTailMeasured}{WallTail.measured}
 supplies the entry bound and
-\reachproof{ResolvedWallTailHigh}{WallTail.high_energy}
+\lean{ResolvedWallTailHigh}{WallTail.high_energy}
 bounds occupation.
 
 For the lower bound use
-\smoothproof{ResolvedPassagePatchSurfaces}{Passage.surfaces}
-and \smoothproof{ResolvedPassageSliceLower}{Passage.slice_lower}.
-\smoothproof{ResolvedPassageProbe}{Patch.signal_bound} controls
+\lean{ResolvedPassagePatchSurfaces}{Passage.surfaces}
+and \lean{ResolvedPassageSliceLower}{Passage.slice_lower}.
+\lean{ResolvedPassageProbe}{Patch.signal_bound} controls
 both the oscillating test and its drift at every rate.
 For \eqref{eq:testedcontact} use
-\smoothproof{ResolvedPassageBridge}{Passage.charge_eq} and
-\smoothproof{ResolvedPassageTarget}{Passage.visitors}.
+\lean{ResolvedPassageBridge}{Passage.charge_eq} and
+\lean{ResolvedPassageTarget}{Passage.visitors}.
 The population at one second in
-\smoothproof{ResolvedPassageMassAllOne}{Passage.one_second}
+\lean{ResolvedPassageMassAllOne}{Passage.one_second}
 gives the lower estimate in
-\smoothproof{ResolvedPassageMassAllPatch}{Patch.lower_all}.
-\smoothproof{ResolvedPassageSize}{Passage.paired}
+\lean{ResolvedPassageMassAllPatch}{Patch.lower_all}.
+\lean{ResolvedPassageSize}{Passage.paired}
 chooses constants before both scales.
-\smoothproof{ResolvedPassageBoth}{Paired.sharp} gives
-\smoothproof{ResolvedPassageIndicators}{Passage.Readings}
+\lean{ResolvedPassageBoth}{Paired.sharp} gives
+\lean{ResolvedPassageIndicators}{Passage.Readings}
 on both tori. For the two orientations see
-\smoothproof{ResolvedPassageRatioTorus}{Passage.reference_area}
-and \smoothproof{ResolvedPassageRatioTorus}{Passage.torus_ratio}.
+\lean{ResolvedPassageRatioTorus}{Passage.reference_area}
+and \lean{ResolvedPassageRatioTorus}{Passage.torus_ratio}.
 
 For \eqref{eq:rice},
-\smoothproof{ResolvedPassageRiceAlternations}{Rice.ordered_count}
+\lean{ResolvedPassageRiceAlternations}{Rice.ordered_count}
 identifies the countable observable with arbitrary ordered
 observations. Its integral is bounded above by
-\smoothproof{ResolvedPassageRiceUpper}{Rice.counted_upper}.
+\lean{ResolvedPassageRiceUpper}{Rice.counted_upper}.
 For the reverse bound
-\smoothproof{ResolvedPassageRiceLower}{Rice.counted_lower}
+\lean{ResolvedPassageRiceLower}{Rice.counted_lower}
 uses the phase tests of
-\smoothproof{ResolvedPassageRiceEulerMeasured}{Chart.transfer_approx}.
+\lean{ResolvedPassageRiceEulerMeasured}{Chart.transfer_approx}.
 For both tori see
-\smoothproof{ResolvedPassageRiceTorus}{Rice.marked_exact}.
+\lean{ResolvedPassageRiceTorus}{Rice.marked_exact}.
 Lean proves \eqref{eq:markedrice} for the limit of marked
 dyadic counts in
-\smoothproof{ResolvedPassageRiceEulerContinuous}{Tally.Trace}
-and \smoothproof{ResolvedPassageRiceEulerDevice}{Tally.device},
-including \smoothproof{ResolvedPassageRiceEulerHeat}{Tally.Law.energy}.
+\lean{ResolvedPassageRiceEulerContinuous}{Tally.Trace}
+and \lean{ResolvedPassageRiceEulerDevice}{Tally.device},
+including \lean{ResolvedPassageRiceEulerHeat}{Tally.Law.energy}.
 The occupation argument in
-\smoothproof{ResolvedPassageRiceEulerTangency}{Encounter.no_tangencies}
+\lean{ResolvedPassageRiceEulerTangency}{Encounter.no_tangencies}
 excludes tangencies. Thus
-\smoothproof{ResolvedPassageRiceEulerActual}{Good.grid_limit}
+\lean{ResolvedPassageRiceEulerActual}{Good.grid_limit}
 identifies the limit with the finite sum at the hits.
-\smoothproof{ResolvedPassageRiceEulerCrossings}{Encounter.survey}
+\lean{ResolvedPassageRiceEulerCrossings}{Encounter.survey}
 uses the same histories on both surfaces.
 For nonnegative Borel marks and the phase density at the
-hits see \smoothproof{ResolvedPassageRiceEulerBorel}{Encounter.Law.borel}
-and \smoothproof{ResolvedPassageRiceEulerDirection}{Formula.realized}.
+hits see \lean{ResolvedPassageRiceEulerBorel}{Encounter.Law.borel}
+and \lean{ResolvedPassageRiceEulerDirection}{Formula.realized}.
 For \eqref{eq:turnover} see
-\smoothproof{ResolvedPassageRicePopulation}{Rice.flux_positive}
-and \smoothproof{ResolvedPassageRiceThermal}{Rice.thermal},
+\lean{ResolvedPassageRicePopulation}{Rice.flux_positive}
+and \lean{ResolvedPassageRiceThermal}{Rice.thermal},
 including thermal helium. The fraction of passages is bounded
-in \smoothproof{ResolvedPassageRiceReturn}{Returns.tail}.
+in \lean{ResolvedPassageRiceReturn}{Returns.tail}.
 
 For \eqref{eq:delay},
-\smoothproof{ResolvedPassageRiceLateMiddle}{Good.immediate}
+\lean{ResolvedPassageRiceLateMiddle}{Good.immediate}
 identifies the next hit.
-\smoothproof{ResolvedPassageRiceShortMeasurable}{Encounter.integrable_quick}
+\lean{ResolvedPassageRiceShortMeasurable}{Encounter.integrable_quick}
 uses grids with the endpoint convention in the proof.
 The short-gap estimate follows from
-\smoothproof{ResolvedPassageRiceShortDetector}{Detector.budget},
-\smoothproof{ResolvedPassageRiceShortUniform}{Budget.uniform}
-and \smoothproof{ResolvedPassageRiceShortPaired}{Encounter.paired_quick}.
+\lean{ResolvedPassageRiceShortDetector}{Detector.budget},
+\lean{ResolvedPassageRiceShortUniform}{Budget.uniform}
+and \lean{ResolvedPassageRiceShortPaired}{Encounter.paired_quick}.
 For the other tail see
-\smoothproof{ResolvedPassageRiceLateMesh}{Good.charge},
-\smoothproof{ResolvedPassageRiceLateMajorant}{Wait.majorant}
-and \smoothproof{ResolvedPassageRiceLatePaired}{Encounter.paired_late}.
-\smoothproof{ResolvedPassageRiceLateFinal}{Encounter.paired_interval}
+\lean{ResolvedPassageRiceLateMesh}{Good.charge},
+\lean{ResolvedPassageRiceLateMajorant}{Wait.majorant}
+and \lean{ResolvedPassageRiceLatePaired}{Encounter.paired_late}.
+\lean{ResolvedPassageRiceLateFinal}{Encounter.paired_interval}
 combines them with the count in the denominator.
 
 \begingroup\emergencystretch=4em
 For Theorem~\ref{thm:returntail} see
-\smoothproof{ResolvedPassagePatchSideSurfaces}{Passage.surfaces_side}
+\lean{ResolvedPassagePatchSideSurfaces}{Passage.surfaces_side}
 for agreement of signs on a patch and
-\smoothproof{ResolvedPassageRiceFlipBalanced}{Encounter.side_balance}
+\lean{ResolvedPassageRiceFlipBalanced}{Encounter.side_balance}
 for the side balance of the held paths.
 Inequality~\eqref{eq:twosides} follows from
-\smoothproof{ResolvedPassageRiceFlipCriterion}{Encounter.signed_criterion}.
-Then \smoothproof{ResolvedPassageRiceFlipBudget}{Encounter.directional_payment}
+\lean{ResolvedPassageRiceFlipCriterion}{Encounter.signed_criterion}.
+Then \lean{ResolvedPassageRiceFlipBudget}{Encounter.directional_payment}
 gives the capped delay estimate. For the tails and means see
-\smoothproof{ResolvedPassageRiceFlankLaw}{Directed.fractions}
-and \smoothproof{ResolvedPassageRiceFlankLaw}{Directed.means},
+\lean{ResolvedPassageRiceFlankLaw}{Directed.fractions}
+and \lean{ResolvedPassageRiceFlankLaw}{Directed.means},
 with $w=0$ for all passages and $w=1$ for conditioning on a return.
 The structure extends the corresponding two-sign law.
-See \smoothproof{ResolvedPassageRiceFlankPaired}{Encounter.paired_directed}
+See \lean{ResolvedPassageRiceFlankPaired}{Encounter.paired_directed}
 for uniformity. For Corollary~\ref{cor:moment}, see
-\smoothproof{ResolvedPassageRiceMomentRead}{ClockData.moment_eq}
+\lean{ResolvedPassageRiceMomentRead}{ClockData.moment_eq}
 for the exact layer integral,
-\smoothproof{ResolvedPassageRiceMomentFinite}{ClockData.finite_moment}
+\lean{ResolvedPassageRiceMomentFinite}{ClockData.finite_moment}
 for terminal removal and
-\smoothproof{ResolvedPassageRiceMomentBoth}{BothDirected.moments}
+\lean{ResolvedPassageRiceMomentBoth}{BothDirected.moments}
 for the three regimes together.\par\endgroup
 
 \lead{Order of onset.}
 For every such smooth pulse,
-\smoothproof{ResolvedAngularQuartic}{Onset.matched_phase}
+\lean{ResolvedAngularQuartic}{Onset.matched_phase}
 proves \eqref{eq:angulartrace}, using
-\smoothproof{ResolvedAngularCylinder}{Angular.derivative_strong}
+\lean{ResolvedAngularCylinder}{Angular.derivative_strong}
 for the spatial and momentum gradients of the angular evolution.
-\smoothproof{ResolvedAngularQuartic}{Onset.matched_quartic}
+\lean{ResolvedAngularQuartic}{Onset.matched_quartic}
 identifies \eqref{eq:currentslope}, proves \eqref{eq:quartic}
 and gives the full-space energy coefficient in joules. The phase
 and current expansions use time representatives. The field
 and energy limits hold without exceptional times.
 
 The sign proof uses
-\smoothproof{ResolvedVacuumGateNumber}{Onset.low_reaction}
-and \smoothproof{ResolvedVacuumStressSign}{Onset.vacuum_stress}
+\lean{ResolvedVacuumGateNumber}{Onset.low_reaction}
+and \lean{ResolvedVacuumStressSign}{Onset.vacuum_stress}
 in the dilute gas. For the supporting plane argument see
-\smoothproof{ResolvedAngularTestWeights}{Reciprocal.test_weights},
-\smoothproof{ResolvedOnsetPlaneSupport}{Onset.support_plane}
-and \smoothproof{ResolvedOnsetPlaneExclude}{Onset.exclude}.
+\lean{ResolvedAngularTestWeights}{Reciprocal.test_weights},
+\lean{ResolvedOnsetPlaneSupport}{Onset.support_plane}
+and \lean{ResolvedOnsetPlaneExclude}{Onset.exclude}.
 At a fixed measured launch
-\smoothproof{ResolvedAngularPlanePositive}{Onset.cold_positive}
+\lean{ResolvedAngularPlanePositive}{Onset.cold_positive}
 gives a nonzero response on positive volume for every direction
 and every nonnegative rate pair. For \eqref{eq:directiongap}, Lean compactifies the rates
 and projected currents together.
-\smoothproof{ResolvedAngularSkewPrice}{Sensor.weighted_floor}
+\lean{ResolvedAngularSkewPrice}{Sensor.weighted_floor}
 includes the stronger factor depending on the projected
 dipoles. The short-time threshold is common to all directions
 at fixed rates by
-\smoothproof{ResolvedAngularSkewLaw}{Onset.uniform_electric_law}.
+\lean{ResolvedAngularSkewLaw}{Onset.uniform_electric_law}.
 The physical readings in joules are
-\smoothproof{ResolvedAngularMeterLaw}{Sensor.measured_quartic}
-and \smoothproof{ResolvedAngularMeterLaw}{Sensor.measured_floor}.
+\lean{ResolvedAngularMeterLaw}{Sensor.measured_quartic}
+and \lean{ResolvedAngularMeterLaw}{Sensor.measured_floor}.
 For the full energy,
-\smoothproof{ResolvedAngularPrice}{Onset.coefficient_growth}
+\lean{ResolvedAngularPrice}{Onset.coefficient_growth}
 gives \eqref{eq:rateline} on the entire quadrant.
 For the exceptional direction use
-\smoothproof{ResolvedAngularTiltPriceForce}{Onset.force_occurs}
-and \smoothproof{ResolvedAngularTiltPriceAxis}{Sensor.at_most_one_axis}.
-\smoothproof{ResolvedAngularTiltPricePair}{Sensor.pair_floor}
+\lean{ResolvedAngularTiltPriceForce}{Onset.force_occurs}
+and \lean{ResolvedAngularTiltPriceAxis}{Sensor.at_most_one_axis}.
+\lean{ResolvedAngularTiltPricePair}{Sensor.pair_floor}
 selects a direction before all rates in each separated pair.
 For the criterion on the sharp outer sheet see
-\smoothproof{ResolvedAngularTiltPriceExact}{Sensor.trace_iff}.
+\lean{ResolvedAngularTiltPriceExact}{Sensor.trace_iff}.
 The extra selection \eqref{eq:span} uses
-\smoothproof{ResolvedAngularTiltPriceJump}{Collar.separate}
+\lean{ResolvedAngularTiltPriceJump}{Collar.separate}
 for the periods and
-\smoothproof{ResolvedAngularTiltPricePolarGauge}{Collar.polar_gauge}
-on caps. See \smoothproof{ResolvedAngularTiltPriceNearby}{Collar.nearby}
+\lean{ResolvedAngularTiltPricePolarGauge}{Collar.polar_gauge}
+on caps. See \lean{ResolvedAngularTiltPriceNearby}{Collar.nearby}
 for the enclosing torus and
-\smoothproof{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
+\lean{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
 for the finite winding.
 
 For \eqref{eq:fullrelease} at fixed size see
-\widthproof{FastWaveJetFullLaw}{Release.full_law} and
-\widthproof{FastWaveJetFullSI}{Release.full_physical}.
+\physicalproof{FastWaveJetFullLaw}{Release.full_law} and
+\physicalproof{FastWaveJetFullSI}{Release.full_physical}.
 The signed electric residual includes the minus sign. For continuity and limits see
-\widthproof{FastWaveJetFullLimits}{Release.cubeJet_cont} and
-\widthproof{FastWaveJetFullLimits}{Release.full_limit}.
-Use \widthproof{FastWaveJetFullFour}{Release.full_independent}
+\physicalproof{FastWaveJetFullLimits}{Release.cubeJet_cont} and
+\physicalproof{FastWaveJetFullLimits}{Release.full_limit}.
+Use \physicalproof{FastWaveJetFullFour}{Release.full_independent}
 to drop the two inactive slots, and
-\widthproof{FastWaveJetFullSaturated}{Release.full_saturated}
+\physicalproof{FastWaveJetFullSaturated}{Release.full_saturated}
 for the electric residual at complete damping.
 
 For \eqref{eq:inducedfield} see
-\inductionproof{FastWaveJetInductionTaylor}{Moment.taylor_response},
-\inductionproof{FastWaveJetInductionLaw}{Release.two_term} and
-\inductionproof{FastWaveJetInductionPhysical}{Release.two_term_physical}.
-The curl pairing in \inductionproof{FastWaveJetInductionWork}{Moment.crossLoss_formula}
-yields monotonicity in \inductionproof{FastWaveJetInductionBounds}{Moment.crossLoss_strict}
-and the lower bound in \inductionproof{FastWaveJetInductionFloor}{Moment.crossLoss_floor}.
+\physicalproof{FastWaveJetInductionTaylor}{Moment.taylor_response},
+\physicalproof{FastWaveJetInductionLaw}{Release.two_term} and
+\physicalproof{FastWaveJetInductionPhysical}{Release.two_term_physical}.
+The curl pairing in \physicalproof{FastWaveJetInductionWork}{Moment.crossLoss_formula}
+yields monotonicity in \physicalproof{FastWaveJetInductionBounds}{Moment.crossLoss_strict}
+and the lower bound in \physicalproof{FastWaveJetInductionFloor}{Moment.crossLoss_floor}.
 For \eqref{eq:inductionloss} use
-\inductionproof{FastWaveJetInductionReadings}{Release.magnetic_law},
-\inductionproof{FastWaveJetInductionEnergy}{Release.self_balance} and
-\inductionproof{FastWaveJetInductionJoules}{Release.self_law}.
+\physicalproof{FastWaveJetInductionReadings}{Release.magnetic_law},
+\physicalproof{FastWaveJetInductionEnergy}{Release.self_balance} and
+\physicalproof{FastWaveJetInductionJoules}{Release.self_law}.
 The joint limit and sign are
-\inductionproof{FastWaveJetInductionDecrease}{Release.self_limit}
-and \inductionproof{FastWaveJetInductionDecrease}{Release.self_drop}.
+\physicalproof{FastWaveJetInductionDecrease}{Release.self_limit}
+and \physicalproof{FastWaveJetInductionDecrease}{Release.self_drop}.
 
 For \eqref{eq:selfexchange} use
-\forecastproof{FastWaveJetInductionIdentity}{Moment.retainedLoss_formula}
+\physicalproof{FastWaveJetInductionIdentity}{Moment.retainedLoss_formula}
 and the sign in
-\forecastproof{FastWaveJetInductionCorners}{Moment.retainedLoss_bounds}.
-In SI units \forecastproof{FastWaveJetInductionTotal}{Release.selfEnergy_law}
+\physicalproof{FastWaveJetInductionCorners}{Moment.retainedLoss_bounds}.
+In SI units \physicalproof{FastWaveJetInductionTotal}{Release.selfEnergy_law}
 gives the expansion. See
-\forecastproof{FastWaveJetInductionGlobal}{Release.saturated_balance}
+\physicalproof{FastWaveJetInductionGlobal}{Release.saturated_balance}
 for cancellation at saturation and
-\forecastproof{FastWaveJetInductionBand}{Release.selfEnergy_drop}
+\physicalproof{FastWaveJetInductionBand}{Release.selfEnergy_drop}
 for strict loss away from both corners.
 
-For \eqref{eq:pairshift} use \widthproof{FastWaveJetFullPair}{Release.cubeJet_pair}
-and \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
+For \eqref{eq:pairshift} use \physicalproof{FastWaveJetFullPair}{Release.cubeJet_pair}
+and \wallproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
 The limits are
-\diffproof{PhysicalFastWaveJetPairSpectrum}{Release.transition_limit}
-and \diffproof{PhysicalFastWaveJetPredictionMeasured}{Release.pair_measured}.
+\wallproof{PhysicalFastWaveJetPairSpectrum}{Release.transition_limit}
+and \wallproof{PhysicalFastWaveJetPredictionMeasured}{Release.pair_measured}.
 
 For saturation see
-\diffproof{PhysicalFastWaveJetOmitted}{Release.helium_saturated}
-and \diffproof{PhysicalFastWaveJetSaturated}{Release.tritium_saturated}.
-Use \travelproof{PhysicalFastWaveJetFour}{Release.shifted_four}
+\wallproof{PhysicalFastWaveJetOmitted}{Release.helium_saturated}
+and \wallproof{PhysicalFastWaveJetSaturated}{Release.tritium_saturated}.
+Use \wallproof{PhysicalFastWaveJetFour}{Release.shifted_four}
 for \eqref{eq:jetshift} and
-\travelproof{PhysicalFastWaveJetFourCompare}{Release.joint_four}
+\wallproof{PhysicalFastWaveJetFourCompare}{Release.joint_four}
 for the field when the two active rates converge.
 
-The signs in \speedproof{WaveJetPlane}{Release.cold_positive}
-give \speedproof{WaveJetFloor}{Release.weighted_floor}
-and \speedproof{WaveJetGlobal}{Release.total_floor}.
+The signs in \fastproof{WaveJetPlane}{Release.cold_positive}
+give \fastproof{WaveJetFloor}{Release.weighted_floor}
+and \fastproof{WaveJetGlobal}{Release.total_floor}.
 The limits in joules and the common initial interval are
-\speedproof{WaveJetTiming}{Release.polarized_limit} and
-\travelproof{PhysicalFastWaveJetFourClock}{Release.four_clock}.
+\fastproof{WaveJetTiming}{Release.polarized_limit} and
+\wallproof{PhysicalFastWaveJetFourClock}{Release.four_clock}.
 For the band split see
-\jointproof{FastWaveJetPartition}{Release.precise_common}.
+\physicalproof{FastWaveJetPartition}{Release.precise_common}.
 For \eqref{eq:jetwindow} use
-\speedproof{WaveJetRefit}{Release.upper_clock}.
+\fastproof{WaveJetRefit}{Release.upper_clock}.
 For the improvements see
-\diffproof{PhysicalFastWaveJetColdClock}{Release.cold_clock},
-\diffproof{PhysicalFastWaveJetBrightClock}{Release.bright_clock} and
-\diffproof{PhysicalFastWaveJetBrightTotal}{Release.high_total}.
+\wallproof{PhysicalFastWaveJetColdClock}{Release.cold_clock},
+\wallproof{PhysicalFastWaveJetBrightClock}{Release.bright_clock} and
+\wallproof{PhysicalFastWaveJetBrightTotal}{Release.high_total}.
 
 Proposition~\ref{prop:pairlaw} uses the corrected stress estimate
-\pairproof{PhysicalFastWaveJetRimMargin}{Strip.normal_margin}
+\wallproof{PhysicalFastWaveJetRimMargin}{Strip.normal_margin}
 to obtain one separating functional in
-\pairproof{PhysicalFastWaveJetRimSeparate}{Strip.separate}. Compactness in both
+\wallproof{PhysicalFastWaveJetRimSeparate}{Strip.separate}. Compactness in both
 exposures gives \eqref{eq:pairfloor} in
-\pairproof{PhysicalFastWaveJetRimPrices}{Release.extended_prices}.
-See \pairproof{PhysicalFastWaveJetRimRelative}{Release.wavePair_relative}
+\wallproof{PhysicalFastWaveJetRimPrices}{Release.extended_prices}.
+See \wallproof{PhysicalFastWaveJetRimRelative}{Release.wavePair_relative}
 for the field and
-\pairproof{PhysicalFastWaveJetRimLaw}{Release.wavePair_law}
+\wallproof{PhysicalFastWaveJetRimLaw}{Release.wavePair_law}
 for \eqref{eq:pairlaw}. The estimates for a fitted factor
 and for sufficiently strong readings are
-\pairproof{PhysicalFastWaveJetRimDuration}{Release.wavePair_upper}
-and \pairproof{PhysicalFastWaveJetRimWindows}{Release.wavePair_bright}.
+\wallproof{PhysicalFastWaveJetRimDuration}{Release.wavePair_upper}
+and \wallproof{PhysicalFastWaveJetRimWindows}{Release.wavePair_bright}.
 For \eqref{eq:forecast},
-\forecastproof{FastWaveJetForecastCalibration}{Forecast.brightness_visible}
-and \forecastproof{FastWaveJetForecastFloor}{Forecast.signal} give
-\forecastproof{FastWaveJetForecastLaw}{Release.forecast_law}.
+\physicalproof{FastWaveJetForecastCalibration}{Forecast.brightness_visible}
+and \physicalproof{FastWaveJetForecastFloor}{Forecast.signal} give
+\physicalproof{FastWaveJetForecastLaw}{Release.forecast_law}.
 For a prescribed lower threshold see
-\forecastproof{FastWaveJetForecastRelative}{Release.forecast_threshold}.
+\physicalproof{FastWaveJetForecastRelative}{Release.forecast_threshold}.
 
 \lead{One smooth launch.}
 For Theorem~\ref{thm:matched},
-\smoothproof{ResolvedPassageDevice}{Removal.realized_sharp}
+\lean{ResolvedPassageDevice}{Removal.realized_sharp}
 selects the device and stress family before the choice of
 $A_4$ in $[52000,52002]$.
-\smoothproof{ResolvedPassageDevice}{Removal.ten_second_sharp}
+\lean{ResolvedPassageDevice}{Removal.ten_second_sharp}
 also applies to a given device with sufficiently narrow
 correction collars. In
-\smoothproof{ResolvedPassageLaunch}{Removal.SharpFamily}
+\lean{ResolvedPassageLaunch}{Removal.SharpFamily}
 the constants in \eqref{eq:rapid} and a threshold $L_0$
 for the momentum cap depend on the calibration.
 Choose $L\ge L_0$, $F\ge\max(L,m_a+7000)$, any sufficiently
@@ -1119,233 +1142,233 @@ large $w$, then the measurement tolerances. At every
 sufficiently large $\Lambda$ the initial profile and the
 zero-rate reference precede all six nonnegative coefficients.
 At each setting
-\smoothproof{ResolvedPassageResolved}{Removal.Observations}
+\lean{ResolvedPassageResolved}{Removal.Observations}
 includes the electric law, performance, preparation and heat
-budgets of \smoothproof{ResolvedFleetData}{Removal.Fleet}.
-\smoothproof{ResolvedPassageRiceStatistics}{Observations.return_statistics}
+budgets of \lean{ResolvedFleetData}{Removal.Fleet}.
+\lean{ResolvedPassageRiceStatistics}{Observations.return_statistics}
 uses one set of four laws for both marks, the surveyed balls
 and both pressure faces. This includes \eqref{eq:rapid},
 \eqref{eq:turnover}, the marked counts and
-\smoothproof{ResolvedFleetPrice}{InterfacePrice.Check}
+\lean{ResolvedFleetPrice}{InterfacePrice.Check}
 for \eqref{eq:pressurecontacts}.
 
-\smoothproof{ResolvedPassageArea}{Onset.validity_area}
-gives \smoothproof{ResolvedAngularTiltPriceLimits}{Onset.Validity}
+\lean{ResolvedPassageArea}{Onset.validity_area}
+gives \lean{ResolvedAngularTiltPriceLimits}{Onset.Validity}
 relative to the common reference.
 For the sharper prefactor in \eqref{eq:pricearea} use
-\smoothproof{ResolvedOnsetLinearAreaCurrent}{Onset.area_source}
-and \smoothproof{ResolvedOnsetLinearAreaField}{Onset.electric_area}
-with \smoothproof{ResolvedAngularTiltPriceWindow}{Onset.duration_of_error}.
-For pairs see \smoothproof{ResolvedAngularTiltPriceClock}{Sensor.pair_clock}.
+\lean{ResolvedOnsetLinearAreaCurrent}{Onset.area_source}
+and \lean{ResolvedOnsetLinearAreaField}{Onset.electric_area}
+with \lean{ResolvedAngularTiltPriceWindow}{Onset.duration_of_error}.
+For pairs see \lean{ResolvedAngularTiltPriceClock}{Sensor.pair_clock}.
 For the matching lower duration in \eqref{eq:clock} the
-estimates are \smoothproof{ResolvedBoundaryLayerPhase}{Onset.phase_uniform},
-\smoothproof{ResolvedBoundaryLayerCurrent}{Onset.current_uniform}
-and \smoothproof{ResolvedBoundaryLayerElectric}{Onset.electric_uniform}.
-\smoothproof{ResolvedBoundaryLayerTiming}{Onset.joint_timing}
+estimates are \lean{ResolvedBoundaryLayerPhase}{Onset.phase_uniform},
+\lean{ResolvedBoundaryLayerCurrent}{Onset.current_uniform}
+and \lean{ResolvedBoundaryLayerElectric}{Onset.electric_uniform}.
+\lean{ResolvedBoundaryLayerTiming}{Onset.joint_timing}
 works over all measurable observation regions in the vessel
 with the coefficient floor. For the total and the direction
 selected from each separated pair see
-\smoothproof{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
+\lean{ResolvedBoundaryLayerSharp}{Onset.sharp_timing}.
 The joint realization
-\smoothproof{ResolvedAngularTiltExposureStationRealized}{Removal.realized_station}
+\lean{ResolvedAngularTiltExposureStationRealized}{Removal.realized_station}
 gives \eqref{eq:span}, the electric estimates and the
 return laws on the same family.
-See \smoothproof{ResolvedAngularTiltExposureStationData}{Station}
+See \lean{ResolvedAngularTiltExposureStationData}{Station}
 for the launch shared by all rates.
-\smoothproof{ResolvedPassageRiceFlankRecorded}{Recorded.directed_times}
+\lean{ResolvedPassageRiceFlankRecorded}{Recorded.directed_times}
 uses one set of histories for the quantiles, tails and means. For the remaining readings
-use \smoothproof{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
-The \smoothproof{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
+use \lean{ResolvedAngularTiltPriceJoint}{PolarizedFamily.sharp}.
+The \lean{ResolvedAngularTiltPriceCalibration}{Sensor.Polarized}
 bounds and
-\smoothproof{ResolvedAngularTiltPriceTiming}{Synchronized.rim_band}
+\lean{ResolvedAngularTiltPriceTiming}{Synchronized.rim_band}
 work for all directions together.
 
 \begingroup\emergencystretch=2em
-Use \smoothproof{ResolvedRelaxationProfile}{Relaxation.uniform_profile}
+Use \lean{ResolvedRelaxationProfile}{Relaxation.uniform_profile}
 for \eqref{eq:relaxation}. The derivative of the average
 deficit with respect to exposure at zero is
-\smoothproof{ResolvedRelaxationFinite}{Relaxation.small_slope}.
+\lean{ResolvedRelaxationFinite}{Relaxation.small_slope}.
 For two finite limiting exposures the field converges by
-\smoothproof{ResolvedRelaxationFinite}{Relaxation.finite_field},
+\lean{ResolvedRelaxationFinite}{Relaxation.finite_field},
 and
-\smoothproof{ResolvedRelaxationEnergy}{Relaxation.meter_limit}
+\lean{ResolvedRelaxationEnergy}{Relaxation.meter_limit}
 transfers it to local readings. When both exposures diverge see
-\smoothproof{ResolvedRelaxationStrong}{Relaxation.saturated_field}
+\lean{ResolvedRelaxationStrong}{Relaxation.saturated_field}
 for the field and
-\smoothproof{ResolvedRelaxationEnergy}{Relaxation.saturated_energy}
+\lean{ResolvedRelaxationEnergy}{Relaxation.saturated_energy}
 for positivity in the limit.
 For partial saturation see
-\smoothproof{ResolvedRelaxationMixed}{Relaxation.mixed_energy}.
+\lean{ResolvedRelaxationMixed}{Relaxation.mixed_energy}.
 Monotonicity uses
-\smoothproof{ResolvedRelaxationIncrease}{Relaxation.profile_increase}
-and \smoothproof{ResolvedRelaxationDecrease}{Relaxation.secant_decreases}.
+\lean{ResolvedRelaxationIncrease}{Relaxation.profile_increase}
+and \lean{ResolvedRelaxationDecrease}{Relaxation.secant_decreases}.
 For the common estimate \eqref{eq:crossover} see
-\smoothproof{ResolvedRelaxationWindow}{Relaxation.all_visible}
+\lean{ResolvedRelaxationWindow}{Relaxation.all_visible}
 for the direction test,
-\smoothproof{ResolvedRelaxationRelative}{Relaxation.relative_profile}
+\lean{ResolvedRelaxationRelative}{Relaxation.relative_profile}
 for the error, and
-\smoothproof{ResolvedRelaxationCrossover}{Relaxation.crossover}
+\lean{ResolvedRelaxationCrossover}{Relaxation.crossover}
 for the energy bounds. Equation~\eqref{eq:uniformcurve} is
-\smoothproof{ResolvedRelaxationUniformEnergy}{Relaxation.uniform_energy}.
+\lean{ResolvedRelaxationUniformEnergy}{Relaxation.uniform_energy}.
 For Theorem~\ref{thm:horizons} see
-\smoothproof{ResolvedRelaxationThreshold}{Relaxation.threshold_unique}
-and \smoothproof{ResolvedRelaxationHorizons}{Relaxation.all_horizons},
-with \smoothproof{ResolvedRelaxationHorizon}{Bracket}
+\lean{ResolvedRelaxationThreshold}{Relaxation.threshold_unique}
+and \lean{ResolvedRelaxationHorizons}{Relaxation.all_horizons},
+with \lean{ResolvedRelaxationHorizon}{Bracket}
 giving both time bounds. The extension with only a coefficient
-floor uses \smoothproof{ResolvedRelaxationConvexCurve}{Relaxation.curve_convex},
-\smoothproof{ResolvedRelaxationMargins}{Relaxation.margins}
-and \smoothproof{ResolvedRelaxationCoefficientHorizons}{Relaxation.coefficient_horizons}.\par\endgroup
+floor uses \lean{ResolvedRelaxationConvexCurve}{Relaxation.curve_convex},
+\lean{ResolvedRelaxationMargins}{Relaxation.margins}
+and \lean{ResolvedRelaxationCoefficientHorizons}{Relaxation.coefficient_horizons}.\par\endgroup
 
 For Corollary~\ref{cor:refit}, see
-\reachproof{ResolvedAngularTiltRefitRange}{Valid.optimal},
-\reachproof{ResolvedAngularTiltRefitTerminal}{Record.identified},
-\reachproof{ResolvedAngularTiltRefitAll}{Refit.all}
-and \reachproof{ResolvedAngularTiltRefitAll}{Refit.cold}.
+\lean{ResolvedAngularTiltRefitRange}{Valid.optimal},
+\lean{ResolvedAngularTiltRefitTerminal}{Record.identified},
+\lean{ResolvedAngularTiltRefitAll}{Refit.all}
+and \lean{ResolvedAngularTiltRefitAll}{Refit.cold}.
 The uniform comparison of both durations is in
-\reachproof{ResolvedAngularTiltRefitCoefficient}{Refit.coefficients}.
+\lean{ResolvedAngularTiltRefitCoefficient}{Refit.coefficients}.
 The strict gain in exposure follows from
-\reachproof{ResolvedAngularTiltRefitGain}{Refit.relative_gain},
+\lean{ResolvedAngularTiltRefitGain}{Refit.relative_gain},
 and the finite-rate claim with exact terminal reading is
-\reachproof{ResolvedAngularTiltRefitImprovement}{Refit.improvement}.
+\lean{ResolvedAngularTiltRefitImprovement}{Refit.improvement}.
 For the joint choice see
-\reachproof{ResolvedWallPhysicalRealized}{WallPhysical.realized}
-and \reachproof{ResolvedWallPhysicalJoint}{Installed.joint}.
+\lean{ResolvedWallPhysicalRealized}{WallPhysical.realized}
+and \lean{ResolvedWallPhysicalJoint}{Installed.joint}.
 The target and sensor conclusions are
-\reachproof{ResolvedWallPhysicalObserved}{WallPhysical.Observed}
-and \reachproof{ResolvedWallPhysicalReadout}{WallPhysical.Readings}.
-See \reachproof{ResolvedWallPhysicalObserved}{Observed.small}
+\lean{ResolvedWallPhysicalObserved}{WallPhysical.Observed}
+and \lean{ResolvedWallPhysicalReadout}{WallPhysical.Readings}.
+See \lean{ResolvedWallPhysicalObserved}{Observed.small}
 for the inverse-rate threshold. The alternative threshold
 in the text follows directly from \eqref{eq:wall2}.
 
 For \eqref{eq:spectrum}, take the exposures at the
 observation time as in
-\spectrumproof{AngularTiltExposureSpectrumData}{Spectrum.atTime}.
+\resolvedproof{AngularTiltExposureSpectrumData}{Spectrum.atTime}.
 For \eqref{eq:forcedcurrent} and \eqref{eq:forcedfield} see
-\spectrumproof{AngularTiltExposureSpectrumCurrent}{Path.current_limit}
-and \spectrumproof{AngularTiltExposureSpectrumLimit}{Path.limit}.
+\resolvedproof{AngularTiltExposureSpectrumCurrent}{Path.current_limit}
+and \resolvedproof{AngularTiltExposureSpectrumLimit}{Path.limit}.
 The latter takes $s=1$. For fixed $s>0$ use the clock
 $y/s$ and the exposures $sk$.
 The bounded case is
-\spectrumproof{AngularTiltExposureSpectrumUniform}{Spectrum.bounded}.
+\resolvedproof{AngularTiltExposureSpectrumUniform}{Spectrum.bounded}.
 The uniform results are
-\spectrumproof{AngularTiltExposureSpectrumMain}{Spectrum.all_rates}
-and \spectrumproof{AngularTiltExposureSpectrumEnergy}{Spectrum.energy}.
+\resolvedproof{AngularTiltExposureSpectrumMain}{Spectrum.all_rates}
+and \resolvedproof{AngularTiltExposureSpectrumEnergy}{Spectrum.energy}.
 For Corollary~\ref{cor:fullprofile}, the corrected tritium row
-in \fixedproof{AngularTiltExposureSpectrumMargin}{Spectrum.margin}
+in \resolvedproof{AngularTiltExposureSpectrumMargin}{Spectrum.margin}
 enters the common functional
-\fixedproof{AngularTiltExposureSpectrumSeparate}{Spectrum.separate},
-hence \fixedproof{AngularTiltExposureSpectrumAveraged}{Spectrum.signal_ne}.
+\resolvedproof{AngularTiltExposureSpectrumSeparate}{Spectrum.separate},
+hence \resolvedproof{AngularTiltExposureSpectrumAveraged}{Spectrum.signal_ne}.
 The lower bound at bounded $R$ is
-\fixedproof{AngularTiltExposureSpectrumSmallFloor}{Spectrum.small_floor}.
+\resolvedproof{AngularTiltExposureSpectrumSmallFloor}{Spectrum.small_floor}.
 For all rates under the spanning condition see
-\fixedproof{AngularTiltExposureSpectrumLaw}{Spectrum.law}.
+\resolvedproof{AngularTiltExposureSpectrumLaw}{Spectrum.law}.
 The time bounds are also recorded in
-\fixedproof{AngularTiltExposureSpectrumClocks}{Timing.clocks}.
+\resolvedproof{AngularTiltExposureSpectrumClocks}{Timing.clocks}.
 For the large measured pulse,
-\fixedproof{WallPhysicalChannels}{WallPhysical.realized_channels}
+\resolvedproof{WallPhysicalChannels}{WallPhysical.realized_channels}
 combines both laws with \eqref{eq:expwall} and its energy
-bound. The \fixedproof{WallPhysicalPresent}{Extension} uses
+bound. The \resolvedproof{WallPhysicalPresent}{Extension} uses
 the same evolution and density cells as the measurements.
 
 In Proposition~\ref{prop:sensortime}, the two inverse estimates are
-\limitproof{AngularTiltExposureSpectrumSharp}{Timing.sharp}
-and \limitproof{AngularTiltExposureSpectrumInverse}{Inverse.exposure}.
+\resolvedproof{AngularTiltExposureSpectrumSharp}{Timing.sharp}
+and \resolvedproof{AngularTiltExposureSpectrumInverse}{Inverse.exposure}.
 A rim detector attains the sharp level in
-\limitproof{AngularTiltExposureSpectrumThreshold}{Timing.threshold}
+\resolvedproof{AngularTiltExposureSpectrumThreshold}{Timing.threshold}
 by minimizing over unit directions and pure modes. Necessity in
-\limitproof{AngularTiltExposureSpectrumCutoff}{Threshold.criterion}
+\resolvedproof{AngularTiltExposureSpectrumCutoff}{Threshold.criterion}
 uses availability of both pure modes. For the range over splits see
-\limitproof{AngularTiltExposureSpectrumSeries}{Series.exists},
-\limitproof{AngularTiltExposureSpectrumInterval}{Timing.readings}
-and \limitproof{AngularTiltExposureSpectrumSeries}{Near.hausdorff}.
+\resolvedproof{AngularTiltExposureSpectrumSeries}{Series.exists},
+\resolvedproof{AngularTiltExposureSpectrumInterval}{Timing.readings}
+and \resolvedproof{AngularTiltExposureSpectrumSeries}{Near.hausdorff}.
 These timing results concern the measured family of
 Theorem~\ref{thm:matched}.
 
 For \eqref{eq:clock}, the formal proof at small $R_*$
 uses a rescaled limit at the time in question.
-See \smoothproof{ResolvedAngularTiltExposureObserveLimit}{Exposure.resting_subsequence}
-and \smoothproof{ResolvedAngularTiltExposureObserveFour}{Exposure.hit}.
+See \lean{ResolvedAngularTiltExposureObserveLimit}{Exposure.resting_subsequence}
+and \lean{ResolvedAngularTiltExposureObserveFour}{Exposure.hit}.
 The ash and neutron rates drop out by
-\smoothproof{ResolvedAngularTiltExposureObserveIntercept}{Exposure.frozen_affine}.
-The bounds are \smoothproof{ResolvedAngularTiltExposureObserveJoint}{Exposure.joint}
+\lean{ResolvedAngularTiltExposureObserveIntercept}{Exposure.frozen_affine}.
+The bounds are \lean{ResolvedAngularTiltExposureObserveJoint}{Exposure.joint}
 and, under \eqref{eq:span},
-\smoothproof{ResolvedAngularTiltExposureObserveTiming}{Polarized.four_timing}.
+\lean{ResolvedAngularTiltExposureObserveTiming}{Polarized.four_timing}.
 
 In Proposition~\ref{prop:tritium} use
-\smoothproof{ResolvedAngularTiltTritiumEdgeOpposed}{EdgeDirection.detect}
+\lean{ResolvedAngularTiltTritiumEdgeOpposed}{EdgeDirection.detect}
 for the patch,
-\smoothproof{ResolvedAngularTiltTritiumLoss}{FastPath.tested}
+\lean{ResolvedAngularTiltTritiumLoss}{FastPath.tested}
 for \eqref{eq:tritiumlimit} and
-\smoothproof{ResolvedAngularTiltTritiumExcess}{Tritium.excess}
+\lean{ResolvedAngularTiltTritiumExcess}{Tritium.excess}
 for the order of choices.
-\smoothproof{ResolvedAngularTiltTritiumReciprocal}{EdgeDirection.sharp}
+\lean{ResolvedAngularTiltTritiumReciprocal}{EdgeDirection.sharp}
 gives the two intervals in
-\smoothproof{ResolvedAngularTiltTritiumJoint}{Tritium.Reciprocal}.
+\lean{ResolvedAngularTiltTritiumJoint}{Tritium.Reciprocal}.
 For the failure of a common interval set by the dipole rates
 alone see
-\smoothproof{ResolvedAngularTiltTritiumNoUniform}{Obstruction.failure}
-and \smoothproof{ResolvedAngularTiltTritiumRealized}{Removal.realized_tritium}.
+\lean{ResolvedAngularTiltTritiumNoUniform}{Obstruction.failure}
+and \lean{ResolvedAngularTiltTritiumRealized}{Removal.realized_tritium}.
 
 \begingroup\sloppy
 For Theorem~\ref{thm:five}, the angular trials in
-\smoothproof{ResolvedAngularTiltExposureRatesCover}{Rates.uniform}
+\lean{ResolvedAngularTiltExposureRatesCover}{Rates.uniform}
 satisfy the dipole identity
-\smoothproof{ResolvedAngularTiltExposureRatesTrialCorrect}{Rates.Pair.correct}.
+\lean{ResolvedAngularTiltExposureRatesTrialCorrect}{Rates.Pair.correct}.
 For these limits on the tritium clock see
-\smoothproof{ResolvedAngularTiltExposureRatesCurrent}{Path.current_limit}
-and \smoothproof{ResolvedAngularTiltExposureRatesLimit}{Exposure.subsequence}.
+\lean{ResolvedAngularTiltExposureRatesCurrent}{Path.current_limit}
+and \lean{ResolvedAngularTiltExposureRatesLimit}{Exposure.subsequence}.
 The linear term on the cold rim is identified in
-\smoothproof{ResolvedAngularTiltExposureRatesSignalCold}{Rates.signal_eq}.
+\lean{ResolvedAngularTiltExposureRatesSignalCold}{Rates.signal_eq}.
 The five-point argument
-\smoothproof{ResolvedAngularTiltExposureRatesSignalProfile}{Rates.separation}
-gives \smoothproof{ResolvedAngularTiltExposureRatesSignalUniform}{Rates.uniform_test},
-with \smoothproof{ResolvedAngularTiltExposureRatesSignalSharp}{Rates.sharp}
+\lean{ResolvedAngularTiltExposureRatesSignalProfile}{Rates.separation}
+gives \lean{ResolvedAngularTiltExposureRatesSignalUniform}{Rates.uniform_test},
+with \lean{ResolvedAngularTiltExposureRatesSignalSharp}{Rates.sharp}
 for the lower interval under spanning. For a single spacing see
-\smoothproof{ResolvedAngularTiltExposureMixedTestFive}{Mixed.five_times}
-and \smoothproof{ResolvedAngularTiltExposureMixedTestSharp}{Mixed.sharp}.\par\endgroup
+\lean{ResolvedAngularTiltExposureMixedTestFive}{Mixed.five_times}
+and \lean{ResolvedAngularTiltExposureMixedTestSharp}{Mixed.sharp}.\par\endgroup
 
 For the cold component in Theorem~\ref{thm:helium} see
-\smoothproof{ResolvedAngularTiltExposureObserveColdLower}{Off.electric_lower}.
+\lean{ResolvedAngularTiltExposureObserveColdLower}{Off.electric_lower}.
 The matching upper bound, including refits, is part of
-\smoothproof{ResolvedAngularTiltExposureObserveColdDuration}{Sensor.cold_duration_uniform}.
+\lean{ResolvedAngularTiltExposureObserveColdDuration}{Sensor.cold_duration_uniform}.
 For the open patch and \eqref{eq:borndirection} see
-\smoothproof{ResolvedAngularTiltExposureHeliumOverlap}{Helium.overlap},
-\smoothproof{ResolvedAngularTiltExposureHeliumLow}{Helium.low},
-\smoothproof{ResolvedAngularTiltExposureHeliumPair}{Weight.paired_eq}
-and \smoothproof{ResolvedAngularTiltExposureHeliumSignal}{Helium.signal}.
+\lean{ResolvedAngularTiltExposureHeliumOverlap}{Helium.overlap},
+\lean{ResolvedAngularTiltExposureHeliumLow}{Helium.low},
+\lean{ResolvedAngularTiltExposureHeliumPair}{Weight.paired_eq}
+and \lean{ResolvedAngularTiltExposureHeliumSignal}{Helium.signal}.
 The rescaled field and its continuation use
-\smoothproof{ResolvedAngularTiltExposureHeliumAnalyticExtract}{Helium.extract},
-\smoothproof{ResolvedAngularTiltExposureHeliumFormula}{Helium.formula},
-\smoothproof{ResolvedAngularTiltExposureHeliumAnalyticExtractMesh}{Helium.flat_reciprocal}
-and \smoothproof{ResolvedAngularTiltExposureHeliumGrowth}{Helium.growth}.
+\lean{ResolvedAngularTiltExposureHeliumAnalyticExtract}{Helium.extract},
+\lean{ResolvedAngularTiltExposureHeliumFormula}{Helium.formula},
+\lean{ResolvedAngularTiltExposureHeliumAnalyticExtractMesh}{Helium.flat_reciprocal}
+and \lean{ResolvedAngularTiltExposureHeliumGrowth}{Helium.growth}.
 Equation~\eqref{eq:mesh} is
-\smoothproof{ResolvedAngularTiltExposureHeliumTest}{Helium.finite_test}.
+\lean{ResolvedAngularTiltExposureHeliumTest}{Helium.finite_test}.
 For the first line of \eqref{eq:heliumclocks} use
-\smoothproof{ResolvedAngularTiltExposureHeliumDuration}{Helium.duration}
+\lean{ResolvedAngularTiltExposureHeliumDuration}{Helium.duration}
 and \eqref{eq:clock}. Under \eqref{eq:span},
-\smoothproof{ResolvedAngularTiltExposureHeliumSharp}{Helium.sharp}
+\lean{ResolvedAngularTiltExposureHeliumSharp}{Helium.sharp}
 includes a common lower interval also for component readings.
 
 For the directional extension,
-\smoothproof{ResolvedAngularTiltExposureHeliumAxisSwap}{Axis.swap}
-and \smoothproof{ResolvedAngularTiltExposureHeliumAxisDirection}{Fuel.direction}
+\lean{ResolvedAngularTiltExposureHeliumAxisSwap}{Axis.swap}
+and \lean{ResolvedAngularTiltExposureHeliumAxisDirection}{Fuel.direction}
 give the reflection comparison and sign.
-Use \smoothproof{ResolvedAngularTiltExposureHeliumConeSignal}{Helium.directional}
-and \smoothproof{ResolvedAngularTiltExposureHeliumConeGrowth}{Helium.projected_growth}
+Use \lean{ResolvedAngularTiltExposureHeliumConeSignal}{Helium.directional}
+and \lean{ResolvedAngularTiltExposureHeliumConeGrowth}{Helium.projected_growth}
 on the activated patch. The open observation region is
-\smoothproof{ResolvedAngularTiltExposureHeliumBand}{Helium.band}.
-The patches follow from \smoothproof{ResolvedAngularTiltExposureHeliumCaps}{Helium.caps},
-\smoothproof{ResolvedAngularTiltExposureHeliumCones}{Helium.cones},
-\smoothproof{ResolvedAngularTiltExposureHeliumWarmPatch}{Helium.warm_patch}
-and \smoothproof{ResolvedAngularTiltExposureHeliumBandSign}{Helium.band_sign}.
-In \smoothproof{ResolvedAngularTiltExposureHeliumProjectedSampling}{Helium.projected_sampling}
+\lean{ResolvedAngularTiltExposureHeliumBand}{Helium.band}.
+The patches follow from \lean{ResolvedAngularTiltExposureHeliumCaps}{Helium.caps},
+\lean{ResolvedAngularTiltExposureHeliumCones}{Helium.cones},
+\lean{ResolvedAngularTiltExposureHeliumWarmPatch}{Helium.warm_patch}
+and \lean{ResolvedAngularTiltExposureHeliumBandSign}{Helium.band_sign}.
+In \lean{ResolvedAngularTiltExposureHeliumProjectedSampling}{Helium.projected_sampling}
 the formal proof takes a limit of bounded bilinear forms,
-via \smoothproof{ResolvedAngularTiltExposureHeliumProjectedForm}{Sampling.compact_form}.
+via \lean{ResolvedAngularTiltExposureHeliumProjectedForm}{Sampling.compact_form}.
 It retains the lower bound on $U$ by
-\smoothproof{ResolvedAngularTiltExposureHeliumProjectedLimit}{Sampling.dominates}.
+\lean{ResolvedAngularTiltExposureHeliumProjectedLimit}{Sampling.dominates}.
 For the joint statement see
-\smoothproof{ResolvedAngularTiltExposureStationTimed}{StationFamily.timed}
-and \smoothproof{ResolvedAngularTiltExposureStationTimed}{Timed}.
+\lean{ResolvedAngularTiltExposureStationTimed}{StationFamily.timed}
+and \lean{ResolvedAngularTiltExposureStationTimed}{Timed}.
 The surface limits \eqref{eq:quarticsurface} remain manuscript arguments.
 
 \lead{Use of generative AI.}
@@ -1550,7 +1573,6 @@ Phys. Plasmas \textbf{29} (2022), 062103.
 \bibitem{edition}
 \emph{PlasmaLean}. Reference monograph, edition \edition,
 through \href{https://github.com/siddhartha-gadgil/PlasmaLean/tree/31f279106ef49b34a0edcc6ef3f06da5cc5dd9f0}{\nom{31f27910}}.
-The formal construction used here has the later anchor
-\proofedition.
+The later \proofedition\ supplies the formal results cited here.
 
 \end{thebibliography}

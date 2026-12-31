@@ -75,9 +75,9 @@ bounds in \eqref{eq:lag} against $S_n(t,X)\,\dd X$ gives the
 same bounds for $F_V/S_V$. The production rate can equivalently
 be read as the integral of the calibrated local release power
 density divided by $17589j$.
-See \pulselean{DiagnosticZone}{Diagnostic.zone},
-\pulselean{DiagnosticReadings}{Diagnostic.production_eq}
-and \pulselean{DiagnosticVolumes}{Diagnostic.observe}.
+See \lean{DiagnosticZone}{Diagnostic.zone},
+\lean{DiagnosticReadings}{Diagnostic.production_eq}
+and \lean{DiagnosticVolumes}{Diagnostic.observe}.
 
 \lead{Reading the fast density without a species tag.}
 Let $\mu_{\rm He}=\mu_a+\mu_F$ at each point. For an energy
@@ -97,12 +97,12 @@ Thus $N_{>h}=F_V$ for \emph{every} $100\le h\le1700$.
 More generally one can replace the indicator by any response
 between zero and one that vanishes through $100$ keV and equals
 one on the birth window
-(\taglean{DiagnosticSpectra}{Response.exact}).
+(\lean{DiagnosticSpectra}{Response.exact}).
 For a measurable energy estimate with absolute error at most
 $\Delta$ keV, use a strict threshold $h$ with
 $100+\Delta\le h\le1700-\Delta$. This condition still permits
 $h=900$ when $\Delta=800$
-(\taglean{DiagnosticThreshold}{threshold_response}).
+(\lean{DiagnosticThreshold}{threshold_response}).
 In particular
 \begin{equation}\label{eq:spectral}
  N_{>350}(t,V)-N_{>1500}(t,V)=0 .
@@ -111,7 +111,7 @@ Even if every energy is assigned with an error of at most
 $200$ keV, ash is read at or below $300$ keV and unconverted
 births above $1500$ keV. That particular error cannot change
 either count
-(\taglean{DiagnosticProtected}{Diagnostic.threshold_pair}).
+(\lean{DiagnosticProtected}{Diagnostic.threshold_pair}).
 An initial intermediate component of helium, or
 a spatial kernel overlapping the disturbed layers, need not
 have this property. An initial fast population surviving at
@@ -130,8 +130,8 @@ lies strictly between
  \quad\text{seconds}.
 \]
 This follows by taking the more adverse sign in each factor
-(\taglean{DiagnosticError}{Band.numeric_error}). The instrument
-statement \taglean{DiagnosticInstruments}{Diagnostic.measured}
+(\lean{DiagnosticError}{Band.numeric_error}). The instrument
+statement \lean{DiagnosticInstruments}{Diagnostic.measured}
 allows a different calibrated response at each location and
 includes the clock scaling in Section~\ref{sec:dilute}. The
 relative errors do not cover an additive background.
@@ -188,9 +188,9 @@ suffices and $T(1500,350)>0.454\tau_s$. See
 Figure~\ref{fig:diagnostic}. The same proof gives a lower bound
 $T(h,l)S_V(t)$ for exact counts in $(l,h]$ whenever
 $0<l<h\le1700$ and $T(6100,l)\le t\le10$.
-See \bandlean{DiagnosticDragInterval}{Drag.count_interval},
-\bandlean{DiagnosticDragAbsolute}{Drag.absolute_lower} and
-\bandlean{DiagnosticDragAbsolute}{Drag.absolute_numeric} for the
+See \lean{DiagnosticDragInterval}{Drag.count_interval},
+\lean{DiagnosticDragAbsolute}{Drag.absolute_lower} and
+\lean{DiagnosticDragAbsolute}{Drag.absolute_numeric} for the
 age integral and both bounds on the measured neutron source.
 At dilation $k$ all crossing times acquire the factor $k$.
 
@@ -261,19 +261,19 @@ in each region and the count inequalities add.
 \end{proof}
 
 For conversion see
-\draglean{DiagnosticDragConversion}{Diagnostic.conversion_contrast}.
+\lean{DiagnosticDragConversion}{Diagnostic.conversion_contrast}.
 The bounds for drag
-(\draglean{DiagnosticDragWindows}{Drag.uniform},
-\draglean{DiagnosticDragCounts}{Drag.fixed_mark},
-\draglean{DiagnosticDragMixture}{Drag.mixture},
-\draglean{DiagnosticDragAggregate}{Gap.measured})
+(\lean{DiagnosticDragWindows}{Drag.uniform},
+\lean{DiagnosticDragCounts}{Drag.fixed_mark},
+\lean{DiagnosticDragMixture}{Drag.mixture},
+\lean{DiagnosticDragAggregate}{Gap.measured})
 apply to arbitrary finite positive mixtures of the indicated
 age profiles. For the pulse, at every age the marked weight
 integrates to the physical production rate at $t-u$ almost
 everywhere in $V$. The two energy estimates can depend on age,
 location and mark
-(\pulsecontrast{DiagnosticDragPulse}{Drag.drag_contrast},
-\pulsecontrast{DiagnosticDragPulse}{Drag.ideal_survey}).
+(\lean{DiagnosticDragPulse}{Drag.drag_contrast},
+\lean{DiagnosticDragPulse}{Drag.ideal_survey}).
 Under the dilation in Section~\ref{sec:dilute} use
 $1.10\tau_s\le t/k\le10$ and physical slowing time $k\tau_s$.
 
@@ -342,7 +342,7 @@ is available, by the bound on $L+D$ there. Already
 $(700,1100]$ contributes more than $0.13\tau_s S_V(t)$ for
 common slowing parameters by \eqref{eq:drag}
 and the crossing estimate below
-(\bandproof{DiagnosticBandHard}{BandPass.single_band}).
+(\lean{DiagnosticBandHard}{BandPass.single_band}).
 
 One may restrict the observation to a measurable set of directions
 of solid angle $4\pi f$, $f>0$. In the drag comparison retain
@@ -418,13 +418,13 @@ The unwanted bands require a one-sided error of at least four
 standard deviations. In the desired band every error smaller
 than two standard deviations passes. This proves \eqref{eq:tails}.
 For the measured pulse and a fixed protected volume,
-\bandproof{DiagnosticBandCompare}{BandPass.distinguish}
+\lean{DiagnosticBandCompare}{BandPass.distinguish}
 uses an energy response over all directions at a prescribed
 time, with common $\tau_s,e_c$ in both zones and the
-errors in \bandproof{DiagnosticBandInstrument}{BandPass.Instrument}.
+errors in \lean{DiagnosticBandInstrument}{BandPass.Instrument}.
 The Gaussian case follows by
-\gaussproof{DiagnosticBandTails}{BandPass.normal_two_four} and
-\gaussproof{DiagnosticBandGaussianComparison}{BandPass.gaussian_comparison}.
+\lean{DiagnosticBandTails}{BandPass.normal_two_four} and
+\lean{DiagnosticBandGaussianComparison}{BandPass.gaussian_comparison}.
 Under the dilution of Section~\ref{sec:dilute} multiply
 all times, including the $3$, $4$ and $7$ ms bounds, by $k$.
 The inequalities are specifications for a synthetic response.
@@ -770,12 +770,12 @@ exactly the added loss, leaving $L_c$ and the entire particle
 source unchanged. The allowance $6.929\,j n_*$ is
 $111014.81896986\ {\rm W/m^3}$. The remaining controller power
 density exceeds $16021.76634\ {\rm W/m^3}$
-(\coollean{SpatialDiluteCoolingDevice}{Cooling.allowance}).
+(\lean{SpatialDiluteCoolingDevice}{Cooling.allowance}).
 For any saturated cell at unit activation, writing $\ell_c$ for
 the extra loss in volume units, saturation persists precisely
 when $\ell_c\le C-1$. Reallocation of energy with an arbitrary
 nonnegative exhaust only requires $\ell_c\le C$
-(\coollean{SpatialDiluteCoolingLaw}{Cooling.threshold}). This argument also works with an added
+(\lean{SpatialDiluteCoolingLaw}{Cooling.threshold}). This argument also works with an added
 loss supported in a protected subregion and extended by zero.
 It requires the specified momentum redistribution. Matching an
 energy moment alone would not preserve the electron distribution.
@@ -814,10 +814,10 @@ Put $m=f|B_{\SI}|^2$. For $m\le0.89$ even the original switch
 stays saturated, since
 $0.9(8.81-0.89\cdot8.65)>1$. In particular at $2$ T this
 permits $f\le22.25\%$ through the shared cold replacement law
-(\coollean{SpatialDiluteCoolingMeasured}{Cooling.measured}).
+(\lean{SpatialDiluteCoolingMeasured}{Cooling.measured}).
 For continuous $m\le1.018$ the energy budget still admits
 $H=0$, $X>0.0043$ since $8.81-1.018\cdot8.65=0.0043$
-(\coollean{SpatialDiluteCoolingCyclotron}{Cooling.energy}).
+(\lean{SpatialDiluteCoolingCyclotron}{Cooling.energy}).
 That estimate alone concerns moments. The cold replacement
 assumption is a separate model for the loss, with no derivation
 from a radiation drag operator.
@@ -929,18 +929,18 @@ $1/k^2$, as asserted.
 \end{proof}
 
 This argument gives a physical statement for the measured
-solutions. At $k=1$, \newlean{SpatialDiluteReactionNominal}{ReactionLaw.ten_seconds}
+solutions. At $k=1$, \lean{SpatialDiluteReactionNominal}{ReactionLaw.ten_seconds}
 identifies the actual six weak equations and power densities
 in the vessel. One may use arbitrary smooth momentum tests
 with smooth compactly supported spatial tests, at arbitrary
 endpoints, with iterated integrals over all momenta. At general
 $k$ the identities are
-\newlean{SpatialDiluteReactionLaw}{ReactionLaw.law_eq} and
-\newlean{SpatialDiluteReactionSix}{ReactionLaw.six}.
+\lean{SpatialDiluteReactionLaw}{ReactionLaw.law_eq} and
+\lean{SpatialDiluteReactionSix}{ReactionLaw.six}.
 The support bound removes the test cutoffs.
 The diluted diagnostic holds on a nonempty protected volume.
-See \pulselean{DiagnosticSample}{Diagnostic.core_window} and
-\pulselean{DiagnosticSample}{Diagnostic.shielded_numeric} for
+See \lean{DiagnosticSample}{Diagnostic.core_window} and
+\lean{DiagnosticSample}{Diagnostic.shielded_numeric} for
 the corresponding $k$-fold interval for $2k\le t'\le10k$. The larger physical
 length is $D=k\ell$. The launch magnetic field is now
 $d_0 B_*/a$, where $d_0$ is the unit in \eqref{eq:units} at
@@ -949,7 +949,7 @@ $a d_0$. The launch pressure is divided by $k$ and the volume
 beta is unchanged.
 
 \lead{One stronger but more restricted application.}
-The result \newlean{SpatialDiluteReactionPulse}{Dilute.controlled_six}
+The result \lean{SpatialDiluteReactionPulse}{Dilute.controlled_six}
 can prescribe a positive magnetic ceiling $B_{\max}$ in a protected
 tube and for the vessel root mean square. It chooses the device
 first. After $B_{\max}$ and the fit, every sufficiently large $a$
