@@ -261,6 +261,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
 \newcommand{\jointproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7fcbe51d41032fa633ea431c8debb4b7e0f9771b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\diffproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/0c932a79a7286e7ee598e653ed54112dba0ba9bd/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
+\newcommand{\pairproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3fd193f6ddda852d54fe924e7ff0ab01f9500dee/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
 \newcommand{\travelproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cdc495c14387c2d2b9b64d3ed152698fe500e5f6/PlasmaLean/Design/CircularMovingGraphRelResolvedWall#1.lean}{\nom{#2}}}
 \newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -506,6 +507,11 @@ For convexity and \eqref{eq:neutronlag} see
 \diffproof{PhysicalFastNeutronConvex}{Passage.first_exit},
 \diffproof{PhysicalFastNeutronPrompt}{Passage.prompt}
 and \diffproof{PhysicalFastNeutronHeat}{Passage.energy_release}.
+Pairing opposite momenta gives \eqref{eq:neutronhalf} in
+\pairproof{PhysicalFastNeutronHalf}{Passage.half}.
+The speed ceiling and the exterior reaction estimate give
+\eqref{eq:neutrondelay} in
+\pairproof{PhysicalFastNeutronNestedTime}{Passage.separated_delay}.
 The count and energy estimates in
 \diffproof{PhysicalFastNeutronLeakBound}{Passage.leak_of_readings}
 give Corollary~\ref{cor:leak} via
@@ -794,6 +800,25 @@ for weak stochastic laws and
 \diffproof{PhysicalShiftMeanSquare}{Diffusive.normalized}
 for the per-entry bounds.
 
+For Proposition~\ref{prop:localvisits}, use
+\pairproof{PhysicalShiftLocalMarks}{Shift.local_marks} for the
+probes and \pairproof{PhysicalShiftLocalLower}{Local.lower}
+for the strip volume. The phase comparison in
+\pairproof{PhysicalFastOccupyMass}{Occupy.mass} gives
+\eqref{eq:localoccupy} via
+\pairproof{PhysicalShiftLocalMass}{Local.mass}.
+The endpoint and occupation bound is
+\pairproof{PhysicalShiftBound}{Shift.spatial_bound}.
+For the curvature estimate and the excursion error see
+\pairproof{TouchInequality}{Touch.force} and
+\pairproof{PhysicalShiftOrder}{Local.lower_visits}.
+The local result in
+\pairproof{PhysicalShiftOrderUniform}{Shift.local_uniform}
+gives the two torus estimates in
+\pairproof{PhysicalShiftMarkOrder}{Shift.mark_order} and
+\pairproof{PhysicalShiftSharpVisits}{Shift.sharp_visits}
+on a common pulse.
+
 For \eqref{eq:walltail}, the radial inequality in
 \reachproof{ResolvedWallTailHigh}{WallTail.high_le}
 charges excess at entry separately.
@@ -970,6 +995,20 @@ For the improvements see
 \diffproof{PhysicalFastWaveJetColdClock}{Release.cold_clock},
 \diffproof{PhysicalFastWaveJetBrightClock}{Release.bright_clock} and
 \diffproof{PhysicalFastWaveJetBrightTotal}{Release.high_total}.
+
+Proposition~\ref{prop:pairlaw} uses the corrected stress estimate
+\pairproof{PhysicalFastWaveJetRimMargin}{Strip.normal_margin}
+to obtain one separating functional in
+\pairproof{PhysicalFastWaveJetRimSeparate}{Strip.separate}. Compactness in both
+exposures gives \eqref{eq:pairfloor} in
+\pairproof{PhysicalFastWaveJetRimPrices}{Release.extended_prices}.
+See \pairproof{PhysicalFastWaveJetRimRelative}{Release.wavePair_relative}
+for the field and
+\pairproof{PhysicalFastWaveJetRimLaw}{Release.wavePair_law}
+for \eqref{eq:pairlaw}. The estimates for a fitted factor
+and for sufficiently strong readings are
+\pairproof{PhysicalFastWaveJetRimDuration}{Release.wavePair_upper}
+and \pairproof{PhysicalFastWaveJetRimWindows}{Release.wavePair_bright}.
 
 \lead{One smooth launch.}
 For Theorem~\ref{thm:matched},

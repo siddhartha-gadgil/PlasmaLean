@@ -1419,6 +1419,44 @@ rates per cubic metre are $n_*\theta R$ and
 $n_*\theta(QR+L_K-Y_{\rm birth})$, in particles and keV per
 second respectively.
 
+\lead{A half-diameter test and a lower flight time.}
+Two complementary refinements apply at the high charged rates
+of Theorem~\ref{thm:fixedlimit} with $\alpha_n=0$.
+For any continuous even $q$ nonnegative on the birth band
+$\mathcal P_n=\{110000<|p|<215000\}$,
+\begin{equation}\label{eq:neutronhalf}
+ B_q(t-3.227D/c_0)
+ \le 2 O_q(t)+C\xi n_* c_0^3
+          \left(|U/c_0|\int_{\mathcal P_n} q^2\,\dd p\right)^{1/2}.
+\end{equation}
+Indeed pair momenta $p,-p$ at each internal birth in the
+radial prediction. After $3.227D/c_0$ seconds the two
+positions are more than $D$ metres apart, so at least one
+is outside $U$. The two weights agree by symmetry of the
+source and the test. Integrate over these earlier births,
+then use the same Cauchy--Schwarz estimate as for
+\eqref{eq:neutronpass} to restore the actual birth law.
+Thus half the flight time in \eqref{eq:neutronlag} suffices
+for half the earlier signal up to an additive error.
+
+Now assume the common bounds and measurable collar of
+Corollary~\ref{cor:fixedyield}. Let $V$ be a measurable
+set containing $\ell O\cup\ell\mathcal G$.
+Suppose $\dist(V,U^c)\ge 0.184 c_0 b$, $b\ge0$ seconds.
+For each $\nu>0$, at sufficiently high charged rates one has
+simultaneously for all these receivers, gaps and times
+\begin{equation}\label{eq:neutrondelay}
+ O_1(t)\le \mathcal N_{\R^3}((t-b)_+)+\nu t,\qquad
+ 11489\,O_1(t)\le O_{K_n}(t)\le16290\,O_1(t).
+\end{equation}
+A birth in $V$ cannot reach the exterior in less than $b$.
+The radial prediction vanishes outside $V$, so comparison
+of the instantaneous event rates off the collar gives
+at most $\nu t$ births there, with $\nu$ in particles per
+second. Use the energy support for the second estimate.
+In particular an early signal can come from reactions in the
+gap. There is no exact quiet interval asserted here.
+
 \begin{corollary}[A conditional escape fraction]\label{cor:leak}
 Assume $\alpha_n=0$, $N_0>0$ and the preparation in
 Corollary~\ref{cor:fixedyield}. Take the five charged rates
@@ -2829,6 +2867,133 @@ The estimate involves neither the number of traversals nor
 absorption at the surface. It requires no persistence of a
 magnetic surface during the pulse.
 
+\begin{proposition}[First visits at fixed size]\label{prop:localvisits}
+Choose the reference collar $\mathcal G$ within a sufficiently
+small neighbourhood of the two pressure interfaces. Fix the
+preparation of Theorem~\ref{thm:fixedlimit} with the common
+bounds for both burns and a fixed field ceiling. For either marked
+torus $U$ at its launch position, put
+$M_i(U)=\mathsf P_i(\text{ever in }U)$.
+There are $a,A,H>0$ such that for any one thermal
+species $i\in\mathcal I_h$ and all sufficiently small $s>0$, whenever
+\[
+ \alpha_i=s^{-2},\qquad
+ \alpha_j\ge H/s\quad(j\in\mathcal I_c),\qquad \alpha_n\ge0 ,
+\]
+every such solution and every realization of the four
+thermal laws satisfy
+\begin{equation}\label{eq:localvisits}
+ a s\le M_i(U)\le A s .
+\end{equation}
+These are counts of distinct active records, including
+thermal helium born during the pulse.
+
+In particular, under the tests of Corollary~\ref{cor:shift}
+there is $H_1\ge1$ such that for $0<\xi\le1$ and all five
+charged rates at least $(H_1/\xi)^2$, the same pulse with gain,
+reserve and the estimates of Proposition~\ref{prop:ends}
+below gives \eqref{eq:localvisits} on both tori whenever
+\[
+ \xi^2/H_1\le s=\alpha_i^{-1/2}\le\xi/H_1 .
+\]
+Equal large charged rates are one example. Neither continued
+magnetic tangency nor causal separation is assumed.
+\end{proposition}
+\begin{proof}
+Use metres for position. The single-species proof of
+\eqref{eq:cohort} uses only its own rate once the support
+and field bounds are fixed. With $\lambda=4$ it therefore
+works with $\xi=C s$ for a fixed $C$. The layer summation
+giving \eqref{eq:skin} yields the upper bound. For every
+fixed $\sigma>0$, entry excursions of size at least $\sigma$
+have mass $O(s^2)$ by taking $d=\sigma/2$, $r=1$ in
+\eqref{eq:cohort} and using $\e^{-2/\xi^2}\le\xi^2$.
+
+Fix $X_0\in U$ in the unchanged gas and take a defining
+function $\phi$ with nonzero gradient there and a smooth cutoff
+$0\le\zeta\le1$ equal to one near $X_0$.
+Use smooth compact extensions with all zeros of $\phi$
+within $2\sigma$ of $\supp\zeta$ belonging to $U$, for
+some $\sigma>0$. This is possible on both analytic tori
+since their union is compactly contained in the inner cell.
+Choose the support inside a regular level chart. For small $\delta>0$,
+\[
+ |\supp\zeta\cap\{|\phi|\le\delta\}|\le C\delta,\qquad
+ |V\cap\{|\phi|\le\delta/8\}|\ge c\delta
+\]
+on any fixed small ball $V$ about $X_0$ where $\zeta=1$,
+by bounded Jacobians in both directions.
+
+Put $n=\nabla\phi(X_0)$. Choose a momentum band $B$ in the
+cap with $|p|,|p\cdot n|\ge\kappa>0$. On $1\le t\le10$
+each reference population has mass at least $0.0009$ in
+normalized units. For ash use the burn floor and subtract
+at most $0.00652/3$ still fast. The density cap permits
+$\kappa$ so small that discarding the omitted momenta costs
+at most $0.0004$. Shrink $V$ so
+$|p\cdot\nabla\phi|\ge\kappa/2$ there for $p\in B$.
+For $A_\delta=V\cap\{|\phi|\le\delta/8\}$ and
+$T_\delta=[1,10]\times A_\delta\times B$ this gives
+\begin{equation}\label{eq:localoccupy}
+ \mathcal O_i(T_\delta)\ge c'\delta
+ \qquad\text{if all charged rates are at least }H'/\delta .
+\end{equation}
+Indeed \eqref{eq:fixedlimit} at accuracy parameter
+$\rho\sqrt\delta$ costs $O(\rho\sqrt{\delta|A_\delta|})$
+by Cauchy--Schwarz. Choose $\rho>0$ small before $H'$.
+
+To turn occupation into first visits use the corrected
+observable $u$ of Proposition~\ref{prop:wall} for $\phi$
+with regularization parameter $s^2$. Write $\mathcal L$
+for the generator of the active record. On its occupied cap
+\[
+ |u-\phi|+|\mathcal L u|\le Cs^2,\qquad
+ 0\le (u-\phi)V_i\cdot\nabla\phi\le Cs^2.
+\]
+The product is at least $c''s^2$ on $T_\delta$ by its
+explicit positive factor times $(p\cdot\nabla\phi)^2$.
+Choose a smooth compactly supported function $b$ vanishing
+on $(-\infty,-1/4]$, convex on $(-\infty,0]$, with
+$b''$ bounded below by a positive constant on $[-1/8,1/8]$.
+Use $\exp(-1/(z+1/4))$ above $-1/4$, cut off beyond $1$.
+On records entering at $\phi\le0$ test by
+\[
+ \zeta\left[\delta b(\phi/\delta)+b'(\phi/\delta)(u-\phi)\right].
+\]
+Use the reflected height for the other records.
+This split is known at entry. For $s^2\le\delta$ the
+observable and all drift terms except
+\[
+ \delta^{-1}\zeta b''(\phi/\delta)(u-\phi)V_i\cdot\nabla\phi
+\]
+are $O(\delta)$ by the product rule. The displayed term
+is at least $c s^2/\delta$ on $T_\delta$.
+
+On the entry side the test vanishes off the strip
+$|\phi|\le\delta$ in $\supp\zeta$ and the displayed term
+is nonnegative. The spatial densities of entry, termination
+and occupation are bounded. For termination add the final
+stock to the removals, whose density in phase space is bounded
+by a fixed multiple of $f_i$ by Section~\ref{sec:compact}.
+Hence the endpoint and drift errors here total $O(\delta^2)$.
+Any record seen on the opposite side within $\supp\zeta$
+has either visited $U$ or made an excursion of size $\sigma$,
+by continuity and the buffer at the zeros.
+There the additional cost per record is at most
+$C(\delta+s^2/\delta)$ including both endpoints and at most
+ten seconds of drift. The expected generator identity gives
+\[
+ c\frac{s^2}{\delta}\mathcal O_i(T_\delta)
+ \le C\delta^2+C(\delta+s^2/\delta)\big(M_i(U)+O(s^2)\big).
+\]
+Set $\delta=\gamma s$ with $\gamma>0$ sufficiently small
+to absorb the first term by \eqref{eq:localoccupy}, and take
+$H\ge H'/\gamma$. This proves the lower bound. For the
+joint assertion choose $H_1\ge H$ large enough so $1/H_1$
+is in this regime and the previous thresholds are met.
+Then $(H_1/\xi)^2\ge H/s$ throughout the indicated range.
+\end{proof}
+
 \begin{proposition}[Mean square displacement]\label{prop:ends}
 Under the hypotheses of Corollary~\ref{cor:shift}, increase
 the minimum admissible $L$ and $H$ if needed. For the same pulse and every choice of the
@@ -3477,23 +3642,90 @@ in \eqref{eq:responseclock} account for the age of a newly
 created current.
 
 \lead{Detection at a fixed preparation.}
-Put $M=\max(R_*,\alpha_T,\alpha_F)$. By continuity of $Z$,
-as $Mt\to0$ we have uniformly
-\begin{equation}\label{eq:jetshift}
- \frac{\Delta U(t)-t(D(t),0)}{t^2}
-    =-\tfrac12(J_{\rm reg},0)+o_{L^2_x}(1).
+A constant fourth-order coefficient can lose accuracy as
+soon as tritium or fast helium relaxes. We can instead
+keep these two exposures in the prediction and linearize
+only the two launch dipoles. Put
+\[
+ J_{\rm pair}(u,v)=\alpha_D S_D+\alpha_e S_e+2Z(u,v),
+ \qquad H_{\mathcal P}(u,v)=
+ \frac{P_* c_0^3}{8}\|\mathcal P J_{\rm pair}(u,v)\|_2^2.
+\]
+At $(0,0)$ we recover $J_1$ and the usual coefficient.
+Take $\mathcal P$ to be the identity for total energy, or
+$J\mapsto\ind_D e\cdot J$ for a unit direction $e$ and a
+measurable window $D$. Fix a band
+$D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$.
+
+\begin{proposition}\label{prop:pairlaw}
+At a fixed matched preparation in Theorem~\ref{thm:fixedlimit},
+for any $0<\epsilon<1$ there are $c,C>0$ such that for all
+nonnegative rates admitting the stated approximations,
+total energy and every component on every $D\supset D_0$
+satisfy
+\begin{equation}\label{eq:pairlaw}
+ \left|Y(t)-H(t)t^4\right|\le\epsilon H(t)t^4,\qquad
+ H(t)=H_{\mathcal P}(\alpha_Tt,\alpha_Ft),\qquad
+ 0<t\le c/R_* .
 \end{equation}
-The exposures of thermal helium and neutrons can be arbitrary.
+The same is true with $H(t)$ replaced by $H(0)$ through
+$c/\max(R_*,\alpha_T,\alpha_F)$. On a sufficiently dilute
+band, $D_0\subset D\subset\{0<\Theta_{\pa O}\le\delta_0\}$,
+the constant prediction works through $c/\max(R_*,\alpha_T)$.
+For either prediction, even multiplied by any fixed fitted
+factor, accuracy throughout $(0,T]$, $T\le10$, requires
+\begin{equation}\label{eq:jetwindow}
+ T\le\frac C{R_*}\quad\text{for total energy},\qquad
+ T\le\frac C{1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D_0)}}
+       \quad\text{for direction }e .
+\end{equation}
+These estimates allow arbitrary thermal helium and neutron
+rates. Existence at fixed size is guaranteed for sufficiently
+high charged rates. No evolution at zero rates is needed
+to evaluate the formula.
+\end{proposition}
 
-Fix a relative tolerance $0<\epsilon<1$ and a band
-$D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$. A common $c>0$
-gives quartic accuracy through $c/M$ for total electric
-energy and every component on every measurable window $D$
-containing $D_0$, without a bound on $R$. For total energy
-use $\bar D_i(u)/u\to-S_i/2$ from \eqref{eq:currentslope},
-hence $\|-2E(t)/t^2-J_1\|_2=o(R_*)$ as $Mt\to0$.
+\begin{proof}
+First, the bounds of Proposition~\ref{prop:quarticgap}
+extend to the entire square $0\le u,v\le\infty$,
+\begin{equation}\label{eq:pairfloor}
+ H_{\rm total}(u,v)\ge mR_*^2,\qquad
+ H_{\mathcal P}(u,v)\ge
+ m\big(1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D_0)}\big)^2
+\end{equation}
+for a common $m>0$. Indeed $J_{\rm pair}$ is the average
+over $0<r<s<1$ of
+$A_k(s-r)G(k_T r)+\alpha_D S_D+\alpha_e S_e$
+with $k_T=u$, $k_F=v$ and the other exposures zero.
+In the dilute cap used for \eqref{eq:vacuumstress} the
+gate is closed. Only the tritium term in $\mathcal Q$
+changes, to
+\[
+ \int v_T\otimes v_T\,
+ \e^{-2u(s-r)/|p|^3} f_T^{(ur)}\,\dd p ,
+\]
+where the superscript denotes quadrupole damping.
+The magnetic contribution vanishes by parity and the
+spatial derivative commutes with the radial weight.
+The damped density is bounded by the sum of its launch
+value and angular mean. Since $H_T\ge10^6$ and
+$\operatorname{tr}\Pi=3P$, each of the old and new tritium
+terms has norm at most $6\cdot10^{-6}P$. Thus the margin
+$0.00003P$ remains at least $0.000018P\ge0.00025\Theta$.
+The row bounds are uniform in the integration times and exposures.
 
-For a component we need the stronger estimate
+The same supporting-plane test $J\mapsto\int\phi h\,e\cdot J$
+therefore has a common positive lower bound on every integrand,
+and hence on the average. As before this bounds the projected
+norm below on $D_0$. The norm of $Z$ is uniformly bounded,
+so the comparison with the two aligned angular terms in
+Proposition~\ref{prop:quarticgap} gives \eqref{eq:pairfloor},
+using one direction with nonzero slope for the total.
+
+Next, as $R_*t\to0$, use \eqref{eq:pairshift} and
+$\bar D_i(u)/u\to-S_i/2$ to approximate $-2E(t)/t^2$
+by $J_{\rm pair}(\alpha_Tt,\alpha_Ft)$ within $o(R_*)$
+in $L^2$. For a component we need the stronger estimate
 \[
  \|e\cdot(\bar D_i(u)/u+S_i/2)\|_{L^2(D)}
        \le o(1)\|e\cdot S_i\|_{L^2(D)}\qquad(u\downarrow0)
@@ -3511,72 +3743,56 @@ and the slope factor is strictly positive in magnitude.
 Outside the gas both projections vanish. The two projected
 slopes have nonnegative product. Thus the summed error is
 $o(1)$ times the norm of the projected angular part of $J_1$.
-This norm is at most $\|e\cdot J_1\|_{L^2(D)}+\|J_{\rm reg}\|_2$.
-Now use the uniform positive floors in
-Proposition~\ref{prop:quarticgap} to absorb the bounded term
-and the $o(1)$ in \eqref{eq:jetshift}.
-
-Conversely, let $Y(t)$ denote such an energy and suppose
-$|Y(t)-h t^4|\le\epsilon h t^4$ on $(0,T]$, $T\le10$,
-even with a newly fitted coefficient $h$. For arbitrary $R$,
-\begin{equation}\label{eq:jetwindow}
- T\le\frac C{R_*}\quad\text{for total energy},\qquad
- T\le\frac C{1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D_0)}}
-       \quad\text{for direction }e .
+This norm is at most $\|\mathcal P J_{\rm pair}\|_2+2\|Z\|_2$.
+By \eqref{eq:pairfloor} the resulting error is
+$o(\|\mathcal P J_{\rm pair}\|_2)$, proving \eqref{eq:pairlaw}
+after squaring. By continuity of $Z$, as
+$\max(R_*,\alpha_T,\alpha_F)t\to0$,
+\begin{equation}\label{eq:jetshift}
+ \frac{\Delta U(t)-t(D(t),0)}{t^2}
+    =-\tfrac12(J_{\rm reg},0)+o_{L^2_x}(1).
 \end{equation}
-Letting $t\downarrow0$ bounds $h$ below by the actual
-coefficient divided by $1+\epsilon$. At $T$ use
-$(1-\epsilon)h T^4\le Y(T)\le C'T^2$
-from \eqref{eq:quadraticfield} and the strengthened
-directional floor. All these assertions concern rates for
-which a solution with the stated approximation exists.
-The fixed-size theorem guarantees this at high charged
-rates. Evaluating the affine coefficient at zero requires
-no solution at zero rates.
+Thus $H(0)$ works on the shorter interval. In the dilute
+band $h_F^0=0$, so $Z(0,v)=Z(0,0)$ there for all $v$.
+Use uniform continuity on the compact square to drop
+the $\alpha_F$ restriction on this band.
 
-There are two improvements at fixed size. First, for a
-sufficiently small $\delta_0>0$, suppose
-$D_0\subset D\subset\{0<\Theta_{\pa O}\le\delta_0\}$.
-The gate is closed there at launch, so $h_F^0=0$ on $D$.
-Thus $Z(0,v)=Z(0,0)$ there for every $0\le v\le\infty$.
-By continuity on the compact exposure square, after
-restriction to $D$ the error in \eqref{eq:jetshift} is
-$o(1)$ already as $\max(R_*,\alpha_T)t\to0$. The guaranteed
-interval extends to $c/\max(R_*,\alpha_T)$ for these components.
+Finally, let the fitted multiplier be $z$. Taking
+$t\downarrow0$ gives $z\ge1/(1+\epsilon)$. At $T$ use
+$(1-\epsilon)zH(T)T^4\le Y(T)\le C'T^2$
+from \eqref{eq:quadraticfield} and \eqref{eq:pairfloor},
+or use $H(0)$ in the same argument.
+\end{proof}
 
-Second, let $P$ be restriction to a measurable window and
-projection onto a unit direction, or the identity. When
-$A=\|PJ_1\|_2$ exceeds a threshold depending on the launch
-and tolerance, the true coefficient works up to $c/R_*$
-and any fit on an initial interval requires $T\le C/R_*$.
-The lower constant can depend on the window but is common
-to all windows containing $D_0$. The upper constant is
-independent of the window. This covers total energy at
-all sufficiently large $R$.
+\lead{A strong signal on a fixed window.}
+For any measurable $D$, even one missing the band,
+suppose $A=\|\mathcal P J_1\|_2$ exceeds a threshold
+depending only on the launch and tolerance.
+Then both predictions work up to $c/R_*$ and every fit
+as above requires $T\le C/R_*$. The lower constant may
+depend on $D$ but is common to all $D\supset D_0$.
+The upper constant is independent of $D$.
 
-Indeed let $B$ be the remainder constant in
-\eqref{eq:quadraticfield}. The projected error in replacing
-$-2E(t)/t^2$ by $J_1$ on $0<t\le c/R_*$ is at most
+Indeed the two predicted field amplitudes differ in norm
+by at most $2\sup\|Z\|_2+\|J_{\rm reg}\|_2$. For the constant
+prediction the projected field error up to $c/R_*$ is at most
 \[
  2B+\|J_{\rm reg}\|_2+o_{c\downarrow0}(1)
-                              (A+\|J_{\rm reg}\|_2).
+                              (A+\|J_{\rm reg}\|_2)
 \]
-For the dipole term use the projected secant argument above
-on the whole fixed window if no rim is required. Take
-$A$ large and then $c$ small. Conversely put
-$u=\sqrt{(1-\epsilon)/(1+\epsilon)}$.
-The fit at zero and $T$, and the alignment of the deficits
-with $J_0$, give
+by \eqref{eq:quadraticfield} with remainder constant $B$
+and the secant argument on the fixed window. Take $A$
+large and then $c$ small. Conversely both predicted norms
+are at least $A/2$. With $u=\sqrt{(1-\epsilon)/(1+\epsilon)}$
+the fit and dipole alignment give
 \[
- TuA\le2(TB+\|PJ_0\|_2),\qquad
- mR\|PJ_0\|_2\le A+\|J_{\rm reg}\|_2 .
+ TuA/2\le2(TB+\|\mathcal P J_0\|_2),\qquad
+ mR\|\mathcal P J_0\|_2\le A+\|J_{\rm reg}\|_2 .
 \]
-For the second inequality the two launch dipoles carry
-nonnegative shares of $J_0$, each a uniformly positive
-fraction in the gas by \eqref{eq:momentansatz}. The
-loss multiplier $2/|p|^3$ is at least $2/L^3$. Hence $m>0$
-is uniform. For $A\ge\max(4B/u,1+\|J_{\rm reg}\|_2)$
-we obtain $TR\le8/(mu)$ and use $T\le10$.
+For the second inequality each dipole carries a uniformly
+positive share of $J_0$ by \eqref{eq:momentansatz}, and
+$2/|p|^3\ge2/L^3$. For $A\ge\max(8B/u,1+\|J_{\rm reg}\|_2)$
+we obtain $TR\le16/(mu)$ and use $T\le10$.
 
 \lead{The large device with all rates available.}
 We return to the single launch of Theorem~\ref{thm:matched}
@@ -4005,46 +4221,13 @@ the result holds even without \eqref{eq:span}.
 For $R\to\infty$ use \eqref{eq:crossover} and \eqref{eq:spectrum}.
 For bounded $R$ take limits of $\alpha_D,\alpha_e$, the unit
 direction and the exposures in $[0,\infty]^6$ along a subsequence.
-Then $k_D=k_e=0$ and
-\[
- J_{\rm app}\longrightarrow 2Z_k(1)+J_{\rm a},\qquad
- J_{\rm a}=a_D S_D+a_e S_e
-\]
-with $a_D,a_e$ the two rate limits. It suffices to rule out
-a vanishing projected limit on the rim itself.
-
-In the dilute cap of Proposition~\ref{prop:quarticgap} use
-the same test for \emph{every} integrand
-$A_k(s-u)G(k_Tu)+J_{\rm a}$, $0<u<s<1$.
-The gate is closed there. Only the tritium term in
-$\mathcal Q$ changes. Its new value is
-\[
- \int v_T\otimes v_T\,
- \e^{-2k_T(s-u)/|p|^3} f_T^{(k_Tu)}\,\dd p ,
-\]
-where the superscript denotes the quadrupole damping used in
-$G$. Indeed the magnetic contribution vanishes for tritium by
-parity and the spatial derivative commutes with the radial
-weight. Denote the resulting tensor by $\widetilde{\mathcal Q}$.
-The damped tritium density lies between zero and the sum of
-its launch density and angular mean. Since $H_T\ge10^6$ and
-$\operatorname{tr}\Pi=3P$, each of the old and new tritium
-terms has norm at most $6\cdot10^{-6}P$. Thus
-\eqref{eq:vacuumstress} holds for $\widetilde{\mathcal Q}$ with
-$a=0.00025$, using $P\ge14.4\Theta$ and
-$e\cdot(\widetilde{\mathcal Q}-Z_B\Pi)e\ge0.000018P$.
-The row bounds are uniform in both times and all exposures.
-
-Consequently the supporting plane proof with the weights
-for $a_D,a_e$ gives a single functional
-$J\mapsto\int\phi h\,e\cdot J$ supported on the rim up to
-vacuum, strictly positive on every such integrand. It is
-positive on their average $2Z_k(1)+J_{\rm a}$ as well.
-This contradicts convergence to zero in the projected norm.
-Hence $\|QJ_{\rm app}\|_2$ has a uniform positive lower bound
-when $R$ is bounded. Equation~\eqref{eq:spectrum} now gives the
-claim, since $t^4 M^2$ is comparable to the stated scale for
-$0<t\le1$.
+Then $k_D=k_e=0$ at the limit, so the ash and neutron
+exposures drop out. The limit of $J_{\rm app}$ is
+$J_{\rm pair}(k_T,k_F)$ with the limiting dipole rates.
+By \eqref{eq:pairfloor} it has nonzero projection on the rim.
+This gives a uniform positive lower bound on
+$\|QJ_{\rm app}\|_2$ for bounded $R$. Use \eqref{eq:spectrum}
+and comparability of $t^4 M^2$ with the stated scale.
 \end{proof}
 
 \lead{When does a reading first reach a given level?}
