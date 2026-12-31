@@ -1683,6 +1683,7 @@ import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCells
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPaper
 import PlasmaLean.Design.CircularMovingGraphAuditOrderR3
 import PlasmaLean.Design.CircularMovingGraphAuditNewtonScaled
+import PlasmaLean.Design.CircularMovingGraphAuditNewtonIterate
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8346,3 +8347,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Annulus.correction
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Data.scaled_step
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.improve_at
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.iterate
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Plan.limit
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Plan.run
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.plan
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Plan.quadratic
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.NewtonAudit.Plan.change
