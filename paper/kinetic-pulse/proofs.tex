@@ -258,6 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both preparations have formal ten-second solutions, absorbed
@@ -572,6 +573,21 @@ For its application see
 \smoothproof{ResolvedVariableRapidFaces}{Rapid.pressure_faces}
 and \smoothproof{ResolvedFleetFaces}{Removal.face_prices}.
 
+For targets at a gap, \reachproof{ResolvedWallPhysicalReadings}{WallPhysical.simultaneous}
+gives one all-space system and four thermal laws on a ball
+containing the support. The physical cells are unchanged.
+See \reachproof{ResolvedWallBirthLaw}{WallBirth.inheritance} for the
+positive source bound, \reachproof{ResolvedWallPhysicalBudget}{Global.budget}
+for the constants, \reachproof{ResolvedWallDiffusionContact}{WallDiffusion.contact}
+for the two tests and \reachproof{ResolvedWallPhysicalPrice}{Global.arrivals}
+for \eqref{eq:wall}. The independent radial bound
+\reachproof{ResolvedWallTailHigh}{WallTail.high_le} charges any
+excess at entry separately. The entry support in
+\reachproof{ResolvedWallTailMeasured}{WallTail.measured}
+gives \eqref{eq:walltail}. See also
+\reachproof{ResolvedWallTailHigh}{WallTail.high_energy}
+for the density bound.
+
 For the lower bound use
 \smoothproof{ResolvedPassagePatchSurfaces}{Passage.surfaces}
 and \smoothproof{ResolvedPassageSliceLower}{Passage.slice_lower}.
@@ -806,6 +822,26 @@ giving both time bounds. The extension with only a coefficient
 floor uses \smoothproof{ResolvedRelaxationConvexCurve}{Relaxation.curve_convex},
 \smoothproof{ResolvedRelaxationMargins}{Relaxation.margins}
 and \smoothproof{ResolvedRelaxationCoefficientHorizons}{Relaxation.coefficient_horizons}.\par\endgroup
+
+For Corollary~\ref{cor:refit}, see
+\reachproof{ResolvedAngularTiltRefitRange}{Valid.optimal},
+\reachproof{ResolvedAngularTiltRefitTerminal}{Record.identified},
+\reachproof{ResolvedAngularTiltRefitAll}{Refit.all}
+and \reachproof{ResolvedAngularTiltRefitAll}{Refit.cold}.
+The uniform comparison of both durations is in
+\reachproof{ResolvedAngularTiltRefitCoefficient}{Refit.coefficients}.
+The strict gain in exposure follows from
+\reachproof{ResolvedAngularTiltRefitGain}{Refit.relative_gain},
+and the finite-rate claim with exact terminal reading is
+\reachproof{ResolvedAngularTiltRefitImprovement}{Refit.improvement}.
+For the joint choice see
+\reachproof{ResolvedWallPhysicalRealized}{WallPhysical.realized}
+and \reachproof{ResolvedWallPhysicalJoint}{Installed.joint}.
+The target and sensor conclusions are
+\reachproof{ResolvedWallPhysicalObserved}{WallPhysical.Observed}
+and \reachproof{ResolvedWallPhysicalReadout}{WallPhysical.Readings}.
+See \reachproof{ResolvedWallPhysicalObserved}{Observed.small}
+for the explicit arrival threshold.
 
 For \eqref{eq:clock}, the formal proof at small $R_*$
 uses a rescaled limit at the time in question.

@@ -865,7 +865,9 @@ An electron reset can start a new history. Rates here are taken
 after local cancellation, so there is no count of every
 microscopic reset. Active paths at each time have the measured
 phase distribution. We use a single law
-per species for all the tests below. All positions and fields
+per species for the tori, balls and pressure faces. We specify
+the observation domain separately for targets at a gap from the
+plasma. All positions and fields
 in this subsection are in SI units.
 
 \lead{Exit counts and carried energy.}
@@ -1758,6 +1760,155 @@ isotropic collar and is asserted only on the marks.
 The pressure surfaces are fixed observation sets.
 Tangency of the evolving field there is unnecessary.
 
+\lead{Targets separated from the launch.}
+The marked tori lie \emph{in} the initial plasma. For a
+target beyond the plasma a different estimate applies, even
+when the gap is much less than $10c_0$ metres. It needs no
+regularity or tangency of a magnetic field at the target.
+
+Use the same pulse with smooth launch data, taking the thermal path laws on
+a ball containing the full support throughout the pulse.
+These laws use the all-space fields and the same phase
+densities and sources as the vessel readings. Indeed take
+the support ball from finite propagation with a further
+metre of clearance. All momentum tests vanish against the
+phase and source near its boundary. The path construction
+of Section~\ref{sec:proofs} applies there, with no boundary
+law at a target.
+
+Let $A_0$ be the closure of the launch gas in metres,
+$A_0=\{X:\dist(X,\ell O)\le c_0w\}$, and
+$U$ any set at distance at least $d>0$ from $A_0$.
+As before $\mathcal O_i$ denotes active phase occupation.
+Write $N_i$ for an upper
+bound on the number of entries, initial and later, and $F_i$
+for an upper bound on
+$\int |Q_i(E_{\SI}+V_i\times B_{\SI})|\,\dd\mathcal O_i$.
+Choose $K_b$ so that $\int(\cC_i)_+\,\dd p\le K_b n_e$
+for each thermal species. Put $b_j=8^j\|D^jK\|_{L^1}$
+for $j=1,2$, with $K$ the unit smoothing kernel and operator
+norms on derivatives.
+
+\begin{proposition}\label{prop:wall}
+For $\alpha_i,\alpha_e>0$, with $L$ the common momentum cap,
+\begin{align}
+ \mathsf P_i^*(\text{ever in }U)
+ &\le \frac{C_i(d)}{\alpha_i}
+       +10K_b\frac{C_e(d)}{\alpha_e},\label{eq:wall}\\
+ C_i(d)&=\frac{c_0}{2}
+ \left[\left(\frac{16L^3b_1}{d}
+             +\frac{10c_0L^3b_2}{d^2}\right)N_i
+             +\frac{5L^2b_1}{d}F_i\right].\notag
+\end{align}
+For each fixed launch the constants may be chosen before
+all six rates. The estimate holds simultaneously for all
+$d,U$ on the same four laws.
+\end{proposition}
+
+\begin{proof}
+For the entry estimate let $N$ be the initial electron count.
+By \eqref{eq:activation} an active source requires $n_e>0.6$
+and $n_c<4$ in normalized units. Let $r$ bound the normalized
+event rate and let $\lambda$ dominate the loss coefficients
+as in Section~\ref{sec:compact}. The signed number source
+is at most $r+15$ by \eqref{eq:source}, since
+$J_a\le3n_F\le12$ when active. As
+$(\cC_i)_+\le\cC_i+\lambda f_i$, take
+$K_b=(r+15+4\lambda)/0.6$. The electron number
+source integrates to zero at each position. Hence we may use
+\[
+ N_i=(s_i+10K_b)N,\qquad
+ (s_D,s_T,s_e,s_a)=(1/2,1/2,1,0).
+\]
+In particular $\mathcal O_i$ has mass at most $10N_i$.
+With $n_{\max}$ a physical density bound from the phase and
+momentum caps, Cauchy--Schwarz gives the choices
+\[
+ F_i=|Q_i|\sqrt{2\mathcal B}\sqrt{10n_{\max}N_i},\qquad
+ \mathcal B=20 E_u^2 c_0^3\cE^B(0).
+\]
+Here $\mathcal B$ bounds the spacetime integral of
+$|E_{\SI}|^2+c_0^2|B_{\SI}|^2$ by \eqref{eq:energy}, including
+the winding field and counting particle rest energy at launch.
+
+Take two spatial tests $\psi,\chi$ by convolving the indicators
+of the exteriors of the $d/4$ and $11d/16$ neighbourhoods of
+$A_0$ with $K_{d/8}$. Thus $0\le\chi\le\psi\le1$, both
+vanish on $A_0$, $\chi=1$ on $U$ and their derivative bounds
+are $b_j/d^j$. For either test $g$ use the corrected observable
+\[
+ g(X)+\frac{c_0}{2\alpha_i}
+ \zeta_L(p)\frac{|p|^4}{\sqrt{a^2+|p|^2}\,H_i(p)}\,
+ p\cdot\nabla g(X),\qquad a>0 ,
+\]
+with a smooth radial cutoff equal to one near $|p|\le L$
+and zero for $|p|\ge2L$. The angular generator on the
+correction cancels $V_i\cdot\nabla g$ up to
+$a c_0b_1/(m_i d)$ on the occupied set, since
+$\Delta_\omega p=-2p$. Before multiplication by $c_0/(2\alpha_i)$
+the correction costs at most $(2L)^3b_1/d$ at each endpoint.
+On $|p|\le L$ its streaming derivative costs at most
+$c_0 L^3 b_2/d^2$ and its momentum derivative at most
+$5L^2b_1/d$. For the latter, each factor
+$|p|^2/\sqrt{b^2+|p|^2}$ is bounded by $|p|$ with derivative
+norm at most two.
+
+Stop at the first time $\chi=1$ or at termination. The
+expected stopped value of $\chi$ dominates the arrival count.
+Subtract the entry value, use the martingale identity and let
+$a\downarrow0$. The two endpoint errors and the integrated
+absolute drift cost at most $C_i(d)/\alpha_i$. It remains to
+pay for entries away from $A_0$. Their $\chi$ integral is at
+most $K_b\int\psi\,\dd\mathcal O_e$. For each fixed time, apply
+the same corrected test to $\psi$ for electrons up to that
+time. The uncorrected $\psi$ values at births and removals
+cancel in expectation by local electron balance. The initial
+value is zero. Thus the active electron stock tested by
+$\psi$ is at most $C_e(d)/\alpha_e$ at each time. Integration
+over ten seconds proves \eqref{eq:wall}.
+\end{proof}
+
+\lead{Momentum excursions.}
+The powers of $L$ in \eqref{eq:wall} can be costly. There
+is a separate bound on histories reaching high momenta which
+uses only the electric field. For the four species in the
+same order the entry radii in $\keV/c_0$ are bounded by
+\[
+ (p_i^0)=(27400,33600,190,27400).
+\]
+Indeed the modulation at launch does not enlarge support,
+and the local momentum scale is at most one. Neither fuel
+has positive production. Electron resets and thermal helium
+births are supported up to $34$ and $100$ keV respectively.
+Use $|p|^2=K_i(2m_i+K_i)$.
+Put
+\[
+ A_i=10Q_i^2\int |E_{\SI}|^2\,\dd\mathcal O_i
+ \le 10Q_i^2 n_{\max}\int_0^{10}\!\!\int |E_{\SI}|^2\,\dd X\,\dd t .
+\]
+For $u>0$,
+\begin{equation}\label{eq:walltail}
+ \mathsf P_i^*\{\max_{\rm active}|p|\ge p_i^0+u\}\le A_i/u^2,
+ \qquad
+ \int |p|^2\,\dd\mathcal O_i\le20\big[(p_i^0)^2N_i+A_i\big].
+\end{equation}
+Indeed the radial test $\sqrt{a^2+|p|^2}$ has zero angular
+drift and quadratic variation, and the magnetic force does
+no radial work. Its variation is bounded by the integral of
+$|Q_i E_{\SI}|$ over the lifetime. Let $a\downarrow0$ along
+a sequence and use Cauchy--Schwarz on each path. Integrating
+the squared maximum increase against $\mathsf P_i$ gives at
+most $A_i$, hence both bounds and at most $10A_i/u^2$
+occupation above the threshold.
+
+Equation~\eqref{eq:wall} still uses the full support bound.
+An entry radius need not control later motion.
+The target is a measuring set in the free evolution. We model
+no reflection, absorption or heat deposition there.
+For the actual distant wall of
+Theorem~\ref{thm:matched}, finite propagation already gives
+zero arrivals.
+
 \lead{Which lengths are excluded?}
 A large right side in \eqref{eq:transit} gives no obstruction.
 Protection of the background field is a separate requirement.
@@ -2436,6 +2587,107 @@ For the upper tolerance on $Y$ use $\Phi(z)\le\Phi(0)$.
 This proves both assertions without assuming that the
 actual energy ratio is monotone.
 \end{proof}
+
+\lead{How much time can a refit buy?}
+A fit uses one coefficient $h>0$ throughout an interval
+$(0,T]$, with $|Y(t)-ht^4|\le\epsilon ht^4$ there.
+Write $t_{\rm fit}$ for the longest such duration, and
+$t_{\rm pair}$ for the supremum of times admitting a fit
+to just the two readings $H$ and $Y(t)/t^4$. The first
+reading in the pair is the limit at release. Without it one
+could fit any single positive observation exactly.
+
+\begin{corollary}\label{cor:refit}
+Under Theorem~\ref{thm:horizons}, put
+$\epsilon'=2\epsilon/(1+\epsilon)$. With the same uniformity,
+\[
+ R t_{\rm fit}=z_{\epsilon'}+o(1),\qquad
+ R t_{\rm pair}=z_{\epsilon'}+o(1),\qquad
+ z_{\epsilon'}>\frac{2z_\epsilon}{1+\epsilon}.
+\]
+For each $0<\gamma<2/(1+\epsilon)$ and all sufficiently large
+$R$, $t_{\rm fit}>\gamma t_{\rm last}$. The fit of longest
+duration is unique at these rates. Its coefficient $h$ satisfies
+\[
+ h=\frac{H}{1+\epsilon}(1+o(1)),\qquad
+ Y(t_{\rm fit})=(1-\epsilon)h\,t_{\rm fit}^4 .
+\]
+At all rates with $H\ge cR_*^2$ the bounds are
+\[
+ \frac{a}{R'}\le t_{\rm fit}\le t_{\rm pair}\le
+ \frac{1}{R_*}\sqrt{\frac{(1+\epsilon)N_2}{(1-\epsilon)c}}
+\]
+with $a,R'$ as in Proposition~\ref{prop:early}. For a
+component in a sufficiently dilute rim where the reaction
+is initially off, one can omit $\alpha_F$ in $R'$ after
+adjusting the constants, as shown below.
+\end{corollary}
+
+\begin{proof}
+Extend $Y(t)/t^4$ continuously by $H$ at zero. Write $u,l$
+for its maximum and minimum on $[0,T]$. A fit exists exactly
+when $u/(1+\epsilon)\le l/(1-\epsilon)$. The least relative
+error is $(u-l)/(u+l)$, attained by the midpoint $(u+l)/2$.
+Continuity gives a positive attained $t_{\rm fit}$. If it is
+less than ten, the two interval bounds coincide and the final
+reading attains one of the extremes, since otherwise the fit
+extends. For a pair, $h\ge H/(1+\epsilon)$, so
+\eqref{eq:pricearea} gives the upper duration bound.
+The true coefficient supplies the lower one.
+
+By \eqref{eq:uniformcurve}, $u/R^2=\Phi(0)+o(1)$ and
+$l/R^2=\Phi(RT)+o(1)$ uniformly even in $T$, since $\Phi$
+decreases. The pair has the same limiting extrema. The fit
+condition therefore reduces, up to a uniform $o(1)$, to
+$\Phi(RT)\ge(1-\epsilon')\Phi(0)$. Apply the separation
+estimate in Theorem~\ref{thm:horizons} at $\epsilon'$.
+At the longest duration the final value must be the minimum
+for large $R$, since the scaled final value differs from the
+scaled minimum by $o(1)$ and the two extremes stay separated.
+Strict convexity puts $\Phi(z_\epsilon)$ below the chord
+from $0$ to $z_{\epsilon'}$, giving the strict inequality.
+For $R\ge1$, $H\ge cR^2$ implies $H\ge(c/4)R_*^2$.
+Thus \eqref{eq:clock} keeps $R t_{\rm last}$ uniformly away
+from zero, giving the asserted finite-rate gain.
+\end{proof}
+
+\lead{Two measurements on one pulse.}
+Take a device satisfying \eqref{eq:span}, fix the
+calibration and choose the launch in Theorem~\ref{thm:matched}.
+Only now prescribe a gap $d>0$, a number $\theta>0$ of
+arrivals per initial electron, a rim $\{0<\Theta_{\pa O}\le
+\delta\}$ in the vessel with $\delta>0$, and
+\[
+ 0<\epsilon<1,\qquad 0<\gamma<2/(1+\epsilon),\qquad
+ 0<\xi<\epsilon .
+\]
+There is a common floor for $\alpha_D,\alpha_T,\alpha_e,\alpha_a$.
+Above it, for arbitrary nonnegative fast-helium and neutron
+rates, one continuation has
+\[
+ \frac1N\sum_{i\in\mathcal I_h}
+   \mathsf P_i^*(\text{ever in }U)<\theta
+ \qquad(\dist(U,A_0)\ge d).
+\]
+On that continuation the total electric energy and every
+component on every measurable vessel region containing the
+rim satisfy
+\[
+ \gamma t_{\rm last}<t_{\rm fit}\asymp 1/R_*,\qquad
+ \frac{H}{1+\epsilon}\le h\le\frac{(1+\xi)H}{1+\epsilon}
+\]
+with exact lower saturation at the final time. The constants
+are common to these readings. Indeed the spanning condition
+supplies a common coefficient floor by
+Proposition~\ref{prop:quarticgap}. For the arrival bound use the floor
+\[
+ 1+\frac{1}{\theta N}
+ \sum_{i\in\mathcal I_h}\big(C_i(d)+10K_b C_e(d)\big)
+\]
+in \eqref{eq:wall}, and raise it if needed for
+Corollary~\ref{cor:refit}.
+The all-space path measures for the target tests need not be
+identified with the laws used for the magnetic surfaces.
 
 \lead{Why tritium can set the time scale.}
 Tritium has no launch dipole. Its streaming can nevertheless
