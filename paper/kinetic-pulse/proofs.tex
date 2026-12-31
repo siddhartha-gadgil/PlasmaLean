@@ -270,6 +270,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\widthproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cec34d9b4668eda77fd9cb503aa7136e3615e053/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
+\newcommand{\inductionproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fcc1971456e3e989a39c7fa29566a79057a05d6b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both large-scale preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -385,6 +386,13 @@ obstruction are \widthproof{FastWidthEndpoint}{Fixed.endpoint} and
 \widthproof{FastWidthEndpoint}{Fixed.negative}.
 \widthproof{FastWidthPulse}{Fixed.pulse} applies the fixed-size
 continuation at every admissible width.
+The numerical obstruction and its application are
+\inductionproof{FastWidthSI}{Width.obstruction_si} and
+\inductionproof{FastWidthSI}{Width.jump_loaded}.
+For \eqref{eq:fieldlength} see
+\inductionproof{WidthCharge}{Width.threshold_charge},
+\inductionproof{WidthCharge}{Width.size_product} and
+\inductionproof{WidthCharge}{Width.size_scaling}.
 For Corollary~\ref{cor:fixedyield}, scaling the electron
 stock in \widthproof{WidthDensity}{Width.inventory} gives
 \widthproof{WidthMargins}{Width.same_tests}. The choice
@@ -395,6 +403,9 @@ every admissible width, including
 \widthproof{WidthFunded}{Range.endpoint}. One installation with
 \eqref{eq:span} precedes the calibrations in
 \widthproof{WidthInstalled}{Width.installed}.
+The two length tests are
+\inductionproof{WidthBudget}{Range.length_limit} and
+\inductionproof{WidthBudget}{Range.product_limit}.
 
 \lead{Continuation from the same data.}
 \smoothproof{IsotropicCell}{Isotropic.reference}
@@ -998,20 +1009,35 @@ for the finite winding.
 For \eqref{eq:fullrelease} at fixed size see
 \widthproof{FastWaveJetFullLaw}{Release.full_law} and
 \widthproof{FastWaveJetFullSI}{Release.full_physical}.
-The signed second term in Lean includes the minus sign.
-Continuity on the exposure cube and simultaneous limits are
+The signed electric residual includes the minus sign. For continuity and limits see
 \widthproof{FastWaveJetFullLimits}{Release.cubeJet_cont} and
 \widthproof{FastWaveJetFullLimits}{Release.full_limit}.
 Use \widthproof{FastWaveJetFullFour}{Release.full_independent}
 to drop the two inactive slots, and
 \widthproof{FastWaveJetFullSaturated}{Release.full_saturated}
-for complete damping.
-The restriction \widthproof{FastWaveJetFullPair}{Release.cubeJet_pair}
-gives the coefficient in \eqref{eq:pairshift}.
-See \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
-Its two exposure limits use
+for the electric residual at complete damping.
+
+For \eqref{eq:inducedfield} see
+\inductionproof{FastWaveJetInductionTaylor}{Moment.taylor_response},
+\inductionproof{FastWaveJetInductionLaw}{Release.two_term} and
+\inductionproof{FastWaveJetInductionPhysical}{Release.two_term_physical}.
+The curl pairing in \inductionproof{FastWaveJetInductionWork}{Moment.crossLoss_formula}
+yields monotonicity in \inductionproof{FastWaveJetInductionBounds}{Moment.crossLoss_strict}
+and the lower bound in \inductionproof{FastWaveJetInductionFloor}{Moment.crossLoss_floor}.
+For \eqref{eq:inductionloss} use
+\inductionproof{FastWaveJetInductionReadings}{Release.magnetic_law},
+\inductionproof{FastWaveJetInductionEnergy}{Release.self_balance} and
+\inductionproof{FastWaveJetInductionJoules}{Release.self_law}.
+The joint limit and sign are
+\inductionproof{FastWaveJetInductionDecrease}{Release.self_limit}
+and \inductionproof{FastWaveJetInductionDecrease}{Release.self_drop}.
+
+For \eqref{eq:pairshift} use \widthproof{FastWaveJetFullPair}{Release.cubeJet_pair}
+and \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
+The limits are
 \diffproof{PhysicalFastWaveJetPairSpectrum}{Release.transition_limit}
 and \diffproof{PhysicalFastWaveJetPredictionMeasured}{Release.pair_measured}.
+
 For saturation see
 \diffproof{PhysicalFastWaveJetOmitted}{Release.helium_saturated}
 and \diffproof{PhysicalFastWaveJetSaturated}{Release.tritium_saturated}.
@@ -1019,6 +1045,7 @@ Use \travelproof{PhysicalFastWaveJetFour}{Release.shifted_four}
 for \eqref{eq:jetshift} and
 \travelproof{PhysicalFastWaveJetFourCompare}{Release.joint_four}
 for the field when the two active rates converge.
+
 The signs in \speedproof{WaveJetPlane}{Release.cold_positive}
 give \speedproof{WaveJetFloor}{Release.weighted_floor}
 and \speedproof{WaveJetGlobal}{Release.total_floor}.

@@ -455,10 +455,37 @@ endpoint is strictly positive throughout the stated range,
 so the sign test applies at the endpoint itself.
 \end{proof}
 
-The minimum in metres is $c_0 w_{\min}(\delta)$ for this
-specified distribution and correction. Below it the density
-is negative somewhere, whatever the scattering. The test
-does not optimize over preparations or over $\delta$.
+\lead{An obstruction in metres.}
+At vacuum permittivity, put $a_*=d_* /(28.8+d_*^2/8)$.
+The right hand side of \eqref{eq:jumpwidth}, converted to metres, satisfies
+\[
+ (746\,\mu{\rm m})\,a_* <
+ \frac{127\,c_0}{4q_*}a_* < 197\,\mu{\rm m}.
+\]
+Indeed the prefactor lies between $746$ and $747$ micrometres
+and $a_*\le\sqrt{2/28.8}$. Thus for all sufficiently small
+$\delta$ we must have $c_0w>(746\,\mu{\rm m})\,a_*$.
+The upper number bounds only this obstruction. It gives no
+sufficient width for the preparation.
+
+\lead{Field and length scales.}
+Write $w_{\min}(\delta;q_*)$ to show the charge dependence.
+In \eqref{eq:minwidth} the even part is unchanged by $q_*$
+and the odd part scales as $1/q_*$. Hence
+$q_*w_{\min}(\delta;q_*)=w_{\min}(\delta;1)$.
+For the magnetic unit $d$ in \eqref{eq:units}, the minimum
+physical length multiplier $\ell_{\min}$ satisfies
+\begin{equation}\label{eq:fieldlength}
+ \ell_{\min}=\frac{c_0 w_{\min}(\delta;q_*)}{\delta},\qquad
+ d\,\ell_{\min}=\frac{j}{c_0 e_0}\,
+                 \frac{w_{\min}(\delta;1)}{\delta}.
+\end{equation}
+At fixed normalized data $\ell_{\min}$ thus scales as
+$\sqrt{\varepsilon}$. The admissible range of $\delta$ can
+depend on $\varepsilon$. This length multiplies each reference
+dimension. A diameter requires multiplication by the corresponding
+reference diameter. The formula concerns the field unit, with
+no bound asserted on the peak field.
 
 \subsection{A field estimate uniform in the scattering strength}\label{sec:tilt}
 
@@ -1490,9 +1517,13 @@ $\Lambda=w/\delta$ supports a ten-second pulse with
 the gain and reserve above and the joint transport estimates
 of Proposition~\ref{prop:localvisits}. Take the cap and
 rate thresholds for each preparation as specified there.
-The gain and heat tests are sufficient. The necessary
-lower endpoint comes from nonnegativity of the distribution.
-No numerical size bound follows.
+Thus a bound $\ell\le L_{\rm size}$ is feasible for this
+family precisely when $\ell_{\min}\le L_{\rm size}$. If also
+$d\le d_{\max}$, the right hand side of \eqref{eq:fieldlength}
+cannot exceed $d_{\max}L_{\rm size}$. The gain and heat tests
+are sufficient. The necessary lower endpoint comes from
+nonnegativity of this distribution. We have not optimized over
+preparations or shown that any practical size suffices.
 
 \lead{First exits of free neutrons.}
 Take $\alpha_n=0$. We can compare neutron exits with production
@@ -3650,27 +3681,36 @@ keep just the angular mean on that slot. Define
 \end{equation}
 Infinite exposure gives zero in $A_k$ at positive lag.
 Endpoint values in these integrals are immaterial.
+The magnetic response has a simpler form. With
+$D_i(\infty)$ the entire launch current of species $i$, put
+\begin{equation}\label{eq:induction}
+ \mathcal B(k_D,k_e)=-\sum_{i=D,e}
+       \int_0^1(1-s)\curl D_i(sk_i)\,\dd s .
+\end{equation}
+The factor $1-s$ is the fraction of time left for induction
+after the dipole loss at $s$.
 
 \begin{proposition}[Second-order release]\label{prop:pairshift}
 As $t\downarrow0$, uniformly over all six nonnegative rates
 admitting the stated approximations and over the resulting
-solutions,
-\begin{equation}\label{eq:fullrelease}
- \Delta U(t)=\cD_\alpha(t)-t^2(Z^*_{t\alpha}(1),0)+o_{L^2_x}(t^2).
-\end{equation}
-The second coefficient is continuous on $[0,\infty]^4$
-in the exposures of $D,T,e,F$. Both displayed terms are
-independent of thermal helium and neutron scattering.
-Hence along any joint limit of the four exposures the
-residual $(\Delta U-\cD_\alpha)/t^2$ converges to the
-indicated negative electric term. It tends to zero if
-all four exposures diverge.
+solutions at the fixed preparation and momentum cap,
+\begin{align}
+ \Delta U(t)&=\cD_\alpha(t)-t^2(Z^*_{k}(1),0)+o_{L^2_x}(t^2)
+      \label{eq:fullrelease}\\
+ &=t(D(t),0)+t^2\big(-Z^*_{k}(1),\mathcal B(k_D,k_e)\big)
+        +o_{L^2_x}(t^2),\qquad k=t\alpha . \label{eq:inducedfield}
+\end{align}
+The second coefficient in \eqref{eq:inducedfield} is continuous
+on $[0,\infty]^4$ in the exposures of $D,T,e,F$.
+Neither thermal helium nor neutron scattering enters it.
+Thus the field after subtracting $t(D(t),0)$ and dividing by
+$t^2$ has the indicated limit whenever these four exposures
+converge. If all four diverge the limit is $(0,-\curl J_0/2)$.
 
-In SI units apply the electric and magnetic factors $E_u,d$
-of \eqref{eq:units} to the respective components on the right
-at $x=X/c_0$. For the electric field and the change in total
-magnetic field each squared error integrated over $\R^3$
-in metres is $o(t^4)$.
+In SI units multiply the electric and magnetic terms by
+$E_u,d$ respectively and evaluate at $x=X/c_0$. For the
+electric field and the change in total magnetic field each
+squared error integrated over $\R^3$ in metres is $o(t^4)$.
 \end{proposition}
 \begin{proof}
 The launch contains only $D,T,e$. The magnetic drift
@@ -3763,10 +3803,74 @@ source is the negative of the current difference in
 uniformly to the identity on the compact image of
 $(I_k^*(s),0)$ for $0\le s\le1$. Thus the residual divided
 by $t^2$ tends to $-(Z_k^*(1),0)$. Continuity and the
-subsequence criterion give \eqref{eq:fullrelease}. The
-winding field cancels in the increment. The SI squared
+subsequence criterion give \eqref{eq:fullrelease}.
+
+The fields $D_i(u)$ and their curls are continuous in
+$L^2_x$ up to $u=\infty$ by dominated convergence in
+\eqref{eq:dipoledeficit}. Spatial differentiation acts
+only on the launch profile. On this compact family the
+free group has the uniform expansion
+\[
+ \mathcal U(h)(D_i(u),0)
+   =(D_i(u),0)-h(0,\curl D_i(u))+o_{L^2_x}(h).
+\]
+Indeed integrate the generator along the orbit and use
+uniform strong continuity on the compact set of its values.
+Substitute $h=t(1-s)$ in the rescaled \eqref{eq:propagated}
+to get \eqref{eq:inducedfield}. At complete damping the
+two dipoles sum to $J_0$, while $Z_k^*=0$.
+The winding field cancels in the increment. The SI squared
 norms acquire only the fixed factors $c_0^3 E_u^2,c_0^3d^2$.
 \end{proof}
+
+\lead{Magnetic self-energy.}
+Subtract the prescribed winding field to define the energy in joules
+\[
+ \mathcal E_b(t)=\frac{1}{2\mu}\int_{\R^3}
+        |B_{\SI}(t,X)-B_{\rm coil}(X)|^2\,\dd X .
+\]
+Let $\Delta B_{\SI}=B_{\SI}(t)-B_{\SI}(0)$ and write
+$\langle\, ,\,\rangle$ for the $L^2$ pairing in $x$.
+Uniformly as in Proposition~\ref{prop:pairshift},
+\begin{align}
+ \frac{\mathcal E_b(0)-\mathcal E_b(t)}{P_*c_0^3t^2}
+ &=-\frac{\int_{\R^3}\Delta B_{\SI}\cdot
+         (B_{\SI}(0)-B_{\rm coil})\,\dd X}{d^2 c_0^3t^2}+O(t^2)
+       \notag\\
+ &=\mathcal M(k_D,k_e)+o(1),\qquad
+ \mathcal M=-\langle b^w_\Lambda,\mathcal B\rangle .
+ \label{eq:inductionloss}
+\end{align}
+This follows by expanding the square, using $d^2/\mu=P_*$
+and $\|\Delta B_{\SI}\|_2=O(t^2)$, then applying
+\eqref{eq:inducedfield} to the cross term.
+
+In fact $\mathcal M$ increases strictly in either exposure,
+from zero at $(0,0)$ to $\|J_0\|_2^2/2$ at $(\infty,\infty)$.
+Integrating \eqref{eq:induction} by parts gives
+\[
+ \mathcal M=\sum_{i=D,e}\int_0^1(1-s)p_i(sk_i)\,\dd s,
+ \qquad p_i(u)=\langle J_0,D_i(u)\rangle .
+\]
+Both charge-weighted dipoles contribute along $J_0$ after
+angular integration on each momentum sphere. Wherever $J_0\ne0$
+each species has positive weight on a set of radii of positive
+measure by \eqref{eq:momentansatz}. Such positions have positive
+volume by the supporting cap test above. The exponential in
+\eqref{eq:dipoledeficit} therefore makes $p_i$ strictly
+increasing and concave, with $p_i(0)=0$. In particular
+$p_i(sk_i)\ge s\min(1,k_i)p_i(1)$, whence
+\[
+ \mathcal M(k_D,k_e)\ge
+    \tfrac16\min_{i=D,e} p_i(1)\min(1,k_D+k_e).
+\]
+Thus $\mathcal B$ vanishes only when both exposures vanish.
+For each $\sigma>0$ the magnetic self-energy is strictly below
+its launch value for all sufficiently small $t>0$ with
+$Rt\ge\sigma$, uniformly in the rates. At fixed rates
+$Rt\to0$ and this test gives no sign. The comparison concerns
+all space and says nothing about monotonicity in time or the
+energy of the total field.
 
 \lead{Two exposures when $R_*t$ is small.}
 Let $G(u)$ denote $h^0$ evaluated after damping only the
@@ -3780,13 +3884,8 @@ exposures zero. Then uniformly as $R_*t\to0$,
  \frac{\Delta U(t)-t(D(t),0)}{t^2}
   =-\big(Z(\alpha_Tt,\alpha_Ft),0\big)+o_{L^2_x}(1).
 \end{equation}
-Indeed $Z^*$ is uniformly continuous on the compact cube.
-The curls of $D_i$ tend uniformly to zero for arguments
-up to $Rt$, by differentiation of \eqref{eq:dipoledeficit}
-under the integral. Thus replacing the free group by the
-identity in \eqref{eq:propagated} costs $o(t^2)$ here.
-In general it costs $O(t^2)$, which is why the propagation
-matters for the magnetic increment in \eqref{eq:fullrelease}.
+Indeed $Z^*$ is uniformly continuous on the compact cube
+and $\mathcal B(0,0)=0$ in \eqref{eq:inducedfield}.
 
 If $\alpha_D,\alpha_e$ converge to finite $a_D,a_e$ and
 $\alpha_Tt,\alpha_Ft\to u,v$ in $[0,\infty]$, then
