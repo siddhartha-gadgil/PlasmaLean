@@ -30,7 +30,7 @@ variable {W D A : Set Space} {y : SI.System W} {i : Fin 4} {z : Book} {P : Measu
 
 open Gross.Tree Gross.Transition
 
-variable {u : Jet Phase} {σ : ℝ}
+variable {σ : ℝ}
 
 structure Samples (A : Set Space) (z : Book) (N : ℕ) (t : ℕ → ℝ) : Prop where
   time : ∀ j ≤ N, t j ∈ I

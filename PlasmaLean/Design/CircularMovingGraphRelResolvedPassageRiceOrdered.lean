@@ -29,7 +29,7 @@ variable {W D A : Set Space} {y : SI.System W} {i : Fin 4} {z : Book} {P : Measu
 
 open Gross.Tree Gross.Transition
 
-variable {u : Jet Phase} {σ : ℝ}
+variable {σ : ℝ}
 
 /-- Variation of the chosen sign in a real sequence, up to index n. -/
 def partialSum (σ : ℝ) (v : ℕ → ℝ) (n : ℕ) :=

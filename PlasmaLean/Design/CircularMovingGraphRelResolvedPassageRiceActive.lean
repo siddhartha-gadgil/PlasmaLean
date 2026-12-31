@@ -30,7 +30,7 @@ variable {W D A : Set Space} {y : SI.System W} {i : Fin 4} {z : Book} {P : Measu
 
 open Gross.Tree Gross.Transition
 
-variable {u : Jet Phase} {σ : ℝ}
+variable {σ : ℝ}
 
 variable {U : Set Space} {ℓ : ℝ}
 
