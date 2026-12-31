@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-162.md",
- "status": "Quantitative relaxation and the electric signal at fixed geometry",
+ "report": "2026-12-31-progress-163.md",
+ "status": "One charged rate threshold for thermal contact, burn and radiation",
  "slides": [
+  {
+   "id": "circular-quantitative-pulse",
+   "eyebrow": "Kinetic evolution",
+   "title": "One charged rate threshold for thermal contact, burn and radiation",
+   "lead": "Can the same pulse control thermal arrivals across a whole range of gaps?",
+   "progress": "One family of thermal paths gives Gaussian bounds as the distance increases. The same high charged rates also give gain and quantitative field and burn estimates.",
+   "boundary": "These distances are from the whole launch gas. Internal transport and the physical scale of the rates require further work.",
+   "metrics": [
+    {
+     "value": "5",
+     "label": "charged species above one threshold"
+    },
+    {
+     "value": "10 s",
+     "label": "common pulse duration"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Thermal contact",
+     "text": "The exponent grows quadratically with the gap in the stated range.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Release",
+     "text": "The time integral of the current is small even across the initial layer.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Heat",
+     "text": "The fast helium inventory bounds the heat available on each fixed cut.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Joint theorem",
+     "href": "progress.html#joint-pulse"
+    },
+    {
+     "label": "Timing",
+     "href": "progress.html#all-projections"
+    }
+   ]
+  },
   {
    "id": "circular-quantitative-relaxation",
    "eyebrow": "Kinetic evolution",

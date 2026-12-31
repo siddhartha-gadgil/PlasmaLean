@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — One charged rate threshold for thermal contact, burn and radiation](2026-12-31-progress-163.md)
+
 [31 December 2026 — Quantitative relaxation and the electric signal at fixed geometry](2026-12-31-progress-162.md)
 
 [31 December 2026 — Paying for every prefix with freely streaming neutrons](2026-12-31-progress-161.md)

@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[One charged rate threshold for thermal contact, burn and radiation](notes/theory/circular-quantitative-pulse.md) (31 December).** One ten-second pulse now has quantitative field and reaction estimates together with a Gaussian bound on thermal contact across a range of distances from the launch gas. The model permits freely streaming neutrons. The result requires sufficiently strong angular scattering on a fixed prepared device.
+
 **[Quantitative relaxation and the electric signal at fixed geometry](notes/theory/circular-quantitative-relaxation.md) (31 December).** At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.
 
 **[Paying for every prefix with freely streaming neutrons](notes/theory/circular-charged-pulse.md) (31 December).** A single prepared pulse can combine gain above 16.398, a positive helium heating reserve at every positive time and exponentially small thermal arrivals across a prescribed gap. Neutrons may stream freely. The launch size and charged scattering rates still have no practical upper bound.

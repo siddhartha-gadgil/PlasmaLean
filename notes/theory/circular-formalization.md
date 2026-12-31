@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Gaussian thermal tails on a single measured pulse
+
+[The hypotheses and conclusions](circular-quantitative-pulse.md) are recorded in N-547. [Charged.quantitative_gain](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalRevenueScale.lean) gives the joint threshold. [Release.universal_clock](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRange.lean) gives simultaneous electric timing. [Inventory.billed](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastInventoryWeighted.lean) sharpens the heat estimate on a fixed cut.
+
 ## A rate through the launch layer and a fixed electric coefficient
 
 [The hypotheses and conclusions](circular-quantitative-relaxation.md) are recorded in N-546. [The comparison](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastCompositeActual.lean) includes the initial angular transient. [The electric coefficient](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetTiming.lean) determines the onset and [a converse](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRefit.lean) limits the duration of even a fitted quartic law.

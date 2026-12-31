@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.",
+    "section": "Evidence updated 2026-12-31 · One ten-second pulse now has quantitative field and reaction estimates together with a Gaussian bound on thermal contact across a range of distances from the launch gas. The model permits freely streaming neutrons. The result requires sufficiently strong angular scattering on a fixed prepared device.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "One charged rate threshold for thermal contact, burn and radiation",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-quantitative-pulse",
+    "text": "one charged rate threshold for thermal contact, burn and radiation can the same pulse control thermal arrivals across a whole range of gaps? one family of thermal paths gives gaussian bounds as the distance increases. the same high charged rates also give gain and quantitative field and burn estimates."
   },
   {
     "title": "Quantitative relaxation and the electric signal at fixed geometry",
@@ -9060,6 +9066,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Gaussian thermal tails on a single measured pulse (N-547)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-gaussian-thermal-tails-on-a-single-measured-pulse-n-547",
+    "text": "31 december 2026 — gaussian thermal tails on a single measured pulse (n-547) implementation plan"
+  },
+  {
     "title": "31 December 2026 — A rate through the launch layer and a fixed electric coefficient (N-546)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-a-rate-through-the-launch-layer-and-a-fixed-electric-coefficient-n-546",
@@ -14143,9 +14155,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "At a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. The first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. The constants still depend on the launch.",
+    "section": "One ten-second pulse now has quantitative field and reaction estimates together with a Gaussian bound on thermal contact across a range of distances from the launch gas. The model permits freely streaming neutrons. The result requires sufficiently strong angular scattering on a fixed prepared device.",
     "url": "progress.html",
-    "text": "verified progress at a fixed prepared launch the error in charged densities and energies is bounded by a constant over the square root of the smallest charged scattering rate. the first electric signal has a positive energy coefficient in every measured direction, even with no scattering, whenever the evolution exists. the constants still depend on the launch."
+    "text": "verified progress one ten-second pulse now has quantitative field and reaction estimates together with a gaussian bound on thermal contact across a range of distances from the launch gas. the model permits freely streaming neutrons. the result requires sufficiently strong angular scattering on a fixed prepared device."
+  },
+  {
+    "title": "Joint pulse",
+    "section": "Verified progress",
+    "url": "progress.html#joint-pulse",
+    "text": "joint pulse verified progress"
+  },
+  {
+    "title": "All projections",
+    "section": "Verified progress",
+    "url": "progress.html#all-projections",
+    "text": "all projections verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Quantitative relaxation and the electric signal at fixed geometry, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#quantitative-relaxation-and-the-electric-signal-at-fixed-geometry-31-december-2026",
+    "text": "quantitative relaxation and the electric signal at fixed geometry, 31 december 2026 verified progress"
   },
   {
     "title": "Charged error",
@@ -14158,12 +14194,6 @@
     "section": "Verified progress",
     "url": "progress.html#fixed-signal",
     "text": "fixed signal verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Paying for every prefix with freely streaming neutrons, 31 December 2026",

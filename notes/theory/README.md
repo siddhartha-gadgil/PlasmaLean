@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-quantitative-pulse.md](circular-quantitative-pulse.md) | G-2, G-7, G-8, G-10, Q-43 | N-547. One charged rate threshold for thermal contact, burn and radiation | Compiled Lean theorems |
 | [circular-quantitative-relaxation.md](circular-quantitative-relaxation.md) | G-2, G-7, G-8, G-10, Q-43 | N-546. Quantitative relaxation and the electric signal at fixed geometry | Compiled Lean theorems |
 | [circular-charged-pulse.md](circular-charged-pulse.md) | G-2, G-7, G-8, G-10, Q-43 | N-545. Paying for every prefix with freely streaming neutrons | Compiled Lean theorems |
 | [circular-fixed-yield.md](circular-fixed-yield.md) | G-2, G-7, G-8, G-10, Q-43 | N-544. Yield and field escape at a fixed launch | Compiled Lean theorems |
