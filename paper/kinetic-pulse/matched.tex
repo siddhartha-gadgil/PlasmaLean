@@ -1010,74 +1010,116 @@ with the initial data of a comparison cell as in
 Theorem~\ref{thm:matched}, $Y$ agrees with that cell throughout
 the pulse, with no inward shrinkage of the region.
 
-Let $\min_{i\in\mathcal I_c}\alpha_i\to\infty$ with arbitrary
-$\alpha_n\ge0$. Uniformly over the solutions obtained by
-approximation for these data,
+Let $0<\xi\le1$. There are $H,C>0$ depending on the fixed
+data such that, whenever $\alpha_i\ge H/\xi^2$ for all
+$i\in\mathcal I_c$ and $\alpha_n\ge0$, every solution obtained
+by approximation for these data satisfies
 \begin{align}
- &\sup_{0\le t\le10}
- \|\Pi_c(f(t)-Y(t)-g_\alpha(t)+P f^0)\|_2\to0,
- \label{eq:fixedcomposite}\\
- &\sup_{s\le t\le10}
- \big(\|\Pi_c(f(t)-Y(t))\|_2
-     +\|\cC(f(t))-\cC(Y(t))\|_2\big)\to0
- \quad(0<s<10).
+ \|\Pi_c(f(t)-Y(t)-g_\alpha(t)+P f^0)\|_2
+ &\le C\min(t,\xi) &&(0\le t\le10), \label{eq:fixedcomposite}\\
+ \|\Pi_c(f(t)-Y(t))\|_2
+ +\|\cC(f(t))-\cC(Y(t))\|_2
+ &\le C\xi &&(\xi\le t\le10).
  \label{eq:fixedlimit}
 \end{align}
 The norms are over the whole phase space. The source estimate
-includes the neutron birth spectrum. If also $\alpha_n\to\infty$,
-one can remove $\Pi_c$ in both formulas. Otherwise we make no
+includes neutron births. If also $\alpha_n\ge H/\xi^2$ one
+can remove $\Pi_c$ in both formulas. Otherwise we make no
 claim of convergence of the neutron density to $Y_n$.
 
-The kinetic powers per unit volume of consumed fuel, fast
-helium at birth and neutrons at birth converge in spatial
-$L^2$, uniformly on $[s,10]$. They are respectively
+For every charged species and every square-integrable
+radial weight $a$ on the momentum ball $B_L$,
+\begin{equation}\label{eq:fixedradial}
+ \left\|\int_{B_L} a(p)(f_i(t)-Y_i(t))\,\dd p\right\|_{L^2_x}
+ \le C\min(t,\xi)\|a\|_{L^2(B_L)}
+ \qquad (0\le t\le10).
+\end{equation}
+This includes number and kinetic energy throughout the
+preparation layers. The kinetic powers per unit volume of
+consumed fuel, fast helium at birth and neutrons at birth
+converge in spatial $L^2$ with error at most $C\xi$ on
+$[\xi,10]$. They are respectively
 $P_*\theta(L_K,Y_{\rm birth},QR+L_K-Y_{\rm birth})$, writing
 $Y_{\rm birth}$ for the energy moment $Y$ of \eqref{eq:account}.
 \end{theorem}
 
 \begin{proof}
-Write $P f^0$ for the angular mean. It gives a neutral $C^1$
-launch at each position, with unchanged number densities and the same
-phase and momentum bounds. For $\eta>0$ choose a compactly supported $C^1$ trial
-$\chi$, radial in momentum and supported in $|p|\le L$, with
+\lead{Local reactions.}
+At each position $z$ the angular mean $P f^0(z)$ gives a
+neutral radial $C^1$ launch with unchanged number densities.
+Let $Y_z(t)$ be its solution from the proof of
+Theorem~\ref{thm:matched}, with uniform phase and momentum
+bounds. Lemma~\ref{lem:box} and Gronwall give
 \[
- \|\chi(0)-P f^0\|_2\le\eta,\qquad
- \|\dot\chi(t)-\cC(\chi(t))\|_2\le\eta\quad(0<t<10).
+ \|Y_z(t)-Y_{z'}(t)\|_{L^2_p}
+ +\|\dot Y_z(t)-\dot Y_{z'}(t)\|_{L^2_p}\le C|z-z'|,
 \]
-Indeed cover a bounded open neighbourhood of the spatial
-support by finitely many small balls. At each centre solve the
-radial equation used in the proof of Theorem~\ref{thm:matched}.
-Use disjoint smooth spatial cutoffs in the balls, equal to one
-on compact pieces covering the neighbourhood except for
-arbitrarily small volume. To do this take the balls in order,
-exhausting the open part left after removing earlier cutoff
-supports up to an arbitrarily small error at each step.
-Multiply each solution by its cutoff and sum. Uniform continuity
-controls the initial sampling error. The equation is exact
-where a cutoff is one or all vanish. The cost elsewhere is
-bounded by a constant times the square root of the exceptional
-volume. The finite list of profiles is fixed before that volume
-is chosen.
+summing over species, since $P f^0$ is Lipschitz in this norm.
+The solutions vanish wherever the launch vanishes. Thus
+$Y(t,z)=Y_z(t)$ defines the claimed phase curve, by dominated
+convergence for the derivative. Uniqueness cell by cell gives
+the local agreement, or one can restrict the $L^2$ difference
+inequality to any measurable region.
 
-For a regularization write $u=f-\chi$. Besides the source
+The momentum gradients of $Y_z$ are uniformly bounded too.
+For the fuel loss frequencies integrate a bounded derivative
+of the kernel against the bounded partner on the fixed
+momentum ball. The integrating factor formula then bounds
+both fuel gradients by the launch bounds and the common time
+horizon. In the daughter integrals use Lemma~\ref{lem:products}.
+The inverse maps and density factors have bounded first
+derivatives on the compact incident window. The chain rule
+now uses only the fuel bounds just obtained. The remaining
+loss and reset factors use smooth fixed momentum windows or
+packets with uniformly bounded scalar coefficients. Applying
+the integrating factor formula again proves the assertion
+without differentiating a gate in time.
+
+\lead{A smooth spatial interpolation.}
+Cover a ball containing the launch with a margin of two by
+finitely many balls of radius $\xi/4$ centred at $z_j$.
+Make them disjoint by removing earlier balls from each, then
+convolve their indicators with the same unit-mass mollifier
+of radius $\xi/4$. The resulting weights $w_j\ge0$ sum to
+one on the ball with margin one, and to at most one elsewhere.
+On $\supp w_j$, $|z-z_j|\le\xi$. Disjointness before smoothing
+gives $\sum_j|\nabla w_j|\le C/\xi$ by integrating the
+absolute gradient of the mollifier. Set
+$\chi(t,z,p)=\sum_jw_j(z)Y_{z_j}(t,p)$. Thus
+\[
+ \|\chi-Y\|_2+\|\dot\chi-\cC(\chi)\|_2\le C\xi,\qquad
+ \|\nabla_x\chi\|_2+\|\nabla_p\chi\|_2\le C .
+\]
+Indeed, for the residual first subtract $\dot Y_z$ and use
+the spatial Lipschitz estimates and Lemma~\ref{lem:box}.
+For $\nabla_x\chi$ replace each $Y_{z_j}$ by $Y_{z_j}-Y_z$
+under the differentiated weights. Outside the region with
+unit sum all contributing cells vanish. The momentum bound
+uses positivity of the weights. All estimates integrate over
+a fixed bounded region.
+
+\lead{Using angular dissipation.}
+First assume all six rates are at least $H/\xi^2$. For a
+regularization write $u=f-\chi$. Besides the source
 error the only forcing in the square estimate is
 \[
  D_i=v_i\cdot\nabla_x\chi_i+q_i E^h\cdot\nabla_p\chi_i .
 \]
-The magnetic term vanishes and $D_i$ is a first harmonic,
-now also for the streaming of uncharged particles. Its phase
-norm is bounded by $C_\chi$ independently of the rates.
-By the dipole estimate above, for sufficiently large rates
-and then sufficiently fine meshes,
+The magnetic term vanishes. Each $D_i$ is a first harmonic,
+with phase norm bounded independently of $\xi$ and the rates.
+For sufficiently fine angular meshes the dipole damping
+$\lambda_i$ of $-G$ is at least $c/\xi^2$ on $0<|p|\le L$.
+Indeed its symbol is bounded below by a positive multiple
+of the smaller of $\nu_i$ and the inverse mesh parameter.
+Completing the square in the dipole space gives
 \[
- 2|\br{u,D}|\le -2\br{u,Gu}+\eta^2,\qquad
- \frac{\dd}{\dd t}\|u\|_2^2\le C_L\|u\|_2^2+2\eta^2 .
+ 2|\br{u,D}|\le -2\br{u,Gu}+C\sum_i\int |D_i|^2/\lambda_i
+ \le -2\br{u,Gu}+C'\xi^2 .
 \]
-Indeed $\br{D,D/\lambda}$ can be made arbitrarily small.
-The second inequality uses Lemma~\ref{lem:box}, and its
-constants no longer depend on the spatial cutoffs.
+Consequently $\dd\|u\|_2^2/\dd t\le C(\|u\|_2^2+\xi^2)$
+by Lemma~\ref{lem:box}.
 
-We first use all six large rates. To initialize the estimate
+To initialize the estimate
 write $g_\alpha$ as the first three terms of
 \eqref{eq:angulartrace}. At every fixed $t$ in a common short
 interval the upper limit of $\|f(t)-g_\alpha(t)\|_2$ as the
@@ -1108,60 +1150,35 @@ which eventually exceed $t_0<1$ in each approximating sequence.
 Thus \eqref{eq:openingspin} also holds for any nonnegative
 rates admitting such a solution.
 
-At each $r>0$, $g_\alpha(r)\to P f^0$ in phase norm by
-dominated convergence. Choose $r<s$ so small that
-$Cr+\|\chi(r)-\chi(0)\|_2<\eta$. Then for sufficiently high
-rates the initial error at $r$ is at most $3\eta$ in the
-limit superior. Gronwall now gives a bound $C_L'\eta$ from
-$s$ through ten seconds. The same weak passage preserves
-this estimate. Two trials may be compared with the
-same solution at sufficiently high rates. The resulting bound
-on their difference is independent of $s$, hence extends to
-zero by continuity. Taking $\eta\downarrow0$ gives a uniform
-limit $Y$ of the trials and proves \eqref{eq:fixedlimit}.
-Passing to the integral equation by Lemma~\ref{lem:box}
-gives the strong derivative. The phase and fuel ceilings
-and the support bound pass to the limit at each positive time
-by strong convergence, and hold for the angular mean at zero.
-Hence the density clipping is inactive and the outer sensor
-equals one on the occupied ball. The physical gates remain.
-Finally restrict the integral equation to a bounded measurable
-part of the region in the statement. The local Lipschitz
-estimate and Gronwall give equality with the homogeneous cell
-in $L^2$ there. Exhaust the region by bounded subsets.
+Choose $r=c\xi$ with $0<c<\min(t_0,1)$. On $[r,10]$ the
+nonconstant modes in $g_\alpha$ cost at most
+$C\exp(-2Hr/(L^3\xi^2))\le C'\xi$ in phase norm.
+Since $\|Y(t)-P f^0\|_2\le Ct$, the initial error at $r$
+in the regularized comparison is $O(\xi)$ in the limit
+superior. Gronwall gives the same bound through ten seconds.
+Passing to the limit as above proves the phase estimate
+there. On $[0,r]$ apply \eqref{eq:openingspin} and the bound
+on $Y(t)-P f^0$ directly. This proves \eqref{eq:fixedcomposite},
+since $\min(t,\xi)\ge c\xi$ on the later interval.
 
 \lead{Removing the neutron hypothesis.}
 The gate, electron controller and fuel integrals depend only
-on $\Pi_c f$. In particular, erasing the neutron density leaves
-the signed source unchanged in \emph{every} component, including
-the neutron gain. This also holds for the trial comparison.
-Use the clipped densities in the nonlinear terms, with the same linear shift
-in gain and loss. The terms linear in $f_n$ cancel before
-erasure. The regularized solutions are already on the box.
-Projecting out neutron births now gives a closed five-species
-equation. Indeed streaming and scattering act slot by slot
-and the Maxwell current gives the neutron slot weight zero.
-Thus the projected regularizations solve this equation with
-the same fields. Apply the preceding estimates to $\Pi_c\chi$
-and $\Pi_c f$. The projected trial has the same residual bound
-and now every dipole in the estimate has large damping.
-This proves the density part of \eqref{eq:fixedlimit}. For
-the source use Lemma~\ref{lem:box} after erasing the neutron
-density in both arguments. The same argument applies to the
-two-body source separately, before fast-helium conversion.
-Its support in momentum is bounded, so testing against the
-three kinetic energies gives the asserted powers by
-Cauchy--Schwarz.
-
-Finally $\Pi_c(g_\alpha(t)-P f^0)$ vanishes in norm uniformly
-for $s\le t\le10$ at every fixed $s>0$, by the mode formula
-and the lower bounds on $\alpha_i t$. On $[0,s]$ the error
-in \eqref{eq:fixedcomposite} is at most
-$Cs+\sup_{0\le t\le s}\|Y(t)-Y(0)\|_2$ for $s\le t_0$.
-Taking $s\downarrow0$ proves the formula. If all six
-rates diverge this last argument works without projection.
-Where the initial density already equals its angular mean,
-the correction vanishes identically, even during startup.
+on $\Pi_c f$. Erasing neutron density leaves the signed source
+unchanged in \emph{every} component, including the neutron
+gain. For the clipped nonlinear terms the same linear shift
+in gain and loss cancels before erasure. Project the regularized
+equations onto the charged slots. Streaming and scattering
+preserve the slots and the Maxwell current gives neutrons
+weight zero. The same proof therefore applies with $\Pi_c\chi$
+and $\Pi_c f$, using only charged dipole damping.
+Lemma~\ref{lem:box} now gives the source part of
+\eqref{eq:fixedlimit}, and applies separately to the two-body
+term before fast-helium conversion. Test the latter against
+the three kinetic energies on its fixed momentum support and
+use Cauchy--Schwarz for the power bounds. Finally,
+$g_{\alpha,i}-P f_i^0$ has zero angular average. Pairing
+\eqref{eq:fixedcomposite} with $a$ in momentum therefore
+gives \eqref{eq:fixedradial} even at launch.
 \end{proof}
 
 \begin{corollary}[Output and heat at fixed size]\label{cor:fixedyield}
@@ -1298,10 +1315,10 @@ The current moment has norm at most
 $|B_L|^{1/2}(\sum_i q_i^2)^{1/2}$ from phase $L^2$ on
 the momentum ball $B_L$ to spatial $L^2$ by $|v_i|\le1$.
 It reads only charged components and vanishes on $Y$ by parity.
-The contribution
-of $[0,s]$ to \eqref{eq:duhamel} is $O(s)$ by the phase and
-support bounds. Apply \eqref{eq:fixedlimit} on the remainder
-and send $s$ to zero. For the free solution the electric
+In \eqref{eq:duhamel}
+the initial interval of length $\xi$ contributes $O(\xi)$ by
+the phase and support bounds. Apply \eqref{eq:fixedlimit} on
+the remainder for the same bound. For the free solution the electric
 spherical average above vanishes past the stated distance,
 also locally in space. Faraday's law then makes the dynamic
 magnetic field constant there in time. This constant is zero
@@ -1357,11 +1374,19 @@ As the five charged rates diverge we have more precisely
              +o_{L^2_x}\big(t\min\{1,Rt\}\big)
              \quad(0<t\le10)
 \end{equation}
-uniformly in $t$. Through a small time $s>0$ the error divided
-by this scale is at most $C\max\{s,1/R\}$. On $[s,10]$ use
-Corollary~\ref{cor:freewave} and uniform convergence
-$D(t)\to J_0$, by dominated convergence at infinite exposure
-for each dipole. Then send $s$ to zero.
+uniformly in $t$. In fact the remainder is $O(t\min(t,\xi))$
+under the rate hypothesis of Theorem~\ref{thm:fixedlimit}.
+Indeed replace $J$ in Duhamel's formula by the current
+$J_g$ of $g_\alpha$. By \eqref{eq:fixedcomposite} and parity
+the error has this bound. Passing from
+$\mathcal U(t-s)(J_g(s),0)$ to $(J_g(s),0)$ costs at most
+\[
+ C\int_0^t(t-s)\exp\big(-2Hs/(L^3\xi^2)\big)\,\dd s
+ \le C't\min(t,\xi^2),
+\]
+since the same exponential bounds the spatial curl up to a
+constant. Integrating $-J_g$ gives $t(D(t)-J_0)$. Dividing
+by $t\min(1,Rt)$ now costs $O(\max(\xi,1/R))=O(\xi)$.
 
 The conclusions concern a single evolution. Under
 \eqref{eq:fixedyield} and \eqref{eq:fixedheat}, prescribe a
@@ -2621,8 +2646,11 @@ $\mathbb P_{\rm L}$ denote orthogonal projection onto the
 closure of the gradients in $L^2(\R^3)$.
 
 \begin{proposition}\label{prop:quartic}
-At fixed scale the solution of Theorem~\ref{thm:matched}
-satisfies, in $L^2_x$ as $t\downarrow0$,
+Consider a solution with smooth launch in Theorem~\ref{thm:matched},
+or a matched preparation as in Theorem~\ref{thm:fixedlimit}
+at any nonnegative rates admitting the stated approximation
+with the given momentum cap. At fixed scale and rates, in
+$L^2_x$ as $t\downarrow0$,
 \begin{equation}\label{eq:quartic}
  J(t)=J(0)+tJ_1+o(t),\qquad
  (E(t),b(t)-b^w_\Lambda)=-\tfrac12 t^2(J_1,0)+o(t^2).
@@ -2747,7 +2775,7 @@ layers by planes. The decisive region is the dilute gas
 next to vacuum, where \eqref{eq:source} is switched off.
 
 \begin{proposition}\label{prop:quarticgap}
-Fix any balanced launch of Theorem~\ref{thm:matcheddata}.
+Fix a matched launch as in Proposition~\ref{prop:quartic}.
 For each $\eta>0$ there is $m_\eta>0$ such that
 for all unit vectors $e$ and nonnegative scattering coefficients
 \begin{equation}\label{eq:directiongap}
@@ -2972,9 +3000,69 @@ $\max_i\|e\cdot S_i\|_{L^2(D)}$ itself has positive minimum
 on the unit sphere.
 \end{proof}
 
-\lead{How long can the quartic law hold?}
-At the single launch of Theorem~\ref{thm:matched} put
-$R_*=1+\alpha_D+\alpha_e$. For $0\le t\le10$ the whole
+\lead{Detection at a fixed preparation.}
+The preceding argument needs no clearance from the winding.
+In the setting of Theorem~\ref{thm:fixedlimit} put
+$R_*=1+R$, $M=\max(R_*,\max_i\alpha_i)$. As $Mt\to0$
+we have uniformly
+\begin{equation}\label{eq:jetshift}
+ \frac{U(t)-U_0-t(D(t),0)}{t^2}
+    =-\tfrac12(J_{\rm reg},0)+o_{L^2_x}(1).
+\end{equation}
+In particular, if $\alpha_D,\alpha_e$ approach finite limits,
+$(U(t)-U_0)/t^2$ approaches $-\tfrac12(J_1,0)$ evaluated
+at those limits. The other four rates need not converge.
+
+Repeat the proof of \eqref{eq:angulartrace}. On momentum
+annuli, $s a_k(r)+sr|a'_k(r)|\le C Mt/r^3$ for $0\le s\le t$.
+Thus $g_\gamma(s)$ tends to the launch in $H^1$ uniformly,
+using the same Hardy bound near zero. The retarded estimate
+at fixed $L$ supplies a uniform field cap on the stopped
+approximations. The cost of $G_\gamma(s\psi)$ is $O_\psi(Mt)$
+for each fixed annular test. Taking the mesh limit separately
+at each setting gives
+\[
+ J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
+\]
+up to null sets. Propagating the deficits in Duhamel's formula
+instead of integrating them directly costs $o(t^2)$.
+Indeed $\|\curl D_i(u)\|_2\to0$ as $u\to0$ by dominated
+convergence on the differentiated launch. Strong continuity
+on $(J_{\rm reg},0)$ gives \eqref{eq:jetshift}.
+
+Fix a relative tolerance $0<\epsilon<1$ and an outer band
+$D_0=\{0<\Theta_{\pa O}\le\eta\}$, $\eta>0$. The true quartic
+is accurate through $c/M$ for total electric energy without
+any bound on $R$. If $R$ is bounded in advance, a common
+$c>0$ works also for every direction on every measurable
+window containing $D_0$. Indeed
+$\bar D_i(u)/u\to-S_i/2$ as $u\downarrow0$ by the majorant
+in \eqref{eq:currentslope}. Consequently
+$\|-2E(t)/t^2-J_1\|_2=o(R_*)$ as $Mt\to0$.
+Use the coefficient floors of Proposition~\ref{prop:quarticgap}
+and contraction under projection and restriction.
+
+Conversely, let $Y(t)$ denote such an energy and suppose
+$|Y(t)-h t^4|\le\epsilon h t^4$ on $(0,T]$, $T\le10$,
+even with a newly fitted coefficient $h$. For arbitrary $R$,
+\begin{equation}\label{eq:jetwindow}
+ T\le\frac C{R_*}\quad\text{for total energy},\qquad
+ T\le\frac C{1+R\max_{i=D,e}\|e\cdot S_i\|_{L^2(D_0)}}
+       \quad\text{for direction }e .
+\end{equation}
+Letting $t\downarrow0$ bounds $h$ below by the actual
+coefficient divided by $1+\epsilon$. At $T$ use
+$(1-\epsilon)h T^4\le Y(T)\le C'T^2$
+from \eqref{eq:quadraticfield} and the strengthened
+directional floor. All these assertions concern rates for
+which a solution with the stated approximation exists.
+The fixed-size theorem guarantees this at high charged
+rates. Evaluating the affine coefficient at zero requires
+no solution at zero rates.
+
+\lead{The large device with all rates available.}
+We return to the single launch of Theorem~\ref{thm:matched}
+for the rest of this section. For $0\le t\le10$ the whole
 electric energy in joules satisfies
 \begin{equation}\label{eq:pricearea}
  \cE_E(t)=\tfrac12 P_* c_0^3\|E(t)\|_2^2
@@ -3140,26 +3228,14 @@ $\bar D_i(u)=-uS_i/2+o(u)$. On $0<R_* t\le a$ the norm
 error above is at most $2C+\|J_{\rm reg}\|_2+o(1)R_*$ as
 $a\downarrow0$. Choose $a$ small and then $R_0$ large.
 
-For bounded $R_*$ put $M=\max(R_*,\alpha_T,\alpha_F)$.
+For bounded $R_*$ reduce the control parameter in
+\eqref{eq:jetshift} to $M=\max(R_*,\alpha_T,\alpha_F)$.
 We claim that \eqref{eq:angulartrace} for the charged species
 holds with remainder $o(t)$ uniformly as $Mt\to0$.
-Only $D,T,e$ are present at launch. For these three,
-the angular multipliers at $s\le t$ satisfy
-\[
- s a_k(r)+sr|a'_k(r)|\le C Mt/r^3 .
-\]
-Hence the same annular convergence and Hardy bound give
-$g_\gamma(s)\to f^0$ in $H^1$ uniformly as $Mt\to0$.
-The bounded launch derivatives and the vanishing of the
-nonconstant modes at $r=0$ also give the uniform momentum
-gradient bound used above. In the proof of $h_j\to h^0$,
-one can now use this bound against the local $L^2$ field
-difference and use the bounded launch field against the
-gradient difference. The limiting field error as $j\to\infty$
-is $O(t)$ by comparison with the stationary launch. The
-angular term on the fixed annular test $s\psi$ costs
-$O_\psi(Mt)$ by \eqref{eq:spinbound} for $D,T,e,F$.
-For ash take $\psi=0$, since its only gain is by conversion
+Only $D,T,e$ occur at launch, so the new $M$ suffices for
+the $H^1$ convergence of $g_\gamma$ in that proof.
+The angular term on $s\psi$ still costs $O_\psi(Mt)$ for
+$D,T,e,F$. For ash take $\psi=0$, since its only gain is by conversion
 and $h_a^0=0$. The neutron carries no charge. In estimating
 the coupled reaction error one still uses the uniform
 $O(t)$ bound for $u_j$ on all six slots from the proof of

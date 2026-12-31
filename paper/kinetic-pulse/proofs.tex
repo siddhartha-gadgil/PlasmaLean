@@ -258,6 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\speedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee7938eaacd9e5d179b64557624f3f473188f043/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFast#1.lean}{\nom{#2}}}
 \newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -451,6 +452,14 @@ For Theorem~\ref{thm:fixedlimit} the angular mean and local
 solutions in \limitproof{WallPhysicalFastRadialSeed}{Fast.radial_seed}
 and \limitproof{WallPhysicalFastRadialReference}{Fast.reference}
 give \limitproof{WallPhysicalFastRadialApprox}{Fast.approx}.
+For the quantitative trials see
+\speedproof{SpacePrice}{Fast.spatial_price} and
+\speedproof{LipSeed}{Fast.uniform_reference} for dependence on
+position and momentum. The interpolation in
+\speedproof{MeshExistence}{Fast.mesh} gives
+\speedproof{SpaceError}{Fast.mesh_error}. The uniform derivative
+cost in \speedproof{MixUniform}{Fast.regular_mesh} gives
+\speedproof{CompositeActual}{Chamber.bounded_trials}.
 Initially use
 \limitproof{WallPhysicalFastEarly}{Fast.early} and
 \limitproof{WallPhysicalFastCollapse}{Fast.spin_strong}.
@@ -470,8 +479,17 @@ For charged species use
 \chargedproof{FastNeutronSource}{Fast.gain_without},
 \chargedproof{FastChargedPulse}{Independent.pulse}
 and \chargedproof{FastChargedPulseLaw}{Fast.fixed_charged}.
-See \chargedproof{FastOpeningComposite}{Controlled.composite}
-for \eqref{eq:fixedcomposite}, then
+The quantitative estimates on charged densities in
+\eqref{eq:fixedcomposite}--\eqref{eq:fixedlimit} follow from
+\speedproof{Modulus}{Controlled.modulus} and
+\speedproof{CompositeActual}{Controlled.composite_rate},
+\speedproof{CompositeActual}{Controlled.strong_rate}.
+For \eqref{eq:fixedradial} see
+\speedproof{InventoryRate}{Controlled.radial_rate}
+and \speedproof{InventoryRate}{Controlled.inventory_rate}.
+The six-slot estimate when all rates are high and the rates
+for the source and power errors are paper deductions.
+For convergence of those observables see
 \chargedproof{FastChargedReaction}{Controlled.reaction},
 \chargedproof{FastChargedBirth}{Controlled.fusion} and
 \chargedproof{FastChargedReadings}{Controlled.powers}
@@ -505,6 +523,8 @@ see \chargedproof{FastWaveUniform}{Release.uniform_quadratic}
 and \chargedproof{FastWaveIncrement}{Release.physical_quadratic}.
 For \eqref{eq:wavecomposite} see
 \chargedproof{FastWaveCharged}{Release.charged_measured}.
+The quantitative remainder after \eqref{eq:wavecomposite}
+is a paper deduction.
 Finally \chargedproof{RevenuePaid}{Controlled.paid}
 and \chargedproof{RevenueJoint}{Charged.fixed_gain}
 give the gain, reserve, wave and thermal arrival conclusions
@@ -869,6 +889,21 @@ on caps. See \smoothproof{ResolvedAngularTiltPriceNearby}{Collar.nearby}
 for the enclosing torus and
 \smoothproof{ResolvedAngularTiltPriceDevice}{Sensor.active_device}
 for the finite winding.
+
+At fixed size without clearance see \speedproof{WaveCurrentSlope}{Release.current_six}
+and \speedproof{WaveJetRemainder}{Release.shifted_limit}
+for \eqref{eq:jetshift}, and
+\speedproof{WaveJetMeasured}{Release.measured_joint} for the
+SI limit when the two active rates converge.
+The signs in \speedproof{WaveJetPlane}{Release.cold_positive}
+give \speedproof{WaveJetFloor}{Release.weighted_floor}
+and \speedproof{WaveJetGlobal}{Release.total_floor}.
+The limits in joules and the common initial interval are
+\speedproof{WaveJetTiming}{Release.polarized_limit} and
+\speedproof{WaveJetTiming}{Release.clock}. Only the simultaneous
+component interval requires a bound on $R$. For
+\eqref{eq:jetwindow} use
+\speedproof{WaveJetRefit}{Release.upper_clock}.
 
 \lead{One smooth launch.}
 For Theorem~\ref{thm:matched},
