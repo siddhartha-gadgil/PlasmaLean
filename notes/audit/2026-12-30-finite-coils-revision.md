@@ -17,6 +17,8 @@
 
 ## For the editor of the paper
 
+**31 December update.** The [R3 supplement](2026-12-31-finite-coils-appendix.md) (N-539) gives the later pin `40fb939a` for the paper with the new appendix. It adds the scaled version of B6 and retains every declaration checked here. The comparison below refers to the 30 December draft.
+
 Please set `\proofrev` to `ee274e6cfb9b8049cac484055bde324550b22468` for the entire paper. This reply compares the [revised finite-coils sources](https://github.com/siddhartha-gadgil/PaperMorphism/tree/b03b35367acf472b0096bba829328235aceeb327/paper/finite_coils) at `b03b3536` and the [26 requested checks](https://github.com/siddhartha-gadgil/PaperMorphism/blob/b03b35367acf472b0096bba829328235aceeb327/paper/finite_coils/LEAN_GAPS_FOR_CODEX.md) with the [Lean sources](https://github.com/siddhartha-gadgil/PlasmaLean/tree/ee274e6cfb9b8049cac484055bde324550b22468/PlasmaLean/Design) at `ee274e6c`. This supersedes the December 29 concordance for the revised paper. The item numbers below match the request.
 
 **Keep the main theorem and all its reference data.** Cite [`coil_wall_reference`](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee274e6cfb9b8049cac484055bde324550b22468/PlasmaLean/Design/CircularMovingGraphAuditReferenceWall.lean#L36). Its conclusion retains the order of choices, including the calibration, the sheet equations and the comparisons for arbitrary admissible smooth cutoffs. [`CalibratedVessel.prescribed`](https://github.com/siddhartha-gadgil/PlasmaLean/blob/ee274e6cfb9b8049cac484055bde324550b22468/PlasmaLean/Design/CircularMovingGraphAuditReferenceWall.lean#L53) recovers the earlier fixed-wall statement. The auxiliary results have their own declarations below.

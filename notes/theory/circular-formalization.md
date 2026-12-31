@@ -52,6 +52,8 @@ Paper A, appendix R3, `lem:order`. [OrderAudit.order](../../PlasmaLean/Design/Ci
 
 ## Revised finite-coils concordance
 
+Use [the appendix supplement](../audit/2026-12-31-finite-coils-appendix.md) (N-539) at `40fb939a` for the new R3 lemmas and all the earlier references. It adds the uniform small-twist step and limit, the general pressure equation with parameter dependence, graph order and the analytic section including its whole disk.
+
 [The response to the 26 questions in the revised paper](../audit/2026-12-30-finite-coils-revision.md) (N-538) gives source links at one Lean revision, `ee274e6c`. The main theorem is now `coil_wall_reference`. It retains the reference polynomial, both normalized meridians, the sign of the current, the order of choices and the fixed-wall conclusions. The separate [declaration check](../../scripts/circular/check_finite_coils.lean) verifies the defining modules and axiom dependencies.
 
 ## Apply the closed extensions and calibration to the three actual coil regions

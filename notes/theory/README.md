@@ -359,6 +359,8 @@ Phase 8 (kam-route.md, finite-beta-stellarator.md):
 
 - [Finite coils and a fixed wall, revised proof concordance](../audit/2026-12-30-finite-coils-revision.md) (N-538). All 26 questions at one Lean revision, including the reference fields, a secant estimate and the fixed-wall energy proof.
 
+- [The finite-coils appendix in Lean](../audit/2026-12-31-finite-coils-appendix.md) (N-539). Revision R3, one pin for the five requested statements and the pressure correction, with tested concordance text.
+
 - [A finite-pulse exclusion on the shaped wall](shaped-wall-operating-exclusion.md) (N-223). Reference winding, finite-conductivity growth, the operating-window exclusion and a filled-cylinder kinetic layer.
 
 - [Opposing current sheets on the prescribed shaped wall](current-neutral-shaped-wall.md) (N-224). Eccentric equilibrium, ideal translations, twist on two core collars and compiled pressure exclusions.
