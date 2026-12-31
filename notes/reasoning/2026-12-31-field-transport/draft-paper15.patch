@@ -1,0 +1,344 @@
+--- a/paper/kinetic-pulse/calibration.tex
++++ b/paper/kinetic-pulse/calibration.tex
+@@ -60 +60 @@
+-   (\ee\kappa_D^2+\ee\kappa_T^2)&<0.043,\label{eq:hazard}\\
++   (\ee\kappa_D^2+\ee\kappa_T^2)&<0.042205,\label{eq:hazard}\\
+@@ -224 +224 @@
+- \ge-0.043t .
++ \ge-0.042205\,\eta t\ge-0.043t .
+@@ -232,0 +233,10 @@
++For use with an altered launch region, retaining $\eta$ in
++the exponent gives the sharper estimate
++\begin{equation}\label{eq:zonegains}
++ \frac{17589 b(10)}{50}\ \ge\
++ \frac{17589\cdot0.01\cdot2.549}{50\cdot4\cdot0.042205}
++       (1-\e^{-0.42205\eta})
++ >\begin{cases}18.287&\eta=1,\\16.786&\eta=0.9.\end{cases}
++\end{equation}
++The final comparisons use the Taylor sum through degree
++eight as a lower bound for $\exp(0.42205\eta)$.
+--- a/paper/kinetic-pulse/main.tex
++++ b/paper/kinetic-pulse/main.tex
+@@ -61 +61 @@
+-\newcommand{\proofcommit}{f2168af63699c204a425be428924b66016264bdc}
++\newcommand{\proofcommit}{B315PIN}
+--- a/paper/kinetic-pulse/matched.tex
++++ b/paper/kinetic-pulse/matched.tex
+@@ -592,5 +592,140 @@
+-For example, a $2$ mm layer at a length multiplier of $20$ m
+-has $\delta=10^{-4}$. At this radius it suffices to have the
+-prescribed correction with $M\le78.125$ and the inequality
+-in \eqref{eq:currentcost} with $G=0.223$. This is a conditional
+-test. The universal estimate does not establish these inputs.
++At vacuum permittivity, $\ell\delta\ge0.008941G$ metres
++therefore suffices whenever the current bound
++$\lambda w|J|\le G\sigma_\delta$ and the stated stress bound
++hold at the chosen radius. We give a test for $G$ involving
++only the two unsmoothed faces.
++
++\lead{Surface data at a specified radius.}
++Require the closed $2\delta$-neighbourhood of $\overline A$
++to lie in $O$. On a face $\Gamma$ write $K_\Gamma$ for a
++positive constant satisfying
++\begin{equation}\label{eq:secant}
++ |n(x)\cdot(y-x)|\le\tfrac12 K_\Gamma |y-x|^2
++                         \qquad(x,y\in\Gamma).
++\end{equation}
++Assume $K_{\pa O}\delta\le0.001$ and let $\tau>0$ be a lower
++bound for dot products of inner normals at distance at most
++$2\delta$. The current bound then follows if
++\begin{equation}\label{eq:surfaceprice}
++ 1.289|D|\le28.8\,\tau G\quad(\pa A),\qquad
++ 17.53|D|\le28.8\cdot0.999998\,G\quad(\pa O).
++\end{equation}
++Indeed \eqref{eq:secant} puts the two tangent balls of radius
++$1/K_\Gamma$ on opposite sides of the face. The interior
++ball at $x$ and exterior ball at $y$ have disjoint interiors.
++Squaring the separation of centres, and adding the inequality
++with $x,y$ interchanged, gives
++$n(x)\cdot n(y)\ge1-K_\Gamma^2|x-y|^2/2$.
++Thus the outer normal factor is at least $0.999998$.
++Project the surface mass onto one normal as above, recalling
++that $\Theta=1$ in the inner layer. Since
++$\sigma_\delta\ge28.8\Theta$, it remains to prove
++\begin{equation}\label{eq:capgrad}
++ \delta|\nabla\theta|\le1.289,\qquad
++ \lambda\delta|\nabla\Theta|\le17.53\Theta .
++\end{equation}
++
++For the first inequality use unit kernel coordinates $x$.
++For every unit vector $e$ put
++$V=0.267x+1.29(x\cdot e)e$. Completing squares in
++$u=|x|^2$, $v=x\cdot e$ gives
++$2|v|\le0.487(1-u)^2+0.534u+2.58v^2$. Thus
++$|\pa_e K|+\dv(K V)\le2.578 K$.
++Since $\int\pa_e K=0$, $|\int_E\pa_e K|\le\frac12\int|\pa_e K|\le1.289$
++for every measurable $E$.
++
++For the second inequality only $0<\Theta<1/4$ needs work.
++Rescale lengths by $\delta$ and take the inward normal
++$m=-n(p)$ at a nearest boundary point $p$. The tangent
++balls have radius at least $1000$. An interior kernel centre
++moved by $0.01m$ would have fraction at least $1/2$,
++by the interior ball and reflection of opposite samples.
++Moving back costs at most $0.01289$ by the first bound.
++Thus the centre is exterior, say $z=p-tm$, $0\le t<1$.
++Set $h=(1-t^2)^{-1}$ and $k=K_{\pa O}\delta$.
++For $y$ in the gas inside the kernel ball put
++$x=y-p$, $u=m\cdot x$ and
++\[
++ V=x/2+(u/2-k|x|^2)m,\qquad
++ b=(1-|y-z|^2)^{-1}.
++\]
++The exterior tangent ball gives $u\ge-k|x|^2/2$.
++Consequently $|y-z|^2-t^2\ge0.999|x|^2$ and
++\[
++ 2(y-z)\cdot V\ge0.997(|y-z|^2-t^2),\qquad
++ \dv V=2-2ku\le2.004 .
++\]
++On the boundary $V$ has nonnegative outward component by
++\eqref{eq:secant} at $p,y$ and $m\cdot n(y)\le-1/2$.
++Use $2b^2\le2h^2+4hb^2(|y-z|^2-t^2)$, equivalent to
++$0\le2(b-h)^2$. Differentiating the kernel gives
++\[
++ |\nabla K(y-z)|+\frac{4h}{0.997}\dv_y(K(y-z)V)
++ \le (2h^2+8.05h)K(y-z).
++\]
++Integration over the rescaled gas therefore bounds
++$\delta|\nabla\Theta|/\Theta$ by $2h^2+8.05h$.
++For $h\le1.5$ this already suffices.
++
++For $h\ge1.5$ put $a=x-um$, $v=u+0.001|a|^2\ge0$,
++using $|u|\le2$ and the same tangent ball.
++The tangent inequality for the reciprocal gives
++\[
++ b\ge h+h^2(2tu+|x|^2)
++     \ge h+0.998 h^2|a|^2+2th^2 v .
++\]
++Integrate $\e^{-b}$ first in $v$ and then over the
++transverse plane to get
++$\Theta\le\pi c\,\e^{-h}/(1.996\,t h^4)$.
++Here $\pi c\le7.85$ follows by integrating
++$7-9|x|^2\le\exp(3-(1-|x|^2)^{-1})$ over $B_{0.88}$.
++For the scalar inequality minimize
++$z\e^{3-z}+2z-9$ on $z\ge1$ by differentiation.
++Thus, writing $Y=30-\log\Theta$,
++\[
++ Y\ge30+h+3.5\log h+0.5\log(h-1)-\log4,\quad
++ 1.018h+1.67\le2.96(Y/30)^3 .
++\]
++For the second bound use chords of the first right hand side
++at $h=1.5,2,3,5,6,9,16$ and its line of slope one from
++$16$ onwards. Lower ordinates are $31.186,33.039,35.805,$
++$39.939,41.689,46.343,55.671$. On the seven intervals,
++use tangents to $Y^3$ at $31.18,34.46,39.32,41.69,44.75,$
++$48.25,57.05$ respectively. Only linear comparisons remain.
++Now $2h^2+8.05h\le2(1.018h+1.67)^2$ and
++$\lambda=(30/Y)^6$, proving \eqref{eq:capgrad}.
++
++\lead{Field requirements of one sufficient test.}
++For $2$ mm smoothing at a length multiplier of $20$ m
++we have $\delta=10^{-4}$. Take $K_{\pa A}=700$ and
++$K_{\pa O}=10$, so $\tau=0.99$ works. With the stated
++separation of the faces, the jump bounds
++\begin{equation}\label{eq:twomm}
++ |D|\le4.93\quad(\pa A),\qquad |D|\le0.366\quad(\pa O)
++\end{equation}
++give \eqref{eq:surfaceprice} with $G=0.223$.
++At vacuum permittivity this gives the sign provided
++$M\le78.125$. These conditions concern a particular preparation.
++
++In fact they require a strong field and close alignment.
++Let $X,Y$ be the two original normalized outer traces,
++$Y$ on the vacuum side, and $d$ the magnetic unit in tesla.
++We have $|Y|^2-|X|^2=57.6$. Hence $|Y-X|\le b\le\sqrt{57.6}$
++forces $|Y|\ge28.8/b+b/2$. With
++$0.14189272<d<0.14189273$, \eqref{eq:twomm} requires
++$d|Y|>11.19129$ T everywhere on the outer face.
++If $d|Y|\le15$ T it requires
++$|\widehat Y-\widehat X|<0.00231127$, where hats denote
++unit directions. Conversely $|\widehat Y-\widehat X|\le0.001568$
++suffices for the outer jump bound throughout $12\le d|Y|\le15$ T.
++To check these numbers put $m=2|Y|^2-57.6$ and $b=0.366$.
++For a direction distance $s\le\sqrt2$ the jump bound is equivalent to
++\[
++ 4(m-b^2)^2-(2-s^2)^2(m^2-57.6^2)\le0 ,
++\]
++since $|Y-X|^2=m-(2-s^2)|X||Y|$. Larger distances fail.
++At $s=0.00231127$ the polynomial is decreasing and positive up to
++$m=22293.16$. At $s=0.001568$ it is convex and negative at
++both endpoints of $[14246.8,22293.16]$, which covers the stated
++field interval. These implications place no general lower bound
++on the field of a stellarator.
+@@ -1534,3 +1669,6 @@
+- \mathcal A_D(t)\le n_*\int_0^t\int_D\theta Y_{\rm birth}\,\dd X\,\dd s
+-             +\epsilon t\le3900\mathcal N_D(t)+\epsilon t.
+-\end{equation}
++ \mathcal A_D(t)\le
++ \int_0^t w_t(u)B_D(u)\,\dd u+\epsilon t
++ \le3900\mathcal N_D(t)+\epsilon t ,
++\end{equation}
++where $B_D=n_*\int_D\theta Y_{\rm birth}\,\dd X$ is the
++actual birth power in keV/s and $w_t(u)=1-\e^{-3(t-u)}$.
+@@ -1539,22 +1677,21 @@
+-For the first, let $B(t)$ be the fast kinetic inventory in
+-$D$ for the radial solution, in keV. It is nonnegative and
+-continuous, with $B(0)=0$. Testing the radial equation by
+-$K_F$ on the momentum support gives $B'$ equal to birth power
+-less deposition by \eqref{eq:account}. On the active gate
+-$n_D+n_T\le4$, so
+-$\theta R\le0.01\cdot16.9\,n_D n_T\le0.676$ by \eqref{eq:event}.
+-Thus $-3B\le B'\le2636.4n_*|D|$, since conversion removes
+-at most three times the inventory per second. For $0<s\le t$
+-this gives
+-\[
+- B(s)-B(t)\le(1-\e^{-3(t-s)})B(s)
+-           \le3(t-s)\,2636.4n_*|D|s .
+-\]
+-Take rates at least $H/s^2$. For $t\le s$ the actual
+-$\mathcal A_D(t)$ is $O_D(t^2)$ by \eqref{eq:openingspin}
+-since $g_{\alpha,F}=0$. For $t>s$ integrate the difference
+-of actual powers from $s$ to $t$ using \eqref{eq:fixedsource}.
+-The excess of deposition over births is bounded by
+-$B(s)-B(t)+O_D(s^2+s(t-s))$ including startup. In both
+-cases the error is $O_D(st)$. Take $s$ a sufficiently
+-small fixed multiple of $\epsilon$.
++The weight allows for the energy still carried by fast helium.
++
++For the first inequality let $U(u)$ be the fast kinetic
++inventory in $D$ for the radial solution, in keV. Testing
++with $K_F$ gives $U'$ equal to radial birth power less
++deposition by \eqref{eq:account}. On the active gate
++$n_D+n_T\le4$, so $\theta R\le0.169 n_D n_T\le0.676$.
++Thus $0\le U(u)\le2636.4 n_*|D|u$. Take rates at least
++$H/s^2$. The actual deposition power $P_D$ is bounded by
++$3U+O_D(s)$ by the conversion rate and \eqref{eq:fixedradial}.
++On $s\le u\le t$ the power comparison \eqref{eq:fixedsource}
++gives $U'=B_D-P_D+O_D(s)$. Hence
++\[
++ (w_t U)'=w_t U'-3(1-w_t)U\le w_t B_D-P_D+O_D(s).
++\]
++Integrate to $t$, using $w_t(t)=0$ and
++$w_t(s)U(s)=O_D(st)$. Through $\min(s,t)$ the actual
++deposition is $O_D(\min(s,t)^2)$ by \eqref{eq:openingspin}
++since $g_{\alpha,F}=0$. This gives total error $O_D(st)$
++even when $t<s$. Take $s$ a sufficiently small fixed
++multiple of $\epsilon$.
+@@ -1604,0 +1742,61 @@
++
++\lead{A smaller heat charge.}
++Under the same hypotheses one can replace \eqref{eq:discount}
++by
++\begin{equation}\label{eq:heldcost}
++ N_f^2\big(3.449|(\mathcal G\cap O)\setminus Z|
++              +146.844|(\mathcal G\setminus O)\setminus Z|\big).
++\end{equation}
++We use the fuel energy moment in place of the largest
++admissible pair energy. We also account for the short time
++available for the most recent births to deposit energy.
++
++For the first, \eqref{eq:meana}, $h'\le0.2036$ and
++$E_c\ge8.9$ on accepted pairs give
++\[
++ \overline K_F\le3560.86+0.2036 E_c+0.7965(I-E_c)
++                  \le3555.584+0.7965I .
++\]
++Write $k_i$ for the local kinetic energy density of a fuel
++in normalized units. The radial sum $\bar k_D+\bar k_T$ is
++nonincreasing at each point and initially at most $22.5N_f$
++by \eqref{eq:momentansatz}, angular averaging and $\lambda\le1$.
++Pointwise on the active gate the excess of birth power over
++the event credit is bounded by
++\[
++  \theta(Y_{\rm birth}-3500R)
++  \le0.169\big[55.584 n_Dn_T+0.7965(n_Dk_T+n_Tk_D)\big].
++\]
++In an integral over a fixed finite window replace the four
++moments on the right by their radial values with error
++$O_D(\xi)$ by \eqref{eq:fixedradial}, since the counts
++on the gate and the radial energies are bounded. Thus the
++two upper bounds for the excess and for the whole birth
++power, per unit volume in model units up to this integrated
++error, are respectively
++\[
++ I_0=0.169(55.584/4+0.7965\cdot22.5/2)N_f^2
++     =3.862769625 N_f^2,\qquad
++ O_0=I_0+3500\cdot0.169(N_f/2)^2 .
++\]
++
++For the second effect write $B=B_D(u)$, $X$ for the event
++rate in $D$ at $u$, and $J\ge0$ for the upper bound just
++obtained on $B-3500X$, including the error. As $B\le3900X$
++and $\exp(3\cdot0.75)\le9.75$,
++\[
++  w_t(u) B-3500X\le \big(w_{t-0.75}(u)\big)_+ J .
++\]
++Indeed $\exp(3\cdot0.75)(B-3500X)\le B$.
++For $0\le t\le10$ and $d=0$ or $0.75$, put $s=(t-d)_+$.
++Then
++\[
++ \int_0^t (w_{t-d}(u))_+\,\dd u
++ =s-\frac{1-\e^{-3s}}{3}
++ \le\frac{3(10-d)}{1+3(10-d)}\,\frac{10-d}{10}\,t ,
++\]
++using $\e^{3s}\ge1+3s$. Apply \eqref{eq:birthdebit}
++inside with $d=0.75$ and outside with $d=0$. The resulting
++charges are at most $(4107/4600)I_0$ and $(30/31)O_0$ per
++unit time and volume, giving \eqref{eq:heldcost} after rounding
++up. All errors remain $O_D(\xi t)$ by taking $\epsilon=\xi$.
+@@ -1648,3 +1846,8 @@
+-To check this, require $M\delta\le1/128$ and separation of
+-the two layers. The same jump bounds hold on the respective
+-$2\delta$ neighbourhoods for the extensions, by compactness.
++For use at a specified $\delta$, the precise sufficient
++conditions are $M\delta\le1/128$, the closed $2\delta$-neighbourhood
++of $\overline A$ contained in $O$, interior and exterior
++tangent balls to $O$ of common radius $R_t\ge200\delta$,
++and bounds $6.4$ and $5.9$ on the two extended squared
++jumps throughout the respective closed $2\delta$-neighbourhoods
++of the faces. The strict trace conditions imply these last
++bounds for small $\delta$ by compactness.
+@@ -1658,3 +1861,2 @@
+-Outside $O$ one has $\Theta\le0.6$ for small $\delta$.
+-Indeed take a uniform exterior tangent ball radius
+-$R_t\ge200\delta$. A centre within $\delta$ of the boundary
++Outside $O$ one has $\Theta\le0.6$.
++Indeed a centre within $\delta$ of the boundary
+@@ -1673,0 +1876,37 @@
++
++\lead{Two separate volume tests.}
++Under these finite conditions let
++\begin{align*}
++ V_0&=|A\setminus\mathcal G|,\qquad
++ V_1=|(O\setminus A)\setminus\mathcal G|,\qquad
++ V_r=V_0+0.9V_1,\\
++ C_i&=|\mathcal G\cap O|,\qquad C_o=|\mathcal G\setminus O|,
++ \qquad U=(129/128) C_i+0.6 C_o .
++\end{align*}
++For a target absorbed gain $q\ge0$, sufficient tests for
++gain above $q$ at ten seconds and for \eqref{eq:fixedreserve}
++at every time are, respectively,
++\begin{align}
++ qU &< (16.786-q)V_r+1.501V_0,\label{eq:gaincut}\\
++ 0.00004U+3.449(129/128)^2 C_i &< 0.01106V_r .\label{eq:heatcut}
++\end{align}
++Indeed $N_0=n_*\ell^3V_r$ and $N\le n_*\ell^3(V_r+U)$
++by \eqref{eq:facegate}. The unchanged gas earns at least
++$16.786 V_r+1.501 V_0$ in units of $50jn_*\ell^3$
++by \eqref{eq:zonegains}. This gives the first test with
++the full absorbed input. For the second substitute
++\eqref{eq:heldcost} with $Z=O^c$ into \eqref{eq:fixedheat}.
++The exterior enters the initial inventory but makes no leading
++contribution to deposition. The heat test compares two
++integrated energies. It does not specify how to redistribute
++heat in the gas.
++
++For a single bound use $U\le(129/128)|\mathcal G|$ and
++$C_i\le|\mathcal G|$. For gain above $16.398$, $15$ or $10$
++it suffices that $|\mathcal G|/V_r$ be strictly below
++$0.02347$, $0.11814$ or $0.67333$, respectively.
++For gain above $16.398$ and the heat margin together, use
++$|\mathcal G|/V_r<0.003157$. This smaller allowance comes
++from \eqref{eq:heatcut}. Keeping $C_i$ separate can matter
++when most of the collar is exterior. Since $V_r\ge V-|\mathcal G|$,
++$|\mathcal G|<0.003147 V$ also suffices for both tests.
