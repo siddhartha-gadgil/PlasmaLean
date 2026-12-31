@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-170.md",
- "status": "Smoothing costs and a density test for the heating budget",
+ "report": "2026-12-31-progress-171.md",
+ "status": "Separate finite tests for supporting current, gain and alpha heating",
  "slides": [
+  {
+   "id": "circular-finite-cuts",
+   "eyebrow": "Kinetic evolution",
+   "title": "Separate finite tests for supporting current, gain and alpha heating",
+   "lead": "How much space can the current layers occupy?",
+   "progress": "A current test at 2 mm implies a lower field strength. The thermal tests bound collar volumes separately for gain and for alpha heating.",
+   "boundary": "The tests are sufficient. Constructing a field satisfying them and justifying the rates at a chosen size remain open.",
+   "metrics": [
+    {
+     "value": "11.19 T",
+     "label": "field floor implied by one outer jump criterion"
+    },
+    {
+     "value": "0.3157%",
+     "label": "conservative collar limit relative to regular stock"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Current",
+     "text": "The surface chord inequality bounds the normal variation in a smoothing ball.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Heating",
+     "text": "We can charge less for a recently produced alpha because some of its energy remains in flight.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Gain",
+     "text": "A lower gain target loosens one test. The deposition reserve has a separate condition.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Finite test",
+     "href": "progress.html#finite-test"
+    },
+    {
+     "label": "Heating and gain",
+     "href": "progress.html#heating-and-gain"
+    }
+   ]
+  },
   {
    "id": "circular-smoothing-costs",
    "eyebrow": "Kinetic evolution",

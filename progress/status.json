@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-170.md",
+  "report": "2026-12-31-progress-171.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Smoothing costs and a density test for the heating budget"
+    "headline": "Separate finite tests for supporting current, gain and alpha heating"
   },
-  "summary": "An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.",
+  "summary": "At relative radius 0.0001 a conditional test gives the 20 m pulse. It requires more than 11.19 T around the outer face. Modelled self-heating is the tighter of the two volume requirements.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

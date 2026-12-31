@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Field strength and the heating volume
+
+[The hypotheses and conclusions](circular-finite-cuts.md) are recorded in N-555. [Charged.two_mm](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastFreezeRatioSize.lean) combines the tests. [Cap.TwoMM.required](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastColdCapTesla.lean) controls the field and [Charged.nominal_cuts](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastFreezeRatioNumbers.lean) bounds the volume.
+
 ## A revised launch and its inventory cost
 
 [The hypotheses and conclusions](circular-smoothing-costs.md) are recorded in N-554. [Width.Fixed.absolute_sharp](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastColdSI.lean) controls the current. [Virial.margin](../../PlasmaLean/Design/CircularMovingGraphRelMatchedVirialRelative.lean) measures the cost. [Width.gate_eventually](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthGateExterior.lean) and [Controlled.fuel_paid](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastFreezeFuelPaid.lean) improve the collar estimate.

@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-finite-cuts.md](circular-finite-cuts.md) | G-2, G-7, G-8, G-10, Q-43 | N-555. Separate finite tests for supporting current, gain and alpha heating | Compiled Lean theorems |
 | [circular-smoothing-costs.md](circular-smoothing-costs.md) | G-2, G-7, G-8, G-10, Q-43 | N-554. Smoothing costs and a density test for the heating budget | Compiled Lean theorems |
 | [circular-sufficient-width.md](circular-sufficient-width.md) | G-2, G-7, G-8, G-10, Q-43 | N-553. A sufficient physical width and the electromagnetic energy change | Compiled Lean theorems |
 | [circular-magnetic-energy.md](circular-magnetic-energy.md) | G-2, G-7, G-8, G-10, Q-43 | N-552. Magnetic self-energy and the minimum physical length | Compiled Lean theorems |

@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Separate finite tests for supporting current, gain and alpha heating](notes/theory/circular-finite-cuts.md) (31 December).** At relative radius 0.0001 a conditional test gives the 20 m pulse. It requires more than 11.19 T around the outer face. Modelled self-heating is the tighter of the two volume requirements.
+
 **[Smoothing costs and a density test for the heating budget](notes/theory/circular-smoothing-costs.md) (31 December).** An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.
 
 **[A sufficient physical width and the electromagnetic energy change](notes/theory/circular-sufficient-width.md) (31 December).** At vacuum permittivity a smoothing radius of 1.93 cm times the normalized jump bound suffices at small relative width. The admissible relative widths are still unquantified. At release the leading magnetic loss covers the electric gain, with equality at the two extreme pairs of exposures.

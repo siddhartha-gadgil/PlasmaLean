@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.",
+    "section": "Evidence updated 2026-12-31 · At relative radius 0.0001 a conditional test gives the 20 m pulse. It requires more than 11.19 T around the outer face. Modelled self-heating is the tighter of the two volume requirements.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Separate finite tests for supporting current, gain and alpha heating",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-finite-cuts",
+    "text": "separate finite tests for supporting current, gain and alpha heating how much space can the current layers occupy? a current test at 2 mm implies a lower field strength. the thermal tests bound collar volumes separately for gain and for alpha heating."
   },
   {
     "title": "Smoothing costs and a density test for the heating budget",
@@ -9108,6 +9114,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Field strength and the heating volume (N-555)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-field-strength-and-the-heating-volume-n-555",
+    "text": "31 december 2026 — field strength and the heating volume (n-555) implementation plan"
+  },
+  {
     "title": "31 December 2026 — A revised launch and its inventory cost (N-554)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-a-revised-launch-and-its-inventory-cost-n-554",
@@ -14239,9 +14251,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "An 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. The pressure increment equals one sixth of the self-field squared norm lost by smoothing. The density test removes a dilute exterior from the leading reserve budget.",
+    "section": "At relative radius 0.0001 a conditional test gives the 20 m pulse. It requires more than 11.19 T around the outer face. Modelled self-heating is the tighter of the two volume requirements.",
     "url": "progress.html",
-    "text": "verified progress an 85.3 mm smoothing radius suffices for the sharp launch at sufficiently small relative width. the pressure increment equals one sixth of the self-field squared norm lost by smoothing. the density test removes a dilute exterior from the leading reserve budget."
+    "text": "verified progress at relative radius 0.0001 a conditional test gives the 20 m pulse. it requires more than 11.19 t around the outer face. modelled self-heating is the tighter of the two volume requirements."
+  },
+  {
+    "title": "Finite test",
+    "section": "Verified progress",
+    "url": "progress.html#finite-test",
+    "text": "finite test verified progress"
+  },
+  {
+    "title": "Heating and gain",
+    "section": "Verified progress",
+    "url": "progress.html#heating-and-gain",
+    "text": "heating and gain verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Smoothing costs and a density test for the heating budget, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#smoothing-costs-and-a-density-test-for-the-heating-budget-31-december-2026",
+    "text": "smoothing costs and a density test for the heating budget, 31 december 2026 verified progress"
   },
   {
     "title": "Smoothing and inventory",
@@ -14254,12 +14290,6 @@
     "section": "Verified progress",
     "url": "progress.html#heating-test",
     "text": "heating test verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "A sufficient physical width and the electromagnetic energy change, 31 December 2026",
