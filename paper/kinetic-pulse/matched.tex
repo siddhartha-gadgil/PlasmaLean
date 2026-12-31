@@ -487,6 +487,63 @@ dimension. A diameter requires multiplication by the corresponding
 reference diameter. The formula concerns the field unit, with
 no bound asserted on the peak field.
 
+\lead{A sufficient width.}
+Let $B_J>0$ bound the normalized magnetic jump almost everywhere
+on both faces. At vacuum permittivity, for all sufficiently
+small $\delta$, the minimum length multiplier in metres satisfies
+\begin{equation}\label{eq:widthbracket}
+ \frac{0.000746\,a_*}{\delta}<\ell_{\min}
+      \le\frac{0.0193\,B_J}{\delta}.
+\end{equation}
+To prove the upper bound, let $\theta$ be the smoothed indicator
+inside either face, so $\theta\le\Theta$. In reference coordinates
+$\delta|\nabla K_\delta|\le2u^2K_\delta$ with
+$u=(1-|y/\delta|^2)^{-1}$ on the open kernel ball. For $A\ge2$,
+\[
+ u^2\e^{-u}\le(A^2-2A)\e^{-u}+2A\e^{-A}
+\]
+by maximization at $u=A$. The normalizing constant of $K$
+satisfies $c|B_1|\le\e^{3.1}$ by integration over $B_{0.7}$.
+Hence if $\e^{3.1-A}\le\Theta$,
+\[
+ \delta|\nabla\theta|\le2(A^2-2A)\theta+4A\e^{3.1-A}
+                   \le2A^2\Theta .
+\]
+Use $A=4.5$ for $\Theta\ge1/4$ and $A=3.1-\log\Theta$
+for $0<\Theta<1/4$. In both cases $2\lambda A^2\le61.2$.
+Indeed on the cold part even the bound
+$\lambda\le z^{-6}$ with $z=1-(\log\Theta)/30$ suffices,
+since $(30z-26.9)/z^3$ has maximum below $5.53$ at $z=1.345$.
+
+A small kernel ball meets at most one face. There the normals
+have projection at least $61.2/62$ on one fixed normal in
+the ball, uniformly by compactness. By the divergence theorem
+$|\nabla\theta|$ therefore bounds $61.2/62$ times the integral
+of the kernel over the face. Using the sheet current and
+$w=\Lambda\delta$ gives
+\[
+ \lambda w|J|\le62 B_J\Theta
+               \le62 B_J\sigma_\delta/28.8 .
+\]
+For small $\delta$ the even part of the bracket in
+\eqref{eq:momentansatz} is at least
+$0.95\,\sigma_\delta/(\lambda^2 R_0)$ on the packet supports.
+Indeed the correction is linear in $S_\delta$, and the smallness
+test still gives nonnegativity at zero current with $20S_\delta$.
+The bounds on $|p/\lambda|$ are $190$ and $40000$ for
+electrons and deuterons by the $34$ and $200$ keV ceilings. Also
+\[
+ R_0\le1.89 R_e,\qquad 2\cdot40000 A_e\le100 A_D .
+\]
+Here $14\le R_i(1)\le15$ for either fuel, $17\le R_e(1)\le18$,
+and $m_iR_i(1)\le A_i\le(m_i+K_{\max,i})R_i(1)$ for each
+energy ceiling $K_{\max,i}$. Use $R_e(\lambda)\ge R_e(1)$
+and $R_i(\lambda)\le A_i/m_i$ for the fuels.
+Thus $380\lambda |J|\le q_*\sigma_\delta$ pays for both
+dipoles since $1.89/2<0.95$. It suffices to take
+$w\ge380\cdot62 B_J/(28.8q_*)$. Conversion by
+$c_0/q_*\le4\cdot0.000747/127$ gives \eqref{eq:widthbracket}.
+
 \subsection{A field estimate uniform in the scattering strength}\label{sec:tilt}
 
 In \eqref{eq:retarded}, estimating $G_{\delta,i}A$ by its
@@ -1522,8 +1579,16 @@ family precisely when $\ell_{\min}\le L_{\rm size}$. If also
 $d\le d_{\max}$, the right hand side of \eqref{eq:fieldlength}
 cannot exceed $d_{\max}L_{\rm size}$. The gain and heat tests
 are sufficient. The necessary lower endpoint comes from
-nonnegativity of this distribution. We have not optimized over
-preparations or shown that any practical size suffices.
+nonnegativity of this distribution.
+
+At vacuum permittivity one can fix $B_J$ before choosing the
+collar. For each sufficiently narrow collar there is an $a>0$
+such that all $0<\delta\le a$ admit these conclusions at every
+length multiplier $\ell\ge0.0193\,B_J/\delta$ in metres by
+\eqref{eq:widthbracket}. For example, $20$ metres would suffice
+if $0.000965\,B_J\le\delta\le a$. We do not know that this
+interval is nonempty. The bounds give neither practical dimensions
+nor practical scattering rates.
 
 \lead{First exits of free neutrons.}
 Take $\alpha_n=0$. We can compare neutron exits with production
@@ -3868,9 +3933,36 @@ Thus $\mathcal B$ vanishes only when both exposures vanish.
 For each $\sigma>0$ the magnetic self-energy is strictly below
 its launch value for all sufficiently small $t>0$ with
 $Rt\ge\sigma$, uniformly in the rates. At fixed rates
-$Rt\to0$ and this test gives no sign. The comparison concerns
-all space and says nothing about monotonicity in time or the
-energy of the total field.
+$Rt\to0$ and this test gives no sign.
+
+\lead{Exchange with the electric field.}
+For the combined self-energy put
+$\mathcal E_{\rm self}=\mathcal E_b+
+(\varepsilon/2)\int_{\R^3}|E_{\SI}|^2\,\dd X$.
+Write $d_k(s)=D_D(sk_D)+D_e(sk_e)$ and
+$V_k(s)=\int_0^s d_k(u)\,\dd u$, so $V_k(1)=D(t)$.
+Uniformly in the same limit,
+\begin{align}
+ \frac{\mathcal E_{\rm self}(0)-\mathcal E_{\rm self}(t)}
+      {P_*c_0^3 t^2}
+ &=\mathcal M-\tfrac12\|V_k(1)\|_2^2+o(1) \notag\\
+ &=\int_0^1\langle J_0-d_k(s),V_k(s)\rangle\,\dd s+o(1).
+ \label{eq:selfexchange}
+\end{align}
+Use \eqref{eq:inducedfield}, $\varepsilon E_u^2=P_*$ and
+$\mathcal M=\int_0^1\langle J_0,V_k(s)\rangle\,\dd s$, then
+differentiate $\|V_k(s)\|_2^2/2$. For $s>0$ the retained
+and accumulated lost currents are nonnegative multiples of
+$J_0$ pointwise. On $\{J_0\ne0\}$ both multiples are positive
+unless the exposures are both zero or both infinite. Thus the
+continuous loss coefficient is positive except at these two
+corners. In particular if $Rt\ge\sigma>0$ and
+$\min(k_D,k_e)\le M<\infty$, compactness gives a drop of
+at least $c_{\sigma,M}t^2$ for all sufficiently small $t$.
+When both exposures diverge, magnetic loss and electric gain
+have the same coefficient $\|J_0\|_2^2/2$ in this normalization.
+The result gives no sign there for the smaller remainder and
+asserts no monotonicity or balance for the coil cross term.
 
 \lead{Two exposures when $R_*t$ is small.}
 Let $G(u)$ denote $h^0$ evaluated after damping only the
@@ -4059,6 +4151,42 @@ For the second inequality each dipole carries a uniformly
 positive share of $J_0$ by \eqref{eq:momentansatz}, and
 $2/|p|^3\ge2/L^3$. For $A\ge\max(8B/u,1+\|J_{\rm reg}\|_2)$
 we obtain $TR\le16/(mu)$ and use $T\le10$.
+
+\lead{Relative accuracy with four exposures.}
+Retaining both dipole relaxations as well gives a longer
+prediction. In the setting of Proposition~\ref{prop:pairlaw}
+put
+\[
+ J_{\rm full}(t)=2Z^*_{t\alpha}(1)-2D(t)/t,\qquad
+ b_{\mathcal P}=\min\{1,\|\mathcal P\bar D_D(1)\|_2,
+                          \|\mathcal P\bar D_e(1)\|_2\}.
+\]
+For the total and every component on $D\supset D_0$,
+\eqref{eq:pairlaw} holds with
+\begin{equation}\label{eq:forecast}
+ H(t)=\frac{P_*c_0^3}{8}\|\mathcal P J_{\rm full}(t)\|_2^2,
+ \qquad 0<t\le c\max\{R_*^{-1},b_{\mathcal P}\}
+\end{equation}
+for a common $c>0$. In particular a fixed positive time works
+at every rate for the total and, separately, for any fixed
+component seeing $J_0$, since $b_{\mathcal P}>0$ exactly when
+$\mathcal P J_0\ne0$.
+
+Indeed \eqref{eq:inducedfield} gives absolute error $o(1)$
+for $-2E(t)/t^2$. It suffices to bound the projected prediction
+away from zero. For $R_*t\le\sigma$ with $\sigma>0$ small,
+\eqref{eq:pairfloor} and \eqref{eq:pairlaw} already give a
+common lower bound for the actual normalized field. Otherwise
+for $t\le\sigma/2$ we have $Rt\ge\sigma/2$. Concavity of the
+dipole multipliers and pointwise alignment give
+\[
+ 2\|\mathcal P D(t)\|_2\ge b_{\mathcal P}\min(1,Rt).
+\]
+Since $Z^*$ is bounded, $t\le c b_{\mathcal P}$ with $c$
+sufficiently small gives the desired bound. Squaring proves
+\eqref{eq:forecast}. For any measurable window the same
+relative estimate holds at sufficiently small times where
+the projected prediction exceeds a fixed positive norm.
 
 \lead{The large device with all rates available.}
 We return to the single launch of Theorem~\ref{thm:matched}

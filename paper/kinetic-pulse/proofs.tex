@@ -271,6 +271,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\widthproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cec34d9b4668eda77fd9cb503aa7136e3615e053/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\inductionproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/fcc1971456e3e989a39c7fa29566a79057a05d6b/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
+\newcommand{\forecastproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/cadc35bb643fe805bd7b2715059697edff337503/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
 Both large-scale preparations have formal ten-second solutions, absorbed
 gain bounds and exact protected tori. For the smooth launch
@@ -406,6 +407,16 @@ every admissible width, including
 The two length tests are
 \inductionproof{WidthBudget}{Range.length_limit} and
 \inductionproof{WidthBudget}{Range.product_limit}.
+For \eqref{eq:widthbracket} use
+\forecastproof{FastColdScale}{Scale.gradient},
+\forecastproof{FastColdFaces}{Scale.sheets_bound},
+\forecastproof{FastColdCoefficients}{Width.moment_ratios} and
+\forecastproof{FastColdReserve}{ElectronRadius.nonneg} in
+\forecastproof{FastColdMeters}{Fixed.meters_sharp}.
+See \forecastproof{WidthRadii}{Range.interval},
+\forecastproof{WidthRadii}{Width.bounded_radii} and
+\forecastproof{WidthRadii}{Range.twenty} for the two bounds
+and the conditional example.
 
 \lead{Continuation from the same data.}
 \smoothproof{IsotropicCell}{Isotropic.reference}
@@ -1032,6 +1043,17 @@ The joint limit and sign are
 \inductionproof{FastWaveJetInductionDecrease}{Release.self_limit}
 and \inductionproof{FastWaveJetInductionDecrease}{Release.self_drop}.
 
+For \eqref{eq:selfexchange} use
+\forecastproof{FastWaveJetInductionIdentity}{Moment.retainedLoss_formula}
+and the sign in
+\forecastproof{FastWaveJetInductionCorners}{Moment.retainedLoss_bounds}.
+In SI units \forecastproof{FastWaveJetInductionTotal}{Release.selfEnergy_law}
+gives the expansion. See
+\forecastproof{FastWaveJetInductionGlobal}{Release.saturated_balance}
+for cancellation at saturation and
+\forecastproof{FastWaveJetInductionBand}{Release.selfEnergy_drop}
+for strict loss away from both corners.
+
 For \eqref{eq:pairshift} use \widthproof{FastWaveJetFullPair}{Release.cubeJet_pair}
 and \diffproof{PhysicalFastWaveJetTransition}{Release.transition_law}.
 The limits are
@@ -1074,6 +1096,12 @@ for \eqref{eq:pairlaw}. The estimates for a fitted factor
 and for sufficiently strong readings are
 \pairproof{PhysicalFastWaveJetRimDuration}{Release.wavePair_upper}
 and \pairproof{PhysicalFastWaveJetRimWindows}{Release.wavePair_bright}.
+For \eqref{eq:forecast},
+\forecastproof{FastWaveJetForecastCalibration}{Forecast.brightness_visible}
+and \forecastproof{FastWaveJetForecastFloor}{Forecast.signal} give
+\forecastproof{FastWaveJetForecastLaw}{Release.forecast_law}.
+For a prescribed lower threshold see
+\forecastproof{FastWaveJetForecastRelative}{Release.forecast_threshold}.
 
 \lead{One smooth launch.}
 For Theorem~\ref{thm:matched},
