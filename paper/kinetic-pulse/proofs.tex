@@ -258,6 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\chargedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2f04b39839a906ea5d4b79059e351576939f0109/PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysical#1.lean}{\nom{#2}}}
 \newcommand{\limitproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/3dab0fdda5d6551e870f1f29f1151dcd82e5b5de/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\fixedproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/a30e3cb11e83affb46851f001ae80a8ec5af2b1e/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
@@ -463,27 +464,51 @@ for the simultaneous conclusion and
 equation. The physical gates and persistence of a matching
 cell are covered by \limitproof{WallPhysicalFastUncut}{Chamber.uncut}
 and \limitproof{WallPhysicalFastLocalize}{Chamber.localize}.
-For the uniform cut estimate see
-\limitproof{WallPhysicalBurnPatches}{Chamber.cuts}. The test
-\limitproof{WallPhysicalBurnTest}{Fast.Surplus} gives
-\limitproof{WallPhysicalBurnGain}{Chamber.gain} with the
-full cost of the preparation. For the volume condition use
+\chargedproof{FastOpeningLaw}{Fast.opening_law}
+gives \eqref{eq:openingspin} at all times near launch.
+For charged species use
+\chargedproof{FastNeutronSource}{Fast.gain_without},
+\chargedproof{FastChargedPulse}{Independent.pulse}
+and \chargedproof{FastChargedPulseLaw}{Fast.fixed_charged}.
+See \chargedproof{FastOpeningComposite}{Controlled.composite}
+for \eqref{eq:fixedcomposite}, then
+\chargedproof{FastChargedReaction}{Controlled.reaction},
+\chargedproof{FastChargedBirth}{Controlled.fusion} and
+\chargedproof{FastChargedReadings}{Controlled.powers}
+for the sources and their energy readings.
+
+For Corollary~\ref{cor:fixedyield} the comparison
+\chargedproof{FastOpeningNear}{Controlled.near} gives
+\chargedproof{RevenueUniform}{Controlled.rates} off the
+preparation collar. The interval bounds
+\chargedproof{RevenueInterval}{Readings.burn_between} and
+\chargedproof{RevenueInterval}{Readings.deposited_between}
+lead to \chargedproof{RevenueInterior}{Readings.gain} and
+\chargedproof{RevenueReserve}{Readings.reserve_si}.
+For the volume tests see
 \limitproof{WallPhysicalBurnStock}{Fast.number_cap},
-\limitproof{WallPhysicalBurnMargin}{Fast.surplus} and
-\limitproof{WallPhysicalBurnFamily}{Fast.profitable}.
+\limitproof{WallPhysicalBurnMargin}{Fast.surplus},
+\chargedproof{RevenueThin}{Charged.reserve} and
+\chargedproof{RevenueFamily}{Charged.profitable}.
 The formal proof uses a larger uniform ceiling in the cold
 layer, bounding the pressure divided by the fifth power of
 the momentum scale. Either ceiling suffices for the stated
 existence of a collar.
-In Corollary~\ref{cor:freewave},
-the current and field convergence are
-\limitproof{WallPhysicalFastWaveLimit}{Fast.Wave.fixed_wave}.
-For the crossing-time deduction
-\limitproof{WallPhysicalFastWaveClearing}{Wave.clearing}
+
+In Corollary~\ref{cor:freewave}, use
+\chargedproof{FastOpeningCurrent}{Wave.charged_current_small}
+and \chargedproof{FastOpeningClearing}{Wave.charged_clearing}.
+The proof of \limitproof{WallPhysicalFastWaveClearing}{Wave.clearing}
 uses time averaging of the free cosine propagator in place
-of compact approximation.
-See \limitproof{WallPhysicalBurnJoint}{Fast.fixed_gain} for
-the joint statement.
+of compact approximation. For \eqref{eq:quadraticfield}
+see \chargedproof{FastWaveUniform}{Release.uniform_quadratic}
+and \chargedproof{FastWaveIncrement}{Release.physical_quadratic}.
+For \eqref{eq:wavecomposite} see
+\chargedproof{FastWaveCharged}{Release.charged_measured}.
+Finally \chargedproof{RevenuePaid}{Controlled.paid}
+and \chargedproof{RevenueJoint}{Charged.fixed_gain}
+give the gain, reserve, wave and thermal arrival conclusions
+on a single solution.
 
 \lead{Measurements of the smooth pulse.}
 \smoothproof{ResolvedMeasuredTen}{Resolved.ten_second_measured}

@@ -996,26 +996,43 @@ Fix the width $w>0$ and source calibration. Take $L$
 sufficiently large for these data and fix admissible radial
 sensor windows covering this cap. Now fix $\Lambda>0$ and
 a matched preparation $f^0$ satisfying the requirements above.
-As $\min_i\alpha_i\to\infty$ over \emph{all six} species,
-\begin{equation}\label{eq:fixedlimit}
- \sup_{s\le t\le10}\|f(t)-Y(t)\|_{L^2_{x,p}}\longrightarrow0
- \qquad(0<s<10).
-\end{equation}
-The convergence is uniform over the fixed-preparation solutions
-obtained by the approximation above, with no restriction on
-the relative growth of the six rates. The limiting curve is
-continuous on $[0,10]$, radial in momentum, and solves
+Let $P$ denote angular averaging in momentum, $\Pi_c$ selection
+of the five charged species, and $g_\alpha$ the evolution of
+$f^0$ under angular diffusion alone. Let $Y(t)$ solve
 \[
- Y_i(0,x,p)=\frac1{4\pi}\int_{\Sph} f_i^0(x,|p|\omega)\,\dd\omega,
- \qquad Y'(t)=\cC(Y(t))\qquad(0<t<10)
+ Y(0)=P f^0,\qquad Y'(t)=\cC(Y(t))\qquad(0<t<10).
 \]
-strongly in phase $L^2$, with the full gated source
-\eqref{eq:source}. On any measurable region where the initial
-mean agrees almost everywhere with a homogeneous radial cell
-as in Theorem~\ref{thm:matched}, $Y(t)$ agrees with that cell
-there for every $0\le t\le10$. There is no inward shrinkage
-of the region. When the launch current is nonzero, convergence
-in \eqref{eq:fixedlimit} cannot extend to $s=0$.
+There is a unique such curve on the phase box, continuous up to
+both endpoints, radial in momentum, with the derivative taken
+in phase $L^2$. It uses all six sources in \eqref{eq:source}.
+On any measurable region where $P f^0$ agrees almost everywhere
+with the initial data of a comparison cell as in
+Theorem~\ref{thm:matched}, $Y$ agrees with that cell throughout
+the pulse, with no inward shrinkage of the region.
+
+Let $\min_{i\in\mathcal I_c}\alpha_i\to\infty$ with arbitrary
+$\alpha_n\ge0$. Uniformly over the solutions obtained by
+approximation for these data,
+\begin{align}
+ &\sup_{0\le t\le10}
+ \|\Pi_c(f(t)-Y(t)-g_\alpha(t)+P f^0)\|_2\to0,
+ \label{eq:fixedcomposite}\\
+ &\sup_{s\le t\le10}
+ \big(\|\Pi_c(f(t)-Y(t))\|_2
+     +\|\cC(f(t))-\cC(Y(t))\|_2\big)\to0
+ \quad(0<s<10).
+ \label{eq:fixedlimit}
+\end{align}
+The norms are over the whole phase space. The source estimate
+includes the neutron birth spectrum. If also $\alpha_n\to\infty$,
+one can remove $\Pi_c$ in both formulas. Otherwise we make no
+claim of convergence of the neutron density to $Y_n$.
+
+The kinetic powers per unit volume of consumed fuel, fast
+helium at birth and neutrons at birth converge in spatial
+$L^2$, uniformly on $[s,10]$. They are respectively
+$P_*\theta(L_K,Y_{\rm birth},QR+L_K-Y_{\rm birth})$, writing
+$Y_{\rm birth}$ for the energy moment $Y$ of \eqref{eq:account}.
 \end{theorem}
 
 \begin{proof}
@@ -1060,27 +1077,44 @@ Indeed $\br{D,D/\lambda}$ can be made arbitrarily small.
 The second inequality uses Lemma~\ref{lem:box}, and its
 constants no longer depend on the spatial cutoffs.
 
-To start this estimate compare first with $g_\alpha$, the sum of
-the first three terms of \eqref{eq:angulartrace}.
-At a small fixed $r>0$ the error costs at most $Cr+o(1)$
-in phase norm, with $o(1)$ taken in the mesh limit at fixed
-rates. The angular evolution of $g_\alpha$ is exact. The drift
-and collision terms cost $O(1)$ in phase norm by the common
-support and field bounds. The dissipative square estimate
-gives the claim as in Proposition~\ref{prop:relaxation}. One shifts
-the angular evolution forward by a small time, then removes the shift after the mesh
-limit. Differentiating the damping factors costs at worst
-$C/|p|$ on modes vanishing at least linearly at the origin.
-For each $r>0$, $g_\alpha(r)\to P f^0$ in phase norm by
+We first use all six large rates. To initialize the estimate
+write $g_\alpha$ as the first three terms of
+\eqref{eq:angulartrace}. At every fixed $t$ in a common short
+interval the upper limit of $\|f(t)-g_\alpha(t)\|_2$ as the
+meshes vanish is at most $Ct$, with $C$ independent of the
+rates. Indeed, use the dissipative square estimate with
+$g_\alpha$ as comparator. Its angular evolution is exact.
+The drift and collision terms are bounded in phase norm by
+the common support and field bounds. For the regularization
+one shifts the angular evolution forward by a small time,
+then removes the shift after the mesh limit. At a fixed rate
+the regularized eigenvalues in the proof of
+\eqref{eq:angulartrace} converge mode by mode. The positive
+shift controls the error at $|p|=0$ by exponential damping
+on modes with positive frequency. Differentiating the damping
+factors in $p$ costs at worst $C/|p|$ on modes vanishing
+at least linearly there. The estimate passes to every
+measured slice,
+\begin{equation}\label{eq:openingspin}
+ \|f(t)-g_\alpha(t)\|_2\le Ct\qquad (0\le t\le t_0),
+\end{equation}
+by weak lower semicontinuity at almost every time and then by
+approaching each positive time from below. For the latter
+step use continuity of the compact test pairings, weak
+compactness in the phase box and strong continuity of
+$g_\alpha$. At zero the two data coincide. This argument
+uses the field estimate only before the regularized stops,
+which eventually exceed $t_0<1$ in each approximating sequence.
+Thus \eqref{eq:openingspin} also holds for any nonnegative
+rates admitting such a solution.
+
+At each $r>0$, $g_\alpha(r)\to P f^0$ in phase norm by
 dominated convergence. Choose $r<s$ so small that
 $Cr+\|\chi(r)-\chi(0)\|_2<\eta$. Then for sufficiently high
 rates the initial error at $r$ is at most $3\eta$ in the
-limit superior.
-
-Gronwall gives a bound $C_L'\eta$ from $s$ through ten seconds.
-Weak passage preserves this closed ball estimate, first almost
-everywhere in time and then everywhere by continuity of the
-compact test pairings. Two trials may be compared with the
+limit superior. Gronwall now gives a bound $C_L'\eta$ from
+$s$ through ten seconds. The same weak passage preserves
+this estimate. Two trials may be compared with the
 same solution at sufficiently high rates. The resulting bound
 on their difference is independent of $s$, hence extends to
 zero by continuity. Taking $\eta\downarrow0$ gives a uniform
@@ -1095,55 +1129,117 @@ Finally restrict the integral equation to a bounded measurable
 part of the region in the statement. The local Lipschitz
 estimate and Gronwall give equality with the homogeneous cell
 in $L^2$ there. Exhaust the region by bounded subsets.
+
+\lead{Removing the neutron hypothesis.}
+The gate, electron controller and fuel integrals depend only
+on $\Pi_c f$. In particular, erasing the neutron density leaves
+the signed source unchanged in \emph{every} component, including
+the neutron gain. This also holds for the trial comparison.
+Use the clipped densities in the nonlinear terms, with the same linear shift
+in gain and loss. The terms linear in $f_n$ cancel before
+erasure. The regularized solutions are already on the box.
+Projecting out neutron births now gives a closed five-species
+equation. Indeed streaming and scattering act slot by slot
+and the Maxwell current gives the neutron slot weight zero.
+Thus the projected regularizations solve this equation with
+the same fields. Apply the preceding estimates to $\Pi_c\chi$
+and $\Pi_c f$. The projected trial has the same residual bound
+and now every dipole in the estimate has large damping.
+This proves the density part of \eqref{eq:fixedlimit}. For
+the source use Lemma~\ref{lem:box} after erasing the neutron
+density in both arguments. The same argument applies to the
+two-body source separately, before fast-helium conversion.
+Its support in momentum is bounded, so testing against the
+three kinetic energies gives the asserted powers by
+Cauchy--Schwarz.
+
+Finally $\Pi_c(g_\alpha(t)-P f^0)$ vanishes in norm uniformly
+for $s\le t\le10$ at every fixed $s>0$, by the mode formula
+and the lower bounds on $\alpha_i t$. On $[0,s]$ the error
+in \eqref{eq:fixedcomposite} is at most
+$Cs+\sup_{0\le t\le s}\|Y(t)-Y(0)\|_2$ for $s\le t_0$.
+Taking $s\downarrow0$ proves the formula. If all six
+rates diverge this last argument works without projection.
+Where the initial density already equals its angular mean,
+the correction vanishes identically, even during startup.
 \end{proof}
 
-\begin{corollary}[A yield test at fixed size]\label{cor:fixedyield}
-Take the common phase and momentum bounds for both homogeneous
-burns. Let $\mathcal G$ be the measurable reference collar
-outside which the matched preparation equals the original
-two-zone data. Use physical regions $D\subset\ell(O\setminus
-\mathcal G)$ and write $\mathcal N_D(t)$ for the number of
-accepted reactions there up to $t$. In terms of the burns
-$b_1,b_{0.9}$ per initial electron in Section~\ref{sec:calibration},
-put
+\begin{corollary}[Output and heat at fixed size]\label{cor:fixedyield}
+Take common phase and momentum bounds for both homogeneous
+burns. Let $\mathcal G$ be a bounded measurable reference
+collar outside which the matched launch equals the original
+two-zone data. For physical regions $D$ write
+$\mathcal N_D,\mathcal A_D$ for the cumulative reaction count
+and deposition in keV as in \eqref{eq:nreport}. Put
+$D_0=\ell(O\setminus\mathcal G)$ and let $N_0$ be its
+initial electron count. Write $N$ for the actual total
+initial electron count, including the preparation layers.
+The two homogeneous burns give the comparison
 \[
  \mathcal N_D^0(t)=n_*\big(
  |D\cap\ell A|b_1(t)+0.9|D\cap\ell(O\setminus A)|b_{0.9}(t)\big).
 \]
-As in Theorem~\ref{thm:fixedlimit},
-$\mathcal N_D(t)-\mathcal N_D^0(t)\to0$ uniformly in all
-measurable $D$ and $0\le t\le10$. Let $N$ be the actual
-initial electron count in the entire preparation. If
-\begin{equation}\label{eq:fixedyield}
- 17589\mathcal N^0_{\ell(O\setminus\mathcal G)}(10)
- >16.398\cdot50N ,
-\end{equation}
-then for all sufficiently large values of all six rates,
+Define $\mathcal A_D^0$ by replacing $b_n$ with the integral
+of $\widehat P_K$ at density $n$. As the five charged rates
+diverge, the instantaneous rates in \eqref{eq:nreport}
+converge to these reference rates uniformly in $0\le t\le10$
+and measurable $D\subset\R^3\setminus\ell\mathcal G$.
+
+Consider two tests on the launch,
+\begin{align}
+ 17589\mathcal N^0_{D_0}(10)&>16.398\cdot50N,
+ \label{eq:fixedyield}\\
+ 0.0111N_0&>0.00004N+105000 n_*\ell^3|\mathcal G|.
+ \label{eq:fixedheat}
+\end{align}
+For sufficiently large charged rates \eqref{eq:fixedyield}
+gives the absorbed gain bound
 \[
  \frac{17589j\,\mathcal N_{\ell O}(10)}
       {\text{initial kinetic energy}+\text{preparation loss}}
  =\frac{17589j\,\mathcal N_{\ell O}(10)}{50jN}>16.398 .
 \]
-Both energies are in joules. This test discards all output
-in the correction region but pays for preparing it.
+Both energies are in joules. Under \eqref{eq:fixedheat}
+one has in keV, simultaneously for $0\le t\le10$,
+\begin{equation}\label{eq:fixedreserve}
+ 3500\mathcal N_{\ell O}(t)-\mathcal A_{\R^3}(t)
+ \ge0.00004Nt.
+\end{equation}
+This comparison credits only events in the original plasma
+and charges the full deposition everywhere, including the
+energy of slow helium at conversion.
 \end{corollary}
 \begin{proof}
-On $[s,10]$ apply \eqref{eq:fixedlimit} and local agreement
-with the two cells. The event rate is Lipschitz in the phase
-densities on the fixed box by the estimates of
-Lemma~\ref{lem:box}. Cauchy--Schwarz on the entire bounded
-region and momentum ball therefore gives uniform convergence
-of the time integrals over all the cuts. The omitted initial
-interval costs $O(s)$ by the same bounds. Now take $s\downarrow0$.
-The strict surplus persists and all additional events have
-nonnegative weight. The launch calculation at the end of the
-proof of Theorem~\ref{thm:matched} gives the denominator
-without any estimate on the later evolution.
+Off the collar the two-zone data are radial. Thus
+\eqref{eq:fixedcomposite} and local agreement give uniform
+convergence in time of the charged densities there in phase
+$L^2$, including at launch. Both rates use only charged
+species. Their local integrands are Lipschitz on the box by
+Lemma~\ref{lem:box}. Cauchy--Schwarz on a common bounded support
+gives uniform convergence of the spatial integrals on all the
+cuts. Thus for any $\epsilon>0$, errors in both cumulative
+increments on any $[s,t]\subset[0,10]$ are at most
+$\epsilon(t-s)$ for sufficiently high rates. The factor $t-s$
+matters near launch.
+
+All additional reactions have nonnegative weight. The gain
+follows by using the count on $D_0$, the strict margin and
+the launch calculation at the end of the proof of
+Theorem~\ref{thm:matched}. For the reserve apply
+\eqref{eq:prefix} on $D_0$. Outside the collar and $\ell O$
+the comparison power is zero. In the collar use
+$\theta P_K\le105000$, since $K_F\le7000$ on the conversion
+window and $\theta J_a\le12$ by \eqref{eq:activation}. Hence
+the left side of \eqref{eq:fixedreserve} is at least
+\[
+ \big(0.0111N_0-105000 n_*\ell^3|\mathcal G|-3501\epsilon\big)t .
+\]
+Choose $\epsilon$ using \eqref{eq:fixedheat}. This difference
+of cumulative signals need not equal the fast-ion inventory.
 \end{proof}
 
-\lead{Checking the surplus before the evolution.}
-One can choose the reference collar first so that
-\eqref{eq:fixedyield} follows from the launch bounds.
+\lead{Checking both tests before the evolution.}
+Choose the reference collar first.
 Put
 \[
  V=|A|+0.9|O\setminus A|,\qquad
@@ -1162,15 +1258,18 @@ Taking the extensions before the collar, one may use
        \sup_{0<u\le1}u(1-\log u)^{12}
 \]
 by \eqref{eq:momentansatz} and the definition of $\lambda$.
-A sufficient condition in reference volumes is
-\[
- 16.398\cdot50 C|\mathcal G|<m(V-|\mathcal G|).
-\]
+Sufficient conditions in reference volumes are
+\begin{align*}
+ 16.398\cdot50 C|\mathcal G|&<m(V-|\mathcal G|),\\
+ (0.00004C+105000)|\mathcal G|&<0.01106(V-|\mathcal G|).
+\end{align*}
 In units of $n_*\ell^3$ the unchanged part contains at least
 $V-|\mathcal G|$ electrons and earns at least $m$ per electron
 above the required output, in keV. The changed part contains
-at most $C|\mathcal G|$ electrons. The condition holds for
-all sufficiently thin reference collars. One must still fit
+at most $C|\mathcal G|$ electrons. For heat, each unchanged
+electron leaves a margin $0.0111-0.00004=0.01106$ per second.
+Both tests hold for all sufficiently thin reference collars.
+One must still fit
 the data to the collar, then take the rates sufficiently high
 for that fixed preparation. No light travel distance enters
 the test.
@@ -1198,7 +1297,8 @@ clears in ten seconds on a constructed device.
 The current moment has norm at most
 $|B_L|^{1/2}(\sum_i q_i^2)^{1/2}$ from phase $L^2$ on
 the momentum ball $B_L$ to spatial $L^2$ by $|v_i|\le1$.
-It vanishes on $Y$ by parity. The contribution
+It reads only charged components and vanishes on $Y$ by parity.
+The contribution
 of $[0,s]$ to \eqref{eq:duhamel} is $O(s)$ by the phase and
 support bounds. Apply \eqref{eq:fixedlimit} on the remainder
 and send $s$ to zero. For the free solution the electric
@@ -1214,12 +1314,62 @@ The global norm error bounds the error on every subset
 after the fixed conversion to SI units.
 \end{proof}
 
+\lead{The transient in the Maxwell field.}
+In normalized coordinates let $U=(E,b)$, $U_0=(0,b^w_\Lambda)$
+and $J_0=\curl b^w_\Lambda$. If $g_{i,1}$ denotes the dipole
+part of $f_i^0$, set
+\begin{equation}\label{eq:dipoledeficit}
+ D_i(u)=q_i\int v_i g_{i,1}(1-\e^{-2u/|p|^3})\,\dd p,\qquad
+ \bar D_i(u)=\int_0^1 D_i(us)\,\dd s,\qquad i=D,e .
+\end{equation}
+Only deuterons and electrons carry launch current. Write
+$D(t)=\bar D_D(\alpha_Dt)+\bar D_e(\alpha_e t)$ and
+$R=\alpha_D+\alpha_e$. Uniformly over all nonnegative rates
+admitting the solutions above, for $0\le t\le10$,
+\begin{equation}\label{eq:quadraticfield}
+ \|U(t)-U_0-t(D(t),0)\|_2+
+ \|U(t)-\mathcal U(t)U_0-t(D(t)-J_0,0)\|_2\le Ct^2 .
+\end{equation}
+In particular the magnetic increment is $O(t^2)$ in norm
+even when the electric increment is linear in time. These
+bounds hold for the corresponding SI readings with
+the fixed unit factors and the spatial change of variables.
+
+Indeed \eqref{eq:openingspin} gives, in spatial $L^2$,
+\[
+ J_0-J(s)=\sum_{i=D,e} D_i(\alpha_i s)+O(s).
+\]
+The estimate extends from startup through ten seconds by the
+phase and support bounds. The $D_i(u)$ have uniformly bounded
+spatial curls. Differentiate under the momentum integral in
+\eqref{eq:dipoledeficit}. The multiplier lies in $[0,1]$
+and the launch derivatives have fixed compact support.
+Thus the free Maxwell group moves $(D_i(u),0)$ by at most
+$C(t-s)$ in norm over time $t-s\ge0$, by integration of its
+generator. The same holds for $(J_0,0)$. Applying Duhamel
+first to $U-U_0$ with source $(J_0-J,0)$, then to
+$U-\mathcal U(t)U_0$ with source $(-J,0)$, proves
+\eqref{eq:quadraticfield}.
+
+As the five charged rates diverge we have more precisely
+\begin{equation}\label{eq:wavecomposite}
+ U(t)=\mathcal U(t)U_0+t(D(t)-J_0,0)
+             +o_{L^2_x}\big(t\min\{1,Rt\}\big)
+             \quad(0<t\le10)
+\end{equation}
+uniformly in $t$. Through a small time $s>0$ the error divided
+by this scale is at most $C\max\{s,1/R\}$. On $[s,10]$ use
+Corollary~\ref{cor:freewave} and uniform convergence
+$D(t)\to J_0$, by dominated convergence at infinite exposure
+for each dipole. Then send $s$ to zero.
+
 The conclusions concern a single evolution. Under
-\eqref{eq:fixedyield}, prescribe a positive target gap,
-a decay exponent as in \eqref{eq:expfloor} below and an
-accuracy in the free wave approximation. For all sufficiently
-large values of the six coefficients a solution has this
-accuracy, the stated gain and the thermal arrival bound
+\eqref{eq:fixedyield} and \eqref{eq:fixedheat}, prescribe a
+positive target gap, a decay exponent as in
+\eqref{eq:expfloor} below and an accuracy in the free wave
+approximation. For all sufficiently large charged rates and
+any nonnegative neutron rate a solution has this accuracy,
+the gain and reserve above and the thermal arrival bound
 \eqref{eq:expwall} together. The arrival estimate uses the
 common force bound and does not require wave clearance.
 
@@ -2868,14 +3018,7 @@ term in \eqref{eq:quartic} was obtained at fixed rates.
 
 \lead{The transition at high scattering rates.}
 Hold the smooth launch and momentum cap fixed.
-Under angular diffusion alone the dipole loses the fraction
-$1-\e^{-2u/|p|^3}$ at exposure $u=\alpha_i t$.
-Define its current deficit $D_i$ and the average of that
-deficit over the interval by
-\[
- D_i(u)=q_i\int v_i g_{i,1}(1-\e^{-2u/|p|^3})\,\dd p,\qquad
- \bar D_i(u)=\int_0^1 D_i(us)\,\dd s,\qquad i=D,e .
-\]
+Use the current deficits $D_i$ of \eqref{eq:dipoledeficit}.
 These $L^2_x$ curves extend continuously to both ends of
 $[0,\infty]$. Indeed the integrals are dominated by the
 compact launch profiles. At zero,
@@ -2888,7 +3031,7 @@ Uniformly over all six rates, as $t\downarrow0$,
 \begin{equation}\label{eq:relaxation}
  \left\|\frac{\Delta U(t)}t-
        \big(\bar D_D(\alpha_Dt)+\bar D_e(\alpha_e t),0\big)\right\|_2
- \le Ct+o(1)\min\{1,(\alpha_D+\alpha_e)t\}.
+ \le Ct.
 \end{equation}
 Consequently if $\alpha_i t\to u_i\in[0,\infty]$ for
 $i=D,e$, then
@@ -2902,28 +3045,12 @@ the same projection and restriction on the limiting current.
 \end{proposition}
 
 \begin{proof}
-Let $g_\alpha(t)$ be the sum of the first three terms of
-\eqref{eq:angulartrace}. Uniformly over rates on a common
-short interval, $\|f(t)-g_\alpha(t)\|_{L^2_{x,p}}\le Ct$
-for almost every $t$. Indeed the square estimate for $u_j$
-there has source bounded independently of the rates.
-The collision terms use the common phase and support bounds.
-For the drift, $\nabla_p g_{\gamma_j}$ is uniformly bounded
-with fixed compact support. The extra multiplier $C/r$
-acts only on modes vanishing at least linearly at zero.
-A local $L^2$ field bound suffices and follows from unitarity,
-the fixed launch and the current cap. One takes the weak
-limit separately for each setting.
-
-Only the two dipoles contribute to the current moment of
-$g_\alpha$. Thus $J_0-J(s)=\sum_{i=D,e}D_i(\alpha_i s)+O(s)$
-in $L^2_x$ almost everywhere. In Duhamel's formula the error
-costs $O(t)$ after division by $t$. The free Maxwell group
-converges strongly to the identity at zero, uniformly on
-the compact curves $(D_i(u),0)/\min(1,u)$ with their endpoint
-limits. Replacing the group by the identity therefore costs
-at most $o(1)\sum_i\min(1,\alpha_i t)$. Averaging gives
-\eqref{eq:relaxation}. The full launch current is nonzero by
+Apply the first estimate of \eqref{eq:quadraticfield}
+and divide by $t$. The proof applies here as well. For
+the initial spin estimate a local $L^2$ field bound suffices,
+from unitarity, the fixed launch and the current cap.
+The energy limits follow by continuity of projection and
+squared norm. The full launch current is nonzero by
 the supporting plane argument above.
 \end{proof}
 
@@ -3036,7 +3163,7 @@ For ash take $\psi=0$, since its only gain is by conversion
 and $h_a^0=0$. The neutron carries no charge. In estimating
 the coupled reaction error one still uses the uniform
 $O(t)$ bound for $u_j$ on all six slots from the proof of
-\eqref{eq:relaxation}. Thus, taking the approximation limit
+\eqref{eq:openingspin}. Thus, taking the approximation limit
 separately at each setting,
 \[
  J(s)-J_0=sJ_{\rm reg}-\sum_{i=D,e}D_i(\alpha_i s)+o(s)
@@ -3088,12 +3215,10 @@ As $R\to\infty$ we have, uniformly,
  \left|\frac{Y(t)}{R^2 t^4}-\Phi(Rt)\right|\longrightarrow0.
 \end{equation}
 Use the affine formula for $J_1$ in the first term. For the
-second, divide \eqref{eq:relaxation} by $Rt$. On $(0,s]$ the
-field error is at most $C/R+o_{s\downarrow0}(1)$. On
-$[s,10]$ both fields in this comparison are $O(1/(Rs))$
-by \eqref{eq:pricearea} and the bounded deficits. The slopes at
-zero bound the comparison field on the entire interval,
-so we may square.
+second, divide the first estimate of \eqref{eq:quadraticfield}
+by $Rt^2$. The error is at most $C/R$ throughout the pulse.
+The slopes at zero and the bounded deficits bound the comparison
+field, so we may square.
 
 Under \eqref{eq:span}, Proposition~\ref{prop:quarticgap}
 supplies $H\ge cR^2$ at fixed band. Under this bound alone
@@ -3313,7 +3438,7 @@ within $C_{s_0}\eta$ of $I_k(s)$ since velocity is a first
 harmonic and $\mathcal L$ is symmetric on every sphere.
 
 Compare the regularized solutions with the angular orbit
-$g_\alpha(t)$ from Proposition~\ref{prop:relaxation} plus
+$g_\alpha(t)$ in \eqref{eq:openingspin} plus
 $y^{-1}X^{(y)}(yt)$. First shift the orbit forward by
 $\rho>0$ to smooth it at zero momentum. Let $\rho\downarrow0$
 after the regularization limit at each fixed setting. The
@@ -3327,7 +3452,7 @@ depend on the trials. Replacing the fields in the drift
 of $g_\alpha$ by their launch values costs $O(1/y)$ by
 \eqref{eq:pricearea}, bounded momentum derivatives and fixed
 support. By Lemma~\ref{lem:box} and the uniform phase bound
-in the proof of \eqref{eq:relaxation}, the collision term
+in the proof of \eqref{eq:openingspin}, the collision term
 can be evaluated on $g_\alpha$ at the same cost.
 On $0\le s\le s_0$ the resulting forcing at time $s/y$
 differs from $G(\alpha_Ts/y)$ by $o(1)$ in phase $L^2$
