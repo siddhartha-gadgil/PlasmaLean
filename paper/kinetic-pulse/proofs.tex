@@ -258,6 +258,7 @@ source \eqref{eq:source} transfers energy through local moments.
 \newcommand{\survivorproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/38a129df2ef21e85fcdc4d4b605a7fef70362639/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\residualproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/c12a901e32e05696e1cd50b7b61b7fbd570c5945/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\rayproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/55e9a47ede529fd6876277a44b33813e71c097ec/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
+\newcommand{\spectrumproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/66866b010731f77ca3cb8a8a7530333645816de5/PlasmaLean/Design/CircularMovingGraphRelResolved#1.lean}{\nom{#2}}}
 \newcommand{\reachproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/2181223e77d50961ea31bd7c4b89a8a9a3468123/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \newcommand{\smoothproof}[2]{\href{https://github.com/siddhartha-gadgil/PlasmaLean/blob/7d2b9f8879186c1c089a070307c510080236735d/PlasmaLean/Design/CircularMovingGraphRel#1.lean}{\nom{#2}}}
 \lead{Scope of verification.}
@@ -580,7 +581,26 @@ See \reachproof{ResolvedWallBirthLaw}{WallBirth.inheritance} for the
 positive source bound, \reachproof{ResolvedWallPhysicalBudget}{Global.budget}
 for the constants, \reachproof{ResolvedWallDiffusionContact}{WallDiffusion.contact}
 for the two tests and \reachproof{ResolvedWallPhysicalPrice}{Global.arrivals}
-for \eqref{eq:wall}. The independent radial bound
+for \eqref{eq:wall}. The fourth power in \eqref{eq:wall2}
+is used by \spectrumproof{WallSquarePoint}{WallDiffusion.drift_square}.
+The electron cancellation in
+\spectrumproof{WallTwoGate}{Charged.electrons}
+gives \spectrumproof{WallSquareContact}{WallDiffusion.quadratic}.
+The physical constants follow from
+\spectrumproof{WallPhysicalSquare}{Global.square},
+\spectrumproof{WallPhysicalQuadratic}{Global.quadratic}
+and \spectrumproof{WallPhysicalDecay}{Observed.decay}.
+
+For \eqref{eq:targetjoules} the first time is measurable by
+\spectrumproof{WallArrivalTime}{WallArrival.first_meas}.
+The kinetic energy read there is
+\spectrumproof{WallArrivalEnergy}{WallArrival.firstEnergy}.
+Combine \spectrumproof{WallArrivalSupport}{WallArrival.path_support}
+with the summed estimate
+\spectrumproof{WallArrivalTotal}{WallArrival.specific_le}.
+The measured energy bound is
+\spectrumproof{WallPhysicalJoules}{Observed.joules}.
+The independent radial bound
 \reachproof{ResolvedWallTailHigh}{WallTail.high_le} charges any
 excess at entry separately. The entry support in
 \reachproof{ResolvedWallTailMeasured}{WallTail.measured}
@@ -841,7 +861,22 @@ The target and sensor conclusions are
 \reachproof{ResolvedWallPhysicalObserved}{WallPhysical.Observed}
 and \reachproof{ResolvedWallPhysicalReadout}{WallPhysical.Readings}.
 See \reachproof{ResolvedWallPhysicalObserved}{Observed.small}
-for the explicit arrival threshold.
+for the inverse-rate threshold. The alternative threshold
+in the text follows directly from \eqref{eq:wall2}.
+
+For \eqref{eq:spectrum}, take the exposures at the
+observation time as in
+\spectrumproof{AngularTiltExposureSpectrumData}{Spectrum.atTime}.
+For \eqref{eq:forcedcurrent} and \eqref{eq:forcedfield} see
+\spectrumproof{AngularTiltExposureSpectrumCurrent}{Path.current_limit}
+and \spectrumproof{AngularTiltExposureSpectrumLimit}{Path.limit}.
+The latter takes $s=1$. For fixed $s>0$ use the clock
+$y/s$ and the exposures $sk$.
+The bounded case is
+\spectrumproof{AngularTiltExposureSpectrumUniform}{Spectrum.bounded}.
+The uniform results are
+\spectrumproof{AngularTiltExposureSpectrumMain}{Spectrum.all_rates}
+and \spectrumproof{AngularTiltExposureSpectrumEnergy}{Spectrum.energy}.
 
 For \eqref{eq:clock}, the formal proof at small $R_*$
 uses a rescaled limit at the time in question.
@@ -873,7 +908,7 @@ For Theorem~\ref{thm:five}, the angular trials in
 \smoothproof{ResolvedAngularTiltExposureRatesCover}{Rates.uniform}
 satisfy the dipole identity
 \smoothproof{ResolvedAngularTiltExposureRatesTrialCorrect}{Rates.Pair.correct}.
-For \eqref{eq:forcedcurrent} and \eqref{eq:forcedfield} see
+For these limits on the tritium clock see
 \smoothproof{ResolvedAngularTiltExposureRatesCurrent}{Path.current_limit}
 and \smoothproof{ResolvedAngularTiltExposureRatesLimit}{Exposure.subsequence}.
 The linear term on the cold rim is identified in

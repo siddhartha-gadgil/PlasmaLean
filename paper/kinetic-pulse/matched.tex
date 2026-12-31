@@ -1868,6 +1868,96 @@ $\psi$ is at most $C_e(d)/\alpha_e$ at each time. Integration
 over ten seconds proves \eqref{eq:wall}.
 \end{proof}
 
+\begin{corollary}\label{cor:wall2}
+The same laws give a second bound using the integrated
+\emph{squared} force. In the numerical units above put
+\[
+ \kappa=\frac{1}{40(1+K_b)},\qquad
+ b'_1=6b_1/d,\qquad b'_2=(6b_2+18b_1^2)/d^2 .
+\]
+For $\mathcal F_i=Q_i(E_{\SI}+V_i\times B_{\SI})$ take
+$G_i\ge\int|\mathcal F_i|^2\,\dd\mathcal O_i$.
+One may use $G_i=2Q_i^2n_{\max}\mathcal B$.
+Then
+\begin{align}
+ \mathsf P_i^*(\text{ever in }U)
+ &\le 2C_i^{(2)}(d)/\alpha_i^2+80 K_bC_e^{(2)}(d)/\alpha_e^2,\label{eq:wall2}\\
+ C_i^{(2)}(d)&=\frac{c_0^2}{4}\left\{
+ \left[\frac{((2L)^3 b'_1)^2}{\kappa}
+  +10\left(\frac{c_0 b'_1}{m_i}+20(c_0L^3 b'_2)^2\right)\right]N_i
+  +20(5L^2 b'_1)^2 G_i\right\}.\notag
+\end{align}
+In particular the total arrival count per initial electron
+is at most $C^{(2)}(d)/\gamma^2$ if the four thermal coefficients
+are at least $\gamma>0$, where
+\[
+ C^{(2)}(d)=N^{-1}\sum_{i\in\mathcal I_h}\big(2C_i^{(2)}(d)+80K_bC_e^{(2)}(d)\big).
+\]
+\end{corollary}
+
+\begin{proof}
+The choice of $G_i$ follows by bounding the local number
+density in the field integral. The key to squaring the gain
+is to retain a factor $\chi^2$ in both derivative estimates.
+Use the preceding correction with
+$g=(1+\kappa/2)\chi^4$, $\mu_i=c_0/(2\alpha_i)$ and
+$a=\mu_i^2$. Indeed $|Dg|\le b'_1\chi^2$ and
+$|D^2g|\le b'_2\chi^2$ by the product rule. Write $W=\chi^4$
+and denote the corrected test by $u_i$. Young's inequality gives
+\[
+ W-A_i'\le u_i\le(1+\kappa)W+A_i',\qquad
+ A_i'=\mu_i^2((2L)^3 b'_1)^2/(2\kappa).
+\]
+On the occupied set the drift in absolute value is at most
+\begin{align*}
+ &\mu_i^2 c_0 b'_1/m_i+
+ \mu_i\chi^2(c_0 L^3 b'_2+5L^2 b'_1|\mathcal F_i|)\\
+ &\qquad\le W/40+\mu_i^2\big(c_0 b'_1/m_i+
+ 20(c_0L^3 b'_2)^2+20(5L^2 b'_1)^2|\mathcal F_i|^2\big).
+\end{align*}
+Let $I_i,O_i$ denote the integrals of $W$ at entry and
+against occupation. With $R_i=C_i^{(2)}(d)/\alpha_i^2$, the
+stopped test therefore bounds arrivals and the expected
+$W$ at each fixed time, with positions frozen outside the
+lifetime, by
+\[
+ B_i=(1+\kappa)I_i+O_i/40+R_i.
+\]
+Indeed the endpoint errors cost at most $2A_i'N_i$.
+As $O_i\le10 B_i$, we have $B_i\le2((1+\kappa)I_i+R_i)$.
+
+Since $W$ vanishes at launch, the source bound gives
+$I_i\le K_b O_e$. At each time, frozen electron positions
+contribute exactly $I_e$ by local balance. Entries still
+to come contribute their own values, and past removals
+replace the entries to date. The active electron integral
+is therefore at most $\kappa I_e+O_e/40+R_e\le O_e/20+R_e$.
+Integration gives $O_e\le20R_e$. Substituting into the bound
+for $B_i$ proves \eqref{eq:wall2}.
+\end{proof}
+
+\lead{Energy carried to a separated target.}
+For a closed $U$ let $W_i(U)$ be $jK_i(p)$ at the first
+visit in the closed active interval $[b,b']$, zero on
+nonvisitors. Birth on the target and tangencies count. Then
+\begin{equation}\label{eq:targetjoules}
+ \frac{1}{N}\sum_{i\in\mathcal I_h}\int W_i(U)\,\dd\mathsf P_i
+ \le jL\,C^{(2)}(d)/\gamma^2
+ \qquad\text{joules per initial electron}.
+\end{equation}
+Indeed visit times form a compact set. The event of a visit
+by time $h$ is measurable in the completed path law. For
+$U\ne\varnothing$, test whether the distance from
+$(t,b,b',X(t))$ to the closed set defined by
+$b\le t\le b'$, $t\le h$ and $X\in U$ has infimum zero on a
+countable dense subset of $[0,10]$. Continuity and compactness
+give the equivalence. Thus the first time and the momentum
+read there are measurable on visiting histories.
+The occupation bound $|p|\le L$ extends to all active times
+on almost every positive-length history by continuity.
+The entry bound covers singleton lifetimes. Use
+$K_i(p)\le |p|$ in these units and apply \eqref{eq:wall2}.
+
 \lead{Momentum excursions.}
 The powers of $L$ in \eqref{eq:wall} can be costly. There
 is a separate bound on histories reaching high momenta which
@@ -1901,7 +1991,7 @@ the squared maximum increase against $\mathsf P_i$ gives at
 most $A_i$, hence both bounds and at most $10A_i/u^2$
 occupation above the threshold.
 
-Equation~\eqref{eq:wall} still uses the full support bound.
+Both \eqref{eq:wall} and \eqref{eq:wall2} use the full support bound.
 An entry radius need not control later motion.
 The target is a measuring set in the free evolution. We model
 no reflection, absorption or heat deposition there.
@@ -2679,15 +2769,143 @@ rim satisfy
 with exact lower saturation at the final time. The constants
 are common to these readings. Indeed the spanning condition
 supplies a common coefficient floor by
-Proposition~\ref{prop:quarticgap}. For the arrival bound use the floor
-\[
- 1+\frac{1}{\theta N}
- \sum_{i\in\mathcal I_h}\big(C_i(d)+10K_b C_e(d)\big)
-\]
-in \eqref{eq:wall}, and raise it if needed for
+Proposition~\ref{prop:quarticgap}. For arrivals one can use
+$1+\sqrt{C^{(2)}(d)/\theta}$ by \eqref{eq:wall2} and
+raise it if needed for
 Corollary~\ref{cor:refit}.
 The all-space path measures for the target tests need not be
 identified with the laws used for the magnetic surfaces.
+
+\lead{One field profile for all six rates.}
+The dipole deficits give the leading field when
+$R=\alpha_D+\alpha_e$ is large. At bounded $R$ the current
+created during the observation interval can be just as
+important. Its relaxation depends on the species carrying it.
+
+For $u\ge0$ multiply the tritium quadrupole $g_{T,2}$ in the
+launch by $\e^{-6u/|p|^3}$, leaving all other terms unchanged.
+Evaluate $h^0$ of \eqref{eq:angulartrace} on this distribution,
+keeping $B_0$ fixed, and call the result $G(u)$. At $u=\infty$
+delete the quadrupole. For a vector of exposures
+$k\in[0,\infty]^6$ define
+\begin{align*}
+ A_k(s)F&=\sum_i q_i\int_{|p|\le L}
+       v_i \e^{-2k_i s/|p|^3}F_i\,\dd p,\\
+ I_k(s)&=\int_0^s A_k(s-u)G(k_Tu)\,\dd u,\qquad
+ Z_k(s)=\int_0^s I_k(u)\,\dd u .
+\end{align*}
+An infinite exposure in $A_k$ gives zero at positive lags.
+For $k_T=\infty$ use $G(\infty)$ at positive times. Values at
+the endpoints of integration do not matter. Both maps
+$k\mapsto I_k(s),Z_k(s)$ are continuous into $L^2_x$ for
+each fixed $s$. Indeed $G$ is continuous and bounded in phase
+$L^2$ by the angular formulas and Lemma~\ref{lem:box}.
+The operators $A_k$ are uniformly bounded by the momentum
+cap and converge strongly at each positive lag by dominated
+convergence. Apply dominated convergence twice in time.
+
+\begin{proposition}\label{prop:spectrum}
+At a fixed smooth launch let $k=t\alpha$ and put
+\[
+ M=\max\{1,\min(R,1/t)\},\qquad
+ J_{\rm app}=2Z_k(1)-\frac2t\sum_{i=D,e}\bar D_i(k_i).
+\]
+As $t\downarrow0$, uniformly in all six nonnegative rates
+and all measured solutions,
+\begin{equation}\label{eq:spectrum}
+ \big\|-2\Delta U(t)/t^2-(J_{\rm app},0)\big\|_2=o(M),\qquad
+ \frac{Y(t)}{t^4}=\frac{P_*c_0^3}{8}\|QJ_{\rm app}\|_2^2+o(M^2).
+\end{equation}
+Here $Q$ may select total electric energy or any component
+on any measurable part of the vessel. These are absolute
+error estimates and require no lower bound on the reading.
+\end{proposition}
+
+\begin{proof}
+Along any sequence we may pass to a subsequence with either
+$R\to\infty$ or $R$ bounded. In the first case $M\to\infty$
+and \eqref{eq:relaxation} gives the first estimate since
+$Z_k(1)$ is bounded. This explains why $G$ need only track
+the tritium quadrupole. In the second case the deuteron and
+electron angular changes in the launch tend to zero on the
+interval. No products are present initially.
+
+For bounded $R$, use any clock $y\to\infty$ and pass to a
+subsequence with $\alpha_i/y\to k_i\in[0,\infty]$. Here
+$k_D=k_e=0$. Put $J_{\rm a}=\alpha_D S_D+\alpha_e S_e$.
+For fixed $s_0>0$ we claim
+\begin{align}
+ \esssup_{0<t\le s_0/y}\|y(J(t)-J_0)-ytJ_{\rm a}-I_k(yt)\|_2
+     &\longrightarrow0,\label{eq:forcedcurrent}\\
+ -y^2\Delta U(s/y)-\big(\tfrac12s^2J_{\rm a}+Z_k(s),0\big)
+     &\longrightarrow0
+ \quad\text{in }L^2_x\quad(0<s\le s_0\text{ fixed}).
+ \label{eq:forcedfield}
+\end{align}
+
+Write $\mathcal L=|p|^{-3}\Delta_{\Sph}$. Approximate
+$s\mapsto G(k_Ts)$ on $[0,s_0]$ within $\eta$ uniformly in
+phase $L^2$ by a finite sum of spherical harmonics with
+smooth coefficients in $(s,x,|p|)$ of compact spatial and
+annular momentum support. At $k_T=\infty$ use the constant
+$G(\infty)$ also at zero. Density and a smooth partition
+in time suffice.
+
+For $k_i<\infty$ write the approximant as
+$(\pa_s-k_i\mathcal L)X_i$, $X_i(0)=0$, by solving each mode
+with an integrating factor. For $k_i=\infty$ write it as
+$\pa_s X_i-\mathcal L Y_i$ by integrating the angular mean
+from zero and inverting $-\mathcal L$ on the other modes.
+Thus $X_i$ is radial on these slots. Replace it there by
+$X_i^{(y)}=X_i+(y/\alpha_i)Y_i$, keeping $X_i^{(y)}=X_i$
+elsewhere. Then $(\pa_s-(\alpha_i/y)\mathcal L)X_i^{(y)}$
+differs from the approximant by $o(1)$, and
+$X^{(y)}(0)=o(1)$. The truncated current of $X(s)$ is
+within $C_{s_0}\eta$ of $I_k(s)$ since velocity is a first
+harmonic and $\mathcal L$ is symmetric on every sphere.
+
+Compare the regularized solutions with the angular orbit
+$g_\alpha(t)$ from Proposition~\ref{prop:relaxation} plus
+$y^{-1}X^{(y)}(yt)$. First shift the orbit forward by
+$\rho>0$ to smooth it at zero momentum. Let $\rho\downarrow0$
+after the regularization limit at each fixed setting. The
+initial cost of this shift tends to zero. The jump generators
+converge on the shifted orbit by the eigenvalue formulas and
+on the trials by annular consistency.
+
+The drift of the trial correction costs $O(1/y)$ in phase
+$L^2$ by the local field bound, with constants allowed to
+depend on the trials. Replacing the fields in the drift
+of $g_\alpha$ by their launch values costs $O(1/y)$ by
+\eqref{eq:pricearea}, bounded momentum derivatives and fixed
+support. By Lemma~\ref{lem:box} and the uniform phase bound
+in the proof of \eqref{eq:relaxation}, the collision term
+can be evaluated on $g_\alpha$ at the same cost.
+On $0\le s\le s_0$ the resulting forcing at time $s/y$
+differs from $G(\alpha_Ts/y)$ by $o(1)$ in phase $L^2$
+by the $H^1$ convergence of the two slowly evolving launch
+profiles. Now
+\[
+ \int_0^{s_0}\|G(\alpha_Ts/y)-G(k_Ts)\|_2\,\dd s=o(1).
+\]
+This integrated estimate handles the initial layer even for
+$k_T=\infty$. Angular dissipation therefore bounds the phase
+error after taking the regularization limit by
+$(C_{s_0}\eta+o(1))/y$ almost everywhere on $[0,s_0/y]$.
+The current of $g_\alpha(t)$ is $J_0+tJ_{\rm a}+o(1/y)$
+uniformly there by \eqref{eq:currentslope}. Apply the bounded
+current map and let $\eta$ decrease to zero. This proves
+\eqref{eq:forcedcurrent}. Duhamel's formula gives
+\eqref{eq:forcedfield} by strong continuity of the Maxwell
+group, since $I_k$ has compact image on this interval of
+exposures and $J_{\rm a}$ ranges in a bounded finite-dimensional set.
+
+Take $y=1/t$, $s=1$. By continuity $Z_{t\alpha}(1)-Z_k(1)\to0$
+and $-2\sum_i\bar D_i(t\alpha_i)/t=J_{\rm a}+o(1)$, summing
+over $D,e$. This proves the first estimate in \eqref{eq:spectrum}.
+Since $\|J_{\rm app}\|_2=O(M)$ by the dipole bounds, projecting
+and squaring gives the second, even for varying $Q$.
+\end{proof}
 
 \lead{Why tritium can set the time scale.}
 Tritium has no launch dipole. Its streaming can nevertheless
@@ -2764,42 +2982,16 @@ We show that as $t\downarrow0$, $yt\to\infty$,
  -2 E(t)/t^2\ \longrightarrow\ J_1-J_{1,T}
  \quad\text{in distributions on }U .
 \end{equation}
-The angular orbit of the tritium data is even. Its odd
-moments therefore vanish, and those of the evolving tritium
-against fixed compact tests are $O(s)$ by the uniform phase
-estimate in Proposition~\ref{prop:relaxation}. This extends
-to every endpoint by weak continuity. Test the tritium
-equation with a spatial probe times
-$-|p|^3 v_T/2$, cut off radially beyond the momentum cap.
-This $C^2$ test has angular image $y v_T$ on the support.
-The endpoint term is $O(t)$, as are the integrated drift
-and reaction terms by the uniform phase and field bounds.
-Thus the spatially tested integral of tritium current over
-$[0,t]$, divided by $t^2$, is $O(1/(yt))$.
-
-Compare the other five species with a fixed run differing
-only in $y$. At time $s$ their phase differences are
-$O(s)$ in $L^2$ almost everywhere in time, since their angular
-orbits agree. The field differences have the same bound by
-\eqref{eq:pricearea} and its proof. For a smooth compact probe
-in $U$ test each difference equation against the corresponding
-velocity, again with an outer cutoff. The streaming and force
-terms cost $O(s)$ by Cauchy--Schwarz. In each run
-$\|n_e(s)-n_e(0)\|_2=O(s)$ since $\alpha_e=0$.
-Inside the patch the gate can open only where this change
-exceeds $0.3$, so bounded local sources cost $O(s^2)$.
-The angular difference tends to zero. Indeed on $|p|\ge r$
-it costs $O_r(s)$, and on $|p|<r$ it is bounded by
-$C\int_{|p|<r}|p|^{-2}\,\dd p$ at the fixed rate.
-Thus the tested current differences for these species are
-$o(s)$ and their time integrals are $o(t^2)$.
-
-The full source current difference between the runs is
-$O(s)$ in $L^2_x$ by tritium parity and the same phase bound.
-In the difference of the Maxwell formulas move the free
-group onto the test. Replacing it by the identity costs
-$o(t^2)$ by strong continuity. Subtracting the fixed run's
-tritium term in \eqref{eq:quartic} gives \eqref{eq:tritiumlimit}.
+Apply \eqref{eq:spectrum}. The dipole part of $J_{\rm app}$
+tends to $R S_D$. In the forced term the tritium multiplier
+tends to zero at every positive lag, while all the other
+multipliers tend to one. In $U$ the initial gate stays
+closed under deletion of the tritium quadrupole, since it
+does not change any density. Consequently $G(\infty)$ agrees
+with $h^0$ there in every slot except tritium. The triangular
+average thus retains precisely the non-tritium terms in
+\eqref{eq:currentslope}. This gives \eqref{eq:tritiumlimit}
+even in $L^2(U)$.
 
 By \eqref{eq:tritiumgap} one smooth unit $L^2$ test supported
 in $U$ detects the strict excess in \eqref{eq:tritiumlimit}.
@@ -2845,90 +3037,12 @@ choice, the launch, the band and the bound on $\alpha_D,\alpha_e$.
 The result supplies no detector resolution or numerical time threshold.
 
 \begin{proof}
-Consider any sequence with $y\to\infty$. On a subsequence
-all six ratios $\alpha_i/y$ tend to limits
-$k_i\in[0,\infty]$, with $k_T=1$ and $k_D=k_e=0$.
-Use the exposure $s=yt$. Let $g(s)$ keep all launch data
-except that $g_{T,2}$ in \eqref{eq:angulartrace} is multiplied by
-$\e^{-6s/|p|^3}$. Let $G(s)$ be $h^0$ from that proof evaluated
-at $g(s)$ in place of $f^0$, keeping $B_0$ fixed. For a phase
-function $F$ write $A F$ for the current from slots with
-$k_i=0$, truncated at $|p|\le L$, and set
-\[
- A_+(s)F=\sum_{0<k_i<\infty}q_i\int_{|p|\le L}
-           v_i\,\e^{-2k_i s/|p|^3}F_i\,\dd p,\qquad
- J_{\rm a}=-2\sum_{i=D,e}q_i\int v_i\nu_i g_{i,1}\,\dd p .
-\]
-Here $J_{\rm a}$ is the bounded, possibly varying angular contribution
-to \eqref{eq:currentslope}. Define
-\[
- I(s)=\int_0^s\{A+A_+(s-u)\}G(u)\,\dd u,\qquad
- Z(s)=\int_0^s I(u)\,\dd u .
-\]
-For fixed $s_0>0$ we claim along the subsequence, uniformly
-over measured solutions,
-\begin{align}
- \esssup_{0<t\le s_0/y}\|y(J(t)-J_0)-ytJ_{\rm a}-I(yt)\|_2
-     &\longrightarrow0,\label{eq:forcedcurrent}\\
- -y^2 E(s/y)-\tfrac12s^2J_{\rm a}
-     &\longrightarrow Z(s)
- \quad\text{in }L^2_x\quad(0<s\le s_0\text{ fixed}).
- \label{eq:forcedfield}
-\end{align}
-
-The tritium profile is a convex combination of its launch
-and angular mean. Thus $G$ is continuous in phase $L^2$
-by Lemma~\ref{lem:box} and the angular bounds above.
-Write $\mathcal L=|p|^{-3}\Delta_{\Sph}$. Approximate $G$
-on $[0,s_0+1]$, within $\eta$ uniformly in this norm, by a
-finite sum of spherical harmonics with smooth coefficients
-in $(s,x,|p|)$ of compact spatial and annular momentum
-support. Density and a smooth partition in time suffice.
-
-For $k_i<\infty$ write the approximant as
-$(\pa_s-k_i\mathcal L)X_i$, $X_i(0)=0$, by solving each mode
-with an integrating factor. For $k_i=\infty$ write it as
-$\pa_s X_i-\mathcal L Y_i$ by integrating the angular mean
-from zero and inverting $-\mathcal L$ on the other modes.
-Thus $X_i$ is radial on these slots. Replace it there by
-$X_i^{(y)}=X_i+(y/\alpha_i)Y_i$, keeping $X_i^{(y)}=X_i$
-elsewhere. Then $(\pa_s-(\alpha_i/y)\mathcal L)X_i^{(y)}$
-differs from the approximant by $o(1)$, and
-$X^{(y)}(0)=o(1)$. The truncated current of $X(s)$ is
-within $C_{s_0}\eta$ of $I(s)$ since velocity is a first
-harmonic and $\mathcal L$ is symmetric on every sphere.
-
-Let $g_y(t)$ be the full angular orbit in \eqref{eq:angulartrace}
-without the $th^0$ and remainder terms. On $0\le t\le s_0/y$
-it differs from $g(yt)$ by $o(1)$ in $H^1$, since the
-deuterium and electron exposures tend uniformly to zero
-and no products are present at launch. Compare the
-regularized solutions with $g_y(t)+y^{-1}X^{(y)}(yt)$.
-First shift the angular orbit forward by $\rho>0$ to
-smooth it at zero momentum, letting $\rho\downarrow0$
-after the regularization limit at fixed rates. The initial
-cost of the shift tends to zero. The jump generators
-converge on the shifted orbit by the eigenvalue formulas,
-and on the trials by annular consistency.
-
-The drift of the trial correction costs $O(1/y)$ in $L^2$
-by the local field bound, with constants allowed to depend
-on the trials. Replacing the fields in the drift of $g_y$
-by their launch values costs $O(1/y)$ after the regularization
-limit by \eqref{eq:pricearea}, bounded momentum derivatives
-and fixed support. By Lemma~\ref{lem:box} the source error
-is bounded by a constant times the phase discrepancy plus
-$o(1)$. Angular dissipation and Gronwall on $[0,s_0/y]$
-therefore bound the limiting discrepancy by
-$(C_{s_0}\eta+o(1))/y$ almost everywhere in time.
-By parity and the majorant in \eqref{eq:currentslope}
-the current of $g_y(t)$ is $J_0+tJ_{\rm a}+o(1/y)$
-uniformly on this interval. Apply the bounded current map
-and let $\eta$ decrease to zero. This proves
-\eqref{eq:forcedcurrent}. Duhamel's formula gives
-\eqref{eq:forcedfield} by strong continuity of the Maxwell
-group, since $I$ has compact image on the interval and
-$J_{\rm a}$ ranges in a bounded finite-dimensional set.
+On a subsequence with $y\to\infty$ let
+$\alpha_i/y\to k_i\in[0,\infty]$. Then
+$k_T=1$, $k_D=k_e=0$. In \eqref{eq:forcedfield} write
+$I=I_k$, $Z=Z_k$ and $A_k(s)=A+A_+(s)$ at $s>0$,
+where $A$ takes the current of slots with $k_i=0$ and
+$A_+(s)$ sums over $0<k_i<\infty$.
 
 \lead{A persistent linear term.}
 Let $G_\infty$ be obtained by deleting the tritium quadrupole.
