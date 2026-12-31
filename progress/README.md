@@ -1,5 +1,7 @@
 # Progress
 
+[31 December 2026 — Minimum launch width on a funded pulse](2026-12-31-progress-167.md)
+
 [31 December 2026 — Sharp first visits to each interior torus](2026-12-31-progress-166.md)
 
 [31 December 2026 — The thermal displacement scale and neutron escape](2026-12-31-progress-165.md)

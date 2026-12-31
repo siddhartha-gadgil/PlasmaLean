@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Minimum launch width on a funded pulse](notes/theory/circular-minimum-width.md) (31 December).** The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.
+
 **[Sharp first visits to each interior torus](notes/theory/circular-thermal-visits.md) (31 December).** On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.
 
 **[The thermal displacement scale and neutron escape](notes/theory/circular-thermal-variance.md) (31 December).** Each thermal species has root mean square displacement of order one over the square root of its scattering rate. At zero neutron scattering a separate diameter and collar test forces prompt neutron energy escape. No device satisfying that size test has yet been constructed.

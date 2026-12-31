@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.",
+    "section": "Evidence updated 2026-12-31 · The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Minimum launch width on a funded pulse",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-minimum-width",
+    "text": "minimum launch width on a funded pulse how narrow can the current layer be before the particle distribution loses positivity? for a fixed relative radius, the supremum of an explicit ratio gives the exact minimum width. that width also supports a high-rate pulse."
   },
   {
     "title": "Sharp first visits to each interior torus",
@@ -9084,6 +9090,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — An attainable launch width and its jump obstruction (N-551)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-an-attainable-launch-width-and-its-jump-obstruction-n-551",
+    "text": "31 december 2026 — an attainable launch width and its jump obstruction (n-551) implementation plan"
+  },
+  {
     "title": "31 December 2026 — Two-sided first visits at the thermal displacement scale (N-550)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-two-sided-first-visits-at-the-thermal-displacement-scale-n-550",
@@ -14191,9 +14203,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.",
+    "section": "The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.",
     "url": "progress.html",
-    "text": "verified progress on a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. this holds for all four thermal species. the preparation size and required scattering rates still need physical calibration."
+    "text": "verified progress the chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. the lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. the radius and charged thresholds still need physical calibration."
+  },
+  {
+    "title": "Width criterion",
+    "section": "Verified progress",
+    "url": "progress.html#width-criterion",
+    "text": "width criterion verified progress"
+  },
+  {
+    "title": "Second-order release",
+    "section": "Verified progress",
+    "url": "progress.html#second-order-release",
+    "text": "second-order release verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Sharp first visits to each interior torus, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#sharp-first-visits-to-each-interior-torus-31-december-2026",
+    "text": "sharp first visits to each interior torus, 31 december 2026 verified progress"
   },
   {
     "title": "First visits",
@@ -14206,12 +14242,6 @@
     "section": "Verified progress",
     "url": "progress.html#time-windows",
     "text": "time windows verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "The thermal displacement scale and neutron escape, 31 December 2026",

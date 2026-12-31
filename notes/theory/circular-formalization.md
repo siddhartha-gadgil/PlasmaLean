@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## An attainable launch width and its jump obstruction
+
+[The hypotheses and conclusions](circular-minimum-width.md) are recorded in N-551. [Width.installed](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthInstalled.lean) and [Range.endpoint](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthFunded.lean) give the minimum. [Width.jump_barrier](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWidthJump.lean) supplies a uniform obstruction. [Release.full_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetFullLaw.lean) tracks the initial fields.
+
 ## Two-sided first visits at the thermal displacement scale
 
 [The hypotheses and conclusions](circular-thermal-visits.md) are recorded in N-550. [Shift.sharp_visits](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalShiftSharpVisits.lean) applies [Touch.force](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallTouchInequality.lean) on both tori. [Passage.half](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastNeutronHalf.lean) pairs opposite neutron momenta. [Release.wavePair_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetRimLaw.lean) measures the electric signal with two time-dependent exposures.

@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-166.md",
- "status": "Sharp first visits to each interior torus",
+ "report": "2026-12-31-progress-167.md",
+ "status": "Minimum launch width on a funded pulse",
  "slides": [
+  {
+   "id": "circular-minimum-width",
+   "eyebrow": "Kinetic evolution",
+   "title": "Minimum launch width on a funded pulse",
+   "lead": "How narrow can the current layer be before the particle distribution loses positivity?",
+   "progress": "For a fixed relative radius, the supremum of an explicit ratio gives the exact minimum width. That width also supports a high-rate pulse.",
+   "boundary": "This is a minimum for a prescribed distribution. Evaluating the required size and rates remains open.",
+   "metrics": [
+    {
+     "value": "½",
+     "label": "upper bound on the minimum relative to the former sufficient width"
+    },
+    {
+     "value": "4",
+     "label": "exposures in the second-order response"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Momentum reversal",
+     "text": "Testing opposite momenta turns positivity into a pointwise width inequality.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Heating",
+     "text": "At fixed relative radius the static tests stay unchanged as the launch shrinks to its endpoint.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Current capacity",
+     "text": "At the outer pressure jump the launch must carry a nonzero current even when the relative radius tends to zero.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Width criterion",
+     "href": "progress.html#width-criterion"
+    },
+    {
+     "label": "Second-order release",
+     "href": "progress.html#second-order-release"
+    }
+   ]
+  },
   {
    "id": "circular-thermal-visits",
    "eyebrow": "Kinetic evolution",
