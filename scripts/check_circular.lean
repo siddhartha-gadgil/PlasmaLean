@@ -1681,6 +1681,7 @@ import PlasmaLean.Design.CircularMovingGraphAuditNormalSelection
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationThird
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationCells
 import PlasmaLean.Design.CircularMovingGraphWallReviewCalibrationPaper
+import PlasmaLean.Design.CircularMovingGraphAuditOrderR3
 import PlasmaLean.Design.CircularMovingGraphBurnRetainSpatialReference
 import PlasmaLean.Design.CircularMovingGraphKickEnergy
 import PlasmaLean.Design.CircularMovingGraphAverageThermal
@@ -8332,3 +8333,9 @@ open PlasmaLean.Circular
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.calibration
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.curvexp
 #print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.WallPath.Nonlinear.Calibration.admissible
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.signed_order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.Twist.unique
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.slope_order
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.meeting
+#print axioms PlasmaLean.Circular.Construction.Flow.Persist.GraphMetric.OrderAudit.Curve.meets_iff
