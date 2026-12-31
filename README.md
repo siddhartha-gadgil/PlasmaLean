@@ -41,6 +41,8 @@ Heavy numerics and large certificate builds can be offloaded to a workstation; s
 
 ## Progress
 
+**[Magnetic self-energy and the minimum physical length](notes/theory/circular-magnetic-energy.md) (31 December).** The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.
+
 **[Minimum launch width on a funded pulse](notes/theory/circular-minimum-width.md) (31 December).** The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.
 
 **[Sharp first visits to each interior torus](notes/theory/circular-thermal-visits.md) (31 December).** On a single funded pulse, the mass of distinct histories visiting either prescribed torus is bounded above and below by positive multiples of the inverse square root of the species scattering rate in the stated range. This holds for all four thermal species. The preparation size and required scattering rates still need physical calibration.

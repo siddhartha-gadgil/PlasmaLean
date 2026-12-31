@@ -12,6 +12,7 @@ research graph of `notes/implementation-plan.md`; the notes below are retrofitte
 
 | Note | Track | Main content | Status |
 | --- | --- | --- | --- |
+| [circular-magnetic-energy.md](circular-magnetic-energy.md) | G-2, G-7, G-8, G-10, Q-43 | N-552. Magnetic self-energy and the minimum physical length | Compiled Lean theorems |
 | [circular-minimum-width.md](circular-minimum-width.md) | G-2, G-7, G-8, G-10, Q-43 | N-551. Minimum launch width on a funded pulse | Compiled Lean theorems |
 | [circular-thermal-visits.md](circular-thermal-visits.md) | G-2, G-7, G-8, G-10, Q-43 | N-550. Sharp first visits to each interior torus | Compiled Lean theorems |
 | [circular-thermal-variance.md](circular-thermal-variance.md) | G-2, G-7, G-8, G-10, Q-43 | N-549. The thermal displacement scale and neutron escape | Compiled Lean theorems |

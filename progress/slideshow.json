@@ -1,8 +1,56 @@
 {
  "updated": "2026-12-31",
- "report": "2026-12-31-progress-167.md",
- "status": "Minimum launch width on a funded pulse",
+ "report": "2026-12-31-progress-168.md",
+ "status": "Magnetic self-energy and the minimum physical length",
  "slides": [
+  {
+   "id": "circular-magnetic-energy",
+   "eyebrow": "Kinetic evolution",
+   "title": "Magnetic self-energy and the minimum physical length",
+   "lead": "What happens to the magnetic energy when the initial current relaxes?",
+   "progress": "At early times with a fixed positive lower bound on combined exposure, the magnetic energy relative to the coil field decreases from launch.",
+   "boundary": "The expansion alone leaves the sign open at vanishing exposure. The width test needs a particular geometry and radius.",
+   "metrics": [
+    {
+     "value": "2",
+     "label": "exposures determine the leading magnetic response"
+    },
+    {
+     "value": "½",
+     "label": "saturated coefficient as a fraction of the squared initial current norm"
+    }
+   ],
+   "cards": [
+    {
+     "title": "Induction",
+     "text": "The time remaining after a current deficit appears sets its weight in the magnetic response.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Self-energy",
+     "text": "Subtract the coil field before measuring the energy change.",
+     "kind": "checked",
+     "status": "Lean"
+    },
+    {
+     "title": "Length",
+     "text": "The field unit times the minimum length is independent of permittivity at fixed normalized data.",
+     "kind": "checked",
+     "status": "Lean"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "Magnetic loss",
+     "href": "progress.html#magnetic-loss"
+    },
+    {
+     "label": "Length test",
+     "href": "progress.html#length-test"
+    }
+   ]
+  },
   {
    "id": "circular-minimum-width",
    "eyebrow": "Kinetic evolution",

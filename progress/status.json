@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-31",
-  "report": "2026-12-31-progress-167.md",
+  "report": "2026-12-31-progress-168.md",
   "panel": {
     "stat": "Contract C1–C5",
-    "headline": "Minimum launch width on a funded pulse"
+    "headline": "Magnetic self-energy and the minimum physical length"
   },
-  "summary": "The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.",
+  "summary": "The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.",
   "tasks": {
     "model-contracts:I1": "Partially implemented — algebraic force balance and tangency; positive permeability and actual differential laws in the restricted slab model.",
     "model-contracts:I2": "Lean verified — uniform-field and nonzero-current force-free witnesses in the Cartesian slab model; not toroidal confinement.",

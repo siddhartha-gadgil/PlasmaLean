@@ -1,9 +1,15 @@
 [
   {
     "title": "Progress slideshow",
-    "section": "Evidence updated 2026-12-31 · The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.",
+    "section": "Evidence updated 2026-12-31 · The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.",
     "url": "slides.html",
     "text": "progress slideshow presentation latest run evidence vacuum fixture"
+  },
+  {
+    "title": "Magnetic self-energy and the minimum physical length",
+    "section": "Progress slideshow",
+    "url": "slides.html#circular-magnetic-energy",
+    "text": "magnetic self-energy and the minimum physical length what happens to the magnetic energy when the initial current relaxes? at early times with a fixed positive lower bound on combined exposure, the magnetic energy relative to the coil field decreases from launch."
   },
   {
     "title": "Minimum launch width on a funded pulse",
@@ -9090,6 +9096,12 @@
     "text": "28 december 2026 — transfer the necessary launch field estimate into a protected comparison ball implementation plan"
   },
   {
+    "title": "31 December 2026 — Magnetic induction and a physical size test (N-552)",
+    "section": "Implementation plan",
+    "url": "implementation-plan.html#31-december-2026-magnetic-induction-and-a-physical-size-test-n-552",
+    "text": "31 december 2026 — magnetic induction and a physical size test (n-552) implementation plan"
+  },
+  {
     "title": "31 December 2026 — An attainable launch width and its jump obstruction (N-551)",
     "section": "Implementation plan",
     "url": "implementation-plan.html#31-december-2026-an-attainable-launch-width-and-its-jump-obstruction-n-551",
@@ -14203,9 +14215,33 @@
   },
   {
     "title": "Verified progress",
-    "section": "The chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. The lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. The radius and charged thresholds still need physical calibration.",
+    "section": "The magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. We also obtain an exact length test at fixed relative radius. Checking it for a physical installation remains open.",
     "url": "progress.html",
-    "text": "verified progress the chosen matched launch has an exact minimum width at each sufficiently small relative smoothing radius. the lower endpoint supports the funded pulse, and every smaller positive width gives a negative initial distribution somewhere. the radius and charged thresholds still need physical calibration."
+    "text": "verified progress the magnetic energy relative to the coil field drops from launch at early times when the combined deuteron and electron exposure has a fixed positive lower bound. we also obtain an exact length test at fixed relative radius. checking it for a physical installation remains open."
+  },
+  {
+    "title": "Magnetic loss",
+    "section": "Verified progress",
+    "url": "progress.html#magnetic-loss",
+    "text": "magnetic loss verified progress"
+  },
+  {
+    "title": "Length test",
+    "section": "Verified progress",
+    "url": "progress.html#length-test",
+    "text": "length test verified progress"
+  },
+  {
+    "title": "Earlier results",
+    "section": "Verified progress",
+    "url": "progress.html#earlier-results",
+    "text": "earlier results verified progress"
+  },
+  {
+    "title": "Minimum launch width on a funded pulse, 31 December 2026",
+    "section": "Verified progress",
+    "url": "progress.html#minimum-launch-width-on-a-funded-pulse-31-december-2026",
+    "text": "minimum launch width on a funded pulse, 31 december 2026 verified progress"
   },
   {
     "title": "Width criterion",
@@ -14218,12 +14254,6 @@
     "section": "Verified progress",
     "url": "progress.html#second-order-release",
     "text": "second-order release verified progress"
-  },
-  {
-    "title": "Earlier results",
-    "section": "Verified progress",
-    "url": "progress.html#earlier-results",
-    "text": "earlier results verified progress"
   },
   {
     "title": "Sharp first visits to each interior torus, 31 December 2026",

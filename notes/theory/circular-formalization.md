@@ -14,6 +14,10 @@
 | Audit evidence | [Targeted axiom check](../../scripts/check_circular.lean). Physical-model adequacy unaudited. |
 | Last updated | 31 December 2026 |
 
+## Magnetic induction and a physical size test
+
+[The hypotheses and conclusions](circular-magnetic-energy.md) are recorded in N-552. [Release.self_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionJoules.lean) gives the SI energy change and [Release.self_drop](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetInductionDecrease.lean) gives its sign under the exposure condition. [Width.size_product](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthCharge.lean) and [Range.length_limit](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthBudget.lean) relate the minimum length to the magnetic field unit.
+
 ## An attainable launch width and its jump obstruction
 
 [The hypotheses and conclusions](circular-minimum-width.md) are recorded in N-551. [Width.installed](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthInstalled.lean) and [Range.endpoint](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalWidthFunded.lean) give the minimum. [Width.jump_barrier](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWidthJump.lean) supplies a uniform obstruction. [Release.full_law](../../PlasmaLean/Design/CircularMovingGraphRelResolvedWallPhysicalFastWaveJetFullLaw.lean) tracks the initial fields.
